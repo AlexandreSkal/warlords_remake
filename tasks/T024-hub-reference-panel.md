@@ -1,7 +1,7 @@
 ---
 id: T024
 title: WBC2 reference panel and pairings
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T024-hub-reference-panel
