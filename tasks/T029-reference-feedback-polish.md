@@ -1,7 +1,7 @@
 ---
 id: T029
 title: Reference feedback, sounds and tests polish (T014 and T028 reviews)
-status: todo
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T029-reference-feedback-polish
@@ -11,7 +11,7 @@ scope: [hub/public/**, hub/server/index.js, hub/server/files.js, hub/test/**, hu
 validation: [unit, e2e]
 critics: [critic-ui, critic-data, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -65,3 +65,85 @@ Close the should-fix findings from the T014 and T028 reviews.
 ## Validation
 
 `cd hub && npm test && npm run test:e2e`; Python tests. Files stay UTF-8.
+
+## Implementer report
+
+Changed files
+
+- `hub/public/app.js` and `hub/public/style.css` share manual feedback
+  targets, show legacy comments in matched-row history, distinguish warnings
+  from read failures, and render the comparison picker and grouped sounds.
+- `hub/server/files.js` and `hub/server/index.js` validate manual links
+  against the original rows, expose catalog availability, and cache the WAV
+  allowlists by modification time.
+- `hub/test/sounds-route.test.js` and the Playwright specs
+  `reference.spec.js`, `reference-duplicates.spec.js`, `sounds.spec.js`,
+  and `sounds-missing.spec.js` cover the API and browser behavior. The small
+  fixtures are under `hub/e2e/fixtures/reference/`, `reference-duplicates/`,
+  and `reference-no-sounds/`.
+- `reverse-engineering/scripts/parse_units.py` reports titan rows without
+  Hits. `test_units.py` covers that diagnostic and checks the real match
+  count on a temporary copy when data is present. `test_sounds.py` covers
+  archive path separators. The existing name filter already passed that
+  test.
+
+Failing runs before the fixes (output excerpts)
+
+```text
+npm run test:e2e -- reference.spec.js -g "a matched manual row"
+Locator: getByText('Earlier manual feedback.')
+Expected: visible
+Error: element(s) not found
+1 failed
+
+npm run test:e2e -- reference.spec.js
+feedback rejects manual links with the wrong name, group or index
+Expected: 400
+Received: 201
+Locator: getByText('All manual rows matched.')
+Expected: visible
+Error: element(s) not found
+
+node --test test/sounds-route.test.js
+actual: { unit: null, building: null }
+expected: { unit: null, building: null, missing: true }
+
+npm run test:e2e -- sounds.spec.js -g "without a catalog"
+Expected: "Sound catalog not built (run build_sounds.py)"
+Error: element(s) not found
+1 failed
+
+python -m unittest discover -s reverse-engineering/scripts -p test_units.py
+FAIL: test_titan_without_hits_gets_its_own_diagnostic
+AssertionError: 'no hits Humans / Golden Guardian' not found in "[units] ambiguous Humans / : units=['ATHX'] rows=[0]\n..."
+FAILED (failures=1, skipped=1)
+```
+
+Passing runs (output excerpts)
+
+```text
+npm test
+tests 39
+pass 37
+fail 0
+skipped 2
+
+npm run test:e2e
+1 skipped
+24 passed (19.9s)
+
+python -m unittest discover -s reverse-engineering/scripts -v
+Ran 23 tests
+OK (skipped=8)
+```
+
+Windows skipped the symlink checks and the Python checks that require
+the game or extracted data. The real-data assertion for
+`140/144 manual rows matched` is pending execution on pc-gamer.
+Git could not create `worktrees/warlords-T029/index.lock` (permission
+denied), so the changes and this report are in the worktree.
+
+Reviewer (Claude), 2026-12-09: **approve**. pc-gamer: npm test 56/56,
+e2e 25/25 x3, Python OK, real-data test 140/144. critic-ui, critic-data
+and critic-security approve. Claude updated `notes/units.md`. Remaining
+should-fix items moved to T024.

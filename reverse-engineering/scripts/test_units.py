@@ -1,4 +1,6 @@
 import json
+import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -7,16 +9,21 @@ import unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
+EXTRACTED = SCRIPTS.parent / "extracted"
 
 
 class UnitTests(unittest.TestCase):
-    def run_parser(self, records, extra_dependencies="", manual="unit-manual.json"):
+    def run_parser(self, records, extra_dependencies="", manual="unit-manual.json", *, omit_hits=False):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / "xcr" / "GameData"
             data.mkdir(parents=True)
             fixtures = SCRIPTS / "fixtures"
             (root / "units.json").write_bytes((fixtures / manual).read_bytes())
+            if omit_hits:
+                groups = json.loads((root / "units.json").read_text(encoding="utf-8"))
+                del groups[0]["units"][0]["Hits"]
+                (root / "units.json").write_text(json.dumps(groups), encoding="utf-8")
             system = data.parent / "System"
             system.mkdir()
             config = (fixtures / "Building.cfg").read_text(encoding="ascii")
@@ -49,6 +56,39 @@ class UnitTests(unittest.TestCase):
         self.assertEqual({row["code"]: list(row["manual_by_race"]) for row in rows},
                          {"ATHX": ["Humans"], "ATDX": ["Dwarves"], "ATVX": [], "ATFX": []})
         self.assertIn("2/3 manual rows matched", output)
+
+    def test_titan_without_hits_gets_its_own_diagnostic(self):
+        _, output = self.run_parser([
+            ("athx.arm", "ATHX", "Titan (Human)", 900, 0, 40),
+            ("atdx.arm", "ATDX", "Titan (Dwarf)", 900),
+        ], extra_dependencies="H ATHX :\nD ATDX :\n",
+            manual="titan-manual.json", omit_hits=True)
+        self.assertIn("no hits Humans / Golden Guardian", output)
+        self.assertNotIn("ambiguous Humans", output)
+        self.assertIn("1/3 manual rows matched", output)
+
+    @unittest.skipUnless(
+        (EXTRACTED / "units.json").is_file()
+        and (EXTRACTED / "xcr/System/Building.cfg").is_file()
+        and (EXTRACTED / "xcr/GameData").is_dir(),
+        "WBC2 extracted unit data is unavailable",
+    )
+    def test_real_manual_match_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "xcr/System").mkdir(parents=True)
+            (root / "xcr/GameData").mkdir()
+            shutil.copyfile(EXTRACTED / "units.json", root / "units.json")
+            shutil.copyfile(EXTRACTED / "xcr/System/Building.cfg", root / "xcr/System/Building.cfg")
+            for record in (EXTRACTED / "xcr/GameData").iterdir():
+                if record.suffix.lower() == ".arm":
+                    shutil.copyfile(record, root / "xcr/GameData" / record.name)
+            result = subprocess.run(
+                [sys.executable, str(SCRIPTS / "parse_units.py"), str(root)],
+                check=True, capture_output=True, text=True, encoding="utf-8",
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            )
+            self.assertIn("140/144 manual rows matched", result.stdout)
 
     def test_duplicate_code_prefers_its_own_filename_and_keeps_alternate_bytes(self):
         for code in ("AHHX", "AUHX", "AWHX"):

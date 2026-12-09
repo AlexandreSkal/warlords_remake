@@ -58,6 +58,10 @@ A unit can have one matched row per manual group in `manual_by_race`. Each
 entry has the original manual name and the flattened `manual_index` from
 `units.json`. The Hub verifies index, name, and group before hiding a row
 from the unmatched table.
+Feedback on a matched manual row targets `manual_by_race.<group>` of its
+unit; the server accepts it only if `units.json[manual_index]` has the
+same name and group (T029). A titan row without hits is reported as
+`no hits`, not as an ambiguous tie.
 
 ### Unmatched rows in the reference snapshot
 

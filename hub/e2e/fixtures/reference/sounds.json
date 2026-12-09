@@ -1,5 +1,5 @@
 {
-  "units": { "URES": { "select": ["URESSelect1.wav"], "order": [], "ready": [], "deathblow": [], "other": [] } },
+  "units": { "URES": { "select": ["URESSelect1.wav"], "order": ["URESOrder1.wav"], "ready": ["URESReady.wav"], "deathblow": [], "other": [] } },
   "buildings": { "BRC1": "BRCX.wav" },
   "unmatched": {}
 }

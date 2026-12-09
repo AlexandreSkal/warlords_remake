@@ -1,0 +1,9 @@
+[
+  { "name": "Moss Sentinel", "manual_by_race": { "Rangers": { "name": "Moss Sentinel", "manual_index": 0 } } },
+  { "name": "Duplicate", "manual_by_race": { "Rangers": { "name": "Moss Sentinel", "manual_index": 0 } } },
+  { "name": "Invalid manual links", "manual_by_race": {
+    "Rangers": { "name": "Wrong name", "manual_index": 0 },
+    "Dwarves": { "name": "Moss Sentinel", "manual_index": 0 },
+    "Unknown": { "name": "Missing row", "manual_index": 99 }
+  } }
+]
