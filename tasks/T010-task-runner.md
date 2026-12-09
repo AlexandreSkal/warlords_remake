@@ -66,6 +66,9 @@ The Hub task board is T011; the runner only writes task files.
   commit in a worktree (or let the runner commit its output).
 - Implementers without game data need reference excerpts outside the repo
   (T002 used `[PRODUCTION]`/`[DEPENDENCIES]` and name lists).
+- Codex on Windows once turned `·` into `?` and changed the test to match
+  (T013). Add an encoding gate: reject a diff that removes a non-ASCII
+  character and adds `?` on the same line.
 
 ## Acceptance checks
 
