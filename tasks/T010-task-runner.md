@@ -69,6 +69,11 @@ The Hub task board is T011; the runner only writes task files.
 - Codex on Windows once turned `·` into `?` and changed the test to match
   (T013). Add an encoding gate: reject a diff that removes a non-ASCII
   character and adds `?` on the same line.
+- Five parallel Codex runs hit the OpenAI usage limit after about 60-80k
+  tokens each (2026-12-09). The runner must detect "usage limit" in the
+  output, commit the partial work as WIP, wait until the reset time, and
+  resume with a "continue from the worktree" prompt. Cap parallel Codex
+  runs (start with 2).
 
 ## Acceptance checks
 
