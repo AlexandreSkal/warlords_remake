@@ -30,15 +30,15 @@ function viewerControls(unit, stage, viewer, inline) {
   inline.append(dialog);
 }
 
-export function modelPanel(unit) {
+export function modelPanel(unit, { directory = unit.path.startsWith('races/') ? unit.path.slice(0, -'unit.json'.length) : '',
+  comments = true } = {}) {
   if (!unit.model) {
     const panel = section('Model', unit.path, 'model', empty('No model in ' + unit.path + '.'));
     panel.id = 'model';
     panel.setAttribute('aria-label', 'Model');
     return panel;
   }
-  const directory = unit.path.startsWith('races/') ? unit.path.slice(0, -'unit.json'.length) : '';
-  const panel = asyncPanel('Model', commentButton(unit.path, 'model', unit.name + ' model'), async () => {
+  const panel = asyncPanel('Model', comments ? commentButton(unit.path, 'model', unit.name + ' model') : null, async () => {
     const { loadModel, mountModel, modelDetails } = await import('../viewer.js');
     const loaded = await loadModel(directory + unit.model);
     const { triangles, clips } = modelDetails(loaded);

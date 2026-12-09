@@ -12,7 +12,7 @@ const { values } = parseArgs({ options: {
 } });
 const root = resolve(values.content ?? fileURLToPath(new URL('../../content/', import.meta.url)));
 const dryRun = values['dry-run'];
-const checkpoint = 'world/.migration-cleanup.json';
+const checkpoint = '.migration-cleanup.json';
 const slug = /^[a-z0-9-]+$/;
 const defaultDamage = 'Formula and inputs are pending.';
 const migratedDamage = new Set();
@@ -165,7 +165,8 @@ async function migrate() {
     for (const { id, path, data } of worlds) {
       const { maps = [], ...world } = data;
       const homes = [...raceWorlds].filter(([, assigned]) => assigned.includes(id)).map(([race]) => race);
-      redirects.set(path, { path: 'world/world.json', prefix: 'regions.' + regions.length });
+      redirects.set(path, { path: 'world/world.json', prefix: 'regions.' + regions.length,
+        regionOffset: regions.length, mapCount: maps.length });
       removals.add(path);
       messages.push(path + ' -> world/world.json');
       for (let index = 0; index < Math.max(1, maps.length, homes.length); index++) {
@@ -178,7 +179,8 @@ async function migrate() {
         if (regionIds.has(regionId)) throw new Error('Duplicate region id: ' + regionId);
         regionIds.add(regionId);
         relocate(null, 'world/maps/' + map + '/map.json', { ...mapData, name: mapName, draft: mapData.draft ?? true });
-        regions.push({ ...world, id: regionId, homeRace: homes[index] ?? null, adjacent: [],
+        regions.push({ ...world, name: maps.length > 1 && oldMap != null ? world.name + ' — ' + mapName : world.name,
+          id: regionId, homeRace: homes[index] ?? null, adjacent: [],
           benefit: { kind: 'none', value: 0 }, map });
       }
     }
@@ -203,7 +205,12 @@ async function migrate() {
       }
       if (path.startsWith('races/') && field === 'worlds') nextField = null;
       if (path.startsWith('worlds/')) {
+        const mapIndex = /^maps\.(0|[1-9][0-9]*)$/.exec(field)?.[1];
+        if (mapIndex !== undefined && Number(mapIndex) >= destination.mapCount) {
+          return { ...target, unresolved: true, legacy: { path, field } };
+        }
         nextField = field === 'maps' ? destination.prefix + '.map'
+          : mapIndex !== undefined ? 'regions.' + (destination.regionOffset + Number(mapIndex)) + '.map'
           : field ? destination.prefix + '.' + field : destination.prefix;
       }
       return { ...target, path: destination.path, field: nextField, legacy: { path, field } };

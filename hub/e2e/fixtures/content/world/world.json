@@ -10,7 +10,7 @@
       "description": "The lowlands near the river.",
       "homeRace": "rangers",
       "adjacent": ["hill"],
-      "benefit": { "kind": "none", "value": 0 },
+      "benefit": { "kind": "gold", "value": 5 },
       "map": "crossing"
     },
     {
@@ -19,6 +19,15 @@
       "description": "High ground above the river.",
       "homeRace": null,
       "adjacent": ["river"],
+      "benefit": { "kind": "none", "value": 0 },
+      "map": "hill"
+    },
+    {
+      "id": "marsh",
+      "name": "South Marsh",
+      "description": "Wetlands south of the river.",
+      "homeRace": null,
+      "adjacent": [],
       "benefit": { "kind": "none", "value": 0 },
       "map": null
     }

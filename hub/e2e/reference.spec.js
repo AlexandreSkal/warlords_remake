@@ -67,6 +67,21 @@ test('a matched manual row still opens, links to its unit, and accepts feedback'
   await expect(page.getByText('Review the manual row.')).toBeVisible();
 });
 
+test('a reference comment whose target is unresolved is flagged in its history', async ({ page }) => {
+  const legacy = { path: 'reverse-engineering/extracted/units.json#0', field: null };
+  await page.route('**/api/feedback', route => route.fulfill({ json: [{
+    status: 'pending',
+    createdAt: '2026-12-09T00:00:00Z',
+    text: 'Manual feedback needs review.',
+    target: { ...legacy, unresolved: true, legacy },
+  }] }));
+  await page.goto('/reference/manual/0');
+  await page.getByRole('main').getByRole('button', { name: 'Comment on Moss Sentinel', exact: true }).click();
+  const history = page.getByRole('dialog', { name: 'Feedback' });
+  await expect(history.getByText('Manual feedback needs review.', { exact: true })).toBeVisible();
+  await expect(history.getByText('Comment target unresolved.', { exact: true })).toBeVisible();
+});
+
 test('the reference filter finds shared units by faction', async ({ page }) => {
   await page.goto('/reference/units');
   await page.getByRole('searchbox', { name: 'Filter records' }).fill('Dwarves');
