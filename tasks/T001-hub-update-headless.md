@@ -1,7 +1,7 @@
 ---
 id: T001
 title: Wire the Hub Update button to Claude Code headless
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T001-hub-update-headless
@@ -66,5 +66,54 @@ processed comment `done`. Pilot task for the multi-agent workflow.
       draft unit, Update, the file changes and the comment becomes `done`.
 
 ## Implementer report
+
+Changed files:
+
+- `hub/server/update-hook.js` launches Claude Code through an injectable
+  launcher, presents pending feedback as untrusted JSON, limits tool access,
+  and holds the single-run lock until the child closes.
+- `hub/server/index.js` wires the Update handler to the hook and saves the
+  accepted request snapshot.
+- `hub/test/update-hook.test.js` exercises the HTTP endpoint with inline
+  feedback fixtures and a simulated process launcher.
+- `hub/README.md` and `.gitignore` document the workflow and ignore run logs.
+
+Red runs on Windows (`node --test hub/test/update-hook.test.js`, excerpts):
+
+```text
+✖ Update reports no pending comments without launching Claude
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ undefined
+- 'No pending comments.'
+
+✖ Update launches Claude with scoped tools and logs the pending feedback run
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^update-.*\.log$/. Input:
+''
+
+✖ Update returns 409 while Claude is active and accepts another run after it closes
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+200 !== 409
+```
+
+Green run on Windows (Node v24.13.0, `npm.cmd test` in `hub/`):
+
+```text
+✔ loads seed races, world, and unit files with comment paths
+✔ writes one comment per file and reads pending and done statuses
+✔ loads grouped manual units and generic reference records, with missing-file state
+✔ Update reports no pending comments without launching Claude
+✔ Update launches Claude with scoped tools and logs the pending feedback run
+✔ Update returns 409 while Claude is active and accepts another run after it closes
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+```
+
+The reviewer still needs to run `npm test` and perform the manual check
+with the installed Claude CLI on `pc-gamer`. The Windows suite uses only
+temporary files and a simulated launcher.
+
+Local commits are pending because Git could not create the shared worktree
+index lock and the escalation request failed.
 
 ## Review

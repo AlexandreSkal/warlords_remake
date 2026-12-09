@@ -127,10 +127,9 @@ createServer(async (request, response) => {
     }
     if (request.method === 'POST' && pathname === '/api/update') {
       await body(request);
-      const pendingIds = (await readFeedback(feedback)).filter(comment => comment.status === 'pending').map(comment => comment.id);
-      const update = { timestamp: new Date().toISOString(), pendingIds };
-      await writeJson(feedback, 'update-request.json', update);
-      await onUpdateRequested(update);
+      const update = await onUpdateRequested({ timestamp: new Date().toISOString() }, {
+        saveSnapshot: snapshot => writeJson(feedback, 'update-request.json', snapshot),
+      });
       return json(response, 200, update);
     }
     json(response, 404, { error: 'Not found' });

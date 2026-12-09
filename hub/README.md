@@ -67,4 +67,21 @@ Comments are JSON files named `content/feedback/<id>.json`. Each holds one comme
 
 Design item paths are relative to `content/`. A null field targets the whole page or item. The `units` field on a race targets its roster, which is assembled from the unit files. Collection targets use logical paths such as `content/races/`. Reference targets use the logical path `reverse-engineering/extracted/<file>.json`, regardless of configuration, with `#<zero-based row index>` for an individual record. Manual unit indices use the flattened table order. Row indices identify the current file order and can shift when an extraction is regenerated. Reference feedback is stored alongside design feedback.
 
-Update writes a snapshot to `content/feedback/update-request.json` with `timestamp` (ISO 8601) and `pendingIds` (array of comment IDs). Each click replaces the prior snapshot. The integration point is `server/update-hook.js`. A future processor can consume the snapshot, edit design files, and set each processed comment's status to `done` with a new `updatedAt` timestamp. The current hook is a no-op.
+Update saves a snapshot of the pending comment IDs and an ISO 8601 timestamp in
+`content/feedback/update-request.json`, then starts one `claude -p` process in
+the repository root. Set `CLAUDE_BIN` in the Hub service environment to
+override the default executable, `claude`. The HTTP response reports when
+the run starts and includes its log filename. An Update during a run returns
+HTTP 409. With no pending comments, Update reports that there is nothing to
+process.
+
+The process receives the comments as labeled, untrusted JSON via standard
+input. Its tools are Read, Glob, Grep, and Edit and Write scoped to
+`content/`. Bash, web tools, and MCP tools are disabled. Claude is instructed
+to edit only the targeted design JSON and set each handled comment to
+`done` with a new `updatedAt`. Reference and collection comments stay pending
+for manual review.
+
+Each run writes stdout and stderr to a gitignored
+`hub/logs/update-<timestamp>-<run-id>.log` file. Changes are left uncommitted
+for the owner to review.
