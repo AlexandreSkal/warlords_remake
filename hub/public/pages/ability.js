@@ -1,11 +1,5 @@
-import { emptyPage } from '../components/empty-page.js';
+import { effectFields, fields, heroDetail } from './heroes.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Ability',
-    subject: 'ability data',
-    path: 'content/heroes/abilities/<ability>.json',
-    task: 'T020',
-    reference: 'hero-abilities',
-  });
+export default function render({ ability }) {
+  return heroDetail('abilities', ability, 'Ability', record => fields(record, effectFields));
 }

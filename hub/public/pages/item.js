@@ -1,11 +1,5 @@
-import { emptyPage } from '../components/empty-page.js';
+import { effectFields, fields, heroDetail } from './heroes.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Item',
-    subject: 'item data',
-    path: 'content/heroes/items/<item>/item.json',
-    task: 'T020',
-    reference: 'items',
-  });
+export default function render({ item }) {
+  return heroDetail('items', item, 'Item', record => fields(record, { ...effectFields, multiplayer: 'Multiplayer' }));
 }
