@@ -57,6 +57,7 @@ python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engi
 python3 reverse-engineering/scripts/parse_heroes.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/extract_combat.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/build_icons.py reverse-engineering/extracted   # after the parsers
+python3 reverse-engineering/scripts/build_sounds.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/test_combat.py
 rea decompile-all "game-files/wbc2/Battlecry II.exe" --output reverse-engineering/extracted/decompiled
 ```

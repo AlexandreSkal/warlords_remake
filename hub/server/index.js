@@ -4,7 +4,8 @@ import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   addFeedback, loadContent, loadReference, loadTask, loadTasks,
-  loadKnowledgeIndex, loadKnowledgePage, readFeedback, referenceFiles, renderMarkdown, taskCategories, writeJson,
+  loadKnowledgeIndex, loadKnowledgePage, loadReferenceSounds, readFeedback, referenceFiles, renderMarkdown,
+  soundFileName, taskCategories, writeJson,
 } from './files.js';
 import { onUpdateRequested } from './update-hook.js';
 
@@ -101,6 +102,23 @@ async function serve(response, file, type, status = 200) {
   response.end(data);
 }
 
+async function serveReferenceSound(response, rawPath) {
+  const match = /^\/reference-sounds\/(speech|sfx)\/([^/]+)$/.exec(rawPath);
+  const notFound = () => json(response, 404, { error: 'Sound not found' });
+  if (!match || !soundFileName.test(match[2])) return notFound();
+  const [, category, name] = match;
+  const { units, buildings } = await loadReferenceSounds(reference);
+  const listed = category === 'sfx'
+    ? Object.values(buildings).includes(name)
+    : Object.values(units).some(groups => Object.values(groups).some(files => files.includes(name)));
+  if (!listed) return notFound();
+  const root = await realpath(reference);
+  const directory = join(root, 'sounds', category);
+  const file = await realpath(join(directory, name));
+  if (!file.startsWith(directory + sep)) return notFound();
+  return await serve(response, file, 'audio/wav');
+}
+
 // Task file values go only into HTML text nodes. Link paths use validated filename IDs.
 function escapeText(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -174,9 +192,12 @@ async function serveTasks(response, pathname) {
 
 createServer(async (request, response) => {
   try {
-    const { pathname } = new URL(request.url, 'http://localhost');
+    const { pathname, searchParams } = new URL(request.url, 'http://localhost');
     if (request.method === 'GET') {
       const rawPath = request.url.split('?', 1)[0];
+      if (/^\/reference-sounds[/\\]/.test(rawPath) || pathname.startsWith('/reference-sounds/')) {
+        return await serveReferenceSound(response, rawPath);
+      }
       if (rawPath !== pathname && /^\/(?:api\/)?knowledge(?:[\/\\]|$)/.test(rawPath)) {
         return json(response, 404, { error: 'Knowledge page not found' });
       }
@@ -201,6 +222,13 @@ createServer(async (request, response) => {
       }
       if (pathname === '/api/content') return json(response, 200, await loadContent(content));
       if (pathname === '/api/feedback') return json(response, 200, await readFeedback(feedback));
+      if (pathname === '/api/reference/sounds') {
+        const { units, buildings } = await loadReferenceSounds(reference);
+        return json(response, 200, {
+          unit: units[searchParams.get('unit')] ?? null,
+          building: buildings[searchParams.get('building')] ?? null,
+        });
+      }
       if (pathname.startsWith('/api/reference/')) {
         const manualDetail = /^\/api\/reference\/manual\/(\d+)$/.exec(pathname);
         const result = manualDetail

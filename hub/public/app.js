@@ -297,6 +297,32 @@ function referenceTable(key, rows) {
   main.append(count, table);
 }
 
+async function referenceSounds(key, code) {
+  const building = key === 'buildings';
+  const params = new URLSearchParams(code ? { [building ? 'building' : 'unit']: code } : {});
+  const sounds = await api('/api/reference/sounds?' + params);
+  const block = el('section', { class: 'panel', 'aria-labelledby': 'reference-sounds-title' },
+    el('h2', { id: 'reference-sounds-title' }, 'Sounds'));
+  const audio = el('audio', { controls: '', preload: 'none', hidden: '' });
+  const category = building ? 'sfx' : 'speech';
+  const play = (file, label) => button(label, () => {
+    audio.src = '/reference-sounds/' + category + '/' + encodeURIComponent(file);
+    audio.hidden = false;
+    audio.play().catch(error => {
+      if (error.name !== 'AbortError') announce('Unable to play ' + label + '.');
+    });
+  });
+  const buttons = building
+    ? (sounds.building ? [play(sounds.building, 'Selection sound')] : [])
+    : Object.values(sounds.unit ?? {}).flat().map(file => {
+      const [, kind, number] = /^.{4}([a-z]+)(\d*)\.wav$/i.exec(file) ?? [];
+      const label = kind ? kind.replace(/([a-z])([A-Z])/g, '$1 $2') : file;
+      return play(file, label[0].toUpperCase() + label.slice(1) + (number ? ' ' + number : ''));
+    });
+  block.append(buttons.length ? el('div', {}, list(buttons), audio) : el('p', {}, 'No sound found'));
+  return block;
+}
+
 async function renderReference(key, index) {
   if (!key) {
     heading('Reference: WBC2', 'reverse-engineering/extracted/');
@@ -342,6 +368,11 @@ async function renderReference(key, index) {
     if (key === 'units') main.append(el('p', {}, 'Manual match: ' + manualMatch(row)));
     const portrait = iconImage(row, 'ref-portrait');
     if (portrait) main.append(portrait);
+    if (key === 'units' || key === 'buildings' || manualDetail) {
+      const code = manualDetail ? match?.code : row.code;
+      const soundCode = typeof code === 'string' && key !== 'buildings' ? code.toUpperCase() : code;
+      main.append(await referenceSounds(key, soundCode));
+    }
     for (const [field, value] of Object.entries(row)) {
       if (!visibleReferenceField(row, field)) continue;
       if (key === 'units' && field === 'manual_by_race') {
