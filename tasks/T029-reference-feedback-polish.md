@@ -1,7 +1,7 @@
 ---
 id: T029
 title: Reference feedback, sounds and tests polish (T014 and T028 reviews)
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T029-reference-feedback-polish
@@ -11,7 +11,7 @@ scope: [hub/public/**, hub/server/index.js, hub/server/files.js, hub/test/**, hu
 validation: [unit, e2e]
 critics: [critic-ui, critic-data, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -142,3 +142,8 @@ the game or extracted data. The real-data assertion for
 `140/144 manual rows matched` is pending execution on pc-gamer.
 Git could not create `worktrees/warlords-T029/index.lock` (permission
 denied), so the changes and this report are in the worktree.
+
+Reviewer (Claude), 2026-12-09: **approve**. pc-gamer: npm test 56/56,
+e2e 25/25 x3, Python OK, real-data test 140/144. critic-ui, critic-data
+and critic-security approve. Claude updated `notes/units.md`. Remaining
+should-fix items moved to T024.
