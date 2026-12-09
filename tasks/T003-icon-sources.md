@@ -1,7 +1,7 @@
 ---
 id: T003
 title: Find icon sources for items, spells, hero abilities and skills
-status: todo
+status: in-progress
 implementer: claude          # research / RE task, runs on pc-gamer
 reviewer: owner
 branch: main               # notes only
@@ -47,3 +47,12 @@ in `reverse-engineering/notes/sprites.md` that T004 implements.
    with "no source" for the kinds that have none.
 
 ## Report
+
+2026-12-08 (Claude): partial. Findings in `notes/sprites.md`.
+- Items: no icons in the game (text-only). Closed as "no source".
+- Hero attributes / skill / stat icons: in `SkillIcons.bmp` via 7 `IM_*`
+  images; rect decoding of `War4Int.xci` records still needed.
+- Spells / commands: `IconList.BMP`, index chosen in code; mapping
+  needs Ghidra work on the draw call that uses bitmap 183.
+- Building improvements: `Powerups<Race>.bmp` cells (candidate).
+Next: decode `IM_*` rects, then Ghidra for IconList; then write T004.

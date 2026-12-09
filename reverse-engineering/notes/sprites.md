@@ -34,4 +34,20 @@ sheets, likely attack/death/walk etc. (not mapped yet).
   Fighter and Paladin have no own portrait; the profession portraits
   (Warrior, Priest) are used.
 - Not found yet: per-spell icons and item icons (`IconList.BMP` has 80
-  command/spell icons but no mapping).
+  command/spell icons but no mapping). Findings from T003 (2026-12-08):
+  - `War4Gfx.xcg` (game root) is the bitmap table: 700 fixed records of
+    132 bytes, `BM_<NAME>` + archive + file. `BM_ICONLIST` is entry 183,
+    `BM_SKILLICONS` entry 315.
+  - `War4Int.xci` (game root) defines interface images `IM_<NAME>` that cut
+    rectangles out of `BM_*` sheets (records of 284 bytes; rect fields not
+    decoded yet). `BM_SKILLICONS` is used by 7 images only: the four hero
+    attribute icons (`IM_HSEL_SKILL_STRENGTH/DEXTERITY/IQ/CHRISMA`),
+    `IM_HERO_MAGIC_SPHERE_ICONS`, `IM_HEROSKILL_ICON`, `IM_HEROSTAT_ICON`.
+  - No `IM_*` image references `BM_ICONLIST` or any item sheet: item icons
+    do not exist in the game data (items are text-only). `IconList` is
+    drawn by code with an index; the index tables are in the executable
+    and not mapped yet (needs a Ghidra session on the draw call for
+    bitmap 183).
+  - `GlobalPict/Powerups<Race>.bmp` (90x90 cells) are building improvement
+    pictures, a candidate icon source for buildings' `improvements`.
+  - Web search found no published WBC2 item icon set.
