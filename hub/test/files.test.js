@@ -146,6 +146,30 @@ test('accepts feedback on the original manual index after an earlier row matches
 });
 
 
+test('warns about duplicate manual indices and keeps the first valid match', async t => {
+  const directory = await temporary(t);
+  const entry = { name: 'Knight', manual_index: 0 };
+  await writeJson(directory, 'units.json', [{ race: 'Humans', units: [{ name: 'Knight' }] }]);
+  await writeJson(directory, 'units-merged.json', [
+    { code: 'AHDX', manual_by_race: { Humans: entry } },
+    { code: 'AHJX', manual_by_race: { Humans: entry } },
+  ]);
+  const list = await loadReference(directory, 'manual');
+  assert.match(list.warning, /^\[units\].*duplicate manual_index 0/);
+  assert.deepEqual(list.rows, []);
+  const detail = await loadReference(directory, 'manual', 0);
+  assert.equal(detail.warning, list.warning);
+  assert.equal(detail.match.code, 'AHDX');
+});
+
+test('warns about malformed buildings with a stable dataset prefix', async t => {
+  const directory = await temporary(t);
+  await writeFile(join(directory, 'buildings.json'), '{');
+  const buildings = await loadReference(directory, 'buildings');
+  assert.deepEqual(buildings.rows, []);
+  assert.match(buildings.warning, /^\[buildings\].*buildings\.json/);
+});
+
 test('warns about malformed merged units while keeping manual rows available', async t => {
   const directory = await temporary(t);
   await writeJson(directory, 'units.json', [{ race: 'Humans', units: [{ name: 'Knight' }] }]);
@@ -153,7 +177,7 @@ test('warns about malformed merged units while keeping manual rows available', a
     await writeFile(join(directory, 'units-merged.json'), invalid);
     const units = await loadReference(directory, 'units');
     assert.deepEqual(units.rows, []);
-    assert.match(units.warning, /units-merged\.json/);
+    assert.match(units.warning, /^\[units\].*units-merged\.json/);
     const manual = await loadReference(directory, 'manual');
     assert.equal(manual.rows[0].name, 'Knight');
     assert.equal(manual.warning, units.warning);

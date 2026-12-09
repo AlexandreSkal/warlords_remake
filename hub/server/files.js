@@ -354,14 +354,14 @@ export async function loadReference(root, key, manualIndex) {
   let rows;
   try {
     rows = await readJson(join(root, referenceFiles[key]));
-    if (!Array.isArray(rows) || (key === 'units' && rows.some(row =>
+    if (!Array.isArray(rows) || (['units', 'buildings'].includes(key) && rows.some(row =>
       !row || typeof row !== 'object' || Array.isArray(row)))) {
       throw new SyntaxError('Invalid reference rows');
     }
   } catch (error) {
     if (error.code === 'ENOENT') return { missing: true, rows: [] };
-    if (key === 'units' && error instanceof SyntaxError) {
-      return { missing: false, rows: [], warning: 'Could not read units-merged.json: invalid unit data.' };
+    if (['units', 'buildings'].includes(key) && error instanceof SyntaxError) {
+      return { missing: false, rows: [], warning: `[${key}] Could not read ${referenceFiles[key]}: invalid data.` };
     }
     throw error;
   }
@@ -370,17 +370,23 @@ export async function loadReference(root, key, manualIndex) {
       ? group.units.map(unit => ({ ...unit, race: group.race }))
       : [group]).map((row, manual_index) => ({ ...row, manual_index }));
     const { rows: units, warning } = await loadReference(root, 'units');
-    const notices = warning ? { warning } : {};
+    const warnings = warning ? [warning] : [];
+    const duplicateIndices = new Set();
     const matched = new Map();
     for (const [position, unit] of units.entries()) {
       for (const [race, entry] of Object.entries(unit?.manual_by_race ?? {})) {
         const index = entry?.manual_index;
         const row = Number.isInteger(index) ? rows[index] : undefined;
         if (row && row.name === entry.name && row.race === race) {
-          matched.set(index, { name: unit.name ?? entry.name, code: unit.code, position });
+          if (matched.has(index)) duplicateIndices.add(index);
+          else matched.set(index, { name: unit.name ?? entry.name, code: unit.code, position });
         }
       }
     }
+    for (const index of duplicateIndices) {
+      warnings.push(`[units] Ignored duplicate manual_index ${index} in units-merged.json.`);
+    }
+    const notices = warnings.length ? { warning: warnings.join(' ') } : {};
     if (manualIndex !== undefined) {
       const row = rows[manualIndex];
       return { ...notices, rows: row ? [row] : [], match: matched.get(manualIndex) };

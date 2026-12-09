@@ -98,19 +98,28 @@ For models, export standard glTF 2.0 from Blender without optional geometry or t
 
 The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime.
 
-- The **Unmatched manual rows** tab lists manual entries without a verified
-  game record. Each entry keeps its original zero-based `manual_index`
-  from the full flattened manual. The URL `/reference/manual/<manual_index>`
-  and feedback target `units.json#<manual_index>` continue to work after a
-  match. A matched page links to the game record.
-- Game records show `races`, source `files`, and manual match status.
-  Every group in `manual_by_race` has a section on the unit page and an
-  option in the comparison picker. Malformed merged data produces a
-  warning and leaves the manual rows available.
+- `GET /api/reference/manual` returns unmatched rows and the total count
+  before filtering. Each row keeps its zero-based `manual_index` from
+  the full flattened manual. `GET /api/reference/manual/<manual_index>`
+  returns that row and, when matched, the unit's name, code and position.
+  The matched page links to the unit and sends feedback to
+  `units-merged.json#<position>` with field `manual_by_race.<group>`.
+  Unmatched pages send feedback to `units.json#<manual_index>`.
+- `GET /api/reference/units` returns unit records with `races`, source
+  `files`, and `manual_by_race`, a map from manual group to the matched
+  row and its `manual_index`. The canonical source file supplies `raw`
+  and the parsed stats. When several files share a code, the matching
+  filename stem takes precedence, and `raw_by_file` maps alternate
+  filenames to their hex data.
+- The units, manual and buildings endpoints can return a `warning`
+  string. Parse warnings start with `[units]` or `[buildings]`.
+  Malformed merged unit data leaves the manual rows available. If
+  multiple valid unit entries claim the same `manual_index`, the manual
+  endpoint warns and uses the first match.
 - Building records carry `level` and `show_level`. The latter controls
   whether the record name includes the level. Regenerate `buildings.json`
-  to refresh the labels. The `raw` field is collapsed in record details
-  and omitted from tables and comparisons.
+  to refresh the labels. The `raw` and `raw_by_file` fields are collapsed
+  in record details and omitted from tables and comparisons.
 
 ## Game structure
 

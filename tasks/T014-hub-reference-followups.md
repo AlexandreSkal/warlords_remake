@@ -1,7 +1,7 @@
 ---
 id: T014
 title: Hub reference follow-ups from the T013 review
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T014-hub-reference-followups
@@ -55,3 +55,86 @@ critic-data).
 - `cd hub && npm test && npm run test:e2e`
 - `python -m unittest discover reverse-engineering/scripts`
 - Files stay UTF-8; no non-ASCII character replaced by `?`.
+
+## Implementer report
+
+- `hub/public/app.js`, `hub/server/files.js`, and `hub/server/index.js`
+  update the manual breadcrumb, feedback targets, reference warnings,
+  comparison picker, and display of alternate raw data.
+- `hub/e2e/hub-fixture.js`, `hub/e2e/reference.spec.js`,
+  `hub/e2e/reference-malformed.spec.js`,
+  `hub/e2e/fixtures/reference-malformed/units-merged.json`, and
+  `hub/e2e/tasks.spec.js` cover real malformed data, manual feedback,
+  picker groups, and board readiness after reload.
+- `hub/test/files.test.js` covers warning prefixes and duplicate manual
+  indices. `hub/README.md` describes the reference API fields.
+- `reverse-engineering/scripts/parse_units.py` matches faction titans on
+  hits and the available combat, speed and damage stats. Canonical
+  filename stems take precedence during deduplication, with alternate
+  records preserved in `raw_by_file`.
+- `reverse-engineering/scripts/parse_buildings.py` prefixes the upgrade
+  parent warning. `test_buildings.py`, `test_units.py`, and
+  `fixtures/titan-manual.json` under `reverse-engineering/scripts/`
+  cover mine levels, warnings, canonical hero sources and titan matches.
+
+Failing test output (excerpts):
+
+```text
+FAIL: test_titans_match_by_faction_and_hits_when_names_differ
+AssertionError: {'ATDX': [], 'ATFX': [], 'ATHX': [], 'ATVX': []} != {'ATHX': ['Humans'], 'ATDX': ['Dwarves'], 'ATVX': [], 'ATFX': []}
+After adding combat to the fixture: ATHX was still unmatched with two same-hits candidates.
+
+FAIL: test_duplicate_code_prefers_its_own_filename_and_keeps_alternate_bytes
+AssertionError: 'AAHX.ARM' != 'ahhx.arm'
+AssertionError: 'AAHX.ARM' != 'auhx.arm'
+AssertionError: 'AAHX.ARM' != 'awhx.arm'
+
+a matched manual row still opens, links to its unit, and accepts feedback
+Expected target: {"field":"manual_by_race.Rangers","path":"reverse-engineering/extracted/units-merged.json#0"}
+Received target: {"field":null,"path":"reverse-engineering/extracted/units.json#0"}
+
+unreadable merged units show only the data warning
+Locator: getByText('This file has no records yet.')
+Expected: 0
+Received: 1
+
+the comparison picker links matched manual groups to their original rows
+Locator: getByRole('combobox', { name: 'Reference unit' }).locator('optgroup')
+Expected: 3
+Received: 0
+
+warns about duplicate manual indices and keeps the first valid match
+AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type undefined (undefined)
+
+warns about malformed buildings with a stable dataset prefix
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+warns about malformed merged units while keeping manual rows available
+The input did not match the regular expression /^\[units\].*units-merged\.json/.
+
+Parser prefix checks: FAILED (failures=3)
+Received "warning:" instead of "[units]" or "[buildings]".
+```
+
+Passing test output:
+
+```text
+npm test
+tests 37
+pass 36
+fail 0
+skipped 1
+
+npm run test:e2e
+1 skipped
+16 passed (11.3s)
+
+python -m unittest discover reverse-engineering/scripts
+Ran 19 tests
+OK (skipped=7)
+```
+
+- Each Hub suite skipped its Windows symlink case. Seven Python tests
+  skipped because the local game or extracted data was unavailable.
+- The reviewer will verify the 140/144 match count on pc-gamer.
+- The sandbox denied creation of the linked worktree's Git
+  `index.lock`. The changes and this report remain in the worktree.

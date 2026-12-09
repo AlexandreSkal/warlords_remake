@@ -109,7 +109,7 @@ def main() -> None:
             if target in buildings:
                 first = upgrade_parents.setdefault(target, b["code"])
                 if first != b["code"]:
-                    print(f"warning: second upgrade parent for {target}: {b['code']} (keeping {first})")
+                    print(f"[buildings] second upgrade parent for {target}: {b['code']} (keeping {first})")
         b["improvements"] = [label(c) for c in codes if c.startswith("P")]
         b["requires"] = [label(c) for c in m.group(4).split()[:4] if c != "----"]
 

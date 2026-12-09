@@ -173,7 +173,7 @@ function renderUnit(unit, race) {
       function option(key, row, position, source) {
         const index = referenceIndex(key, row, position);
         const name = rowName(row, index, key);
-        return { name, label: name + ' · ' + referenceGroup(key, row) + ' · ' + source, row, key, index };
+        return { name, label: name + ' · ' + referenceGroup(key, row) + ' · ' + source, source, row, key, index };
       }
       const options = [
         ...units.rows.flatMap((row, position) => [
@@ -187,9 +187,14 @@ function renderUnit(unit, race) {
       const warning = units.warning || manual.warning;
       const comparisonNotice = warning && el('p', { role: 'status' }, warning);
       if (!options.length) {
-        output.replaceChildren(...[comparisonNotice, empty('No WBC2 unit data available.')].filter(Boolean));
+        output.replaceChildren(comparisonNotice || empty('No WBC2 unit data available.'));
         return;
       }
+      const groups = new Map();
+      options.forEach((option, index) => {
+        if (!groups.has(option.source)) groups.set(option.source, el('optgroup', { label: option.source }));
+        groups.get(option.source).append(el('option', { value: index }, option.label));
+      });
       const selected = el('div');
       const select = el('select', { 'aria-label': 'Reference unit', change: () => {
         const option = options[select.value];
@@ -198,15 +203,14 @@ function renderUnit(unit, race) {
           const design = { name: unit.name, role: unit.role, ...unit.stats, damageCalculation: unit.damageCalculation };
           const values = [design, option.row];
           const keys = [...new Set(values.flatMap(record => Object.keys(record)))]
-            .filter(key => !['raw', 'manual_by_race'].includes(key) && visibleReferenceField(option.row, key));
+            .filter(key => !['raw', 'raw_by_file', 'manual_by_race'].includes(key) && visibleReferenceField(option.row, key));
           selected.append(el('div', { class: 'table-wrap' }, el('table', {},
             el('thead', {}, el('tr', {}, ...['Field', unit.name + ' (Warlords)', option.name + ' (WBC2)'].map(label => el('th', { scope: 'col' }, label)))),
             el('tbody', {}, keys.map(key => el('tr', {}, el('th', { scope: 'row' }, fieldLabel(option.key, key)),
               values.map(record => el('td', {}, display(Object.hasOwn(record, key) ? referenceValue(key, record[key]) : undefined)))))))),
             link('Open reference record', referenceUrl(option.key, option.index)));
         }
-      } }, el('option', { value: '' }, 'Select a reference unit'), options.map((option, index) =>
-        el('option', { value: index }, option.label)));
+      } }, el('option', { value: '' }, 'Select a reference unit'), [...groups.values()]);
       output.replaceChildren(...[comparisonNotice, select, selected].filter(Boolean));
       control.remove();
     } catch (error) {
@@ -249,7 +253,7 @@ function referenceTable(key, rows) {
     return { row: Object.fromEntries(fields), source, index: referenceIndex(key, source, position) };
   });
   const columns = [...new Set(indexed.flatMap(({ row }) => Object.keys(row)))]
-    .filter(column => !['raw', 'manual_by_race', 'manual'].includes(column));
+    .filter(column => !['raw', 'raw_by_file', 'manual_by_race', 'manual'].includes(column));
   const table = el('div', { class: 'table-wrap' });
   const filter = el('input', { type: 'search', placeholder: 'Filter records', 'aria-label': 'Filter records', input: draw });
   const unmatched = el('input', { type: 'checkbox', change: draw });
@@ -325,9 +329,11 @@ async function renderReference(key, index) {
       main.append(el('p', { role: 'status' }, result.warning));
       return;
     }
-    const path = referencePath(key) + '#' + position;
-    main.append(link(label, referenceUrl(key)));
-    heading(rowName(row, position, key), path);
+    const match = manualDetail ? result.match : undefined;
+    const path = match ? referencePath('units') + '#' + match.position : referencePath(key) + '#' + position;
+    const manualField = match ? 'manual_by_race.' + row.race : null;
+    main.append(link(manualDetail ? 'Manual rows' : label, referenceUrl(key)));
+    heading(rowName(row, position, key), path, false, manualField);
     if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
     if (result.match) {
       const { name, code, position } = result.match;
@@ -350,12 +356,13 @@ async function renderReference(key, index) {
         }
         continue;
       }
-      if (field === 'raw') {
-        main.append(el('details', { class: 'panel' }, el('summary', {}, 'Raw data'),
-          commentButton(path, 'raw', 'Raw data'), display(value)));
+      if (field === 'raw' || field === 'raw_by_file') {
+        const title = field === 'raw' ? 'Raw data' : 'Raw data by file';
+        main.append(el('details', { class: 'panel' }, el('summary', {}, title),
+          commentButton(path, manualField ?? field, title), display(value)));
       } else {
         const content = key === 'units' && field === 'races' ? referenceGroup(key, row) : referenceValue(field, value);
-        main.append(section(fieldLabel(key, field), path, field, display(content)));
+        main.append(section(fieldLabel(key, field), path, manualField ?? field, display(content)));
       }
     }
     return;
@@ -363,10 +370,12 @@ async function renderReference(key, index) {
   main.append(link('Reference: WBC2', '/reference'));
   heading(label, referencePath(key));
   if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
-  if (absent) main.append(empty(file + ' is not available yet.'));
-  else if (rows.length) referenceTable(key, rows);
-  else if (key === 'manual' && result.total > 0) main.append(empty('All manual rows matched.'));
-  else main.append(empty('This file has no records yet.'));
+  if (rows.length) referenceTable(key, rows);
+  else if (!result.warning) {
+    if (absent) main.append(empty(file + ' is not available yet.'));
+    else if (key === 'manual' && result.total > 0) main.append(empty('All manual rows matched.'));
+    else main.append(empty('This file has no records yet.'));
+  }
 }
 
 function missing(section = 'Warlords Hub', href = '/') {
