@@ -1,17 +1,17 @@
 ---
 id: T026
 title: Design records: vision, decisions, change history
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T026-hub-design-records
 depends_on: [T022]
 area: [hub]
-scope: [hub/public/pages/{vision,decisions}.js, hub/public/components/changes.js, hub/server/{decisions,history}.js, hub/server/index.js, hub/test/**, hub/e2e/**]
+scope: [hub/public/pages/{vision,decisions,ability,hero-class,heroes,item,magic,profession,race-hero,school,skill,spell}.js, hub/public/style.css, hub/public/components/changes.js, hub/server/{decisions,history}.js, hub/server/index.js, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui, critic-security, critic-gameplay]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -121,3 +121,38 @@ skips across both suites require Windows symlink permissions.
 - Git could not create the worktree's `index.lock` in the sandbox
   (`Permission denied`). Implementation and report are in the worktree.
 
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes**. Rebased on
+main (T024 merged; `index.js` imports merged by the reviewer). pc-gamer:
+npm test 86/86, e2e 89/89 x3, validate-content OK, encoding clean. Real
+data: Knight shows Changes with two commits; `/api/changes?path=../AGENTS.md`
+is 404. critic-security and critic-gameplay approve; critic-ui requests
+changes. Scope widened by the reviewer to the hero and magic detail pages
+and `style.css`. Fix:
+
+1. **Blocking - decision detail**: `decisions.js:37-54` returns before the
+   record loads, so the breadcrumb says "Decisions". Await
+   `/api/decisions/<id>` inside `render()` (as `guide-page.js`), return
+   `missing('Decisions', '/design/decisions')` on 404, h1 is the record
+   title. e2e: breadcrumb `aria-current=page` is the record title; unknown
+   id shows the shared missing page.
+2. **Blocking - Changes on hero and magic pages**: mount `changesPanel`
+   on every hero and magic detail page (ability, hero-class, item,
+   profession, race-hero, school, skill, spell and the other detail
+   renderers). e2e: one hero and one spell page show the Changes region.
+3. Changes is a sibling section of `main`, not inside the Record panel.
+   e2e: decision detail shows "No recorded changes." in region Changes.
+4. Badges: separate classes `.badge-decided` / `.badge-open` with a
+   visible difference beyond text (border or pill); not `draft`. A
+   heading badge is wrapped in `<p>`.
+5. `history.js`: cache by path and HEAD; at most 3 git processes at a
+   time, 503 when full; first path segment from an allow-list (races,
+   heroes, magic, design, knowledge, world, buildings).
+6. `decisions.js`: reuse `escapeText` from `files.js`; `date` must match
+   `YYYY-MM-DD` (else ignored); `encodeURIComponent` on the client id.
+7. e2e: the question link focuses the question; the log shows the date
+   as `<time>`.
+
+Later (T035): question anchors by text plus a `validate-content` check
+that each `knowledge:` reference resolves; typed balance values in
+decision front matter (`values`/`band`); `superseded_by`; `affects`
+linked to entity pages and checked to exist.
