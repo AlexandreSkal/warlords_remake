@@ -14,6 +14,11 @@ implementer and reviewer. Status lives in its front matter:
 
 `blocked` is used when a dependency or an owner decision is missing.
 
+## Visibility
+
+Task files are served on the LAN by the Hub task board without sign-in.
+Never put secrets, tokens, passwords or one-time codes in them.
+
 ## Flow
 
 1. **Plan.** The coordinator writes the task file: goal, file scope,
