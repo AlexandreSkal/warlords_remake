@@ -1,7 +1,7 @@
 ---
 id: T018
 title: Hub shell, Home, Race and Unit pages, feedback inbox
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T018-hub-shell-race-unit
@@ -11,7 +11,7 @@ scope: [hub/public/**, hub/README.md, hub/test/**, hub/public/pages/{home,race,u
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -164,3 +164,10 @@ and game files were absent from this machine.
   without an unambiguous stable key use their compatible record or moved page.
 - The inbox's Next Update marker mirrors the existing Update hook's
   oldest-first selection and 20-comment limit.
+
+Reviewer (Claude), 2026-12-09: **approve**. pc-gamer: npm test 68/68, e2e
+41/41 x3. Real content: every page renders, old URLs redirect with 307,
+unknown paths show "Page not found" (404), no overflow at 360x640.
+critic-ui, critic-architecture and critic-security approve; each removed
+assertion has an equal or stronger replacement or is obsolete by spec.
+Follow-ups in T030.
