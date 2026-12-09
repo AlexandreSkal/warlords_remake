@@ -7,7 +7,7 @@ reviewer: claude
 branch: codex/T019-hub-building-tech-tree
 depends_on: [T018]
 area: [hub]
-scope: [hub/public/pages/{building,tech-tree}.js, hub/server/tech-tree.js, hub/test/**, hub/e2e/**]
+scope: [hub/server/schema/**, hub/public/pages/{building,tech-tree}.js, hub/server/tech-tree.js, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
@@ -40,3 +40,15 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 ## Owner decisions
 
 - Q13: shared buildings show under every race that lists them, with a "Shared" label, and in the race tech tree.
+
+## From the T016 review (tier rules, decide and test before showing tier)
+
+- A `research:<id>` gate raises the tier to the level of the building
+  that holds that research.
+- Visiting `X@N` also follows the `requires` of the lower levels of X.
+- `vsTag` tags also come from `races/*/hero.json`.
+- A non-draft unit needs at least one cost above 0.
+- A shared building's own duplicate research id is reported once, not
+  once per race; symlinks under `content/` give a warning.
+- Add `hub/server/schema/**` and `hub/test/**` to this task's scope for
+  these changes.

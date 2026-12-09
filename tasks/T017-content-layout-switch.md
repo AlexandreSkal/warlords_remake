@@ -47,3 +47,10 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 - Q4: keep the current unit names; no WBC2 rule in the Update prompt.
 - Q6: `content/worlds/**` moves to `content/world/` (world map with regions and maps per region).
 - Q13: create `content/buildings/shared/` (empty is fine).
+
+## From the T016 review
+
+- Wire `hub/server/validate-route.js` as `GET /api/validate`; an exception
+  returns 500 with a generic message (test it).
+- After the migration, `npm run validate-content` on the real content
+  gives no "v1 layout" warnings and no errors.
