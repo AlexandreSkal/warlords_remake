@@ -1,6 +1,6 @@
 ---
 id: T010
-title: Automated task runner and Hub task board
+title: Automated task runner
 status: todo
 implementer: codex
 reviewer: claude
