@@ -1,17 +1,17 @@
 ---
 id: T015
 title: Split app.js into router, page modules and shared components
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T015-hub-router-split
 depends_on: [T005, T008, T014, T028, T029]   # same app.js
 area: [hub]
-scope: [hub/public/**, hub/test/**, hub/e2e/**]
+scope: [hub/server/index.js, hub/public/**, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -109,3 +109,24 @@ The route, viewport, focus, and panel tests all passed.
 - Git denied creation of the current worktree's `index.lock` during
   staging. Changes are in the worktree on `codex/T015-hub-router-split`,
   pending commits.
+
+Reviewer (Claude), attempt 1, 2026-12-09: **scope extended**, continue.
+`hub/server/index.js` is now in scope for these two changes only:
+
+1. Serve the client modules: any `.js` file under `hub/public/`
+   (`pages/`, `components/`, and the root modules) as
+   `text/javascript; charset=utf-8`. Build the allowlist at startup from
+   a directory walk (no symlinks, names `[a-z0-9-]+\.js`), or check the
+   resolved path stays under `hub/public/`. `../`, encoded dots and
+   unknown names give 404; test it in `hub/test/`.
+2. Send the Hub shell (`index.html`) for every route the client router
+   knows. Share one route list between `router.js` and the server (for
+   example the server imports the route patterns from
+   `hub/public/router.js`, or both import a small `routes.js`), so they
+   cannot drift. Unknown paths keep returning 404.
+
+Then switch `index.html` to the new entry point, so the modules are what
+actually runs (no legacy `/app.js` path left, unless a test still needs
+it; say so in the Report). Remove the temporary shim. All existing e2e
+green without weakened assertions, plus the new route, viewport, focus
+and panel tests.
