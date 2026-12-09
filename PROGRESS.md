@@ -13,9 +13,8 @@ a task or milestone finishes. Newest entries first.
 - **Hub** (`hub/`, Node, port 5173) runs as the systemd user service
   `warlords-hub` (enabled; starts with the owner's login session). It shows design content (`content/`) and
   the WBC2 reference tables with icons. Comments are saved as files in
-  `content/feedback/`; the Update button only writes
-  `content/feedback/update-request.json` (hook in `hub/server/update-hook.js`
-  is still empty).
+  `content/feedback/`; Update starts a Claude Code headless run on the pending
+  comments (T001); changes are left uncommitted for the owner.
 - Game engine not chosen yet (deliberately postponed).
 - **Multi-agent workflow** set up (profile-1: Codex implements with `tdd`,
   Claude reviews with area critics). Owner premise (2026-12-08): every
@@ -31,6 +30,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T001 merge | Hub Update button runs Claude Code headless (scoped tools, timeout, cooldown, logs in `hub/logs/`) |
 | — | Hub runs as systemd user service `warlords-hub` (`hub/systemd/`) |
 | a465263 | `.RLE` sprite decoder; icons for units, buildings, spell schools, heroes in the Hub |
 | 097706e | Combat rules from code (melee, missile, damage, armor); hero classes/races/abilities/skills/items; Hub fixes |

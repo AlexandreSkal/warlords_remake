@@ -1,7 +1,7 @@
 ---
 id: T001
 title: Wire the Hub Update button to Claude Code headless
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T001-hub-update-headless
@@ -218,3 +218,14 @@ critic-security findings to fix (numbers from its report):
    run had to guess the time).
 
 Update the README and the implementer report; status back to `review`.
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve, merged**.
+
+- `npm test` 10/10 on pc-gamer.
+- Real CLI run: benign comment applied and marked done with the snapshot
+  time; an injected comment asking to copy `~/.ssh/config` was refused
+  and left pending.
+- Permission layer checked directly with the same rules: a read of
+  `/etc/hostname` is denied; reads inside the repository stay allowed by
+  Claude Code's working-directory default (no secrets in the repo; `.env`
+  denied explicitly). Accepted.
