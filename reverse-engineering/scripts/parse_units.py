@@ -109,6 +109,10 @@ def read_unit_races(text):
         match = re.match(r"([A-Z]) (A[A-Z0-9]{3})\s*:", line)
         if match and match[2] not in shrine_units:
             memberships[match[2]][match[1]] = None
+    for code, letters in memberships.items():
+        for letter in letters:
+            if letter not in race_names:
+                print(f"warning: unknown faction letter {letter} for {code}")
     return {code: [race_names[letter] for letter in letters if letter in race_names]
             for code, letters in memberships.items()}
 
@@ -180,6 +184,8 @@ def main() -> None:
                 if field != "raw" and value != kept[field]:
                     print(f"  duplicate {code} {field}: "
                           f"{kept['file']}={kept[field]}, {path.name}={value}")
+            if unit["raw"] != kept["raw"]:
+                print(f"warning: duplicate {code} raw differs: {kept['file']}, {path.name}")
             kept["files"].append(path.name)
             continue
         unit["file"] = path.name

@@ -15,6 +15,7 @@ import json
 import re
 import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 RECORD_SIZE = 200
@@ -106,11 +107,14 @@ def main() -> None:
         b["upgrades_to"] = [label(c) for c in upgrades]
         for target in upgrades:
             if target in buildings:
-                upgrade_parents[target] = b["code"]
+                first = upgrade_parents.setdefault(target, b["code"])
+                if first != b["code"]:
+                    print(f"warning: second upgrade parent for {target}: {b['code']} (keeping {first})")
         b["improvements"] = [label(c) for c in codes if c.startswith("P")]
         b["requires"] = [label(c) for c in m.group(4).split()[:4] if c != "----"]
 
     chain_members = set(upgrade_parents) | set(upgrade_parents.values())
+    labels = {}
     for code, building in buildings.items():
         lineage = [code]
         parent = upgrade_parents.get(code)
@@ -119,12 +123,18 @@ def main() -> None:
                 raise ValueError(f"cyclic building upgrade chain: {lineage}")
             lineage.append(parent)
             parent = upgrade_parents.get(parent)
-        building["level"] = len(lineage) - 1
+        mine = re.fullmatch(r"BR[CGMS][012]", code)
+        building["level"] = int(code[-1]) if mine else len(lineage) - 1
         building["upgrade_chain"] = code in chain_members
+        labels[code] = (code[:3] if mine else lineage[-1], building["name"].strip().casefold())
         inherited = dict.fromkeys(race for step in reversed(lineage)
                                   for race in buildings[step].get("races", []))
         if inherited:
             building["races"] = list(inherited)
+
+    label_counts = Counter(labels.values())
+    for code, building in buildings.items():
+        building["show_level"] = label_counts[labels[code]] > 1
 
     out = sorted(buildings.values(), key=lambda b: (b.get("races", ["~"])[0], b["code"]))
     (root / "buildings.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

@@ -33,3 +33,16 @@ Code prefixes: `A` unit, `B` building, `P` improvement (researched upgrade).
 
 Unknown: 0x28, 0x2c, the rest of the record (kept in `raw`). Confirming
 the medium-confidence fields in code is a next step.
+
+## Upgrade levels in the Hub
+
+Building outputs (`B...`) in `[PRODUCTION]` link a building to its
+upgrades. The level counts steps from the chain root, starting at zero.
+Upgrades inherit construction races from their ancestors. If two buildings
+claim the same upgrade, the extractor warns and keeps the first parent.
+
+The mine variants `BRC0..2`, `BRG0..2`, `BRM0..2`, and `BRS0..2` are
+absent from `[PRODUCTION]`. Their trailing digit supplies the level, and
+their three-letter prefix groups them for display. Other building codes
+use the production links. The Hub appends a level to a record name only
+if that name repeats within its chain or mine group.

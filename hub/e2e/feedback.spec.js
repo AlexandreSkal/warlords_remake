@@ -12,7 +12,7 @@ test('saving a race comment writes pending feedback to the fixture directory', a
   await expect(race).toBeVisible();
   await race.click();
   await page.getByRole('button', { name: 'Comment on Rangers', exact: true }).click();
-  const dialog = page.getByRole('dialog');
+  const dialog = page.getByRole('dialog', { name: 'Feedback' });
   await dialog.getByLabel('Comment', { exact: true }).fill('Give scouts a wider patrol radius.');
   await dialog.getByLabel('Suggested change (optional)').fill('Try six tiles.');
   const before = await readdir(hub.feedback);
@@ -34,18 +34,20 @@ test('saving a race comment writes pending feedback to the fixture directory', a
   });
 });
 
-test('Update submits a POST and shows the queued count', async ({ page }) => {
-  // Intercept before navigation so the real agent hook cannot run.
-  let update;
-  await page.route('**/api/update', async route => {
-    update = { method: route.request().method(), body: route.request().postDataJSON() };
-    await route.fulfill({ json: { pendingIds: ['fixture-comment'] } });
+for (const [count, label] of [[1, '1 pending comment'], [2, '2 pending comments']]) {
+  test('Update submits a POST and reports ' + label, async ({ page }) => {
+    // Intercept before navigation so the real agent hook cannot run.
+    let update;
+    await page.route('**/api/update', async route => {
+      update = { method: route.request().method(), body: route.request().postDataJSON() };
+      await route.fulfill({ json: { pendingIds: Array.from({ length: count }, (_, index) => 'fixture-' + index) } });
+    });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Update', exact: true }).click();
+    await expect(page.getByText('Update request saved with ' + label + '.', { exact: true })).toBeVisible();
+    expect(update).toEqual({ method: 'POST', body: {} });
   });
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Update', exact: true }).click();
-  await expect(page.getByText('Update request saved with 1 pending comments.', { exact: true })).toBeVisible();
-  expect(update).toEqual({ method: 'POST', body: {} });
-});
+}
 
 test('the fixture server disables Claude and keeps Update logs in its temporary directory', async ({ request, hub }) => {
   const feedback = await request.post('/api/feedback', {

@@ -74,13 +74,14 @@ no unresolved candidate collision that needs them.
   their normalized names. The exports supply no verified aliases for these
   rows.
 
-## Building upgrades in the Hub
+Of the 37 unmatched unit records, 16 have faction assignments and 21 have
+none in the supplied config snapshot. The assigned records include all 12
+faction titans, Sheep, Horned Skull, Hydra, and Daemon Queen. The others
+include eight generic hero records, six naval records, four animals, Eye
+of Oros, Soul, and the unconfigured Knight (`AHJX`).
 
-Building outputs (`B...`) in `[PRODUCTION]` link a building to its upgrades.
-The number of upgrade steps determines the level, independent of the name,
-code suffix, or prerequisites in the production slot. Upgrades inherit
-construction races from their ancestors. The Hub shows levels for chain
-members, including their level-zero base.
+Horned Skull / Skull of Sartek and Daemon Queen / Succubus are unverified
+alias candidates. The current matching rules leave them unresolved.
 
 ## Mechanics in the manual
 

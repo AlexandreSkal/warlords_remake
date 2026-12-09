@@ -1,3 +1,5 @@
+import { manualLabel, referenceGroup, rowName } from './reference.js';
+
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#feedback');
 const form = document.querySelector('#comment-form');
@@ -91,7 +93,8 @@ document.querySelector('#update').addEventListener('click', async event => {
   control.disabled = true;
   try {
     const request = await api('/api/update', {});
-    announce('Update request saved with ' + request.pendingIds.length + ' pending comments.');
+    const count = request.pendingIds.length;
+    announce('Update request saved with ' + count + (count === 1 ? ' pending comment.' : ' pending comments.'));
     await refreshFeedback();
   } catch (error) {
     announce(error.message);
@@ -166,14 +169,25 @@ function renderUnit(unit, race) {
     const control = event.currentTarget;
     control.disabled = true;
     try {
-      const groups = await Promise.all(['units', 'manual'].map(async key => [key, (await api('/api/reference/' + key)).rows]));
-      const options = groups.flatMap(([key, rows]) => rows.map((row, position) => {
+      const [units, manual] = await Promise.all([api('/api/reference/units'), api('/api/reference/manual')]);
+      function option(key, row, position, source) {
         const index = referenceIndex(key, row, position);
         const name = rowName(row, index, key);
-        return { name, label: name + ' · ' + referenceGroup(key, row) + ' · ' + datasets[key][0], row, key, index };
-      }));
+        return { name, label: name + ' ? ' + referenceGroup(key, row) + ' ? ' + source, row, key, index };
+      }
+      const options = [
+        ...units.rows.flatMap((row, position) => [
+          option('units', row, position, datasets.units[0]),
+          ...Object.entries(row.manual_by_race ?? {}).flatMap(([race, entry]) =>
+            Number.isInteger(entry?.manual_index)
+              ? [option('manual', { ...entry, race }, entry.manual_index, 'Manual')] : []),
+        ]),
+        ...manual.rows.map(row => option('manual', row, row.manual_index, datasets.manual[0])),
+      ];
+      const warning = units.warning || manual.warning;
+      const comparisonNotice = warning && el('p', { role: 'status' }, warning);
       if (!options.length) {
-        output.replaceChildren(empty('No WBC2 unit data available.'));
+        output.replaceChildren(...[comparisonNotice, empty('No WBC2 unit data available.')].filter(Boolean));
         return;
       }
       const selected = el('div');
@@ -183,16 +197,17 @@ function renderUnit(unit, race) {
         if (option) {
           const design = { name: unit.name, role: unit.role, ...unit.stats, damageCalculation: unit.damageCalculation };
           const values = [design, option.row];
-          const keys = [...new Set(values.flatMap(record => Object.keys(record)))].filter(key => key !== 'raw' && key !== 'manual_index');
+          const keys = [...new Set(values.flatMap(record => Object.keys(record)))]
+            .filter(key => !['raw', 'manual_by_race'].includes(key) && visibleReferenceField(option.row, key));
           selected.append(el('div', { class: 'table-wrap' }, el('table', {},
             el('thead', {}, el('tr', {}, ...['Field', unit.name + ' (Warlords)', option.name + ' (WBC2)'].map(label => el('th', { scope: 'col' }, label)))),
-            el('tbody', {}, keys.map(key => el('tr', {}, el('th', { scope: 'row' }, key),
-              values.map(record => el('td', {}, display(Object.hasOwn(record, key) ? record[key] : undefined)))))))),
+            el('tbody', {}, keys.map(key => el('tr', {}, el('th', { scope: 'row' }, fieldLabel(option.key, key)),
+              values.map(record => el('td', {}, display(Object.hasOwn(record, key) ? referenceValue(key, record[key]) : undefined)))))))),
             link('Open reference record', referenceUrl(option.key, option.index)));
         }
       } }, el('option', { value: '' }, 'Select a reference unit'), options.map((option, index) =>
         el('option', { value: index }, option.label)));
-      output.replaceChildren(select, selected);
+      output.replaceChildren(...[comparisonNotice, select, selected].filter(Boolean));
       control.remove();
     } catch (error) {
       output.replaceChildren(empty(error.message));
@@ -213,39 +228,28 @@ const iconImage = (row, className) => row && typeof row.icon === 'string'
   ? el('img', { class: className, src: '/reference-assets/' + row.icon, alt: '', loading: 'lazy' }) : null;
 
 const referenceIndex = (key, row, position) => key === 'manual' ? row.manual_index : position;
-const fieldLabel = (key, field) => key === 'manual' && field === 'race' ? 'Manual group' : field;
+function fieldLabel(key, field) {
+  if (key === 'manual' && field === 'race') return 'Manual group';
+  return field.replaceAll('_', ' ').replace(/^./, letter => letter.toUpperCase());
+}
+
+const visibleReferenceField = (row, field) =>
+  !['icon', 'manual_index', 'upgrade_chain', 'show_level'].includes(field)
+    && (field !== 'file' || !Array.isArray(row.files));
+const referenceValue = (field, value) => field === 'files' && Array.isArray(value) ? value.join(', ') : value;
 const hasManual = row => Object.keys(row.manual_by_race ?? {}).length > 0 || Boolean(row.manual);
-
-function referenceGroup(key, row) {
-  if (key === 'manual') return row.race;
-  if (row.code?.startsWith('AC') && row.code !== 'ACSO') return 'Neutral (animal)';
-  if (row.code?.startsWith('AS') && (row.races?.length ?? 0) !== 1) return 'Shared (siege/naval)';
-  return row.races?.join(', ') || row.race || Object.keys(row.manual_by_race ?? {}).join(', ') || 'Unassigned';
-}
-
-const manualLabel = data => Number.isInteger(data.total)
-  ? `Unmatched manual rows (${data.rows.length} of ${data.total})` : datasets.manual[0];
-
-function rowName(row, index, key) {
-  const name = String(row.name ?? row.Name ?? row.title ?? row.code ?? row.id ?? 'Record ' + (index + 1));
-  const qualifier = {
-    buildings: (row.level > 0 || row.upgrade_chain) ? 'level ' + row.level : null,
-    spells: row.school,
-    'hero-abilities': row.owner,
-    units: row.code,
-  }[key];
-  return qualifier ? name + ' (' + qualifier + ')' : name;
-}
+const manualMatch = row => hasManual(row) ? 'Matched' : 'Unmatched';
 
 function referenceTable(key, rows) {
   const indexed = rows.map((source, position) => {
     const row = key === 'units'
-      ? { ...source, races: referenceGroup(key, source), 'Manual match': hasManual(source) ? 'Matched' : 'Unmatched' }
+      ? { ...source, races: referenceGroup(key, source), 'Manual match': manualMatch(source) }
       : source;
-    return { row, index: referenceIndex(key, source, position) };
+    const fields = Object.entries(row).filter(([field]) => visibleReferenceField(row, field));
+    return { row: Object.fromEntries(fields), source, index: referenceIndex(key, source, position) };
   });
   const columns = [...new Set(indexed.flatMap(({ row }) => Object.keys(row)))]
-    .filter(column => !['raw', 'icon', 'manual_index', 'upgrade_chain', 'manual_by_race'].includes(column));
+    .filter(column => !['raw', 'manual_by_race', 'manual'].includes(column));
   const table = el('div', { class: 'table-wrap' });
   const filter = el('input', { type: 'search', placeholder: 'Filter records', 'aria-label': 'Filter records', input: draw });
   const unmatched = el('input', { type: 'checkbox', change: draw });
@@ -256,12 +260,12 @@ function referenceTable(key, rows) {
 
   function draw() {
     const term = filter.value.trim().toLowerCase();
-    const result = indexed.filter(({ row, index }) =>
-      (!unmatched.checked || !hasManual(row))
-      && (rowName(row, index, key).toLowerCase().includes(term)
+    const result = indexed.filter(({ row, source, index }) =>
+      (!unmatched.checked || !hasManual(source))
+      && (rowName(source, index, key).toLowerCase().includes(term)
         || columns.some(column => valueText(row[column]).toLowerCase().includes(term))));
     result.sort((a, b) => {
-      const [first, second] = [a, b].map(({ row, index }) => sort === null ? rowName(row, index, key) : row[sort]);
+      const [first, second] = [a, b].map(({ row, source, index }) => sort === null ? rowName(source, index, key) : row[sort]);
       const order = typeof first === 'number' && typeof second === 'number'
         ? first - second : collator.compare(valueText(first), valueText(second));
       return descending ? -order : order;
@@ -278,14 +282,14 @@ function referenceTable(key, rows) {
     count.textContent = result.length + ' of ' + rows.length + ' records';
     table.replaceChildren(el('table', {},
       el('thead', {}, el('tr', {}, sortHeader('Record', null), columns.map(column => sortHeader(fieldLabel(key, column), column)))),
-      el('tbody', {}, result.map(({ row, index }) => el('tr', {},
-        el('th', { scope: 'row', class: 'record-cell' }, iconImage(row, 'ref-icon'), link(rowName(row, index, key), referenceUrl(key, index))),
-        columns.map(column => el('td', {}, column === 'files' && Array.isArray(row.files) ? row.files.join(', ') : cellText(row[column]))))))));
+      el('tbody', {}, result.map(({ row, source, index }) => el('tr', {},
+        el('th', { scope: 'row', class: 'record-cell' }, iconImage(source, 'ref-icon'), link(rowName(source, index, key), referenceUrl(key, index))),
+        columns.map(column => el('td', {}, column === 'files' ? valueText(referenceValue(column, row[column])) : cellText(row[column]))))))));
   }
 
   draw();
   main.append(filter);
-  if (key === 'units') main.append(el('label', {}, unmatched, ' Only unmatched'));
+  if (key === 'units') main.append(el('label', {}, unmatched, ' Only units without a manual row'));
   main.append(count, table);
 }
 
@@ -295,6 +299,7 @@ async function renderReference(key, index) {
     let manual;
     try {
       manual = await api('/api/reference/manual');
+      if (manual.warning) main.append(el('p', { role: 'status' }, manual.warning));
     } catch (error) {
       main.append(empty('Could not load manual rows. ' + error.message));
     }
@@ -306,26 +311,50 @@ async function renderReference(key, index) {
   }
   if (!Object.hasOwn(datasets, key)) return missing();
   const [datasetLabel, file] = datasets[key];
-  const result = await api('/api/reference/' + key);
+  if (index !== undefined && !/^[0-9]+$/.test(index)) return missing();
+  const manualDetail = key === 'manual' && index !== undefined;
+  const result = await api('/api/reference/' + key + (manualDetail ? '/' + index : ''));
   const { rows, missing: absent } = result;
   const label = key === 'manual' ? manualLabel(result) : datasetLabel;
   if (index !== undefined) {
-    if (!/^[0-9]+$/.test(index)) return missing();
     const position = Number(index);
-    const row = key === 'manual' ? rows.find(item => item.manual_index === position) : rows[position];
-    if (!row) return missing();
+    const row = manualDetail ? rows[0] : rows[position];
+    if (!row) {
+      if (!result.warning) return missing();
+      heading(label, referencePath(key));
+      main.append(el('p', { role: 'status' }, result.warning));
+      return;
+    }
     const path = referencePath(key) + '#' + position;
     main.append(link(label, referenceUrl(key)));
     heading(rowName(row, position, key), path);
+    if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
+    if (result.match) {
+      const { name, code, position } = result.match;
+      main.append(el('p', {}, 'Matched to ', link(name + ' (' + code + ')', referenceUrl('units', position))));
+    }
+    if (key === 'units') main.append(el('p', {}, 'Manual match: ' + manualMatch(row)));
     const portrait = iconImage(row, 'ref-portrait');
     if (portrait) main.append(portrait);
     for (const [field, value] of Object.entries(row)) {
-      if (['icon', 'manual_index', 'upgrade_chain'].includes(field)) continue;
+      if (!visibleReferenceField(row, field)) continue;
+      if (key === 'units' && field === 'manual_by_race') {
+        for (const [group, entry] of Object.entries(value ?? {})) {
+          if (!entry || typeof entry !== 'object') continue;
+          const { manual_index, ...stats } = entry;
+          const content = el('div', {},
+            Number.isInteger(manual_index) ? link('Open manual row', referenceUrl('manual', manual_index)) : null,
+            el('dl', {}, Object.entries(stats).map(([name, stat]) =>
+              el('div', {}, el('dt', {}, fieldLabel('manual', name)), el('dd', {}, display(stat))))));
+          main.append(section(group, path, field, content));
+        }
+        continue;
+      }
       if (field === 'raw') {
         main.append(el('details', { class: 'panel' }, el('summary', {}, 'Raw data'),
           commentButton(path, 'raw', 'Raw data'), display(value)));
       } else {
-        const content = key === 'units' && field === 'races' ? referenceGroup(key, row) : value;
+        const content = key === 'units' && field === 'races' ? referenceGroup(key, row) : referenceValue(field, value);
         main.append(section(fieldLabel(key, field), path, field, display(content)));
       }
     }
@@ -333,6 +362,7 @@ async function renderReference(key, index) {
   }
   main.append(link('Reference: WBC2', '/reference'));
   heading(label, referencePath(key));
+  if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
   if (absent) main.append(empty(file + ' is not available yet.'));
   else if (rows.length) referenceTable(key, rows);
   else if (key === 'manual' && result.total > 0) main.append(empty('All manual rows matched.'));
@@ -471,10 +501,10 @@ async function render() {
 }
 
 const currentSection = location.pathname.split('/')[1];
-document.querySelectorAll('.main-nav a').forEach(anchor => {
-  if (anchor.pathname === location.pathname) anchor.setAttribute('aria-current', 'page');
-  else if (anchor.pathname === '/' + currentSection) anchor.classList.add('active');
-});
+const activeMenu = [...document.querySelectorAll('.main-nav a')]
+  .filter(anchor => location.pathname === anchor.pathname || location.pathname.startsWith(anchor.pathname + '/'))
+  .sort((a, b) => b.pathname.length - a.pathname.length)[0];
+activeMenu?.setAttribute('aria-current', 'page');
 refreshFeedback().catch(error => announce(error.message));
 if (currentSection === 'tasks') {
   const closed = document.querySelector('#closed-tasks');

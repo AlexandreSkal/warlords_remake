@@ -96,7 +96,21 @@ For models, export standard glTF 2.0 from Blender without optional geometry or t
 
 ## Reference data
 
-The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime. It expands grouped manual units into rows carrying their race and uses the available keys as table columns. Open a record to inspect its fields. The `raw` field is collapsed in details and omitted from tables and comparisons.
+The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime.
+
+- The **Unmatched manual rows** tab lists manual entries without a verified
+  game record. Each entry keeps its original zero-based `manual_index`
+  from the full flattened manual. The URL `/reference/manual/<manual_index>`
+  and feedback target `units.json#<manual_index>` continue to work after a
+  match. A matched page links to the game record.
+- Game records show `races`, source `files`, and manual match status.
+  Every group in `manual_by_race` has a section on the unit page and an
+  option in the comparison picker. Malformed merged data produces a
+  warning and leaves the manual rows available.
+- Building records carry `level` and `show_level`. The latter controls
+  whether the record name includes the level. Regenerate `buildings.json`
+  to refresh the labels. The `raw` field is collapsed in record details
+  and omitted from tables and comparisons.
 
 ## Game structure
 

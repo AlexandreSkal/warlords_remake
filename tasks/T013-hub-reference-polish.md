@@ -1,7 +1,7 @@
 ---
 id: T013
 title: Hub reference polish after the dedupe
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T013-hub-reference-polish
@@ -55,9 +55,81 @@ Close the non-blocking findings left by the T002 review (round 2).
 
 ## Acceptance checks
 
-- [ ] Tests first and failing for 1, 2, 3, 6, 8, 10.
+- [x] Tests first and failing for 1, 2, 3, 6, 8, 10.
 - [ ] `npm test`, `python3 -m unittest` pass; reviewer regenerates data.
 
 ## Implementer report
+
+- Hub API and feedback validation in `hub/server/{files,index}.js`. Matched
+  manual rows stay addressable by their original index. Malformed merged
+  records return a warning and leave the manual available.
+- Reference pages, comparison, and accessibility in
+  `hub/public/{app.js,reference.js,index.html}`. Tests in
+  `hub/test/{files.test.js,reference-ui.test.js}` and
+  `hub/e2e/{reference,feedback,tasks}.spec.js`. Small merged-unit and
+  scout fixtures in `hub/e2e/fixtures/` support the requested browser cases.
+- Mine levels, label disambiguation, and extractor warnings in
+  `reverse-engineering/scripts/{parse_buildings,parse_units}.py`.
+  Fixture-backed checks in `test_buildings.py` and `test_units.py`.
+  Removed the extra blank line in `test_combat.py`.
+- Reference behavior and snapshot counts documented in `hub/README.md` and
+  `reverse-engineering/notes/{buildings,units}.md`. Read-only snapshot
+  check returned 128 matched manual rows and 37 unmatched unit records.
+
+### Failing test excerpts
+
+```text
+accepts feedback on the original manual index after an earlier row matches
+  400 !== 201
+test_mine_levels_follow_the_known_suffix_without_production_edges
+  Lists differ: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] != [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2]
+test_levels_disambiguate_repeated_names_within_each_chain
+  Items in the second set but not the first: BRG0, BRG1, BRG2, BKP0, BKP2
+record names distinguish repeated building names and omit redundant levels
+  + 'Fortress 3 (level 2)'
+  - 'Fortress 3'
+reference groups include the races of shared siege and naval units
+  + 'Shared (siege/naval)'
+  - 'Shared (siege/naval): Humans, Dwarves'
+warns about malformed merged units while keeping manual rows available
+  SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+test_second_upgrade_parent_is_reported_and_first_is_kept
+  'second upgrade parent for BKP2: BZZ0 (keeping BKP1)' not found
+test_duplicate_code_reports_raw_only_conflict
+  'duplicate ADHX raw differs: first.arm, second.arm' not found
+test_unknown_faction_in_dependencies_is_reported
+  'unknown faction letter Z for AHDX' not found
+the feedback dialog is labelled by its heading
+  AssertionError [ERR_ASSERTION]: feedback dialog needs aria-labelledby
+```
+
+### Passing suites
+
+```text
+npm test (hub)
+tests 35
+pass 34
+fail 0
+skipped 1
+
+Python 3.14.4 -m unittest -v (reverse-engineering/scripts)
+Ran 18 tests
+OK (skipped=7)
+```
+
+Windows skipped the symlink test. The seven Python skips require the
+WBC2 executable, archives, or extracted files. The reviewer still needs
+to regenerate real data and run those checks on pc-gamer.
+
+### Blockers and open checks
+
+- `npm run test:e2e` stopped before running tests because the Playwright
+  command is unavailable. `npm ci` failed with `EACCES` fetching
+  dependencies and the escalation request failed. The new browser cases
+  passed syntax checks. Browser verification, including the pending-comment
+  grammar and active menu assertions, is pending.
+- Git could not create the linked worktree's `index.lock` (permission
+  denied). All changes remain in the worktree for the coordinator.
+
 
 ## Review
