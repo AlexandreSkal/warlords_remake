@@ -20,16 +20,27 @@ a task or milestone finishes. Newest entries first.
   Claude reviews with area critics). Owner premise (2026-12-08): every
   request becomes a task in `tasks/`; an automated runner (T010) will run
   them unattended and auto-merge when all gates pass.
-- **Tasks:** done: T001, T002, T005, T006, T007, T008, T011, T013.
-  Next for Codex: T014 (reference follow-ups). T012 Hub structure
-  proposal waits for the owner (answer Q1-Q13). T009 waits for owner
-  logins on pc-gamer; T010 runner waits for T009. T003 icon sources:
-  Claude (partial, needs Ghidra).
+- **Tasks:** done: T001, T002, T005-T008, T011-T020, T022, T028-T030.
+  T012 approved (owner answers in the proposal 8.1); the Hub restructure
+  runs as T015-T027. In progress (Codex): T021 world map (last round),
+  T024 WBC2 reference panel. Next: T025, T026, T023, T027, T031, T032.
+  Waiting on owner: T009 logins on pc-gamer (Claude sign-in ends
+  2026-12-15..18). T003 icon sources: Claude (partial, needs Ghidra).
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T022 merge | Systems pages and pure model functions (combat, progression, spells) |
+| T019 merge | Building page with levels; race tech tree with tier rules |
+| T020 merge | Heroes and Magic pages (10 page types) |
+| T030 merge | Hub shell follow-ups: shared batch rule, redirects from routes.js |
+| T018 merge | Hub shell: Game/Studio nav, Home, Race and Unit pages, feedback inbox, 307 redirects |
+| T017 merge | Content in the v2 layout; migration script rewrites feedback targets |
+| T015 merge | app.js split into router, page modules and shared components |
+| T016 merge | Content schema v2 and validator (`npm run validate-content`) |
+| T028/T029 merge | Unit and building sounds in the WBC2 reference |
+| T014 merge | 140/144 manual rows matched (titans), dedupe by file stem |
 | T013 merge | Reference polish: matched manual rows keep pages, mine levels, comparison picker; Codex UTF-8 rule |
 | T008 merge | Hub Playwright e2e suite (`npm run test:e2e`), isolated from the real Claude CLI |
 | T005 merge | Hub "Game structure" section: 22 knowledge pages, sanitised Markdown, comments on headings |

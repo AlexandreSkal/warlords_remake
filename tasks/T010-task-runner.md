@@ -74,6 +74,11 @@ The Hub task board is T011; the runner only writes task files.
   output, commit the partial work as WIP, wait until the reset time, and
   resume with a "continue from the worktree" prompt. Cap parallel Codex
   runs (start with 2).
+- Parallel tasks often conflict in `hub/server/index.js`, shared e2e
+  lists and shared fixtures. A failed rebase must stop the pipeline
+  (`git rebase ... | tail` hid the exit code once, and the reviewer
+  committed and dispatched on a half-rebased branch). Check for "rebase in
+  progress" and unmerged paths before every commit and dispatch.
 
 ## Acceptance checks
 
