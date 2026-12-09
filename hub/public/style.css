@@ -94,3 +94,23 @@ li > .knowledge-draft { margin-inline-start: .5rem; }
 .knowledge-heading > :first-child { margin: 0; }
 .sound-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
 audio { max-width: 100%; }
+
+#menu-toggle { display: none; }
+.main-nav h2 { font-size: .9rem; margin: .8rem .85rem .3rem; }
+.nav-count { color: var(--muted); font-size: .8em; }
+@media (max-width: 700px) {
+  #menu-toggle { display: inline-block; }
+  #hub-nav { display: none; }
+  #hub-nav[data-open] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.entity-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
+.model-dialog { width: min(75rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); }
+.model-dialog .viewer { height: min(60dvh, 45rem); }
+.model-thumbnail { display: block; max-width: 100%; max-height: 20rem; object-fit: contain; }
+.inbox-table th:first-child, .inbox-table tbody th { position: sticky; left: 0; background: var(--surface); }
+@media (max-width: 700px) {
+  header { flex-wrap: wrap; }
+  .entity-columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .page-heading, .section-heading { flex-wrap: wrap; }
+}

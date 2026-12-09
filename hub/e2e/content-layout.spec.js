@@ -7,12 +7,12 @@ test('the v2 unit and model pages show their comment controls on a phone', async
   await page.goto('/design/races/rangers/scout');
   await expect(main.getByRole('heading', { level: 1, name: 'Scout' })).toBeVisible();
   await expect(main.getByRole('heading', { name: 'Stats' })).toBeVisible();
-  await expect(main.getByRole('term')).toHaveText('hits');
-  await expect(main.getByRole('button', { name: 'Comment on hits', exact: true })).toBeVisible();
+  await expect(main.getByRole('term')).toHaveText(['hits', 'armor.fire']);
+  await expect(main.getByRole('button', { name: 'Comment on Scout stats.hits', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 
   await page.goto('/models/rangers/scout');
-  await expect(main.getByRole('heading', { level: 1, name: 'Scout model' })).toBeVisible();
+  await expect(main.getByRole('heading', { level: 1, name: 'Scout' })).toBeVisible();
   await expect(main.getByRole('button', { name: 'Comment on Scout model', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
@@ -57,7 +57,7 @@ test('comment history finds legacy targets by field and explains moved and unres
     } },
   ] }));
   await page.goto('/design/races/rangers/scout');
-  const hits = page.getByRole('main').getByRole('button', { name: 'Comment on hits', exact: true });
+  const hits = page.getByRole('main').getByRole('button', { name: 'Comment on Scout stats.hits', exact: true });
   await expect(hits).toHaveText('Comment (2)');
   await hits.click();
   const history = page.getByRole('dialog', { name: 'Feedback' });

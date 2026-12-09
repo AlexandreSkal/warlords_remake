@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { once } from 'node:events';
 import { get } from 'node:http';
 import { createInterface } from 'node:readline';
@@ -22,6 +23,7 @@ const paths = {
   '/knowledge/patrol': 'knowledge',
   '/tasks': 'legacy-tasks',
   '/tasks/T101': 'legacy-tasks',
+  '/tasks/invalid': 'missing',
   '/reference': 'reference',
   '/reference/units': 'reference',
   '/reference/units/0': 'reference',
@@ -79,9 +81,19 @@ test('old and new Hub URLs resolve to page IDs', () => {
 });
 
 test('route parameters preserve IDs and the reference index', () => {
-  assert.deepEqual(matchRoute('/races/rangers/units/scout').params, ['rangers', 'scout']);
-  assert.deepEqual(matchRoute('/reference/units/0').params, ['units', '0']);
-  assert.deepEqual(matchRoute('/reference/spells/air/7').params, ['spells', 'air/7']);
+  assert.deepEqual(matchRoute('/races/rangers/units/scout').params, { race: 'rangers', unit: 'scout' });
+  assert.deepEqual(matchRoute('/reference/units/0').params, { dataset: 'units', index: '0' });
+  assert.deepEqual(matchRoute('/world/maps/valley').params, { world: undefined, map: 'valley' });
+  assert.deepEqual(matchRoute('/world/frontier/maps/valley').params, { world: 'frontier', map: 'valley' });
+  assert.deepEqual(matchRoute('/reference/spells/air/7').params, { dataset: 'spells', key: 'air/7' });
+});
+
+test('every route has a page module with a default renderer', async () => {
+  for (const id of new Set(Object.values(paths))) {
+    if (id === 'missing') continue;
+    const source = await readFile(new URL('../public/pages/' + id + '.js', import.meta.url), 'utf8');
+    assert.match(source, /export default/, id);
+  }
 });
 
 describe('Hub delivery', () => {

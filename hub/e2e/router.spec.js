@@ -13,15 +13,17 @@ test('a sound panel can retry while the reference record stays visible', async (
   fail = false;
   await sounds.getByRole('button', { name: 'Retry' }).click();
   await expect(sounds.getByRole('button', { name: 'Play Selection sound' })).toBeVisible();
+  await expect(sounds).toBeFocused();
 });
 
-test('a direct visit to a new page shows its empty state and focuses its title', async ({ page }) => {
+test('a direct visit to a new page shows its empty state with a comment control', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   const response = await page.goto('/races/rangers/buildings/hall');
   expect(response.status()).toBe(200);
   const main = page.getByRole('main');
   const title = main.getByRole('heading', { level: 1, name: 'Building', exact: true });
-  await expect(title).toBeFocused();
+  await expect(title).toBeVisible();
+  await expect(main.getByRole('button', { name: 'Comment on Building' })).toBeVisible();
   await expect(main.getByRole('region', { name: 'Empty state' })
     .getByRole('heading', { name: 'No building data yet.' })).toBeVisible();
   const breadcrumb = main.getByRole('navigation', { name: 'Breadcrumb' });
@@ -32,21 +34,23 @@ test('a direct visit to a new page shows its empty state and focuses its title',
 test('the skip link moves keyboard focus to the main landmark', async ({ page }) => {
   await page.goto('/');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'Warlords Hub', exact: true })).toBeFocused();
-  await page.reload();
+  await expect(main.getByRole('heading', { name: 'Warlords Hub', exact: true })).toBeVisible();
   const skip = page.getByRole('link', { name: 'Skip to main content' });
-  await skip.focus();
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(main).toBeFocused();
 });
 
 const newPages = [
+  ['/races', 'Races', false],
+  ['/production/tasks', 'Tasks', false],
+  ['/production/assets', 'Assets', false],
+  ['/guide', 'Design guide', false],
+  ['/reference/units/URES', 'Moss Sentinel (URES)', false],
   ['/design/vision', 'Vision'],
   ['/design/decisions', 'Decisions'],
   ['/design/decisions/resources', 'Decisions'],
-  ['/races', 'Races'],
-  ['/races/rangers', 'Race'],
-  ['/races/rangers/units/scout', 'Unit'],
   ['/races/rangers/buildings/hall', 'Building'],
   ['/races/rangers/tech-tree', 'Tech tree'],
   ['/races/rangers/hero', 'Race hero'],
@@ -59,8 +63,6 @@ const newPages = [
   ['/magic', 'Magic'],
   ['/magic/air', 'School'],
   ['/magic/air/spells/gust', 'Spell'],
-  ['/world', 'World'],
-  ['/world/frontier', 'World'],
   ['/world/maps/valley', 'Map'],
   ['/world/frontier/maps/valley', 'Map'],
   ['/world/campaign', 'World map'],
@@ -71,28 +73,42 @@ const newPages = [
   ['/systems/economy', 'System'],
   ['/systems/combat', 'System'],
   ['/systems/progression', 'System'],
-  ['/production', 'Production'],
-  ['/production/tasks', 'Tasks'],
-  ['/production/tasks/T101', 'Tasks'],
-  ['/production/feedback', 'Feedback inbox'],
   ['/production/playtests', 'Playtests'],
   ['/production/playtests/skirmish', 'Playtests'],
-  ['/production/assets', 'Assets'],
-  ['/guide', 'Design guide'],
-  ['/guide/patrol', 'Design guide'],
-  ['/reference/units/SCTR', 'Reference record'],
-  ['/reference/spells/air/7', 'Reference record'],
 ];
 
 test('new pages fit a 360 by 640 viewport', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  for (const [url, title] of newPages) {
+  for (const [url, title, stub = true] of newPages) {
     await test.step(url, async () => {
-      await page.goto(url);
+      expect((await page.goto(url)).status()).toBe(200);
       const main = page.getByRole('main');
       await expect(main.getByRole('heading', { name: title, level: 1, exact: true })).toBeVisible();
-      await expect(main.getByRole('region', { name: 'Empty state' })).toBeVisible();
+      if (stub) await expect(main.getByRole('region', { name: 'Empty state' })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     });
   }
+});
+
+test('an unknown HTML page displays the missing page in the Hub shell', async ({ page }) => {
+  expect((await page.goto('/unknown-page')).status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Warlords Hub', exact: true })).toBeVisible();
+});
+
+test('every route module exports a renderer in the browser', async ({ page }) => {
+  expect((await page.goto('/')).status()).toBe(200);
+  const missing = await page.evaluate(async () => {
+    const { routes } = await import('/routes.js');
+    const results = await Promise.all(routes.map(async ([id]) => {
+      try {
+        const module = await import('/pages/' + id + '.js');
+        return typeof module.default === 'function' ? null : id;
+      } catch {
+        return id;
+      }
+    }));
+    return results.filter(Boolean);
+  });
+  expect(missing).toEqual([]);
 });

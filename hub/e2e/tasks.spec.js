@@ -39,7 +39,10 @@ test('Closed opens with the keyboard when localStorage is unavailable', async ({
   await expect(closed).toBeVisible();
   await expect(card).toBeAttached();
   await expect(card).toBeHidden();
-  for (let press = 0; press < 20 && !(await closed.evaluate(el => el === document.activeElement)); press++) {
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  for (let press = 0; press < 10 && !(await closed.evaluate(el => el === document.activeElement)); press++) {
     await page.keyboard.press('Tab');
   }
   await expect(closed).toBeFocused();

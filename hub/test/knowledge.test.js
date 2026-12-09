@@ -94,11 +94,11 @@ test('feedback accepts existing page and heading targets and rejects unknown hea
   assert.equal(comments.length, 2);
 });
 
-test('the Hub links to Game structure and serves valid knowledge page URLs', async () => {
+test('the Hub links to Design guide and serves valid knowledge page URLs', async () => {
   for (const path of ['/knowledge', '/knowledge/z-economy']) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200);
-    assert.match(await response.text(), /<nav class="main-nav"[^>]*>(?:(?!<\/nav>)[\s\S])*href="\/knowledge">Game structure<\/a>/);
+    assert.match(await response.text(), /href="\/guide"[^>]*>Design guide<\/a>/);
   }
   assert.equal((await fetch(origin + '/knowledge/missing')).status, 404);
 });

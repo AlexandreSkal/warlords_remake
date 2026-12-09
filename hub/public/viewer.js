@@ -2,7 +2,7 @@ import * as THREE from '/vendor/build/three.module.js';
 import { GLTFLoader } from '/vendor/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from '/vendor/addons/controls/OrbitControls.js';
 
-export async function showModel(container, model) {
+export async function loadModel(model) {
   const prefix = '/model-assets/';
   const url = new URL(prefix + model.split('/').map(encodeURIComponent).join('/'), location.origin);
   if (!/\.(gltf|glb)$/i.test(url.pathname) || !url.pathname.startsWith(prefix)) {
@@ -19,7 +19,23 @@ export async function showModel(container, model) {
     return asset.href;
   });
 
-  const loaded = await new GLTFLoader(manager).loadAsync(url.href);
+  return new GLTFLoader(manager).loadAsync(url.href);
+}
+
+export function modelDetails(loaded) {
+  let triangles = 0;
+  loaded.scene.traverse(object => {
+    if (!object.isMesh) return;
+    const geometry = object.geometry;
+    triangles += (geometry.index?.count ?? geometry.attributes.position.count) / 3;
+  });
+  return { triangles, clips: loaded.animations.map(clip => clip.name) };
+}
+
+export function mountModel(container, loaded) {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2', { antialias: true });
+  if (!context) return null;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#141d24');
   scene.add(loaded.scene);
@@ -32,17 +48,38 @@ export async function showModel(container, model) {
   const sphere = bounds.getBoundingSphere(new THREE.Sphere());
   const radius = sphere.radius || 1;
   const camera = new THREE.PerspectiveCamera(45, 1, radius / 100, radius * 100);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.domElement.setAttribute('aria-label', 'Interactive 3D model');
-  container.append(renderer.domElement);
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-describedby', 'model-orbit-help');
+  container.append(canvas);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(sphere.center);
   controls.minDistance = radius * 0.2;
   controls.maxDistance = radius * 20;
-  const direction = new THREE.Vector3(1, 0.65, 1).normalize();
-  camera.position.copy(sphere.center).addScaledVector(direction, radius * 3);
-  controls.update();
+  const presets = {
+    Front: [0, 0, 1], Side: [1, 0, 0], '3/4': [1, 0.65, 1], Top: [0, 1, 0.001],
+  };
+  function preset(view) {
+    const direction = new THREE.Vector3(...presets[view]).normalize();
+    controls.target.copy(sphere.center);
+    camera.position.copy(sphere.center).addScaledVector(direction, radius * 3);
+    controls.update();
+  }
+  preset('3/4');
+  canvas.addEventListener('keydown', event => {
+    const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    if (!Object.hasOwn(directions, event.key)) return;
+    event.preventDefault();
+    const [horizontal, vertical] = directions[event.key];
+    const orbit = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    orbit.theta += horizontal * 0.15;
+    orbit.phi += vertical * 0.15;
+    orbit.makeSafe();
+    camera.position.setFromSpherical(orbit).add(controls.target);
+    controls.update();
+  });
 
   function draw() {
     renderer.render(scene, camera);
@@ -58,4 +95,9 @@ export async function showModel(container, model) {
     draw();
   });
   observer.observe(container);
+  return { preset };
+}
+
+export async function showModel(container, model) {
+  if (!mountModel(container, await loadModel(model))) throw new Error('WebGL unavailable.');
 }

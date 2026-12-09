@@ -1,11 +1,52 @@
+import { api } from '../api.js';
+import { main, el, cards, link, empty, list, display } from '../dom.js';
+import { heading, missing } from '../components/page.js';
 import { emptyPage } from '../components/empty-page.js';
+import { entitySection, entityColumns, appearsIn, changesPanel } from '../components/entity.js';
+import { commentButton } from '../components/comments.js';
+import { raceUrl, unitUrl } from '../urls.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Race',
-    subject: 'race data',
-    path: 'content/races/<race>/race.json',
-    task: 'T018',
-    reference: 'hero-races',
-  });
+export default async function render({ race: id }) {
+  const data = await api('/api/content');
+  const race = data.races.find(record => record.id === id);
+  if (!race && data.races.length) return missing('Races', '/races');
+  if (!race) return emptyPage({ title: 'Race', subject: 'race data',
+    path: 'content/races/' + id + '/race.json', task: 'T018', reference: 'hero-races' });
+  heading(race.name, race.path, race.draft);
+  const hero = data.raceHeroes.find(record => record.race === id);
+  const tiers = new Map();
+  for (const unit of data.units.filter(record => record.race === id)) {
+    const tier = unit.derivedTier;
+    if (!tiers.has(tier)) tiers.set(tier, []);
+    tiers.get(tier).push(unit);
+  }
+  const roster = [...tiers].sort(([a], [b]) => a - b).map(([tier, units]) =>
+    el('div', {}, el('h3', {}, 'Tier ' + tier), cards(units, unitUrl)));
+  const buildings = data.buildings.filter(building => building.race === id || race.sharedBuildings?.includes(building.id));
+  const buildingsList = buildings.map(building => building.race
+    ? link(building.name, raceUrl(race) + '/buildings/' + building.id)
+    : building.name + ' (shared)');
+  main.append(entityColumns([
+    entitySection(race, 'Identity', 'description', el('div', {},
+      el('p', {}, race.description || 'No description recorded.'),
+      race.playstyle ? el('p', {}, race.playstyle) : null,
+      race.heroClasses?.length ? el('p', {}, 'Hero classes: ', race.heroClasses.map(hero => link(hero + ' ', '/heroes/classes/' + hero))) : null,
+      race.schools?.length ? el('p', {}, 'Magic schools: ', race.schools.map(school => link(school + ' ', '/magic/' + school))) : null)),
+    entitySection(race, 'Economy', 'resources', race.resources ? display(race.resources) : null),
+    entitySection(race, 'Roster', 'units', roster.length ? el('div', {}, roster) : null),
+    entitySection(race, 'Buildings', null, buildingsList.length ? list(buildingsList) : null),
+    entitySection(race, 'Race hero', null, hero
+      ? cards([hero], () => raceUrl(race) + '/hero')
+      : empty('No race hero in content/races/' + id + '/hero.json. See T020.')),
+    appearsIn(race, data.worlds, data.maps),
+    entitySection(race, 'Counter coverage', null, empty('Combat matchups are planned in T023.')),
+  ], [
+    el('section', { class: 'panel', 'aria-label': 'Comments' }, el('h2', {}, 'Comments'),
+      commentButton(race.path, null, race.name + ' comments')),
+    entitySection(race, 'Reference', null, list([
+      link('WBC2 race and hero race', '/reference/hero-races'), link('WBC2 units', '/reference/units'),
+    ])),
+    entitySection(race, 'Design notes', null, list([link('Faction asymmetry', '/guide/factions-asymmetry')])),
+    changesPanel(race),
+  ]));
 }

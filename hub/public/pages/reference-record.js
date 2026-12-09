@@ -1,10 +1,3 @@
-import { emptyPage } from '../components/empty-page.js';
+import { renderReference } from '../components/reference-page.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Reference record',
-    subject: 'stable reference record data',
-    path: 'reverse-engineering/comparisons.json',
-    task: 'T024',
-  });
-}
+export default renderReference;

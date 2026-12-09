@@ -1,8 +1,10 @@
 import { createServer } from 'node:http';
-import { readdir, readFile, realpath } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { open, readdir, readFile, realpath } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { matchRoute } from '../public/router.js';
+import { matchRoute } from '../public/routes.js';
 import {
   addFeedback, loadContent, loadReference, loadTask, loadTasks,
   loadKnowledgeIndex, loadKnowledgePage, loadManualRows, loadReferenceSounds, readFeedback, referenceFiles, renderMarkdown,
@@ -10,10 +12,12 @@ import {
 } from './files.js';
 import { onUpdateRequested } from './update-hook.js';
 import { referenceKey } from './reference-keys.js';
+import { deriveTier } from './schema/index.js';
 import { validateRoute } from './validate-route.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
+const run = promisify(execFile);
 const shell = join(publicRoot, 'index.html');
 const tasks = resolve(process.env.HUB_TASKS_DIR || join(hub, '../tasks'));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
@@ -58,7 +62,7 @@ async function body(request) {
   }
 }
 
-async function validTarget(target) {
+async function validTarget(target, loadedContent) {
   if (!target || typeof target.path !== 'string' ||
       (target.field !== null && (typeof target.field !== 'string' || !target.field || target.field.length > 200))) return false;
   const knowledgeTarget = /^knowledge\/([a-z0-9-]+)\.md$/.exec(target.path);
@@ -66,8 +70,11 @@ async function validTarget(target) {
     const page = await loadKnowledgePage(knowledge, knowledgeTarget[1]);
     return !!page && (target.field === null || page.headings.includes(target.field));
   }
-  const data = await loadContent(content);
-  const record = Object.values(data).flat().find(item => item.path === target.path);
+  const data = loadedContent ?? await loadContent(content);
+  const hero = /^races\/([a-z0-9-]+)\/hero\.json$/.exec(target.path);
+  const owner = hero && data.races.find(race => race.id === hero[1]);
+  const record = Object.values(data).flat().find(item => item.path === target.path) ||
+    (owner ? await raceHero(owner) : null);
   if (record) {
     if (target.field === null) return true;
     if (data.races.includes(record) && target.field === 'units') return true;
@@ -125,7 +132,7 @@ const assets = new Map([
 async function addClientModules(directory, urlPrefix = '') {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const url = urlPrefix + '/' + entry.name;
-    if (entry.isDirectory()) {
+    if (entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)) {
       await addClientModules(join(directory, entry.name), url);
     } else if (entry.isFile() && /^[a-z0-9-]+\.js$/.test(entry.name)) {
       assets.set(url, 'public' + url);
@@ -176,7 +183,7 @@ function taskBoard(records) {
     const group = records.filter(task => task.category === category);
     const label = category + ' (' + group.length + ')';
     const cards = group.map(task => `<li class="panel">
-      <a href="/tasks/${task.id}">${task.id} &middot; ${escapeText(task.title)}</a>
+      <a href="/production/tasks/${task.id}">${task.id} &middot; ${escapeText(task.title)}</a>
       ${task.status ? '<small>' + escapeText(task.status) + '</small>' : ''} ${taskError(task.error)}
       ${category === 'Todo by user' && task.owner_action
         ? '<p class="task-action">Your action: ' + escapeText(task.owner_action) + '</p>' : ''}
@@ -193,7 +200,7 @@ function taskDetail(id, { frontMatter, body, error }) {
   const rows = Object.entries(frontMatter).map(([field, value]) =>
     `<tr><th scope="row">${escapeText(field)}</th><td>${escapeText(Array.isArray(value) ? value.join(', ') : value)}</td></tr>`).join('');
   const title = typeof frontMatter.title === 'string' ? frontMatter.title : '';
-  return `<a href="/tasks">All tasks</a>
+  return `<a href="/production/tasks">All tasks</a>
     <h1 class="page-heading">${id}${title ? ' · ' + escapeText(title) : ''}</h1>
     ${taskError(error)}
     ${rows ? '<div class="table-wrap"><table aria-label="Task fields"><tbody>' + rows + '</tbody></table></div>' : ''}
@@ -212,28 +219,194 @@ async function serveTaskPage(response, status, markup, title = 'Tasks') {
     .replace('<main id="main"></main>', () => '<main id="main">' + markup + '</main>'));
 }
 
-async function serveTasks(response, pathname) {
-  const isBoard = pathname === '/tasks' || pathname === '/tasks/';
-  const id = pathname.slice('/tasks/'.length).replace(/\/$/, '');
+async function serveTasks(response, id) {
   let task;
   let board;
   try {
-    if (isBoard) board = await loadTasks(tasks);
+    if (!id) board = await loadTasks(tasks);
     else task = await loadTask(tasks, id);
   } catch (error) {
     console.error(error);
-    return serveTaskPage(response, 500, '<p class="empty">' + hubLoadError + '</p><a href="/tasks">All tasks</a>');
+    return serveTaskPage(response, 500, '<p class="empty">' + hubLoadError + '</p><a href="/production/tasks">All tasks</a>');
   }
   if (board) return serveTaskPage(response, 200, taskBoard(board));
   if (!task) return serveTaskPage(response, 404,
-    '<h1 class="page-heading">Page not found</h1><a href="/tasks">All tasks</a>', 'Page not found');
+    '<h1 class="page-heading">Page not found</h1><a href="/production/tasks">All tasks</a>', 'Page not found');
   const title = typeof task.frontMatter.title === 'string' && task.frontMatter.title;
   return serveTaskPage(response, 200, taskDetail(id, task), title ? id + ' · ' + title : id);
 }
 
+async function contentEntries(relative) {
+  const directory = join(content, relative);
+  try {
+    if (await realpath(directory) !== join(await realpath(content), relative)) return [];
+    return await readdir(directory, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
+async function raceHero(race) {
+  const path = 'races/' + race.id + '/hero.json';
+  const file = join(content, path);
+  try {
+    if (await realpath(file) !== join(await realpath(content), path)) return null;
+    return { ...JSON.parse(await readFile(file, 'utf8')), path, race: race.id, id: race.id };
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
+async function navigationCounts() {
+  const [classes, schools, playtests] = await Promise.all([
+    contentEntries('heroes/classes'), contentEntries('magic'), contentEntries('playtests'),
+  ]);
+  return {
+    heroClasses: classes.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
+    schools: schools.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
+    playtests: playtests.filter(entry => entry.isFile() && /^[a-z0-9-]+\.md$/.test(entry.name)).length,
+  };
+}
+
+async function decisionIndex() {
+  const directory = join(content, 'design', 'decisions');
+  const entries = await contentEntries('design/decisions');
+  return Promise.all(entries.filter(entry => entry.isFile() && /^[a-z0-9-]+\.md$/.test(entry.name))
+    .map(async entry => {
+      const source = await readFile(join(directory, entry.name), 'utf8');
+      const metadata = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source)?.[1] ?? '';
+      return {
+        id: entry.name.slice(0, -3),
+        status: /^status:\s*(open|decided)\s*$/m.exec(metadata)?.[1],
+      };
+    }));
+}
+
+async function modelGap(unit, root) {
+  if (!unit.model) return { name: unit.name, race: unit.race, unit: unit.id, problem: 'No model' };
+  const expected = Array.isArray(unit.animations) ? unit.animations
+    .map(clip => typeof clip === 'string' ? clip : clip?.name).filter(Boolean) : [];
+  const gap = problem => ({ name: unit.name, race: unit.race, unit: unit.id, problem });
+  if (unit.model !== 'model.glb' || !/^races\/[a-z0-9-]+\/units\/[a-z0-9-]+\/unit\.json$/.test(unit.path)) {
+    return gap('Model metadata unavailable');
+  }
+  const file = join(root, unit.path.replace(/unit\.json$/, 'model.glb'));
+  try {
+    if (await realpath(file) !== file) return gap('Model metadata unavailable');
+    const handle = await open(file, 'r');
+    try {
+      // GLB starts with a 12-byte header and the 8-byte JSON chunk header.
+      const header = Buffer.alloc(20);
+      const { bytesRead } = await handle.read(header, 0, header.length, 0);
+      const length = header.readUInt32LE(12);
+      if (bytesRead !== header.length || header.toString('ascii', 0, 4) !== 'glTF' ||
+          header.readUInt32LE(4) !== 2 || header.toString('ascii', 16) !== 'JSON' ||
+          !length || length > 16 * 1024 * 1024 || length > header.readUInt32LE(8) - header.length) {
+        return gap('Model metadata unavailable');
+      }
+      const chunk = Buffer.alloc(length);
+      if ((await handle.read(chunk, 0, length, header.length)).bytesRead !== length) return gap('Model metadata unavailable');
+      const animations = JSON.parse(chunk.toString('utf8')).animations ?? [];
+      const missing = expected.filter(name => !animations.some(clip => clip.name === name));
+      return missing.length ? gap('missing: ' + missing.join(', ')) : null;
+    } finally {
+      await handle.close();
+    }
+  } catch (error) {
+    if (error.code === 'ENOENT') return gap('Model file missing');
+    return gap('Model metadata unavailable');
+  }
+}
+
+async function changesFor(path) {
+  const { races, units } = await loadContent(content);
+  if (![...races, ...units].some(record => record.path === path)) return null;
+  try {
+    const { stdout } = await run('git', ['--no-pager', 'log', '-n', '20', '--follow',
+      '--format=%aI%x00%s', '--', path], { cwd: content, timeout: 5000, windowsHide: true });
+    return stdout.trim().split(/\r?\n/).filter(Boolean).map(line => {
+      const [date, message] = line.split('\0');
+      return { date, message };
+    });
+  } catch (error) {
+    if (error.code === 128 && error.stderr?.includes('not a git repository')) return [];
+    throw error;
+  }
+}
+
+async function hubContent(dashboard) {
+  const data = await loadContent(content);
+  const catalogs = new Map(data.races.map(race => [race.id, new Map(data.buildings
+    .filter(building => building.race === race.id || (!building.race && race.sharedBuildings?.includes(building.id)))
+    .sort((a, b) => Number(Boolean(a.race)) - Number(Boolean(b.race)))
+    .map(building => [building.id, building]))]));
+  const raceHeroes = (await Promise.all(data.races.map(raceHero))).filter(Boolean);
+  const extras = {};
+  if (dashboard) {
+    const root = await realpath(content);
+    const [decisions, gaps] = await Promise.all([
+      decisionIndex(), Promise.all(data.units.map(unit => modelGap(unit, root))),
+    ]);
+    extras.decisions = decisions;
+    extras.modelGaps = gaps.filter(Boolean);
+  }
+  return { ...data, ...extras, raceHeroes, units: data.units.map(unit => ({
+    ...unit, derivedTier: deriveTier(unit.requires, unit.producedBy, catalogs.get(unit.race)),
+  })) };
+}
+
+async function inboxRows(comments) {
+  const data = await loadContent(content);
+  const legacyRaces = new Set(data.races.map(race => race.path));
+  // Match the Update hook's eligibility and oldest-first batch order.
+  const designTarget = /^(?:races\/[a-z0-9-]+\/(?:race|hero|(?:units\/[a-z0-9-]+\/unit|buildings\/[a-z0-9-]+\/building))|world\/(?:world|maps\/[a-z0-9-]+\/map)|buildings\/shared\/[a-z0-9-]+\/building)\.json$/;
+  const batch = comments.filter(({ status, target }) => status === 'pending' && !target?.unresolved &&
+    (designTarget.test(target?.path) || legacyRaces.has(target?.path)))
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
+    .slice(0, 20);
+  const batchIds = new Set(batch.map(comment => comment.id));
+  return Promise.all(comments.map(async comment => {
+    const { target } = comment;
+    const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data);
+    return { ...comment, orphaned, nextUpdate: batchIds.has(comment.id) };
+  }));
+}
+
+async function movedPage({ id, params }, search) {
+  const { race, unit, world, task, article, dataset, index } = params;
+  const unitPath = '/races/' + race + '/units/' + unit;
+  const redirects = {
+    design: '/design/vision',
+    'legacy-races': '/races',
+    'legacy-race': '/races/' + race,
+    'legacy-unit': unitPath,
+    levels: '/world' + (world ? '/' + world : ''),
+    production: '/production/tasks',
+    'legacy-tasks': '/production/tasks' + (task ? '/' + task : ''),
+    knowledge: '/guide' + (article ? '/' + article : ''),
+  };
+  if (Object.hasOwn(redirects, id)) return redirects[id] + search;
+  if (id === 'models') {
+    if (unit) return unitPath + search + '#model';
+    const query = new URLSearchParams(search);
+    if (race) query.set('race', race);
+    return '/production/assets' + (query.size ? '?' + query : '');
+  }
+  if (id === 'reference' && index !== undefined && dataset !== 'manual') {
+    const result = await loadReference(reference, dataset);
+    const key = referenceKey(dataset, result?.rows[Number(index)]);
+    if (key && result.rows.filter(row => referenceKey(dataset, row) === key).length === 1) {
+      return '/reference/' + dataset + '/' + key + search;
+    }
+  }
+  return null;
+}
+
 createServer(async (request, response) => {
   try {
-    const { pathname, searchParams } = new URL(request.url, 'http://localhost');
+    const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
     if (request.method === 'GET') {
       const rawPath = request.url.split('?', 1)[0];
       if (/^\/reference-sounds[/\\]/.test(rawPath) || pathname.startsWith('/reference-sounds/')) {
@@ -247,10 +420,17 @@ createServer(async (request, response) => {
         const page = await loadKnowledgePage(knowledge, pathname.slice('/api/knowledge/'.length));
         return json(response, page ? 200 : 404, page ?? { error: 'Knowledge page not found' });
       }
-      if (pathname === '/knowledge' || pathname.startsWith('/knowledge/')) {
-        const id = pathname.slice('/knowledge/'.length).replace(/\/$/, '');
-        const found = pathname === '/knowledge' || pathname === '/knowledge/' ||
-          await loadKnowledgePage(knowledge, id);
+      const route = matchRoute(pathname);
+      const { id, params } = route;
+      if (rawPath === pathname) {
+        const destination = await movedPage(route, search);
+        if (destination) {
+          response.writeHead(307, { Location: destination });
+          return response.end();
+        }
+      }
+      if (id === 'guide') {
+        const found = !params.article || await loadKnowledgePage(knowledge, params.article);
         return await serve(response, shell, 'text/html; charset=utf-8', found ? 200 : 404);
       }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));
@@ -258,8 +438,8 @@ createServer(async (request, response) => {
         const task = await loadTask(tasks, pathname.slice('/api/tasks/'.length));
         return json(response, task ? 200 : 404, task ?? { error: 'Task not found' });
       }
-      if (pathname === '/tasks' || pathname.startsWith('/tasks/')) {
-        return await serveTasks(response, pathname);
+      if (id === 'tasks') {
+        return await serveTasks(response, params.task);
       }
       if (pathname === '/api/validate') {
         try {
@@ -269,8 +449,16 @@ createServer(async (request, response) => {
           return json(response, 500, { error: hubLoadError });
         }
       }
-      if (pathname === '/api/content') return json(response, 200, await loadContent(content));
-      if (pathname === '/api/feedback') return json(response, 200, await readFeedback(feedback));
+      if (pathname === '/api/navigation') return json(response, 200, await navigationCounts());
+      if (pathname === '/api/content') return json(response, 200, await hubContent(searchParams.has('dashboard')));
+      if (pathname === '/api/changes') {
+        const changes = await changesFor(searchParams.get('path'));
+        return json(response, changes ? 200 : 404, changes ?? { error: 'Unknown entity' });
+      }
+      if (pathname === '/api/feedback') {
+        const comments = await readFeedback(feedback);
+        return json(response, 200, searchParams.has('inbox') ? await inboxRows(comments) : comments);
+      }
       if (pathname === '/api/reference/sounds') {
         const { units, buildings, missing } = await loadReferenceSounds(reference);
         return json(response, 200, {
@@ -284,6 +472,10 @@ createServer(async (request, response) => {
         const result = manualDetail
           ? await loadReference(reference, 'manual', Number(manualDetail[1]))
           : await loadReference(reference, pathname.split('/').at(-1));
+        if (result && pathname !== '/api/reference/manual' && !manualDetail) {
+          const dataset = pathname.split('/').at(-1);
+          result.keys = result.rows.map(row => referenceKey(dataset, row));
+        }
         return json(response, result ? 200 : 404, result ?? { error: 'Unknown reference dataset' });
       }
       if (pathname.startsWith('/reference-assets/icons/')) {
@@ -313,8 +505,10 @@ createServer(async (request, response) => {
         return await serve(response, join(hub, assets.get(pathname)),
           pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8');
       }
-      if (rawPath === pathname && matchRoute(pathname).id !== 'missing') {
-        return await serve(response, shell, 'text/html; charset=utf-8');
+      const acceptsPage = request.headers.accept?.includes('text/html') &&
+        !/^\/(?:api|vendor|pages|components|model-assets|reference-assets)(?:\/|$)/.test(pathname);
+      if (rawPath === pathname && (id !== 'missing' || acceptsPage)) {
+        return await serve(response, shell, 'text/html; charset=utf-8', id === 'missing' ? 404 : 200);
       }
     }
     if (request.method === 'POST' && pathname === '/api/feedback') {

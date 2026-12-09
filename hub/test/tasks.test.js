@@ -97,7 +97,7 @@ test('the board exposes owner actions and collapses closed tasks, with escaped t
   const board = await fetch(origin + '/tasks');
   assert.equal(board.status, 200);
   const html = await board.text();
-  assert.match(html, /href="\/tasks">Tasks<\/a>/);
+  assert.match(html, /href="\/production\/tasks"[^>]*>Tasks<\/a>/);
   assert.match(html, /Todo by user \(2\)[\s\S]*Confirm #2 &amp; continue[\s\S]*Working \(2\)[\s\S]*Open \(4\)/);
   assert.match(html, /<details id="closed-tasks">\s*<summary>Closed \(1\)<\/summary>[\s\S]*T013/);
   assert.match(html, /T014[\s\S]*Task file error/);
@@ -114,7 +114,7 @@ test('the board exposes owner actions and collapses closed tasks, with escaped t
   assert.doesNotMatch(page, /<script>alert\("fixture"\)<\/script>/);
   const missing = await fetch(origin + '/tasks/T999');
   assert.equal(missing.status, 404);
-  assert.match(await missing.text(), /<h1 class="page-heading">Page not found<\/h1>\s*<a href="\/tasks">All tasks<\/a>/);
+  assert.match(await missing.text(), /<h1 class="page-heading">Page not found<\/h1>\s*<a href="\/production\/tasks">All tasks<\/a>/);
 });
 test('an oversized task gets a badge on the board and in its detail', async () => {
   const name = 'T097-large.md';

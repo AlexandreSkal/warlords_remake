@@ -1,10 +1,3 @@
-import { emptyPage } from '../components/empty-page.js';
+import render from '../components/guide-page.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Design guide',
-    subject: 'guide data',
-    path: 'content/knowledge/',
-    task: 'T018',
-  });
-}
+export default render;

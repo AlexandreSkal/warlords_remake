@@ -242,3 +242,8 @@ next run can start after the process closes and the cooldown expires.
 Each run writes stdout and stderr to a gitignored
 `hub/logs/update-<timestamp>-<run-id>.log` file. Changes are left uncommitted
 for the owner to review.
+
+To add a page, register its route in `public/routes.js` and create
+`public/pages/<id>.js` with a default renderer that accepts named parameters.
+The server builds its module list at startup. Restart the service after adding
+a module.
