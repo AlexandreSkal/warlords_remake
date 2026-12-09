@@ -1,7 +1,7 @@
 ---
 id: T012
 title: Propose a game-centred Hub structure (rts-rpg-expert)
-status: review
+status: done
 implementer: claude          # rts-rpg-expert subagent; proposal only
 reviewer: owner
 branch: main
@@ -13,8 +13,8 @@ critics: [critic-ui, critic-gameplay]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: "Answer Q1-Q13 in agents/proposals/hub-structure.md and approve the structure"
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -57,3 +57,6 @@ and proposes the new structure; the owner approves before any code.
 round 1 (approve with changes, report in
 agents/proposals/hub-structure-critics-round1.md); all findings accepted
 and folded into the proposal (table at its end). Waiting for the owner.
+
+Owner, 2026-12-09: approved. Answers in section 8.1 of the proposal;
+migration tasks T015-T027 created.

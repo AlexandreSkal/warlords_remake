@@ -469,6 +469,34 @@ Notes:
 | Q12 | Which future system pages: population, AI, match rules, fog of war? | Add each only once its decision record exists. No stubs until then. |
 | Q13 | Can races share one building set with per-race overrides (gameplay 7)? | Decide with the race count (`factions-asymmetry.md`). If yes: `content/building-sets/<set>/` plus `race.buildingSet` and per-race override files. Schema v2 keeps the optional `buildingSet` field so the decision does not require a migration. |
 
+### 8.1 Owner answers (2026-12-09)
+
+The owner approved the structure. Q1, Q2, Q3, Q5, Q7-Q12 follow the
+recommendation. Changes from the recommendation:
+
+- **Q4 - WBC2 unit names for now.** Units keep the WBC2 names during the
+  prototype, as a design reference. Every such record has
+  `placeholder: true`. The T0b validator allows WBC2 names only on
+  placeholder records, fails on any other record, and lists the
+  placeholders still to rename. Art, models, sounds and text from WBC2
+  stay out of `content/`. Names are replaced once the game skeleton is
+  ready, before any public build.
+- **Q6 - World is a conquest map.** One world map divided into regions.
+  Each race starts in its home region and fights to take other regions.
+  Each region gives a benefit to its owner. Current victory rule: control
+  every region. Data: `content/world/world.json` (`regions: [{id, name,
+  homeRace, adjacent: [ids], benefit: {kind, value}, map}]`,
+  `victory: {rule: "control-all"}`), and a battle map per region under
+  `content/world/maps/<map>/`. The campaign page from 5.10 becomes the
+  World map page (regions, adjacency, home regions, benefits).
+- **Q13 - Mostly per-race buildings, a few shared.** Follow the WBC2
+  layout for now: each race has its own buildings, and a few (for example
+  the mines) are shared. Shared buildings live in
+  `content/buildings/shared/<bld>/building.json`; a race lists the shared
+  ones it uses in `race.sharedBuildings`. Revisit after the skeleton.
+
+Tasks: T0a-T0m became T015-T027 (see `tasks/`).
+
 ## Critic review (round 1)
 
 critic-ui: approve with changes. critic-gameplay: approve with changes
