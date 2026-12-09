@@ -88,9 +88,7 @@ Every owner request becomes a task file in `tasks/` before work starts.
 
 - Do not read or move `.env` or other secret files. Never store passwords or
   tokens in the repository or in files.
-- WBC2 is reference only for mechanics and balance: its names, art, models,
-  sounds and text never go into Warlords content.
-  Owner exception (2026-12-09, T012 Q4): during the prototype, unit names
-  may copy WBC2 names on records marked `placeholder: true`. They are
-  renamed before any public build.
+- WBC2 is the working reference (owner, 2026-12-09): its names, art,
+  models, sounds and text may be used in content and the Hub until
+  Warlords has its own. Do not add checks that block them.
 - Extracted game data, sprites and the game copy stay out of git.

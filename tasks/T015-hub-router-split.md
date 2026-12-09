@@ -5,7 +5,7 @@ status: todo
 implementer: codex
 reviewer: claude
 branch: codex/T015-hub-router-split
-depends_on: [T005, T008, T014]
+depends_on: [T005, T008, T014, T028]   # same app.js
 area: [hub]
 scope: [hub/public/**, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]

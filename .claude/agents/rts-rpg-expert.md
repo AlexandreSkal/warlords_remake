@@ -25,6 +25,7 @@ How you work:
 - Turn lessons into concrete recommendations for Warlords and list open
   questions the owner must decide. Separate good practice, lessons from
   specific games, and Warlords decisions.
-- Reference games teach mechanics and architecture only. Never put their
-  names, art, text, units or lore into Warlords design content.
+- WBC2 is the working reference: its names, units and assets may be used
+  until Warlords has its own (owner, 2026-12-09). Other games teach
+  mechanics and architecture.
 - Knowledge pages follow the format in `tasks/T006-rts-rpg-knowledge.md`.

@@ -27,7 +27,7 @@ routes, page contents and data shapes.
 - Migration script (`git mv`, `--dry-run`, safe to run twice): rewrites feedback targets and adds `target.legacy`; drops `damageCalculation` (non-default text → `notes`) and `race.worlds` (written to the report).
 - Switches the loader and `validTarget` (nested dotted fields, array indices).
 - **Adapts the old pages so the current e2e stays green (F6).**
-- Update hook: edit scopes limited to `*.json` under the new folders, WBC2 rule added to the prompt, validator run after each Update with the result in the log.
+- Update hook: edit scopes limited to `*.json` under the new folders, validator run after each Update with the result in the log.
 - README "Design content".
 
 ## Scope
@@ -44,6 +44,6 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 
 ## Owner decisions
 
-- Q4: mark the current seed units `placeholder: true`; keep their names.
+- Q4: keep the current unit names; no WBC2 rule in the Update prompt.
 - Q6: `content/worlds/**` moves to `content/world/` (world map with regions and maps per region).
 - Q13: create `content/buildings/shared/` (empty is fine).

@@ -1,8 +1,9 @@
 # Reverse Engineering — Warlords Battlecry 2 (reference game)
 
-Study of Warlords Battlecry 2 (WBC2) as a **reference** for mechanics and
-balance. Findings inform Warlords' design; WBC2 names, art, models, sounds
-and text are never copied into Warlords.
+Study of Warlords Battlecry 2 (WBC2) as the **working reference** for
+Warlords: mechanics, balance, names, art and sounds. The owner may reuse
+or rework any of it until Warlords has its own (2026-12-09). Extracted
+files stay out of git.
 
 ## Layout
 

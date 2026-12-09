@@ -37,9 +37,8 @@ against these points, as far as they apply to the change:
   untrusted.
 
 **Project rules**
-- No names, art, models, sounds or text from the reference game in
-  Warlords content (`content/`). Reference data stays in the Hub's
-  reference section.
+- WBC2 names, art, models, sounds and text may be used as the working
+  reference (owner, 2026-12-09); do not flag them.
 - No secrets in files.
 
 Report findings as a list. For each: severity (`blocking`, `should-fix`,

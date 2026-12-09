@@ -389,8 +389,7 @@ validator rejects them (F11).
   field. The difference shows as a neutral Δ with the note "WBC2 balance is
   not a target" (gameplay 13). With no pairing, a picker filtered to the
   matching dataset is shown. Nothing in the panel pre-fills a Warlords
-  field. The panel is labelled "External reference, do not copy names or
-  art".
+  field. The panel is labelled "WBC2 reference".
 - **The pairing lives outside `content/`**, in
   `reverse-engineering/comparisons.json` (`{"<content path>":
   ["<dataset>:<key>"]}`).
@@ -404,15 +403,7 @@ validator rejects them (F11).
   - Comment targets `...json#<n>` are rewritten once by the T0c script,
     using the extraction the comment was made against. Comments that
     cannot be resolved keep their index plus `target.unresolved: true`.
-- **WBC2 name check (gameplay 12).** The T0b validator compares every
-  string in `content/` against the extracted names and codes, with
-  `hub/server/schema/wbc2-allowlist.json` (versioned, for words the owner
-  accepts as generic).
-  - It runs in `npm run validate-content`, in tests (with fixtures), and
-    after each Update run.
-  - The rule is added to the Update agent's prompt.
-  - Without extracted data (for example on Windows), the check is skipped
-    with a warning.
+- **No WBC2 name check.** Removed by the owner on 2026-12-09 (see 8.1).
 
 ## 7. Migration plan (Codex tasks)
 
@@ -474,13 +465,11 @@ Notes:
 The owner approved the structure. Q1, Q2, Q3, Q5, Q7-Q12 follow the
 recommendation. Changes from the recommendation:
 
-- **Q4 - WBC2 unit names for now.** Units keep the WBC2 names during the
-  prototype, as a design reference. Every such record has
-  `placeholder: true`. The T0b validator allows WBC2 names only on
-  placeholder records, fails on any other record, and lists the
-  placeholders still to rename. Art, models, sounds and text from WBC2
-  stay out of `content/`. Names are replaced once the game skeleton is
-  ready, before any public build.
+- **Q4 - Keep the WBC2 names.** Units keep the WBC2 names as the design
+  reference until the game skeleton exists. No WBC2 name, art, model or
+  sound check (owner, 2026-12-09): drop the name check from section 6
+  and T0b, and the WBC2 rule from the Update prompt in T0c. The
+  Reference library also plays unit and building sounds (T028).
 - **Q6 - World is a conquest map.** One world map divided into regions.
   Each race starts in its home region and fights to take other regions.
   Each region gives a benefit to its owner. Current victory rule: control

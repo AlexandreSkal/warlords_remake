@@ -5,7 +5,7 @@ status: todo
 implementer: codex
 reviewer: claude
 branch: codex/T016-content-schema-v2
-depends_on: [T002, T005, T014]   # T014 edits the parsers that give the WBC2 names
+depends_on: [T002, T005, T014]
 area: [hub]
 scope: [hub/server/schema/**, hub/server/reference-keys.js, hub/package.json, hub/test/**]
 validation: [unit, e2e]
@@ -27,7 +27,7 @@ Schema v2 + validator (`npm run validate-content`, `GET /api/validate`):
 - keys from the systems files; tags, bonuses, `popCost`, `veterancy`, `combatSkill`;
 - tier derived; `hero@level` and `research:` requirements;
 - reserved ids; secondary-resource warning;
-- cross-references; WBC2 name check with allowlist;
+- cross-references;
 - stable reference key function.
 
 ## Scope
@@ -36,7 +36,7 @@ Schema v2 + validator (`npm run validate-content`, `GET /api/validate`):
 
 ## Acceptance checks (tests first)
 
-Valid fixture passes. Each of these fails with a path: broken reference, unknown armor key, stored `tier`, reserved id, a WBC2 name not in the allowlist. Keys stay stable when rows are reordered; digit-only keys are rejected.
+Valid fixture passes. Each of these fails with a path: broken reference, unknown armor key, stored `tier`, reserved id. Keys stay stable when rows are reordered; digit-only keys are rejected.
 
 E2E rules: locators by role and label, named landmarks; no waits on CSS
 classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
@@ -44,6 +44,6 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 
 ## Owner decisions
 
-- Q4: WBC2 names are allowed only on records with `placeholder: true`; on any other record they fail. `npm run validate-content` lists the placeholders still to rename.
+- Q4: no WBC2 name check and no allowlist (owner, 2026-12-09).
 - Q13: schema for shared buildings (`content/buildings/shared/<bld>/building.json`) and `race.sharedBuildings`; a reference to a missing shared building fails.
 - Q6: schema for `content/world/world.json` (regions with `homeRace`, `adjacent`, `benefit`, `map`; `victory.rule`). Adjacency must be symmetric; each race has at most one home region.
