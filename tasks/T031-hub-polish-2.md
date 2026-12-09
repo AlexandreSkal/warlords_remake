@@ -42,3 +42,17 @@ Close the deferred and should-fix items from the T030 review.
 ## Validation
 
 `cd hub && npm test && npm run test:e2e`. Files stay UTF-8.
+
+### From the T020 and T021 reviews
+
+7. Feedback targets accept `heroes/**`, `magic/**` and `neutral/**`
+   records; Comment buttons on the hero, magic and neutral catalog and
+   detail pages; heroes page title uses `heading()`.
+8. Empty states point to the content path or the task that writes the
+   content, not the Hub task that built the page ("Planned in T020/T021").
+9. Magic and school pages use `entityColumns` (Reference `spells`, Design
+   notes `/guide/magic`); breadcrumb e2e on `/magic/<school>/spells/<id>`.
+10. A missing field on an existing record names the field ("No `schools`
+    in <path>"), not "Add <path>".
+11. e2e for empty `/heroes` and `/magic` catalogs.
+

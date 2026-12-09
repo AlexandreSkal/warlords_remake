@@ -36,3 +36,9 @@ A decision links to its knowledge question and the badge turns "decided". The hi
 E2E rules: locators by role and label, named landmarks; no waits on CSS
 classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 `npm test` and `npm run test:e2e` green. Files stay UTF-8.
+
+## From the T020 review
+
+- The Changes (history) panel also appears on every hero and magic detail
+  page (ten page types).
+
