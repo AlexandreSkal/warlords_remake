@@ -1,0 +1,10 @@
+# Reference game files (copyrighted, large, re-copyable)
+/game-files/
+
+# Generated reverse-engineering artifacts
+/reverse-engineering/extracted/
+/reverse-engineering/ghidra-projects/
+
+# Secrets
+.env
+.env.*
