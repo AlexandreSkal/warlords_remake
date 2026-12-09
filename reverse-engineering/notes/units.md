@@ -33,8 +33,9 @@ Training time is not in `.arm` (check `.bui` next).
 
 Most mismatches are small (patch rebalancing not reflected in the manual).
 Game data supplies the primary stats. The parser groups files by internal
-code, keeps the first filename in lexicographic order, and lists every
-source in `files`. It prints any differences in decoded fields with both
+code. It prefers the file whose lowercase stem equals the code, keeps the
+other files' decoded fields in `raw_by_file` (known cases: AHHX, AUHX,
+AWHX), and lists every source in `files`. It prints any differences in decoded fields with both
 source filenames.
 
 Faction membership comes from unit entries in `Building.cfg`'s
@@ -60,31 +61,22 @@ from the unmatched table.
 
 ### Unmatched rows in the reference snapshot
 
-The supplied unit-code, manual-name, and config exports yield 128 of 144
-matched rows (108 faction/name and 20 special-group/name), covering 107 of
-144 distinct unit codes. There are 16 unmatched manual rows and 37 units
-without manual rows. The name exports have no hit points. The snapshot has
-no unresolved candidate collision that needs them.
+The real data gives 140 of 144 matched manual rows (T014, 2026-12-09).
 
-- Twelve named manual entries have `Type: Titan` and stats equal to
-  their factions' `AT?X` records:
-  Tempest, Balora, Grond, Kargoth, King Khalid, Forestmaster, King Lunarion,
-  Sirian, Skull of Sartek, Gornak Elfeater, Lord Bane, and Ironbark.
-- Succubus, Salamander, Minotaur Shaman, and Halberdier are also absent under
-  their normalized names. The exports supply no verified aliases for these
-  rows.
+- **Titans (12 rows).** Manual rows with `Type: Titan` match their
+  faction's `AT?X` record by faction membership and hits, plus combat,
+  speed and damage when the manual has them. A pair is kept only when
+  each side is the only candidate for the other: Tempest, Balora, Grond,
+  Kargoth, King Khalid, Forestmaster, King Lunarion, Sirian, Skull of
+  Sartek (`ATMX`), Gornak Elfeater, Lord Bane, and Ironbark.
+- **Still unmatched (4 rows):** Succubus, Salamander, Minotaur Shaman,
+  and Halberdier. Candidates from stats, not verified in code: Horned
+  Skull (`AMMX`) for Minotaur Shaman, Hydra (`AVDX`) for Salamander,
+  Daemon Queen (`AVIX`) for Succubus.
 
-Of the 37 unmatched unit records, 16 have faction assignments and 21 have
-none in the supplied config snapshot. The assigned records include all 12
-faction titans, Sheep, Horned Skull, Hydra, and Daemon Queen. The others
-include eight generic hero records, six naval records, four animals, Eye
-of Oros, Soul, and the unconfigured Knight (`AHJX`).
-
-Horned Skull (`AMMX`) is the candidate for Minotaur Shaman. Skull of
-Sartek is the candidate for the faction titan `ATMX`. The stats also
-suggest Salamander / Hydra (`AVDX`) and Succubus / Daemon Queen (`AVIX`).
-The current matching code leaves all of these candidate pairs, including
-the other faction titan pairs, unverified.
+Unit records without a manual row include eight generic hero records,
+six naval records, four animals, Sheep, Eye of Oros, Soul, and the
+unconfigured Knight (`AHJX`).
 
 ## Mechanics in the manual
 

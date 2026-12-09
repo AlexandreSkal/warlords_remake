@@ -1,7 +1,7 @@
 ---
 id: T014
 title: Hub reference follow-ups from the T013 review
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T014-hub-reference-followups
@@ -11,7 +11,7 @@ scope: [hub/server/files.js, hub/server/index.js, hub/public/**, hub/test/**, hu
 validation: [unit, e2e]
 critics: [critic-ui, critic-data]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -138,3 +138,9 @@ OK (skipped=7)
 - The reviewer will verify the 140/144 match count on pc-gamer.
 - The sandbox denied creation of the linked worktree's Git
   `index.lock`. The changes and this report remain in the worktree.
+
+Reviewer (Claude), 2026-12-09: **approve**. pc-gamer: npm test 37/37,
+e2e 17/17 x3, Python OK; real data 140/144 manual rows matched. UTF-8
+intact. critic-ui and critic-data approve with no blocking findings.
+Claude updated `notes/units.md` (dedupe rule, titans, 140/144). The
+should-fix items go to T029.
