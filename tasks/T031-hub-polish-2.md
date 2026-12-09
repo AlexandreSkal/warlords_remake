@@ -1,0 +1,44 @@
+---
+id: T031
+title: Hub polish from the T030 review
+status: todo
+implementer: codex
+reviewer: claude
+branch: codex/T031-hub-polish-2
+depends_on: [T019, T020, T021, T022, T024]   # touches shared pages and components
+area: [hub]
+scope: [hub/public/**, hub/server/index.js, hub/server/update-hook.js, hub/test/**, hub/e2e/**]
+validation: [unit, e2e]
+critics: [critic-ui, critic-architecture]
+max_attempts: 2
+attempts: 0
+needs_owner_approval: false
+waiting_on:
+owner_action:
+---
+
+## Goal
+
+Close the deferred and should-fix items from the T030 review.
+
+## Requirements
+
+1. Reference library links use stable keys (`/reference/units/URES`),
+   not row numbers.
+2. Model panel: camera presets set `aria-pressed`; the panel exposes the
+   camera angle (for example `data-azimuth`), and the orbit e2e asserts
+   on it instead of comparing WebGL screenshots.
+3. `urls.js` gains `heroUrl`, `guideUrl`, `mapUrl`; the server sets
+   `targetUrl` for every inbox target through `urls.js`, and the client
+   `destination()` is removed. `home.js` uses `modelUrl`.
+4. `routes.js` entries are objects `{ id, pattern, redirect? }`;
+   `bootstrap.js` shows `missing()` for a redirect id that reaches the
+   browser.
+5. `selectUpdateBatch` skips records without a string `createdAt` (test:
+   such a record does not break `/api/feedback?inbox=1`).
+6. e2e for the T030 requirement-7 changes: "Back to <race>" link, hero
+   class list items, stat Comment button inside its `dd`.
+
+## Validation
+
+`cd hub && npm test && npm run test:e2e`. Files stay UTF-8.
