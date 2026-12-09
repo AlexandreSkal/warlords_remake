@@ -1,0 +1,9 @@
+{
+  "draft": true,
+  "name": "Red Mage",
+  "description": "Uses bursts of heat to pressure clustered enemies.",
+  "role": "Area damage",
+  "stats": {},
+  "damageCalculation": "Formula and inputs are pending.",
+  "model": null
+}

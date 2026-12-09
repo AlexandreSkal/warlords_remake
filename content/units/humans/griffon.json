@@ -1,0 +1,9 @@
+{
+  "draft": true,
+  "name": "Griffon",
+  "description": "An aerial unit that surveys routes and pressures isolated targets.",
+  "role": "Flying scout",
+  "stats": {},
+  "damageCalculation": "Formula and inputs are pending.",
+  "model": null
+}

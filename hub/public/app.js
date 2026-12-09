@@ -1,0 +1,356 @@
+const main = document.querySelector('#main');
+const dialog = document.querySelector('#feedback');
+const form = document.querySelector('#comment-form');
+const notice = document.querySelector('#notice');
+const datasets = {
+  units: ['Game unit records', 'units-merged.json'],
+  manual: ['Manual unit tables', 'units.json'],
+  buildings: ['Buildings', 'buildings.json'],
+  spells: ['Spells', 'spells.json'],
+};
+let activeTarget;
+let comments = [];
+let noticeTimeout;
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (typeof value === 'function') node.addEventListener(key, value);
+    else node.setAttribute(key, value);
+  }
+  node.append(...children.flat().filter(child => child != null));
+  return node;
+}
+
+const link = (label, href) => el('a', { href }, label);
+const button = (label, click, attrs = {}) => el('button', { type: 'button', click, ...attrs }, label);
+const list = items => el('ul', {}, items.map(item => el('li', {}, item)));
+const target = (path, field = null) => ({ path, field });
+const referencePath = key => 'reverse-engineering/extracted/' + datasets[key][1];
+
+async function api(path, data) {
+  const response = await fetch(path, data === undefined ? undefined : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+
+function announce(message) {
+  clearTimeout(noticeTimeout);
+  notice.textContent = message;
+  notice.hidden = false;
+  noticeTimeout = setTimeout(() => { notice.hidden = true; }, 6000);
+}
+
+async function refreshFeedback() {
+  comments = await api('/api/feedback');
+  document.querySelector('#pending').textContent = comments.filter(item => item.status === 'pending').length + ' pending';
+}
+
+function commentButton(path, field, label) {
+  return button('Comment', () => {
+    activeTarget = target(path, field);
+    form.reset();
+    document.querySelector('#comment-error').textContent = '';
+    document.querySelector('#comment-target').textContent = label;
+    const history = comments.filter(item => item.target.path === path && item.target.field === field);
+    document.querySelector('#comment-history').replaceChildren(...history.map(item =>
+      el('article', {}, el('small', {}, item.status + ' ? ' + new Date(item.createdAt).toLocaleString()),
+        el('p', {}, item.text), item.suggestion && el('p', {}, 'Suggested change: ' + item.suggestion))));
+    dialog.showModal();
+  }, { class: 'quiet', 'aria-label': 'Comment on ' + label });
+}
+
+document.querySelector('#cancel').addEventListener('click', () => dialog.close());
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = form.querySelector('[type="submit"]');
+  submit.disabled = true;
+  try {
+    await api('/api/feedback', { target: activeTarget, text: form.elements.text.value, suggestion: form.elements.suggestion.value });
+    dialog.close();
+    announce('Comment saved.');
+    await refreshFeedback();
+  } catch (error) {
+    if (dialog.open) document.querySelector('#comment-error').textContent = error.message;
+    else announce(error.message);
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+document.querySelector('#update').addEventListener('click', async event => {
+  const control = event.currentTarget;
+  control.disabled = true;
+  try {
+    const request = await api('/api/update', {});
+    announce('Update request saved with ' + request.pendingIds.length + ' pending comments.');
+    await refreshFeedback();
+  } catch (error) {
+    announce(error.message);
+  } finally {
+    control.disabled = false;
+  }
+});
+
+function heading(title, path, draft = false, field = null) {
+  document.title = title + ' ? Warlords Hub';
+  main.append(el('div', { class: 'page-heading' }, el('h1', {}, title), commentButton(path, field, title)));
+  if (draft) main.append(el('p', { class: 'draft' }, 'Draft'));
+}
+
+function section(label, path, field, content) {
+  return el('section', { class: 'panel' },
+    el('div', { class: 'section-heading' }, el('h2', {}, label), commentButton(path, field, label)), content);
+}
+
+function valueText(value) {
+  if (value === null || value === undefined || value === '') return '?';
+  return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
+
+function display(value) {
+  return typeof value === 'object' && value !== null
+    ? el('pre', {}, JSON.stringify(value, null, 2)) : el('span', {}, valueText(value));
+}
+
+const unitUrl = unit => '/design/races/' + unit.race + '/' + unit.id;
+const modelUrl = unit => '/models/' + unit.race + '/' + unit.id;
+const raceUrl = race => '/design/races/' + race.id;
+const referenceUrl = (key, index) => '/reference/' + key + (index === undefined ? '' : '/' + index);
+const empty = text => el('p', { class: 'empty' }, text);
+
+function cards(records, href) {
+  return el('div', { class: 'cards' }, records.map(item =>
+    el('a', { class: 'card', href: href(item) }, el('strong', {}, item.name),
+      item.role && el('span', {}, item.role))));
+}
+
+function renderRace(data, race) {
+  main.append(link('All races', '/design/races'));
+  heading(race.name, race.path, race.draft);
+  const worlds = (race.worlds ?? []).map(id => data.worlds.find(world => world.id === id)).filter(Boolean);
+  const units = data.units.filter(unit => unit.race === race.id);
+  main.append(
+    section('Description', race.path, 'description', el('p', {}, race.description)),
+    section('Worlds', race.path, 'worlds', worlds.length ? list(worlds.map(world => link(world.name, '/levels/' + world.id))) : empty('No worlds assigned yet.')),
+    section('Units', race.path, 'units', units.length ? cards(units, unitUrl) : empty('No units yet.')));
+}
+
+function stats(unit) {
+  const entries = Object.entries(unit.stats ?? {});
+  return entries.length ? el('dl', {}, entries.map(([key, value]) =>
+    el('div', { class: 'stat' }, el('dt', {}, key), el('dd', {}, display(value)),
+      commentButton(unit.path, 'stats.' + key, key)))) : empty('No stats recorded yet.');
+}
+
+function renderUnit(unit, race) {
+  main.append(link(race.name, raceUrl(race)));
+  heading(unit.name, unit.path, unit.draft);
+  main.append(
+    section('Description', unit.path, 'description', el('p', {}, unit.description)),
+    section('Role', unit.path, 'role', el('p', {}, unit.role)),
+    section('Stats', unit.path, 'stats', stats(unit)),
+    section('Damage calculation', unit.path, 'damageCalculation', el('p', {}, unit.damageCalculation)),
+    section('3D model', unit.path, 'model', link('Open model page', modelUrl(unit))));
+  const comparison = el('section', { class: 'panel' }, el('h2', {}, 'Compare with WBC2'));
+  const output = el('div');
+  comparison.append(button('Choose a reference unit', async event => {
+    const control = event.currentTarget;
+    control.disabled = true;
+    try {
+      const groups = await Promise.all(['units', 'manual'].map(async key => [key, (await api('/api/reference/' + key)).rows]));
+      const options = groups.flatMap(([key, rows]) => rows.map((row, index) => ({ name: rowName(row, index),
+        label: rowName(row, index) + ' ? ' + (row.race ?? 'Unknown race') + ' ? ' + datasets[key][0], row, key, index })));
+      if (!options.length) {
+        output.replaceChildren(empty('No WBC2 unit data available.'));
+        return;
+      }
+      const selected = el('div');
+      const select = el('select', { 'aria-label': 'Reference unit', change: () => {
+        const option = options[select.value];
+        selected.replaceChildren();
+        if (option) {
+          const design = { name: unit.name, role: unit.role, ...unit.stats, damageCalculation: unit.damageCalculation };
+          const values = [design, option.row];
+          const keys = [...new Set(values.flatMap(record => Object.keys(record)))].filter(key => key !== 'raw');
+          selected.append(el('div', { class: 'table-wrap' }, el('table', {},
+            el('thead', {}, el('tr', {}, ...['Field', unit.name + ' (Warlords)', option.name + ' (WBC2)'].map(label => el('th', { scope: 'col' }, label)))),
+            el('tbody', {}, keys.map(key => el('tr', {}, el('th', { scope: 'row' }, key),
+              values.map(record => el('td', {}, display(Object.hasOwn(record, key) ? record[key] : undefined)))))))),
+            link('Open reference record', referenceUrl(option.key, option.index)));
+        }
+      } }, el('option', { value: '' }, 'Select a reference unit'), options.map((option, index) =>
+        el('option', { value: index }, option.label)));
+      output.replaceChildren(select, selected);
+      control.remove();
+    } catch (error) {
+      output.replaceChildren(empty(error.message));
+    } finally {
+      control.disabled = false;
+    }
+  }), output);
+  main.append(comparison);
+}
+
+function rowName(row, index) {
+  return String(row.name ?? row.Name ?? row.title ?? row.code ?? row.id ?? 'Record ' + (index + 1));
+}
+
+function referenceTable(key, rows) {
+  const indexed = rows.map((row, index) => ({ row, index }));
+  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))].filter(column => column !== 'raw');
+  const table = el('div', { class: 'table-wrap' });
+  const filter = el('input', { type: 'search', placeholder: 'Filter records', 'aria-label': 'Filter records', input: draw });
+  const count = el('p', { role: 'status' });
+  const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+  let sort = null;
+  let descending = false;
+
+  function draw() {
+    const term = filter.value.trim().toLowerCase();
+    const result = indexed.filter(({ row }) => columns.some(column => valueText(row[column]).toLowerCase().includes(term)));
+    result.sort((a, b) => {
+      const [first, second] = [a, b].map(({ row, index }) => sort === null ? rowName(row, index) : row[sort]);
+      const order = typeof first === 'number' && typeof second === 'number'
+        ? first - second : collator.compare(valueText(first), valueText(second));
+      return descending ? -order : order;
+    });
+    function sortHeader(label, column) {
+      return el('th', { scope: 'col', 'aria-sort': sort === column ? (descending ? 'descending' : 'ascending') : 'none' },
+        button(label, () => {
+          descending = sort === column && !descending;
+          sort = column;
+          draw();
+          table.querySelectorAll('th button')[[null, ...columns].indexOf(column)]?.focus();
+        }, { class: 'sort' }));
+    }
+    count.textContent = result.length + ' of ' + rows.length + ' records';
+    table.replaceChildren(el('table', {},
+      el('thead', {}, el('tr', {}, sortHeader('Record', null), columns.map(column => sortHeader(column, column)))),
+      el('tbody', {}, result.map(({ row, index }) => el('tr', {},
+        el('th', { scope: 'row' }, link(rowName(row, index), referenceUrl(key, index))),
+        columns.map(column => el('td', {}, valueText(Object.hasOwn(row, column) ? row[column] : undefined))))))));
+  }
+
+  draw();
+  main.append(filter, count, table);
+}
+
+async function renderReference(key, index) {
+  if (!key) {
+    heading('Reference: WBC2', 'reverse-engineering/extracted/');
+    main.append(cards(Object.entries(datasets).map(([id, [name]]) => ({ id, name })), item => referenceUrl(item.id)));
+    return;
+  }
+  if (!Object.hasOwn(datasets, key)) return missing();
+  const [label, file] = datasets[key];
+  const { rows, missing: absent } = await api('/api/reference/' + key);
+  if (index !== undefined) {
+    const row = /^[0-9]+$/.test(index) ? rows[Number(index)] : undefined;
+    if (!row) return missing();
+    const path = referencePath(key) + '#' + index;
+    main.append(link(label, referenceUrl(key)));
+    heading(rowName(row, Number(index)), path);
+    for (const [field, value] of Object.entries(row)) {
+      if (field === 'raw') {
+        main.append(el('details', { class: 'panel' }, el('summary', {}, 'Raw data'),
+          commentButton(path, 'raw', 'Raw data'), display(value)));
+      } else {
+        main.append(section(field, path, field, display(value)));
+      }
+    }
+    return;
+  }
+  main.append(link('Reference: WBC2', '/reference'));
+  heading(label, referencePath(key));
+  if (!rows.length) main.append(empty(absent ? file + ' is not available yet.' : 'This file has no records yet.'));
+  else referenceTable(key, rows);
+}
+
+function missing() {
+  heading('Page not found', 'content/');
+  main.append(link('Back to Warlords Hub', '/'));
+}
+
+async function render() {
+  const [area, page, raceId, unitId, ...extra] = location.pathname.split('/').filter(Boolean);
+  if (extra.length) return missing();
+  if (area === 'reference' && !unitId) return renderReference(page, raceId);
+  const data = await api('/api/content');
+  if (!area) {
+    heading('Warlords Hub', 'content/');
+    main.append(cards([
+      { name: 'Game Design', url: '/design' }, { name: 'Level Design', url: '/levels' },
+      { name: '3D Models', url: '/models' }, { name: 'Reference: WBC2', url: '/reference' },
+    ], item => item.url));
+  } else if (area === 'design' && (!page || page === 'races')) {
+    if (!raceId) {
+      heading(page ? 'Races' : 'Game Design', 'content/races/');
+      if (!page) main.append(link('Races', '/design/races'));
+      main.append(cards(data.races, raceUrl));
+      return;
+    }
+    const race = data.races.find(item => item.id === raceId);
+    if (!race) return missing();
+    if (!unitId) return renderRace(data, race);
+    const unit = data.units.find(item => item.race === raceId && item.id === unitId);
+    if (unit) return renderUnit(unit, race);
+    return missing();
+  } else if (area === 'levels' && !raceId) {
+    if (!page) {
+      heading('Level Design', 'content/worlds/');
+      main.append(cards(data.worlds, world => '/levels/' + world.id));
+      return;
+    }
+    const world = data.worlds.find(item => item.id === page);
+    if (!world) return missing();
+    main.append(link('All worlds', '/levels'));
+    heading(world.name, world.path, world.draft);
+    main.append(section('Description', world.path, 'description', el('p', {}, world.description)),
+      section('Maps', world.path, 'maps', world.maps?.length ? list(world.maps.map(display)) : empty('No maps yet.')));
+  } else if (area === 'models' && !unitId) {
+    if (!page) {
+      heading('3D Models', 'content/models/');
+      main.append(cards(data.races, race => '/models/' + race.id));
+      return;
+    }
+    const race = data.races.find(item => item.id === page);
+    if (!race) return missing();
+    const units = data.units.filter(unit => unit.race === page);
+    if (!raceId) {
+      main.append(link('All model races', '/models'));
+      heading(race.name + ' models', race.path, race.draft);
+      main.append(units.length ? cards(units, modelUrl) : empty('No units yet.'));
+      return;
+    }
+    const unit = units.find(item => item.id === raceId);
+    if (!unit) return missing();
+    main.append(el('div', { class: 'actions' }, link(race.name + ' models', '/models/' + race.id), link('Unit design', unitUrl(unit))));
+    heading(unit.name + ' model', unit.path, unit.draft, 'model');
+    if (!unit.model) {
+      main.append(el('div', { class: 'model-empty' }, empty('No model yet.')));
+      return;
+    }
+    const container = el('div', { class: 'viewer' });
+    main.append(container);
+    try {
+      const { showModel } = await import('/viewer.js');
+      await showModel(container, unit.model);
+    } catch (error) {
+      container.replaceChildren(empty('Unable to show model. ' + error.message));
+    }
+  } else {
+    missing();
+  }
+}
+
+const currentSection = location.pathname.split('/')[1];
+document.querySelectorAll('nav a').forEach(anchor => {
+  if (anchor.pathname === location.pathname) anchor.setAttribute('aria-current', 'page');
+  else if (anchor.pathname === '/' + currentSection) anchor.classList.add('active');
+});
+refreshFeedback().catch(error => announce(error.message));
+render().catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)));
