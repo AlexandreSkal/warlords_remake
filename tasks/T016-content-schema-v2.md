@@ -1,7 +1,7 @@
 ---
 id: T016
 title: Content schema v2 and validator
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T016-content-schema-v2
@@ -11,7 +11,7 @@ scope: [hub/server/schema/**, hub/server/reference-keys.js, hub/package.json, hu
 validation: [unit, e2e]
 critics: [critic-ui, critic-data, critic-gameplay]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -224,3 +224,9 @@ and critic-gameplay request changes. Fix in this round:
 
 Moved to later tasks (do not do now): reference-key uniqueness (T024),
 hero level cap checks (T020/T022), region connectivity and other nits.
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve**. pc-gamer: npm test
+55/55, e2e 20/20 x2; real content gives one "v1 layout, migrated by T017"
+warning per old file. critic-data and critic-gameplay approve (items 1-6
+fixed). Item 7 moved to T017. Tier gaps (research gates, lower levels of
+the same building) moved to T019; other nits recorded there too.
