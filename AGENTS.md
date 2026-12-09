@@ -45,7 +45,8 @@ the project are in English.
 - `game-files/wbc2/`: copy of the game (gitignored; never edit the original
   in `~/Games/Heroic/Warlords Battlecry 2`).
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
-  reference and leave feedback. See `hub/README.md`.
+  reference and leave feedback. Runs as systemd user service
+  `warlords-hub`. See `hub/README.md`.
 - `content/`: Warlords design content (races, units, worlds, models,
   feedback), all files.
 

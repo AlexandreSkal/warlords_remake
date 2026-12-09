@@ -17,6 +17,22 @@ npm test
 
 Dependency installation requires registry access or a populated npm cache. Once installed, the app and model viewer work offline.
 
+## Service
+
+On the host the Hub runs as a systemd user service. The unit file is
+`systemd/warlords-hub.service`, symlinked into `~/.config/systemd/user/`:
+
+```sh
+ln -sf "$PWD/systemd/warlords-hub.service" ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now warlords-hub
+systemctl --user restart warlords-hub      # after server changes
+journalctl --user -u warlords-hub -f       # logs
+```
+
+It starts with the owner's login session; `sudo loginctl enable-linger asantos`
+makes it start at boot.
+
 ## Design content
 
 Add UTF-8 JSON files under `../content/`. Use lowercase letters, digits, and hyphens for the filename without the extension. The filename is the record ID. Edits appear on the next page load.
