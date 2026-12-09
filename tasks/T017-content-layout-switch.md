@@ -1,7 +1,7 @@
 ---
 id: T017
 title: Atomic content layout switch with migration script
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T017-content-layout-switch
@@ -11,7 +11,7 @@ scope: [hub/e2e/**, hub/public/components/comments.js, content/races/**, content
 validation: [unit, e2e]
 critics: [critic-ui, critic-data, critic-security]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -233,3 +233,10 @@ approve; critic-ui requests changes. Fix:
 
 Later (not now): per-id Edit rules for feedback in the Update hook,
 key-index cache for reference targets.
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve**. pc-gamer: npm test
+67/67, e2e 32/32 x3, validate-content clean; migration on main's content
+matches the committed layout, removes empty folders, rerun "No changes.";
+a migrated world comment shows on "Comment on Description" with "moved
+from worlds/borderlands.json". critic-ui and critic-data approve.
+Follow-ups moved to T021.
