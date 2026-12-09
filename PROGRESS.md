@@ -22,8 +22,8 @@ a task or milestone finishes. Newest entries first.
   request becomes a task in `tasks/`; an automated runner (T010) will run
   them unattended and auto-merge when all gates pass.
 - **Tasks:** T001 Hub Update -> Claude headless and T002 reference dedupe
-  are running on Codex (Windows worktrees). T003 icon sources and T006
-  RTS/RPG knowledge base: Claude. T005 knowledge section, T008 Playwright,
+  are running on Codex (Windows worktrees). T003 icon sources: Claude
+  (partial). T006 done: 22 knowledge pages in `content/knowledge/`. T005 knowledge section, T008 Playwright,
   T010 runner: Codex, queued behind their dependencies. T007 (template v2,
   area critics) done. T009 Codex on pc-gamer: installed, login pending.
 

@@ -1,7 +1,7 @@
 ---
 id: T006
 title: RTS/RPG expert agent and knowledge base research
-status: todo
+status: done
 implementer: claude          # research; writes content, not code
 reviewer: owner
 branch: main
@@ -64,3 +64,13 @@ Open questions for Warlords · Sources (links).
 - [ ] Each page ends with open questions specific to Warlords.
 
 ## Report
+
+2026-12-08 (Claude): `rts-rpg-expert` agent added; 22 draft pages in
+`content/knowledge/` (5-10 sources each), researched by 4 parallel
+subagents and spot-checked. Known gaps:
+- Some sources were read only as search summaries (members-only GDC
+  talks, a few press pages); pages say so where it matters.
+- `units-combat.md` cites a player forum for WBC2 armor rules; our own
+  code-level findings in `reverse-engineering/notes/combat.md` are more
+  reliable and should be linked in a second pass.
+Pages show in the Hub after T005.
