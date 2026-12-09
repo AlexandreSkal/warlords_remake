@@ -108,6 +108,7 @@ test('accepts feedback on the original manual index after an earlier row matches
   const hub = join(directory, 'hub');
   const reference = join(directory, 'reference');
   await cp(fileURLToPath(new URL('../server/', import.meta.url)), join(hub, 'server'), { recursive: true });
+  await cp(fileURLToPath(new URL('../public/', import.meta.url)), join(hub, 'public'), { recursive: true });
   await writeJson(hub, 'package.json', { type: 'module' });
   await writeJson(reference, 'units.json', [
     { race: 'Humans', units: [{ name: 'Knight' }, { name: 'Veteran', Hits: '170' }] },

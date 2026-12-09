@@ -1,7 +1,8 @@
 import { createServer } from 'node:http';
-import { readFile, realpath } from 'node:fs/promises';
+import { readdir, readFile, realpath } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { matchRoute } from '../public/router.js';
 import {
   addFeedback, loadContent, loadReference, loadTask, loadTasks,
   loadKnowledgeIndex, loadKnowledgePage, loadManualRows, loadReferenceSounds, readFeedback, referenceFiles, renderMarkdown,
@@ -10,6 +11,8 @@ import {
 import { onUpdateRequested } from './update-hook.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
+const publicRoot = join(hub, 'public');
+const shell = join(publicRoot, 'index.html');
 const tasks = resolve(process.env.HUB_TASKS_DIR || join(hub, '../tasks'));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
 const knowledge = join(content, 'knowledge');
@@ -102,11 +105,25 @@ async function validTarget(target) {
 }
 
 const assets = new Map([
-  ['/reference.js', 'public/reference.js'], ['/app.js', 'public/app.js'], ['/viewer.js', 'public/viewer.js'], ['/style.css', 'public/style.css'],
+  ['/style.css', 'public/style.css'],
   ...['three.module.js', 'three.core.js'].map(name => ['/vendor/build/' + name, 'node_modules/three/build/' + name]),
   ...['loaders/GLTFLoader.js', 'controls/OrbitControls.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js']
     .map(name => ['/vendor/addons/' + name, 'node_modules/three/examples/jsm/' + name]),
 ]);
+
+async function addClientModules(directory, urlPrefix = '') {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const url = urlPrefix + '/' + entry.name;
+    if (entry.isDirectory()) {
+      await addClientModules(join(directory, entry.name), url);
+    } else if (entry.isFile() && /^[a-z0-9-]+\.js$/.test(entry.name)) {
+      assets.set(url, 'public' + url);
+    }
+  }
+}
+
+await addClientModules(publicRoot);
+
 async function serve(response, file, type, status = 200) {
   const data = await readFile(file);
   response.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
@@ -173,13 +190,13 @@ function taskDetail(id, { frontMatter, body, error }) {
 }
 
 async function serveTaskPage(response, status, markup, title = 'Tasks') {
-  const shell = await readFile(join(hub, 'public/index.html'), 'utf8');
+  const html = await readFile(shell, 'utf8');
   response.writeHead(status, {
     'Content-Type': 'text/html; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': 'no-store',
   });
-  response.end(shell
+  response.end(html
     .replace('<title>Warlords Hub</title>', () => '<title>' + escapeText(title) + ' · Warlords Hub</title>')
     .replace('<main id="main"></main>', () => '<main id="main">' + markup + '</main>'));
 }
@@ -223,7 +240,7 @@ createServer(async (request, response) => {
         const id = pathname.slice('/knowledge/'.length).replace(/\/$/, '');
         const found = pathname === '/knowledge' || pathname === '/knowledge/' ||
           await loadKnowledgePage(knowledge, id);
-        return await serve(response, join(hub, 'public/index.html'), 'text/html; charset=utf-8', found ? 200 : 404);
+        return await serve(response, shell, 'text/html; charset=utf-8', found ? 200 : 404);
       }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));
       if (pathname.startsWith('/api/tasks/')) {
@@ -268,12 +285,12 @@ createServer(async (request, response) => {
         if (!file.startsWith(await realpath(modelRoot) + sep)) return json(response, 404, { error: 'Model asset not found' });
         return await serve(response, file, type);
       }
-      if (assets.has(pathname)) {
+      if (rawPath === pathname && assets.has(pathname)) {
         return await serve(response, join(hub, assets.get(pathname)),
           pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8');
       }
-      if (/^\/(?:$|(?:design|levels|models|reference)\/?$|(?:design|levels|models|reference)\/[a-z0-9/-]+$)/.test(pathname)) {
-        return await serve(response, join(hub, 'public/index.html'), 'text/html; charset=utf-8');
+      if (rawPath === pathname && matchRoute(pathname).id !== 'missing') {
+        return await serve(response, shell, 'text/html; charset=utf-8');
       }
     }
     if (request.method === 'POST' && pathname === '/api/feedback') {
