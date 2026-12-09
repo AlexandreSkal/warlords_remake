@@ -63,3 +63,22 @@ test('loads grouped manual units and generic reference records, with missing-fil
   assert.deepEqual(await loadReference(directory, 'spells'), { missing: true, rows: [] });
   assert.equal(await loadReference(directory, '../other'), null);
 });
+
+test('lists only unmatched manual rows and retains them if merged data is missing', async t => {
+  const directory = await temporary(t);
+  const knight = { name: 'Knight', Hits: '150' };
+  const veteran = { name: 'Knight', Hits: '170' };
+  const manual = [{ race: 'Humans', units: [knight, veteran] }];
+  await writeJson(directory, 'units.json', manual);
+  assert.deepEqual((await loadReference(directory, 'manual')).rows,
+    [{ ...knight, race: 'Humans' }, { ...veteran, race: 'Humans' }]);
+
+  await writeJson(directory, 'units-merged.json', [{ code: 'AHDX', manual_index: 0, manual: { Hits: '150' } }]);
+  assert.deepEqual((await loadReference(directory, 'manual')).rows, [{ ...veteran, race: 'Humans' }]);
+
+  await writeJson(directory, 'units-merged.json', [
+    { code: 'AHDX', manual_index: 0, manual: { Hits: '150' } },
+    { code: 'AHJX', manual_index: 1, manual: { Hits: '170' } },
+  ]);
+  assert.deepEqual(await loadReference(directory, 'manual'), { missing: false, rows: [] });
+});

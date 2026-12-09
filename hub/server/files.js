@@ -59,6 +59,10 @@ export async function loadReference(root, key) {
     rows = rows.flatMap(group => Array.isArray(group.units)
       ? group.units.map(unit => ({ ...unit, race: group.race }))
       : [group]);
+    const { rows: units } = await loadReference(root, 'units');
+    const matched = new Set(units.filter(unit => unit.manual && Number.isInteger(unit.manual_index))
+      .map(unit => unit.manual_index));
+    rows = rows.filter((_, index) => !matched.has(index));
   }
   return { missing: false, rows };
 }

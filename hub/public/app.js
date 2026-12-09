@@ -167,8 +167,8 @@ function renderUnit(unit, race) {
     control.disabled = true;
     try {
       const groups = await Promise.all(['units', 'manual'].map(async key => [key, (await api('/api/reference/' + key)).rows]));
-      const options = groups.flatMap(([key, rows]) => rows.map((row, index) => ({ name: rowName(row, index),
-        label: rowName(row, index) + ' · ' + (row.race ?? 'Unknown race') + ' · ' + datasets[key][0], row, key, index })));
+      const options = groups.flatMap(([key, rows]) => rows.map((row, index) => ({ name: rowName(row, index, key),
+        label: rowName(row, index, key) + ' · ' + (row.race ?? 'Unknown race') + ' · ' + datasets[key][0], row, key, index })));
       if (!options.length) {
         output.replaceChildren(empty('No WBC2 unit data available.'));
         return;
@@ -180,7 +180,7 @@ function renderUnit(unit, race) {
         if (option) {
           const design = { name: unit.name, role: unit.role, ...unit.stats, damageCalculation: unit.damageCalculation };
           const values = [design, option.row];
-          const keys = [...new Set(values.flatMap(record => Object.keys(record)))].filter(key => key !== 'raw');
+          const keys = [...new Set(values.flatMap(record => Object.keys(record)))].filter(key => key !== 'raw' && key !== 'manual_index');
           selected.append(el('div', { class: 'table-wrap' }, el('table', {},
             el('thead', {}, el('tr', {}, ...['Field', unit.name + ' (Warlords)', option.name + ' (WBC2)'].map(label => el('th', { scope: 'col' }, label)))),
             el('tbody', {}, keys.map(key => el('tr', {}, el('th', { scope: 'row' }, key),
@@ -209,13 +209,21 @@ function cellText(value) {
 const iconImage = (row, className) => row && typeof row.icon === 'string'
   ? el('img', { class: className, src: '/reference-assets/' + row.icon, alt: '', loading: 'lazy' }) : null;
 
-function rowName(row, index) {
-  return String(row.name ?? row.Name ?? row.title ?? row.code ?? row.id ?? 'Record ' + (index + 1));
+function rowName(row, index, key) {
+  const name = String(row.name ?? row.Name ?? row.title ?? row.code ?? row.id ?? 'Record ' + (index + 1));
+  const qualifier = {
+    buildings: Number.isInteger(row.level) ? 'level ' + row.level : null,
+    spells: row.school,
+    'hero-abilities': row.owner,
+    units: row.code,
+  }[key];
+  return qualifier ? name + ' (' + qualifier + ')' : name;
 }
 
 function referenceTable(key, rows) {
   const indexed = rows.map((row, index) => ({ row, index }));
-  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))].filter(column => column !== 'raw' && column !== 'icon');
+  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))]
+    .filter(column => !['raw', 'icon', 'manual_index'].includes(column));
   const table = el('div', { class: 'table-wrap' });
   const filter = el('input', { type: 'search', placeholder: 'Filter records', 'aria-label': 'Filter records', input: draw });
   const count = el('p', { role: 'status' });
@@ -225,9 +233,10 @@ function referenceTable(key, rows) {
 
   function draw() {
     const term = filter.value.trim().toLowerCase();
-    const result = indexed.filter(({ row }) => columns.some(column => valueText(row[column]).toLowerCase().includes(term)));
+    const result = indexed.filter(({ row, index }) => rowName(row, index, key).toLowerCase().includes(term)
+      || columns.some(column => valueText(row[column]).toLowerCase().includes(term)));
     result.sort((a, b) => {
-      const [first, second] = [a, b].map(({ row, index }) => sort === null ? rowName(row, index) : row[sort]);
+      const [first, second] = [a, b].map(({ row, index }) => sort === null ? rowName(row, index, key) : row[sort]);
       const order = typeof first === 'number' && typeof second === 'number'
         ? first - second : collator.compare(valueText(first), valueText(second));
       return descending ? -order : order;
@@ -245,7 +254,7 @@ function referenceTable(key, rows) {
     table.replaceChildren(el('table', {},
       el('thead', {}, el('tr', {}, sortHeader('Record', null), columns.map(column => sortHeader(column, column)))),
       el('tbody', {}, result.map(({ row, index }) => el('tr', {},
-        el('th', { scope: 'row', class: 'record-cell' }, iconImage(row, 'ref-icon'), link(rowName(row, index), referenceUrl(key, index))),
+        el('th', { scope: 'row', class: 'record-cell' }, iconImage(row, 'ref-icon'), link(rowName(row, index, key), referenceUrl(key, index))),
         columns.map(column => el('td', {}, cellText(Object.hasOwn(row, column) ? row[column] : undefined))))))));
   }
 
@@ -256,7 +265,11 @@ function referenceTable(key, rows) {
 async function renderReference(key, index) {
   if (!key) {
     heading('Reference: WBC2', 'reverse-engineering/extracted/');
-    main.append(cards(Object.entries(datasets).map(([id, [name]]) => ({ id, name })), item => referenceUrl(item.id)));
+    const manual = await api('/api/reference/manual');
+    const items = Object.entries(datasets)
+      .filter(([id]) => id !== 'manual' || manual.missing || manual.rows.length > 0)
+      .map(([id, [name]]) => ({ id, name }));
+    main.append(cards(items, item => referenceUrl(item.id)));
     return;
   }
   if (!Object.hasOwn(datasets, key)) return missing();
@@ -267,11 +280,11 @@ async function renderReference(key, index) {
     if (!row) return missing();
     const path = referencePath(key) + '#' + index;
     main.append(link(label, referenceUrl(key)));
-    heading(rowName(row, Number(index)), path);
+    heading(rowName(row, Number(index), key), path);
     const portrait = iconImage(row, 'ref-portrait');
     if (portrait) main.append(portrait);
     for (const [field, value] of Object.entries(row)) {
-      if (field === 'icon') continue;
+      if (field === 'icon' || field === 'manual_index') continue;
       if (field === 'raw') {
         main.append(el('details', { class: 'panel' }, el('summary', {}, 'Raw data'),
           commentButton(path, 'raw', 'Raw data'), display(value)));

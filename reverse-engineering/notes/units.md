@@ -32,11 +32,30 @@ Training time is not in `.arm` (check `.bui` next).
 ## Manual vs game
 
 Most mismatches are small (patch rebalancing not reflected in the manual).
-Two names collide (`Knight`, `Daemon`): another record with the same name
-overrides the human unit; resolve by code. Game data wins over the manual.
+Game data supplies the primary stats. The parser groups files by internal
+code, keeps the first filename in lexicographic order, and lists every
+source in `files`. It prints any differences in decoded fields with both
+source filenames.
 
-Unmatched records (50): heroes, titans, ships, animals, and spelling
-variants (`Dwarf Infantry` vs `Infantry`).
+The second letter of the unit code maps to a race via the race headers
+and letter slots in `xcr/System/Building.cfg`'s `[CONSTRUCTION]` section.
+Manual rows match by race and name after case, whitespace, race prefix,
+and known spelling normalization. For a repeated key, exact hit points
+must identify a unique row and a unique unit within that key. For example,
+the 150-hit Knight row matches `AHDX`. The parser prints every unmatched
+manual row and unit.
+
+`manual_index` identifies the original flattened row in `units.json`.
+Regenerate `units-merged.json` after extracting a new manual. The Hub uses
+the indexes to show only unmatched manual rows and hides the manual entry
+when the available manual has no unmatched rows.
+
+## Building upgrades in the Hub
+
+The final digit identifies the upgrade level when a same-name building
+with the same code prefix and suffix `0` exists. For example, `BKP2` is
+level 2 of `BKP0` and inherits its construction races. Standalone buildings
+and base records have level 0. The Hub includes the level in the row label.
 
 ## Mechanics in the manual
 

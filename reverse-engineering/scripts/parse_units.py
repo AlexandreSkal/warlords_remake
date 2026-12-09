@@ -2,7 +2,7 @@
 """Parse decoded WBC2 unit records (.arm, 332 bytes) and merge manual stats.
 
 Usage: parse_units.py <extracted_dir>
-Reads  <extracted_dir>/xcr/GameData/*.arm and <extracted_dir>/units.json
+Reads  <extracted_dir>/xcr/GameData/*.arm, xcr/System/Building.cfg and units.json
 Writes <extracted_dir>/units-merged.json and prints manual/binary mismatches.
 
 Field offsets were matched against the CHM manual tables (match rate in
@@ -13,7 +13,10 @@ import json
 import re
 import struct
 import sys
+from collections import defaultdict
 from pathlib import Path
+
+from parse_buildings import cfg_section
 
 RECORD_SIZE = 332
 FIELDS = {  # name: (offset, manual key or None)   all u16 little-endian
@@ -56,22 +59,91 @@ def parse_record(data: bytes) -> dict:
     return unit
 
 
+def race_key(race):
+    name = " ".join(race.casefold().split())
+    if name.endswith("ves"):
+        return name[:-3] + "f"
+    return name.removesuffix("s")
+
+
+def unit_key(race, name):
+    plural = " ".join(race.casefold().split())
+    race = race_key(race)
+    name = " ".join(name.casefold().split())
+    for prefix in (plural + " ", race + " "):
+        if name.startswith(prefix):
+            name = name.removeprefix(prefix)
+            break
+    name = name.replace(" ", "")
+    return race, {"sorceror": "sorcerer"}.get(name, name)
+
+
+def read_race_codes(path):
+    races, race = {}, None
+    for line in cfg_section(path.read_text(encoding="latin-1"), "CONSTRUCTION"):
+        if line.startswith("// "):
+            race = line[3:].strip()
+        match = re.match(r"([A-Z])[01]\s+", line)
+        if match and race:
+            races[match[1]] = race
+    return races
+
+
+def match_rows(units, indexes, manual_rows):
+    if len(units) == len(indexes) == 1:
+        yield units[0], indexes[0]
+        return
+    units_by_hits, rows_by_hits = defaultdict(list), defaultdict(list)
+    for unit in units:
+        units_by_hits[unit["hits"]].append(unit)
+    for index in indexes:
+        hits = leading_int(manual_rows[index][1].get("Hits"))
+        rows_by_hits[hits].append(index)
+    for hits, candidates in units_by_hits.items():
+        rows = rows_by_hits.get(hits, [])
+        if len(candidates) == len(rows) == 1:
+            yield candidates[0], rows[0]
+
+
 def main() -> None:
     root = Path(sys.argv[1])
+    race_codes = read_race_codes(root / "xcr" / "System" / "Building.cfg")
+    groups = json.loads((root / "units.json").read_text(encoding="utf-8"))
+    manual_rows = [(group["race"], row) for group in groups for row in group["units"]]
     manual = {}
-    for race in json.loads((root / "units.json").read_text(encoding="utf-8")):
-        for u in race["units"]:
-            manual.setdefault(u["name"].lower(), {**u, "race": race["race"]})
-    merged, mismatches = [], []
-    for path in sorted((root / "xcr" / "GameData").iterdir()):
+    for index, (race, row) in enumerate(manual_rows):
+        manual.setdefault(unit_key(race, row["name"]), []).append(index)
+    by_code, mismatches = {}, []
+    for path in sorted((root / "xcr" / "GameData").iterdir(), key=lambda path: path.name):
         if path.suffix.lower() != ".arm":
             continue
         unit = parse_record(path.read_bytes())
+        code = unit["code"]
+        if code in by_code:
+            kept = by_code[code]
+            for field, value in unit.items():
+                if field != "raw" and value != kept[field]:
+                    print(f"  duplicate {code} {field}: "
+                          f"{kept['file']}={kept[field]}, {path.name}={value}")
+            kept["files"].append(path.name)
+            continue
         unit["file"] = path.name
-        ref = manual.get(unit["name"].lower())
-        if ref:
-            unit["race"] = ref["race"]
-            unit["manual"] = {k: v for k, v in ref.items() if k not in ("name", "race")}
+        unit["files"] = [path.name]
+        by_code[code] = unit
+    merged = list(by_code.values())
+    units_by_key = defaultdict(list)
+    for unit in merged:
+        race = race_codes.get(unit["code"][1])
+        if race:
+            unit["race"] = race
+            units_by_key[unit_key(race, unit["name"])].append(unit)
+    matched = set()
+    for key, indexes in manual.items():
+        for unit, index in match_rows(units_by_key[key], indexes, manual_rows):
+            matched.add(index)
+            unit["race"], ref = manual_rows[index]
+            unit["manual_index"] = index
+            unit["manual"] = {k: v for k, v in ref.items() if k != "name"}
             checks = {f: leading_int(ref.get(key)) for f, (_, key) in FIELDS.items() if key}
             armor = ref.get("armor", {})
             for kind in ("piercing", "crushing", "slashing", "fire", "magic"):
@@ -80,12 +152,17 @@ def main() -> None:
                 checks[f"cost_{res}"] = ref.get("cost_parsed", {}).get(letter, 0)
             for field, expected in checks.items():
                 if expected is not None and unit[field] != expected:
-                    mismatches.append((unit["name"], field, expected, unit[field]))
-        merged.append(unit)
+                    mismatches.append((unit["code"], field, expected, unit[field]))
     (root / "units-merged.json").write_text(json.dumps(merged, indent=1), encoding="utf-8")
     print(f"{len(merged)} records, {sum('manual' in u for u in merged)} matched to manual")
-    for name, field, expected, actual in mismatches:
-        print(f"  mismatch {name}: {field} manual={expected} game={actual}")
+    for code, field, expected, actual in mismatches:
+        print(f"  mismatch {code}: {field} manual={expected} game={actual}")
+    for index, (race, row) in enumerate(manual_rows):
+        if index not in matched:
+            print(f"  unmatched manual: {race} / {row['name']}")
+    for unit in merged:
+        if "manual" not in unit:
+            print(f"  unmatched unit: {unit['code']} / {unit['name']}")
 
 
 if __name__ == "__main__":

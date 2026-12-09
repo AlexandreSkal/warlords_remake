@@ -1,7 +1,7 @@
 ---
 id: T002
 title: Remove duplicate and wrongly matched records from the WBC2 reference
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T002-reference-dedupe
@@ -71,7 +71,7 @@ Counts from `reverse-engineering/extracted/` on `pc-gamer`:
 
 ## Acceptance checks
 
-- [ ] Tests written first and failing: duplicate code → one record;
+- [x] Tests written first and failing: duplicate code → one record;
       same name in two races → each gets its own manual row; Knight case →
       no shared manual row; building level and inherited races.
 - [ ] `python3 -m unittest` in `reverse-engineering/scripts` and `npm test`
@@ -81,5 +81,69 @@ Counts from `reverse-engineering/extracted/` on `pc-gamer`:
       labels.
 
 ## Implementer report
+
+- `reverse-engineering/scripts/parse_units.py` groups records by internal
+  code, prints source conflicts and unmatched records, and attaches each
+  manual row at most once. Race codes come from the construction config.
+  A name collision requires an exact, unique hit-point match on both sides.
+- `reverse-engineering/scripts/parse_buildings.py` assigns upgrade levels
+  and inherits races from the same-name base record.
+- `reverse-engineering/scripts/test_units.py`, `test_buildings.py`, and
+  `fixtures/{Building.cfg,unit-manual.json}` exercise both parser CLIs with
+  synthetic records and no game data.
+- `hub/server/files.js` and `hub/test/files.test.js` cover the unmatched
+  manual rows. `hub/public/app.js` hides the manual entry when all rows
+  match and adds level, school, owner, and unit code to record labels.
+- `reverse-engineering/notes/units.md` documents the matching rules.
+
+Red runs before each implementation slice (output excerpts):
+
+```text
+FAIL: test_duplicate_code_keeps_sources_and_reports_stat_conflict
+AssertionError: 2 != 1
+
+FAIL: test_manual_rows_follow_race_and_normalized_name
+AssertionError: '100' != '125'
+
+FAIL: test_knight_manual_row_attaches_only_to_matching_hits
+AssertionError: Lists differ: ['AHJX'] != ['AHDX']
+
+FAIL: test_upgrade_levels_inherit_races_from_base_building
+AssertionError: Lists differ: [None, None, None] != [0, 1, 2]
+
+✖ lists only unmatched manual rows and retains them if merged data is missing
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal
+actual: [ { name: 'Knight', Hits: '150', race: 'Humans' }, { name: 'Knight', Hits: '170', race: 'Humans' } ]
+expected: [ { name: 'Knight', Hits: '170', race: 'Humans' } ]
+```
+
+Final fixture and Hub runs (output excerpts):
+
+```text
+python -m unittest -v test_units test_buildings
+test_duplicate_code_keeps_sources_and_reports_stat_conflict ... ok
+test_knight_manual_row_attaches_only_to_matching_hits ... ok
+test_manual_rows_follow_race_and_normalized_name ... ok
+test_upgrade_levels_inherit_races_from_base_building ... ok
+Ran 4 tests in 0.543s
+OK
+
+npm.cmd test
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+```
+
+`node --check hub/public/app.js` passed. The requested full
+`python -m unittest` run from `reverse-engineering/scripts` reported
+`Ran 5 tests` and `FAILED (errors=1)`. The existing `test_combat` module
+raises `FileNotFoundError` for `game-files/wbc2/Battlecry II.exe` during
+discovery on Windows. All four fixture tests passed in that run.
+Regeneration, real-data counts, and visual label verification remain for
+review on `pc-gamer`.
+
+Git could not create the worktree's `index.lock` because access was denied.
+The escalation request was rejected, leaving the implementation, fixtures,
+and report in the worktree pending commits.
 
 ## Review

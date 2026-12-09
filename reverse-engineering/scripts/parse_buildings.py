@@ -73,7 +73,7 @@ def main() -> None:
             rec["description"] = help_text.get(rec["code"], {}).get("desc", "")
             buildings[rec["code"]] = rec
 
-    races, letter_to_race, current = {}, {}, None
+    races, current = {}, None
     for line in cfg_section(cfg, "CONSTRUCTION"):
         if line.startswith("// "):
             current = line[3:].strip()
@@ -81,7 +81,6 @@ def main() -> None:
         m = re.match(r"([A-Z])([01])\s+(.*)", line)
         if not (m and current):
             continue
-        letter_to_race[m.group(1)] = current
         for slot in m.group(3).split():
             tier, code = slot.split(":")
             if code == "----":
@@ -105,6 +104,16 @@ def main() -> None:
         b["upgrades_to"] = [label(c) for c in codes if c.startswith("B")]
         b["improvements"] = [label(c) for c in codes if c.startswith("P")]
         b["requires"] = [label(c) for c in m.group(4).split()[:4] if c != "----"]
+
+    for code, building in buildings.items():
+        building["level"] = 0
+        if not re.fullmatch(r"B[A-Z0-9]{2}[1-9]", code):
+            continue
+        base = buildings.get(code[:3] + "0")
+        if base and base["name"] == building["name"]:
+            building["level"] = int(code[-1])
+            if "races" in base:
+                building["races"] = list(dict.fromkeys(base["races"] + building.get("races", [])))
 
     out = sorted(buildings.values(), key=lambda b: (b.get("races", ["~"])[0], b["code"]))
     (root / "buildings.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
