@@ -77,7 +77,12 @@ export async function productionRoute(pathname, { content, response, json, searc
     return true;
   }
   if (pathname === '/api/assets') {
-    json(response, 200, await scanAssets(content, searchParams.get('race')));
+    const race = searchParams.get('race');
+    if (race !== null && !/^[a-z0-9-]+$/.test(race)) {
+      json(response, 400, { error: 'Invalid race filter' });
+    } else {
+      json(response, 200, await scanAssets(content, race));
+    }
     return true;
   }
   if (pathname !== '/api/update/status') return false;

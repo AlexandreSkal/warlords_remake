@@ -1,5 +1,5 @@
 import { constants } from 'node:fs';
-import { lstat, open, readdir, realpath } from 'node:fs/promises';
+import { lstat, open, opendir, realpath } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
 const assetTypes = new Set((
@@ -23,7 +23,13 @@ const ownerLayouts = [
   [/^(neutral\/(?:units|objects)\/[a-z0-9-]+)\//, path => path.split('/').at(-1) + '.json', path => '/world/' + path],
 ];
 
-const maxModelMetadata = 8 * 1024 * 1024;
+const maxModelMetadata = 1024 * 1024;
+const maxDepth = 8;
+const maxFiles = 2000;
+const cacheMs = 10_000;
+const cache = new Map();
+const inaccessible = error => ['EACCES', 'EPERM'].includes(error.code);
+const skippable = error => inaccessible(error) || ['ENOENT', 'ENOTDIR', 'ELOOP'].includes(error.code);
 
 async function readModelMetadata(file, type, size) {
   let offset = 0;
@@ -37,8 +43,8 @@ async function readModelMetadata(file, type, size) {
     offset = header.length;
     length = header.readUInt32LE(12);
   }
-  if (length > maxModelMetadata) return { triangles: null, clips: [], validation: 'metadata too large' };
   if (offset + length > size) throw new Error('Incomplete model metadata');
+  if (length > maxModelMetadata) return { triangles: null, clips: [], validation: 'metadata too large' };
   const metadata = Buffer.alloc(length);
   const { bytesRead } = await file.read(metadata, 0, length, offset);
   if (bytesRead !== length) throw new Error('Incomplete model metadata');
@@ -76,7 +82,8 @@ async function inspect(root, path, type) {
     let metadata;
     try {
       metadata = await readModelMetadata(file, type, stat.size);
-    } catch {
+    } catch (error) {
+      if (inaccessible(error)) return null;
       metadata = { ...defaults, validation: 'invalid' };
     }
     return { path, type, size, ...metadata };
@@ -85,29 +92,38 @@ async function inspect(root, path, type) {
   }
 }
 
-export async function scanAssets(root, race) {
+async function scanContentTree(root) {
   const files = new Set();
+  let truncated = false;
   async function walk(parts) {
-    const entries = await readdir(join(root, ...parts), { withFileTypes: true });
-    for (const entry of entries) {
-      if (entry.name.startsWith('.')) continue;
-      const next = [...parts, entry.name];
-      if (entry.isDirectory()) await walk(next);
-      else if (entry.isFile()) files.add(next.join('/'));
+    try {
+      const directory = await opendir(join(root, ...parts));
+      for await (const entry of directory) {
+        if (entry.name.startsWith('.')) continue;
+        const next = [...parts, entry.name];
+        if (entry.isDirectory()) {
+          if (parts.length === maxDepth) truncated = true;
+          else if (await walk(next)) return true;
+        } else if (entry.isFile()) {
+          if (files.size === maxFiles) {
+            truncated = true;
+            return true;
+          }
+          files.add(next.join('/'));
+        }
+      }
+    } catch (error) {
+      if (!skippable(error)) throw error;
     }
+    return false;
   }
-  try {
-    root = await realpath(root);
-    await walk([]);
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-  }
+  await walk([]);
   const assets = [];
   for (const path of [...files].sort()) {
     const type = extname(path).slice(1).toLowerCase();
-    if (!assetTypes.has(type) || (race && path.split('/').slice(0, 2).join('/') !== 'races/' + race)) continue;
+    if (!assetTypes.has(type)) continue;
     const asset = await inspect(root, path, type).catch(error => {
-      if (['ENOENT', 'ENOTDIR', 'ELOOP'].includes(error.code)) return null;
+      if (skippable(error)) return null;
       throw error;
     });
     if (!asset) continue;
@@ -117,5 +133,36 @@ export async function scanAssets(root, race) {
     asset.owner = files.has(descriptor) ? { path: descriptor, url: layout[2]?.(directory) ?? null } : null;
     assets.push(asset);
   }
-  return assets;
+  return { assets, truncated };
+}
+
+export async function scanAssets(root, race) {
+  try {
+    root = await realpath(root);
+  } catch (error) {
+    if (skippable(error)) return { assets: [], truncated: false };
+    throw error;
+  }
+  const now = Date.now();
+  for (const [tree, entry] of cache) {
+    if (entry.expires <= now) cache.delete(tree);
+  }
+  let cached = cache.get(root);
+  if (!cached) {
+    cached = { expires: Infinity };
+    cached.result = scanContentTree(root).then(result => {
+      cached.expires = Date.now() + cacheMs;
+      return result;
+    }, error => {
+      cache.delete(root);
+      throw error;
+    });
+    cache.set(root, cached);
+  }
+  const result = await cached.result;
+  if (race === null || race === undefined) return result;
+  return {
+    ...result,
+    assets: result.assets.filter(asset => asset.path.startsWith('races/' + race + '/')),
+  };
 }

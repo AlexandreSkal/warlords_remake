@@ -158,6 +158,7 @@ export async function onUpdateRequested({ timestamp }, {
       });
     }
     await saveSnapshot?.(snapshot);
+    lastResult = null;
     deferredCountForStatus = deferredCount;
     logFileForStatus = null;
     const logFile = await startClaude(snapshot, comments, launch, contentDirectory).catch(error => {

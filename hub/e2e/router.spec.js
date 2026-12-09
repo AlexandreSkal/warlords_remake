@@ -85,6 +85,10 @@ test('new pages fit a 360 by 640 viewport', async ({ page }) => {
       const main = page.getByRole('main');
       await expect(main.getByRole('heading', { name: title, level: 1, exact: true })).toBeVisible();
       if (stub) await expect(main.getByRole('region', { name: 'Empty state' })).toBeVisible();
+      if (url === '/production/playtests/skirmish') {
+        await expect(main.getByRole('region', { name: 'Playtest details' })
+          .getByText('Playtest not found in content/playtests/.', { exact: true })).toBeVisible();
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     });
   }

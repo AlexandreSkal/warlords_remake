@@ -360,6 +360,26 @@ test('validation reports the configured content and hides unexpected errors', { 
   assert.deepEqual(await failure.json(), { error: 'Unable to load Hub data. Check the server log.' });
 });
 
+test('a new Update clears the previous result while running', { timeout: 10000 }, async t => {
+  const { root, server, request, update } = await startHub(t, [feedbackFixture], fixtureLauncher);
+  const launched = once(server, 'message');
+  const { logFile } = await (await update()).json();
+  await launched;
+  server.send('finish');
+  await validationLog(root, logFile, t.signal);
+  assert.equal((await (await request('/api/update/status')).json()).lastResult, 'succeeded');
+
+  const relaunched = once(server, 'message');
+  const second = await update();
+  assert.equal(second.status, 200);
+  await relaunched;
+  const status = await (await request('/api/update/status')).json();
+  assert.equal(status.state, 'running');
+  assert.equal(status.lastResult, null);
+  server.send('finish');
+  await validationLog(root, (await second.json()).logFile, t.signal);
+});
+
 test('Update status reports idle, active batch, and completion', { timeout: 10000 }, async t => {
   const comments = Array.from({ length: 21 }, (_, index) => ({
     ...feedbackFixture,

@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { announce } from '../components/comments.js';
+import { announce, refreshFeedback } from '../components/comments.js';
 import { restoreClosedTasks } from '../components/task-board.js';
 import { button, el, main } from '../dom.js';
 
@@ -11,7 +11,7 @@ const outcomes = {
 
 function updatePanel() {
   const header = document.querySelector('#update');
-  const status = el('p', { role: 'status' }, 'Checking Update status...');
+  const status = el('p', { role: 'status' }, 'Checking Update status…');
   const log = el('p', { hidden: '' });
   const control = button('Update', submit, { disabled: '' });
   header.disabled = true;
@@ -35,8 +35,8 @@ function updatePanel() {
       const messages = [running ? 'Update running.' : remaining
         ? 'Update cooling down until ' + new Date(retryAfter).toLocaleTimeString() + '.' : 'Update idle.',
       outcomes[lastResult]];
-      if (deferredCount) messages.push(deferredCount + (deferredCount === 1
-        ? ' pending comment deferred.' : ' pending comments deferred.'));
+      if (deferredCount) messages.push('Last Update deferred ' + deferredCount + (deferredCount === 1
+        ? ' pending comment.' : ' pending comments.'));
       const description = messages.filter(Boolean).join(' ');
       if (status.textContent !== description) status.textContent = description;
       log.hidden = !logFile;
@@ -49,7 +49,13 @@ function updatePanel() {
       status.textContent = 'Could not load Update status.';
       disable(submitting);
     } finally {
-      if (id === requestId) timer = setTimeout(readStatus, interval);
+      if (id === requestId) {
+        const poll = () => {
+          if (document.hidden) timer = setTimeout(poll, interval);
+          else void readStatus();
+        };
+        timer = setTimeout(poll, interval);
+      }
     }
   }
 
@@ -65,14 +71,17 @@ function updatePanel() {
       if (response.status === 429) {
         const seconds = Number(response.headers.get('Retry-After'));
         announce(seconds > 0 ? 'Update cooling down. Try again in ' + seconds + ' seconds.' : result.error);
+      } else if (response.ok) {
+        const count = result.pendingIds.length;
+        announce('Update request saved with ' + count + (count === 1 ? ' pending comment.' : ' pending comments.'));
       } else {
-        announce(response.ok ? result.message : result.error);
+        announce(result.error);
       }
     } catch {
       announce('Could not request an Update.');
     } finally {
       submitting = false;
-      await readStatus();
+      await Promise.allSettled([readStatus(), refreshFeedback()]);
     }
   }
 
