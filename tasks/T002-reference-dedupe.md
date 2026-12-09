@@ -1,7 +1,7 @@
 ---
 id: T002
 title: Remove duplicate and wrongly matched records from the WBC2 reference
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T002-reference-dedupe
@@ -228,6 +228,44 @@ authorization for the one-line change to use the flattened index.
 The sandbox denied creation of the current worktree's Git index lock.
 The verified changes and this report are in the worktree for the
 coordinator to commit.
+
+### Changes round 2
+
+- `hub/server/index.js` validates manual feedback targets by the original
+  `manual_index`. It uses the existing manual rows filtered by index, name,
+  and race.
+- `hub/test/files.test.js` posts feedback to a temporary Hub with synthetic
+  rows. The API accepts row 1 after row 0 matches and rejects row 0 as an
+  unmatched-manual target. A stale match from a different race leaves row 1
+  available for feedback.
+
+Red run (`node --test --test-name-pattern 'accepts feedback' test/files.test.js`):
+
+```text
+accepts feedback on the original manual index after an earlier row matches
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+400 !== 201
+tests 1
+pass 0
+fail 1
+```
+
+Green run (`npm.cmd test` in `hub/`):
+
+```text
+accepts feedback on the original manual index after an earlier row matches
+tests 5
+pass 5
+fail 0
+```
+
+`py -m unittest -v` in `reverse-engineering/scripts/` returned
+`No installed Python found!`. The sandbox blocked the temporary Python
+download, and the approval request failed. The Python suite remains
+unverified for this round.
+
+Git could not create the worktree's `index.lock` (permission denied).
+The code, test, and report are in the worktree for the coordinator to commit.
 
 ## Review
 
