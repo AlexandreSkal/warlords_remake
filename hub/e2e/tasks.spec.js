@@ -22,6 +22,8 @@ test('the task board groups tasks and restores Closed after a click and reload',
   await closed.click();
   await expect(card).toBeHidden();
   await page.reload();
+  await expect(closed).toBeVisible();
+  await expect(card).toBeAttached();
   await expect(card).toBeHidden();
 });
 
@@ -44,6 +46,8 @@ test('Closed opens with the keyboard when localStorage is unavailable', async ({
   await page.keyboard.press('Enter');
   await expect(card).toBeVisible();
   await page.reload();
+  await expect(closed).toBeVisible();
+  await expect(card).toBeAttached();
   await expect(card).toBeHidden();
 });
 

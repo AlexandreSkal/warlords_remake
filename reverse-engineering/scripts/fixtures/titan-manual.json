@@ -1,0 +1,5 @@
+[
+  {"race": "Humans", "units": [{"name": "Golden Guardian", "Type": "Titan", "Hits": "900", "Combat": "40"}]},
+  {"race": "Dwarves", "units": [{"name": "Mountain Guardian", "Type": "Titan", "Hits": "900"}]},
+  {"race": "Allies", "units": [{"name": "Spare", "Type": "Titan", "Hits": "900"}]}
+]

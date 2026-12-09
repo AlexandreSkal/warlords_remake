@@ -112,7 +112,7 @@ def read_unit_races(text):
     for code, letters in memberships.items():
         for letter in letters:
             if letter not in race_names:
-                print(f"warning: unknown faction letter {letter} for {code}")
+                print(f"[units] unknown faction letter {letter} for {code}")
     return {code: [race_names[letter] for letter in letters if letter in race_names]
             for code, letters in memberships.items()}
 
@@ -120,34 +120,63 @@ def read_unit_races(text):
 def attach_manual(merged, manual_rows):
     manual = defaultdict(list)
     for index, (race, row) in enumerate(manual_rows):
-        manual[unit_key(race, row["name"])].append(index)
+        is_titan = row.get("Type") == "Titan"
+        manual[is_titan, unit_key(race, "" if is_titan else row["name"])].append(index)
 
     reasons = Counter()
     matched = {}
-    for key, indexes in manual.items():
+    for (is_titan, key), indexes in manual.items():
         race, _ = manual_rows[indexes[0]]
-        same_name = [unit for unit in merged if unit_key(race, unit["name"]) == key]
+        same_name = [unit for unit in merged if (
+            re.fullmatch(r"AT[A-Z]X", unit["code"]) if is_titan
+            else unit_key(race, unit["name"]) == key
+        )]
         candidates = [unit for unit in same_name
                       if any(race_key(member) == key[0] for member in unit["races"])]
         reason = "race and name"
-        if race.casefold() in SPECIAL_GROUPS:
+        if not is_titan and race.casefold() in SPECIAL_GROUPS:
             candidates, reason = same_name, "manual group and name"
         if not candidates:
             reasons["no eligible race" if same_name else "no name candidate"] += len(indexes)
             continue
-        pairs = list(match_rows(candidates, indexes, manual_rows))
+        matcher = match_titans if is_titan else match_rows
+        pairs = list(matcher(candidates, indexes, manual_rows))
         if pairs:
-            reasons[reason if len(candidates) == len(indexes) == 1 else "unique hits"] += len(pairs)
+            if is_titan:
+                reason = "titan faction and stats"
+            elif len(candidates) != 1 or len(indexes) != 1:
+                reason = "unique hits"
+            reasons[reason] += len(pairs)
         unresolved = sorted(set(indexes) - {index for _, index in pairs})
         if unresolved:
             reasons["unresolved collision"] += len(unresolved)
             codes = sorted(unit["code"] for unit in candidates)
-            print(f"ambiguous {race} / {key[1]}: units={codes} rows={unresolved}")
+            print(f"[units] ambiguous {race} / {key[1]}: units={codes} rows={unresolved}")
         for unit, index in pairs:
             group, row = manual_rows[index]
             unit["manual_by_race"][group] = {**row, "manual_index": index}
             matched[index] = unit
     return matched, reasons
+
+
+def match_titans(units, indexes, manual_rows):
+    candidates_by_index = {}
+    rows_by_code = Counter()
+    for index in indexes:
+        _, row = manual_rows[index]
+        stats = {field: leading_int(row.get(FIELDS[field][1]))
+                 for field in ("hits", "combat", "speed", "damage")}
+        if stats["hits"] is None:
+            continue
+        candidates = [unit for unit in units if all(
+            value is None or unit[field] == value for field, value in stats.items()
+        )]
+        candidates_by_index[index] = candidates
+        rows_by_code.update(unit["code"] for unit in candidates)
+
+    for index, candidates in candidates_by_index.items():
+        if len(candidates) == 1 and rows_by_code[candidates[0]["code"]] == 1:
+            yield candidates[0], index
 
 
 def match_rows(units, indexes, manual_rows):
@@ -172,26 +201,30 @@ def main() -> None:
     races = read_unit_races(cfg)
     groups = json.loads((root / "units.json").read_text(encoding="utf-8"))
     manual_rows = [(group["race"], row) for group in groups for row in group["units"]]
-    by_code, mismatches = {}, []
+    by_code = defaultdict(dict)
     for path in sorted((root / "xcr" / "GameData").iterdir(), key=lambda path: path.name):
-        if path.suffix.lower() != ".arm":
-            continue
-        unit = parse_record(path.read_bytes())
-        code = unit["code"]
-        if code in by_code:
-            kept = by_code[code]
-            for field, value in unit.items():
+        if path.suffix.lower() == ".arm":
+            unit = parse_record(path.read_bytes())
+            by_code[unit["code"]][path.name] = unit
+
+    merged, mismatches = [], []
+    for code, sources in by_code.items():
+        filename = next((name for name in sources if Path(name).stem.lower() == code.lower()),
+                        next(iter(sources)))
+        kept = sources[filename]
+        alternates = {}
+        for name, source in sources.items():
+            if name == filename:
+                continue
+            alternates[name] = source["raw"]
+            for field, value in source.items():
                 if field != "raw" and value != kept[field]:
-                    print(f"  duplicate {code} {field}: "
-                          f"{kept['file']}={kept[field]}, {path.name}={value}")
-            if unit["raw"] != kept["raw"]:
-                print(f"warning: duplicate {code} raw differs: {kept['file']}, {path.name}")
-            kept["files"].append(path.name)
-            continue
-        unit["file"] = path.name
-        unit["files"] = [path.name]
-        by_code[code] = unit
-    merged = list(by_code.values())
+                    print(f"[units] duplicate {code} {field}: {filename}={kept[field]}, {name}={value}")
+            if source["raw"] != kept["raw"]:
+                print(f"[units] duplicate {code} raw differs: {filename}, {name}")
+        merged.append({**kept, "file": filename, "files": list(sources)})
+        if alternates:
+            merged[-1]["raw_by_file"] = alternates
     for unit in merged:
         unit["races"] = races.get(unit["code"], [])
         unit["manual_by_race"] = {}

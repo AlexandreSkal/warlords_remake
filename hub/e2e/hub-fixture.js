@@ -10,7 +10,8 @@ const hub = fileURLToPath(new URL('../', import.meta.url));
 const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 
 export const test = base.extend({
-  hub: [async ({}, use) => {
+  referenceFixture: ['reference', { option: true, scope: 'worker' }],
+  hub: [async ({ referenceFixture }, use) => {
     const root = await mkdtemp(join(tmpdir(), 'warlords-e2e-'));
     let server;
     let exited;
@@ -39,7 +40,7 @@ export const test = base.extend({
           HUB_PORT: '0',
           HUB_CONTENT_DIR: content,
           HUB_TASKS_DIR: tasks,
-          HUB_REFERENCE_DIR: join(root, 'reference'),
+          HUB_REFERENCE_DIR: join(root, referenceFixture),
         },
         stdio: ['ignore', 'pipe', 'pipe'],
       });

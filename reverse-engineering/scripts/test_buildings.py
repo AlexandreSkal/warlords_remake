@@ -39,8 +39,10 @@ class BuildingTests(unittest.TestCase):
     def test_mine_levels_follow_the_known_suffix_without_production_edges(self):
         records = {f"{prefix}{level}": "Mine" for prefix in ("BRC", "BRG", "BRM", "BRS")
                    for level in range(3)}
-        buildings, _ = self.run_parser(records)
+        buildings, _ = self.run_parser({**records, "BRG3": "Mine"})
         self.assertEqual([buildings[code]["level"] for code in records], [0, 1, 2] * 4)
+        self.assertEqual(buildings["BRG3"]["level"], 0)
+        self.assertFalse(buildings["BRG3"]["upgrade_chain"])
 
     def test_upgrade_levels_inherit_races_from_base_building(self):
         buildings, _ = self.run_parser({
@@ -68,5 +70,5 @@ class BuildingTests(unittest.TestCase):
             {"BKP0": "Keep", "BKP1": "Fort", "BKP2": "Citadel", "BZZ0": "Tower"},
             "BZZ0 D 0:BKP2 | ---- ---- ---- ----\n",
         )
-        self.assertIn("second upgrade parent for BKP2: BZZ0 (keeping BKP1)", output)
+        self.assertIn("[buildings] second upgrade parent for BKP2: BZZ0 (keeping BKP1)", output)
         self.assertEqual(buildings["BKP2"]["level"], 2)

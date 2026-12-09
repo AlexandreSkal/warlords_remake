@@ -77,7 +77,14 @@ async function validTarget(target) {
     const index = Number(match[2]);
     const { rows } = await loadReference(reference, dataset, index);
     const row = dataset === 'manual' ? rows[0] : rows[index];
-    return !!row && (target.field === null || Object.hasOwn(row, target.field));
+    if (!row) return false;
+    const manualPrefix = 'manual_by_race.';
+    if (dataset === 'units' && target.field?.startsWith(manualPrefix)) {
+      const entry = row.manual_by_race;
+      const group = target.field.slice(manualPrefix.length);
+      return !!entry && Object.hasOwn(entry, group) && Number.isInteger(entry[group]?.manual_index);
+    }
+    return target.field === null || Object.hasOwn(row, target.field);
   }
   return target.field === null && ['content/', 'content/races/', 'content/worlds/', 'content/models/', 'reverse-engineering/extracted/'].includes(target.path);
 }
