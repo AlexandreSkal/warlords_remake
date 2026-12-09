@@ -77,3 +77,12 @@ Close the deferred and should-fix items from the T030 review.
     `hub/server/models/` (models stay pure) and `chartPoints` into
     `progression-model.js`.
 
+### From the T021 review
+
+15. Schema: a draft region may have `map: null` (the page already shows
+    "<name> (no map)"); decide for non-draft regions and test it.
+16. `world-route.js`: a neutral file that is valid JSON but not a plain
+    object is skipped with a warning; the API returns a `skipped` list and
+    the neutral page shows it. "(no map)" as plain text after the region
+    link.
+
