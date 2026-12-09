@@ -1,7 +1,7 @@
 ---
 id: T019
 title: Building page with levels and race tech tree
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T019-hub-building-tech-tree
@@ -11,7 +11,7 @@ scope: [hub/server/schema/**, hub/public/pages/{building,tech-tree}.js, hub/serv
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -218,3 +218,10 @@ changes. Fix:
 
 Later (not now): empty states naming schema and task, research per item,
 animation expected-set, Shared badge style, level numbering note.
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve**. Rebased on main
+(T020 merged; `router.spec.js` conflict resolved keeping both sides).
+pc-gamer: npm test 79/79, e2e 63/63 x3, validate-content clean.
+critic-ui and critic-gameplay approve (items 1-6 fixed). Later items and
+nits (research-gated units, Shared badge, redraw on zoom, empty states,
+research per item, animation set) moved to T031.
