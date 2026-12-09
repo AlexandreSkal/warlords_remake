@@ -1,7 +1,7 @@
 ---
 id: T019
 title: Building page with levels and race tech tree
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T019-hub-building-tech-tree
@@ -52,3 +52,71 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
   once per race; symlinks under `content/` give a warning.
 - Add `hub/server/schema/**` and `hub/test/**` to this task's scope for
   these changes.
+
+## Implementer report
+
+Resumed the implementation from WIP commit `59f1ed7` on the task branch.
+
+- `hub/public/pages/building.js` shows level tabs, model and animation
+  information, costs and field comments, unlocks, and WBC2 building links.
+  Requirements use the race tree to link resolved gates and flag missing ones.
+- `hub/public/pages/tech-tree.js` shows dependency edges on desktop and a
+  tier list on phones, with the WBC2 tree in an independent panel.
+- `hub/server/tech-tree.js` builds the race graph and serves the race tree,
+  WBC2 tree, and building GLBs. `hub/server/index.js` has one import and
+  one dispatch line for these routes. Review may need to reconcile that
+  registration with parallel tasks.
+- `hub/server/schema/{index,read-content}.js` follows research and lower
+  level prerequisites for tier, recognizes hero tags, checks for a positive
+  published unit cost, reports local research duplicates once, and warns
+  about skipped symlinks.
+- `hub/test/building-tech-tree.test.js` covers tier and graph dependencies,
+  including shared buildings across races. `hub/e2e/building-tech-tree.spec.js`
+  covers keyboard switching, the nested comment, missing gates, and overflow
+  at 360 × 640. Fixtures are in `hub/e2e/fixtures/content/buildings/shared/hall/building.json`
+  and `hub/e2e/fixtures/content/races/rangers/race.json`.
+  `hub/e2e/router.spec.js` checks the live pages and retains a direct visit
+  to the empty building page using an unrecorded building.
+
+Failing output. The tier test was replayed against the schema from `main`
+in a temporary directory. The Playwright assertion ran on the WIP before
+the requirement rendering change.
+
+```text
+✖ research and lower building prerequisites contribute to derived tier
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 4
+ℹ fail 1
+
+Locator: getByRole('main').getByRole('tabpanel', { name: 'Level 2' }).getByText('Unresolved requirement: missing@3')
+Expected: visible
+Error: element(s) not found
+1 failed
+```
+
+Passing output from `hub/`.
+
+```text
+npm test
+ℹ tests 70
+ℹ pass 68
+ℹ fail 0
+ℹ skipped 2
+
+npm run test:e2e -- --workers=3
+1 skipped
+42 passed (55.9s)
+
+npm run validate-content
+{ "errors": [], "warnings": [], "validatedFiles": 10 }
+```
+
+Playwright used Chromium in a temporary browser cache. The three skips
+are existing platform-dependent tests. Live WBC2 extraction and building
+GLBs remain to be checked on pc-gamer. Building history and shared building
+links from the race overview would require changes to the existing Changes
+endpoint and race page, respectively.
+
+Git could not stage the resumed work in the sandbox. Creating
+`.git/worktrees/warlords-T019/index.lock` failed with `Permission denied`.
+The resumed changes and report are left in the worktree.

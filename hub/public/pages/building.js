@@ -51,6 +51,24 @@ function levelModel(building, level, field, panel) {
   }, 'Could not load the model.', { startLabel: 'View model' });
 }
 
+function levelRequirements(building, level, field, race) {
+  if (!Array.isArray(level.requires) || !level.requires.length) {
+    return entitySection(building, 'Requirements', field, null);
+  }
+  const url = '/races/' + race + '/tech-tree';
+  const panel = asyncPanel('Requirements', commentButton(building.path, field, building.name + ' ' + field), async () => {
+    const { nodes } = await api('/api/tech-tree?race=' + encodeURIComponent(race));
+    const byId = new Map(nodes.map(node => [node.id, node]));
+    return list(level.requires.map(requirement => {
+      const node = byId.get(requirement);
+      return node ? link(node.label, node.href ?? url + '#tech-node-' + node.id)
+        : el('span', { class: 'task-error' }, 'Unresolved requirement: ' + requirement);
+    }));
+  }, 'Could not load requirements.');
+  panel.id = field;
+  return panel;
+}
+
 function levelSelector(building, data, race) {
   const levels = (Array.isArray(building.levels) ? building.levels : [])
     .map((level, index) => ({ level, index }))
@@ -84,7 +102,8 @@ function levelSelector(building, data, race) {
         return el('div', { class: 'stat', id: field }, el('dt', {}, resource), el('dd', {}, display(amount)),
           commentButton(building.path, field, building.name + ' ' + field));
       })) : null),
-      ...Object.entries({ buildTime: 'Build time', hits: 'Hits', armor: 'Armor', requires: 'Requirements', research: 'Research' })
+      levelRequirements(building, level, prefix + 'requires', race),
+      ...Object.entries({ buildTime: 'Build time', hits: 'Hits', armor: 'Armor', research: 'Research' })
         .map(([field, title]) => entitySection(building, title, prefix + field,
           level[field] == null ? null : display(level[field]))),
       entitySection(building, 'Units unlocked', null, unlocked.length ? list(unlocked.map(unit =>
@@ -114,7 +133,7 @@ export default async function render({ race, building: id }) {
   const owner = data.races.find(record => record.id === race);
   const building = data.buildings.find(record => record.race === race && record.id === id) ??
     (owner?.sharedBuildings?.includes(id) && data.buildings.find(record => !record.race && record.id === id));
-  if (!building && owner) return missing('Race', '/races/' + race);
+  if (!owner && data.races.length) return missing('Races', '/races');
   if (!building) return emptyPage({ title: 'Building', subject: 'building data',
     path: 'content/races/' + race + '/buildings/' + id + '/building.json', task: 'T019', reference: 'buildings' });
   heading(building.name, building.path, building.draft);

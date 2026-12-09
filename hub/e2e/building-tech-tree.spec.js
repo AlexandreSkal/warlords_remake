@@ -16,6 +16,7 @@ test('the shared building changes level by arrow and saves a nested cost comment
   await expect(tabs.getByRole('tab', { name: 'Level 2', selected: true })).toBeFocused();
   const panel = main.getByRole('tabpanel', { name: 'Level 2' });
   await expect(panel.getByText('working', { exact: true })).toBeVisible();
+  await expect(panel.getByText('Unresolved requirement: missing@3')).toBeVisible();
   await panel.getByRole('button', { name: 'Comment on Watch Hall levels.1.cost.gold' }).click();
   const dialog = page.getByRole('dialog', { name: 'Feedback' });
   await dialog.getByLabel('Comment', { exact: true }).fill('Review the Watch Hall upgrade cost.');
