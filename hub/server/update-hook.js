@@ -107,6 +107,14 @@ ${payload}
   }
 }
 
+export function selectUpdateBatch(comments, racePaths) {
+  const races = new Set(racePaths);
+  const pending = comments.filter(({ status, target }) => status === 'pending' && !target?.unresolved &&
+    (designTarget.test(target?.path) || races.has(target?.path)))
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+  return { batch: pending.slice(0, batchLimit), deferredCount: Math.max(0, pending.length - batchLimit) };
+}
+
 export async function onUpdateRequested({ timestamp }, {
   launch = spawn, saveSnapshot, feedbackDirectory = join(root, 'content', 'feedback'),
 } = {}) {
@@ -117,12 +125,8 @@ export async function onUpdateRequested({ timestamp }, {
     const feedback = (await readFeedback(feedbackDirectory)).filter(comment => comment.status === 'pending');
     const legacyPaths = feedback.some(comment => legacyRace.test(comment.target?.path))
       ? (await loadContent(contentDirectory)).races.map(race => race.path) : [];
-    const pending = feedback
-      .filter(comment => !comment.target?.unresolved &&
-        (designTarget.test(comment.target?.path) || legacyPaths.includes(comment.target?.path)))
-      .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
-    const comments = pending.slice(0, batchLimit)
-      .map(({ id, target, text, suggestion }) => ({ id, target, text, suggestion }));
+    const { batch, deferredCount } = selectUpdateBatch(feedback, legacyPaths);
+    const comments = batch.map(({ id, target, text, suggestion }) => ({ id, target, text, suggestion }));
     const snapshot = { timestamp, pendingIds: comments.map(comment => comment.id) };
     if (!comments.length) {
       running = false;
@@ -138,7 +142,6 @@ export async function onUpdateRequested({ timestamp }, {
     }
     await saveSnapshot?.(snapshot);
     const logFile = await startClaude(snapshot, comments, launch, contentDirectory);
-    const deferredCount = pending.length - comments.length;
     const message = deferredCount
       ? `Update started. Pending comments deferred: ${deferredCount}.`
       : 'Update started.';

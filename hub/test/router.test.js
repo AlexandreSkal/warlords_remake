@@ -7,6 +7,7 @@ import { createInterface } from 'node:readline';
 import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { matchRoute } from '../public/router.js';
+import { routes } from '../public/routes.js';
 
 const paths = {
   '/': 'home',
@@ -88,9 +89,12 @@ test('route parameters preserve IDs and the reference index', () => {
   assert.deepEqual(matchRoute('/reference/spells/air/7').params, { dataset: 'spells', key: 'air/7' });
 });
 
-test('every route has a page module with a default renderer', async () => {
-  for (const id of new Set(Object.values(paths))) {
-    if (id === 'missing') continue;
+test('every page route has a default renderer and legacy redirects declare their destination', async () => {
+  const legacy = new Set(['design', 'legacy-races', 'legacy-race', 'legacy-unit', 'levels',
+    'models', 'knowledge', 'legacy-tasks', 'production']);
+  for (const [id, , redirect] of routes) {
+    assert.equal(typeof redirect === 'function', legacy.has(id), id);
+    if (redirect) continue;
     const source = await readFile(new URL('../public/pages/' + id + '.js', import.meta.url), 'utf8');
     assert.match(source, /export default/, id);
   }

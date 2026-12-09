@@ -96,11 +96,12 @@ test('an unknown HTML page displays the missing page in the Hub shell', async ({
   await expect(page.getByRole('link', { name: 'Warlords Hub', exact: true })).toBeVisible();
 });
 
-test('every route module exports a renderer in the browser', async ({ page }) => {
+test('every page route module exports a renderer in the browser', async ({ page }) => {
   expect((await page.goto('/')).status()).toBe(200);
   const missing = await page.evaluate(async () => {
     const { routes } = await import('/routes.js');
-    const results = await Promise.all(routes.map(async ([id]) => {
+    const pages = routes.filter(([, , redirect]) => !redirect);
+    const results = await Promise.all(pages.map(async ([id]) => {
       try {
         const module = await import('/pages/' + id + '.js');
         return typeof module.default === 'function' ? null : id;
