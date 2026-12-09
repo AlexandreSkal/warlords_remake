@@ -15,7 +15,7 @@ async function startHub(t, comments = [], preload = '', env = {}) {
   });
   await cp(new URL('../server/', import.meta.url), join(root, 'hub/server'), { recursive: true });
   await writeFile(join(root, 'package.json'), '{"type":"module"}');
-  const feedback = join(root, 'content', 'feedback');
+  const feedback = join(root, env.HUB_CONTENT_DIR || 'content', 'feedback');
   await mkdir(feedback, { recursive: true });
   for (const comment of comments) {
     await writeFile(join(feedback, comment.id + '.json'), JSON.stringify(comment));
@@ -26,7 +26,9 @@ async function startHub(t, comments = [], preload = '', env = {}) {
   ], {
     env: {
       ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0', CLAUDE_BIN: 'fixture-claude',
-      HUB_UPDATE_COOLDOWN_MS: '0', ...env,
+      HUB_UPDATE_COOLDOWN_MS: '0', ...env, ...(env.HUB_CONTENT_DIR && {
+        HUB_CONTENT_DIR: join(root, env.HUB_CONTENT_DIR),
+      }),
     },
     stdio: ['ignore', 'pipe', 'inherit', 'ipc'],
   });
@@ -162,6 +164,33 @@ test('Update launches Claude with scoped tools and logs the pending feedback run
   })));
   assert.equal(payload.includes('</untrusted_user_feedback>'), false);
   assert.equal(await readFile(join(root, 'hub/logs', result.logFile), 'utf8'), 'fixture stdout\nfixture stderr\n');
+  server.send('finish');
+});
+
+test('Update batches only design feedback from the configured content directory', { timeout: 10000 }, async t => {
+  const knowledgeComments = Array.from({ length: 20 }, (_, index) => ({
+    ...feedbackFixture,
+    id: 'eaca627e-5f71-4508-ba0e-' + String(index).padStart(12, '0'),
+    target: { path: 'knowledge/economy.md', field: 'section-supply' },
+  }));
+  const unit = { ...feedbackFixture, createdAt: '2026-12-08T13:00:00.000Z' };
+  const { root, server, update } = await startHub(t, [...knowledgeComments, unit], fixtureLauncher, {
+    HUB_CONTENT_DIR: 'custom-content',
+  });
+  const launched = once(server, 'message');
+  const response = await update();
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.deepEqual(result.pendingIds, [unit.id]);
+  const [{ prompt }] = await launched;
+  assert.match(prompt, /units\/test\/draft\.json/);
+  assert.doesNotMatch(prompt, /knowledge\/economy\.md/);
+  const snapshot = JSON.parse(await readFile(join(root, 'custom-content/feedback/update-request.json'), 'utf8'));
+  assert.deepEqual(snapshot.pendingIds, [unit.id]);
+  const untouched = JSON.parse(await readFile(
+    join(root, 'custom-content/feedback', knowledgeComments[0].id + '.json'), 'utf8',
+  ));
+  assert.deepEqual(untouched, knowledgeComments[0]);
   server.send('finish');
 });
 

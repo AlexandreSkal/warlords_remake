@@ -110,7 +110,7 @@ test('the board exposes owner actions and collapses closed tasks, with escaped t
   const page = await detail.text();
   assert.match(page, /<title>T010 · Active work · Warlords Hub<\/title>/);
   assert.match(page, /<th scope="row">depends_on<\/th><td>T002, T009<\/td>/);
-  assert.match(page, /<pre[^>]*>[\s\S]*&lt;script&gt;alert\("fixture"\)&lt;\/script&gt; &amp; text[\s\S]*<\/pre>/);
+  assert.match(page, /<p>Line one &lt;script&gt;alert\("fixture"\)&lt;\/script&gt; &amp; text<\/p>/);
   assert.doesNotMatch(page, /<script>alert\("fixture"\)<\/script>/);
   const missing = await fetch(origin + '/tasks/T999');
   assert.equal(missing.status, 404);

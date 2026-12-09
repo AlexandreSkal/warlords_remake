@@ -49,12 +49,44 @@ For models, export standard glTF 2.0 from Blender without optional geometry or t
 
 The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime. It expands grouped manual units into rows carrying their race and uses the available keys as table columns. Open a record to inspect its fields. The `raw` field is collapsed in details and omitted from tables and comparisons.
 
+## Game structure
+
+Open **Game structure** at `/knowledge`. The index groups pages by area
+and sorts each group by numeric order. Each page shows its draft status
+when applicable, a table of contents, and comment buttons for the whole
+page and its headings.
+
+Add UTF-8 files under `../content/knowledge/`. Use lowercase letters,
+digits, and single hyphens in the filename. The filename without `.md`
+is the page ID. Start the file with this front matter:
+
+```yaml
+---
+title: Economy and resources
+area: Systems
+order: 1
+status: draft
+---
+```
+
+Use `draft` or `reviewed` for the status. The bundled renderer supports
+headings, paragraphs, flat lists, emphasis, code, and links. Raw HTML is
+shown as text. Link destinations are limited to HTTP(S), root-relative
+paths, and fragments.
+
+Use `GET /api/knowledge` for the index and `GET /api/knowledge/<id>` for
+page metadata, rendered HTML, and heading IDs. Feedback targets use
+`knowledge/<id>.md` with a null field for the page or the generated heading
+ID for a section. Knowledge comments are available for manual review.
+`HUB_CONTENT_DIR` can point the server at an isolated content directory
+for testing, including where it reads and writes feedback.
+
 ## Tasks
 
 Open **Tasks** in the navigation to browse the read-only board. It shows
 owner actions, work in progress, and open tasks above the collapsed Closed
 group. The browser remembers whether Closed was expanded. Open an ID to
-see its fields and the original Markdown as text.
+see its fields and the body rendered with the same Markdown renderer.
 
 The board reads `../tasks/T<digits>-<slug>.md` directly from disk. Update
 status in those files. The front matter supports one field per line,
