@@ -1,11 +1,16 @@
 ---
 id: T002
 title: Remove duplicate and wrongly matched records from the WBC2 reference
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T002-reference-dedupe
 depends_on: []
+validation: [unit]
+critics: [critic-data, critic-ui]
+max_attempts: 2
+attempts: 1
+needs_owner_approval: false
 ---
 
 ## Goal
@@ -147,3 +152,47 @@ The escalation request was rejected, leaving the implementation, fixtures,
 and report in the worktree pending commits.
 
 ## Review
+
+Reviewer (Claude), attempt 1, 2026-12-08: **request changes**.
+
+Real-data regeneration on pc-gamer: 144 units (was 148), no duplicate
+codes, no manual row attached twice, but only 78 of 144 manual rows
+matched. Correction to the reviewer's notes given to the critics: AAEW
+Water Elemental is tagged `Dark Dwarves`, not race None.
+
+Fix (from critic-data and critic-ui):
+
+1. **Blocking: race from the code letter is wrong.** `A` is both Dark
+   Dwarves and the shared/allied group (`AA..`), `S` (siege/naval) and
+   `C` (animals) are shared. Build `unit_code -> [races]` from the
+   `[DEPENDENCIES]` / `[PRODUCTION]` sections of `Building.cfg` (e.g.
+   `H/D/M/A ASCA`), store `races` (list) on units, never derive race from
+   the letter. Shared units get `manual_by_race` (one manual row per race,
+   still no row on two units). Rows in manual groups Allies, Fliers,
+   Unlockable (and rows of a race that lists a shared unit) match by
+   normalised name when unique. Normalise prefixes like `dwarven `.
+2. **Blocking: match rate.** Report counts by reason after the fix; the
+   only unmatched rows left must be explained in `notes/units.md`.
+3. Fixtures must reflect real data: add a `[DEPENDENCIES]` block; tests:
+   ASCA gets Humans and Dwarves Catapult rows; AAEW matches
+   "Allies / Water Elemental" and is not Dark Dwarves; AABX Engineer is
+   Dark Dwarves; "Unlockable / Elven Hunter" matches AEEX. Remove the
+   invented `AHCX`/`ADCX` catapults (AHCX is Mercenary).
+4. **Blocking: stable feedback indices.** Keep each manual row's original
+   flattened index (`manual_index`) and use it in `/reference/manual/N`,
+   `units.json#N`, and feedback validation; check name/race against the
+   index so stale data does not hide rows. Test it.
+5. Building levels from the upgrade chain in `[PRODUCTION]`, not equal
+   names (Summoning Tower `BAS0..2`, Lightning Spire `BWL0..1`). Show
+   "(level N)" only for N > 0 or chained buildings.
+6. Hub labels: tab "Unmatched manual rows (N of TOTAL)", all-matched empty
+   state; manual column "Manual group" instead of `race`; shared units
+   "Shared (siege/naval)" / "Neutral (animal)"; a match flag + "only
+   unmatched" filter on units; `files` shown as names; try/catch so a
+   malformed reference file does not break the Reference index.
+7. Print `ambiguous <key>: units=[...] rows=[...]` when hit points do not
+   break a tie.
+8. `test_combat.py`, `test_xcr.py`: `skipUnless` game files exist.
+9. Update `notes/units.md` with the real race rule.
+
+Status back to `review` with the new counts in the report.
