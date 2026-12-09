@@ -1,9 +1,9 @@
 import { api } from '../api.js';
 import { main, el, link, empty, cards } from '../dom.js';
 import { heading, missing } from '../components/page.js';
-import { unitUrl, modelUrl } from './design.js';
+import { unitUrl, modelUrl } from '../urls.js';
 
-export async function renderModels(page, raceId) {
+export default async function renderModels({ race: page, unit: raceId }) {
   const data = await api('/api/content');
   if (!page) {
     heading('3D Models', 'content/races/');

@@ -8,6 +8,7 @@ export function heading(title, path, draft = false, field = null, legacyPath) {
 }
 
 export function missing(section = 'Warlords Hub', href = '/') {
-  heading('Page not found', 'content/');
+  document.title = 'Page not found · Warlords Hub';
+  main.append(el('h1', {}, 'Page not found'));
   main.append(link('Back to ' + section, href));
 }

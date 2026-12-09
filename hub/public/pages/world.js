@@ -1,10 +1,3 @@
-import { emptyPage } from '../components/empty-page.js';
+import render from '../components/world-page.js';
 
-export default function render() {
-  emptyPage({
-    title: 'World',
-    subject: 'world data',
-    path: 'content/world/world.json',
-    task: 'T021',
-  });
-}
+export default render;

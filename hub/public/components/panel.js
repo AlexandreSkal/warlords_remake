@@ -6,13 +6,17 @@ export function section(label, path, field, content) {
     el('div', { class: 'section-heading' }, el('h2', {}, label), commentButton(path, field, label)), content);
 }
 
-export function asyncPanel(label, controls, load, errorMessage) {
+export function asyncPanel(label, controls, load, errorMessage, { lazy = false, startLabel } = {}) {
   const block = el('section', { class: 'panel', 'aria-label': label },
     el('div', { class: 'section-heading' }, el('h2', {}, label), controls));
   const body = el('div');
   block.append(body);
   async function refresh() {
     const status = message => el('p', { role: 'status' }, message);
+    if (body.contains(document.activeElement)) {
+      block.tabIndex = -1;
+      block.focus();
+    }
     body.replaceChildren(status('Loading…'));
     try {
       body.replaceChildren(await load());
@@ -20,6 +24,18 @@ export function asyncPanel(label, controls, load, errorMessage) {
       body.replaceChildren(status(errorMessage), button('Retry', refresh));
     }
   }
-  void refresh();
+  if (startLabel) {
+    body.append(button(startLabel, refresh));
+  } else if (lazy) {
+    body.append(el('p', { role: 'status' }, 'Loading…'));
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      void refresh();
+    });
+    observer.observe(block);
+  } else {
+    void refresh();
+  }
   return block;
 }

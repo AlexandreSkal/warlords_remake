@@ -3,6 +3,7 @@
   "name": "Scout",
   "role": "Patrol",
   "draft": true,
-  "stats": { "hits": 10 },
-  "model": null
+  "stats": { "hits": 10, "armor": { "fire": 2 } },
+  "model": "model.glb",
+  "animations": ["death"]
 }

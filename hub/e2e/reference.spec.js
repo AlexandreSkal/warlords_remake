@@ -26,7 +26,7 @@ test('a reference record opens from the table', async ({ page }) => {
   const record = page.getByRole('link', { name: 'Moss Sentinel (URES)' });
   await expect(record).toBeVisible();
   await record.click();
-  await expect(page).toHaveURL(/\/reference\/units\/0$/);
+  await expect(page).toHaveURL(/\/reference\/units\/URES$/);
   await expect(page.getByRole('heading', { name: 'Moss Sentinel (URES)', level: 1 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Rangers', exact: true })).toBeVisible();
   await expect(page.getByText('Manual match: Matched', { exact: true })).toBeVisible();

@@ -18,18 +18,11 @@ export function focusPage(pathname) {
   const title = main.querySelector('h1');
   if (!title) return;
   breadcrumb(pathname, title.textContent);
-  const anchor = location.hash && document.getElementById(location.hash.slice(1));
+  if (!location.hash) return;
+  let fragment = location.hash.slice(1);
+  try { fragment = decodeURIComponent(fragment); } catch { /* Keep the original fragment. */ }
+  const anchor = document.getElementById(fragment);
   const destination = anchor && main.contains(anchor) ? anchor : title;
   destination.tabIndex = -1;
   if (document.activeElement === document.body) destination.focus({ preventScroll: destination === title });
-}
-
-export function initNavigation(pathname) {
-  const activeMenu = [...document.querySelectorAll('.main-nav a')]
-    .filter(anchor => pathname === anchor.pathname || pathname.startsWith(anchor.pathname + '/'))
-    .sort((a, b) => b.pathname.length - a.pathname.length)[0];
-  activeMenu?.setAttribute('aria-current', 'page');
-  // Keep the main landmark focusable for the native skip link.
-  main.tabIndex = -1;
-  document.querySelector('.skip-link')?.addEventListener('click', () => main.focus());
 }

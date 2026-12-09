@@ -1,0 +1,7 @@
+{
+  "id": "00000000-0000-4000-8000-000000000018",
+  "target": { "path": "races/rangers/units/removed/unit.json", "field": "role", "unresolved": true },
+  "text": "Removed unit needs review.",
+  "status": "pending",
+  "createdAt": "2026-12-09T00:00:00.000Z"
+}
