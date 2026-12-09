@@ -4,7 +4,7 @@ const form = document.querySelector('#comment-form');
 const notice = document.querySelector('#notice');
 const datasets = {
   units: ['Game unit records', 'units-merged.json'],
-  manual: ['Manual unit tables', 'units.json'],
+  manual: ['Unmatched manual rows', 'units.json'],
   buildings: ['Buildings', 'buildings.json'],
   spells: ['Spells', 'spells.json'],
   'hero-classes': ['Hero classes', 'hero-classes.json'],
@@ -167,8 +167,11 @@ function renderUnit(unit, race) {
     control.disabled = true;
     try {
       const groups = await Promise.all(['units', 'manual'].map(async key => [key, (await api('/api/reference/' + key)).rows]));
-      const options = groups.flatMap(([key, rows]) => rows.map((row, index) => ({ name: rowName(row, index, key),
-        label: rowName(row, index, key) + ' · ' + (row.race ?? 'Unknown race') + ' · ' + datasets[key][0], row, key, index })));
+      const options = groups.flatMap(([key, rows]) => rows.map((row, position) => {
+        const index = referenceIndex(key, row, position);
+        const name = rowName(row, index, key);
+        return { name, label: name + ' · ' + referenceGroup(key, row) + ' · ' + datasets[key][0], row, key, index };
+      }));
       if (!options.length) {
         output.replaceChildren(empty('No WBC2 unit data available.'));
         return;
@@ -209,10 +212,24 @@ function cellText(value) {
 const iconImage = (row, className) => row && typeof row.icon === 'string'
   ? el('img', { class: className, src: '/reference-assets/' + row.icon, alt: '', loading: 'lazy' }) : null;
 
+const referenceIndex = (key, row, position) => key === 'manual' ? row.manual_index : position;
+const fieldLabel = (key, field) => key === 'manual' && field === 'race' ? 'Manual group' : field;
+const hasManual = row => Object.keys(row.manual_by_race ?? {}).length > 0 || Boolean(row.manual);
+
+function referenceGroup(key, row) {
+  if (key === 'manual') return row.race;
+  if (row.code?.startsWith('AC') && row.code !== 'ACSO') return 'Neutral (animal)';
+  if (row.code?.startsWith('AS') && (row.races?.length ?? 0) !== 1) return 'Shared (siege/naval)';
+  return row.races?.join(', ') || row.race || Object.keys(row.manual_by_race ?? {}).join(', ') || 'Unassigned';
+}
+
+const manualLabel = data => Number.isInteger(data.total)
+  ? `Unmatched manual rows (${data.rows.length} of ${data.total})` : datasets.manual[0];
+
 function rowName(row, index, key) {
   const name = String(row.name ?? row.Name ?? row.title ?? row.code ?? row.id ?? 'Record ' + (index + 1));
   const qualifier = {
-    buildings: Number.isInteger(row.level) ? 'level ' + row.level : null,
+    buildings: (row.level > 0 || row.upgrade_chain) ? 'level ' + row.level : null,
     spells: row.school,
     'hero-abilities': row.owner,
     units: row.code,
@@ -221,11 +238,17 @@ function rowName(row, index, key) {
 }
 
 function referenceTable(key, rows) {
-  const indexed = rows.map((row, index) => ({ row, index }));
-  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))]
-    .filter(column => !['raw', 'icon', 'manual_index'].includes(column));
+  const indexed = rows.map((source, position) => {
+    const row = key === 'units'
+      ? { ...source, races: referenceGroup(key, source), 'Manual match': hasManual(source) ? 'Matched' : 'Unmatched' }
+      : source;
+    return { row, index: referenceIndex(key, source, position) };
+  });
+  const columns = [...new Set(indexed.flatMap(({ row }) => Object.keys(row)))]
+    .filter(column => !['raw', 'icon', 'manual_index', 'upgrade_chain', 'manual_by_race'].includes(column));
   const table = el('div', { class: 'table-wrap' });
   const filter = el('input', { type: 'search', placeholder: 'Filter records', 'aria-label': 'Filter records', input: draw });
+  const unmatched = el('input', { type: 'checkbox', change: draw });
   const count = el('p', { role: 'status' });
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
   let sort = null;
@@ -233,8 +256,10 @@ function referenceTable(key, rows) {
 
   function draw() {
     const term = filter.value.trim().toLowerCase();
-    const result = indexed.filter(({ row, index }) => rowName(row, index, key).toLowerCase().includes(term)
-      || columns.some(column => valueText(row[column]).toLowerCase().includes(term)));
+    const result = indexed.filter(({ row, index }) =>
+      (!unmatched.checked || !hasManual(row))
+      && (rowName(row, index, key).toLowerCase().includes(term)
+        || columns.some(column => valueText(row[column]).toLowerCase().includes(term))));
     result.sort((a, b) => {
       const [first, second] = [a, b].map(({ row, index }) => sort === null ? rowName(row, index, key) : row[sort]);
       const order = typeof first === 'number' && typeof second === 'number'
@@ -252,52 +277,66 @@ function referenceTable(key, rows) {
     }
     count.textContent = result.length + ' of ' + rows.length + ' records';
     table.replaceChildren(el('table', {},
-      el('thead', {}, el('tr', {}, sortHeader('Record', null), columns.map(column => sortHeader(column, column)))),
+      el('thead', {}, el('tr', {}, sortHeader('Record', null), columns.map(column => sortHeader(fieldLabel(key, column), column)))),
       el('tbody', {}, result.map(({ row, index }) => el('tr', {},
         el('th', { scope: 'row', class: 'record-cell' }, iconImage(row, 'ref-icon'), link(rowName(row, index, key), referenceUrl(key, index))),
-        columns.map(column => el('td', {}, cellText(Object.hasOwn(row, column) ? row[column] : undefined))))))));
+        columns.map(column => el('td', {}, column === 'files' && Array.isArray(row.files) ? row.files.join(', ') : cellText(row[column]))))))));
   }
 
   draw();
-  main.append(filter, count, table);
+  main.append(filter);
+  if (key === 'units') main.append(el('label', {}, unmatched, ' Only unmatched'));
+  main.append(count, table);
 }
 
 async function renderReference(key, index) {
   if (!key) {
     heading('Reference: WBC2', 'reverse-engineering/extracted/');
-    const manual = await api('/api/reference/manual');
+    let manual;
+    try {
+      manual = await api('/api/reference/manual');
+    } catch (error) {
+      main.append(empty('Could not load manual rows. ' + error.message));
+    }
     const items = Object.entries(datasets)
-      .filter(([id]) => id !== 'manual' || manual.missing || manual.rows.length > 0)
-      .map(([id, [name]]) => ({ id, name }));
+      .filter(([id]) => id !== 'manual' || !manual || manual.missing || manual.rows.length > 0)
+      .map(([id, [name]]) => ({ id, name: id === 'manual' && manual ? manualLabel(manual) : name }));
     main.append(cards(items, item => referenceUrl(item.id)));
     return;
   }
   if (!Object.hasOwn(datasets, key)) return missing();
-  const [label, file] = datasets[key];
-  const { rows, missing: absent } = await api('/api/reference/' + key);
+  const [datasetLabel, file] = datasets[key];
+  const result = await api('/api/reference/' + key);
+  const { rows, missing: absent } = result;
+  const label = key === 'manual' ? manualLabel(result) : datasetLabel;
   if (index !== undefined) {
-    const row = /^[0-9]+$/.test(index) ? rows[Number(index)] : undefined;
+    if (!/^[0-9]+$/.test(index)) return missing();
+    const position = Number(index);
+    const row = key === 'manual' ? rows.find(item => item.manual_index === position) : rows[position];
     if (!row) return missing();
-    const path = referencePath(key) + '#' + index;
+    const path = referencePath(key) + '#' + position;
     main.append(link(label, referenceUrl(key)));
-    heading(rowName(row, Number(index), key), path);
+    heading(rowName(row, position, key), path);
     const portrait = iconImage(row, 'ref-portrait');
     if (portrait) main.append(portrait);
     for (const [field, value] of Object.entries(row)) {
-      if (field === 'icon' || field === 'manual_index') continue;
+      if (['icon', 'manual_index', 'upgrade_chain'].includes(field)) continue;
       if (field === 'raw') {
         main.append(el('details', { class: 'panel' }, el('summary', {}, 'Raw data'),
           commentButton(path, 'raw', 'Raw data'), display(value)));
       } else {
-        main.append(section(field, path, field, display(value)));
+        const content = key === 'units' && field === 'races' ? referenceGroup(key, row) : value;
+        main.append(section(fieldLabel(key, field), path, field, display(content)));
       }
     }
     return;
   }
   main.append(link('Reference: WBC2', '/reference'));
   heading(label, referencePath(key));
-  if (!rows.length) main.append(empty(absent ? file + ' is not available yet.' : 'This file has no records yet.'));
-  else referenceTable(key, rows);
+  if (absent) main.append(empty(file + ' is not available yet.'));
+  else if (rows.length) referenceTable(key, rows);
+  else if (key === 'manual' && result.total > 0) main.append(empty('All manual rows matched.'));
+  else main.append(empty('This file has no records yet.'));
 }
 
 function missing() {

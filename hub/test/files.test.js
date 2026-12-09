@@ -57,28 +57,36 @@ test('loads grouped manual units and generic reference records, with missing-fil
   await Promise.all([['units.json', manual], ['units-merged.json', merged], ['buildings.json', buildings]]
     .map(([file, rows]) => writeFile(join(directory, file), JSON.stringify(rows))));
   assert.deepEqual(await loadReference(directory, 'manual'),
-    { missing: false, rows: [{ name: 'Example unit', armor: { fire: 2 }, race: 'Example' }] });
+    { missing: false, total: 1, rows: [{ name: 'Example unit', armor: { fire: 2 }, race: 'Example', manual_index: 0 }] });
   assert.deepEqual(await loadReference(directory, 'units'), { missing: false, rows: merged });
   assert.deepEqual(await loadReference(directory, 'buildings'), { missing: false, rows: buildings });
   assert.deepEqual(await loadReference(directory, 'spells'), { missing: true, rows: [] });
   assert.equal(await loadReference(directory, '../other'), null);
 });
 
-test('lists only unmatched manual rows and retains them if merged data is missing', async t => {
+test('lists unmatched manual rows with stable indices and rejects stale matches', async t => {
   const directory = await temporary(t);
-  const knight = { name: 'Knight', Hits: '150' };
-  const veteran = { name: 'Knight', Hits: '170' };
-  const manual = [{ race: 'Humans', units: [knight, veteran] }];
-  await writeJson(directory, 'units.json', manual);
-  assert.deepEqual((await loadReference(directory, 'manual')).rows,
-    [{ ...knight, race: 'Humans' }, { ...veteran, race: 'Humans' }]);
-
-  await writeJson(directory, 'units-merged.json', [{ code: 'AHDX', manual_index: 0, manual: { Hits: '150' } }]);
-  assert.deepEqual((await loadReference(directory, 'manual')).rows, [{ ...veteran, race: 'Humans' }]);
+  const knight = { name: 'Knight', Hits: '150', race: 'Humans', manual_index: 0 };
+  const veteran = { name: 'Veteran', Hits: '170', race: 'Humans', manual_index: 1 };
+  const catapult = { name: 'Catapult', race: 'Dwarves', manual_index: 2 };
+  await writeJson(directory, 'units.json', [
+    { race: 'Humans', units: [{ name: 'Knight', Hits: '150' }, { name: 'Veteran', Hits: '170' }] },
+    { race: 'Dwarves', units: [{ name: 'Catapult' }] },
+  ]);
+  assert.deepEqual((await loadReference(directory, 'manual')).rows, [knight, veteran, catapult]);
 
   await writeJson(directory, 'units-merged.json', [
-    { code: 'AHDX', manual_index: 0, manual: { Hits: '150' } },
-    { code: 'AHJX', manual_index: 1, manual: { Hits: '170' } },
+    { code: 'AHDX', manual_by_race: { Humans: knight } },
+    { code: 'AHJX', manual_by_race: { Humans: { ...knight, manual_index: 1 } } },
+    { code: 'ASCA', manual_by_race: { Humans: catapult } },
   ]);
-  assert.deepEqual(await loadReference(directory, 'manual'), { missing: false, rows: [] });
+  assert.deepEqual(await loadReference(directory, 'manual'),
+    { missing: false, total: 3, rows: [veteran, catapult] });
+
+  await writeJson(directory, 'units-merged.json', [
+    { code: 'AHDX', manual_by_race: { Humans: knight } },
+    { code: 'AHJX', manual_by_race: { Humans: veteran } },
+    { code: 'ASCA', manual_by_race: { Dwarves: catapult } },
+  ]);
+  assert.deepEqual(await loadReference(directory, 'manual'), { missing: false, total: 3, rows: [] });
 });

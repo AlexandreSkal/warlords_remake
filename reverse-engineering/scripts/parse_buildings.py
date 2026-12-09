@@ -40,7 +40,7 @@ def load_help(path: Path) -> dict:
 
 
 def cfg_section(text: str, name: str) -> list:
-    m = re.search(rf"\[{name}\](.*?)(?=^\[[A-Z]+\])", text, re.S | re.M)
+    m = re.search(rf"\[{name}\](.*?)(?=^\[[A-Z]+\]|\Z)", text, re.S | re.M)
     return m.group(1).splitlines() if m else []
 
 
@@ -93,6 +93,7 @@ def main() -> None:
                 if current not in b["races"]:
                     b["races"].append(current)
 
+    upgrade_parents = {}
     for line in cfg_section(cfg, "PRODUCTION"):
         m = re.match(r"([A-Z0-9]{4}) ([A-Z]) (.*?)\|(.*)", line)
         if not m or m.group(1) not in buildings:
@@ -101,19 +102,29 @@ def main() -> None:
         # Code prefix tells the kind: A = unit, B = building (upgrade), P = improvement.
         codes = [s.split(":")[1] for s in m.group(3).split() if not s.endswith("----")]
         b["produces"] = [label(c) for c in codes if c.startswith("A")]
-        b["upgrades_to"] = [label(c) for c in codes if c.startswith("B")]
+        upgrades = [c for c in codes if c.startswith("B")]
+        b["upgrades_to"] = [label(c) for c in upgrades]
+        for target in upgrades:
+            if target in buildings:
+                upgrade_parents[target] = b["code"]
         b["improvements"] = [label(c) for c in codes if c.startswith("P")]
         b["requires"] = [label(c) for c in m.group(4).split()[:4] if c != "----"]
 
+    chain_members = set(upgrade_parents) | set(upgrade_parents.values())
     for code, building in buildings.items():
-        building["level"] = 0
-        if not re.fullmatch(r"B[A-Z0-9]{2}[1-9]", code):
-            continue
-        base = buildings.get(code[:3] + "0")
-        if base and base["name"] == building["name"]:
-            building["level"] = int(code[-1])
-            if "races" in base:
-                building["races"] = list(dict.fromkeys(base["races"] + building.get("races", [])))
+        lineage = [code]
+        parent = upgrade_parents.get(code)
+        while parent is not None:
+            if parent in lineage:
+                raise ValueError(f"cyclic building upgrade chain: {lineage}")
+            lineage.append(parent)
+            parent = upgrade_parents.get(parent)
+        building["level"] = len(lineage) - 1
+        building["upgrade_chain"] = code in chain_members
+        inherited = dict.fromkeys(race for step in reversed(lineage)
+                                  for race in buildings[step].get("races", []))
+        if inherited:
+            building["races"] = list(inherited)
 
     out = sorted(buildings.values(), key=lambda b: (b.get("races", ["~"])[0], b["code"]))
     (root / "buildings.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

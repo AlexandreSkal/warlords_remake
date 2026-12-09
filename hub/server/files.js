@@ -58,11 +58,17 @@ export async function loadReference(root, key) {
   if (key === 'manual') {
     rows = rows.flatMap(group => Array.isArray(group.units)
       ? group.units.map(unit => ({ ...unit, race: group.race }))
-      : [group]);
+      : [group]).map((row, manual_index) => ({ ...row, manual_index }));
     const { rows: units } = await loadReference(root, 'units');
-    const matched = new Set(units.filter(unit => unit.manual && Number.isInteger(unit.manual_index))
-      .map(unit => unit.manual_index));
-    rows = rows.filter((_, index) => !matched.has(index));
+    const matched = new Set();
+    for (const unit of units) {
+      for (const [race, entry] of Object.entries(unit?.manual_by_race ?? {})) {
+        const index = entry?.manual_index;
+        const row = Number.isInteger(index) ? rows[index] : undefined;
+        if (row && row.name === entry.name && row.race === race) matched.add(index);
+      }
+    }
+    return { missing: false, total: rows.length, rows: rows.filter(row => !matched.has(row.manual_index)) };
   }
   return { missing: false, rows };
 }

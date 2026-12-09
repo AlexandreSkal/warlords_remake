@@ -10,7 +10,7 @@ SCRIPTS = Path(__file__).resolve().parent
 
 
 class UnitTests(unittest.TestCase):
-    def run_parser(self, records):
+    def run_parser(self, records, extra_dependencies=""):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / "xcr" / "GameData"
@@ -19,7 +19,8 @@ class UnitTests(unittest.TestCase):
             (root / "units.json").write_bytes((fixtures / "unit-manual.json").read_bytes())
             system = data.parent / "System"
             system.mkdir()
-            (system / "Building.cfg").write_bytes((fixtures / "Building.cfg").read_bytes())
+            config = (fixtures / "Building.cfg").read_text(encoding="ascii")
+            (system / "Building.cfg").write_text(config + extra_dependencies, encoding="ascii")
             for filename, code, name, hits in records:
                 record = bytearray(332)
                 record[:4] = code.encode()
@@ -44,20 +45,37 @@ class UnitTests(unittest.TestCase):
 
     def test_manual_rows_follow_race_and_normalized_name(self):
         rows, output = self.run_parser([
-            ("human.arm", "AHCX", "Catapult", 100),
-            ("dwarf.arm", "ADCX", "Catapult", 125),
-            ("infantry.arm", "ADIX", "Dwarf Infantry", 60),
+            ("siege.arm", "ASCA", "Catapult", 100),
+            ("infantry.arm", "ADIX", "Dwarven Infantry", 60),
+            ("elemental.arm", "AAEW", "Water Elemental", 50),
+            ("engineer.arm", "AABX", "Engineer", 40),
+            ("hunter.arm", "AEEX", "ElvenHunter", 50),
         ])
         units = {row["code"]: row for row in rows}
-        self.assertEqual(units["AHCX"]["manual"]["Hits"], "100")
-        self.assertEqual(units["ADCX"]["manual"]["Hits"], "125")
-        self.assertEqual(units["ADIX"]["manual"]["Hits"], "60")
+        self.assertEqual(units["ASCA"]["races"], ["Humans", "Dwarves"])
+        self.assertEqual(units["ASCA"]["manual_by_race"]["Humans"]["manual_index"], 0)
+        self.assertEqual(units["ASCA"]["manual_by_race"]["Dwarves"]["Hits"], "125")
+        self.assertEqual(units["ADIX"]["manual_by_race"]["Dwarves"]["Hits"], "60")
+        self.assertNotIn("Dark Dwarves", units["AAEW"]["races"])
+        self.assertIn("Allies", units["AAEW"]["manual_by_race"])
+        self.assertEqual(units["AABX"]["races"], ["Dark Dwarves"])
+        self.assertIn("Dark Dwarves", units["AABX"]["manual_by_race"])
+        self.assertIn("Unlockable", units["AEEX"]["manual_by_race"])
         self.assertIn("unmatched manual: Humans / Knight", output)
 
     def test_knight_manual_row_attaches_only_to_matching_hits(self):
         rows, output = self.run_parser([
             ("first.arm", "AHJX", "Knight", 120),
             ("second.arm", "AHDX", "Knight", 150),
-        ])
-        self.assertEqual([row["code"] for row in rows if "manual" in row], ["AHDX"])
+        ], extra_dependencies="H AHJX : BKP1 ---- ---- ---- 050\n")
+        self.assertEqual([row["code"] for row in rows if row["manual_by_race"]], ["AHDX"])
+        self.assertIn("unique hits: 1", output)
         self.assertIn("unmatched unit: AHJX / Knight", output)
+
+    def test_tied_knights_are_reported_without_a_match(self):
+        rows, output = self.run_parser([
+            ("first.arm", "AHJX", "Knight", 150),
+            ("second.arm", "AHDX", "Knight", 150),
+        ], extra_dependencies="H AHJX : BKP1 ---- ---- ---- 050\n")
+        self.assertFalse(any(row["manual_by_race"] for row in rows))
+        self.assertIn("ambiguous Humans / knight: units=['AHDX', 'AHJX'] rows=[1]", output)
