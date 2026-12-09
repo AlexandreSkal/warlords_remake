@@ -1,7 +1,7 @@
 ---
 id: T022
 title: Systems pages and model functions
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T022-hub-systems-models
@@ -11,7 +11,7 @@ scope: [hub/server/models/**, hub/public/pages/{systems,system}.js, hub/public/c
 validation: [unit, e2e]
 critics: [critic-ui, critic-gameplay]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -99,3 +99,12 @@ and a strict UTF-8 check of the task changes found no character substitutions.
 - The reviewer can verify with extracted WBC2 data on pc-gamer and add
   `sections` to the real Guide articles in the separate content commit.
   The effective damage matrix belongs to T023.
+
+Reviewer (Claude), 2026-12-09: **approve**. Rebased on main; conflicts
+with T020 resolved (both routes kept in `index.js`; progression fixture
+merged: levelCap 12, xpCurve base 100 growth 50, deathRule "Return to the
+keep"; systems e2e expects 12). pc-gamer: npm test 83/83, e2e 68/68 x3,
+validate-content clean. critic-gameplay, critic-architecture and
+critic-ui approve; formulas checked by hand. Model follow-ups moved to
+T023 (prerequisites); page polish to T031. The `sections` front matter on
+`content/knowledge/*.md` is still Claude's own commit.
