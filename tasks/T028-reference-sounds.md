@@ -1,7 +1,7 @@
 ---
 id: T028
 title: Unit and building sounds in the WBC2 reference
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T028-reference-sounds
@@ -11,7 +11,7 @@ scope: [reverse-engineering/scripts/build_sounds.py, reverse-engineering/scripts
 validation: [unit, e2e]
 critics: [critic-data, critic-ui, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -141,3 +141,11 @@ npm run test:e2e -- --workers=2
   symlinks. Real archive coverage and in-Hub listening remain for pc-gamer.
 - The sandbox denied Git access to the worktree's `index.lock`. The changes
   are in the worktree for review.
+
+Reviewer (Claude), 2026-12-09: **approve**. pc-gamer: npm test 38/38,
+e2e 20/20 x3, Python OK. Real data: 1205 speech + 326 sfx extracted;
+132/144 units and 176/188 buildings have sounds; gaps explained in
+`reverse-engineering/notes/sounds.md`. Browser: Archon "Select 1" played
+(200 audio/wav); traversal 404. critic-ui and critic-security approve;
+critic-data asked for the gap explanation (done in the notes). Should-fix
+items go to T029.
