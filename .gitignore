@@ -14,3 +14,8 @@
 
 # Python
 __pycache__/
+
+# Hub dependencies and Playwright artifacts
+/hub/node_modules/
+/hub/test-results/
+/hub/playwright-report/

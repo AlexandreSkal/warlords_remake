@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Moss Sentinel",
+    "code": "URES",
+    "races": ["Rangers"],
+    "manual_by_race": { "Rangers": { "name": "Moss Sentinel", "manual_index": 0 } },
+    "icon": "icons/units/sentinel.png"
+  },
+  { "name": "Meadow Strider", "code": "ACMS", "races": [] }
+]

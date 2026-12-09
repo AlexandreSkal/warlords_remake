@@ -17,6 +17,34 @@ npm test
 
 Dependency installation requires registry access or a populated npm cache. Once installed, the app and model viewer work offline.
 
+## Browser tests
+
+Run from `hub/` on Windows or Linux:
+
+```sh
+npm ci
+npx playwright install --list
+npx playwright install chromium --only-shell
+npm run test:e2e
+```
+
+Playwright pins the Chromium Headless Shell revision with the exact
+`@playwright/test` version in the lockfile. If the regular Chromium install
+stalls after downloading on CachyOS, use `install --list` to inspect the
+cache and install only the headless shell. To try a fresh cache, set
+`PLAYWRIGHT_BROWSERS_PATH` to a writable absolute directory and use that
+same value during installation and testing. The default cache is
+`~/.cache/ms-playwright` on Linux and `%LOCALAPPDATA%\ms-playwright` on Windows.
+
+The suite starts a loopback Hub on an OS-assigned port for each worker and
+copies the committed fixtures into a temporary directory. Feedback is
+written there and Update is intercepted in the browser. No game files or
+generated reference data are needed. The Windows symlink case requires
+permission to create file symlinks.
+
+On failure, screenshots and traces land in `test-results/`. Open a trace
+with `npx playwright show-trace test-results/<test>/trace.zip`.
+
 ## Service
 
 On the host the Hub runs as a systemd user service. The unit file is

@@ -1,0 +1,40 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { expect, test } from './hub-fixture.js';
+
+test('saving a race comment writes pending feedback to the fixture directory', async ({ page, hub }) => {
+  await page.goto('/design/races');
+  const race = page.getByRole('link', { name: 'Rangers' });
+  await expect(race).toBeVisible();
+  await race.click();
+  await page.getByRole('button', { name: 'Comment on Rangers', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Comment', { exact: true }).fill('Give scouts a wider patrol radius.');
+  await dialog.getByLabel('Suggested change (optional)').fill('Try six tiles.');
+  await dialog.getByRole('button', { name: 'Save comment' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText('Comment saved.', { exact: true })).toBeVisible();
+
+  const [filename, ...others] = await readdir(hub.feedback);
+  expect(filename).toMatch(/^[a-f0-9-]+\.json$/);
+  expect(others).toEqual([]);
+  expect(JSON.parse(await readFile(join(hub.feedback, filename), 'utf8'))).toMatchObject({
+    target: { path: 'races/rangers.json', field: null },
+    text: 'Give scouts a wider patrol radius.',
+    suggestion: 'Try six tiles.',
+    status: 'pending',
+  });
+});
+
+test('Update submits a POST and shows the queued count', async ({ page }) => {
+  // Intercept before navigation so the real agent hook cannot run.
+  let update;
+  await page.route('**/api/update', async route => {
+    update = { method: route.request().method(), body: route.request().postDataJSON() };
+    await route.fulfill({ json: { pendingIds: ['fixture-comment'] } });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Update', exact: true }).click();
+  await expect(page.getByText('Update request saved with 1 pending comments.', { exact: true })).toBeVisible();
+  expect(update).toEqual({ method: 'POST', body: {} });
+});

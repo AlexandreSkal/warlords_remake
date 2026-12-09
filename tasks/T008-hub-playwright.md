@@ -1,7 +1,7 @@
 ---
 id: T008
 title: Playwright end-to-end suite for the Hub
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T008-hub-playwright
@@ -67,5 +67,72 @@ that the task runner uses as the gate for any UI change.
       on `pc-gamer`.
 
 ## Implementer report
+
+### Changed files
+
+- `hub/package.json` and `hub/package-lock.json` pin Playwright 1.58.2 and expose `npm run test:e2e`.
+- `hub/playwright.config.js` runs Chromium headless and retains failure traces and screenshots.
+- `hub/e2e/hub-fixture.js` starts one Hub per worker on a loopback port allocated by the OS, with temporary copies of the committed fixtures under `hub/e2e/fixtures/`.
+- `hub/e2e/{navigation,reference,feedback,tasks,knowledge}.spec.js` cover navigation, reference labels and icons, record details, feedback files, the stubbed Update request, Tasks, Knowledge and rejected IDs.
+- `hub/README.md` documents the headless-only browser install and cache inspection. `.gitignore` excludes local dependencies and Playwright artifacts.
+
+### Failing runs on Windows
+
+Excerpts from `npm run test:e2e` before adding fixture data or correcting deliberate negative checks:
+
+```text
+Navigation:
+locator.click: Test timeout of 30000ms exceeded.
+waiting for getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Task board', exact: true })
+1 failed
+
+Reference and feedback:
+Locator: getByRole('row', { name: /Moss Sentinel/ }).getByRole('cell', { name: 'Rangers', exact: true })
+Locator: getByRole('link', { name: 'Moss Sentinel (URES)' })
+Locator: getByRole('link', { name: 'Frontier Rangers' })
+Locator: getByText('Update request saved with 2 pending comments.', { exact: true })
+Expected: visible
+Error: element(s) not found
+4 failed, 1 passed
+
+Tasks, Knowledge and encoded IDs:
+Working group: Expected "Working (2)", Received "Working (1)"
+Locator: getByText('Closed tasks (1)', { exact: true })
+Locator: getByRole('link', { name: 'Patrol rules' })
+Expected: visible
+Error: element(s) not found
+Expected: 403
+Received: 404
+4 failed, 1 skipped, 5 passed
+
+Symlink negative control (a regular copy at the link path):
+Locator: getByRole('link', { name: /T098|External task/ })
+Expected: 0
+Received: 1
+```
+
+Playwright reported a screenshot and a trace for the deliberate failures.
+
+### Passing runs on Windows
+
+```text
+npm test
+ℹ tests 30
+ℹ pass 29
+ℹ fail 0
+ℹ skipped 1
+
+npm run test:e2e
+Running 10 tests using 5 workers
+1 skipped
+9 passed (4.9s)
+```
+
+### Blockers and open questions
+
+- Windows denied file symlink creation. The unit test and browser test for file symlinks skipped. The browser test's regular-file negative control failed as expected. Verify the real symlink case on pc-gamer.
+- Chromium Headless Shell 145.0.7632.6 (revision 1208) installed successfully on Windows using `install chromium --only-shell`. The CachyOS install and both Hub suites remain for reviewer verification.
+- The additional `python3 -m unittest` command in the workflow could not start because this Windows environment has no Python interpreter.
+- Git could not create the worktree's `index.lock` in the sandbox. The implementation and this report are present in the worktree for the coordinator to commit.
 
 ## Review
