@@ -16,7 +16,8 @@ the project are in English.
 ## Work profile and task flow
 
 Active work profile: **profile-1** (`agents/profiles/profile-1.md`):
-Codex writes code, Claude coordinates and reviews, `game-critic` critiques.
+Codex writes code, Claude coordinates and reviews, area critics critique.
+Every owner request becomes a task file in `tasks/` before work starts.
 
 - Tasks live in `tasks/` (one file each, from `tasks/TEMPLATE.md`); the
   flow, statuses and parallel-work rules are in `agents/README.md`.
@@ -74,7 +75,11 @@ Codex writes code, Claude coordinates and reviews, `game-critic` critiques.
   `C:/Users/Public/Documents/projects/warlords` (origin
   `pc-gamer:Projects/warlords` until GitHub exists), one worktree per task.
   It pushes task branches; they are reviewed and merged here.
-- `game-critic` subagent: `.claude/agents/game-critic.md` (read-only).
+- Critics (read-only subagents) in `.claude/agents/`: `game-critic`
+  (general) and per-area `critic-architecture`, `critic-gameplay`,
+  `critic-ui`, `critic-data`, `critic-security`.
+- Codex CLI also installed on this machine (`~/.local/bin/codex`), login
+  pending (T009); the runner (T010) will use it here.
 
 ## Rules
 

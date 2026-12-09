@@ -17,7 +17,7 @@ implementer and reviewer. Status lives in its front matter:
 ## Flow
 
 1. **Plan.** The coordinator writes the task file: goal, file scope,
-   acceptance checks, dependencies. It commits it on `master`.
+   acceptance checks, dependencies. It commits it on `main`.
 2. **Dispatch.** The coordinator starts the implementer on branch
    `<implementer>/T<n>-<slug>` in its own worktree, with the task file as
    the prompt. Status → `in-progress`.
@@ -28,9 +28,32 @@ implementer and reviewer. Status lives in its front matter:
 4. **Review.** The reviewer checks out the branch on `pc-gamer`, runs all
    tests, regenerates data if the task touches extractors, and starts the
    critic on the diff. Findings go into the task file under `## Review`.
-5. **Close.** No blocking findings → merge into `master` with `--no-ff`,
+5. **Close.** No blocking findings → merge into `main` with `--no-ff`,
    update `PROGRESS.md` in the merge commit, status → `done`. Otherwise
    status → `changes` and back to step 3.
+
+## Validation and critics
+
+Front matter fields (see `tasks/TEMPLATE.md`) drive review:
+
+- `validation`: `unit` → test suites (`npm test` in `hub/`,
+  `python3 -m unittest` in `reverse-engineering/scripts/`); `e2e` →
+  `npm run test:e2e` in `hub/` (Playwright, headless); `manual` → the
+  reviewer describes the check and its result.
+- `critics`: subagents in `.claude/agents/` run on the diff:
+
+  | Area | Critic |
+  |---|---|
+  | simulation, engine, multiplayer | `critic-architecture` |
+  | gameplay, balance, design content | `critic-gameplay` |
+  | Hub or game UI | `critic-ui` |
+  | extractors, reference and design data | `critic-data` |
+  | Hub input, agents, runner, secrets | `critic-security` |
+  | anything else | `game-critic` |
+
+- A `blocking` finding or a red gate sends the task to `changes` and
+  increments `attempts`. Past `max_attempts` the task is `blocked`.
+- `needs_owner_approval: true` stops before merge, even when green.
 
 ## Parallel work
 
@@ -46,5 +69,5 @@ implementer and reviewer. Status lives in its front matter:
 ## Git plumbing (until the GitHub remote exists)
 
 - The Windows clone uses `pc-gamer:Projects/warlords` as `origin`.
-- Implementers push only their task branches. `master` is updated only on
+- Implementers push only their task branches. `main` is updated only on
   `pc-gamer` by the reviewer.

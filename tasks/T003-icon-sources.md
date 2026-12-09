@@ -4,8 +4,15 @@ title: Find icon sources for items, spells, hero abilities and skills
 status: todo
 implementer: claude          # research / RE task, runs on pc-gamer
 reviewer: owner
-branch: master               # notes only
+branch: main               # notes only
 depends_on: []
+area: [data]
+scope: [reverse-engineering/notes/sprites.md, tasks/**]
+validation: [manual]
+critics: []
+max_attempts: 2
+attempts: 0
+needs_owner_approval: false
 ---
 
 ## Goal

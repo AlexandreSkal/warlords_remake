@@ -18,9 +18,14 @@ a task or milestone finishes. Newest entries first.
   is still empty).
 - Game engine not chosen yet (deliberately postponed).
 - **Multi-agent workflow** set up (profile-1: Codex implements with `tdd`,
-  Claude reviews with `game-critic`). Open tasks in `tasks/`:
-  T001 Hub Update -> Claude headless, T002 reference dedupe (both Codex,
-  can run in parallel), T003 icon sources (Claude, RE).
+  Claude reviews with area critics). Owner premise (2026-12-08): every
+  request becomes a task in `tasks/`; an automated runner (T010) will run
+  them unattended and auto-merge when all gates pass.
+- **Tasks:** T001 Hub Update -> Claude headless and T002 reference dedupe
+  are running on Codex (Windows worktrees). T003 icon sources and T006
+  RTS/RPG knowledge base: Claude. T005 knowledge section, T008 Playwright,
+  T010 runner: Codex, queued behind their dependencies. T007 (template v2,
+  area critics) done. T009 Codex on pc-gamer: installed, login pending.
 
 ## Done (milestones)
 
@@ -45,7 +50,8 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
    (command was given in chat; do not store passwords anywhere).
 3. Enable linger so the Hub starts at boot without a login session:
    `sudo loginctl enable-linger asantos`
-4. Create a private GitHub repo (planned for 2026-12-09); then add the
+4. Log Codex in on pc-gamer (T009): `codex login --device-auth`.
+5. Create a private GitHub repo (planned for 2026-12-09); then add the
    remote and push. After that, push at every milestone.
 
 ## Next steps (suggested order)

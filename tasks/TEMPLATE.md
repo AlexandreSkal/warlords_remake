@@ -2,10 +2,17 @@
 id: T000
 title: Short imperative title
 status: todo            # todo | in-progress | review | changes | blocked | done
-implementer: codex
+implementer: codex       # set by the active profile
 reviewer: claude
 branch: codex/T000-slug
 depends_on: []
+area: [hub]             # hub | simulation | gameplay | data | art | infra | docs
+scope: [hub/server/**]  # globs this task may edit; used for the overlap check
+validation: [unit]      # unit | e2e | manual
+critics: [critic-architecture]
+max_attempts: 2
+attempts: 0
+needs_owner_approval: false
 ---
 
 ## Goal
