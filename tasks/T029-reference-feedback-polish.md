@@ -1,15 +1,15 @@
 ---
 id: T029
-title: Reference feedback targets and tests polish (T014 review)
+title: Reference feedback, sounds and tests polish (T014 and T028 reviews)
 status: todo
 implementer: codex
 reviewer: claude
 branch: codex/T029-reference-feedback-polish
 depends_on: [T028]   # same hub/public/app.js
 area: [hub, data]
-scope: [hub/public/**, hub/server/index.js, hub/server/files.js, hub/test/**, hub/e2e/**, reverse-engineering/scripts/parse_units.py, reverse-engineering/scripts/test_units.py]
+scope: [hub/public/**, hub/server/index.js, hub/server/files.js, hub/test/**, hub/e2e/**, reverse-engineering/scripts/parse_units.py, reverse-engineering/scripts/test_units.py, reverse-engineering/scripts/build_sounds.py, reverse-engineering/scripts/test_sounds.py, reverse-engineering/scripts/fixtures/sounds/**]
 validation: [unit, e2e]
-critics: [critic-ui, critic-data]
+critics: [critic-ui, critic-data, critic-security]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
@@ -19,7 +19,7 @@ owner_action:
 
 ## Goal
 
-Close the should-fix findings from the T014 review.
+Close the should-fix findings from the T014 and T028 reviews.
 
 ## Requirements
 
@@ -42,6 +42,25 @@ Close the should-fix findings from the T014 review.
 7. Nits: optgroup "Manual" renamed "Matched manual rows" (drop the
    trailing " · Manual" from those options); picker e2e uses
    `getByRole('group', { name })` and checks a known unit name.
+
+### Sounds (T028 review)
+
+8. Sounds block grouped by kind (Select, Order, Ready, Deathblow, Other),
+   buttons in a wrapping row without bullets; `audio { max-width: 100% }`.
+   Buttons have `aria-label` "Play <label>".
+9. The Sounds block has a Comment button (target field `sounds`).
+10. Without `sounds.json`, `/api/reference/sounds` returns `missing: true`
+    and the block shows "Sound catalog not built (run build_sounds.py)"
+    as `role="status"`, not "No sound found". A failing sounds API shows
+    "Could not load sounds." in the block; the rest of the page renders.
+11. A file listed in `sounds.json` but missing on disk gives 404 from the
+    route. Build a `Set` of listed names, cached by `mtime`.
+12. Tests: building without sounds; play error (route 404 -> notice
+    "Unable to play"); one shared `<audio>` reused by two clicks;
+    `waitForResponse` for the building WAV; hostile archive entry names
+    (`../evil.wav`, `sub/x.wav`, `a.wav`) are skipped by
+    `build_sounds.py`; a symlinked listed WAV pointing outside gives 404
+    (skip on Windows).
 
 ## Validation
 
