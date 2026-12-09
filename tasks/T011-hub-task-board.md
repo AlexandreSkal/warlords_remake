@@ -1,7 +1,7 @@
 ---
 id: T011
 title: Task board in the Hub
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T011-hub-task-board
@@ -11,7 +11,7 @@ scope: [hub/server/files.js, hub/server/index.js, hub/public/**, hub/test/**, hu
 validation: [unit]
 critics: [critic-ui, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 ---
 
@@ -137,3 +137,34 @@ the worktree for the coordinator to commit. The live T009 and Closed checks
 on pc-gamer and the Playwright coverage in T008 are pending.
 
 ## Review
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (small).
+
+Checks on pc-gamer: `npm test` 15/15; real tasks grouped correctly
+(T009 Todo by user with its action, done tasks under Closed); traversal
+`..%2FAGENTS` -> 404; screenshot of `/tasks` looks right.
+critic-ui and critic-security: approve with changes. Fix before merge:
+
+1. Per-file failure handling (UI 1, Security 1-2): `readTask` treats
+   ENOENT as missing (skip in the list, 404 for detail); any other read
+   or parse error becomes a per-file error badge, never a board-wide 500.
+   Size limit ~256 KiB per task file ("Task file too large"). The global
+   handler never echoes `error.message` for errors with `error.code`
+   (no absolute paths to the LAN). `/tasks` and `/tasks/<id>` render
+   errors inside the Hub layout. Tests: unreadable file, vanished file,
+   oversized file.
+2. Open task files with `O_NOFOLLOW` + `fstat`, require `isFile()` and
+   the size limit (Security 3); test a symlink `T098-link.md` -> 404 and
+   absent from the list, and a double-encoded id
+   `..%252F..%252Fpackage.json` -> 404 (Security 4).
+3. Cheap UI fixes in the same files: label owner actions
+   `Your action: ...`, fallback "Review and approve" for owner-gated
+   review tasks without `owner_action` (UI 2); page `<title>` per task
+   (UI 3); 404 in the style of `missing()` with "All tasks" link (UI 5);
+   home card for Tasks (UI 4); omit empty `<small>` (UI 9).
+4. `X-Content-Type-Options: nosniff` in `json()` (Security 5); only try
+   the front-matter regex when the file starts with `---` (Security 6).
+
+Moved elsewhere: browser tests (UI 6, Security 4 cases in e2e) -> T008;
+quote escaping / sanitising -> T005; policy note on task files -> done
+by the coordinator in `agents/README.md`.
