@@ -1,0 +1,7 @@
+[
+  {"race": "Humans", "units": [{"name": "Catapult", "Hits": "100"}, {"name": "Knight", "Hits": "150"}]},
+  {"race": "Dwarves", "units": [{"name": "Catapult", "Hits": "125"}, {"name": "Infantry", "Hits": "60"}]},
+  {"race": "Allies", "units": [{"name": "Water Elemental"}]},
+  {"race": "Dark Dwarves", "units": [{"name": "Engineer"}]},
+  {"race": "Unlockable", "units": [{"name": "Elven Hunter"}]}
+]

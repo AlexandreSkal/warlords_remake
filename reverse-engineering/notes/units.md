@@ -32,11 +32,55 @@ Training time is not in `.arm` (check `.bui` next).
 ## Manual vs game
 
 Most mismatches are small (patch rebalancing not reflected in the manual).
-Two names collide (`Knight`, `Daemon`): another record with the same name
-overrides the human unit; resolve by code. Game data wins over the manual.
+Game data supplies the primary stats. The parser groups files by internal
+code, keeps the first filename in lexicographic order, and lists every
+source in `files`. It prints any differences in decoded fields with both
+source filenames.
 
-Unmatched records (50): heroes, titans, ships, animals, and spelling
-variants (`Dwarf Infantry` vs `Infantry`).
+Faction membership comes from unit entries in `Building.cfg`'s
+`[PRODUCTION]` and `[DEPENDENCIES]` sections. The production headers
+supply the names for the faction letters. Elemental shrine (`BTEL`)
+availability is global, so it does not assign elemental ownership,
+including through dependency entries. For example, `AAEW` (Water Elemental)
+has no faction membership, `AABX` (Engineer) belongs to Dark Dwarves, and
+`ASCA` (Catapult) belongs to Humans, Dwarves, Minotaurs, and Dark Dwarves.
+
+Manual rows match a configured faction and a normalized name. Normalization
+handles case, whitespace, faction prefixes such as Dwarf and Dwarven, and
+the Sorceror/Sorcerer spelling. Allies, Fliers, and Unlockable use the name
+across all factions. If several rows or units share a key, exact hit points
+can resolve a unique pair. The parser reports unresolved ties with the
+candidate codes and original row indices. `AHDX` is the configured Humans
+Knight; `AHJX` is absent from the faction tables.
+
+A unit can have one matched row per manual group in `manual_by_race`. Each
+entry has the original manual name and the flattened `manual_index` from
+`units.json`. The Hub verifies index, name, and group before hiding a row
+from the unmatched table.
+
+### Unmatched rows in the reference snapshot
+
+The supplied unit-code, manual-name, and config exports yield 128 of 144
+matched rows (108 faction/name and 20 special-group/name), covering 107 of
+144 distinct unit codes. There are 16 unmatched manual rows and 37 units
+without manual rows. The name exports have no hit points. The snapshot has
+no unresolved candidate collision that needs them.
+
+- Campaign or named entries have no corresponding record by name:
+  Tempest, Balora, Grond, Kargoth, King Khalid, Forestmaster, King Lunarion,
+  Sirian, Skull of Sartek, Gornak Elfeater, Lord Bane, and Ironbark. Generic
+  hero or faction records do not establish a link to a named character.
+- Succubus, Salamander, Minotaur Shaman, and Halberdier are also absent under
+  their normalized names. The exports supply no verified aliases for these
+  rows.
+
+## Building upgrades in the Hub
+
+Building outputs (`B...`) in `[PRODUCTION]` link a building to its upgrades.
+The number of upgrade steps determines the level, independent of the name,
+code suffix, or prerequisites in the production slot. Upgrades inherit
+construction races from their ancestors. The Hub shows levels for chain
+members, including their level-zero base.
 
 ## Mechanics in the manual
 

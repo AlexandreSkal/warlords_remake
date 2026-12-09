@@ -4,6 +4,7 @@ Run from the repo root: python3 -m pytest reverse-engineering/scripts -q
 (or: python3 reverse-engineering/scripts/test_xcr.py)
 """
 import sys
+import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -19,28 +20,27 @@ def _entry(archive: str, name: str):
     return entry, data[entry["offset"]:entry["offset"] + entry["size"]]
 
 
-def test_round_trip():
-    sample = bytes(range(256))
-    assert decode(encode(sample)) == sample
+class XcrTests(unittest.TestCase):
+    def test_round_trip(self):
+        sample = bytes(range(256))
+        self.assertEqual(decode(encode(sample)), sample)
 
+    @unittest.skipUnless((GAME / "System.xcr").is_file() and (GAME / "English" / "Army.cfg").is_file(),
+                         "WBC2 system archive or plaintext Army.cfg is unavailable")
+    def test_army_cfg_decodes_to_plaintext_copy(self):
+        entry, blob = _entry("System.xcr", "Army.cfg")
+        self.assertTrue(entry["encoded"])
+        self.assertEqual(decode(blob), (GAME / "English" / "Army.cfg").read_bytes())
 
-def test_army_cfg_decodes_to_plaintext_copy():
-    entry, blob = _entry("System.xcr", "Army.cfg")
-    assert entry["encoded"]
-    assert decode(blob) == (GAME / "English" / "Army.cfg").read_bytes()
-
-
-def test_checksums_match_directory():
-    data = (GAME / "GameData.xcr").read_bytes()
-    entries = list(read_entries(data))
-    for e in entries[:50]:
-        blob = data[e["offset"]:e["offset"] + e["size"]]
-        assert f"{checksum(blob):08x}" == e["checksum"] or \
-            f"{checksum(decode(blob)):08x}" == e["checksum"], e["name"]
+    @unittest.skipUnless((GAME / "GameData.xcr").is_file(), "WBC2 game data archive is unavailable")
+    def test_checksums_match_directory(self):
+        data = (GAME / "GameData.xcr").read_bytes()
+        entries = list(read_entries(data))
+        for entry in entries[:50]:
+            blob = data[entry["offset"]:entry["offset"] + entry["size"]]
+            if f"{checksum(blob):08x}" != entry["checksum"]:
+                self.assertEqual(f"{checksum(decode(blob)):08x}", entry["checksum"], entry["name"])
 
 
 if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-            print("ok", name)
+    unittest.main()

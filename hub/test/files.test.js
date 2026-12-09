@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { addFeedback, loadContent, loadReference, readFeedback, writeJson } from '../server/files.js';
@@ -57,9 +60,82 @@ test('loads grouped manual units and generic reference records, with missing-fil
   await Promise.all([['units.json', manual], ['units-merged.json', merged], ['buildings.json', buildings]]
     .map(([file, rows]) => writeFile(join(directory, file), JSON.stringify(rows))));
   assert.deepEqual(await loadReference(directory, 'manual'),
-    { missing: false, rows: [{ name: 'Example unit', armor: { fire: 2 }, race: 'Example' }] });
+    { missing: false, total: 1, rows: [{ name: 'Example unit', armor: { fire: 2 }, race: 'Example', manual_index: 0 }] });
   assert.deepEqual(await loadReference(directory, 'units'), { missing: false, rows: merged });
   assert.deepEqual(await loadReference(directory, 'buildings'), { missing: false, rows: buildings });
   assert.deepEqual(await loadReference(directory, 'spells'), { missing: true, rows: [] });
   assert.equal(await loadReference(directory, '../other'), null);
+});
+
+test('lists unmatched manual rows with stable indices and rejects stale matches', async t => {
+  const directory = await temporary(t);
+  const knight = { name: 'Knight', Hits: '150', race: 'Humans', manual_index: 0 };
+  const veteran = { name: 'Veteran', Hits: '170', race: 'Humans', manual_index: 1 };
+  const catapult = { name: 'Catapult', race: 'Dwarves', manual_index: 2 };
+  await writeJson(directory, 'units.json', [
+    { race: 'Humans', units: [{ name: 'Knight', Hits: '150' }, { name: 'Veteran', Hits: '170' }] },
+    { race: 'Dwarves', units: [{ name: 'Catapult' }] },
+  ]);
+  assert.deepEqual((await loadReference(directory, 'manual')).rows, [knight, veteran, catapult]);
+
+  await writeJson(directory, 'units-merged.json', [
+    { code: 'AHDX', manual_by_race: { Humans: knight } },
+    { code: 'AHJX', manual_by_race: { Humans: { ...knight, manual_index: 1 } } },
+    { code: 'ASCA', manual_by_race: { Humans: catapult } },
+  ]);
+  assert.deepEqual(await loadReference(directory, 'manual'),
+    { missing: false, total: 3, rows: [veteran, catapult] });
+
+  await writeJson(directory, 'units-merged.json', [
+    { code: 'AHDX', manual_by_race: { Humans: knight } },
+    { code: 'AHJX', manual_by_race: { Humans: veteran } },
+    { code: 'ASCA', manual_by_race: { Dwarves: catapult } },
+  ]);
+  assert.deepEqual(await loadReference(directory, 'manual'), { missing: false, total: 3, rows: [] });
+});
+
+test('accepts feedback on the original manual index after an earlier row matches', { timeout: 10_000 }, async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'warlords-hub-'));
+  let server;
+  t.after(async () => {
+    if (server?.pid && server.exitCode === null && server.signalCode === null) {
+      const closed = once(server, 'close');
+      server.kill();
+      await closed;
+    }
+    await rm(directory, { recursive: true, force: true });
+  });
+  const hub = join(directory, 'hub');
+  const reference = join(directory, 'reference');
+  await cp(fileURLToPath(new URL('../server/', import.meta.url)), join(hub, 'server'), { recursive: true });
+  await writeJson(hub, 'package.json', { type: 'module' });
+  await writeJson(reference, 'units.json', [
+    { race: 'Humans', units: [{ name: 'Knight' }, { name: 'Veteran', Hits: '170' }] },
+  ]);
+  await writeJson(reference, 'units-merged.json', [
+    { manual_by_race: { Humans: { name: 'Knight', manual_index: 0 } } },
+    { manual_by_race: { Dwarves: { name: 'Veteran', manual_index: 1 } } },
+  ]);
+  server = spawn(process.execPath, [join(hub, 'server', 'index.js')], {
+    env: { ...process.env, HUB_REFERENCE_DIR: reference, HUB_HOST: '127.0.0.1', HUB_PORT: '0' },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const output = createInterface({ input: server.stdout });
+  const [address] = await Promise.race([
+    once(output, 'line', { signal: t.signal }),
+    once(server, 'close', { signal: t.signal }).then(([code]) => assert.fail('Hub exited with code ' + code)),
+  ]);
+  const endpoint = 'http://' + address.split(' ').at(-1) + '/api/feedback';
+  const target = { path: 'reverse-engineering/extracted/units.json#1', field: 'Hits' };
+  const post = target => fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ target, text: 'Review this manual stat.' }),
+  });
+
+  const accepted = await post(target);
+  assert.equal(accepted.status, 201);
+  assert.deepEqual((await accepted.json()).target, target);
+  const rejected = await post({ path: 'reverse-engineering/extracted/units.json#0', field: null });
+  assert.equal(rejected.status, 400);
 });

@@ -61,7 +61,8 @@ async function validTarget(target) {
     if (!dataset) return false;
     if (match[2] === undefined) return target.field === null;
     const { rows } = await loadReference(reference, dataset);
-    const row = rows[Number(match[2])];
+    const index = Number(match[2]);
+    const row = dataset === 'manual' ? rows.find(item => item.manual_index === index) : rows[index];
     return !!row && (target.field === null || Object.hasOwn(row, target.field));
   }
   return target.field === null && ['content/', 'content/races/', 'content/worlds/', 'content/models/', 'reverse-engineering/extracted/'].includes(target.path);
