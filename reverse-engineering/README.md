@@ -44,9 +44,21 @@ From Claude Code, use the `rea` MCP tools instead of the CLI.
   (`GameData`, `Terrain`, `SoundFX`, ...), `Data/`, `CustomAI/`, `HeroData/`,
   and the `.chm` manuals in `Documentation/` (units, spells, appendix).
 
+## Rebuild the extracted data
+
+```bash
+python3 reverse-engineering/scripts/test_xcr.py
+python3 reverse-engineering/scripts/extract_manuals.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/xcr_tool.py extract-all game-files/wbc2 reverse-engineering/extracted/xcr
+python3 reverse-engineering/scripts/parse_units.py reverse-engineering/extracted
+rea decompile-all "game-files/wbc2/Battlecry II.exe" --output reverse-engineering/extracted/decompiled
+```
+
+Findings: `notes/xcr-format.md`, `notes/units.md`.
+
 ## Next steps
 
-1. Identify the `.xcr` archive format and write an extractor in `scripts/`.
-2. Extract unit and spell data from the `.chm` manuals and `.xcr` data.
-3. Use Ghidra/REA for logic not stored in data: damage formulas, combat
-   rules, AI.
+1. Map the remaining `.arm` fields and the `.bui` building records.
+2. Parse spells from the manual (`Battlecry II Spells.chm`) and game data.
+3. Confirm the combat formulas in code (Ghidra) against the manual tables.
+4. Decode `.rle` sprites (visual reference only).
