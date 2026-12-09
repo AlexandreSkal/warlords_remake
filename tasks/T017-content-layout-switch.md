@@ -1,7 +1,7 @@
 ---
 id: T017
 title: Atomic content layout switch with migration script
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T017-content-layout-switch
@@ -131,6 +131,75 @@ The sandbox rejected `git mv`, staging and commit with
 `Unable to create '.../worktrees/warlords-T017/index.lock': Permission denied`.
 The migration and this report remain in the current worktree for the
 reviewer to commit.
+
+### Last changes round
+
+- `hub/public/pages/levels.js` lists regions, labels missing maps and
+  exposes comments on each region, its description and its available map.
+- `hub/public/components/comments.js` matches both stored targets by path
+  and field and shows moved and unresolved notices. The matched manual
+  page in `hub/public/pages/reference.js` supplies an explicit alternate
+  target so earlier manual heading comments still appear.
+- `hub/e2e/fixtures/content/` now uses v2 paths for Rangers, Scout,
+  Frontier and River Crossing. `hub/e2e/feedback.spec.js` uses the new
+  race path. `hub/e2e/content-layout.spec.js` covers the legacy URL routes
+  on a 360 × 640 viewport, region feedback and comment history.
+- `hub/scripts/migrate-content.js` skips numeric reference targets without
+  an extraction and retries unresolved targets. It rejects orphan units
+  and duplicate region IDs, maps a legacy maps comment to its first
+  region's map and removes empty source directories. It records a
+  checkpoint after writing the new layout and feedback so a rerun can
+  finish deleting sources after an interruption.
+- `hub/test/content-migration.test.js` and
+  `hub/test/fixtures/legacy-targets.json` cover those cases, a world with
+  two maps and a comment on default damage text whose migrated field is
+  `null`. The default-text case already passed with the existing behavior.
+
+Failing runs, relevant output:
+
+```text
+✖ rejects orphan units without changing their source
+  Expected "actual" to be strictly unequal to: 0
+✖ migrates legacy content and feedback once, with a read-only dry run
+  + field: 'regions'
+  - field: 'regions.0.map'
+✖ rejects colliding region ids before writing the campaign
+  Expected "actual" to be strictly unequal to: 0
+✖ skips reference indices without an extraction and retries unresolved targets
+  The input did not match the regular expression /skipped \(no --reference\)/
+✖ resumes after an interruption during source cleanup
+  Error: Cannot migrate orphan units: test
+✖ a v2 world shows regions and counts comments on the region description
+  Comment on Riverlands: Expected visible, element(s) not found
+✖ comment history finds legacy targets by field and explains moved and unresolved comments
+  Expected: "Comment (2)"
+  Received: "Comment (1)"
+```
+
+Final runs in `hub/`, using `npm.cmd` on Windows:
+
+```text
+npm test
+ℹ tests 67
+ℹ pass 65
+ℹ fail 0
+ℹ skipped 2
+
+npm run test:e2e
+1 skipped
+31 passed (24.9s)
+
+npm run validate-content
+{
+  "errors": [],
+  "warnings": [],
+  "validatedFiles": 10
+}
+```
+
+Windows skipped three existing symlink checks. Staging the migration and
+UI changes failed with `Unable to create '.../worktrees/warlords-T017/index.lock': Permission denied`.
+The changes remain in the worktree.
 
 Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (last
 round). pc-gamer: npm test 63/63, e2e 29/29 x3, validate-content 10 files

@@ -2,5 +2,7 @@
   "id": "scout",
   "name": "Scout",
   "role": "Patrol",
-  "stats": {}
+  "draft": true,
+  "stats": { "hits": 10 },
+  "model": null
 }

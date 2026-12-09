@@ -1,4 +1,4 @@
-import { lstat, mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, readdir, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -11,6 +11,8 @@ const { values } = parseArgs({ options: {
   reference: { type: 'string' },
 } });
 const root = resolve(values.content ?? fileURLToPath(new URL('../../content/', import.meta.url)));
+const dryRun = values['dry-run'];
+const checkpoint = 'world/.migration-cleanup.json';
 const slug = /^[a-z0-9-]+$/;
 const defaultDamage = 'Formula and inputs are pending.';
 const migratedDamage = new Set();
@@ -39,6 +41,47 @@ async function list(path) {
     if (error.code === 'ENOENT') return [];
     throw error;
   })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function emptySourceFolders(path, files, folders) {
+  const entries = await list(path);
+  let empty = true;
+  for (const entry of entries) {
+    const child = path + '/' + entry.name;
+    const removed = entry.isDirectory() ? await emptySourceFolders(child, files, folders) : files.has(child);
+    if (!removed) empty = false;
+  }
+  if (empty && (entries.length || await lstat(await safePath(path)).catch(ignoreMissing))) folders.push(path);
+  return empty;
+}
+
+function ignoreMissing(error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+
+async function cleanupFolders(files) {
+  const folders = [];
+  for (const path of ['units', 'worlds', 'models']) await emptySourceFolders(path, files, folders);
+  messages.push(...folders.map(path => 'Remove empty directory ' + path + '/'));
+  return folders;
+}
+
+async function finishCleanup(files, folders) {
+  for (const path of files) await unlink(await safePath(path)).catch(ignoreMissing);
+  for (const path of folders) await rmdir(await safePath(path)).catch(ignoreMissing);
+  await unlink(await safePath(checkpoint));
+}
+
+async function resumeCleanup(saved) {
+  // Only a completed write phase can leave this list of old source files.
+  const source = /^(?:(?:races|worlds)\/[a-z0-9-]+\.json|units\/[a-z0-9-]+\/[a-z0-9-]+\.json|models\/(?:[a-z0-9_-][a-z0-9_. -]*\/)*[a-z0-9_-][a-z0-9_. -]*\.(?:glb|gltf|bin|png|jpeg|jpg|webp))$/i;
+  if (!Array.isArray(saved) || !saved.every(path => typeof path === 'string' && source.test(path))) {
+    throw new Error('Invalid migration cleanup checkpoint');
+  }
+  messages.push('Resume migration source cleanup');
+  const files = new Set(saved);
+  const folders = await cleanupFolders(files);
+  if (!dryRun) await finishCleanup(files, folders);
 }
 
 async function records(directory) {
@@ -91,132 +134,153 @@ async function planModel(model, unitFolder) {
   return modelName;
 }
 
-for (const { id, path, data } of await records('races')) {
-  const { worlds, ...race } = data;
-  if (worlds !== undefined) messages.push(path + '#worlds removed: ' + JSON.stringify(worlds));
-  raceWorlds.set(id, worlds ?? []);
-  relocate(path, 'races/' + id + '/race.json', race);
-}
-
-for (const entry of await list('units')) {
-  if (!entry.isDirectory() || !slug.test(entry.name)) continue;
-  for (const { id, path, data } of await records('units/' + entry.name)) {
-    const folder = 'races/' + entry.name + '/units/' + id;
-    const { damageCalculation, ...unit } = data;
-    if (damageCalculation?.trim() && damageCalculation.trim() !== defaultDamage) {
-      migratedDamage.add(path);
-      unit.notes = [unit.notes, damageCalculation].filter(Boolean).join('\n\n');
-    }
-    if (unit.model) unit.model = await planModel(unit.model, folder);
-    relocate(path, folder + '/unit.json', unit);
+async function migrate() {
+  for (const { id, path, data } of await records('races')) {
+    const { worlds, ...race } = data;
+    if (worlds !== undefined) messages.push(path + '#worlds removed: ' + JSON.stringify(worlds));
+    raceWorlds.set(id, worlds ?? []);
+    relocate(path, 'races/' + id + '/race.json', race);
   }
-}
 
-const worlds = await records('worlds');
-if (worlds.length) {
-  const regions = [];
-  for (const { id, path, data } of worlds) {
-    const { maps = [], ...world } = data;
-    const homes = [...raceWorlds].filter(([, assigned]) => assigned.includes(id)).map(([race]) => race);
-    redirects.set(path, { path: 'world/world.json', prefix: 'regions.' + regions.length });
-    removals.add(path);
-    messages.push(path + ' -> world/world.json');
-    for (let index = 0; index < Math.max(1, maps.length, homes.length); index++) {
-      const oldMap = maps[index];
-      const mapData = typeof oldMap === 'string' ? { name: oldMap } : oldMap ?? {};
-      const mapName = mapData.name ?? world.name;
-      const map = (mapData.id ?? mapData.name)?.normalize('NFKD').replace(/\p{Mark}/gu, '').toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || (index ? id + '-' + (index + 1) : id);
-      const regionId = index ? id + '-' + (index + 1) : id;
-      relocate(null, 'world/maps/' + map + '/map.json', { ...mapData, name: mapName, draft: mapData.draft ?? true });
-      regions.push({ ...world, id: regionId, homeRace: homes[index] ?? null, adjacent: [],
-        benefit: { kind: 'none', value: 0 }, map });
+  for (const entry of await list('units')) {
+    if (!entry.isDirectory() || !slug.test(entry.name)) continue;
+    const units = await records('units/' + entry.name);
+    if (units.length && !raceWorlds.has(entry.name)) throw new Error('Cannot migrate orphan units: ' + entry.name);
+    for (const { id, path, data } of units) {
+      const folder = 'races/' + entry.name + '/units/' + id;
+      const { damageCalculation, ...unit } = data;
+      if (damageCalculation?.trim() && damageCalculation.trim() !== defaultDamage) {
+        migratedDamage.add(path);
+        unit.notes = [unit.notes, damageCalculation].filter(Boolean).join('\n\n');
+      }
+      if (unit.model) unit.model = await planModel(unit.model, folder);
+      relocate(path, folder + '/unit.json', unit);
     }
   }
-  const { id, data: { maps, ...world } } = worlds[0];
-  relocate(null, 'world/world.json', { ...world, id, regions, victory: { rule: 'control-all' } });
-}
 
-const collections = new Map([
-  ['content/worlds/', 'content/world/'],
-  ['content/models/', 'content/races/'],
-]);
-const referenceRows = new Map();
-
-async function migratedTarget(target) {
-  if (target.legacy) return target;
-  const { path, field } = target;
-  const destination = redirects.get(path);
-  if (destination) {
-    let nextField = field;
-    if (path.startsWith('units/') && field === 'damageCalculation') {
-      nextField = migratedDamage.has(path) ? 'notes' : null;
+  const worlds = await records('worlds');
+  if (worlds.length) {
+    const regions = [];
+    const regionIds = new Set();
+    for (const { id, path, data } of worlds) {
+      const { maps = [], ...world } = data;
+      const homes = [...raceWorlds].filter(([, assigned]) => assigned.includes(id)).map(([race]) => race);
+      redirects.set(path, { path: 'world/world.json', prefix: 'regions.' + regions.length });
+      removals.add(path);
+      messages.push(path + ' -> world/world.json');
+      for (let index = 0; index < Math.max(1, maps.length, homes.length); index++) {
+        const oldMap = maps[index];
+        const mapData = typeof oldMap === 'string' ? { name: oldMap } : oldMap ?? {};
+        const mapName = mapData.name ?? world.name;
+        const map = (mapData.id ?? mapData.name)?.normalize('NFKD').replace(/\p{Mark}/gu, '').toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || (index ? id + '-' + (index + 1) : id);
+        const regionId = index ? id + '-' + (index + 1) : id;
+        if (regionIds.has(regionId)) throw new Error('Duplicate region id: ' + regionId);
+        regionIds.add(regionId);
+        relocate(null, 'world/maps/' + map + '/map.json', { ...mapData, name: mapName, draft: mapData.draft ?? true });
+        regions.push({ ...world, id: regionId, homeRace: homes[index] ?? null, adjacent: [],
+          benefit: { kind: 'none', value: 0 }, map });
+      }
     }
-    if (path.startsWith('races/') && field === 'worlds') nextField = null;
-    if (path.startsWith('worlds/')) {
-      nextField = field === 'maps' ? 'regions' : field ? destination.prefix + '.' + field : destination.prefix;
-    }
-    return { ...target, path: destination.path, field: nextField, legacy: { path, field } };
+    const { id, data: { maps, ...world } } = worlds[0];
+    relocate(null, 'world/world.json', { ...world, id, regions, victory: { rule: 'control-all' } });
   }
-  if (collections.has(path)) return { ...target, path: collections.get(path), legacy: { path, field } };
-  const index = /^reverse-engineering\/extracted\/([a-z-]+\.json)#(\d+)$/.exec(path);
-  if (!index) return target;
-  const dataset = Object.keys(referenceFiles).find(key => referenceFiles[key] === index[1]);
-  let key;
-  if (values.reference && dataset && dataset !== 'manual') {
-    if (!referenceRows.has(dataset)) {
-      referenceRows.set(dataset, (await loadReference(resolve(values.reference), dataset)).rows);
+
+  const collections = new Map([
+    ['content/worlds/', 'content/world/'],
+    ['content/models/', 'content/races/'],
+  ]);
+  const referenceRows = new Map();
+
+  async function migratedTarget(target, id) {
+    if (target.legacy && !target.unresolved) return target;
+    const { path, field } = target;
+    const destination = redirects.get(path);
+    if (destination) {
+      let nextField = field;
+      if (path.startsWith('units/') && field === 'damageCalculation') {
+        nextField = migratedDamage.has(path) ? 'notes' : null;
+      }
+      if (path.startsWith('races/') && field === 'worlds') nextField = null;
+      if (path.startsWith('worlds/')) {
+        nextField = field === 'maps' ? destination.prefix + '.map'
+          : field ? destination.prefix + '.' + field : destination.prefix;
+      }
+      return { ...target, path: destination.path, field: nextField, legacy: { path, field } };
     }
-    const rows = referenceRows.get(dataset);
-    key = referenceKey(dataset, rows[Number(index[2])]);
-    if (key && rows.filter(row => referenceKey(dataset, row) === key).length !== 1) key = null;
+    if (collections.has(path)) return { ...target, path: collections.get(path), legacy: { path, field } };
+    const index = /^reverse-engineering\/extracted\/([a-z-]+\.json)#(\d+)$/.exec(path);
+    if (!index) return target;
+    if (!values.reference) {
+      messages.push('feedback/' + id + '.json: skipped (no --reference)');
+      return target;
+    }
+    const dataset = Object.keys(referenceFiles).find(key => referenceFiles[key] === index[1]);
+    let key;
+    if (dataset && dataset !== 'manual') {
+      if (!referenceRows.has(dataset)) {
+        referenceRows.set(dataset, (await loadReference(resolve(values.reference), dataset)).rows);
+      }
+      const rows = referenceRows.get(dataset);
+      key = referenceKey(dataset, rows[Number(index[2])]);
+      if (key && rows.filter(row => referenceKey(dataset, row) === key).length !== 1) key = null;
+    }
+    const legacy = target.legacy ?? { path, field };
+    if (!key) return target.unresolved && target.legacy ? target : { ...target, unresolved: true, legacy };
+    const { unresolved, ...resolved } = target;
+    return { ...resolved, path: path.replace(/#\d+$/, '#' + key), legacy };
   }
-  return key ? { ...target, path: path.replace(/#\d+$/, '#' + key), legacy: { path, field } }
-    : { ...target, unresolved: true, legacy: { path, field } };
-}
 
-const feedback = [];
-for (const comment of await readFeedback(await safePath('feedback'))) {
-  if (!comment.target) continue;
-  const target = await migratedTarget(comment.target);
-  if (target === comment.target) continue;
-  if (!/^[0-9a-f-]{36}$/.test(comment.id)) throw new Error('Invalid feedback id: ' + comment.id);
-  feedback.push({ ...comment, target });
-  messages.push('feedback/' + comment.id + '.json -> ' + target.path +
-    (target.unresolved ? ' (unresolved)' : ''));
-}
+  const feedback = [];
+  for (const comment of await readFeedback(await safePath('feedback'))) {
+    if (!comment.target) continue;
+    const target = await migratedTarget(comment.target, comment.id);
+    if (target === comment.target) continue;
+    if (!/^[0-9a-f-]{36}$/.test(comment.id)) throw new Error('Invalid feedback id: ' + comment.id);
+    feedback.push({ ...comment, target });
+    messages.push('feedback/' + comment.id + '.json -> ' + target.path +
+      (target.unresolved ? ' (unresolved)' : ''));
+  }
 
-function jsonBytes(data) {
-  return Buffer.from(JSON.stringify(data, null, 2) + '\n');
-}
+  function jsonBytes(data) {
+    return Buffer.from(JSON.stringify(data, null, 2) + '\n');
+  }
 
-for (const [path, contents] of [...[...writes].map(([path, data]) => [path, jsonBytes(data)]), ...assets]) {
-  const file = await safePath(path);
-  const existing = await readFile(file).catch(error => {
+  for (const [path, contents] of [...[...writes].map(([path, data]) => [path, jsonBytes(data)]), ...assets]) {
+    const file = await safePath(path);
+    const existing = await readFile(file).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    if (existing && !existing.equals(contents)) throw new Error('Migration would overwrite ' + path);
+  }
+  const shared = await safePath('buildings/shared');
+  const sharedExists = await lstat(shared).catch(error => {
     if (error.code !== 'ENOENT') throw error;
   });
-  if (existing && !existing.equals(contents)) throw new Error('Migration would overwrite ' + path);
-}
-const shared = await safePath('buildings/shared');
-const sharedExists = await lstat(shared).catch(error => {
-  if (error.code !== 'ENOENT') throw error;
-});
-if (!sharedExists) messages.push('Create buildings/shared/');
-if (sharedExists && !sharedExists.isDirectory()) throw new Error('Expected buildings/shared/ directory');
+  if (!sharedExists) messages.push('Create buildings/shared/');
+  if (sharedExists && !sharedExists.isDirectory()) throw new Error('Expected buildings/shared/ directory');
 
-if (!values['dry-run'] && messages.length) {
-  await mkdir(shared, { recursive: true });
-  for (const [path, contents] of assets) {
-    const file = join(root, path);
-    await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, contents, { flag: 'wx' }).catch(async error => {
-      if (error.code !== 'EEXIST' || !(await readFile(file)).equals(contents)) throw error;
-    });
+  const folders = await cleanupFolders(removals);
+  if (!dryRun && (!sharedExists || writes.size || assets.size || feedback.length || folders.length)) {
+    await mkdir(shared, { recursive: true });
+    for (const [path, contents] of assets) {
+      const file = join(root, path);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, contents, { flag: 'wx' }).catch(async error => {
+        if (error.code !== 'EEXIST' || !(await readFile(file)).equals(contents)) throw error;
+      });
+    }
+    for (const [path, data] of writes) await writeJson(join(root, dirname(path)), basename(path), data);
+    for (const comment of feedback) await writeJson(join(root, 'feedback'), comment.id + '.json', comment);
+    if (removals.size || folders.length) {
+      await writeJson(join(root, dirname(checkpoint)), basename(checkpoint), [...removals]);
+      await finishCleanup(removals, folders);
+    }
   }
-  for (const [path, data] of writes) await writeJson(join(root, dirname(path)), basename(path), data);
-  for (const comment of feedback) await writeJson(join(root, 'feedback'), comment.id + '.json', comment);
-  for (const path of removals) await unlink(join(root, path));
 }
 
-if (values['dry-run']) console.log('Dry run');
+const saved = await readFile(await safePath(checkpoint), 'utf8').catch(ignoreMissing);
+if (saved !== undefined) await resumeCleanup(JSON.parse(saved));
+if (saved === undefined || !dryRun) await migrate();
+if (dryRun) console.log('Dry run');
 console.log(messages.length ? messages.join('\n') : 'No changes.');

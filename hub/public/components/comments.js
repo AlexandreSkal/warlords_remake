@@ -28,17 +28,25 @@ async function refreshFeedback() {
   }
 }
 
-function commentButton(path, field, label, legacyPath) {
-  const history = () => comments.filter(item =>
-    (item.target.path === path && item.target.field === field) || item.target.path === legacyPath);
+function commentButton(path, field, label, alternateTarget) {
+  const matches = candidate => candidate && (
+    (candidate.path === path && candidate.field === field) ||
+    (candidate.path === alternateTarget?.path && candidate.field === alternateTarget.field)
+  );
+  const history = () => comments.filter(item => matches(item.target) || matches(item.target.legacy));
   const control = button('Comment (' + history().length + ')', () => {
     activeTarget = target(path, field);
     form.reset();
     document.querySelector('#comment-error').textContent = '';
     document.querySelector('#comment-target').textContent = label;
-    document.querySelector('#comment-history').replaceChildren(...history().map(item =>
-      el('article', {}, el('small', {}, item.status + ' · ' + new Date(item.createdAt).toLocaleString()),
-        el('p', {}, item.text), item.suggestion && el('p', {}, 'Suggested change: ' + item.suggestion))));
+    document.querySelector('#comment-history').replaceChildren(...history().map(item => {
+      const { path, field, legacy, unresolved } = item.target;
+      const moved = legacy && (legacy.path !== path || legacy.field !== field);
+      return el('article', {}, el('small', {}, item.status + ' · ' + new Date(item.createdAt).toLocaleString()),
+        moved ? el('p', {}, 'moved from ' + legacy.path) : null,
+        unresolved ? el('p', {}, 'Comment target unresolved.') : null,
+        el('p', {}, item.text), item.suggestion ? el('p', {}, 'Suggested change: ' + item.suggestion) : null);
+    }));
     dialog.showModal();
   }, { class: 'quiet', 'aria-label': 'Comment on ' + label });
   commentControls.set(control, history);

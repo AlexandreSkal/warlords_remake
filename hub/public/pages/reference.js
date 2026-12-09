@@ -147,7 +147,7 @@ export async function renderReference(key, index) {
     const manualField = match ? 'manual_by_race.' + row.race : null;
     main.append(link(manualDetail ? 'Manual rows' : label, referenceUrl(key)));
     heading(rowName(row, position, key), path, false, manualField,
-      match ? referencePath('manual') + '#' + position : undefined);
+      match ? { path: referencePath('manual') + '#' + position, field: null } : undefined);
     if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
     if (result.match) {
       const { name, code, position } = result.match;

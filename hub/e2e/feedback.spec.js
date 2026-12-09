@@ -4,7 +4,7 @@ import { expect, test } from './hub-fixture.js';
 
 test('saving a race comment writes pending feedback to the fixture directory', async ({ page, request, hub }) => {
   const existing = await request.post('/api/feedback', {
-    data: { target: { path: 'races/rangers.json', field: null }, text: 'Keep the existing comment.' },
+    data: { target: { path: 'races/rangers/race.json', field: null }, text: 'Keep the existing comment.' },
   });
   expect(existing.ok()).toBe(true);
   await page.goto('/design/races');
@@ -27,7 +27,7 @@ test('saving a race comment writes pending feedback to the fixture directory', a
   const [filename] = added;
   expect(filename).toMatch(/^[a-f0-9-]+\.json$/);
   expect(JSON.parse(await readFile(join(hub.feedback, filename), 'utf8'))).toMatchObject({
-    target: { path: 'races/rangers.json', field: null },
+    target: { path: 'races/rangers/race.json', field: null },
     text: 'Give scouts a wider patrol radius.',
     suggestion: 'Try six tiles.',
     status: 'pending',
@@ -51,7 +51,7 @@ for (const [count, label] of [[1, '1 pending comment'], [2, '2 pending comments'
 
 test('the fixture server disables Claude and keeps Update logs in its temporary directory', async ({ request, hub }) => {
   const feedback = await request.post('/api/feedback', {
-    data: { target: { path: 'races/rangers.json', field: null }, text: 'Check the scout patrol.' },
+    data: { target: { path: 'races/rangers/race.json', field: null }, text: 'Check the scout patrol.' },
   });
   expect(feedback.ok()).toBe(true);
 
