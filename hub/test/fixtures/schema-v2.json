@@ -1,0 +1,29 @@
+{
+  "systems/economy.json": { "resources": ["gold", "wood", "iron"] },
+  "systems/combat.json": { "damageTypes": ["slash"] },
+  "races/humans/race.json": {
+    "name": "Humans",
+    "resources": { "primary": "gold", "secondary": ["wood", "iron"] },
+    "sharedBuildings": ["hall"]
+  },
+  "buildings/shared/hall/building.json": {
+    "name": "Hall",
+    "levels": [{
+      "level": 1,
+      "hits": 200,
+      "cost": { "gold": 50 },
+      "research": [{ "id": "steel", "name": "Steel", "cost": { "iron": 25 } }]
+    }]
+  },
+  "races/humans/units/knight/unit.json": {
+    "name": "Knight",
+    "tags": ["cavalry"],
+    "bonuses": [{ "vsTag": "cavalry", "multiplier": 1.5 }],
+    "producedBy": "hall@1",
+    "requires": ["research:steel", "hero@2"],
+    "cost": { "gold": 50, "wood": 10 },
+    "popCost": 2,
+    "buildTime": 20,
+    "stats": { "hits": 100, "combatSkill": 4, "armor": { "slash": 2 }, "damage": { "min": 3, "max": 5, "type": "slash" } }
+  }
+}
