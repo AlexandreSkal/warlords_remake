@@ -31,7 +31,7 @@ for (const { name, fields } of [
     Resources: 'crystal', Roles: 'Spell research', 'Mine rules': 'Hold the perimeter', 'Income per minute': '120',
   } },
   { name: 'Progression', fields: {
-    'Level cap': '4', 'XP curve': 'growth', 'Death rule': 'Return to the keep',
+    'Level cap': '12', 'XP curve': 'growth', 'Death rule': 'Return to the keep',
   } },
 ]) {
   test(name + ' displays its rules on a phone', async ({ page }) => {
