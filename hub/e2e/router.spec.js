@@ -73,8 +73,8 @@ const newPages = [
   ['/systems/economy', 'Economy', false],
   ['/systems/combat', 'Combat', false],
   ['/systems/progression', 'Progression', false],
-  ['/production/playtests', 'Playtests'],
-  ['/production/playtests/skirmish', 'Playtests'],
+  ['/production/playtests', 'Playtests', false],
+  ['/production/playtests/skirmish', 'Playtests', false],
 ];
 
 test('new pages fit a 360 by 640 viewport', async ({ page }) => {

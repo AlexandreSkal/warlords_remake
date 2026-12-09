@@ -242,7 +242,7 @@ test('Update returns 409 while Claude is active and accepts another run after it
 });
 
 test('Update limits turns and stops a timed-out Claude process that ignores SIGTERM', { timeout: 10000 }, async t => {
-  const { root, server, update } = await startHub(t, [feedbackFixture], fixtureLauncher, {
+  const { root, server, request, update } = await startHub(t, [feedbackFixture], fixtureLauncher, {
     HUB_UPDATE_TIMEOUT_MS: '250',
     HUB_UPDATE_COOLDOWN_MS: '0',
   });
@@ -262,6 +262,9 @@ test('Update limits turns and stops a timed-out Claude process that ignores SIGT
   await stopped;
   await validationLog(root, logFile, t.signal);
   assert.deepEqual(messages.slice(1), ['SIGTERM', 'SIGKILL']);
+  const status = await (await request('/api/update/status')).json();
+  assert.equal(status.lastResult, 'timeout');
+  assert.equal(status.state, 'idle');
   assert.match(await readFile(join(root, 'hub/logs', logFile), 'utf8'), /timed out after 250 ms/i);
   assert.equal((await update()).status, 200);
 });
@@ -355,4 +358,38 @@ test('validation reports the configured content and hides unexpected errors', { 
   const failure = await broken.request('/api/validate');
   assert.equal(failure.status, 500);
   assert.deepEqual(await failure.json(), { error: 'Unable to load Hub data. Check the server log.' });
+});
+
+test('Update status reports idle, active batch, and completion', { timeout: 10000 }, async t => {
+  const comments = Array.from({ length: 21 }, (_, index) => ({
+    ...feedbackFixture,
+    id: 'eaca627e-5f71-4508-ba0e-' + String(index).padStart(12, '0'),
+  }));
+  const { root, server, request, update } = await startHub(t, comments, fixtureLauncher, {
+    HUB_UPDATE_COOLDOWN_MS: '60000',
+  });
+  async function status() {
+    const response = await request('/api/update/status');
+    assert.equal(response.status, 200);
+    return response.json();
+  }
+  assert.deepEqual(await status(), { state: 'idle', retryAfter: null, lastResult: null, deferredCount: 0, logFile: null });
+  const launched = once(server, 'message');
+  const { logFile } = await (await update()).json();
+  await launched;
+  assert.deepEqual(await status(), { state: 'running', retryAfter: null, lastResult: null, deferredCount: 1, logFile });
+  assert.equal((await update()).status, 409);
+  for (const path of ['/logs/', '/hub/logs/', '/api/update/logs/']) {
+    assert.equal((await request(path + logFile)).status, 404);
+  }
+  server.send('finish');
+  await validationLog(root, logFile, t.signal);
+  const finished = await status();
+  assert.deepEqual({ ...finished, retryAfter: null }, {
+    state: 'idle', retryAfter: null, lastResult: 'succeeded', deferredCount: 1, logFile,
+  });
+  assert.ok(Date.parse(finished.retryAfter) > Date.now());
+  const cooling = await update();
+  assert.equal(cooling.status, 429);
+  assert.ok(Number(cooling.headers.get('Retry-After')) > 0);
 });

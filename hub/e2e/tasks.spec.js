@@ -5,7 +5,7 @@ test('the task board groups tasks and restores Closed after a click and reload',
   const menu = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(menu.getByRole('link', { name: 'Tasks', exact: true })).toHaveAttribute('aria-current', 'page');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Todo by user (1)', 'Working (1)', 'Open (1)']);
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Update status', 'Todo by user (1)', 'Working (1)', 'Open (1)']);
   await expect(main.getByRole('link', { name: /Approve the map/ })).toBeVisible();
   await expect(main.getByRole('link', { name: /Tune patrol speed/ })).toBeVisible();
   await expect(main.getByRole('link', { name: /Define patrol routes/ })).toBeVisible();
