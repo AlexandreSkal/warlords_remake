@@ -70,3 +70,7 @@ dialog::backdrop { background: #000a; }
   nav .subnav { padding-left: .85rem; }
   .stat { flex-wrap: wrap; }
 }
+
+.record-cell { white-space: nowrap; }
+.ref-icon { height: 40px; width: 40px; object-fit: contain; vertical-align: middle; margin-right: .5rem; }
+.ref-portrait { display: block; max-height: 220px; max-width: 100%; margin-block: .75rem; }

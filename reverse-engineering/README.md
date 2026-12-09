@@ -55,12 +55,13 @@ python3 reverse-engineering/scripts/parse_buildings.py game-files/wbc2 reverse-e
 python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/parse_heroes.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/extract_combat.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/build_icons.py reverse-engineering/extracted   # after the parsers
 python3 reverse-engineering/scripts/test_combat.py
 rea decompile-all "game-files/wbc2/Battlecry II.exe" --output reverse-engineering/extracted/decompiled
 ```
 
 Findings: `notes/xcr-format.md`, `notes/units.md`, `notes/buildings.md`,
-`notes/spells.md`, `notes/combat.md`, `notes/heroes.md`.
+`notes/spells.md`, `notes/combat.md`, `notes/heroes.md`, `notes/sprites.md`.
 
 `transcribed/` holds hand transcriptions that no script can regenerate
 (e.g. the scanned reference card); it is versioned.

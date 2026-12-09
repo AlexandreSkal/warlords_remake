@@ -89,6 +89,14 @@ createServer(async (request, response) => {
         const result = await loadReference(reference, pathname.split('/').at(-1));
         return json(response, result ? 200 : 404, result ?? { error: 'Unknown reference dataset' });
       }
+      if (pathname.startsWith('/reference-assets/icons/')) {
+        const relative = decodeURIComponent(pathname.slice('/reference-assets/'.length));
+        if (!/^icons\/[a-z]+\/[A-Za-z0-9_-]+\.png$/.test(relative)) return json(response, 404, { error: 'Icon not found' });
+        const iconRoot = await realpath(join(reference, 'icons'));
+        const file = await realpath(join(reference, relative));
+        if (!file.startsWith(iconRoot + sep)) return json(response, 404, { error: 'Icon not found' });
+        return await serve(response, file, 'image/png');
+      }
       if (pathname.startsWith('/model-assets/')) {
         const relative = decodeURIComponent(pathname.slice('/model-assets/'.length));
         const type = modelTypes[extname(relative).toLowerCase()];

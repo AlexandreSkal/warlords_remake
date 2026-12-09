@@ -200,13 +200,22 @@ function renderUnit(unit, race) {
   main.append(comparison);
 }
 
+function cellText(value) {
+  if (value !== null && typeof value === 'object') return Array.isArray(value) ? value.length + ' items' : '{' + Object.keys(value).length + ' fields}';
+  const text = valueText(value);
+  return text.length > 90 ? text.slice(0, 87) + '…' : text;
+}
+
+const iconImage = (row, className) => row && typeof row.icon === 'string'
+  ? el('img', { class: className, src: '/reference-assets/' + row.icon, alt: '', loading: 'lazy' }) : null;
+
 function rowName(row, index) {
   return String(row.name ?? row.Name ?? row.title ?? row.code ?? row.id ?? 'Record ' + (index + 1));
 }
 
 function referenceTable(key, rows) {
   const indexed = rows.map((row, index) => ({ row, index }));
-  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))].filter(column => column !== 'raw');
+  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))].filter(column => column !== 'raw' && column !== 'icon');
   const table = el('div', { class: 'table-wrap' });
   const filter = el('input', { type: 'search', placeholder: 'Filter records', 'aria-label': 'Filter records', input: draw });
   const count = el('p', { role: 'status' });
@@ -236,8 +245,8 @@ function referenceTable(key, rows) {
     table.replaceChildren(el('table', {},
       el('thead', {}, el('tr', {}, sortHeader('Record', null), columns.map(column => sortHeader(column, column)))),
       el('tbody', {}, result.map(({ row, index }) => el('tr', {},
-        el('th', { scope: 'row' }, link(rowName(row, index), referenceUrl(key, index))),
-        columns.map(column => el('td', {}, valueText(Object.hasOwn(row, column) ? row[column] : undefined))))))));
+        el('th', { scope: 'row', class: 'record-cell' }, iconImage(row, 'ref-icon'), link(rowName(row, index), referenceUrl(key, index))),
+        columns.map(column => el('td', {}, cellText(Object.hasOwn(row, column) ? row[column] : undefined))))))));
   }
 
   draw();
@@ -259,7 +268,10 @@ async function renderReference(key, index) {
     const path = referencePath(key) + '#' + index;
     main.append(link(label, referenceUrl(key)));
     heading(rowName(row, Number(index)), path);
+    const portrait = iconImage(row, 'ref-portrait');
+    if (portrait) main.append(portrait);
     for (const [field, value] of Object.entries(row)) {
+      if (field === 'icon') continue;
       if (field === 'raw') {
         main.append(el('details', { class: 'panel' }, el('summary', {}, 'Raw data'),
           commentButton(path, 'raw', 'Raw data'), display(value)));
