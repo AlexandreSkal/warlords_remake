@@ -4,6 +4,5 @@
   "description": "Raises structures and keeps new settlements supplied.",
   "role": "Builder",
   "stats": {},
-  "damageCalculation": "Formula and inputs are pending.",
   "model": null
 }

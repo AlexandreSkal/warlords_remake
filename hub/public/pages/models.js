@@ -6,7 +6,7 @@ import { unitUrl, modelUrl } from './design.js';
 export async function renderModels(page, raceId) {
   const data = await api('/api/content');
   if (!page) {
-    heading('3D Models', 'content/models/');
+    heading('3D Models', 'content/races/');
     main.append(cards(data.races, race => '/models/' + race.id));
     return;
   }
@@ -31,7 +31,8 @@ export async function renderModels(page, raceId) {
   main.append(container);
   try {
     const { showModel } = await import('/viewer.js');
-    await showModel(container, unit.model);
+    await showModel(container, unit.path.startsWith('races/')
+      ? unit.path.slice(0, -'unit.json'.length) + unit.model : unit.model);
   } catch (error) {
     container.replaceChildren(empty('Unable to show model. ' + error.message));
   }

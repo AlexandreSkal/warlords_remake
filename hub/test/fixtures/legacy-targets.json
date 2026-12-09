@@ -1,0 +1,19 @@
+[
+  ["content/", null, "content/", null],
+  ["content/races/", null, "content/races/", null],
+  ["content/worlds/", null, "content/world/", null],
+  ["content/models/", null, "content/races/", null],
+  ["races/test.json", "worlds", "races/test/race.json", null],
+  ["races/test.json", "units", "races/test/race.json", "units"],
+  ["units/test/scout.json", "damageCalculation", "races/test/units/scout/unit.json", "notes"],
+  ["units/test/scout.json", "model", "races/test/units/scout/unit.json", "model"],
+  ["units/test/scout.json", "stats.hits", "races/test/units/scout/unit.json", "stats.hits"],
+  ["worlds/borderlands.json", null, "world/world.json", "regions.0"],
+  ["worlds/borderlands.json", "description", "world/world.json", "regions.0.description"],
+  ["worlds/borderlands.json", "maps", "world/world.json", "regions"],
+  ["reverse-engineering/extracted/", null, "reverse-engineering/extracted/", null],
+  ["reverse-engineering/extracted/units-merged.json", null, "reverse-engineering/extracted/units-merged.json", null],
+  ["reverse-engineering/extracted/units-merged.json#0", "name", "reverse-engineering/extracted/units-merged.json#SCOUT", "name"],
+  ["reverse-engineering/extracted/units.json#0", "name", "reverse-engineering/extracted/units.json#0", "name", true],
+  ["knowledge/vision.md", "section-pillars", "knowledge/vision.md", "section-pillars"]
+]

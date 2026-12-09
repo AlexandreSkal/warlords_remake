@@ -1,0 +1,24 @@
+{
+  "draft": true,
+  "name": "The Borderlands",
+  "description": "A placeholder world for testing how settlements, roads, and contested terrain shape an RTS map.",
+  "id": "borderlands",
+  "regions": [
+    {
+      "draft": true,
+      "name": "The Borderlands",
+      "description": "A placeholder world for testing how settlements, roads, and contested terrain shape an RTS map.",
+      "id": "borderlands",
+      "homeRace": "humans",
+      "adjacent": [],
+      "benefit": {
+        "kind": "none",
+        "value": 0
+      },
+      "map": "borderlands"
+    }
+  ],
+  "victory": {
+    "rule": "control-all"
+  }
+}

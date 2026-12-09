@@ -380,11 +380,47 @@ async function records(root, directory) {
     }));
 }
 
+async function entityRecords(root, directory, filename) {
+  const folders = await entries(join(root, directory));
+  const records = await Promise.all(folders
+    .filter(folder => folder.isDirectory() && /^[a-z0-9-]+$/.test(folder.name))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(async ({ name: id }) => {
+      const path = directory + '/' + id + '/' + filename;
+      const file = join(root, path);
+      try {
+        if (!(await lstat(file)).isFile()) return null;
+        return { ...await readJson(file), id, path };
+      } catch (error) {
+        if (error.code === 'ENOENT') return null;
+        throw error;
+      }
+    }));
+  return records.filter(Boolean);
+}
+
 export async function loadContent(root) {
-  const [races, worlds] = await Promise.all([records(root, 'races'), records(root, 'worlds')]);
-  const units = (await Promise.all(races.map(async race => (await records(root, 'units/' + race.id))
-    .map(unit => ({ ...unit, race: race.id }))))).flat();
-  return { races, units, worlds };
+  const [nestedRaces, worldEntries, maps, shared] = await Promise.all([
+    entityRecords(root, 'races', 'race.json'), entries(join(root, 'world')),
+    entityRecords(root, 'world/maps', 'map.json'),
+    entityRecords(root, 'buildings/shared', 'building.json'),
+  ]);
+  const hasWorld = worldEntries.some(file => file.isFile() && file.name === 'world.json');
+  // Existing v1 content roots still serve the legacy pages until migrated.
+  const legacy = !nestedRaces.length && !hasWorld;
+  const races = legacy ? await records(root, 'races') : nestedRaces;
+  const worlds = hasWorld ? [{
+    id: 'world', ...await readJson(join(root, 'world/world.json')), path: 'world/world.json',
+  }] : legacy ? await records(root, 'worlds') : [];
+  const units = (await Promise.all(races.map(async race => {
+    const roster = legacy ? await records(root, 'units/' + race.id)
+      : await entityRecords(root, 'races/' + race.id + '/units', 'unit.json');
+    return roster.map(unit => ({ ...unit, race: race.id }));
+  }))).flat();
+  const buildings = (await Promise.all(races.map(async race =>
+    (await entityRecords(root, 'races/' + race.id + '/buildings', 'building.json'))
+      .map(building => ({ ...building, race: race.id }))))).flat();
+  return { races, units, worlds, maps, buildings: [...buildings, ...shared] };
 }
 
 export async function loadManualRows(root) {

@@ -84,15 +84,37 @@ makes it start at boot.
 
 ## Design content
 
-Add UTF-8 JSON files under `../content/`. Use lowercase letters, digits, and hyphens for the filename without the extension. The filename is the record ID. Edits appear on the next page load.
+Add UTF-8 JSON files under `../content/`. Use lowercase letters, digits,
+and hyphens for entity IDs. Edits appear on the next page load.
 
 | Location | Fields |
 | --- | --- |
-| `races/<race>.json` | `name`, `description`, `worlds` (array of world IDs), `draft` (boolean) |
-| `units/<race>/<unit>.json` | `name`, `description`, `role`, `stats` (object), `damageCalculation` (text), `model` (relative asset path or null), `draft` |
-| `worlds/<world>.json` | `name`, `description`, `maps` (array of names or placeholder objects), `draft` |
+| `races/<race>/race.json` | `name`, `description`, `draft`, optional `sharedBuildings` with shared building IDs |
+| `races/<race>/units/<unit>/unit.json` | `name`, `description`, `role`, `stats`, optional `notes`, `model` (local filename or null), `draft` |
+| `races/<race>/buildings/<building>/building.json` | Race building with a `levels` array |
+| `buildings/shared/<building>/building.json` | Shared building with a `levels` array |
+| `world/world.json` | `name`, `description`, `regions` (home race, adjacency, benefit, and map for each region), `victory.rule` set to `control-all` |
+| `world/maps/<map>/map.json` | Named battle map for a region |
 
-For models, export standard glTF 2.0 from Blender without optional geometry or texture compression, copy the `.glb` or `.gltf` and accompanying assets to `content/models/`, and set `model` to a path like `humans/peasant.glb`. Keep external buffers and PNG, JPEG or WebP textures in that directory tree and use relative URIs. The viewer uses local Three.js modules and requires WebGL 2.
+Export standard glTF 2.0 from Blender without optional geometry or texture
+compression. Place `model.glb` or `model.gltf` next to `unit.json` and set
+`model` to that filename. Keep accompanying buffers and textures in the
+entity folder and use relative URIs. The viewer uses local Three.js
+modules and requires WebGL 2.
+
+Run `npm run validate-content` or GET `/api/validate` to check the
+layout and cross-references. Update appends the same validation report to
+the run log. Feedback on nested fields uses paths such as
+`stats.armor.fire` and `levels.0.hits`.
+
+To migrate a legacy content root, run
+`node scripts/migrate-content.js --dry-run` from `hub/` to preview the
+moves. Run it again without `--dry-run` to apply them. Use `--content <dir>`
+to select another content root. The report includes the removed race-to-world
+assignments. Use `--reference <dir>` only with the historical extraction
+that the indexed reference comments were created against. Comments without
+a unique stable reference key retain their index and are marked unresolved.
+Changed targets keep their original path and field in `target.legacy`.
 
 ## Reference data
 
@@ -208,8 +230,8 @@ IDs, edit only the targeted design JSON, and set each handled comment to
 comments stay pending for manual review.
 
 Read, Glob, and Grep are scoped to `content/`. Edit permission rules cover
-edits and writes under `content/races/`, `content/units/` and
-`content/worlds/`, plus JSON files directly in `content/feedback/`. Bash,
+edits to JSON under `content/races/`, `content/world/` and
+`content/buildings/shared/`, plus JSON files directly in `content/feedback/`. Bash,
 web tools, and MCP tools are disabled.
 
 Each run is limited to 30 turns. Set `HUB_UPDATE_TIMEOUT_MS` to override the

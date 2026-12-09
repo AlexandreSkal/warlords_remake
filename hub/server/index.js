@@ -9,6 +9,8 @@ import {
   soundFileName, taskCategories, writeJson,
 } from './files.js';
 import { onUpdateRequested } from './update-hook.js';
+import { referenceKey } from './reference-keys.js';
+import { validateRoute } from './validate-route.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -68,19 +70,28 @@ async function validTarget(target) {
   const record = Object.values(data).flat().find(item => item.path === target.path);
   if (record) {
     if (target.field === null) return true;
-    if (record.path.startsWith('races/') && target.field === 'units') return true;
-    const [section, ...nested] = target.field.split('.');
-    if (!Object.hasOwn(record, section)) return false;
-    return !nested.length || (section === 'stats' && record.stats && Object.hasOwn(record.stats, nested.join('.')));
+    if (data.races.includes(record) && target.field === 'units') return true;
+    let value = record;
+    for (const part of target.field.split('.')) {
+      if (value === null || typeof value !== 'object' || !part ||
+          (Array.isArray(value) && !/^(?:0|[1-9][0-9]*)$/.test(part)) ||
+          !Object.hasOwn(value, part)) return false;
+      value = value[part];
+    }
+    return true;
   }
-  const match = /^reverse-engineering\/extracted\/([a-z-]+\.json)(?:#(\d+))?$/.exec(target.path);
+  const match = /^reverse-engineering\/extracted\/([a-z-]+\.json)(?:#([a-z0-9/-]+))?$/i.exec(target.path);
   if (match) {
     const dataset = Object.keys(referenceFiles).find(key => referenceFiles[key] === match[1]);
     if (!dataset) return false;
-    if (match[2] === undefined) return target.field === null;
-    const index = Number(match[2]);
+    const key = match[2];
+    if (key === undefined) return target.field === null;
+    const index = /^\d+$/.test(key) ? Number(key) : undefined;
+    if (dataset === 'manual' && index === undefined) return false;
     const { rows } = await loadReference(reference, dataset, index);
-    const row = dataset === 'manual' ? rows[0] : rows[index];
+    const matches = index === undefined ? rows.filter(row => referenceKey(dataset, row) === key) : [];
+    const row = index !== undefined ? rows[dataset === 'manual' ? 0 : index]
+      : matches.length === 1 ? matches[0] : undefined;
     if (!row) return false;
     const manualPrefix = 'manual_by_race.';
     if (dataset === 'units' && target.field?.startsWith(manualPrefix)) {
@@ -101,7 +112,7 @@ async function validTarget(target) {
     if (target.field === 'sounds' && ['units', 'buildings', 'manual'].includes(dataset)) return true;
     return target.field === null || Object.hasOwn(row, target.field);
   }
-  return target.field === null && ['content/', 'content/races/', 'content/worlds/', 'content/models/', 'reverse-engineering/extracted/'].includes(target.path);
+  return target.field === null && ['content/', 'content/races/', 'content/world/', 'content/buildings/shared/', 'reverse-engineering/extracted/'].includes(target.path);
 }
 
 const assets = new Map([
@@ -250,6 +261,14 @@ createServer(async (request, response) => {
       if (pathname === '/tasks' || pathname.startsWith('/tasks/')) {
         return await serveTasks(response, pathname);
       }
+      if (pathname === '/api/validate') {
+        try {
+          return await validateRoute(response, content);
+        } catch (error) {
+          console.error(error);
+          return json(response, 500, { error: hubLoadError });
+        }
+      }
       if (pathname === '/api/content') return json(response, 200, await loadContent(content));
       if (pathname === '/api/feedback') return json(response, 200, await readFeedback(feedback));
       if (pathname === '/api/reference/sounds') {
@@ -281,8 +300,13 @@ createServer(async (request, response) => {
         if (!type || !relative.split('/').every(segment => /^[a-z0-9_-][a-z0-9_. -]*$/i.test(segment))) {
           return json(response, 404, { error: 'Model asset not found' });
         }
-        const file = await realpath(join(modelRoot, relative));
-        if (!file.startsWith(await realpath(modelRoot) + sep)) return json(response, 404, { error: 'Model asset not found' });
+        const entity = /^(races\/[a-z0-9-]+\/units\/[a-z0-9-]+)\//.exec(relative)?.[1];
+        const directory = entity ? join(content, entity) : modelRoot;
+        const file = await realpath(join(entity ? content : modelRoot, relative));
+        const expected = join(await realpath(content), entity ?? 'models');
+        if (await realpath(directory) !== expected || !file.startsWith(expected + sep)) {
+          return json(response, 404, { error: 'Model asset not found' });
+        }
         return await serve(response, file, type);
       }
       if (rawPath === pathname && assets.has(pathname)) {
