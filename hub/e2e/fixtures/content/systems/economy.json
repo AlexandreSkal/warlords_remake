@@ -1,0 +1,6 @@
+{
+  "resources": ["gold", "crystal"],
+  "roles": { "crystal": "Spell research" },
+  "mineRules": { "capture": "Hold the perimeter" },
+  "incomePerMinute": { "gold": 120 }
+}

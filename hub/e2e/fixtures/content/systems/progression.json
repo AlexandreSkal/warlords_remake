@@ -1,1 +1,6 @@
-{"levelCap":12,"stats":{"resolve":"Resistance to fear"},"deathRule":"Return to camp."}
+{
+  "levelCap": 12,
+  "stats": { "resolve": "Resistance to fear" },
+  "xpCurve": { "base": 100, "growth": 50 },
+  "deathRule": "Return to the keep"
+}

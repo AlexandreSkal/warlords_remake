@@ -211,11 +211,12 @@ async function readKnowledge(root, id) {
     if (!(await lstat(root)).isDirectory()) return null;
     const source = await readMarkdownFile(join(root, id + '.md'));
     if (source === null) return null;
-    const { frontMatter: { title, area, order, status }, body, error } = parseFrontMatter(source);
+    const { frontMatter: { title, area, order, status, sections }, body, error } = parseFrontMatter(source);
     if (error || typeof title !== 'string' || !title.trim() || typeof area !== 'string' ||
         !area.trim() || typeof order !== 'string' || !/^\d+$/.test(order) ||
         !Number.isSafeInteger(Number(order)) || !['draft', 'reviewed'].includes(status)) return null;
-    return { id, title, area, order: Number(order), status, body };
+    return { id, title, area, order: Number(order), status, body,
+      ...(Array.isArray(sections) && { sections: sections.filter(section => typeof section === 'string') }) };
   } catch (error) {
     if (['ENOENT', 'ELOOP', 'EMARKDOWNLIMIT'].includes(error.code)) return null;
     throw error;

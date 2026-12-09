@@ -1,0 +1,8 @@
+{
+  "damageTypes": ["piercing", "fire"],
+  "armorModel": "diminishing",
+  "armorCurve": { "halfReduction": 50 },
+  "minDamage": 2,
+  "hitChance": { "base": 0.7, "perSkill": 0.05, "min": 0.2, "max": 0.95 },
+  "tagBonuses": [{ "vsTag": "mounted", "multiplier": 3 }]
+}
