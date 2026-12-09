@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server/index.js",
     "test": "node --test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "validate-content": "node server/schema/cli.js"
   },
   "dependencies": {
     "three": "0.187.0"
