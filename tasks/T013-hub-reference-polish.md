@@ -1,17 +1,17 @@
 ---
 id: T013
 title: Hub reference polish after the dedupe
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T013-hub-reference-polish
 depends_on: [T011]   # same hub/public/app.js
 area: [hub, data]
-scope: [hub/server/files.js, hub/server/index.js, hub/public/**, hub/test/**, hub/README.md, reverse-engineering/scripts/parse_buildings.py, reverse-engineering/scripts/parse_units.py, reverse-engineering/scripts/test_*.py, reverse-engineering/scripts/fixtures/**, reverse-engineering/notes/units.md, reverse-engineering/notes/buildings.md]
+scope: [hub/e2e/**, hub/server/files.js, hub/server/index.js, hub/public/**, hub/test/**, hub/README.md, reverse-engineering/scripts/parse_buildings.py, reverse-engineering/scripts/parse_units.py, reverse-engineering/scripts/test_*.py, reverse-engineering/scripts/fixtures/**, reverse-engineering/notes/units.md, reverse-engineering/notes/buildings.md]
 validation: [unit]
 critics: [critic-ui, critic-data]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -183,3 +183,23 @@ regression from this branch (app.js / tasks.spec.js changes). Fix the
 cause in the app (not by weakening the test). The e2e suite runs on
 Windows too: `npx playwright install chromium` with network, then
 `npm run test:e2e`; run it before setting `review`.
+
+Reviewer (Claude), attempt 2, 2026-12-09: **request changes** (last
+round). Gates green on pc-gamer (npm test 35/35, e2e 17/17 x3, Python
+OK). critic-ui and critic-data:
+
+1. **Blocking:** `hub/public/app.js:176` the separator `·` became `?`
+   (`name + ' ? ' + ...`), an encoding loss on Windows, and
+   `hub/e2e/reference.spec.js:57` now expects `?`. Restore `' · '` in
+   both; check the whole diff for other non-ASCII characters turned
+   into `?` (main is clean).
+2. Notes (small, in scope): `notes/units.md` - the 12 unmatched manual
+   rows are titans (`Type: Titan`, stats equal to faction `AT?X`);
+   Horned Skull is `AMMX` (Minotaur Shaman) and Skull of Sartek is
+   `ATMX`; by stats Salamander ~ Hydra (`AVDX`) and Succubus ~ Daemon
+   Queen (`AVIX`); mark all these pairs as unverified in code.
+   `notes/buildings.md` - mine level from the code digit is inferred
+   (hits 400/500/600, same armour); say so.
+3. `hub/e2e/**` added to this task's scope (it was edited).
+
+Everything else from the two reports goes to a follow-up task.
