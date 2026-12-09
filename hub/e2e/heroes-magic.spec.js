@@ -24,6 +24,64 @@ const heroDetails = [
   ['/heroes/items/waystone', 'Waystone', 'Multiplayer', 'No'],
 ];
 
+test('Magic shows casting rules and links to schools', async ({ page }) => {
+  await page.goto('/magic');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('region', { name: 'Mana', exact: true })
+    .getByText('Regenerates at camp.')).toBeVisible();
+  await expect(main.getByRole('link', { name: 'Mist' })).toHaveAttribute('href', '/magic/mist');
+  await fitsPhone(page);
+});
+
+test('School lists mastery levels and links to spells', async ({ page }) => {
+  await page.goto('/magic/mist');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('region', { name: 'Mastery levels' }).getByText('2')).toBeVisible();
+  await expect(main.getByRole('link', { name: 'Veil' })).toHaveAttribute('href', '/magic/mist/spells/veil');
+  await fitsPhone(page);
+});
+
+test('Spell shows its target, mastery effects, VFX and reference', async ({ page }) => {
+  await page.goto('/magic/mist/spells/veil');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('region', { name: 'Target', exact: true }).getByText('Allied unit')).toBeVisible();
+  const effects = main.getByRole('region', { name: 'Effect per mastery' });
+  await expect(effects.getByRole('row', { name: '1 4 1.5' })).toBeVisible();
+  await expect(main.getByRole('region', { name: 'VFX' }).getByText('veil.glb')).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Reference' }).getByRole('link', { name: 'WBC2 reference' }))
+    .toHaveAttribute('href', '/reference/spells');
+  await fitsPhone(page);
+});
+
+test('Race hero shows base stats, race abilities and model animation status', async ({ page }) => {
+  await page.goto('/races/rangers/hero');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Ranger Champion', level: 1 })).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Base stats' }).getByText('24')).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Race abilities' }).getByRole('link', { name: 'Trail Mark' }))
+    .toHaveAttribute('href', '/heroes/abilities/trail-mark');
+  const model = main.getByRole('region', { name: 'Model', exact: true });
+  await model.scrollIntoViewIfNeeded();
+  await expect(model.getByText('1 triangle', { exact: true })).toBeVisible();
+  await expect(model.getByText('missing: victory', { exact: true })).toBeVisible();
+  await fitsPhone(page);
+});
+
+test('Missing hero and spell records identify the design file and task', async ({ page }) => {
+  for (const [url, path] of [
+    ['/heroes/abilities/unknown', 'content/heroes/abilities/unknown.json'],
+    ['/races/unknown/hero', 'content/races/unknown/hero.json'],
+    ['/magic/mist/spells/unknown', 'content/magic/mist/spells/unknown/spell.json'],
+  ]) {
+    await page.goto(url);
+    const state = page.getByRole('main').getByRole('region', { name: 'Empty state' });
+    await expect(state.getByText(path, { exact: true })).toBeVisible();
+    await expect(state.getByRole('link', { name: 'T020', exact: true }))
+      .toHaveAttribute('href', '/production/tasks/T020');
+    await fitsPhone(page);
+  }
+});
+
 for (const [url, title, region, value, role] of heroDetails) {
   test(title + ' shows its design data', async ({ page }) => {
     await page.goto(url);

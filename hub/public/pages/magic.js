@@ -1,11 +1,12 @@
-import { emptyPage } from '../components/empty-page.js';
+import { api } from '../api.js';
+import { main } from '../dom.js';
+import { catalogList, fields, missingContent, pageTitle, panel } from './heroes.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Magic',
-    subject: 'magic data',
-    path: 'content/systems/magic.json',
-    task: 'T020',
-    reference: 'spells',
-  });
+export default async function render() {
+  const { rules, schools } = await api('/api/hero-magic/schools');
+  pageTitle('Magic');
+  main.append(...(rules ? fields(rules, { mana: 'Mana', cooldown: 'Cooldown',
+    masteryLevels: 'Mastery levels', counterMagic: 'Counter-magic' })
+    : [panel('Magic rules', missingContent('systems/magic.json', 'spells'))]));
+  main.append(catalogList('Schools', 'schools', schools, '/magic/', 'magic/<school>/school.json', 'spells'));
 }
