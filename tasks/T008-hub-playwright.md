@@ -1,7 +1,7 @@
 ---
 id: T008
 title: Playwright end-to-end suite for the Hub
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T008-hub-playwright
@@ -218,3 +218,9 @@ critic-ui findings to fix:
 Moved to T013 (app code, outside this scope): feedback `<dialog>`
 accessible name (F11), "1 pending comments" plural (F12), aria-current
 on sub-pages (F6 app part).
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve, merged**. On
+pc-gamer `npm test` 30/30 and `npm run test:e2e` 11/11; fixture Hub uses
+a disabled `CLAUDE_BIN`; README documents the manual browser install
+that works on pc-gamer. critic-ui blocking findings F1/F2 fixed; app
+follow-ups moved to T013.

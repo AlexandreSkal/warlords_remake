@@ -30,6 +30,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T008 merge | Hub Playwright e2e suite (`npm run test:e2e`), isolated from the real Claude CLI |
 | T005 merge | Hub "Game structure" section: 22 knowledge pages, sanitised Markdown, comments on headings |
 | T011 merge | Hub task board `/tasks`: Todo by user, Working, Open on top; Closed collapsed |
 | T002 merge | Reference dedupe: one unit per code, races from Building.cfg, 128/144 manual rows matched, building levels |
