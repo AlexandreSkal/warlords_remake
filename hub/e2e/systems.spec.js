@@ -1,0 +1,41 @@
+import { expect, test } from './hub-fixture.js';
+
+test.use({ viewport: { width: 360, height: 640 } });
+
+test('systems index links to combat, economy and progression', async ({ page }) => {
+  await page.goto('/systems');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Systems', level: 1 })).toBeVisible();
+  for (const name of ['Combat', 'Economy', 'Progression']) {
+    await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute('href', '/systems/' + name.toLowerCase());
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+for (const { name, fields } of [
+  { name: 'Combat', fields: {
+    'Damage types': 'piercing', 'Armor model': 'diminishing', 'Armor curve': '50',
+    'Minimum damage': '2', 'Hit chance': '0.7', 'Tag bonuses': 'mounted',
+  } },
+  { name: 'Economy', fields: {
+    Resources: 'crystal', Roles: 'Spell research', 'Mine rules': 'Hold the perimeter', 'Income per minute': '120',
+  } },
+  { name: 'Progression', fields: {
+    'Level cap': '4', 'XP curve': 'growth', 'Death rule': 'Return to the keep',
+  } },
+]) {
+  test(name + ' displays its rules on a phone', async ({ page }) => {
+    await page.goto('/systems/' + name.toLowerCase());
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { name, level: 1 })).toBeVisible();
+    await expect(main.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Systems' })).toBeVisible();
+    for (const [label, value] of Object.entries(fields)) {
+      await expect(main.getByRole('region', { name: label, exact: true })).toContainText(value);
+    }
+    if (name === 'Progression') {
+      const chart = main.getByRole('region', { name: 'XP thresholds' });
+      await expect(chart.getByRole('meter', { name: 'Level 4 XP' })).toHaveAttribute('value', '450');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+}

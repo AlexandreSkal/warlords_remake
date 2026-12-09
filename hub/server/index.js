@@ -17,6 +17,7 @@ import { deriveTier } from './schema/index.js';
 import { buildingAsset, techTreeRoute } from './tech-tree.js';
 import { validateRoute } from './validate-route.js';
 import { heroMagicRoute } from './hero-magic.js';
+import { systemsRoute } from './models/systems-route.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -506,6 +507,7 @@ createServer(async (request, response) => {
       if (pathname === '/api/navigation') return json(response, 200, await navigationCounts());
       if (pathname === '/api/content') return json(response, 200, await hubContent(searchParams.has('dashboard')));
       if (/^\/api\/tech-tree(?:\/reference)?$/.test(pathname) || (pathname.startsWith('/model-assets/') && buildingAsset.test(pathname.slice('/model-assets/'.length)))) return await techTreeRoute(response, pathname, searchParams, { content, reference, serve, json });
+      if (pathname.startsWith('/api/systems/')) return await systemsRoute(response, pathname, { content, reference, json });
       if (pathname === '/api/changes') {
         const changes = await changesFor(searchParams.get('path'));
         return json(response, changes ? 200 : 404, changes ?? { error: 'Unknown entity' });
