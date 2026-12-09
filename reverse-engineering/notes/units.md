@@ -20,10 +20,12 @@ Sources:
 | 0x24 | hits | 97% |
 | 0x28 / 0x2a / 0x2c / 0x2e / 0x30 | armor piercing / crushing / slashing / fire / magic | 99–100% |
 | 0x32 | damage | 99% |
+| 0x34 (byte) | damage type: 0 piercing, 1 crushing, 2 slashing, 3 fire, 4 magic | 99% |
+| 0x36 | missile range (0 = melee) | 96% |
 | 0x5e / 0x60 / 0x62 / 0x64 | cost gold / metal / crystal / stone | 95–100% |
 | 0xca | setup points | 100% |
 
-Not yet mapped: damage type, missile range, view range, army points,
+Not yet mapped: view range, army points,
 building skill, abilities, and the rest of the record (kept in `raw`).
 Training time is not in `.arm` (check `.bui` next).
 

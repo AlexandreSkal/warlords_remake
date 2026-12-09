@@ -51,14 +51,18 @@ python3 reverse-engineering/scripts/test_xcr.py
 python3 reverse-engineering/scripts/extract_manuals.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/xcr_tool.py extract-all game-files/wbc2 reverse-engineering/extracted/xcr
 python3 reverse-engineering/scripts/parse_units.py reverse-engineering/extracted
+python3 reverse-engineering/scripts/parse_buildings.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engineering/extracted
 rea decompile-all "game-files/wbc2/Battlecry II.exe" --output reverse-engineering/extracted/decompiled
 ```
 
-Findings: `notes/xcr-format.md`, `notes/units.md`.
+Findings: `notes/xcr-format.md`, `notes/units.md`, `notes/buildings.md`,
+`notes/spells.md`.
 
 ## Next steps
 
-1. Map the remaining `.arm` fields and the `.bui` building records.
-2. Parse spells from the manual (`Battlecry II Spells.chm`) and game data.
+1. Confirm the medium-confidence `.bui` fields and the remaining `.arm`
+   fields in code.
+2. Locate the in-game spell table in the executable.
 3. Confirm the combat formulas in code (Ghidra) against the manual tables.
 4. Decode `.rle` sprites (visual reference only).

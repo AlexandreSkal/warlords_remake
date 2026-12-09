@@ -32,6 +32,7 @@ FIELDS = {  # name: (offset, manual key or None)   all u16 little-endian
     "cost_stone": (0x64, None),       # 100%
     "setup_points": (0xCA, "Setup Pts"),  # 100%
 }
+DAMAGE_TYPES = ["piercing", "crushing", "slashing", "fire", "magic"]
 
 
 def leading_int(value):
@@ -48,6 +49,9 @@ def parse_record(data: bytes) -> dict:
     }
     for field, (offset, _) in FIELDS.items():
         unit[field] = struct.unpack_from("<H", data, offset)[0]
+    damage_type = data[0x34]  # 99% match with manual P/C/S/F/M letters
+    unit["damage_type"] = DAMAGE_TYPES[damage_type] if damage_type < 5 else None
+    unit["missile_range"] = struct.unpack_from("<H", data, 0x36)[0]  # 96% match, 0 = melee
     unit["raw"] = data.hex()
     return unit
 
