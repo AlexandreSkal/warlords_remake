@@ -54,6 +54,19 @@ The Hub task board is T011; the runner only writes task files.
 6. Commands to the CLIs are injectable for tests; no test starts a real
    agent.
 
+## Lessons from the manual pilot (T001, T002)
+
+- Critics started with `claude -p ... --allowedTools "Bash(git diff:*)"
+  --permission-mode dontAsk` had Bash denied inside the subagent, so they
+  reviewed without running tests. The runner must run gates itself and
+  pass the outputs (diff, test logs, regenerated-data counts) to the
+  critics as files; critics stay read-only.
+- The Codex Windows sandbox could not write the worktree `index.lock`;
+  the coordinator committed. On pc-gamer, check that `codex exec` can
+  commit in a worktree (or let the runner commit its output).
+- Implementers without game data need reference excerpts outside the repo
+  (T002 used `[PRODUCTION]`/`[DEPENDENCIES]` and name lists).
+
 ## Acceptance checks
 
 - [ ] Unit tests first: selection (deps, overlap), status transitions,
