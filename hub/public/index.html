@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VpTDvAgmANlIMGa6l2CJdH7dhOjSk4kyQhd+C8OhPsc='; img-src 'self' blob: data:; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+  <title>Warlords Hub</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Warlords Hub</a>
+    <div class="feedback-controls">
+      <span id="pending" aria-live="polite"></span>
+      <button id="update" type="button">Update</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav aria-label="Main navigation">
+      <a href="/design">Game Design</a>
+      <a href="/design/races" class="subnav">Races</a>
+      <a href="/levels">Level Design</a>
+      <a href="/models">3D Models</a>
+      <a href="/reference">Reference: WBC2</a>
+    </nav>
+    <main id="main"></main>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <dialog id="feedback">
+    <form id="comment-form">
+      <h2>Feedback</h2>
+      <p id="comment-target"></p>
+      <div id="comment-history"></div>
+      <label>Comment<textarea name="text" required maxlength="4000" rows="4"></textarea></label>
+      <label>Suggested change (optional)<textarea name="suggestion" maxlength="4000" rows="3"></textarea></label>
+      <p id="comment-error" role="alert"></p>
+      <div class="actions">
+        <button id="cancel" type="button">Cancel</button>
+        <button type="submit">Save comment</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="importmap">{"imports":{"three":"/vendor/build/three.module.js"}}</script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
