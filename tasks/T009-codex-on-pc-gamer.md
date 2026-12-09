@@ -13,6 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
+waiting_on: owner
+owner_action: "On pc-gamer run `codex login --device-auth` and `claude setup-token` (Claude sign-in ends 2026-12-15..18)"
 ---
 
 ## Goal
@@ -29,6 +31,8 @@ machine.
 
 - Log in once on `pc-gamer`: `ssh pc-gamer`, then `codex login --device-auth`
   and follow the link. Credentials stay in `~/.codex/`, never in the repo.
+- Claude Code sign-in on `pc-gamer` ends between 2026-12-15 and 12-18.
+  For unattended runs (Hub Update, runner) run `claude setup-token` once.
 
 ## After login
 

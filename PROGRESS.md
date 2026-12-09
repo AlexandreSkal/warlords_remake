@@ -23,8 +23,8 @@ a task or milestone finishes. Newest entries first.
   them unattended and auto-merge when all gates pass.
 - **Tasks:** T001 Hub Update -> Claude headless and T002 reference dedupe
   are running on Codex (Windows worktrees). T003 icon sources: Claude
-  (partial). T006 done: 22 knowledge pages in `content/knowledge/`. T005 knowledge section, T008 Playwright,
-  T010 runner: Codex, queued behind their dependencies. T007 (template v2,
+  (partial). T006 done: 22 knowledge pages in `content/knowledge/`. T011 task board, then T005 knowledge section and
+  T008 Playwright, then T010 runner: Codex, queued behind dependencies. T007 (template v2,
   area critics) done. T009 Codex on pc-gamer: installed, login pending.
 
 ## Done (milestones)
@@ -51,6 +51,8 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 3. Enable linger so the Hub starts at boot without a login session:
    `sudo loginctl enable-linger asantos`
 4. Log Codex in on pc-gamer (T009): `codex login --device-auth`.
+   Also `claude setup-token` there: the Claude sign-in ends 2026-12-15..18
+   and unattended runs (Hub Update, runner) need a long-lived token.
 5. Create a private GitHub repo (planned for 2026-12-09); then add the
    remote and push. After that, push at every milestone.
 

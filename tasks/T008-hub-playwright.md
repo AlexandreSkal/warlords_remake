@@ -5,7 +5,7 @@ status: todo
 implementer: codex
 reviewer: claude
 branch: codex/T008-hub-playwright
-depends_on: [T002]   # tests the reference labels T002 changes
+depends_on: [T002, T011]   # tests T002 labels and the T011 board
 area: [hub, infra]
 scope: [hub/package*.json, hub/playwright.config.js, hub/e2e/**, hub/server/index.js, hub/README.md, .gitignore]
 validation: [unit, e2e]
@@ -42,7 +42,8 @@ that the task runner uses as the gate for any UI change.
    headless. Pin `@playwright/test`.
 2. Cover: navigation to each section; a reference table renders with
    icons; record detail opens; posting a comment creates a feedback file
-   in the fixture dir; Update button calls `/api/update` (stubbed).
+   in the fixture dir; Update button calls `/api/update` (stubbed); the task board (T011) shows
+   groups and Closed expands on click.
 3. On failure, keep trace and screenshot under `hub/test-results/`
    (gitignored).
 

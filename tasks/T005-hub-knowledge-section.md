@@ -5,7 +5,7 @@ status: todo
 implementer: codex
 reviewer: claude
 branch: codex/T005-hub-knowledge-section
-depends_on: [T002]   # T002 edits hub/public/app.js
+depends_on: [T002, T011]   # same hub/public/app.js; T011 first (owner priority)
 area: [hub]
 scope: [hub/server/**, hub/public/**, hub/package*.json, hub/test/**, hub/README.md]
 validation: [unit, e2e]
@@ -53,6 +53,9 @@ with comments working like in the other sections.
    index grouped by area; page shows a table of contents and a draft badge.
 3. Feedback can target a page or a heading.
 4. Invalid ids → 404; files outside `content/knowledge/` are unreachable.
+
+5. Switch the T011 task detail from preformatted text to the same
+   sanitised Markdown rendering.
 
 ## Acceptance checks
 
