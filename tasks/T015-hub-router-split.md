@@ -1,7 +1,7 @@
 ---
 id: T015
 title: Split app.js into router, page modules and shared components
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T015-hub-router-split
@@ -27,7 +27,8 @@ Split `app.js` into a router + page modules + shared components: panel with its 
 
 ## Scope
 
-`hub/public/**`, `hub/test/**`, `hub/e2e/**`
+`hub/public/**`, `hub/test/**`, `hub/e2e/**`, and `hub/server/index.js`
+for module delivery and shared shell routing as described in the review.
 
 ## Acceptance checks (tests first)
 
@@ -38,6 +39,58 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 `npm test` and `npm run test:e2e` green. Files stay UTF-8.
 
 ## Implementer report
+
+### Review follow-up
+
+- `hub/server/index.js` builds the public JavaScript allowlist at startup
+  from regular files and directories. It serves modules as UTF-8 JavaScript
+  and uses the client route matcher for shell delivery. Task and knowledge
+  pages retain their existing data-dependent HTTP status codes.
+- `hub/public/index.html` loads `bootstrap.js`. The legacy
+  `hub/public/app.js` was removed. The standard server runs the modules
+  directly, with no delivery shim.
+- `hub/test/router.test.js` checks real HTTP responses for modules,
+  traversal and encoded-dot rejection, direct routes, and unknown paths.
+  `hub/test/files.test.js` and `hub/test/update-hook.test.js` copy the
+  public files into their isolated Hub instances. Existing assertions
+  were preserved.
+
+Red, before changing the server or shell:
+
+```text
+node --test test/router.test.js
+AssertionError [ERR_ASSERTION]: /bootstrap.js
+404 !== 200
+AssertionError [ERR_ASSERTION]: /pages/../reference.js
+200 !== 404
+AssertionError [ERR_ASSERTION]: /races/rangers/buildings/hall
+404 !== 200
+tests 5
+pass 2
+fail 3
+```
+
+Green, on Windows with the committed fixtures:
+
+```text
+npm test
+tests 61
+pass 59
+fail 0
+skipped 2
+
+npm run test:e2e
+1 skipped
+28 passed (25.8s)
+```
+
+The E2E run covered direct navigation, the 360 × 640 viewport, focus,
+and sound-panel retry. The skips require Windows file symlink permission.
+There are no open implementation questions. Git staging failed with
+`index.lock: Permission denied`, so the follow-up and this report are
+left in the current task worktree.
+
+### Initial implementation
 
 The sound panel retry and keyboard skip/focus work through the existing
 entry point. The modular entry point and route stubs are prepared and were
@@ -99,7 +152,7 @@ from the existing symlink skip on Windows. With the temporary local
 delivery shim, the full E2E run reported `28 passed, 1 skipped`.
 The route, viewport, focus, and panel tests all passed.
 
-### Blockers
+### Initial blockers
 
 - `hub/server/index.js` uses an explicit JavaScript asset allowlist and
   an HTML route allowlist. It needs scope approval to serve the page
@@ -109,6 +162,8 @@ The route, viewport, focus, and panel tests all passed.
 - Git denied creation of the current worktree's `index.lock` during
   staging. Changes are in the worktree on `codex/T015-hub-router-split`,
   pending commits.
+
+## Review
 
 Reviewer (Claude), attempt 1, 2026-12-09: **scope extended**, continue.
 `hub/server/index.js` is now in scope for these two changes only:

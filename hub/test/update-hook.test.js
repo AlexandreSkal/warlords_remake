@@ -14,6 +14,7 @@ async function startHub(t, comments = [], preload = '', env = {}) {
     await rm(root, { recursive: true, force: true });
   });
   await cp(new URL('../server/', import.meta.url), join(root, 'hub/server'), { recursive: true });
+  await cp(new URL('../public/', import.meta.url), join(root, 'hub/public'), { recursive: true });
   await writeFile(join(root, 'package.json'), '{"type":"module"}');
   const feedback = join(root, env.HUB_CONTENT_DIR || 'content', 'feedback');
   await mkdir(feedback, { recursive: true });

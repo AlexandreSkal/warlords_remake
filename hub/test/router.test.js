@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { get } from 'node:http';
+import { createInterface } from 'node:readline';
+import { after, before, describe, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { matchRoute } from '../public/router.js';
 
 const paths = {
@@ -77,4 +82,68 @@ test('route parameters preserve IDs and the reference index', () => {
   assert.deepEqual(matchRoute('/races/rangers/units/scout').params, ['rangers', 'scout']);
   assert.deepEqual(matchRoute('/reference/units/0').params, ['units', '0']);
   assert.deepEqual(matchRoute('/reference/spells/air/7').params, ['spells', 'air/7']);
+});
+
+describe('Hub delivery', () => {
+  let server;
+  let origin;
+
+  before(async () => {
+    server = spawn(process.execPath, [fileURLToPath(new URL('../server/index.js', import.meta.url))], {
+      env: { ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0' },
+      stdio: ['ignore', 'pipe', 'inherit'],
+    });
+    const lines = createInterface({ input: server.stdout });
+    try {
+      const [line] = await once(lines, 'line', { signal: AbortSignal.timeout(5000) });
+      assert.match(line, /^Warlords Hub listening on 127\.0\.0\.1:\d+$/);
+      origin = 'http://' + line.split(' ').at(-1);
+    } finally {
+      lines.close();
+      server.stdout.resume();
+    }
+  });
+
+  after(async () => {
+    if (server?.pid && server.exitCode === null) {
+      const exited = once(server, 'exit');
+      server.kill();
+      await exited;
+    }
+  });
+
+  test('root and nested client modules are served as UTF-8 JavaScript', async () => {
+    for (const path of ['/bootstrap.js', '/pages/building.js', '/components/panel.js']) {
+      const response = await fetch(origin + path);
+      assert.equal(response.status, 200, path);
+      assert.equal(response.headers.get('content-type'), 'text/javascript; charset=utf-8', path);
+      await response.arrayBuffer();
+    }
+  });
+
+  test('module requests reject traversal and unknown files', async () => {
+    for (const path of ['/pages/../reference.js', '/components/%2e%2e/reference.js',
+      '/pages/building%2ejs', '/pages/missing.js', '/server/index.js']) {
+      // Send the request target verbatim so the client does not normalize it.
+      const status = await new Promise((resolve, reject) => {
+        get(origin, { path }, response => {
+          response.resume();
+          resolve(response.statusCode);
+        }).on('error', reject);
+      });
+      assert.equal(status, 404, path);
+    }
+  });
+
+  test('known direct URLs serve the modular shell and unknown URLs return 404', async () => {
+    for (const path of ['/races/rangers/buildings/hall', '/reference/spells/air/7']) {
+      const response = await fetch(origin + path);
+      assert.equal(response.status, 200, path);
+      assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8', path);
+      assert.match(await response.text(), /<script type="module" src="\/bootstrap\.js"><\/script>/);
+    }
+    for (const path of ['/systems/ai', '/design/missing', '/reference/units/0/extra/path']) {
+      assert.equal((await fetch(origin + path)).status, 404, path);
+    }
+  });
 });
