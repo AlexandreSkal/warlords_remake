@@ -1,0 +1,63 @@
+# Progress
+
+Handoff log for agents (Claude Code, Codex). Read this after `AGENTS.md` at
+the start of every session; update it in the same commit as the change when
+a task or milestone finishes. Newest entries first.
+
+## Current state (2026-12-08)
+
+- **Reverse engineering of the reference game (WBC2)** is set up and most
+  game data is extracted. Everything regenerates from `game-files/wbc2/`
+  with the commands in `reverse-engineering/README.md`. Generated data lives
+  in `reverse-engineering/extracted/` (gitignored, ~700 MB).
+- **Hub** (`hub/`, Node, port 5173) shows design content (`content/`) and
+  the WBC2 reference tables with icons. Comments are saved as files in
+  `content/feedback/`; the Update button only writes
+  `content/feedback/update-request.json` (hook in `hub/server/update-hook.js`
+  is still empty).
+- Game engine not chosen yet (deliberately postponed).
+
+## Done (milestones)
+
+| Commit | What |
+|---|---|
+| a465263 | `.RLE` sprite decoder; icons for units, buildings, spell schools, heroes in the Hub |
+| 097706e | Combat rules from code (melee, missile, damage, armor); hero classes/races/abilities/skills/items; Hub fixes |
+| 82d4a54 + 91c1ce6 | Hub first version (built by Codex on branch `hub`, reviewed and merged) |
+| f5da3eb | Buildings (`.bui`), tech tree (`Building.cfg`), spells |
+| 97af2b6 | `.xcr` archive format + substitution cipher, CHM manuals, unit records |
+| 6ed1832 | Workspace: Ghidra 12.2 + REA (MCP `rea`), folder layout |
+
+Findings are in `reverse-engineering/notes/*.md` (one file per topic).
+
+## Waiting on the owner
+
+1. Open the firewall so the Hub is reachable on the LAN (needs sudo):
+   `sudo ufw allow from 192.168.68.0/24 to any port 5173 proto tcp`
+   Then open http://192.168.68.70:5173.
+2. Optional: scoped NOPASSWD sudoers for `ufw`, `pacman`, `loginctl`
+   (command was given in chat; do not store passwords anywhere).
+3. Create a private GitHub repo (planned for 2026-12-09); then add the
+   remote and push. After that, push at every milestone.
+
+## Next steps (suggested order)
+
+1. Run the Hub as a systemd user service so it survives reboots
+   (`loginctl enable-linger` needs sudo once). Today it runs via `nohup`;
+   restart with: `cd hub && setsid nohup npm start > /tmp/warlords-hub.log 2>&1 < /dev/null &`.
+2. Wire the Update button to Claude Code headless (`update-hook.js`).
+3. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
+   term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`
+   (Command/Merchant formula conflict).
+4. Show `combat.json` and `tech-tree.json` in the Hub (they are objects /
+   nested, not flat tables).
+5. Start Warlords' own design content (races, units, damage formulas) using
+   the reference.
+6. Blender MCP setup (not started).
+
+## How to resume
+
+1. Read `AGENTS.md`, then this file.
+2. `git log --oneline -10` for recent changes.
+3. For RE work, read the relevant `reverse-engineering/notes/*.md`.
+4. For Hub work, read `hub/README.md`; run `npm test` in `hub/`.
