@@ -74,3 +74,9 @@ dialog::backdrop { background: #000a; }
 .record-cell { white-space: nowrap; }
 .ref-icon { height: 40px; width: 40px; object-fit: contain; vertical-align: middle; margin-right: .5rem; }
 .ref-portrait { display: block; max-height: 220px; max-width: 100%; margin-block: .75rem; }
+.task-group, #closed-tasks { margin-block: 1.5rem; }
+.task-list { list-style: none; padding: 0; margin: 0; }
+.task-list small { margin-inline-start: .5rem; }
+.task-action { color: var(--accent); font-weight: 600; }
+.task-error { color: #ffad9f; border: 1px solid currentColor; border-radius: .3rem; padding: .1em .35em; }
+#closed-tasks summary { cursor: pointer; font-family: Georgia, serif; font-size: 1.4rem; }

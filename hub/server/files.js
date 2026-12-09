@@ -27,6 +27,93 @@ async function readJson(file) {
   return JSON.parse(await readFile(file, 'utf8'));
 }
 
+const taskFilename = /^(T\d+)-[A-Za-z0-9-]+\.md$/;
+export const taskCategories = ['Todo by user', 'Working', 'Open', 'Closed'];
+const taskStatuses = new Set(['todo', 'in-progress', 'review', 'changes', 'blocked', 'done']);
+
+function taskValue(raw) {
+  // A quoted value may contain a literal hash, including in owner instructions.
+  const value = raw.replace(/"(?:\\.|[^"\\])*"|'(?:''|[^'])*'|#.*/g,
+    match => match.startsWith('#') ? '' : match).trim();
+  if (value.startsWith('"')) return JSON.parse(value);
+  if (/^'.*'$/.test(value)) return value.slice(1, -1).replaceAll("''", "'");
+  if (value.startsWith('[')) {
+    if (!value.endsWith(']')) throw new Error('Unclosed list');
+    const list = value.slice(1, -1).trim();
+    return list ? list.split(',').map(item => item.trim()) : [];
+  }
+  if (value === 'true' || value === 'false') return value === 'true';
+  return value;
+}
+
+async function readTask(root, name, id) {
+  const source = await readFile(join(root, name), 'utf8');
+  const match = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m.exec(source);
+  const frontMatter = Object.create(null);
+  let error;
+  if (match?.index === 0) {
+    for (const line of match[1].split(/\r?\n/)) {
+      if (!line.trim() || line.trimStart().startsWith('#')) continue;
+      const field = /^([a-z][a-z0-9_]*):[ \t]*(.*)$/i.exec(line);
+      if (!field || Object.hasOwn(frontMatter, field[1])) {
+        error = 'Malformed front matter';
+        continue;
+      }
+      try {
+        frontMatter[field[1]] = taskValue(field[2]);
+      } catch {
+        error = 'Malformed front matter';
+      }
+    }
+  } else {
+    error = 'Missing or unclosed front matter';
+  }
+  if (frontMatter.id !== id || typeof frontMatter.title !== 'string' ||
+      !frontMatter.title || !taskStatuses.has(frontMatter.status)) {
+    error ??= 'Invalid or missing task metadata';
+  }
+  return { frontMatter, body: match?.index === 0 ? source.slice(match[0].length) : source, error };
+}
+
+async function taskFiles(root) {
+  return (await entries(root))
+    .filter(file => file.isFile() && taskFilename.test(file.name))
+    .map(file => ({ name: file.name, id: taskFilename.exec(file.name)[1] }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function taskCategory({ status, waiting_on, needs_owner_approval }) {
+  if (status === 'done') return 'Closed';
+  if (waiting_on === 'owner' || (status === 'review' && needs_owner_approval === true)) return 'Todo by user';
+  if (status === 'in-progress' || status === 'review') return 'Working';
+  return 'Open';
+}
+
+export async function loadTasks(root) {
+  const tasks = await Promise.all((await taskFiles(root)).map(async ({ name, id }) => {
+    const { frontMatter, error } = await readTask(root, name, id);
+    const { title, status, implementer, depends_on, owner_action } = frontMatter;
+    return {
+      id,
+      title: typeof title === 'string' && title ? title : name.slice(0, -3),
+      status: typeof status === 'string' ? status : '',
+      category: taskCategory(frontMatter),
+      implementer: typeof implementer === 'string' ? implementer : '',
+      depends_on: Array.isArray(depends_on) ? depends_on : [],
+      owner_action: typeof owner_action === 'string' ? owner_action : '',
+      ...(error && { error }),
+    };
+  }));
+  return tasks.sort((a, b) => taskCategories.indexOf(a.category) - taskCategories.indexOf(b.category) ||
+    a.id.localeCompare(b.id, 'en', { numeric: true }));
+}
+
+export async function loadTask(root, id) {
+  if (!/^T\d+$/.test(id)) return null;
+  const file = (await taskFiles(root)).find(task => task.id === id);
+  return file ? readTask(root, file.name, id) : null;
+}
+
 async function records(root, directory) {
   const files = await entries(join(root, directory));
   return Promise.all(files

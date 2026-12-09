@@ -1,7 +1,7 @@
 ---
 id: T011
 title: Task board in the Hub
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T011-hub-task-board
@@ -64,15 +64,76 @@ Read-only board: status changes happen in the task files.
 
 ## Acceptance checks
 
-- [ ] Tests first and failing: category rules (each row of the table),
+- [x] Tests first and failing: category rules (each row of the table),
       ordering, comment stripping in front matter, TEMPLATE ignored,
       malformed file reported, id validation / traversal rejected,
       body escaped.
-- [ ] `npm test` passes.
+- [x] `npm test` passes.
 - [ ] Reviewer on pc-gamer: T009 shows under Todo by user with its action;
       done tasks hidden until Closed is expanded.
 - [ ] T008 adds a Playwright test for the board.
 
 ## Implementer report
+
+- `hub/server/files.js` reads task files and derives their categories.
+  `hub/server/index.js` serves the read-only API and renders the task pages
+  in the shared Hub shell.
+- `hub/public/index.html`, `hub/public/app.js`, and `hub/public/style.css`
+  add navigation, remember the Closed group state, and style the board.
+  `hub/README.md` documents the routes and supported front matter.
+- `hub/test/tasks.test.js` exercises the public HTTP routes using the ten
+  small Markdown fixtures in `hub/test/fixtures/tasks/`.
+
+Failing runs from `node --test test/tasks.test.js` before each change (excerpts):
+
+```text
+✖ tasks are listed by category then id, with malformed files visible (102.386ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  404 !== 200
+
+✔ tasks are listed by category then id, with malformed files visible (110.9623ms)
+✖ a task id resolves only to a task file and returns the raw body (5.1043ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  404 !== 200
+
+✔ tasks are listed by category then id, with malformed files visible (112.9996ms)
+✔ a task id resolves only to a task file and returns the raw body (11.9233ms)
+✖ the board exposes owner actions and collapses closed tasks, with escaped task details (3.7361ms)
+ℹ tests 3
+ℹ pass 2
+ℹ fail 1
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  404 !== 200
+```
+
+Passing run from `npm.cmd test` in `hub/` (excerpts):
+
+```text
+> warlords-hub@0.1.0 test
+> node --test
+✔ tasks are listed by category then id, with malformed files visible (169.7063ms)
+✔ a task id resolves only to a task file and returns the raw body (12.702ms)
+✔ the board exposes owner actions and collapses closed tasks, with escaped task details (12.1852ms)
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+```
+
+The reverse-engineering suite could not run on Windows. The command
+`py -3 -B -m unittest` returned `No installed Python found!`. The sandbox
+blocked the temporary Python download, and the approval request failed.
+
+Git denied creation of the worktree's `index.lock`. All changes remain in
+the worktree for the coordinator to commit. The live T009 and Closed checks
+on pc-gamer and the Playwright coverage in T008 are pending.
 
 ## Review

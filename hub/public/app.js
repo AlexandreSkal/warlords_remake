@@ -422,4 +422,23 @@ document.querySelectorAll('nav a').forEach(anchor => {
   else if (anchor.pathname === '/' + currentSection) anchor.classList.add('active');
 });
 refreshFeedback().catch(error => announce(error.message));
-render().catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)));
+if (currentSection === 'tasks') {
+  const closed = document.querySelector('#closed-tasks');
+  if (closed) {
+    const storageKey = 'warlords.tasks.closed.open';
+    try {
+      closed.open = localStorage.getItem(storageKey) === 'true';
+    } catch {
+      // The group still works when storage is unavailable.
+    }
+    closed.addEventListener('toggle', () => {
+      try {
+        localStorage.setItem(storageKey, String(closed.open));
+      } catch {
+        // The current page keeps the user's selection.
+      }
+    });
+  }
+} else {
+  render().catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)));
+}
