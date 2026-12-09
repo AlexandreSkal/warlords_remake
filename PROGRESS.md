@@ -30,6 +30,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T002 merge | Reference dedupe: one unit per code, races from Building.cfg, 128/144 manual rows matched, building levels |
 | T001 merge | Hub Update button runs Claude Code headless (scoped tools, timeout, cooldown, logs in `hub/logs/`) |
 | — | Hub runs as systemd user service `warlords-hub` (`hub/systemd/`) |
 | a465263 | `.RLE` sprite decoder; icons for units, buildings, spell schools, heroes in the Hub |

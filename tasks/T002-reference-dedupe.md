@@ -1,7 +1,7 @@
 ---
 id: T002
 title: Remove duplicate and wrongly matched records from the WBC2 reference
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T002-reference-dedupe
@@ -323,3 +323,7 @@ Remaining: finding 4 (stable indices) in feedback validation.
 `reverse-engineering/extracted/units.json#N` against the original
 `manual_index` (and name/race), with a test that a comment on original
 row N still validates after row 0 is matched. Then status `review`.
+
+Reviewer (Claude), round 3, 2026-12-09: **approve, merged**. critic-data
+and critic-ui approve round 2; remaining findings moved to T013. Live
+data regenerated on pc-gamer after the merge.
