@@ -47,6 +47,18 @@ that the task runner uses as the gate for any UI change.
 3. On failure, keep trace and screenshot under `hub/test-results/`
    (gitignored).
 
+## Extra cases from reviews (T005, T011)
+
+- Task board: Closed state restored from localStorage and works without
+  it; menu highlight; Closed opens with the keyboard.
+- Knowledge: page TOC links, heading comment buttons, draft badge,
+  `#heading` links, 375 px width without horizontal scroll.
+- Security cases in the browser: symlinked task hidden; double-encoded
+  ids 404.
+- Install note: on pc-gamer `npx playwright install chromium` stalled
+  after the download (2026-12-09); check the cache and document a working
+  install (or a pinned system browser) in `hub/README.md`.
+
 ## Acceptance checks
 
 - [ ] Each e2e test seen failing once (e.g. against a wrong selector or

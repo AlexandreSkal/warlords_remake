@@ -1,7 +1,7 @@
 ---
 id: T005
 title: Add a "Game structure" knowledge section to the Hub
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T005-hub-knowledge-section
@@ -256,3 +256,11 @@ in `<pre>`; requirement 5 switched task detail to rendered Markdown.
 Update the assertion to check the rendered, escaped output (the
 `<script>` text must still appear escaped, never as a tag). Then status
 `review`.
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve, merged**. Hub tests
+30/30 on pc-gamer. Checked the server-rendered HTML: multi-line and
+nested lists (production-scope-milestones), the T011 decisions table,
+external links with noreferrer, task `<script>` text escaped. Visual
+check in a browser could not run (Playwright browser download stalled
+on pc-gamer); moved to T008 together with the browser cases listed
+above.

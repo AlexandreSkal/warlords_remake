@@ -30,6 +30,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T005 merge | Hub "Game structure" section: 22 knowledge pages, sanitised Markdown, comments on headings |
 | T011 merge | Hub task board `/tasks`: Todo by user, Working, Open on top; Closed collapsed |
 | T002 merge | Reference dedupe: one unit per code, races from Building.cfg, 128/144 manual rows matched, building levels |
 | T001 merge | Hub Update button runs Claude Code headless (scoped tools, timeout, cooldown, logs in `hub/logs/`) |
