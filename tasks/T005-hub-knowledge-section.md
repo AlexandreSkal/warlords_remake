@@ -1,7 +1,7 @@
 ---
 id: T005
 title: Add a "Game structure" knowledge section to the Hub
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T005-hub-knowledge-section
@@ -11,7 +11,7 @@ scope: [hub/server/**, hub/public/**, hub/package*.json, hub/test/**, hub/README
 validation: [unit, e2e]
 critics: [critic-ui, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 ---
 
@@ -43,6 +43,8 @@ with comments working like in the other sections.
 - `hub/package.json`, `hub/package-lock.json`
 - `hub/test/knowledge.test.js` (new), fixtures under `hub/test/fixtures/`
 - `hub/README.md` (new section on knowledge pages)
+- `hub/server/update-hook.js` and `hub/test/update-hook.test.js` (only the
+  review fix below; added by the coordinator)
 
 ## Requirements
 
@@ -129,3 +131,36 @@ heading anchors on every page. `node --check hub/public/app.js` and
   coordinator to commit.
 
 ## Review
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes**.
+
+Checks on pc-gamer: `npm test` 26/26; `/api/knowledge` lists the 22
+pages in 7 areas; `..%2F..%2FAGENTS` -> 404. critic-security approves;
+critic-ui requests changes. Fix:
+
+1. **Renderer (UI 1, major).** A list item continues until a blank line,
+   a new marker, a heading or a code fence (today 324 continuation lines
+   in 12 files break lists, including task files). Support simple tables
+   (header row, `|---|` row, body) as `<div class="table-wrap"><table>`
+   with `th scope="col"`. Indented markers (2+ spaces) become nested
+   lists. A line starting with `<` is a paragraph, not code (UI 7).
+   Tests for each, including `tasks/T011-hub-task-board.md`-style tables.
+2. Scope the menu styles and active-link script to the main nav
+   (`.main-nav`) so "On this page" links look like links (UI 2).
+3. Comment dialog label `page title > heading` (UI 3); draft badge in the
+   index list using the existing `.draft` style (UI 4, 10);
+   `max-width: 75ch` for prose (UI 5); "Back to Game structure" on the
+   not-found page (UI 11).
+4. **Update batch (Security 1).** In `update-hook.js`, keep only
+   applicable targets (`races/`, `units/<race>/`, `worlds/` JSON files)
+   before taking the batch of 20; others stay pending and are not sent.
+   Test: 20 knowledge comments + 1 unit comment -> the unit comment is
+   sent. Pass the feedback/content dir from `index.js` to the hook so
+   `HUB_CONTENT_DIR` also applies there (Security 2).
+5. External links get `rel="noreferrer"` (Security 5). Unit tests for the
+   sanitiser edge cases listed by critic-security 6 (`//evil.com`,
+   `/\evil.com`, mixed-case and entity-encoded `javascript:`, quote in
+   URL, `data:`, `<img onerror>`, unclosed fence, `# <script>`).
+
+Moved to T008: browser cases for the page TOC, heading comment buttons,
+draft badge, `#heading` links and 375 px width.
