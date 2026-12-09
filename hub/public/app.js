@@ -7,6 +7,11 @@ const datasets = {
   manual: ['Manual unit tables', 'units.json'],
   buildings: ['Buildings', 'buildings.json'],
   spells: ['Spells', 'spells.json'],
+  'hero-classes': ['Hero classes', 'hero-classes.json'],
+  'hero-races': ['Hero races', 'hero-races.json'],
+  'hero-abilities': ['Hero abilities', 'hero-abilities.json'],
+  'hero-skills': ['Hero skills', 'hero-skills.json'],
+  items: ['Items', 'items.json'],
 };
 let activeTarget;
 let comments = [];
@@ -57,7 +62,7 @@ function commentButton(path, field, label) {
     document.querySelector('#comment-target').textContent = label;
     const history = comments.filter(item => item.target.path === path && item.target.field === field);
     document.querySelector('#comment-history').replaceChildren(...history.map(item =>
-      el('article', {}, el('small', {}, item.status + ' ? ' + new Date(item.createdAt).toLocaleString()),
+      el('article', {}, el('small', {}, item.status + ' · ' + new Date(item.createdAt).toLocaleString()),
         el('p', {}, item.text), item.suggestion && el('p', {}, 'Suggested change: ' + item.suggestion))));
     dialog.showModal();
   }, { class: 'quiet', 'aria-label': 'Comment on ' + label });
@@ -96,7 +101,7 @@ document.querySelector('#update').addEventListener('click', async event => {
 });
 
 function heading(title, path, draft = false, field = null) {
-  document.title = title + ' ? Warlords Hub';
+  document.title = title + ' · Warlords Hub';
   main.append(el('div', { class: 'page-heading' }, el('h1', {}, title), commentButton(path, field, title)));
   if (draft) main.append(el('p', { class: 'draft' }, 'Draft'));
 }
@@ -107,7 +112,7 @@ function section(label, path, field, content) {
 }
 
 function valueText(value) {
-  if (value === null || value === undefined || value === '') return '?';
+  if (value === null || value === undefined || value === '') return '—';
   return typeof value === 'object' ? JSON.stringify(value) : String(value);
 }
 
@@ -163,7 +168,7 @@ function renderUnit(unit, race) {
     try {
       const groups = await Promise.all(['units', 'manual'].map(async key => [key, (await api('/api/reference/' + key)).rows]));
       const options = groups.flatMap(([key, rows]) => rows.map((row, index) => ({ name: rowName(row, index),
-        label: rowName(row, index) + ' ? ' + (row.race ?? 'Unknown race') + ' ? ' + datasets[key][0], row, key, index })));
+        label: rowName(row, index) + ' · ' + (row.race ?? 'Unknown race') + ' · ' + datasets[key][0], row, key, index })));
       if (!options.length) {
         output.replaceChildren(empty('No WBC2 unit data available.'));
         return;

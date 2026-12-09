@@ -7,6 +7,11 @@ export const referenceFiles = {
   units: 'units-merged.json',
   buildings: 'buildings.json',
   spells: 'spells.json',
+  'hero-classes': 'hero-classes.json',
+  'hero-races': 'hero-races.json',
+  'hero-abilities': 'hero-abilities.json',
+  'hero-skills': 'hero-skills.json',
+  items: 'items.json',
 };
 
 async function entries(directory) {

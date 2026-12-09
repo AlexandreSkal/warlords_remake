@@ -41,8 +41,8 @@ button:disabled { cursor: wait; opacity: .65; }
 .quiet, .sort { background: transparent; border-color: var(--border); color: var(--accent); }
 .quiet { font-size: .85rem; }
 .sort { border: 0; padding: 0; text-align: left; }
-[aria-sort="ascending"] .sort::after { content: " ?"; }
-[aria-sort="descending"] .sort::after { content: " ?"; }
+[aria-sort="ascending"] .sort::after { content: " ▲"; }
+[aria-sort="descending"] .sort::after { content: " ▼"; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 input, select, textarea { max-width: 100%; color: inherit; background: #10161c; border: 1px solid var(--border); padding: .55rem; }
 textarea { width: 100%; display: block; margin: .35rem 0 1rem; }

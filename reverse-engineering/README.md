@@ -53,16 +53,22 @@ python3 reverse-engineering/scripts/xcr_tool.py extract-all game-files/wbc2 reve
 python3 reverse-engineering/scripts/parse_units.py reverse-engineering/extracted
 python3 reverse-engineering/scripts/parse_buildings.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/parse_heroes.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/extract_combat.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/test_combat.py
 rea decompile-all "game-files/wbc2/Battlecry II.exe" --output reverse-engineering/extracted/decompiled
 ```
 
 Findings: `notes/xcr-format.md`, `notes/units.md`, `notes/buildings.md`,
-`notes/spells.md`.
+`notes/spells.md`, `notes/combat.md`, `notes/heroes.md`.
+
+`transcribed/` holds hand transcriptions that no script can regenerate
+(e.g. the scanned reference card); it is versioned.
 
 ## Next steps
 
 1. Confirm the medium-confidence `.bui` fields and the remaining `.arm`
    fields in code.
 2. Locate the in-game spell table in the executable.
-3. Confirm the combat formulas in code (Ghidra) against the manual tables.
+3. Resolve the open points in `notes/combat.md` and `notes/heroes.md`.
 4. Decode `.rle` sprites (visual reference only).
