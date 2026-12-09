@@ -1,7 +1,7 @@
 ---
 id: T002
 title: Remove duplicate and wrongly matched records from the WBC2 reference
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T002-reference-dedupe
@@ -9,7 +9,7 @@ depends_on: []
 validation: [unit]
 critics: [critic-data, critic-ui]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 ---
 
@@ -53,6 +53,8 @@ Counts from `reverse-engineering/extracted/` on `pc-gamer`:
 - `reverse-engineering/scripts/test_units.py`, `test_buildings.py` (new,
   with small fixtures under `reverse-engineering/scripts/fixtures/`)
 - `hub/server/files.js`, `hub/public/app.js`, `hub/test/files.test.js`
+- `hub/server/index.js` (only `validTarget` / reference feedback validation;
+  added by the coordinator in round 2)
 - `reverse-engineering/notes/units.md` (or the existing notes file for
   units/buildings: document the rules)
 
@@ -272,3 +274,14 @@ Fix (from critic-data and critic-ui):
 9. Update `notes/units.md` with the real race rule.
 
 Status back to `review` with the new counts in the report.
+
+Reviewer (Claude), round 2, 2026-12-09: real data on pc-gamer gives
+128/144 manual rows matched, 144 units, no duplicate codes; ASCA has
+4 races; AAEW is Allies; BAS0..2 levels with Daemons. Python 6 OK
+(skips without game files), Hub 4/4.
+
+Remaining: finding 4 (stable indices) in feedback validation.
+`hub/server/index.js` is now in scope for that change only: validate
+`reverse-engineering/extracted/units.json#N` against the original
+`manual_index` (and name/race), with a test that a comment on original
+row N still validates after row 0 is matched. Then status `review`.
