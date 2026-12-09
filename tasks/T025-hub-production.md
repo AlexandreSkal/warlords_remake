@@ -5,7 +5,7 @@ status: todo
 implementer: codex
 reviewer: claude
 branch: codex/T025-hub-production
-depends_on: [T018, T011]
+depends_on: [T018, T011, T030]   # T030 edits index.js
 area: [hub]
 scope: [hub/public/pages/{tasks,playtests,assets}.js, hub/server/{assets,update-status}.js, hub/server/index.js, hub/server/update-hook.js, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
