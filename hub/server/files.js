@@ -3,6 +3,31 @@ import { constants } from 'node:fs';
 import { lstat, mkdir, open, readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+const soundKinds = ['select', 'order', 'ready', 'deathblow', 'other'];
+export const soundFileName = /^[a-z0-9_-]+\.wav$/i;
+
+export async function loadReferenceSounds(root) {
+  const units = Object.create(null);
+  const buildings = Object.create(null);
+  let catalog;
+  try {
+    catalog = await readJson(join(root, 'sounds.json'));
+  } catch (error) {
+    if (error.code === 'ENOENT' || error instanceof SyntaxError) return { units, buildings };
+    throw error;
+  }
+  const isWav = file => typeof file === 'string' && soundFileName.test(file);
+  for (const [code, groups] of Object.entries(catalog?.units ?? {})) {
+    units[code] = Object.fromEntries(soundKinds.map(kind => [
+      kind, Array.isArray(groups?.[kind]) ? groups[kind].filter(isWav) : [],
+    ]));
+  }
+  for (const [code, file] of Object.entries(catalog?.buildings ?? {})) {
+    if (isWav(file)) buildings[code] = file;
+  }
+  return { units, buildings };
+}
+
 export const referenceFiles = {
   manual: 'units.json',
   units: 'units-merged.json',

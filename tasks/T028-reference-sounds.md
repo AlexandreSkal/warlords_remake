@@ -1,7 +1,7 @@
 ---
 id: T028
 title: Unit and building sounds in the WBC2 reference
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T028-reference-sounds
@@ -81,3 +81,63 @@ Findings (Claude, 2026-12-09, on pc-gamer):
 
 Run `build_sounds.py` on the real files, report unit and building
 coverage, and play a few in the Hub.
+
+## Implementer report
+
+- `reverse-engineering/scripts/build_sounds.py` extracts the WAVs and builds
+  the catalog. `test_sounds.py` exercises the CLI with two small synthetic
+  archives under `reverse-engineering/scripts/fixtures/sounds/`.
+  `reverse-engineering/README.md` documents when to run the builder.
+- `hub/server/files.js` reads the catalog. `hub/server/index.js` exposes
+  record sound metadata and restricts the WAV route to catalogued files.
+  `hub/public/app.js` adds the Sounds block to unit, building, and manual
+  detail pages.
+- `hub/test/sounds-route.test.js` covers the WAV response and rejected paths.
+  `hub/e2e/sounds.spec.js` uses the synthetic WAVs, building row, and sound
+  catalog added under `hub/e2e/fixtures/reference/`.
+
+### Failing runs before implementation
+
+```text
+python -m unittest test_sounds
+can't open file '.../build_sounds.py': [Errno 2] No such file or directory
+Ran 1 test
+FAILED (errors=1)
+
+node --test hub/test/sounds-route.test.js
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+404 !== 200
+tests 1, pass 0, fail 1
+
+npm run test:e2e -- sounds.spec.js --workers=1
+Select 1 (unit and matched manual row): element(s) not found
+No sound found (unit without sounds): element(s) not found
+3 failed
+```
+
+### Passing runs
+
+```text
+python -m unittest test_sounds
+Ran 1 test
+OK
+
+python -m unittest
+Ran 20 tests
+OK (skipped=7)
+
+npm test
+tests 38, pass 37, fail 0, skipped 1
+
+npm run test:e2e -- --workers=2
+1 skipped
+19 passed
+```
+
+### Blockers and open checks
+
+- The seven Python skips require the WBC2 game files or extracted manuals.
+  The Node and Playwright skips require Windows permission to create file
+  symlinks. Real archive coverage and in-Hub listening remain for pc-gamer.
+- The sandbox denied Git access to the worktree's `index.lock`. The changes
+  are in the worktree for review.
