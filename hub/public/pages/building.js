@@ -5,32 +5,7 @@ import { commentButton } from '../components/comments.js';
 import { entityColumns, entitySection, recordFields } from '../components/entity.js';
 import { emptyPage } from '../components/empty-page.js';
 import { heading, missing } from '../components/page.js';
-
-function referencePanel(building) {
-  return asyncPanel('WBC2 reference', null, async () => {
-    const { rows, keys, missing, warning } = await api('/api/reference/buildings');
-    if (warning) return empty(warning);
-    if (missing) return empty('WBC2 building data is unavailable. Check HUB_REFERENCE_DIR.');
-    const matches = rows.map((row, index) => ({ row, key: keys[index] }))
-      .filter(({ row, key }) => key && (row.name?.toLowerCase() === building.name.toLowerCase() ||
-        (row.upgrade_chain && rows.some(base => base.name?.toLowerCase() === building.name.toLowerCase() &&
-          base.code === row.code?.slice(0, -1) + '0'))))
-      .sort((a, b) => (a.row.level ?? 0) - (b.row.level ?? 0));
-    const recordLink = ({ row, key }) => link(
-      row.name + (row.level == null ? '' : ' · Level ' + row.level) + ' · ' + row.code,
-      '/reference/buildings/' + encodeURIComponent(key));
-    if (matches.length) return list(matches.map(recordLink));
-    const select = el('select', { 'aria-label': 'WBC2 building code' },
-      el('option', { value: '' }, 'Select a building code'),
-      rows.map((row, index) => el('option', { value: keys[index] ?? '' }, row.name + ' · ' + row.code)));
-    const result = el('div');
-    select.addEventListener('change', () => {
-      const index = keys.indexOf(select.value);
-      result.replaceChildren(...(index < 0 ? [] : [recordLink({ row: rows[index], key: keys[index] })]));
-    });
-    return el('div', {}, select, result, link('Browse WBC2 buildings', '/reference/buildings'));
-  }, 'Could not load WBC2 building data.');
-}
+import { referencePanel } from '../components/reference-panel.js';
 
 function levelModel(building, level, field, panel) {
   if (!level.model) return entitySection(building, 'Model', field, empty('No model recorded for this level.'));
@@ -69,7 +44,7 @@ function levelRequirements(building, level, field, race) {
   return panel;
 }
 
-function levelSelector(building, data, race) {
+function levelSelector(building, data, race, onLevel) {
   const levels = (Array.isArray(building.levels) ? building.levels : [])
     .map((level, index) => ({ level, index }))
     .filter(({ level }) => Number.isSafeInteger(level?.level) && level.level > 0)
@@ -113,6 +88,7 @@ function levelSelector(building, data, race) {
     if (currentPanel) currentPanel.replaceWith(panel);
     else container.append(panel);
     currentPanel = panel;
+    onLevel(level);
   }
   tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
     const positions = { ArrowLeft: (index + tabs.length - 1) % tabs.length,
@@ -141,13 +117,20 @@ export default async function render({ race, building: id }) {
   heading(building.name, building.path, building.draft);
   if (!building.race) main.append(el('p', {}, 'Shared'));
   main.append(link('Race tech tree', '/races/' + race + '/tech-tree'));
+  const changes = new EventTarget();
+  let activeLevel;
+  const levels = levelSelector(building, data, race, level => {
+    activeLevel = level;
+    changes.dispatchEvent(new Event('change'));
+  });
+  const { levels: allLevels, ...buildingFields } = building;
   main.append(entityColumns([
-    levelSelector(building, data, race),
+    levels,
     ...recordFields(building, { description: 'Description', kind: 'Kind', footprint: 'Footprint' }),
   ], [
     el('section', { class: 'panel', 'aria-label': 'Comments' }, el('h2', {}, 'Comments'),
       commentButton(building.path, null, building.name + ' comments')),
-    referencePanel(building),
+    referencePanel(building, 'buildings', { compare: () => ({ ...buildingFields, ...activeLevel }), changes }),
     entitySection(building, 'Design notes', null, link('Buildings and tech tree', '/guide/buildings-tech-tree')),
   ]));
 }

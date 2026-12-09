@@ -1,3 +1,4 @@
 [
-  { "name": "Crystal Mine", "code": "BRC1" }
+  { "name": "Crystal Mine", "code": "BRC1", "cost_gold": 30 },
+  { "name": "Watch Post", "code": "BRC2" }
 ]

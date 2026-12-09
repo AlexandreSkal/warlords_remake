@@ -5,7 +5,8 @@ import { commentButton } from '../components/comments.js';
 import { entityColumns, entitySection, recordFields } from '../components/entity.js';
 import { modelPanel } from '../components/model-panel.js';
 import { heading } from '../components/page.js';
-import { heroCatalog, missingContent, panel, recordLinks, referencePanel } from './heroes.js';
+import { heroCatalog, missingContent, panel, recordLinks } from './heroes.js';
+import { referencePanel } from '../components/reference-panel.js';
 
 export default async function render({ race }) {
   const { raceHeroes } = await api('/api/content');
@@ -23,7 +24,7 @@ export default async function render({ race }) {
   ], [
     el('section', { class: 'panel', 'aria-label': 'Comments' }, el('h2', {}, 'Comments'),
       commentButton(hero.path, null, hero.name + ' comments')),
-    referencePanel('hero-races'),
+    referencePanel(hero, 'hero-races'),
     panel('Design notes', link('Heroes and progression', '/guide/heroes-progression')),
   ]));
 }

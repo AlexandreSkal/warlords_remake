@@ -48,7 +48,7 @@ test('Spell shows its target, mastery effects, VFX and reference', async ({ page
   const effects = main.getByRole('region', { name: 'Effect per mastery' });
   await expect(effects.getByRole('row', { name: '1 4 1.5' })).toBeVisible();
   await expect(main.getByRole('region', { name: 'VFX' }).getByText('veil.glb')).toBeVisible();
-  await expect(main.getByRole('region', { name: 'Reference' }).getByRole('link', { name: 'WBC2 reference' }))
+  await expect(main.getByRole('region', { name: 'WBC2 reference' }).getByRole('link', { name: 'Browse Spells' }))
     .toHaveAttribute('href', '/reference/spells');
   await fitsPhone(page);
 });

@@ -2,7 +2,7 @@ import { api } from '../api.js';
 import { display, el, link, list, main } from '../dom.js';
 import { emptyPage } from '../components/empty-page.js';
 import { entityColumns } from '../components/entity.js';
-import { asyncPanel } from '../components/panel.js';
+import { referencePanel } from '../components/reference-panel.js';
 
 export const heroCatalog = () => api('/api/hero-magic/heroes');
 
@@ -52,14 +52,6 @@ export function recordLinks(ids, records, url) {
   }));
 }
 
-export function referencePanel(dataset) {
-  return asyncPanel('Reference', null, async () => {
-    const { missing } = await api('/api/reference/' + dataset);
-    return el('div', {}, missing ? el('p', {}, 'WBC2 dataset unavailable.') : null,
-      link('WBC2 reference', '/reference/' + dataset));
-  }, 'Could not load WBC2 reference.');
-}
-
 export async function heroDetail(group, id, title, sections) {
   const data = await heroCatalog();
   const [, , pattern, reference] = heroGroups.find(([, key]) => key === group);
@@ -68,7 +60,7 @@ export async function heroDetail(group, id, title, sections) {
     path: 'content/' + pattern.replace(/<[^>]+>/, id), task: 'T020', reference });
   pageTitle(record.name, record.draft);
   main.append(entityColumns(sections(record, data), [
-    referencePanel(reference),
+    referencePanel(record, reference),
     panel('Design notes', link('Heroes and progression', '/guide/heroes-progression')),
   ]));
 }

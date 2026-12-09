@@ -1,7 +1,7 @@
 ---
 id: T024
 title: WBC2 reference panel and pairings
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T024-hub-reference-panel
@@ -50,4 +50,92 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 - Add `reverse-engineering/scripts/build_sounds.py`,
   `reverse-engineering/scripts/test_sounds.py`, `hub/server/files.js` and
   `hub/public/**` to this task's scope for these changes.
+
+## Implementer report
+
+### Changed files
+
+- `hub/server/comparisons.js`, `hub/server/index.js` and
+  `reverse-engineering/comparisons.json` add the pairing API and its
+  separate store. The API checks that the entity exists and accepts unique
+  stable keys from its matching dataset. Writes are serialized and atomic.
+- `hub/public/components/reference-panel.js` and the race, unit, building,
+  race hero, heroes, school and spell pages add persistent pairings, orphan
+  removal and field-by-field comparisons. Δ is Warlords minus WBC2. Building
+  comparisons follow the selected Warlords level.
+- `hub/public/components/reference-page.js`,
+  `hub/public/pages/reference-nested.js`, `hub/public/reference-data.js`,
+  `hub/public/reference.js` and `hub/server/files.js` add stable library
+  links, the moved page, construction tiers and structured combat data.
+  Legacy manual rows retain their original addresses.
+- `hub/public/components/panel.js`, the reference page and server loader,
+  `hub/test/sounds-route.test.js` and
+  `reverse-engineering/scripts/{build_sounds,test_sounds}.py` cover the T029
+  findings for accessible names, empty states, corrupted catalogs and
+  rejected archive entries.
+- `hub/e2e/{reference-pairings,reference-library,reference-duplicates,reference,heroes-magic,sounds}.spec.js`
+  and the small fixtures in `hub/e2e/fixtures/{reference,reverse-engineering}/`
+  exercise the HTTP API, library, pairings and rendering at 360 × 640.
+
+### Failing runs before implementation
+
+```text
+pairing API persists a stable key outside content
+Expected: 200
+Received: 404
+
+a unit comparison survives reload with a neutral numeric delta
+locator.selectOption: Test timeout of 30000ms exceeded.
+waiting for getByRole('region', { name: 'WBC2 reference' }).getByRole('combobox', { name: 'Reference record' })
+
+the library links directly to stable records and handles old URLs
+Expected: "/reference/units/URES"
+Received: "/reference/units/0"
+
+a legacy URL without a stable mapping offers a library search
+Locator: getByRole('heading', { name: 'This record moved' })
+Error: element(s) not found
+
+the WBC2 library renders tech-tree tiers and nested combat rules
+waiting for getByRole('link', { name: 'Tech tree', exact: true })
+
+comparison rows missing: "Armor fire 2 3 −1" and "Cost gold 45 30 +15"
+
+AssertionError [ERR_ASSERTION]: reload a changed size with the same timestamp
+200 !== 404
+
+a building in the catalog without sounds shows the empty state
+Locator: getByRole('region', { name: 'Sounds' }).getByText('No sound found.', { exact: true })
+Error: element(s) not found
+
+KeyError: 'rejected'
+FAILED (failures=1, errors=1)
+```
+
+### Passing runs
+
+```text
+npm test
+tests 79 | pass 76 | fail 0 | skipped 3
+
+npm run test:e2e -- --workers=4
+1 skipped
+70 passed (41.5s)
+
+npm run validate-content
+{"errors":[],"warnings":[],"validatedFiles":10}
+
+python -B -m unittest (reverse-engineering/scripts)
+Ran 23 tests in 8.829s
+OK (skipped=8)
+```
+
+### Blockers and open questions
+
+- Git staging failed in the sandbox with
+  `fatal: Unable to create '…/worktrees/warlords-T024/index.lock': Permission denied`.
+  The implementation and report remain in the current worktree.
+- Validation used Windows fixtures. The Python suite skipped eight checks
+  requiring local inputs. The Hub skipped its Windows symlink checks.
+  Validation against regenerated WBC2 data is pending on pc-gamer.
 

@@ -11,16 +11,17 @@ export async function loadReferenceSounds(root) {
   const units = Object.create(null);
   const buildings = Object.create(null);
   let catalog;
-  let mtimeMs;
+  let mtimeMs, size;
   const path = join(root, 'sounds.json');
   try {
-    ({ mtimeMs } = await stat(path));
+    ({ mtimeMs, size } = await stat(path));
     const cached = soundCatalogs.get(path);
-    if (cached?.mtimeMs === mtimeMs) return cached.catalog;
+    if (cached?.mtimeMs === mtimeMs && cached.size === size) return cached.catalog;
     catalog = await readJson(path);
   } catch (error) {
     soundCatalogs.delete(path);
     if (error.code === 'ENOENT') return { units, buildings, missing: true };
+    if (error instanceof SyntaxError) throw Object.assign(new Error('Could not read sound catalog.'), { status: 404 });
     throw error;
   }
   const isWav = file => typeof file === 'string' && soundFileName.test(file);
@@ -37,7 +38,7 @@ export async function loadReferenceSounds(root) {
     sfx: new Set(Object.values(buildings)),
   };
   const result = { units, buildings, listed, missing: false };
-  soundCatalogs.set(path, { mtimeMs, catalog: result });
+  soundCatalogs.set(path, { mtimeMs, size, catalog: result });
   return result;
 }
 
@@ -51,6 +52,8 @@ export const referenceFiles = {
   'hero-abilities': 'hero-abilities.json',
   'hero-skills': 'hero-skills.json',
   items: 'items.json',
+  'tech-tree': 'tech-tree.json',
+  combat: 'combat.json',
 };
 
 async function entries(directory) {
@@ -437,13 +440,17 @@ export async function loadReference(root, key, manualIndex) {
   let rows;
   try {
     rows = key === 'manual' ? await loadManualRows(root) : await readJson(join(root, referenceFiles[key]));
+    if (key === 'combat') {
+      if (!rows || typeof rows !== 'object' || Array.isArray(rows)) throw new SyntaxError('Invalid combat data');
+      return { missing: false, rows: [], document: rows };
+    }
     if (!Array.isArray(rows) || (['units', 'buildings'].includes(key) && rows.some(row =>
       !row || typeof row !== 'object' || Array.isArray(row)))) {
       throw new SyntaxError('Invalid reference rows');
     }
   } catch (error) {
     if (error.code === 'ENOENT') return { missing: true, rows: [] };
-    if (['units', 'buildings'].includes(key) && error instanceof SyntaxError) {
+    if (['units', 'buildings', 'tech-tree', 'combat'].includes(key) && error instanceof SyntaxError) {
       return { missing: false, rows: [], readError: true, warning: `[${key}] Could not read ${referenceFiles[key]}: invalid data.` };
     }
     throw error;

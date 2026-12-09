@@ -1,0 +1,87 @@
+import { lstat, readFile, realpath } from 'node:fs/promises';
+import { join } from 'node:path';
+import { loadReference, writeJson } from './files.js';
+import { referenceKey } from './reference-keys.js';
+
+const entityDatasets = [
+  [/^races\/[a-z0-9-]+\/(?:race|hero)\.json$/, 'hero-races'],
+  [/^races\/[a-z0-9-]+\/units\/[a-z0-9-]+\/unit\.json$/, 'units'],
+  [/^(?:races\/[a-z0-9-]+\/buildings|buildings\/shared)\/[a-z0-9-]+\/building\.json$/, 'buildings'],
+  [/^heroes\/classes\/[a-z0-9-]+\/class\.json$/, 'hero-classes'],
+  [/^heroes\/professions\/[a-z0-9-]+\.json$/, 'hero-classes'],
+  [/^heroes\/abilities\/[a-z0-9-]+\.json$/, 'hero-abilities'],
+  [/^heroes\/skills\/[a-z0-9-]+\.json$/, 'hero-skills'],
+  [/^heroes\/items\/[a-z0-9-]+\/item\.json$/, 'items'],
+  [/^magic\/[a-z0-9-]+\/(?:school|spells\/[a-z0-9-]+\/spell)\.json$/, 'spells'],
+];
+
+const filename = 'comparisons.json';
+let pendingWrite = Promise.resolve();
+
+async function entityDataset(content, path) {
+  const dataset = typeof path === 'string' && entityDatasets.find(([pattern]) => pattern.test(path))?.[1];
+  if (!dataset) return null;
+  try {
+    const file = join(await realpath(content), path);
+    return await realpath(file) === file && (await lstat(file)).isFile() ? dataset : null;
+  } catch (error) {
+    if (['ENOENT', 'ENOTDIR'].includes(error.code)) return null;
+    throw error;
+  }
+}
+
+async function readComparisons(directory) {
+  const file = join(directory, filename);
+  try {
+    if (!(await lstat(file)).isFile()) throw new Error('Invalid comparisons file');
+    const pairs = JSON.parse(await readFile(file, 'utf8'));
+    if (!pairs || typeof pairs !== 'object' || Array.isArray(pairs) ||
+        !Object.values(pairs).every(entries => Array.isArray(entries) && entries.every(entry => typeof entry === 'string'))) {
+      throw new Error('Invalid comparisons file');
+    }
+    return pairs;
+  } catch (error) {
+    if (error.code === 'ENOENT') return {};
+    throw error;
+  }
+}
+
+export async function comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory }) {
+  if (pathname !== '/api/comparisons' || !['GET', 'POST'].includes(request.method)) return false;
+  const input = request.method === 'POST' ? await body(request) : { path: searchParams.get('path') };
+  const { path, add, remove } = input ?? {};
+  const dataset = await entityDataset(content, path);
+  const invalid = () => json(response, 400, { error: 'Choose an existing entity and a reference record from its dataset.' });
+  if (!dataset) {
+    invalid();
+    return true;
+  }
+  if (request.method === 'GET') {
+    json(response, 200, (await readComparisons(directory))[path] ?? []);
+    return true;
+  }
+  if (typeof add === 'string' && remove === undefined && add.startsWith(dataset + ':')) {
+    const key = add.slice(dataset.length + 1);
+    const { rows } = await loadReference(reference, dataset);
+    if (rows.filter(row => referenceKey(dataset, row) === key).length !== 1) {
+      invalid();
+      return true;
+    }
+  } else if (typeof remove !== 'string' || add !== undefined) {
+    invalid();
+    return true;
+  }
+  const write = pendingWrite.then(async () => {
+    if (await realpath(directory) !== directory) throw new Error('Invalid comparisons directory');
+    const comparisons = await readComparisons(directory);
+    const current = comparisons[path] ?? [];
+    const next = add === undefined ? current.filter(pair => pair !== remove) : [...new Set([...current, add])];
+    if (next.length) comparisons[path] = next;
+    else delete comparisons[path];
+    await writeJson(directory, filename, comparisons);
+    return next;
+  });
+  pendingWrite = write.catch(() => {});
+  json(response, 200, await write);
+  return true;
+}

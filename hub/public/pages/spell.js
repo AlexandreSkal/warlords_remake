@@ -1,7 +1,8 @@
 import { emptyPage } from '../components/empty-page.js';
 import { entityColumns } from '../components/entity.js';
 import { display, el, link, main, valueText } from '../dom.js';
-import { fields, missingContent, pageTitle, panel, referencePanel } from './heroes.js';
+import { fields, missingContent, pageTitle, panel } from './heroes.js';
+import { referencePanel } from '../components/reference-panel.js';
 import { schoolCatalog } from './school.js';
 
 export default async function render({ school, spell: id }) {
@@ -22,7 +23,7 @@ export default async function render({ school, spell: id }) {
       : missingContent(spell.path, 'spells')),
     panel('VFX', spell.vfx == null ? missingContent(spell.path, 'spells') : display(spell.vfx)),
   ], [
-    referencePanel('spells'),
+    referencePanel(spell, 'spells'),
     panel('Design notes', link('Magic', '/guide/magic')),
   ]));
 }

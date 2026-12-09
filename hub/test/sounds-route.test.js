@@ -16,6 +16,9 @@ test('the Hub serves only available, catalogued WAVs and tolerates an absent cat
   try {
     await cp(new URL('sounds/', fixtures), join(root, 'sounds'), { recursive: true });
     await cp(new URL('sounds.json', fixtures), join(root, 'sounds.json'));
+    const catalog = join(root, 'sounds.json');
+    const fixedTime = new Date(2020, 0, 1);
+    await utimes(catalog, fixedTime, fixedTime);
     await cp(join(root, 'sounds/speech/URESSelect1.wav'), join(root, 'sounds/speech/unlisted.wav'));
     server = spawn(process.execPath, [fileURLToPath(new URL('../server/index.js', import.meta.url))], {
       env: { ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0', HUB_REFERENCE_DIR: root },
@@ -60,10 +63,12 @@ test('the Hub serves only available, catalogued WAVs and tolerates an absent cat
         await symlink(outside, join(root, 'sounds/speech/URESReady.wav'));
         assert.equal((await fetch(origin + '/reference-sounds/speech/URESReady.wav')).status, 404);
       });
-    const catalog = join(root, 'sounds.json');
-    await writeFile(catalog, '{}');
-    const future = new Date(Date.now() + 2000);
-    await utimes(catalog, future, future);
+    await writeFile(catalog, '{invalid JSON');
+    await utimes(catalog, fixedTime, fixedTime);
+    assert.equal((await fetch(origin + listed)).status, 404, 'reload a changed size with the same timestamp');
+    await cp(new URL('sounds.json', fixtures), catalog);
+    assert.equal((await fetch(origin + listed)).status, 200);
+    await writeFile(catalog, '{invalid JSON');
     assert.equal((await fetch(origin + listed)).status, 404);
     await unlink(catalog);
     const absent = await fetch(origin + '/api/reference/sounds?building=BRC1');

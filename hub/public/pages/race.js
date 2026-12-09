@@ -5,6 +5,7 @@ import { emptyPage } from '../components/empty-page.js';
 import { entitySection, entityColumns, appearsIn, changesPanel } from '../components/entity.js';
 import { commentButton } from '../components/comments.js';
 import { buildingUrl, raceUrl, unitUrl } from '../urls.js';
+import { referencePanel } from '../components/reference-panel.js';
 
 export default async function render({ race: id }) {
   const data = await api('/api/content');
@@ -45,9 +46,7 @@ export default async function render({ race: id }) {
   ], [
     el('section', { class: 'panel', 'aria-label': 'Comments' }, el('h2', {}, 'Comments'),
       commentButton(race.path, null, race.name + ' comments')),
-    entitySection(race, 'Reference', null, list([
-      link('WBC2 race and hero race', '/reference/hero-races'), link('WBC2 units', '/reference/units'),
-    ])),
+    referencePanel(race, 'hero-races'),
     entitySection(race, 'Design notes', null, list([link('Faction asymmetry', '/guide/factions-asymmetry')])),
     changesPanel(race),
   ]));

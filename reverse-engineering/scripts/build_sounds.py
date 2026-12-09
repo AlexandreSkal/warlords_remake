@@ -26,15 +26,18 @@ def extract_wavs(archive, destination):
     data = archive.read_bytes()
     destination.mkdir(parents=True, exist_ok=True)
     names = []
+    rejected = []
     for entry in read_entries(data):
         name = entry["name"]
         if not WAV_NAME.fullmatch(name):
+            rejected.append(name)
+            print(f"[sounds] skipped {name}")
             continue
         start = entry["offset"]
         clip = data[start:start + entry["size"]]
         write_if_changed(destination / name, decode(clip) if entry["encoded"] else clip)
         names.append(name)
-    return names
+    return names, rejected
 
 
 def catalog_speech(names):
@@ -61,8 +64,8 @@ def catalog_speech(names):
 
 def build_catalog(game, root):
     records = json.loads((root / "buildings.json").read_text(encoding="utf-8"))
-    speech = extract_wavs(game / "English" / "GameSpeech.xcr", root / "sounds" / "speech")
-    sfx = extract_wavs(game / "SoundFX.xcr", root / "sounds" / "sfx")
+    speech, rejected_speech = extract_wavs(game / "English" / "GameSpeech.xcr", root / "sounds" / "speech")
+    sfx, rejected_sfx = extract_wavs(game / "SoundFX.xcr", root / "sounds" / "sfx")
     units, unmatched_speech = catalog_speech(speech)
     by_stem = {Path(name).stem.upper(): name for name in sfx}
     buildings = {}
@@ -78,7 +81,11 @@ def build_catalog(game, root):
     manifest = {
         "units": units,
         "buildings": buildings,
-        "unmatched": {"buildings": unmatched_buildings, "speech": unmatched_speech},
+        "unmatched": {
+            "buildings": unmatched_buildings,
+            "speech": unmatched_speech,
+            "rejected": rejected_speech + rejected_sfx,
+        },
     }
     write_if_changed(root / "sounds.json", (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
 

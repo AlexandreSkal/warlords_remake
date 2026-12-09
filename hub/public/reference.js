@@ -11,7 +11,8 @@ export const manualLabel = data => Number.isInteger(data.total)
   ? `Unmatched manual rows (${data.rows.length} of ${data.total})` : 'Unmatched manual rows';
 
 export function rowName(row, index, key) {
-  const name = String(row.name ?? row.Name ?? row.title ?? row.code ?? row.id ?? 'Record ' + (index + 1));
+  const namedKey = key === 'hero-races' ? row.race : key === 'hero-skills' ? row.skill : undefined;
+  const name = String(row.name ?? row.Name ?? row.title ?? namedKey ?? row.code ?? row.id ?? 'Record ' + (index + 1));
   const qualifier = {
     buildings: row.show_level ? 'level ' + row.level : null,
     spells: row.school,

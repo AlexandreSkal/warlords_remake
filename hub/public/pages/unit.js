@@ -5,7 +5,7 @@ import { emptyPage } from '../components/empty-page.js';
 import { commentButton } from '../components/comments.js';
 import { entitySection, entityColumns, recordFields, appearsIn, changesPanel } from '../components/entity.js';
 import { modelPanel } from '../components/model-panel.js';
-import { unitReference } from '../components/unit-reference.js';
+import { referencePanel } from '../components/reference-panel.js';
 import { buildingUrl, raceUrl } from '../urls.js';
 
 function statRows(unit, stats, prefix = 'stats') {
@@ -58,7 +58,7 @@ export default async function render({ race, unit: id }) {
   ], [
     el('section', { class: 'panel', 'aria-label': 'Comments' }, el('h2', {}, 'Comments'),
       commentButton(unit.path, null, unit.name + ' comments')),
-    unitReference(unit),
+    referencePanel(unit, 'units'),
     entitySection(unit, 'Design notes', null, list([link('Units and combat', '/guide/units-combat')])),
     changesPanel(unit),
   ]));
