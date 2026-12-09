@@ -1,5 +1,6 @@
 import { api } from '../api.js';
 import { display, el, empty, link, main } from '../dom.js';
+import { designNotes } from '../components/design-notes.js';
 import { entityColumns } from '../components/entity.js';
 import { asyncPanel } from '../components/panel.js';
 import { systems } from './systems.js';
@@ -11,6 +12,12 @@ const fields = {
   },
   economy: { resources: 'Resources', roles: 'Roles', mineRules: 'Mine rules', incomePerMinute: 'Income per minute' },
   progression: { levelCap: 'Level cap', xpCurve: 'XP curve', deathRule: 'Death rule' },
+};
+
+const primaryArticles = {
+  combat: 'units-combat',
+  economy: 'economy-resources',
+  progression: 'heroes-progression',
 };
 
 function xpChart(points) {
@@ -54,5 +61,6 @@ function referencePanel(id) {
 export default function render({ system: id }) {
   const { name } = systems.find(system => system.id === id);
   document.title = name + ' · Warlords Hub';
-  main.append(el('h1', { class: 'page-heading' }, name), entityColumns([systemRules(id)], [referencePanel(id)]));
+  main.append(el('h1', { class: 'page-heading' }, name),
+    entityColumns([systemRules(id)], [referencePanel(id), designNotes('/systems/' + id, primaryArticles[id])]));
 }

@@ -2,6 +2,16 @@ import { expect, test } from './hub-fixture.js';
 
 test.use({ viewport: { width: 360, height: 640 } });
 
+test('combat embeds its Guide summary and open questions and links to the article', async ({ page }) => {
+  await page.goto('/systems/combat');
+  const notes = page.getByRole('main').getByRole('region', { name: 'Design notes' });
+  await expect(notes.getByRole('link', { name: 'Combat positioning' })).toHaveAttribute('href', '/guide/combat-positioning');
+  await expect(notes.getByRole('heading', { name: 'Summary', exact: true })).toBeVisible();
+  await expect(notes.getByText('Piercing damage rewards positioning.')).toBeVisible();
+  await expect(notes.getByText('Should armor depend on facing?')).toBeVisible();
+  await expect(notes.getByText('Keep this detail in the Guide.')).toHaveCount(0);
+});
+
 test('systems index links to combat, economy and progression', async ({ page }) => {
   await page.goto('/systems');
   const main = page.getByRole('main');
@@ -31,6 +41,10 @@ for (const { name, fields } of [
     await expect(main.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Systems' })).toBeVisible();
     for (const [label, value] of Object.entries(fields)) {
       await expect(main.getByRole('region', { name: label, exact: true })).toContainText(value);
+    }
+    if (name === 'Combat') {
+      await expect(main.getByRole('region', { name: 'WBC2 reference' }))
+        .toContainText('Armor is applied after the hit-quality multiplier.');
     }
     if (name === 'Progression') {
       const chart = main.getByRole('region', { name: 'XP thresholds' });

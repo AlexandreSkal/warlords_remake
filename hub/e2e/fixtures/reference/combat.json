@@ -1,0 +1,4 @@
+{
+  "hit_quality_multiplier": { "critical": 2 },
+  "rules": ["Armor is applied after the hit-quality multiplier."]
+}
