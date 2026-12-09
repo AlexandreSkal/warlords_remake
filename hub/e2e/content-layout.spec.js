@@ -33,7 +33,8 @@ test('a v2 world shows regions and counts comments on the region description', a
   await expect(riverlands.getByRole('heading', { name: 'Description', exact: true })).toBeVisible();
   await expect(riverlands.getByRole('link', { name: 'River Crossing', exact: true })).toBeVisible();
   await expect(riverlands.getByRole('button', { name: 'Comment on Riverlands map', exact: true })).toBeVisible();
-  await expect(regions.getByRole('heading', { name: 'North Hill (no map)', exact: true })).toBeVisible();
+  await expect(regions.getByRole('heading', { name: 'North Hill', exact: true })).toBeVisible();
+  await expect(regions.getByRole('link', { name: 'Hill Pass', exact: true })).toBeVisible();
   const description = riverlands.getByRole('button', { name: 'Comment on Riverlands description', exact: true });
   await expect(description).toHaveText('Comment (1)');
   await description.click();
@@ -41,7 +42,7 @@ test('a v2 world shows regions and counts comments on the region description', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
-test('comment history finds legacy targets by field and explains moved and unresolved comments', async ({ page }) => {
+test('comment history shows moved targets and excludes unresolved legacy targets', async ({ page }) => {
   const path = 'races/rangers/units/scout/unit.json';
   const legacyPath = 'units/rangers/scout.json';
   const record = { status: 'pending', createdAt: '2026-12-09T00:00:00Z' };

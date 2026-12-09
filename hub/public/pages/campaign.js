@@ -1,1 +1,3 @@
-export { renderCampaign as default } from '../components/world-page.js';
+import { renderCampaign } from '../components/world-page.js';
+
+export default renderCampaign;

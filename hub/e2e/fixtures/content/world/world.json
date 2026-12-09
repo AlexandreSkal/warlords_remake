@@ -20,7 +20,7 @@
       "homeRace": null,
       "adjacent": ["river"],
       "benefit": { "kind": "none", "value": 0 },
-      "map": null
+      "map": "hill"
     }
   ],
   "victory": { "rule": "control-all" }

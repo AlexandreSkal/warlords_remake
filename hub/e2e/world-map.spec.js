@@ -10,7 +10,30 @@ test('a battle map lists its placed neutral objects', async ({ page }) => {
   await page.goto('/world/maps/crossing');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'River Crossing', level: 1 })).toBeVisible();
+  await expect(main.getByRole('img', { name: 'River Crossing preview' })).toBeVisible();
   await expect(main.getByRole('region', { name: 'Neutral objects' }).getByRole('link', { name: 'Gold Mine' })).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Neutral units' }).getByRole('link', { name: 'Wolf' })).toBeVisible();
+  await expectNoOverflow(page);
+  await main.getByRole('link', { name: 'Gold Mine' }).click();
+  await expect(main.getByRole('heading', { name: 'Gold Mine', level: 1 })).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Income' }).getByText('gold', { exact: true })).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Income' }).getByText('5', { exact: true })).toBeVisible();
+  await expectNoOverflow(page);
+});
+
+test('the neutral catalogue links to creature stats on a phone', async ({ page }) => {
+  await page.goto('/world/neutral');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Neutrals', level: 1 })).toBeVisible();
+  await expectNoOverflow(page);
+  await main.getByRole('link', { name: 'Neutral units', exact: true }).click();
+  await expect(main.getByRole('heading', { name: 'Neutral units', level: 1 })).toBeVisible();
+  await expectNoOverflow(page);
+  await main.getByRole('link', { name: 'Wolf', exact: true }).click();
+  await expect(main.getByRole('region', { name: 'Stats' }).getByText('20', { exact: true })).toBeVisible();
+  const model = main.getByRole('region', { name: 'Model' });
+  await model.scrollIntoViewIfNeeded();
+  await expect(model.getByText('1 triangle', { exact: true })).toBeVisible();
   await expectNoOverflow(page);
 });
 
@@ -22,7 +45,8 @@ test('the conquest map links regions, their neighbors and their battle maps on a
   await main.getByRole('link', { name: 'World map', exact: true }).click();
   await expect(main.getByText('Control every region.', { exact: true })).toBeVisible();
   await expectNoOverflow(page);
-  await main.getByRole('link', { name: 'Riverlands', exact: true }).click();
+  await main.getByRole('heading', { name: 'Riverlands', level: 3 })
+    .getByRole('link', { name: 'Riverlands', exact: true }).click();
   await expect(main.getByRole('heading', { name: 'Riverlands', level: 1 })).toBeVisible();
   await expect(main.getByRole('link', { name: 'North Hill' })).toHaveAttribute('href', '/world/hill');
   await expect(main.getByRole('link', { name: 'Rangers' })).toBeVisible();

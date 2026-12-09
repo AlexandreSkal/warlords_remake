@@ -6,5 +6,6 @@
   "starts": [{"x": 12, "y": 24}, {"x": 116, "y": 72}],
   "mode": "Conquest",
   "races": ["rangers"],
-  "neutralObjects": [{"id": "gold-mine", "x": 64, "y": 48}]
+  "neutralObjects": [{"id": "gold-mine", "x": 64, "y": 48}],
+  "neutralUnits": ["wolf"]
 }

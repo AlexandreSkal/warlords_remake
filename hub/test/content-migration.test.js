@@ -64,6 +64,22 @@ test('rejects colliding region ids before writing the campaign', async t => {
   assert.deepEqual(await snapshot(root), before);
 });
 
+test('indexed map comments follow their specific conquest region', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'warlords-layout-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeJson(join(root, 'worlds'), 'coast.json', { name: 'Coast', maps: ['Harbor'] });
+  await writeJson(join(root, 'worlds'), 'frontier.json', { name: 'Frontier', maps: ['River', 'Hill'] });
+  const id = 'eaca627e-5f71-4508-ba0e-000000000000';
+  const legacy = { path: 'worlds/frontier.json', field: 'maps.1' };
+  await writeJson(join(root, 'feedback'), id + '.json', { id, target: legacy });
+  const result = spawnSync(process.execPath, [script, '--content', root], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const [comment] = await readFeedback(join(root, 'feedback'));
+  assert.deepEqual(comment.target, { path: 'world/world.json', field: 'regions.2.map', legacy });
+  const campaign = await loadContent(root);
+  assert.equal(campaign.worlds[0].regions[2].name, 'Frontier — Hill');
+});
+
 test('skips reference indices without an extraction and retries unresolved targets', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'warlords-layout-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
@@ -114,6 +130,7 @@ test('resumes after an interruption during source cleanup', async t => {
   const interrupted = spawnSync(process.execPath,
     ['--import', 'data:text/javascript,' + encodeURIComponent(interrupt), ...args], { encoding: 'utf8' });
   assert.equal(interrupted.status, 42, interrupted.stderr);
+  assert.ok((await readdir(root)).includes('.migration-cleanup.json'));
   const before = await snapshot(root);
   const dryRun = spawnSync(process.execPath, [...args, '--dry-run'], { encoding: 'utf8' });
   assert.equal(dryRun.status, 0, dryRun.stderr);

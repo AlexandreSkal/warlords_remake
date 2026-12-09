@@ -41,7 +41,7 @@ export async function worldRoute(response, pathname, content, json) {
     const [units, objects] = await Promise.all(['units', 'objects'].map(kind => neutralRecords(root, kind)));
     return json(response, 200, { units, objects });
   }
-  const path = pathname.slice('/world-assets/'.length);
+  const path = pathname.slice(pathname.indexOf('/', 1) + 1);
   if (!/^(?:world\/maps\/[a-z0-9-]+\/preview\.png|neutral\/(?:units|objects)\/[a-z0-9-]+\/(?:model\.glb|thumbnail\.png))$/.test(path)) {
     return json(response, 404, { error: 'World asset not found' });
   }
