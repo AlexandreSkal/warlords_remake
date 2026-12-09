@@ -31,7 +31,7 @@ function comparison(entity, dataset, { row, name }) {
   const reference = new Map(fields(row).map(([field, value]) => [referenceField(field), value]));
   const keys = new Set([...design.keys(), ...reference.keys()]);
   return el('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Comparison with ' + name },
-    el('table', { 'aria-label': 'Comparison with ' + name },
+    el('table', {},
       el('thead', {}, el('tr', {},
         ['Field', 'Warlords', 'WBC2'].map(label => el('th', { scope: 'col' }, label)),
         el('th', { scope: 'col', 'aria-label': 'Δ (Warlords − WBC2)' }, 'Δ'))),
@@ -60,26 +60,31 @@ export function referencePanel(entity, dataset, { compare = () => entity, change
       const id = dataset + ':' + key;
       if (records.has(id)) ambiguous.add(id);
       const name = rowName(row, index, dataset);
-      records.set(id, { row, key, name: dataset === 'buildings' ? name + ' · ' + key : name });
+      const group = row.races?.slice().sort().join(', ') || row.race || row.faction ||
+        Object.keys(row.manual_by_race ?? {}).sort().join(', ') || 'Unassigned';
+      records.set(id, { row, key, group, name: dataset === 'buildings' ? name + ' · ' + key : name });
     });
     for (const id of ambiguous) records.delete(id);
-    const content = el('div');
+    const sorted = [...records].sort(([, a], [, b]) =>
+      a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
     const status = el('p', { role: 'status' });
-    const controls = el('div');
     const results = el('div');
+    const filter = el('input', { type: 'search', style: 'max-width: 100%' });
     const select = el('select', { 'aria-label': 'Reference record', style: 'max-width: 100%' });
     const save = button('Save pairing', () => change({ add: select.value }, save));
     let current = pairs;
+    filter.addEventListener('input', drawPicker);
     select.addEventListener('change', () => { save.disabled = !select.value; });
-    controls.append(select, ' ', save);
-    content.append(
+    const controls = el('div', {},
+      el('p', {}, el('label', {}, 'Filter reference records', el('br'), filter)), select, ' ', save);
+    const content = el('div', {},
       el('p', {}, 'WBC2 balance is not a target'),
       result.warning ? empty(result.warning) : null,
       result.missing ? empty('WBC2 reference data is unavailable. Check HUB_REFERENCE_DIR.') : null,
       link('Browse ' + datasets[dataset][0], referenceUrl(dataset)), results, controls, status);
 
     async function change(action, origin) {
-      const active = [...content.querySelectorAll('button, select')].filter(element => !element.disabled);
+      const active = [...content.querySelectorAll('button, select, input')].filter(element => !element.disabled);
       for (const control of active) control.disabled = true;
       let updated;
       try {
@@ -92,18 +97,30 @@ export function referencePanel(entity, dataset, { compare = () => entity, change
       if (updated) {
         draw(updated);
         status.textContent = action.add ? 'Pairing saved.' : 'Pairing removed.';
-        content.querySelector('a').focus();
+        if (action.add) results.children[current.indexOf(action.add)]?.querySelector('a')?.focus();
+        else select.focus();
       } else origin.focus();
     }
 
     function draw(updated) {
       current = updated;
-      const available = [...records].filter(([id]) => !current.includes(id));
-      controls.hidden = !available.length;
-      select.replaceChildren(el('option', { value: '' }, 'Select a reference record'),
-        ...available.map(([id, { name }]) => el('option', { value: id }, name)));
-      save.disabled = true;
+      drawPicker();
       drawComparisons();
+    }
+
+    function drawPicker() {
+      const selected = select.value;
+      const query = filter.value.trim().toLowerCase();
+      const groups = new Map();
+      for (const [id, { name, key, group }] of sorted) {
+        if (current.includes(id) || ![name, key, group].some(value => value.toLowerCase().includes(query))) continue;
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push(el('option', { value: id }, name));
+      }
+      select.replaceChildren(el('option', { value: '' }, 'Select a reference record'),
+        ...[...groups].map(([label, options]) => el('optgroup', { label }, options)));
+      if (Array.from(select.options).some(option => option.value === selected)) select.value = selected;
+      save.disabled = !select.value;
     }
 
     function drawComparisons() {

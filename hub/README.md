@@ -143,6 +143,31 @@ The default reference directory is `../reverse-engineering/extracted/` relative 
   to refresh the labels. The `raw` and `raw_by_file` fields are collapsed
   in record details and omitted from tables and comparisons.
 
+### Reference pairings
+
+The Hub stores pairings in `../reverse-engineering/comparisons.json`.
+Each key is a path relative to `content/`, and its value is an array of
+`<dataset>:<key>` strings. The Hub sorts the paths and arrays on write.
+
+- `GET /api/comparisons?path=<content-path>` returns the pairing array for
+  an existing entity.
+- `POST /api/comparisons` accepts JSON with `path` and exactly one of
+  `add` or `remove`. The response is the updated array. An added key must
+  identify a unique record in the dataset allowed for the entity.
+
+| Dataset | Stable key |
+|---|---|
+| `units`, `buildings` | Record code, preserving case |
+| `spells` | School slug followed by `/` and the numeric spell ID |
+| `hero-classes` | Class name slug |
+| `hero-races` | Race name slug |
+| `hero-abilities` | Owner slug followed by `/` and the ability name slug |
+| `hero-skills` | Skill name slug |
+| `items` | `item-<id>` |
+
+Slugs use lowercase letters and digits separated by hyphens, with accents
+removed. Digit-only keys are invalid.
+
 ## Game structure
 
 Open **Game structure** at `/knowledge`. The index groups pages by area

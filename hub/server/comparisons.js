@@ -62,7 +62,7 @@ export async function comparisonsRoute(request, response, pathname, searchParams
   }
   if (typeof add === 'string' && remove === undefined && add.startsWith(dataset + ':')) {
     const key = add.slice(dataset.length + 1);
-    const { rows } = await loadReference(reference, dataset);
+    const rows = (await loadReference(reference, dataset))?.rows ?? [];
     if (rows.filter(row => referenceKey(dataset, row) === key).length !== 1) {
       invalid();
       return true;
@@ -78,8 +78,10 @@ export async function comparisonsRoute(request, response, pathname, searchParams
     const next = add === undefined ? current.filter(pair => pair !== remove) : [...new Set([...current, add])];
     if (next.length) comparisons[path] = next;
     else delete comparisons[path];
-    await writeJson(directory, filename, comparisons);
-    return next;
+    const sorted = Object.fromEntries(Object.keys(comparisons).sort()
+      .map(key => [key, comparisons[key].sort()]));
+    await writeJson(directory, filename, sorted);
+    return sorted[path] ?? [];
   });
   pendingWrite = write.catch(() => {});
   json(response, 200, await write);
