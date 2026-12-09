@@ -17,6 +17,10 @@ a task or milestone finishes. Newest entries first.
   `content/feedback/update-request.json` (hook in `hub/server/update-hook.js`
   is still empty).
 - Game engine not chosen yet (deliberately postponed).
+- **Multi-agent workflow** set up (profile-1: Codex implements with `tdd`,
+  Claude reviews with `game-critic`). Open tasks in `tasks/`:
+  T001 Hub Update -> Claude headless, T002 reference dedupe (both Codex,
+  can run in parallel), T003 icon sources (Claude, RE).
 
 ## Done (milestones)
 
@@ -46,7 +50,8 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-1. Wire the Update button to Claude Code headless (`update-hook.js`).
+1. Run the open tasks in `tasks/` (T001 and T002 in parallel via Codex,
+   T003 RE by Claude). Codex clone on Windows must exist first.
 2. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
    term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`
    (Command/Merchant formula conflict).

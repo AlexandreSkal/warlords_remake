@@ -1,0 +1,42 @@
+---
+id: T003
+title: Find icon sources for items, spells, hero abilities and skills
+status: todo
+implementer: claude          # research / RE task, runs on pc-gamer
+reviewer: owner
+branch: master               # notes only
+depends_on: []
+---
+
+## Goal
+
+Know which game graphics show items, individual spells, hero abilities and
+hero skills, and how each record maps to a cell. Output is a mapping table
+in `reverse-engineering/notes/sprites.md` that T004 implements.
+
+## Context
+
+- Hub tables with no icons today: items (24), hero abilities (116), hero
+  skills (10); spells only show their school icon.
+- Candidate sheets in `extracted/xcr/GlobalPict/`:
+  - `IconList.BMP` 2560×96: 80 columns × 3 rows of 32×32 command/spell
+    icons (normal, highlighted, disabled), no mapping known.
+  - `SkillIcons.bmp` 340×174: mixed sheet, includes small item-type and
+    skill icons.
+  - `Powerups<Race>.bmp` 2700×180 (90×90 cells): building improvement art,
+    not items. Useful for building `improvements` instead.
+  - `SpellButtons*.bmp`, `SpecButtons*.bmp`: empty button frames, no icons.
+- A web search found no published WBC2 item icon set. Outside images may
+  be used only if they match the format and resolution of the game's own
+  icons (owner's rule).
+
+## Work
+
+1. Find in the executable (Ghidra/REA) how `IconList.BMP` and
+   `SkillIcons.bmp` cells are indexed for spells, items, abilities, skills.
+2. Write the mapping (record → sheet, cell rectangle) in `sprites.md`,
+   stating confidence and evidence (function addresses).
+3. Create T004 for Codex with the confirmed mapping, or close this task
+   with "no source" for the kinds that have none.
+
+## Report

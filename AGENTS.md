@@ -13,6 +13,17 @@ the project are in English.
    items). Do not rely on earlier conversation context.
 2. Check `git log --oneline -10` and `git status`.
 
+## Work profile and task flow
+
+Active work profile: **profile-1** (`agents/profiles/profile-1.md`):
+Codex writes code, Claude coordinates and reviews, `game-critic` critiques.
+
+- Tasks live in `tasks/` (one file each, from `tasks/TEMPLATE.md`); the
+  flow, statuses and parallel-work rules are in `agents/README.md`.
+- Code changes follow the `tdd` skill (`.agents/skills/tdd/`).
+- To change who codes and who reviews, add a profile and change the line
+  above.
+
 ## Commits and progress log
 
 - Commit after every logical change once it is verified (tests or a direct
@@ -47,6 +58,10 @@ the project are in English.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.
+- `agents/`: workflow (`README.md`) and work profiles (`profiles/`).
+- `tasks/`: task files, the contract between implementer and reviewer.
+- `.agents/skills/`: skills shared by Claude and Codex (`tdd`).
+- `.claude/agents/`: Claude subagents (`game-critic`).
 - `content/`: Warlords design content (races, units, worlds, models,
   feedback), all files.
 
@@ -55,8 +70,11 @@ the project are in English.
 - Ghidra 12.2 (`/opt/ghidra`), REA 7.0.0 as MCP server `rea` (config in
   `~/.config/rea/rea.json`, uses JDK 27).
 - Node 26 (Hub), Python 3 + Pillow (scripts), ImageMagick, poppler.
-- Codex runs on the owner's Windows machine only; it works on a local clone
-  and its branch is reviewed and merged here.
+- Codex runs on the owner's Windows machine only, in the clone
+  `C:/Users/Public/Documents/projects/warlords` (origin
+  `pc-gamer:Projects/warlords` until GitHub exists), one worktree per task.
+  It pushes task branches; they are reviewed and merged here.
+- `game-critic` subagent: `.claude/agents/game-critic.md` (read-only).
 
 ## Rules
 
