@@ -6,6 +6,33 @@ async function expectNoOverflow(page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 }
 
+test('a conquest region without a battle map has no map comment control', async ({ page }) => {
+  await page.goto('/world/campaign');
+  const region = page.getByRole('main').getByRole('list', { name: 'Regions' })
+    .getByRole('listitem').filter({
+      has: page.getByRole('heading', { name: 'South Marsh (no map)', exact: true }),
+    });
+  await expect(region.getByRole('heading', { name: 'South Marsh (no map)', exact: true })).toBeVisible();
+  await expect(region.getByText('No battle map yet.', { exact: true })).toBeVisible();
+  await expect(region.getByRole('button', { name: 'Comment on South Marsh map', exact: true })).toHaveCount(0);
+  await expectNoOverflow(page);
+});
+
+test('an empty conquest map shows that there are no regions yet', async ({ page }) => {
+  await page.route('**/api/content', async route => {
+    const response = await route.fetch();
+    const content = await response.json();
+    const world = content.worlds.find(item => item.path === 'world/world.json');
+    world.regions = [];
+    await route.fulfill({ response, json: content });
+  });
+  await page.goto('/world/campaign');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'World map', level: 1 })).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Regions' }).getByText('No regions yet.', { exact: true })).toBeVisible();
+  await expectNoOverflow(page);
+});
+
 test('a battle map lists its placed neutral objects', async ({ page }) => {
   await page.goto('/world/maps/crossing');
   const main = page.getByRole('main');

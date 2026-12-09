@@ -1,7 +1,7 @@
 ---
 id: T021
 title: World conquest map, regions and neutrals
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T021-hub-world-map
@@ -148,6 +148,68 @@ npm run validate-content (HUB_CONTENT_DIR set to the E2E fixtures)
 - Neutral records have no comment controls on their detail pages. The
   shared feedback target validator would need to recognize the neutral
   catalogue, which requires a server change beyond the route registration.
+
+### Final changes round
+
+- `hub/public/components/world-page.js` hides the map comment button for
+  a region with no battle map. `hub/e2e/world-map.spec.js` and
+  `hub/e2e/fixtures/content/world/world.json` cover a third region with
+  `map: null` and the empty-regions state at 360 × 640.
+- `hub/test/content-migration.test.js` verifies that `maps.5` retains its
+  original target in `legacy` and becomes unresolved.
+- `hub/e2e/reference.spec.js` checks the unresolved notice in the history
+  of the matching reference comment button.
+- `hub/server/world-route.js` skips malformed neutral JSON with a warning
+  and warns on an explicit ID mismatch, retaining folder-based routing.
+  `hub/test/world-route.test.js` checks that the catalogue still returns
+  HTTP 200 with the usable record and both warnings.
+
+Red runs before product changes:
+
+```text
+npm run test:e2e -- world-map.spec.js -g 'without a battle map'
+Locator: getByRole('button', { name: 'Comment on South Marsh map', exact: true })
+Expected: 0
+Received: 1
+1 failed
+
+node --test test/world-route.test.js
+SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)
+ℹ pass 0
+ℹ fail 1
+```
+
+The empty world, out-of-range migration and unresolved reference cases
+cover existing behavior.
+
+```text
+node --test test/world-route.test.js
+ℹ pass 1
+ℹ fail 0
+
+npm test
+ℹ tests 85
+ℹ pass 82
+ℹ fail 0
+ℹ skipped 3
+
+npm run test:e2e -- --workers=3
+1 skipped
+73 passed (1.3m)
+
+npm run validate-content
+{ "errors": [], "warnings": [], "validatedFiles": 10 }
+```
+
+- Windows skipped four symlink checks across the two suites.
+- An additional validation run against the E2E fixture tree reported the
+  required `regions.2.map: null` as an unknown reference and also
+  reported the existing unresolved building requirement `missing@3`.
+  The schema still requires a mapped region and at least one region.
+- Git could not create the worktree's `index.lock` (permission denied).
+  The final changes and this report are in the worktree.
+
+## Review
 
 Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (last
 round, small). Rebased on main (T019, T020, T022 merged; conflicts in

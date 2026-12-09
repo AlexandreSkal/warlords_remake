@@ -42,7 +42,7 @@ function regionDetails(world, region, index, data, headingTag) {
     el('p', {}, benefit && benefit.kind !== 'none'
       ? benefit.kind[0].toUpperCase() + benefit.kind.slice(1) + ': ' + String(benefit.value) : 'None'),
     el('div', { class: 'section-heading' }, el(headingTag, {}, 'Battle map'),
-      Object.hasOwn(region, 'map') ? commentButton(world.path, field + '.map', region.name + ' map') : null),
+      region.map ? commentButton(world.path, field + '.map', region.name + ' map') : null),
     el('p', {}, map ? link(map.name, '/world/maps/' + map.id)
       : region.map ? 'Unknown map: ' + region.map : 'No battle map yet.'));
 }

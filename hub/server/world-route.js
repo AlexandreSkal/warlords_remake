@@ -30,7 +30,18 @@ async function neutralRecords(root, kind) {
     .map(async ({ name: id }) => {
       const path = directory + '/' + id + '/' + id + '.json';
       const bytes = await readLocal(root, path);
-      return bytes && { ...JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, '')), id, path };
+      if (!bytes) return null;
+      let record;
+      try {
+        record = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+      } catch (error) {
+        console.warn(path + ': invalid JSON (' + error.message + ')');
+        return null;
+      }
+      if (record?.id !== undefined && record.id !== id) {
+        console.warn(path + ': record id ' + JSON.stringify(record.id) + ' differs from folder id ' + id);
+      }
+      return { ...record, id, path };
     }));
   return records.filter(Boolean);
 }
