@@ -1,7 +1,7 @@
 ---
 id: T013
 title: Hub reference polish after the dedupe
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T013-hub-reference-polish
@@ -11,7 +11,7 @@ scope: [hub/server/files.js, hub/server/index.js, hub/public/**, hub/test/**, hu
 validation: [unit]
 critics: [critic-ui, critic-data]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -133,3 +133,21 @@ to regenerate real data and run those checks on pc-gamer.
 
 
 ## Review
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (gate red).
+
+On pc-gamer: `npm test` 35/35, Python OK (7 skipped), real data
+regenerated (128/144 matched; Gold Mine BRG0..2 levels 0..2; parser now
+warns that hero files AHHX/AUHX/AWHX differ in `raw`). But
+`npm run test:e2e` has 1 failure that passes on `main`:
+
+```
+e2e/tasks.spec.js:3 > the task board groups tasks and restores Closed after a click and reload
+  expect(card).toBeVisible() failed at line 21: Received hidden
+```
+
+After a click and reload, Closed is no longer restored open: a
+regression from this branch (app.js / tasks.spec.js changes). Fix the
+cause in the app (not by weakening the test). The e2e suite runs on
+Windows too: `npx playwright install chromium` with network, then
+`npm run test:e2e`; run it before setting `review`.
