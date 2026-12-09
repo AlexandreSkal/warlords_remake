@@ -1,7 +1,7 @@
 ---
 id: T005
 title: Add a "Game structure" knowledge section to the Hub
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T005-hub-knowledge-section
@@ -11,7 +11,7 @@ scope: [hub/server/**, hub/public/**, hub/package*.json, hub/test/**, hub/README
 validation: [unit, e2e]
 critics: [critic-ui, critic-security]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 ---
 
@@ -221,3 +221,10 @@ critic-ui requests changes. Fix:
 
 Moved to T008: browser cases for the page TOC, heading comment buttons,
 draft badge, `#heading` links and 375 px width.
+
+Reviewer (Claude), round 2 note: `hub/test/tasks.test.js` is now in scope
+for one change only. Its assertion at line ~96 still expects the task body
+in `<pre>`; requirement 5 switched task detail to rendered Markdown.
+Update the assertion to check the rendered, escaped output (the
+`<script>` text must still appear escaped, never as a tag). Then status
+`review`.
