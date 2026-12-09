@@ -17,6 +17,55 @@ npm test
 
 Dependency installation requires registry access or a populated npm cache. Once installed, the app and model viewer work offline.
 
+## Browser tests
+
+Run from `hub/` on Windows or Linux:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+If Chromium extraction stalls on pc-gamer (CachyOS), inspect the cache
+with `npx playwright install --list` and use the manual Linux x64 install
+below. The revision (`V`) and Chrome for Testing version (`CFT`) come from
+the Chromium entries in `node_modules/playwright-core/browsers.json`.
+Check both values after updating Playwright.
+
+```sh
+(
+  set -eu
+  V=1208
+  CFT=145.0.7632.6
+  cache="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}"
+  downloads=$(mktemp -d)
+  trap 'rm -f "$downloads/chrome.zip" "$downloads/headless.zip"; rmdir "$downloads"' EXIT
+  mkdir -p "$cache/chromium-$V" "$cache/chromium_headless_shell-$V"
+  curl -fL -o "$downloads/chrome.zip" "https://cdn.playwright.dev/builds/cft/$CFT/linux64/chrome-linux64.zip"
+  curl -fL -o "$downloads/headless.zip" "https://cdn.playwright.dev/builds/cft/$CFT/linux64/chrome-headless-shell-linux64.zip"
+  unzip -oq "$downloads/chrome.zip" -d "$cache/chromium-$V"
+  unzip -oq "$downloads/headless.zip" -d "$cache/chromium_headless_shell-$V"
+  touch "$cache/chromium-$V/INSTALLATION_COMPLETE" "$cache/chromium_headless_shell-$V/INSTALLATION_COMPLETE"
+)
+npm run test:e2e
+```
+
+For a custom cache, set `PLAYWRIGHT_BROWSERS_PATH` to a writable absolute
+directory and use the same value during installation and testing. The
+default Windows cache is `%LOCALAPPDATA%\ms-playwright`.
+
+The suite starts a loopback Hub on an OS-assigned port for each worker and
+copies the Hub and committed fixtures into a temporary directory. Feedback
+and Update logs are written there, and the fixture server uses a missing
+executable path for Claude. The Update button test intercepts the request
+in the browser. No game files or
+generated reference data are needed. The Windows symlink case requires
+permission to create file symlinks.
+
+On failure, screenshots and traces land in `test-results/`. Open a trace
+with `npx playwright show-trace test-results/<test>/trace.zip`.
+
 ## Service
 
 On the host the Hub runs as a systemd user service. The unit file is
