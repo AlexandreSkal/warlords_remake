@@ -1,7 +1,7 @@
 ---
 id: T013
 title: Hub reference polish after the dedupe
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T013-hub-reference-polish
@@ -56,7 +56,7 @@ Close the non-blocking findings left by the T002 review (round 2).
 ## Acceptance checks
 
 - [x] Tests first and failing for 1, 2, 3, 6, 8, 10.
-- [ ] `npm test`, `python3 -m unittest` pass; reviewer regenerates data.
+- [x] `npm test`, `python3 -m unittest` pass; reviewer regenerated data on pc-gamer.
 
 ## Implementer report
 
@@ -131,6 +131,38 @@ to regenerate real data and run those checks on pc-gamer.
 - Git could not create the linked worktree's `index.lock` (permission
   denied). All changes remain in the worktree for the coordinator.
 
+
+### Changes round (attempt 1)
+
+- `hub/public/app.js` saves changes to the Closed group's `open` attribute
+  at the next microtask checkpoint. The previous `toggle` handler ran in a
+  later browser task that a reload could discard. Mouse and keyboard
+  interaction still use native `<details>` behavior.
+- The existing reload test passed six times on Windows before the fix.
+  A temporary Chromium regression test used the committed task fixtures,
+  clicked Closed, checked that its state was saved after one microtask,
+  then verified that the card was visible after reload. The browser test
+  suite remains unchanged because `hub/e2e/` is outside Scope.
+
+```text
+Before fix: Closed is saved before the next browser task
+Expected: "true"
+Received: null
+1 failed
+
+After fix: Closed is saved before the next browser task
+1 passed
+
+npm test: 34 passed, 0 failed, 1 skipped
+npm run test:e2e: 16 passed, 0 failed, 1 skipped
+Python 3.14.3 -m unittest -v: Ran 18 tests, OK (skipped=7)
+```
+
+- The two Hub skips require Windows symlink privileges. The seven Python
+  skips require WBC2 files. Chromium and dependencies installed using
+  temporary paths, resolving the previous browser verification blocker.
+- Git could not create the linked worktree's `index.lock` (permission
+  denied). The app fix and this report remain in the worktree.
 
 ## Review
 

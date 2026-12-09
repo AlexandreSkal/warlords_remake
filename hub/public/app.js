@@ -515,13 +515,14 @@ if (currentSection === 'tasks') {
     } catch {
       // The group still works when storage is unavailable.
     }
-    closed.addEventListener('toggle', () => {
+    // Persist before navigation can discard the queued details toggle event.
+    new MutationObserver(() => {
       try {
         localStorage.setItem(storageKey, String(closed.open));
       } catch {
         // The current page keeps the user's selection.
       }
-    });
+    }).observe(closed, { attributeFilter: ['open'] });
   }
 } else {
   render().catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)));
