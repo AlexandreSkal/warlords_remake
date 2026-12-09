@@ -1,7 +1,7 @@
 ---
 id: T019
 title: Building page with levels and race tech tree
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T019-hub-building-tech-tree
@@ -11,7 +11,7 @@ scope: [hub/server/schema/**, hub/public/pages/{building,tech-tree}.js, hub/serv
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -120,3 +120,32 @@ endpoint and race page, respectively.
 Git could not stage the resumed work in the sandbox. Creating
 `.git/worktrees/warlords-T019/index.lock` failed with `Permission denied`.
 The resumed changes and report are left in the worktree.
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (last
+round). Rebased on main (T030 merged). pc-gamer: npm test 70/70, e2e
+43/43 x2, validate-content clean. critic-ui and critic-gameplay request
+changes. Fix:
+
+1. **Blocking - untested rules:** add `node:test` cases for `vsTag` tags
+   from `races/*/hero.json`; a non-draft unit with all costs 0 or `{}`
+   fails while a draft passes; a shared building listed by two races with
+   the same research id on two levels gives exactly one error at the
+   building path; a symlink under `content/` gives "Symbolic link
+   skipped" (skip on Windows like `tasks.test.js`).
+2. An unresolved gate (`missing@3`, unknown building or level) does not
+   raise the tier; test it.
+3. Cycle tests for the new edges (`hall@2` requires `research:x` held by
+   `hall@2`; `hall@1` requires `hall@2`): each cycle reported once at the
+   right `requires` path.
+4. Tech tree inside `asyncPanel` (inline error + Retry); the edge canvas
+   matches its bitmap size (CSS width/height, `devicePixelRatio`) or use
+   SVG, so lines stay correct when the tree scrolls sideways.
+5. Desktop e2e: tier sections side by side and a "Requires" link goes to
+   `#tech-node-...` and moves focus there (`tabindex="-1"`).
+6. Race building wins over a shared one with the same id in
+   `tech-tree.js`, the validator and `index.js`; "Units unlocked" also
+   lists units that `requires` the level. Rename the misleading
+   `schema-v2.test.js:38` test.
+
+Later (not now): empty states naming schema and task, research per item,
+animation expected-set, Shared badge style, level numbering note.
