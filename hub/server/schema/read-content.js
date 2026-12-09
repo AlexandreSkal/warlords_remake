@@ -35,7 +35,10 @@ export async function validateContentDirectory(root) {
     }
     entries.sort((a, b) => a.name.localeCompare(b.name));
     for (const entry of entries) {
-      if (entry.isSymbolicLink()) continue;
+      if (entry.isSymbolicLink()) {
+        warnings.push({ path: [...parts, entry.name].join('/'), message: 'Symbolic link skipped' });
+        continue;
+      }
       if (!parts.length && ['knowledge', 'feedback', 'playtests'].includes(entry.name)) continue;
       const next = [...parts, entry.name];
       if (entry.isDirectory()) {

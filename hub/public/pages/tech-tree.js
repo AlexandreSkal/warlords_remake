@@ -1,11 +1,117 @@
+import { api } from '../api.js';
+import { display, el, empty, link, list, main } from '../dom.js';
+import { asyncPanel } from '../components/panel.js';
 import { emptyPage } from '../components/empty-page.js';
+import { missing } from '../components/page.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Tech tree',
-    subject: 'tech tree data',
-    path: 'content/races/<race>/buildings/',
-    task: 'T019',
-    reference: 'buildings',
+const types = { building: 'Building', research: 'Research', unit: 'Unit', hero: 'Hero gate' };
+
+function connections(graph, tiers, cards) {
+  const canvas = el('canvas', { 'aria-hidden': 'true', class: 'tech-tree-connections' });
+  graph.prepend(canvas);
+  const desktop = matchMedia('(min-width: 701px)');
+  const observer = new ResizeObserver(() => {
+    if (!desktop.matches) return;
+    canvas.width = tiers.clientWidth;
+    canvas.height = tiers.scrollHeight;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    context.strokeStyle = getComputedStyle(graph).color;
+    context.globalAlpha = 0.5;
+    const origin = canvas.getBoundingClientRect();
+    for (const { item, node } of cards.values()) {
+      const end = item.getBoundingClientRect();
+      for (const requirement of node.requires) {
+        const start = cards.get(requirement).item.getBoundingClientRect();
+        const across = end.left > start.right;
+        const x1 = (across ? start.right : start.left) - origin.left;
+        const x2 = end.left - origin.left;
+        const y1 = start.top + start.height / 2 - origin.top;
+        const y2 = end.top + end.height / 2 - origin.top;
+        const elbow = across ? (x1 + x2) / 2 : Math.min(x1, x2) - 8;
+        context.beginPath();
+        context.moveTo(x1, y1);
+        context.lineTo(elbow, y1);
+        context.lineTo(elbow, y2);
+        context.lineTo(x2, y2);
+        context.moveTo(x2 - 4, y2 - 3);
+        context.lineTo(x2, y2);
+        context.lineTo(x2 - 4, y2 + 3);
+        context.stroke();
+      }
+    }
   });
+  observer.observe(tiers);
+}
+
+function treeView(nodes) {
+  const style = el('style', {}, `
+    .tech-tree-graph { position: relative; overflow-x: auto; }
+    .tech-tree-connections { position: absolute; inset: 0; pointer-events: none; }
+    .tech-tree-tiers { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr);
+      min-width: max-content; gap: 1.5rem; padding: 0 .75rem; }
+    .tech-tree-tier { width: 15rem; }
+    .tech-tree-tier > ul { list-style: none; padding: 0; }
+    .tech-tree-node { margin-block: .75rem; }
+    .tech-tree-node p { margin-block: .35rem; }
+    .tech-tree-node:target { outline: 2px solid currentColor; }
+    @media (max-width: 700px) {
+      .tech-tree-connections { display: none; }
+      .tech-tree-tiers { display: block; min-width: 0; padding: 0; }
+      .tech-tree-tier { width: auto; }
+    }
+  `);
+  const groups = new Map();
+  const cards = new Map();
+  const byId = new Map(nodes.map(node => [node.id, node]));
+  const anchor = id => 'tech-node-' + id;
+  for (const node of nodes) {
+    const label = node.href ? link(node.label, node.href) : node.label;
+    const item = el('li', { class: 'tech-tree-node card', id: anchor(node.id) },
+      el('strong', {}, label), el('p', {}, types[node.type] + (node.shared ? ' · Shared' : '')),
+      node.requires.length ? el('div', {}, 'Requires', list(node.requires.map(id =>
+        link(byId.get(id).label, '#' + anchor(id))))) : null,
+      node.unresolved.map(gate => el('p', { class: 'task-error' }, 'Unresolved requirement: ' + gate)));
+    cards.set(node.id, { item, node });
+    if (!groups.has(node.tier)) groups.set(node.tier, []);
+    groups.get(node.tier).push(item);
+  }
+  const tiers = el('div', { class: 'tech-tree-tiers' }, [...groups].map(([tier, items]) =>
+    el('section', { class: 'tech-tree-tier', 'aria-label': 'Tier ' + tier },
+      el('h3', {}, 'Tier ' + tier), el('ul', { role: 'list' }, items))));
+  const graph = el('div', { class: 'tech-tree-graph', tabindex: '0', role: 'group', 'aria-label': 'Tech tree dependencies' }, tiers);
+  connections(graph, tiers, cards);
+  return el('section', { class: 'panel', 'aria-label': 'Tech tree by tier' },
+    el('h2', {}, 'Tech tree by tier'), style, graph);
+}
+
+function referencePanel(race) {
+  return asyncPanel('WBC2 reference', null, async () => {
+    const { rows, missing } = await api('/api/tech-tree/reference');
+    if (missing) return empty('WBC2 tech tree data is unavailable. Check HUB_REFERENCE_DIR.');
+    if (!rows.length) return empty('No WBC2 tech tree records available.');
+    const selected = el('div');
+    const select = el('select', { 'aria-label': 'WBC2 race' }, rows.map((row, index) =>
+      el('option', { value: index }, row.race)));
+    const match = rows.findIndex(row => row.race?.toLowerCase() === race.toLowerCase());
+    select.selectedIndex = Math.max(0, match);
+    function show() {
+      selected.replaceChildren(display(rows[select.selectedIndex]?.buildings));
+    }
+    select.addEventListener('change', show);
+    show();
+    return el('div', {}, select, selected);
+  }, 'Could not load WBC2 tech tree data.');
+}
+
+export default async function render({ race }) {
+  const data = await api('/api/content');
+  if (!data.races.some(record => record.id === race) && data.races.length) return missing('Races', '/races');
+  if (!data.races.length) return emptyPage({ title: 'Tech tree', subject: 'race data',
+    path: 'content/races/' + race + '/race.json', task: 'T019', reference: 'buildings' });
+  const tree = await api('/api/tech-tree?race=' + encodeURIComponent(race));
+  document.title = tree.race + ' tech tree · Warlords Hub';
+  main.append(el('h1', {}, tree.race + ' tech tree'), link(tree.race, '/races/' + race),
+    tree.nodes.length ? treeView(tree.nodes) : empty('No building levels or units recorded in content/races/' + race + '/.'),
+    referencePanel(tree.race));
 }
