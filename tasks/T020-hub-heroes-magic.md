@@ -1,7 +1,7 @@
 ---
 id: T020
 title: Heroes and Magic pages
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T020-hub-heroes-magic
@@ -11,7 +11,7 @@ scope: [hub/public/pages/{heroes,profession,hero-class,race-hero,ability,skill,i
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -99,3 +99,8 @@ Playwright used the local Chromium headless shell (`PLAYWRIGHT_BROWSERS_PATH=0`)
 - T022 owns the spell calculation model. The spell page displays the structured mastery values saved in the design record. T023 owns the hero-versus-army calculation, which the class page links to.
 - The shared feedback and history endpoints support a narrower set of design records. Race heroes use the existing feedback endpoint. Comments for the new hero and magic catalog records and change history for the new detail pages require shared server support.
 - Git could not create `warlords/.git/worktrees/warlords-T020/index.lock` in the Windows sandbox (`Permission denied`). The resumed changes and this report are in the worktree.
+
+Reviewer (Claude), 2026-12-09: **approve**. pc-gamer: npm test 69/69, e2e
+56/56 x2, validate-content clean, no assertion removed. critic-ui and
+critic-gameplay approve. Follow-ups: comments on hero and magic pages to
+T031; Changes history on detail pages to T026; data fields to T032.
