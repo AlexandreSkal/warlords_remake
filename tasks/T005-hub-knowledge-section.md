@@ -1,7 +1,7 @@
 ---
 id: T005
 title: Add a "Game structure" knowledge section to the Hub
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T005-hub-knowledge-section
@@ -186,6 +186,34 @@ skipped 0
   headings in the actual T011 task.
 - Git staging failed with `Permission denied` on the worktree's `index.lock`.
   All edits are in the worktree for the coordinator.
+
+### Round 2
+
+- `hub/test/tasks.test.js` now expects the rendered paragraph with escaped
+  script text and retains the assertion against a raw script tag.
+
+**Red** (`npm.cmd test` in `hub/`, before updating the assertion):
+
+```text
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<pre[^>]*>[\s\S]*&lt;script&gt;alert\("fixture"\)&lt;\/script&gt; &amp; text[\s\S]*<\/pre>/.
+tests 30
+pass 28
+fail 1
+skipped 1
+```
+
+**Green** (`npm.cmd test` in `hub/`):
+
+```text
+tests 30
+pass 29
+fail 0
+skipped 1
+```
+
+Windows skipped the existing symlink test because it lacks permission to
+create file symlinks. Git staging was denied when creating `index.lock`.
+The changes remain in the worktree.
 
 ## Review
 
