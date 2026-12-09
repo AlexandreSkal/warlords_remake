@@ -1,7 +1,7 @@
 ---
 id: T024
 title: WBC2 reference panel and pairings
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T024-hub-reference-panel
@@ -11,7 +11,7 @@ scope: [hub/public/components/reference-panel.js, hub/public/pages/reference*.js
 validation: [unit, e2e]
 critics: [critic-ui, critic-data]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -139,3 +139,33 @@ OK (skipped=8)
   requiring local inputs. The Hub skipped its Windows symlink checks.
   Validation against regenerated WBC2 data is pending on pc-gamer.
 
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (last
+round). Rebased on main (T021, T022 merged; `index.js` and the reference
+combat fixture merged by the reviewer). pc-gamer: npm test 85/85, e2e
+82/82 x3, Python OK. Real data: pairing Knight with AHDX writes only
+`reverse-engineering/comparisons.json`, survives reload; `/reference/units/0`
+redirects to `/AAAR`. critic-data and critic-security approve; critic-ui
+requests changes. Fix:
+
+1. **Blocking - "nullnull"** (`reference-panel.js:75-79`): the panel shows
+   the literal text "nullnull" (native `append` with null children). Build
+   it with `el()` or filter nulls; e2e asserts the panel does not contain
+   "null" (with and without a pairing, and in the orphan test).
+2. POST rejection tests: content paths `../AGENTS.md`, `/etc/passwd`, a
+   missing file, backslashes, a symlink in `content/` (skip on Windows);
+   415 for `text/plain` and form posts; 413 over 32 KB; 404 for PUT and
+   DELETE. `loadReference(...)?.rows ?? []` so a missing dataset is 400.
+3. `comparisons.json` written with sorted keys and sorted arrays.
+4. Picker: options sorted by name, grouped by race or faction with
+   `<optgroup>`, plus a labelled filter field ("Filter reference
+   records"); e2e: every option value starts with `<dataset>:` and none is
+   digits only.
+5. Save error path: `api.js` reads JSON inside a try and falls back to the
+   status text; e2e with a stubbed 500 shows "Could not save pairing.".
+   After save, focus the new pairing link; after remove, the picker.
+6. Delete the dead `components/unit-reference.js` and
+   `components/legacy-design.js`. `hub/README.md` documents
+   `comparisons.json` and `GET/POST /api/comparisons` with the key rule
+   per dataset. The table has no `aria-label` duplicating its region.
+
+Later (T033): orphaned pairings report and cleanup, Host header check.
