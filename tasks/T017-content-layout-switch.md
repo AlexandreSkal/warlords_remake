@@ -1,17 +1,17 @@
 ---
 id: T017
 title: Atomic content layout switch with migration script
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T017-content-layout-switch
 depends_on: [T015, T016]
 area: [hub]
-scope: [content/races/**, content/units/**, content/worlds/**, content/world/**, content/buildings/**, content/models/**, content/feedback/**, hub/scripts/**, hub/server/files.js, hub/server/index.js, hub/server/update-hook.js, hub/public/pages/**, hub/test/**, hub/README.md]
+scope: [hub/e2e/**, hub/public/components/comments.js, content/races/**, content/units/**, content/worlds/**, content/world/**, content/buildings/**, content/models/**, content/feedback/**, hub/scripts/**, hub/server/files.js, hub/server/index.js, hub/server/update-hook.js, hub/public/pages/**, hub/test/**, hub/README.md]
 validation: [unit, e2e]
 critics: [critic-ui, critic-data, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -131,3 +131,36 @@ The sandbox rejected `git mv`, staging and commit with
 `Unable to create '.../worktrees/warlords-T017/index.lock': Permission denied`.
 The migration and this report remain in the current worktree for the
 reviewer to commit.
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (last
+round). pc-gamer: npm test 63/63, e2e 29/29 x3, validate-content 10 files
+clean; the script's dry-run, run and rerun work, and fake UUID comments
+were rewritten with `target.legacy`. critic-data and critic-security
+approve; critic-ui requests changes. Fix:
+
+1. **Blocking - world comments hidden** (`hub/public/pages/levels.js:16-20`):
+   render each region with a heading Comment button on `regions.<i>` and a
+   Description section on `regions.<i>.description`. Label the list
+   "Regions"; a region whose map is missing reads "<name> (no map)". Test
+   that a comment saved to `regions.0.description` is counted on that
+   button.
+2. Show moved comments: `comments.js` matches on `item.target.legacy`
+   (not a dead `legacyPath`) and the history shows "moved from <legacy
+   path>"; an `unresolved` comment shows a notice. Remove the dead
+   parameter.
+3. e2e on the v2 layout: switch `hub/e2e/fixtures/content/` to v2 (one
+   race, one unit, `world/world.json`, one map) and cover
+   `/design/races/<r>/<u>`, `/levels/<world>` and `/models/<r>/<u>` with
+   role and label locators (headings, stat and map names, "Comment on
+   <label>" buttons).
+4. Migration script: without `--reference`, leave reference targets
+   unchanged and report "skipped (no --reference)"; a target that is only
+   `unresolved` is retried. Remove source folders left empty (report
+   it). A `units/<race>/` with no `races/<race>.json` prints "orphan
+   units" and fails. Duplicate region ids fail. A comment on world `maps`
+   maps to `regions.<i>.map`.
+5. Tests: default-text `damageCalculation` -> field `null`; orphan units;
+   a world with two maps; a rerun after a run that stopped halfway.
+
+Later (not now): per-id Edit rules for feedback in the Update hook,
+key-index cache for reference targets.
