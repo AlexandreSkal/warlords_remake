@@ -74,16 +74,16 @@ async function validTarget(target) {
     const dataset = Object.keys(referenceFiles).find(key => referenceFiles[key] === match[1]);
     if (!dataset) return false;
     if (match[2] === undefined) return target.field === null;
-    const { rows } = await loadReference(reference, dataset);
     const index = Number(match[2]);
-    const row = dataset === 'manual' ? rows.find(item => item.manual_index === index) : rows[index];
+    const { rows } = await loadReference(reference, dataset, index);
+    const row = dataset === 'manual' ? rows[0] : rows[index];
     return !!row && (target.field === null || Object.hasOwn(row, target.field));
   }
   return target.field === null && ['content/', 'content/races/', 'content/worlds/', 'content/models/', 'reverse-engineering/extracted/'].includes(target.path);
 }
 
 const assets = new Map([
-  ['/app.js', 'public/app.js'], ['/viewer.js', 'public/viewer.js'], ['/style.css', 'public/style.css'],
+  ['/reference.js', 'public/reference.js'], ['/app.js', 'public/app.js'], ['/viewer.js', 'public/viewer.js'], ['/style.css', 'public/style.css'],
   ...['three.module.js', 'three.core.js'].map(name => ['/vendor/build/' + name, 'node_modules/three/build/' + name]),
   ...['loaders/GLTFLoader.js', 'controls/OrbitControls.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js']
     .map(name => ['/vendor/addons/' + name, 'node_modules/three/examples/jsm/' + name]),
@@ -195,7 +195,10 @@ createServer(async (request, response) => {
       if (pathname === '/api/content') return json(response, 200, await loadContent(content));
       if (pathname === '/api/feedback') return json(response, 200, await readFeedback(feedback));
       if (pathname.startsWith('/api/reference/')) {
-        const result = await loadReference(reference, pathname.split('/').at(-1));
+        const manualDetail = /^\/api\/reference\/manual\/(\d+)$/.exec(pathname);
+        const result = manualDetail
+          ? await loadReference(reference, 'manual', Number(manualDetail[1]))
+          : await loadReference(reference, pathname.split('/').at(-1));
         return json(response, result ? 200 : 404, result ?? { error: 'Unknown reference dataset' });
       }
       if (pathname.startsWith('/reference-assets/icons/')) {

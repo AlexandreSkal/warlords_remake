@@ -58,3 +58,9 @@ test('the task board and API hide symlinked tasks', async ({ page, request, hub 
   const tasks = await index.json();
   expect(tasks.map(task => task.id)).not.toContain('T098');
 });
+
+test('the Tasks menu stays current on a task detail page', async ({ page }) => {
+  await page.goto('/tasks/T101');
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Tasks', exact: true })).toHaveAttribute('aria-current', 'page');
+});

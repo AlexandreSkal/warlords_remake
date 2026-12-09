@@ -21,11 +21,13 @@ class UnitTests(unittest.TestCase):
             system.mkdir()
             config = (fixtures / "Building.cfg").read_text(encoding="ascii")
             (system / "Building.cfg").write_text(config + extra_dependencies, encoding="ascii")
-            for filename, code, name, hits in records:
+            for filename, code, name, hits, *raw_tail in records:
                 record = bytearray(332)
                 record[:4] = code.encode()
                 record[6:6 + len(name)] = name.encode()
                 struct.pack_into("<H", record, 0x24, hits)
+                if raw_tail:
+                    record[-1] = raw_tail[0]
                 (data / filename).write_bytes(record)
             result = subprocess.run(
                 [sys.executable, str(SCRIPTS / "parse_units.py"), str(root)],
@@ -42,6 +44,21 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["files"], ["AAHX.ARM", "Adhx.arm"])
         self.assertIn("hits: AAHX.ARM=150, Adhx.arm=120", output)
+
+    def test_duplicate_code_reports_raw_only_conflict(self):
+        _, output = self.run_parser([
+            ("first.arm", "ADHX", "Hero", 150, 1),
+            ("second.arm", "ADHX", "Hero", 150, 2),
+        ])
+        self.assertIn("duplicate ADHX raw differs: first.arm, second.arm", output)
+
+    def test_unknown_faction_in_dependencies_is_reported(self):
+        rows, output = self.run_parser(
+            [("knight.arm", "AHDX", "Knight", 150)],
+            extra_dependencies="Z AHDX : BKP1 ---- ---- ---- 050\n",
+        )
+        self.assertIn("unknown faction letter Z for AHDX", output)
+        self.assertEqual(rows[0]["races"], ["Humans"])
 
     def test_manual_rows_follow_race_and_normalized_name(self):
         rows, output = self.run_parser([

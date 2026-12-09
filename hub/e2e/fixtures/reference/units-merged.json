@@ -4,7 +4,10 @@
     "code": "URES",
     "races": ["Rangers"],
     "manual_by_race": { "Rangers": { "name": "Moss Sentinel", "manual_index": 0 } },
+    "file": "sentinel.arm",
+    "files": ["sentinel.arm", "sentinel-alt.arm"],
     "icon": "icons/units/sentinel.png"
   },
-  { "name": "Meadow Strider", "code": "ACMS", "races": [] }
+  { "name": "Meadow Strider", "code": "ACMS", "races": [] },
+  { "name": "Ballista", "code": "ASBL", "races": ["Humans", "Dwarves"] }
 ]

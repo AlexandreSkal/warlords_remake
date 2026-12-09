@@ -15,7 +15,6 @@ EXE = ROOT / "game-files" / "wbc2" / "Battlecry II.exe"
 MANUAL = ROOT / "reverse-engineering" / "extracted" / "manuals-text" / "Battlecry_II_Appendix"
 
 
-
 def numbers(page: str) -> list:
     return [int(n) for n in re.findall(r"(?<![\w.])[+-]?\d+(?= ?%)", (MANUAL / page).read_text())]
 

@@ -349,30 +349,43 @@ export async function loadContent(root) {
   return { races, units, worlds };
 }
 
-export async function loadReference(root, key) {
+export async function loadReference(root, key, manualIndex) {
   if (!Object.hasOwn(referenceFiles, key)) return null;
   let rows;
   try {
     rows = await readJson(join(root, referenceFiles[key]));
+    if (!Array.isArray(rows) || (key === 'units' && rows.some(row =>
+      !row || typeof row !== 'object' || Array.isArray(row)))) {
+      throw new SyntaxError('Invalid reference rows');
+    }
   } catch (error) {
     if (error.code === 'ENOENT') return { missing: true, rows: [] };
+    if (key === 'units' && error instanceof SyntaxError) {
+      return { missing: false, rows: [], warning: 'Could not read units-merged.json: invalid unit data.' };
+    }
     throw error;
   }
-  if (!Array.isArray(rows)) throw new Error('Expected an array in ' + referenceFiles[key]);
   if (key === 'manual') {
     rows = rows.flatMap(group => Array.isArray(group.units)
       ? group.units.map(unit => ({ ...unit, race: group.race }))
       : [group]).map((row, manual_index) => ({ ...row, manual_index }));
-    const { rows: units } = await loadReference(root, 'units');
-    const matched = new Set();
-    for (const unit of units) {
+    const { rows: units, warning } = await loadReference(root, 'units');
+    const notices = warning ? { warning } : {};
+    const matched = new Map();
+    for (const [position, unit] of units.entries()) {
       for (const [race, entry] of Object.entries(unit?.manual_by_race ?? {})) {
         const index = entry?.manual_index;
         const row = Number.isInteger(index) ? rows[index] : undefined;
-        if (row && row.name === entry.name && row.race === race) matched.add(index);
+        if (row && row.name === entry.name && row.race === race) {
+          matched.set(index, { name: unit.name ?? entry.name, code: unit.code, position });
+        }
       }
     }
-    return { missing: false, total: rows.length, rows: rows.filter(row => !matched.has(row.manual_index)) };
+    if (manualIndex !== undefined) {
+      const row = rows[manualIndex];
+      return { ...notices, rows: row ? [row] : [], match: matched.get(manualIndex) };
+    }
+    return { ...notices, missing: false, total: rows.length, rows: rows.filter(row => !matched.has(row.manual_index)) };
   }
   return { missing: false, rows };
 }

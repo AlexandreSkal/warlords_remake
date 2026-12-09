@@ -28,9 +28,9 @@
     <main id="main"></main>
   </div>
   <p id="notice" role="status" hidden></p>
-  <dialog id="feedback">
+  <dialog id="feedback" aria-labelledby="feedback-title">
     <form id="comment-form">
-      <h2>Feedback</h2>
+      <h2 id="feedback-title">Feedback</h2>
       <p id="comment-target"></p>
       <div id="comment-history"></div>
       <label>Comment<textarea name="text" required maxlength="4000" rows="4"></textarea></label>

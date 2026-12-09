@@ -113,7 +113,7 @@ test('accepts feedback on the original manual index after an earlier row matches
     { race: 'Humans', units: [{ name: 'Knight' }, { name: 'Veteran', Hits: '170' }] },
   ]);
   await writeJson(reference, 'units-merged.json', [
-    { manual_by_race: { Humans: { name: 'Knight', manual_index: 0 } } },
+    { code: 'AHDX', name: 'Knight', manual_by_race: { Humans: { name: 'Knight', manual_index: 0 } } },
     { manual_by_race: { Dwarves: { name: 'Veteran', manual_index: 1 } } },
   ]);
   server = spawn(process.execPath, [join(hub, 'server', 'index.js')], {
@@ -136,6 +136,26 @@ test('accepts feedback on the original manual index after an earlier row matches
   const accepted = await post(target);
   assert.equal(accepted.status, 201);
   assert.deepEqual((await accepted.json()).target, target);
-  const rejected = await post({ path: 'reverse-engineering/extracted/units.json#0', field: null });
-  assert.equal(rejected.status, 400);
+  const response = await fetch(new URL('/api/reference/manual/0', endpoint));
+  assert.deepEqual(await response.json(), {
+    rows: [{ name: 'Knight', race: 'Humans', manual_index: 0 }],
+    match: { name: 'Knight', code: 'AHDX', position: 0 },
+  });
+  const matched = await post({ path: 'reverse-engineering/extracted/units.json#0', field: null });
+  assert.equal(matched.status, 201);
+});
+
+
+test('warns about malformed merged units while keeping manual rows available', async t => {
+  const directory = await temporary(t);
+  await writeJson(directory, 'units.json', [{ race: 'Humans', units: [{ name: 'Knight' }] }]);
+  for (const invalid of ['{', '{}', '[null]']) {
+    await writeFile(join(directory, 'units-merged.json'), invalid);
+    const units = await loadReference(directory, 'units');
+    assert.deepEqual(units.rows, []);
+    assert.match(units.warning, /units-merged\.json/);
+    const manual = await loadReference(directory, 'manual');
+    assert.equal(manual.rows[0].name, 'Knight');
+    assert.equal(manual.warning, units.warning);
+  }
 });
