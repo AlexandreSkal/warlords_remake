@@ -1,7 +1,7 @@
 ---
 id: T013
 title: Hub reference polish after the dedupe
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T013-hub-reference-polish
@@ -240,3 +240,8 @@ OK). critic-ui and critic-data:
 3. `hub/e2e/**` added to this task's scope (it was edited).
 
 Everything else from the two reports goes to a follow-up task.
+
+Reviewer (Claude), 2026-12-09: **approve**. Round 3 on pc-gamer: npm test
+35/35, e2e 17/17 x3, Python OK (7 skipped). Encoding scan: no non-ASCII
+character lost; `·` restored in `app.js:176` and the e2e. Notes match the
+critic-data findings. Remaining findings moved to T014.
