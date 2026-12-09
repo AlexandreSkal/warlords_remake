@@ -90,3 +90,7 @@ The Hub task board is T011; the runner only writes task files.
 ## Implementer report
 
 ## Review
+- The Codex usage-limit message uses a curly apostrophe ("You’ve"); match
+  on "hit your usage limit", not "You.ve" (a byte-wise `.` misses it).
+  `-o` is not rewritten when a run stops at the limit, so the last-message
+  file can show an older run: check the log.
