@@ -1,7 +1,7 @@
 ---
 id: T030
 title: Hub shell follow-ups from the T018 review
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T030-hub-shell-followups
@@ -11,7 +11,7 @@ scope: [hub/server/index.js, hub/server/update-hook.js, hub/public/routes.js, hu
 validation: [unit, e2e]
 critics: [critic-ui, critic-architecture, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -126,3 +126,9 @@ filter. The skips were existing Windows symlink tests.
   `hub/public/components/model-panel.js`.
 - Git staging failed because the sandbox denied creation of the worktree's
   `index.lock`. The resumed changes and this report remain in the worktree.
+
+Reviewer (Claude), 2026-12-09: **approve**. pc-gamer: npm test 69/69,
+e2e 45/45 x2, validate-content clean, no assertion removed. critic-ui,
+critic-architecture and critic-security approve. Deferred items (stable
+keys in reference library links, `aria-pressed` on camera presets) and
+the critics' should-fix items moved to T031.
