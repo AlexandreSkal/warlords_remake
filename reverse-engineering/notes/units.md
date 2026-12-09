@@ -66,10 +66,10 @@ matched rows (108 faction/name and 20 special-group/name), covering 107 of
 without manual rows. The name exports have no hit points. The snapshot has
 no unresolved candidate collision that needs them.
 
-- Campaign or named entries have no corresponding record by name:
+- Twelve named manual entries have `Type: Titan` and stats equal to
+  their factions' `AT?X` records:
   Tempest, Balora, Grond, Kargoth, King Khalid, Forestmaster, King Lunarion,
-  Sirian, Skull of Sartek, Gornak Elfeater, Lord Bane, and Ironbark. Generic
-  hero or faction records do not establish a link to a named character.
+  Sirian, Skull of Sartek, Gornak Elfeater, Lord Bane, and Ironbark.
 - Succubus, Salamander, Minotaur Shaman, and Halberdier are also absent under
   their normalized names. The exports supply no verified aliases for these
   rows.
@@ -80,8 +80,11 @@ faction titans, Sheep, Horned Skull, Hydra, and Daemon Queen. The others
 include eight generic hero records, six naval records, four animals, Eye
 of Oros, Soul, and the unconfigured Knight (`AHJX`).
 
-Horned Skull / Skull of Sartek and Daemon Queen / Succubus are unverified
-alias candidates. The current matching rules leave them unresolved.
+Horned Skull (`AMMX`) is the candidate for Minotaur Shaman. Skull of
+Sartek is the candidate for the faction titan `ATMX`. The stats also
+suggest Salamander / Hydra (`AVDX`) and Succubus / Daemon Queen (`AVIX`).
+The current matching code leaves all of these candidate pairs, including
+the other faction titan pairs, unverified.
 
 ## Mechanics in the manual
 

@@ -54,7 +54,7 @@ test('the comparison picker links matched manual groups to their original rows',
   await page.goto('/design/races/rangers/scout');
   await page.getByRole('button', { name: 'Choose a reference unit' }).click();
   await page.getByRole('combobox', { name: 'Reference unit' })
-    .selectOption({ label: 'Moss Sentinel ? Rangers ? Manual' });
+    .selectOption({ label: 'Moss Sentinel · Rangers · Manual' });
   await expect(page.getByRole('link', { name: 'Open reference record' })).toHaveAttribute('href', '/reference/manual/0');
 });
 

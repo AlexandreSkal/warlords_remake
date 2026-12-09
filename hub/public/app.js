@@ -173,7 +173,7 @@ function renderUnit(unit, race) {
       function option(key, row, position, source) {
         const index = referenceIndex(key, row, position);
         const name = rowName(row, index, key);
-        return { name, label: name + ' ? ' + referenceGroup(key, row) + ' ? ' + source, row, key, index };
+        return { name, label: name + ' · ' + referenceGroup(key, row) + ' · ' + source, row, key, index };
       }
       const options = [
         ...units.rows.flatMap((row, position) => [

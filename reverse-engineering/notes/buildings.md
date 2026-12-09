@@ -42,7 +42,8 @@ Upgrades inherit construction races from their ancestors. If two buildings
 claim the same upgrade, the extractor warns and keeps the first parent.
 
 The mine variants `BRC0..2`, `BRG0..2`, `BRM0..2`, and `BRS0..2` are
-absent from `[PRODUCTION]`. Their trailing digit supplies the level, and
-their three-letter prefix groups them for display. Other building codes
+absent from `[PRODUCTION]`. The extractor infers their level from the
+trailing digit. Hits rise from 400 to 500 to 600 while armour stays the
+same. The three-letter prefix groups them for display. Other building codes
 use the production links. The Hub appends a level to a record name only
 if that name repeats within its chain or mine group.

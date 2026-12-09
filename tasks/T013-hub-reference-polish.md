@@ -1,7 +1,7 @@
 ---
 id: T013
 title: Hub reference polish after the dedupe
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T013-hub-reference-polish
@@ -163,6 +163,43 @@ Python 3.14.3 -m unittest -v: Ran 18 tests, OK (skipped=7)
   temporary paths, resolving the previous browser verification blocker.
 - Git could not create the linked worktree's `index.lock` (permission
   denied). The app fix and this report remain in the worktree.
+
+### Last changes round (attempt 2)
+
+- `hub/public/app.js` restores `·` in comparison labels.
+  `hub/e2e/reference.spec.js` asserts the restored label with the existing
+  committed fixtures and checks that it still links to the original row.
+- `reverse-engineering/notes/units.md` records the titan stat matches and
+  unverified candidate pairs. `reverse-engineering/notes/buildings.md`
+  explains the evidence for inferring mine levels from the code suffix.
+
+```text
+Before fix: npm run test:e2e -- --grep 'comparison picker'
+Error: locator.selectOption: Test timeout of 30000ms exceeded.
+  - did not find some options
+  .selectOption({ label: 'Moss Sentinel · Rangers · Manual' });
+1 failed
+
+After fix: npm run test:e2e
+ok the comparison picker links matched manual groups to their original rows
+1 skipped
+16 passed
+
+npm test
+tests 35
+pass 34
+fail 0
+skipped 1
+
+Python 3.14.3 -m unittest -v
+Ran 18 tests
+OK (skipped=7)
+```
+
+- Both Hub skips require Windows symlink privileges. The seven Python
+  skips require local WBC2 files.
+- Git could not create the linked worktree's `index.lock` (permission
+  denied). The fixes and report remain in the worktree.
 
 ## Review
 
