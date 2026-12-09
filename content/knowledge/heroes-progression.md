@@ -3,6 +3,7 @@ title: Heroes and RPG progression
 area: Systems
 order: 4
 status: draft
+sections: [/systems/progression]
 ---
 
 ## Summary

@@ -3,6 +3,7 @@ title: Magic and spells
 area: Systems
 order: 5
 status: draft
+sections: [/systems/progression]
 ---
 
 ## Summary

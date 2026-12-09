@@ -3,6 +3,7 @@ title: Buildings and tech tree
 area: Systems
 order: 2
 status: draft
+sections: [/systems/economy]
 ---
 
 ## Summary
