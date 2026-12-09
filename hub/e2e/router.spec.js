@@ -18,7 +18,7 @@ test('a sound panel can retry while the reference record stays visible', async (
 
 test('a direct visit to a new page shows its empty state with a comment control', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  const response = await page.goto('/races/rangers/buildings/hall');
+  const response = await page.goto('/races/rangers/buildings/unrecorded');
   expect(response.status()).toBe(200);
   const main = page.getByRole('main');
   const title = main.getByRole('heading', { level: 1, name: 'Building', exact: true });
@@ -51,8 +51,8 @@ const newPages = [
   ['/design/vision', 'Vision'],
   ['/design/decisions', 'Decisions'],
   ['/design/decisions/resources', 'Decisions'],
-  ['/races/rangers/buildings/hall', 'Building'],
-  ['/races/rangers/tech-tree', 'Tech tree'],
+  ['/races/rangers/buildings/hall', 'Watch Hall', false],
+  ['/races/rangers/tech-tree', 'Rangers tech tree', false],
   ['/races/unknown/hero', 'Race hero'],
   ['/heroes', 'Heroes', false],
   ['/heroes/professions/warrior', 'Profession'],

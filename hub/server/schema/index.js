@@ -13,10 +13,22 @@ function parseLevel(requirement) {
 }
 
 function visitBuildingGates(buildings, roots, onCycle = () => {}) {
+  const research = new Map();
+  for (const [id, building] of buildings) {
+    for (const level of list(building.levels)) {
+      if (!positiveInteger(level?.level)) continue;
+      for (const entry of list(level.research)) {
+        if (typeof entry?.id === 'string' && !research.has('research:' + entry.id)) {
+          research.set('research:' + entry.id, id + '@' + level.level);
+        }
+      }
+    }
+  }
   const visited = new Set();
   const active = new Set();
   let tier = 1;
   function visit(value, source) {
+    value = research.get(value) ?? value;
     const gate = parseLevel(value);
     if (!gate || gate.id === 'hero') return;
     if (active.has(value)) {
@@ -25,12 +37,16 @@ function visitBuildingGates(buildings, roots, onCycle = () => {}) {
       return;
     }
     if (visited.has(value)) return;
-    tier = Math.max(tier, gate.level);
     const levels = list(buildings.get(gate.id)?.levels);
     const levelIndex = levels.findIndex(level => level?.level === gate.level);
+    if (levelIndex < 0) return;
+    tier = Math.max(tier, gate.level);
     active.add(value);
     list(levels[levelIndex]?.requires).forEach((requirement, index) =>
       visit(requirement, { id: gate.id, levelIndex, index }));
+    const lower = levels.reduce((previous, level) =>
+      positiveInteger(level?.level) && level.level < gate.level ? Math.max(previous, level.level) : previous, 0);
+    if (lower) visit(gate.id + '@' + lower, source);
     active.delete(value);
     visited.add(value);
   }
@@ -57,7 +73,7 @@ export function validateContent(files) {
   const entries = Object.entries(files);
   const unitTags = new Set();
   for (const [path, data] of entries) {
-    if (/^races\/[^/]+\/units\/[^/]+\/unit\.json$|^neutral\/units\/[^/]+\/[^/]+\.json$/.test(path)) {
+    if (/^races\/[^/]+\/(?:hero|units\/[^/]+\/unit)\.json$|^neutral\/units\/[^/]+\/[^/]+\.json$/.test(path)) {
       for (const tag of list(data?.tags)) unitTags.add(tag);
     }
   }
@@ -87,9 +103,12 @@ export function validateContent(files) {
     for (const [key, building] of raceBuildings.get(id) ?? []) buildings.set(key, building);
     const research = new Set();
     for (const building of buildings.values()) {
+      const local = new Set();
       list(building.levels).forEach((level, levelIndex) => {
         list(level?.research).forEach((entry, index) => {
           if (typeof entry?.id !== 'string' || !slug.test(entry.id)) return;
+          if (local.has(entry.id)) return;
+          local.add(entry.id);
           if (research.has(entry.id)) {
             errors.push({
               path: `${buildingPaths.get(building)}#levels.${levelIndex}.research.${index}.id`,
@@ -333,6 +352,9 @@ export function validateContent(files) {
       required({ cost: unitCost, buildTime, producedBy });
       required({ hits: stats?.hits, damage: stats?.damage }, 'stats.');
       cost(data.cost, 'cost', [catalog]);
+      if (data.draft !== true && isObject(unitCost) && !Object.values(unitCost).some(positive)) {
+        fail('cost', 'Expected at least one positive cost');
+      }
       if (data.producedBy !== undefined) requirement(data.producedBy, 'producedBy', [catalog], true);
       each(data.requires, 'requires', (value, field) => requirement(value, field, [catalog]));
       check(data.popCost, 'popCost', nonnegative, 'Expected a nonnegative number');
@@ -352,6 +374,7 @@ export function validateContent(files) {
     }
     if (buildingId || isShared) {
       const levels = new Set();
+      const researchIds = new Set();
       const users = isShared
         ? [...catalogs.values()].filter(entry => [...entry.buildings.values()].includes(data))
         : [catalog];
@@ -371,6 +394,8 @@ export function validateContent(files) {
         each(level.research, `${field}.research`, (research, at) => {
           if (!isObject(research)) return fail(at, 'Expected an object');
           if (typeof research.id !== 'string' || !slug.test(research.id)) fail(`${at}.id`, 'Expected a research id');
+          else if (researchIds.has(research.id)) fail(`${at}.id`, 'Duplicate research id: ' + research.id);
+          else researchIds.add(research.id);
           cost(research.cost, `${at}.cost`, users);
         });
       });

@@ -1,0 +1,10 @@
+{
+  "name": "Watch Hall",
+  "draft": true,
+  "footprint": [2, 3],
+  "levels": [
+    { "level": 1, "cost": { "gold": 20 }, "animations": ["idle"] },
+    { "level": 2, "cost": { "gold": 45 }, "animations": ["working"], "requires": ["hero@4", "missing@3"],
+      "research": [{ "id": "patrol", "name": "Patrol drills" }] }
+  ]
+}

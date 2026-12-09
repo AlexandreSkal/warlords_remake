@@ -2,8 +2,88 @@ import { deepEqual } from 'node:assert/strict';
 import { test } from 'node:test';
 import { deriveTier, validateContent } from '../server/schema/index.js';
 import { readFileSync } from 'node:fs';
+import { mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { validateContentDirectory } from '../server/schema/read-content.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/schema-v2.json', import.meta.url), 'utf8'));
+const hallPath = 'buildings/shared/hall/building.json';
+const knightPath = 'races/humans/units/knight/unit.json';
+
+test('unit bonuses recognize tags declared by race heroes', () => {
+  const files = structuredClone(fixture);
+  files['races/humans/hero.json'] = { name: 'Hero', tags: ['champion'] };
+  files[knightPath].bonuses[0].vsTag = 'champion';
+  deepEqual(validateContent(files), { errors: [], warnings: [] });
+});
+
+for (const cost of [{ gold: 0, wood: 0 }, {}]) {
+  test('only draft units accept cost ' + JSON.stringify(cost), () => {
+    const files = structuredClone(fixture);
+    files[knightPath].cost = cost;
+    deepEqual(validateContent(files).errors, [{
+      path: knightPath + '#cost', message: 'Expected at least one positive cost',
+    }]);
+    files[knightPath].draft = true;
+    deepEqual(validateContent(files).errors, []);
+  });
+}
+
+test('duplicate research across shared building levels is reported once for both races', () => {
+  const files = structuredClone(fixture);
+  files['races/elves/race.json'] = { ...files['races/humans/race.json'], name: 'Elves' };
+  files[hallPath].levels.push({ ...files[hallPath].levels[0], level: 2 });
+  deepEqual(validateContent(files).errors, [{
+    path: hallPath + '#levels.1.research.0.id', message: 'Duplicate research id: steel',
+  }]);
+});
+
+test('content validation warns and skips symbolic links', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'warlords-schema-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, 'invalid.txt'), 'invalid JSON');
+  try {
+    await symlink('invalid.txt', join(root, 'linked.json'), 'file');
+  } catch (error) {
+    if (process.platform !== 'win32' || !['EPERM', 'EACCES'].includes(error.code)) throw error;
+    return t.skip('Windows does not grant file symlink creation');
+  }
+  deepEqual(await validateContentDirectory(root), {
+    errors: [], warnings: [{ path: 'linked.json', message: 'Symbolic link skipped' }], validatedFiles: 0,
+  });
+});
+
+test('a same-level research cycle is reported once at its explicit requirement', () => {
+  const files = structuredClone(fixture);
+  files[hallPath].levels.push({ level: 2, hits: 300, cost: { gold: 50 },
+    research: [{ id: 'x' }], requires: ['research:x'] });
+  deepEqual(validateContent(files).errors, [{
+    path: hallPath + '#levels.1.requires.0', message: 'Building requirement cycle: hall@2 -> hall@2',
+  }]);
+});
+
+test('a lower level requiring a higher level reports one cycle at the explicit requirement', () => {
+  const files = structuredClone(fixture);
+  files[hallPath].levels[0].requires = ['hall@2'];
+  files[hallPath].levels.push({ level: 2, hits: 300, cost: { gold: 50 } });
+  deepEqual(validateContent(files).errors, [{
+    path: hallPath + '#levels.0.requires.0', message: 'Building requirement cycle: hall@1 -> hall@2 -> hall@1',
+  }]);
+});
+
+test('local building levels and research take precedence over a shared building with the same ID', () => {
+  const files = structuredClone(fixture);
+  files['races/humans/buildings/hall/building.json'] = {
+    name: 'Local Hall', draft: true, levels: [{ level: 2, research: [{ id: 'masonry' }] }],
+  };
+  Object.assign(files[knightPath], { producedBy: 'hall@2', requires: ['research:masonry'] });
+  deepEqual(validateContent(files).errors, []);
+  Object.assign(files[knightPath], { producedBy: 'hall@1', requires: ['research:steel'] });
+  deepEqual(validateContent(files).errors.map(error => error.path), [
+    knightPath + '#producedBy', knightPath + '#requires.0',
+  ]);
+});
 
 test('a v2 race with a system-defined economy passes validation', () => {
   const report = validateContent({
@@ -35,8 +115,9 @@ test('the conquest world reports asymmetric borders and repeated home races', ()
   ]);
 });
 
-test('derived tier uses building gates and ignores research and hero levels', () => {
-  deepEqual(deriveTier(['hall@2', 'forge@3', 'hero@9', 'research:steel']), 3);
+test('derived tier uses resolved building levels and ignores unresolved gates and hero levels', () => {
+  const buildings = new Map([['hall', { levels: [{ level: 2 }] }]]);
+  deepEqual(deriveTier(['hall@2', 'missing@3', 'hall@8', 'hero@9', 'research:steel'], undefined, buildings), 2);
   deepEqual(deriveTier([]), 1);
 });
 
