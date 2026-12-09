@@ -1,7 +1,7 @@
 ---
 id: T021
 title: World conquest map, regions and neutrals
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T021-hub-world-map
@@ -11,7 +11,7 @@ scope: [hub/public/pages/{world,map,campaign,neutral}.js, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -230,3 +230,8 @@ critic-data approves; critic-ui requests changes. Fix:
    differs from its folder.
 
 Neutral comment targets go to T031 (already recorded there).
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve**. pc-gamer: npm test
+85/85, e2e 74/74 x3, validate-content clean. critic-ui and critic-data
+approve (items 1-5 fixed). Schema vs `map: null` and neutral record
+checks moved to T031.
