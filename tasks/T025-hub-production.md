@@ -1,7 +1,7 @@
 ---
 id: T025
 title: Production section: tasks, Update status, playtests, assets
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T025-hub-production
@@ -11,7 +11,7 @@ scope: [hub/public/pages/{tasks,playtests,assets}.js, hub/server/{assets,update-
 validation: [unit, e2e]
 critics: [critic-ui, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -65,3 +65,38 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 - The shared header handler outside the task board lives in `hub/public/components/comments.js`, outside the task scope. Applying status behavior to the header on every page requires an authorized shared component change.
 - The asset scan identifies files by supported asset suffixes. Arbitrary or extensionless binaries are outside this detection. glTF validation covers model metadata and triangle accessors.
 - Windows fixtures exercised the test launch paths and asset scan. Review on pc-gamer can verify the real content and launcher.
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes**. pc-gamer:
+npm test 86/86, e2e 77/77 x3, validate-content OK, encoding clean. Real
+data: the three pages render without console errors; `/api/update/status`
+shows no log contents; `/api/playtests/..%2F..%2FAGENTS` is 404.
+critic-security and critic-architecture approve; critic-ui requests
+changes. Fix:
+
+1. **Blocking - header counter**: on the task board the header Update
+   button no longer refreshes "N pending" (`tasks.js:79-82` stops the
+   shared handler in `comments.js`). Call `refreshFeedback()` after the
+   request (import it) and use the same success text as other pages.
+   e2e: route `POST /api/update` to 429 with `Retry-After: 30`, click
+   Update on the panel, assert the notice and the `#pending` text; also
+   a 409 while running and the running state.
+2. `router.spec.js:77`: assert "Playtest not found in content/playtests/."
+   e2e for both empty states ("No playtest notes..." and "No assets
+   found...").
+3. Wording: "Last Update deferred N pending comments."; "Checking Update
+   status..." uses the ellipsis character like `asyncPanel`.
+4. `update-hook.js`: clear `lastResult` when a new run starts.
+5. Polling skips while `document.hidden`.
+6. `assets.js`: cap the walk (depth 8, 2000 files; report `truncated:
+   true`), cache by content tree for 10 s, model metadata limit 1 MiB;
+   `EACCES`/`EPERM` entries are skipped, not a 500. `race` that fails
+   `^[a-z0-9-]+$` is 400.
+7. Unit tests `hub/test/assets.test.js` and `hub/test/playtests.test.js`
+   on a temp content folder: owner per layout (neutral, shared building,
+   hero), invalid/truncated GLB, metadata too large, symlink skipped,
+   race filter, cap; playtests: malformed front matter, bad id 404, note
+   over the size limit.
+
+Later (T034): split playtests into `hub/server/playtests.js`, reuse
+`parseFrontMatter` from `files.js`, derive asset owners from the schema
+layout list, and move Update status into a shared header component.
