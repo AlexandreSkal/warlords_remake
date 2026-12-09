@@ -56,3 +56,14 @@ Close the deferred and should-fix items from the T030 review.
     in <path>"), not "Add <path>".
 11. e2e for empty `/heroes` and `/magic` catalogs.
 
+### From the T019 review
+
+12. Building page: "Units unlocked" also lists units gated by
+    `research:<id>` held at that level; research shown per item (name,
+    cost, effect, link to its tech-tree node); animations shown against
+    the expected set (idle, working, damaged, destroyed); "Shared" uses
+    the Draft badge style; document level numbering (`#levels.N` index vs
+    `?level=`).
+13. Tech tree: redraw edges on zoom or `devicePixelRatio` change; empty
+    states name the schema and link the WBC2 dataset.
+
