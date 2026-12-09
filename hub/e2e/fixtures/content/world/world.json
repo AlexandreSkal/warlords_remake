@@ -10,7 +10,7 @@
       "description": "The lowlands near the river.",
       "homeRace": "rangers",
       "adjacent": ["hill"],
-      "benefit": { "kind": "none", "value": 0 },
+      "benefit": { "kind": "gold", "value": 5 },
       "map": "crossing"
     },
     {

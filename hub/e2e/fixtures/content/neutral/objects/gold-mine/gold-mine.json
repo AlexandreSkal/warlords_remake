@@ -1,0 +1,5 @@
+{
+  "name": "Gold Mine",
+  "draft": true,
+  "income": {"resource": "gold", "rate": 5}
+}

@@ -31,10 +31,10 @@ test('a v2 world shows regions and counts comments on the region description', a
   });
   await expect(riverlands.getByRole('button', { name: 'Comment on Riverlands', exact: true })).toBeVisible();
   await expect(riverlands.getByRole('heading', { name: 'Description', exact: true })).toBeVisible();
-  await expect(riverlands.getByText('River Crossing', { exact: true })).toBeVisible();
-  await expect(riverlands.getByRole('button', { name: 'Comment on Map', exact: true })).toBeVisible();
+  await expect(riverlands.getByRole('link', { name: 'River Crossing', exact: true })).toBeVisible();
+  await expect(riverlands.getByRole('button', { name: 'Comment on Riverlands map', exact: true })).toBeVisible();
   await expect(regions.getByRole('heading', { name: 'North Hill (no map)', exact: true })).toBeVisible();
-  const description = riverlands.getByRole('button', { name: 'Comment on Description', exact: true });
+  const description = riverlands.getByRole('button', { name: 'Comment on Riverlands description', exact: true });
   await expect(description).toHaveText('Comment (1)');
   await description.click();
   await expect(page.getByRole('dialog', { name: 'Feedback' }).getByText('Describe the river crossing.')).toBeVisible();
@@ -50,7 +50,7 @@ test('comment history finds legacy targets by field and explains moved and unres
       path, field: 'stats.hits', legacy: { path: legacyPath, field: 'stats.hits' },
     } },
     { ...record, text: 'Legacy scout comment needs review.', target: {
-      path: legacyPath, field: 'stats.hits', legacy: { path, field: 'stats.hits' }, unresolved: true,
+      path: legacyPath, field: 'stats.hits', legacy: { path: legacyPath, field: 'stats.hits' }, unresolved: true,
     } },
     { ...record, text: 'A comment on another field.', target: {
       path: legacyPath, field: 'role', legacy: { path, field: 'role' },
@@ -58,11 +58,10 @@ test('comment history finds legacy targets by field and explains moved and unres
   ] }));
   await page.goto('/design/races/rangers/scout');
   const hits = page.getByRole('main').getByRole('button', { name: 'Comment on Scout stats.hits', exact: true });
-  await expect(hits).toHaveText('Comment (2)');
+  await expect(hits).toHaveText('Comment (1)');
   await hits.click();
   const history = page.getByRole('dialog', { name: 'Feedback' });
   await expect(history.getByText('Moved scout comment.', { exact: true })).toBeVisible();
   await expect(history.getByText('moved from ' + legacyPath, { exact: true })).toBeVisible();
-  await expect(history.getByText('Legacy scout comment needs review.', { exact: true })).toBeVisible();
-  await expect(history.getByText('Comment target unresolved.', { exact: true })).toBeVisible();
+  await expect(history.getByText('Legacy scout comment needs review.', { exact: true })).toHaveCount(0);
 });

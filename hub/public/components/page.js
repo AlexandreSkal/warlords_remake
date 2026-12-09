@@ -1,9 +1,9 @@
 import { el, link, main } from '../dom.js';
 import { commentButton } from './comments.js';
 
-export function heading(title, path, draft = false, field = null, legacyPath) {
+export function heading(title, path, draft = false, field = null, alternateTarget) {
   document.title = title + ' · Warlords Hub';
-  main.append(el('div', { class: 'page-heading' }, el('h1', {}, title), commentButton(path, field, title, legacyPath)));
+  main.append(el('div', { class: 'page-heading' }, el('h1', {}, title), commentButton(path, field, title, alternateTarget)));
   if (draft) main.append(el('p', { class: 'draft' }, 'Draft'));
 }
 
