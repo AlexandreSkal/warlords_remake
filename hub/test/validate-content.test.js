@@ -26,9 +26,19 @@ test('the CLI reports malformed content and broken references with relative path
     shell: true,
     encoding: 'utf8',
   });
+  await write('races/humans.json', '{');
+  await write('world/old/world.json', '{');
+  await write('knowledge/ignored.json', '{');
   const valid = run();
   equal(valid.status, 0, valid.stderr);
-  deepEqual(JSON.parse(valid.stdout), { errors: [], warnings: [] });
+  deepEqual(JSON.parse(valid.stdout), {
+    errors: [],
+    warnings: [
+      { path: 'races/humans.json', message: 'v1 layout, migrated by T017' },
+      { path: 'world/old/world.json', message: 'Unrecognised content file' },
+    ],
+    validatedFiles: 5,
+  });
   await write('world/world.json', '{');
   await rm(join(root, 'buildings', 'shared', 'hall', 'building.json'));
   const invalid = run();
@@ -51,6 +61,6 @@ test('the validation route serves the same report as the CLI', async t => {
   equal(response.status, 200);
   match(response.headers.get('content-type'), /^application\/json/);
   deepEqual(await response.json(), {
-    errors: [{ path: 'world/world.json', message: 'Invalid JSON' }], warnings: [],
+    errors: [{ path: 'world/world.json', message: 'Invalid JSON' }], warnings: [], validatedFiles: 0,
   });
 });

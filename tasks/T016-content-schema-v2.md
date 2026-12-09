@@ -1,7 +1,7 @@
 ---
 id: T016
 title: Content schema v2 and validator
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T016-content-schema-v2
@@ -125,6 +125,70 @@ error and a missing shared-building reference after mutation.
   returns `null` when a row lacks the identity required by its dataset.
 - Git could not create the worktree’s `index.lock` in the sandbox.
   Changes are present in the worktree and have not been committed or pushed.
+
+### Last changes round
+
+- `hub/server/schema/read-content.js` walks the content tree, reports
+  unrecognised and v1 JSON paths, and includes the number of parsed records
+  validated in the CLI report.
+- `hub/server/schema/index.js` derives tier as the maximum of 1 and the
+  building levels in `producedBy` and `requires`, including transitive
+  prerequisites in the race catalog, with shared buildings. It reports
+  cycles at the closing requirement. It also enforces required fields on
+  published records, allows unit-specific abilities, validates Q6 maps and
+  regions, and reports tag and resource warnings and shared requirements.
+- `hub/test/schema-v2.test.js`, `hub/test/validate-content.test.js` and
+  `hub/test/fixtures/schema-v2.json` cover these changes with small fixtures.
+
+Red output excerpts from the focused Node runs
+
+```text
+? the CLI reports malformed content and broken references with relative paths
+  1 !== 0
+? production and transitive shared building gates contribute to tier
+  1 !== 2
+? building requirement cycles report the closing requirement path
+  + []
+  - [ { path: 'races/humans/buildings/forge/building.json#levels.0.requires.0', ... } ]
+? published records require production, combat and economy fields while drafts may omit them
+  actual: [ 'races/humans/buildings/forge/building.json#levels.0.level' ]
+? roster and neutral units accept abilities outside the hero catalog
+  + 'races/humans/units/knight/unit.json#abilities.0'
+  + 'neutral/units/wolf/wolf.json#abilities.0'
+? world regions and maps reject reserved ids and repeated neighbors
+  + []
+? unknown targets and uncollected costs warn, and shared errors list affected races once
+  + warnings: []
+  + duplicate errors at 'buildings/shared/hall/building.json#levels.0.requires.0'
+```
+
+Green output
+
+```text
+> node --test hub/test/schema-v2.test.js hub/test/validate-content.test.js
+tests 15
+pass 15
+fail 0
+
+> npm test
+tests 55
+pass 54
+fail 0
+skipped 1
+
+> npm run test:e2e
+1 skipped
+19 passed (14.7s)
+```
+
+Both suites skipped their existing Windows symlink case. Playwright used
+Chromium installed locally after the initial run found no browser.
+Item 7 requires
+an exception for `hub/server/validate-route.js`, which is outside Scope.
+Git staging failed because the sandbox could not create the worktree
+`index.lock`. The changes remain in the current worktree.
+
+## Review
 
 Reviewer (Claude), attempt 1, 2026-12-09: **request changes**. Gates
 green on pc-gamer (npm test 49/49, e2e 20/20 x2, Python OK). critic-data

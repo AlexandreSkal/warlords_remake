@@ -10,6 +10,7 @@
     "name": "Hall",
     "levels": [{
       "level": 1,
+      "hits": 200,
       "cost": { "gold": 50 },
       "research": [{ "id": "steel", "name": "Steel", "cost": { "iron": 25 } }]
     }]
@@ -17,11 +18,12 @@
   "races/humans/units/knight/unit.json": {
     "name": "Knight",
     "tags": ["cavalry"],
-    "bonuses": [{ "vsTag": "infantry", "multiplier": 1.5 }],
+    "bonuses": [{ "vsTag": "cavalry", "multiplier": 1.5 }],
     "producedBy": "hall@1",
     "requires": ["research:steel", "hero@2"],
     "cost": { "gold": 50, "wood": 10 },
     "popCost": 2,
-    "stats": { "combatSkill": 4, "armor": { "slash": 2 }, "damage": { "min": 3, "max": 5, "type": "slash" } }
+    "buildTime": 20,
+    "stats": { "hits": 100, "combatSkill": 4, "armor": { "slash": 2 }, "damage": { "min": 3, "max": 5, "type": "slash" } }
   }
 }

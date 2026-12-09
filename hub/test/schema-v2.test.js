@@ -60,7 +60,7 @@ test('research ids must be unique across a race’s shared and local buildings',
   const files = {
     ...fixture,
     'races/humans/buildings/forge/building.json': {
-      name: 'Forge', levels: [{ level: 1, research: [{ id: 'steel' }] }],
+      name: 'Forge', draft: true, levels: [{ level: 1, research: [{ id: 'steel' }] }],
     },
   };
   deepEqual(validateContent(files).errors.map(issue => issue.path), [
@@ -78,11 +78,10 @@ test('the roster resolves shared production and research and reports invalid fie
   files[unit].stats.armor.unknown = 1;
   files[unit].tier = 2;
   files[unit].cost.iron = 1;
-  files['world/campaign/world.json'] = { name: 'Campaign' };
   const { errors, warnings } = validateContent(files);
   deepEqual(errors.map(issue => issue.path).sort(), [
     race + '#sharedBuildings.1', unit + '#requires.2', unit + '#requires.3',
-    unit + '#stats.armor.unknown', unit + '#tier', 'world/campaign/world.json',
+    unit + '#stats.armor.unknown', unit + '#tier',
   ].sort());
   deepEqual(warnings.map(issue => issue.path), [unit + '#cost']);
 });
@@ -96,4 +95,107 @@ test('units report invalid production, damage types and progression inputs', () 
     '#buildTime', '#popCost', '#producedBy', '#stats.combatSkill',
     '#stats.damage.max', '#stats.damage.type', '#veterancy',
   ].map(field => path + field));
+});
+
+test('production and transitive shared building gates contribute to tier', () => {
+  const buildings = new Map([
+    ['hall', { levels: [{ level: 2 }] }],
+    ['forge', { levels: [{ level: 1, requires: ['hall@2'] }] }],
+  ]);
+  deepEqual(deriveTier([], 'hall@2', buildings), 2);
+  deepEqual(deriveTier([], 'forge@1', buildings), 2);
+});
+
+test('building requirement cycles report the closing requirement path', () => {
+  const files = structuredClone(fixture);
+  const hall = 'buildings/shared/hall/building.json';
+  const forge = 'races/humans/buildings/forge/building.json';
+  files[hall].levels[0].requires = ['forge@1'];
+  files[forge] = { name: 'Forge', draft: true, levels: [{ level: 1, requires: ['hall@1'] }] };
+  deepEqual(validateContent(files).errors, [{
+    path: forge + '#levels.0.requires.0',
+    message: 'Building requirement cycle: hall@1 -> forge@1 -> hall@1',
+  }]);
+});
+
+test('published records require production, combat and economy fields while drafts may omit them', () => {
+  const race = 'races/humans/race.json';
+  const unit = 'races/humans/units/recruit/unit.json';
+  const building = 'races/humans/buildings/forge/building.json';
+  const files = {
+    [race]: { name: 'Humans' },
+    [unit]: { name: 'Recruit' },
+    [building]: { name: 'Forge', levels: [{}] },
+  };
+  deepEqual(validateContent(files).errors.map(issue => issue.path).sort(), [
+    race + '#resources',
+    unit + '#buildTime', unit + '#cost', unit + '#producedBy',
+    unit + '#stats.damage', unit + '#stats.hits',
+    building + '#levels.0.cost', building + '#levels.0.hits', building + '#levels.0.level',
+  ].sort());
+  for (const data of Object.values(files)) data.draft = true;
+  deepEqual(validateContent(files).errors, []);
+  files[unit].stats = { hits: 0 };
+  files[building].levels[0].hits = -1;
+  deepEqual(validateContent(files).errors.map(issue => issue.path), [
+    unit + '#stats.hits', building + '#levels.0.hits',
+  ]);
+});
+
+test('roster and neutral units accept abilities outside the hero catalog', () => {
+  const files = structuredClone(fixture);
+  files['races/humans/units/knight/unit.json'].abilities = ['flying'];
+  files['neutral/units/wolf/wolf.json'] = { name: 'Wolf', abilities: ['howl'] };
+  files['races/humans/hero.json'] = { name: 'Hero', abilities: ['flying'] };
+  deepEqual(validateContent(files).errors.map(issue => issue.path), [
+    'races/humans/hero.json#abilities.0',
+  ]);
+});
+
+test('world regions and maps reject reserved ids and repeated neighbors', () => {
+  const files = {
+    'world/maps/neutral/map.json': { name: 'Neutral' },
+    'world/world.json': {
+      victory: { rule: 'control-all' },
+      regions: [
+        { id: 'campaign', name: 'East', adjacent: ['west', 'west'], benefit: { kind: 'gold', value: 5 }, map: 'neutral' },
+        { id: 'west', name: 'West', adjacent: ['campaign'], benefit: { kind: 'gold', value: 5 }, map: 'neutral' },
+      ],
+    },
+  };
+  deepEqual(validateContent(files).errors.map(issue => issue.path).sort(), [
+    'world/maps/neutral/map.json',
+    'world/world.json#regions.0.adjacent.1',
+    'world/world.json#regions.0.id',
+  ]);
+});
+
+test('unknown targets and uncollected costs warn, and shared errors list affected races once', () => {
+  const files = structuredClone(fixture);
+  const hall = 'buildings/shared/hall/building.json';
+  const unit = 'races/humans/units/knight/unit.json';
+  files['races/elves/race.json'] = {
+    name: 'Elves', resources: { primary: 'gold', secondary: ['iron'] }, sharedBuildings: ['hall'],
+  };
+  files['races/dwarves/race.json'] = {
+    name: 'Dwarves', resources: { primary: 'gold' }, sharedBuildings: ['hall'],
+  };
+  files['races/humans/buildings/forge/building.json'] = {
+    name: 'Forge', draft: true, levels: [{ level: 1 }],
+  };
+  files[hall].levels[0].requires = ['forge@1'];
+  files[unit].bonuses[0].vsTag = 'unknown';
+  files[unit].cost.crystal = 4;
+  files['systems/economy.json'].resources.push('crystal');
+  deepEqual(validateContent(files), {
+    errors: [{
+      path: hall + '#levels.0.requires.0',
+      message: 'Unresolved requirement: forge@1 (races: dwarves, elves)',
+    }],
+    warnings: [
+      { path: hall + '#levels.0.research.0.cost.iron', message: 'Resource not collected by race dwarves: iron' },
+      { path: unit + '#cost.crystal', message: 'Resource not collected by race humans: crystal' },
+      { path: unit + '#bonuses.0.vsTag', message: 'No unit has tag: unknown' },
+    ],
+  });
 });
