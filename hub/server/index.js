@@ -20,7 +20,11 @@ const modelTypes = {
 };
 
 function json(response, status, data) {
-  response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  response.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
   response.end(JSON.stringify(data));
 }
 
@@ -93,15 +97,17 @@ function taskError(error) {
   return error ? '<span class="task-error">Task file error: ' + escapeText(error) + '</span>' : '';
 }
 
+const hubLoadError = 'Unable to load Hub data. Check the server log.';
+
 function taskBoard(records) {
   const groups = taskCategories.map(category => {
     const group = records.filter(task => task.category === category);
     const label = category + ' (' + group.length + ')';
     const cards = group.map(task => `<li class="panel">
       <a href="/tasks/${task.id}">${task.id} &middot; ${escapeText(task.title)}</a>
-      <small>${escapeText(task.status)}</small> ${taskError(task.error)}
+      ${task.status ? '<small>' + escapeText(task.status) + '</small>' : ''} ${taskError(task.error)}
       ${category === 'Todo by user' && task.owner_action
-        ? '<p class="task-action">' + escapeText(task.owner_action) + '</p>' : ''}
+        ? '<p class="task-action">Your action: ' + escapeText(task.owner_action) + '</p>' : ''}
     </li>`).join('');
     const items = cards ? '<ul class="task-list">' + cards + '</ul>' : '<p class="empty">No tasks.</p>';
     return category === 'Closed'
@@ -123,14 +129,35 @@ function taskDetail(id, { frontMatter, body, error }) {
 ${escapeText(body)}</pre>`;
 }
 
-async function serveTaskPage(response, status, markup) {
+async function serveTaskPage(response, status, markup, title = 'Tasks') {
   const shell = await readFile(join(hub, 'public/index.html'), 'utf8');
   response.writeHead(status, {
     'Content-Type': 'text/html; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': 'no-store',
   });
-  response.end(shell.replace('<main id="main"></main>', () => '<main id="main">' + markup + '</main>'));
+  response.end(shell
+    .replace('<title>Warlords Hub</title>', () => '<title>' + escapeText(title) + ' · Warlords Hub</title>')
+    .replace('<main id="main"></main>', () => '<main id="main">' + markup + '</main>'));
+}
+
+async function serveTasks(response, pathname) {
+  const isBoard = pathname === '/tasks' || pathname === '/tasks/';
+  const id = pathname.slice('/tasks/'.length).replace(/\/$/, '');
+  let task;
+  let board;
+  try {
+    if (isBoard) board = await loadTasks(tasks);
+    else task = await loadTask(tasks, id);
+  } catch (error) {
+    console.error(error);
+    return serveTaskPage(response, 500, '<p class="empty">' + hubLoadError + '</p><a href="/tasks">All tasks</a>');
+  }
+  if (board) return serveTaskPage(response, 200, taskBoard(board));
+  if (!task) return serveTaskPage(response, 404,
+    '<h1 class="page-heading">Page not found</h1><a href="/tasks">All tasks</a>', 'Page not found');
+  const title = typeof task.frontMatter.title === 'string' && task.frontMatter.title;
+  return serveTaskPage(response, 200, taskDetail(id, task), title ? id + ' · ' + title : id);
 }
 
 createServer(async (request, response) => {
@@ -142,15 +169,8 @@ createServer(async (request, response) => {
         const task = await loadTask(tasks, pathname.slice('/api/tasks/'.length));
         return json(response, task ? 200 : 404, task ?? { error: 'Task not found' });
       }
-      if (pathname === '/tasks' || pathname === '/tasks/') {
-        return await serveTaskPage(response, 200, taskBoard(await loadTasks(tasks)));
-      }
-      if (pathname.startsWith('/tasks/')) {
-        const id = pathname.slice('/tasks/'.length).replace(/\/$/, '');
-        const task = await loadTask(tasks, id);
-        return await serveTaskPage(response, task ? 200 : 404, task
-          ? taskDetail(id, task)
-          : '<h1>Task not found</h1><a href="/tasks">All tasks</a>');
+      if (pathname === '/tasks' || pathname.startsWith('/tasks/')) {
+        return await serveTasks(response, pathname);
       }
       if (pathname === '/api/content') return json(response, 200, await loadContent(content));
       if (pathname === '/api/feedback') return json(response, 200, await readFeedback(feedback));
@@ -208,7 +228,10 @@ createServer(async (request, response) => {
   } catch (error) {
     const status = error.status ?? (error.code === 'ENOENT' ? 404 : error instanceof URIError ? 400 : 500);
     if (status === 500) console.error(error);
-    json(response, status, status === 500 ? { error: 'Unable to load Hub data. Check the server log.' } : { error: error.message });
+    const message = status === 500 ? hubLoadError
+      : error.code ? (status === 404 ? 'Not found' : 'Unable to complete request')
+        : error.message;
+    json(response, status, { error: message });
   }
 }).listen(Number(process.env.HUB_PORT ?? 5173), process.env.HUB_HOST ?? '0.0.0.0', function () {
   const { address, port } = this.address();

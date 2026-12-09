@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { lstat, mkdir, open, readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const referenceFiles = {
@@ -28,6 +29,7 @@ async function readJson(file) {
 }
 
 const taskFilename = /^(T\d+)-[A-Za-z0-9-]+\.md$/;
+const maxTaskBytes = 256 * 1024;
 export const taskCategories = ['Todo by user', 'Working', 'Open', 'Closed'];
 const taskStatuses = new Set(['todo', 'in-progress', 'review', 'changes', 'blocked', 'done']);
 
@@ -47,11 +49,49 @@ function taskValue(raw) {
 }
 
 async function readTask(root, name, id) {
-  const source = await readFile(join(root, name), 'utf8');
-  const match = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m.exec(source);
+  try {
+    return await readTaskFile(join(root, name), id);
+  } catch (error) {
+    if (error.code === 'ENOENT' || error.code === 'ELOOP') return null;
+    return unreadableTask('Unable to read task file');
+  }
+}
+
+async function readTaskFile(path, id) {
+  const { O_RDONLY, O_NOFOLLOW = 0, O_NONBLOCK = 0 } = constants;
+  // Windows lacks O_NOFOLLOW. Verify the opened file matches the entry inspected before open.
+  const entry = O_NOFOLLOW ? null : await lstat(path, { bigint: true });
+  if (entry && !entry.isFile()) return null;
+  const file = await open(path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+  try {
+    const stat = await file.stat({ bigint: true });
+    if (!stat.isFile() || (entry && (entry.dev !== stat.dev || entry.ino !== stat.ino))) return null;
+    if (stat.size > maxTaskBytes) return unreadableTask('Task file too large');
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of file.createReadStream({ end: maxTaskBytes, autoClose: false })) {
+      size += chunk.length;
+      if (size > maxTaskBytes) return unreadableTask('Task file too large');
+      chunks.push(chunk);
+    }
+    return parseTask(Buffer.concat(chunks, size).toString('utf8'), id);
+  } finally {
+    await file.close();
+  }
+}
+
+function unreadableTask(error) {
+  return { frontMatter: {}, body: '', error };
+}
+
+function parseTask(source, id) {
+  const start = source.startsWith('\uFEFF') ? 1 : 0;
+  const match = source.startsWith('---', start)
+    ? /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/my.exec(source)
+    : null;
   const frontMatter = Object.create(null);
   let error;
-  if (match?.index === 0) {
+  if (match) {
     for (const line of match[1].split(/\r?\n/)) {
       if (!line.trim() || line.trimStart().startsWith('#')) continue;
       const field = /^([a-z][a-z0-9_]*):[ \t]*(.*)$/i.exec(line);
@@ -72,7 +112,7 @@ async function readTask(root, name, id) {
       !frontMatter.title || !taskStatuses.has(frontMatter.status)) {
     error ??= 'Invalid or missing task metadata';
   }
-  return { frontMatter, body: match?.index === 0 ? source.slice(match[0].length) : source, error };
+  return { frontMatter, body: match ? source.slice(match[0].length) : source, error };
 }
 
 async function taskFiles(root) {
@@ -91,8 +131,11 @@ function taskCategory({ status, waiting_on, needs_owner_approval }) {
 
 export async function loadTasks(root) {
   const tasks = await Promise.all((await taskFiles(root)).map(async ({ name, id }) => {
-    const { frontMatter, error } = await readTask(root, name, id);
-    const { title, status, implementer, depends_on, owner_action } = frontMatter;
+    const task = await readTask(root, name, id);
+    if (!task) return null;
+    const { frontMatter, error } = task;
+    const { title, status, implementer, depends_on, owner_action, needs_owner_approval } = frontMatter;
+    const action = typeof owner_action === 'string' ? owner_action.trim() : '';
     return {
       id,
       title: typeof title === 'string' && title ? title : name.slice(0, -3),
@@ -100,11 +143,11 @@ export async function loadTasks(root) {
       category: taskCategory(frontMatter),
       implementer: typeof implementer === 'string' ? implementer : '',
       depends_on: Array.isArray(depends_on) ? depends_on : [],
-      owner_action: typeof owner_action === 'string' ? owner_action : '',
+      owner_action: action || (status === 'review' && needs_owner_approval === true ? 'Review and approve' : ''),
       ...(error && { error }),
     };
   }));
-  return tasks.sort((a, b) => taskCategories.indexOf(a.category) - taskCategories.indexOf(b.category) ||
+  return tasks.filter(Boolean).sort((a, b) => taskCategories.indexOf(a.category) - taskCategories.indexOf(b.category) ||
     a.id.localeCompare(b.id, 'en', { numeric: true }));
 }
 

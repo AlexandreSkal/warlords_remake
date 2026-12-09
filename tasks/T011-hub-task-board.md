@@ -1,7 +1,7 @@
 ---
 id: T011
 title: Task board in the Hub
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T011-hub-task-board
@@ -135,6 +135,65 @@ blocked the temporary Python download, and the approval request failed.
 Git denied creation of the worktree's `index.lock`. All changes remain in
 the worktree for the coordinator to commit. The live T009 and Closed checks
 on pc-gamer and the Playwright coverage in T008 are pending.
+
+### Changes round (attempt 1)
+
+- `hub/server/files.js` isolates read and parse failures per task, skips vanished
+  files, and enforces a 256 KiB limit even if the file grows during a read.
+  It checks the open handle with `fstat` and uses `O_NOFOLLOW` where available.
+  On Windows it compares the handle's identity with the regular file inspected
+  by `lstat` before opening. The front-matter regex runs only when the file
+  starts with the delimiter, with an optional BOM.
+- `hub/server/index.js` renders task errors in the Hub shell, keeps filesystem
+  paths out of HTTP errors, and sets `nosniff` on JSON responses. It also adds
+  task page titles and owner action labels, uses the Hub's missing-page style,
+  and omits empty status labels. The owner approval fallback is supplied by
+  `hub/server/files.js`.
+- `hub/public/app.js` adds the Tasks card to the home page.
+  `hub/test/tasks.test.js` tests the HTTP responses using the existing committed
+  fixtures, a generated oversized file, and deterministic filesystem failures.
+
+Failing runs before the fixes (excerpts from `node --test hub/test/tasks.test.js`
+and runs filtered by test name):
+
+```text
+✖ an oversized task gets a badge on the board and in its detail
+  + 'Missing or unclosed front matter'
+  - 'Task file too large'
+✖ unreadable tasks get a badge and tasks that vanish during the read are skipped
+  500 !== 200
+✖ task directory failures render inside the Hub and filesystem paths stay private
+  The input did not match the regular expression /^text\/html/.
+  'application/json; charset=utf-8'
+✖ a task replaced between enumeration and open is inaccessible
+  200 !== 404
+✖ the board exposes owner actions and collapses closed tasks, with escaped task details
+  The input did not match the regular expression /Your action: Confirm #2 &amp; continue/.
+✖ JSON task responses disable MIME sniffing
+  null !== 'nosniff'
+```
+
+Passing full suites on Windows:
+
+```text
+> npm.cmd test (hub/)
+ℹ tests 21
+ℹ pass 20
+ℹ fail 0
+ℹ skipped 1
+
+> Python 3 from GIMP, -B -m unittest (reverse-engineering/scripts/)
+Ran 13 tests in 1.295s
+OK (skipped=7)
+```
+
+The Windows session denied file symlink creation, so the real `T098-link.md`
+test was skipped locally. The file replacement test and double-encoded ID
+check passed. The extractor skips are for unavailable game or extracted data.
+The home card and regex guard were checked in source. Browser coverage remains
+in T008. Git could not create the worktree's `index.lock` (permission denied),
+so the product changes and this report remain in the worktree for the
+coordinator to commit.
 
 ## Review
 

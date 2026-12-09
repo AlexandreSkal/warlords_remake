@@ -354,6 +354,7 @@ async function render() {
     main.append(cards([
       { name: 'Game Design', url: '/design' }, { name: 'Level Design', url: '/levels' },
       { name: '3D Models', url: '/models' }, { name: 'Reference: WBC2', url: '/reference' },
+      { name: 'Tasks', url: '/tasks' },
     ], item => item.url));
   } else if (area === 'design' && (!page || page === 'races')) {
     if (!raceId) {
