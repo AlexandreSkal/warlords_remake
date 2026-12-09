@@ -1,11 +1,16 @@
 ---
 id: T001
 title: Wire the Hub Update button to Claude Code headless
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T001-hub-update-headless
 depends_on: []
+validation: [unit, manual]
+critics: [critic-security]
+max_attempts: 2
+attempts: 1
+needs_owner_approval: false
 ---
 
 ## Goal
@@ -117,3 +122,36 @@ Local commits are pending because Git could not create the shared worktree
 index lock and the escalation request failed.
 
 ## Review
+
+Reviewer (Claude), attempt 1, 2026-12-08: **request changes**.
+
+Checks: `npm test` 6/6 on pc-gamer. Manual run with the real CLI worked
+(description edited, comment set to done, second Update -> 409). The CLI
+warned: `Write(/content/**)` is not matched; only `Edit(path)` rules apply.
+
+critic-security findings to fix (numbers from its report):
+
+1. **Blocking.** `Read`, `Glob`, `Grep` are allowed without a path, so the
+   agent can read anything on the machine (e.g. `~/.ssh`, Claude
+   credentials) and copy it into a content file served to the LAN. Use
+   path rules: `Read(/content/**)`, `Glob(/content/**)`,
+   `Grep(/content/**)` (plus `Read(/hub/README.md)` if needed); let
+   `dontAsk` deny the rest. Do not deny `~/**` (the repo is under it).
+   Test: fail if any of these tools appears without a path.
+2. Drop `Write(/content/**)` from `--allowedTools` (ignored); keep `Write`
+   in `--tools`; `Edit(...)` rules cover writes. Narrow edits to
+   `Edit(/content/races/**)`, `Edit(/content/units/**)`,
+   `Edit(/content/worlds/**)`, `Edit(/content/feedback/*.json)`.
+3. Add `--max-turns 30` and a run timeout (default 10 min, env
+   `HUB_UPDATE_TIMEOUT_MS`): SIGTERM, then SIGKILL; log the timeout;
+   release the lock. Test with the fake launcher.
+4. Cap a run at 20 oldest pending comments; report the rest as deferred.
+5. Cooldown between runs (default 5 min, env `HUB_UPDATE_COOLDOWN_MS`);
+   respond 429 with retry time.
+6. Pass a minimal environment to the child (`PATH`, `HOME`, `LANG`,
+   `USER`, plus `XDG_*` if present).
+7. Put the snapshot's `pendingIds` and the current ISO time in the prompt:
+   process only those IDs and use that time for `updatedAt` (the manual
+   run had to guess the time).
+
+Update the README and the implementer report; status back to `review`.
