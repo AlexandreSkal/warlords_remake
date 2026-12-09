@@ -237,6 +237,7 @@ createServer(async (request, response) => {
     if (request.method === 'POST' && pathname === '/api/update') {
       await body(request);
       const update = await onUpdateRequested({ timestamp: new Date().toISOString() }, {
+        feedbackDirectory: feedback,
         saveSnapshot: snapshot => writeJson(feedback, 'update-request.json', snapshot),
       }).catch(error => {
         if (error.status === 429) response.setHeader('Retry-After', error.retryAfter);

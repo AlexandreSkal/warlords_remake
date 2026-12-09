@@ -339,9 +339,9 @@ async function renderReference(key, index) {
   else main.append(empty('This file has no records yet.'));
 }
 
-function missing() {
+function missing(section = 'Warlords Hub', href = '/') {
   heading('Page not found', 'content/');
-  main.append(link('Back to Warlords Hub', '/'));
+  main.append(link('Back to ' + section, href));
 }
 
 async function renderKnowledge(id) {
@@ -356,14 +356,17 @@ async function renderKnowledge(id) {
     }
     for (const [area, group] of groups) {
       main.append(el('section', { class: 'panel' }, el('h2', {}, area),
-        list(group.map(page => link(page.title, '/knowledge/' + page.id)))));
+        list(group.map(page => [
+          link(page.title, '/knowledge/' + page.id),
+          page.status === 'draft' ? el('span', { class: 'draft knowledge-draft' }, 'Draft') : null,
+        ]))));
     }
     if (!pages.length) main.append(empty('No knowledge pages yet.'));
     return;
   }
 
   const response = await fetch('/api/knowledge/' + encodeURIComponent(id));
-  if (response.status === 404) return missing();
+  if (response.status === 404) return missing('Game structure', '/knowledge');
   const page = await response.json();
   if (!response.ok) throw new Error(page.error);
   const path = 'knowledge/' + page.id + '.md';
@@ -380,7 +383,7 @@ async function renderKnowledge(id) {
     toc.push(link(label, '#' + title.id));
     const controls = el('div', { class: 'section-heading knowledge-heading' });
     title.before(controls);
-    controls.append(title, commentButton(path, title.id, label));
+    controls.append(title, commentButton(path, title.id, page.title + ' > ' + label));
   }
   if (toc.length) main.append(el('nav', { class: 'panel knowledge-toc', 'aria-label': 'On this page' },
     el('h2', {}, 'On this page'), list(toc)));
@@ -392,11 +395,11 @@ async function renderKnowledge(id) {
 
 async function render() {
   const [area, page, raceId, unitId, ...extra] = location.pathname.split('/').filter(Boolean);
-  if (extra.length) return missing();
   if (area === 'knowledge') {
     const knowledgePath = /^\/knowledge(?:\/([a-z0-9-]+))?\/?$/.exec(location.pathname);
-    return knowledgePath ? renderKnowledge(knowledgePath[1]) : missing();
+    return knowledgePath ? renderKnowledge(knowledgePath[1]) : missing('Game structure', '/knowledge');
   }
+  if (extra.length) return missing();
   if (area === 'reference' && !unitId) return renderReference(page, raceId);
   const data = await api('/api/content');
   if (!area) {
@@ -468,7 +471,7 @@ async function render() {
 }
 
 const currentSection = location.pathname.split('/')[1];
-document.querySelectorAll('nav a').forEach(anchor => {
+document.querySelectorAll('.main-nav a').forEach(anchor => {
   if (anchor.pathname === location.pathname) anchor.setAttribute('aria-current', 'page');
   else if (anchor.pathname === '/' + currentSection) anchor.classList.add('active');
 });

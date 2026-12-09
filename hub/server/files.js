@@ -211,7 +211,8 @@ function inlineMarkdown(text) {
     else if (bold) html += '<strong>' + escapeText(bold) + '</strong>';
     else if (emphasis) html += '<em>' + escapeText(emphasis) + '</em>';
     else if (/^(?:https?:\/\/|\/(?![/\\])|#)/i.test(url) && !/[\x00-\x1f\x7f\\]/.test(url)) {
-      html += '<a href="' + escapeAttribute(url) + '">' + escapeText(label) + '</a>';
+      const rel = /^https?:/i.test(url) ? ' rel="noreferrer"' : '';
+      html += '<a href="' + escapeAttribute(url) + '"' + rel + '>' + escapeText(label) + '</a>';
     } else html += escapeText(label);
     end = match.index + token.length;
   }
@@ -226,17 +227,35 @@ export function renderMarkdown(source) {
   const nextSuffix = new Map();
   const headings = [];
   let paragraph = [];
-  let list;
+  const lists = [];
+  let itemText = [];
   let code;
+
+  function flushItemText() {
+    if (itemText.length) blocks.push('<li>' + inlineMarkdown(itemText.join(' ')));
+    itemText = [];
+  }
+
+  function endItem() {
+    flushItemText();
+    blocks[blocks.length - 1] += '</li>';
+  }
+
+  function endList() {
+    endItem();
+    blocks.push('</' + lists.pop().tag + '>');
+  }
 
   function flush() {
     if (paragraph.length) blocks.push('<p>' + inlineMarkdown(paragraph.join(' ')) + '</p>');
     paragraph = [];
-    if (list) blocks.push('</' + list + '>');
-    list = undefined;
+    while (lists.length) endList();
   }
 
-  for (const line of source.split(/\r?\n/)) {
+  const lines = source.split(/\r?\n/);
+  const tableCells = line => line?.trim().match(/^\|(.+)\|$/)?.[1].split('|').map(cell => cell.trim());
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
     if (/^\s*```/.test(line)) {
       flush();
       if (code) {
@@ -250,7 +269,7 @@ export function renderMarkdown(source) {
       continue;
     }
     const heading = /^(#{1,6})\s+(\S.*)$/.exec(line);
-    const item = /^\s*(?:([-+*])|(\d+)\.)\s+(\S.*)$/.exec(line);
+    const item = /^( *)(?:([-+*])|(\d+)\.)\s+(\S.*)$/.exec(line);
     if (heading) {
       flush();
       const level = heading[1].length;
@@ -265,21 +284,39 @@ export function renderMarkdown(source) {
       headings.push(id);
       blocks.push(`<h${level} id="${id}">${inlineMarkdown(heading[2])}</h${level}>`);
     } else if (item) {
-      const tag = item[1] ? 'ul' : 'ol';
-      if (list !== tag) {
-        flush();
-        list = tag;
-        const start = tag === 'ol' && item[2] !== '1' ? ' start="' + item[2] + '"' : '';
+      const [, indent, bullet, number, text] = item;
+      const tag = bullet ? 'ul' : 'ol';
+      if (!lists.length) flush();
+      while (lists.length > 1 && indent.length < lists.at(-1).indent) endList();
+      const current = lists.at(-1);
+      const nested = current && indent.length >= current.indent + 2;
+      if (nested) flushItemText();
+      else if (current?.tag === tag) endItem();
+      else if (current) endList();
+      if (nested || current?.tag !== tag) {
+        lists.push({ tag, indent: indent.length });
+        const start = number && number !== '1' ? ' start="' + number + '"' : '';
         blocks.push('<' + tag + start + '>');
       }
-      blocks.push('<li>' + inlineMarkdown(item[3]) + '</li>');
+      itemText = [text];
     } else if (!line.trim()) flush();
-    else if (line.trimStart().startsWith('<')) {
-      flush();
-      blocks.push('<pre>' + escapeText(line) + '</pre>');
-    } else {
-      if (list) flush();
-      paragraph.push(line.trim());
+    else if (lists.length) itemText.push(line.trim());
+    else {
+      const cells = tableCells(line);
+      const divider = cells && tableCells(lines[index + 1]);
+      if (divider && divider.length === cells.length && divider.every(cell => /^:?-{3,}:?$/.test(cell))) {
+        flush();
+        const header = cells.map(cell => '<th scope="col">' + inlineMarkdown(cell) + '</th>').join('');
+        let table = '<div class="table-wrap"><table><thead><tr>' + header + '</tr></thead><tbody>';
+        index++;
+        let row;
+        while ((row = tableCells(lines[index + 1]))) {
+          table += '<tr>' + cells.map((_, column) => '<td>' +
+            inlineMarkdown(row[column] ?? '') + '</td>').join('') + '</tr>';
+          index++;
+        }
+        blocks.push(table + '</tbody></table></div>');
+      } else paragraph.push(line.trim());
     }
   }
   flush();

@@ -60,7 +60,7 @@ test('knowledge details render safe Markdown and expose unique heading anchors',
   assert.match(html, /<h2 id="section-supply-trade">Supply &amp; trade<\/h2>/);
   assert.match(html, /<h2 id="section-supply-trade-2">/);
   assert.match(html, /<strong>resources<\/strong>/);
-  assert.match(html, /<a href="https:\/\/example.org\/guide">Reference<\/a>/);
+  assert.match(html, /<a href="https:\/\/example.org\/guide" rel="noreferrer">Reference<\/a>/);
   assert.match(html, /href="https:\/\/example.org\/&quot;quoted&quot;"/);
   assert.doesNotMatch(html, /<\/?script\b|href="javascript:/i);
   for (const id of ['missing', 'z-economy.md', '..%2foutside', '..%5coutside', '..%252foutside']) {
@@ -98,7 +98,7 @@ test('the Hub links to Game structure and serves valid knowledge page URLs', asy
   for (const path of ['/knowledge', '/knowledge/z-economy']) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200);
-    assert.match(await response.text(), /href="\/knowledge">Game structure<\/a>/);
+    assert.match(await response.text(), /<nav class="main-nav"[^>]*>(?:(?!<\/nav>)[\s\S])*href="\/knowledge">Game structure<\/a>/);
   }
   assert.equal((await fetch(origin + '/knowledge/missing')).status, 404);
 });
@@ -108,6 +108,33 @@ test('task details render the same safe Markdown as knowledge pages', async () =
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<h2 id="section-acceptance">Acceptance<\/h2>/);
-  assert.match(html, /<li><strong>Confirm<\/strong> the <a href="https:\/\/example.org\/docs">documentation<\/a>\.<\/li>/);
+  assert.match(html, /<li><strong>Confirm<\/strong> the <a href="https:\/\/example.org\/docs" rel="noreferrer">documentation<\/a>\.<\/li>/);
   assert.doesNotMatch(html, /<script>fixture|href="javascript:/i);
+});
+
+test('Markdown list items keep continuation lines and indented sublists', async () => {
+  const response = await fetch(origin + '/api/knowledge/z-economy');
+  const { html } = await response.json();
+  assert.match(html.replace(/\n/g, ''), /<ol start="2"><li>Gather supplies across two lines<ul><li>Scout first<\/li><li>Send workers<\/li><\/ul><\/li><li>Return to base<\/li><\/ol>/);
+});
+
+test('task details show simple Markdown tables with column headings', async () => {
+  const response = await fetch(origin + '/tasks/T021');
+  assert.ok((await response.text()).includes(
+    '<div class="table-wrap"><table><thead><tr><th scope="col">Status</th><th scope="col">Board group</th></tr></thead><tbody><tr><td><code>todo</code></td><td>Open</td></tr><tr><td><code>done</code></td><td>Closed</td></tr></tbody></table></div>',
+  ));
+});
+
+test('raw HTML lines render as escaped prose, and unsafe links and code stay inert', async () => {
+  const response = await fetch(origin + '/api/knowledge/z-economy');
+  const { html } = await response.json();
+  assert.match(html, /<p>&lt;img src=x onerror=alert\(1\)&gt;<\/p>/);
+  assert.match(html, /<h1 id="section-script">&lt;script&gt;<\/h1>/);
+  assert.match(html, /<pre><code>&lt;script&gt;unclosed&lt;\/script&gt;\n?<\/code><\/pre>/);
+  assert.match(html, /href="https:\/\/example.org\/&quot;quoted&quot;" rel="noreferrer"/);
+  assert.match(html, /<a href="#section-script">Jump<\/a>/);
+  for (const label of ['Protocol relative', 'Backslash', 'Mixed case', 'Entity scheme', 'Data']) {
+    assert.ok(html.includes('<li>' + label + '</li>'), label);
+  }
+  assert.doesNotMatch(html, /<img\b|<script\b/i);
 });

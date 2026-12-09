@@ -1,7 +1,7 @@
 ---
 id: T005
 title: Add a "Game structure" knowledge section to the Hub
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T005-hub-knowledge-section
@@ -129,6 +129,63 @@ heading anchors on every page. `node --check hub/public/app.js` and
 - Git staging returned `Permission denied` creating the worktree's
   `index.lock`. The changes and this report are in the worktree for the
   coordinator to commit.
+
+### Changes round
+
+- `hub/server/files.js` renders list continuations, nested lists and simple
+  tables in knowledge and task pages. It escapes raw HTML as prose and adds
+  `rel="noreferrer"` to HTTP(S) links.
+- `hub/public/index.html`, `hub/public/style.css` and `hub/public/app.js`
+  scope the menu to the main navigation, cap prose at 75ch, show draft
+  badges in the index, include the page title in heading feedback labels,
+  and link missing knowledge pages back to Game structure.
+- `hub/server/index.js` and `hub/server/update-hook.js` read feedback from
+  the configured directory and filter for design JSON targets before taking
+  the first 20.
+- `hub/test/knowledge.test.js`, `hub/test/fixtures/knowledge/` and
+  `hub/test/update-hook.test.js` cover these server behaviors with small fixtures.
+
+**Red output** from focused `node --test` runs:
+
+```text
+Markdown list items keep continuation lines and indented sublists
+  Expected the continuation inside <li>; got <li>Gather supplies</li></ol><p>across two lines</p>.
+task details show simple Markdown tables with column headings
+  AssertionError: The expression evaluated to a falsy value [expected table markup].
+raw HTML lines render as escaped prose, and unsafe links and code stay inert
+  Expected /<p>&lt;img src=x onerror=alert\(1\)&gt;<\/p>/; got <pre>&lt;img src=x onerror=alert(1)&gt;</pre>.
+Update batches only design feedback from the configured content directory
+  Actual pendingIds: []; expected ['eaca627e-5f71-4508-ba0e-f9b4d7d0ea14'].
+  After wiring the directory: actual pendingIds held all 20 knowledge IDs; expected the unit ID.
+the Hub links to Game structure and serves valid knowledge page URLs
+  AssertionError: The input did not match the regular expression for Game structure inside <nav class="main-nav">.
+```
+
+**Green output** from `node --test hub/test/knowledge.test.js hub/test/update-hook.test.js`:
+
+```text
+tests 16
+pass 16
+fail 0
+skipped 0
+```
+
+**Full suite and blockers**
+
+- `npm.cmd test`: 30 tests, 28 passed, 1 failed, 1 skipped (Windows file
+  symlink permission). The existing assertion in `hub/test/tasks.test.js:113`
+  expects escaped raw HTML inside `<pre>`. Review item 1 requires a
+  paragraph. The detailed Scope excludes that test file.
+- `npm.cmd run test:e2e`: `Missing script: "test:e2e"`. Browser validation
+  remains in T008.
+- `py -m unittest` in `reverse-engineering/scripts/`: `No installed Python found!`.
+  The temporary interpreter download failed with socket error 10013 and
+  the escalation request failed.
+- `node --check hub/public/app.js` and `git diff --check` passed. A direct
+  check rendered heading IDs on all 22 knowledge pages and table column
+  headings in the actual T011 task.
+- Git staging failed with `Permission denied` on the worktree's `index.lock`.
+  All edits are in the worktree for the coordinator.
 
 ## Review
 
