@@ -28,7 +28,7 @@ test('a reference record opens from the table', async ({ page }) => {
   await record.click();
   await expect(page).toHaveURL(/\/reference\/units\/URES$/);
   await expect(page.getByRole('heading', { name: 'Moss Sentinel (URES)', level: 1 })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Rangers', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Manual: Rangers', exact: true })).toBeVisible();
   await expect(page.getByText('Manual match: Matched', { exact: true })).toBeVisible();
   await expect(page.getByText('sentinel.arm, sentinel-alt.arm', { exact: true })).toBeVisible();
   const raw = page.locator('details').filter({ has: page.getByText('Raw data by file', { exact: true }) });
@@ -45,7 +45,7 @@ test('a matched manual row still opens, links to its unit, and accepts feedback'
   expect(legacy.status()).toBe(201);
   await page.goto('/reference/manual/0');
   await expect(page.getByRole('heading', { name: 'Moss Sentinel', level: 1 })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Moss Sentinel (URES)' })).toHaveAttribute('href', '/reference/units/0');
+  await expect(page.getByRole('link', { name: 'Moss Sentinel (URES)' })).toHaveAttribute('href', '/reference/units/URES');
   await page.getByRole('button', { name: 'Comment on Moss Sentinel', exact: true }).click();
   await expect(page.getByText('Earlier manual feedback.')).toBeVisible();
   await page.getByLabel('Comment', { exact: true }).fill('Review the manual row.');
@@ -63,7 +63,7 @@ test('a matched manual row still opens, links to its unit, and accepts feedback'
   await expect(page.getByRole('link', { name: 'Manual rows', exact: true })).toHaveAttribute('href', '/reference/manual');
   await expect(page.getByRole('button', { name: /^Comment on (?!Sounds$)/ })).toHaveCount(1);
   await page.goto('/reference/units/0');
-  await page.getByRole('button', { name: 'Comment on Rangers', exact: true }).click();
+  await page.getByRole('button', { name: 'Comment on Manual: Rangers', exact: true }).click();
   await expect(page.getByText('Review the manual row.')).toBeVisible();
 });
 
@@ -90,14 +90,8 @@ test('the reference filter finds shared units by faction', async ({ page }) => {
   await expect(page.getByRole('row', { name: /Moss Sentinel/ })).toHaveCount(0);
 });
 
-test('the comparison picker links matched manual groups to their original rows', async ({ page }) => {
-  await page.goto('/design/races/rangers/scout');
-  await page.getByRole('button', { name: 'Choose a reference unit' }).click();
-  const picker = page.getByRole('combobox', { name: 'Reference unit' });
-  await expect(picker.getByRole('group', { name: 'Game unit records', includeHidden: true })).toContainText('Moss Sentinel');
-  await expect(picker.getByRole('group', { name: 'Matched manual rows', includeHidden: true })
-    .getByText('Moss Sentinel · Rangers', { exact: true })).toHaveCount(1);
-  await expect(picker.getByRole('group', { name: 'Unmatched manual rows', includeHidden: true })).toContainText('Dune Keeper');
-  await picker.selectOption({ label: 'Moss Sentinel · Rangers' });
-  await expect(page.getByRole('link', { name: 'Open reference record' })).toHaveAttribute('href', '/reference/manual/0');
+test('the reference unit links matched manual groups to their original rows', async ({ page }) => {
+  await page.goto('/reference/units/URES');
+  await expect(page.getByRole('heading', { name: 'Manual: Rangers' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open manual row' })).toHaveAttribute('href', '/reference/manual/0');
 });

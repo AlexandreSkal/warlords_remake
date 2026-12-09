@@ -1,4 +1,6 @@
 {
   "hit_quality_multiplier": { "critical": 2 },
-  "rules": ["Armor is applied after the hit-quality multiplier."]
+  "rules": ["Armor is applied after the hit-quality multiplier.", "Damage scales with armor."],
+  "tables": { "armor_percent": [100, 90] },
+  "examples": { "damage_30_vs_armor_3": { "good": 21 } }
 }

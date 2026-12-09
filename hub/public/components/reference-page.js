@@ -5,6 +5,7 @@ import { heading, missing } from './page.js';
 import { asyncPanel, section } from './panel.js';
 import { manualLabel, referenceGroup, rowName } from '../reference.js';
 import { datasets, referencePath, referenceUrl, referenceIndex, fieldLabel, visibleReferenceField, referenceValue } from '../reference-data.js';
+import { referenceCombat, referenceTechTree } from '../pages/reference-nested.js';
 
 function cellText(value) {
   if (value !== null && typeof value === 'object') return Array.isArray(value) ? value.length + ' items' : '{' + Object.keys(value).length + ' fields}';
@@ -17,13 +18,13 @@ const iconImage = (row, className) => row && typeof row.icon === 'string'
 const hasManual = row => Object.keys(row.manual_by_race ?? {}).length > 0 || Boolean(row.manual);
 const manualMatch = row => hasManual(row) ? 'Matched' : 'Unmatched';
 
-function referenceTable(key, rows) {
+function referenceTable(key, rows, keys) {
   const indexed = rows.map((source, position) => {
     const row = key === 'units'
       ? { ...source, races: referenceGroup(key, source), 'Manual match': manualMatch(source) }
       : source;
     const fields = Object.entries(row).filter(([field]) => visibleReferenceField(row, field));
-    return { row: Object.fromEntries(fields), source, index: referenceIndex(key, source, position) };
+    return { row: Object.fromEntries(fields), source, index: referenceIndex(key, source, position), recordKey: keys[position] };
   });
   const columns = [...new Set(indexed.flatMap(({ row }) => Object.keys(row)))]
     .filter(column => !['raw', 'raw_by_file', 'manual_by_race', 'manual'].includes(column));
@@ -59,9 +60,14 @@ function referenceTable(key, rows) {
     count.textContent = result.length + ' of ' + rows.length + ' records';
     table.replaceChildren(el('table', {},
       el('thead', {}, el('tr', {}, sortHeader('Record', null), columns.map(column => sortHeader(fieldLabel(key, column), column)))),
-      el('tbody', {}, result.map(({ row, source, index }) => el('tr', {},
-        el('th', { scope: 'row', class: 'record-cell' }, iconImage(source, 'ref-icon'), link(rowName(source, index, key), referenceUrl(key, index))),
-        columns.map(column => el('td', {}, column === 'files' ? valueText(referenceValue(column, row[column])) : cellText(row[column]))))))));
+      el('tbody', {}, result.map(({ row, source, index, recordKey }) => {
+        const name = rowName(source, index, key);
+        const address = key === 'manual' ? index : recordKey;
+        return el('tr', {},
+          el('th', { scope: 'row', class: 'record-cell' }, iconImage(source, 'ref-icon'),
+            address == null ? name : link(name, referenceUrl(key, address))),
+          columns.map(column => el('td', {}, column === 'files' ? valueText(referenceValue(column, row[column])) : cellText(row[column]))));
+      }))));
   }
 
   draw();
@@ -75,7 +81,7 @@ function referenceSounds(key, code, path) {
   const building = key === 'buildings';
   const params = new URLSearchParams(code ? { [building ? 'building' : 'unit']: code } : {});
   return asyncPanel('Sounds', commentButton(path, 'sounds', 'Sounds'), async () =>
-    soundControls(building, await api('/api/reference/sounds?' + params)), 'Could not load sounds.');
+    soundControls(building, await api('/api/reference/sounds?' + params)), 'Could not load sounds.', { headingId: 'reference-sounds' });
 }
 
 function soundControls(building, sounds) {
@@ -103,10 +109,11 @@ function soundControls(building, sounds) {
       const label = kind ? kind.replace(/([a-z])([A-Z])/g, '$1 $2') : file;
       return play(file, label[0].toUpperCase() + label.slice(1) + (number ? ' ' + number : ''));
     });
-    groups.push(el('div', { role: 'group', 'aria-label': kind }, el('h3', {}, kind),
+    const id = 'reference-sounds-' + kind.toLowerCase();
+    groups.push(el('div', { role: 'group', 'aria-labelledby': id }, el('h3', { id }, kind),
       el('div', { class: 'sound-buttons' }, buttons)));
   }
-  return groups.length ? el('div', {}, groups, audio) : el('p', {}, 'No sound found');
+  return groups.length ? el('div', {}, groups, audio) : el('p', {}, 'No sound found.');
 }
 
 
@@ -133,20 +140,24 @@ export async function renderReference({ dataset: key, index, key: stableKey }) {
   const result = await api('/api/reference/' + key + (manualDetail ? '/' + index : ''));
   const { rows, missing: absent } = result;
   const label = key === 'manual' ? manualLabel(result) : datasetLabel;
+  const counts = new Map();
+  for (const value of result.keys ?? []) counts.set(value, (counts.get(value) ?? 0) + 1);
+  const keys = result.keys?.map(value => counts.get(value) === 1 ? value : null) ?? [];
+  function moved() {
+    heading('This record moved', referencePath(key));
+    main.append(link('Search ' + label, referenceUrl(key)));
+  }
   if (stableKey !== undefined || index !== undefined) {
-    const positions = result.keys?.flatMap((value, position) => value === stableKey ? [position] : []);
-    const position = stableKey === undefined ? Number(index) : positions?.length === 1 ? positions[0] : -1;
-    if (stableKey !== undefined && position === -1 && !result.warning && !result.missing) {
-      heading('This record moved', referencePath(key));
-      main.append(link('Search ' + label, referenceUrl(key)));
-      return;
+    if (!manualDetail && index !== undefined) {
+      const destination = keys[Number(index)];
+      if (destination) return location.replace(referenceUrl(key, destination) + location.search + location.hash);
+      return moved();
     }
+    const position = manualDetail ? Number(index) : keys.indexOf(stableKey);
     const row = manualDetail ? rows[0] : rows[position];
     if (!row) {
       if (!result.warning && !manualDetail) {
-        heading('This record moved', referencePath(key));
-        main.append(link('Search ' + label, referenceUrl(key)));
-        return;
+        return moved();
       }
       if (!result.warning) return missing();
       heading(label, referencePath(key));
@@ -162,7 +173,8 @@ export async function renderReference({ dataset: key, index, key: stableKey }) {
     if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
     if (result.match) {
       const { name, code, position } = result.match;
-      main.append(el('p', {}, 'Matched to ', link(name + ' (' + code + ')', referenceUrl('units', position))));
+      const nameWithCode = code ? name + ' (' + code + ')' : name;
+      main.append(el('p', {}, 'Matched to ', link(nameWithCode, referenceUrl('units', code ?? position))));
     }
     if (key === 'units') main.append(el('p', {}, 'Manual match: ' + manualMatch(row)));
     const portrait = iconImage(row, 'ref-portrait');
@@ -182,7 +194,7 @@ export async function renderReference({ dataset: key, index, key: stableKey }) {
             Number.isInteger(manual_index) ? link('Open manual row', referenceUrl('manual', manual_index)) : null,
             el('dl', {}, Object.entries(stats).map(([name, stat]) =>
               el('div', {}, el('dt', {}, fieldLabel('manual', name)), el('dd', {}, display(stat))))));
-          main.append(section(group, path, field + '.' + group, content));
+          main.append(section('Manual: ' + group, path, field + '.' + group, content));
         }
         continue;
       }
@@ -202,7 +214,9 @@ export async function renderReference({ dataset: key, index, key: stableKey }) {
   main.append(link('Reference: WBC2', '/reference'));
   heading(label, referencePath(key));
   if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
-  if (rows.length) referenceTable(key, rows);
+  const nested = key === 'tech-tree' ? referenceTechTree(rows) : key === 'combat' ? referenceCombat(result.document) : null;
+  if (nested?.length) main.append(...nested);
+  else if (!nested && rows.length) referenceTable(key, rows, keys);
   else if (!result.readError) {
     if (absent) main.append(empty(file + ' is not available yet.'));
     else if (key === 'manual' && result.total > 0) main.append(empty('All manual rows matched.'));

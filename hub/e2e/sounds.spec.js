@@ -61,5 +61,12 @@ test('a listed clip missing on disk reports a playback error', async ({ page }) 
 
 test('a unit without indexed sound shows the empty state', async ({ page }) => {
   await page.goto('/reference/units/1');
-  await expect(page.getByRole('region', { name: 'Sounds' }).getByText('No sound found')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Sounds' }).getByText('No sound found.', { exact: true })).toBeVisible();
+});
+
+test('a building in the catalog without sounds shows the empty state', async ({ page }) => {
+  await page.goto('/reference/buildings/BRC2');
+  await expect(page.getByRole('heading', { name: 'Watch Post', level: 1 })).toBeVisible();
+  const sounds = page.getByRole('region', { name: 'Sounds' });
+  await expect(sounds.getByText('No sound found.', { exact: true })).toBeVisible();
 });

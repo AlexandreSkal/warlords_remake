@@ -6,9 +6,10 @@ export function section(label, path, field, content) {
     el('div', { class: 'section-heading' }, el('h2', {}, label), commentButton(path, field, label)), content);
 }
 
-export function asyncPanel(label, controls, load, errorMessage, { lazy = false, startLabel } = {}) {
-  const block = el('section', { class: 'panel', 'aria-label': label },
-    el('div', { class: 'section-heading' }, el('h2', {}, label), controls));
+export function asyncPanel(label, controls, load, errorMessage, { lazy = false, startLabel, headingId } = {}) {
+  const name = headingId ? { 'aria-labelledby': headingId } : { 'aria-label': label };
+  const block = el('section', { class: 'panel', ...name },
+    el('div', { class: 'section-heading' }, el('h2', headingId ? { id: headingId } : {}, label), controls));
   const body = el('div');
   block.append(body);
   async function refresh() {

@@ -8,6 +8,8 @@ const datasets = {
   'hero-abilities': ['Hero abilities', 'hero-abilities.json'],
   'hero-skills': ['Hero skills', 'hero-skills.json'],
   items: ['Items', 'items.json'],
+  'tech-tree': ['Tech tree', 'tech-tree.json'],
+  combat: ['Combat', 'combat.json'],
 };
 
 const referencePath = key => 'reverse-engineering/extracted/' + datasets[key][1];

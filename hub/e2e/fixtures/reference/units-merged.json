@@ -2,6 +2,8 @@
   {
     "name": "Moss Sentinel",
     "code": "URES",
+    "hits": 14,
+    "armor_fire": 3,
     "races": ["Rangers"],
     "manual_by_race": { "Rangers": { "name": "Moss Sentinel", "manual_index": 0 } },
     "file": "sentinel.arm",

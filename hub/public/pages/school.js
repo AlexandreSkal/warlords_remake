@@ -2,6 +2,7 @@ import { emptyPage } from '../components/empty-page.js';
 import { api } from '../api.js';
 import { main } from '../dom.js';
 import { catalogList, fields, pageTitle } from './heroes.js';
+import { referencePanel } from '../components/reference-panel.js';
 
 export const schoolCatalog = id => api('/api/hero-magic/schools/' + id);
 
@@ -13,5 +14,6 @@ export default async function render({ school: id }) {
   pageTitle(school.name, school.draft);
   main.append(...fields(school, { description: 'Description', masteryLevels: 'Mastery levels' }),
     catalogList('Spells', 'spells', spells, '/' + directory + '/spells/',
-      directory + '/spells/<spell>/spell.json', 'spells'));
+      directory + '/spells/<spell>/spell.json', 'spells'),
+    referencePanel(school, 'spells'));
 }

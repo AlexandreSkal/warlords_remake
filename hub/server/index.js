@@ -19,6 +19,7 @@ import { validateRoute } from './validate-route.js';
 import { heroMagicRoute } from './hero-magic.js';
 import { systemsRoute } from './models/systems-route.js';
 import { worldRoute } from './world-route.js';
+import { comparisonsRoute } from './comparisons.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -462,6 +463,7 @@ async function movedPage({ id, params }, search) {
 createServer(async (request, response) => {
   try {
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
+    if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;
     if (request.method === 'GET') {
       const rawPath = request.url.split('?', 1)[0];

@@ -32,10 +32,16 @@ class SoundsTest(unittest.TestCase):
             (game / "English/GameSpeech.xcr").write_bytes(archive + payload)
             shutil.copyfile(FIXTURES / "SoundFX.xcr", game / "SoundFX.xcr")
             (root / "buildings.json").write_text("[]", encoding="utf-8")
-            subprocess.run([sys.executable, str(SCRIPTS / "build_sounds.py"), str(game), str(root)], check=True)
+            result = subprocess.run(
+                [sys.executable, str(SCRIPTS / "build_sounds.py"), str(game), str(root)],
+                check=True, capture_output=True, text=True,
+            )
             manifest = json.loads((root / "sounds.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["units"]["AAAR"]["ready"], ["AAARReady.wav"])
             self.assertEqual(manifest["unmatched"]["speech"], [])
+            rejected = [name.decode("ascii") for name in names[:-1]]
+            self.assertEqual(manifest["unmatched"]["rejected"], rejected)
+            self.assertEqual(result.stdout.splitlines(), [f"[sounds] skipped {name}" for name in rejected])
             speech = root / "sounds/speech"
             self.assertEqual([path.name for path in speech.iterdir()], ["AAARReady.wav"])
             self.assertFalse((speech.parent / "evil.wav").exists())
@@ -62,7 +68,7 @@ class SoundsTest(unittest.TestCase):
                     "other": ["AAARSpell.wav"],
                 }},
                 "buildings": {"BRC0": "BRC0.wav", "BRC1": "BRCX.wav", "BPHG-extra": "BPHG.wav"},
-                "unmatched": {"buildings": ["NONE"], "speech": []},
+                "unmatched": {"buildings": ["NONE"], "speech": [], "rejected": []},
             })
             self.assertEqual((root / "sounds/speech/AAARSelect1.wav").read_bytes()[:4], b"RIFF")
             self.assertEqual((root / "sounds/sfx/BRCX.wav").read_bytes()[:4], b"RIFF")

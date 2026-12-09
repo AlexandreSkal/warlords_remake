@@ -2,6 +2,12 @@ import { expect, test } from './hub-fixture.js';
 
 test.use({ referenceFixture: 'reference-duplicates' });
 
+test('a legacy URL without a stable mapping offers a library search', async ({ page }) => {
+  await page.goto('/reference/units/0');
+  await expect(page.getByRole('heading', { name: 'This record moved' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Search Game unit records' })).toBeVisible();
+});
+
 test('duplicate matches can warn while all manual rows are matched', async ({ page }) => {
   await page.goto('/reference/manual');
   await expect(page.getByRole('status').filter({ hasText: 'duplicate manual_index' })).toBeVisible();
