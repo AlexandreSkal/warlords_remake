@@ -67,3 +67,13 @@ Close the deferred and should-fix items from the T030 review.
 13. Tech tree: redraw edges on zoom or `devicePixelRatio` change; empty
     states name the schema and link the WBC2 dataset.
 
+### From the T022 review
+
+14. System pages show each formula with a worked example (XP(n), hit
+    chance as a percentage, an example hit); empty state keeps the
+    content path but no task link; e2e for empty and error states and the
+    WBC2 links; capitalise unknown field labels; Design notes lower the
+    copied Guide headings by one level. Move `systems-route.js` out of
+    `hub/server/models/` (models stay pure) and `chartPoints` into
+    `progression-model.js`.
+

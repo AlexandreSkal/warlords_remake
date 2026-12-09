@@ -42,3 +42,24 @@ routes, page contents and data shapes.
 E2E rules: locators by role and label, named landmarks; no waits on CSS
 classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 `npm test` and `npm run test:e2e` green. Files stay UTF-8.
+
+## Prerequisites from the T022 review (do first, with tests)
+
+- Minimum damage: decide and document whether the floor applies per hit
+  (expected value over min..max) or to the average; `combat-model.js`
+  comment and code agree.
+- Tag bonuses: add an attacker-side condition (`{attackerTag, vsTag,
+  multiplier}`) and decide how a global and a unit bonus on the same tag
+  combine (no silent x9); test both.
+- Fixed-number tests for the `percentage` and `flat` armor models and a
+  `RangeError` for an unknown model; one rule for negative armor.
+- `combat.json` without `armorCurve` or `hitChance` gives a validation
+  error, not a TypeError; a damage type not in `damageTypes` warns.
+- `xpForLevel` and spell mastery reject levels below 1 (`RangeError`).
+- Comment in the models: these are expected values for Hub analysis, not
+  the lockstep sim formula (float vs fixed-point is still an open
+  question in `simulation-architecture.md`).
+- `combatOutcome` gives damage per hit; the DPS-per-cost matrix adds
+  attack interval and cost itself.
+- Add `hub/server/models/**` and `hub/server/schema/**` to the scope.
+
