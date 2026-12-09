@@ -49,6 +49,23 @@ For models, export standard glTF 2.0 from Blender without optional geometry or t
 
 The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime. It expands grouped manual units into rows carrying their race and uses the available keys as table columns. Open a record to inspect its fields. The `raw` field is collapsed in details and omitted from tables and comparisons.
 
+## Tasks
+
+Open **Tasks** in the navigation to browse the read-only board. It shows
+owner actions, work in progress, and open tasks above the collapsed Closed
+group. The browser remembers whether Closed was expanded. Open an ID to
+see its fields and the original Markdown as text.
+
+The board reads `../tasks/T<digits>-<slug>.md` directly from disk. Update
+status in those files. The front matter supports one field per line,
+inline lists for fields such as `depends_on`, and comments starting with
+`#` outside quoted values. Use `waiting_on: owner` with `owner_action`
+to surface work for the owner.
+
+The read-only JSON endpoints are `GET /api/tasks` and
+`GET /api/tasks/<id>`. Set `HUB_TASKS_DIR` to use another task directory,
+such as a fixture directory when running tests.
+
 ## Feedback and Update
 
 Comments are JSON files named `content/feedback/<id>.json`. Each holds one comment:

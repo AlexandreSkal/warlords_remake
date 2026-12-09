@@ -354,6 +354,7 @@ async function render() {
     main.append(cards([
       { name: 'Game Design', url: '/design' }, { name: 'Level Design', url: '/levels' },
       { name: '3D Models', url: '/models' }, { name: 'Reference: WBC2', url: '/reference' },
+      { name: 'Tasks', url: '/tasks' },
     ], item => item.url));
   } else if (area === 'design' && (!page || page === 'races')) {
     if (!raceId) {
@@ -422,4 +423,23 @@ document.querySelectorAll('nav a').forEach(anchor => {
   else if (anchor.pathname === '/' + currentSection) anchor.classList.add('active');
 });
 refreshFeedback().catch(error => announce(error.message));
-render().catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)));
+if (currentSection === 'tasks') {
+  const closed = document.querySelector('#closed-tasks');
+  if (closed) {
+    const storageKey = 'warlords.tasks.closed.open';
+    try {
+      closed.open = localStorage.getItem(storageKey) === 'true';
+    } catch {
+      // The group still works when storage is unavailable.
+    }
+    closed.addEventListener('toggle', () => {
+      try {
+        localStorage.setItem(storageKey, String(closed.open));
+      } catch {
+        // The current page keeps the user's selection.
+      }
+    });
+  }
+} else {
+  render().catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)));
+}
