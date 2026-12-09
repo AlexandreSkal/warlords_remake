@@ -29,7 +29,7 @@ async function readJson(file) {
 }
 
 const taskFilename = /^(T\d+)-[A-Za-z0-9-]+\.md$/;
-const maxTaskBytes = 256 * 1024;
+const maxMarkdownBytes = 256 * 1024;
 export const taskCategories = ['Todo by user', 'Working', 'Open', 'Closed'];
 const taskStatuses = new Set(['todo', 'in-progress', 'review', 'changes', 'blocked', 'done']);
 
@@ -50,14 +50,16 @@ function taskValue(raw) {
 
 async function readTask(root, name, id) {
   try {
-    return await readTaskFile(join(root, name), id);
+    const source = await readMarkdownFile(join(root, name));
+    return source === null ? null : parseTask(source, id);
   } catch (error) {
     if (error.code === 'ENOENT' || error.code === 'ELOOP') return null;
+    if (error.code === 'EMARKDOWNLIMIT') return unreadableTask('Task file too large');
     return unreadableTask('Unable to read task file');
   }
 }
 
-async function readTaskFile(path, id) {
+async function readMarkdownFile(path) {
   const { O_RDONLY, O_NOFOLLOW = 0, O_NONBLOCK = 0 } = constants;
   // Windows lacks O_NOFOLLOW. Verify the opened file matches the entry inspected before open.
   const entry = O_NOFOLLOW ? null : await lstat(path, { bigint: true });
@@ -66,15 +68,16 @@ async function readTaskFile(path, id) {
   try {
     const stat = await file.stat({ bigint: true });
     if (!stat.isFile() || (entry && (entry.dev !== stat.dev || entry.ino !== stat.ino))) return null;
-    if (stat.size > maxTaskBytes) return unreadableTask('Task file too large');
+    const tooLarge = () => Object.assign(new Error('Markdown file too large'), { code: 'EMARKDOWNLIMIT' });
+    if (stat.size > maxMarkdownBytes) throw tooLarge();
     const chunks = [];
     let size = 0;
-    for await (const chunk of file.createReadStream({ end: maxTaskBytes, autoClose: false })) {
+    for await (const chunk of file.createReadStream({ end: maxMarkdownBytes, autoClose: false })) {
       size += chunk.length;
-      if (size > maxTaskBytes) return unreadableTask('Task file too large');
+      if (size > maxMarkdownBytes) throw tooLarge();
       chunks.push(chunk);
     }
-    return parseTask(Buffer.concat(chunks, size).toString('utf8'), id);
+    return Buffer.concat(chunks, size).toString('utf8');
   } finally {
     await file.close();
   }
@@ -84,7 +87,7 @@ function unreadableTask(error) {
   return { frontMatter: {}, body: '', error };
 }
 
-function parseTask(source, id) {
+function parseFrontMatter(source) {
   const start = source.startsWith('\uFEFF') ? 1 : 0;
   const match = source.startsWith('---', start)
     ? /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/my.exec(source)
@@ -108,11 +111,16 @@ function parseTask(source, id) {
   } else {
     error = 'Missing or unclosed front matter';
   }
+  return { frontMatter, body: match ? source.slice(match[0].length) : source, error };
+}
+
+function parseTask(source, id) {
+  const { frontMatter, body, error } = parseFrontMatter(source);
   if (frontMatter.id !== id || typeof frontMatter.title !== 'string' ||
       !frontMatter.title || !taskStatuses.has(frontMatter.status)) {
-    error ??= 'Invalid or missing task metadata';
+    return { frontMatter, body, error: error ?? 'Invalid or missing task metadata' };
   }
-  return { frontMatter, body: match ? source.slice(match[0].length) : source, error };
+  return { frontMatter, body, error };
 }
 
 async function taskFiles(root) {
@@ -155,6 +163,135 @@ export async function loadTask(root, id) {
   if (!/^T\d+$/.test(id)) return null;
   const file = (await taskFiles(root)).find(task => task.id === id);
   return file ? readTask(root, file.name, id) : null;
+}
+
+const knowledgeId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+async function readKnowledge(root, id) {
+  if (!knowledgeId.test(id)) return null;
+  try {
+    if (!(await lstat(root)).isDirectory()) return null;
+    const source = await readMarkdownFile(join(root, id + '.md'));
+    if (source === null) return null;
+    const { frontMatter: { title, area, order, status }, body, error } = parseFrontMatter(source);
+    if (error || typeof title !== 'string' || !title.trim() || typeof area !== 'string' ||
+        !area.trim() || typeof order !== 'string' || !/^\d+$/.test(order) ||
+        !Number.isSafeInteger(Number(order)) || !['draft', 'reviewed'].includes(status)) return null;
+    return { id, title, area, order: Number(order), status, body };
+  } catch (error) {
+    if (['ENOENT', 'ELOOP', 'EMARKDOWNLIMIT'].includes(error.code)) return null;
+    throw error;
+  }
+}
+
+export async function loadKnowledgeIndex(root) {
+  const pages = await Promise.all((await entries(root))
+    .filter(file => file.isFile() && file.name.endsWith('.md'))
+    .map(file => readKnowledge(root, file.name.slice(0, -3))));
+  return pages.filter(Boolean).map(({ body, ...page }) => page)
+    .sort((a, b) => a.area.localeCompare(b.area, 'en') || a.order - b.order || a.id.localeCompare(b.id, 'en'));
+}
+
+function escapeText(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function escapeAttribute(value) {
+  return escapeText(value).replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+function inlineMarkdown(text) {
+  const tokens = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\[\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
+  let html = '';
+  let end = 0;
+  for (const match of text.matchAll(tokens)) {
+    const [token, code, bold, emphasis, label, url] = match;
+    html += escapeText(text.slice(end, match.index));
+    if (code) html += '<code>' + escapeText(code) + '</code>';
+    else if (bold) html += '<strong>' + escapeText(bold) + '</strong>';
+    else if (emphasis) html += '<em>' + escapeText(emphasis) + '</em>';
+    else if (/^(?:https?:\/\/|\/(?![/\\])|#)/i.test(url) && !/[\x00-\x1f\x7f\\]/.test(url)) {
+      html += '<a href="' + escapeAttribute(url) + '">' + escapeText(label) + '</a>';
+    } else html += escapeText(label);
+    end = match.index + token.length;
+  }
+  return html + escapeText(text.slice(end));
+}
+
+// The renderer is the allow-list. Only these tags and attributes can be
+// emitted. Source HTML is escaped, and link destinations are checked before insertion.
+export function renderMarkdown(source) {
+  const blocks = [];
+  const headingIds = new Set();
+  const nextSuffix = new Map();
+  const headings = [];
+  let paragraph = [];
+  let list;
+  let code;
+
+  function flush() {
+    if (paragraph.length) blocks.push('<p>' + inlineMarkdown(paragraph.join(' ')) + '</p>');
+    paragraph = [];
+    if (list) blocks.push('</' + list + '>');
+    list = undefined;
+  }
+
+  for (const line of source.split(/\r?\n/)) {
+    if (/^\s*```/.test(line)) {
+      flush();
+      if (code) {
+        blocks.push('<pre><code>' + escapeText(code.join('\n')) + '</code></pre>');
+        code = undefined;
+      } else code = [];
+      continue;
+    }
+    if (code) {
+      code.push(line);
+      continue;
+    }
+    const heading = /^(#{1,6})\s+(\S.*)$/.exec(line);
+    const item = /^\s*(?:([-+*])|(\d+)\.)\s+(\S.*)$/.exec(line);
+    if (heading) {
+      flush();
+      const level = heading[1].length;
+      const slug = heading[2].normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
+        .replace(/[^a-z0-9]+/g, '-').slice(0, 175).replace(/^-|-$/g, '');
+      const base = 'section-' + (slug || 'heading');
+      let id = base;
+      let suffix = nextSuffix.get(base) ?? 2;
+      while (headingIds.has(id)) id = base + '-' + suffix++;
+      nextSuffix.set(base, suffix);
+      headingIds.add(id);
+      headings.push(id);
+      blocks.push(`<h${level} id="${id}">${inlineMarkdown(heading[2])}</h${level}>`);
+    } else if (item) {
+      const tag = item[1] ? 'ul' : 'ol';
+      if (list !== tag) {
+        flush();
+        list = tag;
+        const start = tag === 'ol' && item[2] !== '1' ? ' start="' + item[2] + '"' : '';
+        blocks.push('<' + tag + start + '>');
+      }
+      blocks.push('<li>' + inlineMarkdown(item[3]) + '</li>');
+    } else if (!line.trim()) flush();
+    else if (line.trimStart().startsWith('<')) {
+      flush();
+      blocks.push('<pre>' + escapeText(line) + '</pre>');
+    } else {
+      if (list) flush();
+      paragraph.push(line.trim());
+    }
+  }
+  flush();
+  if (code) blocks.push('<pre><code>' + escapeText(code.join('\n')) + '</code></pre>');
+  return { html: blocks.join('\n'), headings };
+}
+
+export async function loadKnowledgePage(root, id) {
+  const page = await readKnowledge(root, id);
+  if (!page) return null;
+  const { body, ...metadata } = page;
+  return { ...metadata, ...renderMarkdown(body) };
 }
 
 async function records(root, directory) {

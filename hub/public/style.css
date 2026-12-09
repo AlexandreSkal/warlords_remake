@@ -80,3 +80,10 @@ dialog::backdrop { background: #000a; }
 .task-action { color: var(--accent); font-weight: 600; }
 .task-error { color: #ffad9f; border: 1px solid currentColor; border-radius: .3rem; padding: .1em .35em; }
 #closed-tasks summary { cursor: pointer; font-family: Georgia, serif; font-size: 1.4rem; }
+.markdown { overflow-wrap: anywhere; }
+.markdown pre { padding: .75rem; border: 1px solid var(--border); }
+.knowledge-draft { display: inline-block; margin: 0; padding: .15rem .5rem; border: 1px solid currentColor; border-radius: .35rem; }
+.knowledge-toc { display: block; }
+.knowledge-toc a { display: inline; padding: 0; }
+.knowledge-heading { margin-block: 1.25rem .5rem; }
+.knowledge-heading > :first-child { margin: 0; }

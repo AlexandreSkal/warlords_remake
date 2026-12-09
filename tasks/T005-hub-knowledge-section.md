@@ -1,7 +1,7 @@
 ---
 id: T005
 title: Add a "Game structure" knowledge section to the Hub
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T005-hub-knowledge-section
@@ -59,13 +59,73 @@ with comments working like in the other sections.
 
 ## Acceptance checks
 
-- [ ] Tests first and failing: index ordering, front matter parsing,
+- [x] Tests first and failing: index ordering, front matter parsing,
       sanitising (script tags and `javascript:` links removed), path
       traversal rejected, heading-target feedback accepted.
-- [ ] `npm test` passes.
+- [x] `npm test` passes.
 - [ ] Once T008 exists: a Playwright test opens `/knowledge`, opens a page
       and posts a heading comment.
 
 ## Implementer report
+
+- `hub/server/files.js` loads bounded Markdown files, parses metadata, sorts
+  the index, and renders safe HTML and heading IDs. `hub/server/index.js`
+  serves knowledge routes, validates feedback targets, and renders task details
+  with the same renderer. The task JSON API still returns the original body.
+- `hub/public/app.js`, `hub/public/index.html`, and `hub/public/style.css`
+  add the navigation, grouped index, table of contents, draft badge, and
+  feedback controls. `hub/README.md` documents authoring and the API.
+- `hub/test/knowledge.test.js` and `hub/test/fixtures/knowledge/` cover the
+  HTTP behavior using an isolated content directory and committed-size fixtures.
+
+### Red
+
+Runs of `node --test test/knowledge.test.js` before the corresponding
+production changes. Relevant assertion output, in order:
+
+```text
+✖ knowledge index orders pages by area and numeric order and parses front matter
+  404 !== 200
+✖ knowledge details render safe Markdown and expose unique heading anchors
+  404 !== 200
+✖ feedback accepts existing page and heading targets and rejects unknown headings
+  400 !== 201
+✖ the Hub links to Game structure and serves valid knowledge page URLs
+  404 !== 200
+✖ task details render the same safe Markdown as knowledge pages
+  The input did not match the regular expression /<h2 id="section-acceptance">Acceptance<\/h2>/.
+✖ knowledge details render safe Markdown and expose unique heading anchors
+  200 !== 404
+```
+
+The last failure sent an encoded dot segment in the original HTTP request
+target. URL normalization had routed it to the task API.
+
+### Green
+
+`npm.cmd test` in `hub/`:
+
+```text
+ℹ tests 26
+ℹ pass 25
+ℹ fail 0
+ℹ skipped 1
+```
+
+Windows skipped the existing task symlink test because file symlink creation
+requires permission. A direct read of the 22 real knowledge pages rendered
+heading anchors on every page. `node --check hub/public/app.js` and
+`git diff --check` passed.
+
+### Blockers and open checks
+
+- `npm.cmd run test:e2e` returned `Missing script: "test:e2e"`. The browser
+  check remains pending on T008.
+- `python3 -m unittest` in `reverse-engineering/scripts/` could not start.
+  Windows has no Python interpreter, the sandbox denied the download, and
+  the escalation request failed.
+- Git staging returned `Permission denied` creating the worktree's
+  `index.lock`. The changes and this report are in the worktree for the
+  coordinator to commit.
 
 ## Review

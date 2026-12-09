@@ -4,13 +4,14 @@ import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   addFeedback, loadContent, loadReference, loadTask, loadTasks,
-  readFeedback, referenceFiles, taskCategories, writeJson,
+  loadKnowledgeIndex, loadKnowledgePage, readFeedback, referenceFiles, renderMarkdown, taskCategories, writeJson,
 } from './files.js';
 import { onUpdateRequested } from './update-hook.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const tasks = resolve(process.env.HUB_TASKS_DIR || join(hub, '../tasks'));
-const content = resolve(hub, '../content');
+const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
+const knowledge = join(content, 'knowledge');
 const feedback = join(content, 'feedback');
 const reference = resolve(process.env.HUB_REFERENCE_DIR || join(hub, '../reverse-engineering/extracted'));
 const modelRoot = join(content, 'models');
@@ -54,6 +55,11 @@ async function body(request) {
 async function validTarget(target) {
   if (!target || typeof target.path !== 'string' ||
       (target.field !== null && (typeof target.field !== 'string' || !target.field || target.field.length > 200))) return false;
+  const knowledgeTarget = /^knowledge\/([a-z0-9-]+)\.md$/.exec(target.path);
+  if (knowledgeTarget) {
+    const page = await loadKnowledgePage(knowledge, knowledgeTarget[1]);
+    return !!page && (target.field === null || page.headings.includes(target.field));
+  }
   const data = await loadContent(content);
   const record = Object.values(data).flat().find(item => item.path === target.path);
   if (record) {
@@ -82,9 +88,9 @@ const assets = new Map([
   ...['loaders/GLTFLoader.js', 'controls/OrbitControls.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js']
     .map(name => ['/vendor/addons/' + name, 'node_modules/three/examples/jsm/' + name]),
 ]);
-async function serve(response, file, type) {
+async function serve(response, file, type, status = 200) {
   const data = await readFile(file);
-  response.writeHead(200, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
+  response.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
   response.end(data);
 }
 
@@ -125,8 +131,7 @@ function taskDetail(id, { frontMatter, body, error }) {
     <h1 class="page-heading">${id}${title ? ' · ' + escapeText(title) : ''}</h1>
     ${taskError(error)}
     ${rows ? '<div class="table-wrap"><table aria-label="Task fields"><tbody>' + rows + '</tbody></table></div>' : ''}
-    <pre class="panel">
-${escapeText(body)}</pre>`;
+    <article class="markdown panel">${renderMarkdown(body).html}</article>`;
 }
 
 async function serveTaskPage(response, status, markup, title = 'Tasks') {
@@ -164,6 +169,21 @@ createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
     if (request.method === 'GET') {
+      const rawPath = request.url.split('?', 1)[0];
+      if (rawPath !== pathname && /^\/(?:api\/)?knowledge(?:[\/\\]|$)/.test(rawPath)) {
+        return json(response, 404, { error: 'Knowledge page not found' });
+      }
+      if (pathname === '/api/knowledge') return json(response, 200, await loadKnowledgeIndex(knowledge));
+      if (pathname.startsWith('/api/knowledge/')) {
+        const page = await loadKnowledgePage(knowledge, pathname.slice('/api/knowledge/'.length));
+        return json(response, page ? 200 : 404, page ?? { error: 'Knowledge page not found' });
+      }
+      if (pathname === '/knowledge' || pathname.startsWith('/knowledge/')) {
+        const id = pathname.slice('/knowledge/'.length).replace(/\/$/, '');
+        const found = pathname === '/knowledge' || pathname === '/knowledge/' ||
+          await loadKnowledgePage(knowledge, id);
+        return await serve(response, join(hub, 'public/index.html'), 'text/html; charset=utf-8', found ? 200 : 404);
+      }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));
       if (pathname.startsWith('/api/tasks/')) {
         const task = await loadTask(tasks, pathname.slice('/api/tasks/'.length));
