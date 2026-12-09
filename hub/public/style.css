@@ -10,6 +10,11 @@
   --accent: #ebc783;
 }
 body { margin: 0; }
+.skip-link { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 1; padding: .5rem; background: var(--surface); }
+.skip-link:focus { transform: none; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: .35rem .65rem; padding: 0; list-style: none; overflow-wrap: anywhere; }
+.breadcrumb li { min-width: 0; }
+.breadcrumb li + li::before { content: '/'; margin-inline-end: .65rem; color: var(--muted); }
 a { color: var(--accent); text-underline-offset: .2em; }
 header, .page-heading, .section-heading, .actions, .feedback-controls, .stat {
   display: flex; align-items: center; justify-content: space-between; gap: .85rem;

@@ -301,23 +301,34 @@ function referenceTable(key, rows) {
   main.append(count, table);
 }
 
-async function referenceSounds(key, code, path) {
+function asyncPanel(label, controls, load, errorMessage) {
+  const block = el('section', { class: 'panel', 'aria-label': label },
+    el('div', { class: 'section-heading' }, el('h2', {}, label), controls));
+  const body = el('div');
+  block.append(body);
+  async function refresh() {
+    const status = message => el('p', { role: 'status' }, message);
+    body.replaceChildren(status('Loading…'));
+    try {
+      body.replaceChildren(await load());
+    } catch {
+      body.replaceChildren(status(errorMessage), button('Retry', refresh));
+    }
+  }
+  void refresh();
+  return block;
+}
+
+function referenceSounds(key, code, path) {
   const building = key === 'buildings';
   const params = new URLSearchParams(code ? { [building ? 'building' : 'unit']: code } : {});
-  const block = el('section', { class: 'panel', 'aria-labelledby': 'reference-sounds-title' },
-    el('div', { class: 'section-heading' }, el('h2', { id: 'reference-sounds-title' }, 'Sounds'),
-      commentButton(path, 'sounds', 'Sounds')));
-  const status = message => block.append(el('p', { role: 'status' }, message));
-  let sounds;
-  try {
-    sounds = await api('/api/reference/sounds?' + params);
-  } catch {
-    status('Could not load sounds.');
-    return block;
-  }
+  return asyncPanel('Sounds', commentButton(path, 'sounds', 'Sounds'), async () =>
+    soundControls(building, await api('/api/reference/sounds?' + params)), 'Could not load sounds.');
+}
+
+function soundControls(building, sounds) {
   if (sounds.missing) {
-    status('Sound catalog not built (run build_sounds.py)');
-    return block;
+    return el('p', { role: 'status' }, 'Sound catalog not built (run build_sounds.py)');
   }
   const audio = el('audio', { controls: '', preload: 'none', hidden: '' });
   const category = building ? 'sfx' : 'speech';
@@ -343,9 +354,7 @@ async function referenceSounds(key, code, path) {
     groups.push(el('div', { role: 'group', 'aria-label': kind }, el('h3', {}, kind),
       el('div', { class: 'sound-buttons' }, buttons)));
   }
-  if (groups.length) block.append(...groups, audio);
-  else block.append(el('p', {}, 'No sound found'));
-  return block;
+  return groups.length ? el('div', {}, groups, audio) : el('p', {}, 'No sound found');
 }
 
 async function renderReference(key, index) {
@@ -397,7 +406,7 @@ async function renderReference(key, index) {
     if (key === 'units' || key === 'buildings' || manualDetail) {
       const code = manualDetail ? match?.code : row.code;
       const soundCode = typeof code === 'string' && key !== 'buildings' ? code.toUpperCase() : code;
-      main.append(await referenceSounds(key, soundCode, path));
+      main.append(referenceSounds(key, soundCode, path));
     }
     for (const [field, value] of Object.entries(row)) {
       if (!visibleReferenceField(row, field)) continue;
@@ -573,6 +582,17 @@ const activeMenu = [...document.querySelectorAll('.main-nav a')]
   .filter(anchor => location.pathname === anchor.pathname || location.pathname.startsWith(anchor.pathname + '/'))
   .sort((a, b) => b.pathname.length - a.pathname.length)[0];
 activeMenu?.setAttribute('aria-current', 'page');
+main.tabIndex = -1;
+document.querySelector('.skip-link').addEventListener('click', () => main.focus());
+
+function focusPage() {
+  const anchor = location.hash && document.getElementById(location.hash.slice(1));
+  const destination = anchor && main.contains(anchor) ? anchor : main.querySelector('h1');
+  if (!destination || document.activeElement !== document.body) return;
+  destination.tabIndex = -1;
+  destination.focus({ preventScroll: !anchor });
+}
+
 refreshFeedback().catch(error => announce(error.message));
 if (currentSection === 'tasks') {
   const closed = document.querySelector('#closed-tasks');
@@ -592,6 +612,9 @@ if (currentSection === 'tasks') {
       }
     }).observe(closed, { attributeFilter: ['open'] });
   }
+  focusPage();
 } else {
-  render().catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)));
+  render()
+    .catch(error => main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message)))
+    .then(focusPage);
 }
