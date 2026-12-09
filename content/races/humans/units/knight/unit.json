@@ -4,6 +4,5 @@
   "description": "A mounted fighter who opens space for slower allies.",
   "role": "Frontline cavalry",
   "stats": {},
-  "damageCalculation": "Formula and inputs are pending.",
   "model": null
 }

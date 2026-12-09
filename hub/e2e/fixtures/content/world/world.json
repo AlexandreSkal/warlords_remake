@@ -1,0 +1,27 @@
+{
+  "id": "frontier",
+  "name": "Frontier",
+  "draft": true,
+  "description": "A land of rivers and hills.",
+  "regions": [
+    {
+      "id": "river",
+      "name": "Riverlands",
+      "description": "The lowlands near the river.",
+      "homeRace": "rangers",
+      "adjacent": ["hill"],
+      "benefit": { "kind": "none", "value": 0 },
+      "map": "crossing"
+    },
+    {
+      "id": "hill",
+      "name": "North Hill",
+      "description": "High ground above the river.",
+      "homeRace": null,
+      "adjacent": ["river"],
+      "benefit": { "kind": "none", "value": 0 },
+      "map": null
+    }
+  ],
+  "victory": { "rule": "control-all" }
+}

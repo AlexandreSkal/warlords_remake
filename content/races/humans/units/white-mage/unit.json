@@ -4,6 +4,5 @@
   "description": "Protects nearby allies when a formation comes under pressure.",
   "role": "Support",
   "stats": {},
-  "damageCalculation": "Formula and inputs are pending.",
   "model": null
 }

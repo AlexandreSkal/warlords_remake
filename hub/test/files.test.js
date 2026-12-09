@@ -21,19 +21,19 @@ test('loads seed races, world, and unit files with comment paths', async () => {
   const humans = races.find(race => race.id === 'humans');
   assert.ok(humans.draft);
   assert.ok(races.some(race => race.id === 'demons'));
-  assert.ok(worlds.some(world => world.id === humans.worlds[0]));
+  assert.ok(worlds.some(world => world.regions.some(region => region.homeRace === 'humans')));
   assert.deepEqual(units.filter(unit => unit.race === 'humans').map(unit => unit.id),
     ['black-mage', 'griffon', 'knight', 'peasant', 'red-mage', 'white-mage']);
   const peasant = units.find(unit => unit.id === 'peasant');
   assert.equal(peasant.role, 'Builder');
-  assert.equal(peasant.path, 'units/humans/peasant.json');
+  assert.equal(peasant.path, 'races/humans/units/peasant/unit.json');
   assert.equal(peasant.model, null);
   assert.deepEqual(peasant.stats, {});
 });
 
 test('writes one comment per file and reads pending and done statuses', async t => {
   const directory = await temporary(t);
-  const target = { path: 'units/humans/peasant.json', field: 'role' };
+  const target = { path: 'races/humans/units/peasant/unit.json', field: 'role' };
   const [comment, another] = await Promise.all([
     addFeedback(directory, { target, text: 'Try a different role.', suggestion: 'Engineer' }),
     addFeedback(directory, { target: { ...target, field: null }, text: 'Review the unit.', suggestion: '' }),

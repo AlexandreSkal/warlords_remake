@@ -4,6 +4,5 @@
   "description": "Weakens enemy formations so allies can exploit openings.",
   "role": "Disruption",
   "stats": {},
-  "damageCalculation": "Formula and inputs are pending.",
   "model": null
 }

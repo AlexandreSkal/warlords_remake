@@ -13,11 +13,13 @@ const raceUrl = race => '/design/races/' + race.id;
 function renderRace(data, race) {
   main.append(link('All races', '/design/races'));
   heading(race.name, race.path, race.draft);
-  const worlds = (race.worlds ?? []).map(id => data.worlds.find(world => world.id === id)).filter(Boolean);
+  const worlds = data.worlds.filter(world => world.regions?.some(region => region.homeRace === race.id) ||
+    race.worlds?.includes(world.id));
   const units = data.units.filter(unit => unit.race === race.id);
   main.append(
     section('Description', race.path, 'description', el('p', {}, race.description)),
-    section('Worlds', race.path, 'worlds', worlds.length ? list(worlds.map(world => link(world.name, '/levels/' + world.id))) : empty('No worlds assigned yet.')),
+    el('section', { class: 'panel', 'aria-label': 'Worlds' }, el('h2', {}, 'Worlds'),
+      worlds.length ? list(worlds.map(world => link(world.name, '/levels/' + world.id))) : empty('No home region yet.')),
     section('Units', race.path, 'units', units.length ? cards(units, unitUrl) : empty('No units yet.')));
 }
 
@@ -35,7 +37,7 @@ function renderUnit(unit, race) {
     section('Description', unit.path, 'description', el('p', {}, unit.description)),
     section('Role', unit.path, 'role', el('p', {}, unit.role)),
     section('Stats', unit.path, 'stats', stats(unit)),
-    section('Damage calculation', unit.path, 'damageCalculation', el('p', {}, unit.damageCalculation)),
+    ...(unit.notes ? [section('Notes', unit.path, 'notes', el('p', {}, unit.notes))] : []),
     section('3D model', unit.path, 'model', link('Open model page', modelUrl(unit))));
   const comparison = el('section', { class: 'panel' }, el('h2', {}, 'Compare with WBC2'));
   const output = el('div');
@@ -77,7 +79,7 @@ function renderUnit(unit, race) {
         const option = options[select.value];
         selected.replaceChildren();
         if (option) {
-          const design = { name: unit.name, role: unit.role, ...unit.stats, damageCalculation: unit.damageCalculation };
+          const design = { name: unit.name, role: unit.role, ...unit.stats };
           const values = [design, option.row];
           const keys = [...new Set(values.flatMap(record => Object.keys(record)))]
             .filter(key => !['raw', 'raw_by_file', 'manual_by_race'].includes(key) && visibleReferenceField(option.row, key));
