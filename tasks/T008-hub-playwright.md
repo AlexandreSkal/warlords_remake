@@ -1,7 +1,7 @@
 ---
 id: T008
 title: Playwright end-to-end suite for the Hub
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T008-hub-playwright
@@ -11,7 +11,7 @@ scope: [hub/package*.json, hub/playwright.config.js, hub/e2e/**, hub/server/inde
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 ---
 
@@ -136,3 +136,42 @@ Running 10 tests using 5 workers
 - Git could not create the worktree's `index.lock` in the sandbox. The implementation and this report are present in the worktree for the coordinator to commit.
 
 ## Review
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes**.
+
+On pc-gamer: `npm test` 30/30, `npm run test:e2e` 10/10 (symlink case
+runs on Linux). `npx playwright install chromium` hangs during
+extraction there (Node 26). Working install, verified by the reviewer:
+
+```sh
+V=1208; CFT=145.0.7632.6   # from node_modules/playwright-core/browsers.json
+cd ~/.cache/ms-playwright && mkdir -p chromium-$V chromium_headless_shell-$V
+curl -fL -o /tmp/c.zip https://cdn.playwright.dev/builds/cft/$CFT/linux64/chrome-linux64.zip
+curl -fL -o /tmp/h.zip https://cdn.playwright.dev/builds/cft/$CFT/linux64/chrome-headless-shell-linux64.zip
+unzip -q /tmp/c.zip -d chromium-$V && unzip -q /tmp/h.zip -d chromium_headless_shell-$V
+touch chromium-$V/INSTALLATION_COMPLETE chromium_headless_shell-$V/INSTALLATION_COMPLETE
+```
+
+critic-ui findings to fix:
+
+1. **F1 (blocking)** `hub/README.md`: document the working install above
+   as the pc-gamer/CachyOS fallback, with the note that revision and CfT
+   version come from `node_modules/playwright-core/browsers.json` and
+   change with the Playwright version. Remove the unverified
+   `--only-shell` claim.
+2. **F2 (major, security)** `hub/e2e/hub-fixture.js`: the spawned Hub
+   must never reach the real Claude CLI. Set `CLAUDE_BIN` to a stub
+   inside the temp dir that exits 0 (or a missing path), and point any
+   content/feedback/log dirs at the temp dir.
+3. F3: compare the feedback dir before/after saving instead of expecting
+   exactly one file. F4: assert the heading is not in the viewport before
+   the TOC click / hash load. F5: reach Closed with `Tab` and check
+   `toBeFocused()` before Enter. F7: symlinked task also 404 on
+   `/api/tasks/T098` and absent from `/api/tasks`. F8: `forbidOnly: true`
+   (at least when `CI` is set). F6 (test part): check `aria-current` in
+   the navigation loop where it exists. N3: test the Draft badge on the
+   knowledge index.
+
+Moved to T013 (app code, outside this scope): feedback `<dialog>`
+accessible name (F11), "1 pending comments" plural (F12), aria-current
+on sub-pages (F6 app part).
