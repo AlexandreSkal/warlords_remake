@@ -71,6 +71,9 @@ Every owner request becomes a task file in `tasks/` before work starts.
 - Ghidra 12.2 (`/opt/ghidra`), REA 7.0.0 as MCP server `rea` (config in
   `~/.config/rea/rea.json`, uses JDK 27).
 - Node 26 (Hub), Python 3 + Pillow (scripts), ImageMagick, poppler.
+- Playwright (Hub e2e, `npm run test:e2e` in `hub/`); browsers in
+  `~/.cache/ms-playwright`. `npx playwright install` hangs on this machine;
+  see `hub/README.md` for the manual install.
 - Codex runs on the owner's Windows machine only, in the clone
   `C:/Users/Public/Documents/projects/warlords` (origin
   `pc-gamer:Projects/warlords` until GitHub exists), one worktree per task.

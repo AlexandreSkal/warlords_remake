@@ -46,7 +46,11 @@ Close the non-blocking findings left by the T002 review (round 2).
    caveat); in `notes/units.md` add the 37 unmatched units summary and
    unverified alias candidates (Horned Skull / Skull of Sartek, Daemon
    Queen / Succubus). Remove stray blank lines in `test_combat.py`.
-10. Front-end unit tests (`node --test`) for `rowName`, `referenceGroup`,
+10. From the T008 review: feedback `<dialog>` gets an accessible name
+    (`aria-labelledby` to its heading); "1 pending comment" singular/plural
+    in the Update notice; `aria-current="page"` on the active menu item for
+    sub-pages (e.g. `/tasks/T101`).
+11. Front-end unit tests (`node --test`) for `rowName`, `referenceGroup`,
     `manualLabel`.
 
 ## Acceptance checks
