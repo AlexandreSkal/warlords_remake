@@ -20,16 +20,17 @@ a task or milestone finishes. Newest entries first.
   Claude reviews with area critics). Owner premise (2026-12-08): every
   request becomes a task in `tasks/`; an automated runner (T010) will run
   them unattended and auto-merge when all gates pass.
-- **Tasks:** T001 Hub Update -> Claude headless and T002 reference dedupe
-  are running on Codex (Windows worktrees). T003 icon sources: Claude
-  (partial). T006 done: 22 knowledge pages in `content/knowledge/`. T011 task board, then T005 knowledge section and
-  T008 Playwright, then T010 runner: Codex, queued behind dependencies. T007 (template v2,
-  area critics) done. T009 Codex on pc-gamer: installed, login pending.
+- **Tasks:** done: T001, T002, T005, T006, T007, T008, T011, T013.
+  Next for Codex: T014 (reference follow-ups). T012 Hub structure
+  proposal waits for the owner (answer Q1-Q13). T009 waits for owner
+  logins on pc-gamer; T010 runner waits for T009. T003 icon sources:
+  Claude (partial, needs Ghidra).
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T013 merge | Reference polish: matched manual rows keep pages, mine levels, comparison picker; Codex UTF-8 rule |
 | T008 merge | Hub Playwright e2e suite (`npm run test:e2e`), isolated from the real Claude CLI |
 | T005 merge | Hub "Game structure" section: 22 knowledge pages, sanitised Markdown, comments on headings |
 | T011 merge | Hub task board `/tasks`: Todo by user, Working, Open on top; Closed collapsed |
