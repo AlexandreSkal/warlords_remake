@@ -1,7 +1,7 @@
 ---
 id: T011
 title: Task board in the Hub
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T011-hub-task-board
@@ -227,3 +227,8 @@ critic-ui and critic-security: approve with changes. Fix before merge:
 Moved elsewhere: browser tests (UI 6, Security 4 cases in e2e) -> T008;
 quote escaping / sanitising -> T005; policy note on task files -> done
 by the coordinator in `agents/README.md`.
+
+Reviewer (Claude), attempt 2, 2026-12-09: **approve, merged**. Hub tests
+21/21 on pc-gamer (symlink test runs on Linux). Manual: symlinked task
+hidden and 404, oversized task shown with an error badge, board still
+200. Each critic finding of round 1 checked against the change.
