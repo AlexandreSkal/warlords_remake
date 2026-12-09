@@ -29,6 +29,22 @@ test('the inbox announces the filtered count separately from the table', async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
+test('the inbox links old unit and manual comment targets to the right records', async ({ page, request }) => {
+  for (const file of ['units-merged.json', 'units.json']) {
+    const response = await request.post('/api/feedback', { data: {
+      target: { path: 'reverse-engineering/extracted/' + file + '#0', field: null },
+      text: 'Check ' + file,
+    } });
+    expect(response.status()).toBe(201);
+  }
+  await page.goto('/production/feedback');
+  const inbox = page.getByRole('region', { name: 'Comments' });
+  await expect(inbox.getByRole('link', { name: 'reverse-engineering/extracted/units-merged.json#0' }))
+    .toHaveAttribute('href', '/reference/units/URES');
+  await expect(inbox.getByRole('link', { name: 'reverse-engineering/extracted/units.json#0' }))
+    .toHaveAttribute('href', '/reference/manual/0');
+});
+
 test('ArrowLeft changes the rendered model when the canvas has focus', async ({ page }) => {
   await page.goto('/races/rangers/units/scout#model');
   const canvas = page.getByLabel('Interactive 3D model');

@@ -1,7 +1,7 @@
 ---
 id: T030
 title: Hub shell follow-ups from the T018 review
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T030-hub-shell-followups
@@ -50,3 +50,79 @@ Close the should-fix findings from the T018 review.
 ## Validation
 
 `cd hub && npm test && npm run test:e2e`. Files stay UTF-8.
+
+## Implementer report
+
+### Changed files
+
+- `hub/server/update-hook.js` and `hub/server/index.js` share the Update
+  batch rule. The server memoizes reference loads per inbox request, caches
+  GLB metadata by mtime and caches change history by path and HEAD.
+  Inbox reference links use the server's dataset mapping and prefer unique
+  stable keys. The existing routes handle these changes.
+- `hub/public/routes.js` declares legacy redirects, and the server builds
+  its lookup from those declarations. Removed the unused page modules
+  `design.js`, `knowledge.js`, `levels.js`, `models.js`, `production.js`,
+  and `legacy-{race,races,tasks,unit}.js` under `hub/public/pages/`.
+- `hub/public/urls.js` supplies entity URL helpers. `hub/public/index.html`
+  and the `feedback.js`, `race.js`, and `unit.js` pages apply the shell,
+  inbox, and entity accessibility changes.
+- `hub/test/{hub-shell-followups,router}.test.js` and
+  `hub/e2e/{hub-shell-followups,router}.spec.js` cover batch selection,
+  page modules, malformed redirects, inbox links and filtering, and
+  keyboard orbit using the committed fixtures.
+
+### Failing runs
+
+The batch-selection test was replayed against a temporary archive of the
+pre-WIP Hub. The inbox link test ran against the resumed WIP before its
+fix. The first full browser run also found the obsolete renderer check.
+
+```text
+✖ Update selects the oldest twenty eligible comments and counts the rest
+  TypeError: update.selectUpdateBatch is not a function
+  tests 1, pass 0, fail 1
+
+✖ the inbox links old unit and manual comment targets to the right records
+  Expected: "/reference/manual/0"
+  Received: "/reference/units/0"
+  1 failed
+
+✖ every route module exports a renderer in the browser
+  Expected: []
+  Received: ["design", "legacy-races", "legacy-race", "legacy-unit",
+    "levels", "models", "knowledge", "legacy-tasks", "production"]
+  1 failed, 1 skipped, 42 passed
+```
+
+### Passing runs
+
+```text
+npm test
+tests 69, pass 67, fail 0, skipped 2
+
+npm run test:e2e -- --config=node_modules/t030-playwright.mjs --workers=3
+44 passed, 1 skipped
+
+npm run validate-content
+{"errors":[],"warnings":[],"validatedFiles":10}
+```
+
+The ignored local Playwright config selected the downloaded Chromium
+executable in headless mode after the standard installation failed to
+resolve the FFmpeg download hosts. The full e2e suite ran with no test
+filter. The skips were existing Windows symlink tests.
+
+### Blockers and open questions
+
+- Requirements 4 and 6 are partial. The inbox uses stable unit keys and
+  the keyboard orbit test passes. The reference table, matched-manual link,
+  and comparison picker still emit positional URLs. The camera preset
+  buttons still lack `aria-pressed`. Targeted probes returned
+  `/reference/units/0` instead of `/reference/units/URES` and a missing
+  `aria-pressed` attribute instead of `true`. Completing these pieces
+  requires scope approval for `hub/public/components/reference-page.js`,
+  `hub/public/components/unit-reference.js`, and
+  `hub/public/components/model-panel.js`.
+- Git staging failed because the sandbox denied creation of the worktree's
+  `index.lock`. The resumed changes and this report remain in the worktree.

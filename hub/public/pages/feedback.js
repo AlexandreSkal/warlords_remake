@@ -20,12 +20,6 @@ function destination(path) {
   if (path === 'content/races/') return '/races';
   if (path === 'content/world/') return '/world';
   if (path === 'reverse-engineering/extracted/') return '/reference';
-  const reference = /^reverse-engineering\/extracted\/([a-z-]+)\.json(?:#([A-Za-z0-9-]+(?:\/[a-z0-9-]+)?))?$/.exec(path);
-  if (reference) {
-    const [, file, key] = reference;
-    const dataset = { 'units-merged': 'units', 'manual-units': 'manual' }[file] ?? file;
-    return '/reference/' + dataset + (key ? '/' + key : '');
-  }
   return null;
 }
 

@@ -426,9 +426,11 @@ async function inboxRows(comments) {
     const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data, loadRows, loadManual);
     let targetUrl = buildings.get(target?.path);
     const record = !orphaned && referenceTarget(target?.path);
-    if (record?.key && record.dataset !== 'manual' && /^\d+$/.test(record.key)) {
-      const key = uniqueReferenceKey(record.dataset, await loadRows(record.dataset), Number(record.key));
-      if (key) targetUrl = referenceUrl(record.dataset, key);
+    if (record) {
+      const { dataset, key } = record;
+      const stableKey = dataset !== 'manual' && /^\d+$/.test(key)
+        ? uniqueReferenceKey(dataset, await loadRows(dataset), Number(key)) : null;
+      targetUrl = referenceUrl(dataset, stableKey ?? key);
     }
     return { ...comment, orphaned, nextUpdate: batchIds.has(comment.id), targetUrl };
   }));
