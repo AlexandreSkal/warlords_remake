@@ -1,19 +1,26 @@
 import { randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
-import { lstat, mkdir, open, readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, open, readdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const soundKinds = ['select', 'order', 'ready', 'deathblow', 'other'];
 export const soundFileName = /^[a-z0-9_-]+\.wav$/i;
+const soundCatalogs = new Map();
 
 export async function loadReferenceSounds(root) {
   const units = Object.create(null);
   const buildings = Object.create(null);
   let catalog;
+  let mtimeMs;
+  const path = join(root, 'sounds.json');
   try {
-    catalog = await readJson(join(root, 'sounds.json'));
+    ({ mtimeMs } = await stat(path));
+    const cached = soundCatalogs.get(path);
+    if (cached?.mtimeMs === mtimeMs) return cached.catalog;
+    catalog = await readJson(path);
   } catch (error) {
-    if (error.code === 'ENOENT' || error instanceof SyntaxError) return { units, buildings };
+    soundCatalogs.delete(path);
+    if (error.code === 'ENOENT') return { units, buildings, missing: true };
     throw error;
   }
   const isWav = file => typeof file === 'string' && soundFileName.test(file);
@@ -25,7 +32,13 @@ export async function loadReferenceSounds(root) {
   for (const [code, file] of Object.entries(catalog?.buildings ?? {})) {
     if (isWav(file)) buildings[code] = file;
   }
-  return { units, buildings };
+  const listed = {
+    speech: new Set(Object.values(units).flatMap(groups => Object.values(groups).flat())),
+    sfx: new Set(Object.values(buildings)),
+  };
+  const result = { units, buildings, listed, missing: false };
+  soundCatalogs.set(path, { mtimeMs, catalog: result });
+  return result;
 }
 
 export const referenceFiles = {
@@ -374,11 +387,19 @@ export async function loadContent(root) {
   return { races, units, worlds };
 }
 
+export async function loadManualRows(root) {
+  const groups = await readJson(join(root, referenceFiles.manual));
+  if (!Array.isArray(groups)) throw new SyntaxError('Invalid reference rows');
+  return groups.flatMap(group => Array.isArray(group.units)
+    ? group.units.map(unit => ({ ...unit, race: group.race }))
+    : [group]).map((row, manual_index) => ({ ...row, manual_index }));
+}
+
 export async function loadReference(root, key, manualIndex) {
   if (!Object.hasOwn(referenceFiles, key)) return null;
   let rows;
   try {
-    rows = await readJson(join(root, referenceFiles[key]));
+    rows = key === 'manual' ? await loadManualRows(root) : await readJson(join(root, referenceFiles[key]));
     if (!Array.isArray(rows) || (['units', 'buildings'].includes(key) && rows.some(row =>
       !row || typeof row !== 'object' || Array.isArray(row)))) {
       throw new SyntaxError('Invalid reference rows');
@@ -386,15 +407,12 @@ export async function loadReference(root, key, manualIndex) {
   } catch (error) {
     if (error.code === 'ENOENT') return { missing: true, rows: [] };
     if (['units', 'buildings'].includes(key) && error instanceof SyntaxError) {
-      return { missing: false, rows: [], warning: `[${key}] Could not read ${referenceFiles[key]}: invalid data.` };
+      return { missing: false, rows: [], readError: true, warning: `[${key}] Could not read ${referenceFiles[key]}: invalid data.` };
     }
     throw error;
   }
   if (key === 'manual') {
-    rows = rows.flatMap(group => Array.isArray(group.units)
-      ? group.units.map(unit => ({ ...unit, race: group.race }))
-      : [group]).map((row, manual_index) => ({ ...row, manual_index }));
-    const { rows: units, warning } = await loadReference(root, 'units');
+    const { rows: units, warning, readError } = await loadReference(root, 'units');
     const warnings = warning ? [warning] : [];
     const duplicateIndices = new Set();
     const matched = new Map();
@@ -416,7 +434,8 @@ export async function loadReference(root, key, manualIndex) {
       const row = rows[manualIndex];
       return { ...notices, rows: row ? [row] : [], match: matched.get(manualIndex) };
     }
-    return { ...notices, missing: false, total: rows.length, rows: rows.filter(row => !matched.has(row.manual_index)) };
+    return { ...notices, ...(readError && { readError }), missing: false, total: rows.length,
+      rows: rows.filter(row => !matched.has(row.manual_index)) };
   }
   return { missing: false, rows };
 }

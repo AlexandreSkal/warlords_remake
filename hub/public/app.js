@@ -56,13 +56,14 @@ async function refreshFeedback() {
   document.querySelector('#pending').textContent = comments.filter(item => item.status === 'pending').length + ' pending';
 }
 
-function commentButton(path, field, label) {
+function commentButton(path, field, label, legacyPath) {
   return button('Comment', () => {
     activeTarget = target(path, field);
     form.reset();
     document.querySelector('#comment-error').textContent = '';
     document.querySelector('#comment-target').textContent = label;
-    const history = comments.filter(item => item.target.path === path && item.target.field === field);
+    const history = comments.filter(item =>
+      (item.target.path === path && item.target.field === field) || item.target.path === legacyPath);
     document.querySelector('#comment-history').replaceChildren(...history.map(item =>
       el('article', {}, el('small', {}, item.status + ' · ' + new Date(item.createdAt).toLocaleString()),
         el('p', {}, item.text), item.suggestion && el('p', {}, 'Suggested change: ' + item.suggestion))));
@@ -103,9 +104,9 @@ document.querySelector('#update').addEventListener('click', async event => {
   }
 });
 
-function heading(title, path, draft = false, field = null) {
+function heading(title, path, draft = false, field = null, legacyPath) {
   document.title = title + ' · Warlords Hub';
-  main.append(el('div', { class: 'page-heading' }, el('h1', {}, title), commentButton(path, field, title)));
+  main.append(el('div', { class: 'page-heading' }, el('h1', {}, title), commentButton(path, field, title, legacyPath)));
   if (draft) main.append(el('p', { class: 'draft' }, 'Draft'));
 }
 
@@ -170,17 +171,18 @@ function renderUnit(unit, race) {
     control.disabled = true;
     try {
       const [units, manual] = await Promise.all([api('/api/reference/units'), api('/api/reference/manual')]);
-      function option(key, row, position, source) {
+      function option(key, row, position, source, showSource = true) {
         const index = referenceIndex(key, row, position);
         const name = rowName(row, index, key);
-        return { name, label: name + ' · ' + referenceGroup(key, row) + ' · ' + source, source, row, key, index };
+        const label = name + ' · ' + referenceGroup(key, row) + (showSource ? ' · ' + source : '');
+        return { name, label, source, row, key, index };
       }
       const options = [
         ...units.rows.flatMap((row, position) => [
           option('units', row, position, datasets.units[0]),
           ...Object.entries(row.manual_by_race ?? {}).flatMap(([race, entry]) =>
             Number.isInteger(entry?.manual_index)
-              ? [option('manual', { ...entry, race }, entry.manual_index, 'Manual')] : []),
+              ? [option('manual', { ...entry, race }, entry.manual_index, 'Matched manual rows', false)] : []),
         ]),
         ...manual.rows.map(row => option('manual', row, row.manual_index, datasets.manual[0])),
       ];
@@ -192,7 +194,9 @@ function renderUnit(unit, race) {
       }
       const groups = new Map();
       options.forEach((option, index) => {
-        if (!groups.has(option.source)) groups.set(option.source, el('optgroup', { label: option.source }));
+        if (!groups.has(option.source)) {
+          groups.set(option.source, el('optgroup', { label: option.source, 'aria-label': option.source }));
+        }
         groups.get(option.source).append(el('option', { value: index }, option.label));
       });
       const selected = el('div');
@@ -297,12 +301,24 @@ function referenceTable(key, rows) {
   main.append(count, table);
 }
 
-async function referenceSounds(key, code) {
+async function referenceSounds(key, code, path) {
   const building = key === 'buildings';
   const params = new URLSearchParams(code ? { [building ? 'building' : 'unit']: code } : {});
-  const sounds = await api('/api/reference/sounds?' + params);
   const block = el('section', { class: 'panel', 'aria-labelledby': 'reference-sounds-title' },
-    el('h2', { id: 'reference-sounds-title' }, 'Sounds'));
+    el('div', { class: 'section-heading' }, el('h2', { id: 'reference-sounds-title' }, 'Sounds'),
+      commentButton(path, 'sounds', 'Sounds')));
+  const status = message => block.append(el('p', { role: 'status' }, message));
+  let sounds;
+  try {
+    sounds = await api('/api/reference/sounds?' + params);
+  } catch {
+    status('Could not load sounds.');
+    return block;
+  }
+  if (sounds.missing) {
+    status('Sound catalog not built (run build_sounds.py)');
+    return block;
+  }
   const audio = el('audio', { controls: '', preload: 'none', hidden: '' });
   const category = building ? 'sfx' : 'speech';
   const play = (file, label) => button(label, () => {
@@ -311,15 +327,24 @@ async function referenceSounds(key, code) {
     audio.play().catch(error => {
       if (error.name !== 'AbortError') announce('Unable to play ' + label + '.');
     });
-  });
-  const buttons = building
-    ? (sounds.building ? [play(sounds.building, 'Selection sound')] : [])
-    : Object.values(sounds.unit ?? {}).flat().map(file => {
+  }, { 'aria-label': 'Play ' + label });
+  const groups = [];
+  if (building && sounds.building) {
+    groups.push(el('div', { class: 'sound-buttons' }, play(sounds.building, 'Selection sound')));
+  }
+  for (const kind of ['Select', 'Order', 'Ready', 'Deathblow', 'Other']) {
+    const files = sounds.unit?.[kind.toLowerCase()];
+    if (!files?.length) continue;
+    const buttons = files.map(file => {
       const [, kind, number] = /^.{4}([a-z]+)(\d*)\.wav$/i.exec(file) ?? [];
       const label = kind ? kind.replace(/([a-z])([A-Z])/g, '$1 $2') : file;
       return play(file, label[0].toUpperCase() + label.slice(1) + (number ? ' ' + number : ''));
     });
-  block.append(buttons.length ? el('div', {}, list(buttons), audio) : el('p', {}, 'No sound found'));
+    groups.push(el('div', { role: 'group', 'aria-label': kind }, el('h3', {}, kind),
+      el('div', { class: 'sound-buttons' }, buttons)));
+  }
+  if (groups.length) block.append(...groups, audio);
+  else block.append(el('p', {}, 'No sound found'));
   return block;
 }
 
@@ -359,7 +384,8 @@ async function renderReference(key, index) {
     const path = match ? referencePath('units') + '#' + match.position : referencePath(key) + '#' + position;
     const manualField = match ? 'manual_by_race.' + row.race : null;
     main.append(link(manualDetail ? 'Manual rows' : label, referenceUrl(key)));
-    heading(rowName(row, position, key), path, false, manualField);
+    heading(rowName(row, position, key), path, false, manualField,
+      match ? referencePath('manual') + '#' + position : undefined);
     if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
     if (result.match) {
       const { name, code, position } = result.match;
@@ -371,7 +397,7 @@ async function renderReference(key, index) {
     if (key === 'units' || key === 'buildings' || manualDetail) {
       const code = manualDetail ? match?.code : row.code;
       const soundCode = typeof code === 'string' && key !== 'buildings' ? code.toUpperCase() : code;
-      main.append(await referenceSounds(key, soundCode));
+      main.append(await referenceSounds(key, soundCode, path));
     }
     for (const [field, value] of Object.entries(row)) {
       if (!visibleReferenceField(row, field)) continue;
@@ -383,17 +409,19 @@ async function renderReference(key, index) {
             Number.isInteger(manual_index) ? link('Open manual row', referenceUrl('manual', manual_index)) : null,
             el('dl', {}, Object.entries(stats).map(([name, stat]) =>
               el('div', {}, el('dt', {}, fieldLabel('manual', name)), el('dd', {}, display(stat))))));
-          main.append(section(group, path, field, content));
+          main.append(section(group, path, field + '.' + group, content));
         }
         continue;
       }
       if (field === 'raw' || field === 'raw_by_file') {
         const title = field === 'raw' ? 'Raw data' : 'Raw data by file';
         main.append(el('details', { class: 'panel' }, el('summary', {}, title),
-          commentButton(path, manualField ?? field, title), display(value)));
+          match ? null : commentButton(path, field, title), display(value)));
       } else {
         const content = key === 'units' && field === 'races' ? referenceGroup(key, row) : referenceValue(field, value);
-        main.append(section(fieldLabel(key, field), path, manualField ?? field, display(content)));
+        const title = fieldLabel(key, field);
+        main.append(match ? el('section', { class: 'panel' }, el('h2', {}, title), display(content))
+          : section(title, path, field, display(content)));
       }
     }
     return;
@@ -402,7 +430,7 @@ async function renderReference(key, index) {
   heading(label, referencePath(key));
   if (result.warning) main.append(el('p', { role: 'status' }, result.warning));
   if (rows.length) referenceTable(key, rows);
-  else if (!result.warning) {
+  else if (!result.readError) {
     if (absent) main.append(empty(file + ' is not available yet.'));
     else if (key === 'manual' && result.total > 0) main.append(empty('All manual rows matched.'));
     else main.append(empty('This file has no records yet.'));

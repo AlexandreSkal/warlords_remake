@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { cp, mkdtemp, rm, unlink } from 'node:fs/promises';
+import { cp, mkdtemp, rm, symlink, unlink, utimes, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,7 +8,7 @@ import { createInterface } from 'node:readline';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-test('the Hub serves only catalogued WAVs and tolerates an absent catalog', { timeout: 10_000 }, async () => {
+test('the Hub serves only available, catalogued WAVs and tolerates an absent catalog', { timeout: 10_000 }, async t => {
   const root = await mkdtemp(join(tmpdir(), 'warlords-sounds-'));
   const fixtures = new URL('../e2e/fixtures/reference/', import.meta.url);
   let server;
@@ -38,6 +38,7 @@ test('the Hub serves only catalogued WAVs and tolerates an absent catalog', { ti
     assert.equal(sound.headers.get('content-type'), 'audio/wav');
     assert.equal(Buffer.from(await sound.arrayBuffer()).toString('ascii', 0, 4), 'RIFF');
     for (const path of [
+      '/reference-sounds/speech/URESReady.wav',
       '/reference-sounds/speech/unlisted.wav',
       '/reference-sounds/sfx/URESSelect1.wav',
       '/reference-sounds/speech/../speech/URESSelect1.wav',
@@ -52,7 +53,22 @@ test('the Hub serves only catalogued WAVs and tolerates an absent catalog', { ti
       });
       assert.equal(status, 404, path);
     }
-    await unlink(join(root, 'sounds.json'));
+    await t.test('a listed symlink outside the sound directory returns 404',
+      { skip: process.platform === 'win32' }, async () => {
+        const outside = join(root, 'outside.wav');
+        await cp(join(root, 'sounds/speech/URESSelect1.wav'), outside);
+        await symlink(outside, join(root, 'sounds/speech/URESReady.wav'));
+        assert.equal((await fetch(origin + '/reference-sounds/speech/URESReady.wav')).status, 404);
+      });
+    const catalog = join(root, 'sounds.json');
+    await writeFile(catalog, '{}');
+    const future = new Date(Date.now() + 2000);
+    await utimes(catalog, future, future);
+    assert.equal((await fetch(origin + listed)).status, 404);
+    await unlink(catalog);
+    const absent = await fetch(origin + '/api/reference/sounds?building=BRC1');
+    assert.equal(absent.status, 200);
+    assert.deepEqual(await absent.json(), { unit: null, building: null, missing: true });
     assert.equal((await fetch(origin + listed)).status, 404);
     assert.equal((await fetch(origin + '/reference')).status, 200);
   } finally {

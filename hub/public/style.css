@@ -87,3 +87,5 @@ li > .knowledge-draft { margin-inline-start: .5rem; }
 .knowledge-toc { max-width: 75ch; }
 .knowledge-heading { margin-block: 1.25rem .5rem; }
 .knowledge-heading > :first-child { margin: 0; }
+.sound-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+audio { max-width: 100%; }

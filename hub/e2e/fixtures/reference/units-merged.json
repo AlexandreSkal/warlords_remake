@@ -6,6 +6,7 @@
     "manual_by_race": { "Rangers": { "name": "Moss Sentinel", "manual_index": 0 } },
     "file": "sentinel.arm",
     "files": ["sentinel.arm", "sentinel-alt.arm"],
+    "raw_by_file": { "sentinel-alt.arm": "0102" },
     "icon": "icons/units/sentinel.png"
   },
   { "name": "Meadow Strider", "code": "ACMS", "races": [] },

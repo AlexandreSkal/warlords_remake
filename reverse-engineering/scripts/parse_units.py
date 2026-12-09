@@ -119,11 +119,15 @@ def read_unit_races(text):
 
 def attach_manual(merged, manual_rows):
     manual = defaultdict(list)
+    reasons = Counter()
     for index, (race, row) in enumerate(manual_rows):
         is_titan = row.get("Type") == "Titan"
+        if is_titan and leading_int(row.get("Hits")) is None:
+            reasons["no hits"] += 1
+            print(f"[units] no hits {race} / {row['name']}: row={index}")
+            continue
         manual[is_titan, unit_key(race, "" if is_titan else row["name"])].append(index)
 
-    reasons = Counter()
     matched = {}
     for (is_titan, key), indexes in manual.items():
         race, _ = manual_rows[indexes[0]]
@@ -166,8 +170,6 @@ def match_titans(units, indexes, manual_rows):
         _, row = manual_rows[index]
         stats = {field: leading_int(row.get(FIELDS[field][1]))
                  for field in ("hits", "combat", "speed", "damage")}
-        if stats["hits"] is None:
-            continue
         candidates = [unit for unit in units if all(
             value is None or unit[field] == value for field, value in stats.items()
         )]
