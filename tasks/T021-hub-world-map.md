@@ -1,7 +1,7 @@
 ---
 id: T021
 title: World conquest map, regions and neutrals
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T021-hub-world-map
@@ -11,7 +11,7 @@ scope: [hub/public/pages/{world,map,campaign,neutral}.js, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -149,3 +149,22 @@ npm run validate-content (HUB_CONTENT_DIR set to the E2E fixtures)
   shared feedback target validator would need to recognize the neutral
   catalogue, which requires a server change beyond the route registration.
 
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (last
+round, small). Rebased on main (T019, T020, T022 merged; conflicts in
+`index.js`, `router.spec.js` and the systems fixtures resolved by the
+reviewer). pc-gamer: npm test 84/84, e2e 71/71, validate-content clean.
+critic-data approves; critic-ui requests changes. Fix:
+
+1. **Blocking - lost coverage:** add a third fixture region with
+   `map: null`; assert the heading "<name> (no map)", the text "No battle
+   map yet." and no "Comment on <name> map" button.
+2. e2e or unit case for a world with `regions: []` ("No regions yet.").
+3. Migration test: a comment on `maps.5` (past the end) becomes
+   `unresolved: true` with `legacy` equal to its target.
+4. e2e: an unresolved reference comment that matches a reference button
+   shows "Comment target unresolved.".
+5. `hub/server/world-route.js`: a malformed neutral JSON is skipped and
+   reported, not a 500 for the whole list; warn when the file `id`
+   differs from its folder.
+
+Neutral comment targets go to T031 (already recorded there).
