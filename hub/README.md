@@ -67,20 +67,34 @@ Comments are JSON files named `content/feedback/<id>.json`. Each holds one comme
 
 Design item paths are relative to `content/`. A null field targets the whole page or item. The `units` field on a race targets its roster, which is assembled from the unit files. Collection targets use logical paths such as `content/races/`. Reference targets use the logical path `reverse-engineering/extracted/<file>.json`, regardless of configuration, with `#<zero-based row index>` for an individual record. Manual unit indices use the flattened table order. Row indices identify the current file order and can shift when an extraction is regenerated. Reference feedback is stored alongside design feedback.
 
-Update saves a snapshot of the pending comment IDs and an ISO 8601 timestamp in
-`content/feedback/update-request.json`, then starts one `claude -p` process in
-the repository root. Set `CLAUDE_BIN` in the Hub service environment to
-override the default executable, `claude`. The HTTP response reports when
-the run starts and includes its log filename. An Update during a run returns
-HTTP 409. With no pending comments, Update reports that there is nothing to
-process.
+Update selects up to 20 of the oldest pending comments, saves their IDs and
+an ISO 8601 timestamp in `content/feedback/update-request.json`, then starts
+one `claude -p` process in the repository root. The response includes the log
+filename and the number of pending comments deferred to a later run. With
+no pending comments, Update reports that there is nothing to process.
 
-The process receives the comments as labeled, untrusted JSON via standard
-input. Its tools are Read, Glob, Grep, and Edit and Write scoped to
-`content/`. Bash, web tools, and MCP tools are disabled. Claude is instructed
-to edit only the targeted design JSON and set each handled comment to
-`done` with a new `updatedAt`. Reference and collection comments stay pending
-for manual review.
+An Update during a run returns HTTP 409. Pending work during the cooldown
+after a run returns HTTP 429 with a retry timestamp and a `Retry-After`
+header in seconds. Set `HUB_UPDATE_COOLDOWN_MS` in the Hub service environment
+to override the five-minute cooldown, or set it to zero to disable it.
+
+Set `CLAUDE_BIN` to override the default executable, `claude`. The process
+receives only `PATH`, `HOME`, `LANG`, `USER`, and any `XDG_*` variables. It
+receives the snapshot and comments through standard input, with the comments
+labeled as untrusted JSON. Claude is instructed to process only the snapshot
+IDs, edit only the targeted design JSON, and set each handled comment to
+`done` using the snapshot timestamp as `updatedAt`. Reference and collection
+comments stay pending for manual review.
+
+Read, Glob, and Grep are scoped to `content/`. Edit permission rules cover
+edits and writes under `content/races/`, `content/units/` and
+`content/worlds/`, plus JSON files directly in `content/feedback/`. Bash,
+web tools, and MCP tools are disabled.
+
+Each run is limited to 30 turns. Set `HUB_UPDATE_TIMEOUT_MS` to override the
+ten-minute timeout. On timeout, the Hub logs the event and sends SIGTERM,
+then sends SIGKILL one second later if the process has yet to close. The
+next run can start after the process closes and the cooldown expires.
 
 Each run writes stdout and stderr to a gitignored
 `hub/logs/update-<timestamp>-<run-id>.log` file. Changes are left uncommitted

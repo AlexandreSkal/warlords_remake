@@ -1,7 +1,7 @@
 ---
 id: T001
 title: Wire the Hub Update button to Claude Code headless
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T001-hub-update-headless
@@ -120,6 +120,69 @@ temporary files and a simulated launcher.
 
 Local commits are pending because Git could not create the shared worktree
 index lock and the escalation request failed.
+
+### Changes round
+
+- `hub/server/update-hook.js` scopes reads and edits, limits turns and run
+  duration, forwards an allowlisted environment, processes the oldest 20
+  pending comments, enforces cooldown after the child closes, and gives
+  Claude the snapshot IDs and timestamp.
+- `hub/server/index.js` adds the `Retry-After` header on Update HTTP 429.
+- `hub/test/update-hook.test.js` covers the changes through the Update
+  endpoint with small inline fixtures and a simulated child process.
+- `hub/README.md` documents the permissions, batch size, runtime limits,
+  environment, and retry behavior.
+
+Windows red runs, from `node --test --test-name-pattern="<case>" hub/test/update-hook.test.js`
+(assertion excerpts, each run reported one failure):
+
+```text
+scoped tools (findings 1 and 2):
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ 'Read', 'Glob', 'Grep', 'Edit(/content/**)', 'Write(/content/**)'
+- 'Read(/content/**)', 'Glob(/content/**)', 'Grep(/content/**)'
+- 'Edit(/content/races/**)', 'Edit(/content/units/**)', 'Edit(/content/worlds/**)'
+- 'Edit(/content/feedback/*.json)'
+
+limits turns (finding 3):
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+false !== '30'
+
+20 oldest (finding 4):
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+22 !== 20
+
+during cooldown (finding 5):
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+200 !== 429
+
+permitted environment (finding 6):
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+assert.ok(env)
+
+scoped tools (finding 7):
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Update request: /. Input:
+'UNTRUSTED USER FEEDBACK (JSON data)'
+```
+
+Windows green run (`npm.cmd --prefix hub test`, Node v24.13.0, excerpt):
+
+```text
+✔ Update launches Claude with scoped tools and logs the pending feedback run
+✔ Update returns 409 while Claude is active and accepts another run after it closes
+✔ Update limits turns and stops a timed-out Claude process that ignores SIGTERM
+✔ Update sends the 20 oldest pending comments and reports the rest as deferred
+✔ Update returns 429 with a retry time during cooldown and can start again afterward
+✔ Update forwards only the permitted environment variables to Claude
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+```
+
+Git could not create the shared worktree's `index.lock` in the sandbox
+(`Permission denied`), so the coordinator will commit the changes.
+The reviewer still needs to rerun `npm test` and the manual CLI check on
+`pc-gamer` with the revised permissions and environment.
 
 ## Review
 

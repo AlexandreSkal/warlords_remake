@@ -129,6 +129,9 @@ createServer(async (request, response) => {
       await body(request);
       const update = await onUpdateRequested({ timestamp: new Date().toISOString() }, {
         saveSnapshot: snapshot => writeJson(feedback, 'update-request.json', snapshot),
+      }).catch(error => {
+        if (error.status === 429) response.setHeader('Retry-After', error.retryAfter);
+        throw error;
       });
       return json(response, 200, update);
     }
