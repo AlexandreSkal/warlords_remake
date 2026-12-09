@@ -1,11 +1,9 @@
-import { emptyPage } from '../components/empty-page.js';
+import { catalogList, effectFields, fields, heroDetail } from './heroes.js';
 
-export default function render() {
-  emptyPage({
-    title: 'Profession',
-    subject: 'profession data',
-    path: 'content/heroes/professions/<profession>.json',
-    task: 'T020',
-    reference: 'hero-classes',
-  });
+export default function render({ profession }) {
+  return heroDetail('professions', profession, 'Profession', (record, data) => [
+    ...fields(record, effectFields),
+    catalogList('Classes', 'classes', data.classes.filter(item => item.profession === record.id),
+      '/heroes/classes/', 'heroes/classes/<class>/class.json', 'hero-classes'),
+  ]);
 }
