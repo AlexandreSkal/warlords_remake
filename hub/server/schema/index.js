@@ -37,15 +37,16 @@ function visitBuildingGates(buildings, roots, onCycle = () => {}) {
       return;
     }
     if (visited.has(value)) return;
-    tier = Math.max(tier, gate.level);
     const levels = list(buildings.get(gate.id)?.levels);
     const levelIndex = levels.findIndex(level => level?.level === gate.level);
+    if (levelIndex < 0) return;
+    tier = Math.max(tier, gate.level);
     active.add(value);
     list(levels[levelIndex]?.requires).forEach((requirement, index) =>
       visit(requirement, { id: gate.id, levelIndex, index }));
     const lower = levels.reduce((previous, level) =>
       positiveInteger(level?.level) && level.level < gate.level ? Math.max(previous, level.level) : previous, 0);
-    if (levelIndex >= 0 && lower) visit(gate.id + '@' + lower, source);
+    if (lower) visit(gate.id + '@' + lower, source);
     active.delete(value);
     visited.add(value);
   }

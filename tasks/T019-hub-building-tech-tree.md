@@ -1,7 +1,7 @@
 ---
 id: T019
 title: Building page with levels and race tech tree
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T019-hub-building-tech-tree
@@ -120,6 +120,75 @@ endpoint and race page, respectively.
 Git could not stage the resumed work in the sandbox. Creating
 `.git/worktrees/warlords-T019/index.lock` failed with `Permission denied`.
 The resumed changes and report are left in the worktree.
+
+### Last review changes
+
+- `hub/server/schema/index.js` counts only resolved building levels toward tier.
+- `hub/test/schema-v2.test.js` covers hero tags, published and draft costs,
+  shared research duplicates, symlink warnings, both cycle paths, unresolved
+  gates, and local building precedence. The old tier test now describes
+  resolved levels and unresolved gates.
+- `hub/public/pages/tech-tree.js` loads the tree in an independent async panel
+  with Retry, draws device-resolution edges inside the scrolling tiers, and
+  makes prerequisite destinations focusable.
+- `hub/public/pages/building.js` includes units that require the selected level
+  in Units unlocked.
+- `hub/e2e/building-tech-tree.spec.js` exercises horizontal scrolling, desktop
+  tiers and focus, Retry, unlocks, and precedence through both APIs. Small
+  fixtures add a local Ranger Post, a shared post with the same ID, and a
+  Sentinel that requires the Watch Hall and is produced at the Ranger Post.
+  The precedence tests confirm the existing rules in the validator,
+  `hub/server/tech-tree.js`, and the `hub/server/index.js` content endpoint.
+
+Failing output before the corresponding product changes:
+
+```text
+✖ derived tier uses resolved building levels and ignores unresolved gates and hero levels
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  8 !== 2
+ℹ fail 1
+
+desktop tree › tiers sit side by side and prerequisite links focus their destination
+Expected: "-1"
+unexpected value "null"
+
+desktop tree › the edge canvas uses the full scrolling width at device resolution
+Received: { "bitmapHeight": false, "bitmapWidth": false, "fullWidth": true }
+
+the tech tree retries a failed request in its own panel
+Expected: "Could not load the tech tree."
+Error: element(s) not found
+
+a level lists units that require it without being produced there
+Expected: visible
+Error: element(s) not found
+```
+
+The hero tag, cost, shared duplicate, cycle, and validator precedence
+checks passed on their first run. Windows denied file symlink creation,
+so the new symlink test skipped as intended.
+
+Passing output from `hub/`:
+
+```text
+npm test
+ℹ tests 79
+ℹ pass 76
+ℹ fail 0
+ℹ skipped 3
+
+npm run test:e2e
+1 skipped
+51 passed (39.2s)
+
+npm run validate-content
+{ "errors": [], "warnings": [], "validatedFiles": 10 }
+```
+
+The first parallel unit run hit a timing-sensitive Update hook assertion
+(`409 !== 200`), which passed on rerun. Git staging was blocked by
+`Permission denied` on `.git/worktrees/warlords-T019/index.lock`. The
+changes and report are left in the worktree.
 
 Reviewer (Claude), attempt 1, 2026-12-09: **request changes** (last
 round). Rebased on main (T030 merged). pc-gamer: npm test 70/70, e2e

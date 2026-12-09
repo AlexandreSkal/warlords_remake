@@ -93,7 +93,9 @@ function levelSelector(building, data, race) {
     const panel = el('div', { role: 'tabpanel', id: 'building-level-' + position,
       'aria-labelledby': tabs[position].id, tabindex: '0' });
     const costs = Object.entries(level.cost ?? {});
-    const unlocked = data.units.filter(unit => unit.race === race && unit.producedBy === building.id + '@' + level.level);
+    const gate = building.id + '@' + level.level;
+    const unlocked = data.units.filter(unit => unit.race === race &&
+      (unit.producedBy === gate || (Array.isArray(unit.requires) && unit.requires.includes(gate))));
     const clips = Array.isArray(level.animations) ? level.animations.map(clip => typeof clip === 'string' ? clip : clip?.name).filter(Boolean) : [];
     panel.append(levelModel(building, level, prefix + 'model', panel),
       entitySection(building, 'Animations', prefix + 'animations', clips.length ? list(clips) : null),

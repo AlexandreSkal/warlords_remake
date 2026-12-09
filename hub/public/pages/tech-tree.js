@@ -8,17 +8,19 @@ const types = { building: 'Building', research: 'Research', unit: 'Unit', hero: 
 
 function connections(graph, tiers, cards) {
   const canvas = el('canvas', { 'aria-hidden': 'true', class: 'tech-tree-connections' });
-  graph.prepend(canvas);
+  tiers.prepend(canvas);
   const desktop = matchMedia('(min-width: 701px)');
   const observer = new ResizeObserver(() => {
     if (!desktop.matches) return;
-    canvas.width = tiers.clientWidth;
-    canvas.height = tiers.scrollHeight;
+    const origin = canvas.getBoundingClientRect();
+    if (!origin.width || !origin.height) return;
+    canvas.width = Math.round(origin.width * devicePixelRatio);
+    canvas.height = Math.round(origin.height * devicePixelRatio);
     const context = canvas.getContext('2d');
     if (!context) return;
+    context.scale(canvas.width / origin.width, canvas.height / origin.height);
     context.strokeStyle = getComputedStyle(graph).color;
     context.globalAlpha = 0.5;
-    const origin = canvas.getBoundingClientRect();
     for (const { item, node } of cards.values()) {
       const end = item.getBoundingClientRect();
       for (const requirement of node.requires) {
@@ -47,7 +49,7 @@ function connections(graph, tiers, cards) {
 function treeView(nodes) {
   const style = el('style', {}, `
     .tech-tree-graph { position: relative; overflow-x: auto; }
-    .tech-tree-connections { position: absolute; inset: 0; pointer-events: none; }
+    .tech-tree-connections { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .tech-tree-tiers { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr);
       min-width: max-content; gap: 1.5rem; padding: 0 .75rem; }
     .tech-tree-tier { width: 15rem; }
@@ -67,7 +69,7 @@ function treeView(nodes) {
   const anchor = id => 'tech-node-' + id;
   for (const node of nodes) {
     const label = node.href ? link(node.label, node.href) : node.label;
-    const item = el('li', { class: 'tech-tree-node card', id: anchor(node.id) },
+    const item = el('li', { class: 'tech-tree-node card', id: anchor(node.id), tabindex: '-1' },
       el('strong', {}, label), el('p', {}, types[node.type] + (node.shared ? ' · Shared' : '')),
       node.requires.length ? el('div', {}, 'Requires', list(node.requires.map(id =>
         link(byId.get(id).label, '#' + anchor(id))))) : null,
@@ -81,8 +83,7 @@ function treeView(nodes) {
       el('h3', {}, 'Tier ' + tier), el('ul', { role: 'list' }, items))));
   const graph = el('div', { class: 'tech-tree-graph', tabindex: '0', role: 'group', 'aria-label': 'Tech tree dependencies' }, tiers);
   connections(graph, tiers, cards);
-  return el('section', { class: 'panel', 'aria-label': 'Tech tree by tier' },
-    el('h2', {}, 'Tech tree by tier'), style, graph);
+  return el('div', {}, style, graph);
 }
 
 function referencePanel(race) {
@@ -106,12 +107,15 @@ function referencePanel(race) {
 
 export default async function render({ race }) {
   const data = await api('/api/content');
-  if (!data.races.some(record => record.id === race) && data.races.length) return missing('Races', '/races');
+  const owner = data.races.find(record => record.id === race);
+  if (!owner && data.races.length) return missing('Races', '/races');
   if (!data.races.length) return emptyPage({ title: 'Tech tree', subject: 'race data',
     path: 'content/races/' + race + '/race.json', task: 'T019', reference: 'buildings' });
-  const tree = await api('/api/tech-tree?race=' + encodeURIComponent(race));
-  document.title = tree.race + ' tech tree · Warlords Hub';
-  main.append(el('h1', {}, tree.race + ' tech tree'), link(tree.race, '/races/' + race),
-    tree.nodes.length ? treeView(tree.nodes) : empty('No building levels or units recorded in content/races/' + race + '/.'),
-    referencePanel(tree.race));
+  document.title = owner.name + ' tech tree · Warlords Hub';
+  main.append(el('h1', {}, owner.name + ' tech tree'), link(owner.name, '/races/' + race),
+    asyncPanel('Tech tree by tier', null, async () => {
+      const { nodes } = await api('/api/tech-tree?race=' + encodeURIComponent(race));
+      return nodes.length ? treeView(nodes) : empty('No building levels or units recorded in content/races/' + race + '/.');
+    }, 'Could not load the tech tree.'),
+    referencePanel(owner.name));
 }
