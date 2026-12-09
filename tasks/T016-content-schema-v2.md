@@ -1,7 +1,7 @@
 ---
 id: T016
 title: Content schema v2 and validator
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T016-content-schema-v2
@@ -11,7 +11,7 @@ scope: [hub/server/schema/**, hub/server/reference-keys.js, hub/package.json, hu
 validation: [unit, e2e]
 critics: [critic-ui, critic-data, critic-gameplay]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -125,3 +125,38 @@ error and a missing shared-building reference after mutation.
   returns `null` when a row lacks the identity required by its dataset.
 - Git could not create the worktree’s `index.lock` in the sandbox.
   Changes are present in the worktree and have not been committed or pushed.
+
+Reviewer (Claude), attempt 1, 2026-12-09: **request changes**. Gates
+green on pc-gamer (npm test 49/49, e2e 20/20 x2, Python OK). critic-data
+and critic-gameplay request changes. Fix in this round:
+
+1. **Blocking - silent skip** (`read-content.js:37-38`): walk every
+   `*.json` under the design folders (skip `knowledge/`, `feedback/`,
+   `playtests/`). Warn "Unrecognised content file" for anything not read;
+   v1 paths (`races/*.json`, `units/**`, `worlds/**`) get "v1 layout,
+   migrated by T017". The CLI prints how many files it validated. Test:
+   a fixture with `races/humans.json` gets that warning.
+2. **Blocking - tier** (`index.js:13-18`): tier = max of the `producedBy`
+   level and every `requires` level, following each building level's own
+   `requires` through the race catalog (shared buildings included).
+   Report a requirement cycle as an error with its path. Tests:
+   producedBy only; a chain through another building raises the tier; a
+   cycle. Write the rule in a comment at the function and in
+   `hub/README.md` is not in scope, so put it in the task Report.
+3. Non-draft records (`draft !== true`) require the 5.4-5.6 fields: unit
+   `cost`, `buildTime`, `producedBy`, `stats.hits`, `stats.damage`; building
+   `levels[].level`, `cost`, `hits`; race `resources`. Drafts may omit
+   them. `hits` must be > 0. Test both cases.
+4. Unit and neutral-unit `abilities` are not checked against
+   `heroes/abilities/` (unit abilities like flying are not hero
+   abilities).
+5. World per Q6: one `world/world.json` and `world/maps/<map>/map.json`;
+   drop the `world/*/world.json` layouts. Reserved ids apply to
+   `world/maps/<id>` and `regions[].id`. Repeated `adjacent` entries fail.
+6. Warnings: a `bonuses[].vsTag` that no unit has; a cost in a resource the
+   race does not collect; a shared building error names the race once
+   (no duplicate paths).
+7. `validate-route.js`: an exception returns 500 with a generic message.
+
+Moved to later tasks (do not do now): reference-key uniqueness (T024),
+hero level cap checks (T020/T022), region connectivity and other nits.
