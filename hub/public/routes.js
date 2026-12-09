@@ -1,13 +1,27 @@
+import { raceUrl, unitUrl } from './urls.js';
+
+function redirectModels({ race, unit }, search) {
+  if (unit) return unitUrl({ race, id: unit }) + search + '#model';
+  const query = new URLSearchParams(search);
+  if (race) query.set('race', race);
+  return '/production/assets' + (query.size ? '?' + query : '');
+}
+
 export const routes = [
   ['home', /^\/$/],
-  ['design', /^\/design\/?$/],
-  ['legacy-races', /^\/design\/races\/?$/],
-  ['legacy-race', /^\/design\/races\/(?<race>[a-z0-9-]+)\/?$/],
-  ['legacy-unit', /^\/design\/races\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/?$/],
-  ['levels', /^\/levels(?:\/(?<world>[a-z0-9-]+))?\/?$/],
-  ['models', /^\/models(?:\/(?<race>[a-z0-9-]+)(?:\/(?<unit>[a-z0-9-]+))?)?\/?$/],
-  ['knowledge', /^\/knowledge(?:\/(?<article>[a-z0-9-]+))?\/?$/],
-  ['legacy-tasks', /^\/tasks(?:\/(?<task>T\d+))?\/?$/],
+  ['design', /^\/design\/?$/, (_, search) => '/design/vision' + search],
+  ['legacy-races', /^\/design\/races\/?$/, (_, search) => '/races' + search],
+  ['legacy-race', /^\/design\/races\/(?<race>[a-z0-9-]+)\/?$/,
+    ({ race }, search) => raceUrl({ id: race }) + search],
+  ['legacy-unit', /^\/design\/races\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/?$/,
+    ({ race, unit }, search) => unitUrl({ race, id: unit }) + search],
+  ['levels', /^\/levels(?:\/(?<world>[a-z0-9-]+))?\/?$/,
+    ({ world }, search) => '/world' + (world ? '/' + world : '') + search],
+  ['models', /^\/models(?:\/(?<race>[a-z0-9-]+)(?:\/(?<unit>[a-z0-9-]+))?)?\/?$/, redirectModels],
+  ['knowledge', /^\/knowledge(?:\/(?<article>[a-z0-9-]+))?\/?$/,
+    ({ article }, search) => '/guide' + (article ? '/' + article : '') + search],
+  ['legacy-tasks', /^\/tasks(?:\/(?<task>T\d+))?\/?$/,
+    ({ task }, search) => '/production/tasks' + (task ? '/' + task : '') + search],
   ['reference', /^\/reference(?:\/(?<dataset>[a-z0-9-]+)(?:\/(?<index>\d+))?)?\/?$/],
   ['reference-record', /^\/reference\/(?<dataset>[a-z0-9-]+)\/(?<key>[A-Za-z0-9-]+(?:\/[a-z0-9-]+)?)\/?$/],
   ['vision', /^\/design\/vision\/?$/],
@@ -34,7 +48,7 @@ export const routes = [
   ['systems', /^\/systems\/?$/],
   ['system', /^\/systems\/(?<system>economy|combat|progression)\/?$/],
   ['tasks', /^\/production\/tasks(?:\/(?<task>T\d+))?\/?$/],
-  ['production', /^\/production\/?$/],
+  ['production', /^\/production\/?$/, (_, search) => '/production/tasks' + search],
   ['feedback', /^\/production\/feedback\/?$/],
   ['playtests', /^\/production\/playtests(?:\/(?<playtest>[a-z0-9-]+))?\/?$/],
   ['assets', /^\/production\/assets\/?$/],

@@ -1,16 +1,17 @@
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
-import { open, readdir, readFile, realpath } from 'node:fs/promises';
+import { open, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { matchRoute } from '../public/routes.js';
+import { matchRoute, routes } from '../public/routes.js';
+import { buildingUrl, referenceUrl } from '../public/urls.js';
 import {
   addFeedback, loadContent, loadReference, loadTask, loadTasks,
   loadKnowledgeIndex, loadKnowledgePage, loadManualRows, loadReferenceSounds, readFeedback, referenceFiles, renderMarkdown,
   soundFileName, taskCategories, writeJson,
 } from './files.js';
-import { onUpdateRequested } from './update-hook.js';
+import { onUpdateRequested, selectUpdateBatch } from './update-hook.js';
 import { referenceKey } from './reference-keys.js';
 import { deriveTier } from './schema/index.js';
 import { validateRoute } from './validate-route.js';
@@ -62,7 +63,24 @@ async function body(request) {
   }
 }
 
-async function validTarget(target, loadedContent) {
+function referenceTarget(path) {
+  const match = /^reverse-engineering\/extracted\/([a-z-]+\.json)(?:#([a-z0-9/-]+))?$/i.exec(path);
+  if (!match) return null;
+  return { dataset: Object.keys(referenceFiles).find(key => referenceFiles[key] === match[1]), key: match[2] };
+}
+
+const referenceRows = dataset => loadReference(reference, dataset).then(result => result.rows);
+const manualRows = () => loadManualRows(reference);
+
+function memoizeLoad(load) {
+  const requests = new Map();
+  return key => {
+    if (!requests.has(key)) requests.set(key, load(key));
+    return requests.get(key);
+  };
+}
+
+async function validTarget(target, loadedContent, loadRows = referenceRows, loadManual = manualRows) {
   if (!target || typeof target.path !== 'string' ||
       (target.field !== null && (typeof target.field !== 'string' || !target.field || target.field.length > 200))) return false;
   const knowledgeTarget = /^knowledge\/([a-z0-9-]+)\.md$/.exec(target.path);
@@ -87,17 +105,22 @@ async function validTarget(target, loadedContent) {
     }
     return true;
   }
-  const match = /^reverse-engineering\/extracted\/([a-z-]+\.json)(?:#([a-z0-9/-]+))?$/i.exec(target.path);
+  const match = referenceTarget(target.path);
   if (match) {
-    const dataset = Object.keys(referenceFiles).find(key => referenceFiles[key] === match[1]);
+    const { dataset, key } = match;
     if (!dataset) return false;
-    const key = match[2];
     if (key === undefined) return target.field === null;
     const index = /^\d+$/.test(key) ? Number(key) : undefined;
     if (dataset === 'manual' && index === undefined) return false;
-    const { rows } = await loadReference(reference, dataset, index);
+    let rows;
+    try {
+      rows = dataset === 'manual' ? await loadManual() : await loadRows(dataset);
+    } catch (error) {
+      if (error.code === 'ENOENT') return false;
+      throw error;
+    }
     const matches = index === undefined ? rows.filter(row => referenceKey(dataset, row) === key) : [];
-    const row = index !== undefined ? rows[dataset === 'manual' ? 0 : index]
+    const row = index !== undefined ? rows[index]
       : matches.length === 1 ? matches[0] : undefined;
     if (!row) return false;
     const manualPrefix = 'manual_by_race.';
@@ -108,7 +131,7 @@ async function validTarget(target, loadedContent) {
       const manual = entry[group];
       if (!Number.isInteger(manual?.manual_index) || manual.manual_index < 0) return false;
       try {
-        const manualRow = (await loadManualRows(reference))[manual.manual_index];
+        const manualRow = (await loadManual())[manual.manual_index];
         return !!manualRow && typeof manualRow.name === 'string' &&
           manualRow.name === manual.name && manualRow.race === group;
       } catch (error) {
@@ -284,6 +307,28 @@ async function decisionIndex() {
     }));
 }
 
+const modelMetadata = new Map();
+
+async function readModelClips(file) {
+  const handle = await open(file, 'r');
+  try {
+    // GLB starts with a 12-byte header and the 8-byte JSON chunk header.
+    const header = Buffer.alloc(20);
+    const { bytesRead } = await handle.read(header, 0, header.length, 0);
+    const length = header.readUInt32LE(12);
+    if (bytesRead !== header.length || header.toString('ascii', 0, 4) !== 'glTF' ||
+        header.readUInt32LE(4) !== 2 || header.toString('ascii', 16) !== 'JSON' ||
+        !length || length > 16 * 1024 * 1024 || length > header.readUInt32LE(8) - header.length) {
+      return null;
+    }
+    const chunk = Buffer.alloc(length);
+    if ((await handle.read(chunk, 0, length, header.length)).bytesRead !== length) return null;
+    return (JSON.parse(chunk.toString('utf8')).animations ?? []).map(clip => clip.name);
+  } finally {
+    await handle.close();
+  }
+}
+
 async function modelGap(unit, root) {
   if (!unit.model) return { name: unit.name, race: unit.race, unit: unit.id, problem: 'No model' };
   const expected = Array.isArray(unit.animations) ? unit.animations
@@ -295,45 +340,56 @@ async function modelGap(unit, root) {
   const file = join(root, unit.path.replace(/unit\.json$/, 'model.glb'));
   try {
     if (await realpath(file) !== file) return gap('Model metadata unavailable');
-    const handle = await open(file, 'r');
-    try {
-      // GLB starts with a 12-byte header and the 8-byte JSON chunk header.
-      const header = Buffer.alloc(20);
-      const { bytesRead } = await handle.read(header, 0, header.length, 0);
-      const length = header.readUInt32LE(12);
-      if (bytesRead !== header.length || header.toString('ascii', 0, 4) !== 'glTF' ||
-          header.readUInt32LE(4) !== 2 || header.toString('ascii', 16) !== 'JSON' ||
-          !length || length > 16 * 1024 * 1024 || length > header.readUInt32LE(8) - header.length) {
-        return gap('Model metadata unavailable');
-      }
-      const chunk = Buffer.alloc(length);
-      if ((await handle.read(chunk, 0, length, header.length)).bytesRead !== length) return gap('Model metadata unavailable');
-      const animations = JSON.parse(chunk.toString('utf8')).animations ?? [];
-      const missing = expected.filter(name => !animations.some(clip => clip.name === name));
-      return missing.length ? gap('missing: ' + missing.join(', ')) : null;
-    } finally {
-      await handle.close();
+    const { mtimeMs } = await stat(file);
+    let entry = modelMetadata.get(file);
+    if (entry?.mtimeMs !== mtimeMs) {
+      entry = { mtimeMs, clips: readModelClips(file) };
+      modelMetadata.set(file, entry);
+      entry.clips.catch(() => {
+        if (modelMetadata.get(file) === entry) modelMetadata.delete(file);
+      });
     }
+    const clips = await entry.clips;
+    if (!clips) return gap('Model metadata unavailable');
+    const missing = expected.filter(name => !clips.includes(name));
+    return missing.length ? gap('missing: ' + missing.join(', ')) : null;
   } catch (error) {
     if (error.code === 'ENOENT') return gap('Model file missing');
     return gap('Model metadata unavailable');
   }
 }
 
+const changesHistory = new Map();
+const git = args => run('git', args, { cwd: content, timeout: 5000, windowsHide: true });
+
+async function readChanges(path, head) {
+  const { stdout } = await git(['--no-pager', 'log', '-n', '20', '--follow',
+    '--format=%aI%x00%s', head, '--', path]);
+  return stdout.trim().split(/\r?\n/).filter(Boolean).map(line => {
+    const [date, message] = line.split('\0');
+    return { date, message };
+  });
+}
+
 async function changesFor(path) {
   const { races, units } = await loadContent(content);
   if (![...races, ...units].some(record => record.path === path)) return null;
+  let head;
   try {
-    const { stdout } = await run('git', ['--no-pager', 'log', '-n', '20', '--follow',
-      '--format=%aI%x00%s', '--', path], { cwd: content, timeout: 5000, windowsHide: true });
-    return stdout.trim().split(/\r?\n/).filter(Boolean).map(line => {
-      const [date, message] = line.split('\0');
-      return { date, message };
-    });
+    head = (await git(['rev-parse', '--verify', '--quiet', 'HEAD'])).stdout.trim();
   } catch (error) {
-    if (error.code === 128 && error.stderr?.includes('not a git repository')) return [];
+    if (error.code === 1 || (error.code === 128 && error.stderr?.includes('not a git repository'))) return [];
     throw error;
   }
+  let entry = changesHistory.get(path);
+  if (entry?.head !== head) {
+    entry = { head, history: readChanges(path, head) };
+    changesHistory.set(path, entry);
+    entry.history.catch(() => {
+      if (changesHistory.get(path) === entry) changesHistory.delete(path);
+    });
+  }
+  return entry.history;
 }
 
 async function hubContent(dashboard) {
@@ -359,47 +415,40 @@ async function hubContent(dashboard) {
 
 async function inboxRows(comments) {
   const data = await loadContent(content);
-  const legacyRaces = new Set(data.races.map(race => race.path));
-  // Match the Update hook's eligibility and oldest-first batch order.
-  const designTarget = /^(?:races\/[a-z0-9-]+\/(?:race|hero|(?:units\/[a-z0-9-]+\/unit|buildings\/[a-z0-9-]+\/building))|world\/(?:world|maps\/[a-z0-9-]+\/map)|buildings\/shared\/[a-z0-9-]+\/building)\.json$/;
-  const batch = comments.filter(({ status, target }) => status === 'pending' && !target?.unresolved &&
-    (designTarget.test(target?.path) || legacyRaces.has(target?.path)))
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
-    .slice(0, 20);
+  const { batch } = selectUpdateBatch(comments, data.races.map(race => race.path));
   const batchIds = new Set(batch.map(comment => comment.id));
+  const loadRows = memoizeLoad(referenceRows);
+  const loadManual = memoizeLoad(manualRows);
+  const buildings = new Map(data.buildings.filter(building => building.race)
+    .map(building => [building.path, buildingUrl(building)]));
   return Promise.all(comments.map(async comment => {
     const { target } = comment;
-    const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data);
-    return { ...comment, orphaned, nextUpdate: batchIds.has(comment.id) };
+    const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data, loadRows, loadManual);
+    let targetUrl = buildings.get(target?.path);
+    const record = !orphaned && referenceTarget(target?.path);
+    if (record?.key && record.dataset !== 'manual' && /^\d+$/.test(record.key)) {
+      const key = uniqueReferenceKey(record.dataset, await loadRows(record.dataset), Number(record.key));
+      if (key) targetUrl = referenceUrl(record.dataset, key);
+    }
+    return { ...comment, orphaned, nextUpdate: batchIds.has(comment.id), targetUrl };
   }));
 }
 
+function uniqueReferenceKey(dataset, rows, index) {
+  const key = referenceKey(dataset, rows[index]);
+  return key && rows.filter(row => referenceKey(dataset, row) === key).length === 1 ? key : null;
+}
+
+const redirects = new Map(routes.filter(([, , redirect]) => redirect)
+  .map(([id, , redirect]) => [id, redirect]));
+
 async function movedPage({ id, params }, search) {
-  const { race, unit, world, task, article, dataset, index } = params;
-  const unitPath = '/races/' + race + '/units/' + unit;
-  const redirects = {
-    design: '/design/vision',
-    'legacy-races': '/races',
-    'legacy-race': '/races/' + race,
-    'legacy-unit': unitPath,
-    levels: '/world' + (world ? '/' + world : ''),
-    production: '/production/tasks',
-    'legacy-tasks': '/production/tasks' + (task ? '/' + task : ''),
-    knowledge: '/guide' + (article ? '/' + article : ''),
-  };
-  if (Object.hasOwn(redirects, id)) return redirects[id] + search;
-  if (id === 'models') {
-    if (unit) return unitPath + search + '#model';
-    const query = new URLSearchParams(search);
-    if (race) query.set('race', race);
-    return '/production/assets' + (query.size ? '?' + query : '');
-  }
+  if (redirects.has(id)) return redirects.get(id)(params, search);
+  const { dataset, index } = params;
   if (id === 'reference' && index !== undefined && dataset !== 'manual') {
     const result = await loadReference(reference, dataset);
-    const key = referenceKey(dataset, result?.rows[Number(index)]);
-    if (key && result.rows.filter(row => referenceKey(dataset, row) === key).length === 1) {
-      return '/reference/' + dataset + '/' + key + search;
-    }
+    const key = result && uniqueReferenceKey(dataset, result.rows, Number(index));
+    if (key) return referenceUrl(dataset, key) + search;
   }
   return null;
 }

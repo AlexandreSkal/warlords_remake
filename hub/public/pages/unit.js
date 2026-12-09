@@ -6,13 +6,14 @@ import { commentButton } from '../components/comments.js';
 import { entitySection, entityColumns, recordFields, appearsIn, changesPanel } from '../components/entity.js';
 import { modelPanel } from '../components/model-panel.js';
 import { unitReference } from '../components/unit-reference.js';
+import { buildingUrl, raceUrl } from '../urls.js';
 
 function statRows(unit, stats, prefix = 'stats') {
   return Object.entries(stats).flatMap(([key, value]) => {
     const field = prefix + '.' + key;
     if (value && typeof value === 'object' && !Array.isArray(value)) return statRows(unit, value, field);
-    return el('div', { class: 'stat', id: field }, el('dt', {}, field.slice(6)), el('dd', {}, display(value)),
-      commentButton(unit.path, field, unit.name + ' ' + field));
+    return el('div', { class: 'stat', id: field }, el('dt', {}, field.slice(6)),
+      el('dd', {}, display(value), ' ', commentButton(unit.path, field, unit.name + ' ' + field)));
   });
 }
 
@@ -23,7 +24,7 @@ function production(unit, buildings) {
     const [, id] = buildingGate;
     const building = buildings.find(record => record.id === id && record.race === unit.race);
     if (!building && buildings.some(record => record.id === id && !record.race)) return gate + ' (shared)';
-    return building ? link(gate, '/races/' + unit.race + '/buildings/' + id)
+    return building ? link(gate, buildingUrl(building))
       : el('span', { class: 'task-error' }, gate + ' · Unknown building');
   }
   return el('div', {},
@@ -37,12 +38,13 @@ function production(unit, buildings) {
 export default async function render({ race, unit: id }) {
   const data = await api('/api/content');
   const unit = data.units.find(record => record.race === race && record.id === id);
-  if (!unit && data.races.some(record => record.id === race)) return missing('Race', '/races/' + race);
+  const owner = data.races.find(record => record.id === race);
+  if (!unit && owner) return missing(owner.name, raceUrl(owner));
   if (!unit) return emptyPage({ title: 'Unit', subject: 'unit data',
     path: 'content/races/' + race + '/units/' + id + '/unit.json', task: 'T018', reference: 'units' });
   heading(unit.name, unit.path, unit.draft);
   main.append(modelPanel(unit));
-  const owner = data.races.find(record => record.id === race);
+  if (owner) main.prepend(link('Back to ' + owner.name, raceUrl(owner)));
   const buildings = data.buildings.filter(record => record.race === race || owner?.sharedBuildings?.includes(record.id));
   const stats = statRows(unit, unit.stats ?? {});
   main.append(entityColumns([

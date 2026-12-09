@@ -2,14 +2,13 @@ import { api } from '../api.js';
 import { el, empty, link, main } from '../dom.js';
 import { heading } from '../components/page.js';
 import { asyncPanel } from '../components/panel.js';
+import { raceUrl, unitUrl } from '../urls.js';
 
 function destination(path) {
   const unit = /^races\/([a-z0-9-]+)\/units\/([a-z0-9-]+)\/unit\.json$/.exec(path);
-  if (unit) return '/races/' + unit[1] + '/units/' + unit[2];
+  if (unit) return unitUrl({ race: unit[1], id: unit[2] });
   const race = /^races\/([a-z0-9-]+)\/race\.json$/.exec(path);
-  if (race) return '/races/' + race[1];
-  const building = /^races\/([a-z0-9-]+)\/buildings\/([a-z0-9-]+)\/building\.json$/.exec(path);
-  if (building) return '/races/' + building[1] + '/buildings/' + building[2];
+  if (race) return raceUrl({ id: race[1] });
   const hero = /^races\/([a-z0-9-]+)\/hero\.json$/.exec(path);
   if (hero) return '/races/' + hero[1] + '/hero';
   const guide = /^knowledge\/([a-z0-9-]+)\.md$/.exec(path);
@@ -33,7 +32,7 @@ function destination(path) {
 function commentRow(comment, names) {
   const path = comment.target?.path ?? '';
   const field = comment.target?.field;
-  const url = destination(path);
+  const url = comment.targetUrl ?? destination(path);
   const name = names.get(path) ?? (path || 'Unknown entity');
   const date = new Date(comment.createdAt);
   return el('tr', {},
@@ -53,12 +52,13 @@ export default function render() {
   main.append(asyncPanel('Comments', null, async () => {
     const [comments, data] = await Promise.all([api('/api/feedback?inbox=1'), api('/api/content')]);
     const names = new Map(Object.values(data).flat().map(record => [record.path, record.name]));
-    const filter = el('select', { 'aria-label': 'Comment status' },
+    const filter = el('select', {},
       ...[['', 'All comments'], ['pending', 'Pending'], ['done', 'Done'], ['orphaned', 'Orphaned']]
         .map(([value, label]) => el('option', { value }, label)));
     filter.value = new URLSearchParams(location.search).get('status') ?? '';
-    const search = el('input', { type: 'search', 'aria-label': 'Filter comments' });
-    const results = el('div', { 'aria-live': 'polite' });
+    const search = el('input', { type: 'search' });
+    const count = el('p', { role: 'status' });
+    const results = el('div');
     function show() {
       const query = search.value.trim().toLowerCase();
       const rows = comments.filter(comment => {
@@ -66,6 +66,7 @@ export default function render() {
         return (!filter.value || (filter.value === 'orphaned' ? comment.orphaned : filter.value === comment.status)) &&
           [names.get(path), path, field, comment.text].some(value => value?.toLowerCase().includes(query));
       });
+      count.textContent = rows.length + (rows.length === 1 ? ' comment' : ' comments');
       results.replaceChildren(rows.length ? el('div', { class: 'table-wrap inbox-table' },
         el('table', { 'aria-label': 'Feedback comments' },
           el('thead', {}, el('tr', {}, ['Entity', 'Field', 'Status', 'Date', 'Comment']
@@ -75,6 +76,7 @@ export default function render() {
     filter.addEventListener('change', show);
     search.addEventListener('input', show);
     show();
-    return el('div', {}, el('div', { class: 'actions' }, el('label', {}, 'Comment status ', filter), search), results);
+    return el('div', {}, el('div', { class: 'actions' }, el('label', {}, 'Comment status ', filter),
+      el('label', {}, 'Filter comments ', search)), count, results);
   }, 'Could not load feedback.'));
 }

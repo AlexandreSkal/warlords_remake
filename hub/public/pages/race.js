@@ -4,7 +4,7 @@ import { heading, missing } from '../components/page.js';
 import { emptyPage } from '../components/empty-page.js';
 import { entitySection, entityColumns, appearsIn, changesPanel } from '../components/entity.js';
 import { commentButton } from '../components/comments.js';
-import { raceUrl, unitUrl } from '../urls.js';
+import { buildingUrl, raceUrl, unitUrl } from '../urls.js';
 
 export default async function render({ race: id }) {
   const data = await api('/api/content');
@@ -24,14 +24,16 @@ export default async function render({ race: id }) {
     el('div', {}, el('h3', {}, 'Tier ' + tier), cards(units, unitUrl)));
   const buildings = data.buildings.filter(building => building.race === id || race.sharedBuildings?.includes(building.id));
   const buildingsList = buildings.map(building => building.race
-    ? link(building.name, raceUrl(race) + '/buildings/' + building.id)
+    ? link(building.name, buildingUrl(building))
     : building.name + ' (shared)');
   main.append(entityColumns([
     entitySection(race, 'Identity', 'description', el('div', {},
       el('p', {}, race.description || 'No description recorded.'),
       race.playstyle ? el('p', {}, race.playstyle) : null,
-      race.heroClasses?.length ? el('p', {}, 'Hero classes: ', race.heroClasses.map(hero => link(hero + ' ', '/heroes/classes/' + hero))) : null,
-      race.schools?.length ? el('p', {}, 'Magic schools: ', race.schools.map(school => link(school + ' ', '/magic/' + school))) : null)),
+      race.heroClasses?.length ? el('div', {}, el('h3', {}, 'Hero classes'),
+        list(race.heroClasses.map(hero => link(hero, '/heroes/classes/' + hero)))) : null,
+      race.schools?.length ? el('div', {}, el('h3', {}, 'Magic schools'),
+        list(race.schools.map(school => link(school, '/magic/' + school)))) : null)),
     entitySection(race, 'Economy', 'resources', race.resources ? display(race.resources) : null),
     entitySection(race, 'Roster', 'units', roster.length ? el('div', {}, roster) : null),
     entitySection(race, 'Buildings', null, buildingsList.length ? list(buildingsList) : null),
