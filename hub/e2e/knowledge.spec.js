@@ -3,17 +3,23 @@ import { expect, test } from './hub-fixture.js';
 test('a draft knowledge page links to headings and offers heading feedback at 375 px', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/knowledge');
+  await expect(page.getByRole('main').getByText('Draft', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Patrol rules' })).toBeVisible();
   await page.getByRole('link', { name: 'Patrol rules' }).click();
   const main = page.getByRole('main');
   await expect(main.getByText('Draft', { exact: true })).toBeVisible();
   const toc = main.getByRole('navigation', { name: 'On this page' });
   await expect(toc.getByRole('link')).toHaveText(['Patrol radius', 'Returning to camp']);
+  const heading = main.getByRole('heading', { name: 'Returning to camp' });
+  await expect(heading).toBeVisible();
+  await expect(heading).not.toBeInViewport();
   await toc.getByRole('link', { name: 'Returning to camp' }).click();
   await expect(page).toHaveURL(/#section-returning-to-camp$/);
-  const heading = main.getByRole('heading', { name: 'Returning to camp' });
   await expect(heading).toBeInViewport();
 
+  await page.goto('/knowledge/patrol-rules');
+  await expect(heading).toBeVisible();
+  await expect(heading).not.toBeInViewport();
   await page.goto('about:blank');
   await page.goto('/knowledge/patrol-rules#section-returning-to-camp');
   await expect(heading).toBeInViewport();

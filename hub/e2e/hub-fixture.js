@@ -16,6 +16,10 @@ export const test = base.extend({
     let exited;
     try {
       await cp(fixtures, root, { recursive: true });
+      // The Update hook resolves its log directory from the server module's location.
+      const isolatedHub = join(root, 'hub');
+      await Promise.all(['server', 'public', 'node_modules/three', 'package.json'].map(path =>
+        cp(join(hub, path), join(isolatedHub, path), { recursive: true })));
       const content = join(root, 'content');
       const tasks = join(root, 'tasks');
       let taskSymlink = true;
@@ -27,9 +31,10 @@ export const test = base.extend({
       }
 
       server = spawn(process.execPath, ['server/index.js'], {
-        cwd: hub,
+        cwd: isolatedHub,
         env: {
           ...process.env,
+          CLAUDE_BIN: join(root, 'claude-disabled'),
           HUB_HOST: '127.0.0.1',
           HUB_PORT: '0',
           HUB_CONTENT_DIR: content,
@@ -60,7 +65,7 @@ export const test = base.extend({
         lines.close();
         server.stdout.resume();
       }
-      await use({ baseURL, feedback: join(content, 'feedback'), taskSymlink });
+      await use({ baseURL, feedback: join(content, 'feedback'), logs: join(root, 'hub', 'logs'), taskSymlink });
     } finally {
       if (server) {
         server.kill();

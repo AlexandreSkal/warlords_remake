@@ -1,7 +1,7 @@
 ---
 id: T008
 title: Playwright end-to-end suite for the Hub
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T008-hub-playwright
@@ -134,6 +134,49 @@ Running 10 tests using 5 workers
 - Chromium Headless Shell 145.0.7632.6 (revision 1208) installed successfully on Windows using `install chromium --only-shell`. The CachyOS install and both Hub suites remain for reviewer verification.
 - The additional `python3 -m unittest` command in the workflow could not start because this Windows environment has no Python interpreter.
 - Git could not create the worktree's `index.lock` in the sandbox. The implementation and this report are present in the worktree for the coordinator to commit.
+
+### Changes round (attempt 1)
+
+- `hub/README.md` documents the reviewer-verified Chromium installation fallback for pc-gamer and the source of both pinned versions.
+- `hub/e2e/hub-fixture.js` runs a temporary copy of the Hub and its static assets, so the Update hook resolves logs inside the fixture tree. The child server overrides inherited `CLAUDE_BIN` with a missing path in that tree.
+- `hub/e2e/feedback.spec.js` checks the real Update endpoint's disabled launch and temporary log. The browser Update button still uses its stubbed request. The comment test seeds prior feedback, compares the directory before and after saving, then checks the new file.
+- `hub/e2e/knowledge.spec.js` checks the Draft badge on the index and establishes the heading's offscreen position before checking TOC navigation and direct fragment loading.
+- `hub/e2e/navigation.spec.js` checks `aria-current="page"` on each section link. `hub/e2e/tasks.spec.js` uses Tab to reach Closed and checks symlink exclusion on the board and both task API routes.
+- `hub/playwright.config.js` rejects focused tests in all environments.
+
+Windows red runs (output excerpts):
+
+```text
+npm run test:e2e -- --grep "fixture server disables"
+Error: expect(received).toBeDefined()
+Received: undefined
+1 failed
+
+npm run test:e2e -- --grep "saving a race comment"
+expect(others).toEqual([])
+Expected: []
+Received: ["9a907e70-a975-49fe-9994-6855e520485b.json"]
+1 failed
+```
+
+The isolation red run used an inherited missing executable as a safe control. Update returned 503 without the expected log filename. The green run passed with a different inherited missing executable, confirming the fixture override. Both red runs retained traces and the browser comment failure also retained a screenshot. Each focused green run reported `1 passed`.
+
+Windows full runs (Chromium Headless Shell used a worktree-local cache):
+
+```text
+npm test
+tests 30
+pass 29
+fail 0
+skipped 1
+
+npm run test:e2e
+Running 11 tests using 5 workers
+1 skipped
+10 passed (9.4s)
+```
+
+Windows skipped one file-symlink case in each suite. The reviewer can exercise the new API assertions on pc-gamer. The workflow's `python3 -m unittest` could not start because no Python interpreter is installed. Git staging failed with `index.lock: Permission denied`, so the changes and report are left in the current worktree for the coordinator.
 
 ## Review
 

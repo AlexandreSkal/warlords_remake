@@ -37,7 +37,9 @@ test('Closed opens with the keyboard when localStorage is unavailable', async ({
   await expect(closed).toBeVisible();
   await expect(card).toBeAttached();
   await expect(card).toBeHidden();
-  await closed.focus();
+  for (let press = 0; press < 20 && !(await closed.evaluate(el => el === document.activeElement)); press++) {
+    await page.keyboard.press('Tab');
+  }
   await expect(closed).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(card).toBeVisible();
@@ -45,9 +47,14 @@ test('Closed opens with the keyboard when localStorage is unavailable', async ({
   await expect(card).toBeHidden();
 });
 
-test('the task board hides symlinked tasks', async ({ page, hub }) => {
+test('the task board and API hide symlinked tasks', async ({ page, request, hub }) => {
   test.skip(!hub.taskSymlink, 'Windows does not grant file symlink creation');
   await page.goto('/tasks');
   await expect(page.getByRole('link', { name: /T098|External task/ })).toHaveCount(0);
   expect((await page.goto('/tasks/T098')).status()).toBe(404);
+  expect((await request.get('/api/tasks/T098')).status()).toBe(404);
+  const index = await request.get('/api/tasks');
+  expect(index.ok()).toBe(true);
+  const tasks = await index.json();
+  expect(tasks.map(task => task.id)).not.toContain('T098');
 });
