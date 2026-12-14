@@ -7,6 +7,7 @@ import { modelPanel } from '../components/model-panel.js';
 import { heading } from '../components/page.js';
 import { heroCatalog, missingContent, panel, recordLinks } from './heroes.js';
 import { referencePanel } from '../components/reference-panel.js';
+import { changesPanel } from '../components/changes.js';
 
 export default async function render({ race }) {
   const { raceHeroes } = await api('/api/content');
@@ -26,5 +27,6 @@ export default async function render({ race }) {
       commentButton(hero.path, null, hero.name + ' comments')),
     referencePanel(hero, 'hero-races'),
     panel('Design notes', link('Heroes and progression', '/guide/heroes-progression')),
+    changesPanel(hero),
   ]));
 }

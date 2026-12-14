@@ -1,7 +1,7 @@
 ---
 id: T026
 title: Design records: vision, decisions, change history
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T026-hub-design-records
@@ -120,6 +120,80 @@ skips across both suites require Windows symlink permissions.
   Scope or a follow-up task.
 - Git could not create the worktree's `index.lock` in the sandbox
   (`Permission denied`). Implementation and report are in the worktree.
+
+### Changes round
+
+- `hub/public/pages/decisions.js` awaits detail data, renders the shared
+  missing page on 404, encodes decision IDs, shows dates as `<time>`, and
+  places Changes alongside Record.
+- `hub/public/pages/{heroes,race-hero,school,spell}.js` mount Changes across
+  all eight record detail routes, including the five routes sharing
+  `heroDetail`. The Heroes and Magic indexes show rules backed by
+  `systems/`, outside the history allow-list.
+- `hub/server/{decisions,index}.js` and `hub/public/style.css` validate
+  date format and render paragraph-wrapped heading badges with distinct
+  borders. The decision route reuses the existing `escapeText` from
+  `index.js`. The equivalent helper in `files.js` is private and exporting
+  it would require editing a file outside Scope.
+- `hub/server/history.js` validates the top-level directory, caches by
+  canonical file path and HEAD, and returns 503 when the three Git slots
+  are occupied.
+- `hub/e2e/{design-records,heroes-magic}.spec.js`, the
+  `scout-patrol.md` fixture, and `hub/test/design-records.test.js` cover the
+  review findings. Both heading and list question links focus their
+  targets through the existing navigation code.
+
+#### Failing runs before the fixes
+
+```text
+Playwright decision breadcrumb: Expected "Patrol radius settled", received "Decisions"
+Playwright unknown decision: heading "Page not found", element(s) not found
+2 failed
+
+Playwright Changes placement: Expected 0 nested Changes regions, received 1
+Playwright spell and race hero: Changes region text "No recorded changes.", element(s) not found
+3 failed, 14 passed
+
+node --test test/design-records.test.js
+only public record directories expose history: 200 !== 404
+a burst receives 503 responses and can retry afterward: expected a busy response
+tests 4, pass 1, fail 3 (includes the failed parent test)
+
+Playwright decision log: time[datetime] for 2026-12-09, element(s) not found
+Playwright open badge: Expected "badge-open", received "draft"
+2 failed, 4 passed
+
+Playwright malformed date: Expected 0 matches for "soon", received 1
+1 failed
+```
+
+#### Passing runs
+
+```text
+node --test test/design-records.test.js
+tests 4, pass 4, fail 0
+
+npm test
+tests 89, pass 86, fail 0, skipped 3
+
+npm run test:e2e -- --workers=3
+91 passed, 2 skipped
+
+npm run validate-content
+{ "errors": [], "warnings": [], "validatedFiles": 10 }
+```
+
+The five skips require symlink permissions unavailable on this Windows
+machine. Reviewed the final Git diff and verified that all changed files
+decode as UTF-8 and retain their non-ASCII characters.
+
+#### Blockers
+
+- Git returned `Permission denied` while creating the worktree's
+  `index.lock` during staging. The changes and this report remain in
+  the worktree.
+
+## Review
 
 Reviewer (Claude), attempt 1, 2026-12-09: **request changes**. Rebased on
 main (T024 merged; `index.js` imports merged by the reviewer). pc-gamer:

@@ -194,7 +194,7 @@ async function serveReferenceSound(response, rawPath) {
   }
 }
 
-// Task file values go only into HTML text nodes. Link paths use validated filename IDs.
+// Use for HTML text nodes. Link paths use validated filename IDs.
 function escapeText(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
@@ -440,7 +440,7 @@ createServer(async (request, response) => {
         return json(response, 404, { error: 'Knowledge page not found' });
       }
       if (pathname === '/api/knowledge') return json(response, 200, await loadKnowledgeIndex(knowledge));
-      if (await decisionsRoute(pathname, { content, knowledge, response, json })) return;
+      if (await decisionsRoute(pathname, { content, knowledge, response, json, escapeText })) return;
       const route = matchRoute(pathname);
       const { id, params } = route;
       if (rawPath === pathname) {

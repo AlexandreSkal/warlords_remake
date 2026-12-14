@@ -3,6 +3,7 @@ import { entityColumns } from '../components/entity.js';
 import { display, el, link, main, valueText } from '../dom.js';
 import { fields, missingContent, pageTitle, panel } from './heroes.js';
 import { referencePanel } from '../components/reference-panel.js';
+import { changesPanel } from '../components/changes.js';
 import { schoolCatalog } from './school.js';
 
 export default async function render({ school, spell: id }) {
@@ -25,5 +26,6 @@ export default async function render({ school, spell: id }) {
   ], [
     referencePanel(spell, 'spells'),
     panel('Design notes', link('Magic', '/guide/magic')),
+    changesPanel(spell),
   ]));
 }

@@ -16,11 +16,12 @@ function parseDecision(id, source) {
   }));
   const title = fields.get('title')?.replace(/^(['"])(.*)\1$/, '$2');
   const status = fields.get('status');
+  const date = fields.get('date') ?? '';
   if (!title || !['open', 'decided'].includes(status)) return null;
   const list = key => /^\[(.*)\]$/.exec(fields.get(key))?.[1].split(',')
     .map(value => value.trim().replace(/^(['"])(.*)\1$/, '$2')).filter(Boolean) ?? [];
   return {
-    id, title, status, date: fields.get('date') ?? '',
+    id, title, status, date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '',
     knowledge: list('knowledge').filter(value => knowledgeRef.test(value)),
     affects: list('affects').filter(value => contentPath.test(value) && !/\/(?:\.|\.\.)$/.test(value)),
     html: renderMarkdown(source.slice(front[0].length)).html,
@@ -72,7 +73,7 @@ function questionText(html) {
   return html.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot);/g, (_, name) => entities[name]);
 }
 
-function withBadges(page, decisions) {
+function withBadges(page, decisions, escapeText) {
   const byAnchor = new Map();
   for (const decision of decisions) {
     for (const reference of decision.knowledge) {
@@ -82,22 +83,21 @@ function withBadges(page, decisions) {
       byAnchor.get(anchor).push(decision);
     }
   }
-  const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const html = visitQuestions(page.html, (markup, anchor, label, item) => {
     const linked = byAnchor.get(anchor) ?? [];
     const badges = linked.map(({ id, status, title }) =>
-      ` <a class="draft" href="/design/decisions/${id}">${status === 'decided' ? 'Decided' : 'Open'}: ${escape(title)}</a>`).join('')
-      || (item ? ' <span class="draft">Open</span>' : '');
-    if (!item) return markup + badges;
+      ` <a class="badge-${status}" href="/design/decisions/${id}">${status === 'decided' ? 'Decided' : 'Open'}: ${escapeText(title)}</a>`).join('')
+      || (item ? ' <span class="badge-open">Open</span>' : '');
+    if (!item) return badges ? markup + '<p>' + badges + '</p>' : markup;
     return '<li id="' + anchor + '">' + label + badges + (markup.endsWith('</li>') ? '</li>' : '');
   });
   return { ...page, html };
 }
 
-export async function decisionsRoute(pathname, { content, knowledge, response, json }) {
+export async function decisionsRoute(pathname, { content, knowledge, response, json, escapeText }) {
   if (pathname.startsWith('/api/knowledge/')) {
     const page = await loadKnowledgePage(knowledge, pathname.slice('/api/knowledge/'.length));
-    json(response, page ? 200 : 404, page ? withBadges(page, await loadDecisions(content))
+    json(response, page ? 200 : 404, page ? withBadges(page, await loadDecisions(content), escapeText)
       : { error: 'Knowledge page not found' });
     return true;
   }

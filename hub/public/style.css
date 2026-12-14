@@ -33,6 +33,15 @@ h2 { font-size: 1.4rem; }
 .page-heading { margin: .75rem 0 1.2rem; }
 .section-heading { margin-bottom: .75rem; }
 .draft { color: var(--accent); }
+.badge-decided, .badge-open {
+  display: inline-block;
+  max-width: 100%;
+  padding: .05em .5em;
+  border: 1px solid currentColor;
+  border-radius: .8em;
+  overflow-wrap: anywhere;
+}
+.badge-open { border-style: dashed; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem; margin-block: 1rem; }
 .panel, .card, .model-empty { background: var(--surface); border: 1px solid var(--border); border-radius: .55rem; padding: 1rem; }
 .panel { margin-block: .8rem; overflow-wrap: anywhere; }

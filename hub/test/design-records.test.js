@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { cp, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -25,6 +25,8 @@ test('history follows a renamed hero record and rejects paths outside content', 
   const oldPath = join(dirname(join(content, path)), 'trail-sign.json');
   await rename(join(content, path), oldPath);
   await writeFile(join(root, 'outside.md'), '# Outside\n');
+  await mkdir(join(content, 'feedback'));
+  await writeFile(join(content, 'feedback', 'internal.md'), '# Feedback\n');
   const git = (...args) => execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test',
     '-c', 'commit.gpgSign=false', ...args], { cwd: root, stdio: 'pipe' });
   git('init', '-q');
@@ -53,4 +55,22 @@ test('history follows a renamed hero record and rejects paths outside content', 
   for (const outside of ['../outside.md', join(root, 'outside.md'), '..\\outside.md', ':(top)outside.md', 'heroes/../outside.md']) {
     assert.equal((await history(outside)).status, 404, outside);
   }
+
+  await t.test('only public record directories expose history', async () => {
+    assert.equal((await history('feedback/internal.md')).status, 404);
+  });
+  await t.test('a new HEAD refreshes history for the same record', async () => {
+    await writeFile(join(content, path), '{"name":"Updated trail marker"}\n');
+    git('add', '-A');
+    git('commit', '-qm', 'Update trail marker');
+    const refreshed = await history(path);
+    assert.equal(refreshed.status, 200);
+    assert.equal((await refreshed.json())[0].message, 'Update trail marker');
+  });
+  await t.test('a burst receives 503 responses and can retry afterward', async () => {
+    const responses = await Promise.all(Array.from({ length: 20 }, () => history(path)));
+    assert.ok(responses.every(result => [200, 503].includes(result.status)));
+    assert.ok(responses.some(result => result.status === 503), 'expected a busy response');
+    assert.equal((await history(path)).status, 200);
+  });
 });
