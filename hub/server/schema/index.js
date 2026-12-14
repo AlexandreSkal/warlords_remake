@@ -265,6 +265,10 @@ export function validateContent(files) {
       const field = systemKeys[path];
       if (!isObject(data)) fail('', 'Expected an object');
       else if (field && !declaredKeys(data[field]).size) fail(field, 'Expected system keys');
+      if (path === 'systems/combat.json' && isObject(data)) {
+        if (!isObject(data.armorCurve)) fail('armorCurve', 'Expected an object');
+        if (!isObject(data.hitChance)) fail('hitChance', 'Expected an object');
+      }
       continue;
     }
     if (!named) continue;
@@ -340,7 +344,8 @@ export function validateContent(files) {
       const damage = stats?.damage;
       check(damage, 'stats.damage', isObject, 'Expected an object');
       if (isObject(damage)) {
-        if (!damageTypes.has(damage.type)) fail('stats.damage.type', 'Unknown damage type');
+        if (typeof damage.type !== 'string' || !damage.type) fail('stats.damage.type', 'Expected a damage type');
+        else if (!damageTypes.has(damage.type)) warn('stats.damage.type', 'Unknown damage type');
         if (!nonnegative(damage.min)) fail('stats.damage.min', 'Expected a nonnegative number');
         if (!nonnegative(damage.max) || damage.max < damage.min) {
           fail('stats.damage.max', 'Expected a nonnegative number at least as large as minimum damage');

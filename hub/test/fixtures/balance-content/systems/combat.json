@@ -1,0 +1,5 @@
+{
+  "armorModel": "flat", "minDamage": 1,
+  "hitChance": { "base": 0.5, "perSkill": 0, "min": 0, "max": 1 },
+  "tagBonuses": [{ "attackerTag": "archer", "vsTag": "mounted", "multiplier": 2 }]
+}

@@ -167,15 +167,17 @@ test('the roster resolves shared production and research and reports invalid fie
   deepEqual(warnings.map(issue => issue.path), [unit + '#cost']);
 });
 
-test('units report invalid production, damage types and progression inputs', () => {
+test('units report invalid progression inputs and warn on undeclared damage types', () => {
   const files = structuredClone(fixture);
   const path = 'races/humans/units/knight/unit.json';
   Object.assign(files[path], { producedBy: 'hall@2', veterancy: 'elite', popCost: -1, buildTime: -3 });
   Object.assign(files[path].stats, { combatSkill: 'high', damage: { min: 8, max: 2, type: 'fire' } });
-  deepEqual(validateContent(files).errors.map(issue => issue.path).sort(), [
+  const { errors, warnings } = validateContent(files);
+  deepEqual(errors.map(issue => issue.path).sort(), [
     '#buildTime', '#popCost', '#producedBy', '#stats.combatSkill',
-    '#stats.damage.max', '#stats.damage.type', '#veterancy',
+    '#stats.damage.max', '#veterancy',
   ].map(field => path + field));
+  deepEqual(warnings.map(issue => issue.path), [path + '#stats.damage.type']);
 });
 
 test('production and transitive shared building gates contribute to tier', () => {

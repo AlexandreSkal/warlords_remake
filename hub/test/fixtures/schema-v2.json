@@ -1,6 +1,10 @@
 {
   "systems/economy.json": { "resources": ["gold", "wood", "iron"] },
-  "systems/combat.json": { "damageTypes": ["slash"] },
+  "systems/combat.json": {
+    "damageTypes": ["slash"], "armorModel": "diminishing", "minDamage": 1,
+    "armorCurve": { "halfReduction": 50 },
+    "hitChance": { "base": 0.7, "perSkill": 0.05, "min": 0.2, "max": 0.95 }
+  },
   "races/humans/race.json": {
     "name": "Humans",
     "resources": { "primary": "gold", "secondary": ["wood", "iron"] },

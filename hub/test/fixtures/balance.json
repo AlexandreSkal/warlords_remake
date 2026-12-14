@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "armorModel": "flat", "minDamage": 1,
+    "hitChance": { "base": 0.5, "perSkill": 0, "min": 0, "max": 1 },
+    "tagBonuses": [{ "attackerTag": "archer", "vsTag": "mounted", "multiplier": 2 }]
+  },
+  "units": [
+    {
+      "id": "bow", "name": "Bow", "race": "guard", "derivedTier": 1,
+      "cost": { "gold": 3, "wood": 2 }, "attackInterval": 2, "tags": ["archer"],
+      "stats": { "hits": 20, "damage": { "min": 8, "max": 12, "type": "pierce" } }
+    },
+    {
+      "id": "rider", "name": "Rider", "race": "riders", "derivedTier": 1,
+      "cost": { "gold": 10 }, "tags": ["mounted", "scout"],
+      "stats": { "hits": 40, "armor": { "pierce": 4 }, "damage": { "min": 4, "max": 4, "type": "slash" } }
+    }
+  ]
+}

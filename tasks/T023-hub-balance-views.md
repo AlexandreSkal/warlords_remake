@@ -1,13 +1,13 @@
 ---
 id: T023
 title: Balance views
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T023-hub-balance-views
 depends_on: [T020, T022, T026]
 area: [hub]
-scope: [hub/public/components/{matrix,power-curve,counter-coverage,hero-vs-army}.js, hub/server/models/balance.js, hub/test/**, hub/e2e/**]
+scope: [hub/public/components/{matrix,power-curve,counter-coverage,hero-vs-army}.js, hub/server/models/**, hub/server/schema/**, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui, critic-gameplay]
 max_attempts: 2
@@ -33,7 +33,7 @@ routes, page contents and data shapes.
 
 ## Scope
 
-`hub/public/components/{matrix,power-curve,counter-coverage,hero-vs-army}.js`, `hub/server/models/balance.js`, `hub/test/**`, `hub/e2e/**`
+`hub/public/components/{matrix,power-curve,counter-coverage,hero-vs-army}.js`, `hub/server/models/**`, `hub/server/schema/**`, `hub/test/**`, `hub/e2e/**`
 
 ## Acceptance checks (tests first)
 
@@ -63,3 +63,91 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
   attack interval and cost itself.
 - Add `hub/server/models/**` and `hub/server/schema/**` to the scope.
 
+## Implementer report
+
+- `hub/server/models/{combat-model,progression-model,spell-model,balance}.js` and
+  `hub/server/schema/index.js` implement the analysis rules and validation.
+- `hub/server/balance-route.js` serves `GET /api/balance`. Registration in
+  `hub/server/index.js` adds one import and one dispatch line. The reviewer
+  can resolve conflicts on those lines.
+- `hub/public/components/{matrix,power-curve,counter-coverage,hero-vs-army}.js`
+  contain the renderers, including the unit matchups in `counter-coverage.js`
+  and the roster matrix in `power-curve.js`.
+- `hub/test/balance*.test.js`, `hub/test/fixtures/balance.json`,
+  `hub/test/fixtures/balance-content/**`, `hub/test/schema-v2.test.js`,
+  `hub/test/fixtures/schema-v2.json` and `hub/e2e/balance-views.spec.js`
+  cover the models, route, schema and phone layout with small fixtures.
+
+### Red runs before implementation
+
+```text
+node --test hub/test/balance-combat.test.js
+fail 2
+AssertionError: 18 !== 4
+AssertionError: 40 !== 10
+
+node --test hub/test/balance-levels.test.js
+fail 1
+AssertionError: Missing expected exception (RangeError).
+
+node --test hub/test/balance-schema.test.js
+fail 1
+actual:   ['races/guard/units/scout/unit.json#stats.damage.type']
+expected: ['systems/combat.json#armorCurve', 'systems/combat.json#hitChance']
+
+node --test hub/test/balance.test.js
+ERR_MODULE_NOT_FOUND: Cannot find module 'hub/server/models/balance.js'
+TypeError: counterCoverage is not a function
+TypeError: heroVsArmy is not a function
+TypeError: powerCurve is not a function
+TypeError: effectiveAgainst is not a function
+
+node --test hub/test/balance-route.test.js
+ERR_MODULE_NOT_FOUND: Cannot find module 'hub/server/balance-route.js'
+
+npm run test:e2e -- balance-views.spec.js
+Error: the Hub serves the damage matrix component
+Expected: true
+Received: false
+```
+
+### Passing runs from hub/
+
+```text
+npm test
+tests 110, pass 107, fail 0, cancelled 0, skipped 3
+
+npm run test:e2e
+105 passed, 2 skipped
+
+npm run validate-content
+{"errors":[],"warnings":[],"validatedFiles":10}
+```
+
+All three commands exited 0. Playwright used its Chromium headless shell
+installed within the worktree. The full runs retained the existing skips.
+The UTF-8 check passed across all changed files, and `git diff --check`
+passed.
+
+### Analysis choices and open items
+
+- The minimum damage floor applies to the armored average on a landed hit.
+  A matching unit bonus takes precedence over a global bonus for the same
+  target tag. Bonuses against different tags multiply. Negative armor
+  counts as zero for every model.
+- `attackInterval` is measured in seconds and defaults to 1 for earlier
+  records. Resources have equal weight in summed cost. Power is average
+  DPS dealt to enemy units multiplied by the unit's hits. The tier outlier flag compares
+  each unit against alternatives in its race and tier.
+- The hero table reads a tier-to-minimum-level map from `tierLevels` in
+  `systems/progression.json`. It reads an inclusive `heroShare: [min, max]`
+  fraction from the decided `design/decisions/hero-army-power.md`. Army
+  power sums one unit of each type in the same race and tier. Incomplete
+  combat, tier or decision inputs have explicit text states. The sample
+  band lives only in the test fixture.
+- The five destination page modules (`system.js`, `races.js`, `race.js`,
+  `unit.js` and `hero-class.js`) need scope approval for the calls that
+  mount the components. Playwright mounts the components in the existing
+  Hub shell and checks the results and overflow through named landmarks.
+- Git could not create the task worktree's `index.lock` inside the sandbox.
+  The verified changes and this report are in the worktree.
