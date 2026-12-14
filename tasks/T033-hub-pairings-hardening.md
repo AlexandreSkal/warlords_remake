@@ -1,7 +1,7 @@
 ---
 id: T033
 title: Pairings cleanup and Host header check
-status: todo
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T033-hub-pairings-hardening
@@ -34,3 +34,59 @@ Follow-ups from the T024 review.
   rejects `evil.example`, an empty Host and a mismatched IP.
 - e2e: an orphan fixture pairing shows in the report and Remove clears it.
 - Follow the `tdd` skill. No secrets in files.
+
+## Implementer report
+
+- `hub/server/host-check.js` and `hub/server/index.js` enforce the Host
+  allowlist before routing. `hub/README.md` documents the configuration.
+- `hub/server/comparisons.js` reports missing content paths and reference
+  keys through `GET /api/comparisons?orphaned` and removes stored orphans
+  through the existing POST. The query uses the existing API dispatch.
+- `hub/public/pages/reference-record.js` shows the report on Reference
+  record pages. That renderer is in scope. The library index uses a
+  different renderer outside the task scope.
+- `hub/test/host-check.test.js` checks allowed hosts with and without
+  ports and rejects invalid hosts before dispatch. The new
+  `hub/e2e/reference-orphaned-pairings.spec.js` uses
+  `hub/e2e/fixtures/reference-orphaned-pairings.json` and the worker option
+  in `hub/e2e/hub-fixture.js` to verify both removals, persistence after
+  reload, and preservation of a valid pairing.
+
+Failing runs before the fixes:
+
+```text
+node --test test/host-check.test.js
+✖ the Hub requires an allowed Host before dispatching requests
+AssertionError [ERR_ASSERTION]: "evil.example" at /
+200 !== 421
+
+npm.cmd run test:e2e -- reference-orphaned-pairings.spec.js
+Locator: getByRole('region', { name: 'Orphaned pairings' })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+1 failed
+```
+
+Passing runs on Windows using Node 24 and Chromium:
+
+```text
+node --test test/host-check.test.js
+1 passed, 0 failed
+
+npm.cmd run test:e2e -- reference-orphaned-pairings.spec.js
+1 passed (7.1s)
+
+npm.cmd test
+97 passed, 3 skipped, 0 failed
+
+npm.cmd run test:e2e
+100 passed, 2 skipped
+
+npm.cmd run validate-content
+{"errors":[],"warnings":[],"validatedFiles":10}
+```
+
+Git could not create the linked worktree's `index.lock` (permission
+denied). The changes are left in the worktree as requested. No push was
+attempted.

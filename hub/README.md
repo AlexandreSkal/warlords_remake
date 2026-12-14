@@ -17,6 +17,12 @@ npm test
 
 Dependency installation requires registry access or a populated npm cache. Once installed, the app and model viewer work offline.
 
+Every route checks the HTTP `Host` header to protect against DNS rebinding.
+The Hub accepts `localhost`, `127.0.0.1`, the machine hostname, and the
+machine's LAN IPv4 addresses, with an optional port. Set
+`HUB_ALLOWED_HOSTS=hub.example,studio.example` on the server to allow
+additional hostnames. Missing or unlisted hosts receive HTTP 421.
+
 ## Browser tests
 
 Run from `hub/` on Windows or Linux:
@@ -151,9 +157,12 @@ Each key is a path relative to `content/`, and its value is an array of
 
 - `GET /api/comparisons?path=<content-path>` returns the pairing array for
   an existing entity.
+- `GET /api/comparisons?orphaned` returns the `{ path, pair }` rows shown in
+  the **Orphaned pairings** section on Reference record pages.
 - `POST /api/comparisons` accepts JSON with `path` and exactly one of
   `add` or `remove`. The response is the updated array. An added key must
-  identify a unique record in the dataset allowed for the entity.
+  identify a unique record in the dataset allowed for the entity. A saved
+  pairing can be removed after its content file disappears.
 
 | Dataset | Stable key |
 |---|---|

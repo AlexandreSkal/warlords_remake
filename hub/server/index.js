@@ -22,6 +22,7 @@ import { comparisonsRoute } from './comparisons.js';
 import { decisionsRoute } from './decisions.js';
 import { historyRoute } from './history.js';
 import { loadSearchIndex } from './search-index.js';
+import { rejectUnlistedHost } from './host-check.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -431,8 +432,9 @@ async function movedPage({ id, params }, search) {
   return null;
 }
 
-createServer(async (request, response) => {
+createServer({ requireHostHeader: false }, async (request, response) => {
   try {
+    if (rejectUnlistedHost(request, response, json)) return;
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;

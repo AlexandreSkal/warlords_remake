@@ -46,13 +46,39 @@ async function readComparisons(directory) {
   }
 }
 
+async function orphanedComparisons(directory, content, reference) {
+  const comparisons = await readComparisons(directory);
+  const keysByDataset = new Map();
+  const orphaned = [];
+  for (const [path, pairs] of Object.entries(comparisons)) {
+    const dataset = await entityDataset(content, path);
+    if (dataset && !keysByDataset.has(dataset)) {
+      const result = await loadReference(reference, dataset);
+      if (result?.readError) throw new Error('Could not read reference dataset: ' + dataset);
+      const keys = new Set((result?.rows ?? []).map(row => referenceKey(dataset, row))
+        .filter(key => key !== null).map(key => dataset + ':' + key));
+      keysByDataset.set(dataset, keys);
+    }
+    for (const pair of new Set(pairs)) {
+      if (!keysByDataset.get(dataset)?.has(pair)) orphaned.push({ path, pair });
+    }
+  }
+  return orphaned;
+}
+
 export async function comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory }) {
   if (pathname !== '/api/comparisons' || !['GET', 'POST'].includes(request.method)) return false;
+  if (request.method === 'GET' && searchParams.has('orphaned') && !searchParams.has('path')) {
+    json(response, 200, await orphanedComparisons(directory, content, reference));
+    return true;
+  }
   const input = request.method === 'POST' ? await body(request) : { path: searchParams.get('path') };
   const { path, add, remove } = input ?? {};
   const dataset = await entityDataset(content, path);
   const invalid = () => json(response, 400, { error: 'Choose an existing entity and a reference record from its dataset.' });
-  if (!dataset) {
+  const removing = request.method === 'POST' && typeof path === 'string' &&
+    typeof remove === 'string' && add === undefined;
+  if (!dataset && !removing) {
     invalid();
     return true;
   }
@@ -74,6 +100,7 @@ export async function comparisonsRoute(request, response, pathname, searchParams
   const write = pendingWrite.then(async () => {
     if (await realpath(directory) !== directory) throw new Error('Invalid comparisons directory');
     const comparisons = await readComparisons(directory);
+    if (!dataset && (!Object.hasOwn(comparisons, path) || !comparisons[path].includes(remove))) return null;
     const current = comparisons[path] ?? [];
     const next = add === undefined ? current.filter(pair => pair !== remove) : [...new Set([...current, add])];
     if (next.length) comparisons[path] = next;
@@ -84,6 +111,8 @@ export async function comparisonsRoute(request, response, pathname, searchParams
     return sorted[path] ?? [];
   });
   pendingWrite = write.catch(() => {});
-  json(response, 200, await write);
+  const result = await write;
+  if (result === null) invalid();
+  else json(response, 200, result);
   return true;
 }
