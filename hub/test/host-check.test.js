@@ -40,7 +40,7 @@ test('the Hub requires an allowed Host before dispatching requests', { timeout: 
   const addresses = Object.values(networkInterfaces()).flat()
     .filter(({ family, internal }) => family === 'IPv4' && !internal)
     .map(({ address }) => address);
-  for (const host of ['localhost', '127.0.0.1', hostname(), ...addresses, 'HUB.test', 'studio.test']) {
+  for (const host of ['localhost', '127.0.0.1', hostname(), `${hostname()}.local`, ...addresses, 'HUB.test', 'studio.test']) {
     assert.equal(await status(host), 200, host);
     assert.equal(await status(`${host}:${port}`), 200, host);
   }

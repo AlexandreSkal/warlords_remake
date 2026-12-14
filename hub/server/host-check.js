@@ -1,6 +1,7 @@
 import { hostname, networkInterfaces } from 'node:os';
 
-const names = new Set(['localhost', '127.0.0.1', hostname(),
+const machine = hostname();
+const names = new Set(['localhost', '127.0.0.1', machine, machine + '.local',
   ...(process.env.HUB_ALLOWED_HOSTS ?? '').split(',').map(name => name.trim()).filter(Boolean),
 ].map(name => name.toLowerCase()));
 

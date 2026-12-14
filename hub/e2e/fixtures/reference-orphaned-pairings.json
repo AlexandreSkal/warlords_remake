@@ -1,4 +1,4 @@
 {
   "races/rangers/units/deleted/unit.json": ["units:URES"],
-  "races/rangers/units/sentinel/unit.json": ["units:REMOVED"]
+  "races/rangers/units/sentinel/unit.json": ["units:REMOVED", "units:VANISHED"]
 }

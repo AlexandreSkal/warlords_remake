@@ -1,7 +1,7 @@
 ---
 id: T033
 title: Pairings cleanup and Host header check
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T033-hub-pairings-hardening
@@ -90,6 +90,76 @@ npm.cmd run validate-content
 Git could not create the linked worktree's `index.lock` (permission
 denied). The changes are left in the worktree as requested. No push was
 attempted.
+
+### Final review round
+
+- `hub/server/comparisons.js` reports missing datasets separately from
+  orphaned pairs, uses own-property checks, and makes removal idempotent.
+- `hub/public/pages/reference.js` shows the report on `/reference` with
+  missing-data warnings, adjacent focus, and a live removal announcement.
+  `hub/public/pages/reference-record.js` renders the record only.
+- `hub/server/host-check.js` accepts the machine's `.local` name.
+  `hub/README.md` documents port-free allowlist entries and the updated
+  pairings API.
+- `hub/test/comparisons.test.js` and `hub/test/host-check.test.js` cover
+  missing datasets, repeat removal, own properties, and `.local`.
+  `hub/e2e/reference-orphaned-pairings.spec.js` and
+  `hub/e2e/reference-unavailable-pairings.spec.js` use the small JSON
+  fixtures of the same names under `hub/e2e/fixtures/`. They cover the
+  report location, missing data, Retry, failed Remove, and keyboard focus.
+
+Failing runs before the fixes (excerpts):
+
+```text
+node --test hub/test/comparisons.test.js
+✖ the orphan report skips unavailable datasets and still detects missing content
++ pair: 'units:REMOVED'
++ path: 'races/rangers/units/sentinel/unit.json'
+
+npm.cmd run test:e2e -- reference-unavailable-pairings.spec.js
+Locator: getByRole('region', { name: 'Orphaned pairings' }).getByText('Could not check units: reference data is missing.')
+Expected: visible
+Error: element(s) not found
+
+npm.cmd run test:e2e -- reference-orphaned-pairings.spec.js -g "appears once"
+Locator: getByRole('region', { name: 'Orphaned pairings' })
+Expected: 1
+Received: 0
+
+node --test hub/test/comparisons.test.js
+✖ repeating removal of a missing content pairing succeeds
++ status: 400
+- status: 200
+
+npm.cmd run test:e2e -- reference-orphaned-pairings.spec.js
+Expected: focused
+Received: inactive
+
+node --test hub/test/host-check.test.js
+✖ the Hub requires an allowed Host before dispatching requests
+421 !== 200
+```
+
+Passing runs on Windows:
+
+```text
+npm.cmd test
+ℹ pass 103
+ℹ fail 0
+ℹ skipped 3
+
+npm.cmd run test:e2e -- --reporter=dot
+2 skipped
+107 passed (1.0m)
+
+npm.cmd run validate-content
+{"errors":[],"warnings":[],"validatedFiles":10}
+```
+
+Git staging failed because the sandbox denied creation of the linked
+worktree's `index.lock`. The changes are left in the worktree.
+
+## Review
 
 Reviewer (Claude), attempt 1, 2026-12-14: **request changes** (last
 round). pc-gamer: npm test 100/100, e2e 102/102 x2; real data: LAN IP,
