@@ -33,3 +33,13 @@ Follow-ups from the T025 review (critic-architecture and critic-ui).
 - Behaviour unchanged: existing unit and e2e tests pass unchanged
   (except imports). The header shows Update status on every page (e2e).
 - Follow the `tdd` skill. No secrets in files.
+
+## From the T025 second review
+
+- The 2000-file cap counts only asset files, so feedback JSON cannot hide
+  real assets.
+- While an Update runs, say "This Update deferred N pending comments.".
+- Refresh the status on `visibilitychange`.
+- Status tests poll until `idle` instead of reading once (the cooldown
+  test failed once when runs were parallel).
+- An invalid `?race=` names the filter as the problem.

@@ -37,3 +37,9 @@ Follow-ups from the T026 review (critic-gameplay, critic-ui).
 - Unit tests for the anchor slug, reference check, schema fields.
 - e2e: stale reference warning, superseded link, affects link.
 - Follow the `tdd` skill. No secrets in files.
+
+## From the T026 second review
+
+- A cache hit in `history.js` does not take one of the 3 git slots.
+- One `changesPanel` (a second copy is in `components/entity.js`).
+- Reject impossible dates such as `2026-99-99`.

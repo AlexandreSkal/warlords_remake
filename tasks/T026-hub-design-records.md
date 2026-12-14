@@ -1,7 +1,7 @@
 ---
 id: T026
 title: Design records: vision, decisions, change history
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T026-hub-design-records

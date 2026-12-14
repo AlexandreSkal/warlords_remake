@@ -1,7 +1,7 @@
 ---
 id: T025
 title: Production section: tasks, Update status, playtests, assets
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T025-hub-production
