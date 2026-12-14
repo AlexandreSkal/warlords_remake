@@ -11,6 +11,19 @@ const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const logDirectory = join(root, 'hub', 'logs');
 let running = false;
 let nextRunAt = 0;
+let lastResult = null;
+let deferredCountForStatus = 0;
+let logFileForStatus = null;
+
+export function getUpdateStatus() {
+  return {
+    state: running ? 'running' : 'idle',
+    retryAfter: nextRunAt > Date.now() ? new Date(nextRunAt).toISOString() : null,
+    lastResult,
+    deferredCount: deferredCountForStatus,
+    logFile: logFileForStatus,
+  };
+}
 
 function duration(value, fallback, minimum) {
   if (!value?.trim()) return fallback;
@@ -62,6 +75,7 @@ ${payload}
   await mkdir(logDirectory, { recursive: true });
   const logPath = join(logDirectory, logFile);
   const log = await open(logPath, 'ax', 0o600);
+  logFileForStatus = logFile;
   try {
     const env = {};
     const inheritedKeys = ['PATH', 'HOME', 'LANG', 'USER',
@@ -77,12 +91,14 @@ ${payload}
     child.stdin?.on('error', error => console.error('Unable to send Update feedback:', error));
     await once(child, 'spawn');
     let killTimer;
+    let timedOut = false;
     const runTimer = setTimeout(() => {
+      timedOut = true;
       appendFile(logPath, `\nClaude Code timed out after ${timeoutMs} ms.\n`).catch(console.error);
       killTimer = setTimeout(() => child.kill('SIGKILL'), 1_000);
       child.kill('SIGTERM');
     }, timeoutMs);
-    child.once('close', async () => {
+    child.once('close', async code => {
       clearTimeout(runTimer);
       clearTimeout(killTimer);
       try {
@@ -92,6 +108,7 @@ ${payload}
         console.error(error);
         await appendFile(logPath, '\nContent validation failed. Check the server log.\n').catch(console.error);
       } finally {
+        lastResult = timedOut ? 'timeout' : code === 0 ? 'succeeded' : 'failed';
         nextRunAt = Date.now() + cooldownMs;
         running = false;
       }
@@ -141,7 +158,13 @@ export async function onUpdateRequested({ timestamp }, {
       });
     }
     await saveSnapshot?.(snapshot);
-    const logFile = await startClaude(snapshot, comments, launch, contentDirectory);
+    lastResult = null;
+    deferredCountForStatus = deferredCount;
+    logFileForStatus = null;
+    const logFile = await startClaude(snapshot, comments, launch, contentDirectory).catch(error => {
+      lastResult = 'failed';
+      throw error;
+    });
     const message = deferredCount
       ? `Update started. Pending comments deferred: ${deferredCount}.`
       : 'Update started.';

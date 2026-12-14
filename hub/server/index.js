@@ -18,6 +18,7 @@ import { buildingAsset, techTreeRoute } from './tech-tree.js';
 import { validateRoute } from './validate-route.js';
 import { heroMagicRoute } from './hero-magic.js';
 import { systemsRoute } from './models/systems-route.js';
+import { productionRoute } from './update-status.js';
 import { worldRoute } from './world-route.js';
 import { comparisonsRoute } from './comparisons.js';
 
@@ -466,6 +467,7 @@ createServer(async (request, response) => {
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;
     if (request.method === 'GET') {
+      if (await productionRoute(pathname, { content, response, json, searchParams })) return;
       const rawPath = request.url.split('?', 1)[0];
       if (/^\/reference-sounds[/\\]/.test(rawPath) || pathname.startsWith('/reference-sounds/')) {
         return await serveReferenceSound(response, rawPath);
