@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -79,6 +81,33 @@ test('the library skips symlinked assets and directories', async t => {
   }
   await symlink(join(content, 'real'), join(content, 'alias'), process.platform === 'win32' ? 'junction' : 'dir');
   assert.deepEqual((await list()).body.assets.map(asset => asset.path), ['real/picture.png']);
+});
+
+test('the asset library skips entries when the filesystem denies access', async t => {
+  const { content, put, list } = await fixture(t);
+  await put('visible.png');
+  await put('blocked.gltf', '{"asset":{"version":"2.0"}}');
+  await put('blocked-directory/hidden.png');
+  const { open, opendir } = fs;
+  const denied = code => Object.assign(new Error('Access denied'), { code });
+  const fileMock = t.mock.method(fs, 'open', (path, ...args) => {
+    if (path === join(content, 'blocked.gltf')) throw denied('EPERM');
+    return open(path, ...args);
+  });
+  const directoryMock = t.mock.method(fs, 'opendir', (path, ...args) => {
+    if (path === join(content, 'blocked-directory')) throw denied('EACCES');
+    return opendir(path, ...args);
+  });
+  syncBuiltinESMExports();
+  try {
+    const { status, body } = await list();
+    assert.equal(status, 200);
+    assert.deepEqual(body.assets.map(asset => asset.path), ['visible.png']);
+  } finally {
+    fileMock.mock.restore();
+    directoryMock.mock.restore();
+    syncBuiltinESMExports();
+  }
 });
 
 test('the asset library reports when the walk exceeds eight directory levels', async t => {

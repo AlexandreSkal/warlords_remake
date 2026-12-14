@@ -1,7 +1,7 @@
 ---
 id: T025
 title: Production section: tasks, Update status, playtests, assets
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T025-hub-production
@@ -65,6 +65,31 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
 - The shared header handler outside the task board lives in `hub/public/components/comments.js`, outside the task scope. Applying status behavior to the header on every page requires an authorized shared component change.
 - The asset scan identifies files by supported asset suffixes. Arbitrary or extensionless binaries are outside this detection. glTF validation covers model metadata and triangle accessors.
 - Windows fixtures exercised the test launch paths and asset scan. Review on pc-gamer can verify the real content and launcher.
+
+### Changes round (review items 1–7)
+
+- `hub/public/pages/tasks.js` refreshes the header pending count after an Update request, uses the shared success wording, announces deferred comments, and pauses polling while the document is hidden. `hub/server/update-hook.js` clears the previous result when a new run starts.
+- `hub/server/assets.js` caps the walk at eight directory levels and 2,000 files, caches the scan per content tree for ten seconds, caps model metadata at 1 MiB, and skips inaccessible entries. `hub/server/update-status.js` returns 400 for an invalid race filter. `hub/public/pages/assets.js` displays a warning when the scan is truncated.
+- `hub/e2e/{production,router}.spec.js` covers the header counter, 200/429/409 notices, running state, hidden polling, empty states and missing playtest. `hub/test/{assets,playtests,update-hook}.test.js` covers asset ownership, scan limits, caching, model validation, permissions, symlinks, race filtering, playtest rejection and Update result reset.
+
+#### Red
+
+The resumed WIP already included the fixes and most regression tests. To reproduce the failures, the current tests ran against the pre-fix product files from `2903f32` in a temporary copy.
+
+- Focused Playwright run, `4 failed`. At HTTP 200 the success notice was missing. At HTTP 429 and 409 the counter read `0 pending` instead of `1 pending`. Hidden polling made `1` status request, expected `0`.
+- Focused unit run, `4 failed`. Update returned `'succeeded'` while the new run was active, expected `null`. Both scan-limit tests received `undefined` for `truncated`, expected `true`. The metadata test could not read `body.assets` from the old array response.
+- Inaccessible entries, `1 failed`. The pre-fix scanner propagated `Error: Access denied` with code `EPERM` instead of returning the visible asset.
+
+#### Green
+
+- `npm test` — `tests 95, pass 92, fail 0, skipped 3`. The existing cooldown test returned 409 instead of 429 during a concurrent run and passed when the unit suite reran on its own.
+- `npm run test:e2e -- --workers=2` — `81 passed, 1 skipped`. Used a temporary Playwright Chromium install. Windows did not grant file symlink creation, so the asset symlink test exercised a directory junction and the task symlink e2e was skipped.
+- `npm run validate-content` — `errors: [], warnings: [], validatedFiles: 10`.
+
+#### Blockers and open questions
+
+- The branch already contains the review fixes in WIP commit `fe166f6`. Git returned `Permission denied` creating the worktree's `index.lock`. The additional asset permissions test and this report remain in the worktree.
+- Verification used fixtures on Windows. Real content and launcher verification remains for review on pc-gamer.
 
 Reviewer (Claude), attempt 1, 2026-12-09: **request changes**. pc-gamer:
 npm test 86/86, e2e 77/77 x3, validate-content OK, encoding clean. Real
