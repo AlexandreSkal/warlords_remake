@@ -76,3 +76,11 @@ Front matter fields (see `tasks/TEMPLATE.md`) drive review:
 - The Windows clone uses `pc-gamer:Projects/warlords` as `origin`.
 - Implementers push only their task branches. `main` is updated only on
   `pc-gamer` by the reviewer.
+
+## Usage limit
+
+Run Codex and the critics through the usage guard. It stops them when Codex
+or Claude reaches 60% of a usage window (exit code 75):
+
+    python agents/runner/usage_guard.py status
+    python agents/runner/usage_guard.py run --limit 60 -- codex exec ...
