@@ -1,7 +1,7 @@
 ---
 id: T027
 title: Hub search
-status: changes
+status: review
 implementer: codex
 reviewer: claude
 branch: codex/T027-hub-search
@@ -103,6 +103,78 @@ the generated WBC2 data.
 
 The sandbox denied Git access to create the worktree's `index.lock`. The
 implementation and report remain in the current worktree.
+
+### Final review round
+
+- `hub/server/search-index.js` uses qualified reference titles, skips malformed
+  records in the search reader, and encodes region query values.
+- `hub/public/components/search.js` ranks exact and prefix matches first within
+  each group, caps each group at eight options with the remaining count, and
+  places Reference last. Search status messages overlay the header and the
+  active option has an inset outline.
+- `hub/test/search-index.test.js`, `hub/test/fixtures/search-content/` and
+  `hub/test/fixtures/search-reference/` cover malformed race and unit JSON,
+  region URLs, and same-name buildings at two levels. `hub/e2e/search.spec.js`
+  covers grouped ranking and limits, phone layout, loading and HTTP 500, the
+  active outline, Escape, and slash inside the reference filter.
+
+Failing runs before the fixes (excerpts):
+
+```text
+node --test test/search-index.test.js
+  search distinguishes reference buildings by level
+  + title: 'Crystal Mine'
+  - title: 'Crystal Mine (level 1)'
+  + title: 'Crystal Mine'
+  - title: 'Crystal Mine (level 2)'
+
+npm run test:e2e -- e2e/search.spec.js -g ranks
+  Expected: "Units"
+  Received: "Reference"
+  1 failed
+
+node --test --test-name-pattern malformed test/search-index.test.js
+  SyntaxError: Expected property name or '}' in JSON at position 2 (line 2 column 1)
+  ℹ fail 1
+
+node --test --test-name-pattern encodes test/search-index.test.js
+  + '/world/world?region=river&hill#east'
+  - '/world/frontier?region=river%26hill%23east'
+  ℹ fail 1
+
+npm run test:e2e -- e2e/search.spec.js
+  search works by keyboard and fits the phone viewport
+    Expected: 169.125
+    Received: 190.125
+  search announces loading and an index error without opening results
+    Expected: "Loading..."
+    Received: ""
+  2 failed, 3 passed
+```
+
+Passing full suites on Windows:
+
+```text
+npm test
+  ℹ tests 103
+  ℹ pass 100
+  ℹ fail 0
+  ℹ cancelled 0
+  ℹ skipped 3
+
+npm run test:e2e
+  2 skipped
+  104 passed (58.0s)
+
+npm run validate-content
+  {"errors":[],"warnings":[],"validatedFiles":10}
+```
+
+The first full unit run timed out in `a new Update clears the previous result
+while running` during the parallel browser run. The full unit suite passed
+when rerun on its own. The sandbox denied creation of the worktree's
+`index.lock` during staging, so the fixes, fixtures, and report remain in the
+worktree.
 
 Reviewer (Claude), attempt 1, 2026-12-14: **request changes** (last
 round). pc-gamer: npm test 86/86, e2e 88/88 x2; real data: `/`, "knight"
