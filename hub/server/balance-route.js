@@ -30,7 +30,9 @@ async function heroBand(root) {
   if (!match) return null;
   const min = Number(match[1]);
   const max = Number(match[2]);
-  return min >= 0 && min <= max && max <= 1 ? { min, max } : null;
+  const armySize = Number(/^armySize:[ \t]*(\d+)[ \t]*\r?$/m.exec(front)?.[1]);
+  return min >= 0 && min <= max && max <= 1 && Number.isSafeInteger(armySize) && armySize > 0
+    ? { min, max, armySize } : null;
 }
 
 export async function balanceRoute(response, query, { content, hubContent, json }) {

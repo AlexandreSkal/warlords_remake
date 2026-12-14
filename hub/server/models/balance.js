@@ -7,7 +7,9 @@ function totalCost(unit) {
 
 function dps(rules, attacker, defender) {
   const interval = attacker.attackInterval ?? 1;
-  if (!attacker.stats?.damage || !defender.stats || !Number.isFinite(interval) || interval <= 0) return null;
+  const hits = defender.stats?.hits;
+  if (!attacker.stats?.damage || !Number.isFinite(hits) || hits <= 0 ||
+      !Number.isFinite(interval) || interval <= 0) return null;
   const damage = combatOutcome(rules, attacker, defender).expectedDamage;
   return Number.isFinite(damage) ? damage / interval : null;
 }
@@ -51,7 +53,9 @@ export function counterCoverage(rules, units, race) {
         return { counter, gain: average(gains) };
       });
       const best = candidates.filter(row => row.gain > 0).sort((a, b) => b.gain - a.gain)[0];
-      return { kind, threat, counter: best?.counter ?? null, status: best ? 'Covered' : 'No counter' };
+      const computable = candidates.some(row => row.gain !== null);
+      const status = best ? 'Covered' : computable ? 'No counter' : 'Insufficient combat data';
+      return { kind, threat, counter: best?.counter ?? null, status };
     }));
 }
 
@@ -65,7 +69,7 @@ function combatPower(rules, unit, targets) {
 export function powerCurve(rules, units) {
   const points = units.map(unit => ({
     unit, cost: totalCost(unit),
-    power: combatPower(rules, unit, units.filter(target => target.race !== unit.race)),
+    power: combatPower(rules, unit, units),
   })).filter(point => Number.isFinite(point.cost) && point.cost > 0 && point.power !== null);
   return points.map(point => {
     const dominated = points.some(other => other.unit.race === point.unit.race &&
@@ -100,9 +104,9 @@ export function heroVsArmy(rules, units, hero, progression, band) {
       const powers = units.filter(unit => unit.race === hero.race && unit.derivedTier === tier)
         .map(unit => combatPower(rules, unit, targets));
       armies.set(tier, powers.length && powers.every(power => power !== null)
-        ? powers.reduce((total, power) => total + power, 0) : null);
+        ? average(powers) : null);
     }
-    const army = armies.get(tier);
+    const averageUnitPower = armies.get(tier);
     const stats = { ...hero.stats };
     for (const key of ['hits', 'combatSkill']) {
       if (Number.isFinite(stats[key])) {
@@ -110,11 +114,14 @@ export function heroVsArmy(rules, units, hero, progression, band) {
       }
     }
     const power = combatPower(rules, { ...hero, stats }, targets);
-    const share = power !== null && army > 0 ? power / (power + army) : null;
+    // Simultaneous attackers scale combined DPS and total hits by their count.
+    const equivalentUnits = power !== null && averageUnitPower > 0
+      ? Math.sqrt(power / averageUnitPower) : null;
+    const armySize = band?.armySize ?? null;
+    const share = equivalentUnits !== null && armySize > 0
+      ? equivalentUnits / (equivalentUnits + armySize) : null;
     let status = 'Insufficient combat or tier data';
-    if (share !== null) status = band
-      ? share >= band.min && share <= band.max ? 'Within band' : 'Outside band'
-      : 'No decided target band';
-    return { level, xp: xpForLevel(xpCurve, level), tier, power, army, share, status };
+    if (share !== null) status = share >= band.min && share <= band.max ? 'Within band' : 'Outside band';
+    return { level, xp: xpForLevel(xpCurve, level), tier, power, averageUnitPower, equivalentUnits, armySize, share, status };
   });
 }

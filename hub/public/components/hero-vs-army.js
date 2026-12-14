@@ -10,12 +10,12 @@ export function heroVsArmy(id) {
       band ? el('p', {}, 'Target hero share ' + percent(band.min) + ' to ' + percent(band.max) + '. ',
         link('Balance decision', '/design/decisions/hero-army-power'))
         : empty('No decided target band in content/design/decisions/hero-army-power.md.'),
-      el('p', {}, 'Army power is the sum for one unit of each type in the race and tier. Hero share uses combined hero and army power.'),
+      el('p', {}, 'Power is mean expected DPS against enemy units multiplied by hits. Equivalent units = ?(hero power / mean unit power in the race and tier). Hero share = equivalent units / (equivalent units + army size).'),
       series.filter(hero => hero.rows.length).map(({ name, rows }) => el('section', { 'aria-label': name },
         el('h3', {}, name), balanceTable(name + ' by level',
-          ['Level', 'XP', 'Tier', 'Hero power', 'Army power', 'Hero share', 'Status'],
-          rows.map(({ level, xp, tier, power, army, share, status }) =>
+          ['Level', 'XP', 'Tier', 'Hero power', 'Equivalent units', 'Army size', 'Hero share', 'Status'],
+          rows.map(({ level, xp, tier, power, equivalentUnits, armySize, share, status }) =>
             [String(level), balanceNumber(xp), balanceNumber(tier), balanceNumber(power),
-              balanceNumber(army), percent(share), status])))));
+              balanceNumber(equivalentUnits), balanceNumber(armySize), percent(share), status])))));
   });
 }

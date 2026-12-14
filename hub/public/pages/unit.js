@@ -1,5 +1,6 @@
+import { effectiveAgainst } from '../components/counter-coverage.js';
 import { api } from '../api.js';
-import { main, el, link, list, display, empty } from '../dom.js';
+import { main, el, link, list, display } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { emptyPage } from '../components/empty-page.js';
 import { commentButton } from '../components/comments.js';
@@ -53,7 +54,7 @@ export default async function render({ race, unit: id }) {
     ...recordFields(unit, { tags: 'Tags', bonuses: 'Bonuses', cost: 'Cost' }),
     entitySection(unit, 'Production', 'producedBy', production(unit, buildings)),
     ...recordFields(unit, { abilities: 'Abilities', upgrades: 'Upgrades', veterancy: 'Veterancy', notes: 'Notes' }),
-    entitySection(unit, 'Effective against', null, empty('Combat matchups are planned in T023.')),
+    effectiveAgainst(unit),
     appearsIn(unit, data.worlds, data.maps),
   ], [
     el('section', { class: 'panel', 'aria-label': 'Comments' }, el('h2', {}, 'Comments'),

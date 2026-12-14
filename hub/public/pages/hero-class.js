@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { link } from '../dom.js';
+import { heroVsArmy } from '../components/hero-vs-army.js';
 import { fields, heroDetail, missingContent, panel, recordLinks } from './heroes.js';
 
 export default async function render({ class: id }) {
@@ -16,7 +16,7 @@ export default async function render({ class: id }) {
       panel('Allowed races', races.length ? recordLinks(races, content.races, '/races/') : missing()),
       panel('Allowed schools', record.schools?.length ? recordLinks(record.schools, magic.schools, '/magic/')
         : missing()),
-      panel('Hero vs army', link('Planned in T023', '/production/tasks/T023')),
+      heroVsArmy(id),
     ];
   });
 }

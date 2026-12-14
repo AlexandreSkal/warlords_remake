@@ -75,7 +75,7 @@ export function costPowerCurve() {
     if (!points.length) return empty('No units have cost, hits and comparable combat data.');
     const tiers = [...new Set(points.map(({ unit }) => unit.derivedTier))].sort((a, b) => a - b);
     return el('div', {},
-      el('p', {}, 'Power is mean expected DPS against enemy units multiplied by hits. A dominated unit costs at least as much as another unit in its race and tier for less power, or costs more for equal power.'),
+      el('p', {}, 'Power is mean expected DPS against the same roster of targets for every race, multiplied by hits. A dominated unit costs at least as much as another unit in its race and tier for less power, or costs more for equal power.'),
       tiers.map(tier => {
         const group = points.filter(({ unit }) => unit.derivedTier === tier);
         const label = 'Tier ' + tier;

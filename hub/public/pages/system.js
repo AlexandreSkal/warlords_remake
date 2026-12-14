@@ -1,3 +1,4 @@
+import { damageMatrix } from '../components/matrix.js';
 import { api } from '../api.js';
 import { display, el, empty, link, main } from '../dom.js';
 import { designNotes } from '../components/design-notes.js';
@@ -62,5 +63,5 @@ export default function render({ system: id }) {
   const { name } = systems.find(system => system.id === id);
   document.title = name + ' · Warlords Hub';
   main.append(el('h1', { class: 'page-heading' }, name),
-    entityColumns([systemRules(id)], [referencePanel(id), designNotes('/systems/' + id, primaryArticles[id])]));
+    entityColumns([systemRules(id), ...(id === 'combat' ? [damageMatrix()] : [])], [referencePanel(id), designNotes('/systems/' + id, primaryArticles[id])]));
 }

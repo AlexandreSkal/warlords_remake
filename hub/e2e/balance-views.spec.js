@@ -11,16 +11,11 @@ test('the damage matrix scrolls inside its own keyboard-accessible region on a p
     json: { units, values: units.map(() => units.map(() => 0.8)) },
   }));
   await page.goto('/systems/combat');
-  // Mount the component independently until its destination page is in scope.
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'Combat', level: 1 })).toBeVisible();
-  await main.evaluate(async node => {
-    const { damageMatrix } = await import('/components/matrix.js');
-    node.append(damageMatrix());
-  });
   const section = main.getByRole('region', { name: 'Effective damage matrix' });
   const scroll = section.getByRole('region', { name: 'Matchup table scroll area' });
   await expect(scroll.getByRole('table')).toContainText('0.8');
+  await expect(section.getByText('Assumption: a missing attack interval is treated as 1 s.')).toBeVisible();
   expect(await scroll.evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
   await scroll.focus();
   await expect(scroll).toBeFocused();
@@ -70,11 +65,7 @@ for (const view of [
     await page.goto(view.path);
     const main = page.getByRole('main');
     await expect(main.getByRole('heading', { name: view.heading, level: 1 })).toBeVisible();
-    await main.evaluate(async (node, { module, component, arg }) => {
-      const exports = await import('/components/' + module + '.js');
-      node.append(exports[component](arg));
-    }, view);
-    const section = main.getByRole('region', { name: view.label }).last();
+    const section = main.getByRole('region', { name: view.label });
     await expect(section.getByRole(view.role ?? 'cell', { name: view.text, exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });

@@ -1,3 +1,4 @@
+import { counterCoverage } from '../components/counter-coverage.js';
 import { api } from '../api.js';
 import { main, el, cards, link, empty, list, display } from '../dom.js';
 import { heading, missing } from '../components/page.js';
@@ -42,7 +43,7 @@ export default async function render({ race: id }) {
       ? cards([hero], () => raceUrl(race) + '/hero')
       : empty('No race hero in content/races/' + id + '/hero.json. See T020.')),
     appearsIn(race, data.worlds, data.maps),
-    entitySection(race, 'Counter coverage', null, empty('Combat matchups are planned in T023.')),
+    counterCoverage(id),
   ], [
     el('section', { class: 'panel', 'aria-label': 'Comments' }, el('h2', {}, 'Comments'),
       commentButton(race.path, null, race.name + ' comments')),

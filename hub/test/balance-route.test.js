@@ -8,7 +8,7 @@ test('balance API returns design matchups and handles missing design rules', asy
   const content = fileURLToPath(new URL('../e2e/fixtures/content/', import.meta.url));
   const units = [{
     name: 'Scout', race: 'rangers', cost: { gold: 10 },
-    stats: { damage: { min: 10, max: 10, type: 'piercing' } },
+    stats: { hits: 10, damage: { min: 10, max: 10, type: 'piercing' } },
   }];
   const run = content => balanceRoute(null, new URLSearchParams('view=matrix'), {
     content, hubContent: async () => ({ units }), json: (_, status, body) => ({ status, body }),
@@ -24,10 +24,10 @@ test('hero API reads a decided band from design records', async () => {
   const { units } = JSON.parse(readFileSync(new URL('./fixtures/balance.json', import.meta.url), 'utf8'));
   const result = await balanceRoute(null, new URLSearchParams('view=hero&id=warden'), {
     content: fileURLToPath(new URL('./fixtures/balance-content/', import.meta.url)),
-    hubContent: async () => ({ units, races: [], raceHeroes: [units[0]] }),
+    hubContent: async () => ({ units, races: [], raceHeroes: [{ ...units[0], stats: { ...units[0].stats, hits: 2000 } }] }),
     json: (_, status, body) => ({ status, body }),
   });
   assert.equal(result.status, 200);
-  assert.deepEqual(result.body.band, { min: 0.4, max: 0.6 });
+  assert.deepEqual(result.body.band, { min: 0.4, max: 0.6, armySize: 10 });
   assert.deepEqual(result.body.series[0].rows.map(({ status }) => status), ['Within band', 'Outside band']);
 });
