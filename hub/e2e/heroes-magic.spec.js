@@ -38,6 +38,7 @@ test('School lists mastery levels and links to spells', async ({ page }) => {
   const main = page.getByRole('main');
   await expect(main.getByRole('region', { name: 'Mastery levels' }).getByText('2')).toBeVisible();
   await expect(main.getByRole('link', { name: 'Veil' })).toHaveAttribute('href', '/magic/mist/spells/veil');
+  await expect(main.getByRole('region', { name: 'Changes' }).getByText('No recorded changes.')).toBeVisible();
   await fitsPhone(page);
 });
 
@@ -50,6 +51,7 @@ test('Spell shows its target, mastery effects, VFX and reference', async ({ page
   await expect(main.getByRole('region', { name: 'VFX' }).getByText('veil.glb')).toBeVisible();
   await expect(main.getByRole('region', { name: 'WBC2 reference' }).getByRole('link', { name: 'Browse Spells' }))
     .toHaveAttribute('href', '/reference/spells');
+  await expect(main.getByRole('region', { name: 'Changes' }).getByText('No recorded changes.')).toBeVisible();
   await fitsPhone(page);
 });
 
@@ -57,6 +59,7 @@ test('Race hero shows base stats, race abilities and model animation status', as
   await page.goto('/races/rangers/hero');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'Ranger Champion', level: 1 })).toBeVisible();
+  await expect(main.getByRole('region', { name: 'Changes' }).getByText('No recorded changes.')).toBeVisible();
   await expect(main.getByRole('region', { name: 'Base stats' }).getByText('24')).toBeVisible();
   await expect(main.getByRole('region', { name: 'Race abilities' }).getByRole('link', { name: 'Trail Mark' }))
     .toHaveAttribute('href', '/heroes/abilities/trail-mark');
@@ -87,6 +90,7 @@ for (const [url, title, region, value, role] of heroDetails) {
     await page.goto(url);
     const main = page.getByRole('main');
     await expect(main.getByRole('heading', { name: title, level: 1 })).toBeVisible();
+    await expect(main.getByRole('region', { name: 'Changes' }).getByText('No recorded changes.')).toBeVisible();
     const section = main.getByRole('region', { name: region, exact: true });
     await expect(role ? section.getByRole(role, { name: value })
       : section.getByText(value, { exact: false })).toBeVisible();

@@ -1,8 +1,6 @@
 import { createServer } from 'node:http';
-import { execFile } from 'node:child_process';
 import { open, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
-import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { matchRoute, routes } from '../public/routes.js';
 import { buildingUrl, referenceUrl } from '../public/urls.js';
@@ -21,10 +19,11 @@ import { systemsRoute } from './models/systems-route.js';
 import { productionRoute } from './update-status.js';
 import { worldRoute } from './world-route.js';
 import { comparisonsRoute } from './comparisons.js';
+import { decisionsRoute } from './decisions.js';
+import { historyRoute } from './history.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
-const run = promisify(execFile);
 const shell = join(publicRoot, 'index.html');
 const tasks = resolve(process.env.HUB_TASKS_DIR || join(hub, '../tasks'));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
@@ -196,7 +195,7 @@ async function serveReferenceSound(response, rawPath) {
   }
 }
 
-// Task file values go only into HTML text nodes. Link paths use validated filename IDs.
+// Use for HTML text nodes. Link paths use validated filename IDs.
 function escapeText(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
@@ -365,39 +364,6 @@ async function modelGap(unit, root) {
   }
 }
 
-const changesHistory = new Map();
-const git = args => run('git', args, { cwd: content, timeout: 5000, windowsHide: true });
-
-async function readChanges(path, head) {
-  const { stdout } = await git(['--no-pager', 'log', '-n', '20', '--follow',
-    '--format=%aI%x00%s', head, '--', path]);
-  return stdout.trim().split(/\r?\n/).filter(Boolean).map(line => {
-    const [date, message] = line.split('\0');
-    return { date, message };
-  });
-}
-
-async function changesFor(path) {
-  const { races, units } = await loadContent(content);
-  if (![...races, ...units].some(record => record.path === path)) return null;
-  let head;
-  try {
-    head = (await git(['rev-parse', '--verify', '--quiet', 'HEAD'])).stdout.trim();
-  } catch (error) {
-    if (error.code === 1 || (error.code === 128 && error.stderr?.includes('not a git repository'))) return [];
-    throw error;
-  }
-  let entry = changesHistory.get(path);
-  if (entry?.head !== head) {
-    entry = { head, history: readChanges(path, head) };
-    changesHistory.set(path, entry);
-    entry.history.catch(() => {
-      if (changesHistory.get(path) === entry) changesHistory.delete(path);
-    });
-  }
-  return entry.history;
-}
-
 async function hubContent(dashboard) {
   const data = await loadContent(content);
   const catalogs = new Map(data.races.map(race => [race.id, new Map(data.buildings
@@ -476,10 +442,7 @@ createServer(async (request, response) => {
         return json(response, 404, { error: 'Knowledge page not found' });
       }
       if (pathname === '/api/knowledge') return json(response, 200, await loadKnowledgeIndex(knowledge));
-      if (pathname.startsWith('/api/knowledge/')) {
-        const page = await loadKnowledgePage(knowledge, pathname.slice('/api/knowledge/'.length));
-        return json(response, page ? 200 : 404, page ?? { error: 'Knowledge page not found' });
-      }
+      if (await decisionsRoute(pathname, { content, knowledge, response, json, escapeText })) return;
       const route = matchRoute(pathname);
       const { id, params } = route;
       if (rawPath === pathname) {
@@ -514,10 +477,7 @@ createServer(async (request, response) => {
       if (pathname === '/api/content') return json(response, 200, await hubContent(searchParams.has('dashboard')));
       if (/^\/api\/tech-tree(?:\/reference)?$/.test(pathname) || (pathname.startsWith('/model-assets/') && buildingAsset.test(pathname.slice('/model-assets/'.length)))) return await techTreeRoute(response, pathname, searchParams, { content, reference, serve, json });
       if (pathname.startsWith('/api/systems/')) return await systemsRoute(response, pathname, { content, reference, json });
-      if (pathname === '/api/changes') {
-        const changes = await changesFor(searchParams.get('path'));
-        return json(response, changes ? 200 : 404, changes ?? { error: 'Unknown entity' });
-      }
+      if (pathname === '/api/changes') return await historyRoute(response, searchParams, content, json);
       if (pathname === '/api/feedback') {
         const comments = await readFeedback(feedback);
         return json(response, 200, searchParams.has('inbox') ? await inboxRows(comments) : comments);

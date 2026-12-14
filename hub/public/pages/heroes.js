@@ -3,6 +3,7 @@ import { display, el, link, list, main } from '../dom.js';
 import { emptyPage } from '../components/empty-page.js';
 import { entityColumns } from '../components/entity.js';
 import { referencePanel } from '../components/reference-panel.js';
+import { changesPanel } from '../components/changes.js';
 
 export const heroCatalog = () => api('/api/hero-magic/heroes');
 
@@ -62,6 +63,7 @@ export async function heroDetail(group, id, title, sections) {
   main.append(entityColumns(sections(record, data), [
     referencePanel(record, reference),
     panel('Design notes', link('Heroes and progression', '/guide/heroes-progression')),
+    changesPanel(record),
   ]));
 }
 
