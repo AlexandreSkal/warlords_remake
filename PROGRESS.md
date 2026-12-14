@@ -6,6 +6,9 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-08)
 
+- **GitHub origin** (2026-12-14): Warlords history is published at
+  https://github.com/AlexandreSkal/warlords_remake. The gaming PC tracks
+  `origin/main` and can push over SSH.
 - **Reverse engineering of the reference game (WBC2)** is set up and most
   game data is extracted. Everything regenerates from `game-files/wbc2/`
   with the commands in `reverse-engineering/README.md`. Generated data lives
