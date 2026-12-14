@@ -33,6 +33,14 @@ class Readings(unittest.TestCase):
     def test_claude_without_numbers_is_unknown(self):
         with self.assertRaises(guard.UsageUnknown):
             guard.parse_claude('Please sign in')
+        with self.assertRaises(guard.UsageUnknown):
+            guard.parse_claude('Current session: 15% used')
+
+    def test_claude_rejects_a_reading_that_ran_as_a_prompt(self):
+        self.assertEqual(guard.parse_claude_result(json.dumps({'num_turns': 0, 'result': CLAUDE}))['session'], 15)
+        for text in (json.dumps({'num_turns': 1, 'result': CLAUDE}), 'not json', '[]'):
+            with self.assertRaises(guard.UsageUnknown):
+                guard.parse_claude_result(text)
 
     def read(self, *lines, now=100):
         with tempfile.TemporaryDirectory() as root:
@@ -43,13 +51,14 @@ class Readings(unittest.TestCase):
         self.assertEqual(self.read(
             event('2026-01-01T02', (61, 200), (20, 900)),
             event('2026-01-01T01', (5, 200), (5, 900)),
-            event('2026-01-01T03', None, None, 'premium')), {'5h': 61, 'week': 20})
+            event('2026-01-01T03', (1, 200), (1, 900), 'premium'),
+            event('2026-01-01T04', (2, 200)), event('2026-01-01T05', None)), {'5h': 61, 'week': 20})
 
     def test_codex_window_that_was_reset_counts_as_zero(self):
         self.assertEqual(self.read(event('2026-01-01T01', (97, 99), (50, 900))), {'5h': 0.0, 'week': 50})
 
     def test_codex_skips_a_half_written_line(self):
-        self.assertEqual(self.read(event('1', (9, 200)), '{"rate_limits":'), {'5h': 9})
+        self.assertEqual(self.read(event('1', (9, 200), (3, 900)), '{"rate_limits":'), {'5h': 9, 'week': 3})
 
     def test_codex_without_a_reading_is_unknown(self):
         with self.assertRaises(guard.UsageUnknown):
@@ -79,6 +88,21 @@ class Run(unittest.TestCase):
     def test_returns_the_command_exit_code(self):
         self.assertEqual(guard.run([sys.executable, '-c', 'raise SystemExit(7)'], 60, 0.1,
                                    lambda: {'codex': {'5h': 1}}), 7)
+
+    def test_keeps_the_exit_code_when_the_command_ends_during_a_check(self):
+        readings = iter([1, 60])
+
+        def read():
+            value = next(readings)
+            time.sleep(1 if value == 60 else 0)
+            return {'codex': {'5h': value}}
+        self.assertEqual(guard.run([sys.executable, '-c', 'import time; time.sleep(.5); raise SystemExit(7)'],
+                                   60, 0.1, read), 7)
+
+    def test_command_line_splits_at_the_first_double_dash(self):
+        with mock.patch.object(guard, 'run', return_value=0) as run:
+            guard.main(['run', '--limit', '50', '--', 'codex', '--limit', '9', '--', 'x'])
+        run.assert_called_once_with(['codex', '--limit', '9', '--', 'x'], 50, 60)
 
     def test_stops_the_whole_process_tree_at_the_limit(self):
         with tempfile.TemporaryDirectory() as root:

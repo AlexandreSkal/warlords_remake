@@ -1,7 +1,7 @@
 ---
 id: T036
 title: Usage guard (stop agents at 60%)
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T036-usage-guard
@@ -32,5 +32,14 @@ critic run. T010 uses it too.
 
 ## Report
 
-`python -m unittest` in `agents/runner`: 11 pass on Windows. Not yet run
-on pc-gamer (offline on 2026-12-14).
+`python -m unittest` in `agents/runner`: 14 pass on Windows and pc-gamer.
+
+Codex review, 2026-12-14: request changes; fixed by the implementer: the
+command line splits at `--`; a `/usage` that ran as a prompt is rejected;
+only `limit_id: codex` readings with both windows count; the exit code is
+kept when the command ends during a check; checks start every 60 s. The
+fixes were not reviewed again.
+
+Known gap for T010: on Linux a grandchild that starts its own session
+escapes the process-group kill. Use a systemd scope there. The guard also
+needs Codex signed in on pc-gamer (T009), or it refuses to start.

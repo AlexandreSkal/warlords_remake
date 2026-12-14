@@ -15,6 +15,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -29,9 +30,20 @@ class UsageUnknown(Exception):
 
 def parse_claude(text):
     found = re.findall(r'^Current ([^:\n]+): (\d+(?:\.\d+)?)% used', text, re.M)
-    if not found:
-        raise UsageUnknown('claude: no percentage in /usage')
-    return {name: float(percent) for name, percent in found}
+    usage = {name: float(percent) for name, percent in found}
+    if 'session' not in usage or not any(name.startswith('week') for name in usage):
+        raise UsageUnknown('claude: session or week missing in /usage')
+    return usage
+
+
+def parse_claude_result(text):
+    try:
+        result = json.loads(text)
+        if result['num_turns'] != 0:
+            raise UsageUnknown('claude: /usage ran as a prompt')
+        return parse_claude(result['result'])
+    except (ValueError, KeyError, TypeError) as error:
+        raise UsageUnknown('claude: unexpected /usage output') from error
 
 
 def read_claude():
@@ -39,11 +51,13 @@ def read_claude():
     if not command:
         raise UsageUnknown('claude: command not found')
     try:
-        result = subprocess.run([command, '-p', '/usage'], stdin=subprocess.DEVNULL, capture_output=True,
-                                encoding='utf-8', errors='replace', timeout=90)
+        # Outside the project, so no project context is loaded.
+        result = subprocess.run([command, '-p', '/usage', '--output-format', 'json'], cwd=tempfile.gettempdir(),
+                                stdin=subprocess.DEVNULL, capture_output=True,
+                                encoding='utf-8', errors='replace', timeout=45)
     except (OSError, subprocess.TimeoutExpired) as error:
         raise UsageUnknown('claude: /usage failed') from error
-    return parse_claude(result.stdout)
+    return parse_claude_result(result.stdout)
 
 
 def read_codex(root=None, now=None):
@@ -62,15 +76,15 @@ def read_codex(root=None, now=None):
                     stamp = entry['timestamp']
                 except (ValueError, KeyError, TypeError):
                     continue
-                if limits and limits.get('primary') and stamp > newest[0]:
+                if limits and limits.get('limit_id') == 'codex' and stamp > newest[0] \
+                        and limits.get('primary') and limits.get('secondary'):
                     newest = (stamp, limits)
     if not newest[1]:
         raise UsageUnknown('codex: no usage reading in the session logs')
     usage = {}
     for key, name in (('primary', '5h'), ('secondary', 'week')):
-        window = newest[1].get(key)
-        if window:
-            usage[name] = 0.0 if window['resets_at'] <= now else window['used_percent']
+        window = newest[1][key]
+        usage[name] = 0.0 if window['resets_at'] <= now else window['used_percent']
     return usage
 
 
@@ -97,8 +111,14 @@ def stop_tree(process):
     if os.name == 'nt':
         subprocess.run(['taskkill', '/T', '/F', '/PID', str(process.pid)], capture_output=True)
     else:
-        os.killpg(process.pid, signal.SIGKILL)
-    process.wait()
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        log(f'could not end process {process.pid}; end it by hand')
 
 
 def run(command, limit, interval, read=read_all):
@@ -115,18 +135,22 @@ def run(command, limit, interval, read=read_all):
     process = subprocess.Popen([shutil.which(command[0]) or command[0], *command[1:]],
                                start_new_session=os.name != 'nt')
     unknown = 0
+    due = time.monotonic() + interval
     try:
         while True:
             try:
-                return process.wait(timeout=interval)
+                return process.wait(timeout=max(0, due - time.monotonic()))
             except subprocess.TimeoutExpired:
                 pass
+            due = time.monotonic() + interval
             try:
                 over = reached(read(), limit)
                 unknown = 0
             except UsageUnknown as error:
                 unknown += 1
                 over = str(error) if unknown >= MAX_UNKNOWN else None
+            if process.poll() is not None:
+                return process.returncode
             if over:
                 log(f'stopped, limit {limit:g}%: {over}')
                 return STOPPED
@@ -135,17 +159,19 @@ def run(command, limit, interval, read=read_all):
             stop_tree(process)
 
 
-def main():
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    split = argv.index('--') if '--' in argv else len(argv)
+    argv, command = argv[:split], argv[split + 1:]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('action', choices=['status', 'run'])
     parser.add_argument('--limit', type=float, default=60)
     parser.add_argument('--interval', type=float, default=60, help='seconds between checks')
-    parser.add_argument('command', nargs='*')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.action == 'run':
-        if not args.command:
+        if not command:
             parser.error('run needs a command after --')
-        return run(args.command, args.limit, args.interval)
+        return run(command, args.limit, args.interval)
     try:
         usage = read_all()
     except UsageUnknown as error:
