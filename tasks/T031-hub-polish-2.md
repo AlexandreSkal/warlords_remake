@@ -86,3 +86,10 @@ Close the deferred and should-fix items from the T030 review.
     the neutral page shows it. "(no map)" as plain text after the region
     link.
 
+## From the T027 review
+
+- Search: a numeric `name` or a `regions` value that is not an array does
+  not break the index.
+- "N more" and the result count are announced to screen readers.
+- Qualify `manual` and `items` rows with the same name (Healer, Merchant
+  and Barbarian repeat today).

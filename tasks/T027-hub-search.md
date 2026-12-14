@@ -1,7 +1,7 @@
 ---
 id: T027
 title: Hub search
-status: review
+status: done
 implementer: codex
 reviewer: claude
 branch: codex/T027-hub-search
