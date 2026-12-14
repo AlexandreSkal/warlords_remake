@@ -1,17 +1,17 @@
 ---
 id: T023
 title: Balance views
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T023-hub-balance-views
 depends_on: [T020, T022, T026]
 area: [hub]
-scope: [hub/public/components/{matrix,power-curve,counter-coverage,hero-vs-army}.js, hub/server/models/**, hub/server/schema/**, hub/test/**, hub/e2e/**]
+scope: [hub/public/pages/{system,races,race,unit,hero-class}.js, hub/server/balance-route.js, hub/server/index.js, hub/public/components/{matrix,power-curve,counter-coverage,hero-vs-army}.js, hub/server/models/**, hub/server/schema/**, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui, critic-gameplay]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -151,3 +151,28 @@ passed.
   Hub shell and checks the results and overflow through named landmarks.
 - Git could not create the task worktree's `index.lock` inside the sandbox.
   The verified changes and this report are in the worktree.
+
+Reviewer (Claude), attempt 1, 2026-12-14: **request changes** (last
+round). pc-gamer: npm test 110/110, e2e 107/107 x2. critic-gameplay
+requests changes. The five page modules, the route and `index.js` are now
+in scope. Fix:
+
+1. **Blocking - wiring**: mount the components on their five pages as the
+   Goal lists them. e2e on the real routes, with empty states.
+2. **Blocking - hero share** (`balance.js:100-113`): hero power grows with
+   the square of strength, the army is a linear sum. Convert the hero to
+   equivalent average units (the number of units attacking together that
+   it ties with) and compare with an army size declared in data. Show the
+   formula; test the tie (a hero equal to 10 units against 10 units is
+   50%).
+3. **Blocking - power curve** (`balance.js:68`): one common target set for
+   every race. Identical units in two races have equal power; one
+   populated race still gives a curve. Update the text in
+   `power-curve.js:78`.
+4. **Blocking - missing data** (`balance.js:10`, `:53-54`): a target needs
+   `hits > 0`; with no computable candidate show "Insufficient combat
+   data", not "No counter".
+5. A missing `attackInterval` is shown as an assumption (1 s), not used
+   silently. With fewer than 6 targets a unit is not both best and worst.
+6. `tierLevels`, army size and the hero share band have no owner decision
+   yet: without them in data show "No band set", never a made-up default.
