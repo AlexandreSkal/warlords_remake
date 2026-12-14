@@ -1,17 +1,17 @@
 ---
 id: T033
 title: Pairings cleanup and Host header check
-status: review
+status: changes
 implementer: codex
 reviewer: claude
 branch: codex/T033-hub-pairings-hardening
 depends_on: [T024]
 area: [hub]
-scope: [hub/server/comparisons.js, hub/server/index.js, hub/server/host-check.js, hub/public/pages/reference-*.js, hub/README.md, hub/test/**, hub/e2e/**]
+scope: [hub/public/pages/reference.js, hub/server/comparisons.js, hub/server/index.js, hub/server/host-check.js, hub/public/pages/reference-*.js, hub/README.md, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-security, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 ---
 
@@ -90,3 +90,22 @@ npm.cmd run validate-content
 Git could not create the linked worktree's `index.lock` (permission
 denied). The changes are left in the worktree as requested. No push was
 attempted.
+
+Reviewer (Claude), attempt 1, 2026-12-14: **request changes** (last
+round). pc-gamer: npm test 100/100, e2e 102/102 x2; real data: LAN IP,
+localhost and host name give 200, `evil.example` 421. critic-security
+approves; critic-ui requests changes. `pages/reference.js` added to the
+scope. Fix:
+
+1. **Blocking - data loss**: `comparisons.js:56-63` lists valid pairings
+   as orphaned when a dataset file is missing (`missing: true`, as on a
+   fresh clone). Never mark them orphaned; show "Could not check
+   <dataset>: reference data is missing." Unit and e2e test.
+2. **Blocking**: show the report once, on `/reference`, not on every
+   record page.
+3. Removing a pair that another tab already removed succeeds; use
+   `Object.hasOwn` for paths.
+4. After Remove, focus stays next to the removed row and the removal is
+   announced. e2e: load error with Retry, failed Remove.
+5. Host check also accepts `<host name>.local`. README: entries in
+   `HUB_ALLOWED_HOSTS` are names without a port.
