@@ -21,6 +21,7 @@ import { worldRoute } from './world-route.js';
 import { comparisonsRoute } from './comparisons.js';
 import { decisionsRoute } from './decisions.js';
 import { historyRoute } from './history.js';
+import { loadSearchIndex } from './search-index.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -235,16 +236,19 @@ function taskDetail(id, { frontMatter, body, error }) {
     <article class="markdown panel">${renderMarkdown(body).html}</article>`;
 }
 
-async function serveTaskPage(response, status, markup, title = 'Tasks') {
-  const html = await readFile(shell, 'utf8');
+async function servePage(response, status, markup, title = 'Tasks') {
+  let html = (await readFile(shell, 'utf8')).replace('</body>', '<script type="module" src="/components/search.js"></script>\n</body>');
+  if (markup !== undefined) {
+    html = html
+      .replace('<title>Warlords Hub</title>', () => '<title>' + escapeText(title) + ' · Warlords Hub</title>')
+      .replace('<main id="main"></main>', () => '<main id="main">' + markup + '</main>');
+  }
   response.writeHead(status, {
     'Content-Type': 'text/html; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': 'no-store',
   });
-  response.end(html
-    .replace('<title>Warlords Hub</title>', () => '<title>' + escapeText(title) + ' · Warlords Hub</title>')
-    .replace('<main id="main"></main>', () => '<main id="main">' + markup + '</main>'));
+  response.end(html);
 }
 
 async function serveTasks(response, id) {
@@ -255,13 +259,13 @@ async function serveTasks(response, id) {
     else task = await loadTask(tasks, id);
   } catch (error) {
     console.error(error);
-    return serveTaskPage(response, 500, '<p class="empty">' + hubLoadError + '</p><a href="/production/tasks">All tasks</a>');
+    return servePage(response, 500, '<p class="empty">' + hubLoadError + '</p><a href="/production/tasks">All tasks</a>');
   }
-  if (board) return serveTaskPage(response, 200, taskBoard(board));
-  if (!task) return serveTaskPage(response, 404,
+  if (board) return servePage(response, 200, taskBoard(board));
+  if (!task) return servePage(response, 404,
     '<h1 class="page-heading">Page not found</h1><a href="/production/tasks">All tasks</a>', 'Page not found');
   const title = typeof task.frontMatter.title === 'string' && task.frontMatter.title;
-  return serveTaskPage(response, 200, taskDetail(id, task), title ? id + ' · ' + title : id);
+  return servePage(response, 200, taskDetail(id, task), title ? id + ' · ' + title : id);
 }
 
 async function contentEntries(relative) {
@@ -443,6 +447,9 @@ createServer(async (request, response) => {
       }
       if (pathname === '/api/knowledge') return json(response, 200, await loadKnowledgeIndex(knowledge));
       if (await decisionsRoute(pathname, { content, knowledge, response, json, escapeText })) return;
+      if (pathname === '/api/search-index') {
+        return json(response, 200, await loadSearchIndex({ content, knowledge, tasks, reference }));
+      }
       const route = matchRoute(pathname);
       const { id, params } = route;
       if (rawPath === pathname) {
@@ -454,7 +461,7 @@ createServer(async (request, response) => {
       }
       if (id === 'guide') {
         const found = !params.article || await loadKnowledgePage(knowledge, params.article);
-        return await serve(response, shell, 'text/html; charset=utf-8', found ? 200 : 404);
+        return await servePage(response, found ? 200 : 404);
       }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));
       if (pathname.startsWith('/api/tasks/')) {
@@ -531,7 +538,7 @@ createServer(async (request, response) => {
       const acceptsPage = request.headers.accept?.includes('text/html') &&
         !/^\/(?:api|vendor|pages|components|model-assets|reference-assets)(?:\/|$)/.test(pathname);
       if (rawPath === pathname && (id !== 'missing' || acceptsPage)) {
-        return await serve(response, shell, 'text/html; charset=utf-8', id === 'missing' ? 404 : 200);
+        return await servePage(response, id === 'missing' ? 404 : 200);
       }
     }
     if (request.method === 'POST' && pathname === '/api/feedback') {
