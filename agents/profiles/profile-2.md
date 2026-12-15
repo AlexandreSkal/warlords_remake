@@ -15,8 +15,11 @@ not even for critics.
 
 ## Rules for this profile
 
-- Every run goes through the usage guard with `--agents codex --limit 60`.
-  At the limit the run stops; partial work is committed as WIP.
+- Runs happen at night: hourly from 18:00, ending every day at 05:00
+  (owner, 2026-12-14) so Codex has reset when the owner starts work.
+  Every run goes through the usage guard with `--agents codex --limit 100
+  --stop-at 05:00`; at the limit or the stop time the run ends and the
+  next hourly run continues from the WIP.
 - Code changes follow the TDD skill (`home-repo-tdd`, installed per user
   from the home repo): a test that fails for the expected reason first.
 - The reviewer is never the session that wrote the code.
