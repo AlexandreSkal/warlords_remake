@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:             # owner, when the owner must act
 owner_action:           # what the owner must do, one line
@@ -47,4 +47,5 @@ Red checks covered missing gathering, building and training, missing fixture bal
 
 ## Review
 
-Pending.
+First review requested a regression check for buildings covering reserved gathering spots.
+The new test failed at can_build before the fix. The economy suite now passes, including release on reassignment and unchanged funds on rejection.

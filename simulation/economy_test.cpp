@@ -93,4 +93,19 @@ int main() {
     assert(w.move_to(2,0,600));
     run(w,30);
     assert(w.snapshot().size() == 10 && w.sites().at(1).queued == 0);
+
+    // A worker en route reserves its approach even before reaching the deposit.
+    w.reset();
+    w.schedule(1,{1,"unit",0,0});
+    w.add_deposit("gold",{600,0},100);
+    w.credit("gold",50);
+    w.credit("stone",30);
+    w.step();
+    assert(w.can_build("barracks",300,0));
+    assert(w.gather(1,0));
+    assert(!w.can_build("barracks",300,0));
+    assert(!w.build("barracks",300,0));
+    assert(w.balance("gold") == 50 && w.balance("stone") == 30);
+    assert(w.move_to(1,0,200));
+    assert(w.can_build("barracks",300,0));
 }

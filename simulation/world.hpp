@@ -287,6 +287,8 @@ public:
             if (nav::distance2(p,position(e)) < nav::square(e.type == "unit" ? 257 : 405)) return false;
         for (auto tree : trees)
             if (nav::distance2(p,tree.center) < 300*300) return false;
+        for (const auto& [id,job] : jobs)
+            if (nav::distance2(p,job.spot) < 257*257) return false;
         for (const auto& node : nodes)
             if (node.left && nav::distance2(p,node.location) < 300*300) return false;
         return true;
