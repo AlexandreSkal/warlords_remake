@@ -1,3 +1,4 @@
 [
+  { "race": "Minotaurs", "buildings": [] },
   { "race": "Rangers", "buildings": [{ "code": "BRC1", "name": "Crystal Mine", "tier": "1" }] }
 ]

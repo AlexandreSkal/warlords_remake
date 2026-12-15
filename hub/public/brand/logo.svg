@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 720 180">
+<title>Warlords Hub</title>
+<defs><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#F6E6B4"/><stop offset=".42" stop-color="#FFD273"/><stop offset=".52" stop-color="#AC6D29"/><stop offset="1" stop-color="#FFD273"/></linearGradient></defs>
+<path fill="#181820" stroke="#AC6D29" stroke-width="4" d="M4 24L24 4H696L716 24V156L696 176H24L4 156Z"/><path fill="none" stroke="#393841" stroke-width="3" d="M13 28L28 13H692L707 28V152L692 167H28L13 152Z"/><g transform="translate(10 10) scale(1)"><path fill="#181820" stroke="#AC6D29" stroke-width="4" d="M6 17L70 3L134 17V76Q134 123 70 157Q6 123 6 76Z"/><path fill="#731818" stroke="#FFD273" stroke-width="5" d="M16 25L70 13L124 25V75Q124 116 70 145Q16 116 16 75Z"/><path fill="#412010" d="M70 16L121 27V75Q121 113 70 142Z"/><path fill="url(#gold)" d="M29 34L52 48L70 24L88 48L111 34L101 62H39ZM33 69H51L58 100L70 75L82 100L89 69H107L87 120L70 104L53 120Z"/><path fill="#F6E6B4" d="M70 36L76 46L70 54L64 46Z"/></g><g transform="translate(150 29) scale(0.96)" fill-rule="evenodd" fill="url(#gold)" stroke="#412010" stroke-width="2"><path transform="translate(0 0)" d="M0 0H26L21 7L31 51L42 16L53 51L63 7L58 0H84L77 9L58 80H50L42 51L34 80H26L7 9Z"/>
+<path transform="translate(88 0)" d="M0 80L7 70L27 0H41L61 70L68 80H40L45 73L41 58H24L20 73L25 80ZM27 46H38L33 22Z"/>
+<path transform="translate(160 0)" d="M0 0H46L60 13V36L46 47L60 72L67 80H44L28 49H21V73L27 80H0L6 73V7ZM21 12V37H37L44 31V18L38 12Z"/>
+<path transform="translate(231 0)" d="M0 0H29L22 8V67H44L56 55L53 80H0L6 73V7Z"/>
+<path transform="translate(291 0)" d="M0 14L15 0H47L62 14V66L47 80H15L0 66ZM16 18V62L23 68H39L46 62V18L39 12H23Z"/>
+<path transform="translate(358 0)" d="M0 0H46L60 13V36L46 47L60 72L67 80H44L28 49H21V73L27 80H0L6 73V7ZM21 12V37H37L44 31V18L38 12Z"/>
+<path transform="translate(429 0)" d="M0 0H42L62 17V63L42 80H0L6 73V7ZM22 12V68H35L46 58V22L35 12Z"/>
+<path transform="translate(496 0)" d="M58 0L55 23L45 13H21L16 18V28L52 42L60 52V68L47 80H0L3 56L14 67H39L44 62V55L8 41L0 32V13L14 0Z"/></g><path fill="#AC6D29" d="M164 137L342 133L360 137L342 141ZM674 137L496 133L478 137L496 141Z"/><g transform="translate(357 117) scale(0.51)" fill-rule="evenodd" fill="url(#gold)" stroke="#412010" stroke-width="2"><path transform="translate(0 0)" d="M0 0H28L22 7V32H46V7L40 0H68L62 7V73L68 80H40L46 73V46H22V73L28 80H0L6 73V7Z"/>
+<path transform="translate(92 0)" d="M0 0H28L22 7V60L29 67H39L46 60V7L40 0H68L62 7V66L48 80H20L6 66V7Z"/>
+<path transform="translate(184 0)" d="M0 0H46L60 12V31L51 39L62 48V67L48 80H0L6 73V7ZM22 12V33H38L44 28V17L39 12ZM22 45V68H39L46 62V51L39 45Z"/></g>
+</svg>

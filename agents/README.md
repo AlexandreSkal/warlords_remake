@@ -13,6 +13,8 @@ implementer and reviewer. Status lives in its front matter:
 `todo` → `in-progress` → `review` → (`changes` → `in-progress` →) `done`
 
 `blocked` is used when a dependency or an owner decision is missing.
+`retired` closes a task that will not be done (owner decision); the file
+keeps a `## Retired` note with the reason. The coordinator never picks it.
 
 ## Visibility
 
@@ -45,7 +47,9 @@ Front matter fields (see `tasks/TEMPLATE.md`) drive review:
   `python3 -m unittest` in `reverse-engineering/scripts/`); `e2e` →
   `npm run test:e2e` in `hub/` (Playwright, headless); `manual` → the
   reviewer describes the check and its result.
-- `critics`: subagents in `.claude/agents/` run on the diff:
+- `critics`: role files in `.claude/agents/`. Under profile-2 the Codex
+  reviewer uses them as checklists; under profile-1 they run as Claude
+  subagents:
 
   | Area | Critic |
   |---|---|
@@ -80,7 +84,9 @@ Front matter fields (see `tasks/TEMPLATE.md`) drive review:
 ## Usage limit
 
 Run Codex and the critics through the usage guard. It stops them when Codex
-or Claude reaches 60% of a usage window (exit code 75):
+or Claude reaches 60% of a usage window (exit code 75). `--agents codex`
+watches only Codex and `--stop-at HH:MM` ends the command at that time
+(profile-2 uses `--agents codex --limit 100 --stop-at 05:00`):
 
     python agents/runner/usage_guard.py status
     python agents/runner/usage_guard.py run --limit 60 -- codex exec ...

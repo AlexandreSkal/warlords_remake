@@ -1,3 +1,4 @@
+import { getRace, recordCard } from './races.js';
 import { api } from '../api.js';
 import { button, display, el, empty, link, list, main } from '../dom.js';
 import { asyncPanel } from '../components/panel.js';
@@ -108,13 +109,21 @@ function levelSelector(building, data, race, onLevel) {
 
 export default async function render({ race, building: id }) {
   const data = await api('/api/content');
+  const catalog = await getRace(race);
+  const entry = catalog?.buildings.find(item => item.id === id);
   const owner = data.races.find(record => record.id === race);
   const building = data.buildings.find(record => record.race === race && record.id === id) ??
     (owner?.sharedBuildings?.includes(id) && data.buildings.find(record => !record.race && record.id === id));
+  if (entry && !building) {
+    heading(entry.name);
+    main.append(recordCard(catalog, 'buildings', entry));
+    return;
+  }
   if (!owner && data.races.length) return missing('Races', '/races');
   if (!building) return emptyPage({ title: 'Building', subject: 'building data',
     path: 'content/races/' + race + '/buildings/' + id + '/building.json', task: 'T019', reference: 'buildings' });
   heading(building.name, building.path, building.draft);
+  if (entry) main.append(recordCard(catalog, 'buildings', entry));
   if (!building.race) main.append(el('p', {}, 'Shared'));
   main.append(link('Race tech tree', '/races/' + race + '/tech-tree'));
   const changes = new EventTarget();

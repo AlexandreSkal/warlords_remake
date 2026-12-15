@@ -1,0 +1,8 @@
+{
+  "id": "selection-panel",
+  "name": "Selection panel",
+  "area": "corner-bottom-left",
+  "purpose": "Identifies the selected units or building.",
+  "notes": "The control panel lets the player inspect a member of a group.",
+  "draft": true
+}

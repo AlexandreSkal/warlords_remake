@@ -1,49 +1,47 @@
+import { icon } from '../components/icon.js';
 import { api } from '../api.js';
 import { main, el, link, list, empty } from '../dom.js';
 import { heading } from '../components/page.js';
 import { asyncPanel } from '../components/panel.js';
 
-function itemsOrEmpty(items, message) {
-  return items.length ? list(items) : empty(message);
+function section(name, items, fallback) {
+  return el('section', { class: 'panel', 'aria-label': name }, el('h2', {}, name),
+    items.length ? list(items) : empty(fallback));
 }
 
-export default function renderHome() {
+function taskLink(task) {
+  return link(task.id + ' · ' + task.title, '/production/tasks/' + task.id);
+}
+
+function tile(name, href, details, symbol) {
+  return el('a', { class: 'card', href }, el('strong', {}, icon(symbol), name), el('span', {}, details));
+}
+
+export default async function renderHome() {
   heading('Warlords Hub', 'content/');
-  main.append(
-    asyncPanel('Tasks needing the owner', null, async () => {
-      const tasks = (await api('/api/tasks')).filter(task => task.category === 'Todo by user');
-      return itemsOrEmpty(tasks.map(task => [
-        link(task.id + ' · ' + task.title, '/production/tasks/' + task.id),
-        task.owner_action && el('p', {}, task.owner_action),
-      ]), 'No tasks need an owner decision.');
-    }, 'Could not load tasks.'),
-    asyncPanel('Pending comments', null, async () => {
-      const pending = (await api('/api/feedback')).filter(comment => comment.status === 'pending');
-      return link(pending.length + ' pending', '/production/feedback?status=pending');
-    }, 'Could not load comments.'),
-    asyncPanel('Design status', null, async () => {
-      const { races, units, buildings, worlds, maps, decisions, modelGaps } = await api('/api/content?dashboard=1');
-      const drafts = [...races, ...units, ...buildings, ...worlds, ...maps].filter(record => record.draft);
-      const openDecisions = decisions.filter(decision => decision.status === 'open');
-      return el('div', {},
-        el('p', {}, drafts.length + ' draft entities'),
-        el('p', {}, link(openDecisions.length + (openDecisions.length === 1 ? ' open decision' : ' open decisions'), '/design/decisions')),
-        itemsOrEmpty(modelGaps.map(gap => link(gap.name + ' · ' + gap.problem, '/races/' + gap.race + '/units/' + gap.unit + '#model')),
-          'No model or clip gaps.'));
-    }, 'Could not load design status.'),
-    asyncPanel('Content validation', null, async () => {
-      const { errors, warnings } = await api('/api/validate');
-      return el('div', {}, el('p', {}, errors.length + ' errors · ' + warnings.length + ' warnings'),
-        itemsOrEmpty(errors.map(error => error.path + ' · ' + error.message), 'No validator errors.'));
-    }, 'Could not validate content.'),
-    el('section', { class: 'panel', 'aria-labelledby': 'what-moved' },
-      el('h2', { id: 'what-moved' }, 'What moved'),
-      list([
-        ['Game Design', 'Vision', '/design/vision'],
-        ['Design rosters', 'Races', '/races'],
-        ['Level Design', 'World', '/world'],
-        ['3D Models', 'Assets', '/production/assets'],
-        ['Game structure', 'Design guide', '/guide'],
-        ['Task board', 'Tasks', '/production/tasks'],
-      ].map(([before, label, url]) => [before + ' → ', link(label, url)]))));
+  const [board, comments] = await Promise.all([
+    api('/api/home').catch(() => null), api('/api/feedback').catch(() => null),
+  ]);
+  const needs = board?.owner.map(task => [taskLink(task), task.owner_action && ' — ' + task.owner_action]) ?? [];
+  const pending = comments?.filter(item => item.status === 'pending').length;
+  if (pending) needs.push(link(pending + (pending === 1 ? ' pending comment' : ' pending comments'),
+    '/production/feedback?status=pending'));
+  if (!comments) needs.push(empty('Could not load feedback.'));
+  if (!board) needs.push(empty('Could not load task and milestone data.'));
+  if (needs.length) main.append(section('Needs you', needs));
+  if (board) main.append(
+    section('Recently done', board.recent.map(row => row.id ? taskLink(row) : row.title), 'No milestones yet.'),
+    section('Next up', board.next.map(task => [taskLink(task), ' ', el('span', { class: 'badge-open' }, task.status)]),
+      'No tasks ready.'));
+  main.append(asyncPanel('Game at a glance', null, async () => {
+    const [data, navigation] = await Promise.all([api('/api/content'), api('/api/navigation')]);
+    return el('div', { class: 'cards' },
+      tile('3D Models', '/races', navigation.races.length + ' races · ' + data.buildings.length + ' buildings · ' + data.units.length + ' units', 'models'),
+      tile('UI', '/game/ui', (data.ui?.length ?? 0) + ' elements', 'ui'),
+      tile('World', '/world', data.worlds.length + ' worlds · ' + data.maps.length + ' maps', 'world'));
+  }, 'Could not load game counts.'));
+  const report = await api('/api/validate').catch(() => null);
+  if (!report) main.append(empty('Could not check content.'));
+  else if (report.errors.length) main.append(el('p', {}, link(report.errors.length +
+    (report.errors.length === 1 ? ' validation error' : ' validation errors'), '/api/validate')));
 }

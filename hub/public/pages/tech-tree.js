@@ -1,7 +1,7 @@
+import { getRace, catalogGrid, destinations, regenerate } from './races.js';
 import { api } from '../api.js';
 import { display, el, empty, link, list, main } from '../dom.js';
 import { asyncPanel } from '../components/panel.js';
-import { emptyPage } from '../components/empty-page.js';
 import { missing } from '../components/page.js';
 
 const types = { building: 'Building', research: 'Research', unit: 'Unit', hero: 'Hero gate' };
@@ -89,7 +89,7 @@ function treeView(nodes) {
 function referencePanel(race) {
   return asyncPanel('WBC2 reference', null, async () => {
     const { rows, missing } = await api('/api/tech-tree/reference');
-    if (missing) return empty('WBC2 tech tree data is unavailable. Check HUB_REFERENCE_DIR.');
+    if (missing) return regenerate();
     if (!rows.length) return empty('No WBC2 tech tree records available.');
     const selected = el('div');
     const select = el('select', { 'aria-label': 'WBC2 race' }, rows.map((row, index) =>
@@ -108,9 +108,20 @@ function referencePanel(race) {
 export default async function render({ race }) {
   const data = await api('/api/content');
   const owner = data.races.find(record => record.id === race);
-  if (!owner && data.races.length) return missing('Races', '/races');
-  if (!data.races.length) return emptyPage({ title: 'Tech tree', subject: 'race data',
-    path: 'content/races/' + race + '/race.json', task: 'T019', reference: 'buildings' });
+  const catalog = await getRace(race);
+  if (!owner) {
+    if (!catalog) {
+      const { races } = await api('/api/navigation');
+      const record = races.find(item => item.id === race);
+      if (!record) return missing('Races', '/races');
+      document.title = record.name + ' tech tree';
+      main.append(el('h1', {}, document.title), regenerate());
+      return;
+    }
+    document.title = catalog.name + ' tech tree';
+    main.append(el('h1', {}, document.title), destinations(catalog), catalogGrid(catalog, 'buildings'));
+    return;
+  }
   document.title = owner.name + ' tech tree · Warlords Hub';
   main.append(el('h1', {}, owner.name + ' tech tree'), link(owner.name, '/races/' + race),
     asyncPanel('Tech tree by tier', null, async () => {
@@ -118,4 +129,5 @@ export default async function render({ race }) {
       return nodes.length ? treeView(nodes) : empty('No building levels or units recorded in content/races/' + race + '/.');
     }, 'Could not load the tech tree.'),
     referencePanel(owner.name));
+  if (catalog?.buildings.length) main.append(catalogGrid(catalog, 'buildings'));
 }

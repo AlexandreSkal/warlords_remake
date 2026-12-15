@@ -1,0 +1,8 @@
+{
+  "id": "message-log",
+  "name": "Message log",
+  "area": "right",
+  "purpose": "Displays recent game messages.",
+  "notes": "Notifications provide context for events on the battlefield.",
+  "draft": true
+}

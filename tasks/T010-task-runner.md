@@ -1,9 +1,9 @@
 ---
 id: T010
 title: Automated task runner
-status: todo
+status: retired
 implementer: codex
-reviewer: claude
+reviewer: codex
 branch: codex/T010-task-runner
 depends_on: [T001, T007, T008, T009, T011]
 area: [infra]
@@ -94,3 +94,8 @@ The Hub task board is T011; the runner only writes task files.
   on "hit your usage limit", not "You.ve" (a byte-wise `.` misses it).
   `-o` is not rewritten when a run stops at the limit, so the last-message
   file can show an older run: check the log.
+
+## Retired (2026-12-14)
+
+Owner asked to retire open tasks and prioritise the Hub and Game structure
+redesign (T040-T045). Reason: Superseded by the Codex coordinator (T038, T039).

@@ -15,13 +15,16 @@ the project are in English.
 
 ## Work profile and task flow
 
-Active work profile: **profile-1** (`agents/profiles/profile-1.md`):
-Codex writes code, Claude coordinates and reviews, area critics critique.
+Active work profile: **profile-2** (`agents/profiles/profile-2.md`):
+Codex coordinates, implements and reviews; Claude is not used for this
+project (owner, 2026-12-14). The runner is
+`agents/runner/codex-coordinator.sh`, started by a Windows scheduled task.
 Every owner request becomes a task file in `tasks/` before work starts.
 
 - Tasks live in `tasks/` (one file each, from `tasks/TEMPLATE.md`); the
   flow, statuses and parallel-work rules are in `agents/README.md`.
-- Code changes follow the `tdd` skill (`.agents/skills/tdd/`).
+- Code changes follow the TDD skill (`home-repo-tdd`, installed per user
+  from the home repo).
 - To change who codes and who reviews, add a profile and change the line
   above.
 
@@ -35,7 +38,8 @@ Every owner request becomes a task file in `tasks/` before work starts.
   the project is organised. Day-to-day detail goes to `PROGRESS.md`.
 - Commit messages: what changed and why; end with the attribution trailer
   of the agent that did the work.
-- No remote yet (GitHub planned). Once it exists, push at every milestone.
+- GitHub origin: https://github.com/AlexandreSkal/warlords_remake.
+  Push at every milestone.
 
 ## Milestones
 
@@ -61,7 +65,6 @@ Every owner request becomes a task file in `tasks/` before work starts.
   `warlords-hub`. See `hub/README.md`.
 - `agents/`: workflow (`README.md`) and work profiles (`profiles/`).
 - `tasks/`: task files, the contract between implementer and reviewer.
-- `.agents/skills/`: skills shared by Claude and Codex (`tdd`).
 - `.claude/agents/`: Claude subagents (`game-critic`).
 - `content/`: Warlords design content (races, units, worlds, models,
   feedback), all files.
@@ -74,15 +77,15 @@ Every owner request becomes a task file in `tasks/` before work starts.
 - Playwright (Hub e2e, `npm run test:e2e` in `hub/`); browsers in
   `~/.cache/ms-playwright`. `npx playwright install` hangs on this machine;
   see `hub/README.md` for the manual install.
-- Codex runs on the owner's Windows machine only, in the clone
-  `C:/Users/Public/Documents/projects/warlords` (origin
-  `pc-gamer:Projects/warlords` until GitHub exists), one worktree per task.
-  It pushes task branches; they are reviewed and merged here.
+- The primary checkout is `/home/asantos/Projects/warlords` on `pc-gamer`.
+  Its `origin` is `git@github.com:AlexandreSkal/warlords_remake.git`,
+  and `main` tracks `origin/main`. The Windows clone can also use GitHub
+  as its origin. Use one worktree per task. Push task branches for review.
 - Critics (read-only subagents) in `.claude/agents/`: `game-critic`
   (general) and per-area `critic-architecture`, `critic-gameplay`,
   `critic-ui`, `critic-data`, `critic-security`.
-- Codex CLI also installed on this machine (`~/.local/bin/codex`), login
-  pending (T009); the runner (T010) will use it here.
+- Codex CLI also installed on this machine (`~/.local/bin/codex`), authenticated
+  and verified (T009).
 
 ## Rules
 

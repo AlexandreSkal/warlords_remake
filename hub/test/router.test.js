@@ -128,6 +128,19 @@ describe('Hub delivery', () => {
     }
   });
 
+  test('brand previews serve only the six reviewed SVG paths', async () => {
+    for (const name of ['logo', 'mark', 'favicon', 'variants/banner', 'variants/crown', 'variants/stacked']) {
+      const response = await fetch(origin + '/brand/' + name + '.svg');
+      assert.equal(response.status, 200, name);
+      assert.match(response.headers.get('content-type'), /^image\/svg\+xml/);
+      assert.match(await response.text(), /^<svg /);
+    }
+    for (const name of ['', 'README.md', 'variants/', 'unknown.svg', 'logo%2esvg']) {
+      const response = await fetch(origin + '/brand/' + name);
+      assert.equal(response.status, 404, name);
+    }
+  });
+
   test('root and nested client modules are served as UTF-8 JavaScript', async () => {
     for (const path of ['/bootstrap.js', '/pages/building.js', '/components/panel.js']) {
       const response = await fetch(origin + path);

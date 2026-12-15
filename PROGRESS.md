@@ -6,6 +6,9 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-08)
 
+- **GitHub origin** (2026-12-14): Warlords history is published at
+  https://github.com/AlexandreSkal/warlords_remake. The gaming PC tracks
+  `origin/main` and can push over SSH.
 - **Reverse engineering of the reference game (WBC2)** is set up and most
   game data is extracted. Everything regenerates from `game-files/wbc2/`
   with the commands in `reverse-engineering/README.md`. Generated data lives
@@ -16,21 +19,30 @@ a task or milestone finishes. Newest entries first.
   `content/feedback/`; Update starts a Claude Code headless run on the pending
   comments (T001); changes are left uncommitted for the owner.
 - Game engine not chosen yet (deliberately postponed).
-- **Multi-agent workflow** set up (profile-1: Codex implements with `tdd`,
-  Claude reviews with area critics). Owner premise (2026-12-08): every
-  request becomes a task in `tasks/`; an automated runner (T010) will run
-  them unattended and auto-merge when all gates pass.
-- **Tasks:** done: T001, T002, T005-T008, T011-T020, T022, T028-T030.
-  T012 approved (owner answers in the proposal 8.1); the Hub restructure
-  runs as T015-T027. In progress (Codex): T021 world map (last round),
-  T024 WBC2 reference panel. Next: T025, T026, T023, T027, T031, T032.
-  Waiting on owner: T009 logins on pc-gamer (Claude sign-in ends
-  2026-12-15..18). T003 icon sources: Claude (partial, needs Ghidra).
+- **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
+  implements and reviews; Claude is not used for Warlords. The Windows
+  scheduled task "Warlords Codex coordinator" starts
+  `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
+  at 05:00 every day and at 100% of the Codex limit, then continues on the
+  next run.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T036-T044, T046.
+  Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
+  **Priority (redesign of the Hub and Game structure, owner 2026-12-14):**
+  T041 race catalog (buildings,
+  units, tech tree, Minotaurs pilot) -> T045 WBC2 palette, icons, logo.
+  Deferred behind them: T033.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T009 merge | Codex sign-in and read-only CLI execution verified on pc-gamer |
+| T041 merge | WBC2 race catalog with tiered buildings, linked recruits and recovery instructions |
+| T046 merge | Serve the six approved brand SVG previews at /brand/ |
+| T044 merge | Standalone heraldic Hub logo, mark, favicon and three variants |
+| T043 merge | Home dashboard with pending actions, milestones, ready tasks and game counts |
+| T042 merge | Game UI wireframe, six draft HUD records and per-element comments |
+| T040 merge | Persistent Game and Studio navigation tree, merged race list and category routes |
 | T022 merge | Systems pages and pure model functions (combat, progression, spells) |
 | T019 merge | Building page with levels; race tech tree with tier rules |
 | T020 merge | Heroes and Magic pages (10 page types) |
@@ -66,16 +78,10 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
    (command was given in chat; do not store passwords anywhere).
 3. Enable linger so the Hub starts at boot without a login session:
    `sudo loginctl enable-linger asantos`
-4. Log Codex in on pc-gamer (T009): `codex login --device-auth`.
-   Also `claude setup-token` there: the Claude sign-in ends 2026-12-15..18
-   and unattended runs (Hub Update, runner) need a long-lived token.
-5. Create a private GitHub repo (planned for 2026-12-09); then add the
-   remote and push. After that, push at every milestone.
 
 ## Next steps (suggested order)
 
-1. Run the open tasks in `tasks/` (T001 and T002 in parallel via Codex,
-   T003 RE by Claude). Codex clone on Windows must exist first.
+1. Apply the Hub visual theme (T045), then finish pairing cleanup and Host validation (T033).
 2. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
    term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`
    (Command/Merchant formula conflict).

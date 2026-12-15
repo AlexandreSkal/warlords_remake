@@ -1,7 +1,7 @@
 ---
 id: T023
 title: Balance views
-status: todo
+status: retired
 implementer: codex
 reviewer: claude
 branch: codex/T023-hub-balance-views
@@ -63,3 +63,7 @@ classes or timers; at 360x640 each new page has `scrollWidth <= clientWidth`.
   attack interval and cost itself.
 - Add `hub/server/models/**` and `hub/server/schema/**` to the scope.
 
+## Retired (2026-12-14)
+
+Owner asked to retire open tasks and prioritise the Hub and Game structure
+redesign (T040-T045). Reason: Balance views are out of scope until the Game structure is redesigned (T040-T045).

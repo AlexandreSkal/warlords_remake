@@ -1,0 +1,83 @@
+import { readFile } from 'node:fs/promises';
+import { loadManualRows } from './files.js';
+import { join } from 'node:path';
+
+const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+const belongs = (row, race) => row.races?.includes(race);
+const valid = row => row?.name && /^[a-z0-9-]+$/i.test(row.code ?? '');
+
+function item(row, designs) {
+  const { code, name, icon, hits, combat, speed, damage } = row;
+  const design = designs.find(d => [slug(name), slug(code)].includes(d.id));
+  return { id: design?.id ?? slug(code), name: design?.name ?? name, code, icon,
+    manualIndex: row.manual_index, notes: design?.description, hits, combat, speed, damage };
+}
+
+export function catalog(trees, buildings, units, designs = {}) {
+  const warnings = [];
+  const races = trees.map(({ race, buildings: entries = [] }) => {
+    const id = slug(race);
+    const owner = designs.races?.find(d => d.id === id);
+    const local = kind => (designs[kind] ?? []).filter(d => d.race === id ||
+      (kind === 'buildings' && !d.race && owner?.sharedBuildings?.includes(d.id)));
+    const roster = new Map();
+    const groups = new Map();
+    function addUnit(row) {
+      if (!roster.has(row.code)) roster.set(row.code, { ...item(row, local('units')), trainedAt: [] });
+      return roster.get(row.code);
+    }
+    for (const row of units.filter(valid)) if (belongs(row, race)) addUnit(row);
+    const tiers = new Map(entries.map(entry => [entry.code, entry]));
+    const rows = buildings.filter(row => valid(row) && (belongs(row, race) || tiers.has(row.code)))
+      .sort((a,b) => (a.level ?? 0) - (b.level ?? 0));
+    for (const row of rows) {
+      const key = row.upgrade_chain ? row.code.slice(0, -1) : row.code;
+      const entry = tiers.get(row.code);
+      if (!groups.has(key)) {
+        const base = item(row, local('buildings'));
+        groups.set(key, { ...base, tier: entry?.tier ?? (/wall/i.test(row.name) ? 'W' : '?'),
+          levels: [], trains: [] });
+      }
+      const building = groups.get(key);
+      const { cost_gold, cost_metal, cost_stone, cost_crystal } = row;
+      building.levels.push({ code: row.code, level: (row.level ?? 0) + 1,
+        cost: { gold: cost_gold, metal: cost_metal, stone: cost_stone, crystal: cost_crystal } });
+      for (const name of row.produces ?? []) {
+        const matches = units.filter(unit => valid(unit) && unit.name.toLowerCase() === name.toLowerCase());
+        const candidates = matches.filter(unit => belongs(unit, race));
+        // Shared producers can train units omitted from the race mask.
+        const match = candidates.length === 1 ? candidates[0] : matches.length === 1 ? matches[0] : null;
+        if (!match) {
+          warnings.push({ path: 'buildings.json', message: race + ' / ' + row.name + ' (' + row.code + '): unresolved recruit ' + name });
+          continue;
+        }
+        const unit = addUnit(match);
+        if (!building.trains.includes(unit.id)) {
+          building.trains.push(unit.id);
+          unit.trainedAt.push(building.id);
+        }
+      }
+    }
+    const records = [...groups.values()];
+    return { id, name: owner?.name ?? race, buildings: records, units: [...roster.values()],
+      icon: records.find(b => b.code.startsWith('BK') || /palace|keep/i.test(b.name))?.icon };
+  });
+  return { races, warnings };
+}
+
+export async function loadCatalog(root, designs) {
+  async function rows(file) {
+    try {
+      const value = JSON.parse(await readFile(join(root, file + '.json'), 'utf8'));
+      return Array.isArray(value) ? value : [];
+    } catch { return []; }
+  }
+  const [trees, buildings, merged] = await Promise.all(['tech-tree','buildings','units-merged'].map(rows));
+  if (merged.length) return catalog(trees, buildings, merged, designs);
+  const manual = await loadManualRows(root).catch(() => []);
+  return catalog(trees, buildings, manual.map(row => ({
+    ...row, code: row.code || 'manual-' + row.manual_index, races: row.races ?? [row.race],
+    hits: row.hits ?? row.Hits, combat: row.combat ?? row.Combat,
+    speed: row.speed ?? row.Speed, damage: row.damage ?? row.Damage,
+  })), designs);
+}

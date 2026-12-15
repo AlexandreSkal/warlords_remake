@@ -1,3 +1,4 @@
+import { recent, homeBoard } from './home.js';
 import { createServer } from 'node:http';
 import { open, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
@@ -152,6 +153,13 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   return target.field === null && ['content/', 'content/races/', 'content/world/', 'content/buildings/shared/', 'reverse-engineering/extracted/'].includes(target.path);
 }
 
+const brandPaths = new Set(['logo', 'mark', 'favicon', 'variants/banner', 'variants/crown', 'variants/stacked']
+  .map(name => '/brand/' + name + '.svg'));
+
+const iconPaths = new Set((await readdir(join(publicRoot, 'icons'), { withFileTypes: true }))
+  .filter(entry => entry.isFile() && /^[a-z-]+\.svg$/.test(entry.name))
+  .map(entry => '/icons/' + entry.name));
+
 const assets = new Map([
   ['/style.css', 'public/style.css'],
   ...['three.module.js', 'three.core.js'].map(name => ['/vendor/build/' + name, 'node_modules/three/build/' + name]),
@@ -292,11 +300,16 @@ async function raceHero(race) {
   }
 }
 
+import { loadCatalog } from './catalog.js';
+import { navigationRaces } from './navigation.js';
+
 async function navigationCounts() {
   const [classes, schools, playtests] = await Promise.all([
     contentEntries('heroes/classes'), contentEntries('magic'), contentEntries('playtests'),
   ]);
+  const { races } = await loadContent(content);
   return {
+    races: await navigationRaces(reference, races),
     heroClasses: classes.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
     schools: schools.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
     playtests: playtests.filter(entry => entry.isFile() && /^[a-z0-9-]+\.md$/.test(entry.name)).length,
@@ -465,6 +478,16 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         const found = !params.article || await loadKnowledgePage(knowledge, params.article);
         return await servePage(response, found ? 200 : 404);
       }
+      if (pathname === '/api/home') {
+        const progress = await readFile(join(hub, '../PROGRESS.md'), 'utf8').catch(error => {
+          if (error.code === 'ENOENT') return '';
+          throw error;
+        });
+        const board = await loadTasks(tasks);
+        return json(response, 200, {
+          recent: recent(progress), ...await homeBoard(board, id => loadTask(tasks, id)),
+        });
+      }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));
       if (pathname.startsWith('/api/tasks/')) {
         const task = await loadTask(tasks, pathname.slice('/api/tasks/'.length));
@@ -480,6 +503,10 @@ createServer({ requireHostHeader: false }, async (request, response) => {
           console.error(error);
           return json(response, 500, { error: hubLoadError });
         }
+      }
+      if (pathname === '/api/catalog') {
+        const { races } = await loadCatalog(reference, await loadContent(content));
+        return json(response, 200, { races });
       }
       if (pathname === '/api/navigation') return json(response, 200, await navigationCounts());
       if (pathname === '/api/world/neutrals' || pathname.startsWith('/world-assets/') || pathname.startsWith('/model-assets/neutral/')) return await worldRoute(response, pathname, content, json);
@@ -533,12 +560,15 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         }
         return await serve(response, file, type);
       }
+      if (rawPath === pathname && (brandPaths.has(pathname) || iconPaths.has(pathname))) {
+        return await serve(response, join(publicRoot, pathname), 'image/svg+xml; charset=utf-8');
+      }
       if (rawPath === pathname && assets.has(pathname)) {
         return await serve(response, join(hub, assets.get(pathname)),
           pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8');
       }
       const acceptsPage = request.headers.accept?.includes('text/html') &&
-        !/^\/(?:api|vendor|pages|components|model-assets|reference-assets)(?:\/|$)/.test(pathname);
+        !/^\/(?:api|vendor|pages|components|model-assets|reference-assets|icons)(?:\/|$)/.test(pathname);
       if (rawPath === pathname && (id !== 'missing' || acceptsPage)) {
         return await servePage(response, id === 'missing' ? 404 : 200);
       }

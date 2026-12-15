@@ -72,7 +72,7 @@ async function readJson(file) {
 const taskFilename = /^(T\d+)-[A-Za-z0-9-]+\.md$/;
 const maxMarkdownBytes = 256 * 1024;
 export const taskCategories = ['Todo by user', 'Working', 'Open', 'Closed'];
-const taskStatuses = new Set(['todo', 'in-progress', 'review', 'changes', 'blocked', 'done']);
+const taskStatuses = new Set(['todo', 'in-progress', 'review', 'changes', 'blocked', 'done', 'retired']);
 
 function taskValue(raw) {
   // A quoted value may contain a literal hash, including in owner instructions.
@@ -172,7 +172,7 @@ async function taskFiles(root) {
 }
 
 function taskCategory({ status, waiting_on, needs_owner_approval }) {
-  if (status === 'done') return 'Closed';
+  if (status === 'done' || status === 'retired') return 'Closed';
   if (waiting_on === 'owner' || (status === 'review' && needs_owner_approval === true)) return 'Todo by user';
   if (status === 'in-progress' || status === 'review') return 'Working';
   return 'Open';
@@ -424,7 +424,8 @@ export async function loadContent(root) {
   const buildings = (await Promise.all(races.map(async race =>
     (await entityRecords(root, 'races/' + race.id + '/buildings', 'building.json'))
       .map(building => ({ ...building, race: race.id }))))).flat();
-  return { races, units, worlds, maps, buildings: [...buildings, ...shared] };
+  const ui = (await records(root, 'ui')).map(record => ({ ...record, path: 'ui/' + record.id }));
+  return { ...(ui.length ? { ui } : {}), races, units, worlds, maps, buildings: [...buildings, ...shared] };
 }
 
 export async function loadManualRows(root) {
