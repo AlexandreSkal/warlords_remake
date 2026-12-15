@@ -1,4 +1,4 @@
-import { lstat, readFile, realpath } from 'node:fs/promises';
+import { lstat, readFile, realpath, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadReference, writeJson } from './files.js';
 import { referenceKey } from './reference-keys.js';
@@ -47,6 +47,13 @@ async function readComparisons(directory) {
 }
 
 async function orphanedComparisons(directory, content, reference) {
+  const root = await stat(content).catch(error => {
+    if (['ENOENT', 'ENOTDIR'].includes(error.code)) return null;
+    throw error;
+  });
+  if (!root?.isDirectory()) {
+    throw Object.assign(new Error('Content is unavailable.'), { status: 503 });
+  }
   const comparisons = await readComparisons(directory);
   const keysByDataset = new Map();
   const missingDatasets = new Set();

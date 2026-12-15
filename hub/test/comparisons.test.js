@@ -6,12 +6,13 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { comparisonsRoute } from '../server/comparisons.js';
 
-async function fixture(t) {
+async function fixture(t, { missingContent = false } = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'warlords-comparisons-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   await copyFile(new URL('../e2e/fixtures/reference-orphaned-pairings.json', import.meta.url),
     join(directory, 'comparisons.json'));
-  const content = fileURLToPath(new URL('../e2e/fixtures/content', import.meta.url));
+  const content = missingContent ? join(directory, 'missing-content')
+    : fileURLToPath(new URL('../e2e/fixtures/content', import.meta.url));
   return async (method, query, input) => {
     let result;
     await comparisonsRoute({ method }, null, '/api/comparisons', new URLSearchParams(query), {
@@ -32,6 +33,11 @@ test('the orphan report skips unavailable datasets and still detects missing con
       missingDatasets: ['units'],
     },
   });
+});
+
+test('the orphan report is unavailable when the content root is missing', async t => {
+  const call = await fixture(t, { missingContent: true });
+  await assert.rejects(call('GET', 'orphaned'), { status: 503, message: 'Content is unavailable.' });
 });
 
 test('repeating removal of a missing content pairing succeeds', async t => {
