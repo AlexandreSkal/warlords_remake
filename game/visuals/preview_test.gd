@@ -8,6 +8,11 @@ func _initialize():
 	var preview = scene.instantiate()
 	root.add_child(preview)
 	await process_frame
+	var trees = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json")).trees100
+	var trunks = get_nodes_in_group("trees")
+	assert(trunks.size() == trees.size())
+	for i in trees.size():
+		assert(trunks[i].global_position.is_equal_approx(Vector3(trees[i][0],0,trees[i][1]) / 100))
 	var camera = root.get_camera_3d()
 	for kind in ["Unit", "Building"]:
 		var model = preview.get_node_or_null(kind)

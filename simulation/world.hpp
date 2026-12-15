@@ -22,13 +22,14 @@ class World {
     std::vector<Entity> active;
 
     std::map<int, nav::Path> orders;
+    nav::Obstacles trees;
 
     static nav::Point position(const Entity& e) {
         return {int(e.x100), int(e.z100)};
     }
 
     nav::Obstacles obstacles(int mover = 0) const {
-        nav::Obstacles result;
+        auto result = trees;
         for (const auto& e : active) {
             if (e.type == "building") result.push_back({position(e), 257});
             else if (mover && e.id != mover) result.push_back({position(e), 110});
@@ -71,6 +72,8 @@ class World {
     }
 
 public:
+    void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
+
     bool move_to(int id, int x100, int z100) {
         for (const auto& entity : active) {
             if (entity.id == id && entity.type == "unit") {
