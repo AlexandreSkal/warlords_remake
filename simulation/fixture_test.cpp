@@ -9,12 +9,16 @@ int main() {
     data << file.rdbuf();
     auto json = data.str();
     auto world = load_scene(json);
+    assert(world.countdown() == 600);
+    auto unattended = world;
+    for (int i=0;i<1000;++i) unattended.step();
+    assert(unattended.outcome() == "defeat");
     assert(world.balance("gold") == 80 && world.balance("stone") == 30);
     assert(world.deposits().size() == 4 && world.deposits()[0].left == 500);
     world.step();
     assert((world.snapshot() == std::vector<Entity>{
         {1,"unit",-3,1}, {2,"unit",0,3}, {3,"building",2,-2},
-        {4,"unit",3,1,{2,100,25,20,210}}}));
+        {4,"unit",3,1,{2,100,25,20,260}}}));
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();
@@ -52,7 +56,7 @@ int main() {
     reject(R"({"version":1,"trees100":[[1]],"entities":[]})", "tree");
 
     // Repeated group orders across the actual groves, including blocked clicks.
-    auto demo = load_scene(data.str());
+    auto demo = load_scene(data.str(),false); // Isolate navigation from combat.
     demo.step();
     for (int i=0; i<100; ++i) {
         int x = (i*947)%3300-1650, z = (i*523)%3300-1650;
