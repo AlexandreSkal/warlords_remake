@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: blocked
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
@@ -111,3 +111,9 @@ server/navigation.js retains known names if extraction is unavailable. public/pa
 ### Reviewer (Codex) 3
 
 1. public/pages/tech-tree.js:132 needs regenerate() for design-backed races such as Humans without extracted data, plus Playwright coverage. Blocked after exceeding max_attempts. Linux 106 unit and 111 e2e twice passed. Implementation retained on codex/T041-game-race-catalog.
+
+### Resumption
+
+The design-backed Rangers browser fixture reproduced the missing rebuild
+commands while the design tech tree remained visible. The reference
+panel now renders the shared rebuild instructions when data is absent.
