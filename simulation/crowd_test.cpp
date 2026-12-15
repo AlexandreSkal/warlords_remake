@@ -63,4 +63,22 @@ static void battle() {
     assert(w.outcome()!="playing");
     std::cerr<<"Peak tick "<<std::chrono::duration<double,std::milli>(peak).count()<<" ms\n";
 }
-int main() { march(false); march(true); battle(); }
+static void column() {
+    World w;
+    std::vector<int> ids;
+    for (int i=0;i<100;++i) {
+        ids.push_back(i+1);
+        w.schedule(1,{i+1,"unit",-28+2*(i/10),-9+2*(i%10)});
+    }
+    w.step();
+    assert(w.move_group(ids,1500,0,true));
+    for(int i=0;i<1000;++i) { w.step(); clearance(w); }
+    int64_t width=0,length=0;
+    for(auto& e:w.snapshot()) {
+        width=std::max(width,std::abs(e.z100));
+        length=std::max(length,std::abs(e.x100-1500));
+    }
+    assert(length>width && length<=2000);
+}
+
+int main() { march(false); march(true); column(); battle(); }

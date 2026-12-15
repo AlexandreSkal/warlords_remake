@@ -670,13 +670,14 @@ public:
     }
 
 private:
-    bool plan_ranks(std::vector<const Entity*> units, nav::Point goal, bool along_z,
+    bool plan_ranks(std::vector<const Entity*> units, nav::Point goal, bool along_z, bool column,
                     const nav::Obstacles& blocked) {
         // Fill nearby free cells, leaving room for paths through a broken rank.
         const int count = int(units.size());
         int width = 1;
         while (width*width < count) ++width;
-        if (width < 10) ++width;
+        if (column) width += width/2;
+        else if (width < 10) ++width;
         int depth = (count+width-1)/width;
         std::vector<nav::Point> slots;
         for(int pad=0;pad<=2*nav::limit && int(slots.size())<count;pad+=240) {
@@ -722,7 +723,7 @@ private:
             if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
                 blocked.push_back({position(e),110});
 
-        if (units.size()>10) return plan_ranks(units,{x,z},preferred,blocked);
+        if (units.size()>10) return plan_ranks(units,{x,z},preferred,column,blocked);
         auto placement = blocked;
         // Leave half a world unit of approach room around trees for regrouping.
         if (units.size() > 1)
