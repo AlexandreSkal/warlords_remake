@@ -47,4 +47,31 @@ int main() {
     for (int i=0;i<60;++i) w.step();
     assert(w.snapshot().back().stats.team == 2 && w.snapshot().back().stats.role == Role::Knight);
     assert(w.balance("gold",2) == 0 && w.balance("metal",2) == 0);
+
+    w.reset();
+    w.start_match(1800);
+    w.schedule(1,{1,"unit",-7,0});
+    w.schedule(1,{2,"unit",12,0,{2,100,20,20,210,Role::Peasant}});
+    w.add_deposit("gold",{800,-500},500);
+    w.add_deposit("stone",{1600,-500},500);
+    w.add_deposit("metal",{1600,500},500);
+    w.add_deposit("crystal",{800,500},500);
+    w.credit("gold",80);
+    for (int i=0;i<100;++i) w.step();
+    assert(w.balance("gold",2)>0 && w.balance("gold")==80);
+    for (int i=0;i<1650;++i) w.step();
+    int knights=0, mages=0;
+    for (auto& e : w.snapshot()) {
+        if (e.type != "unit" || e.stats.team != 2) continue;
+        knights += e.stats.role == Role::Knight;
+        mages += e.stats.role == Role::BlackMage;
+    }
+    assert(w.sites().size()==2 && knights>=1 && mages>=1);
+    int paid = knights + mages;
+    for (auto& [id,site] : w.sites()) paid += site.queued;
+    assert(500-w.deposits()[0].left == 100 + paid*20 + w.balance("gold",2));
+    assert(500-w.deposits()[1].left == 60 + w.balance("stone",2));
+    assert(w.balance("gold")==80);
+    for (int i=0;i<500;++i) w.step();
+    assert(w.outcome()=="defeat");
 }

@@ -141,10 +141,63 @@ class World {
         else if (!blue) result = "defeat";
     }
 
+    // The opposing camp is anchored to its first Peasant's starting position.
+    nav::Point camp{};
+    int recruits_ordered = 0;
+
+    bool supply(int id, const std::string& kind, int needed) {
+        if (balance(kind,2) >= needed) return true;
+        if (jobs.contains(id) && nodes[jobs.at(id).node].kind == kind) return false;
+        std::vector<std::pair<int64_t,size_t>> choices;
+        for (size_t i=0; i<nodes.size(); ++i)
+            if (nodes[i].kind == kind && nodes[i].left)
+                choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
+        std::sort(choices.begin(),choices.end());
+        for (auto [distance,index] : choices)
+            if (gather(id,index,2)) break;
+        return false;
+    }
+
+    void manage_camp() {
+        if (!attack_tick || tick_%10 != 0) return;
+        int builder = 0, barracks = 0, shrine = 0, troops = 0;
+        for (const auto& e : active) {
+            if (e.stats.team != 2) continue;
+            if (e.type == "unit") {
+                if (e.stats.role == Role::Peasant) builder = e.id;
+                else ++troops;
+            } else if (e.type == "barracks") barracks = e.id;
+            else if (e.type == "shrine") shrine = e.id;
+        }
+        for (int id : {barracks,shrine}) {
+            if (!id) continue;
+            auto& site = buildings.at(id);
+            if (site.construction) {
+                if (!site.builder && builder) resume(builder,id,2);
+                return;
+            }
+            troops += site.queued;
+        }
+        if (troops >= 8) return;
+        if (builder && (!barracks || (!shrine && recruits_ordered))) {
+            if (!supply(builder,"gold",50) || !supply(builder,"stone",30)) return;
+            int side = barracks ? 1 : -1;
+            for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
+                if (build(builder,barracks ? "shrine" : "barracks",
+                          camp.x+offset,camp.z+side*270,2)) return;
+            if (!barracks) return;
+        }
+        if (!barracks) return;
+        bool mage = shrine && recruits_ordered%2;
+        auto resource = mage ? "crystal" : "metal";
+        if (builder && (!supply(builder,"gold",20) || !supply(builder,resource,10))) return;
+        if (train(mage ? shrine : barracks,2)) ++recruits_ordered;
+    }
+
     void decide() {
         if (!attack_tick || tick_ < attack_tick || (tick_-attack_tick)%10) return;
         for (const auto& enemy : active) {
-            if (enemy.type != "unit" || enemy.stats.team != 2) continue;
+            if (enemy.type != "unit" || enemy.stats.team != 2 || enemy.stats.role == Role::Peasant) continue;
             std::vector<std::pair<int64_t,int>> candidates;
             for (const auto& ally : active) {
                 if (ally.type == "unit" && ally.stats.team == 1)
@@ -562,6 +615,7 @@ public:
     void step() {
         if (result != "playing") return;
         ++tick_;
+        manage_camp();
         decide();
         pursue();
         advance_units();
@@ -582,6 +636,7 @@ public:
                 spawn.x100 = free.slots.front().x;
                 spawn.z100 = free.slots.front().z;
             }
+            if (spawn.stats.team == 2 && spawn.stats.role == Role::Peasant) camp = position(spawn);
             active.push_back(spawn);
         }
         resolve_match();
