@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 160 160">
+<title>Warlords Hub shield</title>
+<defs><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#F6E6B4"/><stop offset=".42" stop-color="#FFD273"/><stop offset=".52" stop-color="#AC6D29"/><stop offset="1" stop-color="#FFD273"/></linearGradient></defs>
+<g transform="translate(10 0) scale(1)"><path fill="#181820" stroke="#AC6D29" stroke-width="4" d="M6 17L70 3L134 17V76Q134 123 70 157Q6 123 6 76Z"/><path fill="#731818" stroke="#FFD273" stroke-width="5" d="M16 25L70 13L124 25V75Q124 116 70 145Q16 116 16 75Z"/><path fill="#412010" d="M70 16L121 27V75Q121 113 70 142Z"/><path fill="url(#gold)" d="M29 34L52 48L70 24L88 48L111 34L101 62H39ZM33 69H51L58 100L70 75L82 100L89 69H107L87 120L70 104L53 120Z"/><path fill="#F6E6B4" d="M70 36L76 46L70 54L64 46Z"/></g>
+</svg>
