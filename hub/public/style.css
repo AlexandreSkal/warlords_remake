@@ -63,6 +63,7 @@ button:disabled { cursor: wait; opacity: .65; }
 [aria-sort="descending"] .sort::after { content: " ▼"; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 input, select, textarea { max-width: 100%; color: inherit; background: var(--backdrop); border: 1px solid var(--border); padding: .55rem; }
+::placeholder { color: var(--muted); opacity: 1; }
 textarea { width: 100%; display: block; margin: .35rem 0 1rem; }
 .actions { justify-content: flex-start; flex-wrap: wrap; }
 .table-wrap { overflow: auto; max-height: 65vh; border: 1px solid var(--border); margin-block: .75rem; }

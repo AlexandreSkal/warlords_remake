@@ -11,7 +11,7 @@ scope: [hub/public/style.css, hub/public/index.html, hub/public/icons/**, hub/pu
 validation: [unit, e2e, manual]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -63,3 +63,11 @@ Real-data captures checked on pc-gamer at 1440 and 375 px:
 - `/tmp/T045-collapsed-1440.png`, `/tmp/T045-collapsed-375.png`
 
 ## Review
+
+### Review 1 (Codex)
+
+Requested stronger coverage for every navigation icon and AA contrast for
+the search placeholder. The new tests reproduced the missing collapse icon
+declaration and the search placeholder ratio of 4.35:1. The static shell
+now declares every icon, the browser checks that every generated icon
+loads, and placeholders use the sampled muted text colour.

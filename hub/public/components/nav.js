@@ -72,7 +72,7 @@ export async function initNavigation(pathname) {
   });
   for (const link of links) link.prepend(icon(link.dataset.icon));
   const collapse = nav.querySelector('#collapse-all');
-  collapse.prepend(icon('collapse'));
+  collapse.prepend(icon(collapse.dataset.icon));
   collapse.addEventListener('click', () => {
     open.clear();
     branches.forEach(sync => sync());
