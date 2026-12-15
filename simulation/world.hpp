@@ -59,6 +59,7 @@ class World {
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
             Stats stats;
             if (site.type == "shrine") stats = {1,75,15,20,450,Role::BlackMage};
+            stats.team = site.stats.team;
             Entity unit{int(next_id++),"unit",0,0,stats};
             unit.adept = site.type == "shrine";
             unit.x100 = p.x;
@@ -90,7 +91,7 @@ class World {
     struct Job { size_t node; nav::Point spot; int worked = 0; };
     std::vector<Deposit> nodes;
     std::map<int,Job> jobs;
-    std::map<std::string,int64_t> stock;
+    std::map<int,std::map<std::string,int64_t>> stock;
 
     void harvest() {
         for (auto& [id,job] : jobs) {
@@ -101,7 +102,7 @@ class World {
             if (++job.worked < 20) continue;
             job.worked = 0;
             int amount = std::min(10,node.left);
-            stock[node.kind] += amount;
+            stock[worker->stats.team][node.kind] += amount;
             node.left -= amount;
         }
         std::erase_if(jobs,[&](const auto& entry) { return !nodes[entry.second.node].left; });
@@ -319,17 +320,17 @@ class World {
 
 public:
     const auto& sites() const { return buildings; }
-    void credit(const std::string& kind, int amount) { stock[kind] += amount; }
+    void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
-    bool train(int id) {
+    bool train(int id, int team = 1) {
         if (result != "playing") return false;
-        if (!buildings.contains(id)) return false;
+        if (!buildings.contains(id) || find(id)->stats.team != team) return false;
         auto& site = buildings.at(id);
         auto resource = find(id)->type == "shrine" ? "crystal" : "metal";
-        if (site.construction || site.queued >= 5 || balance("gold") < 20 ||
-            balance(resource) < 10 || next_id > INT32_MAX) return false;
-        stock["gold"] -= 20;
-        stock[resource] -= 10;
+        if (site.construction || site.queued >= 5 || balance("gold",team) < 20 ||
+            balance(resource,team) < 10 || next_id > INT32_MAX) return false;
+        stock[team]["gold"] -= 20;
+        stock[team][resource] -= 10;
         if (!site.queued) site.remaining = 60;
         ++site.queued;
         return true;
@@ -343,8 +344,8 @@ public:
     bool can_build(int builder, const std::string& kind, int x, int z, int team = 1) {
         if (!worker(builder,team)) return false;
         if (result != "playing") return false;
-        if ((kind != "barracks" && kind != "shrine") || balance("gold") < 50 ||
-            balance("stone") < 30 || next_id > INT32_MAX ||
+        if ((kind != "barracks" && kind != "shrine") || balance("gold",team) < 50 ||
+            balance("stone",team) < 30 || next_id > INT32_MAX ||
             x < -1600 || x > 1600 || z < -1600 || z > 1600) return false;
         nav::Point p{x,z};
         for (const auto& e : active)
@@ -402,8 +403,8 @@ public:
         if (!can_build(builder,kind,x,z,team)) return false;
         auto path = approach(builder,{x,z});
         if (path.empty()) return false;
-        stock["gold"] -= 50;
-        stock["stone"] -= 30;
+        stock[team]["gold"] -= 50;
+        stock[team]["stone"] -= 30;
         int id = int(next_id++);
         Entity site{id,kind,0,0};
         site.stats.team = team;
@@ -419,14 +420,16 @@ public:
         nodes.push_back({kind,location,amount});
     }
     const auto& deposits() const { return nodes; }
-    int64_t balance(const std::string& kind) const {
-        return stock.contains(kind) ? stock.at(kind) : 0;
+    int64_t balance(const std::string& kind, int team = 1) const {
+        if (!stock.contains(team)) return 0;
+        const auto& wallet = stock.at(team);
+        return wallet.contains(kind) ? wallet.at(kind) : 0;
     }
 
-    bool gather(int id, size_t index) {
+    bool gather(int id, size_t index, int team = 1) {
         if (result != "playing") return false;
         auto* worker = find(id);
-        if (!worker || worker->type != "unit" || worker->stats.role != Role::Peasant || worker->stats.team != 1 ||
+        if (!worker || worker->type != "unit" || worker->stats.role != Role::Peasant || worker->stats.team != team ||
             index >= nodes.size() || nodes[index].left <= 0) return false;
         auto p = nodes[index].location;
         if (jobs.contains(id) && jobs.at(id).node == index) return true;
