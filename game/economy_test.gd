@@ -20,4 +20,25 @@ func _initialize():
 	for i in 60:
 		sim.step()
 	assert(sim.snapshot().back()[0] == 6)
+	root.size = Vector2i(960,540)
+	var scene = load("res://main.tscn").instantiate()
+	root.add_child(scene)
+	await process_frame
+	scene.set_process(false)
+	scene.reset()
+	scene.advance(50000)
+	var camera = root.get_camera_3d()
+	click(MOUSE_BUTTON_LEFT, camera.unproject_position(Vector3(-3,1,1)))
+	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(-5,0.4,0)))
+	scene.advance(2000000)
+	assert(scene.sim.economy().gold == 90)
+	assert(scene.has_node("Economy"))
 	quit()
+
+func click(button, point):
+	for down in [true,false]:
+		var event = InputEventMouseButton.new()
+		event.button_index = button
+		event.position = point
+		event.pressed = down
+		root.push_input(event,true)

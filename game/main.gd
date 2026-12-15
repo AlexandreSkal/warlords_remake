@@ -5,6 +5,7 @@ const TICK_US = 50000
 var sim = WarlordsSimulation.new()
 var actors = Node3D.new()
 var remainder_us := 0
+var economy = preload("res://economy.gd").new()
 var camera: Camera3D
 var home: Vector3
 var initial_zoom: float
@@ -24,6 +25,8 @@ func _ready():
 	home = camera.position
 	initial_zoom = camera.size
 	add_child(actors)
+	economy.name = "Economy"
+	add_child(economy)
 	reset()
 
 func reset():
@@ -40,6 +43,8 @@ func reset():
 	box.hide()
 	for actor in actors.get_children():
 		actor.free()
+
+	economy.restart()
 
 func _unhandled_key_input(event):
 	if event.is_action_pressed("ui_accept"):
@@ -95,6 +100,8 @@ func advance(elapsed_us: int):
 			actor.free()
 	position_bars()
 
+	economy.refresh()
+
 func position_bars():
 	for actor in actors.get_children():
 		var bar = actor.get_node_or_null("Health")
@@ -107,6 +114,8 @@ func order_move(point: Vector2):
 	if enemy:
 		for actor in selected:
 			sim.attack(int(actor.name), int(enemy.name))
+		return
+	if economy.gather(point):
 		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target == null:
