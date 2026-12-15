@@ -1,7 +1,7 @@
 ---
 id: T000
 title: Short imperative title
-status: todo            # todo | in-progress | review | changes | blocked | done
+status: todo            # todo | in-progress | review | changes | blocked | done | retired
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T000-slug

@@ -13,6 +13,8 @@ implementer and reviewer. Status lives in its front matter:
 `todo` → `in-progress` → `review` → (`changes` → `in-progress` →) `done`
 
 `blocked` is used when a dependency or an owner decision is missing.
+`retired` closes a task that will not be done (owner decision); the file
+keeps a `## Retired` note with the reason. The coordinator never picks it.
 
 ## Visibility
 
