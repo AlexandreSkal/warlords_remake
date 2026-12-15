@@ -1,7 +1,7 @@
 ---
 id: T040
 title: "Hub UX: collapsible navigation tree with Game and Studio as top levels"
-status: todo
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T040-hub-nav-tree
@@ -11,7 +11,7 @@ scope: [hub/public/index.html, hub/public/components/nav.js, hub/public/componen
 validation: [unit, e2e]
 critics: [critic-ui, critic-architecture]
 max_attempts: 2
-attempts: 0
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -79,17 +79,53 @@ Studio
 
 ## Acceptance checks
 
-- [ ] Unit test for the `/api/navigation` race list (WBC2 order, merge
+- [x] Unit test for the `/api/navigation` race list (WBC2 order, merge
       with content, slug ids) fails first, then passes.
-- [ ] e2e: Game/Studio headings have a larger computed font size than
+- [x] e2e: Game/Studio headings have a larger computed font size than
       their children; Collapse all leaves only two visible top nodes;
       state survives a reload; `/races/minotaurs/units` expands Game › 3D
       Models › Races › Minotaurs and marks Units current; keyboard
       Enter/Space toggles a branch.
-- [ ] e2e: Vision, Decisions, Heroes, Magic links are not in the nav;
+- [x] e2e: Vision, Decisions, Heroes, Magic links are not in the nav;
       `/design/vision` still renders.
-- [ ] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
+- [x] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
 
 ## Implementer report
 
+- server/index.js, server/navigation.js and test/navigation.test.js. Red 1 failed (missing module), green 1 passed for reference order, slug IDs and design overrides.
+- public/index.html, components/nav.js and navigation.js, bootstrap.js, routes.js, pages/race.js and game-ui.js, style.css. Updated e2e/navigation.spec.js and fixtures/reference/tech-tree.json. Red waiting for Game button, green 2 passed including keyboard, persistence and 375px. Home migration link filtered in bootstrap because home.js is outside scope.
+- Windows unit 102 passed, 3 skipped. Playwright 105 passed, 2 skipped. Content 10 files, zero errors or warnings.
+
+### Revision 1
+
+server/index.js exposes design IDs. components/nav.js returns navigation data to bootstrap.js for reference-only tech tree routing. e2e/navigation.spec.js received Page not found for Minotaurs before the fix, then passed. Windows unit 102 passed (3 skipped), e2e 106 passed (2 skipped), content clean.
+
+### Revision 2
+
+components/navigation.js and e2e/navigation.spec.js. Expected Frontier Rangers, received Rangers. After retaining tree labels, Windows unit 102 passed (3 skipped), e2e 107 passed (2 skipped), content clean.
+
 ## Review
+
+#### Revision 1
+
+server/index.js exposes design IDs. components/nav.js returns navigation data to bootstrap.js for reference-only tech tree routing. e2e/navigation.spec.js received Page not found for Minotaurs before the fix, then passed. Windows unit 102 passed (3 skipped), e2e 106 passed (2 skipped), content clean.
+
+### Revision 2
+
+components/navigation.js and e2e/navigation.spec.js. Expected Frontier Rangers, received Rangers. After retaining tree labels, Windows unit 102 passed (3 skipped), e2e 107 passed (2 skipped), content clean.
+
+## Reviewer (Codex) 1
+
+1. hub/public/components/nav.js:31 exposes Tech tree for reference-only races but pages/tech-tree.js:111 returns missing. Validate against the merged roster, render an empty state and cover it in Playwright.
+
+#### Revision 2
+
+components/navigation.js and e2e/navigation.spec.js. Expected Frontier Rangers, received Rangers. After retaining tree labels, Windows unit 102 passed (3 skipped), e2e 107 passed (2 skipped), content clean.
+
+## Reviewer (Codex) 2
+
+1. hub/public/components/navigation.js:25 drops custom race labels from detail breadcrumbs. Preserve tree labels and test.
+
+### Reviewer (Codex) 3
+
+Approved after the reference-only and breadcrumb fixes. Linux unit 105 passed, Playwright 109 passed twice, content and encoding clean.

@@ -1,0 +1,16 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export async function navigationRaces(reference, designs) {
+  const names = new Map();
+  try {
+    const rows = JSON.parse(await readFile(join(reference, 'tech-tree.json'), 'utf8'));
+    for (const { race } of rows) {
+      names.set(race.toLowerCase().replaceAll(' ', '-'), race);
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.warn('Cannot load reference races');
+  }
+  for (const { id, name } of designs) names.set(id, name);
+  return Array.from(names, ([id, name]) => ({ id, name }));
+}

@@ -25,10 +25,10 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036-T039.
+- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036-T040.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   **Priority (redesign of the Hub and Game structure, owner 2026-12-14):**
-  T040 nav tree (Game/Studio top levels) -> T041 race catalog (buildings,
+  T041 race catalog (buildings,
   units, tech tree, Minotaurs pilot) -> T042 game UI section -> T043 Home
   redesign -> T044 Warlords Hub logo -> T045 WBC2 palette, icons, logo.
   Deferred behind them: T033. Waiting on owner: T009 logins on pc-gamer.
@@ -37,6 +37,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T040 merge | Persistent Game and Studio navigation tree, merged race list and category routes |
 | T022 merge | Systems pages and pure model functions (combat, progression, spells) |
 | T019 merge | Building page with levels; race tech tree with tier rules |
 | T020 merge | Heroes and Magic pages (10 page types) |
@@ -81,8 +82,8 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-1. Run the open tasks in `tasks/` (T001 and T002 in parallel via Codex,
-   T003 RE by Claude). Codex clone on Windows must exist first.
+1. Continue with T041 (race catalog), then T042-T045. Race category pages
+   and game UI currently show empty states. T033 follows the redesign.
 2. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
    term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`
    (Command/Merchant formula conflict).

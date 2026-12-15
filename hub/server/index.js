@@ -291,11 +291,16 @@ async function raceHero(race) {
   }
 }
 
+import { navigationRaces } from './navigation.js';
+
 async function navigationCounts() {
   const [classes, schools, playtests] = await Promise.all([
     contentEntries('heroes/classes'), contentEntries('magic'), contentEntries('playtests'),
   ]);
+  const { races } = await loadContent(content);
   return {
+    designRaceIds: races.map(race => race.id),
+    races: await navigationRaces(reference, races),
     heroClasses: classes.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
     schools: schools.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
     playtests: playtests.filter(entry => entry.isFile() && /^[a-z0-9-]+\.md$/.test(entry.name)).length,

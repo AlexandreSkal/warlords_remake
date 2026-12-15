@@ -26,6 +26,8 @@ export const routes = [
   ['reference-record', /^\/reference\/(?<dataset>[a-z0-9-]+)\/(?<key>[A-Za-z0-9-]+(?:\/[a-z0-9-]+)?)\/?$/],
   ['vision', /^\/design\/vision\/?$/],
   ['decisions', /^\/design\/decisions(?:\/(?<decision>[a-z0-9-]+))?\/?$/],
+  ['game-ui', /^\/game\/ui\/?$/],
+  ['race', /^\/races\/(?<race>[a-z0-9-]+)\/(?<category>units|buildings)\/?$/],
   ['races', /^\/races\/?$/],
   ['race', /^\/races\/(?<race>[a-z0-9-]+)\/?$/],
   ['unit', /^\/races\/(?<race>[a-z0-9-]+)\/units\/(?<unit>[a-z0-9-]+)\/?$/],
