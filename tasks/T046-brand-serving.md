@@ -1,7 +1,7 @@
 ---
 id: T046
 title: Serve the six reviewed brand SVGs at their preview URLs
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T046-brand-serving
@@ -41,5 +41,7 @@ Serve only the six T044 artwork paths. No shell or theme changes.
 - [ ] Verify the six URLs on the running service after deployment.
 
 ## Implementer report
+
+server/index.js and test/router.test.js. HTTP test failed with 404 !== 200 before explicit routing, then passed all six paths and rejected unlisted requests. Windows unit 108 passed (3 skipped), browser 109 passed (2 skipped), 16 files valid. Verify live URLs on restart.
 
 ## Review

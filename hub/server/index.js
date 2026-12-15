@@ -152,6 +152,9 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   return target.field === null && ['content/', 'content/races/', 'content/world/', 'content/buildings/shared/', 'reverse-engineering/extracted/'].includes(target.path);
 }
 
+const brandPaths = new Set(['logo', 'mark', 'favicon', 'variants/banner', 'variants/crown', 'variants/stacked']
+  .map(name => '/brand/' + name + '.svg'));
+
 const assets = new Map([
   ['/style.css', 'public/style.css'],
   ...['three.module.js', 'three.core.js'].map(name => ['/vendor/build/' + name, 'node_modules/three/build/' + name]),
@@ -546,6 +549,9 @@ createServer(async (request, response) => {
           return json(response, 404, { error: 'Model asset not found' });
         }
         return await serve(response, file, type);
+      }
+      if (rawPath === pathname && brandPaths.has(pathname)) {
+        return await serve(response, join(publicRoot, pathname), 'image/svg+xml; charset=utf-8');
       }
       if (rawPath === pathname && assets.has(pathname)) {
         return await serve(response, join(hub, assets.get(pathname)),
