@@ -42,14 +42,14 @@ inline bool clear(Point a, Point b, const Obstacles& obstacles) {
 
 // Search a half-unit lattice anchored at the current position. Take a
 // straight shortcut to the exact destination as soon as it becomes visible.
-inline Path search(Point start, Point goal, const Obstacles& obstacles, int step) {
+inline Path search(Point start, Point goal, const Obstacles& obstacles, int step, int budget=100000) {
     if (!inside(start) || !inside(goal)) return {};
     if (clear(start,goal,obstacles)) return {goal};
     std::map<Point,Point> parent{{start,start}};
     using Entry = std::pair<int64_t,Point>;
     std::priority_queue<Entry,std::vector<Entry>,std::greater<Entry>> open;
     open.emplace(0,start);
-    while (!open.empty()) {
+    while (!open.empty() && budget-- > 0) {
         auto current = open.top().second;
         open.pop();
         if (clear(current,goal,obstacles)) {

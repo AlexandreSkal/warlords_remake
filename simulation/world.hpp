@@ -412,13 +412,17 @@ class World {
                 }
             }
             if (!nav::clear(from,next,occupied)) {
-                if (tick_ % 5 != 0) continue;
+                const bool crowded = active.size()>25;
+                if ((tick_ + (crowded ? unit.id : 0)) % 5 != 0) continue;
                 auto goal = order->second.back();
                 if (targets.contains(unit.id)) {
                     std::erase_if(occupied,[&](const auto& disc) { return disc.center == goal; });
                 }
                 if (nav::clear(goal,goal,occupied)) {
-                    auto detour = nav::route(from,goal,occupied);
+                    auto detour = crowded ? nav::search(from,goal,occupied,50,96)
+                                          : nav::route(from,goal,occupied);
+                    if (crowded && detour.empty() && (tick_+unit.id)%25==0)
+                        detour = nav::search(from,goal,occupied,20,512);
                     if (!detour.empty()) order->second = std::move(detour);
                 }
                 continue;
@@ -670,10 +674,10 @@ private:
         if (width < 10) ++width;
         int depth = (count+width-1)/width;
         std::vector<nav::Point> slots;
-        for(int pad=0;pad<=2*nav::limit && int(slots.size())<count;pad+=150) {
-            int across=75*(width-1)+pad, back=75*(depth-1)+pad;
-            for(int u=-back;u<=back;u+=150) {
-                for(int v=-across;v<=across && int(slots.size())<count;v+=150) {
+        for(int pad=0;pad<=2*nav::limit && int(slots.size())<count;pad+=240) {
+            int across=120*(width-1)+pad, back=120*(depth-1)+pad;
+            for(int u=-back;u<=back;u+=240) {
+                for(int v=-across;v<=across && int(slots.size())<count;v+=240) {
                     if(pad && std::abs(u)!=back && std::abs(v)!=across) continue;
                     nav::Point point{goal.x+(along_z?u:v),goal.z+(along_z?v:u)};
                     if(nav::inside(point) && nav::clear(point,point,blocked)) slots.push_back(point);

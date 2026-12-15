@@ -24,8 +24,10 @@ static void march(bool choke) {
         clearance(w);
         arrived=0;
         for(auto& e:w.snapshot()) {
-            if(choke && std::abs(e.x100)<147) assert(std::abs(e.z100)<300);
-            if(std::abs(e.x100-1900)<=850 && std::abs(e.z100)<=950) ++arrived;
+            if(choke && std::abs(e.x100)<147)
+                for(int z=300;z<=3600;z+=200)
+                    assert(nav::square(e.x100)+nav::square(std::abs(e.z100)-z)>=147*147);
+            if(std::abs(e.x100-1900)<=1080 && std::abs(e.z100)<=1080 && std::abs(e.x100-1900)%240==120 && std::abs(e.z100)%240==120) ++arrived;
         }
         if(arrived==100) {
             std::cerr<<(choke?"Gate":"Field")<<" arrived at tick "<<tick<<"\n";
@@ -36,4 +38,4 @@ static void march(bool choke) {
     assert(arrived==100);
 }
 
-int main() { march(false); }
+int main() { march(false); march(true); }
