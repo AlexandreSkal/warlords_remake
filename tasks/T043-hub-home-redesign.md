@@ -1,7 +1,7 @@
 ---
 id: T043
 title: "Hub UX: redesign Home as a dashboard of recent changes and next steps"
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T043-hub-home-redesign

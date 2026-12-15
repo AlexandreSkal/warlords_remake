@@ -1,3 +1,4 @@
+import { recent, nextUp } from './home.js';
 import { createServer } from 'node:http';
 import { open, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
@@ -467,6 +468,17 @@ createServer(async (request, response) => {
       if (id === 'guide') {
         const found = !params.article || await loadKnowledgePage(knowledge, params.article);
         return await servePage(response, found ? 200 : 404);
+      }
+      if (pathname === '/api/home') {
+        const progress = await readFile(join(hub, '../PROGRESS.md'), 'utf8').catch(error => {
+          if (error.code === 'ENOENT') return '';
+          throw error;
+        });
+        const board = await loadTasks(tasks);
+        return json(response, 200, {
+          recent: recent(progress), next: nextUp(board),
+          owner: board.filter(task => task.category === 'Todo by user'),
+        });
       }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));
       if (pathname.startsWith('/api/tasks/')) {
