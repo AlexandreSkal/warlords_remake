@@ -60,7 +60,10 @@ before changing simulation rules.
 - Left-click empty ground to clear. Right-click ground to move or redirect.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
 
-Orders use straight lines on the flat map. Trees and the tower are visual
-only for navigation. The two-unit formation stops within ±18 world units.
+Units route around trees, the tower and other units. A group forms a line
+with 1.5 units between centers. An aligned line follows a shared route when
+it fits. Otherwise units take individual paths and regroup. Blocked clicks
+use nearby free slots within ±18 world units. If no route exists, the previous
+order remains active.
 Rebuild with game/verify.sh after updating the native simulation, then
 relaunch Godot. A running instance retains its previously loaded extension.

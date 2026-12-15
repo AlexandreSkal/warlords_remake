@@ -1,7 +1,7 @@
 ---
 id: T057
 title: Avoid obstacles and move units in formation
-status: in-progress
+status: review
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T057-navigation
@@ -36,13 +36,13 @@ Simulation, bridge, prototype fixture and game.
 
 ## Acceptance checks
 
-- [ ] Test per-tick clearance and arrival around obstacles and other units.
-- [ ] Test group movement, blocked clicks, boundaries, redirects and reset.
-- [ ] Run desktop and standalone checks.
+- [x] Test per-tick clearance and arrival around obstacles and other units.
+- [x] Test group movement, blocked clicks, boundaries, redirects and reset.
+- [x] Run desktop and standalone checks.
 
 ## Implementer report
 
-Pending.
+Red tests caught tower and tree penetration, head-on overlap and deadlock, missing formation orders, blocked clicks, forest jams, split detours and a displaced desktop target. make -C simulation test, game/verify.sh and desktop controls_test.gd passed after fixes. The 100-order fixture test checks separation every tick and regrouping. Two-unit demo only.
 
 ## Review
 

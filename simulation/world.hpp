@@ -151,7 +151,9 @@ public:
                 blocked.push_back({position(e),110});
 
         auto placement = blocked;
-        for (auto& disc : placement) if (disc.radius == 147) disc.radius += 65;
+        // Leave half a world unit of approach room around trees for regrouping.
+        if (units.size() > 1)
+            for (size_t i=0; i<trees.size(); ++i) placement[i].radius += 50;
         auto line = nav::formation({x,z},half,preferred,placement);
         if (line.slots.empty()) return false;
         auto axis = [&](auto e) { return line.along_z ? e->z100 : e->x100; };
