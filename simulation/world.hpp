@@ -24,7 +24,33 @@ struct Entity {
     bool operator==(const Entity&) const = default;
 };
 
+struct Deposit {
+    std::string kind;
+    nav::Point location;
+    int left;
+};
+
 class World {
+    struct Job { size_t node; int worked = 0; };
+    std::vector<Deposit> nodes;
+    std::map<int,Job> jobs;
+    std::map<std::string,int64_t> stock;
+
+    void harvest() {
+        for (auto& [id,job] : jobs) {
+            auto& node = nodes[job.node];
+            auto* worker = find(id);
+            if (!worker || orders.contains(id) || !node.left ||
+                nav::distance2(position(*worker),node.location) > 150*150) continue;
+            if (++job.worked < 20) continue;
+            job.worked = 0;
+            int amount = std::min(10,node.left);
+            stock[node.kind] += amount;
+            node.left -= amount;
+        }
+        std::erase_if(jobs,[&](const auto& entry) { return !nodes[entry.second.node].left; });
+    }
+
     uint64_t tick_ = 0;
     std::multimap<uint64_t, Entity> pending;
     std::vector<Entity> active;
@@ -91,6 +117,7 @@ class World {
         std::erase_if(active,[&](const Entity& e) {
             if (e.hp > 0) return false;
             orders.erase(e.id);
+            jobs.erase(e.id);
             return true;
         });
     }
@@ -191,12 +218,31 @@ class World {
     }
 
 public:
+    void add_deposit(std::string kind, nav::Point location, int amount) {
+        nodes.push_back({kind,location,amount});
+    }
+    const auto& deposits() const { return nodes; }
+    int64_t balance(const std::string& kind) const {
+        return stock.contains(kind) ? stock.at(kind) : 0;
+    }
+
+    bool gather(int id, size_t index) {
+        auto* worker = find(id);
+        if (!worker || worker->type != "unit" || worker->stats.team != 1 ||
+            index >= nodes.size() || nodes[index].left <= 0) return false;
+        auto p = nodes[index].location;
+        if (!move_group({id},p.x,p.z)) return false;
+        jobs[id] = {index};
+        return true;
+    }
+
     bool attack(int id, int victim) {
         auto* a = find(id);
         auto* b = find(victim);
         if (!a || !b || a->type != "unit" || b->type != "unit" ||
             a->stats.team == b->stats.team) return false;
         orders.erase(id);
+        jobs.erase(id);
         targets[id] = victim;
         return true;
     }
@@ -208,6 +254,7 @@ public:
             if (entity.id == id && entity.type == "unit") {
                 auto path = nav::route(position(entity), {x100,z100}, obstacles());
                 if (path.empty()) return false;
+                jobs.erase(id);
                 targets.erase(id);
                 orders[id] = std::move(path);
                 return true;
@@ -218,7 +265,7 @@ public:
 
     bool move_group(const std::vector<int>& ids, int x, int z) {
         if (!plan_group(ids,x,z)) return false;
-        for (int id : ids) targets.erase(id);
+        for (int id : ids) { targets.erase(id); jobs.erase(id); }
         return true;
     }
 
@@ -286,6 +333,7 @@ public:
         pursue();
         advance_units();
         combat();
+        harvest();
         while (!pending.empty() && pending.begin()->first == tick_) {
             active.push_back(pending.begin()->second);
             pending.erase(pending.begin());
