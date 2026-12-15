@@ -11,7 +11,7 @@ scope: [simulation/**, game/**, bridge/**, content/prototype/**]
 validation: [manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:             # owner, when the owner must act
 owner_action:           # what the owner must do, one line
@@ -44,4 +44,4 @@ make -C simulation economy first failed on deposit penetration. Adjusted gatheri
 
 ## Review
 
-Pending.
+Initial review caught scheduled spawns inside stocked deposits. Regression failed on clearance and passed after relocation.

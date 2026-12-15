@@ -126,4 +126,15 @@ int main() {
     assert(w.move_to(1,0,0));
     run(w,40);
     assert(w.snapshot().front().x100 == 0 && w.snapshot().front().z100 == 0);
+
+    w.reset();
+    w.add_deposit("metal",{0,0},100);
+    w.schedule(1,{1,"unit",0,0});
+    w.step();
+    assert(w.snapshot().size() == 1);
+    auto spawn = w.snapshot().front();
+    assert(nav::square(spawn.x100)+nav::square(spawn.z100) >= 141*141);
+    assert(w.move_to(1,400,0));
+    run(w,100);
+    assert(w.snapshot().front().x100 == 400);
 }

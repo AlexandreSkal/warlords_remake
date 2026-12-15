@@ -451,8 +451,20 @@ public:
         harvest();
         produce();
         while (!pending.empty() && pending.begin()->first == tick_) {
-            active.push_back(pending.begin()->second);
+            auto spawn = pending.begin()->second;
             pending.erase(pending.begin());
+            if (spawn.type == "unit" && std::any_of(nodes.begin(), nodes.end(), [&](const Deposit& node) {
+                return node.left && nav::distance2(position(spawn),node.location) < 141*141;
+            })) {
+                auto free = nav::formation(position(spawn),0,false,obstacles(-1));
+                if (free.slots.empty()) {
+                    pending.emplace(tick_+1,spawn);
+                    continue;
+                }
+                spawn.x100 = free.slots.front().x;
+                spawn.z100 = free.slots.front().z;
+            }
+            active.push_back(spawn);
         }
     }
 
