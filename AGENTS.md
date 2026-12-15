@@ -84,8 +84,8 @@ Every owner request becomes a task file in `tasks/` before work starts.
 - Critics (read-only subagents) in `.claude/agents/`: `game-critic`
   (general) and per-area `critic-architecture`, `critic-gameplay`,
   `critic-ui`, `critic-data`, `critic-security`.
-- Codex CLI also installed on this machine (`~/.local/bin/codex`), login
-  pending (T009); the runner (T010) will use it here.
+- Codex CLI also installed on this machine (`~/.local/bin/codex`), authenticated
+  and verified (T009).
 
 ## Rules
 

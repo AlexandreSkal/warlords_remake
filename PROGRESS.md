@@ -25,17 +25,18 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036-T044, T046.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T036-T044, T046.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   **Priority (redesign of the Hub and Game structure, owner 2026-12-14):**
   T041 race catalog (buildings,
   units, tech tree, Minotaurs pilot) -> T045 WBC2 palette, icons, logo.
-  Deferred behind them: T033. Waiting on owner: T009 logins on pc-gamer.
+  Deferred behind them: T033.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T009 merge | Codex sign-in and read-only CLI execution verified on pc-gamer |
 | T041 merge | WBC2 race catalog with tiered buildings, linked recruits and recovery instructions |
 | T046 merge | Serve the six approved brand SVG previews at /brand/ |
 | T044 merge | Standalone heraldic Hub logo, mark, favicon and three variants |
@@ -77,12 +78,6 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
    (command was given in chat; do not store passwords anywhere).
 3. Enable linger so the Hub starts at boot without a login session:
    `sudo loginctl enable-linger asantos`
-4. Log Codex in on pc-gamer (T009): `codex login --device-auth`, so the
-   coordinator can move there. The Hub Update button still uses Claude
-   Code headless: `claude setup-token` there if it should keep working
-   after the Claude sign-in ends (2026-12-15..18).
-5. Create a private GitHub repo (planned for 2026-12-09); then add the
-   remote and push. After that, push at every milestone.
 
 ## Next steps (suggested order)
 
