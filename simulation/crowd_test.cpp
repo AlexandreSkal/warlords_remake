@@ -39,9 +39,10 @@ static void march(bool choke) {
     assert(arrived==100);
 }
 
-static void battle() {
+static void battle(bool gate=false) {
     World w;
     w.start_match(2);
+    if(gate) for(int z=300;z<=3600;z+=200) for(int side:{-1,1}) w.add_tree({0,side*z});
     for(int i=0;i<50;++i) {
         auto stats = human_stats(Role::Knight);
         int x=3+2*(i/10), z=-9+2*(i%10);
@@ -53,13 +54,13 @@ static void battle() {
     for(int id=1;id<=50;++id) assert(w.stance(id,true));
     using Clock = std::chrono::steady_clock;
     auto peak=Clock::duration::zero();
-    for(int i=0;i<3600 && w.outcome()=="playing";++i) {
+    for(int i=0;i<(gate?8000:3600) && w.outcome()=="playing";++i) {
         auto start=Clock::now();
         w.step();
         peak=std::max(peak,Clock::now()-start);
         clearance(w);
     }
-    std::cerr<<"Battle "<<w.outcome()<<" at "<<w.tick()<<", "<<w.snapshot().size()<<" survivors\n";
+    std::cerr<<(gate ? "Gate battle " : "Field battle ")<<w.outcome()<<" at "<<w.tick()<<", "<<w.snapshot().size()<<" survivors\n";
     assert(w.outcome()!="playing");
     std::cerr<<"Peak tick "<<std::chrono::duration<double,std::milli>(peak).count()<<" ms\n";
 }
@@ -136,4 +137,4 @@ static void crossing(bool vertical,int delay=0) {
     std::cerr<<"Arrived "<<arrived[0]<<" / "<<arrived[1]<<"\n";
     assert(false && "opposing armies stalled");
 }
-int main() { stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); }
+int main() { stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
