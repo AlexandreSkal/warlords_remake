@@ -1,7 +1,7 @@
 ---
 id: T042
 title: "Game: UI section (HUD layout: minimap, resources, selection, commands)"
-status: in-progress
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T042-game-ui-section
@@ -47,5 +47,9 @@ shows where each HUD element sits, and one record per element.
 - [ ] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
 
 ## Implementer report
+
+- server/schema/{index,read-content}.js and test/ui.test.js. Red AssertionError id, green 1 passed.
+- content/ui/*.json, server/files.js, public/pages/game-ui.js and e2e/game-ui.spec.js. Red waiting for main svg, green 1 passed including saved ui/minimap target. Areas are schematic drafts. No extracted HUD images found in the PNG or icon inventory.
+- Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), 16 files valid.
 
 ## Review

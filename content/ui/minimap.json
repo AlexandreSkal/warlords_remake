@@ -1,0 +1,8 @@
+{
+  "id": "minimap",
+  "name": "Minimap",
+  "area": "corner-top-left",
+  "purpose": "Shows the battlefield at a smaller scale.",
+  "notes": "The overview relates the current camera position to the map.",
+  "draft": true
+}

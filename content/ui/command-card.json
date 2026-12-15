@@ -1,0 +1,8 @@
+{
+  "id": "command-card",
+  "name": "Command card",
+  "area": "bottom",
+  "purpose": "Lists actions for the current selection.",
+  "notes": "The available actions depend on the selected unit or building.",
+  "draft": true
+}
