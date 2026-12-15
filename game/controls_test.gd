@@ -91,5 +91,6 @@ func _initialize():
 	assert(scene.actors.get_node("4/Health").value < 80)
 	assert(scene.actors.get_node("4").has_node("Damage"))
 	scene.advance(6000000)
-	assert(not scene.actors.has_node("4") and scene.selected.size() == 2)
+	assert(not scene.actors.has_node("4") and not scene.actors.has_node("1"))
+	assert(scene.selected == [scene.actors.get_node("2")])
 	quit()

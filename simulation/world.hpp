@@ -4,13 +4,23 @@
 #include <cstdlib>
 #include <cstdint>
 #include <map>
+#include <deque>
 #include <string>
 #include <vector>
 
+enum class Role { Knight, Peasant, BlackMage };
+
 struct Stats {
     int team = 1, max_hp = 100, damage = 20, period = 20, range100 = 210;
+    Role role = Role::Knight;
     bool operator==(const Stats&) const = default;
 };
+
+inline Stats human_stats(Role role) {
+    if (role == Role::Peasant) return {1,75,10,20,210,role};
+    if (role == Role::BlackMage) return {1,75,15,20,450,role};
+    return {};
+}
 
 struct Entity {
     int id;
@@ -19,7 +29,6 @@ struct Entity {
     Stats stats;
     int hp;
     uint64_t ready = 0;
-    bool adept = false;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {}
     bool operator==(const Entity&) const = default;
@@ -32,15 +41,23 @@ struct Deposit {
 };
 
 struct Site {
+    int builder = 0;
     int construction = 80;
-    int queued = 0, remaining = 0;
+    std::deque<Role> queue;
+    int remaining = 0;
+    int queued() const { return int(queue.size()); }
 };
 
 class World {
     int64_t next_id = 1;
     std::map<int,Site> buildings;
 
-    bool spawn_recruit(const Entity& site) {
+    void stop_building(int id) {
+        for (auto& [site,work] : buildings)
+            if (work.builder == id) work.builder = 0;
+    }
+
+    bool spawn_recruit(const Entity& site, Role role) {
         if (next_id > INT32_MAX) return false;
         auto blocked = obstacles(-1);
         auto origin = position(site);
@@ -48,10 +65,9 @@ class World {
                            {210,210},{-210,210},{210,-210},{-210,-210}}) {
             nav::Point p{origin.x+delta.x,origin.z+delta.z};
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
-            Stats stats;
-            if (site.type == "shrine") stats = {1,75,15,20,450};
+            auto stats = human_stats(role);
+            stats.team = site.stats.team;
             Entity unit{int(next_id++),"unit",0,0,stats};
-            unit.adept = site.type == "shrine";
             unit.x100 = p.x;
             unit.z100 = p.z;
             active.push_back(unit);
@@ -63,14 +79,17 @@ class World {
     void produce() {
         for (auto& [id,site] : buildings) {
             if (site.construction) {
-                --site.construction;
+                if (site.builder && !orders.contains(site.builder) &&
+                    nav::distance2(position(*find(site.builder)),position(*find(id))) <= 310*310) {
+                    if (!--site.construction) site.builder = 0;
+                }
                 continue;
             }
-            if (!site.queued) continue;
+            if (!site.queued()) continue;
             if (site.remaining) --site.remaining;
-            if (!site.remaining && spawn_recruit(*find(id))) {
-                --site.queued;
-                if (site.queued) site.remaining = 60;
+            if (!site.remaining && spawn_recruit(*find(id),site.queue.front())) {
+                site.queue.pop_front();
+                if (site.queued()) site.remaining = 60;
             }
         }
     }
@@ -78,7 +97,7 @@ class World {
     struct Job { size_t node; nav::Point spot; int worked = 0; };
     std::vector<Deposit> nodes;
     std::map<int,Job> jobs;
-    std::map<std::string,int64_t> stock;
+    std::map<int,std::map<std::string,int64_t>> stock;
 
     void harvest() {
         for (auto& [id,job] : jobs) {
@@ -89,7 +108,7 @@ class World {
             if (++job.worked < 20) continue;
             job.worked = 0;
             int amount = std::min(10,node.left);
-            stock[node.kind] += amount;
+            stock[worker->stats.team][node.kind] += amount;
             node.left -= amount;
         }
         std::erase_if(jobs,[&](const auto& entry) { return !nodes[entry.second.node].left; });
@@ -128,10 +147,63 @@ class World {
         else if (!blue) result = "defeat";
     }
 
+    // The opposing camp is anchored to its first Peasant's starting position.
+    nav::Point camp{};
+    int recruits_ordered = 0;
+
+    bool supply(int id, const std::string& kind, int needed) {
+        if (balance(kind,2) >= needed) return true;
+        if (jobs.contains(id) && nodes[jobs.at(id).node].kind == kind) return false;
+        std::vector<std::pair<int64_t,size_t>> choices;
+        for (size_t i=0; i<nodes.size(); ++i)
+            if (nodes[i].kind == kind && nodes[i].left)
+                choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
+        std::sort(choices.begin(),choices.end());
+        for (auto [distance,index] : choices)
+            if (gather(id,index,2)) break;
+        return false;
+    }
+
+    void manage_camp() {
+        if (!attack_tick || tick_%10 != 0) return;
+        int builder = 0, barracks = 0, shrine = 0, troops = 0;
+        for (const auto& e : active) {
+            if (e.stats.team != 2) continue;
+            if (e.type == "unit") {
+                if (e.stats.role == Role::Peasant) builder = e.id;
+                else ++troops;
+            } else if (e.type == "barracks") barracks = e.id;
+            else if (e.type == "shrine") shrine = e.id;
+        }
+        for (int id : {barracks,shrine}) {
+            if (!id) continue;
+            auto& site = buildings.at(id);
+            if (site.construction) {
+                if (!site.builder && builder) resume(builder,id,2);
+                return;
+            }
+            troops += site.queued();
+        }
+        if (troops >= 8) return;
+        if (builder && (!barracks || (!shrine && recruits_ordered))) {
+            if (!supply(builder,"gold",50) || !supply(builder,"stone",30)) return;
+            int side = barracks ? 1 : -1;
+            for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
+                if (build(builder,barracks ? "shrine" : "barracks",
+                          camp.x+offset,camp.z+side*270,2)) return;
+            if (!barracks) return;
+        }
+        if (!barracks) return;
+        bool mage = shrine && recruits_ordered%2;
+        auto resource = mage ? "crystal" : "metal";
+        if (builder && (!supply(builder,"gold",20) || !supply(builder,resource,10))) return;
+        if (train(mage ? shrine : barracks,2)) ++recruits_ordered;
+    }
+
     void decide() {
         if (!attack_tick || tick_ < attack_tick || (tick_-attack_tick)%10) return;
         for (const auto& enemy : active) {
-            if (enemy.type != "unit" || enemy.stats.team != 2) continue;
+            if (enemy.type != "unit" || enemy.stats.team != 2 || enemy.stats.role == Role::Peasant) continue;
             std::vector<std::pair<int64_t,int>> candidates;
             for (const auto& ally : active) {
                 if (ally.type == "unit" && ally.stats.team == 1)
@@ -202,6 +274,7 @@ class World {
             if (e.hp > 0) return false;
             orders.erase(e.id);
             jobs.erase(e.id);
+            stop_building(e.id);
             return true;
         });
     }
@@ -306,26 +379,44 @@ class World {
 
 public:
     const auto& sites() const { return buildings; }
-    void credit(const std::string& kind, int amount) { stock[kind] += amount; }
+    void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
-    bool train(int id) {
-        if (result != "playing") return false;
-        if (!buildings.contains(id)) return false;
+    bool train(int id, int team = 1) {
+        return enqueue(id,team,false);
+    }
+    bool train_peasant(int id, int team = 1) {
+        return enqueue(id,team,true);
+    }
+
+private:
+    bool enqueue(int id, int team, bool peasant) {
+        if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team)
+            return false;
         auto& site = buildings.at(id);
-        auto resource = find(id)->type == "shrine" ? "crystal" : "metal";
-        if (site.construction || site.queued >= 5 || balance("gold") < 20 ||
-            balance(resource) < 10 || next_id > INT32_MAX) return false;
-        stock["gold"] -= 20;
-        stock[resource] -= 10;
-        if (!site.queued) site.remaining = 60;
-        ++site.queued;
+        bool shrine = find(id)->type == "shrine";
+        if (shrine && peasant) return false;
+        auto resource = shrine ? "crystal" : "metal";
+        int gold = peasant ? 10 : 20;
+        if (site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
+            (!peasant && balance(resource,team) < 10) || next_id > INT32_MAX) return false;
+        stock[team]["gold"] -= gold;
+        if (!peasant) stock[team][resource] -= 10;
+        if (!site.queued()) site.remaining = 60;
+        site.queue.push_back(peasant ? Role::Peasant : (shrine ? Role::BlackMage : Role::Knight));
         return true;
     }
 
-    bool can_build(const std::string& kind, int x, int z) const {
+public:
+    bool worker(int id, int team) {
+        auto* e = find(id);
+        return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Peasant;
+    }
+
+    bool can_build(int builder, const std::string& kind, int x, int z, int team = 1) {
+        if (!worker(builder,team)) return false;
         if (result != "playing") return false;
-        if ((kind != "barracks" && kind != "shrine") || balance("gold") < 50 ||
-            balance("stone") < 30 || next_id > INT32_MAX ||
+        if ((kind != "barracks" && kind != "shrine") || balance("gold",team) < 50 ||
+            balance("stone",team) < 30 || next_id > INT32_MAX ||
             x < -1600 || x > 1600 || z < -1600 || z > 1600) return false;
         nav::Point p{x,z};
         for (const auto& e : active)
@@ -339,16 +430,60 @@ public:
         return true;
     }
 
-    bool build(const std::string& kind, int x, int z) {
-        if (!can_build(kind,x,z)) return false;
-        stock["gold"] -= 50;
-        stock["stone"] -= 30;
+private:
+    nav::Path approach(int id, nav::Point center) {
+        auto start = position(*find(id));
+        if (nav::distance2(start,center) <= 310*310) return {start};
+        auto blocked = obstacles(id);
+        blocked.push_back({center,257});
+        std::vector<nav::Point> spots;
+        for (auto d : {nav::Point{0,280},{0,-280},{280,0},{-280,0},
+                       {200,200},{200,-200},{-200,200},{-200,-200}}) {
+            nav::Point spot{center.x+d.x,center.z+d.z};
+            if (nav::inside(spot) && nav::clear(spot,spot,blocked)) spots.push_back(spot);
+        }
+        std::stable_sort(spots.begin(),spots.end(),[&](auto a,auto b) {
+            return nav::distance2(start,a) < nav::distance2(start,b);
+        });
+        for (auto spot : spots) {
+            auto path = nav::route(start,spot,blocked);
+            if (!path.empty()) return path;
+        }
+        return {};
+    }
+
+    void assign_builder(int builder, int site, nav::Path path) {
+        stop_building(builder);
+        targets.erase(builder);
+        jobs.erase(builder);
+        orders[builder] = std::move(path);
+        buildings.at(site).builder = builder;
+    }
+
+public:
+    bool resume(int builder,int id,int team = 1) {
+        if (result != "playing" || !worker(builder,team) || !buildings.contains(id) ||
+            find(id)->stats.team != team || !buildings.at(id).construction) return false;
+        auto path = approach(builder,position(*find(id)));
+        if (path.empty()) return false;
+        assign_builder(builder,id,std::move(path));
+        return true;
+    }
+
+    bool build(int builder, const std::string& kind, int x, int z, int team = 1) {
+        if (!can_build(builder,kind,x,z,team)) return false;
+        auto path = approach(builder,{x,z});
+        if (path.empty()) return false;
+        stock[team]["gold"] -= 50;
+        stock[team]["stone"] -= 30;
         int id = int(next_id++);
         Entity site{id,kind,0,0};
+        site.stats.team = team;
         site.x100 = x;
         site.z100 = z;
         active.push_back(site);
         buildings.emplace(id,Site{});
+        assign_builder(builder,id,std::move(path));
         return true;
     }
 
@@ -356,14 +491,16 @@ public:
         nodes.push_back({kind,location,amount});
     }
     const auto& deposits() const { return nodes; }
-    int64_t balance(const std::string& kind) const {
-        return stock.contains(kind) ? stock.at(kind) : 0;
+    int64_t balance(const std::string& kind, int team = 1) const {
+        if (!stock.contains(team)) return 0;
+        const auto& wallet = stock.at(team);
+        return wallet.contains(kind) ? wallet.at(kind) : 0;
     }
 
-    bool gather(int id, size_t index) {
+    bool gather(int id, size_t index, int team = 1) {
         if (result != "playing") return false;
         auto* worker = find(id);
-        if (!worker || worker->type != "unit" || worker->stats.team != 1 ||
+        if (!worker || worker->type != "unit" || worker->stats.role != Role::Peasant || worker->stats.team != team ||
             index >= nodes.size() || nodes[index].left <= 0) return false;
         auto p = nodes[index].location;
         if (jobs.contains(id) && jobs.at(id).node == index) return true;
@@ -389,6 +526,7 @@ public:
         if (best.empty()) return false;
         targets.erase(id);
         orders[id] = std::move(best);
+        stop_building(id);
         jobs[id] = {index,chosen};
         return true;
     }
@@ -400,7 +538,7 @@ public:
         if (!a || !b || a->type != "unit" || b->type != "unit" ||
             a->stats.team == b->stats.team) return false;
         orders.erase(id);
-        jobs.erase(id);
+        jobs.erase(id); stop_building(id);
         targets[id] = victim;
         return true;
     }
@@ -413,7 +551,7 @@ public:
             if (entity.id == id && entity.type == "unit") {
                 auto path = nav::route(position(entity), {x100,z100}, obstacles());
                 if (path.empty()) return false;
-                jobs.erase(id);
+                jobs.erase(id); stop_building(id);
                 targets.erase(id);
                 orders[id] = std::move(path);
                 return true;
@@ -425,7 +563,7 @@ public:
     bool move_group(const std::vector<int>& ids, int x, int z) {
         if (result != "playing") return false;
         if (!plan_group(ids,x,z)) return false;
-        for (int id : ids) { targets.erase(id); jobs.erase(id); }
+        for (int id : ids) { targets.erase(id); jobs.erase(id); stop_building(id); }
         return true;
     }
 
@@ -495,6 +633,7 @@ public:
     void step() {
         if (result != "playing") return;
         ++tick_;
+        manage_camp();
         decide();
         pursue();
         advance_units();
@@ -515,6 +654,7 @@ public:
                 spawn.x100 = free.slots.front().x;
                 spawn.z100 = free.slots.front().z;
             }
+            if (spawn.stats.team == 2 && spawn.stats.role == Role::Peasant) camp = position(spawn);
             active.push_back(spawn);
         }
         resolve_match();

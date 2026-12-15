@@ -31,7 +31,7 @@ int main() {
     assert(w.attack(1,4));
     w.step();
     assert(w.outcome() == "victory");
-    assert(!w.move_group({1},0,100) && !w.build("shrine",-500,0));
+    assert(!w.move_group({1},0,100) && !w.build(1,"shrine",-500,0));
     w.reset();
     w.start_match(2);
     w.schedule(1,{1,"unit",0,0,{1,20,20,20,210}});

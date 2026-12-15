@@ -13,12 +13,18 @@ int main() {
     auto unattended = world;
     for (int i=0;i<1000;++i) unattended.step();
     assert(unattended.outcome() == "defeat");
+    assert(!unattended.sites().empty());
+    assert(unattended.deposits()[4].left < 500);
+    bool recruited = false;
+    for (auto& e : unattended.snapshot())
+        if (e.id > 5 && e.stats.team == 2 && e.type == "unit") recruited = true;
+    assert(recruited);
     assert(world.balance("gold") == 80 && world.balance("stone") == 30);
-    assert(world.deposits().size() == 4 && world.deposits()[0].left == 500);
+    assert(world.deposits().size() == 8 && world.deposits()[0].left == 500);
     world.step();
     assert((world.snapshot() == std::vector<Entity>{
-        {1,"unit",-3,1}, {2,"unit",0,3}, {3,"building",2,-2},
-        {4,"unit",3,1,{2,100,25,20,260}}}));
+        {1,"unit",-3,1,{1,75,10,20,210,Role::Peasant}}, {2,"unit",0,3}, {3,"building",2,-2},
+        {4,"unit",3,1,{2,100,25,20,260}}, {5,"unit",12,0,{2,75,10,20,210,Role::Peasant}}}));
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();

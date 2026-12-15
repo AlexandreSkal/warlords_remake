@@ -25,16 +25,17 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T061.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T062.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  Phase 2 started. The prototype supports gathering four resources, constructing barracks and shrines, recruiting units and fighting the red opponent. Enemy AI and elimination outcomes are active. No open tasks.
+  Phase 2 started. The prototype supports gathering four resources, constructing barracks and shrines, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. No open tasks.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
+| T062 | Verified Human roles, worker-built sites, separate team resources and autonomous recruitment. |
 | T061 | Verified timed enemy attacks, retargeting, victory, defeat, draw and restart. |
 | T060 | Stocked deposits block movement and spawning. Depletion restores passage. |
 | T059 | Verified gathering, construction, both recruitment queues and reserved worker access. |
@@ -95,7 +96,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Suggested next work: enemy economy and production. The current opponent only makes tactical decisions. Larger crowds and congested choke points still need stress testing.
+Suggested next work: AI recovery after losing its sole Peasant and tuning the enemy build order. Larger crowds and congested choke points still need stress testing.
 
 Other backlog items
 
