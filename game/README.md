@@ -63,10 +63,20 @@ before changing simulation rules.
 - Try a duel, reset, then attack with both blue units.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
 
+The bottom command panel shows total selection health and available actions.
+Select a Palace for upgrades, a production building for its recruits, or a
+Peasant to build. Click the highlighted command choices or use their keys.
+
+- G selects aggressive stance. Idle units seek enemy troops within seven world units.
+- F selects defensive stance, ends pursuit and retains in-range retaliation.
+- Select two or more units and use L for line or C for column. The choice
+  applies to subsequent movement orders until changed or reset. Obstacles
+  may force a different orientation. Right-click the destination.
+
 Units route around trees, buildings and other units. A group forms a line
 with 1.5 units between centers. An aligned line follows a shared route when
 it fits. Otherwise units take individual paths and regroup. Blocked clicks
-use nearby free slots within ±18 world units. If no route exists, the previous
+use nearby free slots within ±36 world units. If no route exists, the previous
 order remains active.
 Rebuild with game/verify.sh after updating the native simulation, then
 relaunch Godot. A running instance retains its previously loaded extension.
