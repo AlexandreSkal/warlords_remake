@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ ${1:-} != --check-only ]]; then
+    export PATH="$PATH:$HOME/.local/opt/warlords/venv/bin"
+    make -C simulation test
+    bridge/build.sh
+fi
+if [[ ! -s game/bin/libwarlords.so ]]; then
+    echo "Missing game/bin/libwarlords.so. Run bridge/build.sh." >&2
+    exit 1
+fi
+cmp content/prototype/scene.json game/bin/scene.json
+game/smoke.sh
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+for test in visuals/preview_test.gd scenario_test.gd; do
+    timeout 30 godot --headless --path game --script "$test" 2>&1 | tee "$log"
+    if grep -q 'ERROR:' "$log"; then exit 1; fi
+done
+echo "Phase 1 checks passed"

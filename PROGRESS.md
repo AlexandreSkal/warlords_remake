@@ -4,7 +4,7 @@ Handoff log for agents (Claude Code, Codex). Read this after `AGENTS.md` at
 the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
-## Current state (2026-12-08)
+## Current state (2026-12-15)
 
 - **GitHub origin** (2026-12-14): Warlords history is published at
   https://github.com/AlexandreSkal/warlords_remake. The gaming PC tracks
@@ -18,22 +18,23 @@ a task or milestone finishes. Newest entries first.
   the WBC2 reference tables with icons. Comments are saved as files in
   `content/feedback/`; Update starts a Claude Code headless run on the pending
   comments (T001); changes are left uncommitted for the owner.
-- Godot 4 selected for the prototype. Phase 1 separates C++ simulation from presentation. Implementation underway.
+- Godot 4 selected for the prototype. Phase 1 separates C++ simulation from presentation. Verified on pc-gamer with `game/verify.sh`. Launch with `godot --path game`.
 - **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
   implements and reviews; Claude is not used for Warlords. The Windows
   scheduled task "Warlords Codex coordinator" starts
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T054.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T055.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  T049 planned Phase 1. T055–T055 are queued.
+  Phase 1 complete. No open tasks.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
 | T050 | Godot desktop startup verified. |
 | T051 | Standalone fixed ticks and replay tests passed. |
 | T052 | Validated JSON scenario and atomic loading. |
@@ -88,7 +89,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Follow the remaining Phase 1 dependencies. T055 closes Phase 1 with a reproducible demo. Gameplay follows in Phase 2.
+Plan Phase 2 gameplay, starting with camera controls, selection and movement.
 
 Other backlog items
 

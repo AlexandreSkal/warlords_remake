@@ -49,7 +49,7 @@ Every owner request becomes a task file in `tasks/` before work starts.
 - Hub v1 with reference data and file-based feedback — done
 - Hub Update button → Claude Code headless — not started
 - Blender MCP — not started
-- Godot 4 selected for the prototype. Phase 1 foundation planned in T050–T055. Keep C++ simulation independent of Godot.
+- Godot 4 selected for the prototype. Phase 1 foundation verified in T050–T055. Keep C++ simulation independent of Godot.
 
 ## Structure
 
@@ -62,7 +62,7 @@ Every owner request becomes a task file in `tasks/` before work starts.
   in `~/Games/Heroic/Warlords Battlecry 2`).
 - `simulation/`: portable C++20 core. Run `make -C simulation test`.
 - `bridge/`: Godot native adapter. Build before opening the project.
-- `game/`: Godot 4 desktop project. See `game/README.md`.
+- `game/`: Godot 4 desktop project. Run `game/verify.sh` for Phase 1 checks. See `game/README.md`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.

@@ -26,3 +26,30 @@ in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).
 It stages content/prototype/scene.json in game/bin. Rebuild after fixture changes.
 The bridge exposes reset(json), step(), tick() and snapshot() rows [id, type, x, z].
 See simulation/README.md for standalone commands.
+
+## Phase 1 verification
+
+After the one-time setup above, run `game/verify.sh` from the repository root.
+It builds and tests the standalone core, rebuilds the adapter, checks the staged
+fixture, imports the project, launches headlessly and tests the preview, native
+snapshot, frame schedules and reset. Run `game/verify.sh --check-only` to
+diagnose an existing build. Run `game/verify_test.sh` to also exercise the
+missing-library diagnostic in a temporary directory.
+
+For a desktop check run `godot --path game --resolution 1920x1080`.
+Expect two blue units and a tower with a gold flag, visible above the terrain.
+Press Enter twice. Each reset should return to exactly three models after
+one tick. Close the window and check `git status --short` for generated files.
+For a reproducible image run
+`godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
+The result is /tmp/warlords-demo.png.
+
+## Replacing Godot
+
+Keep simulation/ and content/prototype/scene.json. Link JsonCpp in the new
+C++20 host and call load_scene with the document text. Advance World by one
+step per 50,000 accumulated microseconds, retaining the remainder. Render
+snapshot entries by stable id and map type to local assets. On reset replace
+the world from the fixture and clear cached visuals. Port the input handling,
+camera, meshes and adapter. Compare the new host with the standalone tests
+before changing simulation rules.
