@@ -69,4 +69,22 @@ int main() {
         auto& e = world.snapshot()[i];
         assert(squared(e.x100,e.z100) < 400*400);
     }
+
+    // Once aligned, the line should detour as a single formation where it fits.
+    world.reset();
+    world.schedule(1, {1,"unit",-5,-1});
+    world.schedule(1, {2,"unit",-5,1});
+    world.schedule(1, {3,"building",0,0});
+    world.step();
+    assert(world.move_group({1,2},-400,0));
+    travel();
+    assert(world.move_group({1,2},500,0));
+    for (int tick=0; tick<180; ++tick) {
+        world.step();
+        auto& a = world.snapshot()[0];
+        auto& b = world.snapshot()[1];
+        assert(a.x100 == b.x100 && b.z100-a.z100 == 150);
+        assert(squared(a.x100,a.z100) >= 255*255 && squared(b.x100,b.z100) >= 255*255);
+    }
+    assert(world.snapshot()[0].x100 == 500);
 }

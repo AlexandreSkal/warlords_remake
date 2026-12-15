@@ -37,6 +37,38 @@ class World {
         return result;
     }
 
+    // Translate each footprint into the first slot's coordinate system.
+    // A route through this union is safe for the whole aligned line.
+    bool follow_line(const std::vector<const Entity*>& units, const nav::Line& line,
+                     const nav::Obstacles& blocked) {
+        if (units.size() < 2) return false;
+        auto first = position(*units.front());
+        auto target = line.slots.front();
+        nav::Obstacles corridor;
+        std::vector<nav::Point> offsets;
+        for (size_t i=0; i<units.size(); ++i) {
+            auto p = position(*units[i]);
+            nav::Point offset{p.x-first.x,p.z-first.z};
+            if (target.x+offset.x != line.slots[i].x || target.z+offset.z != line.slots[i].z)
+                return false;
+            offsets.push_back(offset);
+            for (auto [center,radius] : blocked)
+                corridor.push_back({{center.x-offset.x,center.z-offset.z},radius});
+        }
+        auto route = nav::route(first,target,corridor);
+        if (route.empty()) return false;
+        std::vector<nav::Path> paths(units.size());
+        for (size_t i=0; i<units.size(); ++i) {
+            for (auto point : route) {
+                nav::Point translated{point.x+offsets[i].x,point.z+offsets[i].z};
+                if (!nav::inside(translated)) return false;
+                paths[i].push_back(translated);
+            }
+        }
+        for (size_t i=0; i<units.size(); ++i) orders[units[i]->id] = std::move(paths[i]);
+        return true;
+    }
+
     void advance_units() {
         constexpr int speed = 15; // hundredths per tick
         for (auto& unit : active) {
@@ -54,6 +86,18 @@ class World {
                 next.z = from.z + (speed * dz + (dz<0 ? -1 : 1)*distance/2) / distance;
             }
             auto occupied = obstacles(unit.id);
+            // A rounded step can clip a tangent even when the segment is clear.
+            auto waypoint = order->second.front();
+            if (!nav::clear(from,next,occupied) && nav::clear(from,waypoint,occupied)) {
+                for (auto delta : {nav::Point{1,0}, {-1,0}, {0,1}, {0,-1}}) {
+                    nav::Point adjusted{next.x+delta.x,next.z+delta.z};
+                    if (nav::inside(adjusted) && nav::clear(from,adjusted,occupied)
+                            && nav::clear(adjusted,waypoint,occupied)) {
+                        next = adjusted;
+                        break;
+                    }
+                }
+            }
             if (!nav::clear(from,next,occupied)) {
                 if (tick_ % 5 != 0) continue;
                 auto goal = order->second.back();
@@ -114,6 +158,8 @@ public:
         std::sort(units.begin(),units.end(),[&](auto a, auto b) {
             return axis(a) == axis(b) ? a->id < b->id : axis(a) < axis(b);
         });
+
+        if (follow_line(units,line,blocked)) return true;
 
         // Plan atomically. Keep approaches clear of already reserved final slots.
         std::map<int,nav::Path> paths;
