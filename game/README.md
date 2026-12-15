@@ -62,6 +62,7 @@ before changing simulation rules.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
+- Click the minimap below the match timer to center the camera.
 
 The bottom command panel shows total selection health and available actions.
 Select a Palace for upgrades, a production building for its recruits, or a
