@@ -10,6 +10,7 @@ var ghost
 var placing = ""
 var focus := 0
 var recruit_button: Button
+var peasant_button: Button
 
 func panel():
 	var row = HBoxContainer.new()
@@ -50,6 +51,7 @@ func _ready():
 	action_button(footer," B  Barracks ",begin.bind("barracks"))
 	action_button(footer," H  Shrine ",begin.bind("shrine"))
 	recruit_button = action_button(footer," T  Train ",train)
+	peasant_button = action_button(footer," P  Peasant  ·  10 gold ",train.bind(true))
 	footer.add_child(status)
 	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -158,6 +160,7 @@ func handle(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_T: train()
+			KEY_P: train(true)
 			KEY_B: begin("barracks")
 			KEY_H: begin("shrine")
 			KEY_ESCAPE:
@@ -185,6 +188,7 @@ func handle(event):
 func update_sites():
 	var sites = map.sim.sites()
 	recruit_button.visible = sites.has(focus)
+	peasant_button.visible = false
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
 		if not actor:
@@ -197,6 +201,8 @@ func update_sites():
 		if focus == id:
 			recruit_button.text = " T  Knight  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage  ·  20 gold + 10 crystal "
 			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
+			peasant_button.visible = actor.get_meta("kind") == "barracks"
+			peasant_button.disabled = recruit_button.disabled
 		if sites[id][1] > 0:
 			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
 			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
@@ -231,11 +237,15 @@ func resume_site(point):
 	status.text = "Construction resumed" if map.sim.resume_build(builder(),site) else "Select a Peasant to resume"
 	return true
 
-func train():
+func train(peasant := false):
 	if not focus:
 		status.text = "Select a barracks or shrine first"
 		return
-	if map.sim.train(focus):
+	if peasant and map.actors.get_node(str(focus)).get_meta("kind") != "barracks":
+		status.text = "Peasants require a barracks"
+		return
+	var accepted = map.sim.train_peasant(focus) if peasant else map.sim.train(focus)
+	if accepted:
 		status.text = "Recruit queued"
 	elif map.sim.sites()[focus][0]:
 		status.text = "Construction in progress"

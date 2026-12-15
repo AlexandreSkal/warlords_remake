@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <cstdint>
 #include <map>
+#include <deque>
 #include <string>
 #include <vector>
 
@@ -36,7 +37,9 @@ struct Deposit {
 struct Site {
     int builder = 0;
     int construction = 80;
-    int queued = 0, remaining = 0;
+    std::deque<Role> queue;
+    int remaining = 0;
+    int queued() const { return int(queue.size()); }
 };
 
 class World {
@@ -48,7 +51,7 @@ class World {
             if (work.builder == id) work.builder = 0;
     }
 
-    bool spawn_recruit(const Entity& site) {
+    bool spawn_recruit(const Entity& site, Role role) {
         if (next_id > INT32_MAX) return false;
         auto blocked = obstacles(-1);
         auto origin = position(site);
@@ -57,7 +60,8 @@ class World {
             nav::Point p{origin.x+delta.x,origin.z+delta.z};
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
             Stats stats;
-            if (site.type == "shrine") stats = {1,75,15,20,450,Role::BlackMage};
+            if (role == Role::BlackMage) stats = {1,75,15,20,450,Role::BlackMage};
+            stats.role = role;
             stats.team = site.stats.team;
             Entity unit{int(next_id++),"unit",0,0,stats};
             unit.x100 = p.x;
@@ -77,11 +81,11 @@ class World {
                 }
                 continue;
             }
-            if (!site.queued) continue;
+            if (!site.queued()) continue;
             if (site.remaining) --site.remaining;
-            if (!site.remaining && spawn_recruit(*find(id))) {
-                --site.queued;
-                if (site.queued) site.remaining = 60;
+            if (!site.remaining && spawn_recruit(*find(id),site.queue.front())) {
+                site.queue.pop_front();
+                if (site.queued()) site.remaining = 60;
             }
         }
     }
@@ -174,7 +178,7 @@ class World {
                 if (!site.builder && builder) resume(builder,id,2);
                 return;
             }
-            troops += site.queued;
+            troops += site.queued();
         }
         if (troops >= 8) return;
         if (builder && (!barracks || (!shrine && recruits_ordered))) {
@@ -374,19 +378,31 @@ public:
     void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
     bool train(int id, int team = 1) {
-        if (result != "playing") return false;
-        if (!buildings.contains(id) || find(id)->stats.team != team) return false;
+        return enqueue(id,team,false);
+    }
+    bool train_peasant(int id, int team = 1) {
+        return enqueue(id,team,true);
+    }
+
+private:
+    bool enqueue(int id, int team, bool peasant) {
+        if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team)
+            return false;
         auto& site = buildings.at(id);
-        auto resource = find(id)->type == "shrine" ? "crystal" : "metal";
-        if (site.construction || site.queued >= 5 || balance("gold",team) < 20 ||
-            balance(resource,team) < 10 || next_id > INT32_MAX) return false;
-        stock[team]["gold"] -= 20;
-        stock[team][resource] -= 10;
-        if (!site.queued) site.remaining = 60;
-        ++site.queued;
+        bool shrine = find(id)->type == "shrine";
+        if (shrine && peasant) return false;
+        auto resource = shrine ? "crystal" : "metal";
+        int gold = peasant ? 10 : 20;
+        if (site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
+            (!peasant && balance(resource,team) < 10) || next_id > INT32_MAX) return false;
+        stock[team]["gold"] -= gold;
+        if (!peasant) stock[team][resource] -= 10;
+        if (!site.queued()) site.remaining = 60;
+        site.queue.push_back(peasant ? Role::Peasant : (shrine ? Role::BlackMage : Role::Knight));
         return true;
     }
 
+public:
     bool worker(int id, int team) {
         auto* e = find(id);
         return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Peasant;

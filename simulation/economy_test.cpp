@@ -66,7 +66,7 @@ int main() {
     assert(nav::square(recruit.x100)+nav::square(recruit.z100+500) >= 257*257);
     run(w,60);
     auto second = w.snapshot().back();
-    assert(second.id == 12 && w.sites().at(10).queued == 0);
+    assert(second.id == 12 && w.sites().at(10).queued() == 0);
     assert(nav::square(recruit.x100-second.x100)+nav::square(recruit.z100-second.z100) >= 110*110);
     assert(w.move_group({11,12},500,500));
     w.credit("gold",80);
@@ -92,10 +92,10 @@ int main() {
     w.step();
     assert(w.train(2));
     run(w,65);
-    assert(w.sites().at(2).queued == 1 && w.snapshot().size() == 9);
+    assert(w.sites().at(2).queued() == 1 && w.snapshot().size() == 9);
     assert(w.move_to(3,0,600));
     run(w,30);
-    assert(w.snapshot().size() == 10 && w.sites().at(2).queued == 0);
+    assert(w.snapshot().size() == 10 && w.sites().at(2).queued() == 0);
 
     // A worker en route reserves its approach even before reaching the deposit.
     w.reset();

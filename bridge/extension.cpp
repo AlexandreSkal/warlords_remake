@@ -12,6 +12,7 @@ protected:
     static void _bind_methods() {
         ClassDB::bind_method(D_METHOD("resume_build", "builder", "id"), &WarlordsSimulation::resume_build);
         ClassDB::bind_method(D_METHOD("train", "id"), &WarlordsSimulation::train);
+        ClassDB::bind_method(D_METHOD("train_peasant", "id"), &WarlordsSimulation::train_peasant);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
@@ -62,7 +63,7 @@ public:
     Dictionary sites() const {
         Dictionary result;
         for (const auto& [id,site] : world.sites())
-            result[id] = Array::make(site.construction,site.queued,site.remaining);
+            result[id] = Array::make(site.construction,site.queued(),site.remaining);
         return result;
     }
 
@@ -75,6 +76,7 @@ public:
     }
     bool resume_build(int builder, int id) { return world.resume(builder,id); }
     bool train(int id) { return world.train(id); }
+    bool train_peasant(int id) { return world.train_peasant(id); }
 
     bool attack(int id, int victim) { return world.attack(id,victim); }
     bool move_to(int id, int x100, int z100) { return world.move_to(id, x100, z100); }

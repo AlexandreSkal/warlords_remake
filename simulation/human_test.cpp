@@ -68,10 +68,27 @@ int main() {
     }
     assert(w.sites().size()==2 && knights>=1 && mages>=1);
     int paid = knights + mages;
-    for (auto& [id,site] : w.sites()) paid += site.queued;
+    for (auto& [id,site] : w.sites()) paid += site.queued();
     assert(500-w.deposits()[0].left == 100 + paid*20 + w.balance("gold",2));
     assert(500-w.deposits()[1].left == 60 + w.balance("stone",2));
     assert(w.balance("gold")==80);
     for (int i=0;i<500;++i) w.step();
     assert(w.outcome()=="defeat");
+
+    // Replenish a builder from a barracks without changing earlier queue entries.
+    w.reset();
+    w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
+    w.step();
+    w.credit("gold",80);
+    w.credit("stone",30);
+    w.credit("metal",10);
+    w.add_deposit("gold",{700,0},100);
+    assert(w.build(1,"barracks",300,0));
+    for (int i=0;i<80;++i) w.step();
+    assert(w.train(2) && w.train_peasant(2));
+    assert(!w.train_peasant(2) && w.balance("gold")==0);
+    for (int i=0;i<120;++i) w.step();
+    assert(w.snapshot()[2].stats.role == Role::Knight);
+    assert(w.snapshot()[3].stats.role == Role::Peasant);
+    assert(!w.gather(3,0) && w.gather(4,0));
 }
