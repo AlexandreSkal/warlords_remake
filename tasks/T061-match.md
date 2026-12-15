@@ -1,7 +1,7 @@
 ---
 id: T061
 title: Add enemy decisions and match outcomes
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T061-match
