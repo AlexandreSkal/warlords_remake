@@ -1,7 +1,7 @@
 ---
 id: T068
 title: Add a contextual command panel with stances and formations
-status: todo
+status: in-progress
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T068-command-panel

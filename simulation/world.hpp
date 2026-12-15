@@ -18,6 +18,7 @@ struct Entity {
     Stats stats;
     int hp;
     uint64_t ready = 0;
+    bool aggressive = false;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
         if (type == "palace" || type == "shrine" || type == "barracks") {
@@ -230,6 +231,23 @@ class World {
         auto resource = mage ? "crystal" : "metal";
         if (!supply(builder,"gold",20+reserve) || !supply(builder,resource,10)) return;
         if (train(mage ? shrine : barracks,2)) ++recruits_ordered;
+    }
+
+    void acquire_nearby() {
+        for (const auto& unit : active) {
+            int id = unit.id;
+            if (!unit.aggressive || targets.contains(id) || orders.contains(id) || jobs.contains(id)) continue;
+            if (std::any_of(buildings.begin(),buildings.end(),
+                [id](const auto& entry){ return entry.second.builder==id; })) continue;
+            int closest = 0;
+            int64_t best = 700*700+1;
+            for (const auto& other : active) {
+                if (other.type!="unit" || other.stats.team!=2) continue;
+                auto distance = nav::distance2(position(unit),position(other));
+                if (distance < best) { best=distance; closest=other.id; }
+            }
+            if (closest) attack(id,closest);
+        }
     }
 
     void decide() {
@@ -598,6 +616,14 @@ public:
         return true;
     }
 
+    bool stance(int id, bool aggressive) {
+        auto* e = find(id);
+        if (result!="playing" || !e || e->type!="unit" || e->stats.team!=1) return false;
+        e->aggressive = aggressive;
+        if (!aggressive && targets.erase(id)) orders.erase(id);
+        return true;
+    }
+
     bool attack(int id, int victim) {
         if (result != "playing") return false;
         auto* a = find(id);
@@ -701,6 +727,7 @@ public:
         if (result != "playing") return;
         ++tick_;
         manage_camp();
+        acquire_nearby();
         decide();
         pursue();
         advance_units();

@@ -65,4 +65,18 @@ int main() {
     assert(strike_damage(worker,knight,15)==4);
     assert(strike_damage(mage,palace.stats,60)==32);
     assert(strike_damage(mage,palace.stats,61)==0);
+
+    world.reset();
+    world.schedule(1,{1,"unit",0,0});
+    world.schedule(1,{2,"unit",6,0,{2}});
+    world.step();
+    assert(!world.stance(2,true) && world.stance(1,true));
+    for(int i=0;i<10;++i) world.step();
+    auto held = world.snapshot()[0].x100;
+    assert(held>0 && world.stance(1,false));
+    for(int i=0;i<40;++i) world.step();
+    assert(world.snapshot()[0].x100==held && world.snapshot()[1].hp==100);
+    assert(world.stance(1,true));
+    for(int i=0;i<40;++i) world.step();
+    assert(world.snapshot()[1].hp<100);
 }
