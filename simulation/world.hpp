@@ -40,6 +40,7 @@ struct Deposit {
 struct Site {
     int builder = 0;
     int construction = 80;
+    int level = 1, upgrading = 0;
     std::deque<Role> queue;
     int remaining = 0;
     int queued() const { return int(queue.size()); }
@@ -75,6 +76,15 @@ class World {
 
     void produce() {
         for (auto& [id,site] : buildings) {
+            if (site.upgrading) {
+                if (!--site.upgrading) {
+                    ++site.level;
+                    auto* palace = find(id);
+                    palace->hp += 100;
+                    palace->stats.max_hp += 100;
+                }
+                continue;
+            }
             if (site.construction) {
                 if (site.builder && !orders.contains(site.builder) &&
                     nav::distance2(position(*find(site.builder)),position(*find(id))) <= 310*310) {
@@ -394,6 +404,25 @@ public:
     const auto& sites() const { return buildings; }
     void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
+    int level(int team) const {
+        for (const auto& e : active)
+            if (e.type=="palace" && e.stats.team==team) return buildings.at(e.id).level;
+        return 0;
+    }
+
+    bool upgrade(int id, int team=1) {
+        auto* e = find(id);
+        if (result!="playing" || !e || e->type!="palace" || e->stats.team!=team) return false;
+        auto& site = buildings.at(id);
+        int stone = 10*(site.level+1);
+        if (site.level>=5 || site.upgrading || site.queued() ||
+            balance("gold",team)<2*stone || balance("stone",team)<stone) return false;
+        stock[team]["gold"] -= 2*stone;
+        stock[team]["stone"] -= stone;
+        site.upgrading = 100;
+        return true;
+    }
+
     bool train(int id, int team = 1) {
         return enqueue(id,team,false);
     }
@@ -410,7 +439,7 @@ private:
         if (peasant != (find(id)->type == "palace")) return false;
         auto resource = shrine ? "crystal" : "metal";
         int gold = peasant ? 10 : 20;
-        if (site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
+        if (site.upgrading || site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
             (!peasant && balance(resource,team) < 10) || next_id > INT32_MAX) return false;
         stock[team]["gold"] -= gold;
         if (!peasant) stock[team][resource] -= 10;

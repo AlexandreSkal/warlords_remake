@@ -1,7 +1,7 @@
 ---
 id: T065
 title: Upgrade Palaces and unlock Human troops on a larger map
-status: todo
+status: in-progress
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T065-progression
