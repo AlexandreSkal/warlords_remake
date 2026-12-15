@@ -264,7 +264,7 @@ class World {
             for (auto [distance,id] : candidates) {
                 auto goal = position(*find(id));
                 if (distance > nav::square(enemy.stats.range100)) {
-                    auto blocked = obstacles(enemy.id);
+                    auto blocked = obstacles(active.size()>25 ? 0 : enemy.id);
                     std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
                     if (nav::route(position(enemy),goal,blocked).empty()) continue;
                 }
@@ -286,7 +286,7 @@ class World {
             auto goal = position(b);
             auto path = orders.find(id);
             if (path != orders.end() && path->second.back() == goal) continue;
-            auto blocked = obstacles(id);
+            auto blocked = obstacles(active.size()>25 ? 0 : id);
             std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
             auto route = nav::route(position(a),goal,blocked);
             if (route.empty()) orders.erase(id);

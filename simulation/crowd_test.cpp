@@ -1,3 +1,4 @@
+#include <chrono>
 #include "world.hpp"
 #include <cassert>
 #include <iostream>
@@ -38,4 +39,28 @@ static void march(bool choke) {
     assert(arrived==100);
 }
 
-int main() { march(false); march(true); }
+static void battle() {
+    World w;
+    w.start_match(2);
+    for(int i=0;i<50;++i) {
+        auto stats = human_stats(Role::Knight);
+        int x=3+2*(i/10), z=-9+2*(i%10);
+        w.schedule(1,{i+1,"unit",-x,z,stats});
+        stats.team=2;
+        w.schedule(1,{i+51,"unit",x,z,stats});
+    }
+    w.step();
+    for(int id=1;id<=50;++id) assert(w.stance(id,true));
+    using Clock = std::chrono::steady_clock;
+    auto peak=Clock::duration::zero();
+    for(int i=0;i<3600 && w.outcome()=="playing";++i) {
+        auto start=Clock::now();
+        w.step();
+        peak=std::max(peak,Clock::now()-start);
+        clearance(w);
+    }
+    std::cerr<<"Battle "<<w.outcome()<<" at "<<w.tick()<<", "<<w.snapshot().size()<<" survivors\n";
+    assert(w.outcome()!="playing");
+    std::cerr<<"Peak tick "<<std::chrono::duration<double,std::milli>(peak).count()<<" ms\n";
+}
+int main() { march(false); march(true); battle(); }
