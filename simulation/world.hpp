@@ -455,6 +455,8 @@ class World {
                 if (plan.path.empty() && !plan.remaining.empty()) {
                     plan.path=nav::route(next,plan.remaining.front(),obstacles());
                     plan.remaining.pop_front();
+                    // Release the lane once the unit reaches the exit flank.
+                    if (plan.remaining.size()<=1) plan.crossing=0;
                 }
                 if (plan.path.empty()) orders.erase(order);
             }

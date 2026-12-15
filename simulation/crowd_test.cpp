@@ -117,7 +117,7 @@ static void late_order() {
         if(before[i].stats.team==1 && before[i].x100>0) assert(w.snapshot()[i].x100>=before[i].x100);
 }
 
-static void crossing(bool vertical,int delay=0,int opening=300) {
+static void crossing(bool vertical,int delay=0,int opening=300,bool block_destination=false) {
     World w;
     std::vector<int> groups[2];
     for(int z=opening;z<=3600;z+=200)
@@ -136,6 +136,7 @@ static void crossing(bool vertical,int delay=0,int opening=300) {
         int dest=side?-2600:2600;
         assert(w.move_group(groups[side],vertical?0:dest,vertical?dest:0));
     }
+    if(block_destination) w.add_tree({3200,-960});
     int arrived[2]{};
     for(int tick=1;tick<=4200;++tick) {
         w.step();
@@ -154,7 +155,7 @@ static void crossing(bool vertical,int delay=0,int opening=300) {
             auto offset=std::abs(x-(side?-2600:2600));
             if(offset<=600 && offset%240==120 && std::abs(z)<=960 && z%240==0) ++arrived[side];
         }
-        if(arrived[0]+arrived[1]==100) {
+        if(block_destination ? arrived[1]==50 : arrived[0]+arrived[1]==100) {
             std::cerr<<"Crossing "<<(vertical?"vertical":"horizontal")<<" complete "<<tick<<" ticks\n";
             return;
         }
@@ -199,4 +200,4 @@ static void diagonal_crossing() {
     assert(false && "diagonal crossing stalled");
 }
 
-int main() { diagonal_crossing(); crossing(false,0,210); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
+int main() { diagonal_crossing(); crossing(false,0,210); crossing(false,0,210,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }

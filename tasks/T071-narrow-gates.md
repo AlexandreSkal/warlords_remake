@@ -23,4 +23,5 @@ Test opposing marches through diagonal and single-file gates using TDD.
 ## Implementer report
 Both new 50-versus-50 cases stalled before the navigation changes. The regression checks arrival and collision clearance. Single-file traffic waits for the preceding formation to clear before releasing the opposite queue.
 
+The blocked-destination test initially left the opposing formation waiting. Release the passage at the exit flank so destination congestion cannot hold the opposing queue.
 ## Review
