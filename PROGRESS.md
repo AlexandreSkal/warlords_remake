@@ -25,16 +25,17 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T064.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T065.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  Phase 2 started. The prototype supports gathering four resources, constructing barracks and shrines, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 48x48 map allows 60 seconds before red advances. No open tasks.
+  Phase 2 started. The prototype supports gathering four resources, constructing barracks and shrines, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. No open tasks.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
+| T065 | Verified Palace upgrades, four unlocked recruits, removal of the neutral tower and expanded 72x72 map. |
 | T064 | Verified Palace training, early red recovery, Human armor and damage, structure health and elimination. |
 | T063 | Verified paid worker recovery, eastern camp relocation and a longer opening. |
 | T062 | Verified Human roles, worker-built sites, separate team resources and autonomous recruitment. |
@@ -98,7 +99,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Suggested next work: tune the first wave against Palace defenses and investigate unresolved missile modifiers. Larger crowds and congested choke points still need stress testing.
+Suggested next work: tune upgrade timing and advanced troop costs and investigate unresolved missile modifiers. Larger crowds and congested choke points still need stress testing.
 
 Other backlog items
 

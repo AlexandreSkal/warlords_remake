@@ -38,8 +38,12 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.37,0.12,0.34,Vector3.UP*1.58,"edb952")
 			block(root,Vector3(0.42,0.45,0.34),Vector3(0,0.85,-0.37),"855033")
 			return root
-		if role == "Black Mage":
-			var crest = ring(root,0.37,0,0.78,Vector3.UP*1.36,"873bbe",7)
+		if role == "Knight Lord":
+			ring(root,0.4,0.43,0.2,Vector3.UP*1.58,"ffce52",8)
+		elif role == "Mercenary":
+			ring(root,0.42,0.26,0.24,Vector3.UP*1.46,"919ba9",8)
+		if role in ["Black Mage","Red Mage","White Mage"]:
+			var crest = ring(root,0.37,0,0.78,Vector3.UP*1.36,{"Black Mage":"873bbe","Red Mage":"ef422d","White Mage":"fffae0"}[role],7)
 			crest.name = "Crest"
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
 		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
@@ -116,8 +120,8 @@ static func landscape(parent):
 	block(parent, Vector3(110,0.2,110), Vector3.DOWN * 0.1, "739657")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 31
-	for i in 1100:
-		var point = Vector3(rng.randf_range(-24,24),0,rng.randf_range(-24,24))
+	for i in 1550:
+		var point = Vector3(rng.randf_range(-36,36),0,rng.randf_range(-36,36))
 		ring(parent, rng.randf_range(0.1,0.6), 0.08, 0.018, point, ["83a554","699354","8ca956"][i%3], 6)
 	var fixture = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))
 	for coords in fixture.get("trees100", []):

@@ -1,7 +1,7 @@
 ---
 id: T065
 title: Upgrade Palaces and unlock Human troops on a larger map
-status: todo
+status: done
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T065-progression
@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:             # owner, when the owner must act
 owner_action:           # what the owner must do, one line
@@ -30,8 +30,10 @@ Simulation, bridge, Godot and scenario.
 Support both camps, gated recruits, visible progress and a larger battlefield.
 
 ## Acceptance checks
-- [ ] TDD on paid levels, unlocks, UI and expanded map.
+- [x] TDD on paid levels, unlocks, UI and expanded map.
 
 ## Implementer report
+Progression tests initially lacked upgrade and recruitment APIs. Fixture checks caught missing enemy upgrades, old bounds and unknown names. Godot controls and economy tests exposed the old pan limit and ignored U key. All targeted checks passed. Visually inspected Palace selection on desktop.
 
 ## Review
+Independent Codex review approved. Full verification and graphical controls, economy and match checks passed.

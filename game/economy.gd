@@ -11,6 +11,10 @@ var placing = ""
 var focus := 0
 var recruit_button: Button
 var peasant_button: Button
+var upgrade_button: Button
+var choices: HBoxContainer
+var options = {}
+const UNLOCKS = {2:"Mercenary",3:"Red Mage",4:"White Mage",5:"Knight Lord"}
 
 func panel():
 	var row = HBoxContainer.new()
@@ -53,6 +57,15 @@ func _ready():
 	recruit_button = action_button(footer," T  Train ",train)
 	peasant_button = action_button(footer," P  Peasant  ·  10 gold ",train.bind(true))
 	footer.add_child(status)
+	choices = panel()
+	choices.get_parent().set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	choices.get_parent().grow_vertical = Control.GROW_DIRECTION_BEGIN
+	choices.get_parent().position += Vector2(14,-72)
+	upgrade_button = action_button(choices,"Upgrade",upgrade)
+	for tier in UNLOCKS:
+		var resource = "crystal" if tier in [3,4] else "metal"
+		var title = " Lv %d  %s  ·  %d gold + 10 %s " % [tier,UNLOCKS[tier],tier*10-5,resource]
+		options[tier] = action_button(choices,title,advanced.bind(tier))
 	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -159,6 +172,7 @@ func preview(point):
 func handle(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_U: upgrade()
 			KEY_T: train()
 			KEY_P: train(true)
 			KEY_B: begin("barracks")
@@ -189,6 +203,10 @@ func update_sites():
 	var sites = map.sim.sites()
 	if not sites.has(focus):
 		focus = 0
+	choices.get_parent().visible = focus != 0
+	upgrade_button.visible = false
+	for button in options.values():
+		button.visible = false
 	recruit_button.visible = false
 	peasant_button.visible = false
 	for id in sites:
@@ -199,13 +217,30 @@ func update_sites():
 		actor.scale.y = 1.0 - 0.85 * ticks / 80.0
 		var badge = actor.get_node("Badge")
 		badge.text = actor.get_meta("kind").capitalize()
+		var level = sites[id][3]
+		var remaining = sites[id][4]
+		if actor.get_meta("kind") == "palace":
+			badge.text += "  Lv %d" % level
+			if remaining:
+				badge.text += "  ·  %d%%" % (100-remaining)
 		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else (Color("ffe891") if focus == id else Color.WHITE)
 		if focus == id:
 			recruit_button.text = " T  Knight  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage  ·  20 gold + 10 crystal "
 			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
 			peasant_button.visible = actor.get_meta("kind") == "palace"
 			recruit_button.visible = not peasant_button.visible
-			peasant_button.disabled = recruit_button.disabled
+			peasant_button.disabled = recruit_button.disabled or remaining > 0
+			if peasant_button.visible:
+				upgrade_button.visible = true
+				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0
+				var next = level + 1
+				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d  ·  %d gold + %d stone  ·  %s " % [next,20*next,10*next,UNLOCKS[next]]
+				if remaining:
+					upgrade_button.text = " Upgrading  ·  %d%% " % (100-remaining)
+			else:
+				for tier in options:
+					options[tier].visible = (tier in [3,4]) == (actor.get_meta("kind") == "shrine")
+					options[tier].disabled = recruit_button.disabled or map.sim.level() < tier
 		if sites[id][1] > 0:
 			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
 			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
@@ -240,7 +275,23 @@ func resume_site(point):
 	status.text = "Construction resumed" if map.sim.resume_build(builder(),site) else "Select a Peasant to resume"
 	return true
 
+func upgrade():
+	if not upgrade_button.visible or not focus:
+		status.text = "Select your Palace"
+	elif upgrade_button.disabled:
+		status.text = "Maximum level or Palace busy"
+	else:
+		status.text = "Upgrade started" if map.sim.upgrade(focus) else "Insufficient resources"
+	refresh()
+
+func advanced(tier):
+	status.text = "Recruit queued" if map.sim.advanced(focus,tier) else "Unable to recruit"
+	refresh()
+
 func train(peasant := false):
+	if focus and map.sim.sites()[focus][4]:
+		status.text = "Palace upgrading"
+		return
 	if not focus:
 		status.text = "Select a Palace, barracks or shrine first"
 		return

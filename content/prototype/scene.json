@@ -4,11 +4,10 @@
   "entities": [
     {"id": 1, "type": "unit", "tick": 1, "x": -3, "z": 1, "team": 1, "name": "Peasant"},
     {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3, "team": 1, "name": "Knight"},
-    {"id": 3, "type": "building", "tick": 1, "x": 2, "z": -2},
-    {"id": 4, "type": "unit", "tick": 1, "x": 16, "z": 1, "team": 2, "name": "Knight"},
-    {"id": 5, "type": "unit", "tick": 1, "x": 19, "z": 0, "team": 2, "name": "Peasant"},
+    {"id": 4, "type": "unit", "tick": 1, "x": 26, "z": 1, "team": 2, "name": "Knight"},
+    {"id": 5, "type": "unit", "tick": 1, "x": 29, "z": 0, "team": 2, "name": "Peasant"},
     {"id": 6, "type": "palace", "tick": 1, "x": -6, "z": -3, "team": 1},
-    {"id": 7, "type": "palace", "tick": 1, "x": 22, "z": 0, "team": 2}
+    {"id": 7, "type": "palace", "tick": 1, "x": 32, "z": 0, "team": 2}
   ],
   "enemy_gold": 10,
   "resources": {"gold": 80, "stone": 30, "metal": 20, "crystal": 20},
@@ -17,12 +16,21 @@
     {"kind": "stone", "x": -3, "z": -4, "amount": 400},
     {"kind": "metal", "x": 0, "z": 5, "amount": 300},
     {"kind": "crystal", "x": 5, "z": 3, "amount": 300},
-    {"kind": "gold", "x": 15, "z": -5, "amount": 500},
-    {"kind": "stone", "x": 23, "z": -5, "amount": 400},
-    {"kind": "metal", "x": 23, "z": 5, "amount": 300},
-    {"kind": "crystal", "x": 15, "z": 5, "amount": 300}
+    {"kind": "gold", "x": 25, "z": -5, "amount": 500},
+    {"kind": "stone", "x": 33, "z": -5, "amount": 400},
+    {"kind": "metal", "x": 33, "z": 5, "amount": 300},
+    {"kind": "crystal", "x": 25, "z": 5, "amount": 300},
+    {"kind": "gold", "x": 12, "z": -15, "amount": 500},
+    {"kind": "stone", "x": 18, "z": -15, "amount": 400},
+    {"kind": "metal", "x": 12, "z": 15, "amount": 300},
+    {"kind": "crystal", "x": 18, "z": 15, "amount": 300}
   ],
   "trees100": [
+    [-2700,1200], [-2550,1300], [-2700,1400], [-2850,1150],
+    [1800,850], [1940,940], [2110,810], [1990,750],
+    [1680,-910], [1850,-880], [1900,-1050], [2100,-980],
+    [3000,1350], [3100,1500], [3230,1400], [2920,1550],
+    [-2000,-1800], [-1850,-1850], [-2050,-1600], [-1750,-1700],
     [-719, 1068],
     [-522, -792],
     [-660, 852],

@@ -37,8 +37,8 @@ diagnose an existing build. Run `game/verify_test.sh` to also exercise the
 missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
-Expect two blue units, a four-tower Palace and a neutral round tower, visible above the terrain.
-Press Enter twice. Each reset should return to exactly five actors and eight deposits after
+Expect two blue units and a four-tower Palace, visible above the terrain.
+Press Enter twice. Each reset should return to exactly six actors and twelve deposits after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -60,10 +60,10 @@ before changing simulation rules.
 - Left-click empty ground to clear. Right-click ground to move or redirect.
 - Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
-- Try a duel, reset, then attack with both blue units. The tower stays neutral.
+- Try a duel, reset, then attack with both blue units.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
 
-Units route around trees, the tower and other units. A group forms a line
+Units route around trees, buildings and other units. A group forms a line
 with 1.5 units between centers. An aligned line follows a shared route when
 it fits. Otherwise units take individual paths and regroup. Blocked clicks
 use nearby free slots within ±18 world units. If no route exists, the previous
@@ -82,7 +82,7 @@ building and recruit.
   Click a green location. A red footprint is blocked. Esc or right-click cancels.
 - Construction takes four seconds after the Peasant arrives. A new order
   pauses work. Right-click the site with a Peasant to resume. Select the building
-  and press T or click its recruitment button. The starting tower is neutral.
+  and press T or click its recruitment button.
 - Press P at your Palace to train a Peasant for 10 gold.
 - Barracks train Knights for 20 gold and 10 metal. Shrines train purple-crested
   Black Mages for 20 gold and 10 crystal. Black Mages have longer reach and less health.
@@ -98,8 +98,26 @@ keeps a worker reserve for recovery, including before its barracks opens.
 Barracks (600 HP) and shrines (500 HP) can be attacked during construction.
 Destruction cancels the site's queue and frees its footprint.
 
-Pan east to reach the red camp on the 48 by 48 map. Red troops advance
+Pan east to reach the red camp on the 72 by 72 map. Red troops advance
 after 60 seconds. Both teams use the same Human combat profiles.
 Eliminate enemy units and their Palace to win. The other buildings and
 pending recruits do not keep a side alive. A simultaneous wipe is a draw.
 Press Enter to restart.
+
+## Palace progression
+
+Select an idle Palace and press U or click the upgrade button. Each upgrade
+occupies the Palace for five seconds, adds 100 HP and preserves damage.
+The unlock order and prices are prototype choices. Both camps use these rules.
+Select the listed building and click a recruit above the command bar.
+The starting Knight and Black Mage remain available at level 1.
+
+| Level | Upgrade gold / stone | HP | Unlock | Building |
+| --- | --- | --- | --- | --- |
+| 2 | 40 / 20 | 600 | Mercenary | Barracks |
+| 3 | 60 / 30 | 700 | Red Mage | Shrine |
+| 4 | 80 / 40 | 800 | White Mage | Shrine |
+| 5 | 100 / 50 | 900 | Knight Lord | Barracks |
+
+Mages currently use basic ranged attacks. Losing the Palace prevents new
+advanced orders. Previously paid recruits can still finish training.

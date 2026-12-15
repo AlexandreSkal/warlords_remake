@@ -11,6 +11,9 @@ class WarlordsSimulation : public RefCounted {
 protected:
     static void _bind_methods() {
         ClassDB::bind_method(D_METHOD("resume_build", "builder", "id"), &WarlordsSimulation::resume_build);
+        ClassDB::bind_method(D_METHOD("upgrade","id"), &WarlordsSimulation::upgrade);
+        ClassDB::bind_method(D_METHOD("advanced","id","tier"), &WarlordsSimulation::advanced);
+        ClassDB::bind_method(D_METHOD("level"), &WarlordsSimulation::level);
         ClassDB::bind_method(D_METHOD("train", "id"), &WarlordsSimulation::train);
         ClassDB::bind_method(D_METHOD("train_peasant", "id"), &WarlordsSimulation::train_peasant);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
@@ -63,7 +66,7 @@ public:
     Dictionary sites() const {
         Dictionary result;
         for (const auto& [id,site] : world.sites())
-            result[id] = Array::make(site.construction,site.queued(),site.remaining);
+            result[id] = Array::make(site.construction,site.queued(),site.remaining,site.level,site.upgrading);
         return result;
     }
 
@@ -75,6 +78,9 @@ public:
         return world.build(builder,kind.utf8().get_data(),x,z);
     }
     bool resume_build(int builder, int id) { return world.resume(builder,id); }
+    bool upgrade(int id) { return world.upgrade(id); }
+    bool advanced(int id,int tier) { return world.train_advanced(id,tier); }
+    int level() const { return world.level(1); }
     bool train(int id) { return world.train(id); }
     bool train_peasant(int id) { return world.train_peasant(id); }
 
@@ -89,8 +95,7 @@ public:
         Array rows;
         for (const auto& e : world.snapshot()) {
             bool unit = e.type == "unit";
-            const char* role = e.stats.role == Role::Peasant ? "Peasant" :
-                               e.stats.role == Role::BlackMage ? "Black Mage" : "Knight";
+            const char* role = role_name(e.stats.role);
             rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0,
                                        e.type == "building" ? 0 : e.stats.team, e.type == "building" ? 0 : e.hp, e.type == "building" ? 0 : e.stats.max_hp, String(unit ? role : "")));
         }

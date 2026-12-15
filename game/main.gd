@@ -66,7 +66,7 @@ func _process(delta):
 	var right = camera.basis.x
 	var motion = right * direction.x + right.cross(Vector3.UP) * direction.y
 	var offset = camera.position - home + motion.limit_length() * delta * camera.size
-	camera.position = home + offset.clamp(Vector3(-24,0,-24), Vector3(24,0,24))
+	camera.position = home + offset.clamp(Vector3(-36,0,-36), Vector3(36,0,36))
 	if not economy.placing.is_empty():
 		economy.preview(get_viewport().get_mouse_position())
 	advance(roundi(delta * 1000000))
@@ -109,6 +109,7 @@ func advance(elapsed_us: int):
 
 		if row[6] > 0:
 			var health = actor.get_node("Health")
+			health.max_value = row[6]
 			if health.value > row[5]:
 				Models.show_damage(actor, health.value - row[5])
 			health.value = row[5]
