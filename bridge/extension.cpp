@@ -92,7 +92,7 @@ public:
             const char* role = e.stats.role == Role::Peasant ? "Peasant" :
                                e.stats.role == Role::BlackMage ? "Black Mage" : "Knight";
             rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0,
-                                       e.type == "building" ? 0 : e.stats.team, unit ? e.hp : 0, unit ? e.stats.max_hp : 0, String(unit ? role : "")));
+                                       e.type == "building" ? 0 : e.stats.team, e.type == "building" ? 0 : e.hp, e.type == "building" ? 0 : e.stats.max_hp, String(unit ? role : "")));
         }
         return rows;
     }

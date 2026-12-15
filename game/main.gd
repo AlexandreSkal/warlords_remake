@@ -89,9 +89,10 @@ func advance(elapsed_us: int):
 			var enemy = row[4] > 1
 			actor = Models.create(row[1], enemy, row[7])
 			actor.set_meta("team", row[4])
-			if row[1] == "unit":
+			if row[6] > 0:
 				actor.set_meta("role", row[7])
-				actor.set_meta("enemy", enemy)
+				if enemy or row[1] == "unit":
+					actor.set_meta("enemy", enemy)
 				actor.add_child(Models.health_bar(enemy, row[6]))
 			if row[4] == 1 and row[1] == "unit":
 				var ring = TorusMesh.new()
@@ -104,7 +105,7 @@ func advance(elapsed_us: int):
 			actors.add_child(actor)
 		actor.position = Vector3(row[2], 0, row[3])
 
-		if row[1] == "unit":
+		if row[6] > 0:
 			var health = actor.get_node("Health")
 			if health.value > row[5]:
 				Models.show_damage(actor, health.value - row[5])
@@ -127,7 +128,9 @@ func position_bars():
 	for actor in actors.get_children():
 		var bar = actor.get_node_or_null("Health")
 		if bar:
-			var top = camera.unproject_position(actor.position + Vector3.UP * 2.1)
+			var badge = actor.get_node_or_null("Badge")
+			var height = badge.position.y * actor.scale.y + 0.65 if badge else 2.1
+			var top = camera.unproject_position(actor.position + Vector3.UP * height)
 			bar.position = (top - Vector2(bar.size.x / 2, bar.size.y)).round()
 
 func order_move(point: Vector2):
@@ -181,7 +184,7 @@ func pick_unit(point: Vector2, enemy: bool):
 			continue
 		var feet = camera.unproject_position(actor.position)
 		var head = camera.unproject_position(actor.position + Vector3.UP * 1.9)
-		var radius = camera.unproject_position(actor.position + camera.basis.x * 0.65).distance_to(feet)
+		var radius = camera.unproject_position(actor.position + camera.basis.x * (1.6 if actor.has_meta("kind") else 0.65)).distance_to(feet)
 		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point, feet, head))
 		if distance <= radius and distance < best:
 			picked = actor
