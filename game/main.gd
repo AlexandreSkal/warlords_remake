@@ -109,6 +109,7 @@ func advance(elapsed_us: int):
 
 		if row[6] > 0:
 			var health = actor.get_node("Health")
+			health.max_value = row[6]
 			if health.value > row[5]:
 				Models.show_damage(actor, health.value - row[5])
 			health.value = row[5]

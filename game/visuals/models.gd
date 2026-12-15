@@ -38,8 +38,12 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.37,0.12,0.34,Vector3.UP*1.58,"edb952")
 			block(root,Vector3(0.42,0.45,0.34),Vector3(0,0.85,-0.37),"855033")
 			return root
-		if role == "Black Mage":
-			var crest = ring(root,0.37,0,0.78,Vector3.UP*1.36,"873bbe",7)
+		if role == "Knight Lord":
+			ring(root,0.4,0.43,0.2,Vector3.UP*1.58,"ffce52",8)
+		elif role == "Mercenary":
+			ring(root,0.42,0.26,0.24,Vector3.UP*1.46,"919ba9",8)
+		if role in ["Black Mage","Red Mage","White Mage"]:
+			var crest = ring(root,0.37,0,0.78,Vector3.UP*1.36,{"Black Mage":"873bbe","Red Mage":"ef422d","White Mage":"fffae0"}[role],7)
 			crest.name = "Crest"
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
 		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
