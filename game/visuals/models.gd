@@ -44,10 +44,23 @@ static func create(kind, enemy := false, role := "Knight"):
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
 		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
 		block(root, Vector3(0.47,0.55,0.13), Vector3(0.32,0.85,0.31), "b72436" if enemy else "126088")
-	elif kind in ["barracks","shrine"]:
+	elif kind in ["barracks","shrine","palace"]:
 		root.set_meta("kind",kind)
 		ring(root,1.95,1.8,0.24,Vector3.ZERO,"776455")
-		if kind == "barracks":
+		if kind == "palace":
+			var roof_color = "af374b" if enemy else "255b9b"
+			block(root,Vector3(2.5,1.9,2.1),Vector3.UP*1.1,"e7cc98")
+			block(root,Vector3(0.85,1.4,0.16),Vector3(0,0.84,1.08),"624233")
+			ring(root,1.38,0.16,1.2,Vector3.UP*2.04,roof_color,8)
+			for x in [-1.1,1.1]:
+				for z in [-0.95,0.95]:
+					var corner = Vector3(x,0.12,z)
+					ring(root,0.48,0.43,2.25,corner,"ffdfa8",8)
+					ring(root,0.59,0.04,0.95,corner+Vector3.UP*2.25,roof_color,8)
+					block(root,Vector3(0.13,0.46,0.09),corner+Vector3(0,1.7,0.42),"543940")
+			ring(root,0.05,0.05,0.77,Vector3.UP*3.1,"694029")
+			block(root,Vector3(0.72,0.34,0.06),Vector3(0.36,3.67,0),"ffbe42")
+		elif kind == "barracks":
 			block(root, Vector3(2.65,1.55,2.0),Vector3(0,1,0),"eec283")
 			for side in [-1,1]:
 				var roof = block(root,Vector3(3.05,0.18,1.63),Vector3(0,2.14,side*0.64),"a42a3f" if enemy else "23629c")
@@ -63,7 +76,7 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.66,0,1.45,Vector3.UP*1.79,"e54966" if enemy else "c187fc",6)
 		var badge = Label3D.new()
 		badge.name = "Badge"
-		badge.position.y = 3.25
+		badge.position.y = 4.2 if kind == "palace" else 3.25
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true
 		badge.pixel_size = 0.0018

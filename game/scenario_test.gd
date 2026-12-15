@@ -1,6 +1,8 @@
 extends SceneTree
 
 func _initialize():
+	root.content_scale_size = Vector2i(960,540)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	if not ClassDB.class_exists("WarlordsSimulation"):
 		push_error("Missing WarlordsSimulation extension")
 		quit(1)
@@ -12,7 +14,7 @@ func _initialize():
 		quit(1)
 		return
 	sim.step()
-	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,75,75,"Peasant"], [2,"unit",0.0,3.0,1,100,100,"Knight"], [3,"building",2.0,-2.0,0,0,0,""], [4,"unit",16.0,1.0,2,100,100,"Knight"], [5,"unit",19.0,0.0,2,75,75,"Peasant"]]:
+	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,10,10,"Peasant"], [2,"unit",0.0,3.0,1,150,150,"Knight"], [3,"building",2.0,-2.0,0,0,0,""], [4,"unit",16.0,1.0,2,150,150,"Knight"], [5,"unit",19.0,0.0,2,10,10,"Peasant"], [6,"palace",-6.0,-3.0,1,500,500,""], [7,"palace",22.0,0.0,2,500,500,""]]:
 		push_error("Unexpected native snapshot")
 		quit(1)
 		return
@@ -27,7 +29,7 @@ func _initialize():
 	assert(sim.attack(2,4))
 	for tick in 170:
 		sim.step()
-	assert(sim.snapshot().size() == 4 and sim.snapshot()[1][0] == 3)
+	assert(sim.snapshot()[1][5] < 150 and sim.snapshot()[3][5] < 150)
 	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))
 	sim.step()
 	var scene = load("res://main.tscn").instantiate()
@@ -42,7 +44,7 @@ func _initialize():
 		scene.reset()
 		for elapsed in schedule:
 			scene.advance(elapsed)
-		if scene.sim.tick() != 2 or scene.sim.snapshot() != sim.snapshot() or scene.actors.get_child_count() != 5:
+		if scene.sim.tick() != 2 or scene.sim.snapshot() != sim.snapshot() or scene.actors.get_child_count() != 7:
 			push_error("Frame schedule or reset mismatch")
 			quit(1)
 			return
@@ -52,6 +54,8 @@ func _initialize():
 				push_error("Bad actor placement")
 				quit(1)
 				return
+	var palace_bar = scene.actors.get_node("6/Health")
+	assert(palace_bar.position.y > root.content_scale_size.y * 0.12)
 	if "--capture" in OS.get_cmdline_user_args():
 		await process_frame
 		await process_frame

@@ -3,11 +3,14 @@
   "enemy_attack_tick": 1200,
   "entities": [
     {"id": 1, "type": "unit", "tick": 1, "x": -3, "z": 1, "team": 1, "name": "Peasant"},
-    {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3, "team": 1, "hp": 100, "damage": 20, "period": 20, "range100": 210, "name": "Knight"},
+    {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3, "team": 1, "name": "Knight"},
     {"id": 3, "type": "building", "tick": 1, "x": 2, "z": -2},
-    {"id": 4, "type": "unit", "tick": 1, "x": 16, "z": 1, "team": 2, "hp": 100, "damage": 25, "period": 20, "range100": 260, "name": "Knight"},
-    {"id": 5, "type": "unit", "tick": 1, "x": 19, "z": 0, "team": 2, "name": "Peasant"}
+    {"id": 4, "type": "unit", "tick": 1, "x": 16, "z": 1, "team": 2, "name": "Knight"},
+    {"id": 5, "type": "unit", "tick": 1, "x": 19, "z": 0, "team": 2, "name": "Peasant"},
+    {"id": 6, "type": "palace", "tick": 1, "x": -6, "z": -3, "team": 1},
+    {"id": 7, "type": "palace", "tick": 1, "x": 22, "z": 0, "team": 2}
   ],
+  "enemy_gold": 10,
   "resources": {"gold": 80, "stone": 30, "metal": 20, "crystal": 20},
   "deposits": [
     {"kind": "gold", "x": -5, "z": 0, "amount": 500},

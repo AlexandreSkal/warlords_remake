@@ -37,7 +37,7 @@ diagnose an existing build. Run `game/verify_test.sh` to also exercise the
 missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
-Expect two blue units, one red opponent and a tower with a gold flag, visible above the terrain.
+Expect two blue units, a four-tower Palace and a neutral round tower, visible above the terrain.
 Press Enter twice. Each reset should return to exactly five actors and eight deposits after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
@@ -58,7 +58,7 @@ before changing simulation rules.
 
 - Left-click a unit or drag a box around both. Green rings show selection.
 - Left-click empty ground to clear. Right-click ground to move or redirect.
-- Right-click the red unit to attack. It retaliates when in range. Ground orders disengage.
+- Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units. The tower stays neutral.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
@@ -83,7 +83,7 @@ building and recruit.
 - Construction takes four seconds after the Peasant arrives. A new order
   pauses work. Right-click the site with a Peasant to resume. Select the building
   and press T or click its recruitment button. The starting tower is neutral.
-- Press P at a barracks to train a Peasant for 10 gold.
+- Press P at your Palace to train a Peasant for 10 gold.
 - Barracks train Knights for 20 gold and 10 metal. Shrines train purple-crested
   Black Mages for 20 gold and 10 crystal. Black Mages have longer reach and less health.
 - Each site queues up to five recruits, three seconds each. Clear an exit
@@ -92,19 +92,14 @@ building and recruit.
 ## Skirmish
 
 Both sides play Humans with provisional models. Only Peasants can gather or
-build. Knights and Black Mages serve as troops. Peasants have 75 health and 10 damage versus 100 and 20 for a blue Knight. No special worker exceptions
-are assigned. The red Peasant starts in the eastern clearing with no stock,
-gathers, constructs a barracks and then expands into a shrine.
-The playable area spans 48 by 48 units. Pan east to find the red camp at x=19.
-Red saves 10 gold for a replacement Peasant. With a completed barracks,
-it queues one replacement after a loss, even during shrine construction.
-Losing the worker before the barracks opens can stop the economy.
+build. Knights and Black Mages serve as troops. Both camps have a Palace (500 HP).
+Click yours and press P to train a Peasant. Red starts with 10 gold and
+keeps a worker reserve for recovery, including before its barracks opens.
+Barracks (600 HP) and shrines (500 HP) can be attacked during construction.
+Destruction cancels the site's queue and frees its footprint.
 
-The starting red Knight retaliates immediately if attacked. After the 60-second
-countdown it actively pursues the closest reachable blue unit and retargets
-as the situation changes. Its reach is 2.6 world units versus a blue Knight's
-2.1. Give attack orders to close the distance or train longer-range Black Mages.
-
-Eliminate all red units, including the eastern Peasant, to win. Losing the last active blue unit ends the
-match even if buildings or queued recruits remain. A simultaneous wipe is
-a draw. The result freezes the field. Press Enter to start a fresh match.
+Pan east to reach the red camp on the 48 by 48 map. Red troops advance
+after 60 seconds. Both teams use the same Human combat profiles.
+Eliminate enemy units and their Palace to win. The other buildings and
+pending recruits do not keep a side alive. A simultaneous wipe is a draw.
+Press Enter to restart.

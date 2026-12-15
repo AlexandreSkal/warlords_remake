@@ -12,21 +12,24 @@ int main() {
     assert(world.countdown() == 1200);
     auto unattended = world;
     for (int i=0;i<1200;++i) unattended.step();
-    assert(unattended.snapshot()[0].hp==75 && unattended.snapshot()[1].hp==100);
-    for (int i=0;i<600;++i) unattended.step();
+    assert(unattended.snapshot()[0].hp==10 && unattended.snapshot()[1].hp==150);
+    for (int i=0;i<2800;++i) unattended.step();
     assert(unattended.outcome() == "defeat");
     assert(!unattended.sites().empty());
     assert(unattended.deposits()[4].left < 500);
     bool recruited = false;
     for (auto& e : unattended.snapshot())
-        if (e.id > 5 && e.stats.team == 2 && e.type == "unit") recruited = true;
+        if (e.id > 7 && e.stats.team == 2 && e.type == "unit") recruited = true;
     assert(recruited);
     assert(world.balance("gold") == 80 && world.balance("stone") == 30);
     assert(world.deposits().size() == 8 && world.deposits()[0].left == 500);
     world.step();
-    assert((world.snapshot() == std::vector<Entity>{
-        {1,"unit",-3,1,{1,75,10,20,210,Role::Peasant}}, {2,"unit",0,3}, {3,"building",2,-2},
-        {4,"unit",16,1,{2,100,25,20,260}}, {5,"unit",19,0,{2,75,10,20,210,Role::Peasant}}}));
+    const auto& initial = world.snapshot();
+    assert(initial.size()==7 && initial[5].type=="palace" && initial[6].type=="palace");
+    assert(initial[5].stats.team==1 && initial[6].stats.team==2);
+    assert(initial[1].stats.damage==30 && initial[3].stats.damage==30);
+    assert(world.balance("gold",2)==10 && !world.train_peasant(7));
+    assert(world.train_peasant(6) && !world.train(6));
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();

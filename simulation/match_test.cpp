@@ -39,4 +39,18 @@ int main() {
     w.step();
     w.step();
     assert(w.outcome() == "draw");
+
+    // A Palace can recover an empty army until its destruction.
+    w.reset();
+    w.start_match(2);
+    w.schedule(1,{1,"palace",0,0});
+    w.schedule(1,{2,"unit",8,0,{2,100,250,20,210}});
+    w.credit("gold",10);
+    w.step();
+    assert(w.outcome()=="playing" && w.snapshot()[0].hp==500);
+    assert(w.train_peasant(1));
+    for(int i=0;i<40;++i) w.step();
+    assert(w.snapshot()[0].hp==250 && w.snapshot()[1].x100>=257);
+    for(int i=0;i<18;++i) w.step();
+    assert(w.outcome()=="defeat" && w.sites().empty() && w.snapshot().size()==1);
 }

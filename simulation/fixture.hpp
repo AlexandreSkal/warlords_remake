@@ -26,6 +26,10 @@ inline World load_scene(const std::string& text, bool play_match = true) {
         world.start_match(tick.asInt());
     }
     const std::set<std::string> kinds{"gold","stone","metal","crystal"};
+    if (doc.isMember("enemy_gold")) {
+        if (!doc["enemy_gold"].isUInt() || !doc["enemy_gold"].isInt()) throw std::invalid_argument("Invalid enemy_gold");
+        world.credit("gold",doc["enemy_gold"].asInt(),2);
+    }
     if (doc.isMember("resources")) {
         const auto& resources = doc["resources"];
         if (!resources.isObject()) throw std::invalid_argument("Expected resources object");
@@ -71,9 +75,14 @@ inline World load_scene(const std::string& text, bool play_match = true) {
         int tick = row["tick"].asInt();
         if (id <= 0 || tick <= 0) throw std::invalid_argument("Expected positive id and tick");
         if (!ids.insert(id).second) throw std::invalid_argument("duplicate id " + std::to_string(id));
-        if (row["type"] != "unit" && row["type"] != "building")
+        if (row["type"] != "unit" && row["type"] != "building" && row["type"] != "palace")
             throw std::invalid_argument("Unknown type for id " + std::to_string(id));
         Stats stats;
+        if (row["type"] == "palace") {
+            if (!row["team"].isInt() || (row["team"] != 1 && row["team"] != 2))
+                throw std::invalid_argument("Expected Palace team");
+            stats.team = row["team"].asInt();
+        }
         if (row["type"] == "unit") {
             auto stat = [&](const char* key, int fallback, int minimum = 1) {
                 if (!row.isMember(key)) return fallback;

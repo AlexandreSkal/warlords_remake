@@ -49,4 +49,20 @@ int main() {
     assert(world.attack(1,2));
     for (int i=0; i<200; ++i) world.step();
     assert(world.snapshot().size() == 2 && world.snapshot()[0].hp == 50);
+
+    // Human combat. A normal Knight slash vs Palace armor 4 deals 30 * 60%.
+    auto knight = human_stats(Role::Knight);
+    auto worker = human_stats(Role::Peasant);
+    auto mage = human_stats(Role::BlackMage);
+    Entity palace{9,"palace",0,0};
+    assert(knight.max_hp==150 && worker.max_hp==10 && mage.max_hp==120);
+    assert(strike_damage(knight,palace.stats,20)==18);
+    assert(strike_damage(knight,palace.stats,1)==72);
+    assert(strike_damage(knight,palace.stats,4)==36);
+    assert(strike_damage(knight,palace.stats,46)==9);
+    assert(strike_damage(knight,palace.stats,47)==1);
+    assert(strike_damage(knight,worker,20)==36);
+    assert(strike_damage(worker,knight,15)==4);
+    assert(strike_damage(mage,palace.stats,60)==32);
+    assert(strike_damage(mage,palace.stats,61)==0);
 }

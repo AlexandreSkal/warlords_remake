@@ -8,19 +8,8 @@
 #include <string>
 #include <vector>
 
-enum class Role { Knight, Peasant, BlackMage };
-
-struct Stats {
-    int team = 1, max_hp = 100, damage = 20, period = 20, range100 = 210;
-    Role role = Role::Knight;
-    bool operator==(const Stats&) const = default;
-};
-
-inline Stats human_stats(Role role) {
-    if (role == Role::Peasant) return {1,75,10,20,210,role};
-    if (role == Role::BlackMage) return {1,75,15,20,450,role};
-    return {};
-}
+#include "human_combat.hpp"
+#include <random>
 
 struct Entity {
     int id;
@@ -30,7 +19,15 @@ struct Entity {
     int hp;
     uint64_t ready = 0;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
-        : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {}
+        : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
+        if (type == "palace" || type == "shrine" || type == "barracks") {
+            hp = this->stats.max_hp = type == "barracks" ? 600 : 500;
+            this->stats.damage = 0;
+            this->stats.combat = type == "palace" ? 15 : 10;
+            this->stats.piercing = this->stats.slashing = 4;
+            this->stats.magic = 3;
+        }
+    }
     bool operator==(const Entity&) const = default;
 };
 
@@ -128,7 +125,7 @@ class World {
     }
 
     static bool in_range(const Entity& a, const Entity& b) {
-        return nav::distance2(position(a),position(b)) <= nav::square(a.stats.range100);
+        return nav::distance2(position(a),position(b)) <= nav::square(int64_t(a.stats.range100) + (b.type == "unit" ? 0 : 147));
     }
 
     uint64_t attack_tick = 0;
@@ -138,7 +135,7 @@ class World {
         if (!attack_tick) return;
         bool blue = false, red = false;
         for (const auto& e : active) {
-            if (e.type != "unit") continue;
+            if (e.type != "unit" && e.type != "palace") continue;
             blue |= e.stats.team == 1;
             red |= e.stats.team == 2;
         }
@@ -166,7 +163,7 @@ class World {
 
     void manage_camp() {
         if (!attack_tick || tick_%10 != 0) return;
-        int builder = 0, barracks = 0, shrine = 0, troops = 0;
+        int palace = 0, builder = 0, barracks = 0, shrine = 0, troops = 0;
         for (const auto& e : active) {
             if (e.stats.team != 2) continue;
             if (e.type == "unit") {
@@ -174,12 +171,13 @@ class World {
                 else ++troops;
             } else if (e.type == "barracks") barracks = e.id;
             else if (e.type == "shrine") shrine = e.id;
+            else if (e.type == "palace") palace = e.id;
         }
         if (!builder) {
-            if (barracks) {
-                const auto& queue = buildings.at(barracks).queue;
+            if (palace) {
+                const auto& queue = buildings.at(palace).queue;
                 if (std::find(queue.begin(),queue.end(),Role::Peasant)==queue.end())
-                    train_peasant(barracks,2);
+                    train_peasant(palace,2);
             }
             return;
         }
@@ -216,7 +214,7 @@ class World {
             if (enemy.type != "unit" || enemy.stats.team != 2 || enemy.stats.role == Role::Peasant) continue;
             std::vector<std::pair<int64_t,int>> candidates;
             for (const auto& ally : active) {
-                if (ally.type == "unit" && ally.stats.team == 1)
+                if ((ally.type == "unit" || buildings.contains(ally.id)) && ally.stats.team == 1)
                     candidates.emplace_back(nav::distance2(position(enemy),position(ally)),ally.id);
             }
             std::sort(candidates.begin(),candidates.end());
@@ -253,13 +251,15 @@ class World {
         }
     }
 
+    std::minstd_rand combat_roll{42};
+
     void combat() {
         if (targets.empty()) return;
         // Idle defenders retaliate against one opponent, breaking ties by ID.
         auto strikes = targets;
         for (auto [id,victim] : targets) {
             auto* defender = find(victim);
-            if (!orders.contains(victim) && in_range(*defender,*find(id)))
+            if (defender->type == "unit" && !orders.contains(victim) && in_range(*defender,*find(id)))
                 strikes.try_emplace(victim,id);
         }
         // Resolve every strike before removing casualties, including mutual kills.
@@ -267,7 +267,9 @@ class World {
         for (auto [id,victim] : strikes) {
             auto* a = find(id);
             if (tick_ >= a->ready && in_range(*a,*find(victim))) {
-                damage[victim] += a->stats.damage;
+                auto* b = find(victim);
+                bool adjacent = nav::distance2(position(*a),position(*b)) < 200*200;
+                damage[victim] += strike_damage(a->stats,b->stats,1+combat_roll()%100,adjacent);
                 a->ready = tick_ + a->stats.period;
             }
         }
@@ -285,6 +287,7 @@ class World {
             orders.erase(e.id);
             jobs.erase(e.id);
             stop_building(e.id);
+            buildings.erase(e.id);
             return true;
         });
     }
@@ -404,7 +407,7 @@ private:
             return false;
         auto& site = buildings.at(id);
         bool shrine = find(id)->type == "shrine";
-        if (shrine && peasant) return false;
+        if (peasant != (find(id)->type == "palace")) return false;
         auto resource = shrine ? "crystal" : "metal";
         int gold = peasant ? 10 : 20;
         if (site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
@@ -545,7 +548,7 @@ public:
         if (result != "playing") return false;
         auto* a = find(id);
         auto* b = find(victim);
-        if (!a || !b || a->type != "unit" || b->type != "unit" ||
+        if (!a || !b || a->type != "unit" || (b->type != "unit" && !buildings.contains(victim)) ||
             a->stats.team == b->stats.team) return false;
         orders.erase(id);
         jobs.erase(id); stop_building(id);
@@ -665,6 +668,7 @@ public:
                 spawn.z100 = free.slots.front().z;
             }
             if (spawn.stats.team == 2 && spawn.stats.role == Role::Peasant) camp = position(spawn);
+            if (spawn.type == "palace") buildings[spawn.id].construction = 0;
             active.push_back(spawn);
         }
         resolve_match();

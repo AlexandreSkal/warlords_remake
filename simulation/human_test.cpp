@@ -75,7 +75,7 @@ int main() {
     for (int i=0;i<500;++i) w.step();
     assert(w.outcome()=="defeat");
 
-    // Replenish a builder from a barracks without changing earlier queue entries.
+    // Only the Palace trains Peasants, independently of the military queue.
     w.reset();
     w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
     w.step();
@@ -85,27 +85,31 @@ int main() {
     w.add_deposit("gold",{700,0},100);
     assert(w.build(1,"barracks",300,0));
     for (int i=0;i<80;++i) w.step();
-    assert(w.train(2) && w.train_peasant(2));
+    w.schedule(w.tick()+1,{3,"palace",-5,0});
+    w.step();
+    assert(!w.train_peasant(2) && w.train(2));
+    assert(!w.train(3) && !w.train_peasant(3,2) && w.train_peasant(3));
     assert(!w.train_peasant(2) && w.balance("gold")==0);
     for (int i=0;i<120;++i) w.step();
-    assert(w.snapshot()[2].stats.role == Role::Knight);
-    assert(w.snapshot()[3].stats.role == Role::Peasant);
-    const auto& knight = w.snapshot()[2];
-    const auto& peasant = w.snapshot()[3];
+    assert(w.snapshot()[3].stats.role == Role::Knight);
+    assert(w.snapshot()[4].stats.role == Role::Peasant);
+    const auto& knight = w.snapshot()[3];
+    const auto& peasant = w.snapshot()[4];
     assert(peasant.hp < knight.hp && peasant.stats.damage < knight.stats.damage);
-    assert(!w.gather(3,0) && w.gather(4,0));
+    assert(!w.gather(4,0) && w.gather(5,0));
 
     // Losing the worker while a shrine is underway must not strand the site.
     w.reset();
     w.start_match(3000);
     w.schedule(1,{1,"unit",-10,0,{1,100,100,20,3000}});
     w.schedule(1,{2,"unit",12,0,{2,75,10,20,210,Role::Peasant}});
+    w.schedule(1,{3,"palace",16,0,{2}});
     w.add_deposit("gold",{800,-500},500);
     w.add_deposit("stone",{1600,-500},500);
     w.add_deposit("metal",{1600,500},500);
     w.add_deposit("crystal",{800,500},500);
-    for (int i=0;i<1500 && w.sites().size()<2;++i) w.step();
-    assert(w.sites().size()==2 && w.attack(1,2));
+    for (int i=0;i<1500 && w.sites().size()<3;++i) w.step();
+    assert(w.sites().size()==3 && w.attack(1,2));
     w.step();
     assert(w.balance("gold",2)>=10);
     int before = w.balance("gold",2);

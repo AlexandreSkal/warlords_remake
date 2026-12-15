@@ -187,7 +187,9 @@ func handle(event):
 
 func update_sites():
 	var sites = map.sim.sites()
-	recruit_button.visible = sites.has(focus)
+	if not sites.has(focus):
+		focus = 0
+	recruit_button.visible = false
 	peasant_button.visible = false
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
@@ -201,7 +203,8 @@ func update_sites():
 		if focus == id:
 			recruit_button.text = " T  Knight  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage  ·  20 gold + 10 crystal "
 			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
-			peasant_button.visible = actor.get_meta("kind") == "barracks"
+			peasant_button.visible = actor.get_meta("kind") == "palace"
+			recruit_button.visible = not peasant_button.visible
 			peasant_button.disabled = recruit_button.disabled
 		if sites[id][1] > 0:
 			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
@@ -239,10 +242,10 @@ func resume_site(point):
 
 func train(peasant := false):
 	if not focus:
-		status.text = "Select a barracks or shrine first"
+		status.text = "Select a Palace, barracks or shrine first"
 		return
-	if peasant and map.actors.get_node(str(focus)).get_meta("kind") != "barracks":
-		status.text = "Peasants require a barracks"
+	if peasant != (map.actors.get_node(str(focus)).get_meta("kind") == "palace"):
+		status.text = "Peasants require a Palace" if peasant else "Press P to train a Peasant"
 		return
 	var accepted = map.sim.train_peasant(focus) if peasant else map.sim.train(focus)
 	if accepted:
