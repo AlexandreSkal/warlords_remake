@@ -272,3 +272,22 @@ To add a page, register its route in `public/routes.js` and create
 `public/pages/<id>.js` with a default renderer that accepts named parameters.
 The server builds its module list at startup. Restart the service after adding
 a module.
+
+### Hub theme
+
+The theme samples RGB colours from the extracted WBC2 interface in
+`reverse-engineering/extracted/xcr/GlobalPict/`. Each value below is an
+unmodified colour from the indicated bitmap.
+
+| Token | RGB | Source |
+|---|---|---|
+| `--backdrop` | `#080808` | `MMBackground.bmp`, menu backdrop |
+| `--surface` | `#171b2b` | `EditBar.bmp`, editor bar |
+| `--border` | `#ab601f` | `GraveyardFrame.bmp`, bronze frame |
+| `--text` | `#f2f2f2` | `NewFont_MediumWhite.bmp`, glyph |
+| `--muted` | `#c4c4c4` | `NewFont_MediumLight.bmp`, glyph |
+| `--accent` | `#ffc03e` | `GraveyardFrame.bmp`, gold highlight |
+| `--button-text` | `#1a0e09` | `MMBackground.bmp`, dark brown |
+
+The title and section headings use system Georgia. The navigation icons
+are original, decorative SVGs served from `/icons/`.

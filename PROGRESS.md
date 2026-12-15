@@ -25,17 +25,15 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T036-T044, T046.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T036-T046.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
-  **Priority (redesign of the Hub and Game structure, owner 2026-12-14):**
-  T041 race catalog (buildings,
-  units, tech tree, Minotaurs pilot) -> T045 WBC2 palette, icons, logo.
-  Deferred behind them: T033.
+  The Hub and Game redesign is complete. T033 is in final review.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T045 merge | WBC2 palette, accessible contrast, navigation icons and Hub branding |
 | T009 merge | Codex sign-in and read-only CLI execution verified on pc-gamer |
 | T041 merge | WBC2 race catalog with tiered buildings, linked recruits and recovery instructions |
 | T046 merge | Serve the six approved brand SVG previews at /brand/ |
@@ -81,7 +79,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-1. Apply the Hub visual theme (T045), then finish pairing cleanup and Host validation (T033).
+1. Finish review of pairing cleanup and Host validation (T033).
 2. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
    term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`
    (Command/Merchant formula conflict).

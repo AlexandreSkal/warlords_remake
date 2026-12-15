@@ -21,13 +21,13 @@ export function breadcrumb(pathname, title) {
     }
     if (current.pathname === pathname.replace(/\/$/, '')) {
       parents.length = 0;
-      title = current.firstChild.textContent;
+      title = current.getAttribute('aria-label') ?? current.textContent;
     } else {
       const ancestors = new Set(trail.map(item => item.querySelector('a')?.pathname));
       for (let i = parents.length - 1; i >= 0; i--) {
         const anchor = parents[i].querySelector('a');
         if (ancestors.has(anchor.pathname)) parents.splice(i, 1);
-        else if (anchor.pathname === current.pathname) anchor.textContent = current.firstChild.textContent;
+        else if (anchor.pathname === current.pathname) anchor.textContent = current.getAttribute('aria-label') ?? current.textContent;
       }
     }
     parents.unshift(...trail);

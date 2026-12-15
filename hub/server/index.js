@@ -155,6 +155,10 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
 const brandPaths = new Set(['logo', 'mark', 'favicon', 'variants/banner', 'variants/crown', 'variants/stacked']
   .map(name => '/brand/' + name + '.svg'));
 
+const iconPaths = new Set((await readdir(join(publicRoot, 'icons'), { withFileTypes: true }))
+  .filter(entry => entry.isFile() && /^[a-z-]+\.svg$/.test(entry.name))
+  .map(entry => '/icons/' + entry.name));
+
 const assets = new Map([
   ['/style.css', 'public/style.css'],
   ...['three.module.js', 'three.core.js'].map(name => ['/vendor/build/' + name, 'node_modules/three/build/' + name]),
@@ -554,7 +558,7 @@ createServer(async (request, response) => {
         }
         return await serve(response, file, type);
       }
-      if (rawPath === pathname && brandPaths.has(pathname)) {
+      if (rawPath === pathname && (brandPaths.has(pathname) || iconPaths.has(pathname))) {
         return await serve(response, join(publicRoot, pathname), 'image/svg+xml; charset=utf-8');
       }
       if (rawPath === pathname && assets.has(pathname)) {
@@ -562,7 +566,7 @@ createServer(async (request, response) => {
           pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8');
       }
       const acceptsPage = request.headers.accept?.includes('text/html') &&
-        !/^\/(?:api|vendor|pages|components|model-assets|reference-assets)(?:\/|$)/.test(pathname);
+        !/^\/(?:api|vendor|pages|components|model-assets|reference-assets|icons)(?:\/|$)/.test(pathname);
       if (rawPath === pathname && (id !== 'missing' || acceptsPage)) {
         return await servePage(response, id === 'missing' ? 404 : 200);
       }
