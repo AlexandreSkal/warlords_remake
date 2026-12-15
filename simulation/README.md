@@ -22,7 +22,7 @@ Speed is approximately 15 hundredths per tick using an integer distance estimate
 
 The fixture stores tree centers as optional trees100 pairs in hundredths.
 The renderer and simulation use the same coordinates. Navigation bounds
-are ±2400. Expanded circular clearances are 147 for trees, 257 for buildings
+are ±3600. Expanded circular clearances are 147 for trees, 257 for buildings
 and 110 between unit centers. Each step checks the whole movement segment.
 
 Use move_group(ids, x100, z100) for desktop orders, including single clicks.
@@ -43,7 +43,7 @@ Use attack(id, target) for active opposing units. Pursuit precedes strikes.
 Idle defenders retaliate against one in-range attacker, lowest ID first.
 Reissuing an attack preserves cooldown. Successful movement cancels pursuit.
 Damage resolves simultaneously and dead units leave the snapshot that tick.
-Owned buildings are attackable. The neutral tower remains scenery.
+Owned buildings are attackable.
 Human profiles follow AHBX, AHDX, AHGB, BKP0, BABA and BMSH in the local
 unit and building references. human_combat.hpp covers their melee matchups,
 armor by attack type and Black Mage hit probability. See reverse-engineering/notes/combat.md.
@@ -76,9 +76,9 @@ unreachable candidates. The AI uses the same pursuit, collision, damage
 and cooldown rules as player attacks. There is no fog of war. The red economy runs from the opening, evaluating
 needs every ten ticks. The prototype manages one red Peasant and a camp
 near its spawn. It pays the same prices as blue, trains a Knight before
-building the shrine and alternates troop types up to eight fielded or queued
+building the shrine and upgrades after the first Black Mage, recruiting each unlock up to eight fielded or queued
 troops. Red reserves 10 gold for one replacement Peasant from its Palace. Unit names
-are Peasant, Knight (default) and Black Mage. Run make -C simulation humans
+include Peasant, Knight (default), Black Mage, Mercenary, Red Mage, White Mage and Knight Lord. Run make -C simulation humans
 for permissions, ownership, interruption, queue order and enemy spending.
 
 Resolve outcomes after combat, production and scheduled spawns. Count active
