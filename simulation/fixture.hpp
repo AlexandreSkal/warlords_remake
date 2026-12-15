@@ -5,7 +5,7 @@
 #include <set>
 #include <stdexcept>
 
-inline World load_scene(const std::string& text) {
+inline World load_scene(const std::string& text, bool play_match = true) {
     Json::CharReaderBuilder reader;
     Json::Value doc;
     std::string error;
@@ -19,6 +19,12 @@ inline World load_scene(const std::string& text) {
         throw std::invalid_argument("Expected entities array");
 
     World world;
+    if (play_match && doc.isMember("enemy_attack_tick")) {
+        auto& tick = doc["enemy_attack_tick"];
+        if (tick.type() != Json::intValue || !tick.isInt() || tick.asInt() < 1)
+            throw std::invalid_argument("Expected positive enemy_attack_tick");
+        world.start_match(tick.asInt());
+    }
     const std::set<std::string> kinds{"gold","stone","metal","crystal"};
     if (doc.isMember("resources")) {
         const auto& resources = doc["resources"];

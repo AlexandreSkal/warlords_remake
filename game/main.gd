@@ -5,6 +5,7 @@ const TICK_US = 50000
 var sim = WarlordsSimulation.new()
 var actors = Node3D.new()
 var remainder_us := 0
+var match_ui = preload("res://match_ui.gd").new()
 var economy = preload("res://economy.gd").new()
 var camera: Camera3D
 var home: Vector3
@@ -27,6 +28,8 @@ func _ready():
 	add_child(actors)
 	economy.name = "Economy"
 	add_child(economy)
+	match_ui.name = "Match"
+	add_child(match_ui)
 	reset()
 
 func reset():
@@ -44,13 +47,17 @@ func reset():
 	for actor in actors.get_children():
 		actor.free()
 
+	economy.visible = true
 	economy.restart()
+	match_ui.update_match(sim.outcome(), sim.countdown())
 
 func _unhandled_key_input(event):
 	if event.is_action_pressed("ui_accept"):
 		reset()
 
 func _process(delta):
+	if match_ui.result.visible:
+		return
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	direction.x += int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A))
 	direction.y += int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W))
@@ -63,6 +70,8 @@ func _process(delta):
 	advance(roundi(delta * 1000000))
 
 func advance(elapsed_us: int):
+	if match_ui.result.visible:
+		return
 	remainder_us += elapsed_us
 	if remainder_us < TICK_US:
 		position_bars()
@@ -70,6 +79,8 @@ func advance(elapsed_us: int):
 	while remainder_us >= TICK_US:
 		remainder_us -= TICK_US
 		sim.step()
+		if sim.outcome() != "playing":
+			break
 	var alive = {}
 	for row in sim.snapshot():
 		alive[str(row[0])] = true
@@ -103,6 +114,12 @@ func advance(elapsed_us: int):
 	position_bars()
 
 	economy.refresh()
+	match_ui.update_match(sim.outcome(), sim.countdown())
+	if match_ui.result.visible:
+		dragging = false
+		box.hide()
+		economy.cancel()
+		economy.visible = false
 
 func position_bars():
 	for actor in actors.get_children():
@@ -129,6 +146,8 @@ func order_move(point: Vector2):
 		sim.move_group(ids, roundi(target.x * 100), roundi(target.z * 100))
 
 func _unhandled_input(event):
+	if match_ui.result.visible:
+		return
 	if economy.handle(event):
 		return
 	if event is InputEventMouseMotion and dragging:

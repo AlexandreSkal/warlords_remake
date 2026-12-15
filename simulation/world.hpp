@@ -112,6 +112,46 @@ class World {
         return nav::distance2(position(a),position(b)) <= nav::square(a.stats.range100);
     }
 
+    uint64_t attack_tick = 0;
+    std::string result = "playing";
+
+    void resolve_match() {
+        if (!attack_tick) return;
+        bool blue = false, red = false;
+        for (const auto& e : active) {
+            if (e.type != "unit") continue;
+            blue |= e.stats.team == 1;
+            red |= e.stats.team == 2;
+        }
+        if (!blue && !red) result = "draw";
+        else if (!red) result = "victory";
+        else if (!blue) result = "defeat";
+    }
+
+    void decide() {
+        if (!attack_tick || tick_ < attack_tick || (tick_-attack_tick)%10) return;
+        for (const auto& enemy : active) {
+            if (enemy.type != "unit" || enemy.stats.team != 2) continue;
+            std::vector<std::pair<int64_t,int>> candidates;
+            for (const auto& ally : active) {
+                if (ally.type == "unit" && ally.stats.team == 1)
+                    candidates.emplace_back(nav::distance2(position(enemy),position(ally)),ally.id);
+            }
+            std::sort(candidates.begin(),candidates.end());
+            for (auto [distance,id] : candidates) {
+                auto goal = position(*find(id));
+                if (distance > nav::square(enemy.stats.range100)) {
+                    auto blocked = obstacles(enemy.id);
+                    std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
+                    if (nav::route(position(enemy),goal,blocked).empty()) continue;
+                }
+                if (!targets.contains(enemy.id) || targets.at(enemy.id) != id)
+                    attack(enemy.id,id);
+                break;
+            }
+        }
+    }
+
     void pursue() {
         for (auto [id,victim] : targets) {
             auto& a = *find(id);
@@ -269,6 +309,7 @@ public:
     void credit(const std::string& kind, int amount) { stock[kind] += amount; }
 
     bool train(int id) {
+        if (result != "playing") return false;
         if (!buildings.contains(id)) return false;
         auto& site = buildings.at(id);
         auto resource = find(id)->type == "shrine" ? "crystal" : "metal";
@@ -282,6 +323,7 @@ public:
     }
 
     bool can_build(const std::string& kind, int x, int z) const {
+        if (result != "playing") return false;
         if ((kind != "barracks" && kind != "shrine") || balance("gold") < 50 ||
             balance("stone") < 30 || next_id > INT32_MAX ||
             x < -1600 || x > 1600 || z < -1600 || z > 1600) return false;
@@ -319,6 +361,7 @@ public:
     }
 
     bool gather(int id, size_t index) {
+        if (result != "playing") return false;
         auto* worker = find(id);
         if (!worker || worker->type != "unit" || worker->stats.team != 1 ||
             index >= nodes.size() || nodes[index].left <= 0) return false;
@@ -351,6 +394,7 @@ public:
     }
 
     bool attack(int id, int victim) {
+        if (result != "playing") return false;
         auto* a = find(id);
         auto* b = find(victim);
         if (!a || !b || a->type != "unit" || b->type != "unit" ||
@@ -364,6 +408,7 @@ public:
     void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
 
     bool move_to(int id, int x100, int z100) {
+        if (result != "playing") return false;
         for (const auto& entity : active) {
             if (entity.id == id && entity.type == "unit") {
                 auto path = nav::route(position(entity), {x100,z100}, obstacles());
@@ -378,6 +423,7 @@ public:
     }
 
     bool move_group(const std::vector<int>& ids, int x, int z) {
+        if (result != "playing") return false;
         if (!plan_group(ids,x,z)) return false;
         for (int id : ids) { targets.erase(id); jobs.erase(id); }
         return true;
@@ -434,6 +480,9 @@ private:
     }
 
 public:
+    const std::string& outcome() const { return result; }
+    uint64_t countdown() const { return attack_tick > tick_ ? attack_tick-tick_ : 0; }
+    void start_match(uint64_t tick) { attack_tick = tick; }
     void reset() { *this = World{}; }
     uint64_t tick() const { return tick_; }
 
@@ -444,7 +493,9 @@ public:
     }
 
     void step() {
+        if (result != "playing") return;
         ++tick_;
+        decide();
         pursue();
         advance_units();
         combat();
@@ -466,6 +517,7 @@ public:
             }
             active.push_back(spawn);
         }
+        resolve_match();
     }
 
     const std::vector<Entity>& snapshot() const { return active; }

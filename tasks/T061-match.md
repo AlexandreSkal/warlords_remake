@@ -1,7 +1,7 @@
 ---
 id: T061
 title: Add enemy decisions and match outcomes
-status: todo
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T061-match
@@ -35,13 +35,13 @@ Simulation, Godot, bridge and scenario.
 
 ## Acceptance checks
 
-- [ ] Test autonomous attacks and retargeting.
-- [ ] Test victory, defeat, simultaneous elimination, freeze and restart.
+- [x] Test autonomous attacks and retargeting.
+- [x] Test victory, defeat, simultaneous elimination, freeze and restart.
 
 ## Implementer report
 
-Pending.
+Red tests covered missing tactical orders, outcomes, configured countdown, native match state and result panel. make -C simulation match and game/verify.sh passed. Graphical match_test.gd verified defeat, Enter reset and victory. Inspected starting and final views. Automatic red orders start after 30 seconds. Units on the field determine the outcome.
 
 ## Review
 
-Pending.
+Independent read-only Codex review approved. Match tests passed under address and undefined behavior sanitizers.
