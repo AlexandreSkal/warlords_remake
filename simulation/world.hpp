@@ -126,7 +126,13 @@ class World {
     std::multimap<uint64_t, Entity> pending;
     std::vector<Entity> active;
 
-    std::map<int, nav::Path> orders;
+    struct Order {
+        nav::Path path, remaining;
+        uint64_t depart = 0;
+        Order() = default;
+        Order(nav::Path route):path(std::move(route)) {}
+    };
+    std::map<int,Order> orders;
     nav::Obstacles trees;
     std::map<int,int> targets;
 
@@ -288,7 +294,7 @@ class World {
             }
             auto goal = position(b);
             auto path = orders.find(id);
-            if (path != orders.end() && path->second.back() == goal) continue;
+            if (path != orders.end() && path->second.path.back() == goal) continue;
             auto blocked = obstacles(active.size()>25 ? 0 : id);
             std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
             auto route = nav::route(position(a),goal,blocked);
@@ -390,21 +396,21 @@ class World {
         constexpr int speed = 15; // hundredths per tick
         for (auto& unit : active) {
             auto order = orders.find(unit.id);
-            if (order == orders.end()) continue;
-            auto dx = order->second.front().x - unit.x100;
-            auto dz = order->second.front().z - unit.z100;
+            if (order == orders.end() || tick_<order->second.depart) continue;
+            auto dx = order->second.path.front().x - unit.x100;
+            auto dz = order->second.path.front().z - unit.z100;
             // Integer octagonal approximation keeps diagonal speed close to axial.
             auto distance = std::max(std::abs(dx), std::abs(dz))
                           + 3 * std::min(std::abs(dx), std::abs(dz)) / 8;
             auto from = position(unit);
-            auto next = order->second.front();
+            auto next = order->second.path.front();
             if (distance > speed) {
                 next.x = from.x + (speed * dx + (dx<0 ? -1 : 1)*distance/2) / distance;
                 next.z = from.z + (speed * dz + (dz<0 ? -1 : 1)*distance/2) / distance;
             }
             auto occupied = obstacles(unit.id);
             // A rounded step can clip a tangent even when the segment is clear.
-            auto waypoint = order->second.front();
+            auto waypoint = order->second.path.front();
             if (!nav::clear(from,next,occupied) && nav::clear(from,waypoint,occupied)) {
                 for (auto delta : {nav::Point{1,0}, {-1,0}, {0,1}, {0,-1}}) {
                     nav::Point adjusted{next.x+delta.x,next.z+delta.z};
@@ -418,7 +424,7 @@ class World {
             if (!nav::clear(from,next,occupied)) {
                 const bool crowded = active.size()>25;
                 if ((tick_ + (crowded ? unit.id : 0)) % 5 != 0) continue;
-                auto goal = order->second.back();
+                auto goal = order->second.path.back();
                 if (targets.contains(unit.id)) {
                     std::erase_if(occupied,[&](const auto& disc) { return disc.center == goal; });
                 }
@@ -427,15 +433,20 @@ class World {
                                           : nav::route(from,goal,occupied);
                     if (crowded && detour.empty() && (tick_+unit.id)%25==0)
                         detour = nav::search(from,goal,occupied,20,512);
-                    if (!detour.empty()) order->second = std::move(detour);
+                    if (!detour.empty()) order->second.path = std::move(detour);
                 }
                 continue;
             }
             unit.x100 = next.x;
             unit.z100 = next.z;
             if (distance <= speed) {
-                order->second.pop_front();
-                if (order->second.empty()) orders.erase(order);
+                order->second.path.pop_front();
+                auto& plan=order->second;
+                if (plan.path.empty() && !plan.remaining.empty()) {
+                    plan.path=nav::route(next,plan.remaining.front(),obstacles());
+                    plan.remaining.pop_front();
+                }
+                if (plan.path.empty()) orders.erase(order);
             }
         }
     }
@@ -670,6 +681,49 @@ public:
     }
 
 private:
+    struct March {
+        int team;
+        nav::Point start, goal;
+        std::vector<int> ids;
+        std::vector<nav::Point> slots;
+    };
+    std::vector<March> marches;
+
+    // Only meter departures when two large formations actually converge.
+    void coordinate(March march) {
+        auto terrain=obstacles();
+        for(auto it=marches.begin(); it!=marches.end(); ++it) {
+            if(it->team==march.team) continue;
+            auto a=nav::passing_lane(it->start,it->goal,march.start,terrain);
+            auto b=nav::passing_lane(march.start,march.goal,it->start,terrain);
+            if(a.empty() || b.empty() || nav::distance2(a.front(),b[1])>400*400) continue;
+            std::map<int,Order> plans;
+            auto stage=[&](const March& group,const nav::Path& lane) {
+                auto ids=group.ids;
+                for(int id:ids) if(!orders.contains(id) || !find(id) || targets.contains(id)) return false;
+                auto distance=[&](int id){return nav::distance2(position(*find(id)),lane.front());};
+                std::stable_sort(ids.begin(),ids.end(),[&](int l,int r){return distance(l)<distance(r);});
+                for(size_t i=0;i<ids.size();++i) {
+                    auto path=nav::route(position(*find(ids[i])),lane.front(),terrain);
+                    if(path.empty() || nav::route(lane.back(),group.slots[i],terrain).empty()) return false;
+                    auto& plan=plans[ids[i]];
+                    plan.path=std::move(path);
+                    plan.remaining=lane;
+                    plan.remaining.pop_front();
+                    plan.remaining.push_back(group.slots[i]);
+                    // Two unit diameters of headway at 15 hundredths per tick.
+                    plan.depart=tick_+16*i;
+                }
+                return true;
+            };
+            if(!stage(*it,a) || !stage(march,b)) continue;
+            for(auto& [id,plan]:plans) orders[id]=std::move(plan);
+            marches.erase(it);
+            return;
+        }
+        marches.push_back(std::move(march));
+    }
+
     bool plan_ranks(std::vector<const Entity*> units, nav::Point goal, bool along_z, bool column,
                     const nav::Obstacles& blocked) {
         // Fill nearby free cells, leaving room for paths through a broken rank.
@@ -701,6 +755,15 @@ private:
             paths.emplace(units[i]->id,std::move(path));
         }
         for(auto& [id,path]:paths) orders[id]=std::move(path);
+        March group{units.front()->stats.team,{},goal,{},std::move(slots)};
+        for(auto* unit:units) {
+            group.ids.push_back(unit->id);
+            group.start.x+=unit->x100;
+            group.start.z+=unit->z100;
+        }
+        group.start.x/=count;
+        group.start.z/=count;
+        coordinate(std::move(group));
         return true;
     }
 
@@ -770,6 +833,7 @@ public:
     void step() {
         if (result != "playing") return;
         ++tick_;
+        marches.clear();
         manage_camp();
         acquire_nearby();
         decide();

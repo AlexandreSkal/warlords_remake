@@ -81,4 +81,58 @@ static void column() {
     assert(length>width && length<=2000);
 }
 
-int main() { march(false); march(true); column(); battle(); }
+static void stationary_opponents() {
+    World w;
+    std::vector<int> ids;
+    for(int z=300;z<=3600;z+=200) for(int side:{-1,1}) w.add_tree({0,side*z});
+    for(int i=0;i<12;++i) {
+        ids.push_back(i+1);
+        w.schedule(1,{i+1,"unit",-12,-11+2*i});
+        w.schedule(1,{i+21,"unit",12,-11+2*i,{2}});
+    }
+    w.step();
+    assert(w.move_group(ids,2600,0));
+    w.step();
+    for(auto& unit:w.snapshot()) if(unit.stats.team==1) assert(unit.x100>-1200);
+}
+
+static void crossing(bool vertical) {
+    World w;
+    std::vector<int> groups[2];
+    for(int z=300;z<=3600;z+=200)
+        for(int side:{-1,1}) w.add_tree(vertical ? nav::Point{side*z,0} : nav::Point{0,side*z});
+    for(int i=0;i<50;++i) for(int side:{0,1}) {
+        auto stats=human_stats(Role::Knight);
+        stats.team=side+1;
+        int id=1+i+50*side;
+        int x=(side?1:-1)*(10+2*(i/10)), z=-9+2*(i%10);
+        groups[side].push_back(id);
+        w.schedule(1,{id,"unit",vertical?z:x,vertical?x:z,stats});
+    }
+    w.step();
+    for(int side:{0,1}) {
+        int dest=side?-2600:2600;
+        assert(w.move_group(groups[side],vertical?0:dest,vertical?dest:0));
+    }
+    int arrived[2]{};
+    for(int tick=1;tick<=1800;++tick) {
+        w.step();
+        clearance(w);
+        arrived[0]=arrived[1]=0;
+        for(auto& e:w.snapshot()) {
+            auto x=vertical?e.z100:e.x100, z=vertical?e.x100:e.z100;
+            if(std::abs(x)<147) for(int tree=300;tree<=3600;tree+=200)
+                assert(nav::square(x)+nav::square(std::abs(z)-tree)>=147*147);
+            int side=e.stats.team-1;
+            auto offset=std::abs(x-(side?-2600:2600));
+            if(offset<=600 && offset%240==120 && std::abs(z)<=960 && z%240==0) ++arrived[side];
+        }
+        if(arrived[0]+arrived[1]==100) {
+            std::cerr<<"Crossing "<<(vertical?"vertical":"horizontal")<<" complete "<<tick<<" ticks\n";
+            return;
+        }
+    }
+    std::cerr<<"Arrived "<<arrived[0]<<" / "<<arrived[1]<<"\n";
+    assert(false && "opposing armies stalled");
+}
+int main() { stationary_opponents(); crossing(false); crossing(true); march(false); march(true); column(); battle(); }

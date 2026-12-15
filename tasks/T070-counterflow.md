@@ -1,7 +1,7 @@
 ---
 id: T070
 title: Test opposing armies using the same gate
-status: todo
+status: in-progress
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T070-counterflow
