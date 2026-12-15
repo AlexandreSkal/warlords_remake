@@ -70,7 +70,7 @@ func _ready():
 	modes[KEY_C].tooltip_text = "Move in single file"
 	for tier in UNLOCKS:
 		var resource = "crystal" if tier in [3,4] else "metal"
-		var title = " [%d]  %s\n%d gold + 10 %s " % [tier,UNLOCKS[tier],tier*10-5,resource]
+		var title = " [%d]  %s\n%d gold + 10 %s " % [tier,UNLOCKS[tier],{2:15,3:25,4:25,5:40}[tier],resource]
 		options[tier] = action_button(footer,title,advanced.bind(tier))
 	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

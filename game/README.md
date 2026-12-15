@@ -67,17 +67,20 @@ The bottom command panel shows total selection health and available actions.
 Select a Palace for upgrades, a production building for its recruits, or a
 Peasant to build. Click the highlighted command choices or use their keys.
 
-- G selects aggressive stance. Idle units seek enemy troops within seven world units.
+- G selects aggressive stance. Idle units seek enemy troops within twelve world units.
 - F selects defensive stance, ends pursuit and retains in-range retaliation.
 - Select two or more units and use L for line or C for column. The choice
   applies to subsequent movement orders until changed or reset. Obstacles
   may force a different orientation. Right-click the destination.
 
-Units route around trees, buildings and other units. A group forms a line
+Units route around trees, buildings and other units. Up to ten units form a line
 with 1.5 units between centers. An aligned line follows a shared route when
 it fits. Otherwise units take individual paths and regroup. Blocked clicks
 use nearby free slots within ±36 world units. If no route exists, the previous
 order remains active.
+Larger groups of up to 100 units spread into ranks with 2.4 units between centers.
+Above 25 actors, only damaged troops show individual health bars.
+The camera starts at size 21 and supports zooming out to 28.
 Rebuild with game/verify.sh after updating the native simulation, then
 relaunch Godot. A running instance retains its previously loaded extension.
 
@@ -131,3 +134,8 @@ The starting Knight and Black Mage remain available at level 1.
 
 Mages currently use basic ranged attacks. Losing the Palace prevents new
 advanced orders. Previously paid recruits can still finish training.
+
+The advanced recruits cost 15, 25, 25 and 40 gold in level order, plus
+10 metal at a barracks or 10 crystal at a shrine. White Mage has the same
+basic damage and range as Black Mage with stronger physical armor. Knight
+Lord costs as much gold as two Knights and uses one production slot.

@@ -18,7 +18,7 @@ struct Entity {
     Stats stats;
     int hp;
     uint64_t ready = 0;
-    bool aggressive = false;
+    bool aggressive = false, auto_target = false;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
         if (type == "palace" || type == "shrine" || type == "barracks") {
@@ -207,9 +207,10 @@ class World {
         if (!barracks || (!shrine && recruits_ordered)) {
             if (!supply(builder,"gold",50+reserve) || !supply(builder,"stone",30)) return;
             int side = barracks ? 1 : -1;
-            for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
-                if (build(builder,barracks ? "shrine" : "barracks",
-                          camp.x+offset,camp.z+side*270,2)) return;
+            for (int distance : {270,450,600,800})
+                for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
+                    if (build(builder,barracks ? "shrine" : "barracks",
+                          camp.x+offset,camp.z+side*distance,2)) return;
             if (!barracks) return;
         }
         if (!barracks) return;
@@ -236,17 +237,20 @@ class World {
     void acquire_nearby() {
         for (const auto& unit : active) {
             int id = unit.id;
-            if (!unit.aggressive || targets.contains(id) || orders.contains(id) || jobs.contains(id)) continue;
+            if (!unit.aggressive || jobs.contains(id)) continue;
+            if (targets.contains(id)) {
+                if (!unit.auto_target || tick_%5 || in_range(unit,*find(targets.at(id)))) continue;
+            } else if (orders.contains(id)) continue;
             if (std::any_of(buildings.begin(),buildings.end(),
                 [id](const auto& entry){ return entry.second.builder==id; })) continue;
             int closest = 0;
-            int64_t best = 700*700+1;
+            int64_t best = 1200*1200+1;
             for (const auto& other : active) {
                 if (other.type!="unit" || other.stats.team!=2) continue;
                 auto distance = nav::distance2(position(unit),position(other));
                 if (distance < best) { best=distance; closest=other.id; }
             }
-            if (closest) attack(id,closest);
+            if (closest && (!targets.contains(id) || targets.at(id)!=closest)) attack(id,closest,true);
         }
     }
 
@@ -263,7 +267,7 @@ class World {
             for (auto [distance,id] : candidates) {
                 auto goal = position(*find(id));
                 if (distance > nav::square(enemy.stats.range100)) {
-                    auto blocked = obstacles(enemy.id);
+                    auto blocked = obstacles(active.size()>25 ? 0 : enemy.id);
                     std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
                     if (nav::route(position(enemy),goal,blocked).empty()) continue;
                 }
@@ -285,7 +289,7 @@ class World {
             auto goal = position(b);
             auto path = orders.find(id);
             if (path != orders.end() && path->second.back() == goal) continue;
-            auto blocked = obstacles(id);
+            auto blocked = obstacles(active.size()>25 ? 0 : id);
             std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
             auto route = nav::route(position(a),goal,blocked);
             if (route.empty()) orders.erase(id);
@@ -412,13 +416,17 @@ class World {
                 }
             }
             if (!nav::clear(from,next,occupied)) {
-                if (tick_ % 5 != 0) continue;
+                const bool crowded = active.size()>25;
+                if ((tick_ + (crowded ? unit.id : 0)) % 5 != 0) continue;
                 auto goal = order->second.back();
                 if (targets.contains(unit.id)) {
                     std::erase_if(occupied,[&](const auto& disc) { return disc.center == goal; });
                 }
                 if (nav::clear(goal,goal,occupied)) {
-                    auto detour = nav::route(from,goal,occupied);
+                    auto detour = crowded ? nav::search(from,goal,occupied,50,96)
+                                          : nav::route(from,goal,occupied);
+                    if (crowded && detour.empty() && (tick_+unit.id)%25==0)
+                        detour = nav::search(from,goal,occupied,20,512);
                     if (!detour.empty()) order->second = std::move(detour);
                 }
                 continue;
@@ -436,7 +444,7 @@ public:
     const auto& sites() const { return buildings; }
     void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
-    static int troop_cost(int tier) { return tier ? 10*tier-5 : 20; }
+    static int troop_cost(int tier) { return tier==5 ? 40 : tier>=3 ? 25 : tier==2 ? 15 : 20; }
 
     int level(int team) const {
         for (const auto& e : active)
@@ -624,7 +632,7 @@ public:
         return true;
     }
 
-    bool attack(int id, int victim) {
+    bool attack(int id, int victim, bool automatic=false) {
         if (result != "playing") return false;
         auto* a = find(id);
         auto* b = find(victim);
@@ -632,6 +640,7 @@ public:
             a->stats.team == b->stats.team) return false;
         orders.erase(id);
         jobs.erase(id); stop_building(id);
+        a->auto_target = automatic;
         targets[id] = victim;
         return true;
     }
@@ -661,6 +670,40 @@ public:
     }
 
 private:
+    bool plan_ranks(std::vector<const Entity*> units, nav::Point goal, bool along_z, bool column,
+                    const nav::Obstacles& blocked) {
+        // Fill nearby free cells, leaving room for paths through a broken rank.
+        const int count = int(units.size());
+        int width = 1;
+        while (width*width < count) ++width;
+        if (column) width += width/2;
+        else if (width < 10) ++width;
+        int depth = (count+width-1)/width;
+        std::vector<nav::Point> slots;
+        for(int pad=0;pad<=2*nav::limit && int(slots.size())<count;pad+=240) {
+            int across=120*(width-1)+pad, back=120*(depth-1)+pad;
+            for(int u=-back;u<=back;u+=240) {
+                for(int v=-across;v<=across && int(slots.size())<count;v+=240) {
+                    if(pad && std::abs(u)!=back && std::abs(v)!=across) continue;
+                    nav::Point point{goal.x+(along_z?u:v),goal.z+(along_z?v:u)};
+                    if(nav::inside(point) && nav::clear(point,point,blocked)) slots.push_back(point);
+                }
+            }
+        }
+        if(int(slots.size())!=count) return false;
+        auto rank = [along_z](nav::Point p) { return along_z ? p : nav::Point{p.z,p.x}; };
+        std::sort(slots.begin(),slots.end(),[&](auto a,auto b){return rank(a)<rank(b);});
+        std::sort(units.begin(),units.end(),[&](auto a,auto b){return rank(position(*a))<rank(position(*b));});
+        std::map<int,nav::Path> paths;
+        for(int i=0;i<count;++i) {
+            auto path = nav::route(position(*units[i]),slots[i],blocked);
+            if(path.empty()) return false;
+            paths.emplace(units[i]->id,std::move(path));
+        }
+        for(auto& [id,path]:paths) orders[id]=std::move(path);
+        return true;
+    }
+
     bool plan_group(const std::vector<int>& ids, int x, int z, bool column) {
         x = std::clamp(x,-nav::limit,nav::limit);
         z = std::clamp(z,-nav::limit,nav::limit);
@@ -672,7 +715,7 @@ private:
             dx += x - e.x100;
             dz += z - e.z100;
         }
-        if (units.empty() || units.size() != ids.size() || units.size() > 25) return false;
+        if (units.empty() || units.size() != ids.size() || units.size() > 100) return false;
         const int half = 75 * (int(units.size())-1);
         const bool preferred = (std::abs(dx) > std::abs(dz)) != column;
         auto blocked = obstacles();
@@ -680,6 +723,7 @@ private:
             if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
                 blocked.push_back({position(e),110});
 
+        if (units.size()>10) return plan_ranks(units,{x,z},preferred,column,blocked);
         auto placement = blocked;
         // Leave half a world unit of approach room around trees for regrouping.
         if (units.size() > 1)

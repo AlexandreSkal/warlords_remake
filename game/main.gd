@@ -23,7 +23,7 @@ func _ready():
 
 	Models.landscape(self)
 	camera = get_viewport().get_camera_3d()
-	camera.size = 18
+	camera.size = 21
 	camera.position += Vector3(-1,0,-1)
 	home = camera.position
 	initial_zoom = camera.size
@@ -130,6 +130,10 @@ func advance(elapsed_us: int):
 func position_bars():
 	for actor in actors.get_children():
 		var bar = actor.get_node_or_null("Health")
+		if bar and actor.has_meta("role") and actor.get_meta("role") != "":
+			var crowded = actors.get_child_count() > 25
+			bar.visible = not crowded or bar.value < bar.max_value
+			bar.size = Vector2(30,7) if crowded else Vector2(76,11)
 		if bar:
 			var badge = actor.get_node_or_null("Badge")
 			var height = badge.position.y * actor.scale.y + 0.65 if badge else 2.1
@@ -177,7 +181,7 @@ func _unhandled_input(event):
 		order_move(event.position)
 	elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		var scale_factor = 0.9 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 0.9
-		camera.size = clampf(camera.size * scale_factor, 6, 22)
+		camera.size = clampf(camera.size * scale_factor, 6, 28)
 
 func pick_unit(point: Vector2, enemy: bool):
 	var best = INF
