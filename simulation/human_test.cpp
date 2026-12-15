@@ -90,5 +90,8 @@ int main() {
     for (int i=0;i<120;++i) w.step();
     assert(w.snapshot()[2].stats.role == Role::Knight);
     assert(w.snapshot()[3].stats.role == Role::Peasant);
+    const auto& knight = w.snapshot()[2];
+    const auto& peasant = w.snapshot()[3];
+    assert(peasant.hp < knight.hp && peasant.stats.damage < knight.stats.damage);
     assert(!w.gather(3,0) && w.gather(4,0));
 }

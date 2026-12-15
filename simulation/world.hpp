@@ -16,6 +16,12 @@ struct Stats {
     bool operator==(const Stats&) const = default;
 };
 
+inline Stats human_stats(Role role) {
+    if (role == Role::Peasant) return {1,75,10,20,210,role};
+    if (role == Role::BlackMage) return {1,75,15,20,450,role};
+    return {};
+}
+
 struct Entity {
     int id;
     std::string type;
@@ -59,9 +65,7 @@ class World {
                            {210,210},{-210,210},{210,-210},{-210,-210}}) {
             nav::Point p{origin.x+delta.x,origin.z+delta.z};
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
-            Stats stats;
-            if (role == Role::BlackMage) stats = {1,75,15,20,450,Role::BlackMage};
-            stats.role = role;
+            auto stats = human_stats(role);
             stats.team = site.stats.team;
             Entity unit{int(next_id++),"unit",0,0,stats};
             unit.x100 = p.x;

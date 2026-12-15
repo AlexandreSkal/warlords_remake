@@ -23,8 +23,8 @@ int main() {
     assert(world.deposits().size() == 8 && world.deposits()[0].left == 500);
     world.step();
     assert((world.snapshot() == std::vector<Entity>{
-        {1,"unit",-3,1,{1,100,20,20,210,Role::Peasant}}, {2,"unit",0,3}, {3,"building",2,-2},
-        {4,"unit",3,1,{2,100,25,20,260}}, {5,"unit",12,0,{2,100,20,20,210,Role::Peasant}}}));
+        {1,"unit",-3,1,{1,75,10,20,210,Role::Peasant}}, {2,"unit",0,3}, {3,"building",2,-2},
+        {4,"unit",3,1,{2,100,25,20,260}}, {5,"unit",12,0,{2,75,10,20,210,Role::Peasant}}}));
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();

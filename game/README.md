@@ -92,7 +92,7 @@ building and recruit.
 ## Skirmish
 
 Both sides play Humans with provisional models. Only Peasants can gather or
-build. Knights and Black Mages serve as troops. No special worker exceptions
+build. Knights and Black Mages serve as troops. Peasants have 75 health and 10 damage versus 100 and 20 for a blue Knight. No special worker exceptions
 are assigned. The red Peasant starts in the eastern clearing with no stock,
 gathers, constructs a barracks and then expands into a shrine.
 

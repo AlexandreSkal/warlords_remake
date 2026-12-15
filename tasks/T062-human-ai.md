@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:             # owner, when the owner must act
 owner_action:           # what the owner must do, one line
@@ -46,4 +46,5 @@ TDD failures covered role permissions, worker travel, team spending, missing AI 
 
 ## Review
 
-Pending.
+Initial review flagged identical Knight and Peasant combat stats despite different costs and utility.
+Regression failed on equal health and damage. Shared Peasant defaults now give starting and recruited workers 75 HP and 10 damage. The Knight survives the opening group fight alone and can finish the match.

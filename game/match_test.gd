@@ -39,7 +39,7 @@ func _initialize():
 	assert(scene.sim.attack(1,4) and scene.sim.attack(2,4))
 	scene.advance(8000000)
 	assert(scene.sim.outcome() == "playing" and scene.actors.has_node("5"))
-	assert(scene.sim.attack(1,5) and scene.sim.attack(2,5))
+	assert(scene.sim.attack(2,5))
 	scene.advance(10000000)
 	assert(scene.match_ui.result.visible and scene.match_ui.title.text == "Victory")
 	quit()
