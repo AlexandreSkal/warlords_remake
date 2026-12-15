@@ -33,6 +33,7 @@ int main() {
     reject("{", "JSON");
     reject(std::string(json).replace(json.find("-4"), 2, "2.5"), "x");
     reject("{}", "version");
+    reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"range100":110}]})","range100");
     reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"hp":0}]})","hp");
 
     auto forest = load_scene(R"({"version":1,"trees100":[[0,0]],"entities":[
