@@ -23,7 +23,7 @@ static func block(parent, size, pos, color):
 	mesh.size = size
 	return part(parent, mesh, pos, color)
 
-static func create(kind, enemy := false, adept := false):
+static func create(kind, enemy := false, role := "Knight"):
 	var root = Node3D.new()
 	if kind == "unit":
 		ring(root, 0.54, 0.54, 0.09, Vector3.ZERO, "edba60")
@@ -33,7 +33,12 @@ static func create(kind, enemy := false, adept := false):
 		ring(root, 0.34, 0.37, 0.1, Vector3.UP, "ffc469")
 		ring(root, 0.25, 0.26, 0.38, Vector3.UP * 1.1, "efae74")
 		ring(root, 0.36, 0.19, 0.35, Vector3.UP * 1.38, "76203a" if enemy else "28456c", 8)
-		if adept:
+		if role == "Peasant":
+			ring(root,0.52,0.46,0.08,Vector3.UP*1.5,"b97932")
+			ring(root,0.37,0.12,0.34,Vector3.UP*1.58,"edb952")
+			block(root,Vector3(0.42,0.45,0.34),Vector3(0,0.85,-0.37),"855033")
+			return root
+		if role == "Black Mage":
 			var crest = ring(root,0.37,0,0.78,Vector3.UP*1.36,"873bbe",7)
 			crest.name = "Crest"
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
@@ -45,7 +50,7 @@ static func create(kind, enemy := false, adept := false):
 		if kind == "barracks":
 			block(root, Vector3(2.65,1.55,2.0),Vector3(0,1,0),"eec283")
 			for side in [-1,1]:
-				var roof = block(root,Vector3(3.05,0.18,1.63),Vector3(0,2.14,side*0.64),"23629c")
+				var roof = block(root,Vector3(3.05,0.18,1.63),Vector3(0,2.14,side*0.64),"a42a3f" if enemy else "23629c")
 				roof.rotation.x = side*0.55
 				block(root,Vector3(0.2,1.68,0.2),Vector3(side*1.18,1,1),"654537")
 			block(root,Vector3(0.85,1.3,0.14),Vector3(0,0.87,1.01),"563740")
@@ -55,7 +60,7 @@ static func create(kind, enemy := false, adept := false):
 				var pos = Vector3(1.18,0.69,0).rotated(Vector3.UP,i*TAU/6)
 				ring(root,0.22,0.16,1.28,pos,"f0cd90",8)
 			ring(root,0.16,0.66,0.75,Vector3.UP*1.04,"8546bf",6)
-			ring(root,0.66,0,1.45,Vector3.UP*1.79,"c187fc",6)
+			ring(root,0.66,0,1.45,Vector3.UP*1.79,"e54966" if enemy else "c187fc",6)
 		var badge = Label3D.new()
 		badge.name = "Badge"
 		badge.position.y = 3.25

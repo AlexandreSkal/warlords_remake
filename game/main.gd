@@ -88,10 +88,12 @@ func advance(elapsed_us: int):
 		if not actor:
 			var enemy = row[4] > 1
 			actor = Models.create(row[1], enemy, row[7])
+			actor.set_meta("team", row[4])
 			if row[1] == "unit":
+				actor.set_meta("role", row[7])
 				actor.set_meta("enemy", enemy)
 				actor.add_child(Models.health_bar(enemy, row[6]))
-			if row[4] == 1:
+			if row[4] == 1 and row[1] == "unit":
 				var ring = TorusMesh.new()
 				ring.inner_radius = 0.65
 				ring.outer_radius = 0.74
@@ -134,7 +136,7 @@ func order_move(point: Vector2):
 		for actor in selected:
 			sim.attack(int(actor.name), int(enemy.name))
 		return
-	if economy.gather(point):
+	if economy.resume_site(point) or economy.gather(point):
 		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target == null:
@@ -203,7 +205,11 @@ func select_units(point: Vector2):
 		economy.select_site(point)
 	else:
 		economy.focus = 0
-		economy.status.text = "Right-click a deposit to gather"
+		var names: Array[String] = []
+		for actor in selected:
+			names.append(actor.get_meta("role"))
+		var label = names[0] if names.size() == 1 else "%d selected" % names.size()
+		economy.status.text = label + ("  ·  Gather or build" if economy.builder() else "  ·  Military")
 		economy.update_sites()
 	for actor in selected:
 		actor.get_node("Selected").visible = true

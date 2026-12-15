@@ -32,6 +32,9 @@ func panel():
 func _ready():
 	map = get_parent()
 	var row = panel()
+	var race = Label.new()
+	race.text = "HUMANS"
+	row.add_child(race)
 	row.get_parent().position = Vector2(14,14)
 	for kind in COLORS:
 		var label = Label.new()
@@ -78,7 +81,7 @@ func restart():
 		label.modulate = Color(COLORS[row[0]])
 		node.add_child(label)
 		deposits.append(node)
-	status.text = "Build 50 gold + 30 stone  ·  Right-click deposits to gather"
+	status.text = "Select the Peasant in the straw hat to gather or build"
 	refresh()
 
 func refresh():
@@ -98,8 +101,8 @@ func gather(point):
 		var radius = center.distance_to(map.camera.unproject_position(node.position + Vector3.UP*0.4 + map.camera.basis.x))
 		if not node.visible or center.distance_to(point) > radius:
 			continue
-		if map.selected.is_empty():
-			status.text = "Select a blue unit first"
+		if not builder():
+			status.text = "Select a Peasant first"
 		else:
 			var count := 0
 			for actor in map.selected:
@@ -118,7 +121,16 @@ func action_button(row, title, action):
 	row.add_child(button)
 	return button
 
+func builder():
+	for actor in map.selected:
+		if actor.get_meta("role") == "Peasant":
+			return int(actor.name)
+	return 0
+
 func begin(kind):
+	if not builder():
+		status.text = "Select a Peasant to build"
+		return
 	if map.sim.economy().gold < 50 or map.sim.economy().stone < 30:
 		status.text = "Need 50 gold and 30 stone"
 		return
@@ -139,7 +151,7 @@ func preview(point):
 	if p == null:
 		return
 	ghost.position = p + Vector3.UP * 0.12
-	var allowed = map.sim.can_build(placing,roundi(p.x*100),roundi(p.z*100))
+	var allowed = map.sim.can_build(builder(),placing,roundi(p.x*100),roundi(p.z*100))
 	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
 
 func handle(event):
@@ -161,7 +173,7 @@ func handle(event):
 			status.text = "Placement cancelled"
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			var p = ground(event.position)
-			if p != null and map.sim.build(placing,roundi(p.x*100),roundi(p.z*100)):
+			if p != null and map.sim.build(builder(),placing,roundi(p.x*100),roundi(p.z*100)):
 				status.text = "Building " + placing
 				cancel()
 			else:
@@ -181,9 +193,9 @@ func update_sites():
 		actor.scale.y = 1.0 - 0.85 * ticks / 80.0
 		var badge = actor.get_node("Badge")
 		badge.text = actor.get_meta("kind").capitalize()
-		badge.modulate = Color("ffe891") if focus == id else Color.WHITE
+		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else (Color("ffe891") if focus == id else Color.WHITE)
 		if focus == id:
-			recruit_button.text = " T  Soldier  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Adept  ·  20 gold + 10 crystal "
+			recruit_button.text = " T  Knight  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage  ·  20 gold + 10 crystal "
 			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
 		if sites[id][1] > 0:
 			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
@@ -191,22 +203,33 @@ func update_sites():
 		if ticks:
 			badge.text += "  %d%%" % (100 - ceili(ticks * 1.25))
 
-func select_site(point):
-	focus = 0
-	status.text = "Build 50 gold + 30 stone"
+func site_at(point):
+	var picked = 0
 	var best = INF
 	for id in map.sim.sites():
 		var actor = map.actors.get_node_or_null(str(id))
-		if not actor:
+		if not actor or actor.get_meta("team") != 1:
 			continue
 		var base = map.camera.unproject_position(actor.position)
 		var top = map.camera.unproject_position(actor.position + Vector3.UP * actor.scale.y * 2.1)
 		var radius = base.distance_to(map.camera.unproject_position(actor.position + map.camera.basis.x * 1.6))
 		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point,base,top))
 		if distance < radius and distance < best:
-			focus = id
+			picked = id
 			best = distance
+	return picked
+
+func select_site(point):
+	focus = site_at(point)
+	status.text = "Build 50 gold + 30 stone" if not focus else "Training takes 3s"
 	update_sites()
+
+func resume_site(point):
+	var site = site_at(point)
+	if not site or not map.sim.sites()[site][0]:
+		return false
+	status.text = "Construction resumed" if map.sim.resume_build(builder(),site) else "Select a Peasant to resume"
+	return true
 
 func train():
 	if not focus:

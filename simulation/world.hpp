@@ -22,7 +22,6 @@ struct Entity {
     Stats stats;
     int hp;
     uint64_t ready = 0;
-    bool adept = false;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {}
     bool operator==(const Entity&) const = default;
@@ -61,7 +60,6 @@ class World {
             if (site.type == "shrine") stats = {1,75,15,20,450,Role::BlackMage};
             stats.team = site.stats.team;
             Entity unit{int(next_id++),"unit",0,0,stats};
-            unit.adept = site.type == "shrine";
             unit.x100 = p.x;
             unit.z100 = p.z;
             active.push_back(unit);

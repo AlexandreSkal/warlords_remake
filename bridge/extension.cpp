@@ -10,9 +10,10 @@ class WarlordsSimulation : public RefCounted {
 
 protected:
     static void _bind_methods() {
+        ClassDB::bind_method(D_METHOD("resume_build", "builder", "id"), &WarlordsSimulation::resume_build);
         ClassDB::bind_method(D_METHOD("train", "id"), &WarlordsSimulation::train);
-        ClassDB::bind_method(D_METHOD("build", "kind", "x", "z"), &WarlordsSimulation::build);
-        ClassDB::bind_method(D_METHOD("can_build", "kind", "x", "z"), &WarlordsSimulation::can_build);
+        ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
+        ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
         ClassDB::bind_method(D_METHOD("deposits"), &WarlordsSimulation::deposits);
         ClassDB::bind_method(D_METHOD("sites"), &WarlordsSimulation::sites);
@@ -66,12 +67,13 @@ public:
     }
 
     bool gather(int id, int index) { return world.gather(id,index); }
-    bool can_build(const String& kind, int x, int z) const {
-        return world.can_build(kind.utf8().get_data(),x,z);
+    bool can_build(int builder, const String& kind, int x, int z) {
+        return world.can_build(builder,kind.utf8().get_data(),x,z);
     }
-    bool build(const String& kind, int x, int z) {
-        return world.build(kind.utf8().get_data(),x,z);
+    bool build(int builder, const String& kind, int x, int z) {
+        return world.build(builder,kind.utf8().get_data(),x,z);
     }
+    bool resume_build(int builder, int id) { return world.resume(builder,id); }
     bool train(int id) { return world.train(id); }
 
     bool attack(int id, int victim) { return world.attack(id,victim); }
@@ -85,8 +87,10 @@ public:
         Array rows;
         for (const auto& e : world.snapshot()) {
             bool unit = e.type == "unit";
+            const char* role = e.stats.role == Role::Peasant ? "Peasant" :
+                               e.stats.role == Role::BlackMage ? "Black Mage" : "Knight";
             rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0,
-                                       unit ? e.stats.team : 0, unit ? e.hp : 0, unit ? e.stats.max_hp : 0, e.adept));
+                                       e.type == "building" ? 0 : e.stats.team, unit ? e.hp : 0, unit ? e.stats.max_hp : 0, String(unit ? role : "")));
         }
         return rows;
     }
