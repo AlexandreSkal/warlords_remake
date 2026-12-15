@@ -1,7 +1,7 @@
 ---
 id: T054
 title: Connect Godot to the C++ simulation through GDExtension
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T054-bridge
@@ -37,12 +37,12 @@ game/**, bridge/**, simulation/**, AGENTS.md
 
 ## Acceptance checks
 
-- [ ] Different frame schedules reaching the same tick match standalone snapshots. Reset leaves no duplicate nodes.
-- [ ] The main scene shows two units and one building from JSON. Standalone tests still build without the adapter.
+- [x] Different frame schedules reaching the same tick match standalone snapshots. Reset leaves no duplicate nodes.
+- [x] The main scene shows two units and one building from JSON. Standalone tests still build without the adapter.
 
 ## Implementer report
 
-Pending.
+scenario_test.gd first failed with Missing WarlordsSimulation extension then Main scene cannot advance. First cold import crashed. Seeding extension discovery before import fixed cold startup. bridge/build.sh, game/smoke.sh, standalone tests and scenario_test.gd passed. Verified 1080p after scene readiness, repeated reset and two frame schedules.
 
 ## Review
 

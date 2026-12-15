@@ -60,6 +60,8 @@ Every owner request becomes a task file in `tasks/` before work starts.
   versioned), `extracted/` and `ghidra-projects/` (generated, gitignored).
 - `game-files/wbc2/`: copy of the game (gitignored; never edit the original
   in `~/Games/Heroic/Warlords Battlecry 2`).
+- `simulation/`: portable C++20 core. Run `make -C simulation test`.
+- `bridge/`: Godot native adapter. Build before opening the project.
 - `game/`: Godot 4 desktop project. See `game/README.md`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
