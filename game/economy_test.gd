@@ -43,6 +43,18 @@ func _initialize():
 	assert(scene.sim.economy().stone == 0)
 	scene.advance(4000000)
 	assert(scene.sim.sites()[5][0] == 0)
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-2,1,0)))
+	key(KEY_T)
+	assert(scene.sim.sites()[5][1] == 1)
+	scene.advance(3000000)
+	assert(scene.actors.has_node("6"))
+	var recruit = scene.actors.get_node("6")
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(recruit.position + Vector3.UP))
+	assert(scene.selected == [recruit])
+	scene.reset()
+	scene.advance(50000)
+	assert(scene.sim.sites().is_empty() and scene.sim.economy().gold == 80)
+	assert(not scene.actors.has_node("6"))
 	quit()
 
 func click(button, point):

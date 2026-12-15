@@ -8,6 +8,8 @@ var status := Label.new()
 var map
 var ghost
 var placing = ""
+var focus := 0
+var recruit_button: Button
 
 func panel():
 	var row = HBoxContainer.new()
@@ -44,12 +46,14 @@ func _ready():
 	status.add_theme_font_size_override("font_size",14)
 	action_button(footer," B  Barracks ",begin.bind("barracks"))
 	action_button(footer," H  Shrine ",begin.bind("shrine"))
+	recruit_button = action_button(footer," T  Train ",train)
 	footer.add_child(status)
 	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func restart():
+	focus = 0
 	cancel()
 	for node in deposits:
 		node.free()
@@ -139,6 +143,7 @@ func preview(point):
 func handle(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_T: train()
 			KEY_B: begin("barracks")
 			KEY_H: begin("shrine")
 			KEY_ESCAPE:
@@ -165,6 +170,7 @@ func handle(event):
 
 func update_sites():
 	var sites = map.sim.sites()
+	recruit_button.visible = sites.has(focus)
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
 		if not actor:
@@ -173,5 +179,43 @@ func update_sites():
 		actor.scale.y = 1.0 - 0.85 * ticks / 80.0
 		var badge = actor.get_node("Badge")
 		badge.text = actor.get_meta("kind").capitalize()
+		badge.modulate = Color("ffe891") if focus == id else Color.WHITE
+		if focus == id:
+			recruit_button.text = " T  Soldier  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Adept  ·  20 gold + 10 crystal "
+			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
+		if sites[id][1] > 0:
+			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
+			badge.text += "  ·  %d queued  ·  %s" % [sites[id][1],progress]
 		if ticks:
 			badge.text += "  %d%%" % (100 - ceili(ticks * 1.25))
+
+func select_site(point):
+	focus = 0
+	status.text = "Build 50 gold + 30 stone"
+	var best = INF
+	for id in map.sim.sites():
+		var actor = map.actors.get_node_or_null(str(id))
+		if not actor:
+			continue
+		var base = map.camera.unproject_position(actor.position)
+		var top = map.camera.unproject_position(actor.position + Vector3.UP * actor.scale.y * 2.1)
+		var radius = base.distance_to(map.camera.unproject_position(actor.position + map.camera.basis.x * 1.6))
+		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point,base,top))
+		if distance < radius and distance < best:
+			focus = id
+			best = distance
+	update_sites()
+
+func train():
+	if not focus:
+		status.text = "Select a barracks or shrine first"
+		return
+	if map.sim.train(focus):
+		status.text = "Recruit queued"
+	elif map.sim.sites()[focus][0]:
+		status.text = "Construction in progress"
+	elif map.sim.sites()[focus][1] >= 5:
+		status.text = "Queue full"
+	else:
+		status.text = "Insufficient resources"
+	refresh()

@@ -180,5 +180,11 @@ func select_units(point: Vector2):
 		var actor = pick_unit(point, false)
 		if actor:
 			selected.append(actor)
+	if area.size.length() <= 5 and selected.is_empty():
+		economy.select_site(point)
+	else:
+		economy.focus = 0
+		economy.status.text = "Right-click a deposit to gather"
+		economy.update_sites()
 	for actor in selected:
 		actor.get_node("Selected").visible = true
