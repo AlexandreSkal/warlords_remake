@@ -49,13 +49,13 @@ There is no automatic search for new targets, building damage or armor yet.
 
 The optional resources object holds nonnegative balances for gold, stone,
 metal and crystal. Deposits have a kind, integer world x and z, and a positive
-amount. The stockpile belongs to team 1. Stocked deposits block movement and spawning within 141 hundredths. Workers gather from adjacent spots at 145 hundredths. Depletion frees the ground.
+amount. Opening resources belong to team 1. Team 2 starts with an empty, independent stockpile. Stocked deposits block movement and spawning within 141 hundredths. Workers gather from adjacent spots at 145 hundredths. Depletion frees the ground.
 Workers reserve separate spots and gather in 20-tick cycles, capped by supply.
 Successful movement and attack commands end their assignments.
 
-Use can_build and build with hundredths of world units. Construction and
+Pass a Peasant ID to can_build and build with coordinates in hundredths of world units. Construction and
 recruitment reserve costs immediately. Sites occupy space from placement,
-take 80 ticks to finish and run independent queues. A train command schedules
+take 80 ticks of nearby Peasant work to finish and run independent queues. A train command schedules
 a 60-tick recruit. A blocked exit retries without charging again.
 Run make -C simulation economy for the isolated rules and game/verify.sh
 for the desktop integration test.
@@ -63,12 +63,17 @@ for the desktop integration test.
 ## Tactical AI and outcomes
 
 The scenario's positive enemy_attack_tick enables elimination rules and
-sets the start of autonomous red orders. Load a scenario without that field
+sets the start of red military orders. Load a scenario without that field
 for sandbox play. Use load_scene(text,false) for isolated navigation tests.
 Team 2 evaluates team 1 every 10 ticks, by distance then ID, skipping
 unreachable candidates. The AI uses the same pursuit, collision, damage
-and cooldown rules as player attacks. There is no fog of war or enemy
-economy in this version.
+and cooldown rules as player attacks. There is no fog of war. The red economy runs from the opening, evaluating
+needs every ten ticks. The prototype manages one red Peasant and a camp
+near its spawn. It pays the same prices as blue, trains a Knight before
+building the shrine and alternates troop types up to eight fielded or queued
+troops. Only the player currently orders replacement Peasants. Unit names
+are Peasant, Knight (default) and Black Mage. Run make -C simulation humans
+for permissions, ownership, interruption, queue order and enemy spending.
 
 Resolve outcomes after combat, production and scheduled spawns. Count active
 units only. A recruit that arrives this tick counts, an unfinished queue does

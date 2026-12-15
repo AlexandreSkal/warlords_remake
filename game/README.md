@@ -24,7 +24,7 @@ Press Enter to reset. Each tick is 50 ms. Close Godot before rebuilding.
 The build uses godot-cpp godot-4.5-stable at e83fd0904c13356ed1d4c3d09f8bb9132bdc6b77
 in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).
 It stages content/prototype/scene.json in game/bin. Rebuild after fixture changes.
-The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp, adept].
+The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp, role].
 See simulation/README.md for standalone commands.
 
 ## Desktop verification
@@ -38,7 +38,7 @@ missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
 Expect two blue units, one red opponent and a tower with a gold flag, visible above the terrain.
-Press Enter twice. Each reset should return to exactly four actors and four deposits after
+Press Enter twice. Each reset should return to exactly five actors and eight deposits after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -73,27 +73,34 @@ relaunch Godot. A running instance retains its previously loaded extension.
 
 ## Economy
 
-Select blue units and right-click a labeled deposit. Up to four workers can
+Select a blue Peasant (straw hat) and right-click a labeled deposit. Up to four workers can
 gather at one deposit. Each adds 10 per second after arrival until redirected
 or depleted. No return trip is required. The opening stock supports a first
 building and recruit.
 
-- Press B for a barracks or H for a shrine. Each costs 50 gold and 30 stone.
+- With a Peasant selected, press B for a barracks or H for a shrine. Each costs 50 gold and 30 stone.
   Click a green location. A red footprint is blocked. Esc or right-click cancels.
-- Construction is automatic and takes four seconds. Select the building
+- Construction takes four seconds after the Peasant arrives. A new order
+  pauses work. Right-click the site with a Peasant to resume. Select the building
   and press T or click its recruitment button. The starting tower is neutral.
-- Barracks train soldiers for 20 gold and 10 metal. Shrines train purple-crested
-  adepts for 20 gold and 10 crystal. Adepts have longer reach and less health.
+- Press P at a barracks to train a Peasant for 10 gold.
+- Barracks train Knights for 20 gold and 10 metal. Shrines train purple-crested
+  Black Mages for 20 gold and 10 crystal. Black Mages have longer reach and less health.
 - Each site queues up to five recruits, three seconds each. Clear an exit
   if a completed recruit cannot spawn. Enter resets all progress.
 
 ## Skirmish
 
-The red unit retaliates immediately if attacked. After the 30-second
-countdown it actively pursues the closest reachable blue unit and retargets
-as the situation changes. Its reach is 2.6 world units versus a soldier's
-2.1. Give attack orders to close the distance or train longer-range adepts.
+Both sides play Humans with provisional models. Only Peasants can gather or
+build. Knights and Black Mages serve as troops. No special worker exceptions
+are assigned. The red Peasant starts in the eastern clearing with no stock,
+gathers, constructs a barracks and then expands into a shrine.
 
-Eliminate all red units to win. Losing the last active blue unit ends the
+The starting red Knight retaliates immediately if attacked. After the 30-second
+countdown it actively pursues the closest reachable blue unit and retargets
+as the situation changes. Its reach is 2.6 world units versus a blue Knight's
+2.1. Give attack orders to close the distance or train longer-range Black Mages.
+
+Eliminate all red units, including the eastern Peasant, to win. Losing the last active blue unit ends the
 match even if buildings or queued recruits remain. A simultaneous wipe is
 a draw. The result freezes the field. Press Enter to start a fresh match.

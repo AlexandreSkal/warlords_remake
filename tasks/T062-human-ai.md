@@ -1,7 +1,7 @@
 ---
 id: T062
 title: Separate Human workers from troops and fund enemy recruitment
-status: in-progress
+status: review
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T062-human-ai
@@ -36,13 +36,13 @@ Simulation, scenario, bridge, desktop and tests.
 
 ## Acceptance checks
 
-- [ ] Test worker and military permissions and ownership.
-- [ ] Verify the AI harvests, builds, pays for recruits and attacks.
-- [ ] Run standalone and desktop regression checks.
+- [x] Test worker and military permissions and ownership.
+- [x] Verify the AI harvests, builds, pays for recruits and attacks.
+- [x] Run standalone and desktop regression checks.
 
 ## Implementer report
 
-Pending.
+TDD failures covered role permissions, worker travel, team spending, missing AI production, live camp, role snapshots and Peasant recruitment. Standalone human, economy, fixture and Godot desktop checks passed. Inspected red camp at tick 599. Sanitizers passed. Human names come from content/races/humans. Prototype stats and shapes remain provisional.
 
 ## Review
 
