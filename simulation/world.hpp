@@ -692,6 +692,14 @@ private:
     // Only meter departures when two large formations actually converge.
     void coordinate(March march) {
         auto terrain=obstacles();
+        std::erase_if(marches,[&](const March& group) {
+            for(size_t i=0;i<group.ids.size();++i) {
+                auto order=orders.find(group.ids[i]);
+                if(order==orders.end() || order->second.path.back()!=group.slots[i] ||
+                    targets.contains(group.ids[i]) || jobs.contains(group.ids[i])) return true;
+            }
+            return false;
+        });
         for(auto it=marches.begin(); it!=marches.end(); ++it) {
             if(it->team==march.team) continue;
             auto a=nav::passing_lane(it->start,it->goal,march.start,terrain);
@@ -833,7 +841,6 @@ public:
     void step() {
         if (result != "playing") return;
         ++tick_;
-        marches.clear();
         manage_camp();
         acquire_nearby();
         decide();

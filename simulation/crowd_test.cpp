@@ -96,7 +96,7 @@ static void stationary_opponents() {
     for(auto& unit:w.snapshot()) if(unit.stats.team==1) assert(unit.x100>-1200);
 }
 
-static void crossing(bool vertical) {
+static void crossing(bool vertical,int delay=0) {
     World w;
     std::vector<int> groups[2];
     for(int z=300;z<=3600;z+=200)
@@ -111,6 +111,7 @@ static void crossing(bool vertical) {
     }
     w.step();
     for(int side:{0,1}) {
+        if(side) for(int i=0;i<delay;++i) w.step();
         int dest=side?-2600:2600;
         assert(w.move_group(groups[side],vertical?0:dest,vertical?dest:0));
     }
@@ -135,4 +136,4 @@ static void crossing(bool vertical) {
     std::cerr<<"Arrived "<<arrived[0]<<" / "<<arrived[1]<<"\n";
     assert(false && "opposing armies stalled");
 }
-int main() { stationary_opponents(); crossing(false); crossing(true); march(false); march(true); column(); battle(); }
+int main() { stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); }
