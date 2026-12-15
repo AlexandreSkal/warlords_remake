@@ -57,6 +57,7 @@ func _initialize():
 	assert(scene.actors.get_node("1").position == Vector3(-3,0,1))
 	var start = camera.position
 	var zoom = camera.size
+	assert(zoom >= 21)
 	click(MOUSE_BUTTON_WHEEL_UP, a)
 	assert(camera.size < zoom)
 	Input.action_press("ui_right")
