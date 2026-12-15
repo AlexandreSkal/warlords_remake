@@ -9,6 +9,8 @@ int main() {
     data << file.rdbuf();
     auto json = data.str();
     auto world = load_scene(json);
+    assert(world.balance("gold") == 80 && world.balance("stone") == 30);
+    assert(world.deposits().size() == 4 && world.deposits()[0].left == 500);
     world.step();
     assert((world.snapshot() == std::vector<Entity>{
         {1,"unit",-3,1}, {2,"unit",0,3}, {3,"building",2,-2},
@@ -33,6 +35,7 @@ int main() {
     reject("{", "JSON");
     reject(std::string(json).replace(json.find("-4"), 2, "2.5"), "x");
     reject("{}", "version");
+    reject(R"({"version":1,"entities":[],"resources":{"gold":-1}})","gold");
     reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"range100":110}]})","range100");
     reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"hp":0}]})","hp");
 
