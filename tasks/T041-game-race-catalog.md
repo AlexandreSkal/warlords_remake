@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: review
+status: changes
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
@@ -11,7 +11,7 @@ scope: [hub/public/pages/races.js, hub/public/pages/race.js, hub/public/pages/ra
 validation: [unit, e2e]
 critics: [critic-ui, critic-data]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -91,3 +91,7 @@ server/catalog.js uses the manual loader and original indices. public/pages/race
 
 1. public/pages/races.js:9 needs the full rebuild sequence when extracted data is absent.
 2. server/catalog.js:75 and public/pages/races.js:34 must link fallback units to their source. Cover it in e2e.
+
+### Reviewer (Codex) 2
+
+1. public/pages/race.js:16 and tech-tree.js:113 should distinguish unavailable reference data from unknown races on direct visits.
