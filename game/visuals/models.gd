@@ -88,7 +88,7 @@ static func health_bar(enemy: bool, maximum: int):
 	bar.name = "Health"
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.show_percentage = false
-	bar.size = Vector2(64, 9)
+	bar.size = Vector2(76, 11)
 	bar.max_value = maximum
 	bar.value = maximum
 	var frame = StyleBoxFlat.new()
@@ -113,7 +113,7 @@ static func show_damage(actor, amount):
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
 	label.fixed_size = true
-	label.pixel_size = 0.001
+	label.pixel_size = 0.0025
 	label.font_size = 26
 	label.outline_size = 7
 	label.modulate = Color("ffda86")

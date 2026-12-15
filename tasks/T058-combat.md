@@ -1,7 +1,7 @@
 ---
 id: T058
 title: Add basic unit combat and health
-status: in-progress
+status: review
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T058-combat
@@ -36,13 +36,13 @@ Simulation, bridge, scenario and Godot presentation.
 
 ## Acceptance checks
 
-- [ ] Enemies take damage at fixed intervals in range. No friendly fire.
-- [ ] Ground orders cancel attacks. Dead units stop acting, blocking and appearing.
-- [ ] Desktop input, health feedback, reset and existing navigation checks pass.
+- [x] Enemies take damage at fixed intervals in range. No friendly fire.
+- [x] Ground orders cancel attacks. Dead units stop acting, blocking and appearing.
+- [x] Desktop input, health feedback, reset and existing navigation checks pass.
 
 ## Implementer report
 
-Pending.
+Red checks covered missing attack orders, retaliation, pursuit, casualties, invalid stats, native snapshots, enemy selection and damage display. Standalone combat and fixture tests, game/verify.sh and graphical controls_test.gd passed. Inspected real-time damage at 1080p. Prototype balance favors two allies over one opponent.
 
 ## Review
 

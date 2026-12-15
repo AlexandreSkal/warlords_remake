@@ -24,7 +24,7 @@ Press Enter to reset. Each tick is 50 ms. Close Godot before rebuilding.
 The build uses godot-cpp godot-4.5-stable at e83fd0904c13356ed1d4c3d09f8bb9132bdc6b77
 in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).
 It stages content/prototype/scene.json in game/bin. Rebuild after fixture changes.
-The bridge exposes reset(json), step(), tick() and snapshot() rows [id, type, x, z].
+The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp].
 See simulation/README.md for standalone commands.
 
 ## Desktop verification
@@ -37,8 +37,8 @@ diagnose an existing build. Run `game/verify_test.sh` to also exercise the
 missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
-Expect two blue units and a tower with a gold flag, visible above the terrain.
-Press Enter twice. Each reset should return to exactly three models after
+Expect two blue units, one red opponent and a tower with a gold flag, visible above the terrain.
+Press Enter twice. Each reset should return to exactly four models after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -58,6 +58,9 @@ before changing simulation rules.
 
 - Left-click a unit or drag a box around both. Green rings show selection.
 - Left-click empty ground to clear. Right-click ground to move or redirect.
+- Right-click the red unit to attack. It retaliates when in range. Ground orders disengage.
+- Health bars follow units. Floating numbers show damage. Defeated units disappear.
+- Try a duel, reset, then attack with both blue units. The tower stays neutral.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
 
 Units route around trees, the tower and other units. A group forms a line

@@ -33,3 +33,14 @@ when possible. Independent routes reserve final slots and regroup at arrival.
 A greedy grid search tries 50 then 25 increments with line-of-sight shortcuts.
 Blocked units retry every five ticks. The planner does not guarantee shortest
 paths or resolve every possible crowd deadlock. The demo exercises two units.
+
+## Unit combat
+
+Unit rows accept positive integers team, hp, damage, period (ticks) and
+range100 (hundredths, minimum 130 for contact clearance plus a movement step).
+Defaults are 1, 100, 20, 20 and 210. Team 1 is player-controlled in Godot.
+Use attack(id, target) for active opposing units. Pursuit precedes strikes.
+Idle defenders retaliate against one in-range attacker, lowest ID first.
+Reissuing an attack preserves cooldown. Successful movement cancels pursuit.
+Damage resolves simultaneously and dead units leave the snapshot that tick.
+There is no automatic search for new targets, building damage or armor yet.
