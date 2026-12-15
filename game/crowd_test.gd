@@ -19,6 +19,7 @@ func _initialize():
 	for i in 100:
 		data.entities.append({"id":i+1,"type":"unit","tick":1,"x":-28+2*floori(i/10.0),"z":-9+2*(i%10)})
 	assert(scene.sim.reset(JSON.stringify(data))=="")
+	scene.economy.restart()
 	scene.advance(50000)
 	scene.camera.size = 28
 	scene.camera.position = scene.home + Vector3(-18,0,1)
@@ -33,6 +34,7 @@ func _initialize():
 		scene.advance(500000)
 	for unit in scene.selected:
 		assert(unit.position.x>7 and unit.position.x<31)
+		assert(not unit.get_node("Health").visible)
 	if "--capture" in OS.get_cmdline_user_args():
 		await process_frame
 		await RenderingServer.frame_post_draw

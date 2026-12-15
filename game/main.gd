@@ -130,6 +130,10 @@ func advance(elapsed_us: int):
 func position_bars():
 	for actor in actors.get_children():
 		var bar = actor.get_node_or_null("Health")
+		if bar and actor.has_meta("role") and actor.get_meta("role") != "":
+			var crowded = actors.get_child_count() > 25
+			bar.visible = not crowded or bar.value < bar.max_value
+			bar.size = Vector2(30,7) if crowded else Vector2(76,11)
 		if bar:
 			var badge = actor.get_node_or_null("Badge")
 			var height = badge.position.y * actor.scale.y + 0.65 if badge else 2.1
