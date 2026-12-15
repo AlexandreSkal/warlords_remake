@@ -11,7 +11,7 @@ scope: [hub/public/pages/reference.js, hub/server/comparisons.js, hub/server/ind
 validation: [unit, e2e]
 critics: [critic-security, critic-ui]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 ---
 
@@ -179,3 +179,10 @@ scope. Fix:
    announced. e2e: load error with Retry, failed Remove.
 5. Host check also accepts `<host name>.local`. README: entries in
    `HUB_ALLOWED_HOSTS` are names without a port.
+
+### Resumption review (Codex)
+
+The existing report treated a missing content root as missing entities.
+The regression test first returned a report where it should reject the
+request. The handler now returns 503 instead of classifying pairings when
+the content root is unavailable. Targeted comparisons tests passed.
