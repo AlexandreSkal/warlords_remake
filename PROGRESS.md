@@ -18,7 +18,7 @@ a task or milestone finishes. Newest entries first.
   the WBC2 reference tables with icons. Comments are saved as files in
   `content/feedback/`; Update starts a Claude Code headless run on the pending
   comments (T001); changes are left uncommitted for the owner.
-- Engine choice open. T048 recommends testing Godot first, or Recoil for large multiplayer battles. Next: confirm target army size before benchmarking.
+- Godot 4 selected for the prototype. Phase 1 separates C++ simulation from presentation. Implementation pending.
 - **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
   implements and reviews; Claude is not used for Warlords. The Windows
   scheduled task "Warlords Codex coordinator" starts
@@ -28,12 +28,13 @@ a task or milestone finishes. Newest entries first.
 - **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T048.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  No open task files remain.
+  T049 planned Phase 1. T050–T055 are queued.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T049 | Selected Godot 4 and planned the prototype foundation. |
 | 476e700 | T048 compared RTS engines and proposed a scale test. |
 | T033 merge | Safe orphan pairing report, idempotent removal and HTTP Host allowlist |
 | T045 merge | WBC2 palette, accessible contrast, navigation icons and Hub branding |
@@ -81,6 +82,10 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
    `sudo loginctl enable-linger asantos`
 
 ## Next steps (suggested order)
+
+Start T050 and T051 independently. T055 closes Phase 1 with a reproducible demo. Gameplay follows in Phase 2.
+
+Other backlog items
 
 1. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
    term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`

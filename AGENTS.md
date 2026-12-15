@@ -49,7 +49,7 @@ Every owner request becomes a task file in `tasks/` before work starts.
 - Hub v1 with reference data and file-based feedback — done
 - Hub Update button → Claude Code headless — not started
 - Blender MCP — not started
-- Game engine choice — postponed
+- Godot 4 selected for the prototype. Phase 1 foundation planned in T050–T055. Keep C++ simulation independent of Godot.
 
 ## Structure
 
