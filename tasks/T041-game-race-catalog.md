@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: todo
+status: blocked
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
@@ -10,8 +10,8 @@ area: [hub, data, game]
 scope: [hub/public/pages/races.js, hub/public/pages/race.js, hub/public/pages/race-buildings.js, hub/public/pages/race-units.js, hub/public/pages/building.js, hub/public/pages/unit.js, hub/public/pages/tech-tree.js, hub/public/components/entity.js, hub/public/style.css, hub/server/**, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui, critic-data]
-max_attempts: 2
-attempts: 0
+max_attempts: 3
+attempts: 3
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -72,4 +72,42 @@ pilot race in tests and in the report screenshots.
 
 ## Implementer report
 
+- server/catalog.js, index.js and schema/read-content.js, test/catalog.test.js. Missing module failed first, then 1 passed. Prefer race matches, then unique names for shared producers whose units omit the race.
+- public/pages/{races,race,unit,building,tech-tree}.js, style.css, e2e/catalog.spec.js and fixtures/catalog. Expected 12 cards, received 0, then passed. The tech tree renderer handles the full roster so navigation no longer sends the temporary designRaceIds flag.
+- Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), content clean.
+- Real data previews on pc-gamer: /tmp/T041-minotaurs-buildings.png and /tmp/T041-minotaurs-units.png.
+
+### Revision 1
+
+server/catalog.js uses the manual loader and original indices. public/pages/races.js lists the rebuild sequence and links to manual records. tech-tree.js keeps the page heading first. e2e/catalog.spec.js and its units.json fixture failed waiting for /reference/manual/0, then passed. Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), validation clean.
+
+### Revision 2
+
+server/navigation.js retains known names if extraction is unavailable. public/pages/race.js and tech-tree.js show regeneration steps. e2e/catalog-missing.spec.js received Page not found before the fix and passed after. Windows unit 103 passed (3 skipped), browser 109 passed (2 skipped), validation clean.
+
 ## Review
+
+#### Revision 1
+
+server/catalog.js uses the manual loader and original indices. public/pages/races.js lists the rebuild sequence and links to manual records. tech-tree.js keeps the page heading first. e2e/catalog.spec.js and its units.json fixture failed waiting for /reference/manual/0, then passed. Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), validation clean.
+
+### Revision 2
+
+server/navigation.js retains known names if extraction is unavailable. public/pages/race.js and tech-tree.js show regeneration steps. e2e/catalog-missing.spec.js received Page not found before the fix and passed after. Windows unit 103 passed (3 skipped), browser 109 passed (2 skipped), validation clean.
+
+## Reviewer (Codex) 1
+
+1. public/pages/races.js:9 needs the full rebuild sequence when extracted data is absent.
+2. server/catalog.js:75 and public/pages/races.js:34 must link fallback units to their source. Cover it in e2e.
+
+#### Revision 2
+
+server/navigation.js retains known names if extraction is unavailable. public/pages/race.js and tech-tree.js show regeneration steps. e2e/catalog-missing.spec.js received Page not found before the fix and passed after. Windows unit 103 passed (3 skipped), browser 109 passed (2 skipped), validation clean.
+
+## Reviewer (Codex) 2
+
+1. public/pages/race.js:16 and tech-tree.js:113 should distinguish unavailable reference data from unknown races on direct visits.
+
+### Reviewer (Codex) 3
+
+1. public/pages/tech-tree.js:132 needs regenerate() for design-backed races such as Humans without extracted data, plus Playwright coverage. Blocked after exceeding max_attempts. Linux 106 unit and 111 e2e twice passed. Implementation retained on codex/T041-game-race-catalog.
