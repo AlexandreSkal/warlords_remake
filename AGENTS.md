@@ -15,13 +15,16 @@ the project are in English.
 
 ## Work profile and task flow
 
-Active work profile: **profile-1** (`agents/profiles/profile-1.md`):
-Codex writes code, Claude coordinates and reviews, area critics critique.
+Active work profile: **profile-2** (`agents/profiles/profile-2.md`):
+Codex coordinates, implements and reviews; Claude is not used for this
+project (owner, 2026-12-14). The runner is
+`agents/runner/codex-coordinator.sh`, started by a Windows scheduled task.
 Every owner request becomes a task file in `tasks/` before work starts.
 
 - Tasks live in `tasks/` (one file each, from `tasks/TEMPLATE.md`); the
   flow, statuses and parallel-work rules are in `agents/README.md`.
-- Code changes follow the `tdd` skill (`.agents/skills/tdd/`).
+- Code changes follow the TDD skill (`home-repo-tdd`, installed per user
+  from the home repo).
 - To change who codes and who reviews, add a profile and change the line
   above.
 
@@ -62,7 +65,6 @@ Every owner request becomes a task file in `tasks/` before work starts.
   `warlords-hub`. See `hub/README.md`.
 - `agents/`: workflow (`README.md`) and work profiles (`profiles/`).
 - `tasks/`: task files, the contract between implementer and reviewer.
-- `.agents/skills/`: skills shared by Claude and Codex (`tdd`).
 - `.claude/agents/`: Claude subagents (`game-critic`).
 - `content/`: Warlords design content (races, units, worlds, models,
   feedback), all files.

@@ -3,7 +3,7 @@ id: T031
 title: Hub polish from the T030 review
 status: todo
 implementer: codex
-reviewer: claude
+reviewer: codex
 branch: codex/T031-hub-polish-2
 depends_on: [T019, T020, T021, T022, T024]   # touches shared pages and components
 area: [hub]

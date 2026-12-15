@@ -3,7 +3,7 @@ id: T010
 title: Automated task runner
 status: todo
 implementer: codex
-reviewer: claude
+reviewer: codex
 branch: codex/T010-task-runner
 depends_on: [T001, T007, T008, T009, T011]
 area: [infra]
