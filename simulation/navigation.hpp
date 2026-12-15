@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <deque>
@@ -83,15 +84,26 @@ inline Path route(Point start, Point goal, const Obstacles& obstacles) {
 
 // Find a two-way opening between aligned obstacle footprints.
 inline Path passing_lane(Point start, Point goal, Point opposing, const Obstacles& terrain, bool& single_file) {
-    bool vertical = std::abs(goal.z-start.z)>std::abs(goal.x-start.x);
-    auto axes = [vertical](Point p){ return vertical ? Point{p.z,p.x} : p; };
+    int dx=goal.x-start.x, dz=goal.z-start.z;
+    bool diagonal=std::abs(std::abs(dx)-std::abs(dz))*4<std::max(std::abs(dx),std::abs(dz));
+    bool vertical=std::abs(dz)>std::abs(dx);
+    int slope=(dx>0)==(dz>0) ? 1 : -1;
+    auto project=[](int value){return int(std::lround(value/std::sqrt(2.0)));};
+    auto axes=[&](Point p){
+        if(diagonal) return Point{project(p.x+slope*p.z),project(p.z-slope*p.x)};
+        return vertical ? Point{p.z,p.x} : p;
+    };
+    auto world=[&](Point p){
+        if(diagonal) return Point{project(p.x-slope*p.z),project(p.z+slope*p.x)};
+        return vertical ? Point{p.z,p.x} : p;
+    };
     start=axes(start);
     goal=axes(goal);
     int dir=goal.x>start.x ? 1 : -1;
-    int right=vertical ? -dir : dir;
+    int right=vertical && !diagonal ? -dir : dir;
     for(auto a:terrain) for(auto b:terrain) {
         auto p=axes(a.center), q=axes(b.center);
-        if(p.x!=q.x || (p.x-start.x)*dir<900 || (goal.x-p.x)*dir<900) continue;
+        if(std::abs(p.x-q.x)>2 || (p.x-start.x)*dir<900 || (goal.x-p.x)*dir<900) continue;
         int lo=p.z+a.radius, hi=q.z-b.radius;
         if(hi-lo<60 || hi-lo>400) continue;
         int mid=(lo+hi)/2;
@@ -100,7 +112,7 @@ inline Path passing_lane(Point start, Point goal, Point opposing, const Obstacle
         single_file = hi-lo < 220;
         Path lane;
         for(auto [forward,side]:{Point{-350,100},Point{200,100},Point{550,1250},Point{1900,1250}}) {
-            auto point=axes({p.x+dir*forward,mid+right*(single_file && side==100 ? 0 : side)});
+            auto point=world({p.x+dir*forward,mid+right*(single_file && side==100 ? 0 : side)});
             if(!inside(point) || !clear(lane.empty()?point:lane.back(),point,terrain)) return {};
             lane.push_back(point);
         }

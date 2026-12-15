@@ -128,11 +128,12 @@ class World {
 
     struct Order {
         nav::Path path, remaining;
-        uint64_t depart = 0;
+        uint64_t depart = 0, crossing = 0, wait_for = 0;
         Order() = default;
         Order(nav::Path route):path(std::move(route)) {}
     };
     std::map<int,Order> orders;
+    uint64_t crossing_sequence = 0;
     nav::Obstacles trees;
     std::map<int,int> targets;
 
@@ -396,7 +397,16 @@ class World {
         constexpr int speed = 15; // hundredths per tick
         for (auto& unit : active) {
             auto order = orders.find(unit.id);
-            if (order == orders.end() || tick_<order->second.depart) continue;
+            if (order == orders.end()) continue;
+            auto& movement=order->second;
+            if (movement.wait_for) {
+                if (std::any_of(orders.begin(),orders.end(),[&](const auto& entry) {
+                    return entry.second.crossing==movement.wait_for;
+                })) continue;
+                movement.wait_for=0;
+                movement.depart+=tick_;
+            }
+            if (tick_<movement.depart) continue;
             auto dx = order->second.path.front().x - unit.x100;
             auto dz = order->second.path.front().z - unit.z100;
             // Integer octagonal approximation keeps diagonal speed close to axial.
@@ -713,7 +723,7 @@ private:
                 return (p.x-a.front().x)*(axis.x-a.front().x)+(p.z-a.front().z)*(axis.z-a.front().z)>0;
             })) continue;
             std::map<int,Order> plans;
-            auto stage=[&](const March& group,const nav::Path& lane, uint64_t delay) {
+            auto stage=[&](const March& group,const nav::Path& lane, bool waits) {
                 auto ids=group.ids;
                 for(int id:ids) if(!orders.contains(id) || !find(id) || targets.contains(id)) return false;
                 auto distance=[&](int id){return nav::distance2(position(*find(id)),lane.front());};
@@ -727,11 +737,16 @@ private:
                     plan.remaining.pop_front();
                     plan.remaining.push_back(group.slots[i]);
                     // Two unit diameters of headway at 15 hundredths per tick.
-                    plan.depart=tick_+delay+16*i;
+                    plan.depart=(waits ? 0 : tick_)+16*i;
+                    if (single_a) {
+                        if (waits) plan.wait_for=crossing_sequence+1;
+                        else plan.crossing=crossing_sequence+1;
+                    }
                 }
                 return true;
             };
-            if(!stage(*it,a,0) || !stage(march,b,single_a ? 1500 : 0)) continue;
+            if(!stage(*it,a,false) || !stage(march,b,single_a)) continue;
+            if (single_a) ++crossing_sequence;
             for(auto& [id,plan]:plans) orders[id]=std::move(plan);
             marches.erase(it);
             return;

@@ -1,7 +1,7 @@
 ---
 id: T071
 title: Exercise diagonal and single-file crossings
-status: in-progress
+status: review
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T071-narrow-gates
@@ -21,5 +21,6 @@ owner_action:           # what the owner must do, one line
 Test opposing marches through diagonal and single-file gates using TDD.
 
 ## Implementer report
+Both new 50-versus-50 cases stalled before the navigation changes. The regression checks arrival and collision clearance. Single-file traffic waits for the preceding formation to clear before releasing the opposite queue.
 
 ## Review
