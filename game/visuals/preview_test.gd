@@ -1,0 +1,21 @@
+extends SceneTree
+
+func _initialize():
+	var scene = load("res://visuals/preview.tscn")
+	if not scene:
+		quit(1)
+		return
+	var preview = scene.instantiate()
+	root.add_child(preview)
+	await process_frame
+	var camera = root.get_camera_3d()
+	for kind in ["Unit", "Building"]:
+		var model = preview.get_node_or_null(kind)
+		if not model or not camera or not camera.is_position_in_frustum(model.global_position):
+			push_error("Missing or offscreen: " + kind)
+			quit(1)
+			return
+	if "--capture" in OS.get_cmdline_user_args():
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("/tmp/warlords-preview.png")
+	quit(0)

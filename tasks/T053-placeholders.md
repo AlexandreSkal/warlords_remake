@@ -1,7 +1,7 @@
 ---
 id: T053
 title: Create interchangeable 3D placeholders
-status: todo
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T053-placeholders
@@ -37,13 +37,13 @@ game/visuals/**
 
 ## Acceptance checks
 
-- [ ] Inspect the preview at 1080p. Both types are distinguishable and grounded.
-- [ ] Preview runs without extracted data. Swapping a mesh requires no simulation changes.
+- [x] Inspect the preview at 1080p. Both types are distinguishable and grounded.
+- [x] Preview runs without extracted data. Swapping a mesh requires no simulation changes.
 
 ## Implementer report
 
-Pending.
+godot --headless --path game --script visuals/preview_test.gd failed on missing scene then passed. Inspected 1080p capture with -- --capture. Local icon references AAAR and BACA informed silhouette scale only. Primitive models share a ground pivot and have no simulation dependencies.
 
 ## Review
 
-Pending.
+Independent read-only Codex review approved. Coordinator verified acceptance checks.

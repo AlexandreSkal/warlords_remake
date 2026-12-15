@@ -25,10 +25,10 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T052.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T053.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  T049 planned Phase 1. T053–T055 are queued.
+  T049 planned Phase 1. T054–T055 are queued.
 
 ## Done (milestones)
 
@@ -37,6 +37,7 @@ a task or milestone finishes. Newest entries first.
 | T050 | Godot desktop startup verified. |
 | T051 | Standalone fixed ticks and replay tests passed. |
 | T052 | Validated JSON scenario and atomic loading. |
+| T053 | Verified original 3D placeholders at 1080p. |
 | T049 | Selected Godot 4 and planned the prototype foundation. |
 | 476e700 | T048 compared RTS engines and proposed a scale test. |
 | T033 merge | Safe orphan pairing report, idempotent removal and HTTP Host allowlist |

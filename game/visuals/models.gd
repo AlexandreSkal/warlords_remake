@@ -1,0 +1,79 @@
+extends RefCounted
+
+static func part(parent, mesh, pos, color):
+	var node = MeshInstance3D.new()
+	node.mesh = mesh
+	node.position = pos
+	var material = StandardMaterial3D.new()
+	material.albedo_color = Color(color)
+	node.material_override = material
+	parent.add_child(node)
+	return node
+
+static func ring(parent, base, top, height, pos, color, sides = 12):
+	var mesh = CylinderMesh.new()
+	mesh.radial_segments = sides
+	mesh.bottom_radius = base
+	mesh.top_radius = top
+	mesh.height = height
+	return part(parent, mesh, pos + Vector3.UP * height / 2, color)
+
+static func block(parent, size, pos, color):
+	var mesh = BoxMesh.new()
+	mesh.size = size
+	return part(parent, mesh, pos, color)
+
+static func create(kind):
+	var root = Node3D.new()
+	if kind == "unit":
+		ring(root, 0.54, 0.54, 0.09, Vector3.ZERO, "edba60")
+		for x in [-0.16, 0.16]:
+			block(root, Vector3(0.22,0.45,0.32), Vector3(x,0.3,0), "473442")
+		ring(root, 0.42, 0.3, 0.67, Vector3.UP * 0.45, "156499", 8)
+		ring(root, 0.34, 0.37, 0.1, Vector3.UP, "ffc469")
+		ring(root, 0.25, 0.26, 0.38, Vector3.UP * 1.1, "efae74")
+		ring(root, 0.36, 0.19, 0.35, Vector3.UP * 1.38, "28456c", 8)
+		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
+		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
+		block(root, Vector3(0.47,0.55,0.13), Vector3(0.32,0.85,0.31), "126088")
+	else:
+		ring(root, 2, 1.85, 0.28, Vector3.ZERO, "79685d")
+		ring(root, 1.5, 1.38, 2.1, Vector3.UP * 0.28, "efcb93")
+		ring(root, 1.54, 1.54, 0.2, Vector3.UP * 2.18, "894b38")
+		for i in 12:
+			var angle = i * TAU / 12
+			var window = block(root, Vector3(0.24,0.54,0.16), Vector3(sin(angle)*1.38,1.72,cos(angle)*1.38), "493443")
+			window.rotation.y = angle
+		block(root, Vector3(0.86,1.24,0.22), Vector3(0,0.88,1.44), "633838")
+		ring(root, 1.86, 0.07, 1.75, Vector3.UP * 2.38, "195484")
+		ring(root, 0.055, 0.055, 1, Vector3.UP * 4, "724532")
+		block(root, Vector3(0.86,0.42,0.06), Vector3(0.43,4.78,0), "ffac36")
+	return root
+
+static func landscape(parent):
+	var camera = Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 11
+	parent.add_child(camera)
+	camera.position = Vector3(10,14,18)
+	camera.look_at(Vector3.UP * 0.8)
+	var sun = DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-52,-35,0)
+	sun.light_energy = 0.65
+	sun.shadow_enabled = true
+	parent.add_child(sun)
+	var sky = Environment.new()
+	sky.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	sky.ambient_light_color = Color("d8e3ff")
+	sky.ambient_light_energy = 0.52
+	camera.environment = sky
+	block(parent, Vector3(60,0.2,60), Vector3.DOWN * 0.1, "739657")
+	var rng = RandomNumberGenerator.new()
+	rng.seed = 31
+	for i in 380:
+		var point = Vector3(rng.randf_range(-14,14),0,rng.randf_range(-12,12))
+		ring(parent, rng.randf_range(0.1,0.6), 0.08, 0.018, point, ["83a554","699354","8ca956"][i%3], 6)
+		if point.length() > 7 and i % 4 == 0:
+			ring(parent, 0.16, 0.16, 0.9, point, "624339")
+			ring(parent, 0.92, 0, 2.35, point + Vector3.UP * 0.56, "28594b", 7)
+			ring(parent, 0.69, 0, 1.96, point + Vector3.UP * 1.42, "397553", 7)
