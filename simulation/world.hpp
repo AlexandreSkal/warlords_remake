@@ -444,7 +444,7 @@ public:
     const auto& sites() const { return buildings; }
     void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
-    static int troop_cost(int tier) { return tier ? 10*tier-5 : 20; }
+    static int troop_cost(int tier) { return tier==5 ? 40 : tier>=3 ? 25 : tier==2 ? 15 : 20; }
 
     int level(int team) const {
         for (const auto& e : active)

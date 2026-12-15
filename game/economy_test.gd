@@ -104,6 +104,8 @@ func exercise_economy(scene,mouse):
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,1,-2)))
 	assert(scene.economy.options[2].visible and not scene.economy.options[2].disabled)
 	assert(scene.economy.options[5].disabled)
+	assert(scene.economy.options[5].text.contains("40 gold"))
+	assert(scene.economy.options[4].text.contains("25 gold"))
 	await command(scene,mouse,KEY_2)
 	assert(scene.sim.sites()[8][1] == 1)
 	scene.advance(3000000)

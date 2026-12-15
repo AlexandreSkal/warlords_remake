@@ -38,7 +38,10 @@ int main() {
         assert(w.upgrade(1));
         for(int i=0;i<100;++i) w.step();
         assert(!w.train_advanced(7-site,tier));
+        auto gold = w.balance("gold");
         assert(w.train_advanced(site,tier));
+        const int prices[] = {15,25,25,40};
+        assert(gold-w.balance("gold")==prices[tier-2]);
         for(int i=0;i<60;++i) w.step();
         const int hp[] = {120,100,120,220};
         assert(w.snapshot().back().hp==hp[tier-2]);
