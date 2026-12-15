@@ -1,7 +1,7 @@
 ---
 id: T040
 title: "Hub UX: collapsible navigation tree with Game and Studio as top levels"
-status: in-progress
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T040-hub-nav-tree
@@ -91,5 +91,9 @@ Studio
 - [ ] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
 
 ## Implementer report
+
+- server/index.js, server/navigation.js and test/navigation.test.js. Red 1 failed (missing module), green 1 passed for reference order, slug IDs and design overrides.
+- public/index.html, components/nav.js and navigation.js, bootstrap.js, routes.js, pages/race.js and game-ui.js, style.css. Updated e2e/navigation.spec.js and fixtures/reference/tech-tree.json. Red waiting for Game button, green 2 passed including keyboard, persistence and 375px. Home migration link filtered in bootstrap because home.js is outside scope.
+- Windows unit 102 passed, 3 skipped. Playwright 105 passed, 2 skipped. Content 10 files, zero errors or warnings.
 
 ## Review

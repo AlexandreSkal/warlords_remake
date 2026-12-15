@@ -10,6 +10,23 @@ export function breadcrumb(pathname, title) {
     const label = part.replaceAll('-', ' ');
     return el('li', {}, link(label[0].toUpperCase() + label.slice(1), href));
   });
+  const current = document.querySelector('#hub-nav a[aria-current]');
+  if (current) {
+    const trail = [];
+    for (let node = current.closest('section'); node; node = node.parentElement.closest('section')) {
+      const page = node.querySelector(':scope > .branch a');
+      if (page === current) continue;
+      const name = node.dataset.label;
+      trail.unshift(el('li', {}, page ? link(name, page.pathname) : name));
+    }
+    if (current.pathname === pathname.replace(/\/$/, '')) {
+      parents.length = 0;
+      title = current.firstChild.textContent;
+    } else {
+      while (trail.length && parents.some(item => item.querySelector('a')?.pathname === trail.at(-1).querySelector('a')?.pathname)) trail.pop();
+    }
+    parents.unshift(...trail);
+  }
   main.prepend(el('nav', { 'aria-label': 'Breadcrumb' }, el('ol', { class: 'breadcrumb' },
     el('li', {}, link('Home', '/')), parents, el('li', { 'aria-current': 'page' }, title))));
 }

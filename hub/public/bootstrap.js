@@ -8,7 +8,7 @@ import { matchRoute } from './router.js';
 async function openPage() {
   const { pathname } = location;
   const { id, params } = matchRoute(pathname);
-  initNavigation(pathname);
+  const navigation = initNavigation(pathname);
   refreshFeedback().catch(error => announce(error.message));
   try {
     const render = id === 'missing' ? () => missing() : (await import('./pages/' + id + '.js')).default;
@@ -16,6 +16,8 @@ async function openPage() {
   } catch (error) {
     main.replaceChildren(el('h1', {}, 'Unable to open page'), empty(error.message));
   }
+  if (id === 'home') main.querySelector('[aria-labelledby="what-moved"] a[href="/design/vision"]')?.closest('li')?.remove();
+  await navigation;
   focusPage(pathname);
 }
 

@@ -19,24 +19,23 @@
   </header>
   <div class="layout">
     <nav id="hub-nav" class="main-nav" aria-label="Main navigation">
-      <section>
-        <h2>Game</h2>
-        <a href="/">Home</a>
-        <a href="/design/vision">Vision</a>
-        <a href="/design/decisions">Decisions</a>
-        <a href="/races" data-count="races">Races</a>
-        <a href="/heroes" data-count="heroClasses">Heroes</a>
-        <a href="/magic" data-count="schools">Magic</a>
+      <button id="collapse-all">Collapse all</button>
+      <section data-label="Game">
+        <section data-label="3D Models">
+          <section data-label="Races">
+            <a href="/races" data-count="races">Races</a>
+          </section>
+        </section>
+        <a href="/game/ui">UI</a>
         <a href="/world" data-count="worlds">World</a>
-        <a href="/systems">Systems</a>
       </section>
-      <section>
-        <h2>Studio</h2>
+      <section data-label="Studio">
         <a href="/production/tasks" data-count="tasks">Tasks</a>
         <a href="/production/feedback" data-count="feedback">Feedback inbox</a>
         <a href="/production/playtests" data-count="playtests">Playtests</a>
         <a href="/production/assets" data-count="models">Assets</a>
         <a href="/guide" data-count="guide">Design guide</a>
+        <a href="/systems">Systems</a>
         <a href="/reference">Reference: WBC2</a>
       </section>
     </nav>

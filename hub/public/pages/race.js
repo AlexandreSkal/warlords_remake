@@ -1,18 +1,22 @@
 import { api } from '../api.js';
 import { main, el, cards, link, empty, list, display } from '../dom.js';
 import { heading, missing } from '../components/page.js';
-import { emptyPage } from '../components/empty-page.js';
 import { entitySection, entityColumns, appearsIn, changesPanel } from '../components/entity.js';
 import { commentButton } from '../components/comments.js';
 import { buildingUrl, raceUrl, unitUrl } from '../urls.js';
 import { referencePanel } from '../components/reference-panel.js';
 
-export default async function render({ race: id }) {
+export default async function render({ race: id, category }) {
   const data = await api('/api/content');
   const race = data.races.find(record => record.id === id);
-  if (!race && data.races.length) return missing('Races', '/races');
-  if (!race) return emptyPage({ title: 'Race', subject: 'race data',
-    path: 'content/races/' + id + '/race.json', task: 'T018', reference: 'hero-races' });
+  if (category || !race) {
+    const { races } = await api('/api/navigation');
+    const record = races.find(item => item.id === id);
+    if (!record) return missing('Races', '/races');
+    heading(category ? category[0].toUpperCase() + category.slice(1) : record.name);
+    main.append(empty('No design entries shown for ' + record.name + '.'));
+    return;
+  }
   heading(race.name, race.path, race.draft);
   const hero = data.raceHeroes.find(record => record.race === id);
   const tiers = new Map();
