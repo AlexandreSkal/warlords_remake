@@ -166,7 +166,7 @@ class World {
 
     void manage_camp() {
         if (!attack_tick || tick_%10 != 0) return;
-        int builder = 0, barracks = 0, shrine = 0, troops = 0;
+        int palace = 0, builder = 0, barracks = 0, shrine = 0, troops = 0;
         for (const auto& e : active) {
             if (e.stats.team != 2) continue;
             if (e.type == "unit") {
@@ -174,12 +174,13 @@ class World {
                 else ++troops;
             } else if (e.type == "barracks") barracks = e.id;
             else if (e.type == "shrine") shrine = e.id;
+            else if (e.type == "palace") palace = e.id;
         }
         if (!builder) {
-            if (barracks) {
-                const auto& queue = buildings.at(barracks).queue;
+            if (palace) {
+                const auto& queue = buildings.at(palace).queue;
                 if (std::find(queue.begin(),queue.end(),Role::Peasant)==queue.end())
-                    train_peasant(barracks,2);
+                    train_peasant(palace,2);
             }
             return;
         }
@@ -404,7 +405,7 @@ private:
             return false;
         auto& site = buildings.at(id);
         bool shrine = find(id)->type == "shrine";
-        if (shrine && peasant) return false;
+        if (peasant != (find(id)->type == "palace")) return false;
         auto resource = shrine ? "crystal" : "metal";
         int gold = peasant ? 10 : 20;
         if (site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
@@ -665,6 +666,7 @@ public:
                 spawn.z100 = free.slots.front().z;
             }
             if (spawn.stats.team == 2 && spawn.stats.role == Role::Peasant) camp = position(spawn);
+            if (spawn.type == "palace") buildings[spawn.id].construction = 0;
             active.push_back(spawn);
         }
         resolve_match();

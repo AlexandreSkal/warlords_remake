@@ -1,7 +1,7 @@
 ---
 id: T064
 title: Train workers at Human keeps and resolve damage from reference stats
-status: todo
+status: in-progress
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T064-keeps
