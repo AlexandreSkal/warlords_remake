@@ -20,7 +20,7 @@ static void march(bool choke) {
     w.step();
     assert(w.move_group(ids,1900,0));
     int arrived=0;
-    for(int tick=1;tick<=1800;++tick) {
+    for(int tick=1;tick<=4200;++tick) {
         w.step();
         clearance(w);
         arrived=0;
@@ -117,10 +117,10 @@ static void late_order() {
         if(before[i].stats.team==1 && before[i].x100>0) assert(w.snapshot()[i].x100>=before[i].x100);
 }
 
-static void crossing(bool vertical,int delay=0) {
+static void crossing(bool vertical,int delay=0,int opening=300,bool block_destination=false) {
     World w;
     std::vector<int> groups[2];
-    for(int z=300;z<=3600;z+=200)
+    for(int z=opening;z<=3600;z+=200)
         for(int side:{-1,1}) w.add_tree(vertical ? nav::Point{side*z,0} : nav::Point{0,side*z});
     for(int i=0;i<50;++i) for(int side:{0,1}) {
         auto stats=human_stats(Role::Knight);
@@ -136,20 +136,26 @@ static void crossing(bool vertical,int delay=0) {
         int dest=side?-2600:2600;
         assert(w.move_group(groups[side],vertical?0:dest,vertical?dest:0));
     }
+    if(block_destination) w.add_tree({3200,-960});
     int arrived[2]{};
-    for(int tick=1;tick<=1800;++tick) {
+    for(int tick=1;tick<=4200;++tick) {
         w.step();
         clearance(w);
         arrived[0]=arrived[1]=0;
+        int in_throat=0;
         for(auto& e:w.snapshot()) {
             auto x=vertical?e.z100:e.x100, z=vertical?e.x100:e.z100;
-            if(std::abs(x)<147) for(int tree=300;tree<=3600;tree+=200)
+            if(std::abs(x)<147) for(int tree=opening;tree<=3600;tree+=200)
                 assert(nav::square(x)+nav::square(std::abs(z)-tree)>=147*147);
+            if(opening==210 && std::abs(x)<=55) {
+                assert(in_throat==0 || in_throat==e.stats.team);
+                in_throat=e.stats.team;
+            }
             int side=e.stats.team-1;
             auto offset=std::abs(x-(side?-2600:2600));
             if(offset<=600 && offset%240==120 && std::abs(z)<=960 && z%240==0) ++arrived[side];
         }
-        if(arrived[0]+arrived[1]==100) {
+        if(block_destination ? arrived[1]==50 : arrived[0]+arrived[1]==100) {
             std::cerr<<"Crossing "<<(vertical?"vertical":"horizontal")<<" complete "<<tick<<" ticks\n";
             return;
         }
@@ -157,4 +163,41 @@ static void crossing(bool vertical,int delay=0) {
     std::cerr<<"Arrived "<<arrived[0]<<" / "<<arrived[1]<<"\n";
     assert(false && "opposing armies stalled");
 }
-int main() { late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
+static void diagonal_crossing() {
+    World w;
+    std::vector<int> groups[2];
+    auto rotate=[](int x,int z) { return nav::Point{(x-z)*707/1000,(x+z)*707/1000}; };
+    for(int z=300;z<=5100;z+=200)
+        for(int side:{-1,1}) w.add_tree(rotate(0,side*z));
+    for(int i=0;i<50;++i) for(int side:{0,1}) {
+        int id=1+i+50*side;
+        Entity unit{id,"unit",0,0,{side+1}};
+        auto p=rotate((side?1:-1)*(1000+200*(i/10)),-900+200*(i%10));
+        unit.x100=p.x;
+        unit.z100=p.z;
+        groups[side].push_back(id);
+        w.schedule(1,unit);
+    }
+    w.step();
+    for(int side:{0,1}) {
+        auto goal=rotate(side?-2600:2600,0);
+        assert(w.move_group(groups[side],goal.x,goal.z));
+    }
+    for(int tick=1;tick<=2400;++tick) {
+        w.step();
+        clearance(w);
+        bool arrived=true;
+        for(const auto& unit:w.snapshot()) {
+            for(int z=300;z<=5100;z+=200) for(int side:{-1,1}) {
+                auto tree=rotate(0,side*z);
+                assert(nav::square(unit.x100-tree.x)+nav::square(unit.z100-tree.z)>=147*147);
+            }
+            auto goal=rotate(unit.stats.team==1?2600:-2600,0);
+            arrived &= nav::square(unit.x100-goal.x)+nav::square(unit.z100-goal.z)<=1550*1550;
+        }
+        if(arrived) { std::cerr<<"Diagonal crossing complete "<<tick<<" ticks\n"; return; }
+    }
+    assert(false && "diagonal crossing stalled");
+}
+
+int main() { diagonal_crossing(); crossing(false,0,210); crossing(false,0,210,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }

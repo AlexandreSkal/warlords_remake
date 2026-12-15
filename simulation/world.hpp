@@ -128,11 +128,12 @@ class World {
 
     struct Order {
         nav::Path path, remaining;
-        uint64_t depart = 0;
+        uint64_t depart = 0, crossing = 0, wait_for = 0;
         Order() = default;
         Order(nav::Path route):path(std::move(route)) {}
     };
     std::map<int,Order> orders;
+    uint64_t crossing_sequence = 0;
     nav::Obstacles trees;
     std::map<int,int> targets;
 
@@ -396,7 +397,16 @@ class World {
         constexpr int speed = 15; // hundredths per tick
         for (auto& unit : active) {
             auto order = orders.find(unit.id);
-            if (order == orders.end() || tick_<order->second.depart) continue;
+            if (order == orders.end()) continue;
+            auto& movement=order->second;
+            if (movement.wait_for) {
+                if (std::any_of(orders.begin(),orders.end(),[&](const auto& entry) {
+                    return entry.second.crossing==movement.wait_for;
+                })) continue;
+                movement.wait_for=0;
+                movement.depart+=tick_;
+            }
+            if (tick_<movement.depart) continue;
             auto dx = order->second.path.front().x - unit.x100;
             auto dz = order->second.path.front().z - unit.z100;
             // Integer octagonal approximation keeps diagonal speed close to axial.
@@ -445,6 +455,8 @@ class World {
                 if (plan.path.empty() && !plan.remaining.empty()) {
                     plan.path=nav::route(next,plan.remaining.front(),obstacles());
                     plan.remaining.pop_front();
+                    // Release the lane once the unit reaches the exit flank.
+                    if (plan.remaining.size()<=1) plan.crossing=0;
                 }
                 if (plan.path.empty()) orders.erase(order);
             }
@@ -702,9 +714,10 @@ private:
         });
         for(auto it=marches.begin(); it!=marches.end(); ++it) {
             if(it->team==march.team) continue;
-            auto a=nav::passing_lane(it->start,it->goal,march.start,terrain);
-            auto b=nav::passing_lane(march.start,march.goal,it->start,terrain);
-            if(a.empty() || b.empty() || nav::distance2(a.front(),b[1])>400*400) continue;
+            bool single_a=false, single_b=false;
+            auto a=nav::passing_lane(it->start,it->goal,march.start,terrain,single_a);
+            auto b=nav::passing_lane(march.start,march.goal,it->start,terrain,single_b);
+            if(a.empty() || b.empty() || single_a!=single_b || nav::distance2(a.front(),b[1])>400*400) continue;
             // Never pull units already beyond the entrance back into the queue.
             auto axis=a[1];
             if (std::any_of(it->ids.begin(),it->ids.end(),[&](int id){
@@ -712,7 +725,7 @@ private:
                 return (p.x-a.front().x)*(axis.x-a.front().x)+(p.z-a.front().z)*(axis.z-a.front().z)>0;
             })) continue;
             std::map<int,Order> plans;
-            auto stage=[&](const March& group,const nav::Path& lane) {
+            auto stage=[&](const March& group,const nav::Path& lane, bool waits) {
                 auto ids=group.ids;
                 for(int id:ids) if(!orders.contains(id) || !find(id) || targets.contains(id)) return false;
                 auto distance=[&](int id){return nav::distance2(position(*find(id)),lane.front());};
@@ -726,11 +739,16 @@ private:
                     plan.remaining.pop_front();
                     plan.remaining.push_back(group.slots[i]);
                     // Two unit diameters of headway at 15 hundredths per tick.
-                    plan.depart=tick_+16*i;
+                    plan.depart=(waits ? 0 : tick_)+16*i;
+                    if (single_a) {
+                        if (waits) plan.wait_for=crossing_sequence+1;
+                        else plan.crossing=crossing_sequence+1;
+                    }
                 }
                 return true;
             };
-            if(!stage(*it,a) || !stage(march,b)) continue;
+            if(!stage(*it,a,false) || !stage(march,b,single_a)) continue;
+            if (single_a) ++crossing_sequence;
             for(auto& [id,plan]:plans) orders[id]=std::move(plan);
             marches.erase(it);
             return;

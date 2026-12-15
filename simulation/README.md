@@ -93,6 +93,7 @@ with a single opening, first horizontally and then vertically. Explicit
 movement orders isolate navigation from attack behavior. A separate
 battle enables combat in the same opening. The two-way planner stages
 large converging orders on right-hand paths with 16 ticks of headway.
-It needs aligned obstacle edges, space for two lanes and clear exit flanks.
+It recognizes aligned edges on cardinal and 45-degree routes with clear exit flanks.
+Single-file traffic waits until the preceding formation reaches the exit flank.
 Other geography falls back to ordinary navigation. A formation that has
 entered the gate keeps its progress when a new order arrives.
