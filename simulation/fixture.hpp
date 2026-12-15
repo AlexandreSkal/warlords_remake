@@ -82,6 +82,10 @@ inline World load_scene(const std::string& text, bool play_match = true) {
                 return row[key].asInt();
             };
             stats.team = stat("team",stats.team);
+            const auto name = row.get("name","Knight");
+            if (name == "Peasant") stats.role = Role::Peasant;
+            else if (name == "Black Mage") stats.role = Role::BlackMage;
+            else if (name != "Knight") throw std::invalid_argument("Unknown Human unit name");
             stats.max_hp = stat("hp",stats.max_hp);
             stats.damage = stat("damage",stats.damage);
             stats.period = stat("period",stats.period);
