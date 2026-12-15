@@ -19,6 +19,31 @@ inline World load_scene(const std::string& text) {
         throw std::invalid_argument("Expected entities array");
 
     World world;
+    const std::set<std::string> kinds{"gold","stone","metal","crystal"};
+    if (doc.isMember("resources")) {
+        const auto& resources = doc["resources"];
+        if (!resources.isObject()) throw std::invalid_argument("Expected resources object");
+        for (const auto& kind : resources.getMemberNames()) {
+            auto& count = resources[kind];
+            if (!kinds.contains(kind) || count.type() != Json::intValue || !count.isInt() || count.asInt()<0)
+                throw std::invalid_argument("Invalid resource " + kind);
+            world.credit(kind,count.asInt());
+        }
+    }
+    if (doc.isMember("deposits")) {
+        if (!doc["deposits"].isArray()) throw std::invalid_argument("Expected deposits array");
+        for (const auto& d : doc["deposits"]) {
+            if (!d.isObject() || !d["kind"].isString() || !kinds.contains(d["kind"].asString()))
+                throw std::invalid_argument("Invalid deposit kind");
+            for (auto field : {"amount","x","z"})
+                if (d[field].type() != Json::intValue || !d[field].isInt())
+                    throw std::invalid_argument("Expected integer deposit field");
+            int x = d["x"].asInt(), z = d["z"].asInt(), amount = d["amount"].asInt();
+            if (x < -18 || x > 18 || z < -18 || z > 18 || amount <= 0)
+                throw std::invalid_argument("Invalid deposit coordinates or amount");
+            world.add_deposit(d["kind"].asString(),{100*x,100*z},amount);
+        }
+    }
     if (doc.isMember("trees100")) {
         if (!doc["trees100"].isArray()) throw std::invalid_argument("Expected tree array");
         for (const auto& tree : doc["trees100"]) {

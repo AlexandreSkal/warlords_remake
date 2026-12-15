@@ -1,0 +1,223 @@
+extends CanvasLayer
+
+const Models = preload("res://visuals/models.gd")
+const COLORS = {"gold":"ffcc53", "stone":"c9d4df", "metal":"ff9972", "crystal":"c5a1ff"}
+var counters = {}
+var deposits = []
+var status := Label.new()
+var map
+var ghost
+var placing = ""
+var focus := 0
+var recruit_button: Button
+
+func panel():
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 18)
+	var background = StyleBoxFlat.new()
+	background.bg_color = Color("102435ed")
+	background.set_corner_radius_all(10)
+	background.content_margin_left = 16
+	background.content_margin_right = 16
+	background.content_margin_top = 9
+	background.content_margin_bottom = 9
+	var frame = PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", background)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(row)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
+	return row
+
+func _ready():
+	map = get_parent()
+	var row = panel()
+	row.get_parent().position = Vector2(14,14)
+	for kind in COLORS:
+		var label = Label.new()
+		label.modulate = Color(COLORS[kind])
+		label.add_theme_font_size_override("font_size",16)
+		row.add_child(label)
+		counters[kind] = label
+	var footer = panel()
+	footer.get_parent().set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	footer.get_parent().grow_vertical = Control.GROW_DIRECTION_BEGIN
+	footer.get_parent().position += Vector2(14,-14)
+	status.add_theme_font_size_override("font_size",14)
+	action_button(footer," B  Barracks ",begin.bind("barracks"))
+	action_button(footer," H  Shrine ",begin.bind("shrine"))
+	recruit_button = action_button(footer," T  Train ",train)
+	footer.add_child(status)
+	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
+	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func restart():
+	focus = 0
+	cancel()
+	for node in deposits:
+		node.free()
+	deposits.clear()
+	for row in map.sim.deposits():
+		var node = Node3D.new()
+		map.add_child(node)
+		node.position = Vector3(row[1],0,row[2])
+		Models.ring(node,0.86,0.75,0.14,Vector3.ZERO,"594736",8)
+		for i in 5:
+			var offset = Vector3(0.36,0.12,0).rotated(Vector3.UP, i*TAU/5)
+			var gem = Models.ring(node,0.29,0.14,0.42 + 0.15*(i%3),offset,COLORS[row[0]],5)
+			gem.rotation.z = 0.15 * (i-2)
+		var label = Label3D.new()
+		label.name = "Stock"
+		label.position.y = 1.12
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.fixed_size = true
+		label.pixel_size = 0.0018
+		label.font_size = 22
+		label.outline_size = 8
+		label.modulate = Color(COLORS[row[0]])
+		node.add_child(label)
+		deposits.append(node)
+	status.text = "Build 50 gold + 30 stone  ·  Right-click deposits to gather"
+	refresh()
+
+func refresh():
+	update_sites()
+	var wallet = map.sim.economy()
+	for kind in counters:
+		counters[kind].text = "%s  %d" % [kind.capitalize(),wallet[kind]]
+	var rows = map.sim.deposits()
+	for i in rows.size():
+		deposits[i].visible = rows[i][3] > 0
+		deposits[i].get_node("Stock").text = "%s  %d" % [rows[i][0].capitalize(), rows[i][3]]
+
+func gather(point):
+	for i in deposits.size():
+		var node = deposits[i]
+		var center = map.camera.unproject_position(node.position + Vector3.UP*0.4)
+		var radius = center.distance_to(map.camera.unproject_position(node.position + Vector3.UP*0.4 + map.camera.basis.x))
+		if not node.visible or center.distance_to(point) > radius:
+			continue
+		if map.selected.is_empty():
+			status.text = "Select a blue unit first"
+		else:
+			var count := 0
+			for actor in map.selected:
+				if map.sim.gather(int(actor.name),i):
+					count += 1
+			status.text = "Gathering %s  ·  %d assigned" % [map.sim.deposits()[i][0], count] if count else "No route to deposit"
+		return true
+	return false
+
+func action_button(row, title, action):
+	var button = Button.new()
+	button.text = title
+	button.focus_mode = Control.FOCUS_NONE
+	button.add_theme_font_size_override("font_size",14)
+	button.pressed.connect(action)
+	row.add_child(button)
+	return button
+
+func begin(kind):
+	if map.sim.economy().gold < 50 or map.sim.economy().stone < 30:
+		status.text = "Need 50 gold and 30 stone"
+		return
+	placing = kind
+	ghost.visible = true
+	status.text = "Place " + kind + "  ·  Left click to build  ·  Esc to cancel"
+	preview(map.get_viewport().get_mouse_position())
+
+func cancel():
+	placing = ""
+	ghost.visible = false
+
+func ground(point):
+	return Plane(Vector3.UP,0).intersects_ray(map.camera.project_ray_origin(point),map.camera.project_ray_normal(point))
+
+func preview(point):
+	var p = ground(point)
+	if p == null:
+		return
+	ghost.position = p + Vector3.UP * 0.12
+	var allowed = map.sim.can_build(placing,roundi(p.x*100),roundi(p.z*100))
+	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
+
+func handle(event):
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_T: train()
+			KEY_B: begin("barracks")
+			KEY_H: begin("shrine")
+			KEY_ESCAPE:
+				cancel()
+				status.text = "Placement cancelled"
+	if placing.is_empty():
+		return false
+	if event is InputEventMouseMotion:
+		preview(event.position)
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			cancel()
+			status.text = "Placement cancelled"
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			var p = ground(event.position)
+			if p != null and map.sim.build(placing,roundi(p.x*100),roundi(p.z*100)):
+				status.text = "Building " + placing
+				cancel()
+			else:
+				status.text = "Site blocked  ·  Choose open ground"
+		else:
+			return false
+	return true
+
+func update_sites():
+	var sites = map.sim.sites()
+	recruit_button.visible = sites.has(focus)
+	for id in sites:
+		var actor = map.actors.get_node_or_null(str(id))
+		if not actor:
+			continue
+		var ticks = sites[id][0]
+		actor.scale.y = 1.0 - 0.85 * ticks / 80.0
+		var badge = actor.get_node("Badge")
+		badge.text = actor.get_meta("kind").capitalize()
+		badge.modulate = Color("ffe891") if focus == id else Color.WHITE
+		if focus == id:
+			recruit_button.text = " T  Soldier  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Adept  ·  20 gold + 10 crystal "
+			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
+		if sites[id][1] > 0:
+			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
+			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
+		if ticks:
+			badge.text += "  %d%%" % (100 - ceili(ticks * 1.25))
+
+func select_site(point):
+	focus = 0
+	status.text = "Build 50 gold + 30 stone"
+	var best = INF
+	for id in map.sim.sites():
+		var actor = map.actors.get_node_or_null(str(id))
+		if not actor:
+			continue
+		var base = map.camera.unproject_position(actor.position)
+		var top = map.camera.unproject_position(actor.position + Vector3.UP * actor.scale.y * 2.1)
+		var radius = base.distance_to(map.camera.unproject_position(actor.position + map.camera.basis.x * 1.6))
+		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point,base,top))
+		if distance < radius and distance < best:
+			focus = id
+			best = distance
+	update_sites()
+
+func train():
+	if not focus:
+		status.text = "Select a barracks or shrine first"
+		return
+	if map.sim.train(focus):
+		status.text = "Recruit queued"
+	elif map.sim.sites()[focus][0]:
+		status.text = "Construction in progress"
+	elif map.sim.sites()[focus][1] >= 5:
+		status.text = "Queue full"
+	else:
+		status.text = "Insufficient resources"
+	refresh()

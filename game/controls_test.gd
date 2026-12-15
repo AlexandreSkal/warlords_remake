@@ -12,6 +12,8 @@ func click(button, point):
 	mouse(button, point, false)
 
 func _initialize():
+	root.content_scale_size = Vector2i(960,540)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	var scene = load("res://main.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame

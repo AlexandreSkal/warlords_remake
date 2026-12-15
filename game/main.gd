@@ -5,6 +5,7 @@ const TICK_US = 50000
 var sim = WarlordsSimulation.new()
 var actors = Node3D.new()
 var remainder_us := 0
+var economy = preload("res://economy.gd").new()
 var camera: Camera3D
 var home: Vector3
 var initial_zoom: float
@@ -24,6 +25,8 @@ func _ready():
 	home = camera.position
 	initial_zoom = camera.size
 	add_child(actors)
+	economy.name = "Economy"
+	add_child(economy)
 	reset()
 
 func reset():
@@ -41,6 +44,8 @@ func reset():
 	for actor in actors.get_children():
 		actor.free()
 
+	economy.restart()
+
 func _unhandled_key_input(event):
 	if event.is_action_pressed("ui_accept"):
 		reset()
@@ -53,6 +58,8 @@ func _process(delta):
 	var motion = right * direction.x + right.cross(Vector3.UP) * direction.y
 	var offset = camera.position - home + motion.limit_length() * delta * camera.size
 	camera.position = home + offset.clamp(Vector3(-18,0,-18), Vector3(18,0,18))
+	if not economy.placing.is_empty():
+		economy.preview(get_viewport().get_mouse_position())
 	advance(roundi(delta * 1000000))
 
 func advance(elapsed_us: int):
@@ -69,7 +76,7 @@ func advance(elapsed_us: int):
 		var actor = actors.get_node_or_null(str(row[0]))
 		if not actor:
 			var enemy = row[4] > 1
-			actor = Models.create(row[1], enemy)
+			actor = Models.create(row[1], enemy, row[7])
 			if row[1] == "unit":
 				actor.set_meta("enemy", enemy)
 				actor.add_child(Models.health_bar(enemy, row[6]))
@@ -95,6 +102,8 @@ func advance(elapsed_us: int):
 			actor.free()
 	position_bars()
 
+	economy.refresh()
+
 func position_bars():
 	for actor in actors.get_children():
 		var bar = actor.get_node_or_null("Health")
@@ -108,6 +117,8 @@ func order_move(point: Vector2):
 		for actor in selected:
 			sim.attack(int(actor.name), int(enemy.name))
 		return
+	if economy.gather(point):
+		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target == null:
 		return
@@ -118,6 +129,8 @@ func order_move(point: Vector2):
 		sim.move_group(ids, roundi(target.x * 100), roundi(target.z * 100))
 
 func _unhandled_input(event):
+	if economy.handle(event):
+		return
 	if event is InputEventMouseMotion and dragging:
 		var area = Rect2(drag_start, event.position - drag_start).abs()
 		box.position = area.position
@@ -167,5 +180,11 @@ func select_units(point: Vector2):
 		var actor = pick_unit(point, false)
 		if actor:
 			selected.append(actor)
+	if area.size.length() <= 5 and selected.is_empty():
+		economy.select_site(point)
+	else:
+		economy.focus = 0
+		economy.status.text = "Right-click a deposit to gather"
+		economy.update_sites()
 	for actor in selected:
 		actor.get_node("Selected").visible = true

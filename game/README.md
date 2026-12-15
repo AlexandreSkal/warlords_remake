@@ -24,7 +24,7 @@ Press Enter to reset. Each tick is 50 ms. Close Godot before rebuilding.
 The build uses godot-cpp godot-4.5-stable at e83fd0904c13356ed1d4c3d09f8bb9132bdc6b77
 in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).
 It stages content/prototype/scene.json in game/bin. Rebuild after fixture changes.
-The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp].
+The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp, adept].
 See simulation/README.md for standalone commands.
 
 ## Desktop verification
@@ -38,7 +38,7 @@ missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
 Expect two blue units, one red opponent and a tower with a gold flag, visible above the terrain.
-Press Enter twice. Each reset should return to exactly four models after
+Press Enter twice. Each reset should return to exactly four actors and four deposits after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -70,3 +70,19 @@ use nearby free slots within ±18 world units. If no route exists, the previous
 order remains active.
 Rebuild with game/verify.sh after updating the native simulation, then
 relaunch Godot. A running instance retains its previously loaded extension.
+
+## Economy
+
+Select blue units and right-click a labeled deposit. Up to four workers can
+gather at one deposit. Each adds 10 per second after arrival until redirected
+or depleted. No return trip is required. The opening stock supports a first
+building and recruit.
+
+- Press B for a barracks or H for a shrine. Each costs 50 gold and 30 stone.
+  Click a green location. A red footprint is blocked. Esc or right-click cancels.
+- Construction is automatic and takes four seconds. Select the building
+  and press T or click its recruitment button. The starting tower is neutral.
+- Barracks train soldiers for 20 gold and 10 metal. Shrines train purple-crested
+  adepts for 20 gold and 10 crystal. Adepts have longer reach and less health.
+- Each site queues up to five recruits, three seconds each. Clear an exit
+  if a completed recruit cannot spawn. Enter resets all progress.

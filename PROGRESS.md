@@ -25,16 +25,17 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T058.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T059.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  Phase 2 started. Two blue units can fight a red opponent with health, retaliation and death. Movement and formation tests still pass. No open tasks.
+  Phase 2 started. The prototype supports gathering four resources, constructing barracks and shrines, recruiting units and fighting the red opponent. No open tasks.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
+| T059 | Verified gathering, construction, both recruitment queues and reserved worker access. |
 | T058 | Verified basic combat, damage feedback, death and reset in the simulation and desktop demo. |
 | T057 | Verified collision avoidance and formation movement across 100 group orders and desktop input. |
 | T056 | Phase 2 desktop controls and fixed-point unit movement verified. |
@@ -92,7 +93,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Suggested next Phase 2 work: resource gathering and building production. Larger crowds and congested choke points still need stress testing.
+Suggested next Phase 2 work: opponent behavior and match victory conditions. Larger crowds and congested choke points still need stress testing.
 
 Other backlog items
 

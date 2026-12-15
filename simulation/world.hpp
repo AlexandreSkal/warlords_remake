@@ -19,12 +19,82 @@ struct Entity {
     Stats stats;
     int hp;
     uint64_t ready = 0;
+    bool adept = false;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {}
     bool operator==(const Entity&) const = default;
 };
 
+struct Deposit {
+    std::string kind;
+    nav::Point location;
+    int left;
+};
+
+struct Site {
+    int construction = 80;
+    int queued = 0, remaining = 0;
+};
+
 class World {
+    int64_t next_id = 1;
+    std::map<int,Site> buildings;
+
+    bool spawn_recruit(const Entity& site) {
+        if (next_id > INT32_MAX) return false;
+        auto blocked = obstacles(-1);
+        auto origin = position(site);
+        for (auto delta : {nav::Point{0,300},{300,0},{-300,0},{0,-300},
+                           {210,210},{-210,210},{210,-210},{-210,-210}}) {
+            nav::Point p{origin.x+delta.x,origin.z+delta.z};
+            if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
+            Stats stats;
+            if (site.type == "shrine") stats = {1,75,15,20,450};
+            Entity unit{int(next_id++),"unit",0,0,stats};
+            unit.adept = site.type == "shrine";
+            unit.x100 = p.x;
+            unit.z100 = p.z;
+            active.push_back(unit);
+            return true;
+        }
+        return false;
+    }
+
+    void produce() {
+        for (auto& [id,site] : buildings) {
+            if (site.construction) {
+                --site.construction;
+                continue;
+            }
+            if (!site.queued) continue;
+            if (site.remaining) --site.remaining;
+            if (!site.remaining && spawn_recruit(*find(id))) {
+                --site.queued;
+                if (site.queued) site.remaining = 60;
+            }
+        }
+    }
+
+    struct Job { size_t node; nav::Point spot; int worked = 0; };
+    std::vector<Deposit> nodes;
+    std::map<int,Job> jobs;
+    std::map<std::string,int64_t> stock;
+
+    void harvest() {
+        for (auto& [id,job] : jobs) {
+            auto& node = nodes[job.node];
+            auto* worker = find(id);
+            if (!worker || orders.contains(id) || !node.left ||
+                nav::distance2(position(*worker),node.location) > 150*150) continue;
+            if (++job.worked < 20) continue;
+            job.worked = 0;
+            int amount = std::min(10,node.left);
+            stock[node.kind] += amount;
+            node.left -= amount;
+        }
+        std::erase_if(jobs,[&](const auto& entry) { return !nodes[entry.second.node].left; });
+    }
+
     uint64_t tick_ = 0;
     std::multimap<uint64_t, Entity> pending;
     std::vector<Entity> active;
@@ -91,6 +161,7 @@ class World {
         std::erase_if(active,[&](const Entity& e) {
             if (e.hp > 0) return false;
             orders.erase(e.id);
+            jobs.erase(e.id);
             return true;
         });
     }
@@ -102,7 +173,7 @@ class World {
     nav::Obstacles obstacles(int mover = 0) const {
         auto result = trees;
         for (const auto& e : active) {
-            if (e.type == "building") result.push_back({position(e), 257});
+            if (e.type != "unit") result.push_back({position(e), 257});
             else if (mover && e.id != mover) result.push_back({position(e), 110});
         }
         return result;
@@ -191,12 +262,88 @@ class World {
     }
 
 public:
+    const auto& sites() const { return buildings; }
+    void credit(const std::string& kind, int amount) { stock[kind] += amount; }
+
+    bool train(int id) {
+        if (!buildings.contains(id)) return false;
+        auto& site = buildings.at(id);
+        auto resource = find(id)->type == "shrine" ? "crystal" : "metal";
+        if (site.construction || site.queued >= 5 || balance("gold") < 20 ||
+            balance(resource) < 10 || next_id > INT32_MAX) return false;
+        stock["gold"] -= 20;
+        stock[resource] -= 10;
+        if (!site.queued) site.remaining = 60;
+        ++site.queued;
+        return true;
+    }
+
+    bool can_build(const std::string& kind, int x, int z) const {
+        if ((kind != "barracks" && kind != "shrine") || balance("gold") < 50 ||
+            balance("stone") < 30 || next_id > INT32_MAX ||
+            x < -1600 || x > 1600 || z < -1600 || z > 1600) return false;
+        nav::Point p{x,z};
+        for (const auto& e : active)
+            if (nav::distance2(p,position(e)) < nav::square(e.type == "unit" ? 257 : 405)) return false;
+        for (auto tree : trees)
+            if (nav::distance2(p,tree.center) < 300*300) return false;
+        for (const auto& [id,job] : jobs)
+            if (nav::distance2(p,job.spot) < 257*257) return false;
+        for (const auto& node : nodes)
+            if (node.left && nav::distance2(p,node.location) < 300*300) return false;
+        return true;
+    }
+
+    bool build(const std::string& kind, int x, int z) {
+        if (!can_build(kind,x,z)) return false;
+        stock["gold"] -= 50;
+        stock["stone"] -= 30;
+        int id = int(next_id++);
+        Entity site{id,kind,0,0};
+        site.x100 = x;
+        site.z100 = z;
+        active.push_back(site);
+        buildings.emplace(id,Site{});
+        return true;
+    }
+
+    void add_deposit(std::string kind, nav::Point location, int amount) {
+        nodes.push_back({kind,location,amount});
+    }
+    const auto& deposits() const { return nodes; }
+    int64_t balance(const std::string& kind) const {
+        return stock.contains(kind) ? stock.at(kind) : 0;
+    }
+
+    bool gather(int id, size_t index) {
+        auto* worker = find(id);
+        if (!worker || worker->type != "unit" || worker->stats.team != 1 ||
+            index >= nodes.size() || nodes[index].left <= 0) return false;
+        auto p = nodes[index].location;
+        if (jobs.contains(id) && jobs.at(id).node == index) return true;
+        auto blocked = obstacles(id);
+        for (auto& [other, job] : jobs)
+            if (other != id) blocked.push_back({job.spot,110});
+        for (auto offset : {nav::Point{-130,0},{0,130},{130,0},{0,-130}}) {
+            nav::Point spot{p.x+offset.x,p.z+offset.z};
+            if (!nav::inside(spot) || !nav::clear(spot,spot,blocked)) continue;
+            auto path = nav::route(position(*worker),spot,blocked);
+            if (path.empty()) continue;
+            targets.erase(id);
+            orders[id] = std::move(path);
+            jobs[id] = {index,spot};
+            return true;
+        }
+        return false;
+    }
+
     bool attack(int id, int victim) {
         auto* a = find(id);
         auto* b = find(victim);
         if (!a || !b || a->type != "unit" || b->type != "unit" ||
             a->stats.team == b->stats.team) return false;
         orders.erase(id);
+        jobs.erase(id);
         targets[id] = victim;
         return true;
     }
@@ -208,6 +355,7 @@ public:
             if (entity.id == id && entity.type == "unit") {
                 auto path = nav::route(position(entity), {x100,z100}, obstacles());
                 if (path.empty()) return false;
+                jobs.erase(id);
                 targets.erase(id);
                 orders[id] = std::move(path);
                 return true;
@@ -218,7 +366,7 @@ public:
 
     bool move_group(const std::vector<int>& ids, int x, int z) {
         if (!plan_group(ids,x,z)) return false;
-        for (int id : ids) targets.erase(id);
+        for (int id : ids) { targets.erase(id); jobs.erase(id); }
         return true;
     }
 
@@ -278,6 +426,7 @@ public:
 
     void schedule(uint64_t tick, Entity entity) {
         if (tick <= tick_) return;
+        next_id = std::max(next_id,int64_t(entity.id)+1);
         pending.emplace(tick, entity);
     }
 
@@ -286,6 +435,8 @@ public:
         pursue();
         advance_units();
         combat();
+        harvest();
+        produce();
         while (!pending.empty() && pending.begin()->first == tick_) {
             active.push_back(pending.begin()->second);
             pending.erase(pending.begin());
