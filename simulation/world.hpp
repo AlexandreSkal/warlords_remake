@@ -32,11 +32,46 @@ struct Deposit {
 
 struct Site {
     int construction = 80;
+    int queued = 0, remaining = 0;
 };
 
 class World {
     int64_t next_id = 1;
     std::map<int,Site> buildings;
+
+    bool spawn_recruit(const Entity& site) {
+        if (next_id > INT32_MAX) return false;
+        auto blocked = obstacles(-1);
+        auto origin = position(site);
+        for (auto delta : {nav::Point{0,300},{300,0},{-300,0},{0,-300},
+                           {210,210},{-210,210},{210,-210},{-210,-210}}) {
+            nav::Point p{origin.x+delta.x,origin.z+delta.z};
+            if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
+            Stats stats;
+            if (site.type == "shrine") stats = {1,75,15,20,450};
+            Entity unit{int(next_id++),"unit",0,0,stats};
+            unit.x100 = p.x;
+            unit.z100 = p.z;
+            active.push_back(unit);
+            return true;
+        }
+        return false;
+    }
+
+    void produce() {
+        for (auto& [id,site] : buildings) {
+            if (site.construction) {
+                --site.construction;
+                continue;
+            }
+            if (!site.queued) continue;
+            if (site.remaining) --site.remaining;
+            if (!site.remaining && spawn_recruit(*find(id))) {
+                --site.queued;
+                if (site.queued) site.remaining = 60;
+            }
+        }
+    }
 
     struct Job { size_t node; int worked = 0; };
     std::vector<Deposit> nodes;
@@ -228,6 +263,19 @@ public:
     const auto& sites() const { return buildings; }
     void credit(const std::string& kind, int amount) { stock[kind] += amount; }
 
+    bool train(int id) {
+        if (!buildings.contains(id)) return false;
+        auto& site = buildings.at(id);
+        auto resource = find(id)->type == "shrine" ? "crystal" : "metal";
+        if (site.construction || site.queued >= 5 || balance("gold") < 20 ||
+            balance(resource) < 10 || next_id > INT32_MAX) return false;
+        stock["gold"] -= 20;
+        stock[resource] -= 10;
+        if (!site.queued) site.remaining = 60;
+        ++site.queued;
+        return true;
+    }
+
     bool can_build(const std::string& kind, int x, int z) const {
         if ((kind != "barracks" && kind != "shrine") || balance("gold") < 50 ||
             balance("stone") < 30 || next_id > INT32_MAX ||
@@ -372,7 +420,7 @@ public:
         advance_units();
         combat();
         harvest();
-        for (auto& [id,site] : buildings) if (site.construction) --site.construction;
+        produce();
         while (!pending.empty() && pending.begin()->first == tick_) {
             active.push_back(pending.begin()->second);
             pending.erase(pending.begin());

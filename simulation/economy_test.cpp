@@ -50,4 +50,45 @@ int main() {
     assert(w.sites().at(10).construction == 1);
     w.step();
     assert(w.sites().at(10).construction == 0);
+    assert(!w.train(9) && !w.train(10));
+    w.credit("metal",30);
+    assert(w.train(10) && w.train(10));
+    assert(w.balance("gold") == 10 && w.balance("metal") == 10);
+    assert(!w.train(10));
+    run(w,59);
+    assert(w.snapshot().size() == 3);
+    w.step();
+    auto recruit = w.snapshot().back();
+    assert(recruit.id == 11 && recruit.type == "unit" && recruit.stats.team == 1);
+    assert(nav::square(recruit.x100)+nav::square(recruit.z100+500) >= 257*257);
+    run(w,60);
+    auto second = w.snapshot().back();
+    assert(second.id == 12 && w.sites().at(10).queued == 0);
+    assert(nav::square(recruit.x100-second.x100)+nav::square(recruit.z100-second.z100) >= 110*110);
+    assert(w.move_group({11,12},500,500));
+    w.credit("gold",80);
+    w.credit("crystal",10);
+    assert(w.build("shrine",-600,-500));
+    assert(!w.train(13));
+    run(w,80);
+    assert(w.train(13));
+    run(w,60);
+    assert(w.snapshot().back().stats.range100 == 450 && w.balance("crystal") == 0);
+
+    w.reset();
+    w.credit("gold",70);
+    w.credit("metal",10);
+    w.credit("stone",30);
+    assert(w.build("barracks",0,0));
+    run(w,80);
+    int next = 2;
+    for (auto p : {nav::Point{0,3},{3,0},{-3,0},{0,-3},{2,2},{-2,2},{2,-2},{-2,-2}})
+        w.schedule(81,{next++,"unit",p.x,p.z});
+    w.step();
+    assert(w.train(1));
+    run(w,65);
+    assert(w.sites().at(1).queued == 1 && w.snapshot().size() == 9);
+    assert(w.move_to(2,0,600));
+    run(w,30);
+    assert(w.snapshot().size() == 10 && w.sites().at(1).queued == 0);
 }
