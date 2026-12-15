@@ -72,6 +72,40 @@ class Limit(unittest.TestCase):
         self.assertIn('claude session 75%', guard.reached({'codex': {'5h': 1}, 'claude': {'session': 75}}, 60))
 
 
+class StopAt(unittest.TestCase):
+    def test_deadline_is_the_next_time_of_day(self):
+        import datetime as dt
+        evening = dt.datetime(2026, 12, 14, 18, 0)
+        self.assertEqual(guard.next_time('05:00', evening), dt.datetime(2026, 12, 15, 5, 0))
+        self.assertEqual(guard.next_time('05:00', dt.datetime(2026, 12, 15, 4, 30)), dt.datetime(2026, 12, 15, 5, 0))
+        self.assertEqual(guard.next_time('05:00', dt.datetime(2026, 12, 15, 5, 0)), dt.datetime(2026, 12, 16, 5, 0))
+
+    def test_rejects_a_bad_time(self):
+        for text in ('5', '25:00', '05:60', 'x'):
+            with self.assertRaises(ValueError):
+                guard.next_time(text)
+
+    def test_stops_the_command_at_the_deadline(self):
+        started = time.monotonic()
+        code = guard.run([sys.executable, '-c', 'import time; time.sleep(30)'], 100, 0.1,
+                         lambda: {'codex': {'5h': 1}}, deadline=time.time() + 0.5)
+        self.assertEqual(code, guard.STOPPED)
+        self.assertLess(time.monotonic() - started, 10)
+
+    def test_does_not_start_past_the_deadline(self):
+        with mock.patch.object(guard.subprocess, 'Popen') as popen:
+            self.assertEqual(guard.run(['x'], 100, 1, lambda: {'codex': {'5h': 1}}, deadline=time.time() - 1),
+                             guard.STOPPED)
+        popen.assert_not_called()
+
+    def test_command_line_passes_the_stop_time(self):
+        with mock.patch.object(guard, 'run', return_value=0) as run, \
+                mock.patch.object(guard, 'next_time', return_value=guard.datetime.datetime(2030, 1, 1, 5)) as at:
+            guard.main(['run', '--stop-at', '05:00', '--', 'x'])
+        at.assert_called_once_with('05:00')
+        self.assertEqual(run.call_args.kwargs['deadline'], guard.datetime.datetime(2030, 1, 1, 5).timestamp())
+
+
 class Run(unittest.TestCase):
     def test_does_not_start_over_the_limit(self):
         with mock.patch.object(guard.subprocess, 'Popen') as popen:

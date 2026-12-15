@@ -58,8 +58,8 @@ Portuguese in your final message; files and commits are in English.
 
 ## Limits
 
-- The usage guard ends this run when Codex reaches 60%. Commit often so a
-  stop loses little.
+- The usage guard ends this run when Codex reaches 100% of its limit or
+  at 05:00. Commit often so a stop loses little.
 - Never read `.env` or secret files; never write tokens or passwords into
   files. Task files are public on the LAN.
 - Do not change `AGENTS.md` rules, profiles or this file.

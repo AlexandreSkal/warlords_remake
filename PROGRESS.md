@@ -22,8 +22,9 @@ a task or milestone finishes. Newest entries first.
 - **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
   implements and reviews; Claude is not used for Warlords. The Windows
   scheduled task "Warlords Codex coordinator" starts
-  `agents/runner/codex-coordinator.sh` every hour; the usage guard stops
-  it at 60% of the Codex limit.
+  `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
+  at 05:00 every day and at 100% of the Codex limit, then continues on the
+  next run.
 - **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036.
   Open: T033 (in review, gates still to run), T023 balance views (last
   round, stopped at the usage limit; owner decision pending on hero share

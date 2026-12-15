@@ -83,7 +83,8 @@ Front matter fields (see `tasks/TEMPLATE.md`) drive review:
 
 Run Codex and the critics through the usage guard. It stops them when Codex
 or Claude reaches 60% of a usage window (exit code 75). `--agents codex`
-watches only Codex (profile-2):
+watches only Codex and `--stop-at HH:MM` ends the command at that time
+(profile-2 uses `--agents codex --limit 100 --stop-at 05:00`):
 
     python agents/runner/usage_guard.py status
     python agents/runner/usage_guard.py run --limit 60 -- codex exec ...
