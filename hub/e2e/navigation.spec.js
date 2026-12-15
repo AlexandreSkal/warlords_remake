@@ -42,3 +42,10 @@ test('tree remembers collapsed branches and reveals the current route', async ({
   await page.goto('/design/vision');
   await expect(page.locator('h1')).toHaveText('Vision');
 });
+
+test('reference-only tech trees have an empty state and unknown races stay missing', async ({ page }) => {
+  await page.goto('/races/minotaurs/tech-tree');
+  await expect(page.locator('h1')).toHaveText('Minotaurs tech tree');
+  await page.goto('/races/unknown/tech-tree');
+  await expect(page.locator('h1')).toHaveText('Page not found');
+});

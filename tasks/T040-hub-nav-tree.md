@@ -1,7 +1,7 @@
 ---
 id: T040
 title: "Hub UX: collapsible navigation tree with Game and Studio as top levels"
-status: changes
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T040-hub-nav-tree
@@ -96,8 +96,16 @@ Studio
 - public/index.html, components/nav.js and navigation.js, bootstrap.js, routes.js, pages/race.js and game-ui.js, style.css. Updated e2e/navigation.spec.js and fixtures/reference/tech-tree.json. Red waiting for Game button, green 2 passed including keyboard, persistence and 375px. Home migration link filtered in bootstrap because home.js is outside scope.
 - Windows unit 102 passed, 3 skipped. Playwright 105 passed, 2 skipped. Content 10 files, zero errors or warnings.
 
+### Revision 1
+
+server/index.js exposes design IDs. components/nav.js returns navigation data to bootstrap.js for reference-only tech tree routing. e2e/navigation.spec.js received Page not found for Minotaurs before the fix, then passed. Windows unit 102 passed (3 skipped), e2e 106 passed (2 skipped), content clean.
+
 ## Review
 
-### Reviewer (Codex) 1
+#### Revision 1
+
+server/index.js exposes design IDs. components/nav.js returns navigation data to bootstrap.js for reference-only tech tree routing. e2e/navigation.spec.js received Page not found for Minotaurs before the fix, then passed. Windows unit 102 passed (3 skipped), e2e 106 passed (2 skipped), content clean.
+
+## Reviewer (Codex) 1
 
 1. hub/public/components/nav.js:31 exposes Tech tree for reference-only races but pages/tech-tree.js:111 returns missing. Validate against the merged roster, render an empty state and cover it in Playwright.

@@ -93,4 +93,5 @@ export async function initNavigation(pathname) {
   for (const [key, endpoint] of Object.entries({ tasks: 'tasks', guide: 'knowledge', feedback: 'feedback' })) {
     void api('/api/' + endpoint).then(items => showCounts({ [key]: items.length })).catch(() => {});
   }
+  return data;
 }
