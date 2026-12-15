@@ -6,6 +6,8 @@ var counters = {}
 var deposits = []
 var status := Label.new()
 var map
+var ghost
+var placing = ""
 
 func panel():
 	var row = HBoxContainer.new()
@@ -40,9 +42,15 @@ func _ready():
 	footer.get_parent().grow_vertical = Control.GROW_DIRECTION_BEGIN
 	footer.get_parent().position += Vector2(14,-14)
 	status.add_theme_font_size_override("font_size",14)
+	action_button(footer," B  Barracks ",begin.bind("barracks"))
+	action_button(footer," H  Shrine ",begin.bind("shrine"))
 	footer.add_child(status)
+	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
+	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func restart():
+	cancel()
 	for node in deposits:
 		node.free()
 	deposits.clear()
@@ -66,10 +74,11 @@ func restart():
 		label.modulate = Color(COLORS[row[0]])
 		node.add_child(label)
 		deposits.append(node)
-	status.text = "Select a blue unit and right-click a deposit to gather"
+	status.text = "Build 50 gold + 30 stone  ·  Right-click deposits to gather"
 	refresh()
 
 func refresh():
+	update_sites()
 	var wallet = map.sim.economy()
 	for kind in counters:
 		counters[kind].text = "%s  %d" % [kind.capitalize(),wallet[kind]]
@@ -93,3 +102,76 @@ func gather(point):
 			status.text = "No route to deposit"
 		return true
 	return false
+
+func action_button(row, title, action):
+	var button = Button.new()
+	button.text = title
+	button.focus_mode = Control.FOCUS_NONE
+	button.add_theme_font_size_override("font_size",14)
+	button.pressed.connect(action)
+	row.add_child(button)
+	return button
+
+func begin(kind):
+	if map.sim.economy().gold < 50 or map.sim.economy().stone < 30:
+		status.text = "Need 50 gold and 30 stone"
+		return
+	placing = kind
+	ghost.visible = true
+	status.text = "Place " + kind + "  ·  Left click to build  ·  Esc to cancel"
+	preview(map.get_viewport().get_mouse_position())
+
+func cancel():
+	placing = ""
+	ghost.visible = false
+
+func ground(point):
+	return Plane(Vector3.UP,0).intersects_ray(map.camera.project_ray_origin(point),map.camera.project_ray_normal(point))
+
+func preview(point):
+	var p = ground(point)
+	if p == null:
+		return
+	ghost.position = p + Vector3.UP * 0.12
+	var allowed = map.sim.can_build(placing,roundi(p.x*100),roundi(p.z*100))
+	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
+
+func handle(event):
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_B: begin("barracks")
+			KEY_H: begin("shrine")
+			KEY_ESCAPE:
+				cancel()
+				status.text = "Placement cancelled"
+	if placing.is_empty():
+		return false
+	if event is InputEventMouseMotion:
+		preview(event.position)
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			cancel()
+			status.text = "Placement cancelled"
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			var p = ground(event.position)
+			if p != null and map.sim.build(placing,roundi(p.x*100),roundi(p.z*100)):
+				status.text = "Building " + placing
+				cancel()
+			else:
+				status.text = "Site blocked  ·  Choose open ground"
+		else:
+			return false
+	return true
+
+func update_sites():
+	var sites = map.sim.sites()
+	for id in sites:
+		var actor = map.actors.get_node_or_null(str(id))
+		if not actor:
+			continue
+		var ticks = sites[id][0]
+		actor.scale.y = 1.0 - 0.85 * ticks / 80.0
+		var badge = actor.get_node("Badge")
+		badge.text = actor.get_meta("kind").capitalize()
+		if ticks:
+			badge.text += "  %d%%" % (100 - ceili(ticks * 1.25))

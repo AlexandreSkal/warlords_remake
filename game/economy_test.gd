@@ -20,7 +20,8 @@ func _initialize():
 	for i in 60:
 		sim.step()
 	assert(sim.snapshot().back()[0] == 6)
-	root.size = Vector2i(960,540)
+	root.content_scale_size = Vector2i(960,540)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	var scene = load("res://main.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame
@@ -33,6 +34,15 @@ func _initialize():
 	scene.advance(2000000)
 	assert(scene.sim.economy().gold == 90)
 	assert(scene.has_node("Economy"))
+	key(KEY_B)
+	click(MOUSE_BUTTON_LEFT, camera.unproject_position(Vector3(2,0,-2)))
+	assert(scene.sim.sites().is_empty())
+	click(MOUSE_BUTTON_LEFT, camera.unproject_position(Vector3(-2,0,0)))
+	scene.advance(50000)
+	assert(scene.sim.sites().size() == 1 and scene.actors.has_node("5"))
+	assert(scene.sim.economy().stone == 0)
+	scene.advance(4000000)
+	assert(scene.sim.sites()[5][0] == 0)
 	quit()
 
 func click(button, point):
@@ -42,3 +52,9 @@ func click(button, point):
 		event.position = point
 		event.pressed = down
 		root.push_input(event,true)
+
+func key(code):
+	var event = InputEventKey.new()
+	event.keycode = code
+	event.pressed = true
+	root.push_input(event,true)

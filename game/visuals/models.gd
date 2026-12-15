@@ -36,6 +36,31 @@ static func create(kind, enemy := false):
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
 		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
 		block(root, Vector3(0.47,0.55,0.13), Vector3(0.32,0.85,0.31), "b72436" if enemy else "126088")
+	elif kind in ["barracks","shrine"]:
+		root.set_meta("kind",kind)
+		ring(root,1.95,1.8,0.24,Vector3.ZERO,"776455")
+		if kind == "barracks":
+			block(root, Vector3(2.65,1.55,2.0),Vector3(0,1,0),"eec283")
+			for side in [-1,1]:
+				var roof = block(root,Vector3(3.05,0.18,1.63),Vector3(0,2.14,side*0.64),"23629c")
+				roof.rotation.x = side*0.55
+				block(root,Vector3(0.2,1.68,0.2),Vector3(side*1.18,1,1),"654537")
+			block(root,Vector3(0.85,1.3,0.14),Vector3(0,0.87,1.01),"563740")
+		else:
+			ring(root,1.58,1.45,0.45,Vector3.UP*0.24,"e9d4ba",8)
+			for i in 6:
+				var pos = Vector3(1.18,0.69,0).rotated(Vector3.UP,i*TAU/6)
+				ring(root,0.22,0.16,1.28,pos,"f0cd90",8)
+			ring(root,0.16,0.66,0.75,Vector3.UP*1.04,"8546bf",6)
+			ring(root,0.66,0,1.45,Vector3.UP*1.79,"c187fc",6)
+		var badge = Label3D.new()
+		badge.name = "Badge"
+		badge.position.y = 3.6
+		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		badge.fixed_size = true
+		badge.pixel_size = 0.0018
+		badge.font_size = 22
+		root.add_child(badge)
 	else:
 		ring(root, 2, 1.85, 0.28, Vector3.ZERO, "79685d")
 		ring(root, 1.5, 1.38, 2.1, Vector3.UP * 0.28, "efcb93")

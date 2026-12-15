@@ -58,6 +58,8 @@ func _process(delta):
 	var motion = right * direction.x + right.cross(Vector3.UP) * direction.y
 	var offset = camera.position - home + motion.limit_length() * delta * camera.size
 	camera.position = home + offset.clamp(Vector3(-18,0,-18), Vector3(18,0,18))
+	if not economy.placing.is_empty():
+		economy.preview(get_viewport().get_mouse_position())
 	advance(roundi(delta * 1000000))
 
 func advance(elapsed_us: int):
@@ -127,6 +129,8 @@ func order_move(point: Vector2):
 		sim.move_group(ids, roundi(target.x * 100), roundi(target.z * 100))
 
 func _unhandled_input(event):
+	if economy.handle(event):
+		return
 	if event is InputEventMouseMotion and dragging:
 		var area = Rect2(drag_start, event.position - drag_start).abs()
 		box.position = area.position
