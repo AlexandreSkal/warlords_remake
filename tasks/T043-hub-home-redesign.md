@@ -1,7 +1,7 @@
 ---
 id: T043
 title: "Hub UX: redesign Home as a dashboard of recent changes and next steps"
-status: in-progress
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T043-hub-home-redesign
@@ -48,5 +48,9 @@ changed and what is next, with shortcuts into the Game tree.
 - [ ] `npm test`, `npm run test:e2e` green.
 
 ## Implementer report
+
+- server/home.js, server/index.js and test/home.test.js. Red missing module, then nextUp is not a function, green 2 passed. PROGRESS.md specifies newest first, so take the first five milestone rows.
+- public/pages/home.js, e2e/shell.spec.js and fixtures PROGRESS.md and T103-working.md. Red waiting for Needs you, green 2 passed at phone width and with no requests.
+- Windows unit 105 passed (3 skipped), browser 109 passed (2 skipped), 16 files valid.
 
 ## Review
