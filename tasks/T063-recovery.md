@@ -1,7 +1,7 @@
 ---
 id: T063
 title: Replace fallen enemy workers and expand the opening map
-status: todo
+status: in-progress
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T063-recovery

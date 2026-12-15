@@ -94,4 +94,27 @@ int main() {
     const auto& peasant = w.snapshot()[3];
     assert(peasant.hp < knight.hp && peasant.stats.damage < knight.stats.damage);
     assert(!w.gather(3,0) && w.gather(4,0));
+
+    // Losing the worker while a shrine is underway must not strand the site.
+    w.reset();
+    w.start_match(3000);
+    w.schedule(1,{1,"unit",-10,0,{1,100,100,20,3000}});
+    w.schedule(1,{2,"unit",12,0,{2,75,10,20,210,Role::Peasant}});
+    w.add_deposit("gold",{800,-500},500);
+    w.add_deposit("stone",{1600,-500},500);
+    w.add_deposit("metal",{1600,500},500);
+    w.add_deposit("crystal",{800,500},500);
+    for (int i=0;i<1500 && w.sites().size()<2;++i) w.step();
+    assert(w.sites().size()==2 && w.attack(1,2));
+    w.step();
+    assert(w.balance("gold",2)>=10);
+    int before = w.balance("gold",2);
+    for (int i=0;i<20;++i) w.step();
+    assert(w.balance("gold",2)==before-10 && w.sites().at(3).queued()==1);
+    for (int i=0;i<600;++i) w.step();
+    int workers=0;
+    for (auto& unit : w.snapshot())
+        if (unit.stats.role==Role::Peasant && unit.id!=2) ++workers;
+    assert(workers==1 && !w.sites().rbegin()->second.construction);
+    assert(w.deposits()[3].left<500);
 }
