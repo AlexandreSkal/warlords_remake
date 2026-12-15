@@ -23,8 +23,8 @@ func _ready():
 
 	Models.landscape(self)
 	camera = get_viewport().get_camera_3d()
-	camera.size = 15
-	camera.position += Vector3(-1.5,0,-1.65)
+	camera.size = 18
+	camera.position += Vector3(-1,0,-1)
 	home = camera.position
 	initial_zoom = camera.size
 	add_child(actors)
@@ -151,7 +151,7 @@ func order_move(point: Vector2):
 	for actor in selected:
 		ids.append(int(actor.name))
 	if not ids.is_empty():
-		sim.move_group(ids, roundi(target.x * 100), roundi(target.z * 100))
+		sim.move_group(ids, roundi(target.x * 100), roundi(target.z * 100), economy.column)
 
 func _unhandled_input(event):
 	if match_ui.result.visible:
@@ -177,7 +177,7 @@ func _unhandled_input(event):
 		order_move(event.position)
 	elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		var scale_factor = 0.9 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 0.9
-		camera.size = clampf(camera.size * scale_factor, 6, 18)
+		camera.size = clampf(camera.size * scale_factor, 6, 22)
 
 func pick_unit(point: Vector2, enemy: bool):
 	var best = INF

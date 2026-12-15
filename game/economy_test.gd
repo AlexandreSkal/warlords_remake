@@ -147,6 +147,7 @@ func command(scene,mouse,code):
 	assert(matches.size()==1, "Expected one visible button for " + label)
 	var target = matches[0]
 	assert(not target.disabled)
+	assert(target.get_global_rect().end.x <= root.get_visible_rect().end.x)
 	var point = target.get_global_rect().get_center()
 	assert(root.get_visible_rect().has_point(point))
 	for down in [true,false]:

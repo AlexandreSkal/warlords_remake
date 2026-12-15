@@ -26,7 +26,9 @@ protected:
         ClassDB::bind_method(D_METHOD("step"), &WarlordsSimulation::step);
         ClassDB::bind_method(D_METHOD("move_to", "id", "x100", "z100"), &WarlordsSimulation::move_to);
         ClassDB::bind_method(D_METHOD("attack", "id", "victim"), &WarlordsSimulation::attack);
-        ClassDB::bind_method(D_METHOD("move_group", "ids", "x100", "z100"), &WarlordsSimulation::move_group);
+        ClassDB::bind_method(D_METHOD("stance","id","aggressive"), &WarlordsSimulation::stance);
+        ClassDB::bind_method(D_METHOD("aggressive","id"), &WarlordsSimulation::aggressive);
+        ClassDB::bind_method(D_METHOD("move_group", "ids", "x100", "z100","column"), &WarlordsSimulation::move_group,DEFVAL(false));
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("outcome"), &WarlordsSimulation::outcome);
         ClassDB::bind_method(D_METHOD("countdown"), &WarlordsSimulation::countdown);
@@ -43,10 +45,15 @@ public:
         }
     }
 
-    bool move_group(const Array& selection, int x100, int z100) {
+    bool stance(int id, bool enabled) { return world.stance(id,enabled); }
+    bool aggressive(int id) const {
+        for (const auto& e : world.snapshot()) if (e.id==id) return e.aggressive;
+        return false;
+    }
+    bool move_group(const Array& selection, int x100, int z100, bool column) {
         std::vector<int> ids;
         for (int i=0; i<selection.size(); ++i) ids.push_back(int(selection[i]));
-        return world.move_group(ids,x100,z100);
+        return world.move_group(ids,x100,z100,column);
     }
 
     Dictionary economy() const {
