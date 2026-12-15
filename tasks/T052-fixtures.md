@@ -1,7 +1,7 @@
 ---
 id: T052
 title: Load original prototype entities from JSON
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T052-fixtures
@@ -37,12 +37,12 @@ simulation/**, content/prototype/**
 
 ## Acceptance checks
 
-- [ ] Loading the fixture produces the expected three entities. Editing one coordinate changes the snapshot without recompiling.
-- [ ] Reject duplicate IDs, malformed JSON and invalid coordinates with actionable errors and no partial state.
+- [x] Loading the fixture produces the expected three entities. Editing one coordinate changes the snapshot without recompiling.
+- [x] Reject duplicate IDs, malformed JSON and invalid coordinates with actionable errors and no partial state.
 
 ## Implementer report
 
-Pending.
+make -C simulation test passed after missing fixture loader and invalid scenario accepted failures. Checked coordinate changes, duplicate IDs, malformed JSON, invalid coordinates and unchanged state.
 
 ## Review
 

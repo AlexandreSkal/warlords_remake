@@ -1,0 +1,35 @@
+#include "fixture.hpp"
+#include <cassert>
+#include <fstream>
+#include <sstream>
+
+int main() {
+    std::ifstream file("../content/prototype/scene.json");
+    std::ostringstream data;
+    data << file.rdbuf();
+    auto json = data.str();
+    auto world = load_scene(json);
+    world.step();
+    assert((world.snapshot() == std::vector<Entity>{
+        {1,"unit",-3,1}, {2,"unit",0,3}, {3,"building",2,-2}}));
+    json.replace(json.find("-3"), 2, "-4");
+    world = load_scene(json);
+    world.step();
+    assert(world.snapshot()[0].x == -4);
+
+    auto reject = [&](std::string bad, std::string reason) {
+        auto before = world.snapshot();
+        try {
+            world = load_scene(bad);
+            assert(false && "invalid scenario accepted");
+        } catch (const std::invalid_argument& e) {
+            assert(std::string(e.what()).find(reason) != std::string::npos);
+            assert(world.snapshot() == before);
+        }
+    };
+    reject(std::string(json).replace(json.find("\"id\": 3"), 7, "\"id\": 1"), "duplicate");
+    reject(json + "extra", "JSON");
+    reject("{", "JSON");
+    reject(std::string(json).replace(json.find("-4"), 2, "2.5"), "x");
+    reject("{}", "version");
+}
