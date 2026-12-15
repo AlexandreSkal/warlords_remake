@@ -8,19 +8,8 @@
 #include <string>
 #include <vector>
 
-enum class Role { Knight, Peasant, BlackMage };
-
-struct Stats {
-    int team = 1, max_hp = 100, damage = 20, period = 20, range100 = 210;
-    Role role = Role::Knight;
-    bool operator==(const Stats&) const = default;
-};
-
-inline Stats human_stats(Role role) {
-    if (role == Role::Peasant) return {1,75,10,20,210,role};
-    if (role == Role::BlackMage) return {1,75,15,20,450,role};
-    return {};
-}
+#include "human_combat.hpp"
+#include <random>
 
 struct Entity {
     int id;
@@ -34,6 +23,9 @@ struct Entity {
         if (type == "palace" || type == "shrine" || type == "barracks") {
             hp = this->stats.max_hp = type == "barracks" ? 600 : 500;
             this->stats.damage = 0;
+            this->stats.combat = type == "palace" ? 15 : 10;
+            this->stats.piercing = this->stats.slashing = 4;
+            this->stats.magic = 3;
         }
     }
     bool operator==(const Entity&) const = default;
@@ -259,6 +251,8 @@ class World {
         }
     }
 
+    std::minstd_rand combat_roll{42};
+
     void combat() {
         if (targets.empty()) return;
         // Idle defenders retaliate against one opponent, breaking ties by ID.
@@ -273,7 +267,9 @@ class World {
         for (auto [id,victim] : strikes) {
             auto* a = find(id);
             if (tick_ >= a->ready && in_range(*a,*find(victim))) {
-                damage[victim] += a->stats.damage;
+                auto* b = find(victim);
+                bool adjacent = nav::distance2(position(*a),position(*b)) < 200*200;
+                damage[victim] += strike_damage(a->stats,b->stats,1+combat_roll()%100,adjacent);
                 a->ready = tick_ + a->stats.period;
             }
         }
