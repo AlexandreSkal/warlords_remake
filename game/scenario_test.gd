@@ -12,10 +12,18 @@ func _initialize():
 		quit(1)
 		return
 	sim.step()
-	if sim.snapshot() != [[1,"unit",-3,1], [2,"unit",0,3], [3,"building",2,-2]]:
+	if sim.snapshot() != [[1,"unit",-3.0,1.0], [2,"unit",0.0,3.0], [3,"building",2.0,-2.0]]:
 		push_error("Unexpected native snapshot")
 		quit(1)
 		return
+	if not sim.has_method("move_to") or not sim.move_to(1, -200, 100):
+		push_error("Missing native move order")
+		quit(1)
+		return
+	sim.step()
+	assert(is_equal_approx(sim.snapshot()[0][2], -2.85))
+	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))
+	sim.step()
 	var scene = load("res://main.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame

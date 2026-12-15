@@ -15,7 +15,7 @@ int main() {
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();
-    assert(world.snapshot()[0].x == -4);
+    assert(world.snapshot()[0].x100 == -400);
 
     auto reject = [&](std::string bad, std::string reason) {
         auto before = world.snapshot();

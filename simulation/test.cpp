@@ -23,4 +23,16 @@ int main() {
     auto first = replay();
     assert(first.size() == 3 && first[0].id == 9 && first[1].id == 8);
     assert(first == replay());
+
+    assert(!world.move_to(9, 100, 100));
+    assert(!world.move_to(77, 100, 100));
+    assert(world.move_to(8, 250, 0));
+    world.step();
+    assert(world.snapshot()[1].x100 == 115);
+    assert(world.move_to(8, 115, -32));
+    for (int i = 0; i < 10; ++i) world.step();
+    assert(world.snapshot()[1].x100 == 115 && world.snapshot()[1].z100 == -32);
+    assert(world.snapshot()[0] == first[0]);
+    world.move_to(8, 300, 0);
+    assert(replay() == first);
 }
