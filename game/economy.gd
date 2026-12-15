@@ -64,7 +64,7 @@ func _ready():
 	upgrade_button = action_button(choices,"Upgrade",upgrade)
 	for tier in UNLOCKS:
 		var resource = "crystal" if tier in [3,4] else "metal"
-		var title = " Lv %d  %s  ·  %d gold + 10 %s " % [tier,UNLOCKS[tier],tier*10-5,resource]
+		var title = " [%d]  %s  ·  %d gold + 10 %s " % [tier,UNLOCKS[tier],tier*10-5,resource]
 		options[tier] = action_button(choices,title,advanced.bind(tier))
 	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -173,6 +173,9 @@ func handle(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_U: upgrade()
+			KEY_2, KEY_3, KEY_4, KEY_5:
+				advanced(event.keycode - KEY_0)
+				return true
 			KEY_T: train()
 			KEY_P: train(true)
 			KEY_B: begin("barracks")
@@ -239,6 +242,7 @@ func update_sites():
 			else:
 				for tier in options:
 					options[tier].disabled = recruit_button.disabled or map.sim.level() < tier
+					options[tier].tooltip_text = "Requires Palace Lv %d" % tier if map.sim.level() < tier else "Press %d to recruit" % tier
 		if sites[id][1] > 0:
 			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
 			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
@@ -283,7 +287,18 @@ func upgrade():
 	refresh()
 
 func advanced(tier):
-	status.text = "Recruit queued" if map.sim.advanced(focus,tier) else "Unable to recruit"
+	if not focus or not options[tier].visible:
+		status.text = "Select a Shrine" if tier in [3,4] else "Select a Barracks"
+	elif map.sim.level() < tier:
+		status.text = "Requires Palace Lv %d" % tier
+	elif map.sim.sites()[focus][0]:
+		status.text = "Construction in progress"
+	elif map.sim.sites()[focus][1] >= 5:
+		status.text = "Queue full"
+	elif map.sim.advanced(focus,tier):
+		status.text = "%s queued" % UNLOCKS[tier]
+	else:
+		status.text = "Insufficient resources"
 	refresh()
 
 func train(peasant := false):

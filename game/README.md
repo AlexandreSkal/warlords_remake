@@ -109,7 +109,7 @@ Press Enter to restart.
 Select an idle Palace and press U or click the upgrade button. Each upgrade
 occupies the Palace for five seconds, adds 100 HP and preserves damage.
 The unlock order and prices are prototype choices. Both camps use these rules.
-Select the listed building and click a recruit above the command bar.
+Select the listed building and click a recruit above the command bar or press its level number on the keyboard (2 through 5).
 The starting Knight and Black Mage remain available at level 1.
 
 | Level | Upgrade gold / stone | HP | Unlock | Building |
