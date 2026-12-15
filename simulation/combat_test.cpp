@@ -33,4 +33,20 @@ int main() {
     assert(world.attack(1,2));
     world.step();
     assert(world.snapshot().empty());
+
+    world.reset();
+    world.schedule(1, {1,"unit",-5,0});
+    world.schedule(1, {2,"unit",5,0,{2,100,10,20,210}});
+    world.schedule(1, {3,"building",0,0});
+    world.step();
+    assert(world.attack(1,2));
+    world.step();
+    assert(world.snapshot()[1].hp == 100);
+    assert(world.snapshot()[0].x100 > -500);
+    assert(world.move_group({1},-500,200));
+    for (int i=0; i<120; ++i) world.step();
+    assert(world.snapshot()[1].hp == 100 && world.snapshot()[0].z100 == 200);
+    assert(world.attack(1,2));
+    for (int i=0; i<200; ++i) world.step();
+    assert(world.snapshot().size() == 2 && world.snapshot()[0].hp == 50);
 }
