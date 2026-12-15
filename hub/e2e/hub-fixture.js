@@ -11,12 +11,16 @@ const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 
 export const test = base.extend({
   referenceFixture: ['reference', { option: true, scope: 'worker' }],
-  hub: [async ({ referenceFixture }, use) => {
+  comparisonsFixture: [null, { option: true, scope: 'worker' }],
+  hub: [async ({ referenceFixture, comparisonsFixture }, use) => {
     const root = await mkdtemp(join(tmpdir(), 'warlords-e2e-'));
     let server;
     let exited;
     try {
       await cp(fixtures, root, { recursive: true });
+      if (comparisonsFixture) {
+        await cp(join(fixtures, comparisonsFixture), join(root, 'reverse-engineering', 'comparisons.json'));
+      }
       // The Update hook resolves its log directory from the server module's location.
       const isolatedHub = join(root, 'hub');
       await Promise.all(['server', 'public', 'node_modules/three', 'package.json'].map(path =>

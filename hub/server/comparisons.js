@@ -1,4 +1,4 @@
-import { lstat, readFile, realpath } from 'node:fs/promises';
+import { lstat, readFile, realpath, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadReference, writeJson } from './files.js';
 import { referenceKey } from './reference-keys.js';
@@ -46,18 +46,58 @@ async function readComparisons(directory) {
   }
 }
 
+async function orphanedComparisons(directory, content, reference) {
+  const root = await stat(content).catch(error => {
+    if (['ENOENT', 'ENOTDIR'].includes(error.code)) return null;
+    throw error;
+  });
+  if (!root?.isDirectory()) {
+    throw Object.assign(new Error('Content is unavailable.'), { status: 503 });
+  }
+  const comparisons = await readComparisons(directory);
+  const keysByDataset = new Map();
+  const missingDatasets = new Set();
+  const orphaned = [];
+  for (const [path, pairs] of Object.entries(comparisons)) {
+    const dataset = await entityDataset(content, path);
+    if (dataset && !keysByDataset.has(dataset) && !missingDatasets.has(dataset)) {
+      const result = await loadReference(reference, dataset);
+      if (result?.readError) throw new Error('Could not read reference dataset: ' + dataset);
+      if (result.missing) {
+        missingDatasets.add(dataset);
+        continue;
+      }
+      const keys = new Set((result?.rows ?? []).map(row => referenceKey(dataset, row))
+        .filter(key => key !== null).map(key => dataset + ':' + key));
+      keysByDataset.set(dataset, keys);
+    }
+    if (missingDatasets.has(dataset)) continue;
+    for (const pair of new Set(pairs)) {
+      if (!keysByDataset.get(dataset)?.has(pair)) orphaned.push({ path, pair });
+    }
+  }
+  return { pairs: orphaned, missingDatasets: [...missingDatasets].sort() };
+}
+
 export async function comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory }) {
   if (pathname !== '/api/comparisons' || !['GET', 'POST'].includes(request.method)) return false;
+  if (request.method === 'GET' && searchParams.has('orphaned') && !searchParams.has('path')) {
+    json(response, 200, await orphanedComparisons(directory, content, reference));
+    return true;
+  }
   const input = request.method === 'POST' ? await body(request) : { path: searchParams.get('path') };
   const { path, add, remove } = input ?? {};
   const dataset = await entityDataset(content, path);
   const invalid = () => json(response, 400, { error: 'Choose an existing entity and a reference record from its dataset.' });
-  if (!dataset) {
+  const removing = request.method === 'POST' && typeof path === 'string' &&
+    typeof remove === 'string' && add === undefined;
+  if (!dataset && !removing) {
     invalid();
     return true;
   }
   if (request.method === 'GET') {
-    json(response, 200, (await readComparisons(directory))[path] ?? []);
+    const comparisons = await readComparisons(directory);
+    json(response, 200, Object.hasOwn(comparisons, path) ? comparisons[path] : []);
     return true;
   }
   if (typeof add === 'string' && remove === undefined && add.startsWith(dataset + ':')) {
@@ -74,14 +114,15 @@ export async function comparisonsRoute(request, response, pathname, searchParams
   const write = pendingWrite.then(async () => {
     if (await realpath(directory) !== directory) throw new Error('Invalid comparisons directory');
     const comparisons = await readComparisons(directory);
-    const current = comparisons[path] ?? [];
+    const current = Object.hasOwn(comparisons, path) ? comparisons[path] : [];
+    if (removing && !current.includes(remove)) return current;
     const next = add === undefined ? current.filter(pair => pair !== remove) : [...new Set([...current, add])];
     if (next.length) comparisons[path] = next;
     else delete comparisons[path];
     const sorted = Object.fromEntries(Object.keys(comparisons).sort()
       .map(key => [key, comparisons[key].sort()]));
     await writeJson(directory, filename, sorted);
-    return sorted[path] ?? [];
+    return next;
   });
   pendingWrite = write.catch(() => {});
   json(response, 200, await write);

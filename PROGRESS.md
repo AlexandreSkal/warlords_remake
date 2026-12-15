@@ -25,14 +25,15 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T036-T046.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T046.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
-  The Hub and Game redesign is complete. T033 is in final review.
+  The Hub redesign and reference pairing cleanup are complete.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T033 merge | Safe orphan pairing report, idempotent removal and HTTP Host allowlist |
 | T045 merge | WBC2 palette, accessible contrast, navigation icons and Hub branding |
 | T009 merge | Codex sign-in and read-only CLI execution verified on pc-gamer |
 | T041 merge | WBC2 race catalog with tiered buildings, linked recruits and recovery instructions |
@@ -79,15 +80,14 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-1. Finish review of pairing cleanup and Host validation (T033).
-2. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
+1. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
    term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`
    (Command/Merchant formula conflict).
-3. Show `combat.json` and `tech-tree.json` in the Hub (they are objects /
+2. Show `combat.json` and `tech-tree.json` in the Hub (they are objects /
    nested, not flat tables).
-4. Start Warlords' own design content (races, units, damage formulas) using
+3. Start Warlords' own design content (races, units, damage formulas) using
    the reference.
-5. Blender MCP setup (not started).
+4. Blender MCP setup (not started).
 
 ## How to resume
 
