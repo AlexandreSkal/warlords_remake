@@ -1,6 +1,6 @@
 CXXFLAGS = -std=c++20 -Wall -Wextra -Werror
 .PHONY: test
-test: core fixture navigation combat economy match
+test: core fixture navigation combat economy match humans
 
 core:
 	mkdir -p build
@@ -36,3 +36,9 @@ match:
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) match_test.cpp -o build/match_test
 	./build/match_test
+
+.PHONY: humans
+humans:
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) human_test.cpp -o build/human_test
+	./build/human_test
