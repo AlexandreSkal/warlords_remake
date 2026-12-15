@@ -37,6 +37,9 @@ func _initialize():
 	var second = scene.actors.get_node("2").position
 	assert(first.distance_to(second) >= 1.2)
 	assert(((first + second) / 2).distance_to(Vector3(-1,0,-2)) < 0.02)
+	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(19,0,0)))
+	scene.advance(10000000)
+	assert(scene.actors.get_node("1").position.distance_to(scene.actors.get_node("2").position) >= 1.2)
 	scene.reset()
 	scene.advance(50000)
 	click(MOUSE_BUTTON_RIGHT, goal)

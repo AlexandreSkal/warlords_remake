@@ -1,7 +1,7 @@
 ---
 id: T056
 title: Start Phase 2 with camera, selection and movement
-status: in-progress
+status: review
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T056-controls
@@ -36,13 +36,13 @@ Simulation, bridge, Godot and project instructions.
 
 ## Acceptance checks
 
-- [ ] Units move over multiple ticks, stop and can redirect. Buildings stay fixed.
-- [ ] Mouse selection and right-click orders work. Camera pans and zooms within bounds.
-- [ ] Reset clears orders and selection. Existing verification passes.
+- [x] Units move over multiple ticks, stop and can redirect. Buildings stay fixed.
+- [x] Mouse selection and right-click orders work. Camera pans and zooms within bounds.
+- [x] Reset clears orders and selection. Existing verification passes.
 
 ## Implementer report
 
-Pending.
+make -C simulation test first failed on missing move_to. Godot tests failed on missing native order, single and group destinations, zoom and edge spacing before each fix. game/verify.sh and desktop controls_test.gd passed on Radeon. Removed accidentally tracked core test binary. Straight-line movement only.
 
 ## Review
 
