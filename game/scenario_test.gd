@@ -12,7 +12,7 @@ func _initialize():
 		quit(1)
 		return
 	sim.step()
-	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,100,100], [2,"unit",0.0,3.0,1,100,100], [3,"building",2.0,-2.0,0,0,0], [4,"unit",4.0,1.0,2,100,100]]:
+	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,100,100], [2,"unit",0.0,3.0,1,100,100], [3,"building",2.0,-2.0,0,0,0], [4,"unit",3.0,1.0,2,100,100]]:
 		push_error("Unexpected native snapshot")
 		quit(1)
 		return

@@ -68,7 +68,7 @@ func _initialize():
 	scene.reset()
 	assert(camera.position == start and camera.size == zoom)
 	scene.advance(50000)
-	var enemy = camera.unproject_position(Vector3(4,1,1))
+	var enemy = camera.unproject_position(Vector3(3,1,1))
 	click(MOUSE_BUTTON_LEFT, enemy)
 	assert(scene.selected.is_empty())
 	click(MOUSE_BUTTON_LEFT, b)

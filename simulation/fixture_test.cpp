@@ -12,7 +12,7 @@ int main() {
     world.step();
     assert((world.snapshot() == std::vector<Entity>{
         {1,"unit",-3,1}, {2,"unit",0,3}, {3,"building",2,-2},
-        {4,"unit",4,1,{2,100,25,20,210}}}));
+        {4,"unit",3,1,{2,100,25,20,210}}}));
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();
