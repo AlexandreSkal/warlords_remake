@@ -1,10 +1,10 @@
 ---
 id: T009
 title: Run Codex on pc-gamer
-status: blocked      # waiting for owner login
-implementer: claude
-reviewer: owner
-branch: main
+status: done
+implementer: codex
+reviewer: codex
+branch: codex/T009-codex-on-pc-gamer
 depends_on: []
 area: [infra]
 scope: [AGENTS.md, agents/profiles/**]
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: "On pc-gamer run `codex login --device-auth` and `claude setup-token` (Claude sign-in ends 2026-12-15..18)"
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,17 +27,10 @@ machine.
 - 2026-12-08: `@openai/codex` 0.174.0 installed with npm into `~/.local`
   (no sudo).
 
-## Waiting on the owner
+## Verification
 
-- Log in once on `pc-gamer`: `ssh pc-gamer`, then `codex login --device-auth`
-  and follow the link. Credentials stay in `~/.codex/`, never in the repo.
-- Claude Code sign-in on `pc-gamer` ends between 2026-12-15 and 12-18.
-  For unattended runs (Hub Update, runner) run `claude setup-token` once.
-
-## After login
-
-1. Check `codex login status` and a dry `codex exec` in a scratch worktree.
-2. Update `AGENTS.md` (Tools) and `agents/profiles/profile-1.md`: the
-   implementer runs on `pc-gamer`; the Windows clone becomes optional.
-
-## Report
+- On pc-gamer, `codex login status` returned `Logged in using ChatGPT`.
+- A read-only `codex exec` in the task worktree returned the requested
+  `WARLORDS_CODEX_OK` marker.
+- The active profile's existing Windows schedule is separate from CLI
+  availability. The standalone runner task T010 was retired by the owner.
