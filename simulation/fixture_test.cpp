@@ -17,10 +17,12 @@ int main() {
     assert(unattended.outcome() == "defeat");
     auto growth = world;
     growth.start_match(5000);
-    for(int i=0;i<3000;++i) growth.step();
-    assert(growth.level(2)>=2);
+    for(int i=0;i<4500;++i) growth.step();
+    assert(growth.level(2)==5);
+    assert(std::any_of(growth.snapshot().begin(),growth.snapshot().end(),
+        [](const Entity& e){return e.type=="shrine" && e.stats.team==2;}));
     assert(std::any_of(growth.snapshot().begin(), growth.snapshot().end(),
-        [](const Entity& e){return e.stats.role==Role::Mercenary;}));
+        [](const Entity& e){return e.stats.role==Role::KnightLord;}));
     assert(!unattended.sites().empty());
     assert(unattended.deposits()[4].left < 500);
     bool recruited = false;

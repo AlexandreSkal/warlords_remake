@@ -207,9 +207,10 @@ class World {
         if (!barracks || (!shrine && recruits_ordered)) {
             if (!supply(builder,"gold",50+reserve) || !supply(builder,"stone",30)) return;
             int side = barracks ? 1 : -1;
-            for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
-                if (build(builder,barracks ? "shrine" : "barracks",
-                          camp.x+offset,camp.z+side*270,2)) return;
+            for (int distance : {270,450,600,800})
+                for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
+                    if (build(builder,barracks ? "shrine" : "barracks",
+                          camp.x+offset,camp.z+side*distance,2)) return;
             if (!barracks) return;
         }
         if (!barracks) return;
