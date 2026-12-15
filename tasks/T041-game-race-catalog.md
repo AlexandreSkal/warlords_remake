@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: review
+status: blocked
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
@@ -10,8 +10,8 @@ area: [hub, data, game]
 scope: [hub/public/pages/races.js, hub/public/pages/race.js, hub/public/pages/race-buildings.js, hub/public/pages/race-units.js, hub/public/pages/building.js, hub/public/pages/unit.js, hub/public/pages/tech-tree.js, hub/public/components/entity.js, hub/public/style.css, hub/server/**, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]
 critics: [critic-ui, critic-data]
-max_attempts: 2
-attempts: 2
+max_attempts: 3
+attempts: 3
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -107,3 +107,7 @@ server/navigation.js retains known names if extraction is unavailable. public/pa
 ## Reviewer (Codex) 2
 
 1. public/pages/race.js:16 and tech-tree.js:113 should distinguish unavailable reference data from unknown races on direct visits.
+
+### Reviewer (Codex) 3
+
+1. public/pages/tech-tree.js:132 needs regenerate() for design-backed races such as Humans without extracted data, plus Playwright coverage. Blocked after exceeding max_attempts. Linux 106 unit and 111 e2e twice passed. Implementation retained on codex/T041-game-race-catalog.
