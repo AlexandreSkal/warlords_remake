@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { validateContent } from './index.js';
 
 const layouts = [
+  'ui/*.json',
   'systems/combat.json', 'systems/economy.json', 'systems/progression.json', 'systems/magic.json',
   'races/*/race.json', 'races/*/hero.json',
   'races/*/units/*/unit.json', 'races/*/buildings/*/building.json', 'buildings/shared/*/building.json',

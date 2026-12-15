@@ -424,7 +424,8 @@ export async function loadContent(root) {
   const buildings = (await Promise.all(races.map(async race =>
     (await entityRecords(root, 'races/' + race.id + '/buildings', 'building.json'))
       .map(building => ({ ...building, race: race.id }))))).flat();
-  return { races, units, worlds, maps, buildings: [...buildings, ...shared] };
+  const ui = (await records(root, 'ui')).map(record => ({ ...record, path: 'ui/' + record.id }));
+  return { ...(ui.length ? { ui } : {}), races, units, worlds, maps, buildings: [...buildings, ...shared] };
 }
 
 export async function loadManualRows(root) {

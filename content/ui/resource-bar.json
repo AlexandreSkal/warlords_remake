@@ -1,0 +1,8 @@
+{
+  "id": "resource-bar",
+  "name": "Resource bar",
+  "area": "top",
+  "purpose": "Displays available resources.",
+  "notes": "The counters cover gold, metal, stone and crystal.",
+  "draft": true
+}

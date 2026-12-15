@@ -146,6 +146,20 @@ export function validateContent(files) {
 
   for (const [path, data] of entries) {
     const fail = (field, message) => errors.push({ path: field ? `${path}#${field}` : path, message });
+    const ui = /^ui\/([a-z0-9-]+)\.json$/.exec(path);
+    if (ui) {
+      if (!isObject(data)) { fail('', 'Expected a HUD record'); continue; }
+      if (data.id !== ui[1]) fail('id', 'ID must match the file name');
+      for (const key of ['name', 'purpose', 'notes', 'wbc2']) {
+        if (key === 'wbc2' && data[key] === undefined) continue;
+        if (typeof data[key] !== 'string' || !data[key].trim()) fail(key, 'Expected non-empty text');
+      }
+      if (typeof data.area !== 'string' || !/^(top|bottom|left|right|corner-(top|bottom)-(left|right))$/.test(data.area)) {
+        fail('area', 'Expected an edge or corner');
+      }
+      if (data.draft !== undefined && typeof data.draft !== 'boolean') fail('draft', 'Expected a boolean');
+      continue;
+    }
     const warn = (field, message) => warnings.push({ path: path + '#' + field, message });
     const check = (value, field, valid, message) => {
       if (value !== undefined && !valid(value)) fail(field, message);
