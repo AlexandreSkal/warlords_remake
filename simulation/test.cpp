@@ -14,8 +14,8 @@ int main() {
         world.reset();
         assert(world.tick() == 0 && world.snapshot().empty());
         world.schedule(5, {8, "unit", 1, 0});
-        world.schedule(3, {9, "building", 0, 0});
-        world.schedule(5, {1, "unit", 2, 0});
+        world.schedule(3, {9, "building", -6, 0});
+        world.schedule(5, {1, "unit", 6, 0});
         for (int i = 0; i < 100; ++i) world.step();
         assert(world.tick() == 100);
         return world.snapshot();
