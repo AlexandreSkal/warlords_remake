@@ -1,7 +1,7 @@
 ---
 id: T042
 title: "Game: UI section (HUD layout: minimap, resources, selection, commands)"
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T042-game-ui-section
