@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "entities": [
+    {"id": 1, "type": "unit", "tick": 1, "x": -3, "z": 1},
+    {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3},
+    {"id": 3, "type": "building", "tick": 1, "x": 2, "z": -2}
+  ]
+}
