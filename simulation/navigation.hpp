@@ -42,7 +42,7 @@ inline bool clear(Point a, Point b, const Obstacles& obstacles) {
 
 // Search a half-unit lattice anchored at the current position. Take a
 // straight shortcut to the exact destination as soon as it becomes visible.
-inline Path route(Point start, Point goal, const Obstacles& obstacles) {
+inline Path search(Point start, Point goal, const Obstacles& obstacles, int step) {
     if (!inside(start) || !inside(goal)) return {};
     if (clear(start,goal,obstacles)) return {goal};
     std::map<Point,Point> parent{{start,start}};
@@ -63,13 +63,52 @@ inline Path route(Point start, Point goal, const Obstacles& obstacles) {
             }
             return path;
         }
-        for (int dx : {-50,0,50}) for (int dz : {-50,0,50}) {
+        for (int dx : {-step,0,step}) for (int dz : {-step,0,step}) {
             Point next{current.x+dx,current.z+dz};
             if (!inside(next) || parent.contains(next) || !clear(current,next,obstacles)) continue;
             parent.emplace(next,current);
             // Break symmetric detours relative to travel direction so opposing units pass.
             int cross = (goal.x-start.x)*(next.z-start.z) - (goal.z-start.z)*(next.x-start.x);
             open.emplace(2*distance2(next,goal) + (cross < 0),next);
+        }
+    }
+    return {};
+}
+
+inline Path route(Point start, Point goal, const Obstacles& obstacles) {
+    auto path = search(start,goal,obstacles,50);
+    if (path.empty()) path = search(start,goal,obstacles,25);
+    return path;
+}
+
+struct Line {
+    bool along_z;
+    std::vector<Point> slots;
+};
+
+// Try both orientations at the click, then search concentric square rings.
+inline Line formation(Point goal, int half, bool preferred, const Obstacles& blocked) {
+    Line line{};
+    auto fits = [&](Point center, bool along_z) {
+        line.along_z = along_z;
+        line.slots.clear();
+        for (int offset=-half; offset<=half; offset+=150) {
+            Point p{center.x+(along_z ? 0 : offset),center.z+(along_z ? offset : 0)};
+            if (!inside(p) || !clear(p,p,blocked)) return false;
+            line.slots.push_back(p);
+        }
+        return true;
+    };
+    auto place = [&](Point p) {
+        return inside(p) && (fits(p,preferred) || (half && fits(p,!preferred)));
+    };
+    if (place(goal)) return line;
+    for (int r=25; r<=2*limit; r+=25) {
+        for (int d=0; d<=r; d+=25) {
+            for (int side : {-1,1}) for (int sign : {-1,1}) {
+                if (place({goal.x+side*r,goal.z+sign*d}) ||
+                    place({goal.x+sign*d,goal.z+side*r})) return line;
+            }
         }
     }
     return {};

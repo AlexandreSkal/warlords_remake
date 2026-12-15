@@ -50,11 +50,12 @@ class World {
             auto from = position(unit);
             auto next = order->second.front();
             if (distance > speed) {
-                next.x = from.x + speed * dx / distance;
-                next.z = from.z + speed * dz / distance;
+                next.x = from.x + (speed * dx + (dx<0 ? -1 : 1)*distance/2) / distance;
+                next.z = from.z + (speed * dz + (dz<0 ? -1 : 1)*distance/2) / distance;
             }
             auto occupied = obstacles(unit.id);
             if (!nav::clear(from,next,occupied)) {
+                if (tick_ % 5 != 0) continue;
                 auto goal = order->second.back();
                 if (nav::clear(goal,goal,occupied)) {
                     auto detour = nav::route(from,goal,occupied);
@@ -105,36 +106,30 @@ public:
             if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
                 blocked.push_back({position(e),110});
 
-        // Try both line orientations before relocating a blocked click.
-        for (int radius=0; radius<=nav::limit*2; radius+=25) {
-            for (int u=-radius; u<=radius; u+=25) {
-                for (int v=-radius; v<=radius; v+=25) {
-                    if (std::max(std::abs(u),std::abs(v)) != radius) continue;
-                    for (bool along_z : {preferred,!preferred}) {
-                        std::vector<nav::Point> slots;
-                        for (int offset=-half; offset<=half; offset+=150) {
-                            nav::Point p{x+u+(along_z ? 0 : offset),z+v+(along_z ? offset : 0)};
-                            if (!nav::inside(p) || !nav::clear(p,p,blocked)) break;
-                            slots.push_back(p);
-                        }
-                        if (slots.size() != units.size()) continue;
-                        std::sort(units.begin(),units.end(),[along_z](auto a, auto b) {
-                            auto axis = [along_z](auto e) { return along_z ? e->z100 : e->x100; };
-                            return axis(a) == axis(b) ? a->id < b->id : axis(a) < axis(b);
-                        });
-                        std::map<int,nav::Path> paths;
-                        for (size_t i=0; i<units.size(); ++i) {
-                            auto path = nav::route(position(*units[i]),slots[i],blocked);
-                            if (path.empty()) return false;
-                            paths.emplace(units[i]->id,std::move(path));
-                        }
-                        for (auto& [id,path] : paths) orders[id] = std::move(path);
-                        return true;
-                    }
-                }
-            }
+        auto placement = blocked;
+        for (auto& disc : placement) if (disc.radius == 147) disc.radius += 65;
+        auto line = nav::formation({x,z},half,preferred,placement);
+        if (line.slots.empty()) return false;
+        auto axis = [&](auto e) { return line.along_z ? e->z100 : e->x100; };
+        std::sort(units.begin(),units.end(),[&](auto a, auto b) {
+            return axis(a) == axis(b) ? a->id < b->id : axis(a) < axis(b);
+        });
+
+        // Plan atomically. Keep approaches clear of already reserved final slots.
+        std::map<int,nav::Path> paths;
+        for (size_t i=0; i<units.size(); ++i) {
+            auto start = position(*units[i]);
+            auto reserved = blocked;
+            for (auto slot : line.slots)
+                if (slot != line.slots[i] && nav::distance2(start,slot) >= 110*110)
+                    reserved.push_back({slot,110});
+            auto path = nav::route(start,line.slots[i],reserved);
+            if (path.empty()) path = nav::route(start,line.slots[i],blocked);
+            if (path.empty()) return false;
+            paths.emplace(units[i]->id,std::move(path));
         }
-        return false;
+        for (auto& [id,path] : paths) orders[id] = std::move(path);
+        return true;
     }
 
     void reset() { *this = World{}; }
