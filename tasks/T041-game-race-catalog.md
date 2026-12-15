@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: in-progress
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
@@ -71,5 +71,10 @@ pilot race in tests and in the report screenshots.
 - [ ] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
 
 ## Implementer report
+
+- server/catalog.js, index.js and schema/read-content.js, test/catalog.test.js. Missing module failed first, then 1 passed. Prefer race matches, then unique names for shared producers whose units omit the race.
+- public/pages/{races,race,unit,building,tech-tree}.js, style.css, e2e/catalog.spec.js and fixtures/catalog. Expected 12 cards, received 0, then passed. The tech tree renderer handles the full roster so navigation no longer sends the temporary designRaceIds flag.
+- Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), content clean.
+- Real data previews on pc-gamer: /tmp/T041-minotaurs-buildings.png and /tmp/T041-minotaurs-units.png.
 
 ## Review

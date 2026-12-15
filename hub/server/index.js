@@ -300,7 +300,6 @@ async function navigationCounts() {
   ]);
   const { races } = await loadContent(content);
   return {
-    designRaceIds: races.map(race => race.id),
     races: await navigationRaces(reference, races),
     heroClasses: classes.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
     schools: schools.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,

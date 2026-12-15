@@ -1,13 +1,69 @@
 import { api } from '../api.js';
-import { cards, empty, main } from '../dom.js';
+import { el, link, empty, main, cards } from '../dom.js';
 import { heading } from '../components/page.js';
 import { asyncPanel } from '../components/panel.js';
 import { raceUrl } from '../urls.js';
 
+export function regenerate() {
+  return empty('Reference unavailable. From the project root run python3 reverse-engineering/scripts/parse_units.py reverse-engineering/extracted and python3 reverse-engineering/scripts/parse_buildings.py game-files/wbc2 reverse-engineering/extracted.');
+}
+
+function icon(record) {
+  const placeholder = el('span', { class: 'catalog-icon', 'aria-hidden': 'true' }, '-');
+  return record.icon ? el('img', { class: 'catalog-icon', alt: '', loading: 'lazy',
+    src: '/reference-assets/' + record.icon, error: event => event.target.replaceWith(placeholder) }) : placeholder;
+}
+
+export function destinations(race) {
+  const url = '/races/' + race.id;
+  return el('div', { class: 'catalog-links' }, link('Buildings', url + '/buildings'),
+    link('Units', url + '/units'), link('Tech tree', url + '/tech-tree'));
+}
+
+export async function getRace(id) {
+  const { races } = await api('/api/catalog');
+  return races.find(race => race.id === id);
+}
+
+export function recordCard(race, kind, record) {
+  const building = kind === 'buildings';
+  const other = building ? 'units' : 'buildings';
+  const relations = building ? record.trains : record.trainedAt;
+  const path = '/races/' + race.id + '/';
+  const reference = code => link('WBC2 reference →', '/reference/' + kind + '/' + code);
+  const stats = ['hits','combat','speed','damage'].filter(key => record[key] != null);
+  return el('article', { class: 'card catalog-record' },
+    icon(record), el('h3', {}, link(record.name, path + kind + '/' + record.id)),
+    record.notes && el('p', {}, record.notes),
+    building ? el('div', {}, 'Tier ' + record.tier, record.levels.map(level => {
+      const cost = Object.entries(level.cost).filter(([,v]) => v != null).map(([k,v]) => v + ' ' + k);
+      return el('p', {}, 'Level ' + level.level + ' · ' + (cost.join(', ') || 'Cost unavailable'), ' ', reference(level.code));
+    })) : el('div', {}, el('p', {}, stats.map(k => k + ' ' + record[k]).join(' · ')), reference(record.code)),
+    el('strong', {}, building ? 'Trains' : 'Trained at'),
+    relations.length ? relations.map(id => {
+      const target = race[other].find(item => item.id === id);
+      return el('a', { class: 'catalog-relation', href: path + other + '/' + id }, icon(target), target.name);
+    }) : empty('None recorded.'));
+}
+
+export function catalogGrid(race, kind) {
+  if (!race[kind].length) return regenerate();
+  const grid = rows => el('div', { class: 'cards' }, rows.map(row => recordCard(race, kind, row)));
+  if (kind === 'units') return grid(race.units);
+  const tiers = [...new Set(race.buildings.map(b => String(b.tier)))].sort();
+  return el('div', {}, tiers.map(tier => el('section', {},
+    el('h2', {}, ({ T: 'Towers', W: 'Walls' })[tier] ?? 'Tier ' + tier),
+    grid(race.buildings.filter(b => String(b.tier) === tier)))));
+}
+
 export default function render() {
   heading('Races', 'content/races/');
   main.append(asyncPanel('Race directory', null, async () => {
-    const { races } = await api('/api/content');
-    return races.length ? cards(races, raceUrl) : empty('No race data in content/races/<race>/race.json. See T023 for roster balance views.');
+    const [{ races }, data] = await Promise.all([api('/api/catalog'), api('/api/content')]);
+    const extra = data.races.filter(item => !races.some(race => race.id === item.id));
+    return el('div', {}, races.length ? el('div', { class: 'cards race-catalog' }, races.map(race =>
+      el('article', { class: 'card' }, icon(race), link(race.name, raceUrl(race)),
+        el('span', {}, race.buildings.length + ' buildings · ' + race.units.length + ' units'),
+        destinations(race)))) : regenerate(), extra.length ? cards(extra, raceUrl) : null);
   }, 'Could not load races.'));
 }

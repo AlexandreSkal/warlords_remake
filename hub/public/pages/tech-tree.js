@@ -1,7 +1,7 @@
+import { getRace, catalogGrid, destinations } from './races.js';
 import { api } from '../api.js';
 import { display, el, empty, link, list, main } from '../dom.js';
 import { asyncPanel } from '../components/panel.js';
-import { emptyPage } from '../components/empty-page.js';
 import { missing } from '../components/page.js';
 
 const types = { building: 'Building', research: 'Research', unit: 'Unit', hero: 'Hero gate' };
@@ -108,9 +108,14 @@ function referencePanel(race) {
 export default async function render({ race }) {
   const data = await api('/api/content');
   const owner = data.races.find(record => record.id === race);
-  if (!owner && data.races.length) return missing('Races', '/races');
-  if (!data.races.length) return emptyPage({ title: 'Tech tree', subject: 'race data',
-    path: 'content/races/' + race + '/race.json', task: 'T019', reference: 'buildings' });
+  const catalog = await getRace(race);
+  if (!owner) {
+    if (!catalog) return missing('Races', '/races');
+    document.title = catalog.name + ' tech tree';
+    main.append(el('h1', {}, document.title), destinations(catalog), catalogGrid(catalog, 'buildings'));
+    return;
+  }
+  if (catalog?.buildings.length) main.append(catalogGrid(catalog, 'buildings'));
   document.title = owner.name + ' tech tree · Warlords Hub';
   main.append(el('h1', {}, owner.name + ' tech tree'), link(owner.name, '/races/' + race),
     asyncPanel('Tech tree by tier', null, async () => {

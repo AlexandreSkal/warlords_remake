@@ -1,3 +1,4 @@
+import { getRace, catalogGrid, destinations, regenerate } from './races.js';
 import { api } from '../api.js';
 import { main, el, cards, link, empty, list, display } from '../dom.js';
 import { heading, missing } from '../components/page.js';
@@ -14,7 +15,8 @@ export default async function render({ race: id, category }) {
     const record = races.find(item => item.id === id);
     if (!record) return missing('Races', '/races');
     heading(category ? category[0].toUpperCase() + category.slice(1) : record.name);
-    main.append(empty('No design entries shown for ' + record.name + '.'));
+    const catalog = await getRace(id);
+    main.append(category ? (catalog ? catalogGrid(catalog, category) : regenerate()) : destinations(record));
     return;
   }
   heading(race.name, race.path, race.draft);
