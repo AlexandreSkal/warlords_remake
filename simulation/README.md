@@ -12,3 +12,8 @@ JsonCpp (Arch package jsoncpp) for the complete suite. The fixture at
 Each entity has a unique positive id, positive spawn tick, signed x and z
 (all 32-bit integers in world units), and type unit or building.
 Loading returns a new World only after all rows validate.
+
+Use move_to(id, x100, z100) for an active unit. Targets and snapshot fields
+x100 and z100 use hundredths of a world unit. The adapter converts snapshots
+back to world units. New orders replace the destination before the next step.
+Speed is approximately 15 hundredths per tick using an integer distance estimate.

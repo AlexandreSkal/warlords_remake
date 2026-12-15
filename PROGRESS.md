@@ -25,16 +25,17 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T055.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T056.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  Phase 1 complete. No open tasks.
+  Phase 2 started. Camera, selection and direct movement work. No open tasks.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
+| T056 | Phase 2 desktop controls and fixed-point unit movement verified. |
 | T050 | Godot desktop startup verified. |
 | T051 | Standalone fixed ticks and replay tests passed. |
 | T052 | Validated JSON scenario and atomic loading. |
@@ -89,7 +90,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Plan Phase 2 gameplay, starting with camera controls, selection and movement.
+Next Phase 2 work: obstacle-aware routes and unit separation before combat. Direct orders currently cross scenery.
 
 Other backlog items
 

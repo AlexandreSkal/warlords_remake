@@ -12,6 +12,7 @@ protected:
     static void _bind_methods() {
         ClassDB::bind_method(D_METHOD("reset", "json"), &WarlordsSimulation::reset);
         ClassDB::bind_method(D_METHOD("step"), &WarlordsSimulation::step);
+        ClassDB::bind_method(D_METHOD("move_to", "id", "x100", "z100"), &WarlordsSimulation::move_to);
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
     }
@@ -26,13 +27,14 @@ public:
         }
     }
 
+    bool move_to(int id, int x100, int z100) { return world.move_to(id, x100, z100); }
     void step() { world.step(); }
     int64_t tick() const { return world.tick(); }
 
     Array snapshot() const {
         Array rows;
         for (const auto& e : world.snapshot())
-            rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x, e.z));
+            rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0));
         return rows;
     }
 };

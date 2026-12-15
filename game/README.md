@@ -27,12 +27,12 @@ It stages content/prototype/scene.json in game/bin. Rebuild after fixture change
 The bridge exposes reset(json), step(), tick() and snapshot() rows [id, type, x, z].
 See simulation/README.md for standalone commands.
 
-## Phase 1 verification
+## Desktop verification
 
 After the one-time setup above, run `game/verify.sh` from the repository root.
 It builds and tests the standalone core, rebuilds the adapter, checks the staged
 fixture, imports the project, launches headlessly and tests the preview, native
-snapshot, frame schedules and reset. Run `game/verify.sh --check-only` to
+snapshot, frame schedules, reset and RTS controls. Run `game/verify.sh --check-only` to
 diagnose an existing build. Run `game/verify_test.sh` to also exercise the
 missing-library diagnostic in a temporary directory.
 
@@ -53,3 +53,14 @@ snapshot entries by stable id and map type to local assets. On reset replace
 the world from the fixture and clear cached visuals. Port the input handling,
 camera, meshes and adapter. Compare the new host with the standalone tests
 before changing simulation rules.
+
+## Phase 2 controls
+
+- Left-click a unit or drag a box around both. Green rings show selection.
+- Left-click empty ground to clear. Right-click ground to move or redirect.
+- Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
+
+Orders use straight lines on the flat map. Trees and the tower are visual
+only for navigation. The two-unit formation stops within ±18 world units.
+Rebuild with game/verify.sh after updating the native simulation, then
+relaunch Godot. A running instance retains its previously loaded extension.
