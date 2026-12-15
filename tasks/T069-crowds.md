@@ -1,7 +1,7 @@
 ---
 id: T069
 title: Stress test armies, relieve congestion and tune opening balance
-status: todo
+status: in-progress
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T069-crowds

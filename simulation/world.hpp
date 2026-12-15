@@ -661,6 +661,39 @@ public:
     }
 
 private:
+    bool plan_ranks(std::vector<const Entity*> units, nav::Point goal, bool along_z,
+                    const nav::Obstacles& blocked) {
+        // Fill nearby free cells, leaving room for paths through a broken rank.
+        const int count = int(units.size());
+        int width = 1;
+        while (width*width < count) ++width;
+        if (width < 10) ++width;
+        int depth = (count+width-1)/width;
+        std::vector<nav::Point> slots;
+        for(int pad=0;pad<=2*nav::limit && int(slots.size())<count;pad+=150) {
+            int across=75*(width-1)+pad, back=75*(depth-1)+pad;
+            for(int u=-back;u<=back;u+=150) {
+                for(int v=-across;v<=across && int(slots.size())<count;v+=150) {
+                    if(pad && std::abs(u)!=back && std::abs(v)!=across) continue;
+                    nav::Point point{goal.x+(along_z?u:v),goal.z+(along_z?v:u)};
+                    if(nav::inside(point) && nav::clear(point,point,blocked)) slots.push_back(point);
+                }
+            }
+        }
+        if(int(slots.size())!=count) return false;
+        auto rank = [along_z](nav::Point p) { return along_z ? p : nav::Point{p.z,p.x}; };
+        std::sort(slots.begin(),slots.end(),[&](auto a,auto b){return rank(a)<rank(b);});
+        std::sort(units.begin(),units.end(),[&](auto a,auto b){return rank(position(*a))<rank(position(*b));});
+        std::map<int,nav::Path> paths;
+        for(int i=0;i<count;++i) {
+            auto path = nav::route(position(*units[i]),slots[i],blocked);
+            if(path.empty()) return false;
+            paths.emplace(units[i]->id,std::move(path));
+        }
+        for(auto& [id,path]:paths) orders[id]=std::move(path);
+        return true;
+    }
+
     bool plan_group(const std::vector<int>& ids, int x, int z, bool column) {
         x = std::clamp(x,-nav::limit,nav::limit);
         z = std::clamp(z,-nav::limit,nav::limit);
@@ -672,7 +705,7 @@ private:
             dx += x - e.x100;
             dz += z - e.z100;
         }
-        if (units.empty() || units.size() != ids.size() || units.size() > 25) return false;
+        if (units.empty() || units.size() != ids.size() || units.size() > 100) return false;
         const int half = 75 * (int(units.size())-1);
         const bool preferred = (std::abs(dx) > std::abs(dz)) != column;
         auto blocked = obstacles();
@@ -680,6 +713,7 @@ private:
             if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
                 blocked.push_back({position(e),110});
 
+        if (units.size()>10) return plan_ranks(units,{x,z},preferred,blocked);
         auto placement = blocked;
         // Leave half a world unit of approach room around trees for regrouping.
         if (units.size() > 1)
