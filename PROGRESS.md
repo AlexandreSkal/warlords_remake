@@ -18,22 +18,23 @@ a task or milestone finishes. Newest entries first.
   the WBC2 reference tables with icons. Comments are saved as files in
   `content/feedback/`; Update starts a Claude Code headless run on the pending
   comments (T001); changes are left uncommitted for the owner.
-- Godot 4 selected for the prototype. Phase 1 separates C++ simulation from presentation. Implementation pending.
+- Godot 4 selected for the prototype. Phase 1 separates C++ simulation from presentation. Implementation underway.
 - **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
   implements and reviews; Claude is not used for Warlords. The Windows
   scheduled task "Warlords Codex coordinator" starts
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T049.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T050.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  T049 planned Phase 1. T050–T055 are queued.
+  T049 planned Phase 1. T051–T055 are queued.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T050 | Godot desktop startup verified. |
 | T049 | Selected Godot 4 and planned the prototype foundation. |
 | 476e700 | T048 compared RTS engines and proposed a scale test. |
 | T033 merge | Safe orphan pairing report, idempotent removal and HTTP Host allowlist |
@@ -83,7 +84,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Start T050 and T051 independently. T055 closes Phase 1 with a reproducible demo. Gameplay follows in Phase 2.
+Follow the remaining Phase 1 dependencies. T055 closes Phase 1 with a reproducible demo. Gameplay follows in Phase 2.
 
 Other backlog items
 
