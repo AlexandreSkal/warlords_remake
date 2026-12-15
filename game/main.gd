@@ -23,6 +23,8 @@ func _ready():
 
 	Models.landscape(self)
 	camera = get_viewport().get_camera_3d()
+	camera.size = 15
+	camera.position += Vector3(-1.5,0,-1.65)
 	home = camera.position
 	initial_zoom = camera.size
 	add_child(actors)

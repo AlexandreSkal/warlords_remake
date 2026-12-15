@@ -1,6 +1,8 @@
 extends SceneTree
 
 func _initialize():
+	root.content_scale_size = Vector2i(960,540)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	if not ClassDB.class_exists("WarlordsSimulation"):
 		push_error("Missing WarlordsSimulation extension")
 		quit(1)
@@ -52,6 +54,8 @@ func _initialize():
 				push_error("Bad actor placement")
 				quit(1)
 				return
+	var palace_bar = scene.actors.get_node("6/Health")
+	assert(palace_bar.position.y > root.content_scale_size.y * 0.12)
 	if "--capture" in OS.get_cmdline_user_args():
 		await process_frame
 		await process_frame
