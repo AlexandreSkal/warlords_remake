@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
