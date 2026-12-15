@@ -92,6 +92,11 @@ Every owner request becomes a task file in `tasks/` before work starts.
 
 ## Rules
 
+- Always test every building, unit recruitment and upgrade through both a
+  viewport button click and its keyboard shortcut in game/economy_test.gd.
+  Advance simulation during mouse clicks and verify the resulting
+  structure, unit or level. Extend both paths for every new action.
+
 - Do not read or move `.env` or other secret files. Never store passwords or
   tokens in the repository or in files.
 - WBC2 is the working reference (owner, 2026-12-09): its names, art,
