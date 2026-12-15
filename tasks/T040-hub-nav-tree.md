@@ -1,7 +1,7 @@
 ---
 id: T040
 title: "Hub UX: collapsible navigation tree with Game and Studio as top levels"
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T040-hub-nav-tree
