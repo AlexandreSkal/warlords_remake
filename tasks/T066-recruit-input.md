@@ -1,7 +1,7 @@
 ---
 id: T066
 title: Keep recruit buttons active through clicks and add hotkeys
-status: todo
+status: in-progress
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T066-recruit-input

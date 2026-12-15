@@ -94,7 +94,17 @@ func _initialize():
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,1,-2)))
 	assert(scene.economy.options[2].visible and not scene.economy.options[2].disabled)
 	assert(scene.economy.options[5].disabled)
-	scene.economy.options[2].pressed.emit()
+	await process_frame
+	await process_frame
+	var point = scene.economy.options[2].get_global_rect().get_center()
+	for down in [true,false]:
+		var event = InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.pressed = down
+		root.push_input(event,true)
+		scene.advance(100000)
+	assert(scene.sim.sites()[8][1] == 1)
 	scene.advance(3000000)
 	assert(scene.sim.snapshot().any(func(row): return row[7]=="Mercenary" and row[4]==1))
 	quit()
