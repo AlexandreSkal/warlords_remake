@@ -40,14 +40,25 @@ test('old section URLs redirect with 307 and preserve the query', async ({ reque
   expect(query.headers().location).toBe('/production/assets?sort=name&race=rangers');
 });
 
-test('Home shows moved destinations and tasks needing the owner on a phone', async ({ page }) => {
+test('Home shows the four dashboard sections on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  expect((await page.goto('/')).status()).toBe(200);
+  await page.goto('/');
   const main = page.getByRole('main');
-  await expect(main.getByRole('region', { name: 'What moved' }).getByRole('link', { name: 'Races' }))
-    .toHaveAttribute('href', '/races');
-  await expect(main.getByRole('region', { name: 'Tasks needing the owner' }).getByRole('link', { name: /Approve the map/ })).toBeVisible();
-  await expect(main.getByRole('region', { name: 'Design status' }).getByRole('link', { name: 'Scout · missing: death' })).toBeVisible();
-  await expect(main.getByRole('link', { name: '1 open decision' })).toBeVisible();
+  const region = name => main.getByRole('region', { name });
+  await expect(region('Needs you').getByRole('link', { name: /Approve the map/ })).toBeVisible();
+  await expect(region('Recently done').getByRole('link', { name: /Completed patrols/ })).toHaveAttribute('href', '/production/tasks/T104');
+  await expect(region('Next up')).toContainText('Tune patrol speed');
+  await expect(region('Game at a glance').getByRole('link')).toHaveCount(3);
+  await expect(main).not.toContainText('What moved');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test('Home hides empty owner requests and successful validation', async ({page}) => {
+  await page.route('**/api/home', route => route.fulfill({json:{owner:[],recent:[],next:[]}}));
+  await page.route('**/api/feedback', route => route.fulfill({json:[]}));
+  await page.route('**/api/validate', route => route.fulfill({json:{errors:[]}}));
+  await page.goto('/');
+  await expect(page.getByRole('region',{name:'Next up'})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Needs you'})).toHaveCount(0);
+  await expect(page.locator('main a[href="/api/validate"]')).toHaveCount(0);
 });

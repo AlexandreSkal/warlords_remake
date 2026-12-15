@@ -1,7 +1,7 @@
 ---
 id: T043
 title: "Hub UX: redesign Home as a dashboard of recent changes and next steps"
-status: todo
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T043-hub-home-redesign
@@ -11,7 +11,7 @@ scope: [hub/public/pages/home.js, hub/server/index.js, hub/server/home.js, hub/t
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -41,12 +41,32 @@ changed and what is next, with shortcuts into the Game tree.
 
 ## Acceptance checks
 
-- [ ] Unit test for the PROGRESS.md parser and the "next up" order
+- [x] Unit test for the PROGRESS.md parser and the "next up" order
       fails first, then passes.
-- [ ] e2e: Home shows the four blocks on fixtures; "Needs you" is hidden
+- [x] e2e: Home shows the four blocks on fixtures; "Needs you" is hidden
       when empty; no "What moved" text.
-- [ ] `npm test`, `npm run test:e2e` green.
+- [x] `npm test`, `npm run test:e2e` green.
 
 ## Implementer report
 
+- server/home.js, server/index.js and test/home.test.js. Red missing module, then nextUp is not a function, green 2 passed. PROGRESS.md specifies newest first, so take the first five milestone rows.
+- public/pages/home.js, e2e/shell.spec.js and fixtures PROGRESS.md and T103-working.md. Red waiting for Needs you, green 2 passed at phone width and with no requests.
+- Windows unit 105 passed (3 skipped), browser 109 passed (2 skipped), 16 files valid.
+
+### Revision 1
+
+server/home.js, server/index.js and test/home.test.js. Red homeBoard is not a function, green 3 passed. Uses the latest explicit verdict and honors waiting_on. Windows 106 unit and 109 browser passed (3 and 2 skipped), content clean.
+
 ## Review
+
+#### Revision 1
+
+server/home.js, server/index.js and test/home.test.js. Red homeBoard is not a function, green 3 passed. Uses the latest explicit verdict and honors waiting_on. Windows 106 unit and 109 browser passed (3 and 2 skipped), content clean.
+
+## Reviewer (Codex) 1
+
+1. server/home.js:17 must keep approval-gated tasks in review until technical approval. Test both states.
+
+### Reviewer (Codex) 2
+
+Approved. Linux unit 109 passed, Playwright 111 passed twice, content and encoding clean.

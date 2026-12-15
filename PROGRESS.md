@@ -25,18 +25,18 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036-T040, T042. T041 blocked after three reviews.
+- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036-T040, T042-T043. T041 blocked after three reviews.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   **Priority (redesign of the Hub and Game structure, owner 2026-12-14):**
   T041 race catalog (buildings,
-  units, tech tree, Minotaurs pilot) -> T043 Home
-  redesign -> T044 Warlords Hub logo -> T045 WBC2 palette, icons, logo.
+  units, tech tree, Minotaurs pilot) -> T044 Warlords Hub logo -> T045 WBC2 palette, icons, logo.
   Deferred behind them: T033. Waiting on owner: T009 logins on pc-gamer.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| T043 merge | Home dashboard with pending actions, milestones, ready tasks and game counts |
 | T042 merge | Game UI wireframe, six draft HUD records and per-element comments |
 | T040 merge | Persistent Game and Studio navigation tree, merged race list and category routes |
 | T022 merge | Systems pages and pure model functions (combat, progression, spells) |
@@ -83,7 +83,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-1. Continue with T043 and T044. T041 is blocked on missing recovery instructions for design-backed tech trees. T045 and T033 depend on it.
+1. Continue with T044. T041 is blocked on missing recovery instructions for design-backed tech trees. T045 and T033 depend on it.
 2. Resolve open RE points: `notes/combat.md` (÷4 condition, missile 1/6
    term, +0xa6 flags, per-unit bonus table) and `notes/heroes.md`
    (Command/Merchant formula conflict).
