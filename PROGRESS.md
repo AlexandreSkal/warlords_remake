@@ -19,14 +19,15 @@ a task or milestone finishes. Newest entries first.
   `content/feedback/`; Update starts a Claude Code headless run on the pending
   comments (T001); changes are left uncommitted for the owner.
 - Game engine not chosen yet (deliberately postponed).
-- **Multi-agent workflow** set up (profile-1: Codex implements with `tdd`,
-  Claude reviews with area critics). Owner premise (2026-12-08): every
-  request becomes a task in `tasks/`; an automated runner (T010) will run
-  them unattended and auto-merge when all gates pass.
-- **Tasks:** done: T001, T002, T005-T008, T011-T020, T022, T028-T030.
-  T012 approved (owner answers in the proposal 8.1); the Hub restructure
-  runs as T015-T027. In progress (Codex): T021 world map (last round),
-  T024 WBC2 reference panel. Next: T025, T026, T023, T027, T031, T032.
+- **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
+  implements and reviews; Claude is not used for Warlords. The Windows
+  scheduled task "Warlords Codex coordinator" starts
+  `agents/runner/codex-coordinator.sh` every hour; the usage guard stops
+  it at 60% of the Codex limit.
+- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036.
+  Open: T033 (in review, gates still to run), T023 balance views (last
+  round, stopped at the usage limit; owner decision pending on hero share
+  and army size), T031, T032, T034, T035, T003, T010.
   Waiting on owner: T009 logins on pc-gamer (Claude sign-in ends
   2026-12-15..18). T003 icon sources: Claude (partial, needs Ghidra).
 
@@ -69,9 +70,10 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
    (command was given in chat; do not store passwords anywhere).
 3. Enable linger so the Hub starts at boot without a login session:
    `sudo loginctl enable-linger asantos`
-4. Log Codex in on pc-gamer (T009): `codex login --device-auth`.
-   Also `claude setup-token` there: the Claude sign-in ends 2026-12-15..18
-   and unattended runs (Hub Update, runner) need a long-lived token.
+4. Log Codex in on pc-gamer (T009): `codex login --device-auth`, so the
+   coordinator can move there. The Hub Update button still uses Claude
+   Code headless: `claude setup-token` there if it should keep working
+   after the Claude sign-in ends (2026-12-15..18).
 5. Create a private GitHub repo (planned for 2026-12-09); then add the
    remote and push. After that, push at every milestone.
 

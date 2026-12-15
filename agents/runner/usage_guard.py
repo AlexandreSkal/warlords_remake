@@ -88,8 +88,12 @@ def read_codex(root=None, now=None):
     return usage
 
 
-def read_all():
-    return {'codex': read_codex(), 'claude': read_claude()}
+AGENTS = ('codex', 'claude')
+
+
+def read_all(agents=AGENTS):
+    readers = {'codex': read_codex, 'claude': read_claude}
+    return {agent: readers[agent]() for agent in agents}
 
 
 def describe(usage):
@@ -167,13 +171,18 @@ def main(argv=None):
     parser.add_argument('action', choices=['status', 'run'])
     parser.add_argument('--limit', type=float, default=60)
     parser.add_argument('--interval', type=float, default=60, help='seconds between checks')
+    parser.add_argument('--agents', default=','.join(AGENTS), help='agents to watch, e.g. codex')
     args = parser.parse_args(argv)
+    agents = [agent.strip() for agent in args.agents.split(',') if agent.strip()]
+    if not agents or set(agents) - set(AGENTS):
+        parser.error('--agents takes codex, claude or both')
+    read = lambda: read_all(agents)
     if args.action == 'run':
         if not command:
             parser.error('run needs a command after --')
-        return run(command, args.limit, args.interval)
+        return run(command, args.limit, args.interval, read=read)
     try:
-        usage = read_all()
+        usage = read()
     except UsageUnknown as error:
         print(f'unknown: {error}')
         return STOPPED

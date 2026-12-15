@@ -3,7 +3,7 @@ id: T034
 title: Production code cleanup (playtests module, shared Update status)
 status: todo
 implementer: codex
-reviewer: claude
+reviewer: codex
 branch: codex/T034-hub-production-cleanup
 depends_on: [T025]
 area: [hub]

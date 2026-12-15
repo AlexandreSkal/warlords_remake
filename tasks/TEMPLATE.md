@@ -3,7 +3,7 @@ id: T000
 title: Short imperative title
 status: todo            # todo | in-progress | review | changes | blocked | done
 implementer: codex       # set by the active profile
-reviewer: claude
+reviewer: codex
 branch: codex/T000-slug
 depends_on: []
 area: [hub]             # hub | simulation | gameplay | data | art | infra | docs

@@ -99,10 +99,23 @@ class Run(unittest.TestCase):
         self.assertEqual(guard.run([sys.executable, '-c', 'import time; time.sleep(.5); raise SystemExit(7)'],
                                    60, 0.1, read), 7)
 
+    def test_codex_only_never_reads_claude(self):
+        with mock.patch.object(guard, 'read_codex', return_value={'5h': 1}), \
+                mock.patch.object(guard, 'read_claude', side_effect=AssertionError('read claude')):
+            self.assertEqual(guard.read_all(['codex']), {'codex': {'5h': 1}})
+
+    def test_command_line_passes_the_agents_to_watch(self):
+        with mock.patch.object(guard, 'run', return_value=0) as run:
+            guard.main(['run', '--agents', 'codex', '--', 'x'])
+        self.assertEqual(run.call_args.args[:3], (['x'], 60, 60))
+        with mock.patch.object(guard, 'read_codex', return_value={'5h': 61}), \
+                mock.patch.object(guard, 'read_claude', side_effect=AssertionError('read claude')):
+            self.assertEqual(run.call_args.kwargs['read'](), {'codex': {'5h': 61}})
+
     def test_command_line_splits_at_the_first_double_dash(self):
         with mock.patch.object(guard, 'run', return_value=0) as run:
             guard.main(['run', '--limit', '50', '--', 'codex', '--limit', '9', '--', 'x'])
-        run.assert_called_once_with(['codex', '--limit', '9', '--', 'x'], 50, 60)
+        self.assertEqual(run.call_args.args[:3], (['codex', '--limit', '9', '--', 'x'], 50, 60))
 
     def test_stops_the_whole_process_tree_at_the_limit(self):
         with tempfile.TemporaryDirectory() as root:

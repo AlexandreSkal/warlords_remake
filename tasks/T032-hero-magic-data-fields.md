@@ -3,7 +3,7 @@ id: T032
 title: Hero, item and spell data fields for comparison
 status: todo
 implementer: codex
-reviewer: claude
+reviewer: codex
 branch: codex/T032-hero-magic-data-fields
 depends_on: [T022, T031]
 area: [hub, gameplay]

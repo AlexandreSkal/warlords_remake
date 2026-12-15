@@ -3,7 +3,7 @@ id: T035
 title: Decision records v2 (stable anchors, typed values)
 status: todo
 implementer: codex
-reviewer: claude
+reviewer: codex
 branch: codex/T035-hub-decision-records-v2
 depends_on: [T026]
 area: [hub, content]
