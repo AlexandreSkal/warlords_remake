@@ -1,0 +1,55 @@
+[
+  {
+    "race": "Humans",
+    "buildings": []
+  },
+  {
+    "race": "Dwarves",
+    "buildings": []
+  },
+  {
+    "race": "Undead",
+    "buildings": []
+  },
+  {
+    "race": "Barbarians",
+    "buildings": []
+  },
+  {
+    "race": "Minotaurs",
+    "buildings": [
+      {
+        "code": "BAE0",
+        "tier": "2"
+      }
+    ]
+  },
+  {
+    "race": "Orcs",
+    "buildings": []
+  },
+  {
+    "race": "High Elves",
+    "buildings": []
+  },
+  {
+    "race": "Wood Elves",
+    "buildings": []
+  },
+  {
+    "race": "Dark Elves",
+    "buildings": []
+  },
+  {
+    "race": "Fey",
+    "buildings": []
+  },
+  {
+    "race": "Dark Dwarves",
+    "buildings": []
+  },
+  {
+    "race": "Daemons",
+    "buildings": []
+  }
+]

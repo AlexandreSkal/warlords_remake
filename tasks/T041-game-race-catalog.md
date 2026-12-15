@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: blocked
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
@@ -60,15 +60,15 @@ pilot race in tests and in the report screenshots.
 
 ## Acceptance checks
 
-- [ ] Unit test on fixture data: the trained-at relation for a Minotaurs
+- [x] Unit test on fixture data: the trained-at relation for a Minotaurs
       fixture (e.g. Eyrie → Firebat, Harpy, Dragon) fails first, then
       passes; unmatched names become warnings.
-- [ ] e2e on fixtures: `/races` shows 12 races; `/races/minotaurs/units`
+- [x] e2e on fixtures: `/races` shows 12 races; `/races/minotaurs/units`
       shows "Trained at" links that open the building page; building
       cards link to `/reference/buildings/<code>`.
-- [ ] Report includes a screenshot path of `/races/minotaurs/buildings`
+- [x] Report includes a screenshot path of `/races/minotaurs/buildings`
       and `/races/minotaurs/units` against real data on pc-gamer.
-- [ ] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
+- [x] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
 
 ## Implementer report
 
@@ -111,3 +111,14 @@ server/navigation.js retains known names if extraction is unavailable. public/pa
 ### Reviewer (Codex) 3
 
 1. public/pages/tech-tree.js:132 needs regenerate() for design-backed races such as Humans without extracted data, plus Playwright coverage. Blocked after exceeding max_attempts. Linux 106 unit and 111 e2e twice passed. Implementation retained on codex/T041-game-race-catalog.
+
+### Resumption
+
+The design-backed Rangers browser fixture reproduced the missing rebuild
+commands while the design tech tree remained visible. The reference
+panel now renders the shared rebuild instructions when data is absent.
+
+### Resumption review (Codex)
+
+Approved after the design-backed recovery regression passed. pc-gamer:
+112 unit tests, 114 browser tests and content validation passed.

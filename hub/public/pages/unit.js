@@ -1,3 +1,4 @@
+import { getRace, recordCard } from './races.js';
 import { api } from '../api.js';
 import { main, el, link, list, display, empty } from '../dom.js';
 import { heading, missing } from '../components/page.js';
@@ -37,12 +38,20 @@ function production(unit, buildings) {
 
 export default async function render({ race, unit: id }) {
   const data = await api('/api/content');
+  const catalog = await getRace(race);
+  const entry = catalog?.units.find(item => item.id === id);
   const unit = data.units.find(record => record.race === race && record.id === id);
   const owner = data.races.find(record => record.id === race);
+  if (entry && !unit) {
+    heading(entry.name);
+    main.append(recordCard(catalog, 'units', entry));
+    return;
+  }
   if (!unit && owner) return missing(owner.name, raceUrl(owner));
   if (!unit) return emptyPage({ title: 'Unit', subject: 'unit data',
     path: 'content/races/' + race + '/units/' + id + '/unit.json', task: 'T018', reference: 'units' });
   heading(unit.name, unit.path, unit.draft);
+  if (entry) main.append(recordCard(catalog, 'units', entry));
   main.append(modelPanel(unit));
   if (owner) main.prepend(link('Back to ' + owner.name, raceUrl(owner)));
   const buildings = data.buildings.filter(record => record.race === race || owner?.sharedBuildings?.includes(record.id));

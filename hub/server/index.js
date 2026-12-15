@@ -295,6 +295,7 @@ async function raceHero(race) {
   }
 }
 
+import { loadCatalog } from './catalog.js';
 import { navigationRaces } from './navigation.js';
 
 async function navigationCounts() {
@@ -303,7 +304,6 @@ async function navigationCounts() {
   ]);
   const { races } = await loadContent(content);
   return {
-    designRaceIds: races.map(race => race.id),
     races: await navigationRaces(reference, races),
     heroClasses: classes.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
     schools: schools.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
@@ -497,6 +497,10 @@ createServer(async (request, response) => {
           console.error(error);
           return json(response, 500, { error: hubLoadError });
         }
+      }
+      if (pathname === '/api/catalog') {
+        const { races } = await loadCatalog(reference, await loadContent(content));
+        return json(response, 200, { races });
       }
       if (pathname === '/api/navigation') return json(response, 200, await navigationCounts());
       if (pathname === '/api/world/neutrals' || pathname.startsWith('/world-assets/') || pathname.startsWith('/model-assets/neutral/')) return await worldRoute(response, pathname, content, json);
