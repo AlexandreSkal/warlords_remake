@@ -244,7 +244,7 @@ class World {
             if (std::any_of(buildings.begin(),buildings.end(),
                 [id](const auto& entry){ return entry.second.builder==id; })) continue;
             int closest = 0;
-            int64_t best = 700*700+1;
+            int64_t best = 1200*1200+1;
             for (const auto& other : active) {
                 if (other.type!="unit" || other.stats.team!=2) continue;
                 auto distance = nav::distance2(position(unit),position(other));

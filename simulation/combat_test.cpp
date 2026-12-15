@@ -92,4 +92,11 @@ int main() {
         for(int i=0;i<10;++i) world.step();
         assert((world.snapshot()[2].hp<100)==!manual);
     }
+    world.reset();
+    world.schedule(1,{1,"unit",0,0});
+    world.schedule(1,{2,"unit",12,0,{2}});
+    world.step();
+    assert(world.stance(1,true));
+    world.step();
+    assert(world.snapshot()[0].x100>0);
 }

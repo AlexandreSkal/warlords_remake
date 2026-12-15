@@ -67,7 +67,7 @@ The bottom command panel shows total selection health and available actions.
 Select a Palace for upgrades, a production building for its recruits, or a
 Peasant to build. Click the highlighted command choices or use their keys.
 
-- G selects aggressive stance. Idle units seek enemy troops within seven world units.
+- G selects aggressive stance. Idle units seek enemy troops within twelve world units.
 - F selects defensive stance, ends pursuit and retains in-range retaliation.
 - Select two or more units and use L for line or C for column. The choice
   applies to subsequent movement orders until changed or reset. Obstacles
