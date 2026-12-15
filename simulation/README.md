@@ -38,18 +38,24 @@ paths or resolve every possible crowd deadlock. The demo exercises two units.
 
 Unit rows accept positive integers team, hp, damage, period (ticks) and
 range100 (hundredths, minimum 130 for contact clearance plus a movement step).
-Defaults are 1, 100, 20, 20 and 210. Team 1 is player-controlled in Godot.
+Knight defaults are 1, 150, 30, 20 and 210. Team 1 is player-controlled in Godot.
 Use attack(id, target) for active opposing units. Pursuit precedes strikes.
 Idle defenders retaliate against one in-range attacker, lowest ID first.
 Reissuing an attack preserves cooldown. Successful movement cancels pursuit.
 Damage resolves simultaneously and dead units leave the snapshot that tick.
-There is no automatic search for new targets, building damage or armor yet.
+Owned buildings are attackable. The neutral tower remains scenery.
+Human profiles follow AHBX, AHDX, AHGB, BKP0, BABA and BMSH in the local
+unit and building references. human_combat.hpp covers their melee matchups,
+armor by attack type and Black Mage hit probability. See reverse-engineering/notes/combat.md.
+The fixed seed resets each match. Speed, range and cooldown remain prototype
+values. Unknown melee conditions, special multipliers and missile modifiers
+other than adjacency are omitted. Untyped sandbox actors retain fixed damage.
 
 ## Economy
 
 The optional resources object holds nonnegative balances for gold, stone,
 metal and crystal. Deposits have a kind, integer world x and z, and a positive
-amount. Opening resources belong to team 1. Team 2 starts with an empty, independent stockpile. Stocked deposits block movement and spawning within 141 hundredths. Workers gather from adjacent spots at 145 hundredths. Depletion frees the ground.
+amount. Opening resources belong to team 1. Team 2 starts with an independent stockpile set by enemy_gold. Stocked deposits block movement and spawning within 141 hundredths. Workers gather from adjacent spots at 145 hundredths. Depletion frees the ground.
 Workers reserve separate spots and gather in 20-tick cycles, capped by supply.
 Successful movement and attack commands end their assignments.
 
@@ -71,11 +77,11 @@ and cooldown rules as player attacks. There is no fog of war. The red economy ru
 needs every ten ticks. The prototype manages one red Peasant and a camp
 near its spawn. It pays the same prices as blue, trains a Knight before
 building the shrine and alternates troop types up to eight fielded or queued
-troops. Red reserves 10 gold for one replacement Peasant from a completed barracks. Unit names
+troops. Red reserves 10 gold for one replacement Peasant from its Palace. Unit names
 are Peasant, Knight (default) and Black Mage. Run make -C simulation humans
 for permissions, ownership, interruption, queue order and enemy spending.
 
 Resolve outcomes after combat, production and scheduled spawns. Count active
-units only. A recruit that arrives this tick counts, an unfinished queue does
+units and Palaces. A recruit that arrives this tick counts, an unfinished queue does
 not. The terminal states victory, defeat and draw freeze ticks and gameplay
 orders until reset. The prototype starts both teams on tick one.
