@@ -16,7 +16,8 @@ export default async function render({ race: id, category }) {
     if (!record) return missing('Races', '/races');
     heading(category ? category[0].toUpperCase() + category.slice(1) : record.name);
     const catalog = await getRace(id);
-    main.append(category ? (catalog ? catalogGrid(catalog, category) : regenerate()) : destinations(record));
+    if (!catalog) main.append(regenerate());
+    else main.append(category ? catalogGrid(catalog, category) : destinations(record));
     return;
   }
   heading(race.name, race.path, race.draft);
