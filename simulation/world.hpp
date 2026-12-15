@@ -7,12 +7,20 @@
 #include <string>
 #include <vector>
 
+struct Stats {
+    int team = 1, max_hp = 100, damage = 20, period = 20, range100 = 210;
+    bool operator==(const Stats&) const = default;
+};
+
 struct Entity {
     int id;
     std::string type;
     int64_t x100, z100;
-    Entity(int id, const std::string& type, int x, int z)
-        : id(id), type(type), x100(100LL*x), z100(100LL*z) {}
+    Stats stats;
+    int hp;
+    uint64_t ready = 0;
+    Entity(int id, const std::string& type, int x, int z, Stats stats = {})
+        : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {}
     bool operator==(const Entity&) const = default;
 };
 
@@ -23,6 +31,50 @@ class World {
 
     std::map<int, nav::Path> orders;
     nav::Obstacles trees;
+    std::map<int,int> targets;
+
+    Entity* find(int id) {
+        for (auto& e : active) if (e.id == id) return &e;
+        return nullptr;
+    }
+
+    static bool in_range(const Entity& a, const Entity& b) {
+        return nav::distance2(position(a),position(b)) <= nav::square(a.stats.range100);
+    }
+
+    void combat() {
+        if (targets.empty()) return;
+        // Idle defenders retaliate against one opponent, breaking ties by ID.
+        auto strikes = targets;
+        for (auto [id,victim] : targets) {
+            auto* defender = find(victim);
+            if (!orders.contains(victim) && in_range(*defender,*find(id)))
+                strikes.try_emplace(victim,id);
+        }
+        // Resolve every strike before removing casualties, including mutual kills.
+        std::map<int,int64_t> damage;
+        for (auto [id,victim] : strikes) {
+            auto* a = find(id);
+            if (tick_ >= a->ready && in_range(*a,*find(victim))) {
+                damage[victim] += a->stats.damage;
+                a->ready = tick_ + a->stats.period;
+            }
+        }
+        for (auto [id,amount] : damage) {
+            auto* unit = find(id);
+            unit->hp = std::max<int64_t>(0,unit->hp-amount);
+        }
+        std::erase_if(targets,[&](const auto& pair) {
+            if (find(pair.first)->hp && find(pair.second)->hp) return false;
+            orders.erase(pair.first);
+            return true;
+        });
+        std::erase_if(active,[&](const Entity& e) {
+            if (e.hp > 0) return false;
+            orders.erase(e.id);
+            return true;
+        });
+    }
 
     static nav::Point position(const Entity& e) {
         return {int(e.x100), int(e.z100)};
@@ -117,6 +169,15 @@ class World {
     }
 
 public:
+    bool attack(int id, int victim) {
+        auto* a = find(id);
+        auto* b = find(victim);
+        if (!a || !b || a->type != "unit" || b->type != "unit" ||
+            a->stats.team == b->stats.team) return false;
+        targets[id] = victim;
+        return true;
+    }
+
     void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
 
     bool move_to(int id, int x100, int z100) {
@@ -191,6 +252,7 @@ public:
     void step() {
         ++tick_;
         advance_units();
+        combat();
         while (!pending.empty() && pending.begin()->first == tick_) {
             active.push_back(pending.begin()->second);
             pending.erase(pending.begin());
