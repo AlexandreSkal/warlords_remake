@@ -427,7 +427,7 @@ public:
         if (result != "playing") return false;
         if ((kind != "barracks" && kind != "shrine") || balance("gold",team) < 50 ||
             balance("stone",team) < 30 || next_id > INT32_MAX ||
-            x < -1600 || x > 1600 || z < -1600 || z > 1600) return false;
+            x < 200-nav::limit || x > nav::limit-200 || z < 200-nav::limit || z > nav::limit-200) return false;
         nav::Point p{x,z};
         for (const auto& e : active)
             if (nav::distance2(p,position(e)) < nav::square(e.type == "unit" ? 257 : 405)) return false;

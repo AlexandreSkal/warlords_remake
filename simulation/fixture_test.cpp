@@ -9,9 +9,11 @@ int main() {
     data << file.rdbuf();
     auto json = data.str();
     auto world = load_scene(json);
-    assert(world.countdown() == 600);
+    assert(world.countdown() == 1200);
     auto unattended = world;
-    for (int i=0;i<1000;++i) unattended.step();
+    for (int i=0;i<1200;++i) unattended.step();
+    assert(unattended.snapshot()[0].hp==75 && unattended.snapshot()[1].hp==100);
+    for (int i=0;i<600;++i) unattended.step();
     assert(unattended.outcome() == "defeat");
     assert(!unattended.sites().empty());
     assert(unattended.deposits()[4].left < 500);
@@ -24,7 +26,7 @@ int main() {
     world.step();
     assert((world.snapshot() == std::vector<Entity>{
         {1,"unit",-3,1,{1,75,10,20,210,Role::Peasant}}, {2,"unit",0,3}, {3,"building",2,-2},
-        {4,"unit",3,1,{2,100,25,20,260}}, {5,"unit",12,0,{2,75,10,20,210,Role::Peasant}}}));
+        {4,"unit",16,1,{2,100,25,20,260}}, {5,"unit",19,0,{2,75,10,20,210,Role::Peasant}}}));
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();

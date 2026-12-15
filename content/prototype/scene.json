@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "enemy_attack_tick": 600,
+  "enemy_attack_tick": 1200,
   "entities": [
     {"id": 1, "type": "unit", "tick": 1, "x": -3, "z": 1, "team": 1, "name": "Peasant"},
     {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3, "team": 1, "hp": 100, "damage": 20, "period": 20, "range100": 210, "name": "Knight"},
     {"id": 3, "type": "building", "tick": 1, "x": 2, "z": -2},
-    {"id": 4, "type": "unit", "tick": 1, "x": 3, "z": 1, "team": 2, "hp": 100, "damage": 25, "period": 20, "range100": 260, "name": "Knight"},
-    {"id": 5, "type": "unit", "tick": 1, "x": 12, "z": 0, "team": 2, "name": "Peasant"}
+    {"id": 4, "type": "unit", "tick": 1, "x": 16, "z": 1, "team": 2, "hp": 100, "damage": 25, "period": 20, "range100": 260, "name": "Knight"},
+    {"id": 5, "type": "unit", "tick": 1, "x": 19, "z": 0, "team": 2, "name": "Peasant"}
   ],
   "resources": {"gold": 80, "stone": 30, "metal": 20, "crystal": 20},
   "deposits": [
@@ -14,10 +14,10 @@
     {"kind": "stone", "x": -3, "z": -4, "amount": 400},
     {"kind": "metal", "x": 0, "z": 5, "amount": 300},
     {"kind": "crystal", "x": 5, "z": 3, "amount": 300},
-    {"kind": "gold", "x": 8, "z": -5, "amount": 500},
-    {"kind": "stone", "x": 16, "z": -5, "amount": 400},
-    {"kind": "metal", "x": 16, "z": 5, "amount": 300},
-    {"kind": "crystal", "x": 8, "z": 5, "amount": 300}
+    {"kind": "gold", "x": 15, "z": -5, "amount": 500},
+    {"kind": "stone", "x": 23, "z": -5, "amount": 400},
+    {"kind": "metal", "x": 23, "z": 5, "amount": 300},
+    {"kind": "crystal", "x": 15, "z": 5, "amount": 300}
   ],
   "trees100": [
     [-719, 1068],

@@ -22,7 +22,7 @@ Speed is approximately 15 hundredths per tick using an integer distance estimate
 
 The fixture stores tree centers as optional trees100 pairs in hundredths.
 The renderer and simulation use the same coordinates. Navigation bounds
-are ±1800. Expanded circular clearances are 147 for trees, 257 for buildings
+are ±2400. Expanded circular clearances are 147 for trees, 257 for buildings
 and 110 between unit centers. Each step checks the whole movement segment.
 
 Use move_group(ids, x100, z100) for desktop orders, including single clicks.
