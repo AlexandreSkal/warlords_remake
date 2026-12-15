@@ -49,7 +49,7 @@ There is no automatic search for new targets, building damage or armor yet.
 
 The optional resources object holds nonnegative balances for gold, stone,
 metal and crystal. Deposits have a kind, integer world x and z, and a positive
-amount. The stockpile belongs to team 1. Deposits are passable ground features.
+amount. The stockpile belongs to team 1. Stocked deposits block movement and spawning within 141 hundredths. Workers gather from adjacent spots at 145 hundredths. Depletion frees the ground.
 Workers reserve separate spots and gather in 20-tick cycles, capped by supply.
 Successful movement and attack commands end their assignments.
 

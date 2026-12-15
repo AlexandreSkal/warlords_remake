@@ -172,6 +172,9 @@ class World {
 
     nav::Obstacles obstacles(int mover = 0) const {
         auto result = trees;
+        // Deposit base 86 + unit radius 55, in hundredths of a world unit.
+        for (const auto& node : nodes)
+            if (node.left > 0) result.push_back({node.location,141});
         for (const auto& e : active) {
             if (e.type != "unit") result.push_back({position(e), 257});
             else if (mover && e.id != mover) result.push_back({position(e), 110});
@@ -324,17 +327,27 @@ public:
         auto blocked = obstacles(id);
         for (auto& [other, job] : jobs)
             if (other != id) blocked.push_back({job.spot,110});
-        for (auto offset : {nav::Point{-130,0},{0,130},{130,0},{0,-130}}) {
+        nav::Path best;
+        nav::Point chosen{};
+        auto origin = position(*worker);
+        for (auto offset : {nav::Point{-145,0},{0,145},{145,0},{0,-145}}) {
             nav::Point spot{p.x+offset.x,p.z+offset.z};
             if (!nav::inside(spot) || !nav::clear(spot,spot,blocked)) continue;
-            auto path = nav::route(position(*worker),spot,blocked);
-            if (path.empty()) continue;
-            targets.erase(id);
-            orders[id] = std::move(path);
-            jobs[id] = {index,spot};
-            return true;
+            // Prefer a direct approach over walking around the deposit.
+            if (nav::clear(origin,spot,blocked)) {
+                best = {spot};
+                chosen = spot;
+                break;
+            }
+            if (!best.empty()) continue;
+            best = nav::route(origin,spot,blocked);
+            chosen = spot;
         }
-        return false;
+        if (best.empty()) return false;
+        targets.erase(id);
+        orders[id] = std::move(best);
+        jobs[id] = {index,chosen};
+        return true;
     }
 
     bool attack(int id, int victim) {
@@ -438,8 +451,20 @@ public:
         harvest();
         produce();
         while (!pending.empty() && pending.begin()->first == tick_) {
-            active.push_back(pending.begin()->second);
+            auto spawn = pending.begin()->second;
             pending.erase(pending.begin());
+            if (spawn.type == "unit" && std::any_of(nodes.begin(), nodes.end(), [&](const Deposit& node) {
+                return node.left && nav::distance2(position(spawn),node.location) < 141*141;
+            })) {
+                auto free = nav::formation(position(spawn),0,false,obstacles(-1));
+                if (free.slots.empty()) {
+                    pending.emplace(tick_+1,spawn);
+                    continue;
+                }
+                spawn.x100 = free.slots.front().x;
+                spawn.z100 = free.slots.front().z;
+            }
+            active.push_back(spawn);
         }
     }
 

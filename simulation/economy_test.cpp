@@ -108,4 +108,33 @@ int main() {
     assert(w.balance("gold") == 50 && w.balance("stone") == 30);
     assert(w.move_to(1,0,200));
     assert(w.can_build("barracks",300,0));
+
+    w.reset();
+    w.add_deposit("crystal",{0,0},10);
+    w.schedule(1,{1,"unit",-4,0});
+    w.step();
+    assert(w.move_to(1,400,0));
+    for (int t=0; t<120; ++t) {
+        w.step();
+        auto& unit = w.snapshot().front();
+        assert(nav::square(unit.x100)+nav::square(unit.z100) >= 141*141);
+    }
+    assert(w.snapshot().front().x100 == 400);
+    assert(w.gather(1,0));
+    run(w,120);
+    assert(w.balance("crystal") == 10);
+    assert(w.move_to(1,0,0));
+    run(w,40);
+    assert(w.snapshot().front().x100 == 0 && w.snapshot().front().z100 == 0);
+
+    w.reset();
+    w.add_deposit("metal",{0,0},100);
+    w.schedule(1,{1,"unit",0,0});
+    w.step();
+    assert(w.snapshot().size() == 1);
+    auto spawn = w.snapshot().front();
+    assert(nav::square(spawn.x100)+nav::square(spawn.z100) >= 141*141);
+    assert(w.move_to(1,400,0));
+    run(w,100);
+    assert(w.snapshot().front().x100 == 400);
 }
