@@ -3,7 +3,7 @@ id: T033
 title: Pairings cleanup and Host header check
 status: review
 implementer: codex
-reviewer: claude
+reviewer: codex
 branch: codex/T033-hub-pairings-hardening
 depends_on: [T040, T041, T042, T043, T044, T045]   # deferred behind the redesign (owner, 2026-12-14)
 area: [hub]
