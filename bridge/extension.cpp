@@ -13,6 +13,7 @@ protected:
         ClassDB::bind_method(D_METHOD("reset", "json"), &WarlordsSimulation::reset);
         ClassDB::bind_method(D_METHOD("step"), &WarlordsSimulation::step);
         ClassDB::bind_method(D_METHOD("move_to", "id", "x100", "z100"), &WarlordsSimulation::move_to);
+        ClassDB::bind_method(D_METHOD("attack", "id", "victim"), &WarlordsSimulation::attack);
         ClassDB::bind_method(D_METHOD("move_group", "ids", "x100", "z100"), &WarlordsSimulation::move_group);
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
@@ -34,14 +35,18 @@ public:
         return world.move_group(ids,x100,z100);
     }
 
+    bool attack(int id, int victim) { return world.attack(id,victim); }
     bool move_to(int id, int x100, int z100) { return world.move_to(id, x100, z100); }
     void step() { world.step(); }
     int64_t tick() const { return world.tick(); }
 
     Array snapshot() const {
         Array rows;
-        for (const auto& e : world.snapshot())
-            rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0));
+        for (const auto& e : world.snapshot()) {
+            bool unit = e.type == "unit";
+            rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0,
+                                       unit ? e.stats.team : 0, unit ? e.hp : 0, unit ? e.stats.max_hp : 0));
+        }
         return rows;
     }
 };

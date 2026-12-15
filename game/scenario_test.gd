@@ -12,7 +12,7 @@ func _initialize():
 		quit(1)
 		return
 	sim.step()
-	if sim.snapshot() != [[1,"unit",-3.0,1.0], [2,"unit",0.0,3.0], [3,"building",2.0,-2.0]]:
+	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,100,100], [2,"unit",0.0,3.0,1,100,100], [3,"building",2.0,-2.0,0,0,0], [4,"unit",4.0,1.0,2,100,100]]:
 		push_error("Unexpected native snapshot")
 		quit(1)
 		return
@@ -22,6 +22,12 @@ func _initialize():
 		return
 	sim.step()
 	assert(is_equal_approx(sim.snapshot()[0][2], -2.85))
+	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))
+	sim.step()
+	assert(sim.attack(2,4))
+	for tick in 100:
+		sim.step()
+	assert(sim.snapshot().size() == 3 and sim.snapshot()[1][0] == 3)
 	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))
 	sim.step()
 	var scene = load("res://main.tscn").instantiate()
@@ -36,7 +42,7 @@ func _initialize():
 		scene.reset()
 		for elapsed in schedule:
 			scene.advance(elapsed)
-		if scene.sim.tick() != 2 or scene.sim.snapshot() != sim.snapshot() or scene.actors.get_child_count() != 3:
+		if scene.sim.tick() != 2 or scene.sim.snapshot() != sim.snapshot() or scene.actors.get_child_count() != 4:
 			push_error("Frame schedule or reset mismatch")
 			quit(1)
 			return
