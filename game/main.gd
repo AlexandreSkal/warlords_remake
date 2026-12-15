@@ -6,6 +6,8 @@ var sim = WarlordsSimulation.new()
 var actors = Node3D.new()
 var remainder_us := 0
 var camera: Camera3D
+var home: Vector3
+var initial_zoom: float
 var selected: Array[Node3D] = []
 
 var drag_start: Vector2
@@ -19,6 +21,8 @@ func _ready():
 
 	Models.landscape(self)
 	camera = get_viewport().get_camera_3d()
+	home = camera.position
+	initial_zoom = camera.size
 	add_child(actors)
 	reset()
 
@@ -28,6 +32,8 @@ func reset():
 		push_error(error)
 		get_tree().quit(1)
 		return
+	camera.position = home
+	camera.size = initial_zoom
 	remainder_us = 0
 	selected.clear()
 	dragging = false
@@ -40,6 +46,13 @@ func _unhandled_key_input(event):
 		reset()
 
 func _process(delta):
+	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	direction.x += int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A))
+	direction.y += int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W))
+	var right = camera.basis.x
+	var motion = right * direction.x + right.cross(Vector3.UP) * direction.y
+	var offset = camera.position - home + motion.limit_length() * delta * camera.size
+	camera.position = home + offset.clamp(Vector3(-18,0,-18), Vector3(18,0,18))
 	advance(roundi(delta * 1000000))
 
 func advance(elapsed_us: int):
@@ -92,6 +105,9 @@ func _unhandled_input(event):
 			select_units(event.position)
 	elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		order_move(event.position)
+	elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		var scale_factor = 0.9 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 0.9
+		camera.size = clampf(camera.size * scale_factor, 6, 18)
 
 func select_units(point: Vector2):
 	selected.clear()

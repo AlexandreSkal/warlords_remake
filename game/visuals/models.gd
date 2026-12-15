@@ -67,7 +67,7 @@ static func landscape(parent):
 	sky.ambient_light_color = Color("d8e3ff")
 	sky.ambient_light_energy = 0.52
 	camera.environment = sky
-	block(parent, Vector3(60,0.2,60), Vector3.DOWN * 0.1, "739657")
+	block(parent, Vector3(110,0.2,110), Vector3.DOWN * 0.1, "739657")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 31
 	for i in 380:

@@ -42,4 +42,16 @@ func _initialize():
 	click(MOUSE_BUTTON_RIGHT, goal)
 	scene.advance(1000000)
 	assert(scene.actors.get_node("1").position == Vector3(-3,0,1))
+	var start = camera.position
+	var zoom = camera.size
+	click(MOUSE_BUTTON_WHEEL_UP, a)
+	assert(camera.size < zoom)
+	Input.action_press("ui_right")
+	scene._process(0.5)
+	assert(camera.position.distance_to(start) > 1)
+	scene._process(10)
+	assert(camera.position.distance_to(start) <= 26)
+	Input.action_release("ui_right")
+	scene.reset()
+	assert(camera.position == start and camera.size == zoom)
 	quit()
