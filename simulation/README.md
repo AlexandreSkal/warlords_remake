@@ -85,3 +85,14 @@ Resolve outcomes after combat, production and scheduled spawns. Count active
 units and Palaces. A recruit that arrives this tick counts, an unfinished queue does
 not. The terminal states victory, defeat and draw freeze ticks and gameplay
 orders until reset. The prototype starts both teams on tick one.
+
+## Two-way gate regression
+
+The crowd suite sends two opposing formations of 50 through a tree wall
+with a single opening, first horizontally and then vertically. Explicit
+movement orders isolate navigation from attack behavior. A separate
+battle enables combat in the same opening. The two-way planner stages
+large converging orders on right-hand paths with 16 ticks of headway.
+It needs aligned obstacle edges, space for two lanes and clear exit flanks.
+Other geography falls back to ordinary navigation. A formation that has
+entered the gate keeps its progress when a new order arrives.

@@ -25,16 +25,17 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T069.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T070.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  Phase 2 started. The prototype supports gathering four resources, constructing barracks and shrines, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 100 use multiple ranks. No open tasks.
+  Phase 2 started. The prototype supports gathering four resources, constructing barracks and shrines, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 100 use multiple ranks. Opposing formations can share aligned two-lane gates. No open tasks.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
+| T070 | Verified simultaneous and staggered 50v50 crossings, late orders and a gate battle. |
 | T069 | Verified 100-unit movement and gate passage, 50v50 combat, AI progression, revised prices and wider camera. |
 | T068 | Verified contextual commands, group health, aggressive and defensive stances, line and column movement. |
 | T067 | Require mouse and keyboard coverage for every building, upgrade and recruit in the Godot economy suite. |
@@ -103,7 +104,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Suggested next work: test opposing crowds at narrow gates, compare multiple match seeds and investigate unresolved missile modifiers.
+Suggested next work: test angled and single-file gates, compare multiple match seeds and investigate unresolved missile modifiers.
 
 Other backlog items
 

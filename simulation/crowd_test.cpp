@@ -39,9 +39,10 @@ static void march(bool choke) {
     assert(arrived==100);
 }
 
-static void battle() {
+static void battle(bool gate=false) {
     World w;
     w.start_match(2);
+    if(gate) for(int z=300;z<=3600;z+=200) for(int side:{-1,1}) w.add_tree({0,side*z});
     for(int i=0;i<50;++i) {
         auto stats = human_stats(Role::Knight);
         int x=3+2*(i/10), z=-9+2*(i%10);
@@ -53,13 +54,13 @@ static void battle() {
     for(int id=1;id<=50;++id) assert(w.stance(id,true));
     using Clock = std::chrono::steady_clock;
     auto peak=Clock::duration::zero();
-    for(int i=0;i<3600 && w.outcome()=="playing";++i) {
+    for(int i=0;i<(gate?8000:3600) && w.outcome()=="playing";++i) {
         auto start=Clock::now();
         w.step();
         peak=std::max(peak,Clock::now()-start);
         clearance(w);
     }
-    std::cerr<<"Battle "<<w.outcome()<<" at "<<w.tick()<<", "<<w.snapshot().size()<<" survivors\n";
+    std::cerr<<(gate ? "Gate battle " : "Field battle ")<<w.outcome()<<" at "<<w.tick()<<", "<<w.snapshot().size()<<" survivors\n";
     assert(w.outcome()!="playing");
     std::cerr<<"Peak tick "<<std::chrono::duration<double,std::milli>(peak).count()<<" ms\n";
 }
@@ -81,4 +82,79 @@ static void column() {
     assert(length>width && length<=2000);
 }
 
-int main() { march(false); march(true); column(); battle(); }
+static void stationary_opponents() {
+    World w;
+    std::vector<int> ids;
+    for(int z=300;z<=3600;z+=200) for(int side:{-1,1}) w.add_tree({0,side*z});
+    for(int i=0;i<12;++i) {
+        ids.push_back(i+1);
+        w.schedule(1,{i+1,"unit",-12,-11+2*i});
+        w.schedule(1,{i+21,"unit",12,-11+2*i,{2}});
+    }
+    w.step();
+    assert(w.move_group(ids,2600,0));
+    w.step();
+    for(auto& unit:w.snapshot()) if(unit.stats.team==1) assert(unit.x100>-1200);
+}
+
+static void late_order() {
+    World w;
+    std::vector<int> east,west;
+    for(int z=300;z<=3600;z+=200) for(int side:{-1,1}) w.add_tree({0,side*z});
+    for(int i=0;i<12;++i) {
+        east.push_back(i+1); west.push_back(i+21);
+        w.schedule(1,{i+1,"unit",-12,-11+2*i});
+        w.schedule(1,{i+21,"unit",12,-11+2*i,{2}});
+    }
+    w.step();
+    assert(w.move_group(east,2600,0));
+    for(int i=0;i<110;++i) w.step();
+    auto before=w.snapshot();
+    assert(std::any_of(before.begin(),before.end(),[](auto& e){return e.stats.team==1 && e.x100>0;}));
+    assert(w.move_group(west,-2600,0));
+    for(int i=0;i<60;++i) w.step();
+    for(size_t i=0;i<before.size();++i)
+        if(before[i].stats.team==1 && before[i].x100>0) assert(w.snapshot()[i].x100>=before[i].x100);
+}
+
+static void crossing(bool vertical,int delay=0) {
+    World w;
+    std::vector<int> groups[2];
+    for(int z=300;z<=3600;z+=200)
+        for(int side:{-1,1}) w.add_tree(vertical ? nav::Point{side*z,0} : nav::Point{0,side*z});
+    for(int i=0;i<50;++i) for(int side:{0,1}) {
+        auto stats=human_stats(Role::Knight);
+        stats.team=side+1;
+        int id=1+i+50*side;
+        int x=(side?1:-1)*(10+2*(i/10)), z=-9+2*(i%10);
+        groups[side].push_back(id);
+        w.schedule(1,{id,"unit",vertical?z:x,vertical?x:z,stats});
+    }
+    w.step();
+    for(int side:{0,1}) {
+        if(side) for(int i=0;i<delay;++i) w.step();
+        int dest=side?-2600:2600;
+        assert(w.move_group(groups[side],vertical?0:dest,vertical?dest:0));
+    }
+    int arrived[2]{};
+    for(int tick=1;tick<=1800;++tick) {
+        w.step();
+        clearance(w);
+        arrived[0]=arrived[1]=0;
+        for(auto& e:w.snapshot()) {
+            auto x=vertical?e.z100:e.x100, z=vertical?e.x100:e.z100;
+            if(std::abs(x)<147) for(int tree=300;tree<=3600;tree+=200)
+                assert(nav::square(x)+nav::square(std::abs(z)-tree)>=147*147);
+            int side=e.stats.team-1;
+            auto offset=std::abs(x-(side?-2600:2600));
+            if(offset<=600 && offset%240==120 && std::abs(z)<=960 && z%240==0) ++arrived[side];
+        }
+        if(arrived[0]+arrived[1]==100) {
+            std::cerr<<"Crossing "<<(vertical?"vertical":"horizontal")<<" complete "<<tick<<" ticks\n";
+            return;
+        }
+    }
+    std::cerr<<"Arrived "<<arrived[0]<<" / "<<arrived[1]<<"\n";
+    assert(false && "opposing armies stalled");
+}
+int main() { late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
