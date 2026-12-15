@@ -1,7 +1,7 @@
 ---
 id: T043
 title: "Hub UX: redesign Home as a dashboard of recent changes and next steps"
-status: changes
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T043-hub-home-redesign
@@ -53,8 +53,16 @@ changed and what is next, with shortcuts into the Game tree.
 - public/pages/home.js, e2e/shell.spec.js and fixtures PROGRESS.md and T103-working.md. Red waiting for Needs you, green 2 passed at phone width and with no requests.
 - Windows unit 105 passed (3 skipped), browser 109 passed (2 skipped), 16 files valid.
 
+### Revision 1
+
+server/home.js, server/index.js and test/home.test.js. Red homeBoard is not a function, green 3 passed. Uses the latest explicit verdict and honors waiting_on. Windows 106 unit and 109 browser passed (3 and 2 skipped), content clean.
+
 ## Review
 
-### Reviewer (Codex) 1
+#### Revision 1
+
+server/home.js, server/index.js and test/home.test.js. Red homeBoard is not a function, green 3 passed. Uses the latest explicit verdict and honors waiting_on. Windows 106 unit and 109 browser passed (3 and 2 skipped), content clean.
+
+## Reviewer (Codex) 1
 
 1. server/home.js:17 must keep approval-gated tasks in review until technical approval. Test both states.

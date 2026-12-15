@@ -21,3 +21,16 @@ test('next up skips waiting, non-Codex and dependency-blocked tasks', async () =
     task('T008','changes'),task('T009','blocked'),task('T010','todo'),task('T011','todo')];
   assert.deepEqual(nextUp(tasks).map(t => t.id), ['T007','T008','T006','T001','T010']);
 });
+
+test('owner approval follows technical review, with the latest verdict taking precedence', async () => {
+  const { homeBoard } = await import('../server/home.js');
+  const rows = ['T001','T002','T003','T004'].map(id => ({ id, status:'review', implementer:'codex',
+    category:'Todo by user', depends_on:[] }));
+  const bodies = { T001:'', T002:'VERDICT: approve', T003:'VERDICT: approve\nVERDICT: request changes', T004:'' };
+  const result = await homeBoard(rows, async id => ({
+    frontMatter:{needs_owner_approval:true, waiting_on:id === 'T004' ? 'owner' : ''},
+    body:'## Review\n' + bodies[id],
+  }));
+  assert.deepEqual(result.next.map(t => t.id), ['T001','T003']);
+  assert.deepEqual(result.owner.map(t => t.id), ['T002','T004']);
+});

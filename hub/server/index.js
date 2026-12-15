@@ -1,4 +1,4 @@
-import { recent, nextUp } from './home.js';
+import { recent, homeBoard } from './home.js';
 import { createServer } from 'node:http';
 import { open, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
@@ -476,8 +476,7 @@ createServer(async (request, response) => {
         });
         const board = await loadTasks(tasks);
         return json(response, 200, {
-          recent: recent(progress), next: nextUp(board),
-          owner: board.filter(task => task.category === 'Todo by user'),
+          recent: recent(progress), ...await homeBoard(board, id => loadTask(tasks, id)),
         });
       }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));

@@ -20,3 +20,16 @@ export function nextUp(tasks) {
     .sort((a,b) => order.indexOf(a.status) - order.indexOf(b.status) ||
       a.id.localeCompare(b.id, 'en', { numeric: true })).slice(0,5);
 }
+
+export async function homeBoard(rows, readTask) {
+  const board = await Promise.all(rows.map(async task => {
+    if (task.status !== 'review' || task.category !== 'Todo by user') return task;
+    const detail = await readTask(task.id);
+    if (!detail?.frontMatter.needs_owner_approval || detail.frontMatter.waiting_on === 'owner') return task;
+    const review = detail.body.split(/^## Review\s*$/m).at(-1);
+    const verdicts = [...review.matchAll(/^VERDICT:\s*(approve|request changes)\s*$/gmi)];
+    if (verdicts.at(-1)?.[1].toLowerCase() === 'approve') return task;
+    return { ...task, category: 'Working', owner_action: '' };
+  }));
+  return { next: nextUp(board), owner: board.filter(task => task.category === 'Todo by user') };
+}
