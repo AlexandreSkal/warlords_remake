@@ -37,6 +37,16 @@ func _initialize():
 	var second = scene.actors.get_node("2").position
 	assert(first.distance_to(second) >= 1.2)
 	assert(((first + second) / 2).distance_to(Vector3(-1,0,-2)) < 0.02)
+	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(5,0,-2)))
+	for tick in 160:
+		scene.advance(50000)
+		first = scene.actors.get_node("1").position
+		second = scene.actors.get_node("2").position
+		assert(first.distance_to(second) >= 1.099)
+		for point in [first,second]:
+			assert(point.distance_to(Vector3(2,0,-2)) >= 2.55)
+	assert(((first + second) / 2).distance_to(Vector3(5,0,-2)) < 0.02)
+	assert(is_equal_approx(absf(first.z - second.z), 1.5))
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(19,0,0)))
 	scene.advance(10000000)
 	assert(scene.actors.get_node("1").position.distance_to(scene.actors.get_node("2").position) >= 1.2)

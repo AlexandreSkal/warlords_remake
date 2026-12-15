@@ -73,7 +73,12 @@ static func landscape(parent):
 	for i in 380:
 		var point = Vector3(rng.randf_range(-14,14),0,rng.randf_range(-12,12))
 		ring(parent, rng.randf_range(0.1,0.6), 0.08, 0.018, point, ["83a554","699354","8ca956"][i%3], 6)
-		if point.length() > 7 and i % 4 == 0:
-			ring(parent, 0.16, 0.16, 0.9, point, "624339")
-			ring(parent, 0.92, 0, 2.35, point + Vector3.UP * 0.56, "28594b", 7)
-			ring(parent, 0.69, 0, 1.96, point + Vector3.UP * 1.42, "397553", 7)
+	var fixture = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))
+	for coords in fixture.get("trees100", []):
+		var tree = Node3D.new()
+		parent.add_child(tree)
+		tree.add_to_group("trees")
+		tree.position = Vector3(coords[0],0,coords[1]) / 100
+		ring(tree, 0.16, 0.16, 0.9, Vector3.ZERO, "624339")
+		ring(tree, 0.92, 0, 2.35, Vector3.UP * 0.56, "28594b", 7)
+		ring(tree, 0.69, 0, 1.96, Vector3.UP * 1.42, "397553", 7)

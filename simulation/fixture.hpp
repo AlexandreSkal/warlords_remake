@@ -19,6 +19,16 @@ inline World load_scene(const std::string& text) {
         throw std::invalid_argument("Expected entities array");
 
     World world;
+    if (doc.isMember("trees100")) {
+        if (!doc["trees100"].isArray()) throw std::invalid_argument("Expected tree array");
+        for (const auto& tree : doc["trees100"]) {
+            if (!tree.isArray() || tree.size() != 2 || !tree[0].isInt() || !tree[1].isInt())
+                throw std::invalid_argument("Expected tree coordinate pair");
+            nav::Point point{tree[0].asInt(),tree[1].asInt()};
+            if (!nav::inside(point)) throw std::invalid_argument("Invalid tree location");
+            world.add_tree(point);
+        }
+    }
     std::set<int> ids;
     for (const auto& row : doc["entities"]) {
         if (!row.isObject()) throw std::invalid_argument("Expected entity object");

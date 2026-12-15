@@ -1,4 +1,5 @@
 #pragma once
+#include "navigation.hpp"
 #include <algorithm>
 #include <cstdlib>
 #include <cstdint>
@@ -20,39 +21,163 @@ class World {
     std::multimap<uint64_t, Entity> pending;
     std::vector<Entity> active;
 
-    struct Destination { int x100, z100; };
-    std::map<int, Destination> orders;
+    std::map<int, nav::Path> orders;
+    nav::Obstacles trees;
+
+    static nav::Point position(const Entity& e) {
+        return {int(e.x100), int(e.z100)};
+    }
+
+    nav::Obstacles obstacles(int mover = 0) const {
+        auto result = trees;
+        for (const auto& e : active) {
+            if (e.type == "building") result.push_back({position(e), 257});
+            else if (mover && e.id != mover) result.push_back({position(e), 110});
+        }
+        return result;
+    }
+
+    // Translate each footprint into the first slot's coordinate system.
+    // A route through this union is safe for the whole aligned line.
+    bool follow_line(const std::vector<const Entity*>& units, const nav::Line& line,
+                     const nav::Obstacles& blocked) {
+        if (units.size() < 2) return false;
+        auto first = position(*units.front());
+        auto target = line.slots.front();
+        nav::Obstacles corridor;
+        std::vector<nav::Point> offsets;
+        for (size_t i=0; i<units.size(); ++i) {
+            auto p = position(*units[i]);
+            nav::Point offset{p.x-first.x,p.z-first.z};
+            if (target.x+offset.x != line.slots[i].x || target.z+offset.z != line.slots[i].z)
+                return false;
+            offsets.push_back(offset);
+            for (auto [center,radius] : blocked)
+                corridor.push_back({{center.x-offset.x,center.z-offset.z},radius});
+        }
+        auto route = nav::route(first,target,corridor);
+        if (route.empty()) return false;
+        std::vector<nav::Path> paths(units.size());
+        for (size_t i=0; i<units.size(); ++i) {
+            for (auto point : route) {
+                nav::Point translated{point.x+offsets[i].x,point.z+offsets[i].z};
+                if (!nav::inside(translated)) return false;
+                paths[i].push_back(translated);
+            }
+        }
+        for (size_t i=0; i<units.size(); ++i) orders[units[i]->id] = std::move(paths[i]);
+        return true;
+    }
 
     void advance_units() {
         constexpr int speed = 15; // hundredths per tick
         for (auto& unit : active) {
             auto order = orders.find(unit.id);
             if (order == orders.end()) continue;
-            auto dx = order->second.x100 - unit.x100;
-            auto dz = order->second.z100 - unit.z100;
+            auto dx = order->second.front().x - unit.x100;
+            auto dz = order->second.front().z - unit.z100;
             // Integer octagonal approximation keeps diagonal speed close to axial.
             auto distance = std::max(std::abs(dx), std::abs(dz))
                           + 3 * std::min(std::abs(dx), std::abs(dz)) / 8;
+            auto from = position(unit);
+            auto next = order->second.front();
+            if (distance > speed) {
+                next.x = from.x + (speed * dx + (dx<0 ? -1 : 1)*distance/2) / distance;
+                next.z = from.z + (speed * dz + (dz<0 ? -1 : 1)*distance/2) / distance;
+            }
+            auto occupied = obstacles(unit.id);
+            // A rounded step can clip a tangent even when the segment is clear.
+            auto waypoint = order->second.front();
+            if (!nav::clear(from,next,occupied) && nav::clear(from,waypoint,occupied)) {
+                for (auto delta : {nav::Point{1,0}, {-1,0}, {0,1}, {0,-1}}) {
+                    nav::Point adjusted{next.x+delta.x,next.z+delta.z};
+                    if (nav::inside(adjusted) && nav::clear(from,adjusted,occupied)
+                            && nav::clear(adjusted,waypoint,occupied)) {
+                        next = adjusted;
+                        break;
+                    }
+                }
+            }
+            if (!nav::clear(from,next,occupied)) {
+                if (tick_ % 5 != 0) continue;
+                auto goal = order->second.back();
+                if (nav::clear(goal,goal,occupied)) {
+                    auto detour = nav::route(from,goal,occupied);
+                    if (!detour.empty()) order->second = std::move(detour);
+                }
+                continue;
+            }
+            unit.x100 = next.x;
+            unit.z100 = next.z;
             if (distance <= speed) {
-                unit.x100 += dx;
-                unit.z100 += dz;
-                orders.erase(order);
-            } else {
-                unit.x100 += speed * dx / distance;
-                unit.z100 += speed * dz / distance;
+                order->second.pop_front();
+                if (order->second.empty()) orders.erase(order);
             }
         }
     }
 
 public:
+    void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
+
     bool move_to(int id, int x100, int z100) {
         for (const auto& entity : active) {
             if (entity.id == id && entity.type == "unit") {
-                orders[id] = {x100, z100};
+                auto path = nav::route(position(entity), {x100,z100}, obstacles());
+                if (path.empty()) return false;
+                orders[id] = std::move(path);
                 return true;
             }
         }
         return false;
+    }
+
+    bool move_group(const std::vector<int>& ids, int x, int z) {
+        x = std::clamp(x,-nav::limit,nav::limit);
+        z = std::clamp(z,-nav::limit,nav::limit);
+        std::vector<const Entity*> units;
+        int64_t dx = 0, dz = 0;
+        for (const auto& e : active) {
+            if (e.type != "unit" || std::find(ids.begin(),ids.end(),e.id) == ids.end()) continue;
+            units.push_back(&e);
+            dx += x - e.x100;
+            dz += z - e.z100;
+        }
+        if (units.empty() || units.size() != ids.size() || units.size() > 25) return false;
+        const int half = 75 * (int(units.size())-1);
+        const bool preferred = std::abs(dx) > std::abs(dz);
+        auto blocked = obstacles();
+        for (const auto& e : active)
+            if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
+                blocked.push_back({position(e),110});
+
+        auto placement = blocked;
+        // Leave half a world unit of approach room around trees for regrouping.
+        if (units.size() > 1)
+            for (size_t i=0; i<trees.size(); ++i) placement[i].radius += 50;
+        auto line = nav::formation({x,z},half,preferred,placement);
+        if (line.slots.empty()) return false;
+        auto axis = [&](auto e) { return line.along_z ? e->z100 : e->x100; };
+        std::sort(units.begin(),units.end(),[&](auto a, auto b) {
+            return axis(a) == axis(b) ? a->id < b->id : axis(a) < axis(b);
+        });
+
+        if (follow_line(units,line,blocked)) return true;
+
+        // Plan atomically. Keep approaches clear of already reserved final slots.
+        std::map<int,nav::Path> paths;
+        for (size_t i=0; i<units.size(); ++i) {
+            auto start = position(*units[i]);
+            auto reserved = blocked;
+            for (auto slot : line.slots)
+                if (slot != line.slots[i] && nav::distance2(start,slot) >= 110*110)
+                    reserved.push_back({slot,110});
+            auto path = nav::route(start,line.slots[i],reserved);
+            if (path.empty()) path = nav::route(start,line.slots[i],blocked);
+            if (path.empty()) return false;
+            paths.emplace(units[i]->id,std::move(path));
+        }
+        for (auto& [id,path] : paths) orders[id] = std::move(path);
+        return true;
     }
 
     void reset() { *this = World{}; }

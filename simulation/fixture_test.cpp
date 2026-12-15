@@ -32,4 +32,34 @@ int main() {
     reject("{", "JSON");
     reject(std::string(json).replace(json.find("-4"), 2, "2.5"), "x");
     reject("{}", "version");
+
+    auto forest = load_scene(R"({"version":1,"trees100":[[0,0]],"entities":[
+        {"id":1,"type":"unit","x":-3,"z":0,"tick":1}]})");
+    forest.step();
+    assert(forest.move_to(1,300,0));
+    for (int i=0; i<100; ++i) {
+        forest.step();
+        auto& unit = forest.snapshot().front();
+        assert(unit.x100*unit.x100 + unit.z100*unit.z100 >= 120*120);
+    }
+    assert(forest.snapshot().front().x100 == 300);
+    reject(R"({"version":1,"trees100":[[1]],"entities":[]})", "tree");
+
+    // Repeated group orders across the actual groves, including blocked clicks.
+    auto demo = load_scene(data.str());
+    demo.step();
+    for (int i=0; i<100; ++i) {
+        int x = (i*947)%3300-1650, z = (i*523)%3300-1650;
+        assert(demo.move_group({1,2},x,z));
+        for (int tick=0; tick<450; ++tick) {
+            demo.step();
+            auto& a = demo.snapshot()[0];
+            auto& b = demo.snapshot()[1];
+            assert(nav::square(a.x100-b.x100)+nav::square(a.z100-b.z100) >= 110*110);
+        }
+        auto& a = demo.snapshot()[0];
+        auto& b = demo.snapshot()[1];
+        assert(nav::square(a.x100-b.x100)+nav::square(a.z100-b.z100) == 150*150);
+        assert(std::abs(a.x100+b.x100-2*x) <= 800 && std::abs(a.z100+b.z100-2*z) <= 800);
+    }
 }
