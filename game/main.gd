@@ -58,15 +58,22 @@ func _process(delta):
 func advance(elapsed_us: int):
 	remainder_us += elapsed_us
 	if remainder_us < TICK_US:
+		position_bars()
 		return
 	while remainder_us >= TICK_US:
 		remainder_us -= TICK_US
 		sim.step()
+	var alive = {}
 	for row in sim.snapshot():
+		alive[str(row[0])] = true
 		var actor = actors.get_node_or_null(str(row[0]))
 		if not actor:
-			actor = Models.create(row[1])
+			var enemy = row[4] > 1
+			actor = Models.create(row[1], enemy)
 			if row[1] == "unit":
+				actor.set_meta("enemy", enemy)
+				actor.add_child(Models.health_bar(enemy, row[6]))
+			if row[4] == 1:
 				var ring = TorusMesh.new()
 				ring.inner_radius = 0.65
 				ring.outer_radius = 0.74
@@ -77,7 +84,30 @@ func advance(elapsed_us: int):
 			actors.add_child(actor)
 		actor.position = Vector3(row[2], 0, row[3])
 
+		if row[1] == "unit":
+			var health = actor.get_node("Health")
+			if health.value > row[5]:
+				Models.show_damage(actor, health.value - row[5])
+			health.value = row[5]
+	for actor in actors.get_children():
+		if not alive.has(str(actor.name)):
+			selected.erase(actor)
+			actor.free()
+	position_bars()
+
+func position_bars():
+	for actor in actors.get_children():
+		var bar = actor.get_node_or_null("Health")
+		if bar:
+			var top = camera.unproject_position(actor.position + Vector3.UP * 2.1)
+			bar.position = (top - Vector2(bar.size.x / 2, bar.size.y)).round()
+
 func order_move(point: Vector2):
+	var enemy = pick_unit(point, true)
+	if enemy:
+		for actor in selected:
+			sim.attack(int(actor.name), int(enemy.name))
+		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target == null:
 		return
@@ -109,25 +139,33 @@ func _unhandled_input(event):
 		var scale_factor = 0.9 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 0.9
 		camera.size = clampf(camera.size * scale_factor, 6, 18)
 
-func select_units(point: Vector2):
-	selected.clear()
-	var area = Rect2(drag_start, point - drag_start).abs()
+func pick_unit(point: Vector2, enemy: bool):
 	var best = INF
+	var picked = null
 	for actor in actors.get_children():
-		var highlight = actor.get_node_or_null("Selected")
-		if not highlight:
-			continue
-		highlight.visible = false
-		if area.size.length() > 5:
-			if area.has_point(camera.unproject_position(actor.position + Vector3.UP)):
-				selected.append(actor)
+		if not actor.has_meta("enemy") or actor.get_meta("enemy") != enemy:
 			continue
 		var feet = camera.unproject_position(actor.position)
 		var head = camera.unproject_position(actor.position + Vector3.UP * 1.9)
 		var radius = camera.unproject_position(actor.position + camera.basis.x * 0.65).distance_to(feet)
 		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point, feet, head))
 		if distance <= radius and distance < best:
-			selected.assign([actor])
+			picked = actor
 			best = distance
+	return picked
+
+func select_units(point: Vector2):
+	for actor in selected:
+		actor.get_node("Selected").visible = false
+	selected.clear()
+	var area = Rect2(drag_start, point - drag_start).abs()
+	if area.size.length() > 5:
+		for actor in actors.get_children():
+			if actor.has_node("Selected") and area.has_point(camera.unproject_position(actor.position + Vector3.UP)):
+				selected.append(actor)
+	else:
+		var actor = pick_unit(point, false)
+		if actor:
+			selected.append(actor)
 	for actor in selected:
 		actor.get_node("Selected").visible = true
