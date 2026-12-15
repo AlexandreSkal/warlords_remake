@@ -28,12 +28,14 @@ int main() {
         if (e.id > 7 && e.stats.team == 2 && e.type == "unit") recruited = true;
     assert(recruited);
     assert(world.balance("gold") == 80 && world.balance("stone") == 30);
-    assert(world.deposits().size() == 8 && world.deposits()[0].left == 500);
+    assert(world.deposits().size() == 12 && world.deposits()[0].left == 500);
     world.step();
     const auto& initial = world.snapshot();
-    assert(initial.size()==7 && initial[5].type=="palace" && initial[6].type=="palace");
-    assert(initial[5].stats.team==1 && initial[6].stats.team==2);
-    assert(initial[1].stats.damage==30 && initial[3].stats.damage==30);
+    assert(initial[2].x100>=2600 && world.can_build(1,"barracks",3200,1000));
+    assert(world.can_build(1,"barracks",200,-200));
+    assert(initial.size()==6 && initial[4].type=="palace" && initial[5].type=="palace");
+    assert(initial[4].stats.team==1 && initial[5].stats.team==2);
+    assert(initial[1].stats.damage==30 && initial[2].stats.damage==30);
     assert(world.balance("gold",2)==10 && !world.train_peasant(7));
     assert(world.train_peasant(6) && !world.train(6));
     json.replace(json.find("-3"), 2, "-4");
@@ -51,7 +53,7 @@ int main() {
             assert(world.snapshot() == before);
         }
     };
-    reject(std::string(json).replace(json.find("\"id\": 3"), 7, "\"id\": 1"), "duplicate");
+    reject(std::string(json).replace(json.find("\"id\": 4"), 7, "\"id\": 1"), "duplicate");
     reject(json + "extra", "JSON");
     reject("{", "JSON");
     reject(std::string(json).replace(json.find("-4"), 2, "2.5"), "x");

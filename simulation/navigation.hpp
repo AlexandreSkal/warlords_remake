@@ -8,7 +8,7 @@
 #include <vector>
 
 namespace nav {
-constexpr int limit = 2400;
+constexpr int limit = 3600;
 struct Point {
     int x, z;
     auto operator<=>(const Point&) const = default;

@@ -116,8 +116,8 @@ static func landscape(parent):
 	block(parent, Vector3(110,0.2,110), Vector3.DOWN * 0.1, "739657")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 31
-	for i in 1100:
-		var point = Vector3(rng.randf_range(-24,24),0,rng.randf_range(-24,24))
+	for i in 1550:
+		var point = Vector3(rng.randf_range(-36,36),0,rng.randf_range(-36,36))
 		ring(parent, rng.randf_range(0.1,0.6), 0.08, 0.018, point, ["83a554","699354","8ca956"][i%3], 6)
 	var fixture = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))
 	for coords in fixture.get("trees100", []):

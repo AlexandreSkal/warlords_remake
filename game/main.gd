@@ -66,7 +66,7 @@ func _process(delta):
 	var right = camera.basis.x
 	var motion = right * direction.x + right.cross(Vector3.UP) * direction.y
 	var offset = camera.position - home + motion.limit_length() * delta * camera.size
-	camera.position = home + offset.clamp(Vector3(-24,0,-24), Vector3(24,0,24))
+	camera.position = home + offset.clamp(Vector3(-36,0,-36), Vector3(36,0,36))
 	if not economy.placing.is_empty():
 		economy.preview(get_viewport().get_mouse_position())
 	advance(roundi(delta * 1000000))
