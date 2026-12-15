@@ -1,7 +1,7 @@
 ---
 id: T045
 title: "Hub UI: WBC2 colour palette, type scale, SVG icons and logo in the shell"
-status: review
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T045-hub-visual-theme
@@ -71,3 +71,8 @@ the search placeholder. The new tests reproduced the missing collapse icon
 declaration and the search placeholder ratio of 4.35:1. The static shell
 now declares every icon, the browser checks that every generated icon
 loads, and placeholders use the sampled muted text colour.
+
+### Final review (Codex)
+
+Approved with both findings resolved. On pc-gamer, 114 unit tests,
+116 browser tests and content validation passed on the final revision.
