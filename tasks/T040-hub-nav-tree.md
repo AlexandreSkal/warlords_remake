@@ -1,7 +1,7 @@
 ---
 id: T040
 title: "Hub UX: collapsible navigation tree with Game and Studio as top levels"
-status: review
+status: changes
 implementer: codex
 reviewer: codex
 branch: codex/T040-hub-nav-tree
@@ -11,7 +11,7 @@ scope: [hub/public/index.html, hub/public/components/nav.js, hub/public/componen
 validation: [unit, e2e]
 critics: [critic-ui, critic-architecture]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -109,3 +109,7 @@ server/index.js exposes design IDs. components/nav.js returns navigation data to
 ## Reviewer (Codex) 1
 
 1. hub/public/components/nav.js:31 exposes Tech tree for reference-only races but pages/tech-tree.js:111 returns missing. Validate against the merged roster, render an empty state and cover it in Playwright.
+
+### Reviewer (Codex) 2
+
+1. hub/public/components/navigation.js:25 drops custom race labels from detail breadcrumbs. Preserve tree labels and test.
