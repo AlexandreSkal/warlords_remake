@@ -23,7 +23,12 @@ export function breadcrumb(pathname, title) {
       parents.length = 0;
       title = current.firstChild.textContent;
     } else {
-      while (trail.length && parents.some(item => item.querySelector('a')?.pathname === trail.at(-1).querySelector('a')?.pathname)) trail.pop();
+      const ancestors = new Set(trail.map(item => item.querySelector('a')?.pathname));
+      for (let i = parents.length - 1; i >= 0; i--) {
+        const anchor = parents[i].querySelector('a');
+        if (ancestors.has(anchor.pathname)) parents.splice(i, 1);
+        else if (anchor.pathname === current.pathname) anchor.textContent = current.firstChild.textContent;
+      }
     }
     parents.unshift(...trail);
   }

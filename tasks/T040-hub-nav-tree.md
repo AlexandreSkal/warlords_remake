@@ -1,7 +1,7 @@
 ---
 id: T040
 title: "Hub UX: collapsible navigation tree with Game and Studio as top levels"
-status: changes
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T040-hub-nav-tree
@@ -100,16 +100,28 @@ Studio
 
 server/index.js exposes design IDs. components/nav.js returns navigation data to bootstrap.js for reference-only tech tree routing. e2e/navigation.spec.js received Page not found for Minotaurs before the fix, then passed. Windows unit 102 passed (3 skipped), e2e 106 passed (2 skipped), content clean.
 
+### Revision 2
+
+components/navigation.js and e2e/navigation.spec.js. Expected Frontier Rangers, received Rangers. After retaining tree labels, Windows unit 102 passed (3 skipped), e2e 107 passed (2 skipped), content clean.
+
 ## Review
 
 #### Revision 1
 
 server/index.js exposes design IDs. components/nav.js returns navigation data to bootstrap.js for reference-only tech tree routing. e2e/navigation.spec.js received Page not found for Minotaurs before the fix, then passed. Windows unit 102 passed (3 skipped), e2e 106 passed (2 skipped), content clean.
 
+### Revision 2
+
+components/navigation.js and e2e/navigation.spec.js. Expected Frontier Rangers, received Rangers. After retaining tree labels, Windows unit 102 passed (3 skipped), e2e 107 passed (2 skipped), content clean.
+
 ## Reviewer (Codex) 1
 
 1. hub/public/components/nav.js:31 exposes Tech tree for reference-only races but pages/tech-tree.js:111 returns missing. Validate against the merged roster, render an empty state and cover it in Playwright.
 
-### Reviewer (Codex) 2
+#### Revision 2
+
+components/navigation.js and e2e/navigation.spec.js. Expected Frontier Rangers, received Rangers. After retaining tree labels, Windows unit 102 passed (3 skipped), e2e 107 passed (2 skipped), content clean.
+
+## Reviewer (Codex) 2
 
 1. hub/public/components/navigation.js:25 drops custom race labels from detail breadcrumbs. Preserve tree labels and test.

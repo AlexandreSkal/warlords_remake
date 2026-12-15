@@ -49,3 +49,14 @@ test('reference-only tech trees have an empty state and unknown races stay missi
   await page.goto('/races/unknown/tech-tree');
   await expect(page.locator('h1')).toHaveText('Page not found');
 });
+
+test('detail breadcrumbs preserve the race display name', async ({ page }) => {
+  await page.route('**/api/navigation', async route => {
+    const response = await route.fetch();
+    const json = await response.json();
+    json.races.find(race => race.id === 'rangers').name = 'Frontier Rangers';
+    await route.fulfill({ response, json });
+  });
+  await page.goto('/races/rangers/units/scout');
+  await expect(page.locator('.breadcrumb a[href="/races/rangers"]')).toHaveText('Frontier Rangers');
+});
