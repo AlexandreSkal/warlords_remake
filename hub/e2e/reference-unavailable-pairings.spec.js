@@ -14,4 +14,3 @@ test('the report warns about missing data and preserves unchecked pairings', asy
   const valid = await request.get('/api/comparisons', { params: { path: scout } });
   expect(await valid.json()).toEqual(['units:URES']);
 });
-
