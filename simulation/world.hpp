@@ -27,10 +27,12 @@ class World {
         return {int(e.x100), int(e.z100)};
     }
 
-    nav::Obstacles obstacles() const {
+    nav::Obstacles obstacles(int mover = 0) const {
         nav::Obstacles result;
-        for (const auto& e : active)
+        for (const auto& e : active) {
             if (e.type == "building") result.push_back({position(e), 257});
+            else if (mover && e.id != mover) result.push_back({position(e), 110});
+        }
         return result;
     }
 
@@ -44,14 +46,26 @@ class World {
             // Integer octagonal approximation keeps diagonal speed close to axial.
             auto distance = std::max(std::abs(dx), std::abs(dz))
                           + 3 * std::min(std::abs(dx), std::abs(dz)) / 8;
+            auto from = position(unit);
+            auto next = order->second.front();
+            if (distance > speed) {
+                next.x = from.x + speed * dx / distance;
+                next.z = from.z + speed * dz / distance;
+            }
+            auto occupied = obstacles(unit.id);
+            if (!nav::clear(from,next,occupied)) {
+                auto goal = order->second.back();
+                if (nav::clear(goal,goal,occupied)) {
+                    auto detour = nav::route(from,goal,occupied);
+                    if (!detour.empty()) order->second = std::move(detour);
+                }
+                continue;
+            }
+            unit.x100 = next.x;
+            unit.z100 = next.z;
             if (distance <= speed) {
-                unit.x100 += dx;
-                unit.z100 += dz;
                 order->second.pop_front();
                 if (order->second.empty()) orders.erase(order);
-            } else {
-                unit.x100 += speed * dx / distance;
-                unit.z100 += speed * dz / distance;
             }
         }
     }

@@ -67,7 +67,9 @@ inline Path route(Point start, Point goal, const Obstacles& obstacles) {
             Point next{current.x+dx,current.z+dz};
             if (!inside(next) || parent.contains(next) || !clear(current,next,obstacles)) continue;
             parent.emplace(next,current);
-            open.emplace(distance2(next,goal),next);
+            // Break symmetric detours relative to travel direction so opposing units pass.
+            int cross = (goal.x-start.x)*(next.z-start.z) - (goal.z-start.z)*(next.x-start.x);
+            open.emplace(2*distance2(next,goal) + (cross < 0),next);
         }
     }
     return {};
