@@ -1,0 +1,8 @@
+{
+  "id": "hero-panel",
+  "name": "Hero panel",
+  "area": "left",
+  "purpose": "Shows the hero’s status.",
+  "notes": "Health and mana indicate the hero’s current condition.",
+  "draft": true
+}

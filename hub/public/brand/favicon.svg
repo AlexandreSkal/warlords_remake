@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 16 16">
+<title>Warlords Hub</title>
+<defs><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#F6E6B4"/><stop offset=".42" stop-color="#FFD273"/><stop offset=".52" stop-color="#AC6D29"/><stop offset="1" stop-color="#FFD273"/></linearGradient></defs>
+<path fill="#731818" stroke="#FFD273" d="M1 2L8 1L15 2V9L8 15L1 9Z"/><path fill="#FFD273" d="M2 4H5L6 8L8 5L10 8L11 4H14L11 12L8 9L5 12Z"/>
+</svg>

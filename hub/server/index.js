@@ -1,3 +1,4 @@
+import { recent, homeBoard } from './home.js';
 import { createServer } from 'node:http';
 import { open, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
@@ -150,6 +151,9 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   }
   return target.field === null && ['content/', 'content/races/', 'content/world/', 'content/buildings/shared/', 'reverse-engineering/extracted/'].includes(target.path);
 }
+
+const brandPaths = new Set(['logo', 'mark', 'favicon', 'variants/banner', 'variants/crown', 'variants/stacked']
+  .map(name => '/brand/' + name + '.svg'));
 
 const assets = new Map([
   ['/style.css', 'public/style.css'],
@@ -468,6 +472,16 @@ createServer(async (request, response) => {
         const found = !params.article || await loadKnowledgePage(knowledge, params.article);
         return await servePage(response, found ? 200 : 404);
       }
+      if (pathname === '/api/home') {
+        const progress = await readFile(join(hub, '../PROGRESS.md'), 'utf8').catch(error => {
+          if (error.code === 'ENOENT') return '';
+          throw error;
+        });
+        const board = await loadTasks(tasks);
+        return json(response, 200, {
+          recent: recent(progress), ...await homeBoard(board, id => loadTask(tasks, id)),
+        });
+      }
       if (pathname === '/api/tasks') return json(response, 200, await loadTasks(tasks));
       if (pathname.startsWith('/api/tasks/')) {
         const task = await loadTask(tasks, pathname.slice('/api/tasks/'.length));
@@ -539,6 +553,9 @@ createServer(async (request, response) => {
           return json(response, 404, { error: 'Model asset not found' });
         }
         return await serve(response, file, type);
+      }
+      if (rawPath === pathname && brandPaths.has(pathname)) {
+        return await serve(response, join(publicRoot, pathname), 'image/svg+xml; charset=utf-8');
       }
       if (rawPath === pathname && assets.has(pathname)) {
         return await serve(response, join(hub, assets.get(pathname)),

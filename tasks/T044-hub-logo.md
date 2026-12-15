@@ -1,7 +1,7 @@
 ---
 id: T044
 title: "Art: Warlords Hub logo (reimagined from the WBC2 logo)"
-status: todo
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T044-hub-logo
@@ -43,11 +43,25 @@ blades or crown). No "2", no "Battlecry" in the wordmark: the text is
 
 ## Acceptance checks
 
-- [ ] Unit test: every SVG in `brand/` parses, has viewBox and title,
+- [x] Unit test: every SVG in `brand/` parses, has viewBox and title,
       contains no `<script>`, `on*=` attributes or external `href`; it
       fails before the files exist.
-- [ ] Manual: previews at 16, 32, 160 and 480 px attached in the report.
+- [x] Manual: previews at 16, 32, 160 and 480 px attached in the report.
 
 ## Implementer report
 
+- public/brand/{README.md,logo.svg,mark.svg,favicon.svg,variants/banner.svg,variants/crown.svg,variants/stacked.svg}, test/brand.test.js. Red Missing primary artwork, green 1 passed. Windows 107 unit and 109 browser passed (3 and 2 skipped), 16 valid files.
+- ImageMagick previews on pc-gamer in /tmp/T044-previews/. Inspected sheet.png including favicon-16.png, mark-32.png, logo-160.png, logo-480.png and all three 480px variants. Every file is rendered at all four widths as <stem>-<width>.png.
+- Hub preview URLs (static hosting follow-up T046, outside this artwork scope):
+  - /brand/logo.svg
+  - /brand/mark.svg
+  - /brand/favicon.svg
+  - /brand/variants/banner.svg
+  - /brand/variants/crown.svg
+  - /brand/variants/stacked.svg
+
 ## Review
+
+### Reviewer (Codex) 1
+
+Approved. Linux unit 110 passed, Playwright 111 passed twice, content and encoding clean.
