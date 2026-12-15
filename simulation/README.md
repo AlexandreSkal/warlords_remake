@@ -44,3 +44,18 @@ Idle defenders retaliate against one in-range attacker, lowest ID first.
 Reissuing an attack preserves cooldown. Successful movement cancels pursuit.
 Damage resolves simultaneously and dead units leave the snapshot that tick.
 There is no automatic search for new targets, building damage or armor yet.
+
+## Economy
+
+The optional resources object holds nonnegative balances for gold, stone,
+metal and crystal. Deposits have a kind, integer world x and z, and a positive
+amount. The stockpile belongs to team 1. Deposits are passable ground features.
+Workers reserve separate spots and gather in 20-tick cycles, capped by supply.
+Successful movement and attack commands end their assignments.
+
+Use can_build and build with hundredths of world units. Construction and
+recruitment reserve costs immediately. Sites occupy space from placement,
+take 80 ticks to finish and run independent queues. A train command schedules
+a 60-tick recruit. A blocked exit retries without charging again.
+Run make -C simulation economy for the isolated rules and game/verify.sh
+for the desktop integration test.

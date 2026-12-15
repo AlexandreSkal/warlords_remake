@@ -1,7 +1,7 @@
 ---
 id: T059
 title: Connect gathering, building and recruitment
-status: in-progress
+status: review
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T059-economy
@@ -36,14 +36,14 @@ Simulation, scenario data, bridge, Godot and verification.
 
 ## Acceptance checks
 
-- [ ] Gathering requires arrival, stops on new orders and depletes deposits.
-- [ ] Construction validates footprint and funds before spending.
-- [ ] Ready buildings train controllable units over time with safe spawning.
-- [ ] Play the full loop via Godot input and verify reset.
+- [x] Gathering requires arrival, stops on new orders and depletes deposits.
+- [x] Construction validates footprint and funds before spending.
+- [x] Ready buildings train controllable units over time with safe spawning.
+- [x] Play the full loop via Godot input and verify reset.
 
 ## Implementer report
 
-Pending.
+Red checks covered missing gathering, building and training, missing fixture balances and bridge, blocked desktop placement, recruitment and adept appearance. make -C simulation economy, game/verify.sh and graphical economy_test.gd passed. Verified four deposits, distinct worker spots, construction, two building types, queues, blocked exit retry and reset.
 
 ## Review
 
