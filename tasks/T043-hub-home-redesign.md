@@ -1,7 +1,7 @@
 ---
 id: T043
 title: "Hub UX: redesign Home as a dashboard of recent changes and next steps"
-status: review
+status: changes
 implementer: codex
 reviewer: codex
 branch: codex/T043-hub-home-redesign
@@ -11,7 +11,7 @@ scope: [hub/public/pages/home.js, hub/server/index.js, hub/server/home.js, hub/t
 validation: [unit, e2e]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -54,3 +54,7 @@ changed and what is next, with shortcuts into the Game tree.
 - Windows unit 105 passed (3 skipped), browser 109 passed (2 skipped), 16 files valid.
 
 ## Review
+
+### Reviewer (Codex) 1
+
+1. server/home.js:17 must keep approval-gated tasks in review until technical approval. Test both states.
