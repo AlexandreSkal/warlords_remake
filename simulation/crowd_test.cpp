@@ -20,7 +20,7 @@ static void march(bool choke) {
     w.step();
     assert(w.move_group(ids,1900,0));
     int arrived=0;
-    for(int tick=1;tick<=1800;++tick) {
+    for(int tick=1;tick<=4200;++tick) {
         w.step();
         clearance(w);
         arrived=0;
@@ -117,10 +117,10 @@ static void late_order() {
         if(before[i].stats.team==1 && before[i].x100>0) assert(w.snapshot()[i].x100>=before[i].x100);
 }
 
-static void crossing(bool vertical,int delay=0) {
+static void crossing(bool vertical,int delay=0,int opening=300) {
     World w;
     std::vector<int> groups[2];
-    for(int z=300;z<=3600;z+=200)
+    for(int z=opening;z<=3600;z+=200)
         for(int side:{-1,1}) w.add_tree(vertical ? nav::Point{side*z,0} : nav::Point{0,side*z});
     for(int i=0;i<50;++i) for(int side:{0,1}) {
         auto stats=human_stats(Role::Knight);
@@ -137,13 +137,13 @@ static void crossing(bool vertical,int delay=0) {
         assert(w.move_group(groups[side],vertical?0:dest,vertical?dest:0));
     }
     int arrived[2]{};
-    for(int tick=1;tick<=1800;++tick) {
+    for(int tick=1;tick<=4200;++tick) {
         w.step();
         clearance(w);
         arrived[0]=arrived[1]=0;
         for(auto& e:w.snapshot()) {
             auto x=vertical?e.z100:e.x100, z=vertical?e.x100:e.z100;
-            if(std::abs(x)<147) for(int tree=300;tree<=3600;tree+=200)
+            if(std::abs(x)<147) for(int tree=opening;tree<=3600;tree+=200)
                 assert(nav::square(x)+nav::square(std::abs(z)-tree)>=147*147);
             int side=e.stats.team-1;
             auto offset=std::abs(x-(side?-2600:2600));
@@ -157,4 +157,4 @@ static void crossing(bool vertical,int delay=0) {
     std::cerr<<"Arrived "<<arrived[0]<<" / "<<arrived[1]<<"\n";
     assert(false && "opposing armies stalled");
 }
-int main() { late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
+int main() { crossing(false,0,210); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }

@@ -702,9 +702,10 @@ private:
         });
         for(auto it=marches.begin(); it!=marches.end(); ++it) {
             if(it->team==march.team) continue;
-            auto a=nav::passing_lane(it->start,it->goal,march.start,terrain);
-            auto b=nav::passing_lane(march.start,march.goal,it->start,terrain);
-            if(a.empty() || b.empty() || nav::distance2(a.front(),b[1])>400*400) continue;
+            bool single_a=false, single_b=false;
+            auto a=nav::passing_lane(it->start,it->goal,march.start,terrain,single_a);
+            auto b=nav::passing_lane(march.start,march.goal,it->start,terrain,single_b);
+            if(a.empty() || b.empty() || single_a!=single_b || nav::distance2(a.front(),b[1])>400*400) continue;
             // Never pull units already beyond the entrance back into the queue.
             auto axis=a[1];
             if (std::any_of(it->ids.begin(),it->ids.end(),[&](int id){
@@ -712,7 +713,7 @@ private:
                 return (p.x-a.front().x)*(axis.x-a.front().x)+(p.z-a.front().z)*(axis.z-a.front().z)>0;
             })) continue;
             std::map<int,Order> plans;
-            auto stage=[&](const March& group,const nav::Path& lane) {
+            auto stage=[&](const March& group,const nav::Path& lane, uint64_t delay) {
                 auto ids=group.ids;
                 for(int id:ids) if(!orders.contains(id) || !find(id) || targets.contains(id)) return false;
                 auto distance=[&](int id){return nav::distance2(position(*find(id)),lane.front());};
@@ -726,11 +727,11 @@ private:
                     plan.remaining.pop_front();
                     plan.remaining.push_back(group.slots[i]);
                     // Two unit diameters of headway at 15 hundredths per tick.
-                    plan.depart=tick_+16*i;
+                    plan.depart=tick_+delay+16*i;
                 }
                 return true;
             };
-            if(!stage(*it,a) || !stage(march,b)) continue;
+            if(!stage(*it,a,0) || !stage(march,b,single_a ? 1500 : 0)) continue;
             for(auto& [id,plan]:plans) orders[id]=std::move(plan);
             marches.erase(it);
             return;

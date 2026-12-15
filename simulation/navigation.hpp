@@ -82,7 +82,7 @@ inline Path route(Point start, Point goal, const Obstacles& obstacles) {
 }
 
 // Find a two-way opening between aligned obstacle footprints.
-inline Path passing_lane(Point start, Point goal, Point opposing, const Obstacles& terrain) {
+inline Path passing_lane(Point start, Point goal, Point opposing, const Obstacles& terrain, bool& single_file) {
     bool vertical = std::abs(goal.z-start.z)>std::abs(goal.x-start.x);
     auto axes = [vertical](Point p){ return vertical ? Point{p.z,p.x} : p; };
     start=axes(start);
@@ -93,13 +93,14 @@ inline Path passing_lane(Point start, Point goal, Point opposing, const Obstacle
         auto p=axes(a.center), q=axes(b.center);
         if(p.x!=q.x || (p.x-start.x)*dir<900 || (goal.x-p.x)*dir<900) continue;
         int lo=p.z+a.radius, hi=q.z-b.radius;
-        if(hi-lo<160 || hi-lo>400) continue;
+        if(hi-lo<60 || hi-lo>400) continue;
         int mid=(lo+hi)/2;
         if(std::abs(mid-start.z)>500 || std::abs(mid-goal.z)>500) continue;
         if((axes(opposing).x-p.x)*dir<900) continue;
+        single_file = hi-lo < 220;
         Path lane;
         for(auto [forward,side]:{Point{-350,100},Point{200,100},Point{550,1250},Point{1900,1250}}) {
-            auto point=axes({p.x+dir*forward,mid+right*side});
+            auto point=axes({p.x+dir*forward,mid+right*(single_file && side==100 ? 0 : side)});
             if(!inside(point) || !clear(lane.empty()?point:lane.back(),point,terrain)) return {};
             lane.push_back(point);
         }
