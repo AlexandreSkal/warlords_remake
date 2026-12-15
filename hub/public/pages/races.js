@@ -5,7 +5,15 @@ import { asyncPanel } from '../components/panel.js';
 import { raceUrl } from '../urls.js';
 
 export function regenerate() {
-  return empty('Reference unavailable. From the project root run python3 reverse-engineering/scripts/parse_units.py reverse-engineering/extracted and python3 reverse-engineering/scripts/parse_buildings.py game-files/wbc2 reverse-engineering/extracted.');
+  return el('div', {}, empty('Reference unavailable. Run these commands from the project root:'),
+    el('pre', {}, `python3 reverse-engineering/scripts/extract_manuals.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/xcr_tool.py extract-all game-files/wbc2 reverse-engineering/extracted/xcr
+python3 reverse-engineering/scripts/parse_units.py reverse-engineering/extracted
+python3 reverse-engineering/scripts/parse_buildings.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/parse_heroes.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/extract_combat.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/build_icons.py reverse-engineering/extracted`));
 }
 
 function icon(record) {
@@ -30,7 +38,8 @@ export function recordCard(race, kind, record) {
   const other = building ? 'units' : 'buildings';
   const relations = building ? record.trains : record.trainedAt;
   const path = '/races/' + race.id + '/';
-  const reference = code => link('WBC2 reference →', '/reference/' + kind + '/' + code);
+  const reference = code => link('WBC2 reference →', record.manualIndex != null
+    ? '/reference/manual/' + record.manualIndex : '/reference/' + kind + '/' + code);
   const stats = ['hits','combat','speed','damage'].filter(key => record[key] != null);
   return el('article', { class: 'card catalog-record' },
     icon(record), el('h3', {}, link(record.name, path + kind + '/' + record.id)),

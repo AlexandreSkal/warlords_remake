@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { loadManualRows } from './files.js';
 import { join } from 'node:path';
 
 const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
@@ -9,7 +10,7 @@ function item(row, designs) {
   const { code, name, icon, hits, combat, speed, damage } = row;
   const design = designs.find(d => [slug(name), slug(code)].includes(d.id));
   return { id: design?.id ?? slug(code), name: design?.name ?? name, code, icon,
-    notes: design?.description, hits, combat, speed, damage };
+    manualIndex: row.manual_index, notes: design?.description, hits, combat, speed, damage };
 }
 
 export function catalog(trees, buildings, units, designs = {}) {
@@ -72,5 +73,11 @@ export async function loadCatalog(root, designs) {
     } catch { return []; }
   }
   const [trees, buildings, merged] = await Promise.all(['tech-tree','buildings','units-merged'].map(rows));
-  return catalog(trees, buildings, merged.length ? merged : await rows('units'), designs);
+  if (merged.length) return catalog(trees, buildings, merged, designs);
+  const manual = await loadManualRows(root).catch(() => []);
+  return catalog(trees, buildings, manual.map(row => ({
+    ...row, code: row.code || 'manual-' + row.manual_index, races: row.races ?? [row.race],
+    hits: row.hits ?? row.Hits, combat: row.combat ?? row.Combat,
+    speed: row.speed ?? row.Speed, damage: row.damage ?? row.Damage,
+  })), designs);
 }

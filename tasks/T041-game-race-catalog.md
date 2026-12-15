@@ -1,7 +1,7 @@
 ---
 id: T041
 title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
-status: changes
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T041-game-race-catalog
@@ -77,9 +77,17 @@ pilot race in tests and in the report screenshots.
 - Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), content clean.
 - Real data previews on pc-gamer: /tmp/T041-minotaurs-buildings.png and /tmp/T041-minotaurs-units.png.
 
+### Revision 1
+
+server/catalog.js uses the manual loader and original indices. public/pages/races.js lists the rebuild sequence and links to manual records. tech-tree.js keeps the page heading first. e2e/catalog.spec.js and its units.json fixture failed waiting for /reference/manual/0, then passed. Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), validation clean.
+
 ## Review
 
-### Reviewer (Codex) 1
+#### Revision 1
+
+server/catalog.js uses the manual loader and original indices. public/pages/races.js lists the rebuild sequence and links to manual records. tech-tree.js keeps the page heading first. e2e/catalog.spec.js and its units.json fixture failed waiting for /reference/manual/0, then passed. Windows unit 103 passed (3 skipped), browser 108 passed (2 skipped), validation clean.
+
+## Reviewer (Codex) 1
 
 1. public/pages/races.js:9 needs the full rebuild sequence when extracted data is absent.
 2. server/catalog.js:75 and public/pages/races.js:34 must link fallback units to their source. Cover it in e2e.

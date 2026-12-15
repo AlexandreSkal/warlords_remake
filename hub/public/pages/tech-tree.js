@@ -115,7 +115,6 @@ export default async function render({ race }) {
     main.append(el('h1', {}, document.title), destinations(catalog), catalogGrid(catalog, 'buildings'));
     return;
   }
-  if (catalog?.buildings.length) main.append(catalogGrid(catalog, 'buildings'));
   document.title = owner.name + ' tech tree · Warlords Hub';
   main.append(el('h1', {}, owner.name + ' tech tree'), link(owner.name, '/races/' + race),
     asyncPanel('Tech tree by tier', null, async () => {
@@ -123,4 +122,5 @@ export default async function render({ race }) {
       return nodes.length ? treeView(nodes) : empty('No building levels or units recorded in content/races/' + race + '/.');
     }, 'Could not load the tech tree.'),
     referencePanel(owner.name));
+  if (catalog?.buildings.length) main.append(catalogGrid(catalog, 'buildings'));
 }
