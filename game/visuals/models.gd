@@ -102,3 +102,24 @@ static func health_bar(enemy: bool, maximum: int):
 	fill.border_color = frame.bg_color
 	bar.add_theme_stylebox_override("fill", fill)
 	return bar
+
+static func show_damage(actor, amount):
+	var previous = actor.get_node_or_null("Damage")
+	if previous:
+		previous.free()
+	var label = Label3D.new()
+	label.name = "Damage"
+	label.text = "-%d" % amount
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.fixed_size = true
+	label.pixel_size = 0.001
+	label.font_size = 26
+	label.outline_size = 7
+	label.modulate = Color("ffda86")
+	label.position = Vector3.UP * 2.65
+	actor.add_child(label)
+	var tween = label.create_tween()
+	tween.tween_property(label, "position:y", 3.45, 0.65)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.32).set_delay(0.33)
+	tween.tween_callback(label.queue_free)

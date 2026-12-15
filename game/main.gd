@@ -85,7 +85,10 @@ func advance(elapsed_us: int):
 		actor.position = Vector3(row[2], 0, row[3])
 
 		if row[1] == "unit":
-			actor.get_node("Health").value = row[5]
+			var health = actor.get_node("Health")
+			if health.value > row[5]:
+				Models.show_damage(actor, health.value - row[5])
+			health.value = row[5]
 	for actor in actors.get_children():
 		if not alive.has(str(actor.name)):
 			selected.erase(actor)
