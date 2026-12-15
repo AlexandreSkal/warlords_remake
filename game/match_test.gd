@@ -17,4 +17,23 @@ func _initialize():
 	assert(scene.actors.get_node("4").position != Vector3(3,0,1))
 	scene.advance(20000000)
 	assert(scene.sim.outcome() == "defeat")
+	assert(scene.has_node("Match"))
+	assert(scene.match_ui.result.visible and scene.match_ui.title.text == "Defeat")
+	var last = scene.sim.tick()
+	scene.advance(3000000)
+	assert(scene.sim.tick() == last)
+	if "--capture" in OS.get_cmdline_user_args():
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("/tmp/match61.png")
+	var event = InputEventKey.new()
+	event.keycode = KEY_ENTER
+	event.pressed = true
+	root.push_input(event,true)
+	scene.advance(50000)
+	assert(scene.sim.outcome() == "playing" and not scene.match_ui.result.visible)
+	assert(scene.match_ui.timer.text.contains("30"))
+	assert(scene.sim.attack(1,4) and scene.sim.attack(2,4))
+	scene.advance(8000000)
+	assert(scene.match_ui.result.visible and scene.match_ui.title.text == "Victory")
 	quit()

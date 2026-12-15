@@ -86,3 +86,14 @@ building and recruit.
   adepts for 20 gold and 10 crystal. Adepts have longer reach and less health.
 - Each site queues up to five recruits, three seconds each. Clear an exit
   if a completed recruit cannot spawn. Enter resets all progress.
+
+## Skirmish
+
+The red unit retaliates immediately if attacked. After the 30-second
+countdown it actively pursues the closest reachable blue unit and retargets
+as the situation changes. Its reach is 2.6 world units versus a soldier's
+2.1. Give attack orders to close the distance or train longer-range adepts.
+
+Eliminate all red units to win. Losing the last active blue unit ends the
+match even if buildings or queued recruits remain. A simultaneous wipe is
+a draw. The result freezes the field. Press Enter to start a fresh match.

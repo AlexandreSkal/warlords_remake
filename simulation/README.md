@@ -59,3 +59,18 @@ take 80 ticks to finish and run independent queues. A train command schedules
 a 60-tick recruit. A blocked exit retries without charging again.
 Run make -C simulation economy for the isolated rules and game/verify.sh
 for the desktop integration test.
+
+## Tactical AI and outcomes
+
+The scenario's positive enemy_attack_tick enables elimination rules and
+sets the start of autonomous red orders. Load a scenario without that field
+for sandbox play. Use load_scene(text,false) for isolated navigation tests.
+Team 2 evaluates team 1 every 10 ticks, by distance then ID, skipping
+unreachable candidates. The AI uses the same pursuit, collision, damage
+and cooldown rules as player attacks. There is no fog of war or enemy
+economy in this version.
+
+Resolve outcomes after combat, production and scheduled spawns. Count active
+units only. A recruit that arrives this tick counts, an unfinished queue does
+not. The terminal states victory, defeat and draw freeze ticks and gameplay
+orders until reset. The prototype starts both teams on tick one.
