@@ -653,15 +653,15 @@ public:
         return false;
     }
 
-    bool move_group(const std::vector<int>& ids, int x, int z) {
+    bool move_group(const std::vector<int>& ids, int x, int z, bool column=false) {
         if (result != "playing") return false;
-        if (!plan_group(ids,x,z)) return false;
+        if (!plan_group(ids,x,z,column)) return false;
         for (int id : ids) { targets.erase(id); jobs.erase(id); stop_building(id); }
         return true;
     }
 
 private:
-    bool plan_group(const std::vector<int>& ids, int x, int z) {
+    bool plan_group(const std::vector<int>& ids, int x, int z, bool column) {
         x = std::clamp(x,-nav::limit,nav::limit);
         z = std::clamp(z,-nav::limit,nav::limit);
         std::vector<const Entity*> units;
@@ -674,7 +674,7 @@ private:
         }
         if (units.empty() || units.size() != ids.size() || units.size() > 25) return false;
         const int half = 75 * (int(units.size())-1);
-        const bool preferred = std::abs(dx) > std::abs(dz);
+        const bool preferred = (std::abs(dx) > std::abs(dz)) != column;
         auto blocked = obstacles();
         for (const auto& e : active)
             if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
