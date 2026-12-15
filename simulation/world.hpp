@@ -705,6 +705,12 @@ private:
             auto a=nav::passing_lane(it->start,it->goal,march.start,terrain);
             auto b=nav::passing_lane(march.start,march.goal,it->start,terrain);
             if(a.empty() || b.empty() || nav::distance2(a.front(),b[1])>400*400) continue;
+            // Never pull units already beyond the entrance back into the queue.
+            auto axis=a[1];
+            if (std::any_of(it->ids.begin(),it->ids.end(),[&](int id){
+                auto p=position(*find(id));
+                return (p.x-a.front().x)*(axis.x-a.front().x)+(p.z-a.front().z)*(axis.z-a.front().z)>0;
+            })) continue;
             std::map<int,Order> plans;
             auto stage=[&](const March& group,const nav::Path& lane) {
                 auto ids=group.ids;
@@ -759,6 +765,7 @@ private:
         std::map<int,nav::Path> paths;
         for(int i=0;i<count;++i) {
             auto path = nav::route(position(*units[i]),slots[i],blocked);
+            if(path.empty()) path=nav::route(position(*units[i]),slots[i],obstacles());
             if(path.empty()) return false;
             paths.emplace(units[i]->id,std::move(path));
         }

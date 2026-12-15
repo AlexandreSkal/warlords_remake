@@ -97,6 +97,26 @@ static void stationary_opponents() {
     for(auto& unit:w.snapshot()) if(unit.stats.team==1) assert(unit.x100>-1200);
 }
 
+static void late_order() {
+    World w;
+    std::vector<int> east,west;
+    for(int z=300;z<=3600;z+=200) for(int side:{-1,1}) w.add_tree({0,side*z});
+    for(int i=0;i<12;++i) {
+        east.push_back(i+1); west.push_back(i+21);
+        w.schedule(1,{i+1,"unit",-12,-11+2*i});
+        w.schedule(1,{i+21,"unit",12,-11+2*i,{2}});
+    }
+    w.step();
+    assert(w.move_group(east,2600,0));
+    for(int i=0;i<110;++i) w.step();
+    auto before=w.snapshot();
+    assert(std::any_of(before.begin(),before.end(),[](auto& e){return e.stats.team==1 && e.x100>0;}));
+    assert(w.move_group(west,-2600,0));
+    for(int i=0;i<60;++i) w.step();
+    for(size_t i=0;i<before.size();++i)
+        if(before[i].stats.team==1 && before[i].x100>0) assert(w.snapshot()[i].x100>=before[i].x100);
+}
+
 static void crossing(bool vertical,int delay=0) {
     World w;
     std::vector<int> groups[2];
@@ -137,4 +157,4 @@ static void crossing(bool vertical,int delay=0) {
     std::cerr<<"Arrived "<<arrived[0]<<" / "<<arrived[1]<<"\n";
     assert(false && "opposing armies stalled");
 }
-int main() { stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
+int main() { late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
