@@ -404,6 +404,8 @@ public:
     const auto& sites() const { return buildings; }
     void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
+    static int troop_cost(int tier) { return tier ? 10*tier-5 : 20; }
+
     int level(int team) const {
         for (const auto& e : active)
             if (e.type=="palace" && e.stats.team==team) return buildings.at(e.id).level;
@@ -423,6 +425,14 @@ public:
         return true;
     }
 
+    bool train_advanced(int id, int tier, int team=1) {
+        if (tier<2 || tier>5 || level(team)<tier) return false;
+        auto* e = find(id);
+        bool mage = tier==3 || tier==4;
+        if (!e || e->type!=(mage ? "shrine" : "barracks")) return false;
+        return enqueue(id,team,false,tier);
+    }
+
     bool train(int id, int team = 1) {
         return enqueue(id,team,false);
     }
@@ -431,20 +441,21 @@ public:
     }
 
 private:
-    bool enqueue(int id, int team, bool peasant) {
+    bool enqueue(int id, int team, bool peasant, int tier=0) {
         if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team)
             return false;
         auto& site = buildings.at(id);
         bool shrine = find(id)->type == "shrine";
         if (peasant != (find(id)->type == "palace")) return false;
         auto resource = shrine ? "crystal" : "metal";
-        int gold = peasant ? 10 : 20;
+        int gold = peasant ? 10 : troop_cost(tier);
         if (site.upgrading || site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
             (!peasant && balance(resource,team) < 10) || next_id > INT32_MAX) return false;
         stock[team]["gold"] -= gold;
         if (!peasant) stock[team][resource] -= 10;
         if (!site.queued()) site.remaining = 60;
-        site.queue.push_back(peasant ? Role::Peasant : (shrine ? Role::BlackMage : Role::Knight));
+        constexpr Role unlocks[] = {Role::Mercenary,Role::RedMage,Role::WhiteMage,Role::KnightLord};
+        site.queue.push_back(tier ? unlocks[tier-2] : peasant ? Role::Peasant : (shrine ? Role::BlackMage : Role::Knight));
         return true;
     }
 
