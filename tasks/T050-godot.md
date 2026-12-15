@@ -1,7 +1,7 @@
 ---
 id: T050
 title: Bootstrap the Godot 4 desktop project
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T050-godot
@@ -37,12 +37,12 @@ game/**, .gitignore, AGENTS.md
 
 ## Acceptance checks
 
-- [ ] A fresh checkout imports and exits headlessly without errors.
-- [ ] The desktop scene opens and closes cleanly with no generated files in git status.
+- [x] A fresh checkout imports and exits headlessly without errors.
+- [x] The desktop scene opens and closes cleanly with no generated files in git status.
 
 ## Implementer report
 
-Pending.
+game/smoke.sh failed with Missing Godot project, then imported and launched cleanly. Desktop on DISPLAY=:0 used Radeon OpenGL and exited after five frames. Generated cache ignored.
 
 ## Review
 
