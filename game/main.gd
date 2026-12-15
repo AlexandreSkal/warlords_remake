@@ -29,6 +29,9 @@ func _ready():
 	initial_zoom = camera.size
 	add_child(actors)
 	economy.name = "Economy"
+	var minimap = preload("res://minimap.gd").new()
+	minimap.battlefield = self
+	economy.add_child(minimap)
 	add_child(economy)
 	match_ui.name = "Match"
 	add_child(match_ui)

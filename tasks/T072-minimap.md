@@ -1,7 +1,7 @@
 ---
 id: T072
 title: Add clickable battlefield minimap
-status: todo
+status: review
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T072-minimap
@@ -22,5 +22,8 @@ Add clickable battlefield minimap.
 
 ## Acceptance checks
 - Verify player interaction and reset behavior with Godot integration tests.
+
+## Implementer report
+The missing minimap failed first. The viewport test now clicks the map and verifies camera centering, zoom, input consumption and reset.
 
 ## Review
