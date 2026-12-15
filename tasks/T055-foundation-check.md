@@ -1,7 +1,7 @@
 ---
 id: T055
 title: Verify the Phase 1 demo from a clean checkout
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T055-foundation-check
@@ -37,12 +37,12 @@ game/**, bridge/**, simulation/**, AGENTS.md
 
 ## Acceptance checks
 
-- [ ] Run in a fresh worktree without the Hub or extracted assets. Verify the expected snapshot and clean git status.
-- [ ] A missing extension fails the check clearly. Restore it and verify desktop launch, camera framing and reset.
+- [x] Run in a fresh worktree without the Hub or extracted assets. Verify the expected snapshot and clean git status.
+- [x] A missing extension fails the check clearly. Restore it and verify desktop launch, camera framing and reset.
 
 ## Implementer report
 
-Pending.
+game/verify_test.sh failed first on missing verify.sh and then a missing default build. Passed in a clean worktree without extracted files or Hub access. Removing the library gave a clear exit 1. Restored it and reran checks. Verified desktop launch, 1080p framing and scripted reset. Clean git status. Godot 4.5.1, GCC 16, JsonCpp 1.9.8, SCons 4.9.1, Radeon RX 9060 XT.
 
 ## Review
 
