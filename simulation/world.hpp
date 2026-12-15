@@ -30,7 +30,12 @@ struct Entity {
     int hp;
     uint64_t ready = 0;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
-        : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {}
+        : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
+        if (type == "palace" || type == "shrine" || type == "barracks") {
+            hp = this->stats.max_hp = type == "barracks" ? 600 : 500;
+            this->stats.damage = 0;
+        }
+    }
     bool operator==(const Entity&) const = default;
 };
 
@@ -128,7 +133,7 @@ class World {
     }
 
     static bool in_range(const Entity& a, const Entity& b) {
-        return nav::distance2(position(a),position(b)) <= nav::square(a.stats.range100);
+        return nav::distance2(position(a),position(b)) <= nav::square(int64_t(a.stats.range100) + (b.type == "unit" ? 0 : 147));
     }
 
     uint64_t attack_tick = 0;
@@ -138,7 +143,7 @@ class World {
         if (!attack_tick) return;
         bool blue = false, red = false;
         for (const auto& e : active) {
-            if (e.type != "unit") continue;
+            if (e.type != "unit" && e.type != "palace") continue;
             blue |= e.stats.team == 1;
             red |= e.stats.team == 2;
         }
@@ -217,7 +222,7 @@ class World {
             if (enemy.type != "unit" || enemy.stats.team != 2 || enemy.stats.role == Role::Peasant) continue;
             std::vector<std::pair<int64_t,int>> candidates;
             for (const auto& ally : active) {
-                if (ally.type == "unit" && ally.stats.team == 1)
+                if ((ally.type == "unit" || buildings.contains(ally.id)) && ally.stats.team == 1)
                     candidates.emplace_back(nav::distance2(position(enemy),position(ally)),ally.id);
             }
             std::sort(candidates.begin(),candidates.end());
@@ -260,7 +265,7 @@ class World {
         auto strikes = targets;
         for (auto [id,victim] : targets) {
             auto* defender = find(victim);
-            if (!orders.contains(victim) && in_range(*defender,*find(id)))
+            if (defender->type == "unit" && !orders.contains(victim) && in_range(*defender,*find(id)))
                 strikes.try_emplace(victim,id);
         }
         // Resolve every strike before removing casualties, including mutual kills.
@@ -286,6 +291,7 @@ class World {
             orders.erase(e.id);
             jobs.erase(e.id);
             stop_building(e.id);
+            buildings.erase(e.id);
             return true;
         });
     }
@@ -546,7 +552,7 @@ public:
         if (result != "playing") return false;
         auto* a = find(id);
         auto* b = find(victim);
-        if (!a || !b || a->type != "unit" || b->type != "unit" ||
+        if (!a || !b || a->type != "unit" || (b->type != "unit" && !buildings.contains(victim)) ||
             a->stats.team == b->stats.team) return false;
         orders.erase(id);
         jobs.erase(id); stop_building(id);
