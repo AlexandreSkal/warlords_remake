@@ -42,7 +42,21 @@ inline World load_scene(const std::string& text) {
         if (!ids.insert(id).second) throw std::invalid_argument("duplicate id " + std::to_string(id));
         if (row["type"] != "unit" && row["type"] != "building")
             throw std::invalid_argument("Unknown type for id " + std::to_string(id));
-        world.schedule(tick, {id, row["type"].asString(), row["x"].asInt(), row["z"].asInt()});
+        Stats stats;
+        if (row["type"] == "unit") {
+            auto stat = [&](const char* key, int fallback, int minimum = 1) {
+                if (!row.isMember(key)) return fallback;
+                if (row[key].type() != Json::intValue || !row[key].isInt() || row[key].asInt() < minimum)
+                    throw std::invalid_argument(std::string("Invalid unit ") + key);
+                return row[key].asInt();
+            };
+            stats.team = stat("team",stats.team);
+            stats.max_hp = stat("hp",stats.max_hp);
+            stats.damage = stat("damage",stats.damage);
+            stats.period = stat("period",stats.period);
+            stats.range100 = stat("range100",stats.range100,110);
+        }
+        world.schedule(tick, {id, row["type"].asString(), row["x"].asInt(), row["z"].asInt(),stats});
     }
     return world;
 }

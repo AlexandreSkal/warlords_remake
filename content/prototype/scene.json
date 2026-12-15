@@ -1,9 +1,10 @@
 {
   "version": 1,
   "entities": [
-    {"id": 1, "type": "unit", "tick": 1, "x": -3, "z": 1},
-    {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3},
-    {"id": 3, "type": "building", "tick": 1, "x": 2, "z": -2}
+    {"id": 1, "type": "unit", "tick": 1, "x": -3, "z": 1, "team": 1, "hp": 100, "damage": 20, "period": 20, "range100": 210},
+    {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3, "team": 1, "hp": 100, "damage": 20, "period": 20, "range100": 210},
+    {"id": 3, "type": "building", "tick": 1, "x": 2, "z": -2},
+    {"id": 4, "type": "unit", "tick": 1, "x": 4, "z": 1, "team": 2, "hp": 100, "damage": 25, "period": 20, "range100": 210}
   ],
   "trees100": [
     [-719, 1068], [-522, -792], [-660, 852], [-1187, 142], [-216, 1012],
