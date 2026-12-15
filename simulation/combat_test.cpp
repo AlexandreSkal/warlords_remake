@@ -79,4 +79,17 @@ int main() {
     assert(world.stance(1,true));
     for(int i=0;i<40;++i) world.step();
     assert(world.snapshot()[1].hp<100);
+
+    // Auto-pursuit must switch to a closer threat without stealing explicit orders.
+    for(bool manual : {false,true}) {
+        world.reset();
+        world.schedule(1,{1,"unit",0,0});
+        world.schedule(1,{2,"unit",6,0,{2}});
+        world.schedule(3,{3,"unit",0,2,{2}});
+        world.step();
+        assert(world.stance(1,true));
+        if(manual) assert(world.attack(1,2));
+        for(int i=0;i<10;++i) world.step();
+        assert((world.snapshot()[2].hp<100)==!manual);
+    }
 }

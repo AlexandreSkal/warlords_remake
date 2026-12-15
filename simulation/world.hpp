@@ -18,7 +18,7 @@ struct Entity {
     Stats stats;
     int hp;
     uint64_t ready = 0;
-    bool aggressive = false;
+    bool aggressive = false, auto_target = false;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
         if (type == "palace" || type == "shrine" || type == "barracks") {
@@ -237,7 +237,10 @@ class World {
     void acquire_nearby() {
         for (const auto& unit : active) {
             int id = unit.id;
-            if (!unit.aggressive || targets.contains(id) || orders.contains(id) || jobs.contains(id)) continue;
+            if (!unit.aggressive || jobs.contains(id)) continue;
+            if (targets.contains(id)) {
+                if (!unit.auto_target || tick_%5 || in_range(unit,*find(targets.at(id)))) continue;
+            } else if (orders.contains(id)) continue;
             if (std::any_of(buildings.begin(),buildings.end(),
                 [id](const auto& entry){ return entry.second.builder==id; })) continue;
             int closest = 0;
@@ -247,7 +250,7 @@ class World {
                 auto distance = nav::distance2(position(unit),position(other));
                 if (distance < best) { best=distance; closest=other.id; }
             }
-            if (closest) attack(id,closest);
+            if (closest && (!targets.contains(id) || targets.at(id)!=closest)) attack(id,closest,true);
         }
     }
 
@@ -629,7 +632,7 @@ public:
         return true;
     }
 
-    bool attack(int id, int victim) {
+    bool attack(int id, int victim, bool automatic=false) {
         if (result != "playing") return false;
         auto* a = find(id);
         auto* b = find(victim);
@@ -637,6 +640,7 @@ public:
             a->stats.team == b->stats.team) return false;
         orders.erase(id);
         jobs.erase(id); stop_building(id);
+        a->auto_target = automatic;
         targets[id] = victim;
         return true;
     }
