@@ -15,6 +15,12 @@ int main() {
     assert(unattended.snapshot()[0].hp==10 && unattended.snapshot()[1].hp==150);
     for (int i=0;i<2800;++i) unattended.step();
     assert(unattended.outcome() == "defeat");
+    auto growth = world;
+    growth.start_match(5000);
+    for(int i=0;i<3000;++i) growth.step();
+    assert(growth.level(2)>=2);
+    assert(std::any_of(growth.snapshot().begin(), growth.snapshot().end(),
+        [](const Entity& e){return e.stats.role==Role::Mercenary;}));
     assert(!unattended.sites().empty());
     assert(unattended.deposits()[4].left < 500);
     bool recruited = false;

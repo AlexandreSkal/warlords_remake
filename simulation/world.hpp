@@ -212,6 +212,20 @@ class World {
             if (!barracks) return;
         }
         if (!barracks) return;
+        // After the first pair, field each new recruit before the next upgrade.
+        if (palace && recruits_ordered>=2 && recruits_ordered<=5) {
+            int tier = recruits_ordered;
+            if (level(2)<tier) {
+                if (!buildings.at(palace).upgrading && supply(builder,"gold",20*tier+reserve) &&
+                    supply(builder,"stone",10*tier)) upgrade(palace,2);
+                return;
+            }
+            bool caster = tier==3 || tier==4;
+            if (supply(builder,"gold",troop_cost(tier)+reserve) &&
+                supply(builder,caster ? "crystal" : "metal",10) &&
+                train_advanced(caster ? shrine : barracks,tier,2)) ++recruits_ordered;
+            return;
+        }
         bool mage = shrine && recruits_ordered%2;
         auto resource = mage ? "crystal" : "metal";
         if (!supply(builder,"gold",20+reserve) || !supply(builder,resource,10)) return;
