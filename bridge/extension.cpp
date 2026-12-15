@@ -23,6 +23,8 @@ protected:
         ClassDB::bind_method(D_METHOD("attack", "id", "victim"), &WarlordsSimulation::attack);
         ClassDB::bind_method(D_METHOD("move_group", "ids", "x100", "z100"), &WarlordsSimulation::move_group);
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
+        ClassDB::bind_method(D_METHOD("outcome"), &WarlordsSimulation::outcome);
+        ClassDB::bind_method(D_METHOD("countdown"), &WarlordsSimulation::countdown);
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
     }
 
@@ -76,6 +78,8 @@ public:
     bool move_to(int id, int x100, int z100) { return world.move_to(id, x100, z100); }
     void step() { world.step(); }
     int64_t tick() const { return world.tick(); }
+    String outcome() const { return String(world.outcome().c_str()); }
+    int64_t countdown() const { return world.countdown(); }
 
     Array snapshot() const {
         Array rows;
