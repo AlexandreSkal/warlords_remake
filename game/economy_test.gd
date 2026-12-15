@@ -55,6 +55,17 @@ func _initialize():
 	scene.advance(50000)
 	assert(scene.sim.sites().is_empty() and scene.sim.economy().gold == 80)
 	assert(not scene.actors.has_node("6"))
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-3,1,1)))
+	click(MOUSE_BUTTON_RIGHT,camera.unproject_position(Vector3(-5,0.4,0)))
+	scene.advance(2500000)
+	key(KEY_H)
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-2,0,0)))
+	scene.advance(4000000)
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-2,1,0)))
+	key(KEY_T)
+	scene.advance(3000000)
+	assert(scene.sim.economy().crystal == 10)
+	assert(scene.actors.get_node("6").has_node("Crest"))
 	quit()
 
 func click(button, point):

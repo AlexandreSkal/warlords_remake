@@ -82,7 +82,7 @@ public:
         for (const auto& e : world.snapshot()) {
             bool unit = e.type == "unit";
             rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0,
-                                       unit ? e.stats.team : 0, unit ? e.hp : 0, unit ? e.stats.max_hp : 0));
+                                       unit ? e.stats.team : 0, unit ? e.hp : 0, unit ? e.stats.max_hp : 0, e.adept));
         }
         return rows;
     }

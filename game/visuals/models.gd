@@ -23,7 +23,7 @@ static func block(parent, size, pos, color):
 	mesh.size = size
 	return part(parent, mesh, pos, color)
 
-static func create(kind, enemy := false):
+static func create(kind, enemy := false, adept := false):
 	var root = Node3D.new()
 	if kind == "unit":
 		ring(root, 0.54, 0.54, 0.09, Vector3.ZERO, "edba60")
@@ -33,6 +33,9 @@ static func create(kind, enemy := false):
 		ring(root, 0.34, 0.37, 0.1, Vector3.UP, "ffc469")
 		ring(root, 0.25, 0.26, 0.38, Vector3.UP * 1.1, "efae74")
 		ring(root, 0.36, 0.19, 0.35, Vector3.UP * 1.38, "76203a" if enemy else "28456c", 8)
+		if adept:
+			var crest = ring(root,0.37,0,0.78,Vector3.UP*1.36,"873bbe",7)
+			crest.name = "Crest"
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
 		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
 		block(root, Vector3(0.47,0.55,0.13), Vector3(0.32,0.85,0.31), "b72436" if enemy else "126088")

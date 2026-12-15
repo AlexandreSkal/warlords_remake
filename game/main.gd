@@ -76,7 +76,7 @@ func advance(elapsed_us: int):
 		var actor = actors.get_node_or_null(str(row[0]))
 		if not actor:
 			var enemy = row[4] > 1
-			actor = Models.create(row[1], enemy)
+			actor = Models.create(row[1], enemy, row[7])
 			if row[1] == "unit":
 				actor.set_meta("enemy", enemy)
 				actor.add_child(Models.health_bar(enemy, row[6]))
