@@ -1,3 +1,4 @@
+import { icon } from '../components/icon.js';
 import { api } from '../api.js';
 import { main, el, link, list, empty } from '../dom.js';
 import { heading } from '../components/page.js';
@@ -12,8 +13,8 @@ function taskLink(task) {
   return link(task.id + ' · ' + task.title, '/production/tasks/' + task.id);
 }
 
-function tile(name, href, details) {
-  return el('a', { class: 'card', href }, el('strong', {}, name), el('span', {}, details));
+function tile(name, href, details, symbol) {
+  return el('a', { class: 'card', href }, el('strong', {}, icon(symbol), name), el('span', {}, details));
 }
 
 export default async function renderHome() {
@@ -35,9 +36,9 @@ export default async function renderHome() {
   main.append(asyncPanel('Game at a glance', null, async () => {
     const [data, navigation] = await Promise.all([api('/api/content'), api('/api/navigation')]);
     return el('div', { class: 'cards' },
-      tile('3D Models', '/races', navigation.races.length + ' races · ' + data.buildings.length + ' buildings · ' + data.units.length + ' units'),
-      tile('UI', '/game/ui', (data.ui?.length ?? 0) + ' elements'),
-      tile('World', '/world', data.worlds.length + ' worlds · ' + data.maps.length + ' maps'));
+      tile('3D Models', '/races', navigation.races.length + ' races · ' + data.buildings.length + ' buildings · ' + data.units.length + ' units', 'models'),
+      tile('UI', '/game/ui', (data.ui?.length ?? 0) + ' elements', 'ui'),
+      tile('World', '/world', data.worlds.length + ' worlds · ' + data.maps.length + ' maps', 'world'));
   }, 'Could not load game counts.'));
   const report = await api('/api/validate').catch(() => null);
   if (!report) main.append(empty('Could not check content.'));

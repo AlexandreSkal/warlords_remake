@@ -1,3 +1,4 @@
+import { icon } from './icon.js';
 import { api } from '../api.js';
 import { el, main } from '../dom.js';
 import { matchRoute } from '../router.js';
@@ -10,6 +11,7 @@ const rootFor = {
 export async function initNavigation(pathname) {
   const nav = document.querySelector('#hub-nav');
   const toggle = document.querySelector('#menu-toggle');
+  toggle.prepend(icon('collapse'));
   toggle.addEventListener('click', () => {
     const open = nav.toggleAttribute('data-open');
     toggle.setAttribute('aria-expanded', String(open));
@@ -26,9 +28,9 @@ export async function initNavigation(pathname) {
   const races = nav.querySelector('[data-label="Races"]');
   for (const { id, name } of data.races) {
     const href = '/races/' + id;
-    races.append(el('section', { 'data-label': name },
-      el('a', { href }, name), el('a', { href: href + '/buildings' }, 'Buildings'),
-      el('a', { href: href + '/units' }, 'Units'), el('a', { href: href + '/tech-tree' }, 'Tech tree')));
+    races.append(el('section', { 'data-label': name, 'data-icon': 'races' },
+      el('a', { href, 'data-icon': 'races' }, name), el('a', { href: href + '/buildings', 'data-icon': 'buildings' }, 'Buildings'),
+      el('a', { href: href + '/units', 'data-icon': 'units' }, 'Units'), el('a', { href: href + '/tech-tree', 'data-icon': 'tech-tree' }, 'Tech tree')));
   }
   const route = matchRoute(pathname).id;
   const activePath = rootFor[route] ?? pathname;
@@ -51,7 +53,7 @@ export async function initNavigation(pathname) {
     const page = anchor && (section === races || section.parentElement.closest('section') === races) ? anchor : null;
     const id = page?.pathname ?? label;
     if (current && current !== page && section.contains(current)) open.add(id);
-    const control = el('button', { 'aria-label': page ? 'Toggle ' + label : label }, page ? '' : label);
+    const control = el('button', { 'aria-label': page ? 'Toggle ' + label : label }, page ? icon('collapse') : [icon(section.dataset.icon), label]);
     page?.remove();
     const children = el('div', { class: 'branches' }, [...section.children]);
     section.replaceChildren(el('div', { class: 'branch' }, control, page), children);
@@ -68,7 +70,10 @@ export async function initNavigation(pathname) {
     sync();
     return sync;
   });
-  nav.querySelector('#collapse-all').addEventListener('click', () => {
+  for (const link of links) link.prepend(icon(link.dataset.icon));
+  const collapse = nav.querySelector('#collapse-all');
+  collapse.prepend(icon('collapse'));
+  collapse.addEventListener('click', () => {
     open.clear();
     branches.forEach(sync => sync());
     save();

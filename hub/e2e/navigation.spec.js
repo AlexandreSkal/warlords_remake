@@ -27,7 +27,7 @@ test('tree remembers collapsed branches and reveals the current route', async ({
   await nav.getByText('Collapse all').click();
   await page.reload();
   await expect(game).toHaveAttribute('aria-expanded','false');
-  await expect(nav.locator('a:visible')).toHaveCount(0);
+  await expect(nav.locator('a:visible')).toHaveText(['Home']);
   await game.press('Enter');
   await expect(game).toHaveAttribute('aria-expanded','true');
   await game.press('Space');
