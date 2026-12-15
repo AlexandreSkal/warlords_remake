@@ -62,6 +62,10 @@ int main() {
     reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"range100":110}]})","range100");
     reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"hp":0}]})","hp");
 
+    auto lord = load_scene(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"name":"Knight Lord"}]})");
+    lord.step();
+    assert(lord.snapshot().front().hp==220);
+
     auto forest = load_scene(R"({"version":1,"trees100":[[0,0]],"entities":[
         {"id":1,"type":"unit","x":-3,"z":0,"tick":1}]})");
     forest.step();
