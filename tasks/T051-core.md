@@ -1,7 +1,7 @@
 ---
 id: T051
 title: Build a standalone fixed-tick C++ simulation
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T051-core
@@ -37,12 +37,12 @@ simulation/**
 
 ## Acceptance checks
 
-- [ ] Build and run tests without Godot or graphics libraries.
-- [ ] Two identical command logs yield identical ordered snapshots after 100 ticks. Reset reproduces the initial state and no entity appears before its scheduled tick.
+- [x] Build and run tests without Godot or graphics libraries.
+- [x] Two identical command logs yield identical ordered snapshots after 100 ticks. Reset reproduces the initial state and no entity appears before its scheduled tick.
 
 ## Implementer report
 
-Pending.
+make -C simulation test failed first on missing World, then reset and tick, then a tick-zero command blocked spawning. All passed after fixes including 100-tick replay.
 
 ## Review
 
