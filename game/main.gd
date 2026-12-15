@@ -81,13 +81,11 @@ func order_move(point: Vector2):
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target == null:
 		return
-	var half_width = (selected.size() - 1) * 0.75
-	var center = clampf(target.x, -18 + half_width, 18 - half_width)
-	for i in selected.size():
-		var offset = (i - (selected.size() - 1) * 0.5) * 1.5
-		var x = center + offset
-		var z = clampf(target.z, -18, 18)
-		sim.move_to(int(selected[i].name), roundi(x * 100), roundi(z * 100))
+	var ids = []
+	for actor in selected:
+		ids.append(int(actor.name))
+	if not ids.is_empty():
+		sim.move_group(ids, roundi(target.x * 100), roundi(target.z * 100))
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion and dragging:

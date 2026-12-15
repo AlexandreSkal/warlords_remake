@@ -13,6 +13,7 @@ protected:
         ClassDB::bind_method(D_METHOD("reset", "json"), &WarlordsSimulation::reset);
         ClassDB::bind_method(D_METHOD("step"), &WarlordsSimulation::step);
         ClassDB::bind_method(D_METHOD("move_to", "id", "x100", "z100"), &WarlordsSimulation::move_to);
+        ClassDB::bind_method(D_METHOD("move_group", "ids", "x100", "z100"), &WarlordsSimulation::move_group);
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
     }
@@ -25,6 +26,12 @@ public:
         } catch (const std::exception& e) {
             return String::utf8(e.what());
         }
+    }
+
+    bool move_group(const Array& selection, int x100, int z100) {
+        std::vector<int> ids;
+        for (int i=0; i<selection.size(); ++i) ids.push_back(int(selection[i]));
+        return world.move_group(ids,x100,z100);
     }
 
     bool move_to(int id, int x100, int z100) { return world.move_to(id, x100, z100); }

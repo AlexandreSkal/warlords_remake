@@ -29,4 +29,44 @@ int main() {
         assert(squared(a.x100-b.x100,a.z100-b.z100) >= 110*110);
     }
     assert(world.snapshot()[0].x100 == 400 && world.snapshot()[1].x100 == -400);
+
+    world.reset();
+    world.schedule(1, {1,"unit",-5,-1});
+    world.schedule(1, {2,"unit",-5,1});
+    world.step();
+    assert(world.move_group({2,1}, 500,0));
+    for (int i=0; i<100; ++i) {
+        world.step();
+        auto& a = world.snapshot()[0];
+        auto& b = world.snapshot()[1];
+        assert(a.x100 == b.x100 && b.z100-a.z100 >= 150);
+    }
+    assert(world.snapshot()[0].x100 == 500 && world.snapshot()[0].z100 == -75);
+    assert(world.snapshot()[1].z100 == 75);
+
+    world.reset();
+    world.schedule(1, {1,"unit",-5,-1});
+    world.schedule(1, {2,"unit",-5,1});
+    world.schedule(1, {3,"building",0,0});
+    world.step();
+    auto travel = [&] {
+        for (int i=0; i<180; ++i) {
+            world.step();
+            auto& a = world.snapshot()[0];
+            auto& b = world.snapshot()[1];
+            assert(squared(a.x100,a.z100) >= 255*255);
+            assert(squared(b.x100,b.z100) >= 255*255);
+            assert(squared(a.x100-b.x100,a.z100-b.z100) >= 110*110);
+        }
+    };
+    assert(world.move_group({1,2},500,0));
+    travel();
+    assert(world.snapshot()[0].x100 == 500 && world.snapshot()[1].x100 == 500);
+    assert(world.snapshot()[1].z100-world.snapshot()[0].z100 == 150);
+    assert(world.move_group({1,2},0,0));
+    travel();
+    for (int i : {0,1}) {
+        auto& e = world.snapshot()[i];
+        assert(squared(e.x100,e.z100) < 400*400);
+    }
 }

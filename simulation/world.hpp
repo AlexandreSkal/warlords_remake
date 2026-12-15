@@ -86,6 +86,57 @@ public:
         return false;
     }
 
+    bool move_group(const std::vector<int>& ids, int x, int z) {
+        x = std::clamp(x,-nav::limit,nav::limit);
+        z = std::clamp(z,-nav::limit,nav::limit);
+        std::vector<const Entity*> units;
+        int64_t dx = 0, dz = 0;
+        for (const auto& e : active) {
+            if (e.type != "unit" || std::find(ids.begin(),ids.end(),e.id) == ids.end()) continue;
+            units.push_back(&e);
+            dx += x - e.x100;
+            dz += z - e.z100;
+        }
+        if (units.empty() || units.size() != ids.size() || units.size() > 25) return false;
+        const int half = 75 * (int(units.size())-1);
+        const bool preferred = std::abs(dx) > std::abs(dz);
+        auto blocked = obstacles();
+        for (const auto& e : active)
+            if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
+                blocked.push_back({position(e),110});
+
+        // Try both line orientations before relocating a blocked click.
+        for (int radius=0; radius<=nav::limit*2; radius+=25) {
+            for (int u=-radius; u<=radius; u+=25) {
+                for (int v=-radius; v<=radius; v+=25) {
+                    if (std::max(std::abs(u),std::abs(v)) != radius) continue;
+                    for (bool along_z : {preferred,!preferred}) {
+                        std::vector<nav::Point> slots;
+                        for (int offset=-half; offset<=half; offset+=150) {
+                            nav::Point p{x+u+(along_z ? 0 : offset),z+v+(along_z ? offset : 0)};
+                            if (!nav::inside(p) || !nav::clear(p,p,blocked)) break;
+                            slots.push_back(p);
+                        }
+                        if (slots.size() != units.size()) continue;
+                        std::sort(units.begin(),units.end(),[along_z](auto a, auto b) {
+                            auto axis = [along_z](auto e) { return along_z ? e->z100 : e->x100; };
+                            return axis(a) == axis(b) ? a->id < b->id : axis(a) < axis(b);
+                        });
+                        std::map<int,nav::Path> paths;
+                        for (size_t i=0; i<units.size(); ++i) {
+                            auto path = nav::route(position(*units[i]),slots[i],blocked);
+                            if (path.empty()) return false;
+                            paths.emplace(units[i]->id,std::move(path));
+                        }
+                        for (auto& [id,path] : paths) orders[id] = std::move(path);
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     void reset() { *this = World{}; }
     uint64_t tick() const { return tick_; }
 
