@@ -89,7 +89,7 @@ function treeView(nodes) {
 function referencePanel(race) {
   return asyncPanel('WBC2 reference', null, async () => {
     const { rows, missing } = await api('/api/tech-tree/reference');
-    if (missing) return empty('WBC2 tech tree data is unavailable. Check HUB_REFERENCE_DIR.');
+    if (missing) return regenerate();
     if (!rows.length) return empty('No WBC2 tech tree records available.');
     const selected = el('div');
     const select = el('select', { 'aria-label': 'WBC2 race' }, rows.map((row, index) =>
