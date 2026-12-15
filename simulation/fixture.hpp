@@ -45,7 +45,7 @@ inline World load_scene(const std::string& text, bool play_match = true) {
                 if (d[field].type() != Json::intValue || !d[field].isInt())
                     throw std::invalid_argument("Expected integer deposit field");
             int x = d["x"].asInt(), z = d["z"].asInt(), amount = d["amount"].asInt();
-            if (x < -18 || x > 18 || z < -18 || z > 18 || amount <= 0)
+            if (nav::square(x) > nav::square(nav::limit/100) || nav::square(z) > nav::square(nav::limit/100) || amount <= 0)
                 throw std::invalid_argument("Invalid deposit coordinates or amount");
             world.add_deposit(d["kind"].asString(),{100*x,100*z},amount);
         }

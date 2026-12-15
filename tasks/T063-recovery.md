@@ -1,7 +1,7 @@
 ---
 id: T063
 title: Replace fallen enemy workers and expand the opening map
-status: todo
+status: done
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T063-recovery
@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:             # owner, when the owner must act
 owner_action:           # what the owner must do, one line
@@ -30,9 +30,11 @@ Simulation, prototype scene and Godot presentation and tests.
 Reserve replacement funds, use normal training, separate the camps and delay contact.
 
 ## Acceptance checks
-- [ ] Paid replacement resumes work without duplicate orders.
-- [ ] Larger playable map and longer opening verified with TDD.
+- [x] Paid replacement resumes work without duplicate orders.
+- [x] Larger playable map and longer opening verified with TDD.
 
 ## Implementer report
+The shrine interruption test failed at the reserve check. The AI now pays for one worker and resumes construction and gathering. Fixture and camera tests failed at the old countdown and pan limit. Simulation and Godot scenario, controls, economy and match tests passed after expanding navigation, build bounds, deposits, camera and camp spacing. First unattended damage occurred on tick 1319.
 
 ## Review
+Independent Codex review approved. Desktop controls, economy and match checks passed on pc-gamer.

@@ -95,8 +95,12 @@ Both sides play Humans with provisional models. Only Peasants can gather or
 build. Knights and Black Mages serve as troops. Peasants have 75 health and 10 damage versus 100 and 20 for a blue Knight. No special worker exceptions
 are assigned. The red Peasant starts in the eastern clearing with no stock,
 gathers, constructs a barracks and then expands into a shrine.
+The playable area spans 48 by 48 units. Pan east to find the red camp at x=19.
+Red saves 10 gold for a replacement Peasant. With a completed barracks,
+it queues one replacement after a loss, even during shrine construction.
+Losing the worker before the barracks opens can stop the economy.
 
-The starting red Knight retaliates immediately if attacked. After the 30-second
+The starting red Knight retaliates immediately if attacked. After the 60-second
 countdown it actively pursues the closest reachable blue unit and retargets
 as the situation changes. Its reach is 2.6 world units versus a blue Knight's
 2.1. Give attack orders to close the distance or train longer-range Black Mages.

@@ -175,6 +175,16 @@ class World {
             } else if (e.type == "barracks") barracks = e.id;
             else if (e.type == "shrine") shrine = e.id;
         }
+        if (!builder) {
+            if (barracks) {
+                const auto& queue = buildings.at(barracks).queue;
+                if (std::find(queue.begin(),queue.end(),Role::Peasant)==queue.end())
+                    train_peasant(barracks,2);
+            }
+            return;
+        }
+        // Keep one Peasant in reserve even while paying for the first barracks.
+        constexpr int reserve = 10;
         for (int id : {barracks,shrine}) {
             if (!id) continue;
             auto& site = buildings.at(id);
@@ -185,8 +195,8 @@ class World {
             troops += site.queued();
         }
         if (troops >= 8) return;
-        if (builder && (!barracks || (!shrine && recruits_ordered))) {
-            if (!supply(builder,"gold",50) || !supply(builder,"stone",30)) return;
+        if (!barracks || (!shrine && recruits_ordered)) {
+            if (!supply(builder,"gold",50+reserve) || !supply(builder,"stone",30)) return;
             int side = barracks ? 1 : -1;
             for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
                 if (build(builder,barracks ? "shrine" : "barracks",
@@ -196,7 +206,7 @@ class World {
         if (!barracks) return;
         bool mage = shrine && recruits_ordered%2;
         auto resource = mage ? "crystal" : "metal";
-        if (builder && (!supply(builder,"gold",20) || !supply(builder,resource,10))) return;
+        if (!supply(builder,"gold",20+reserve) || !supply(builder,resource,10)) return;
         if (train(mage ? shrine : barracks,2)) ++recruits_ordered;
     }
 
@@ -417,7 +427,7 @@ public:
         if (result != "playing") return false;
         if ((kind != "barracks" && kind != "shrine") || balance("gold",team) < 50 ||
             balance("stone",team) < 30 || next_id > INT32_MAX ||
-            x < -1600 || x > 1600 || z < -1600 || z > 1600) return false;
+            x < 200-nav::limit || x > nav::limit-200 || z < 200-nav::limit || z > nav::limit-200) return false;
         nav::Point p{x,z};
         for (const auto& e : active)
             if (nav::distance2(p,position(e)) < nav::square(e.type == "unit" ? 257 : 405)) return false;

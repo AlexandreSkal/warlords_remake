@@ -22,7 +22,7 @@ Speed is approximately 15 hundredths per tick using an integer distance estimate
 
 The fixture stores tree centers as optional trees100 pairs in hundredths.
 The renderer and simulation use the same coordinates. Navigation bounds
-are ±1800. Expanded circular clearances are 147 for trees, 257 for buildings
+are ±2400. Expanded circular clearances are 147 for trees, 257 for buildings
 and 110 between unit centers. Each step checks the whole movement segment.
 
 Use move_group(ids, x100, z100) for desktop orders, including single clicks.
@@ -71,7 +71,7 @@ and cooldown rules as player attacks. There is no fog of war. The red economy ru
 needs every ten ticks. The prototype manages one red Peasant and a camp
 near its spawn. It pays the same prices as blue, trains a Knight before
 building the shrine and alternates troop types up to eight fielded or queued
-troops. Only the player currently orders replacement Peasants. Unit names
+troops. Red reserves 10 gold for one replacement Peasant from a completed barracks. Unit names
 are Peasant, Knight (default) and Black Mage. Run make -C simulation humans
 for permissions, ownership, interruption, queue order and enemy spending.
 
