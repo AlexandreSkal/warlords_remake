@@ -87,4 +87,11 @@ int main() {
         assert(squared(a.x100,a.z100) >= 255*255 && squared(b.x100,b.z100) >= 255*255);
     }
     assert(world.snapshot()[0].x100 == 500);
+    world.reset();
+    world.schedule(1,{1,"unit",-4,0});
+    world.schedule(1,{2,"unit",-2,0});
+    world.step();
+    assert(world.move_group({1,2},600,0,true));
+    for (int i=0;i<120;++i) world.step();
+    assert(world.snapshot()[0].x100==525 && world.snapshot()[1].x100==675);
 }

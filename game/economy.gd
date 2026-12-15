@@ -12,7 +12,11 @@ var focus := 0
 var recruit_button: Button
 var peasant_button: Button
 var upgrade_button: Button
-var choices: HBoxContainer
+var dock = preload("res://command_panel.gd").new()
+var build_actions = []
+var modes = {}
+var column = false
+const MODES = {KEY_G:"Aggressive",KEY_F:"Defensive",KEY_L:"Line",KEY_C:"Column"}
 var options = {}
 const UNLOCKS = {2:"Mercenary",3:"Red Mage",4:"White Mage",5:"Knight Lord"}
 
@@ -47,30 +51,33 @@ func _ready():
 		label.add_theme_font_size_override("font_size",16)
 		row.add_child(label)
 		counters[kind] = label
-	var footer = panel()
-	footer.get_parent().set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	footer.get_parent().grow_vertical = Control.GROW_DIRECTION_BEGIN
-	footer.get_parent().position += Vector2(14,-14)
-	status.add_theme_font_size_override("font_size",14)
-	action_button(footer," B  Barracks ",begin.bind("barracks"))
-	action_button(footer," H  Shrine ",begin.bind("shrine"))
+	dock.setup(self,status)
+	var footer = dock.actions
+	for kind in ["barracks","shrine"]:
+		var shortcut = "B" if kind=="barracks" else "H"
+		build_actions.append(action_button(footer,"%s  %s  ·  50 gold + 30 stone" % [shortcut,kind.capitalize()],begin.bind(kind)))
 	recruit_button = action_button(footer," T  Train ",train)
-	peasant_button = action_button(footer," P  Peasant  ·  10 gold ",train.bind(true))
-	footer.add_child(status)
-	choices = panel()
-	choices.get_parent().set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	choices.get_parent().grow_vertical = Control.GROW_DIRECTION_BEGIN
-	choices.get_parent().position += Vector2(14,-72)
-	upgrade_button = action_button(choices,"Upgrade",upgrade)
+	peasant_button = action_button(footer," P  Peasant\n10 gold ",train.bind(true))
+	upgrade_button = action_button(footer,"Upgrade",upgrade)
+	for code in MODES:
+		var button = action_button(dock.tactics,OS.get_keycode_string(code)+"  "+MODES[code],tactical.bind(code))
+		button.name = MODES[code]
+		button.toggle_mode = true
+		modes[code] = button
+	modes[KEY_G].tooltip_text = "Seek nearby enemies when idle"
+	modes[KEY_F].tooltip_text = "End pursuit and retaliate in range"
+	modes[KEY_L].tooltip_text = "Move side by side"
+	modes[KEY_C].tooltip_text = "Move in single file"
 	for tier in UNLOCKS:
 		var resource = "crystal" if tier in [3,4] else "metal"
-		var title = " [%d]  %s  ·  %d gold + 10 %s " % [tier,UNLOCKS[tier],tier*10-5,resource]
-		options[tier] = action_button(choices,title,advanced.bind(tier))
+		var title = " [%d]  %s\n%d gold + 10 %s " % [tier,UNLOCKS[tier],tier*10-5,resource]
+		options[tier] = action_button(footer,title,advanced.bind(tier))
 	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func restart():
+	column = false
 	focus = 0
 	cancel()
 	for node in deposits:
@@ -131,7 +138,13 @@ func action_button(row, title, action):
 	var button = Button.new()
 	button.text = title
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size",14)
+	button.add_theme_font_size_override("font_size",13)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_stylebox_override("normal",dock.surface("203d51","42627a"))
+	button.add_theme_stylebox_override("hover",dock.surface("305774","edc87d"))
+	button.add_theme_stylebox_override("pressed",dock.surface("725225","f9cc7c"))
+	button.add_theme_stylebox_override("hover_pressed",dock.surface("85622e","ffe4a5"))
+	button.add_theme_stylebox_override("disabled",dock.surface("172c3d","314657"))
 	button.pressed.connect(action)
 	row.add_child(button)
 	return button
@@ -169,8 +182,24 @@ func preview(point):
 	var allowed = map.sim.can_build(builder(),placing,roundi(p.x*100),roundi(p.z*100))
 	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
 
+func tactical(code):
+	if not modes[code].visible:
+		return
+	cancel()
+	if code in [KEY_G,KEY_F]:
+		for actor in map.selected:
+			map.sim.stance(int(actor.name),code==KEY_G)
+		status.text = "Seek nearby enemies when idle" if code==KEY_G else "Defend in place and retaliate"
+	else:
+		column = code==KEY_C
+		status.text = MODES[code]+"  ·  Right-click ground to move"
+	update_sites()
+
 func handle(event):
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode in MODES:
+			tactical(event.keycode)
+			return true
 		match event.keycode:
 			KEY_U: upgrade()
 			KEY_2, KEY_3, KEY_4, KEY_5:
@@ -208,7 +237,22 @@ func update_sites():
 		focus = 0
 	# Hiding a pressed Button cancels its pending release.
 	var kind = map.actors.get_node(str(focus)).get_meta("kind") if focus else ""
-	choices.get_parent().visible = focus != 0
+	var units = map.selected
+	dock.describe(units,map.actors.get_node(str(focus)) if focus else null,sites)
+	var worker = builder()!=0
+	for button in build_actions:
+		button.visible = worker
+	dock.actions.visible = worker or focus!=0
+	dock.tactics.visible = not units.is_empty()
+	var attacking = 0
+	for actor in units:
+		attacking += int(map.sim.aggressive(int(actor.name)))
+	for code in MODES:
+		modes[code].visible = units.size() >= (2 if code in [KEY_L,KEY_C] else 1)
+	modes[KEY_G].set_pressed_no_signal(attacking==units.size())
+	modes[KEY_F].set_pressed_no_signal(attacking==0)
+	modes[KEY_C].set_pressed_no_signal(column)
+	modes[KEY_L].set_pressed_no_signal(not column)
 	upgrade_button.visible = kind == "palace"
 	peasant_button.visible = kind == "palace"
 	recruit_button.visible = kind in ["barracks","shrine"]
@@ -230,13 +274,15 @@ func update_sites():
 				badge.text += "  ·  %d%%" % (100-remaining)
 		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else (Color("ffe891") if focus == id else Color.WHITE)
 		if focus == id:
-			recruit_button.text = " T  Knight  ·  20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage  ·  20 gold + 10 crystal "
+			recruit_button.text = " T  Knight\n20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage\n20 gold + 10 crystal "
 			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
 			peasant_button.disabled = recruit_button.disabled or remaining > 0
 			if peasant_button.visible:
+				if status.text == "Upgrade started" and not remaining:
+					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
 				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0
 				var next = level + 1
-				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d  ·  %d gold + %d stone  ·  %s " % [next,20*next,10*next,UNLOCKS[next]]
+				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d  ·  %s\n%d gold + %d stone " % [next,UNLOCKS[next],20*next,10*next]
 				if remaining:
 					upgrade_button.text = " Upgrading  ·  %d%% " % (100-remaining)
 			else:
@@ -267,7 +313,7 @@ func site_at(point):
 
 func select_site(point):
 	focus = site_at(point)
-	status.text = "Build 50 gold + 30 stone" if not focus else "Training takes 3s"
+	status.text = "Select a unit or building" if not focus else "Training takes 3s"
 	update_sites()
 
 func resume_site(point):
