@@ -25,9 +25,10 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T046.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T047.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
-  The Hub redesign and reference pairing cleanup are complete.
+  The Hub redesign and reference pairing cleanup are live on pc-gamer.
+  No open task files remain.
 
 ## Done (milestones)
 
