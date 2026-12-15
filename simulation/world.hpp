@@ -30,7 +30,14 @@ struct Deposit {
     int left;
 };
 
+struct Site {
+    int construction = 80;
+};
+
 class World {
+    int64_t next_id = 1;
+    std::map<int,Site> buildings;
+
     struct Job { size_t node; int worked = 0; };
     std::vector<Deposit> nodes;
     std::map<int,Job> jobs;
@@ -129,7 +136,7 @@ class World {
     nav::Obstacles obstacles(int mover = 0) const {
         auto result = trees;
         for (const auto& e : active) {
-            if (e.type == "building") result.push_back({position(e), 257});
+            if (e.type != "unit") result.push_back({position(e), 257});
             else if (mover && e.id != mover) result.push_back({position(e), 110});
         }
         return result;
@@ -218,6 +225,36 @@ class World {
     }
 
 public:
+    const auto& sites() const { return buildings; }
+    void credit(const std::string& kind, int amount) { stock[kind] += amount; }
+
+    bool can_build(const std::string& kind, int x, int z) const {
+        if ((kind != "barracks" && kind != "shrine") || balance("gold") < 50 ||
+            balance("stone") < 30 || next_id > INT32_MAX ||
+            x < -1600 || x > 1600 || z < -1600 || z > 1600) return false;
+        nav::Point p{x,z};
+        for (const auto& e : active)
+            if (nav::distance2(p,position(e)) < nav::square(e.type == "unit" ? 257 : 405)) return false;
+        for (auto tree : trees)
+            if (nav::distance2(p,tree.center) < 300*300) return false;
+        for (const auto& node : nodes)
+            if (node.left && nav::distance2(p,node.location) < 300*300) return false;
+        return true;
+    }
+
+    bool build(const std::string& kind, int x, int z) {
+        if (!can_build(kind,x,z)) return false;
+        stock["gold"] -= 50;
+        stock["stone"] -= 30;
+        int id = int(next_id++);
+        Entity site{id,kind,0,0};
+        site.x100 = x;
+        site.z100 = z;
+        active.push_back(site);
+        buildings.emplace(id,Site{});
+        return true;
+    }
+
     void add_deposit(std::string kind, nav::Point location, int amount) {
         nodes.push_back({kind,location,amount});
     }
@@ -325,6 +362,7 @@ public:
 
     void schedule(uint64_t tick, Entity entity) {
         if (tick <= tick_) return;
+        next_id = std::max(next_id,int64_t(entity.id)+1);
         pending.emplace(tick, entity);
     }
 
@@ -334,6 +372,7 @@ public:
         advance_units();
         combat();
         harvest();
+        for (auto& [id,site] : buildings) if (site.construction) --site.construction;
         while (!pending.empty() && pending.begin()->first == tick_) {
             active.push_back(pending.begin()->second);
             pending.erase(pending.begin());

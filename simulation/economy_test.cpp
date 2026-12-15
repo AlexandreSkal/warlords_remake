@@ -26,4 +26,28 @@ int main() {
     assert(!w.gather(1,0));
     w.reset();
     assert(w.balance("gold") == 0 && w.deposits().empty());
+
+    w.schedule(1,{8,"unit",0,0});
+    w.schedule(1,{9,"building",5,0});
+    w.add_tree({-400,0});
+    w.add_deposit("stone",{0,500},200);
+    w.step();
+    assert(!w.build("barracks",0,-500));
+    w.credit("gold",100);
+    w.credit("stone",60);
+    assert(!w.build("barracks",0,0));
+    assert(!w.build("barracks",300,0));
+    assert(!w.build("barracks",-300,0));
+    assert(!w.build("barracks",0,500));
+    assert(!w.build("barracks",1700,0));
+    assert(!w.build("unknown",0,-500));
+    assert(w.balance("gold") == 100 && w.balance("stone") == 60);
+    assert(w.build("barracks",0,-500));
+    assert(w.balance("gold") == 50 && w.balance("stone") == 30);
+    assert(!w.build("shrine",0,-500));
+    assert(w.snapshot().back().id == 10 && w.snapshot().back().type == "barracks");
+    run(w,79);
+    assert(w.sites().at(10).construction == 1);
+    w.step();
+    assert(w.sites().at(10).construction == 0);
 }
