@@ -17,6 +17,8 @@ int main() {
     assert(w.balance("gold") == 0);
     run(w,20);
     assert(w.balance("gold") == 10);
+    auto worker = w.snapshot().front();
+    assert(nav::square(worker.x100-300)+nav::square(worker.z100) >= 110*110);
     assert(w.move_group({1},0,0));
     run(w,50);
     assert(w.balance("gold") == 10);

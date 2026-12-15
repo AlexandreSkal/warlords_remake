@@ -73,7 +73,7 @@ class World {
         }
     }
 
-    struct Job { size_t node; int worked = 0; };
+    struct Job { size_t node; nav::Point spot; int worked = 0; };
     std::vector<Deposit> nodes;
     std::map<int,Job> jobs;
     std::map<std::string,int64_t> stock;
@@ -316,9 +316,21 @@ public:
         if (!worker || worker->type != "unit" || worker->stats.team != 1 ||
             index >= nodes.size() || nodes[index].left <= 0) return false;
         auto p = nodes[index].location;
-        if (!move_group({id},p.x,p.z)) return false;
-        jobs[id] = {index};
-        return true;
+        if (jobs.contains(id) && jobs.at(id).node == index) return true;
+        auto blocked = obstacles(id);
+        for (auto& [other, job] : jobs)
+            if (other != id) blocked.push_back({job.spot,110});
+        for (auto offset : {nav::Point{-130,0},{0,130},{130,0},{0,-130}}) {
+            nav::Point spot{p.x+offset.x,p.z+offset.z};
+            if (!nav::inside(spot) || !nav::clear(spot,spot,blocked)) continue;
+            auto path = nav::route(position(*worker),spot,blocked);
+            if (path.empty()) continue;
+            targets.erase(id);
+            orders[id] = std::move(path);
+            jobs[id] = {index,spot};
+            return true;
+        }
+        return false;
     }
 
     bool attack(int id, int victim) {

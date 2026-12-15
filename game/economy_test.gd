@@ -7,7 +7,7 @@ func _initialize():
 	sim.step()
 	assert(sim.economy().gold == 80 and sim.deposits().size() == 4)
 	assert(sim.gather(1,0))
-	for i in 40:
+	for i in 50:
 		sim.step()
 	assert(sim.economy().gold == 90)
 	assert(sim.can_build("barracks",-200,0))
@@ -31,7 +31,7 @@ func _initialize():
 	var camera = root.get_camera_3d()
 	click(MOUSE_BUTTON_LEFT, camera.unproject_position(Vector3(-3,1,1)))
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(-5,0.4,0)))
-	scene.advance(2000000)
+	scene.advance(2500000)
 	assert(scene.sim.economy().gold == 90)
 	assert(scene.has_node("Economy"))
 	key(KEY_B)

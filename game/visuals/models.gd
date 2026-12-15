@@ -55,11 +55,11 @@ static func create(kind, enemy := false):
 			ring(root,0.66,0,1.45,Vector3.UP*1.79,"c187fc",6)
 		var badge = Label3D.new()
 		badge.name = "Badge"
-		badge.position.y = 3.6
+		badge.position.y = 3.25
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true
 		badge.pixel_size = 0.0018
-		badge.font_size = 22
+		badge.font_size = 24
 		root.add_child(badge)
 	else:
 		ring(root, 2, 1.85, 0.28, Vector3.ZERO, "79685d")

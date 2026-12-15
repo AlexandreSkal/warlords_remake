@@ -100,10 +100,12 @@ func gather(point):
 			continue
 		if map.selected.is_empty():
 			status.text = "Select a blue unit first"
-		elif map.sim.gather(int(map.selected[0].name),i):
-			status.text = "Gather order  ·  " + map.sim.deposits()[i][0].capitalize()
 		else:
-			status.text = "No route to deposit"
+			var count := 0
+			for actor in map.selected:
+				if map.sim.gather(int(actor.name),i):
+					count += 1
+			status.text = "Gathering %s  ·  %d assigned" % [map.sim.deposits()[i][0], count] if count else "No route to deposit"
 		return true
 	return false
 
@@ -185,7 +187,7 @@ func update_sites():
 			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
 		if sites[id][1] > 0:
 			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
-			badge.text += "  ·  %d queued  ·  %s" % [sites[id][1],progress]
+			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
 		if ticks:
 			badge.text += "  %d%%" % (100 - ceili(ticks * 1.25))
 
