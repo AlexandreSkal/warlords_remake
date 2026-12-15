@@ -18,14 +18,14 @@ a task or milestone finishes. Newest entries first.
   the WBC2 reference tables with icons. Comments are saved as files in
   `content/feedback/`; Update starts a Claude Code headless run on the pending
   comments (T001); changes are left uncommitted for the owner.
-- Game engine not chosen yet (deliberately postponed).
+- Engine choice open. T048 recommends testing Godot first, or Recoil for large multiplayer battles. Next: confirm target army size before benchmarking.
 - **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
   implements and reviews; Claude is not used for Warlords. The Windows
   scheduled task "Warlords Codex coordinator" starts
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T047.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T048.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   No open task files remain.
@@ -34,6 +34,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| 476e700 | T048 compared RTS engines and proposed a scale test. |
 | T033 merge | Safe orphan pairing report, idempotent removal and HTTP Host allowlist |
 | T045 merge | WBC2 palette, accessible contrast, navigation icons and Hub branding |
 | T009 merge | Codex sign-in and read-only CLI execution verified on pc-gamer |

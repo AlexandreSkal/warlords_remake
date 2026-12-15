@@ -1,7 +1,7 @@
 ---
 id: T048
 title: Compare RTS engines for Warlords
-status: review
+status: done
 implementer: codex       # set by the active profile
 reviewer: codex
 branch: codex/T048-engine
@@ -59,4 +59,4 @@ rendering disabled. No local benchmarks have been run.
 
 ## Review
 
-Pending independent review.
+Independent read-only Codex architecture review passed. No blockers.
