@@ -5,7 +5,7 @@ status: todo
 implementer: codex
 reviewer: claude
 branch: codex/T033-hub-pairings-hardening
-depends_on: [T024]
+depends_on: [T040, T041, T042, T043, T044, T045]   # deferred behind the redesign (owner, 2026-12-14)
 area: [hub]
 scope: [hub/server/comparisons.js, hub/server/index.js, hub/server/host-check.js, hub/public/pages/reference-*.js, hub/README.md, hub/test/**, hub/e2e/**]
 validation: [unit, e2e]

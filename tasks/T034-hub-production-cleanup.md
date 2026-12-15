@@ -1,7 +1,7 @@
 ---
 id: T034
 title: Production code cleanup (playtests module, shared Update status)
-status: todo
+status: retired
 implementer: codex
 reviewer: codex
 branch: codex/T034-hub-production-cleanup
@@ -43,3 +43,8 @@ Follow-ups from the T025 review (critic-architecture and critic-ui).
 - Status tests poll until `idle` instead of reading once (the cooldown
   test failed once when runs were parallel).
 - An invalid `?race=` names the filter as the problem.
+
+## Retired (2026-12-14)
+
+Owner asked to retire open tasks and prioritise the Hub and Game structure
+redesign (T040-T045). Reason: Production code cleanup is deferred; the Studio area is reorganised in T040.

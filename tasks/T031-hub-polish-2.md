@@ -1,7 +1,7 @@
 ---
 id: T031
 title: Hub polish from the T030 review
-status: todo
+status: retired
 implementer: codex
 reviewer: codex
 branch: codex/T031-hub-polish-2
@@ -93,3 +93,8 @@ Close the deferred and should-fix items from the T030 review.
 - "N more" and the result count are announced to screen readers.
 - Qualify `manual` and `items` rows with the same name (Healer, Merchant
   and Barbarian repeat today).
+
+## Retired (2026-12-14)
+
+Owner asked to retire open tasks and prioritise the Hub and Game structure
+redesign (T040-T045). Reason: Mostly polish on pages that T040 reorganises or hides (heroes, magic). Remaining items to be re-raised after T040-T045.

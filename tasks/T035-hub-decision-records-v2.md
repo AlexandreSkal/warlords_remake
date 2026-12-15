@@ -1,7 +1,7 @@
 ---
 id: T035
 title: Decision records v2 (stable anchors, typed values)
-status: todo
+status: retired
 implementer: codex
 reviewer: codex
 branch: codex/T035-hub-decision-records-v2
@@ -43,3 +43,8 @@ Follow-ups from the T026 review (critic-gameplay, critic-ui).
 - A cache hit in `history.js` does not take one of the 3 git slots.
 - One `changesPanel` (a second copy is in `components/entity.js`).
 - Reject impossible dates such as `2026-99-99`.
+
+## Retired (2026-12-14)
+
+Owner asked to retire open tasks and prioritise the Hub and Game structure
+redesign (T040-T045). Reason: Decision records leave the navigation; task files already record decisions (owner, 2026-12-14).

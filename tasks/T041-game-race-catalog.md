@@ -1,0 +1,75 @@
+---
+id: T041
+title: "Game: race catalog with buildings, units and tech tree from WBC2 (Minotaurs pilot)"
+status: todo
+implementer: codex
+reviewer: codex
+branch: codex/T041-game-race-catalog
+depends_on: [T040]
+area: [hub, data, game]
+scope: [hub/public/pages/races.js, hub/public/pages/race.js, hub/public/pages/race-buildings.js, hub/public/pages/race-units.js, hub/public/pages/building.js, hub/public/pages/unit.js, hub/public/pages/tech-tree.js, hub/public/components/entity.js, hub/public/style.css, hub/server/**, hub/test/**, hub/e2e/**]
+validation: [unit, e2e]
+critics: [critic-ui, critic-data]
+max_attempts: 2
+attempts: 0
+needs_owner_approval: false
+waiting_on:
+owner_action:
+---
+
+## Goal
+
+Priority 2. Under Game › 3D Models › Races, every race from Warlords
+Battlecry 2 (our default roster) has three good-looking pages: Buildings,
+Units and Tech tree. Each item shows the WBC2 icon and links to its WBC2
+reference record. Units say which building trains them (the base's look
+may drive the unit's look, so the link matters). Use **Minotaurs** as the
+pilot race in tests and in the report screenshots.
+
+## Context
+
+- `reverse-engineering/extracted/buildings.json` (served through the
+  reference dir): each building has `races`, `produces` (unit names),
+  `upgrade_chain`, `level`, `icon` (`icons/buildings/<code>.png`).
+- `tech-tree.json`: per race, buildings with `code`, `name`, `tier`.
+- `units-merged.json` / `units.json`: unit records with icons
+  (`icons/units/...`). Reference record URLs: `/reference/<dataset>/<key>`.
+- Design records in `content/races/<race>/` override names and add notes;
+  WBC2 data is the fallback (rule: WBC2 is the working reference).
+
+## Requirements
+
+1. `/races`: a card grid of all WBC2 races with an emblem (race icon if
+   one exists, else the level-1 palace/keep building icon), building and
+   unit counts, and links to Buildings / Units / Tech tree.
+2. `/races/<race>/buildings`: cards grouped by tier (0, 1, 2, 3, towers,
+   walls). Upgrade chains (Eyrie 1-3, Palace 1-3) are one card with
+   levels. Each card: icon, name, tier, cost, "Trains" (unit icons that
+   link to the unit pages), "WBC2 reference →" link.
+3. `/races/<race>/units`: cards with icon, name, key stats, "Trained at"
+   (building icon + link; several if more than one), "WBC2 reference →".
+4. Unit page shows "Trained at"; building page shows "Trains". The
+   relation is computed once on the server from `produces`, matching unit
+   names per race; unmatched names are listed as a validator warning, not
+   dropped silently.
+5. Tech tree page works for every WBC2 race (not only races with design
+   content).
+6. Missing icon → neutral placeholder, never a broken image. The pages
+   stay usable when the reference dir is absent (empty state that names
+   the regenerate command from `reverse-engineering/README.md`).
+
+## Acceptance checks
+
+- [ ] Unit test on fixture data: the trained-at relation for a Minotaurs
+      fixture (e.g. Eyrie → Firebat, Harpy, Dragon) fails first, then
+      passes; unmatched names become warnings.
+- [ ] e2e on fixtures: `/races` shows 12 races; `/races/minotaurs/units`
+      shows "Trained at" links that open the building page; building
+      cards link to `/reference/buildings/<code>`.
+- [ ] Report includes a screenshot path of `/races/minotaurs/buildings`
+      and `/races/minotaurs/units` against real data on pc-gamer.
+- [ ] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
+
+## Implementer report
+
+## Review

@@ -1,0 +1,95 @@
+---
+id: T040
+title: "Hub UX: collapsible navigation tree with Game and Studio as top levels"
+status: todo
+implementer: codex
+reviewer: codex
+branch: codex/T040-hub-nav-tree
+depends_on: []
+area: [hub, ux]
+scope: [hub/public/index.html, hub/public/components/nav.js, hub/public/components/navigation.js, hub/public/routes.js, hub/public/router.js, hub/public/bootstrap.js, hub/public/style.css, hub/public/pages/races.js, hub/public/pages/race.js, hub/public/pages/game-ui.js, hub/server/index.js, hub/server/navigation.js, hub/test/**, hub/e2e/**]
+validation: [unit, e2e]
+critics: [critic-ui, critic-architecture]
+max_attempts: 2
+attempts: 0
+needs_owner_approval: false
+waiting_on:
+owner_action:
+---
+
+## Goal
+
+Priority 1 of the redesign the owner asked for on 2026-12-14. Today the
+sidebar shows "Game" and "Studio" as small headings, the same size as (or
+smaller than) the links under them, so the menu has no visible hierarchy.
+The sidebar becomes a navigation tree: Game and Studio are the clear top
+levels, children are indented under them, and every branch can be
+collapsed until only "Game" and "Studio" remain.
+
+This replaces the Game section of the T012 proposal (owner: "it looks
+bad"). Classification used from now on: **Game** = what the game is
+(models, UI, world); **Studio** = how we build it (tasks, feedback,
+reference, guide).
+
+## Target tree
+
+```
+Warlords Hub (logo, links to Home)
+Game
+  3D Models
+    Races
+      <every WBC2 race: Humans, Dwarves, Undead, Barbarians, Minotaurs,
+       Orcs, High Elves, Wood Elves, Dark Elves, Fey, Dark Dwarves, Daemons>
+        Buildings      /races/<race>/buildings
+        Units          /races/<race>/units
+        Tech tree      /races/<race>/tech-tree
+  UI                   /game/ui   (HUD: minimap, panels; content in T042)
+  World                /world
+Studio
+  Tasks, Feedback inbox, Playtests, Assets, Design guide, Systems,
+  Reference: WBC2
+```
+
+## Requirements
+
+1. Top levels (Game, Studio) are visibly the largest nav labels (bigger,
+   bold, uppercase or small caps, with room for an icon added in T045);
+   each deeper level is indented and drawn with tree guide lines.
+2. Every node with children has a disclosure button (`aria-expanded`,
+   chevron). Clicking the label of a branch with its own page navigates;
+   the chevron only toggles. A "Collapse all" control folds everything
+   so only Game and Studio show.
+3. Open/closed state is kept per viewer in `localStorage` (wrapped in
+   try/catch; the nav works without it). The current page's ancestors are
+   always expanded and the current node has `aria-current="page"`.
+4. The race list comes from the server (`/api/navigation`): the WBC2 races
+   in `tech-tree.json` order, merged with `content/races/*` by id (slug of
+   the WBC2 name, e.g. `high-elves`). A race with design content shows
+   its design name; races without it still appear.
+5. New routes `/races/<race>/buildings`, `/races/<race>/units` and
+   `/game/ui` render a page (simple list or empty state is enough here;
+   T041 and T042 fill them). Unknown race ids render `missing()`.
+6. Vision, Decisions, Heroes and Magic leave the nav and the Home "What
+   moved" list (owner: not useful now). Their routes keep working; no data
+   is deleted.
+7. Breadcrumbs follow the tree labels: `Home › Game › 3D Models › Races ›
+   Minotaurs › Units`.
+8. Mobile: the existing Menu toggle still opens the tree; no horizontal
+   scroll at 375 px.
+
+## Acceptance checks
+
+- [ ] Unit test for the `/api/navigation` race list (WBC2 order, merge
+      with content, slug ids) fails first, then passes.
+- [ ] e2e: Game/Studio headings have a larger computed font size than
+      their children; Collapse all leaves only two visible top nodes;
+      state survives a reload; `/races/minotaurs/units` expands Game › 3D
+      Models › Races › Minotaurs and marks Units current; keyboard
+      Enter/Space toggles a branch.
+- [ ] e2e: Vision, Decisions, Heroes, Magic links are not in the nav;
+      `/design/vision` still renders.
+- [ ] `npm test`, `npm run test:e2e`, `npm run validate-content` green.
+
+## Implementer report
+
+## Review

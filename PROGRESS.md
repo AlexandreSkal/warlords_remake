@@ -25,12 +25,13 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036.
-  Open: T033 (in review, gates still to run), T023 balance views (last
-  round, stopped at the usage limit; owner decision pending on hero share
-  and army size), T031, T032, T034, T035, T003, T010.
-  Waiting on owner: T009 logins on pc-gamer (Claude sign-in ends
-  2026-12-15..18). T003 icon sources: Claude (partial, needs Ghidra).
+- **Tasks:** done: T001, T002, T005-T008, T011-T022, T024-T030, T036-T039.
+  Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
+  **Priority (redesign of the Hub and Game structure, owner 2026-12-14):**
+  T040 nav tree (Game/Studio top levels) -> T041 race catalog (buildings,
+  units, tech tree, Minotaurs pilot) -> T042 game UI section -> T043 Home
+  redesign -> T044 Warlords Hub logo -> T045 WBC2 palette, icons, logo.
+  Deferred behind them: T033. Waiting on owner: T009 logins on pc-gamer.
 
 ## Done (milestones)
 

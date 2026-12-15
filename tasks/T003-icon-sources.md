@@ -1,7 +1,7 @@
 ---
 id: T003
 title: Find icon sources for items, spells, hero abilities and skills
-status: in-progress
+status: retired
 implementer: claude          # research / RE task, runs on pc-gamer
 reviewer: owner
 branch: main               # notes only
@@ -56,3 +56,8 @@ in `reverse-engineering/notes/sprites.md` that T004 implements.
   needs Ghidra work on the draw call that uses bitmap 183.
 - Building improvements: `Powerups<Race>.bmp` cells (candidate).
 Next: decode `IM_*` rects, then Ghidra for IconList; then write T004.
+
+## Retired (2026-12-14)
+
+Owner asked to retire open tasks and prioritise the Hub and Game structure
+redesign (T040-T045). Reason: Needs Claude + Ghidra; Claude is not used under profile-2. Reopen as a new task if icons are still missing.

@@ -1,7 +1,7 @@
 ---
 id: T032
 title: Hero, item and spell data fields for comparison
-status: todo
+status: retired
 implementer: codex
 reviewer: codex
 branch: codex/T032-hero-magic-data-fields
@@ -40,3 +40,8 @@ with units (critic-gameplay, T020 review).
 ## Validation
 
 `cd hub && npm test && npm run test:e2e && npm run validate-content`.
+
+## Retired (2026-12-14)
+
+Owner asked to retire open tasks and prioritise the Hub and Game structure
+redesign (T040-T045). Reason: Heroes and Magic leave the Game navigation for now (owner, 2026-12-14).
