@@ -10,6 +10,13 @@ class WarlordsSimulation : public RefCounted {
 
 protected:
     static void _bind_methods() {
+        ClassDB::bind_method(D_METHOD("train", "id"), &WarlordsSimulation::train);
+        ClassDB::bind_method(D_METHOD("build", "kind", "x", "z"), &WarlordsSimulation::build);
+        ClassDB::bind_method(D_METHOD("can_build", "kind", "x", "z"), &WarlordsSimulation::can_build);
+        ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
+        ClassDB::bind_method(D_METHOD("deposits"), &WarlordsSimulation::deposits);
+        ClassDB::bind_method(D_METHOD("sites"), &WarlordsSimulation::sites);
+        ClassDB::bind_method(D_METHOD("economy"), &WarlordsSimulation::economy);
         ClassDB::bind_method(D_METHOD("reset", "json"), &WarlordsSimulation::reset);
         ClassDB::bind_method(D_METHOD("step"), &WarlordsSimulation::step);
         ClassDB::bind_method(D_METHOD("move_to", "id", "x100", "z100"), &WarlordsSimulation::move_to);
@@ -34,6 +41,36 @@ public:
         for (int i=0; i<selection.size(); ++i) ids.push_back(int(selection[i]));
         return world.move_group(ids,x100,z100);
     }
+
+    Dictionary economy() const {
+        Dictionary result;
+        for (auto kind : {"gold","stone","metal","crystal"}) result[kind] = world.balance(kind);
+        return result;
+    }
+
+    Array deposits() const {
+        Array rows;
+        for (const auto& node : world.deposits())
+            rows.push_back(Array::make(String(node.kind.c_str()), node.location.x / 100.0,
+                                       node.location.z / 100.0, node.left));
+        return rows;
+    }
+
+    Dictionary sites() const {
+        Dictionary result;
+        for (const auto& [id,site] : world.sites())
+            result[id] = Array::make(site.construction,site.queued,site.remaining);
+        return result;
+    }
+
+    bool gather(int id, int index) { return world.gather(id,index); }
+    bool can_build(const String& kind, int x, int z) const {
+        return world.can_build(kind.utf8().get_data(),x,z);
+    }
+    bool build(const String& kind, int x, int z) {
+        return world.build(kind.utf8().get_data(),x,z);
+    }
+    bool train(int id) { return world.train(id); }
 
     bool attack(int id, int victim) { return world.attack(id,victim); }
     bool move_to(int id, int x100, int z100) { return world.move_to(id, x100, z100); }
