@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
-# Run the Codex coordinator once (profile-2). Started hourly from 18:00 to
-# 04:00 by the Windows scheduled task "Warlords Codex coordinator". Runs only
-# in the night window, ends every day at 05:00 so the Codex 5h window has
-# reset by the morning, and stops at 100% of the Codex limit.
+# Run the Codex coordinator once (profile-2). Started hourly from 18:25 to
+# 04:25 by the systemd user timer warlords-codex. Runs only on runner_host, where
+# the worktrees, Godot and the game data are, so that the older Windows scheduled
+# task cannot start a second coordinator. Runs only in the night window, ends
+# every day at 05:00 so the Codex 5h window has reset by the morning, and stops
+# at 100% of the Codex limit.
+runner_host=asantos-pc
 start_hour=18
 stop_at=05:00
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 logs="$repo/agents/runner/logs"
 lock="$logs/coordinator.lock"
 mkdir -p "$logs"
+if [ "$(hostname)" != "$runner_host" ]; then echo "not the runner host"; exit 0; fi
 hour=$((10#$(date +%H)))
 if [ "$hour" -ge "${stop_at%%:*}" ] && [ "$hour" -lt "$start_hour" ]; then echo "outside the night window"; exit 0; fi
 if ! mkdir "$lock" 2>/dev/null; then

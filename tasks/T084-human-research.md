@@ -19,12 +19,47 @@ owner_action:
 
 ## Goal
 
-Human buildings offer their WBC2 research, and the Market gets its income skills.
+Human buildings offer their WBC2 research, so the Market, Smithy, Archery Range
+and Cathedral matter beyond unlocking units.
 
 ## Context
 
-Left out of T083. Data: `Building.cfg`, side H, in the reference. Mine income is
-added in `World::harvest()`, with the rate in `Deposit::rate()` (T082).
+Left out of T083. What each building offers is in `Building.cfg`, `[PRODUCTION]`
+side H, and the order in `[DEPENDENCIES]`
+(`reverse-engineering/extracted/xcr/System/`). Effects are the `_Desc` and
+`_Requ` lines of `game-files/wbc2/English/Help.cfg`:
+
+| Building | Research |
+|---|---|
+| Palace | Palace Guard: +4 combat for Pikemen. Royal Guard (Palace 3): +9 |
+| Smithy | Weaponsmith I and II: +5, +10 melee damage. Armorer I and II: +1, +2 armor for all |
+| Stables | Warhorse: +2 combat for cavalry |
+| Archery Range | Fletcher: +5 arrow damage. Bowyer: +2 arrow range. Flaming Arrows: fire and piercing |
+| Market | Income I, II, III: +1, +2, +4 from all mines. Trade: swap one resource for another |
+| Cathedral | Holy Relic: 25% faster conversion. Knightly Order, Rites of Dawn, Paladin, Grand Paladin, Holy Word: read Help.cfg |
+| Library | Mysticism I and II, Spell and Arcane Research: read Help.cfg |
+
+Prices and times are not extracted yet. `[RULES]` holds overrides for some races
+only. Look for the base record first, and mark any invented price as a guess.
+
+Mine income is added in `World::harvest()`, with the rate in `Deposit::rate()`
+(T082). Garrison bonuses and units in training must also see the research.
+
+## Requirements
+
+1. A data table beside `human_recruits` in `simulation/human_buildings.hpp`.
+2. Research uses the building's queue, is paid once per team and applies to
+   existing and future units. Losing the building cancels what is under way.
+3. Research that depends on heroes or spells the prototype lacks stays out, with
+   a note in the task. Do not show buttons that do nothing.
+4. Red researches too, after its base is complete.
+
+## Acceptance checks
+
+- [ ] Simulation tests that failed first, one per kind of effect.
+- [ ] Every research by button and by key in `game/economy_test.gd`. The keys
+      must not clash with recruits, buildings or groups.
+- [ ] `game/verify.sh` passes and the result is checked on screen.
 
 ## Implementer report
 

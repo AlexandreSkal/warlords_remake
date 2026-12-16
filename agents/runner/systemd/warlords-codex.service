@@ -1,0 +1,10 @@
+[Unit]
+Description=Warlords Codex coordinator, one run
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/warlords
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/bash %h/Projects/warlords/agents/runner/codex-coordinator.sh
+# 75: the Codex limit or the stop time was reached.
+SuccessExitStatus=75

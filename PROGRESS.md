@@ -21,9 +21,9 @@ a task or milestone finishes. Newest entries first.
 - Godot 4 selected for the prototype. Phase 1 separates C++ simulation from presentation. Verified on pc-gamer with `game/verify.sh`. Launch with `godot --path game`.
 - **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
   implements and reviews. Claude works only in sessions the owner opens by
-  hand (`agents/profiles/claude-manual.md`), never by automatic fallback. The Windows
-  scheduled task "Warlords Codex coordinator" starts
-  `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
+  hand (`agents/profiles/claude-manual.md`), never by automatic fallback. The
+  systemd user timer `warlords-codex` on pc-gamer starts
+  `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
 - **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T080, T083.
@@ -124,10 +124,12 @@ task file says what is left. Use the existing worktrees and branches:
 2. **T082** leveled mines and the Hero: about two thirds done. Six files in
    `game/` hold conflict markers and two simulation suites fail. Branch
    `claude/T082-mines-hero`.
-3. **T085** Eyrie with fliers, and walls: started by another Claude session in
-   `../warlords-T085`, uncommitted. Check that the session has stopped first.
+3. **T085** Eyrie with fliers, and walls: the simulation is done and committed on
+   `claude/T085-eyrie-walls`. Left: bridge, interface, models and tests.
 4. **T084** Human research and the Market, after T082 and T085.
-5. **T086** mine razing and the stock cap, after T082.
+5. **T087** walking speed and sight of each unit, after T082 and T085.
+6. **T086** mine razing and the stock cap, after T082.
+7. **T088** special abilities (Terror, healing, spells), after T084 and T087.
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 

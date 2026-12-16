@@ -1,0 +1,10 @@
+[Unit]
+Description=Warlords Codex coordinator, hourly at night
+
+[Timer]
+OnCalendar=*-*-* 18..23:25:00
+OnCalendar=*-*-* 00..04:25:00
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

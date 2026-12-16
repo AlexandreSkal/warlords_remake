@@ -9,14 +9,14 @@ even for critics or when Codex reaches its limit. Only the owner can, by hand
 
 | Role | Agent | Where it runs |
 |---|---|---|
-| Coordinator | Codex, started by `agents/runner/codex-coordinator.sh` | Owner's Windows machine (Codex is signed in there) |
-| Implementer | The coordinator itself, in one worktree per task | Windows clone `C:\Users\Public\Documents\projects\warlords` |
-| Reviewer | A fresh read-only `codex exec` per task | Same machine; gates run on `pc-gamer` over SSH |
+| Coordinator | Codex, started by `agents/runner/codex-coordinator.sh` | `pc-gamer`, by the systemd user timer `warlords-codex` |
+| Implementer | The coordinator itself, in one worktree per task | `pc-gamer`, worktrees next to the main checkout |
+| Reviewer | A fresh read-only `codex exec` per task | Same machine |
 | Critics | The same reviewer run, using `.claude/agents/<critic>.md` as checklists | Read-only |
 
 ## Rules for this profile
 
-- Runs happen at night: hourly from 18:00, ending every day at 05:00
+- Runs happen at night: hourly from 18:25, ending every day at 05:00
   (owner, 2026-12-14) so Codex has reset when the owner starts work.
   Every run goes through the usage guard with `--agents codex --limit 100
   --stop-at 05:00`; at the limit or the stop time the run ends and the
