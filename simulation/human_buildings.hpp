@@ -1,12 +1,20 @@
 #pragma once
+#include "human_combat.hpp"
 #include <string>
 
-// Human buildings. Hits, combat and armor follow the reference records named
-// on each row. Costs of the first three are still prototype values.
+struct Price { int gold = 0, metal = 0, crystal = 0, stone = 0; };
+
+// The game's seconds run at 8 ticks per 3 seconds, so that a Barracks that
+// takes 30 seconds in the reference takes 4 here.
+constexpr int compressed(int seconds) { return seconds*8/3; }
+
+// Human buildings, from the reference record named on each row.
 struct BuildingType {
     const char* kind;
-    int gold, stone;
-    int ticks;  // Peasant work, at 8 ticks per 3 seconds of reference build time
+    const char* name;
+    int palace; // Level needed. One is not enforced: every side starts there.
+    Price price;
+    int ticks;  // Peasant work
     int hits, combat;
     int piercing, crushing, slashing, fire, magic;
     int body;   // Radius on the ground, in hundredths of a world unit
@@ -15,13 +23,55 @@ struct BuildingType {
 
 inline constexpr int palace_body = 202;
 inline constexpr BuildingType human_buildings[] = {
-    {"palace",    0,  0,  80, 500,15, 4,3,4,3,3, palace_body},            // BKP0
-    {"barracks", 50, 30,  80, 600,10, 4,3,4,4,3, palace_body},            // BABA
-    {"shrine",   50, 30,  80, 500,10, 4,3,4,3,3, palace_body},            // BMSH
-    {"tower",   350,250, 200, 300,13, 4,4,4,4,3, 100, 25,900,1},          // BWTC
+    {"palace",       "Palace",       1,{},               compressed(60),500,15, 4,3,4,3,3, palace_body},   // BKP0
+    {"barracks",     "Barracks",     1,{100,0,0,100},    compressed(30),600,10, 4,3,4,4,3, palace_body},   // BABA
+    {"smithy",       "Smithy",       1,{100,0,0,100},    compressed(30),500,10, 4,3,4,2,2, 190},           // BPSM
+    {"archery range","Archery Range",2,{100,0,0,0},      compressed(45),400,10, 4,4,4,0,2, 140},           // BPAC
+    {"stables",      "Stables",      2,{150,0,0,150},    compressed(30),600,10, 3,3,3,0,2, 190},           // BPSB
+    {"market",       "Market",       2,{200,0,0,50},     compressed(30),450,10, 4,3,3,0,2, 190},           // BPMA
+    {"cathedral",    "Cathedral",    3,{200,0,0,200},    compressed(45),600,10, 4,4,4,2,2, 180},           // BPCA
+    {"library",      "Library",      4,{100,0,0,200},    compressed(30),650,10, 4,4,4,3,2, 150},           // BPLI
+    {"tower",        "Tower",        1,{350,0,0,250},    compressed(75),300,13, 4,4,4,4,3, 100, 25,900,1}, // BWTC
 };
 
 inline const BuildingType* building_type(const std::string& kind) {
     for (const auto& type : human_buildings) if (kind == type.kind) return &type;
+    return nullptr;
+}
+
+// Palace levels 2 to 5: BKP1 to BKP4. Each adds 100 hits.
+struct PalaceLevel { Price price; int ticks; };
+inline constexpr PalaceLevel palace_levels[] = {
+    {{300,0,0,100},compressed(60)}, {{500,0,0,100},compressed(60)},
+    {{1000,0,0,200},compressed(60)}, {{1000,500,500,500},compressed(120)},
+};
+
+// What each building trains and what it takes, from Building.cfg.
+struct RecruitType {
+    Role role;
+    const char* site;
+    Price price;
+    int ticks;
+    int palace = 1;
+    const char* needs[2] = {};
+    bool unique = false;
+};
+
+inline constexpr RecruitType human_recruits[] = {
+    {Role::Peasant,   "palace",   {20,0,0,0},            compressed(25)},
+    {Role::Pikeman,   "barracks", {0,40,0,0},            compressed(20)},
+    {Role::Squire,    "barracks", {60,0,0,0},            compressed(25),1,{"archery range"}},
+    {Role::Catapult,  "smithy",   {120,0,0,60},          compressed(45),1,{"library"}},
+    {Role::Mercenary, "stables",  {100,0,0,0},           compressed(40)},
+    {Role::Knight,    "stables",  {150,150,0,0},         compressed(110),1,{"cathedral"}},
+    {Role::KnightLord,"stables",  {300,300,0,0},         compressed(200),1,{"cathedral","library"}},
+    {Role::WhiteMage, "library",  {0,0,200,0},           compressed(120),4},
+    {Role::RedMage,   "library",  {100,0,100,0},         compressed(120),5},
+    {Role::BlackMage, "library",  {200,0,200,0},         compressed(120),5},
+    {Role::Sirian,    "cathedral",{1200,1200,1200,1200}, compressed(600),5,{},true},
+};
+
+inline const RecruitType* recruit_type(Role role) {
+    for (const auto& type : human_recruits) if (type.role == role) return &type;
     return nullptr;
 }

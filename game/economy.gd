@@ -9,21 +9,21 @@ var map
 var ghost
 var placing = ""
 var focus := 0
-var recruit_button: Button
-var peasant_button: Button
 var upgrade_button: Button
 var idle_button: Button
 var dock = preload("res://command_panel.gd").new()
-var build_actions = []
-const BUILD_KEYS = {"barracks":KEY_B,"shrine":KEY_H,"tower":KEY_R}
+var palette = GridContainer.new()
+var build_actions = {} # Button by kind of building
+const BUILD_KEYS = {"barracks":KEY_B,"smithy":KEY_K,"archery range":KEY_E,"stables":KEY_H,
+	"market":KEY_M,"cathedral":KEY_X,"library":KEY_I,"tower":KEY_R}
+var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
 var unload_button: Button
 var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
 const MODES = {KEY_G:"Aggressive",KEY_F:"Defensive",KEY_L:"Line",KEY_C:"Column"}
-var options = {}
-const UNLOCKS = {2:"Mercenary",3:"Red Mage",4:"White Mage",5:"Knight Lord"}
+const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
 
 func panel():
 	var row = HBoxContainer.new()
@@ -61,15 +61,24 @@ func _ready():
 	dock.setup(self,status)
 	var footer = dock.actions
 	catalog = map.sim.catalog()
+	palette.columns = 4
+	palette.add_theme_constant_override("h_separation",6)
+	palette.add_theme_constant_override("v_separation",4)
+	footer.add_sibling(palette)
 	for kind in BUILD_KEYS:
-		var title = " %s  %s\n%d gold + %d stone " % [OS.get_keycode_string(BUILD_KEYS[kind]),kind.capitalize(),catalog[kind].gold,catalog[kind].stone]
-		build_actions.append(action_button(footer,title,begin.bind(kind)))
+		build_actions[kind] = action_button(palette,"",begin.bind(kind))
+		build_actions[kind].add_theme_font_size_override("font_size",12)
 	unload_button = action_button(footer," N  Unload all ",unload)
 	for i in 4:
 		seats.append(action_button(footer,"",leave_seat.bind(i)))
 		seats[i].tooltip_text = "Send this unit out"
-	recruit_button = action_button(footer," T  Train ",train)
-	peasant_button = action_button(footer," P  Peasant\n10 gold ",train.bind(true))
+	for entry in map.sim.recruits():
+		if not recruits.has(entry.site):
+			recruits[entry.site] = []
+		var shortcut = "P" if entry.site == "palace" else str(recruits[entry.site].size()+1)
+		entry.label = " %s  %s\n" % [shortcut,entry.role]
+		entry.button = action_button(footer,"",recruit.bind(entry.role))
+		recruits[entry.site].append(entry)
 	upgrade_button = action_button(footer,"Upgrade",upgrade)
 	for code in MODES:
 		var button = action_button(dock.tactics,OS.get_keycode_string(code)+"  "+MODES[code],tactical.bind(code))
@@ -80,10 +89,6 @@ func _ready():
 	modes[KEY_F].tooltip_text = "End pursuit and retaliate in range"
 	modes[KEY_L].tooltip_text = "Move side by side"
 	modes[KEY_C].tooltip_text = "Move in single file"
-	for tier in UNLOCKS:
-		var resource = "crystal" if tier in [3,4] else "metal"
-		var title = " [%d]  %s\n%d gold + 10 %s " % [tier,UNLOCKS[tier],{2:15,3:25,4:25,5:40}[tier],resource]
-		options[tier] = action_button(footer,title,advanced.bind(tier))
 	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -196,8 +201,10 @@ func begin(kind):
 	if not builder():
 		status.text = "Select a Peasant to build"
 		return
-	if map.sim.economy().gold < catalog[kind].gold or map.sim.economy().stone < catalog[kind].stone:
-		status.text = "Need %d gold and %d stone" % [catalog[kind].gold,catalog[kind].stone]
+	if map.sim.level() < catalog[kind].palace and catalog[kind].palace > 1:
+		status.text = "%s requires Palace Lv %d" % [kind.capitalize(),catalog[kind].palace]
+		return
+	if not affordable(catalog[kind].price):
 		return
 	var size = catalog[kind].radius / 2.0
 	ghost.scale = Vector3(size,1,size)
@@ -242,16 +249,17 @@ func handle(event):
 		match event.keycode:
 			KEY_U: upgrade()
 			KEY_PERIOD: next_idle()
-			KEY_2, KEY_3, KEY_4, KEY_5:
-				advanced(event.keycode - KEY_0)
+			KEY_1, KEY_2, KEY_3, KEY_4:
+				if recruiting(event.keycode-KEY_0):
+					recruit(recruits[focused_kind()][event.keycode-KEY_1].role)
 				return true
-			KEY_T: train()
-			KEY_P: train(true)
-			KEY_B, KEY_H, KEY_R: begin(BUILD_KEYS.find_key(event.keycode))
+			KEY_P: recruit("Peasant")
 			KEY_N: unload()
 			KEY_ESCAPE:
 				cancel()
 				status.text = "Placement cancelled"
+		if event.keycode in BUILD_KEYS.values():
+			begin(BUILD_KEYS.find_key(event.keycode))
 	if placing.is_empty():
 		return false
 	if event is InputEventMouseMotion:
@@ -295,10 +303,14 @@ func update_sites():
 		if seats[i].visible:
 			seats[i].text = " %s\n%d HP " % [crew[i][7],crew[i][5]]
 	var worker = builder()!=0
-	for button in build_actions:
-		button.visible = worker
-	dock.actions.visible = worker or focus!=0
-	dock.tactics.visible = not units.is_empty()
+	palette.visible = worker and units.all(func(actor): return actor.get_meta("role") == "Peasant")
+	for build in build_actions:
+		var locked = catalog[build].palace > 1 and map.sim.level() < catalog[build].palace
+		build_actions[build].disabled = locked
+		build_actions[build].text = " %s  %s\n%s " % [OS.get_keycode_string(BUILD_KEYS[build]),build.capitalize(),
+			"Palace Lv %d" % catalog[build].palace if locked else cost(catalog[build].price)]
+	dock.actions.visible = focus!=0
+	dock.tactics.visible = not units.is_empty() and not palette.visible
 	var attacking = 0
 	for actor in units:
 		attacking += int(map.sim.aggressive(int(actor.name)))
@@ -309,10 +321,15 @@ func update_sites():
 	modes[KEY_C].set_pressed_no_signal(column)
 	modes[KEY_L].set_pressed_no_signal(not column)
 	upgrade_button.visible = kind == "palace"
-	peasant_button.visible = kind == "palace"
-	recruit_button.visible = kind in ["barracks","shrine"]
-	for tier in options:
-		options[tier].visible = kind == ("shrine" if tier in [3,4] else "barracks")
+	for site in recruits:
+		for row in recruits[site]:
+			row.button.visible = kind == site
+			if kind == site:
+				var lack = map.sim.missing(row.role)
+				var work = sites[focus]
+				row.button.text = row.label + (lack if lack else cost(row.price)) + " "
+				row.button.tooltip_text = "Requires " + lack if lack else ""
+				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= 5 or work[4] > 0
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
 		if not actor or actor.get_meta("remembered"):
@@ -326,29 +343,21 @@ func update_sites():
 		if actor.get_meta("kind") == "palace":
 			badge.text += "  Lv %d" % level
 			if remaining:
-				badge.text += "  ·  %d%%" % (100-remaining)
+				badge.text += "  ·  %d%%" % percent(remaining,sites[id][5])
 		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else (Color("ffe891") if focus == id else Color.WHITE)
 		if focus == id:
-			recruit_button.text = " T  Knight\n20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage\n20 gold + 10 crystal "
-			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
-			peasant_button.disabled = recruit_button.disabled or remaining > 0
-			if peasant_button.visible:
+			if upgrade_button.visible:
 				if status.text == "Upgrade started" and not remaining:
 					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
 				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0
-				var next = level + 1
-				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d  ·  %s\n%d gold + %d stone " % [next,UNLOCKS[next],20*next,10*next]
+				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d\n%s " % [level+1,cost(map.sim.palace_levels()[level-1])]
 				if remaining:
-					upgrade_button.text = " Upgrading  ·  %d%% " % (100-remaining)
-			else:
-				for tier in options:
-					options[tier].disabled = recruit_button.disabled or map.sim.level() < tier
-					options[tier].tooltip_text = "Requires Palace Lv %d" % tier if map.sim.level() < tier else "Press %d to recruit" % tier
+					upgrade_button.text = " Upgrading  ·  %d%% " % percent(remaining,sites[id][5])
 		if sites[id][1] > 0:
-			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
+			var progress = "%d%%" % percent(sites[id][2],sites[id][5]) if sites[id][2] else "Exit blocked"
 			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
 		if ticks:
-			badge.text += "  %d%%" % (100 - ceili(ticks * 100.0 / catalog[actor.get_meta("kind")].ticks))
+			badge.text += "  %d%%" % percent(ticks,sites[id][5])
 
 func site_at(point):
 	var picked = 0
@@ -391,15 +400,38 @@ func leave_seat(index):
 		status.text = "%s leaves the tower" % crew[index][7] if map.sim.unload(focus,crew[index][0]) else "No room to leave"
 	update_sites()
 
-func recruiting():
-	return focus != 0 and map.actors.get_node(str(focus)).get_meta("kind") in ["barracks","shrine"]
+func focused_kind() -> String:
+	return map.actors.get_node(str(focus)).get_meta("kind") if focus else ""
+
+# Whether a digit trains a unit in the selected building.
+func recruiting(digit: int) -> bool:
+	return focused_kind() != "palace" and digit >= 1 and digit <= recruits.get(focused_kind(),[]).size()
+
+static func percent(left, total) -> int:
+	return 100 - ceili(left * 100.0 / maxi(1,total))
+
+static func cost(price) -> String:
+	var parts = []
+	for kind in COLORS:
+		if price[kind]:
+			parts.append("%d %s" % [price[kind],kind])
+	return " + ".join(parts)
+
+# Explains what is missing when the stock is too low.
+func affordable(price) -> bool:
+	var wallet = map.sim.economy()
+	for kind in price:
+		if wallet[kind] < price[kind]:
+			status.text = "Need " + cost(price).replace(" + "," and ")
+			return false
+	return true
 
 func select_site(point):
 	focus_site(site_at(point))
 
 func focus_site(id):
 	focus = id
-	status.text = "Select a unit or building" if not focus else "Training takes 3s"
+	status.text = "Select a unit or building" if not focus else "Choose what to train" if recruits.has(focused_kind()) else focused_kind().capitalize()
 	if focused_tower():
 		status.text = "Right-click an enemy to attack it  ·  Send units here to garrison"
 	update_sites()
@@ -433,38 +465,27 @@ func upgrade():
 		status.text = "Upgrade started" if map.sim.upgrade(focus) else "Insufficient resources"
 	refresh()
 
-func advanced(tier):
-	if not focus or not options[tier].visible:
-		status.text = "Select a Shrine" if tier in [3,4] else "Select a Barracks"
-	elif map.sim.level() < tier:
-		status.text = "Requires Palace Lv %d" % tier
-	elif map.sim.sites()[focus][0]:
-		status.text = "Construction in progress"
-	elif map.sim.sites()[focus][1] >= 5:
-		status.text = "Queue full"
-	elif map.sim.advanced(focus,tier):
-		status.text = "%s queued" % UNLOCKS[tier]
-	else:
-		status.text = "Insufficient resources"
-	refresh()
-
-func train(peasant := false):
-	if focus and map.sim.sites()[focus][4]:
+func recruit(role):
+	var site = ""
+	var price = {}
+	for kind in recruits:
+		for row in recruits[kind]:
+			if row.role == role:
+				site = kind
+				price = row.price
+	if focused_kind() != site:
+		status.text = "Select your " + site.capitalize()
+		return
+	var work = map.sim.sites()[focus]
+	var lack = map.sim.missing(role)
+	if work[4]:
 		status.text = "Palace upgrading"
-		return
-	if not focus:
-		status.text = "Select a Palace, barracks or shrine first"
-		return
-	if peasant != (map.actors.get_node(str(focus)).get_meta("kind") == "palace"):
-		status.text = "Peasants require a Palace" if peasant else "Press P to train a Peasant"
-		return
-	var accepted = map.sim.train_peasant(focus) if peasant else map.sim.train(focus)
-	if accepted:
-		status.text = "Recruit queued"
-	elif map.sim.sites()[focus][0]:
+	elif work[0]:
 		status.text = "Construction in progress"
-	elif map.sim.sites()[focus][1] >= 5:
+	elif work[1] >= 5:
 		status.text = "Queue full"
-	else:
-		status.text = "Insufficient resources"
+	elif lack:
+		status.text = lack if lack.begins_with("Only") else "%s requires %s" % [role,lack]
+	elif affordable(price) and map.sim.recruit(focus,role):
+		status.text = role + " queued"
 	refresh()

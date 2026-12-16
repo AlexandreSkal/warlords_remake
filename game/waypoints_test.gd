@@ -26,6 +26,8 @@ func dots():
 
 func start():
 	scene.reset()
+	var data = FileAccess.get_file_as_string("res://bin/scene.json")
+	assert(scene.sim.reset(data.replace("\"gold\": 80","\"gold\": 130").replace("\"stone\": 30","\"stone\": 100")) == "")
 	scene.advance(50000)
 
 func _initialize():
@@ -91,7 +93,7 @@ func flags_lead_recruits():
 	assert(not flag.visible)
 	click(screen(-6,-3,1))
 	assert(flag.visible)
-	assert(scene.sim.train_peasant(6))
+	assert(scene.sim.recruit(6,"Peasant"))
 	scene.advance(10000000)
 	var recruits = scene.sim.snapshot().filter(func(row): return row[4] == 1 and row[0] > 6)
 	assert(recruits.size() == 1)
@@ -106,7 +108,7 @@ func flags_lead_recruits():
 	order(3,0)
 	scene.reset()
 	assert(not flag.visible)
-	# Barracks and shrines have their own flags.
+	# Barracks have their own flags.
 	start()
 	assert(scene.sim.build(1,"barracks",200,-200))
 	scene.advance(50000)
@@ -149,7 +151,7 @@ func commands_chain():
 	start()
 	pick(1)
 	order(0,0)
-	key(KEY_H)
+	key(KEY_K)
 	click(screen(2,-2),MOUSE_BUTTON_LEFT,true)
 	assert(scene.sim.sites().size() == 3 and dots() == [Vector2(0,0),Vector2(2,-2)])
 	order(-5,0,true)

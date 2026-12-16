@@ -170,7 +170,7 @@ func position_bars():
 			var width = clampf(scale_px * (1.2 if small else 2.0),12,40 if small else 76)
 			bar.size = Vector2(width,clampf(width/7,4,11))
 			var badge = actor.get_node_or_null("Badge")
-			var height = badge.position.y * actor.scale.y + 0.65 if badge else 2.1
+			var height = badge.position.y * actor.scale.y + 0.65 if badge else actor.get_meta("tall",2.1)
 			var top = camera.unproject_position(actor.position + Vector3.UP * height)
 			bar.position = (top - Vector2(bar.size.x / 2, bar.size.y)).round()
 

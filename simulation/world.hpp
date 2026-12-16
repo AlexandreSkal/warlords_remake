@@ -49,7 +49,7 @@ struct Deposit {
 
 struct Site {
     int builder = 0;
-    int construction = 80;
+    int construction = 0;
     int level = 1, upgrading = 0;
     std::deque<Role> queue;
     int remaining = 0;
@@ -227,7 +227,7 @@ class World {
             if (site.remaining) --site.remaining;
             if (!site.remaining && spawn_recruit(*find(id),site.queue.front())) {
                 site.queue.pop_front();
-                if (site.queued()) site.remaining = 60;
+                if (site.queued()) site.remaining = recruit_type(site.queue.front())->ticks;
             }
         }
     }
@@ -331,6 +331,7 @@ class World {
     nav::Point camp{};
     std::optional<nav::Point> blue_start;
     int recruits_ordered = 0;
+    std::map<Role,int> ordered;
 
     bool supply(int id, const std::string& kind, int needed) {
         if (balance(kind,2) >= needed) return true;
@@ -347,64 +348,88 @@ class World {
 
     void manage_camp() {
         if (!attack_tick || tick_%10 != 0) return;
-        int palace = 0, builder = 0, barracks = 0, shrine = 0, troops = 0;
+        int palace = 0, builder = 0, troops = 0;
         for (const auto& e : active) {
             if (e.stats.team != 2) continue;
-            if (e.type == "unit") {
-                if (e.stats.role == Role::Peasant) builder = e.id;
-                else ++troops;
-            } else if (e.type == "barracks") barracks = e.id;
-            else if (e.type == "shrine") shrine = e.id;
-            else if (e.type == "palace") palace = e.id;
+            if (e.type == "palace") palace = e.id;
+            if (e.type != "unit") continue;
+            if (e.stats.role == Role::Peasant) builder = e.id;
+            else ++troops;
         }
         if (!builder) {
-            if (palace) {
-                const auto& queue = buildings.at(palace).queue;
-                if (std::find(queue.begin(),queue.end(),Role::Peasant)==queue.end())
-                    train_peasant(palace,2);
-            }
+            if (palace && !buildings.at(palace).queued()) recruit(palace,Role::Peasant,2);
             return;
         }
-        // Keep one Peasant in reserve even while paying for the first barracks.
-        constexpr int reserve = 10;
-        for (int id : {barracks,shrine}) {
-            if (!id) continue;
-            auto& site = buildings.at(id);
+        for (auto& [id,site] : buildings) {
+            if (team_of(id) != 2) continue;
             if (site.construction) {
-                if (!site.builder && builder) resume(builder,id,2);
+                if (!site.builder) resume(builder,id,2);
                 return;
             }
-            troops += site.queued();
+            if (id != palace) troops += site.queued();
+            troops += int(site.crew.size());
         }
-        if (troops >= 8) return;
-        if (!barracks || (!shrine && recruits_ordered)) {
-            if (!supply(builder,"gold",50+reserve) || !supply(builder,"stone",30)) return;
-            int side = barracks ? 1 : -1;
-            for (int distance : {270,450,600,800})
-                for (int offset : {0,100,-100,200,-200,300,-300,400,-400})
-                    if (build(builder,barracks ? "shrine" : "barracks",
-                          camp.x+offset,camp.z+side*distance,2)) return;
-            if (!barracks) return;
+        // Two recruits join before every step, until the army is at full size.
+        const int done = steps_taken();
+        const bool full = troops >= 6+2*std::max(1,level(2));
+        if (!full && recruits_ordered < 2*done) reinforce(builder);
+        else if (done < int(std::size(red_steps)) && possible(red_steps[done],palace))
+            take_step(red_steps[done],builder,palace);
+        else if (!full) reinforce(builder);
+    }
+
+    // How red grows. An empty step raises the Palace.
+    static constexpr const char* red_steps[] = {
+        "barracks","","archery range","stables","tower","","cathedral","smithy","","library",""};
+
+    int steps_taken() const {
+        int level_needed = 1, done = 0;
+        for (std::string kind : red_steps) {
+            if (kind.empty() ? level(2) < ++level_needed : !owns(kind,2)) break;
+            ++done;
         }
-        if (!barracks) return;
-        // After the first pair, field each new recruit before the next upgrade.
-        if (palace && recruits_ordered>=2 && recruits_ordered<=5) {
-            int tier = recruits_ordered;
-            if (level(2)<tier) {
-                if (!buildings.at(palace).upgrading && supply(builder,"gold",20*tier+reserve) &&
-                    supply(builder,"stone",10*tier)) upgrade(palace,2);
-                return;
-            }
-            bool caster = tier==3 || tier==4;
-            if (supply(builder,"gold",troop_cost(tier)+reserve) &&
-                supply(builder,caster ? "crystal" : "metal",10) &&
-                train_advanced(caster ? shrine : barracks,tier,2)) ++recruits_ordered;
+        return done;
+    }
+
+    // Without its Palace, red can only go on with what it already has.
+    bool possible(const std::string& kind, int palace) const {
+        return kind.empty() ? palace != 0 : building_type(kind)->palace <= std::max(1,level(2));
+    }
+
+    // Keep a Peasant's worth of gold in reserve. True once everything is there.
+    bool save_up(int builder, const Price& price) {
+        return supply(builder,"gold",price.gold+recruit_type(Role::Peasant)->price.gold) &&
+            supply(builder,"metal",price.metal) && supply(builder,"crystal",price.crystal) &&
+            supply(builder,"stone",price.stone);
+    }
+
+    void take_step(const std::string& kind, int builder, int palace) {
+        if (kind.empty()) {
+            if (palace && !buildings.at(palace).upgrading &&
+                save_up(builder,palace_levels[buildings.at(palace).level-1].price)) upgrade(palace,2);
             return;
         }
-        bool mage = shrine && recruits_ordered%2;
-        auto resource = mage ? "crystal" : "metal";
-        if (!supply(builder,"gold",20+reserve) || !supply(builder,resource,10)) return;
-        if (train(mage ? shrine : barracks,2)) ++recruits_ordered;
+        if (!save_up(builder,building_type(kind)->price)) return;
+        for (int distance : {270,450,600,800,1000,1200})
+            for (int offset : {0,100,-100,200,-200,300,-300,400,-400,600,-600,800,-800})
+                for (int side : {-1,1})
+                    if (build(builder,kind,camp.x+offset,camp.z+side*distance,2)) return;
+    }
+
+    // Train the unit red has ordered least among those it can train now.
+    void reinforce(int builder) {
+        const RecruitType* choice = nullptr;
+        for (const auto& type : human_recruits) {
+            if (type.role == Role::Peasant || type.unique || !owns(type.site,2) || !missing(type.role,2).empty()) continue;
+            if (!choice || ordered[type.role] < ordered[choice->role]) choice = &type;
+        }
+        if (!choice || !save_up(builder,choice->price)) return;
+        for (const auto& e : active)
+            if (e.type == choice->site && e.stats.team == 2 && recruit(e.id,choice->role,2)) {
+                ++ordered[choice->role];
+                ++recruits_ordered;
+                return;
+            }
     }
 
     void acquire_nearby() {
@@ -508,6 +533,7 @@ class World {
     }
 
     std::minstd_rand combat_roll{42};
+    static constexpr int splash = 150; // One and a half units around the target
 
     void combat() {
         fired.clear();
@@ -530,7 +556,14 @@ class World {
             if (tick_ >= a->ready && in_range(*a,*find(victim))) {
                 auto* b = find(victim);
                 bool adjacent = nav::distance2(position(*a),position(*b)) < 200*200;
-                damage[victim] += strike_damage(a->stats,b->stats,1+combat_roll()%100,adjacent);
+                const int roll = 1+combat_roll()%100;
+                damage[victim] += strike_damage(a->stats,b->stats,roll,adjacent);
+                if (a->stats.role == Role::Catapult || a->stats.role == Role::Sirian)
+                    for (const auto& near : active)
+                        if (near.id != victim && near.stats.team != a->stats.team &&
+                            (near.type == "unit" || buildings.contains(near.id)) &&
+                            nav::distance2(position(near),position(*b)) <= splash*splash)
+                            damage[near.id] += strike_damage(a->stats,near.stats,roll,adjacent);
                 a->ready = tick_ + a->stats.period;
                 if (a->stats.missile) fired.push_back({id,victim,a->stats.type});
             }
@@ -730,7 +763,10 @@ public:
     }
     void credit(const std::string& kind, int amount, int team = 1) { stock[team][kind] += amount; }
 
-    static int troop_cost(int tier) { return tier==5 ? 40 : tier>=3 ? 25 : tier==2 ? 15 : 20; }
+    bool affords(const Price& price, int team) const {
+        return balance("gold",team) >= price.gold && balance("metal",team) >= price.metal &&
+            balance("crystal",team) >= price.crystal && balance("stone",team) >= price.stone;
+    }
 
     int level(int team) const {
         for (const auto& e : active)
@@ -742,48 +778,65 @@ public:
         auto* e = find(id);
         if (result!="playing" || !e || e->type!="palace" || e->stats.team!=team) return false;
         auto& site = buildings.at(id);
-        int stone = 10*(site.level+1);
-        if (site.level>=5 || site.upgrading || site.queued() ||
-            balance("gold",team)<2*stone || balance("stone",team)<stone) return false;
-        stock[team]["gold"] -= 2*stone;
-        stock[team]["stone"] -= stone;
-        site.upgrading = 100;
+        if (site.level>=5 || site.upgrading || site.queued()) return false;
+        const auto& next = palace_levels[site.level-1];
+        if (!affords(next.price,team)) return false;
+        pay(next.price,team);
+        site.upgrading = next.ticks;
         return true;
     }
 
-    bool train_advanced(int id, int tier, int team=1) {
-        if (tier<2 || tier>5 || level(team)<tier) return false;
-        auto* e = find(id);
-        bool mage = tier==3 || tier==4;
-        if (!e || e->type!=(mage ? "shrine" : "barracks")) return false;
-        return enqueue(id,team,false,tier);
+    // Whether a team has a finished building of this kind.
+    bool owns(const std::string& kind, int team = 1) const {
+        return std::any_of(active.begin(),active.end(),[&](const Entity& e) {
+            return e.type == kind && e.stats.team == team && !buildings.at(e.id).construction;
+        });
     }
 
-    bool train(int id, int team = 1) {
-        return enqueue(id,team,false);
+    // What a team still lacks to train a unit, or an empty string.
+    std::string missing(Role role, int team = 1) const {
+        const auto& type = *recruit_type(role);
+        for (auto kind : type.needs)
+            if (kind && !owns(kind,team)) return building_type(kind)->name;
+        if (type.palace > 1 && level(team) < type.palace) return "Palace Lv " + std::to_string(type.palace);
+        if (!type.unique) return {};
+        bool taken = std::any_of(active.begin(),active.end(),[&](const Entity& e) {
+            return e.type == "unit" && e.stats.team == team && e.stats.role == role;
+        });
+        for (const auto& [id,site] : buildings)
+            taken |= team_of(id) == team && std::find(site.queue.begin(),site.queue.end(),role) != site.queue.end();
+        return taken ? std::string("Only one ") + role_name(role) : "";
     }
-    bool train_peasant(int id, int team = 1) {
-        return enqueue(id,team,true);
+
+    bool recruit(int id, Role role, int team = 1) {
+        const auto* type = recruit_type(role);
+        if (result != "playing" || !type || !buildings.contains(id) || find(id)->stats.team != team ||
+            find(id)->type != type->site || next_id > INT32_MAX) return false;
+        auto& site = buildings.at(id);
+        if (site.upgrading || site.construction || site.queued() >= 5 || !affords(type->price,team) ||
+            !missing(role,team).empty()) return false;
+        pay(type->price,team);
+        if (!site.queued()) site.remaining = type->ticks;
+        site.queue.push_back(role);
+        return true;
+    }
+
+    // Ticks the work under way in a building takes from start to end.
+    int duration(int id) const {
+        const auto& site = buildings.at(id);
+        if (site.upgrading) return palace_levels[site.level-1].ticks;
+        if (site.construction)
+            for (const auto& e : active) if (e.id == id) return building_type(e.type)->ticks;
+        return site.queued() ? recruit_type(site.queue.front())->ticks : 0;
     }
 
 private:
-    bool enqueue(int id, int team, bool peasant, int tier=0) {
-        if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team)
-            return false;
-        auto& site = buildings.at(id);
-        bool shrine = find(id)->type == "shrine";
-        if (peasant != (find(id)->type == "palace")) return false;
-        auto resource = shrine ? "crystal" : "metal";
-        int gold = peasant ? 10 : troop_cost(tier);
-        if (find(id)->type == "tower") return false;
-        if (site.upgrading || site.construction || site.queued() >= 5 || balance("gold",team) < gold ||
-            (!peasant && balance(resource,team) < 10) || next_id > INT32_MAX) return false;
-        stock[team]["gold"] -= gold;
-        if (!peasant) stock[team][resource] -= 10;
-        if (!site.queued()) site.remaining = 60;
-        constexpr Role unlocks[] = {Role::Mercenary,Role::RedMage,Role::WhiteMage,Role::KnightLord};
-        site.queue.push_back(tier ? unlocks[tier-2] : peasant ? Role::Peasant : (shrine ? Role::BlackMage : Role::Knight));
-        return true;
+    void pay(const Price& price, int team) {
+        auto& wallet = stock[team];
+        wallet["gold"] -= price.gold;
+        wallet["metal"] -= price.metal;
+        wallet["crystal"] -= price.crystal;
+        wallet["stone"] -= price.stone;
     }
 
 public:
@@ -822,8 +875,8 @@ public:
         if (!worker(builder,team)) return false;
         if (result != "playing") return false;
         const auto* type = building_type(kind);
-        if (!type || kind == "palace" || balance("gold",team) < type->gold ||
-            balance("stone",team) < type->stone || next_id > INT32_MAX ||
+        if (!type || kind == "palace" || !affords(type->price,team) ||
+            (type->palace > 1 && level(team) < type->palace) || next_id > INT32_MAX ||
             x < 200-nav::limit || x > nav::limit-200 || z < 200-nav::limit || z > nav::limit-200) return false;
         nav::Point p{x,z};
         if (sight(team,p) == Sight::Unseen) return false;
@@ -894,8 +947,7 @@ private:
     // Pay for a site and put it on the map. Returns its id, or 0.
     int place(int builder, const std::string& kind, int x, int z, int team) {
         if (!can_build(builder,kind,x,z,team) || approach(builder,{x,z},building_type(kind)->body).empty()) return 0;
-        stock[team]["gold"] -= building_type(kind)->gold;
-        stock[team]["stone"] -= building_type(kind)->stone;
+        pay(building_type(kind)->price,team);
         int id = int(next_id++);
         Entity site{id,kind,0,0};
         site.stats.team = team;
@@ -1122,7 +1174,8 @@ private:
 
     bool enter(int id, int tower) {
         const auto* unit = find(id);
-        if (!unit || unit->type != "unit" || !shelter({id},tower)) return false;
+        if (!unit || unit->type != "unit" || unit->stats.role == Role::Catapult ||
+            unit->stats.role == Role::Sirian || !shelter({id},tower)) return false;
         auto path = approach(id,position(*find(tower)),body(*find(tower)));
         if (path.empty()) return false;
         stop_building(id);

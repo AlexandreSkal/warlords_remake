@@ -66,7 +66,7 @@ before changing simulation rules.
   without Shift drops the rest, but placed sites stay.
 - Gathering never ends by itself. A new command interrupts it, unless it was
   already chained when the gathering began: then the deposit runs out first.
-- Select a Palace, barracks or shrine and right-click the ground or minimap to
+- Select a Palace or production building and right-click the ground or minimap to
   plant a flag. Its recruits walk there. Peasants flagged to a deposit gather
   from it. Right-click the building to remove the flag.
 - Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
@@ -80,7 +80,7 @@ before changing simulation rules.
 - Ctrl plus a digit saves the selected units or building as a group. Shift plus
   the digit adds to it. The digit selects the group and a double press centers
   the camera. Saved groups appear above the command panel and can be clicked.
-  With a barracks or shrine selected, 2 through 5 recruit instead.
+  With a production building selected, its digits recruit instead.
 - Press the period key or the Idle button to find the next idle Peasant.
 
 The bottom command panel shows total selection health and available actions.
@@ -111,16 +111,27 @@ gather at one deposit. Each adds 10 per second after arrival until redirected
 or depleted. No return trip is required. The opening stock supports a first
 building and recruit.
 
-- With a Peasant selected, press B for a barracks or H for a shrine. Each costs 50 gold and 30 stone.
-  Click a green location. A red footprint is blocked. Esc or right-click cancels.
-- Construction takes four seconds after the Peasant arrives. A new order
-  pauses work. Right-click the site with a Peasant to resume. Select the building
-  and press T or click its recruitment button.
-- Press P at your Palace to train a Peasant for 10 gold.
-- Barracks train Knights for 20 gold and 10 metal. Shrines train purple-crested
-  Black Mages for 20 gold and 10 crystal. Black Mages have longer reach and less health.
-- Each site queues up to five recruits, three seconds each. Clear an exit
-  if a completed recruit cannot spawn. Enter resets all progress.
+- Select only Peasants to see the building menu. Click a button or press its
+  key, then click a green location. A red footprint is blocked. Esc or
+  right-click cancels. Prices and requirements follow WBC2 and show on the buttons.
+
+  | Key | Building | Palace | Trains |
+  |---|---|---|---|
+  | B | Barracks | 1 | Pikeman, Squire (needs an Archery Range) |
+  | K | Smithy | 1 | Catapult (needs a Library) |
+  | E | Archery Range | 2 | unlocks the Squire |
+  | H | Stables | 2 | Mercenary, Knight (Cathedral), Knight Lord (Cathedral and Library) |
+  | M | Market | 2 | nothing yet, research comes with T084 |
+  | X | Cathedral | 3 | Sirian, the Titan (Palace 5, one at a time) |
+  | I | Library | 4 | White Mage, Red and Black Mage (Palace 5) |
+  | R | Tower | 1 | holds four units |
+
+- Select a building and press 1, 2 or 3, or click, to train its units. Press P
+  at the Palace for a Peasant. A gray button names what is missing.
+- Construction takes 4 to 10 seconds of a Peasant's work. A new order pauses
+  it. Right-click the site with a Peasant to resume.
+- Each building queues up to five recruits. Clear an exit if a finished recruit
+  cannot leave. Enter resets all progress.
 
 ## Towers
 
@@ -137,10 +148,10 @@ seconds of work. It shoots the nearest enemy in sight and in range.
 ## Skirmish
 
 Both sides play Humans with provisional models. Only Peasants can gather or
-build. Knights and Black Mages serve as troops. Both camps have a Palace (500 HP).
+build. Both camps have a Palace (500 HP).
 Click yours and press P to train a Peasant. Red starts with 10 gold and
 keeps a worker reserve for recovery, including before its barracks opens.
-Barracks (600 HP) and shrines (500 HP) can be attacked during construction.
+Buildings can be attacked during construction.
 Destruction cancels the site's queue and frees its footprint.
 
 Pan east to reach the red camp on the 72 by 72 map. Red troops advance
@@ -151,23 +162,8 @@ Press Enter to restart.
 
 ## Palace progression
 
-Select an idle Palace and press U or click the upgrade button. Each upgrade
-occupies the Palace for five seconds, adds 100 HP and preserves damage.
-The unlock order and prices are prototype choices. Both camps use these rules.
-Select the listed building and click a recruit above the command bar or press its level number on the keyboard (2 through 5).
-The starting Knight and Black Mage remain available at level 1.
-
-| Level | Upgrade gold / stone | HP | Unlock | Building |
-| --- | --- | --- | --- | --- |
-| 2 | 40 / 20 | 600 | Mercenary | Barracks |
-| 3 | 60 / 30 | 700 | Red Mage | Shrine |
-| 4 | 80 / 40 | 800 | White Mage | Shrine |
-| 5 | 100 / 50 | 900 | Knight Lord | Barracks |
-
-Mages currently use basic ranged attacks. Losing the Palace prevents new
-advanced orders. Previously paid recruits can still finish training.
-
-The advanced recruits cost 15, 25, 25 and 40 gold in level order, plus
-10 metal at a barracks or 10 crystal at a shrine. White Mage has the same
-basic damage and range as Black Mage with stronger physical armor. Knight
-Lord costs as much gold as two Knights and uses one production slot.
+Select the Palace and press U. The four upgrades cost 300 gold + 100 stone,
+500 + 100, 1000 + 200, and 1000 gold + 500 of everything else. Each adds 100 HP
+and opens the buildings and units of its level. The Palace trains nothing
+while it grows. Pikemen do triple damage to cavalry, the Titan ignores armor
+and Catapult stones also hit the enemies around the target.

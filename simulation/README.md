@@ -95,9 +95,17 @@ Workers reserve separate spots and gather in 20-tick cycles, capped by supply.
 Successful movement and attack commands end their assignments.
 
 Pass a Peasant ID to can_build and build with coordinates in hundredths of world units. Construction and
-recruitment reserve costs immediately. Sites occupy space from placement,
-take 80 ticks of nearby Peasant work to finish and run independent queues. A train command schedules
-a 60-tick recruit. A blocked exit retries without charging again.
+recruitment reserve costs immediately. Sites occupy space from placement and
+run independent queues. A blocked exit retries without charging again.
+
+human_buildings.hpp holds the Human tree from Building.cfg and the .bui and
+.arm records: price, time, strength, Palace level and what each unit needs.
+Reference seconds become 8 ticks per 3, so a Barracks takes 80 ticks.
+recruit(id, role) queues a unit and missing(role) names what a team lacks for
+it. Palace level one is never checked, since every side starts with a Palace.
+Splash around Catapult and Titan targets is 150 hundredths, a guess. Terror,
+spells and different walking speeds are not modelled. Run make -C simulation base.
+
 Run make -C simulation economy for the isolated rules and game/verify.sh
 for the desktop integration test.
 
@@ -112,10 +120,10 @@ Team 2 evaluates team 1 every 10 ticks, by distance then ID, skipping
 unreachable candidates. The AI uses the same pursuit, collision, damage
 and cooldown rules as player attacks. Red follows the same fog as blue (see Vision). The red economy runs from the opening, evaluating
 needs every ten ticks. The prototype manages one red Peasant and a camp
-near its spawn. It pays the same prices as blue, trains a Knight before
-building the shrine and upgrades after the first Black Mage, recruiting each unlock up to eight fielded or queued
-troops. Red reserves 10 gold for one replacement Peasant from its Palace. Unit names
-include Peasant, Knight (default), Black Mage, Mercenary, Red Mage, White Mage and Knight Lord. Run make -C simulation humans
+near its spawn. It pays the same prices as blue and follows red_steps through
+the whole tree, adding two recruits before each step. It trains the unlocked
+unit it has ordered least, up to six troops plus two per Palace level. Red reserves 20 gold for one replacement Peasant from its Palace. Unit names
+are those of role_name, with Knight as the default. Run make -C simulation humans
 for permissions, ownership, interruption, queue order and enemy spending.
 
 Resolve outcomes after combat, production and scheduled spawns. Count active

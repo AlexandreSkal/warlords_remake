@@ -16,7 +16,7 @@ func _initialize():
 	assert(scene.sim.countdown() == 1200)
 	scene.advance(59950000)
 	assert(scene.sim.sites().size() >= 3)
-	assert(not scene.sim.train_peasant(7))
+	assert(not scene.sim.recruit(7,"Peasant"))
 	assert(row(scene,9)[4] == 2)
 	assert(scene.sim.outcome() == "playing")
 	assert(row(scene,4).slice(2,4) == [26.0,1.0])
