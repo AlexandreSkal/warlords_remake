@@ -1126,7 +1126,7 @@ private:
             dx += x - e.x100;
             dz += z - e.z100;
         }
-        if (units.empty() || units.size() != ids.size() || units.size() > 100) return false;
+        if (units.empty() || units.size() != ids.size() || units.size() > 400) return false;
         const int half = 75 * (int(units.size())-1);
         const bool preferred = (std::abs(dx) > std::abs(dz)) != column;
         auto blocked = obstacles();

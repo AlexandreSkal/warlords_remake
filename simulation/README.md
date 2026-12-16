@@ -28,7 +28,7 @@ and 110 between unit centers. Each step checks the whole movement segment.
 Use move_group(ids, x100, z100) for desktop orders, including single clicks.
 The simulation tries the line perpendicular to the dominant travel axis,
 then the other axis and nearby centers. Slots are 150 apart. The prototype
-uses one line for up to ten units and multiple ranks with 240 spacing for groups of 11 to 100. Aligned lines share translated paths
+uses one line for up to ten units and multiple ranks with 240 spacing for groups of 11 to 400. Aligned lines share translated paths
 when possible. Independent routes reserve final slots and regroup at arrival.
 A greedy grid search tries 50 then 25 increments with line-of-sight shortcuts.
 Blocked units retry every five ticks. The planner does not guarantee shortest

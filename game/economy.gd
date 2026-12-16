@@ -97,6 +97,7 @@ func restart():
 			gem.rotation.z = 0.15 * (i-2)
 		var label = Label3D.new()
 		label.name = "Stock"
+		label.add_to_group("labels")
 		label.position.y = 1.12
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.fixed_size = true

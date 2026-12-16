@@ -72,7 +72,7 @@ before changing simulation rules.
 - Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.
-- Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
+- Pan with WASD or the arrow keys. Scroll to zoom, from a close view to the whole map. Enter resets the demo.
 - Unseen ground is black. Explored ground is grey and keeps terrain, deposits and
   enemy buildings as last seen. Enemy troops show only in sight of your units or buildings.
 - Click the minimap below the match timer to center the camera. Right-click it
