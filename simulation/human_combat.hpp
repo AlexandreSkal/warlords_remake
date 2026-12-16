@@ -3,11 +3,11 @@
 #include <cstdint>
 
 enum class Role { Knight, Peasant, BlackMage, Mercenary, RedMage, WhiteMage, KnightLord,
-                  Pikeman, Squire, Catapult, Sirian, Hero };
-inline constexpr int role_count = 12;
+                  Pikeman, Squire, Catapult, Sirian, Hero, Eagle, Pegasus, Dragon };
+inline constexpr int role_count = 15;
 inline const char* role_name(Role role) {
     constexpr const char* names[] = {"Knight","Peasant","Black Mage","Mercenary","Red Mage","White Mage","Knight Lord",
-                                     "Pikeman","Squire","Catapult","Sirian","Hero"};
+                                     "Pikeman","Squire","Catapult","Sirian","Hero","Eagle","Pegasus","Dragon"};
     return names[int(role)];
 }
 
@@ -29,6 +29,10 @@ struct Stats {
     bool operator==(const Stats&) const = default;
 };
 
+inline bool flies(Role role) {
+    return role == Role::Eagle || role == Role::Pegasus || role == Role::Dragon;
+}
+
 inline Stats human_stats(Role role) {
     // Reference records AHBX to ASCA. One missile tile is 75 hundredths. Cooldown
     // and speed are prototype values.
@@ -42,10 +46,23 @@ inline Stats human_stats(Role role) {
     if (role == Role::Pikeman) return {1,40,10,20,210,role,7,2,2,2,2,2,Piercing};
     if (role == Role::Squire) return {1,30,8,20,450,role,2,1,1,2,1,2,Piercing,true};
     if (role == Role::Catapult) return {1,50,60,20,1050,role,10,3,3,1,2,0,Crushing,true};
+    if (role == Role::Eagle) return {1,60,10,20,210,role,7,0,1,1,1,1,Slashing};
+    if (role == Role::Pegasus) return {1,110,30,20,210,role,9,2,2,2,2,2,Crushing};
+    if (role == Role::Dragon) return {1,400,50,20,300,role,20,3,4,4,4,4,Fire,true};
     if (role == Role::Sirian) return {1,850,140,20,210,role,35,6,7,6,7,6,Pure};
     // A level 1 Human hero, as observed in a WBC2 skirmish.
     if (role == Role::Hero) return {1,300,21,20,210,role,10,2,2,2,2,2,Slashing};
     return {1,150,30,20,210,role,11,3,4,2,3,3,Slashing};
+}
+
+// Land fighters cannot strike fliers. Neither can a Catapult.
+inline bool reaches(const Stats& a, const Stats& b) {
+    return !flies(b.role) || flies(a.role) || (a.missile && a.role != Role::Catapult);
+}
+
+// Blows that also hurt the enemies around the target.
+inline bool splashes(Role role) {
+    return role == Role::Catapult || role == Role::Sirian || role == Role::Dragon;
 }
 
 inline int armor_against(const Stats& s, DamageType type) {
@@ -91,6 +108,9 @@ inline int64_t strike_damage(const Stats& a, const Stats& b, int roll, bool adja
     return armor >= 9 ? 0 : std::max<int64_t>(1,damage*armor_percent[armor]/100);
 }
 
+// Only small or medium land units fit in a tower.
+inline bool garrisons(Role role) { return !flies(role) && role != Role::Catapult && role != Role::Sirian; }
+
 // What one unit adds to the tower it stands in (manual, page 19).
 struct Support { int speed, combat, damage, range; };
 inline Support tower_support(Role role) {
@@ -100,7 +120,7 @@ inline Support tower_support(Role role) {
     case Role::Knight: case Role::Mercenary: case Role::KnightLord: return {2,6,0,0};
     case Role::BlackMage: case Role::RedMage: case Role::WhiteMage: return {0,0,20,1};
     case Role::Hero: return {2,6,20,2};
-    case Role::Catapult: case Role::Sirian: break; // Too large
+    case Role::Catapult: case Role::Sirian: case Role::Eagle: case Role::Pegasus: case Role::Dragon: break;
     }
     return {};
 }

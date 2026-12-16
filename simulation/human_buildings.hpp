@@ -29,9 +29,11 @@ inline constexpr BuildingType human_buildings[] = {
     {"archery range","Archery Range",2,{100,0,0,0},      compressed(45),400,10, 4,4,4,0,2, 140},           // BPAC
     {"stables",      "Stables",      2,{150,0,0,150},    compressed(30),600,10, 3,3,3,0,2, 190},           // BPSB
     {"market",       "Market",       2,{200,0,0,50},     compressed(30),450,10, 4,3,3,0,2, 190},           // BPMA
+    {"eyrie",        "Eyrie",        3,{100,0,0,200},    compressed(45),300,10, 4,4,4,2,2, 130},           // BAE0
     {"cathedral",    "Cathedral",    3,{200,0,0,200},    compressed(45),600,10, 4,4,4,2,2, 180},           // BPCA
     {"library",      "Library",      4,{100,0,0,200},    compressed(30),650,10, 4,4,4,3,2, 150},           // BPLI
     {"tower",        "Tower",        1,{350,0,0,250},    compressed(75),300,13, 4,4,4,4,3, 100, 25,900,1}, // BWTC
+    {"wall",         "Wall",         1,{20,0,0,40},      compressed(15),600,20, 4,4,4,4,3, 50},            // BWG0
 };
 
 inline const BuildingType* building_type(const std::string& kind) {
@@ -39,12 +41,21 @@ inline const BuildingType* building_type(const std::string& kind) {
     return nullptr;
 }
 
-// Palace levels 2 to 5: BKP1 to BKP4. Each adds 100 hits.
-struct PalaceLevel { Price price; int ticks; };
-inline constexpr PalaceLevel palace_levels[] = {
-    {{300,0,0,100},compressed(60)}, {{500,0,0,100},compressed(60)},
-    {{1000,0,0,200},compressed(60)}, {{1000,500,500,500},compressed(120)},
+// Wall sections this far apart leave no gap for a unit.
+inline constexpr int wall_step = 110;
+
+// The levels above the first, from BKP1 to BKP4 and BAE1 to BAE2. Each adds 100 hits.
+struct Upgrade { const char* kind; int level; Price price; int ticks; int palace = 1; };
+inline constexpr Upgrade human_upgrades[] = {
+    {"palace",2,{300,0,0,100},compressed(60)}, {"palace",3,{500,0,0,100},compressed(60)},
+    {"palace",4,{1000,0,0,200},compressed(60)}, {"palace",5,{1000,500,500,500},compressed(120)},
+    {"eyrie",2,{300,0,0,300},compressed(60),4}, {"eyrie",3,{500,0,0,500},compressed(90),5},
 };
+
+inline const Upgrade* next_upgrade(const std::string& kind, int level) {
+    for (const auto& next : human_upgrades) if (kind == next.kind && next.level == level+1) return &next;
+    return nullptr;
+}
 
 // What each building trains and what it takes, from Building.cfg.
 struct RecruitType {
@@ -55,6 +66,7 @@ struct RecruitType {
     int palace = 1;
     const char* needs[2] = {};
     bool unique = false;
+    int level = 1; // Of the building that trains it
 };
 
 inline constexpr RecruitType human_recruits[] = {
@@ -69,6 +81,9 @@ inline constexpr RecruitType human_recruits[] = {
     {Role::RedMage,   "library",  {100,0,100,0},         compressed(120),5},
     {Role::BlackMage, "library",  {200,0,200,0},         compressed(120),5},
     {Role::Sirian,    "cathedral",{1200,1200,1200,1200}, compressed(600),5,{},true},
+    {Role::Eagle,     "eyrie",    {45,0,0,0},            compressed(30)},
+    {Role::Pegasus,   "eyrie",    {100,0,100,0},         compressed(60),1,{},false,2},
+    {Role::Dragon,    "eyrie",    {1000,0,1000,0},       compressed(360),1,{},false,3},
 };
 
 inline const RecruitType* recruit_type(Role role) {
