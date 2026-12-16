@@ -36,8 +36,13 @@ paths or resolve every possible crowd deadlock. Run make -C simulation crowd for
 
 ## Routes
 
-queue_move(ids, x100, z100) adds a point after the ones the units already have
-ahead, or moves at once when they have none. waypoints(id) lists what is left.
+queue_move, queue_attack, queue_gather, queue_resume and queue_build add a
+command after the ones the units already have ahead, or start it at once when
+they have none. A command that became impossible is skipped. queue_build places
+and charges for the site immediately, and its turn only decides when work
+starts. One Peasant builds while the rest of its group waits, and another takes
+over if it dies. Gathering as the last command yields to any new one.
+waypoints(id) lists the places left, without revealing hidden enemies.
 A group plans its formation again at every point. It waits up to three seconds
 for stragglers, or when its way is blocked, then goes on. Points that cannot be
 reached are skipped. Any other order makes a unit leave the route.
@@ -46,7 +51,7 @@ rally(id, x100, z100) sets a flag on an owned building and clear_rally(id)
 removes it. Each recruit gets a move order to the flag when it spawns, so a
 group gathers side by side. A Peasant flagged within one unit of an explored
 deposit gathers there. With no path to the flag it stays at the exit.
-Run make -C simulation waypoints.
+Run make -C simulation waypoints queue.
 
 ## Unit combat
 

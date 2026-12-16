@@ -128,14 +128,18 @@ func refresh():
 		deposits[i].visible = rows[i][3] > 0
 		deposits[i].get_node("Stock").text = "%s  %d" % [rows[i][0].capitalize(), rows[i][3]]
 
-func gather(point):
+func gather(point, queued := false):
 	for i in deposits.size():
 		var node = deposits[i]
 		var center = map.camera.unproject_position(node.position + Vector3.UP*0.4)
 		var radius = center.distance_to(map.camera.unproject_position(node.position + Vector3.UP*0.4 + map.camera.basis.x))
 		if not node.visible or center.distance_to(point) > radius:
 			continue
-		if not builder():
+		if queued:
+			if not map.sim.queue_gather(map.selected_ids(),i):
+				return false # Without a Peasant it is just a place to visit
+			status.text = "Gather %s next" % map.sim.deposits()[i][0]
+		elif not builder():
 			status.text = "Select a Peasant first"
 		else:
 			var count := 0
@@ -246,9 +250,15 @@ func handle(event):
 			status.text = "Placement cancelled"
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			var p = ground(event.position)
-			if p != null and map.sim.build(builder(),placing,roundi(p.x*100),roundi(p.z*100)):
-				status.text = "Building " + placing
+			var placed = false
+			if p != null:
+				var x = roundi(p.x*100)
+				var z = roundi(p.z*100)
+				placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(builder(),placing,x,z)
+			if placed:
+				status.text = ("Build %s next" if event.shift_pressed else "Building %s") % placing
 				cancel()
+				map.markers.refresh()
 			else:
 				status.text = "Site blocked  ·  Choose open ground"
 		else:
@@ -356,10 +366,15 @@ func remove_flag():
 	map.sim.clear_rally(focus)
 	status.text = "Flag removed"
 
-func resume_site(point):
+func resume_site(point, queued := false):
 	var site = site_at(point)
 	if not site or not map.sim.sites()[site][0]:
 		return false
+	if queued:
+		if not map.sim.queue_resume(map.selected_ids(),site):
+			return false
+		status.text = "Build this site next"
+		return true
 	status.text = "Construction resumed" if map.sim.resume_build(builder(),site) else "Select a Peasant to resume"
 	return true
 
