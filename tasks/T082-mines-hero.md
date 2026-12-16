@@ -1,8 +1,8 @@
 ---
 id: T082
 title: Convert mines with a hero and staff them with Peasants
-status: blocked
-implementer: codex       # started by Claude, handed over 2026-12-15
+status: review
+implementer: codex       # review 3 finding fixed by Claude, 2026-12-16 (owner request)
 reviewer: codex
 branch: claude/T082-mines-hero
 depends_on: [T080]
@@ -10,7 +10,7 @@ area: [simulation, gameplay, data]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
-max_attempts: 2
+max_attempts: 4
 attempts: 3
 needs_owner_approval: false
 waiting_on:
