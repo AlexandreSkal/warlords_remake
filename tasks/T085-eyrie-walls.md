@@ -1,7 +1,7 @@
 ---
 id: T085
 title: Eyrie with fliers, and walls
-status: review
+status: done
 implementer: codex       # last finding fixed by Claude, 2026-12-16 (owner request)
 reviewer: codex
 branch: claude/T085-eyrie-walls
@@ -107,3 +107,34 @@ Palace level 3. game/verify.sh passed.
 1. simulation/world.hpp:477,529. Ground shooters and AI can abandon an airborne target over an obstacle because they route to its exact location. Find a reachable firing position within range and test this case.
 
 Blocked after exceeding two revision attempts. All three earlier findings are fixed. Optional follow-up: ignore airborne units during ground placement, account for cumulative wall costs and use integer wall geometry.
+
+Claude revision 3, 2026-12-16 (owner request, one more attempt allowed).
+simulation/eyrie_test.cpp first failed in three new cases: a blue and a red
+Squire against an Eagle over a grove, and twelve Squires where the first to
+arrive kept the rest out of range. Ground shooters now walk to the first point
+within range of a flier (`nav::search` takes a range; `chase()` in
+simulation/world.hpp serves both `engage()` and `pursue()`), and look for
+another free spot in range when theirs is taken. After a failed search a unit
+waits 20 ticks before the next one, because each covers the whole map: with an
+unreachable flier the cost fell from 36 to 1.8 ms per tick and unit. A fourth
+case, written after that change, covers the attack resuming by itself.
+game/verify.sh passed ("Simulation and desktop checks passed"). Not checked on
+screen. No independent reviewer ran on this revision yet.
+
+Known limit: around a small grove there is room for about 19 Squires in range;
+the others wait behind. T082 also changes
+world.hpp, so the second of the two to merge rebases on the other.
+
+### Integration after T082 (Codex)
+
+Reconciled simulation/Makefile, human_combat.hpp, world.hpp and game/economy.gd
+to keep both suites, Hero, conversion locks and Eyrie upgrades. The combined
+fixture_test.cpp:21 failed at growth.level(2)==5 with only 464 stone. After
+the first eight miners, red now accounts for Eyrie stone when assigning more.
+The original fixture and full game/verify.sh passed without changing deadlines.
+
+### Reviewer (Codex) 4
+
+Approved a0ac9d3. Clean game/verify.sh and encoding passed. Windowed Godot
+showed wall placement, Eyrie recruitment and a Squire moving from -12 to
+-4.5 and reducing an Eagle over trees from 5000 to 4976 HP. Follow-ups in T089.

@@ -3,6 +3,7 @@
 #include "vision.hpp"
 #include <algorithm>
 #include <cstdlib>
+#include <cmath>
 #include <cstdint>
 #include <map>
 #include <set>
@@ -189,7 +190,7 @@ class World {
 
     bool spawn_recruit(const Entity& site, Role role) {
         if (next_id > INT32_MAX) return false;
-        auto blocked = obstacles(-1);
+        auto blocked = layer_obstacles(-1, flies(role));
         auto origin = position(site);
         for (auto delta : {nav::Point{0,300},{300,0},{-300,0},{0,-300},
                            {210,210},{-210,210},{210,-210},{-210,-210}}) {
@@ -343,6 +344,7 @@ class World {
     uint64_t crossing_sequence = 0;
     nav::Obstacles trees;
     std::map<int,int> targets;
+    std::map<int,uint64_t> no_way; // When to look again for a path to the target
 
     Entity* find(int id) {
         for (auto& e : active) if (e.id == id) return &e;
@@ -448,13 +450,17 @@ class World {
         size_t workers = 0;
         for (const auto& node : nodes)
             if (node.team == 2) workers += node.inside.size();
+        // Reserve stone for the Eyrie while assigning miners to the new base.
+        auto available = [&](const std::string& kind) {
+            return balance(kind,2) - (workers >= Deposit::room && kind == "stone" && !owns("eyrie",2) ? building_type("eyrie")->price.stone : 0);
+        };
         for (int id : peasants) {
             if (id == peasants.back() || jobs.contains(id)) continue;
             if (std::any_of(buildings.begin(),buildings.end(),
                 [&](const auto& entry) { return entry.second.builder == id; })) continue;
             size_t best = nodes.size();
             for (size_t i=0; i<nodes.size(); ++i)
-                if (vacancies(i,2) > 0 && (best == nodes.size() || balance(nodes[i].kind,2) < balance(nodes[best].kind,2))) best = i;
+                if (vacancies(i,2) > 0 && (best == nodes.size() || available(nodes[i].kind) < available(nodes[best].kind))) best = i;
             if (best < nodes.size()) gather(id,best,2);
         }
         if (palace && recruits_ordered >= 2 && peasants.size() == 1 && workers < 2*Deposit::room &&
@@ -495,7 +501,7 @@ class World {
 
     // How red grows. An empty step raises the Palace.
     static constexpr const char* red_steps[] = {
-        "barracks","","archery range","stables","tower","","cathedral","smithy","","library",""};
+        "barracks","","archery range","stables","tower","","cathedral","eyrie","smithy","","library",""};
 
     int steps_taken() const {
         int level_needed = 1, done = 0;
@@ -521,7 +527,7 @@ class World {
     void take_step(const std::string& kind, int builder, int palace) {
         if (kind.empty()) {
             if (palace && !buildings.at(palace).upgrading &&
-                save_up(palace_levels[buildings.at(palace).level-1].price)) upgrade(palace,2);
+                save_up(next_upgrade("palace",buildings.at(palace).level)->price)) upgrade(palace,2);
             return;
         }
         if (!save_up(building_type(kind)->price)) return;
@@ -562,7 +568,7 @@ class World {
             int closest = 0;
             int64_t best = 1200*1200+1;
             for (const auto& other : active) {
-                if (other.type!="unit" || other.stats.team!=2 || !sees(1,other)) continue;
+                if (other.type!="unit" || other.stats.team!=2 || !sees(1,other) || !reaches(unit.stats,other.stats)) continue;
                 auto distance = nav::distance2(position(unit),position(other));
                 if (distance < best) { best=distance; closest=other.id; }
             }
@@ -584,16 +590,14 @@ class World {
     bool engage(const Entity& enemy) {
         std::vector<std::pair<int64_t,int>> candidates;
         for (const auto& ally : active) {
-            if ((ally.type == "unit" || buildings.contains(ally.id)) && ally.stats.team == 1 && knows(2,ally))
+            if ((ally.type == "unit" || buildings.contains(ally.id)) && ally.stats.team == 1 && knows(2,ally) &&
+                reaches(enemy.stats,ally.stats))
                 candidates.emplace_back(nav::distance2(position(enemy),position(ally)),ally.id);
         }
         std::sort(candidates.begin(),candidates.end());
         for (auto [distance,id] : candidates) {
-            auto goal = position(*find(id));
             if (distance > nav::square(enemy.stats.range100)) {
-                auto blocked = obstacles();
-                std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
-                if (nav::route(position(enemy),goal,blocked).empty()) continue;
+                if (chase(enemy,*find(id)).empty()) continue;
             }
             if (!targets.contains(enemy.id) || targets.at(enemy.id) != id)
                 attack(enemy.id,id);
@@ -617,13 +621,26 @@ class World {
                 for (int z=-3000; z<=3000; z+=1200) consider({x,z});
         std::sort(stops.begin(),stops.end());
         for (const auto& [seen,distance,goal] : stops) {
-            auto blocked = obstacles();
+            auto blocked = terrain_for(unit);
             std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
             auto path = nav::route(position(unit),goal,blocked);
             if (path.empty()) continue;
             orders[unit.id] = std::move(path);
             return;
         }
+    }
+
+    // Ground troops cannot stand below every flier, so they walk until it is in range.
+    static bool shoots_up(const Entity& a, const Entity& b) {
+        return flies(b.stats.role) && !flies(a.stats.role);
+    }
+
+    nav::Path chase(const Entity& a, const Entity& b) const {
+        const auto goal = position(b);
+        auto blocked = terrain_for(a);
+        if (shoots_up(a,b)) return nav::route(position(a),goal,blocked,a.stats.range100);
+        std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
+        return nav::route(position(a),goal,blocked);
     }
 
     void pursue() {
@@ -640,14 +657,17 @@ class World {
                 orders.erase(id);
                 continue;
             }
-            auto goal = position(b);
+            const int64_t reach = shoots_up(a,b) ? a.stats.range100 : 0;
             auto path = orders.find(id);
-            if (path != orders.end() && path->second.path.back() == goal) continue;
-            auto blocked = obstacles();
-            std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
-            auto route = nav::route(position(a),goal,blocked);
-            if (route.empty()) orders.erase(id);
-            else orders[id] = std::move(route);
+            if (path != orders.end() && nav::distance2(path->second.path.back(),position(b)) <= reach*reach) continue;
+            // A failed search covers the whole map, so wait before the next one.
+            if (auto wait = no_way.find(id); wait != no_way.end() && tick_ < wait->second) continue;
+            no_way.erase(id);
+            auto route = chase(a,b);
+            if (route.empty()) {
+                orders.erase(id);
+                no_way[id] = tick_+20;
+            } else orders[id] = std::move(route);
         }
     }
 
@@ -667,7 +687,8 @@ class World {
         auto strikes = targets;
         for (auto [id,victim] : targets) {
             auto* defender = find(victim);
-            if (defender->type == "unit" && !orders.contains(victim) && in_range(*defender,*find(id)))
+            if (defender->type == "unit" && !orders.contains(victim) && in_range(*defender,*find(id)) &&
+                reaches(defender->stats,find(id)->stats))
                 strikes.try_emplace(victim,id);
         }
         for (auto [id,victim] : strikes) {
@@ -677,10 +698,10 @@ class World {
                 bool adjacent = nav::distance2(position(*a),position(*b)) < 200*200;
                 const int roll = 1+combat_roll()%100;
                 damage[victim] += strike_damage(a->stats,b->stats,roll,adjacent);
-                if (a->stats.role == Role::Catapult || a->stats.role == Role::Sirian)
+                if (splashes(a->stats.role))
                     for (const auto& near : active)
                         if (near.id != victim && near.stats.team != a->stats.team &&
-                            (near.type == "unit" || buildings.contains(near.id)) &&
+                            (near.type == "unit" || buildings.contains(near.id)) && reaches(a->stats,near.stats) &&
                             nav::distance2(position(near),position(*b)) <= splash*splash)
                             damage[near.id] += strike_damage(a->stats,near.stats,roll,adjacent);
                 a->ready = tick_ + a->stats.period;
@@ -704,6 +725,7 @@ class World {
         std::erase_if(active,[&](const Entity& e) {
             if (e.hp > 0) return false;
             orders.erase(e.id);
+            no_way.erase(e.id);
             jobs.erase(e.id);
             conversions.erase(e.id);
             stop_building(e.id);
@@ -726,16 +748,33 @@ class World {
         return {int(e.x100), int(e.z100)};
     }
 
+    // What stops land units, or the given unit. Fliers only avoid each other.
+    // Without a mover other units are left out, and -1 counts all units on the chosen layer.
     nav::Obstacles obstacles(int mover = 0) const {
-        auto result = trees;
-        // Deposit base 86 + unit radius 55, in hundredths of a world unit.
-        for (const auto& node : nodes)
-            if (node.left > 0) result.push_back({node.location,141});
+        const auto self = std::find_if(active.begin(),active.end(),[&](const Entity& e) { return e.id == mover; });
+        const bool flying = mover > 0 && self != active.end() && flies(self->stats.role);
+        return layer_obstacles(mover,flying);
+    }
+
+    nav::Obstacles layer_obstacles(int mover, bool flying) const {
+        nav::Obstacles result;
+        if (!flying) {
+            result = trees;
+            // Deposit base 86 + unit radius 55, in hundredths of a world unit.
+            for (const auto& node : nodes)
+                if (node.left > 0) result.push_back({node.location,141});
+        }
         for (const auto& e : active) {
-            if (e.type != "unit") result.push_back({position(e), body(e)+55});
-            else if (mover && e.id != mover) result.push_back({position(e), 110});
+            if (e.type != "unit") {
+                if (!flying) result.push_back({position(e), body(e)+55});
+            } else if (mover && e.id != mover && flies(e.stats.role) == flying)
+                result.push_back({position(e), 110});
         }
         return result;
+    }
+
+    nav::Obstacles terrain_for(const Entity& unit) const {
+        return flies(unit.stats.role) ? nav::Obstacles{} : obstacles();
     }
 
     // Translate each footprint into the first slot's coordinate system.
@@ -768,6 +807,13 @@ class World {
         }
         for (size_t i=0; i<units.size(); ++i) orders[units[i]->id] = std::move(paths[i]);
         return true;
+    }
+
+    // The building a unit is walking to build or enter, or 0.
+    int destination(int id) const {
+        if (auto tower = boarding.find(id); tower != boarding.end()) return tower->second;
+        for (const auto& [site,work] : buildings) if (work.builder == id) return site;
+        return 0;
     }
 
     void advance_units() {
@@ -817,7 +863,14 @@ class World {
                     return e.id < unit.id && orders.contains(e.id) && nav::distance2(position(e),from) < 160*160;
                 })) continue;
                 auto goal = order->second.path.back();
-                if (targets.contains(unit.id)) {
+                const auto* victim = targets.contains(unit.id) ? find(targets.at(unit.id)) : nullptr;
+                if (victim && shoots_up(unit,*victim)) {
+                    // Any free spot in range will do, as others may have taken the planned one.
+                    auto detour = nav::search(from,position(*victim),occupied,50,512,unit.stats.range100);
+                    if (!detour.empty()) order->second.path = std::move(detour);
+                    continue;
+                }
+                if (victim) {
                     std::erase_if(occupied,[&](const auto& disc) { return disc.center == goal; });
                 }
                 if (nav::clear(goal,goal,occupied)) {
@@ -826,6 +879,10 @@ class World {
                     if (crowded && detour.empty() && (tick_+unit.id)%25==0)
                         detour = nav::search(from,goal,occupied,20,512);
                     if (!detour.empty()) order->second.path = std::move(detour);
+                } else if (int site = destination(unit.id)) {
+                    // Something was built or stopped where a worker meant to stand.
+                    auto path = approach(unit.id,position(*find(site)),body(*find(site)));
+                    if (!path.empty()) order->second.path = std::move(path);
                 }
                 continue;
             }
@@ -835,7 +892,7 @@ class World {
                 order->second.path.pop_front();
                 auto& plan=order->second;
                 if (plan.path.empty() && !plan.remaining.empty()) {
-                    plan.path=nav::route(next,plan.remaining.front(),obstacles());
+                    plan.path=nav::route(next,plan.remaining.front(),terrain_for(unit));
                     plan.remaining.pop_front();
                     // Release the lane once the unit reaches the exit flank.
                     if (plan.remaining.size()<=1) plan.crossing=0;
@@ -901,13 +958,13 @@ public:
 
     bool upgrade(int id, int team=1) {
         auto* e = find(id);
-        if (result!="playing" || !e || e->type!="palace" || e->stats.team!=team) return false;
+        if (result!="playing" || !e || !buildings.contains(id) || e->stats.team!=team) return false;
         auto& site = buildings.at(id);
-        if (site.level>=5 || site.upgrading || conversions.contains(id) || site.queued()) return false;
-        const auto& next = palace_levels[site.level-1];
-        if (!affords(next.price,team)) return false;
-        pay(next.price,team);
-        site.upgrading = next.ticks;
+        const auto* next = next_upgrade(e->type,site.level);
+        if (!next || conversions.contains(id) || site.construction || site.upgrading || site.queued() || !affords(next->price,team) ||
+            (next->palace > 1 && level(team) < next->palace)) return false;
+        pay(next->price,team);
+        site.upgrading = next->ticks;
         return true;
     }
 
@@ -919,10 +976,13 @@ public:
     }
 
     // What a team still lacks to train a unit, or an empty string.
-    std::string missing(Role role, int team = 1) const {
+    std::string missing(Role role, int team = 1, int site_id = 0) const {
         const auto& type = *recruit_type(role);
         for (auto kind : type.needs)
             if (kind && !owns(kind,team)) return building_type(kind)->name;
+        if (type.level > 1 && std::none_of(active.begin(),active.end(),[&](const Entity& e) {
+            return (!site_id || e.id == site_id) && e.type == type.site && e.stats.team == team && buildings.at(e.id).level >= type.level;
+        })) return std::string(building_type(type.site)->name) + " Lv " + std::to_string(type.level);
         if (type.palace > 1 && level(team) < type.palace) return "Palace Lv " + std::to_string(type.palace);
         if (!type.unique) return {};
         bool taken = std::any_of(active.begin(),active.end(),[&](const Entity& e) {
@@ -938,7 +998,7 @@ public:
         if (result != "playing" || !type || !buildings.contains(id) || find(id)->stats.team != team ||
             find(id)->type != type->site || next_id > INT32_MAX) return false;
         auto& site = buildings.at(id);
-        if (site.upgrading || conversions.contains(id) || site.construction || site.queued() >= 5 || !affords(type->price,team) ||
+        if (site.upgrading || conversions.contains(id) || site.construction || site.queued() >= 5 || site.level < type->level || !affords(type->price,team) ||
             !missing(role,team).empty()) return false;
         pay(type->price,team);
         if (!site.queued()) site.remaining = type->ticks;
@@ -949,9 +1009,10 @@ public:
     // Ticks the work under way in a building takes from start to end.
     int duration(int id) const {
         const auto& site = buildings.at(id);
-        if (site.upgrading) return palace_levels[site.level-1].ticks;
-        if (site.construction)
-            for (const auto& e : active) if (e.id == id) return building_type(e.type)->ticks;
+        if (site.upgrading || site.construction)
+            for (const auto& e : active)
+                if (e.id == id)
+                    return site.upgrading ? next_upgrade(e.type,site.level)->ticks : building_type(e.type)->ticks;
         return site.queued() ? recruit_type(site.queue.front())->ticks : 0;
     }
 
@@ -965,9 +1026,14 @@ private:
     }
 
 public:
+    static bool trains(const std::string& kind) {
+        return std::any_of(std::begin(human_recruits),std::end(human_recruits),
+            [&](const RecruitType& type) { return kind == type.site; });
+    }
+
     bool rally(int id, int x, int z, int team = 1) {
         if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team ||
-            find(id)->type == "tower") return false;
+            !trains(find(id)->type)) return false;
         buildings.at(id).rally = {std::clamp(x,-nav::limit,nav::limit),std::clamp(z,-nav::limit,nav::limit)};
         return true;
     }
@@ -1214,7 +1280,8 @@ public:
         auto* b = find(victim);
         const bool tower = a && buildings.contains(id) && building_type(a->type)->range100;
         if (!a || !b || (a->type != "unit" && !tower) || (b->type != "unit" && !buildings.contains(victim)) ||
-            a->stats.team == b->stats.team || !knows(a->stats.team,*b)) return false;
+            a->stats.team == b->stats.team || !knows(a->stats.team,*b) ||
+            (!tower && !reaches(a->stats,b->stats))) return false;
         if (tower) {
             buildings.at(id).target = victim;
             return true;
@@ -1224,6 +1291,7 @@ public:
         if (!automatic) leave_tour(id);
         a->auto_target = automatic;
         targets[id] = victim;
+        no_way.erase(id);
         return true;
     }
 
@@ -1233,7 +1301,7 @@ public:
         if (result != "playing") return false;
         for (const auto& entity : active) {
             if (entity.id == id && entity.type == "unit") {
-                auto path = nav::route(position(entity), {x100,z100}, obstacles());
+                auto path = nav::route(position(entity), {x100,z100}, terrain_for(entity));
                 if (path.empty()) return false;
                 jobs.erase(id); stop_building(id);
                 targets.erase(id);
@@ -1282,6 +1350,31 @@ public:
     bool queue_build(const std::vector<int>& ids, const std::string& kind, int x, int z, int team = 1) {
         int site = place(peasant_among(ids,team),kind,x,z,team);
         return site && enqueue(ids,construction_of(site));
+    }
+
+    // Wall sections from one point towards another, close enough to touch.
+    static std::vector<nav::Point> wall_line(nav::Point from, nav::Point to) {
+        const int64_t dx = to.x-from.x, dz = to.z-from.z;
+        const double length = std::sqrt(double(dx*dx+dz*dz));
+        std::vector<nav::Point> line;
+        for (int i=0; i*wall_step<=length; ++i)
+            line.push_back({from.x+int(std::lround(dx*i*wall_step/std::max(1.0,length))),
+                            from.z+int(std::lround(dz*i*wall_step/std::max(1.0,length)))});
+        return line;
+    }
+
+    // Places and pays for every section that fits, as far as the stock goes.
+    // The group builds them in turn. Returns how many were placed.
+    int build_wall(const std::vector<int>& ids, int x1, int z1, int x2, int z2, bool queued = false, int team = 1) {
+        // Place the whole line first, so that no section lands on the way to another.
+        std::vector<int> line;
+        for (auto p : wall_line({x1,z1},{x2,z2}))
+            if (int site = place(peasant_among(ids,team),"wall",p.x,p.z,team)) line.push_back(site);
+        for (int site : line) {
+            if (queued || site != line.front()) enqueue(ids,construction_of(site));
+            else begin(ids,construction_of(site));
+        }
+        return int(line.size());
     }
 
     // Places still ahead of a unit, starting with the one it is heading to.
@@ -1342,7 +1435,11 @@ private:
         auto* target = find(victim);
         auto* unit = ids.empty() ? nullptr : find(ids.front());
         return result == "playing" && unit && target && unit->stats.team != target->stats.team &&
-            (target->type == "unit" || buildings.contains(victim)) && knows(unit->stats.team,*target);
+            (target->type == "unit" || buildings.contains(victim)) && knows(unit->stats.team,*target) &&
+            std::any_of(ids.begin(),ids.end(),[&](int id) {
+                auto* actor = find(id);
+                return actor && actor->stats.team == unit->stats.team && reaches(actor->stats,target->stats);
+            });
     }
 
     // Put one command into effect. False when nobody can carry it out.
@@ -1376,8 +1473,8 @@ private:
 
     bool enter(int id, int tower) {
         const auto* unit = find(id);
-        if (!unit || unit->type != "unit" || unit->stats.role == Role::Catapult ||
-            unit->stats.role == Role::Sirian || !shelter({id},tower)) return false;
+        if (!unit || unit->type != "unit" || !garrisons(unit->stats.role) ||
+            !shelter({id},tower)) return false;
         auto path = approach(id,position(*find(tower)),body(*find(tower)));
         if (path.empty()) return false;
         stop_building(id);
@@ -1559,7 +1656,7 @@ private:
         std::map<int,nav::Path> paths;
         for(int i=0;i<count;++i) {
             auto path = nav::route(position(*units[i]),slots[i],blocked);
-            if(path.empty()) path=nav::route(position(*units[i]),slots[i],obstacles());
+            if(path.empty()) path=nav::route(position(*units[i]),slots[i],terrain_for(*units[i]));
             if(path.empty()) return false;
             paths.emplace(units[i]->id,std::move(path));
         }
@@ -1572,7 +1669,7 @@ private:
         }
         group.start.x/=count;
         group.start.z/=count;
-        coordinate(std::move(group));
+        if (!flies(units.front()->stats.role)) coordinate(std::move(group));
         return true;
     }
 
@@ -1590,15 +1687,17 @@ private:
         if (units.empty() || units.size() != ids.size() || units.size() > 400) return false;
         const int half = 75 * (int(units.size())-1);
         const bool preferred = (std::abs(dx) > std::abs(dz)) != column;
-        auto blocked = obstacles();
+        // A group with anyone on foot travels as one on the ground.
+        const bool flying = std::all_of(units.begin(),units.end(),[](auto* e) { return flies(e->stats.role); });
+        auto blocked = flying ? nav::Obstacles{} : obstacles();
         for (const auto& e : active)
-            if (e.type == "unit" && std::find(ids.begin(),ids.end(),e.id) == ids.end())
+            if (e.type == "unit" && flies(e.stats.role) == flying && std::find(ids.begin(),ids.end(),e.id) == ids.end())
                 blocked.push_back({position(e),110});
 
         if (units.size()>10) return plan_ranks(units,{x,z},preferred,column,blocked);
         auto placement = blocked;
         // Leave half a world unit of approach room around trees for regrouping.
-        if (units.size() > 1)
+        if (units.size() > 1 && !flying)
             for (size_t i=0; i<trees.size(); ++i) placement[i].radius += 50;
         auto line = nav::formation({x,z},half,preferred,placement);
         if (line.slots.empty()) return false;

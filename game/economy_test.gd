@@ -3,6 +3,8 @@ extends SceneTree
 func _initialize():
 	var sim = ClassDB.instantiate("WarlordsSimulation")
 	assert(sim.has_method("economy"))
+	assert(sim.upgrades("eyrie")[0].palace == 4)
+	assert(sim.wall_line(0,0,220,0) == [Vector2i.ZERO,Vector2i(110,0),Vector2i(220,0)])
 	assert(sim.reset(FileAccess.get_file_as_string("res://bin/scene.json")) == "")
 	sim.step()
 	assert(sim.economy().gold == 300 and sim.deposits().size() == 24)
@@ -32,6 +34,23 @@ func _initialize():
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
 		await exercise_base(scene,mouse)
+		load_rich(scene)
+		click(MOUSE_BUTTON_LEFT,at(-3,1))
+		await command(scene,mouse,KEY_J)
+		var known = scene.sim.sites().keys()
+		for down in [true,false]:
+			var event = InputEventMouseButton.new()
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.position = at(2 if down else 4.5,-4,0)
+			event.pressed = down
+			root.push_input(event,true)
+			scene.advance(100000)
+		var walls = scene.sim.sites().keys().filter(func(id): return id not in known)
+		assert(walls.size() == 3)
+		scene.advance(30000000)
+		for id in walls:
+			assert(scene.sim.sites()[id][0] == 0)
+			assert(scene.actors.get_node(str(id)).get_meta("kind") == "wall")
 	quit()
 
 func load_rich(scene,changes := {}):
@@ -141,7 +160,7 @@ func exercise_base(scene,mouse):
 	var sites = {}
 	var plan = [["barracks",KEY_B,3,-4],["smithy",KEY_K,8,-4],["",KEY_U],
 		["archery range",KEY_E,0,-1],["stables",KEY_H,4,8],["market",KEY_M,-1,9],["",KEY_U],
-		["cathedral",KEY_X,9,1],["",KEY_U],["library",KEY_I,-6,4],["",KEY_U],["tower",KEY_R,9,6]]
+		["cathedral",KEY_X,9,1],["",KEY_U],["library",KEY_I,-6,4],["",KEY_U],["tower",KEY_R,9,6],["eyrie",KEY_Y,-8,8]]
 	for step in plan:
 		if step[0] == "":
 			click(MOUSE_BUTTON_LEFT, at(-6,-3))
@@ -165,20 +184,28 @@ func exercise_base(scene,mouse):
 		assert(scene.sim.sites()[fresh[0]][0] == 0, "Unfinished " + step[0])
 		assert(scene.actors.get_node(str(fresh[0])).get_meta("kind") == step[0])
 	assert(scene.sim.level() == 5)
+	for target_level in [2,3]:
+		click(MOUSE_BUTTON_LEFT, at(-8,8))
+		scene.advance(50000)
+		await command(scene,mouse,KEY_U)
+		scene.advance(16500000)
+		assert(scene.sim.sites()[sites.eyrie][3] == target_level)
 	for row in [["barracks",KEY_1,"Pikeman"],["barracks",KEY_2,"Squire"],["smithy",KEY_1,"Catapult"],
 			["stables",KEY_1,"Mercenary"],["stables",KEY_2,"Knight"],["stables",KEY_3,"Knight Lord"],
 			["library",KEY_1,"White Mage"],["library",KEY_2,"Red Mage"],["library",KEY_3,"Black Mage"],
-			["cathedral",KEY_1,"Sirian"]]:
+			["eyrie",KEY_1,"Eagle"],["eyrie",KEY_2,"Pegasus"],["eyrie",KEY_3,"Dragon"],["cathedral",KEY_1,"Sirian"]]:
 		var place = scene.actors.get_node(str(sites[row[0]])).position
 		click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
 		assert(scene.economy.focus == sites[row[0]], "Cannot select " + row[0])
 		var before = blue(scene,row[2]).size()
 		await command(scene,mouse,row[1])
 		assert(scene.sim.sites()[sites[row[0]]][1] == 1)
-		scene.advance(82000000 if row[2] == "Sirian" else 28000000)
+		scene.advance(82000000 if row[2] in ["Sirian","Dragon"] else 28000000)
 		assert(blue(scene,row[2]).size() == before+1, "No " + row[2])
 		var unit = blue(scene,row[2]).back()
 		assert(scene.actors.get_node(str(unit[0])).get_meta("role") == row[2])
+		if row[0] == "eyrie":
+			assert(scene.actors.get_node(str(unit[0])).position.y > 2)
 		assert(scene.sim.move_to(unit[0],-1500,roundi(100*unit[3])) or true)
 	click(MOUSE_BUTTON_LEFT, at(9,1))
 	key(KEY_1)
@@ -278,7 +305,7 @@ func command(scene,mouse,code):
 	assert(matches.size()==1, "Expected one visible button for " + label)
 	var target = matches[0]
 	assert(not target.disabled)
-	assert(target.get_global_rect().end.x <= root.get_visible_rect().end.x)
+	assert(target.get_global_rect().end.x <= root.get_visible_rect().end.x, label + str(target.get_global_rect()))
 	var point = target.get_global_rect().get_center()
 	assert(root.get_visible_rect().has_point(point))
 	for down in [true,false]:

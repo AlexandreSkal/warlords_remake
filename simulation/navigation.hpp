@@ -43,9 +43,13 @@ inline bool clear(Point a, Point b, const Obstacles& obstacles) {
 
 // Search a half-unit lattice anchored at the current position. Take a
 // straight shortcut to the exact destination as soon as it becomes visible.
-inline Path search(Point start, Point goal, const Obstacles& obstacles, int step, int budget=100000) {
+// With a range, stop at the first point that close to the goal instead.
+inline Path search(Point start, Point goal, const Obstacles& obstacles, int step, int budget=100000, int range=0) {
     if (!inside(start) || !inside(goal)) return {};
-    if (clear(start,goal,obstacles)) return {goal};
+    auto arrived = [&](Point p) {
+        return range ? distance2(p,goal) <= square(range) : clear(p,goal,obstacles);
+    };
+    if (arrived(start)) return {range ? start : goal};
     std::map<Point,Point> parent{{start,start}};
     using Entry = std::pair<int64_t,Point>;
     std::priority_queue<Entry,std::vector<Entry>,std::greater<Entry>> open;
@@ -53,8 +57,9 @@ inline Path search(Point start, Point goal, const Obstacles& obstacles, int step
     while (!open.empty() && budget-- > 0) {
         auto current = open.top().second;
         open.pop();
-        if (clear(current,goal,obstacles)) {
-            Path path{goal};
+        if (arrived(current)) {
+            Path path;
+            if (!range) path.push_back(goal);
             while (current != start) {
                 path.push_front(current);
                 auto next = parent.at(current);
@@ -76,9 +81,9 @@ inline Path search(Point start, Point goal, const Obstacles& obstacles, int step
     return {};
 }
 
-inline Path route(Point start, Point goal, const Obstacles& obstacles) {
-    auto path = search(start,goal,obstacles,50);
-    if (path.empty()) path = search(start,goal,obstacles,25);
+inline Path route(Point start, Point goal, const Obstacles& obstacles, int range=0) {
+    auto path = search(start,goal,obstacles,50,100000,range);
+    if (path.empty()) path = search(start,goal,obstacles,25,100000,range);
     return path;
 }
 

@@ -129,6 +129,8 @@ changes hands.
   | X | Cathedral | 3 | Sirian, the Titan (Palace 5, one at a time) |
   | I | Library | 4 | White Mage, Red and Black Mage (Palace 5) |
   | R | Tower | 1 | holds four units |
+  | Y | Eyrie | 3 | Eagle, Pegasus (Eyrie 2), Dragon (Eyrie 3) |
+  | J | Wall | 1 | click for one section or drag a line |
 
 - Select a building and press 1, 2 or 3, or click, to train its units. Press P
   at the Palace for a Peasant. A gray button names what is missing.
@@ -136,6 +138,10 @@ changes hands.
   it. Right-click the site with a Peasant to resume.
 - Each building queues up to five recruits. Clear an exit if a finished recruit
   cannot leave. Enter resets all progress.
+
+Select the Eyrie and press U at Palace levels 4 and 5 to upgrade it.
+Hold Shift when releasing a wall drag to queue construction. Each valid
+section costs 20 gold and 40 stone. Blocked sections leave gaps.
 
 ## Towers
 

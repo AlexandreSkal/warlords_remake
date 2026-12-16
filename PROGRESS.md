@@ -26,8 +26,8 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083.
-  T085 awaits review. T086 is ready. T084, T087 and T088 await dependencies.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085.
+  T084, T086, T087 and T089 are ready. T088 awaits T084 and T087.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
@@ -36,6 +36,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| a0ac9d3 | T085 Eyrie, flying recruits, ranged pursuit and dragged walls verified after T082. |
 | b702bc9 | T082 Hero and Palace mine conversion, passive income, staffing and fog-aware depletion verified in Godot. |
 | T081 | Isolated scripted reference sessions with private Wine storage, display checks, hard-link protection and strict prefix scans. |
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
@@ -121,11 +122,11 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 Use the existing worktrees and branches:
 
-2. **T085** Rebase on main after T082, verify ground shooters against fliers over obstacles on screen and review.
-3. **T084** Human research and the Market, after T082 and T085.
-4. **T087** walking speed and sight of each unit, after T082 and T085.
-5. **T086** mine razing and the stock cap, after T082.
-5. **T088** special abilities (Terror, healing, spells), after T084 and T087.
+1. **T084** Human research and the Market.
+2. **T087** Walking speed and sight of each unit.
+3. **T086** Mine razing and the stock cap.
+4. **T088** Special abilities after T084 and T087.
+5. **T089** Ground placement, wall previews and deterministic geometry.
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 

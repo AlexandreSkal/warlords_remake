@@ -7,6 +7,8 @@ var deposits = []
 var status := Label.new()
 var map
 var ghost
+var wall_start = null
+var sections = []
 var placing = ""
 var focus := 0
 var upgrade_button: Button
@@ -16,7 +18,7 @@ var dock = preload("res://command_panel.gd").new()
 var palette = GridContainer.new()
 var build_actions = {} # Button by kind of building
 const BUILD_KEYS = {"barracks":KEY_B,"smithy":KEY_K,"archery range":KEY_E,"stables":KEY_H,
-	"market":KEY_M,"cathedral":KEY_X,"library":KEY_I,"tower":KEY_R}
+	"market":KEY_M,"cathedral":KEY_X,"library":KEY_I,"tower":KEY_R,"eyrie":KEY_Y,"wall":KEY_J}
 var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
 var unload_button: Button
@@ -24,7 +26,7 @@ var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
 const MODES = {KEY_G:"Aggressive",KEY_F:"Defensive",KEY_L:"Line",KEY_C:"Column"}
-const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
+const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral, Eyrie",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
 
 func panel():
 	var row = HBoxContainer.new()
@@ -62,13 +64,13 @@ func _ready():
 	dock.setup(self,status)
 	var footer = dock.actions
 	catalog = map.sim.catalog()
-	palette.columns = 4
-	palette.add_theme_constant_override("h_separation",6)
+	palette.columns = 5
+	palette.add_theme_constant_override("h_separation",2)
 	palette.add_theme_constant_override("v_separation",4)
 	footer.add_sibling(palette)
 	for kind in BUILD_KEYS:
 		build_actions[kind] = action_button(palette,"",begin.bind(kind))
-		build_actions[kind].add_theme_font_size_override("font_size",12)
+		build_actions[kind].add_theme_font_size_override("font_size",11)
 	unload_button = action_button(footer," N  Unload all ",unload)
 	for i in 4:
 		seats.append(action_button(footer,"",leave_seat.bind(i)))
@@ -258,12 +260,20 @@ func begin(kind):
 		return
 	var size = catalog[kind].radius / 2.0
 	ghost.scale = Vector3(size,1,size)
+	clear_sections()
 	placing = kind
 	ghost.visible = true
 	status.text = "Place " + kind + "  ·  Left click to build  ·  Esc to cancel"
 	preview(map.get_viewport().get_mouse_position())
 
+func clear_sections():
+	for section in sections:
+		section.free()
+	sections.clear()
+	wall_start = null
+
 func cancel():
+	clear_sections()
 	placing = ""
 	ghost.visible = false
 
@@ -273,6 +283,23 @@ func ground(point):
 func preview(point):
 	var p = ground(point)
 	if p == null:
+		return
+	if wall_start != null:
+		ghost.hide()
+		var line = map.sim.wall_line(wall_start.x,wall_start.y,roundi(p.x*100),roundi(p.z*100))
+		while sections.size() > line.size():
+			sections.pop_back().free()
+		for i in line.size():
+			if i == sections.size():
+				var section = ghost.duplicate()
+				section.material_override = ghost.material_override.duplicate()
+				map.add_child(section)
+				section.show()
+				sections.append(section)
+			var pos = line[i]
+			sections[i].position = Vector3(pos.x,12,pos.y)/100
+			var valid = map.sim.can_build(builder(),"wall",pos.x,pos.y)
+			sections[i].material_override.albedo_color = Color("34f7ae99" if valid else "ff435d99")
 		return
 	ghost.position = p + Vector3.UP * 0.12
 	var allowed = map.sim.can_build(builder(),placing,roundi(p.x*100),roundi(p.z*100))
@@ -315,7 +342,7 @@ func handle(event):
 		return false
 	if event is InputEventMouseMotion:
 		preview(event.position)
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and (event.pressed or wall_start != null):
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			cancel()
 			status.text = "Placement cancelled"
@@ -325,7 +352,16 @@ func handle(event):
 			if p != null:
 				var x = roundi(p.x*100)
 				var z = roundi(p.z*100)
-				placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(builder(),placing,x,z)
+				if placing == "wall":
+					if event.pressed:
+						wall_start = Vector2i(x,z)
+						preview(event.position)
+						return true
+					placed = map.sim.build_wall(map.selected_ids(),wall_start.x,wall_start.y,x,z,event.shift_pressed) > 0
+					clear_sections()
+					ghost.show()
+				else:
+					placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(builder(),placing,x,z)
 			if placed:
 				status.text = ("Build %s next" if event.shift_pressed else "Building %s") % placing
 				cancel()
@@ -372,7 +408,7 @@ func update_sites():
 	modes[KEY_F].set_pressed_no_signal(attacking==0)
 	modes[KEY_C].set_pressed_no_signal(column)
 	modes[KEY_L].set_pressed_no_signal(not column)
-	upgrade_button.visible = kind == "palace"
+	upgrade_button.visible = kind in ["palace","eyrie"]
 	convert_button.visible = claimer != 0
 	if claimer:
 		var busy = map.sim.converting(claimer)
@@ -383,7 +419,7 @@ func update_sites():
 		for row in recruits[site]:
 			row.button.visible = kind == site
 			if kind == site:
-				var lack = map.sim.missing(row.role)
+				var lack = map.sim.missing(row.role,focus)
 				var work = sites[focus]
 				row.button.text = row.label + (lack if lack else cost(row.price)) + " "
 				row.button.tooltip_text = "Requires " + lack if lack else ""
@@ -398,7 +434,7 @@ func update_sites():
 		badge.text = actor.get_meta("kind").capitalize()
 		var level = sites[id][3]
 		var remaining = sites[id][4]
-		if actor.get_meta("kind") == "palace":
+		if actor.get_meta("kind") in ["palace","eyrie"]:
 			badge.text += "  Lv %d" % level
 			if remaining:
 				badge.text += "  ·  %d%%" % percent(remaining,sites[id][5])
@@ -406,9 +442,15 @@ func update_sites():
 		if focus == id:
 			if upgrade_button.visible:
 				if status.text == "Upgrade started" and not remaining:
-					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
-				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0 or map.sim.converting(id)
-				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d\n%s " % [level+1,cost(map.sim.palace_levels()[level-1])]
+					status.text = "Upgrade complete" + ("  ·  " + str(UNLOCKS.get(level,"")) if kind == "palace" else "")
+				var levels = map.sim.upgrades(kind)
+				var maximum = level > levels.size()
+				var locked = not maximum and map.sim.level() < levels[level-1].palace
+				upgrade_button.disabled = maximum or map.sim.converting(id) or locked or remaining > 0 or sites[id][1] > 0 or ticks > 0
+				upgrade_button.text = " %s Lv %d  ·  Maximum " % [kind.capitalize(),level]
+				if not maximum:
+					var next = levels[level-1]
+					upgrade_button.text = " U  %s Lv %d\n%s " % [kind.capitalize(),level+1,"Palace Lv %d" % next.palace if locked else cost(next.price)]
 				if remaining:
 					upgrade_button.text = " Upgrading  ·  %d%% " % percent(remaining,sites[id][5])
 		if sites[id][1] > 0:
@@ -516,9 +558,9 @@ func resume_site(point, queued := false):
 
 func upgrade():
 	if not upgrade_button.visible or not focus:
-		status.text = "Select your Palace"
+		status.text = "Select your Palace or Eyrie"
 	elif upgrade_button.disabled:
-		status.text = "Maximum level or Palace busy"
+		status.text = "Upgrade unavailable for " + focused_kind().capitalize()
 	else:
 		status.text = "Upgrade started" if map.sim.upgrade(focus) else "Insufficient resources"
 	refresh()
@@ -535,9 +577,9 @@ func recruit(role):
 		status.text = "Select your " + site.capitalize()
 		return
 	var work = map.sim.sites()[focus]
-	var lack = map.sim.missing(role)
+	var lack = map.sim.missing(role,focus)
 	if work[4]:
-		status.text = "Palace upgrading"
+		status.text = site.capitalize() + " upgrading"
 	elif work[0]:
 		status.text = "Construction in progress"
 	elif work[1] >= 5:

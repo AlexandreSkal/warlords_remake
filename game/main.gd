@@ -132,7 +132,7 @@ func advance(elapsed_us: int):
 				highlight.visible = false
 			actor.name = str(row[0])
 			actors.add_child(actor)
-		actor.position = Vector3(row[2], 0, row[3])
+		actor.position = Vector3(row[2], actor.get_meta("altitude",0), row[3])
 		actor.set_meta("remembered", not row[8])
 
 		if row[6] > 0:
@@ -166,6 +166,8 @@ func position_bars():
 			var crowded = actors.get_child_count() > 25
 			bar.visible = not crowded or bar.value < bar.max_value
 		if bar:
+			if actor.get_meta("kind","") == "wall":
+				bar.visible = bar.value < bar.max_value
 			var small = actors.get_child_count() > 25 and not actor.has_meta("kind")
 			var width = clampf(scale_px * (1.2 if small else 2.0),12,40 if small else 76)
 			bar.size = Vector2(width,clampf(width/7,4,11))
@@ -189,7 +191,8 @@ func order_move(point: Vector2, queued := false):
 	var enemy = pick_unit(point, true)
 	if enemy:
 		var attack = sim.queue_attack if queued else sim.attack_group
-		attack.call(selected_ids(), int(str(enemy.name)))
+		if not attack.call(selected_ids(), int(str(enemy.name))) and enemy.has_meta("altitude"):
+			economy.status.text = "Cannot reach fliers"
 		return
 	if economy.resume_site(point,queued) or economy.shelter(point,queued) or economy.use_mine(point,queued):
 		return
@@ -244,7 +247,7 @@ func pick_unit(point: Vector2, enemy: bool):
 		if not actor.has_meta("enemy") or actor.get_meta("enemy") != enemy:
 			continue
 		var feet = camera.unproject_position(actor.position)
-		var head = camera.unproject_position(actor.position + Vector3.UP * (Models.bounds("tower").y if actor.get_meta("kind","") == "tower" else 1.9))
+		var head = camera.unproject_position(actor.position + Vector3.UP * (Models.bounds(actor.get_meta("kind")).y if actor.has_meta("kind") else 1.9))
 		var radius = camera.unproject_position(actor.position + camera.basis.x * (Models.bounds(actor.get_meta("kind")).x if actor.has_meta("kind") else 0.65)).distance_to(feet)
 		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point, feet, head))
 		if distance <= radius and distance < best:

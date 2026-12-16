@@ -150,7 +150,20 @@ static void attack_points_follow_a_visible_victim() {
     assert((w.waypoints(2).back() == nav::Point{800,-600}));
 }
 
+// A site placed where the builder of another meant to stand.
+static void the_way_to_a_site_can_change() {
+    auto w = camp();
+    assert(w.build(1,"barracks",600,0));
+    run(w,2);
+    w.schedule(w.tick()+1,{50,"unit",3,0});
+    w.schedule(w.tick()+1,{51,"unit",3,1});
+    w.schedule(w.tick()+1,{52,"unit",3,-1});
+    run(w,300);
+    assert(w.sites().at(4).construction == 0);
+}
+
 int main() {
+    the_way_to_a_site_can_change();
     attack_points_follow_a_visible_victim();
     build_then_walk();
     the_first_command_needs_no_shift();
