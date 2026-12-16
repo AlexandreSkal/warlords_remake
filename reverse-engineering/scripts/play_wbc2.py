@@ -17,6 +17,8 @@ import os
 import re
 import shutil
 import signal
+import socket
+import struct
 import subprocess
 import sys
 import time
@@ -83,8 +85,8 @@ def isolate(prefix):
 def private_display(text, owner):
     values = dict(line.split("=", 1) for line in text.splitlines() if "=" in line)
     display = values.get("DISPLAY")
-    # Only gamescope sets the second value, so a desktop session cannot pass.
-    if not display or "GAMESCOPE_WAYLAND_DISPLAY" not in values or display == owner:
+    # Screen also verifies the peer of the connected socket.
+    if not re.fullmatch(r":\d+", display or "") or "GAMESCOPE_WAYLAND_DISPLAY" not in values or display == owner:
         raise RuntimeError("No private display. Run start first.")
     return display
 
@@ -96,13 +98,30 @@ def environment():
                   "WINEDEBUG": "-all", "ALSA_CONFIG_PATH": str(PLAY / "asound.conf")}
 
 
+def identity(pid):
+    """Linux process ID, process group, session and start tick."""
+    fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+    return (pid, int(fields[2]), int(fields[3]), int(fields[19]))
+
+
 def running():
-    """The gamescope process group started by this tool, or None."""
     try:
-        pid = int(PID_FILE.read_text())
-        return pid if b"gamescope" in Path(f"/proc/{pid}/cmdline").read_bytes() else None
+        saved = tuple(map(int, PID_FILE.read_text().split()))
+        pid, group, session, _ = saved
+        if pid <= 1 or group != pid or session != pid or identity(pid) != saved:
+            return None
+        if Path(f"/proc/{pid}/exe").resolve().name != "gamescope":
+            return None
+        return pid
     except (OSError, ValueError):
         return None
+
+
+def verify_peer(connection, leader):
+    """Check the connected X socket, even if the display number was reused."""
+    peer, uid, _ = struct.unpack("3i", connection.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+    if uid != os.getuid() or identity(peer)[2] != leader or running() != leader:
+        raise RuntimeError("X server does not belong to this gamescope session")
 
 
 def start():
@@ -131,7 +150,7 @@ def start():
             ["gamescope", "--backend", "headless", "-W", "1024", "-H", "768", "-w", "1024", "-h", "768",
              "--", "bash", "-c", launch, "play", str(DISPLAY_FILE)],
             cwd=private_game, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
-    PID_FILE.write_text(str(process.pid))
+    PID_FILE.write_text(" ".join(map(str, identity(process.pid))))
     for _ in range(60):
         time.sleep(1)
         if process.poll() is not None:
@@ -146,12 +165,14 @@ def start():
 
 
 def stop():
-    if PREFIX.is_dir():
-        # Wine serves one prefix per server, so this ends only our game.
-        subprocess.run(["wineserver", "-k"], env=environment(), check=False, capture_output=True)
     pid = running()
     if pid:
-        os.killpg(pid, signal.SIGTERM)
+        descriptor = os.pidfd_open(pid)
+        try:
+            if running() == pid:
+                signal.pidfd_send_signal(descriptor, signal.SIGTERM)
+        finally:
+            os.close(descriptor)
     PID_FILE.unlink(missing_ok=True)
     DISPLAY_FILE.unlink(missing_ok=True)
 
@@ -161,8 +182,13 @@ class Screen:
         from Xlib import XK, X, display
         from Xlib.ext import xtest
         self.X, self.XK, self.xtest = X, XK, xtest
+        leader = running()
+        if not leader:
+            raise RuntimeError("No live private gamescope session")
         text = DISPLAY_FILE.read_text() if DISPLAY_FILE.is_file() else ""
         self.display = display.Display(private_display(text, os.environ.get("DISPLAY")))
+
+        verify_peer(self.display.display.socket, leader)
 
     def window(self):
         for child in self.display.screen().root.query_tree().children:

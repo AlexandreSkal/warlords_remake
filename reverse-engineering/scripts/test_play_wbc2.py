@@ -56,6 +56,15 @@ class IsolationTests(unittest.TestCase):
             self.assertFalse((users / "alice/AppData/link").is_symlink())
             self.assertFalse((prefix / "dosdevices/z:").exists())
 
+    def test_stale_display_file_cannot_authorize_a_connection(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "display"
+            path.write_text("DISPLAY=:9876\nGAMESCOPE_WAYLAND_DISPLAY=gamescope-0\n")
+            with patch.object(play, "DISPLAY_FILE", path), patch.object(play, "PID_FILE", path.parent / "absent"):
+                with self.assertRaises(RuntimeError):
+                    play.Screen()
+
     def test_only_the_private_display_receives_input(self):
         self.assertEqual(play.private_display("DISPLAY=:2\nGAMESCOPE_WAYLAND_DISPLAY=gamescope-0\n", ":0"), ":2")
         for text, owner in (("DISPLAY=:0\n", ":0"), ("DISPLAY=:1\n", ":0"), ("DISPLAY=:2\nGAMESCOPE_WAYLAND_DISPLAY=g\n", ":2"), ("", None)):

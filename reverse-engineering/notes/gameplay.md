@@ -21,7 +21,7 @@ and what is **inference**.
   the panel counts it. Nine were sent, eight entered, the ninth stayed outside.
 - Measured on a level 3 mine, from its stock:
   1 worker: 63 in 30.06 s (2.1/s). 8 workers: 480 in 120.07 s (4.0/s).
-- So each Peasant adds **0.25 per second**. The manual says 1 per 5 seconds,
+- Inference: eight workers average **0.25 per second** each above baseline. The single-worker measurement does not confirm a constant bonus. The manual says 1 per 5 seconds,
   which would give 3.6/s with eight and does not match.
 - Manual: a unit inside cannot be selected again, and dies if the mine is
   converted or destroyed.

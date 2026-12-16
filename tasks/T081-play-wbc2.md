@@ -1,7 +1,7 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: changes
+status: review
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T081-play-wbc2
@@ -62,3 +62,11 @@ Codex verified the inherited script, tests and gameplay notes and added tool doc
 3. play_wbc2.py:89–95,133–139 must verify process identity and group before stopping.
 
 Label the worker income estimate as inference.
+
+Codex revision 1. test_play_wbc2.py first failed on a modified external link
+and an attempted connection using stale display metadata. play_wbc2.py now
+isolates links and a game copy, verifies the live process and X socket peer,
+and signals the verified leader via pidfd. gameplay.md labels the worker
+estimate as inference. 29 tests OK (8 skipped). On pc-gamer a fresh prefix
+opened the game, Escape twice and a screenshot succeeded, and the process
+session was empty two seconds after stop.
