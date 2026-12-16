@@ -278,7 +278,25 @@ static void wall_limits() {
     for (const auto& [id,site] : queued.sites()) assert(!site.construction);
 }
 
+static void fliers_leave_ground_free() {
+    auto w = base();
+    w.schedule(w.tick()+1,{9,"unit",9,0,human_stats(Role::Eagle)});
+    w.step();
+    assert(w.can_build(2,"wall",900,0));
+    assert(w.build_wall({2},900,0,900,0)==1);
+    assert(!w.can_build(2,"wall",900,0));
+}
+
+static void wall_spacing() {
+    auto line = World::wall_line({0,0},{330,-440});
+    assert((line == std::vector<nav::Point>{{0,0},{66,-88},{132,-176},{198,-264},{264,-352},{330,-440}}));
+    assert((World::wall_line({0,0},{-156,156}) == std::vector<nav::Point>{{0,0},{-78,78},{-156,156}}));
+    assert(World::wall_line({0,0},{-155,155}).size()==2);
+}
+
 int main() {
+    wall_spacing();
+    fliers_leave_ground_free();
     levels();
     flight();
     who_reaches_the_sky();

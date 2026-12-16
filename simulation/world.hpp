@@ -1128,7 +1128,7 @@ public:
         nav::Point p{x,z};
         if (sight(team,p) == Sight::Unseen) return false;
         for (const auto& e : active)
-            if (nav::distance2(p,position(e)) < nav::square(type->body + (e.type == "unit" ? 55 : body(e)+1))) return false;
+            if ((e.type != "unit" || !flies(e.stats.role)) && nav::distance2(p,position(e)) < nav::square(type->body + (e.type == "unit" ? 55 : body(e)+1))) return false;
         for (auto tree : trees)
             if (nav::distance2(p,tree.center) < nav::square(type->body+98)) return false;
         for (const auto& [id,job] : jobs)
@@ -1432,12 +1432,25 @@ public:
 
     // Wall sections from one point towards another, close enough to touch.
     static std::vector<nav::Point> wall_line(nav::Point from, nav::Point to) {
-        const int64_t dx = to.x-from.x, dz = to.z-from.z;
-        const double length = std::sqrt(double(dx*dx+dz*dz));
-        std::vector<nav::Point> line;
-        for (int i=0; i*wall_step<=length; ++i)
-            line.push_back({from.x+int(std::lround(dx*i*wall_step/std::max(1.0,length))),
-                            from.z+int(std::lround(dz*i*wall_step/std::max(1.0,length)))});
+        // Bound drags outside the map before squaring the projection products.
+        const int64_t dx = int64_t(to.x)-from.x, dz = int64_t(to.z)-from.z;
+        if (std::abs(dx)>4*nav::limit || std::abs(dz)>4*nav::limit) return {};
+        const auto length2 = dx*dx + dz*dz;
+        std::vector<nav::Point> line{from};
+        for (int distance=wall_step; nav::square(distance)<=length2; distance+=wall_step) {
+            // Round each projection at its half-integer boundary without a square root.
+            auto offset = [&](int64_t delta) {
+                const auto scaled = nav::square(2*delta*distance);
+                int low=0, high=distance;
+                while (low<high) {
+                    int mid=(low+high)/2;
+                    if (scaled >= nav::square(2*mid+1)*length2) low=mid+1;
+                    else high=mid;
+                }
+                return delta<0 ? -low : low;
+            };
+            line.push_back({from.x+offset(dx),from.z+offset(dz)});
+        }
         return line;
     }
 

@@ -35,17 +35,23 @@ func _initialize():
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
 		await exercise_base(scene,mouse)
-		load_rich(scene)
+		load_rich(scene,{"stone":120})
 		click(MOUSE_BUTTON_LEFT,at(-3,1))
 		await command(scene,mouse,KEY_J)
 		var known = scene.sim.sites().keys()
 		for down in [true,false]:
 			var event = InputEventMouseButton.new()
 			event.button_index = MOUSE_BUTTON_LEFT
-			event.position = at(2 if down else 4.5,-4,0)
+			event.position = at(2 if down else 6,-4,0)
 			event.pressed = down
 			root.push_input(event,true)
 			scene.advance(100000)
+			if down:
+				scene.economy.preview(at(6,-4,0))
+				var sections = scene.economy.sections
+				assert(sections.size()==4)
+				assert(sections[2].material_override.albedo_color.g > 0.8)
+				assert(sections[3].material_override.albedo_color.g < 0.5)
 		var walls = scene.sim.sites().keys().filter(func(id): return id not in known)
 		assert(walls.size() == 3)
 		scene.advance(30000000)
