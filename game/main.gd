@@ -62,6 +62,8 @@ func reset():
 	box.hide()
 	for actor in actors.get_children():
 		actor.free()
+	for missile in markers.missiles.get_children():
+		missile.free()
 
 	groups.clear()
 	fog.refresh()
@@ -103,6 +105,7 @@ func advance(elapsed_us: int):
 	while remainder_us >= TICK_US:
 		remainder_us -= TICK_US
 		sim.step()
+		markers.shoot(sim.shots())
 		if sim.outcome() != "playing":
 			break
 	var alive = {}
@@ -173,6 +176,11 @@ func position_bars():
 
 func order_move(point: Vector2, queued := false):
 	if selected.is_empty():
+		if economy.focused_tower():
+			var target = pick_unit(point, true)
+			if target and sim.attack(economy.focus,int(str(target.name))):
+				economy.status.text = "Tower attacks this enemy"
+			return
 		if economy.focus and economy.site_at(point) == economy.focus:
 			economy.remove_flag()
 		elif economy.ground(point) != null:
@@ -183,7 +191,7 @@ func order_move(point: Vector2, queued := false):
 		var attack = sim.queue_attack if queued else sim.attack_group
 		attack.call(selected_ids(), int(str(enemy.name)))
 		return
-	if economy.resume_site(point,queued) or economy.gather(point,queued):
+	if economy.resume_site(point,queued) or economy.shelter(point,queued) or economy.gather(point,queued):
 		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target != null:
@@ -236,8 +244,8 @@ func pick_unit(point: Vector2, enemy: bool):
 		if not actor.has_meta("enemy") or actor.get_meta("enemy") != enemy:
 			continue
 		var feet = camera.unproject_position(actor.position)
-		var head = camera.unproject_position(actor.position + Vector3.UP * 1.9)
-		var radius = camera.unproject_position(actor.position + camera.basis.x * (1.6 if actor.has_meta("kind") else 0.65)).distance_to(feet)
+		var head = camera.unproject_position(actor.position + Vector3.UP * (Models.bounds("tower").y if actor.get_meta("kind","") == "tower" else 1.9))
+		var radius = camera.unproject_position(actor.position + camera.basis.x * (Models.bounds(actor.get_meta("kind")).x if actor.has_meta("kind") else 0.65)).distance_to(feet)
 		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point, feet, head))
 		if distance <= radius and distance < best:
 			picked = actor

@@ -77,7 +77,7 @@ func draw_crest():
 		crest.draw_rect(Rect2(c+Vector2(x-4,8-h),Vector2(8,h)),Color("ffdf99"))
 	crest.draw_line(c+Vector2(-15,12),c+Vector2(15,12),Color("ffdf99"),2)
 
-func describe(units,site,sites):
+func describe(units,site,sites,tower := {},crew := 0):
 	var hp = 0
 	var maximum = 0
 	for actor in ([site] if site else units):
@@ -92,6 +92,8 @@ func describe(units,site,sites):
 		details.text = "%d / %d HP" % [hp,maximum]
 		if data[1]:
 			details.text += "  ·  Q %d/5" % data[1]
+		if not tower.is_empty():
+			details.text += "  ·  Crew %d/4\nCombat %d  ·  Damage %d" % [crew,tower.combat,tower.damage]
 	elif units.size():
 		heading.text = units[0].get_meta("role") if units.size()==1 else "%d units" % units.size()
 		details.text = "%d / %d HP" % [hp,maximum]

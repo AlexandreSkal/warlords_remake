@@ -1,6 +1,6 @@
 CXXFLAGS = -std=c++20 -Wall -Wextra -Werror
 .PHONY: test
-test: crowd progression core fixture navigation combat economy match humans vision waypoints queue
+test: crowd progression core fixture navigation combat economy match humans vision waypoints queue towers
 
 core:
 	mkdir -p build
@@ -72,3 +72,9 @@ queue:
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) queue_test.cpp -o build/queue_test
 	./build/queue_test
+
+.PHONY: towers
+towers:
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) tower_test.cpp -o build/tower_test
+	./build/tower_test

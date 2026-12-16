@@ -122,6 +122,18 @@ building and recruit.
 - Each site queues up to five recruits, three seconds each. Clear an exit
   if a completed recruit cannot spawn. Enter resets all progress.
 
+## Towers
+
+With a Peasant selected, press R for a Tower: 350 gold, 250 stone and ten
+seconds of work. It shoots the nearest enemy in sight and in range.
+
+- Select it to see its range as a yellow circle. Right-click an enemy to make
+  it the preferred target.
+- Select units and right-click the tower to send them in, up to four. Each one
+  adds the bonus from the WBC2 manual. A spellcaster changes the missile.
+- Press N to send everyone out, or click one unit's button. The crew of a
+  destroyed tower ends up on its ground, unharmed.
+
 ## Skirmish
 
 Both sides play Humans with provisional models. Only Peasants can gather or

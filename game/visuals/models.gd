@@ -23,6 +23,10 @@ static func block(parent, size, pos, color):
 	mesh.size = size
 	return part(parent, mesh, pos, color)
 
+# Height and half width of a building's clickable shape.
+static func bounds(kind) -> Vector2:
+	return Vector2(0.95,3.3) if kind == "tower" else Vector2(1.6,2.1)
+
 static func create(kind, enemy := false, role := "Knight"):
 	var root = Node3D.new()
 	if kind == "unit":
@@ -48,9 +52,10 @@ static func create(kind, enemy := false, role := "Knight"):
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
 		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
 		block(root, Vector3(0.47,0.55,0.13), Vector3(0.32,0.85,0.31), "b72436" if enemy else "126088")
-	elif kind in ["barracks","shrine","palace"]:
+	elif kind in ["barracks","shrine","palace","tower"]:
 		root.set_meta("kind",kind)
-		ring(root,1.95,1.8,0.24,Vector3.ZERO,"776455")
+		if kind != "tower":
+			ring(root,1.95,1.8,0.24,Vector3.ZERO,"776455")
 		if kind == "palace":
 			var roof_color = "af374b" if enemy else "255b9b"
 			block(root,Vector3(2.5,1.9,2.1),Vector3.UP*1.1,"e7cc98")
@@ -71,6 +76,19 @@ static func create(kind, enemy := false, role := "Knight"):
 				roof.rotation.x = side*0.55
 				block(root,Vector3(0.2,1.68,0.2),Vector3(side*1.18,1,1),"654537")
 			block(root,Vector3(0.85,1.3,0.14),Vector3(0,0.87,1.01),"563740")
+		elif kind == "tower":
+			ring(root,1.0,0.92,0.22,Vector3.ZERO,"776455")
+			ring(root,0.8,0.66,2.3,Vector3.UP*0.2,"e2c795",8)
+			ring(root,0.7,0.95,0.3,Vector3.UP*2.4,"b99a6c",8)
+			for i in 8:
+				var merlon = block(root,Vector3(0.36,0.34,0.2),Vector3(0,2.86,0.82).rotated(Vector3.UP,i*TAU/8),"ffe2ae")
+				merlon.rotation.y = i*TAU/8
+			block(root,Vector3(0.46,0.85,0.14),Vector3(0,0.62,0.76),"563740")
+			for i in 4:
+				var slit = block(root,Vector3(0.12,0.42,0.1),Vector3(0,1.75,0.69).rotated(Vector3.UP,i*TAU/4),"493443")
+				slit.rotation.y = i*TAU/4
+			ring(root,0.05,0.05,1.5,Vector3.UP*2.6,"694029")
+			block(root,Vector3(0.72,0.4,0.06),Vector3(0.36,3.85,0),"af374b" if enemy else "255b9b")
 		else:
 			ring(root,1.58,1.45,0.45,Vector3.UP*0.24,"e9d4ba",8)
 			for i in 6:
@@ -82,7 +100,7 @@ static func create(kind, enemy := false, role := "Knight"):
 		badge.name = "Badge"
 		badge.add_to_group("labels")
 		badge.text = kind.capitalize()
-		badge.position.y = 4.2 if kind == "palace" else 3.25
+		badge.position.y = 4.2 if kind in ["palace","tower"] else 3.25
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true
 		badge.pixel_size = 0.0018
