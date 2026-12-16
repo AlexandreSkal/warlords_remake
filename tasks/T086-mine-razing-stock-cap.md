@@ -1,7 +1,7 @@
 ---
 id: T086
 title: Mine depletion, razing and the stock cap
-status: changes
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T086-mine-razing
@@ -93,3 +93,10 @@ to convert. An exhausted mine that is razed never returns.
 
 Clean 018bb23 passed game/verify.sh, Hub unit 119, e2e twice 119, content
 validation and encoding checks.
+
+### Revision 1 (Codex)
+
+simulation/mine_test.cpp:373 failed when the preview turned valid for unseen
+ruins. simulation/world.hpp uses remembered mine footprints for previews
+and checks actual ground before payment. The test now builds only after
+scouting. game/verify.sh, Hub 119 unit, 119 e2e and content validation passed.

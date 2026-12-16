@@ -1129,8 +1129,11 @@ public:
             if (nav::distance2(p,tree.center) < nav::square(type->body+98)) return false;
         for (const auto& [id,job] : jobs)
             if (nav::distance2(p,job.spot) < nav::square(type->body+55)) return false;
-        for (const auto& node : nodes)
-            if (node.present() && nav::distance2(p,node.location) < nav::square(type->body+98)) return false;
+        for (const auto& node : nodes) {
+            if (nav::distance2(p,node.location) >= nav::square(type->body+98)) continue;
+            auto view = sight(team,node.location)==Sight::Visible ? node.state() : node.remembered(team);
+            if (view.hp || view.rebuilding) return false;
+        }
         return true;
     }
 
@@ -1190,6 +1193,9 @@ private:
     // Pay for a site and put it on the map. Returns its id, or 0.
     int place(int builder, const std::string& kind, int x, int z, int team) {
         if (!can_build(builder,kind,x,z,team) || approach(builder,{x,z},building_type(kind)->body).empty()) return 0;
+        // A footprint near the fog boundary may overlap an undiscovered mine.
+        for (const auto& node : nodes)
+            if (node.present() && nav::distance2({x,z},node.location) < nav::square(building_type(kind)->body+98)) return 0;
         pay(building_type(kind)->price,team);
         int id = int(next_id++);
         Entity site{id,kind,0,0};

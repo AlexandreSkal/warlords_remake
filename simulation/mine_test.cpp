@@ -354,7 +354,31 @@ static void multiple_attackers_share_the_approach() {
     assert(!w.deposits()[0].hp);
 }
 
+static void hidden_ruins_do_not_change_the_preview() {
+    World w;
+    w.enable_fog();
+    w.credit("gold",100);
+    w.credit("stone",100);
+    w.schedule(1,person(1,-5,0,Role::Peasant));
+    auto enemy = person(2,5,0,Role::Squire,2);
+    enemy.stats.damage=500;
+    w.schedule(1,enemy);
+    w.add_deposit("gold",{0,0},10);
+    w.step();
+    assert(w.move_to(1,-1800,0));
+    run(w,150);
+    assert(w.sight(1,{0,0})==Sight::Explored && !w.can_build(1,"barracks",0,0));
+    assert(w.attack_mine(2,0,2));
+    run(w,40);
+    assert(!w.deposits()[0].present() && !w.can_build(1,"barracks",0,0));
+    assert(!w.build(1,"barracks",0,0));
+    assert(w.move_to(1,-500,0));
+    run(w,150);
+    assert(w.can_build(1,"barracks",0,0) && w.build(1,"barracks",0,0));
+}
+
 int main() {
+    hidden_ruins_do_not_change_the_preview();
     an_unseen_rebuild_stays_unknown();
     multiple_attackers_share_the_approach();
     ruins_return_only_with_stock();
