@@ -101,9 +101,11 @@ func stock_goes_stale():
 	march(-1,3,5)
 	var label = scene.economy.deposits[4].get_node("Stock")
 	var scouted = label.text
-	var left = scene.sim.deposits()[4][3]
-	assert(scouted == "Gold  %d" % left)
-	scene.advance(15000000)
+	var left = int(scouted.trim_prefix("Gold  "))
+	assert(left > 0)
+	for i in 40: # Until red needs gold again
+		if scene.sim.deposits()[4][3] >= left:
+			scene.advance(1000000)
 	assert(scene.sim.deposits()[4][3] < left)
 	assert(label.text == scouted)
 

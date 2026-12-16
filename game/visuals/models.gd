@@ -25,11 +25,15 @@ static func block(parent, size, pos, color):
 
 # Height and half width of a building's clickable shape.
 static func bounds(kind) -> Vector2:
-	return Vector2(0.95,3.3) if kind == "tower" else Vector2(1.6,2.1)
+	if kind == "tower":
+		return Vector2(0.95,3.3)
+	return Vector2(1.2 if kind in ["archery range","library"] else 1.6,2.1)
 
 static func create(kind, enemy := false, role := "Knight"):
 	var root = Node3D.new()
-	if kind == "unit":
+	if kind == "unit" and role in ["Catapult","Sirian"]:
+		load("res://visuals/humans.gd").giant(root,enemy,role)
+	elif kind == "unit":
 		ring(root, 0.54, 0.54, 0.09, Vector3.ZERO, "edba60")
 		for x in [-0.16, 0.16]:
 			block(root, Vector3(0.22,0.45,0.32), Vector3(x,0.3,0), "473442")
@@ -42,6 +46,9 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.37,0.12,0.34,Vector3.UP*1.58,"edb952")
 			block(root,Vector3(0.42,0.45,0.34),Vector3(0,0.85,-0.37),"855033")
 			return root
+		if role in ["Pikeman","Squire"]:
+			load("res://visuals/humans.gd").equip(root,enemy,role)
+			return root
 		if role == "Knight Lord":
 			ring(root,0.4,0.43,0.2,Vector3.UP*1.58,"ffce52",8)
 		elif role == "Mercenary":
@@ -52,9 +59,10 @@ static func create(kind, enemy := false, role := "Knight"):
 		ring(root, 0.1, 0.05, 0.2, Vector3.UP * 1.73, "ffc469")
 		block(root, Vector3(0.58,0.67,0.12), Vector3(0.32,0.85,0.3), "ffc469")
 		block(root, Vector3(0.47,0.55,0.13), Vector3(0.32,0.85,0.31), "b72436" if enemy else "126088")
-	elif kind in ["barracks","shrine","palace","tower"]:
+		load("res://visuals/humans.gd").equip(root,enemy,role)
+	elif kind != "building":
 		root.set_meta("kind",kind)
-		if kind != "tower":
+		if kind in ["palace","barracks"]:
 			ring(root,1.95,1.8,0.24,Vector3.ZERO,"776455")
 		if kind == "palace":
 			var roof_color = "af374b" if enemy else "255b9b"
@@ -90,17 +98,12 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.05,0.05,1.5,Vector3.UP*2.6,"694029")
 			block(root,Vector3(0.72,0.4,0.06),Vector3(0.36,3.85,0),"af374b" if enemy else "255b9b")
 		else:
-			ring(root,1.58,1.45,0.45,Vector3.UP*0.24,"e9d4ba",8)
-			for i in 6:
-				var pos = Vector3(1.18,0.69,0).rotated(Vector3.UP,i*TAU/6)
-				ring(root,0.22,0.16,1.28,pos,"f0cd90",8)
-			ring(root,0.16,0.66,0.75,Vector3.UP*1.04,"8546bf",6)
-			ring(root,0.66,0,1.45,Vector3.UP*1.79,"e54966" if enemy else "c187fc",6)
+			load("res://visuals/humans.gd").raise(root,enemy,kind)
 		var badge = Label3D.new()
 		badge.name = "Badge"
 		badge.add_to_group("labels")
 		badge.text = kind.capitalize()
-		badge.position.y = 4.2 if kind in ["palace","tower"] else 3.25
+		badge.position.y = {"palace":4.2,"tower":4.2,"cathedral":4.6,"library":3.6}.get(kind,3.25)
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true
 		badge.pixel_size = 0.0018

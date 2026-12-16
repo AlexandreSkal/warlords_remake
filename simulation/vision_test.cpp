@@ -43,8 +43,8 @@ static void fog_hides_units_and_remembers_buildings() {
     w.schedule(1,{1,"unit",0,0});
     w.schedule(1,{2,"unit",20,5,{2}});
     w.schedule(1,{3,"palace",20,0,{2}});
-    w.credit("gold",40,2);
-    w.credit("stone",20,2);
+    w.credit("gold",300,2);
+    w.credit("stone",100,2);
     w.step();
     auto view = w.view(1);
     assert(spot(view,1) && spot(view,1)->visible);
@@ -60,7 +60,7 @@ static void fog_hides_units_and_remembers_buildings() {
     assert(w.move_to(1,-1000,0));
     run(w,200);
     assert(w.upgrade(3,2));
-    run(w,100);
+    run(w,160);
     view = w.view(1);
     assert(!spot(view,2));
     assert(spot(view,3) && !spot(view,3)->visible);
@@ -157,8 +157,8 @@ static void red_searches_for_hidden_enemies() {
 static void sites_need_explored_ground() {
     World w;
     w.enable_fog();
-    w.credit("gold",50);
-    w.credit("stone",30);
+    w.credit("gold",100);
+    w.credit("stone",100);
     w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
     w.step();
     assert(!w.can_build(1,"barracks",2000,0));

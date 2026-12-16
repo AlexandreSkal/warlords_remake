@@ -19,8 +19,8 @@ static World camp() {
     w.schedule(1,{2,"unit",0,-6});
     w.schedule(1,{3,"unit",8,-6,{2,30,1,20,210}});
     w.add_deposit("gold",{-800,0},20);
-    w.credit("gold",100);
-    w.credit("stone",60);
+    w.credit("gold",200);
+    w.credit("stone",200);
     w.step();
     return w;
 }
@@ -48,7 +48,7 @@ static void the_first_command_needs_no_shift() {
 static void sites_are_paid_at_once_and_built_in_turn() {
     auto w = camp();
     assert(w.queue_move({1},0,600));
-    assert(w.queue_build({1},"barracks",600,600) && w.queue_build({1},"shrine",600,0));
+    assert(w.queue_build({1},"barracks",600,600) && w.queue_build({1},"smithy",600,0));
     assert(w.balance("gold") == 0 && w.balance("stone") == 0 && w.sites().size() == 2);
     assert(!w.queue_build({1},"barracks",1200,0));
     assert(!w.queue_build({2},"barracks",1200,0));
@@ -62,7 +62,7 @@ static void sites_are_paid_at_once_and_built_in_turn() {
 
 static void a_direct_order_drops_the_rest() {
     auto w = camp();
-    assert(w.queue_build({1},"barracks",600,0) && w.queue_build({1},"shrine",600,600));
+    assert(w.queue_build({1},"barracks",600,0) && w.queue_build({1},"smithy",600,600));
     run(w,60);
     assert(w.move_group({1},0,-300));
     run(w,200);

@@ -12,10 +12,11 @@ protected:
     static void _bind_methods() {
         ClassDB::bind_method(D_METHOD("resume_build", "builder", "id"), &WarlordsSimulation::resume_build);
         ClassDB::bind_method(D_METHOD("upgrade","id"), &WarlordsSimulation::upgrade);
-        ClassDB::bind_method(D_METHOD("advanced","id","tier"), &WarlordsSimulation::advanced);
         ClassDB::bind_method(D_METHOD("level"), &WarlordsSimulation::level);
-        ClassDB::bind_method(D_METHOD("train", "id"), &WarlordsSimulation::train);
-        ClassDB::bind_method(D_METHOD("train_peasant", "id"), &WarlordsSimulation::train_peasant);
+        ClassDB::bind_method(D_METHOD("recruit", "id", "role"), &WarlordsSimulation::recruit);
+        ClassDB::bind_method(D_METHOD("missing", "role"), &WarlordsSimulation::missing);
+        ClassDB::bind_method(D_METHOD("recruits"), &WarlordsSimulation::recruits);
+        ClassDB::bind_method(D_METHOD("palace_levels"), &WarlordsSimulation::palace_prices);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
@@ -124,8 +125,8 @@ public:
         Dictionary result;
         for (const auto& type : human_buildings) {
             Dictionary entry;
-            entry["gold"] = type.gold;
-            entry["stone"] = type.stone;
+            entry["price"] = price(type.price);
+            entry["palace"] = type.palace;
             entry["ticks"] = type.ticks;
             entry["radius"] = type.body / 100.0;
             result[type.kind] = entry;
@@ -166,7 +167,7 @@ public:
     Dictionary sites() const {
         Dictionary result;
         for (const auto& [id,site] : world.sites())
-            result[id] = Array::make(site.construction,site.queued(),site.remaining,site.level,site.upgrading);
+            result[id] = Array::make(site.construction,site.queued(),site.remaining,site.level,site.upgrading,world.duration(id));
         return result;
     }
 
@@ -185,10 +186,46 @@ public:
     }
     bool resume_build(int builder, int id) { return world.resume(builder,id); }
     bool upgrade(int id) { return world.upgrade(id); }
-    bool advanced(int id,int tier) { return world.train_advanced(id,tier); }
     int level() const { return world.level(1); }
-    bool train(int id) { return world.train(id); }
-    bool train_peasant(int id) { return world.train_peasant(id); }
+
+    static const RecruitType* recruit_named(const String& role) {
+        for (const auto& type : human_recruits) if (role == role_name(type.role)) return &type;
+        return nullptr;
+    }
+    bool recruit(int id, const String& role) {
+        const auto* type = recruit_named(role);
+        return type && world.recruit(id,type->role);
+    }
+    // What blue still lacks for a unit, or an empty string.
+    String missing(const String& role) const {
+        const auto* type = recruit_named(role);
+        return type ? String(world.missing(type->role).c_str()) : String("Unknown unit");
+    }
+    static Dictionary price(const Price& cost) {
+        Dictionary result;
+        result["gold"] = cost.gold;
+        result["metal"] = cost.metal;
+        result["crystal"] = cost.crystal;
+        result["stone"] = cost.stone;
+        return result;
+    }
+    Array recruits() const {
+        Array rows;
+        for (const auto& type : human_recruits) {
+            Dictionary entry;
+            entry["role"] = role_name(type.role);
+            entry["site"] = type.site;
+            entry["price"] = price(type.price);
+            rows.push_back(entry);
+        }
+        return rows;
+    }
+    // Prices of Palace levels 2 to 5.
+    Array palace_prices() const {
+        Array rows;
+        for (const auto& next : palace_levels) rows.push_back(price(next.price));
+        return rows;
+    }
 
     bool attack(int id, int victim) { return world.attack(id,victim); }
     bool move_to(int id, int x100, int z100) { return world.move_to(id, x100, z100); }

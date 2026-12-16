@@ -23,6 +23,7 @@ func _ready():
 		button.tooltip_text = "Press %d to select, twice to centre" % slot
 
 func refresh():
+	offset_bottom = -battlefield.economy.dock.get_parent().size.y - 16
 	var current = battlefield.selected.map(func(actor): return int(str(actor.name)))
 	if battlefield.economy.focus:
 		current = [battlefield.economy.focus]
@@ -52,8 +53,8 @@ func handle(event) -> bool:
 		save(slot,[])
 	elif event.shift_pressed:
 		save(slot,living(slot))
-	elif slot in battlefield.economy.UNLOCKS and battlefield.economy.recruiting():
-		return false # 2 through 5 recruit at a barracks or shrine
+	elif battlefield.economy.recruiting(slot):
+		return false # Digits recruit in a selected building
 	else:
 		recall(slot)
 	return true

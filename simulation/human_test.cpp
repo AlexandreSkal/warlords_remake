@@ -10,8 +10,8 @@ int main() {
     w.step();
     assert(!w.gather(1,0) && !w.gather(3,0));
     assert(w.gather(2,0));
-    w.credit("gold",50);
-    w.credit("stone",30);
+    w.credit("gold",100);
+    w.credit("stone",100);
     assert(!w.build(1,"barracks",600,500));
     assert(!w.build(3,"barracks",600,500));
     assert(w.build(2,"barracks",600,500));
@@ -34,18 +34,18 @@ int main() {
     w.step();
     assert(!w.gather(2,0));
     assert(w.gather(2,0,2));
-    for (int i=0;i<140;++i) w.step();
-    assert(w.balance("gold") == 0 && w.balance("gold",2) == 60);
-    w.credit("stone",30,2);
-    w.credit("metal",10,2);
+    for (int i=0;i<260;++i) w.step();
+    assert(w.balance("gold") == 0 && w.balance("gold",2) == 100);
+    w.credit("stone",100,2);
+    w.credit("metal",30,2);
     assert(!w.build(2,"barracks",0,0));
     assert(w.build(2,"barracks",0,0,2));
     for (int i=0;i<120;++i) w.step();
-    assert(!w.train(3) && !w.train(3,2));
-    w.credit("gold",10,2);
-    assert(w.train(3,2));
+    assert(!w.recruit(3,Role::Pikeman) && !w.recruit(3,Role::Pikeman,2));
+    w.credit("metal",10,2);
+    assert(w.recruit(3,Role::Pikeman,2));
     for (int i=0;i<60;++i) w.step();
-    assert(w.snapshot().back().stats.team == 2 && w.snapshot().back().stats.role == Role::Knight);
+    assert(w.snapshot().back().stats.team == 2 && w.snapshot().back().stats.role == Role::Pikeman);
     assert(w.balance("gold",2) == 0 && w.balance("metal",2) == 0);
 
     w.reset();
@@ -60,17 +60,13 @@ int main() {
     for (int i=0;i<100;++i) w.step();
     assert(w.balance("gold",2)>0 && w.balance("gold")==80);
     for (int i=0;i<1650;++i) w.step();
-    int knights=0, mages=0;
-    for (auto& e : w.snapshot()) {
-        if (e.type != "unit" || e.stats.team != 2) continue;
-        knights += e.stats.role == Role::Knight;
-        mages += e.stats.role == Role::BlackMage;
-    }
-    assert(w.sites().size()==2 && knights>=1 && mages>=1);
-    int paid = knights + mages;
-    for (auto& [id,site] : w.sites()) paid += site.queued();
-    assert(500-w.deposits()[0].left == 100 + paid*20 + w.balance("gold",2));
-    assert(500-w.deposits()[1].left == 60 + w.balance("stone",2));
+    int pikemen = 0;
+    for (auto& e : w.snapshot()) pikemen += e.stats.team == 2 && e.stats.role == Role::Pikeman;
+    assert(w.sites().size()==1 && pikemen>=4);
+    for (auto& [id,site] : w.sites()) pikemen += site.queued();
+    assert(500-w.deposits()[0].left == 100 + w.balance("gold",2));
+    assert(500-w.deposits()[1].left == 100 + w.balance("stone",2));
+    assert(500-w.deposits()[2].left == 40*pikemen + w.balance("metal",2));
     assert(w.balance("gold")==80);
     for (int i=0;i<500;++i) w.step();
     assert(w.outcome()=="defeat");
@@ -79,26 +75,26 @@ int main() {
     w.reset();
     w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
     w.step();
-    w.credit("gold",80);
-    w.credit("stone",30);
-    w.credit("metal",10);
+    w.credit("gold",120);
+    w.credit("stone",100);
+    w.credit("metal",40);
     w.add_deposit("gold",{700,0},100);
     assert(w.build(1,"barracks",300,0));
     for (int i=0;i<80;++i) w.step();
     w.schedule(w.tick()+1,{3,"palace",-5,0});
     w.step();
-    assert(!w.train_peasant(2) && w.train(2));
-    assert(!w.train(3) && !w.train_peasant(3,2) && w.train_peasant(3));
-    assert(!w.train_peasant(2) && w.balance("gold")==0);
+    assert(!w.recruit(2,Role::Peasant) && w.recruit(2,Role::Pikeman));
+    assert(!w.recruit(3,Role::Pikeman) && !w.recruit(3,Role::Peasant,2) && w.recruit(3,Role::Peasant));
+    assert(!w.recruit(2,Role::Peasant) && w.balance("gold")==0);
     for (int i=0;i<120;++i) w.step();
-    assert(w.snapshot()[3].stats.role == Role::Knight);
+    assert(w.snapshot()[3].stats.role == Role::Pikeman);
     assert(w.snapshot()[4].stats.role == Role::Peasant);
-    const auto& knight = w.snapshot()[3];
+    const auto& pikeman = w.snapshot()[3];
     const auto& peasant = w.snapshot()[4];
-    assert(peasant.hp < knight.hp && peasant.stats.damage < knight.stats.damage);
+    assert(peasant.hp < pikeman.hp && peasant.stats.damage < pikeman.stats.damage);
     assert(!w.gather(4,0) && w.gather(5,0));
 
-    // Losing the worker while a shrine is underway must not strand the site.
+    // Losing the worker while a site is underway must not strand the site.
     w.reset();
     w.start_match(3000);
     w.schedule(1,{1,"unit",-10,0,{1,100,100,20,3000}});
@@ -108,24 +104,24 @@ int main() {
     w.add_deposit("stone",{1600,-500},500);
     w.add_deposit("metal",{1600,500},500);
     w.add_deposit("crystal",{800,500},500);
-    for (int i=0;i<1500 && w.sites().size()<3;++i) w.step();
-    assert(w.sites().size()==3 && w.attack(1,2));
+    for (int i=0;i<1500 && w.sites().size()<2;++i) w.step();
+    assert(w.sites().size()==2 && w.attack(1,2));
     w.step();
-    assert(w.balance("gold",2)>=10);
+    assert(w.balance("gold",2)>=20);
     int before = w.balance("gold",2);
     for (int i=0;i<20;++i) w.step();
-    assert(w.balance("gold",2)==before-10 && w.sites().at(3).queued()==1);
+    assert(w.balance("gold",2)==before-20 && w.sites().at(3).queued()==1);
     for (int i=0;i<600;++i) w.step();
     int workers=0;
     for (auto& unit : w.snapshot())
         if (unit.stats.role==Role::Peasant && unit.id!=2) ++workers;
     assert(workers==1 && !w.sites().rbegin()->second.construction);
-    assert(w.deposits()[3].left<500);
+    assert(w.deposits()[2].left<500);
 
     // A Peasant is idle unless it walks, gathers or builds.
     w.reset();
-    w.credit("gold",50);
-    w.credit("stone",30);
+    w.credit("gold",100);
+    w.credit("stone",100);
     w.add_deposit("gold",{400,0},10);
     w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
     w.schedule(1,{2,"unit",0,5,{2,100,20,20,210,Role::Peasant}});

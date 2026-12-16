@@ -45,7 +45,7 @@ static void construction() {
     assert(w.sites().at(10).construction && look(w,9)->hp==10000);
     run(w,200);
     assert(!w.sites().at(10).construction && look(w,9)->hp<10000);
-    assert(!w.train(10) && !w.train_peasant(10) && !w.upgrade(10));
+    assert(!w.recruit(10,Role::Pikeman) && !w.upgrade(10));
 }
 
 // Thinner than a barracks, so it fits closer to its neighbours.

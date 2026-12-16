@@ -96,8 +96,8 @@ inline World load_scene(const std::string& text, bool play_match = true) {
             };
             const auto name = row.get("name","Knight");
             int index = 0;
-            while (index <= int(Role::KnightLord) && name != role_name(Role(index))) ++index;
-            if (index > int(Role::KnightLord)) throw std::invalid_argument("Unknown Human unit name");
+            while (index <= role_count-1 && name != role_name(Role(index))) ++index;
+            if (index > role_count-1) throw std::invalid_argument("Unknown Human unit name");
             stats.role = Role(index);
             stats = human_stats(stats.role);
             stats.team = stat("team",stats.team);

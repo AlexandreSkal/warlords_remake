@@ -2,13 +2,21 @@
 #include <algorithm>
 #include <cstdint>
 
-enum class Role { Knight, Peasant, BlackMage, Mercenary, RedMage, WhiteMage, KnightLord };
+enum class Role { Knight, Peasant, BlackMage, Mercenary, RedMage, WhiteMage, KnightLord,
+                  Pikeman, Squire, Catapult, Sirian };
+inline constexpr int role_count = 11;
 inline const char* role_name(Role role) {
-    constexpr const char* names[] = {"Knight","Peasant","Black Mage","Mercenary","Red Mage","White Mage","Knight Lord"};
+    constexpr const char* names[] = {"Knight","Peasant","Black Mage","Mercenary","Red Mage","White Mage","Knight Lord",
+                                     "Pikeman","Squire","Catapult","Sirian"};
     return names[int(role)];
 }
 
-enum class DamageType { Piercing, Crushing, Slashing, Fire, Magic };
+// Pure damage ignores armor.
+enum class DamageType { Piercing, Crushing, Slashing, Fire, Magic, Pure };
+
+inline bool cavalry(Role role) {
+    return role == Role::Mercenary || role == Role::Knight || role == Role::KnightLord;
+}
 
 struct Stats {
     int team = 1, max_hp = 100, damage = 20, period = 20, range100 = 210;
@@ -22,14 +30,19 @@ struct Stats {
 };
 
 inline Stats human_stats(Role role) {
-    // AHBX, AHGB and AHDX. Keep the prototype cooldown and map scale.
+    // Reference records AHBX to ASCA. One missile tile is 75 hundredths. Cooldown
+    // and speed are prototype values.
     using enum DamageType;
     if (role == Role::Peasant) return {1,10,5,20,210,role,1,1,1,1,1,1,Piercing};
     if (role == Role::BlackMage) return {1,120,40,20,450,role,10,1,1,4,1,1,Magic,true};
     if (role == Role::Mercenary) return {1,120,20,20,210,role,9,2,2,2,2,2,Slashing};
     if (role == Role::RedMage) return {1,100,35,20,600,role,10,1,1,4,1,5,Fire,true};
-    if (role == Role::WhiteMage) return {1,120,40,20,450,role,10,2,2,4,2,2,Magic,true};
-    if (role == Role::KnightLord) return {1,220,40,20,210,role,16,3,4,2,3,3,Slashing};
+    if (role == Role::WhiteMage) return {1,100,25,20,450,role,10,2,2,4,2,2,Magic,true};
+    if (role == Role::KnightLord) return {1,220,40,20,210,role,16,4,4,2,4,3,Slashing};
+    if (role == Role::Pikeman) return {1,40,10,20,210,role,7,2,2,2,2,2,Piercing};
+    if (role == Role::Squire) return {1,30,8,20,450,role,2,1,1,2,1,2,Piercing,true};
+    if (role == Role::Catapult) return {1,50,60,20,1050,role,10,3,3,1,2,0,Crushing,true};
+    if (role == Role::Sirian) return {1,850,140,20,210,role,35,6,7,6,7,6,Pure};
     return {1,150,30,20,210,role,11,3,4,2,3,3,Slashing};
 }
 
@@ -39,7 +52,7 @@ inline int armor_against(const Stats& s, DamageType type) {
     case DamageType::Crushing: return s.crushing;
     case DamageType::Slashing: return s.slashing;
     case DamageType::Fire: return s.fire;
-    case DamageType::Magic: break;
+    case DamageType::Magic: case DamageType::Pure: break;
     }
     return s.magic;
 }
@@ -60,6 +73,7 @@ inline constexpr int armor_percent[] = {150,120,100,80,60,50,40,30,20};
 inline int64_t strike_damage(const Stats& a, const Stats& b, int roll, bool adjacent=false) {
     if (!a.combat) return a.damage;
     int64_t damage = a.damage;
+    if (a.role == Role::Pikeman && cavalry(b.role)) damage *= 3;
     if (a.missile) {
         // Halved at point blank. No elevation or weather modifiers.
         if (roll > missile_odds[std::clamp(adjacent ? a.combat/2 : a.combat,0,25)]) return 0;
@@ -70,6 +84,7 @@ inline int64_t strike_damage(const Stats& a, const Stats& b, int roll, bool adja
         else if (roll > odds[3]) damage = 1;
         else if (roll > odds[2]) damage /= 2;
     }
+    if (a.type == DamageType::Pure) return std::max<int64_t>(1,damage);
     const int armor = armor_against(b,a.type);
     return armor >= 9 ? 0 : std::max<int64_t>(1,damage*armor_percent[armor]/100);
 }
@@ -78,9 +93,11 @@ inline int64_t strike_damage(const Stats& a, const Stats& b, int roll, bool adja
 struct Support { int speed, combat, damage, range; };
 inline Support tower_support(Role role) {
     switch (role) {
-    case Role::Peasant: return {1,3,0,0};
+    case Role::Peasant: case Role::Pikeman: return {1,3,0,0};
+    case Role::Squire: return {0,0,10,1};
     case Role::Knight: case Role::Mercenary: case Role::KnightLord: return {2,6,0,0};
     case Role::BlackMage: case Role::RedMage: case Role::WhiteMage: return {0,0,20,1};
+    case Role::Catapult: case Role::Sirian: break; // Too large
     }
     return {};
 }

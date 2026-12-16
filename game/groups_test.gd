@@ -63,7 +63,7 @@ func keys_save_and_recall():
 	key(KEY_1)
 	assert(selection() == [1])
 	assert(scene.actors.get_node("1/Selected").visible and not scene.actors.get_node("2/Selected").visible)
-	assert(scene.economy.build_actions[0].visible)
+	assert(scene.economy.palette.visible)
 	key(KEY_0)
 	assert(selection() == [2])
 	# Shift adds to a group. An empty group leaves the selection alone.
@@ -78,7 +78,7 @@ func keys_save_and_recall():
 	assert(selection() == [])
 
 func buildings_join_groups():
-	start({"\"gold\": 80":"\"gold\": 700","\"stone\": 30":"\"stone\": 300","\"metal\": 20":"\"metal\": 60"})
+	start({"\"gold\": 80":"\"gold\": 700","\"stone\": 30":"\"stone\": 300","\"metal\": 20":"\"metal\": 80"})
 	assert(scene.sim.build(1,"barracks",200,-200))
 	scene.advance(7500000)
 	pick(2)
@@ -90,19 +90,19 @@ func buildings_join_groups():
 	assert(scene.economy.focus == 8)
 	key(KEY_2,true)
 	# A recalled Palace takes its own commands.
+	key(KEY_3)
 	key(KEY_1)
 	assert(scene.economy.focus == 6 and scene.economy.upgrade_button.visible)
 	key(KEY_U)
-	scene.advance(5050000)
+	scene.advance(8050000)
 	assert(scene.sim.level() == 2)
-	# From the Palace or troops, 2 recalls. At the barracks, 2 recruits.
+	# From the Palace or troops, digits recall. At the barracks, 1 and 2 recruit.
 	key(KEY_2)
 	assert(scene.economy.focus == 8 and scene.sim.sites()[8][1] == 0)
-	key(KEY_2)
-	assert(scene.sim.sites()[8][1] == 1)
-	key(KEY_3)
-	assert(scene.economy.focus == 8)
 	key(KEY_1)
+	assert(scene.sim.sites()[8][1] == 1)
+	key(KEY_2)
+	assert(scene.economy.focus == 8)
 	key(KEY_3)
 	assert(selection() == [2] and scene.economy.focus == 0)
 
@@ -126,7 +126,10 @@ func double_press_centres():
 	key(KEY_5)
 	key(KEY_4)
 	assert(scene.camera.position == away)
-	await create_timer(0.5).timeout
+	# A SceneTree timer may count one long frame as the wait, so watch the clock.
+	var pressed = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - pressed < 400:
+		await process_frame
 	key(KEY_4)
 	assert(scene.camera.position == away)
 
@@ -173,8 +176,8 @@ func bar_shows_groups():
 func idle_peasants_are_found(by_mouse):
 	start({"\"gold\": 80":"\"gold\": 90"})
 	var button = scene.economy.idle_button
-	assert(scene.sim.train_peasant(6))
-	scene.advance(3100000)
+	assert(scene.sim.recruit(6,"Peasant"))
+	scene.advance(3400000)
 	await process_frame
 	await process_frame
 	assert(button.is_visible_in_tree() and button.text.contains("2"))
@@ -215,7 +218,7 @@ func minimap_takes_orders():
 	assert(scene.camera.position == camera_before and selection() == [2])
 
 func recall_ends_placement():
-	start()
+	start({"\"gold\": 80":"\"gold\": 100","\"stone\": 30":"\"stone\": 100"})
 	pick(2)
 	key(KEY_1,true)
 	pick(1)

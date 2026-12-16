@@ -31,7 +31,7 @@ int main() {
     assert(w.attack(1,4));
     w.step();
     assert(w.outcome() == "victory");
-    assert(!w.move_group({1},0,100) && !w.build(1,"shrine",-500,0));
+    assert(!w.move_group({1},0,100) && !w.build(1,"smithy",-500,0));
     w.reset();
     w.start_match(2);
     w.schedule(1,{1,"unit",0,0,{1,20,20,20,210}});
@@ -45,10 +45,10 @@ int main() {
     w.start_match(2);
     w.schedule(1,{1,"palace",0,0});
     w.schedule(1,{2,"unit",8,0,{2,100,250,20,210}});
-    w.credit("gold",10);
+    w.credit("gold",20);
     w.step();
     assert(w.outcome()=="playing" && w.snapshot()[0].hp==500);
-    assert(w.train_peasant(1));
+    assert(w.recruit(1,Role::Peasant));
     for(int i=0;i<40;++i) w.step();
     assert(w.snapshot()[0].hp==250 && w.snapshot()[1].x100>=257);
     for(int i=0;i<18;++i) w.step();

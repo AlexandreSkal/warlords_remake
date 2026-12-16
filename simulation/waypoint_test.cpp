@@ -37,8 +37,8 @@ static World trio() {
     w.schedule(1,{3,"unit",0,4,{1,100,20,20,210,Role::Peasant}});
     w.schedule(1,{4,"unit",12,-12,{2,5000,1,20,210}});
     w.add_deposit("gold",{-800,0},100);
-    w.credit("gold",50);
-    w.credit("stone",30);
+    w.credit("gold",100);
+    w.credit("stone",100);
     w.step();
     assert(w.queue_move({1,2,3},1000,0) && w.queue_move({1,2,3},1000,1000));
     return w;
@@ -130,21 +130,21 @@ static void recruits_walk_to_the_flag() {
     assert(w.rally(1,800,500));
     assert((*w.sites().at(1).rally == nav::Point{800,500}));
     assert(!w.rally(2,800,500) && !w.rally(3,800,500) && !w.rally(99,0,0));
-    assert(w.train_peasant(1) && w.train_peasant(1));
-    run(w,60);
+    assert(w.recruit(1,Role::Peasant) && w.recruit(1,Role::Peasant));
+    run(w,66);
     assert((w.waypoints(4) == Points{{800,500}}));
     run(w,160);
     // The second recruit finds room next to the first.
     assert(at(w,4,{800,500},200) && at(w,5,{800,500},300));
     assert(w.clear_rally(1) && !w.sites().at(1).rally);
-    assert(w.train_peasant(1));
+    assert(w.recruit(1,Role::Peasant));
     run(w,80);
     assert(at(w,6,{0,300}));
 }
 
 static void peasants_gather_at_a_flagged_deposit() {
     auto w = town();
-    assert(w.rally(1,-1000,0) && w.train_peasant(1));
+    assert(w.rally(1,-1000,0) && w.recruit(1,Role::Peasant));
     const auto before = w.balance("gold");
     run(w,180);
     assert(w.balance("gold") > before && w.idle_peasants(1).empty());
@@ -154,7 +154,7 @@ static void peasants_gather_at_a_flagged_deposit() {
 static void flags_anywhere_are_safe() {
     auto w = town();
     for (int x=-3600;x<=3600;x+=200) w.add_tree({x,-2000});
-    assert(w.rally(1,0,-3000) && w.train_peasant(1));
+    assert(w.rally(1,0,-3000) && w.recruit(1,Role::Peasant));
     run(w,80);
     assert(unit(w,4) && at(w,4,{0,300}));
     assert(w.rally(1,9000,0) && (*w.sites().at(1).rally == nav::Point{3600,0}));
