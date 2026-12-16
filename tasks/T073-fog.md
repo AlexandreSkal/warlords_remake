@@ -1,14 +1,14 @@
 ---
 id: T073
 title: Add visibility and explored terrain
-status: todo
-implementer: codex       # set by the active profile
-reviewer: codex
-branch: codex/T073-fog
+status: in-progress
+implementer: claude      # owner asked for Claude directly, 2026-12-15
+reviewer: claude
+branch: claude/T073-fog
 depends_on: []
 area: [simulation, gameplay]
 scope: [game/**, simulation/**, content/prototype/**]
-validation: [manual]
+validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
 attempts: 0

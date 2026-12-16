@@ -1,11 +1,14 @@
 #pragma once
 #include "navigation.hpp"
+#include "vision.hpp"
 #include <algorithm>
 #include <cstdlib>
 #include <cstdint>
 #include <map>
 #include <deque>
+#include <optional>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include "human_combat.hpp"
@@ -45,6 +48,12 @@ struct Site {
     std::deque<Role> queue;
     int remaining = 0;
     int queued() const { return int(queue.size()); }
+};
+
+// An entity as one team knows it. Out of sight, it is a memory of a building.
+struct Sighting {
+    Entity entity;
+    bool visible;
 };
 
 class World {
@@ -146,6 +155,38 @@ class World {
         return nav::distance2(position(a),position(b)) <= nav::square(int64_t(a.stats.range100) + (b.type == "unit" ? 0 : 147));
     }
 
+    bool fog = false;
+    std::map<int,Vision> visions{{1,{}},{2,{}}};
+
+    std::map<int,std::map<int,Entity>> memories;
+
+    bool sees(int team, const Entity& e) const {
+        return e.stats.team == team || sight(team,position(e)) == Sight::Visible;
+    }
+
+    bool knows(int team, const Entity& e) const {
+        if (sees(team,e)) return true;
+        auto known = memories.find(team);
+        return known != memories.end() && known->second.contains(e.id);
+    }
+
+    void observe() {
+        if (!fog) return;
+        for (auto& [team,vision] : visions) {
+            vision.advance(tick_);
+            for (const auto& e : active)
+                if (e.stats.team == team && (e.type == "unit" || buildings.contains(e.id)))
+                    vision.reveal(position(e),e.type == "unit" ? 1000 : 1200);
+            auto& known = memories[team];
+            std::erase_if(known,[&](const auto& entry) {
+                return vision.at(position(entry.second)) == Sight::Visible;
+            });
+            for (const auto& e : active)
+                if (buildings.contains(e.id) && e.stats.team != team && sees(team,e))
+                    known.insert_or_assign(e.id,e);
+        }
+    }
+
     uint64_t attack_tick = 0;
     std::string result = "playing";
 
@@ -164,6 +205,7 @@ class World {
 
     // The opposing camp is anchored to its first Peasant's starting position.
     nav::Point camp{};
+    std::optional<nav::Point> blue_start;
     int recruits_ordered = 0;
 
     bool supply(int id, const std::string& kind, int needed) {
@@ -253,7 +295,7 @@ class World {
             int closest = 0;
             int64_t best = 1200*1200+1;
             for (const auto& other : active) {
-                if (other.type!="unit" || other.stats.team!=2) continue;
+                if (other.type!="unit" || other.stats.team!=2 || !sees(1,other)) continue;
                 auto distance = nav::distance2(position(unit),position(other));
                 if (distance < best) { best=distance; closest=other.id; }
             }
@@ -265,30 +307,67 @@ class World {
         if (!attack_tick || tick_ < attack_tick || (tick_-attack_tick)%10) return;
         for (const auto& enemy : active) {
             if (enemy.type != "unit" || enemy.stats.team != 2 || enemy.stats.role == Role::Peasant) continue;
-            std::vector<std::pair<int64_t,int>> candidates;
-            for (const auto& ally : active) {
-                if ((ally.type == "unit" || buildings.contains(ally.id)) && ally.stats.team == 1)
-                    candidates.emplace_back(nav::distance2(position(enemy),position(ally)),ally.id);
+            if (!engage(enemy) && !targets.contains(enemy.id) && !orders.contains(enemy.id))
+                scout(enemy);
+        }
+    }
+
+    // Attack the nearest reachable enemy that red knows about.
+    bool engage(const Entity& enemy) {
+        std::vector<std::pair<int64_t,int>> candidates;
+        for (const auto& ally : active) {
+            if ((ally.type == "unit" || buildings.contains(ally.id)) && ally.stats.team == 1 && knows(2,ally))
+                candidates.emplace_back(nav::distance2(position(enemy),position(ally)),ally.id);
+        }
+        std::sort(candidates.begin(),candidates.end());
+        for (auto [distance,id] : candidates) {
+            auto goal = position(*find(id));
+            if (distance > nav::square(enemy.stats.range100)) {
+                auto blocked = obstacles();
+                std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
+                if (nav::route(position(enemy),goal,blocked).empty()) continue;
             }
-            std::sort(candidates.begin(),candidates.end());
-            for (auto [distance,id] : candidates) {
-                auto goal = position(*find(id));
-                if (distance > nav::square(enemy.stats.range100)) {
-                    auto blocked = obstacles();
-                    std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
-                    if (nav::route(position(enemy),goal,blocked).empty()) continue;
-                }
-                if (!targets.contains(enemy.id) || targets.at(enemy.id) != id)
-                    attack(enemy.id,id);
-                break;
-            }
+            if (!targets.contains(enemy.id) || targets.at(enemy.id) != id)
+                attack(enemy.id,id);
+            return true;
+        }
+        return false;
+    }
+
+    // Starting positions are public. Beyond them, revisit the stalest ground.
+    void scout(const Entity& unit) {
+        if (!fog) return;
+        const auto& vision = visions.at(unit.stats.team);
+        std::vector<std::tuple<uint64_t,int64_t,nav::Point>> stops;
+        auto consider = [&](nav::Point p) {
+            stops.emplace_back(vision.last_seen(p),nav::distance2(position(unit),p),p);
+        };
+        if (blue_start && !vision.last_seen(*blue_start)) consider(*blue_start);
+        else
+            // Stops 12 units apart overlap within a unit's sight.
+            for (int x=-3000; x<=3000; x+=1200)
+                for (int z=-3000; z<=3000; z+=1200) consider({x,z});
+        std::sort(stops.begin(),stops.end());
+        for (const auto& [seen,distance,goal] : stops) {
+            auto blocked = obstacles();
+            std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
+            auto path = nav::route(position(unit),goal,blocked);
+            if (path.empty()) continue;
+            orders[unit.id] = std::move(path);
+            return;
         }
     }
 
     void pursue() {
+        // Out of sight, finish the walk to the last known position and give up.
+        std::erase_if(targets,[&](const auto& pair) {
+            const int team = find(pair.first)->stats.team;
+            return !knows(team,*find(pair.second)) && !orders.contains(pair.first);
+        });
         for (auto [id,victim] : targets) {
             auto& a = *find(id);
             auto& b = *find(victim);
+            if (!knows(a.stats.team,b)) continue;
             if (in_range(a,b)) {
                 orders.erase(id);
                 continue;
@@ -535,6 +614,7 @@ public:
             balance("stone",team) < 30 || next_id > INT32_MAX ||
             x < 200-nav::limit || x > nav::limit-200 || z < 200-nav::limit || z > nav::limit-200) return false;
         nav::Point p{x,z};
+        if (sight(team,p) == Sight::Unseen) return false;
         for (const auto& e : active)
             if (nav::distance2(p,position(e)) < nav::square(e.type == "unit" ? 257 : 405)) return false;
         for (auto tree : trees)
@@ -660,7 +740,7 @@ public:
         auto* a = find(id);
         auto* b = find(victim);
         if (!a || !b || a->type != "unit" || (b->type != "unit" && !buildings.contains(victim)) ||
-            a->stats.team == b->stats.team) return false;
+            a->stats.team == b->stats.team || !knows(a->stats.team,*b)) return false;
         orders.erase(id);
         jobs.erase(id); stop_building(id);
         a->auto_target = automatic;
@@ -889,10 +969,29 @@ public:
                 spawn.z100 = free.slots.front().z;
             }
             if (spawn.stats.team == 2 && spawn.stats.role == Role::Peasant) camp = position(spawn);
+            if (spawn.stats.team == 1 && (!blue_start || spawn.type == "palace")) blue_start = position(spawn);
             if (spawn.type == "palace") buildings[spawn.id].construction = 0;
             active.push_back(spawn);
         }
+        observe();
         resolve_match();
+    }
+
+    // Without fog every team sees the whole map, for sandbox and isolated tests.
+    void enable_fog() { fog = true; }
+    Sight sight(int team, nav::Point p) const {
+        return fog ? visions.at(team).at(p) : Sight::Visible;
+    }
+
+    // What a team may know. Clients and AI read this, never the raw snapshot.
+    std::vector<Sighting> view(int team) const {
+        std::vector<Sighting> result;
+        for (const auto& e : active)
+            if (sees(team,e)) result.push_back({e,true});
+        if (auto known = memories.find(team); known != memories.end())
+            for (const auto& [id,e] : known->second)
+                if (sight(team,position(e)) != Sight::Visible) result.push_back({e,false});
+        return result;
     }
 
     const std::vector<Entity>& snapshot() const { return active; }
