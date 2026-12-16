@@ -116,7 +116,20 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Suggested next work: compare multiple match seeds and investigate unresolved missile modifiers.
+Handed over to Codex on 2026-12-15 (the owner is saving Claude tokens). Each
+task file says what is left. Use the existing worktrees and branches:
+
+1. **T081** script that plays WBC2, with notes: nearly done. Left: README and
+   AGENTS mentions, review, merge. Branch `claude/T081-play-wbc2`.
+2. **T082** leveled mines and the Hero: about two thirds done. Six files in
+   `game/` hold conflict markers and two simulation suites fail. Branch
+   `claude/T082-mines-hero`.
+3. **T085** Eyrie with fliers, and walls: started by another Claude session in
+   `../warlords-T085`, uncommitted. Check that the session has stopped first.
+4. **T084** Human research and the Market, after T082 and T085.
+5. **T086** mine razing and the stock cap, after T082.
+
+After those: compare multiple match seeds and investigate unresolved missile modifiers.
 
 Other backlog items
 
