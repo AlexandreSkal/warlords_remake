@@ -75,3 +75,18 @@ Findings: `notes/xcr-format.md`, `notes/units.md`, `notes/buildings.md`,
 2. Locate the in-game spell table in the executable.
 3. Resolve the open points in `notes/combat.md` and `notes/heroes.md`.
 4. Decode `.rle` sprites (visual reference only).
+
+## Scripted play sessions
+
+Use Wine, gamescope, python-xlib and Pillow on pc-gamer. From the project
+root with the game copy in place, skip the intro with two Escape presses.
+
+```sh
+python reverse-engineering/scripts/play_wbc2.py start
+python reverse-engineering/scripts/play_wbc2.py do key Escape wait 2 key Escape wait 2 shot menu
+python reverse-engineering/scripts/play_wbc2.py stop
+```
+
+The script uses a private headless display. Its prefix, logs, saves and
+screenshots live under `reverse-engineering/extracted/play/`. See
+[gameplay observations](notes/gameplay.md) for mine and worker measurements.

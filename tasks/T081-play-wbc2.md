@@ -1,7 +1,7 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: todo
+status: review
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T081-play-wbc2
@@ -34,8 +34,8 @@ or saves.
 
 ## Acceptance checks
 
-- [ ] Unit tests for command parsing, prefix isolation and the display check.
-- [ ] A skirmish is played from the script, with mines, conversion and workers observed.
+- [x] Unit tests for command parsing, prefix isolation and the display check.
+- [x] A skirmish is played from the script, with mines, conversion and workers observed.
 
 ## Implementer report
 
@@ -50,5 +50,7 @@ Left:
 1. Mention the tool and the note in `reverse-engineering/README.md`, and the
    tool in `AGENTS.md`. After `start`, the intro still plays: send Escape twice.
 2. Review, merge, update `PROGRESS.md`, push.
+
+Codex verified the inherited script, tests and gameplay notes and added tool documentation to AGENTS.md and reverse-engineering/README.md. No behavior changes. python -m unittest ran 27 tests, OK (skipped=8). Manual evidence comes from the two recorded skirmishes.
 
 ## Review

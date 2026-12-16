@@ -80,6 +80,7 @@ Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
 
 - Ghidra 12.2 (`/opt/ghidra`), REA 7.0.0 as MCP server `rea` (config in
   `~/.config/rea/rea.json`, uses JDK 27).
+- Scripted reference sessions: `reverse-engineering/scripts/play_wbc2.py` uses headless gamescope and a dedicated Wine prefix. See `reverse-engineering/README.md`.
 - Node 26 (Hub), Python 3 + Pillow (scripts), ImageMagick, poppler.
 - Playwright (Hub e2e, `npm run test:e2e` in `hub/`); browsers in
   `~/.cache/ms-playwright`. `npx playwright install` hangs on this machine;
