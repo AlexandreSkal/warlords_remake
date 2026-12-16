@@ -23,7 +23,7 @@ func _initialize():
 		quit(1)
 		return
 	sim.step()
-	assert(is_equal_approx(sim.snapshot()[0][2], -2.85))
+	assert(is_equal_approx(sim.snapshot()[0][2], -2.89))
 	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))
 	sim.step()
 	assert(not sim.attack(2,4)) # Hidden by fog

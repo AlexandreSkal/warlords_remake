@@ -1,7 +1,7 @@
 ---
 id: T087
 title: Walking speed and sight of each Human unit
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T087-unit-speed-sight
@@ -42,10 +42,18 @@ if it keeps the order.
 
 ## Acceptance checks
 
-- [ ] Simulation tests that failed first: pace, sight and a mixed group.
-- [ ] `make -C simulation crowd` still passes, also with slow units in a gate.
-- [ ] `game/verify.sh` passes.
+- [x] Simulation tests that failed first: pace, sight and a mixed group.
+- [x] `make -C simulation crowd` still passes, also with slow units in a gate.
+- [x] `game/verify.sh` passes.
 
 ## Implementer report
+
+simulation/vision_test.cpp failed on mixed pace and the short sight boundary.
+simulation/crowd_test.cpp stalled at 18/0 with 100 Catapults. Added compressed
+speeds (9–18) and sight (9/10/12/14/16) in simulation/human_combat.hpp,
+applied them in simulation/world.hpp with speed-based gate spacing and
+documented both in simulation/README.md. Updated travel expectations in
+simulation/eyrie_test.cpp and game/{scenario,fog,waypoints}_test.gd.
+Crowd passed (slow crossing 3827 ticks). Full game/verify.sh passed.
 
 ## Review

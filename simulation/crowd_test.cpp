@@ -117,13 +117,13 @@ static void late_order() {
         if(before[i].stats.team==1 && before[i].x100>0) assert(w.snapshot()[i].x100>=before[i].x100);
 }
 
-static void crossing(bool vertical,int delay=0,int opening=300,bool block_destination=false) {
+static void crossing(bool vertical,int delay=0,int opening=300,bool block_destination=false,Role role=Role::Knight) {
     World w;
     std::vector<int> groups[2];
     for(int z=opening;z<=3600;z+=200)
         for(int side:{-1,1}) w.add_tree(vertical ? nav::Point{side*z,0} : nav::Point{0,side*z});
     for(int i=0;i<50;++i) for(int side:{0,1}) {
-        auto stats=human_stats(Role::Knight);
+        auto stats=human_stats(role);
         stats.team=side+1;
         int id=1+i+50*side;
         int x=(side?1:-1)*(10+2*(i/10)), z=-9+2*(i%10);
@@ -215,4 +215,4 @@ static void whole_army() {
     for(const auto& e:w.snapshot()) assert(w.waypoints(e.id).empty() && e.x100>-1200);
 }
 
-int main() { whole_army(); diagonal_crossing(); crossing(false,0,210); crossing(false,0,210,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
+int main() { crossing(false,0,210,false,Role::Catapult); whole_army(); diagonal_crossing(); crossing(false,0,210); crossing(false,0,210,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }

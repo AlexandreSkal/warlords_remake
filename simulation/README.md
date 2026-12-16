@@ -16,7 +16,8 @@ Loading returns a new World only after all rows validate.
 Use move_to(id, x100, z100) for an active unit. Targets and snapshot fields
 x100 and z100 use hundredths of a world unit. The adapter converts snapshots
 back to world units. New orders replace the destination before the next step.
-Speed is approximately 15 hundredths per tick using an integer distance estimate.
+Human speeds use compressed reference ranks from 9 to 18 hundredths per tick.
+Untyped actors keep 15. Diagonal movement uses an integer distance estimate.
 
 ## Navigation
 
@@ -138,8 +139,9 @@ orders until reset. The prototype starts both teams on tick one.
 The scenario's boolean fog field turns on fog of war. Without it, or with
 load_scene(text,false), every team sees the whole map. Each team keeps a
 72 by 72 grid of one-unit cells with the last tick each was in sight, so a
-cell is Unseen, Explored or Visible. Units see 10 world units and buildings
-12. These are prototype values: the WBC2 view range is still unmapped.
+cell is Unseen, Explored or Visible. Short, average, long, very long and extreme sight use 9, 10, 12, 14 and 16
+world units respectively. Buildings see
+12. The distances are prototype values.
 Terrain does not block sight.
 
 sight(team, point) reads the grid. view(team) lists what a team may know:
@@ -159,7 +161,8 @@ The crowd suite sends two opposing formations of 50 through a tree wall
 with a single opening, first horizontally and then vertically. Explicit
 movement orders isolate navigation from attack behavior. A separate
 battle enables combat in the same opening. The two-way planner stages
-large converging orders on right-hand paths with 16 ticks of headway.
+large converging orders on right-hand paths with 240 hundredths of headway,
+rounded up to whole ticks at the preceding unit’s pace.
 It recognizes aligned edges on cardinal and 45-degree routes with clear exit flanks.
 Single-file traffic waits until the preceding formation reaches the exit flank.
 Other geography falls back to ordinary navigation. A formation that has
