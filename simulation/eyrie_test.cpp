@@ -287,7 +287,15 @@ static void fliers_leave_ground_free() {
     assert(!w.can_build(2,"wall",900,0));
 }
 
+static void wall_spacing() {
+    auto line = World::wall_line({0,0},{330,-440});
+    assert((line == std::vector<nav::Point>{{0,0},{66,-88},{132,-176},{198,-264},{264,-352},{330,-440}}));
+    assert((World::wall_line({0,0},{-156,156}) == std::vector<nav::Point>{{0,0},{-78,78},{-156,156}}));
+    assert(World::wall_line({0,0},{-155,155}).size()==2);
+}
+
 int main() {
+    wall_spacing();
     fliers_leave_ground_free();
     levels();
     flight();
