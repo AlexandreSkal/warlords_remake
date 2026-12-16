@@ -1,9 +1,9 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: in-progress
-implementer: claude      # session opened by the owner, 2026-12-15
-reviewer: claude
+status: todo
+implementer: codex       # started by Claude, handed over 2026-12-15
+reviewer: codex
 branch: claude/T081-play-wbc2
 depends_on: []
 area: [infra, docs]
@@ -38,5 +38,17 @@ or saves.
 - [ ] A skirmish is played from the script, with mines, conversion and workers observed.
 
 ## Implementer report
+
+Handoff, 2026-12-15. Continue on the existing branch and worktree.
+
+Done: `scripts/play_wbc2.py` (`start`, `do`, `stop`), its four passing unit
+tests, and `notes/gameplay.md`. Two skirmishes were played with it. The game is
+stopped.
+
+Left:
+
+1. Mention the tool and the note in `reverse-engineering/README.md`, and the
+   tool in `AGENTS.md`. After `start`, the intro still plays: send Escape twice.
+2. Review, merge, update `PROGRESS.md`, push.
 
 ## Review

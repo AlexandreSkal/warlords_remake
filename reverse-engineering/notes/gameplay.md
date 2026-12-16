@@ -1,0 +1,46 @@
+# Gameplay observed in WBC2
+
+Played with `scripts/play_wbc2.py` on 2026-12-15 (Human skirmish, two matches).
+Each section separates what was **observed**, what the **manual or data** says
+and what is **inference**.
+
+## Mines
+
+- Data (`Help.cfg`): level 1, 2 and 3 mines pay 0.5, 1 and 2 per second.
+  Hits 400, 500, 600. Names: Gold Mine, Ore Mine, Quarry, Crystal Mine.
+- Observed: the gold and ore mines inspected were level 3 with a stock of 15000.
+  Stocks of levels 1 and 2 were not observed. Right-click on a neutral mine
+  attacks it; converting is a separate order.
+- Manual: mines cannot be built, only converted. Razing one gives a one-time
+  boost. Stock cap: 500, plus 500 per Keep level. (Observed: income stopped at
+  a cap of 1000.)
+
+## Builders inside a mine
+
+- Observed: right-click with a Peasant on an own mine; it disappears inside and
+  the panel counts it. Nine were sent, eight entered, the ninth stayed outside.
+- Measured on a level 3 mine, from its stock:
+  1 worker: 63 in 30.06 s (2.1/s). 8 workers: 480 in 120.07 s (4.0/s).
+- So each Peasant adds **0.25 per second**. The manual says 1 per 5 seconds,
+  which would give 3.6/s with eight and does not match.
+- Manual: a unit inside cannot be selected again, and dies if the mine is
+  converted or destroyed.
+
+## Conversion
+
+- Manual: Heroes, Generals, the Phoenix and the Keep convert. The Keep covers a
+  wide area, is slow and can do nothing else meanwhile.
+- Data (`Conversion.txt`): seconds by Conversion skill: 1=80, 5=48, 10=33,
+  20=22, 30=12. A level 1 Human hero has skill 10.
+- Observed: flag button or Ctrl+C, progress shown as a percentage. One order
+  took every mine in range (gold, stone and crystal together). An ore mine the
+  hero had attacked before was not taken; the cause is unknown.
+
+## Skirmish start
+
+- Observed: one hero, some towers, no Palace, 300 of each resource, army limit
+  11, and mines of the four kinds around the start.
+- Hero level 1: 300 hits, combat 10, speed 10, damage 20+1, view 10.
+- Palace 100 gold + 100 stone, about 60 s. Peasant 20 gold, 25 s.
+- Keys: Esc stop, M move, A attack, P patrol, G guard, Ctrl+C convert,
+  S spellbook, B build, K buy units and skills, X rally point, E repair.
