@@ -13,8 +13,8 @@ critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Specify the one-time razing payout and its recipient. The manual gives no amount.
 ---
 
 ## Goal

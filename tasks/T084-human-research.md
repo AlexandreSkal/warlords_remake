@@ -13,8 +13,8 @@ critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Choose the resource exchange rate for Market Trade. Help.cfg describes the swap without a rate.
 ---
 
 ## Goal
