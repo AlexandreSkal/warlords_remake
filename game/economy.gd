@@ -26,7 +26,7 @@ var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
 const MODES = {KEY_G:"Aggressive",KEY_F:"Defensive",KEY_L:"Line",KEY_C:"Column"}
-const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
+const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral, Eyrie",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
 
 func panel():
 	var row = HBoxContainer.new()

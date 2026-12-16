@@ -58,6 +58,7 @@ static void levels() {
     assert(w.recruit(3,Role::Pegasus) && !w.recruit(3,Role::Dragon));
     run(w,160);
     assert(look(w,5)->stats.role==Role::Pegasus);
+    assert(look(w,4)->x100 != look(w,5)->x100 || look(w,4)->z100 != look(w,5)->z100);
     assert(!w.upgrade(3));
     grow(w,5);
     assert(w.missing(Role::Dragon)=="Eyrie Lv 3" && w.upgrade(3));

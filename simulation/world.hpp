@@ -190,7 +190,7 @@ class World {
 
     bool spawn_recruit(const Entity& site, Role role) {
         if (next_id > INT32_MAX) return false;
-        auto blocked = obstacles(-1);
+        auto blocked = layer_obstacles(-1, flies(role));
         auto origin = position(site);
         for (auto delta : {nav::Point{0,300},{300,0},{-300,0},{0,-300},
                            {210,210},{-210,210},{210,-210},{-210,-210}}) {
@@ -730,10 +730,14 @@ class World {
     }
 
     // What stops land units, or the given unit. Fliers only avoid each other.
-    // Without a mover other units are left out, and -1 counts them all.
+    // Without a mover other units are left out, and -1 counts all units on the chosen layer.
     nav::Obstacles obstacles(int mover = 0) const {
         const auto self = std::find_if(active.begin(),active.end(),[&](const Entity& e) { return e.id == mover; });
         const bool flying = mover > 0 && self != active.end() && flies(self->stats.role);
+        return layer_obstacles(mover,flying);
+    }
+
+    nav::Obstacles layer_obstacles(int mover, bool flying) const {
         nav::Obstacles result;
         if (!flying) {
             result = trees;
