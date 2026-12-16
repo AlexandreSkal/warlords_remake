@@ -419,7 +419,7 @@ func update_sites():
 		for row in recruits[site]:
 			row.button.visible = kind == site
 			if kind == site:
-				var lack = map.sim.missing(row.role)
+				var lack = map.sim.missing(row.role,focus)
 				var work = sites[focus]
 				row.button.text = row.label + (lack if lack else cost(row.price)) + " "
 				row.button.tooltip_text = "Requires " + lack if lack else ""
@@ -558,9 +558,9 @@ func resume_site(point, queued := false):
 
 func upgrade():
 	if not upgrade_button.visible or not focus:
-		status.text = "Select your Palace"
+		status.text = "Select your Palace or Eyrie"
 	elif upgrade_button.disabled:
-		status.text = "Maximum level or Palace busy"
+		status.text = "Upgrade unavailable for " + focused_kind().capitalize()
 	else:
 		status.text = "Upgrade started" if map.sim.upgrade(focus) else "Insufficient resources"
 	refresh()
@@ -577,9 +577,9 @@ func recruit(role):
 		status.text = "Select your " + site.capitalize()
 		return
 	var work = map.sim.sites()[focus]
-	var lack = map.sim.missing(role)
+	var lack = map.sim.missing(role,focus)
 	if work[4]:
-		status.text = "Palace upgrading"
+		status.text = site.capitalize() + " upgrading"
 	elif work[0]:
 		status.text = "Construction in progress"
 	elif work[1] >= 5:

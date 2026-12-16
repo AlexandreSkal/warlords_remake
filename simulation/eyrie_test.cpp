@@ -69,6 +69,10 @@ static void levels() {
     assert(gold-w.balance("gold")==1000 && crystal-w.balance("crystal")==1000);
     run(w,960);
     assert(look(w,6)->stats.role==Role::Dragon && look(w,6)->hp==400);
+    assert(w.build(2,"eyrie",700,600));
+    run(w,240);
+    assert(w.missing(Role::Dragon,1,7)=="Eyrie Lv 3");
+    assert(w.missing(Role::Dragon,1,3).empty());
 }
 
 // A solid wall of trees and a building do not stop a flier.

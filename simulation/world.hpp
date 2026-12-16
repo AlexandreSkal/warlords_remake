@@ -946,12 +946,12 @@ public:
     }
 
     // What a team still lacks to train a unit, or an empty string.
-    std::string missing(Role role, int team = 1) const {
+    std::string missing(Role role, int team = 1, int site_id = 0) const {
         const auto& type = *recruit_type(role);
         for (auto kind : type.needs)
             if (kind && !owns(kind,team)) return building_type(kind)->name;
         if (type.level > 1 && std::none_of(active.begin(),active.end(),[&](const Entity& e) {
-            return e.type == type.site && e.stats.team == team && buildings.at(e.id).level >= type.level;
+            return (!site_id || e.id == site_id) && e.type == type.site && e.stats.team == team && buildings.at(e.id).level >= type.level;
         })) return std::string(building_type(type.site)->name) + " Lv " + std::to_string(type.level);
         if (type.palace > 1 && level(team) < type.palace) return "Palace Lv " + std::to_string(type.palace);
         if (!type.unique) return {};

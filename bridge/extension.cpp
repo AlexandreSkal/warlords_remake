@@ -14,7 +14,7 @@ protected:
         ClassDB::bind_method(D_METHOD("upgrade","id"), &WarlordsSimulation::upgrade);
         ClassDB::bind_method(D_METHOD("level"), &WarlordsSimulation::level);
         ClassDB::bind_method(D_METHOD("recruit", "id", "role"), &WarlordsSimulation::recruit);
-        ClassDB::bind_method(D_METHOD("missing", "role"), &WarlordsSimulation::missing);
+        ClassDB::bind_method(D_METHOD("missing", "role", "site"), &WarlordsSimulation::missing,DEFVAL(0));
         ClassDB::bind_method(D_METHOD("recruits"), &WarlordsSimulation::recruits);
         ClassDB::bind_method(D_METHOD("upgrades","kind"), &WarlordsSimulation::upgrades);
         ClassDB::bind_method(D_METHOD("wall_line","x1","z1","x2","z2"), &WarlordsSimulation::wall_line);
@@ -217,9 +217,9 @@ public:
         return type && world.recruit(id,type->role);
     }
     // What blue still lacks for a unit, or an empty string.
-    String missing(const String& role) const {
+    String missing(const String& role, int site) const {
         const auto* type = recruit_named(role);
-        return type ? String(world.missing(type->role).c_str()) : String("Unknown unit");
+        return type ? String(world.missing(type->role,1,site).c_str()) : String("Unknown unit");
     }
     static Dictionary price(const Price& cost) {
         Dictionary result;
