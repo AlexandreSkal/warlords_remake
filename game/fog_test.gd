@@ -24,6 +24,8 @@ func _initialize():
 	briefly_seen_buildings_are_named()
 	terrain_is_discovered()
 	stock_goes_stale()
+	lost_mine()
+	depleted_mine()
 	memories_stay_still()
 	quit()
 
@@ -98,14 +100,12 @@ func stock_goes_stale():
 	scene.reset()
 	scene.advance(50000)
 	march(17,-5,9)
-	march(-1,3,5)
 	var label = scene.economy.deposits[4].get_node("Stock")
+	var left = scene.sim.deposits()[4][3]
+	assert(label.text.begins_with("Gold Lv 2  ·  %d" % left))
+	march(-1,3,5)
 	var scouted = label.text
-	var left = int(scouted.trim_prefix("Gold  "))
-	assert(left > 0)
-	for i in 40: # Until red needs gold again
-		if scene.sim.deposits()[4][3] >= left:
-			scene.advance(1000000)
+	scene.advance(15000000)
 	assert(scene.sim.deposits()[4][3] < left)
 	assert(label.text == scouted)
 
@@ -141,3 +141,39 @@ func memories_stay_still():
 	scene.camera.position = start
 	scene.advance(5000000)
 	assert(scene.actors.get_node("2").position.x > 10)
+
+func lost_mine():
+	scene.reset()
+	var data = {"version":1,"fog":true,"enemy_attack_tick":9000,
+		"deposits":[{"kind":"gold","x":0,"z":0,"amount":100,"team":1}],
+		"entities":[
+			{"id":2,"type":"unit","name":"Hero","tick":1,"x":-16,"z":0},
+			{"id":4,"type":"palace","tick":1,"x":4,"z":0,"team":2}]}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	var mine = scene.economy.deposits[0]
+	assert(mine.get_meta("team") == 1)
+	var stock = mine.get_node("Stock").text.get_slice("\n",0)
+	scene.advance(22000000)
+	assert(scene.sim.deposits()[0][5] == 2 and scene.fog.state_at(mine.position) == 1)
+	assert(mine.visible and not mine.get_node("Banner").visible)
+	assert(mine.get_node("Stock").text == stock)
+	scene.select([scene.actors.get_node("2")])
+	click(MOUSE_BUTTON_RIGHT,scene.camera.unproject_position(mine.position + Vector3.UP*0.4))
+	assert(scene.economy.status.text == "Converting the gold mine")
+
+func depleted_mine():
+	scene.reset()
+	var data = {"version":1,"fog":true,
+		"deposits":[{"kind":"gold","x":0,"z":0,"amount":2,"team":1}],
+		"entities":[{"id":2,"type":"unit","name":"Hero","tick":1,"x":-16,"z":0}]}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	var mine = scene.economy.deposits[0]
+	assert(mine.visible and mine.get_node("Banner").visible)
+	scene.advance(5000000)
+	assert(scene.sim.deposits()[0][3] == 0 and scene.fog.state_at(mine.position) == 1)
+	assert(not mine.visible)
+	assert(scene.get_node("Economy/Minimap").markers().all(func(mark): return mark.kind != "deposit"))

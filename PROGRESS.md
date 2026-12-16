@@ -26,16 +26,17 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T081, T083.
-  T082 and T085 wait for review. T084 and T086–T088 await dependencies.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083.
+  T085 awaits review. T086 is ready. T084, T087 and T088 await dependencies.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  Phase 2 started. The prototype supports gathering four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
+  Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
 
 ## Done (milestones)
 
 | Commit | What |
 |---|---|
+| b702bc9 | T082 Hero and Palace mine conversion, passive income, staffing and fog-aware depletion verified in Godot. |
 | T081 | Isolated scripted reference sessions with private Wine storage, display checks, hard-link protection and strict prefix scans. |
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
 | T083 | Verified the WBC2 Human base: eight buildings and eleven units with reference prices and requirements. Red grows through the same tree. The Shrine is gone. |
@@ -120,13 +121,11 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 Use the existing worktrees and branches:
 
-1. **T082** waits for review 4 on `claude/T082-mines-hero`. Claude fixed the last
-   finding (red knew of mines emptied outside its vision) and `game/verify.sh` passed.
-2. **T085** waits for review 4 on `claude/T085-eyrie-walls`. Claude fixed the last finding (ground shooters against fliers over obstacles) and `game/verify.sh` passed. It does not wait for T082, but both change `simulation/world.hpp`: the second to merge rebases.
+2. **T085** Rebase on main after T082, verify ground shooters against fliers over obstacles on screen and review.
 3. **T084** Human research and the Market, after T082 and T085.
 4. **T087** walking speed and sight of each unit, after T082 and T085.
 5. **T086** mine razing and the stock cap, after T082.
-6. **T088** special abilities (Terror, healing, spells), after T084 and T087.
+5. **T088** special abilities (Terror, healing, spells), after T084 and T087.
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 

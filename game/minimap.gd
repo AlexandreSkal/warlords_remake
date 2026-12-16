@@ -1,6 +1,7 @@
 extends Control
 
 const HALF_MAP = 36.0
+const OWNERS = [Color("dbbd68"),Color("75caff"),Color("ff7f72")] # Neutral, blue, red
 var battlefield: Node3D
 
 const Fog = preload("res://fog.gd")
@@ -56,7 +57,7 @@ func markers() -> Array:
 	var marks = []
 	for node in battlefield.economy.deposits:
 		if node.visible:
-			marks.append({"kind":"deposit","at":map_point(node.position),"radius":2.0,"ink":Color("dbbd68")})
+			marks.append({"kind":"deposit","at":map_point(node.position),"radius":2.0,"ink":OWNERS[node.get_meta("team",0)]})
 	for actor in battlefield.actors.get_children():
 		var team = actor.get_meta("team",0)
 		if team > 0:

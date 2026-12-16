@@ -49,7 +49,12 @@ static func create(kind, enemy := false, role := "Knight"):
 		if role in ["Pikeman","Squire"]:
 			load("res://visuals/humans.gd").equip(root,enemy,role)
 			return root
-		if role == "Knight Lord":
+		if role == "Hero":
+			ring(root,0.4,0.43,0.2,Vector3.UP*1.58,"ffce52",8)
+			block(root,Vector3(0.62,0.95,0.08),Vector3(0,0.75,-0.36),"8c1d2f" if enemy else "c9a03a")
+			block(root,Vector3(0.06,2.5,0.06),Vector3(-0.5,1.35,-0.1),"694029")
+			block(root,Vector3(0.05,0.55,0.75),Vector3(-0.5,2.35,0.3),"d8404f" if enemy else "2f8cff")
+		elif role == "Knight Lord":
 			ring(root,0.4,0.43,0.2,Vector3.UP*1.58,"ffce52",8)
 		elif role == "Mercenary":
 			ring(root,0.42,0.26,0.24,Vector3.UP*1.46,"919ba9",8)
@@ -122,6 +127,31 @@ static func create(kind, enemy := false, role := "Knight"):
 		ring(root, 0.055, 0.055, 1, Vector3.UP * 4, "724532")
 		block(root, Vector3(0.86,0.42,0.06), Vector3(0.43,4.78,0), "ffac36")
 	return root
+
+# Higher levels are taller and richer.
+static func mine(parent, color, level):
+	ring(parent,0.86,0.75,0.14,Vector3.ZERO,"594736",8)
+	for i in 3 + 2*level:
+		var offset = Vector3(0.42,0.12,0).rotated(Vector3.UP,i*TAU/(3+2*level))
+		var gem = ring(parent,0.27,0.12,0.3 + 0.16*level + 0.13*(i%3),offset,color,5)
+		gem.rotation.z = 0.12 * (i%5-2)
+	for side in [-0.5,0.5]:
+		var post = block(parent,Vector3(0.12,0.75+0.35*level,0.12),Vector3(side,0.4+0.17*level,-0.45),"694029")
+		post.rotation.z = side * 0.3
+	block(parent,Vector3(1.15,0.13,0.2),Vector3(0,0.75+0.35*level,-0.45),"8a5a34")
+
+# The owner's banner over a mine. Neutral mines have none.
+static func claim(node, team):
+	var banner = node.get_node_or_null("Banner")
+	if not banner:
+		banner = Node3D.new()
+		banner.name = "Banner"
+		banner.position = Vector3(0.7,0,-0.5)
+		node.add_child(banner)
+		block(banner,Vector3(0.07,2.3,0.07),Vector3.UP*1.15,"694029")
+		block(banner,Vector3(0.7,0.45,0.05),Vector3(0.35,2.0,0),"2f8cff").name = "Cloth"
+	banner.visible = team > 0
+	banner.get_node("Cloth").material_override.albedo_color = Color("d8404f" if team == 2 else "2f8cff")
 
 static func landscape(parent):
 	var camera = Camera3D.new()

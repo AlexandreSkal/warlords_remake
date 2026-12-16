@@ -12,8 +12,8 @@ int main() {
     assert(world.countdown() == 1200);
     auto unattended = world;
     for (int i=0;i<1200;++i) unattended.step();
-    assert(unattended.snapshot()[0].hp==10 && unattended.snapshot()[1].hp==150);
-    for (int i=0;i<2800;++i) unattended.step();
+    assert(unattended.snapshot()[0].hp==10 && unattended.snapshot()[1].hp==300);
+    for (int i=0;i<4000;++i) unattended.step();
     assert(unattended.outcome() == "defeat");
     auto growth = world;
     growth.start_match(30000);
@@ -24,16 +24,14 @@ int main() {
     assert(std::any_of(growth.snapshot().begin(), growth.snapshot().end(),
         [](const Entity& e){return e.stats.role==Role::Squire;}));
     assert(!unattended.sites().empty());
-    assert(unattended.deposits()[4].left < 10000);
+    assert(unattended.deposits()[4].left < 10000 && !unattended.deposits()[4].inside.empty());
     bool recruited = false;
     for (auto& e : unattended.snapshot())
         if (e.id > 7 && e.stats.team == 2 && e.type == "unit") recruited = true;
     assert(recruited);
-    assert(world.balance("gold") == 80 && world.balance("stone") == 30);
-    assert(world.deposits().size() == 12 && world.deposits()[0].left == 10000);
+    assert(world.balance("gold") == 300 && world.balance("stone") == 300);
+    assert(world.deposits().size() == 24 && world.deposits()[0].left == 10000);
     world.step();
-    world.credit("gold",20);
-    world.credit("stone",70);
     const auto& initial = world.snapshot();
     assert(initial[2].x100>=2600 && !world.can_build(1,"barracks",3200,1000));
     auto clear_sky = load_scene(json,false);
@@ -44,9 +42,22 @@ int main() {
     assert(world.can_build(1,"barracks",200,-200));
     assert(initial.size()==6 && initial[4].type=="palace" && initial[5].type=="palace");
     assert(initial[4].stats.team==1 && initial[5].stats.team==2);
-    assert(initial[1].stats.damage==30 && initial[2].stats.damage==30);
-    assert(world.balance("gold",2)==10 && !world.recruit(7,Role::Peasant));
+    assert(initial[1].stats.role==Role::Hero && initial[2].stats.role==Role::Hero);
+    assert(world.balance("gold",2)==300 && !world.recruit(7,Role::Peasant));
     assert(world.recruit(6,Role::Peasant) && !world.recruit(6,Role::Pikeman));
+    // One of each mine by both camps, all neutral. The others wait to be found.
+    for (size_t i=0;i<world.deposits().size();++i) {
+        const auto& mine = world.deposits()[i];
+        assert(mine.team==0 && mine.level>=1 && mine.level<=3);
+        assert(world.sight(i<4 ? 1 : 2,mine.location) == (i<8 ? Sight::Visible : Sight::Unseen));
+        assert(world.sight(i<4 ? 2 : 1,mine.location) == Sight::Unseen);
+        if (i<8) assert(mine.level==2);
+    }
+    // One conversion takes the whole base.
+    auto opening = world;
+    assert(opening.convert(2));
+    for (int i=0;i<200;++i) opening.step();
+    for (int i=0;i<4;++i) assert(opening.deposits()[i].team==1);
     json.replace(json.find("-3"), 2, "-4");
     world = load_scene(json);
     world.step();
@@ -68,6 +79,8 @@ int main() {
     reject(std::string(json).replace(json.find("-4"), 2, "2.5"), "x");
     reject("{}", "version");
     reject(R"({"version":1,"entities":[],"resources":{"gold":-1}})","gold");
+    for (std::string wrong : {"\"level\":0","\"level\":4","\"level\":1.5","\"team\":3"})
+        reject(R"({"version":1,"entities":[],"deposits":[{"kind":"gold","x":0,"z":0,"amount":5,)"+wrong+"}]}","Invalid deposit");
     reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"range100":110}]})","range100");
     reject(R"({"version":1,"entities":[{"id":1,"type":"unit","x":0,"z":0,"tick":1,"hp":0}]})","hp");
 

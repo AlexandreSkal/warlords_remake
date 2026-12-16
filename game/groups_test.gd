@@ -78,7 +78,7 @@ func keys_save_and_recall():
 	assert(selection() == [])
 
 func buildings_join_groups():
-	start({"\"gold\": 80":"\"gold\": 700","\"stone\": 30":"\"stone\": 300","\"metal\": 20":"\"metal\": 80"})
+	start({"\"gold\": 300":"\"gold\": 700","\"stone\": 300":"\"stone\": 300","\"metal\": 300":"\"metal\": 80"})
 	assert(scene.sim.build(1,"barracks",200,-200))
 	scene.advance(7500000)
 	pick(2)
@@ -174,7 +174,7 @@ func bar_shows_groups():
 	assert(shown[0].text == "1  ×1" and not bar.get_child(1).visible)
 
 func idle_peasants_are_found(by_mouse):
-	start({"\"gold\": 80":"\"gold\": 90"})
+	start({"\"gold\": 300":"\"gold\": 90"})
 	var button = scene.economy.idle_button
 	assert(scene.sim.recruit(6,"Peasant"))
 	scene.advance(3400000)
@@ -192,10 +192,11 @@ func idle_peasants_are_found(by_mouse):
 	assert(looking_at().distance_to(Vector3(-3,0,1)) < 0.05)
 	next.call()
 	assert(selection().size() == 1 and selection() != [1])
+	var recruit = selection()[0]
 	next.call()
 	assert(selection() == [1])
 	# Busy Peasants leave the count. With none idle the button hides.
-	assert(scene.sim.gather(1,0) and scene.sim.gather(8,0))
+	assert(scene.sim.move_to(1,0,-1200) and scene.sim.move_to(recruit,-900,0))
 	scene.advance(50000)
 	assert(not button.visible)
 	key(KEY_PERIOD)
@@ -218,7 +219,7 @@ func minimap_takes_orders():
 	assert(scene.camera.position == camera_before and selection() == [2])
 
 func recall_ends_placement():
-	start({"\"gold\": 80":"\"gold\": 100","\"stone\": 30":"\"stone\": 100"})
+	start({"\"gold\": 300":"\"gold\": 100","\"stone\": 300":"\"stone\": 100"})
 	pick(2)
 	key(KEY_1,true)
 	pick(1)

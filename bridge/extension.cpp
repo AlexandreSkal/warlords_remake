@@ -20,6 +20,7 @@ protected:
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
+        ClassDB::bind_method(D_METHOD("known_empty", "index"), &WarlordsSimulation::known_empty);
         ClassDB::bind_method(D_METHOD("deposits"), &WarlordsSimulation::deposits);
         ClassDB::bind_method(D_METHOD("sites"), &WarlordsSimulation::sites);
         ClassDB::bind_method(D_METHOD("economy"), &WarlordsSimulation::economy);
@@ -34,6 +35,11 @@ protected:
         ClassDB::bind_method(D_METHOD("attack_group", "ids", "victim"), &WarlordsSimulation::attack_group);
         ClassDB::bind_method(D_METHOD("queue_attack", "ids", "victim"), &WarlordsSimulation::queue_attack);
         ClassDB::bind_method(D_METHOD("queue_gather", "ids", "index"), &WarlordsSimulation::queue_gather);
+        ClassDB::bind_method(D_METHOD("convert", "id", "index"), &WarlordsSimulation::convert,DEFVAL(-1));
+        ClassDB::bind_method(D_METHOD("queue_convert", "ids", "index"), &WarlordsSimulation::queue_convert);
+        ClassDB::bind_method(D_METHOD("convertible", "id"), &WarlordsSimulation::convertible);
+        ClassDB::bind_method(D_METHOD("converting", "id"), &WarlordsSimulation::converting);
+        ClassDB::bind_method(D_METHOD("conversion", "id"), &WarlordsSimulation::conversion);
         ClassDB::bind_method(D_METHOD("queue_resume", "ids", "site"), &WarlordsSimulation::queue_resume);
         ClassDB::bind_method(D_METHOD("queue_build", "ids", "kind", "x100", "z100"), &WarlordsSimulation::queue_build);
         ClassDB::bind_method(D_METHOD("garrison", "ids", "tower"), &WarlordsSimulation::garrison);
@@ -156,11 +162,18 @@ public:
         return result;
     }
 
+    // Rows of [kind, x, z, left, level, team, Peasants inside].
+    bool known_empty(int index) const {
+        const auto& mines = world.deposits();
+        return index >= 0 && size_t(index) < mines.size() && mines[index].seen_empty.contains(1);
+    }
+
     Array deposits() const {
         Array rows;
         for (const auto& node : world.deposits())
             rows.push_back(Array::make(String(node.kind.c_str()), node.location.x / 100.0,
-                                       node.location.z / 100.0, node.left));
+                                       node.location.z / 100.0, node.left, node.level, node.team,
+                                       int(node.inside.size())));
         return rows;
     }
 
@@ -178,6 +191,11 @@ public:
     }
 
     bool gather(int id, int index) { return world.gather(id,index); }
+    bool convert(int id, int index) { return world.convert(id,index); }
+    bool queue_convert(const Array& ids, int index) { return world.queue_convert(selected(ids),index); }
+    int convertible(int id) { return world.convertible(id); }
+    bool converting(int id) const { return world.converting(id); }
+    int conversion(int id) const { return world.conversion(id); }
     bool can_build(int builder, const String& kind, int x, int z) {
         return world.can_build(builder,kind.utf8().get_data(),x,z);
     }

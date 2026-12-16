@@ -1,0 +1,281 @@
+#include "world.hpp"
+#include <cassert>
+
+// Expected numbers come from WBC2. See reverse-engineering/notes/gameplay.md.
+static void run(World& w, int ticks) {
+    while (ticks-- > 0) w.step();
+}
+
+static Entity person(int id, int x, int z, Role role, int team = 1) {
+    auto stats = human_stats(role);
+    stats.team = team;
+    return {id,"unit",x,z,stats};
+}
+
+static void owned_mines_pay_by_level() {
+    World w;
+    w.add_deposit("stone",{-1000,0},1000,1,1);
+    w.add_deposit("metal",{0,0},1000,2,1);
+    w.add_deposit("gold",{1000,0},1000,3,1);
+    w.add_deposit("crystal",{2000,0},1000,3);
+    run(w,200); // Ten seconds
+    assert(w.balance("stone") == 5 && w.balance("metal") == 10 && w.balance("gold") == 20);
+    assert(w.balance("crystal") == 0); // Neutral
+    assert(w.deposits()[2].left == 980 && w.deposits()[3].left == 1000);
+}
+
+static void peasants_inside_raise_the_income() {
+    World w;
+    w.add_deposit("gold",{0,0},1000,3,1);
+    w.add_deposit("gold",{0,2000},1000,3);
+    for (int i=0; i<9; ++i) w.schedule(1,person(i+1,-8+2*i,-5,Role::Peasant));
+    w.schedule(1,person(20,-5,0,Role::Knight));
+    w.step();
+    assert(!w.gather(20,0) && !w.gather(1,1)); // Not a Peasant, not our mine
+    int accepted = 0;
+    for (int i=1; i<=9; ++i) accepted += w.gather(i,0);
+    assert(accepted == 8 && !w.gather(9,0));
+    run(w,300);
+    assert(w.deposits()[0].inside.size() == 8);
+    assert(w.snapshot().size() == 2); // The ninth Peasant and the Knight
+    assert(!w.move_to(1,500,500) && w.idle_peasants(1) == std::vector<int>{9});
+    const auto before = w.balance("gold");
+    run(w,200);
+    assert(w.balance("gold") - before == 40); // 20 from the mine, 2.5 from each
+}
+
+static void an_empty_mine_frees_its_peasants() {
+    World w;
+    w.add_deposit("gold",{0,0},13,3,1);
+    w.schedule(1,person(1,-2,0,Role::Peasant));
+    w.schedule(1,person(2,2,0,Role::Peasant));
+    w.step();
+    assert(w.gather(1,0) && w.gather(2,0));
+    run(w,30);
+    assert(w.snapshot().empty());
+    run(w,200);
+    assert(w.balance("gold") == 13 && w.deposits()[0].left == 0);
+    assert(w.snapshot().size() == 2 && w.idle_peasants(1).size() == 2);
+    auto a = w.snapshot()[0], b = w.snapshot()[1];
+    assert(nav::square(a.x100-b.x100)+nav::square(a.z100-b.z100) >= 110*110);
+    assert(!w.gather(1,0) && w.move_to(1,0,500));
+}
+
+static void a_hero_converts_every_mine_in_reach() {
+    World w;
+    w.schedule(1,person(1,0,0,Role::Hero));
+    w.schedule(1,person(2,0,-3,Role::Knight));
+    w.add_deposit("gold",{500,0},1000,3);
+    w.add_deposit("stone",{-500,500},1000,2);
+    w.add_deposit("metal",{2000,0},1000,3);
+    w.step();
+    assert(!w.convert(2) && !w.convert(1,0,2) && !w.convert(1,9));
+    assert(w.conversion(1) == 0 && w.convert(1));
+    run(w,100);
+    assert(w.conversion(1) == 50 && w.deposits()[0].team == 0);
+    run(w,100);
+    assert(w.deposits()[0].team == 1 && w.deposits()[1].team == 1 && w.deposits()[2].team == 0);
+    assert(w.conversion(1) == 0 && !w.convert(1)); // Nothing left in reach
+    // Naming a distant mine walks there first.
+    assert(w.convert(1,2));
+    run(w,60);
+    assert(w.conversion(1) == 0 && w.deposits()[2].team == 0);
+    run(w,400);
+    assert(w.deposits()[2].team == 1);
+}
+
+static void a_new_order_stops_the_conversion() {
+    World w;
+    w.schedule(1,person(1,0,0,Role::Hero));
+    w.schedule(1,person(2,0,9,Role::Knight,2));
+    w.add_deposit("gold",{500,0},1000,3);
+    w.step();
+    for (int order=0; order<3; ++order) {
+        assert(w.convert(1));
+        run(w,150);
+        assert(order == 0 ? w.move_to(1,0,100) : order == 1 ? w.move_group({1},0,0) : w.attack(1,2));
+        run(w,60);
+        assert(w.conversion(1) == 0 && w.deposits()[0].team == 0);
+    }
+}
+
+static void mines_change_hands_and_lose_their_workers() {
+    World w;
+    w.schedule(1,person(1,-3,0,Role::Peasant));
+    w.schedule(1,person(2,8,0,Role::Hero,2));
+    w.schedule(1,person(3,-3,2,Role::Peasant));
+    w.add_deposit("gold",{0,0},1000,3,1);
+    w.step();
+    assert(w.gather(1,0));
+    run(w,60);
+    assert(w.deposits()[0].inside.size() == 1 && w.convert(2,-1,2));
+    run(w,190);
+    assert(w.gather(3,0)); // Still on the way when the mine falls
+    run(w,10);
+    assert(w.deposits()[0].team == 2 && w.deposits()[0].inside.empty());
+    run(w,100);
+    assert(w.snapshot().size() == 2 && w.idle_peasants(1) == std::vector<int>{3});
+}
+
+static void the_palace_converts_more_slowly() {
+    World w;
+    w.schedule(1,{1,"palace",0,0});
+    w.add_deposit("gold",{700,0},1000,2);
+    w.credit("gold",100);
+    w.credit("stone",100);
+    w.step();
+    assert(w.recruit(1,Role::Peasant) && !w.convert(1)); // Busy
+    run(w,70);
+    assert(w.convert(1) && !w.recruit(1,Role::Peasant) && !w.upgrade(1));
+    run(w,399);
+    assert(w.deposits()[0].team == 0);
+    w.step();
+    assert(w.deposits()[0].team == 1 && w.recruit(1,Role::Peasant));
+}
+
+static void conversions_can_be_chained() {
+    World w;
+    w.schedule(1,person(1,0,0,Role::Hero));
+    w.add_deposit("gold",{500,0},1000,3);
+    w.add_deposit("stone",{2500,0},1000,3);
+    w.step();
+    assert(w.convert(1,0) && w.queue_convert({1},1) && w.queue_move({1},2000,1000));
+    assert(w.waypoints(1).size() == 3);
+    run(w,900);
+    assert(w.deposits()[0].team == 1 && w.deposits()[1].team == 1);
+    assert(w.snapshot()[0].x100 == 2000 && w.snapshot()[0].z100 == 1000);
+}
+
+static void entering_a_mine_ends_every_pursuit() {
+    World w;
+    w.schedule(1,person(1,-4,0,Role::Peasant));
+    w.schedule(1,person(2,-12,0,Role::Knight,2));
+    w.add_deposit("gold",{0,0},1000,3,1);
+    w.step();
+    assert(w.gather(1,0) && w.attack(2,1));
+    run(w,200);
+    assert(w.deposits()[0].inside.size() == 1 && w.snapshot().size() == 1);
+}
+
+static void hidden_mines_must_be_explored_first() {
+    World w;
+    w.enable_fog();
+    w.schedule(1,person(1,0,0,Role::Hero));
+    w.add_deposit("gold",{2500,0},1000,3);
+    w.step();
+    assert(!w.convert(1,0) && !w.queue_convert({1},0));
+    assert(w.move_to(1,1800,0));
+    run(w,150);
+    assert(w.convert(1,0));
+    run(w,250);
+    assert(w.deposits()[0].team == 1 && w.move_to(1,-1800,0));
+    run(w,300);
+    assert(w.sight(1,{2500,0}) == Sight::Visible); // An owned mine keeps watch
+}
+
+static void a_tower_and_a_mine_cannot_share_a_unit() {
+    World w;
+    w.schedule(1,person(1,-3,0,Role::Peasant));
+    w.schedule(1,person(2,0,4,Role::Hero));
+    w.schedule(1,person(3,3,4,Role::Peasant));
+    w.add_deposit("gold",{700,0},1000,3);
+    w.credit("gold",350);
+    w.credit("stone",250);
+    w.step();
+    assert(w.build(1,"tower",0,0));
+    const int tower = w.snapshot().back().id;
+    run(w,260);
+    assert(!w.sites().at(tower).construction);
+    // Going into the tower gives up the conversion.
+    assert(w.convert(2) && w.garrison({2},tower) && !w.converting(2));
+    run(w,300);
+    assert(w.deposits()[0].team == 0 && w.sites().at(tower).crew.size() == 1);
+    assert(w.unload(tower));
+    // Converting gives up the walk to the tower.
+    assert(w.garrison({2},tower) && w.convert(2));
+    run(w,300);
+    assert(w.deposits()[0].team == 1 && w.sites().at(tower).crew.empty());
+    // The last order also wins for a Peasant.
+    assert(w.garrison({3},tower) && w.gather(3,0));
+    run(w,200);
+    assert(w.deposits()[0].inside.size() == 1 && w.sites().at(tower).crew.empty());
+}
+
+static void red_remembers_neutral_mines_until_scouted_again() {
+    World w;
+    w.enable_fog();
+    w.schedule(1,person(1,28,0,Role::Hero));
+    w.schedule(1,person(2,0,0,Role::Hero,2));
+    w.add_deposit("gold",{2000,0},1,3,2);
+    w.add_deposit("stone",{2500,0},1000);
+    w.step();
+    assert(w.sight(2,{2500,0}) == Sight::Visible);
+    run(w,20);
+    assert(w.sight(2,{2500,0}) == Sight::Explored);
+    assert(w.convert(1));
+    run(w,210);
+    assert(w.deposits()[1].team == 1);
+    w.start_match(9000);
+    run(w,10);
+    assert(w.converting(2));
+}
+
+// Blue empties a mine that red saw full. Red finds out by going there.
+static void red_learns_of_an_empty_mine_on_sight() {
+    World w;
+    w.enable_fog();
+    w.schedule(1,person(1,28,0,Role::Hero));
+    w.schedule(1,person(2,0,0,Role::Hero,2));
+    w.add_deposit("gold",{2000,0},1000,3,2);
+    w.add_deposit("stone",{2500,0},10,3);
+    w.step();
+    assert(w.sight(2,{2500,0}) == Sight::Visible);
+    // Take the watching mine as well, so that red loses sight of both.
+    assert(w.convert(1));
+    run(w,400);
+    assert(w.deposits()[1].left == 0 && w.sight(2,{2500,0}) == Sight::Explored);
+    auto camp = w;
+    camp.start_match(9000);
+    run(camp,10);
+    assert(camp.converting(2));
+    assert(w.convert(2,1,2) && w.converting(2));
+    assert(w.queue_convert({2},1,2));
+    run(w,250);
+    assert(w.sight(2,{2500,0}) == Sight::Visible);
+    assert(!w.convert(2,1,2) && !w.queue_convert({2},1,2));
+}
+
+// The order ends on the spot, without waiting for a conversion of nothing.
+static void an_empty_mine_ends_the_conversion_on_sight() {
+    World w;
+    w.enable_fog();
+    w.schedule(1,person(1,28,0,Role::Hero));
+    w.schedule(1,person(2,16,0,Role::Hero,2));
+    w.add_deposit("stone",{2500,0},10,3);
+    w.step();
+    assert(w.move_to(2,-500,0) && w.convert(1));
+    run(w,400);
+    assert(w.deposits()[0].left == 0 && w.sight(2,{2500,0}) == Sight::Explored);
+    assert(w.convert(2,0,2));
+    int ticks = 0;
+    while (w.converting(2) && ++ticks < 600) w.step();
+    // 25 units at 3 per second is about 170 ticks. A conversion would add 200.
+    assert(w.sight(2,{2500,0}) == Sight::Visible && ticks < 250);
+}
+
+int main() {
+    red_learns_of_an_empty_mine_on_sight();
+    an_empty_mine_ends_the_conversion_on_sight();
+    red_remembers_neutral_mines_until_scouted_again();
+    a_tower_and_a_mine_cannot_share_a_unit();
+    owned_mines_pay_by_level();
+    peasants_inside_raise_the_income();
+    an_empty_mine_frees_its_peasants();
+    a_hero_converts_every_mine_in_reach();
+    a_new_order_stops_the_conversion();
+    mines_change_hands_and_lose_their_workers();
+    the_palace_converts_more_slowly();
+    conversions_can_be_chained();
+    entering_a_mine_ends_every_pursuit();
+    hidden_mines_must_be_explored_first();
+}

@@ -27,7 +27,7 @@ func dots():
 func start():
 	scene.reset()
 	var data = FileAccess.get_file_as_string("res://bin/scene.json")
-	assert(scene.sim.reset(data.replace("\"gold\": 80","\"gold\": 130").replace("\"stone\": 30","\"stone\": 100")) == "")
+	assert(scene.sim.reset(data.replace("\"gold\": 300","\"gold\": 130").replace("\"stone\": 300","\"stone\": 100")) == "")
 	scene.advance(50000)
 
 func _initialize():
@@ -69,7 +69,7 @@ func shift_queues_points():
 	var minimap = scene.economy.get_node("Minimap")
 	click(minimap.global_position + minimap.size * Vector2(0.75,0.5),MOUSE_BUTTON_RIGHT,true)
 	assert(dots() == [Vector2(2,0),Vector2(18,0)])
-	# With Shift, a deposit waits its turn.
+	# With Shift, a neutral mine is just a place to visit for a Peasant.
 	pick(1)
 	order(-1,0)
 	order(-5,0,true)
@@ -154,11 +154,19 @@ func commands_chain():
 	key(KEY_K)
 	click(screen(2,-2),MOUSE_BUTTON_LEFT,true)
 	assert(scene.sim.sites().size() == 3 and dots() == [Vector2(0,0),Vector2(2,-2)])
+	assert(scene.sim.convert(2))
+	scene.advance(10000000)
 	order(-5,0,true)
-	assert(scene.economy.status.text.contains("Gather"))
-	assert(dots().size() == 3)
+	assert(scene.economy.status.text == "Work in the gold mine next")
 	scene.advance(12000000)
-	assert(scene.sim.economy().gold > 30)
+	assert(scene.sim.deposits()[0][6] == 1)
+	# The Hero takes one mine after the other.
+	start()
+	pick(2)
+	order(-5,0)
+	assert(scene.economy.status.text == "Converting the gold mine")
+	order(5,3,true)
+	assert(scene.economy.status.text == "Convert the crystal mine next" and dots().size() == 2)
 	# Attack, then return. Both units follow the same plan.
 	start()
 	var duel = {"version":1,"entities":[

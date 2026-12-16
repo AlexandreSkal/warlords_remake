@@ -76,17 +76,17 @@ func _initialize():
 	camera.position = start
 	click(MOUSE_BUTTON_LEFT, b)
 	camera.position = start + Vector3(26,0,0)
-	# Red is hidden until the Knight comes close enough to see it.
+	# Red is hidden until the Hero comes close enough to see it.
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(20,0,0)))
 	scene.advance(7000000)
-	click(MOUSE_BUTTON_RIGHT, enemy)
-	scene.advance(3500000)
 	var red = scene.actors.get_node("4")
-	assert(red.get_node("Health").value < 150)
-	assert(scene.actors.get_node("2/Health").value < 150)
+	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(red.position + Vector3.UP))
+	scene.advance(5000000)
+	assert(red.get_node("Health").value < 300)
+	assert(scene.actors.get_node("2/Health").value < 300)
 	scene.reset()
 	scene.advance(50000)
-	assert(scene.actors.get_node("2/Health").value == 150)
+	assert(scene.actors.get_node("2/Health").value == 300)
 	mouse(MOUSE_BUTTON_LEFT, a.min(b) - Vector2.ONE * 3, true)
 	mouse(MOUSE_BUTTON_LEFT, a.max(b) + Vector2.ONE * 3, false)
 	camera.position = start + Vector3(26,0,0)

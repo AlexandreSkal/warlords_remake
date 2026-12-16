@@ -14,7 +14,7 @@ func _initialize():
 		quit(1)
 		return
 	sim.step()
-	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,10,10,"Peasant"], [2,"unit",0.0,3.0,1,150,150,"Knight"], [4,"unit",26.0,1.0,2,150,150,"Knight"], [5,"unit",29.0,0.0,2,10,10,"Peasant"], [6,"palace",-6.0,-3.0,1,500,500,""], [7,"palace",32.0,0.0,2,500,500,""]]:
+	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,10,10,"Peasant"], [2,"unit",0.0,3.0,1,300,300,"Hero"], [4,"unit",26.0,1.0,2,300,300,"Hero"], [5,"unit",29.0,0.0,2,10,10,"Peasant"], [6,"palace",-6.0,-3.0,1,500,500,""], [7,"palace",32.0,0.0,2,500,500,""]]:
 		push_error("Unexpected native snapshot")
 		quit(1)
 		return
@@ -32,7 +32,7 @@ func _initialize():
 	assert(sim.attack(2,4))
 	for tick in 220:
 		sim.step()
-	assert(sim.snapshot()[1][5] < 150 and sim.snapshot()[2][5] < 150)
+	assert(sim.snapshot()[1][5] < 300 and sim.snapshot()[2][5] < 300)
 	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))
 	sim.step()
 	var scene = load("res://main.tscn").instantiate()

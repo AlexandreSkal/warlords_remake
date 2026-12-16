@@ -7,28 +7,6 @@ static void run(World& w, int ticks) {
 
 int main() {
     World w;
-    w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
-    w.schedule(1,{2,"unit",5,5,{2}});
-    w.add_deposit("gold",{300,0},13);
-    w.step();
-    assert(!w.gather(2,0) && !w.gather(1,9));
-    assert(w.gather(1,0));
-    run(w,20);
-    assert(w.balance("gold") == 0);
-    run(w,20);
-    assert(w.balance("gold") == 10);
-    auto worker = w.snapshot().front();
-    assert(nav::square(worker.x100-300)+nav::square(worker.z100) >= 110*110);
-    assert(w.move_group({1},0,0));
-    run(w,50);
-    assert(w.balance("gold") == 10);
-    assert(w.gather(1,0));
-    run(w,100);
-    assert(w.balance("gold") == 13 && w.deposits()[0].left == 0);
-    assert(!w.gather(1,0));
-    w.reset();
-    assert(w.balance("gold") == 0 && w.deposits().empty());
-
     w.schedule(1,{8,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
     w.schedule(1,{9,"building",5,0});
     w.add_tree({-400,0});
@@ -92,7 +70,7 @@ int main() {
     // A worker en route reserves its approach even before reaching the deposit.
     w.reset();
     w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
-    w.add_deposit("gold",{600,0},100);
+    w.add_deposit("gold",{600,0},100,1,1);
     w.credit("gold",100);
     w.credit("stone",100);
     w.step();
@@ -105,7 +83,7 @@ int main() {
     assert(w.can_build(1,"barracks",300,0));
 
     w.reset();
-    w.add_deposit("crystal",{0,0},10);
+    w.add_deposit("crystal",{0,0},10,1,1);
     w.schedule(1,{1,"unit",-4,0,{1,100,20,20,210,Role::Peasant}});
     w.step();
     assert(w.move_to(1,400,0));
@@ -115,8 +93,7 @@ int main() {
         assert(nav::square(unit.x100)+nav::square(unit.z100) >= 141*141);
     }
     assert(w.snapshot().front().x100 == 400);
-    assert(w.gather(1,0));
-    run(w,120);
+    run(w,400); // A level 1 mine pays its ten crystals in twenty seconds
     assert(w.balance("crystal") == 10);
     assert(w.move_to(1,0,0));
     run(w,40);

@@ -1,7 +1,7 @@
 ---
 id: T082
 title: Convert mines with a hero and staff them with Peasants
-status: review
+status: done
 implementer: codex       # review 3 finding fixed by Claude, 2026-12-16 (owner request)
 reviewer: codex
 branch: claude/T082-mines-hero
@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 4
-attempts: 3
+attempts: 4
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -155,3 +155,42 @@ The regression, full game/verify.sh and all Hub gates passed.
 Blocked after 3 requested revisions (max_attempts 2). Clean f09bf81 passed
 game/verify.sh, Hub unit tests, Playwright twice, content validation and
 encoding checks. No merge. Implementation remains on claude/T082-mines-hero.
+
+### Revision 3 (Claude, 2026-12-16, one more attempt allowed by the owner)
+
+simulation/mine_test.cpp failed at `camp.converting(2)`: red ignored a mine
+emptied outside its vision. `Deposit::seen_empty` in simulation/world.hpp now
+records which teams saw a mine run out, and `claimable()` uses it for target
+selection and for accepting orders, for both teams. Actual stock still decides
+what a finished conversion takes. A second case then failed because the Hero
+spent the whole conversion on a mine it could see was empty: a conversion with
+nothing left in reach now ends on the spot.
+game/verify.sh passed ("Simulation and desktop checks passed"). The Hub gates
+were not rerun, and nothing was checked on screen after this change. No
+independent reviewer ran on this revision yet.
+
+### Reviewer (Codex) 4
+
+1. simulation/world.hpp:378 and game/economy.gd:139-147 lose sight before
+   recording depletion of an isolated owned mine. Remember exhaustion for
+   the owner and remove its stale flag and stock from both maps without
+   leaking depletion to opponents.
+
+Clean 7e3ee31 passed game/verify.sh, Hub unit (119), e2e (119 twice),
+content validation and encoding. Windowed Godot showed conversion progress,
+staffing and loss of ownership in fog.
+
+### Revision 4 (Codex)
+
+game/fog_test.gd:178 failed at assert(not mine.visible) for an isolated
+mine after its last payout. simulation/world.hpp now records depletion for
+the owner. bridge/extension.cpp exposes the player's knowledge to
+game/economy.gd, which hides the exhausted mine and its minimap marker.
+game/verify.sh passed including both map assertions. Hub unit and e2e
+passed, content validation reported no errors.
+
+### Reviewer (Codex) 5
+
+Approved b702bc9. Clean game/verify.sh passed, Hub unit 119, e2e 119 twice,
+content and encoding clean. Windowed Godot showed the last two gold paid
+and both markers disappearing when the isolated mine lost vision.

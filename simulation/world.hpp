@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <cstdint>
 #include <map>
+#include <set>
 #include <deque>
 #include <optional>
 #include <string>
@@ -41,10 +42,20 @@ struct Entity {
     bool operator==(const Entity&) const = default;
 };
 
+// A mine. Its owner is paid over time, and more with Peasants inside.
 struct Deposit {
+    static constexpr size_t room = 8;
     std::string kind;
     nav::Point location;
     int left;
+    int level = 1;                // 1 to 3
+    int team = 0;                 // 0 is neutral
+    std::vector<Entity> inside{}; // Off the map while they work
+    int earned = 0;               // Fractions of a resource, in 1/400
+    int red_last_owner = 0;
+    std::set<int> seen_empty{};   // Teams that know it ran out
+    // Each Peasant adds 0.25 per second.
+    int rate() const { return (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
 };
 
 struct Site {
@@ -81,10 +92,12 @@ class World {
     int64_t next_id = 1;
     std::map<int,Site> buildings;
 
+    // Leave any site, tower or mine this unit was busy with.
     void stop_building(int id) {
         for (auto& [site,work] : buildings)
             if (work.builder == id) work.builder = 0;
         boarding.erase(id);
+        conversions.erase(id);
     }
 
     static constexpr size_t tower_places = 4;
@@ -232,24 +245,88 @@ class World {
         }
     }
 
-    struct Job { size_t node; nav::Point spot; int worked = 0; };
+    struct Job { size_t node; nav::Point spot; }; // A Peasant on its way to a mine
     std::vector<Deposit> nodes;
     std::map<int,Job> jobs;
     std::map<int,std::map<std::string,int64_t>> stock;
 
     void harvest() {
-        for (auto& [id,job] : jobs) {
-            auto& node = nodes[job.node];
-            auto* worker = find(id);
-            if (!worker || orders.contains(id) || !node.left ||
-                nav::distance2(position(*worker),node.location) > 150*150) continue;
-            if (++job.worked < 20) continue;
-            job.worked = 0;
-            int amount = std::min(10,node.left);
-            stock[worker->stats.team][node.kind] += amount;
-            node.left -= amount;
+        for (auto it=jobs.begin(); it!=jobs.end();) {
+            auto [id,job] = *it++;
+            const auto& node = nodes[job.node];
+            if (!node.left || node.team != find(id)->stats.team) {
+                jobs.erase(id);
+                orders.erase(id);
+            } else if (nav::distance2(position(*find(id)),node.location) <= 200*200) work_in(id,job.node);
+            else if (!orders.contains(id)) jobs.erase(id);
         }
-        std::erase_if(jobs,[&](const auto& entry) { return !nodes[entry.second.node].left; });
+        for (auto& node : nodes) {
+            if (!node.team || !node.left) continue;
+            node.earned += node.rate();
+            const int paid = std::min(node.earned/400,node.left);
+            node.earned %= 400;
+            node.left -= paid;
+            stock[node.team][node.kind] += paid;
+            if (node.left) continue;
+            node.seen_empty.insert(node.team); // Its owner loses vision on this tick.
+            // The ground is free again, so the Peasants step out around it.
+            for (auto& worker : node.inside) {
+                auto free = nav::formation(node.location,0,false,obstacles(-1));
+                if (free.slots.empty()) break;
+                worker.x100 = free.slots.front().x;
+                worker.z100 = free.slots.front().z;
+                active.push_back(worker);
+            }
+            node.inside.clear();
+        }
+    }
+
+    void work_in(int id, size_t index) {
+        nodes[index].inside.push_back(*find(id));
+        std::erase_if(targets,[&](const auto& pair) {
+            if (pair.second != id) return false;
+            orders.erase(pair.first);
+            return true;
+        });
+        orders.erase(id);
+        jobs.erase(id);
+        leave_tour(id);
+        std::erase_if(active,[&](const Entity& e) { return e.id == id; });
+    }
+
+    static constexpr int reach = 1000; // How far one conversion works
+    std::map<int,int> conversions;     // Ticks left for a Hero or Palace
+
+    static int conversion_time(const Entity& e) { return e.type == "palace" ? 400 : 200; }
+
+    bool claimable(const Deposit& node, int team) const {
+        const bool stocked = fog ? !node.seen_empty.contains(team) : node.left > 0;
+        return stocked && node.team != team && sight(team,node.location) != Sight::Unseen;
+    }
+
+    bool in_reach(const Entity& e, const Deposit& node) const {
+        return claimable(node,e.stats.team) && nav::distance2(position(e),node.location) <= nav::square(reach);
+    }
+
+    void convert_mines() {
+        // Someone on the spot with nothing left to take stops at once.
+        std::erase_if(conversions,[&](const auto& entry) {
+            return !orders.contains(entry.first) && std::none_of(nodes.begin(),nodes.end(),
+                [&](const auto& node) { return in_reach(*find(entry.first),node); });
+        });
+        std::vector<int> finished;
+        for (auto& [id,left] : conversions)
+            if (!orders.contains(id) && --left <= 0) finished.push_back(id);
+        for (int id : finished) {
+            conversions.erase(id);
+            const auto& owner = *find(id);
+            for (auto& node : nodes) {
+                if (!node.left || !in_reach(owner,node)) continue;
+                node.team = owner.stats.team;
+                node.earned = 0;
+                node.inside.clear(); // The old owner's Peasants die
+            }
+        }
     }
 
     uint64_t tick_ = 0;
@@ -298,6 +375,13 @@ class World {
             for (const auto& e : active)
                 if (e.stats.team == team && (e.type == "unit" || buildings.contains(e.id)))
                     vision.reveal(position(e),e.type == "unit" ? 1000 : 1200);
+            for (const auto& node : nodes)
+                if (node.team == team && node.left) vision.reveal(node.location,1200);
+            for (auto& node : nodes) {
+                if (vision.at(node.location) != Sight::Visible) continue;
+                if (team == 2) node.red_last_owner = node.team;
+                if (!node.left) node.seen_empty.insert(team);
+            }
             auto& known = memories[team];
             std::erase_if(known,[&](const auto& entry) {
                 return vision.at(position(entry.second)) == Sight::Visible;
@@ -333,17 +417,48 @@ class World {
     int recruits_ordered = 0;
     std::map<Role,int> ordered;
 
-    bool supply(int id, const std::string& kind, int needed) {
-        if (balance(kind,2) >= needed) return true;
-        if (jobs.contains(id) && nodes[jobs.at(id).node].kind == kind) return false;
-        std::vector<std::pair<int64_t,size_t>> choices;
-        for (size_t i=0; i<nodes.size(); ++i)
-            if (nodes[i].kind == kind && nodes[i].left)
-                choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
-        std::sort(choices.begin(),choices.end());
-        for (auto [distance,index] : choices)
-            if (gather(id,index,2)) break;
-        return false;
+    bool supply(const std::string& kind, int needed) const { return balance(kind,2) >= needed; }
+
+    // Red takes explored mines that are free or close to its camp, then staffs them.
+    void manage_mines() {
+        if (!attack_tick || tick_%10 != 0) return;
+        int claimer = 0, palace = 0;
+        std::vector<int> peasants;
+        for (const auto& e : active) {
+            if (e.stats.team != 2) continue;
+            if (e.type == "palace") palace = e.id;
+            else if (e.type != "unit") continue;
+            else if (e.stats.role == Role::Hero) claimer = e.id;
+            else if (e.stats.role == Role::Peasant) peasants.push_back(e.id);
+        }
+        if (claimer && !conversions.contains(claimer) && !orders.contains(claimer)) {
+            std::vector<std::pair<int64_t,size_t>> choices;
+            for (size_t i=0; i<nodes.size(); ++i)
+                if (claimable(nodes[i],2) &&
+                    ((!fog ? nodes[i].team : nodes[i].red_last_owner) == 0 ||
+                     nav::distance2(nodes[i].location,camp) <= 1500*1500))
+                    choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
+            std::sort(choices.begin(),choices.end());
+            for (auto [distance,index] : choices)
+                if (convert(claimer,index,2)) break;
+        }
+        // Without a Hero the Palace still recovers the mines around it.
+        if (!claimer && palace && !conversions.contains(palace)) convert(palace,-1,2);
+        // One Peasant stays out to build. The rest go where red is poorest.
+        size_t workers = 0;
+        for (const auto& node : nodes)
+            if (node.team == 2) workers += node.inside.size();
+        for (int id : peasants) {
+            if (id == peasants.back() || jobs.contains(id)) continue;
+            if (std::any_of(buildings.begin(),buildings.end(),
+                [&](const auto& entry) { return entry.second.builder == id; })) continue;
+            size_t best = nodes.size();
+            for (size_t i=0; i<nodes.size(); ++i)
+                if (vacancies(i,2) > 0 && (best == nodes.size() || balance(nodes[i].kind,2) < balance(nodes[best].kind,2))) best = i;
+            if (best < nodes.size()) gather(id,best,2);
+        }
+        if (palace && recruits_ordered >= 2 && peasants.size() == 1 && workers < 2*Deposit::room &&
+            !buildings.at(palace).queued() && supply("gold",recruit_type(Role::Peasant)->price.gold)) recruit(palace,Role::Peasant,2);
     }
 
     void manage_camp() {
@@ -354,7 +469,7 @@ class World {
             if (e.type == "palace") palace = e.id;
             if (e.type != "unit") continue;
             if (e.stats.role == Role::Peasant) builder = e.id;
-            else ++troops;
+            else if (e.stats.role != Role::Hero) ++troops;
         }
         if (!builder) {
             if (palace && !buildings.at(palace).queued()) recruit(palace,Role::Peasant,2);
@@ -372,10 +487,10 @@ class World {
         // Two recruits join before every step, until the army is at full size.
         const int done = steps_taken();
         const bool full = troops >= 6+2*std::max(1,level(2));
-        if (!full && recruits_ordered < 2*done) reinforce(builder);
+        if (!full && recruits_ordered < 2*done) reinforce();
         else if (done < int(std::size(red_steps)) && possible(red_steps[done],palace))
             take_step(red_steps[done],builder,palace);
-        else if (!full) reinforce(builder);
+        else if (!full) reinforce();
     }
 
     // How red grows. An empty step raises the Palace.
@@ -397,33 +512,36 @@ class World {
     }
 
     // Keep a Peasant's worth of gold in reserve. True once everything is there.
-    bool save_up(int builder, const Price& price) {
-        return supply(builder,"gold",price.gold+recruit_type(Role::Peasant)->price.gold) &&
-            supply(builder,"metal",price.metal) && supply(builder,"crystal",price.crystal) &&
-            supply(builder,"stone",price.stone);
+    bool save_up(const Price& price) {
+        return supply("gold",price.gold+recruit_type(Role::Peasant)->price.gold) &&
+            supply("metal",price.metal) && supply("crystal",price.crystal) &&
+            supply("stone",price.stone);
     }
 
     void take_step(const std::string& kind, int builder, int palace) {
         if (kind.empty()) {
             if (palace && !buildings.at(palace).upgrading &&
-                save_up(builder,palace_levels[buildings.at(palace).level-1].price)) upgrade(palace,2);
+                save_up(palace_levels[buildings.at(palace).level-1].price)) upgrade(palace,2);
             return;
         }
-        if (!save_up(builder,building_type(kind)->price)) return;
-        for (int distance : {270,450,600,800,1000,1200})
+        if (!save_up(building_type(kind)->price)) return;
+        for (int distance : {270,450,600,800,1000,1200}) {
+            // Keep the central lane open for the builder after the first wave.
+            if (kind == "tower" && distance < 600) continue;
             for (int offset : {0,100,-100,200,-200,300,-300,400,-400,600,-600,800,-800})
                 for (int side : {-1,1})
                     if (build(builder,kind,camp.x+offset,camp.z+side*distance,2)) return;
+        }
     }
 
     // Train the unit red has ordered least among those it can train now.
-    void reinforce(int builder) {
+    void reinforce() {
         const RecruitType* choice = nullptr;
         for (const auto& type : human_recruits) {
             if (type.role == Role::Peasant || type.unique || !owns(type.site,2) || !missing(type.role,2).empty()) continue;
             if (!choice || ordered[type.role] < ordered[choice->role]) choice = &type;
         }
-        if (!choice || !save_up(builder,choice->price)) return;
+        if (!choice || !save_up(choice->price)) return;
         for (const auto& e : active)
             if (e.type == choice->site && e.stats.team == 2 && recruit(e.id,choice->role,2)) {
                 ++ordered[choice->role];
@@ -435,7 +553,7 @@ class World {
     void acquire_nearby() {
         for (const auto& unit : active) {
             int id = unit.id;
-            if (!unit.aggressive || jobs.contains(id)) continue;
+            if (!unit.aggressive || jobs.contains(id) || conversions.contains(id)) continue;
             if (targets.contains(id)) {
                 if (!unit.auto_target || tick_%5 || in_range(unit,*find(targets.at(id)))) continue;
             } else if (orders.contains(id)) continue;
@@ -455,7 +573,8 @@ class World {
     void decide() {
         if (!attack_tick || tick_ < attack_tick || (tick_-attack_tick)%10) return;
         for (const auto& enemy : active) {
-            if (enemy.type != "unit" || enemy.stats.team != 2 || enemy.stats.role == Role::Peasant) continue;
+            if (enemy.type != "unit" || enemy.stats.team != 2 ||
+                enemy.stats.role == Role::Peasant || enemy.stats.role == Role::Hero) continue;
             if (!engage(enemy) && !targets.contains(enemy.id) && !orders.contains(enemy.id))
                 scout(enemy);
         }
@@ -586,6 +705,7 @@ class World {
             if (e.hp > 0) return false;
             orders.erase(e.id);
             jobs.erase(e.id);
+            conversions.erase(e.id);
             stop_building(e.id);
             if (auto site = buildings.find(e.id); site != buildings.end()) {
                 if (!site->second.crew.empty()) ruins.emplace_back(position(e),std::move(site->second.crew));
@@ -691,6 +811,11 @@ class World {
             if (!nav::clear(from,next,occupied)) {
                 const bool crowded = active.size()>25 || targets.contains(unit.id);
                 if ((tick_ + (crowded ? unit.id : 0)) % 5 != 0) continue;
+                // Face to face, both would dodge the same way forever. The newer one
+                // stands still half of the time, so that the other walks around it.
+                if (!crowded && tick_/50%2 && std::any_of(active.begin(),active.end(),[&](const Entity& e) {
+                    return e.id < unit.id && orders.contains(e.id) && nav::distance2(position(e),from) < 160*160;
+                })) continue;
                 auto goal = order->second.path.back();
                 if (targets.contains(unit.id)) {
                     std::erase_if(occupied,[&](const auto& disc) { return disc.center == goal; });
@@ -778,7 +903,7 @@ public:
         auto* e = find(id);
         if (result!="playing" || !e || e->type!="palace" || e->stats.team!=team) return false;
         auto& site = buildings.at(id);
-        if (site.level>=5 || site.upgrading || site.queued()) return false;
+        if (site.level>=5 || site.upgrading || conversions.contains(id) || site.queued()) return false;
         const auto& next = palace_levels[site.level-1];
         if (!affords(next.price,team)) return false;
         pay(next.price,team);
@@ -813,7 +938,7 @@ public:
         if (result != "playing" || !type || !buildings.contains(id) || find(id)->stats.team != team ||
             find(id)->type != type->site || next_id > INT32_MAX) return false;
         auto& site = buildings.at(id);
-        if (site.upgrading || site.construction || site.queued() >= 5 || !affords(type->price,team) ||
+        if (site.upgrading || conversions.contains(id) || site.construction || site.queued() >= 5 || !affords(type->price,team) ||
             !missing(role,team).empty()) return false;
         pay(type->price,team);
         if (!site.queued()) site.remaining = type->ticks;
@@ -856,6 +981,11 @@ public:
     bool worker(int id, int team) {
         auto* e = find(id);
         return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Peasant;
+    }
+
+    bool hero(int id, int team) {
+        auto* e = find(id);
+        return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Hero;
     }
 
     std::vector<int> idle_peasants(int team) const {
@@ -961,8 +1091,8 @@ private:
     }
 
 public:
-    void add_deposit(std::string kind, nav::Point location, int amount) {
-        nodes.push_back({kind,location,amount});
+    void add_deposit(std::string kind, nav::Point location, int amount, int level = 1, int team = 0) {
+        nodes.push_back({kind,location,amount,level,team});
     }
     const auto& deposits() const { return nodes; }
     int64_t balance(const std::string& kind, int team = 1) const {
@@ -971,41 +1101,105 @@ public:
         return wallet.contains(kind) ? wallet.at(kind) : 0;
     }
 
+    // Send a Peasant to work inside a mine of its team. It does not come back.
     bool gather(int id, size_t index, int team = 1) {
-        if (result != "playing") return false;
-        auto* worker = find(id);
-        if (!worker || worker->type != "unit" || worker->stats.role != Role::Peasant || worker->stats.team != team ||
-            index >= nodes.size() || nodes[index].left <= 0) return false;
-        auto p = nodes[index].location;
+        if (result != "playing" || !worker(id,team) || index >= nodes.size()) return false;
         if (jobs.contains(id) && jobs.at(id).node == index) return true;
-        auto blocked = obstacles(id);
-        for (auto& [other, job] : jobs)
-            if (other != id) blocked.push_back({job.spot,110});
-        nav::Path best;
-        nav::Point chosen{};
-        auto origin = position(*worker);
-        for (auto offset : {nav::Point{-145,0},{0,145},{145,0},{0,-145}}) {
-            nav::Point spot{p.x+offset.x,p.z+offset.z};
-            if (!nav::inside(spot) || !nav::clear(spot,spot,blocked)) continue;
-            // Prefer a direct approach over walking around the deposit.
-            if (nav::clear(origin,spot,blocked)) {
-                best = {spot};
-                chosen = spot;
-                break;
-            }
-            if (!best.empty()) continue;
-            best = nav::route(origin,spot,blocked);
-            chosen = spot;
-        }
-        if (best.empty()) return false;
+        if (vacancies(index,team) < 1) return false;
+        nav::Point spot{};
+        auto path = path_to_mine(id,index,spot);
+        if (path.empty()) return false;
         targets.erase(id);
         leave_tour(id);
-        orders[id] = std::move(best);
+        orders[id] = std::move(path);
         stop_building(id);
-        jobs[id] = {index,chosen};
+        jobs[id] = {index,spot};
         return true;
     }
 
+    // Room left in a mine, counting the Peasants on their way. 0 if not owned.
+    int vacancies(size_t index, int team = 1) const {
+        if (index >= nodes.size() || nodes[index].team != team || !nodes[index].left) return 0;
+        auto coming = std::count_if(jobs.begin(),jobs.end(),[&](const auto& job) { return job.second.node == index; });
+        return int(Deposit::room) - int(nodes[index].inside.size()) - int(coming);
+    }
+
+    // Take every mine within reach. With an index, walk close to that one first.
+    bool convert(int id, int index = -1, int team = 1) {
+        if (!hero(id,team)) return claim(id,index,team);
+        const bool named = index >= 0 && size_t(index) < nodes.size();
+        return begin({id},{Command::Convert,named ? nodes[index].location : position(*find(id)),false,index});
+    }
+
+    // Mines one conversion would take from here.
+    int convertible(int id, int team = 1) {
+        auto* e = find(id);
+        if (!e || e->stats.team != team) return 0;
+        return int(std::count_if(nodes.begin(),nodes.end(),[&](const auto& node) { return in_reach(*e,node); }));
+    }
+
+    // Percent done, or 0 when not converting.
+    int conversion(int id) const {
+        auto left = conversions.find(id);
+        if (left == conversions.end()) return 0;
+        for (const auto& e : active)
+            if (e.id == id) return 100 - 100*left->second/conversion_time(e);
+        return 0;
+    }
+    bool converting(int id) const { return conversions.contains(id); }
+
+private:
+    bool claim(int id, int index, int team) {
+        auto* e = find(id);
+        if (result != "playing" || !e || e->stats.team != team) return false;
+        const bool walks = hero(id,team);
+        if (!walks && (e->type != "palace" || buildings.at(id).upgrading || buildings.at(id).queued())) return false;
+        nav::Path path;
+        if (index >= 0 && size_t(index) < nodes.size()) {
+            if (!claimable(nodes[index],team)) return false;
+            if (nav::distance2(position(*e),nodes[index].location) > nav::square(reach/2)) {
+                nav::Point spot{};
+                if (walks) path = path_to_mine(id,index,spot);
+                if (path.empty() && !in_reach(*e,nodes[index])) return false;
+            }
+        } else if (index >= 0 || std::none_of(nodes.begin(),nodes.end(),[&](const auto& node) { return in_reach(*e,node); }))
+            return false;
+        if (walks) {
+            targets.erase(id);
+            orders.erase(id);
+            stop_building(id);
+            leave_tour(id);
+            if (!path.empty()) orders[id] = std::move(path);
+        }
+        conversions[id] = conversion_time(*e);
+        return true;
+    }
+
+    nav::Path path_to_mine(int id, size_t index, nav::Point& spot) {
+        const auto center = nodes[index].location;
+        const auto origin = position(*find(id));
+        const auto blocked = obstacles(id);
+        nav::Path best;
+        // Others may stand in front, so fall back to a path that ignores units.
+        for (const auto& around : {blocked,obstacles()}) {
+            for (auto offset : {nav::Point{-145,0},{0,145},{145,0},{0,-145}}) {
+                nav::Point p{center.x+offset.x,center.z+offset.z};
+                if (!nav::inside(p) || !nav::clear(p,p,around)) continue;
+                // Prefer a direct approach over walking around the mine.
+                if (nav::clear(origin,p,around)) {
+                    spot = p;
+                    return {p};
+                }
+                if (!best.empty()) continue;
+                best = nav::route(origin,p,around);
+                spot = p;
+            }
+            if (!best.empty()) break;
+        }
+        return best;
+    }
+
+public:
     bool stance(int id, bool aggressive) {
         auto* e = find(id);
         if (result!="playing" || !e || e->type!="unit" || e->stats.team!=1) return false;
@@ -1069,8 +1263,14 @@ public:
     }
 
     bool queue_gather(const std::vector<int>& ids, size_t index, int team = 1) {
-        return peasant_among(ids,team) && index < nodes.size() && nodes[index].left &&
+        return peasant_among(ids,team) && vacancies(index,team) > 0 &&
             enqueue(ids,{Command::Gather,nodes[index].location,false,int(index)});
+    }
+
+    bool queue_convert(const std::vector<int>& ids, size_t index, int team = 1) {
+        return std::any_of(ids.begin(),ids.end(),[&](int id) { return hero(id,team); }) &&
+            index < nodes.size() && claimable(nodes[index],team) &&
+            enqueue(ids,{Command::Convert,nodes[index].location,false,int(index)});
     }
 
     bool queue_resume(const std::vector<int>& ids, int site, int team = 1) {
@@ -1099,12 +1299,12 @@ public:
     }
 
 private:
-    enum class Command { Move, Construct, Gather, Attack, Garrison };
+    enum class Command { Move, Construct, Gather, Attack, Garrison, Convert };
     struct Stop {
         Command command;
         nav::Point goal;
         bool column = false; // Move
-        int subject = 0;     // Site or tower id, deposit index or victim id
+        int subject = 0;     // Site or tower id, mine index or victim id
     };
 
     // Orders a group carries out in turn. The first stop is the one under way.
@@ -1159,6 +1359,8 @@ private:
             return std::any_of(ids.begin(),ids.end(),[&](int id) { return construct(id,stop.subject,team); });
         case Command::Gather:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return gather(id,stop.subject,team); });
+        case Command::Convert:
+            return std::count_if(ids.begin(),ids.end(),[&](int id) { return hero(id,team) && claim(id,stop.subject,team); });
         case Command::Attack:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return attack(id,stop.subject); });
         case Command::Garrison:
@@ -1201,7 +1403,7 @@ private:
         auto tour = std::find_if(tours.begin(),tours.end(),[&](const Tour& tour) {
             return std::any_of(ids.begin(),ids.end(),[&](int id) { return tour.has(id); });
         });
-        // Gathering has no natural end, so a new command interrupts it.
+        // A Peasant in a mine takes no more orders, so a new one replaces the trip.
         if (tour == tours.end() || (tour->stops.size() == 1 && tour->stops.front().command == Command::Gather))
             return begin(ids,stop);
         auto stops = tour->stops;
@@ -1220,6 +1422,7 @@ private:
             return std::any_of(tour.ids.begin(),tour.ids.end(),[&](int id) { return work.contains(id); });
         };
         if (stop.command == Command::Gather) return !busy(jobs);
+        if (stop.command == Command::Convert) return !busy(conversions);
         if (stop.command == Command::Attack) return !busy(targets);
         if (stop.command == Command::Garrison) return !busy(boarding);
         auto site = buildings.find(stop.subject);
@@ -1439,6 +1642,7 @@ public:
     void step() {
         if (result != "playing") return;
         ++tick_;
+        manage_mines();
         manage_camp();
         acquire_nearby();
         decide();
@@ -1447,6 +1651,7 @@ public:
         board();
         combat();
         advance_tours();
+        convert_mines();
         harvest();
         produce();
         while (!pending.empty() && pending.begin()->first == tick_) {

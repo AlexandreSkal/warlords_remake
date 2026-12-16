@@ -36,7 +36,7 @@ static World trio() {
     w.schedule(1,{2,"unit",0,2});
     w.schedule(1,{3,"unit",0,4,{1,100,20,20,210,Role::Peasant}});
     w.schedule(1,{4,"unit",12,-12,{2,5000,1,20,210}});
-    w.add_deposit("gold",{-800,0},100);
+    w.add_deposit("gold",{-800,0},100,1,1);
     w.credit("gold",100);
     w.credit("stone",100);
     w.step();
@@ -118,7 +118,7 @@ static World town() {
     w.schedule(1,{1,"palace",0,0});
     w.schedule(1,{2,"palace",30,0,{2}});
     w.schedule(1,{3,"unit",0,-5});
-    w.add_deposit("gold",{-1000,0},500);
+    w.add_deposit("gold",{-1000,0},500,1,1);
     w.credit("gold",100);
     w.step();
     return w;
@@ -145,9 +145,8 @@ static void recruits_walk_to_the_flag() {
 static void peasants_gather_at_a_flagged_deposit() {
     auto w = town();
     assert(w.rally(1,-1000,0) && w.recruit(1,Role::Peasant));
-    const auto before = w.balance("gold");
     run(w,180);
-    assert(w.balance("gold") > before && w.idle_peasants(1).empty());
+    assert(w.deposits()[0].inside.size() == 1 && w.idle_peasants(1).empty());
 }
 
 // A flag on blocked ground must not trap or lose the recruit.

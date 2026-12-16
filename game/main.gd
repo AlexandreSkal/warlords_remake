@@ -191,7 +191,7 @@ func order_move(point: Vector2, queued := false):
 		var attack = sim.queue_attack if queued else sim.attack_group
 		attack.call(selected_ids(), int(str(enemy.name)))
 		return
-	if economy.resume_site(point,queued) or economy.shelter(point,queued) or economy.gather(point,queued):
+	if economy.resume_site(point,queued) or economy.shelter(point,queued) or economy.use_mine(point,queued):
 		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target != null:
@@ -279,5 +279,5 @@ func select(units: Array):
 	for actor in selected:
 		names.append(actor.get_meta("role"))
 	var label = names[0] if names.size() == 1 else "%d selected" % names.size()
-	economy.status.text = label + ("  ·  Gather or build" if economy.builder() else "  ·  Military")
+	economy.status.text = label + ("  ·  Convert mines" if economy.hero() else "  ·  Mine or build" if economy.builder() else "  ·  Military")
 	economy.update_sites()
