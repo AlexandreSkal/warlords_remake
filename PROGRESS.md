@@ -26,8 +26,8 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T080, T083.
-  T082 in progress, then T081. Blocked after review: T085. T084 and T086–T088 await dependencies.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T081, T083.
+  T082 in progress. Blocked after review: T085. T084 and T086–T088 await dependencies.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports gathering four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
@@ -36,6 +36,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T081 | Isolated scripted reference sessions with private Wine storage, display checks, hard-link protection and strict prefix scans. |
 | T055 | Verified clean build, missing-library diagnostics, reset and 1080p demo. |
 | T083 | Verified the WBC2 Human base: eight buildings and eleven units with reference prices and requirements. Red grows through the same tree. The Shrine is gone. |
 | T080 | Verified Human towers from the WBC2 data: automatic fire, attack orders and a garrison of four. First step of the full Human base. |
@@ -124,14 +125,11 @@ task file says what is left. Use the existing worktrees and branches:
    decision (2026-12-16). It no longer waits for T081. Six files in `game/`
    hold conflict markers and two simulation suites fail. Branch
    `claude/T082-mines-hero`.
-2. **T081** one more attempt allowed by the owner (2026-12-16), only for the two
-   findings of review 3: protect hard-linked output files and fail on unreadable
-   prefix directories. Branch `claude/T081-play-wbc2`.
-3. **T085** blocked after review 3. Ground shooters need a reachable firing position against fliers above obstacles. Implementation remains on `claude/T085-eyrie-walls`.
-4. **T084** Human research and the Market, after T082 and T085.
-5. **T087** walking speed and sight of each unit, after T082 and T085.
-6. **T086** mine razing and the stock cap, after T082.
-7. **T088** special abilities (Terror, healing, spells), after T084 and T087.
+2. **T085** blocked after review 3. Ground shooters need a reachable firing position against fliers above obstacles. Implementation remains on `claude/T085-eyrie-walls`.
+3. **T084** Human research and the Market, after T082 and T085.
+4. **T087** walking speed and sight of each unit, after T082 and T085.
+5. **T086** mine razing and the stock cap, after T082.
+6. **T088** special abilities (Terror, healing, spells), after T084 and T087.
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 

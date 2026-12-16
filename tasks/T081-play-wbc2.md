@@ -1,7 +1,7 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: todo
+status: done
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T081-play-wbc2
@@ -90,3 +90,21 @@ Repeated start, two Escape keys, capture and stop successfully.
 2. reverse-engineering/scripts/play_wbc2.py:73. Abort on unreadable prefix directories instead of silently skipping them in os.walk.
 
 Blocked after exceeding two revision attempts. Optional follow-up: wait for process exit before removing session metadata.
+
+### Owner decision, 2026-12-16
+
+One more attempt allowed (`max_attempts: 4`), limited to the two findings of
+review 3. `todo` keeps it behind T082; continue on this branch and worktree.
+
+### Codex revision 3
+
+In reverse-engineering/scripts/test_play_wbc2.py the screenshot test failed
+with RuntimeError not raised and the inaccessible directory test failed with
+PermissionError not raised. In play_wbc2.py the launcher and screenshot writer
+now reject hard-linked outputs. Prefix traversal propagates scan errors and
+prunes removed drive links. A new prefix is created before scanning.
+Python unittest ran 34 tests, OK (8 skipped).
+
+### Reviewer (Codex) 4
+
+Approved both review 3 fixes in a separate read-only run. Detached unittest ran 34 tests, OK (8 skipped). Encoding check passed.
