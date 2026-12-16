@@ -1,7 +1,7 @@
 ---
 id: T086
 title: Mine depletion, razing and the stock cap
-status: in-progress
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T086-mine-razing
@@ -62,10 +62,25 @@ to convert. An exhausted mine that is razed never returns.
 
 ## Acceptance checks
 
-- [ ] Simulation tests that failed first for each rule.
-- [ ] Attacking a mine works by click and by key in game/economy_test.gd.
-- [ ] `game/verify.sh` passes and the three states are checked on screen.
+- [x] Simulation tests that failed first for each rule.
+- [x] Attacking a mine works by click and by key in game/economy_test.gd.
+- [x] `game/verify.sh` passes and the three states are checked on screen.
 
 ## Implementer report
 
 ## Review
+
+### Codex implementation
+
+- content/prototype/scene.json and simulation/fixture_test.cpp: the stock
+  assertion failed with the old 10000 value. Checked every level.
+- simulation/{world.hpp,mine_test.cpp,economy_test.cpp,human_test.cpp}:
+  dry conversion and capacity failed, then attack_mine and hp were missing.
+  Ruins did not hold their ground and grouped attackers stalled. All now pass,
+  including both teams, worker deaths, capped rewards and the 4800 tick boundary.
+- bridge/extension.cpp and game/{economy.gd,economy_test.gd,fog_test.gd}:
+  no T button, then the Hero stopped behind a Peasant. Both inputs now pay
+  150 gold. Fog tests caught stale countdowns between frames and missing
+  panel text. Windowed Godot showed Run dry, Rebuilding 240 s, Last seen
+  at 238 s and 650 stock on return. Updated game and simulation READMEs.
+- game/verify.sh passed, Hub 119 unit and 119 e2e passed, zero content errors.

@@ -95,7 +95,12 @@ amount. The scene sets separate resources and enemy_resources balances.
 A Hero converts known mines in range over 200 ticks, a Palace over 400.
 A new order cancels the channel. Levels 1–3 pay 0.5, 1 and 2 per second
 until stock runs out. Up to eight Peasants can enter an owned mine.
-Each adds 0.25 per second and dies on enemy conversion.
+Each adds 0.25 per second and dies on enemy conversion or razing. Dry mines
+release workers and pay 0.5 per second. The wallet cap is 1000 plus 500 per
+Palace level above one. Full wallets pause extraction. Razing awards up to
+75, 150 or 300, consumes twice that stock and leaves a neutral site rebuilding
+for 4800 ticks if stock remains. Otherwise the ground is free. Teams remember
+only observed states until they scout again.
 
 Pass a Peasant ID to can_build and build with coordinates in hundredths of world units. Construction and
 recruitment reserve costs immediately. Sites occupy space from placement and

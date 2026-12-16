@@ -11,6 +11,7 @@ var wall_start = null
 var sections = []
 var placing = ""
 var focus := 0
+var inspected_mine = -1
 var upgrade_button: Button
 var convert_button: Button
 var raze_button: Button
@@ -158,6 +159,19 @@ func refresh():
 		deposits[i].set_meta("team",row[5])
 		Models.claim(deposits[i],row[5])
 
+	show_mine_status()
+
+func show_mine_status():
+	if inspected_mine < 0:
+		return
+	var mine = deposits[inspected_mine]
+	if not mine.visible:
+		inspected_mine = -1
+		status.text = "Mine destroyed"
+		return
+	var memory = "Last seen  ·  " if map.fog.state_at(mine.position) != map.fog.VISIBLE else ""
+	status.text = memory + mine.get_node("Stock").text.replace("\n","  ·  ")
+
 func mine_at(point):
 	for i in deposits.size():
 		var node = deposits[i]
@@ -281,6 +295,7 @@ func target_mine():
 		status.text = "Click a visible mine to attack it, including your own"
 
 func cancel():
+	inspected_mine = -1
 	targeting_mine = false
 	clear_sections()
 	placing = ""
@@ -548,8 +563,12 @@ func affordable(price) -> bool:
 
 func select_site(point):
 	focus_site(site_at(point))
+	if not focus:
+		inspected_mine = mine_at(point)
+		show_mine_status()
 
 func focus_site(id):
+	inspected_mine = -1
 	focus = id
 	status.text = "Select a unit or building" if not focus else "Choose what to train" if recruits.has(focused_kind()) else focused_kind().capitalize()
 	if focused_tower():

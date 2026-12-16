@@ -178,6 +178,8 @@ func depleted_mine():
 	scene.advance(5000000)
 	assert(scene.sim.deposits()[0][3] == 0 and scene.fog.state_at(mine.position) == 2)
 	assert(mine.visible and mine.get_node("Stock").text.contains("Run dry"))
+	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(Vector3(0,0.4,0)))
+	assert(scene.economy.status.text.contains("Run dry"))
 	assert(scene.get_node("Economy/Minimap").markers().any(func(mark): return mark.kind == "deposit"))
 
 func rebuilding_under_fog():
@@ -192,6 +194,8 @@ func rebuilding_under_fog():
 	scene.advance(50000)
 	var label = scene.economy.deposits[0].get_node("Stock")
 	assert(label.text.contains("Rebuilding  240 s"))
+	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(Vector3(0,0.4,0)))
+	assert(scene.economy.status.text.contains("Rebuilding  240 s"))
 	march(-20,0,10)
 	var memory = label.text
 	assert(memory.contains("Rebuilding") and not memory.contains("240 s"))
