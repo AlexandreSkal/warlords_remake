@@ -15,6 +15,10 @@ var upgrade_button: Button
 var idle_button: Button
 var dock = preload("res://command_panel.gd").new()
 var build_actions = []
+const BUILD_KEYS = {"barracks":KEY_B,"shrine":KEY_H,"tower":KEY_R}
+var catalog = {}
+var unload_button: Button
+var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
 const MODES = {KEY_G:"Aggressive",KEY_F:"Defensive",KEY_L:"Line",KEY_C:"Column"}
@@ -56,9 +60,14 @@ func _ready():
 	idle_button.tooltip_text = "Press . to find the next idle Peasant"
 	dock.setup(self,status)
 	var footer = dock.actions
-	for kind in ["barracks","shrine"]:
-		var shortcut = "B" if kind=="barracks" else "H"
-		build_actions.append(action_button(footer,"%s  %s  ·  50 gold + 30 stone" % [shortcut,kind.capitalize()],begin.bind(kind)))
+	catalog = map.sim.catalog()
+	for kind in BUILD_KEYS:
+		var title = " %s  %s\n%d gold + %d stone " % [OS.get_keycode_string(BUILD_KEYS[kind]),kind.capitalize(),catalog[kind].gold,catalog[kind].stone]
+		build_actions.append(action_button(footer,title,begin.bind(kind)))
+	unload_button = action_button(footer," N  Unload all ",unload)
+	for i in 4:
+		seats.append(action_button(footer,"",leave_seat.bind(i)))
+		seats[i].tooltip_text = "Send this unit out"
 	recruit_button = action_button(footer," T  Train ",train)
 	peasant_button = action_button(footer," P  Peasant\n10 gold ",train.bind(true))
 	upgrade_button = action_button(footer,"Upgrade",upgrade)
@@ -187,9 +196,11 @@ func begin(kind):
 	if not builder():
 		status.text = "Select a Peasant to build"
 		return
-	if map.sim.economy().gold < 50 or map.sim.economy().stone < 30:
-		status.text = "Need 50 gold and 30 stone"
+	if map.sim.economy().gold < catalog[kind].gold or map.sim.economy().stone < catalog[kind].stone:
+		status.text = "Need %d gold and %d stone" % [catalog[kind].gold,catalog[kind].stone]
 		return
+	var size = catalog[kind].radius / 2.0
+	ghost.scale = Vector3(size,1,size)
 	placing = kind
 	ghost.visible = true
 	status.text = "Place " + kind + "  ·  Left click to build  ·  Esc to cancel"
@@ -236,8 +247,8 @@ func handle(event):
 				return true
 			KEY_T: train()
 			KEY_P: train(true)
-			KEY_B: begin("barracks")
-			KEY_H: begin("shrine")
+			KEY_B, KEY_H, KEY_R: begin(BUILD_KEYS.find_key(event.keycode))
+			KEY_N: unload()
 			KEY_ESCAPE:
 				cancel()
 				status.text = "Placement cancelled"
@@ -275,7 +286,14 @@ func update_sites():
 	# Hiding a pressed Button cancels its pending release.
 	var kind = map.actors.get_node(str(focus)).get_meta("kind") if focus else ""
 	var units = map.selected
-	dock.describe(units,map.actors.get_node(str(focus)) if focus else null,sites)
+	var tower = focused_tower()
+	var crew = map.sim.crew(focus) if tower else []
+	dock.describe(units,map.actors.get_node(str(focus)) if focus else null,sites,map.sim.tower(focus) if tower else {},crew.size())
+	unload_button.visible = not crew.is_empty()
+	for i in seats.size():
+		seats[i].visible = i < crew.size()
+		if seats[i].visible:
+			seats[i].text = " %s\n%d HP " % [crew[i][7],crew[i][5]]
 	var worker = builder()!=0
 	for button in build_actions:
 		button.visible = worker
@@ -300,7 +318,7 @@ func update_sites():
 		if not actor or actor.get_meta("remembered"):
 			continue
 		var ticks = sites[id][0]
-		actor.scale.y = 1.0 - 0.85 * ticks / 80.0
+		actor.scale.y = 1.0 - 0.85 * ticks / catalog[actor.get_meta("kind")].ticks
 		var badge = actor.get_node("Badge")
 		badge.text = actor.get_meta("kind").capitalize()
 		var level = sites[id][3]
@@ -330,7 +348,7 @@ func update_sites():
 			var progress = "%d%%" % (100 - ceili(sites[id][2] * 100.0 / 60)) if sites[id][2] else "Exit blocked"
 			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
 		if ticks:
-			badge.text += "  %d%%" % (100 - ceili(ticks * 1.25))
+			badge.text += "  %d%%" % (100 - ceili(ticks * 100.0 / catalog[actor.get_meta("kind")].ticks))
 
 func site_at(point):
 	var picked = 0
@@ -340,13 +358,38 @@ func site_at(point):
 		if not actor or actor.get_meta("team") != 1:
 			continue
 		var base = map.camera.unproject_position(actor.position)
-		var top = map.camera.unproject_position(actor.position + Vector3.UP * actor.scale.y * 2.1)
-		var radius = base.distance_to(map.camera.unproject_position(actor.position + map.camera.basis.x * 1.6))
+		var top = map.camera.unproject_position(actor.position + Vector3.UP * actor.scale.y * Models.bounds(actor.get_meta("kind")).y)
+		var radius = base.distance_to(map.camera.unproject_position(actor.position + map.camera.basis.x * Models.bounds(actor.get_meta("kind")).x))
 		var distance = point.distance_to(Geometry2D.get_closest_point_to_segment(point,base,top))
 		if distance < radius and distance < best:
 			picked = id
 			best = distance
 	return picked
+
+func focused_tower():
+	var actor = map.actors.get_node_or_null(str(focus)) if focus else null
+	return actor if actor and actor.get_meta("kind") == "tower" else null
+
+func shelter(point, queued := false):
+	var site = site_at(point)
+	if not site or map.actors.get_node(str(site)).get_meta("kind") != "tower":
+		return false
+	var order = map.sim.queue_garrison if queued else map.sim.garrison
+	status.text = "Entering the tower" if order.call(map.selected_ids(),site) else "The tower is full"
+	return true
+
+func unload():
+	if not focused_tower() or map.sim.crew(focus).is_empty():
+		status.text = "Select a tower with units inside"
+		return
+	status.text = "Units leave the tower" if map.sim.unload(focus) else "No room to leave"
+	update_sites()
+
+func leave_seat(index):
+	var crew = map.sim.crew(focus)
+	if index < crew.size():
+		status.text = "%s leaves the tower" % crew[index][7] if map.sim.unload(focus,crew[index][0]) else "No room to leave"
+	update_sites()
 
 func recruiting():
 	return focus != 0 and map.actors.get_node(str(focus)).get_meta("kind") in ["barracks","shrine"]
@@ -357,6 +400,8 @@ func select_site(point):
 func focus_site(id):
 	focus = id
 	status.text = "Select a unit or building" if not focus else "Training takes 3s"
+	if focused_tower():
+		status.text = "Right-click an enemy to attack it  ·  Send units here to garrison"
 	update_sites()
 
 func plant_flag(target):

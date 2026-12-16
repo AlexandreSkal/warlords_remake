@@ -8,65 +8,79 @@ inline const char* role_name(Role role) {
     return names[int(role)];
 }
 
+enum class DamageType { Piercing, Crushing, Slashing, Fire, Magic };
+
 struct Stats {
     int team = 1, max_hp = 100, damage = 20, period = 20, range100 = 210;
     Role role = Role::Knight;
     // Zero combat denotes an untyped, fixed-damage sandbox actor.
     int combat = 0, piercing = 2, slashing = 2, magic = 2;
+    int crushing = 2, fire = 2;
+    DamageType type = DamageType::Slashing;
+    bool missile = false;
     bool operator==(const Stats&) const = default;
 };
 
 inline Stats human_stats(Role role) {
     // AHBX, AHGB and AHDX. Keep the prototype cooldown and map scale.
-    if (role == Role::Peasant) return {1,10,5,20,210,role,1,1,1,1};
-    if (role == Role::BlackMage) return {1,120,40,20,450,role,10,1,1,4};
-    if (role == Role::Mercenary) return {1,120,20,20,210,role,9,2,2,2};
-    if (role == Role::RedMage) return {1,100,35,20,600,role,10,1,1,4};
-    if (role == Role::WhiteMage) return {1,120,40,20,450,role,10,2,2,4};
-    if (role == Role::KnightLord) return {1,220,40,20,210,role,16,3,4,2};
-    return {1,150,30,20,210,role,11,3,4,2};
+    using enum DamageType;
+    if (role == Role::Peasant) return {1,10,5,20,210,role,1,1,1,1,1,1,Piercing};
+    if (role == Role::BlackMage) return {1,120,40,20,450,role,10,1,1,4,1,1,Magic,true};
+    if (role == Role::Mercenary) return {1,120,20,20,210,role,9,2,2,2,2,2,Slashing};
+    if (role == Role::RedMage) return {1,100,35,20,600,role,10,1,1,4,1,5,Fire,true};
+    if (role == Role::WhiteMage) return {1,120,40,20,450,role,10,2,2,4,2,2,Magic,true};
+    if (role == Role::KnightLord) return {1,220,40,20,210,role,16,3,4,2,3,3,Slashing};
+    return {1,150,30,20,210,role,11,3,4,2,3,3,Slashing};
 }
+
+inline int armor_against(const Stats& s, DamageType type) {
+    switch (type) {
+    case DamageType::Piercing: return s.piercing;
+    case DamageType::Crushing: return s.crushing;
+    case DamageType::Slashing: return s.slashing;
+    case DamageType::Fire: return s.fire;
+    case DamageType::Magic: break;
+    }
+    return s.magic;
+}
+
+// Tables from the game, see reverse-engineering/notes/combat.md. Melee rows run
+// from a combat difference of -20 to +20: death blow, critical, good, marginal.
+inline constexpr int melee_odds[41][4] = {
+    {1,2,15,30},{1,2,16,31},{1,2,16,32},{1,2,17,33},{1,2,17,34},{1,2,18,35},{1,2,18,36},
+    {1,2,19,37},{1,2,19,38},{1,2,20,39},{1,3,20,40},{1,3,21,41},{1,3,21,42},{1,3,22,43},
+    {1,3,22,44},{2,4,23,45},{2,4,23,46},{2,4,24,47},{2,4,24,48},{2,4,25,49},{2,5,25,50},
+    {2,5,27,55},{3,6,30,60},{3,6,32,65},{3,7,35,70},{3,7,37,75},{3,7,39,78},{4,8,40,81},
+    {4,8,42,84},{4,9,43,87},{4,10,45,90},{4,11,46,92},{4,12,48,94},{4,13,49,95},{4,14,50,96},
+    {5,15,55,97},{6,16,60,98},{7,17,65,99},{8,18,70,99},{9,19,75,99},{10,20,80,99},
+};
+inline constexpr int missile_odds[] = {1,10,20,25,30,35,40,45,50,55,60,65,70,75,78,81,84,87,90,92,94,95,96,97,98,99};
+inline constexpr int armor_percent[] = {150,120,100,80,60,50,40,30,20};
 
 inline int64_t strike_damage(const Stats& a, const Stats& b, int roll, bool adjacent=false) {
     if (!a.combat) return a.damage;
     int64_t damage = a.damage;
-    int armor = b.slashing;
-    if (a.role == Role::BlackMage || a.role == Role::WhiteMage || a.role == Role::RedMage) {
-        // Combat 10, halved at point blank. No elevation or weather modifiers.
-        if (roll > (adjacent ? 35 : 60)) return 0;
-        armor = b.magic;
+    if (a.missile) {
+        // Halved at point blank. No elevation or weather modifiers.
+        if (roll > missile_odds[std::clamp(adjacent ? a.combat/2 : a.combat,0,25)]) return 0;
     } else {
-        if (a.role == Role::Peasant) armor = b.piercing;
-        // Cumulative melee thresholds for the current Human matchups.
-        struct Odds { int death, critical, good, marginal; };
-        Odds odds;
-        switch (a.combat-b.combat) {
-            case -14: odds={1,2,18,36}; break;
-            case -10: odds={1,3,20,40}; break;
-            case -9: odds={1,3,21,41}; break;
-            case -4: odds={2,4,23,46}; break;
-            case 1: odds={2,5,27,55}; break;
-            case 10: odds={4,10,45,90}; break;
-            case -15: odds={1,2,17,35}; break;
-            case -8: odds={1,3,21,42}; break;
-            case -7: odds={1,3,22,43}; break;
-            case -6: odds={1,3,22,44}; break;
-            case -5: odds={2,4,23,45}; break;
-            case -2: odds={2,4,24,48}; break;
-            case -1: odds={2,4,25,49}; break;
-            case 2: odds={3,6,30,60}; break;
-            case 5: odds={3,7,37,75}; break;
-            case 6: odds={3,7,39,78}; break;
-            case 7: odds={4,8,40,81}; break;
-            case 8: odds={4,8,42,84}; break;
-            case 15: odds={5,15,55,97}; break;
-            default: odds={2,5,25,50}; break;
-        }
-        if (roll <= odds.death) damage *= 4;
-        else if (roll <= odds.critical) damage *= 2;
-        else if (roll > odds.marginal) damage = 1;
-        else if (roll > odds.good) damage /= 2;
+        const auto* odds = melee_odds[std::clamp(a.combat-b.combat,-20,20)+20];
+        if (roll <= odds[0]) damage *= 4;
+        else if (roll <= odds[1]) damage *= 2;
+        else if (roll > odds[3]) damage = 1;
+        else if (roll > odds[2]) damage /= 2;
     }
-    constexpr int percent[] = {150,120,100,80,60,50,40,30,20};
-    return armor >= 9 ? 0 : std::max<int64_t>(1,damage*percent[armor]/100);
+    const int armor = armor_against(b,a.type);
+    return armor >= 9 ? 0 : std::max<int64_t>(1,damage*armor_percent[armor]/100);
+}
+
+// What one unit adds to the tower it stands in (manual, page 19).
+struct Support { int speed, combat, damage, range; };
+inline Support tower_support(Role role) {
+    switch (role) {
+    case Role::Peasant: return {1,3,0,0};
+    case Role::Knight: case Role::Mercenary: case Role::KnightLord: return {2,6,0,0};
+    case Role::BlackMage: case Role::RedMage: case Role::WhiteMage: return {0,0,20,1};
+    }
+    return {};
 }

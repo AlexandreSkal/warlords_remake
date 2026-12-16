@@ -70,6 +70,22 @@ The fixed seed resets each match. Speed, range and cooldown remain prototype
 values. Unknown melee conditions, special multipliers and missile modifiers
 other than adjacency are omitted. Untyped sandbox actors retain fixed damage.
 
+## Towers
+
+human_buildings.hpp lists price, build ticks, hits, armor and ground radius of
+each building. Towers also have damage, range and speed. The BWTC values come
+from the reference; one missile tile is 75 hundredths, as for the mages. The
+game's rate of fire per speed point is unknown: 160/(7+speed) ticks is a guess.
+
+A finished tower strikes the enemy given by attack(tower, victim) while it is
+in range, or else the nearest one its team sees. garrison(ids, tower) walks up
+to four units in and queue_garrison chains it. They leave the snapshot, show in
+crew(tower) and change tower(id). unload(tower, unit) brings them back. Units
+inside still keep their side alive. The manual gives Peasants no bonus of their
+own and no size to cavalry: both are treated as infantry. shots() lists the
+missiles of the last tick. Red does not build towers yet.
+Run make -C simulation towers.
+
 ## Economy
 
 The optional resources object holds nonnegative balances for gold, stone,

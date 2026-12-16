@@ -35,6 +35,13 @@ protected:
         ClassDB::bind_method(D_METHOD("queue_gather", "ids", "index"), &WarlordsSimulation::queue_gather);
         ClassDB::bind_method(D_METHOD("queue_resume", "ids", "site"), &WarlordsSimulation::queue_resume);
         ClassDB::bind_method(D_METHOD("queue_build", "ids", "kind", "x100", "z100"), &WarlordsSimulation::queue_build);
+        ClassDB::bind_method(D_METHOD("garrison", "ids", "tower"), &WarlordsSimulation::garrison);
+        ClassDB::bind_method(D_METHOD("queue_garrison", "ids", "tower"), &WarlordsSimulation::queue_garrison);
+        ClassDB::bind_method(D_METHOD("unload", "tower", "unit"), &WarlordsSimulation::unload,DEFVAL(0));
+        ClassDB::bind_method(D_METHOD("crew", "tower"), &WarlordsSimulation::crew);
+        ClassDB::bind_method(D_METHOD("tower", "id"), &WarlordsSimulation::tower);
+        ClassDB::bind_method(D_METHOD("shots"), &WarlordsSimulation::shots);
+        ClassDB::bind_method(D_METHOD("catalog"), &WarlordsSimulation::catalog);
         ClassDB::bind_method(D_METHOD("rally", "id", "x100", "z100"), &WarlordsSimulation::rally);
         ClassDB::bind_method(D_METHOD("clear_rally", "id"), &WarlordsSimulation::clear_rally);
         ClassDB::bind_method(D_METHOD("rally_point", "id"), &WarlordsSimulation::rally_point);
@@ -80,6 +87,50 @@ public:
     bool queue_resume(const Array& ids, int site) { return world.queue_resume(selected(ids),site); }
     bool queue_build(const Array& ids, const String& kind, int x100, int z100) {
         return world.queue_build(selected(ids),kind.utf8().get_data(),x100,z100);
+    }
+
+    bool garrison(const Array& ids, int tower) { return world.garrison(selected(ids),tower); }
+    bool queue_garrison(const Array& ids, int tower) { return world.queue_garrison(selected(ids),tower); }
+    bool unload(int tower, int unit) { return world.unload(tower,unit); }
+
+    // Snapshot rows of the units inside a tower.
+    Array crew(int tower) const {
+        Array rows;
+        if (world.sites().contains(tower))
+            for (const auto& e : world.crew(tower)) rows.push_back(row(e));
+        return rows;
+    }
+
+    Dictionary tower(int id) const {
+        Dictionary result;
+        if (!world.sites().contains(id)) return result;
+        const auto arms = world.tower(id);
+        result["combat"] = arms.combat;
+        result["damage"] = arms.damage;
+        result["range"] = arms.range100 / 100.0;
+        return result;
+    }
+
+    // Missiles of the last tick, as [attacker, victim, damage type].
+    Array shots() const {
+        Array rows;
+        for (const auto& shot : world.shots())
+            rows.push_back(Array::make(shot.from,shot.to,int(shot.type)));
+        return rows;
+    }
+
+    // What each kind of building costs and needs.
+    Dictionary catalog() const {
+        Dictionary result;
+        for (const auto& type : human_buildings) {
+            Dictionary entry;
+            entry["gold"] = type.gold;
+            entry["stone"] = type.stone;
+            entry["ticks"] = type.ticks;
+            entry["radius"] = type.body / 100.0;
+            result[type.kind] = entry;
+        }
+        return result;
     }
 
     bool rally(int id, int x100, int z100) { return world.rally(id,x100,z100); }

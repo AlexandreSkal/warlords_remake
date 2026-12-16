@@ -30,6 +30,7 @@ func _initialize():
 	scene.set_process(false)
 	for mouse in [false,true]:
 		await exercise_economy(scene,mouse)
+		await exercise_tower(scene,mouse)
 	quit()
 
 func exercise_economy(scene,mouse):
@@ -133,6 +134,87 @@ func exercise_economy(scene,mouse):
 	for role in ["Knight Lord","Red Mage","White Mage"]:
 		assert(scene.sim.snapshot().any(func(row): return row[7]==role and row[4]==1))
 	assert(scene.sim.level() == 5)
+
+func exercise_tower(scene,mouse):
+	var data = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))
+	data.erase("enemy_attack_tick")
+	data.erase("fog")
+	for row in data.entities + data.deposits:
+		for field in row:
+			if row[field] is float:
+				row[field] = int(row[field])
+	data.version = 1
+	data.trees100 = []
+	data.enemy_gold = 10
+	data.resources = {"gold":350,"stone":249,"metal":20,"crystal":20}
+	scene.reset()
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.advance(50000)
+	var camera = root.get_camera_3d()
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-3,1,1)))
+	key(KEY_R)
+	assert(scene.economy.placing.is_empty() and scene.economy.status.text == "Need 350 gold and 250 stone")
+	data.resources.stone = 250
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.advance(50000)
+	await command(scene,mouse,KEY_R)
+	assert(scene.economy.placing == "tower")
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,0,0)))
+	scene.advance(50000)
+	assert(scene.sim.sites()[8][0] > 190 and scene.sim.economy().stone == 0)
+	var tower = scene.actors.get_node("8")
+	assert(tower.get_meta("kind") == "tower")
+	assert(tower.scale.y < 0.3)
+	scene.advance(15000000)
+	assert(scene.sim.sites()[8][0] == 0 and is_equal_approx(tower.scale.y,1))
+	# The Knight and the Peasant enter by right-click.
+	var inside = [camera.unproject_position(Vector3(0,1,3)),camera.unproject_position(scene.actors.get_node("1").position+Vector3.UP)]
+	for point in inside:
+		click(MOUSE_BUTTON_LEFT,point)
+		assert(scene.selected.size() == 1)
+		click(MOUSE_BUTTON_RIGHT,camera.unproject_position(Vector3(2,1.5,0)))
+		scene.advance(5000000)
+		assert(scene.selected.is_empty())
+	assert(scene.sim.crew(8).size() == 2 and not scene.actors.has_node("2"))
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,1.5,0)))
+	assert(scene.economy.focus == 8)
+	assert(scene.markers.reach.visible)
+	assert(scene.economy.dock.details.text.contains("Combat 22"))
+	assert(scene.economy.dock.details.text.contains("2/4"))
+	assert(not scene.economy.recruit_button.visible)
+	# A single unit leaves from its own button, the rest with the command.
+	var seat = scene.economy.seats[0]
+	assert(seat.visible and seat.text.contains("Knight") and not scene.economy.seats[2].visible)
+	if mouse:
+		await process_frame
+		await process_frame
+		click(MOUSE_BUTTON_LEFT,seat.get_global_rect().get_center())
+	else:
+		seat.pressed.emit()
+	scene.advance(50000)
+	assert(scene.sim.crew(8).size() == 1 and scene.actors.has_node("2"))
+	await command(scene,mouse,KEY_N)
+	scene.advance(50000)
+	assert(scene.sim.crew(8).is_empty() and scene.actors.has_node("1"))
+	assert(not scene.economy.unload_button.visible)
+	# An enemy in range is shot, and can be picked by right-click.
+	data.entities.append({"id":20,"type":"unit","tick":1,"x":6,"z":0,"team":2,"name":"Knight","hp":9000})
+	data.resources = {"gold":700,"stone":500}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.advance(50000)
+	assert(scene.sim.build(1,"tower",200,0))
+	scene.advance(15000000)
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,1.5,0)))
+	assert(scene.economy.focus == 21)
+	click(MOUSE_BUTTON_RIGHT,camera.unproject_position(Vector3(6,1,0)))
+	assert(scene.economy.status.text == "Tower attacks this enemy")
+	var before = scene.actors.get_node("20/Health").value
+	scene.advance(50000)
+	var flown = 0
+	for i in 100:
+		scene.advance(50000)
+		flown = maxi(flown,scene.markers.missiles.get_child_count())
+	assert(flown > 0 and scene.actors.get_node("20/Health").value < before)
 
 func command(scene,mouse,code):
 	if not mouse:
