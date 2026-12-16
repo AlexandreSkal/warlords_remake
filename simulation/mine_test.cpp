@@ -220,7 +220,52 @@ static void red_remembers_neutral_mines_until_scouted_again() {
     assert(w.converting(2));
 }
 
+// Blue empties a mine that red saw full. Red finds out by going there.
+static void red_learns_of_an_empty_mine_on_sight() {
+    World w;
+    w.enable_fog();
+    w.schedule(1,person(1,28,0,Role::Hero));
+    w.schedule(1,person(2,0,0,Role::Hero,2));
+    w.add_deposit("gold",{2000,0},1000,3,2);
+    w.add_deposit("stone",{2500,0},10,3);
+    w.step();
+    assert(w.sight(2,{2500,0}) == Sight::Visible);
+    // Take the watching mine as well, so that red loses sight of both.
+    assert(w.convert(1));
+    run(w,400);
+    assert(w.deposits()[1].left == 0 && w.sight(2,{2500,0}) == Sight::Explored);
+    auto camp = w;
+    camp.start_match(9000);
+    run(camp,10);
+    assert(camp.converting(2));
+    assert(w.convert(2,1,2) && w.converting(2));
+    assert(w.queue_convert({2},1,2));
+    run(w,250);
+    assert(w.sight(2,{2500,0}) == Sight::Visible);
+    assert(!w.convert(2,1,2) && !w.queue_convert({2},1,2));
+}
+
+// The order ends on the spot, without waiting for a conversion of nothing.
+static void an_empty_mine_ends_the_conversion_on_sight() {
+    World w;
+    w.enable_fog();
+    w.schedule(1,person(1,28,0,Role::Hero));
+    w.schedule(1,person(2,16,0,Role::Hero,2));
+    w.add_deposit("stone",{2500,0},10,3);
+    w.step();
+    assert(w.move_to(2,-500,0) && w.convert(1));
+    run(w,400);
+    assert(w.deposits()[0].left == 0 && w.sight(2,{2500,0}) == Sight::Explored);
+    assert(w.convert(2,0,2));
+    int ticks = 0;
+    while (w.converting(2) && ++ticks < 600) w.step();
+    // 25 units at 3 per second is about 170 ticks. A conversion would add 200.
+    assert(w.sight(2,{2500,0}) == Sight::Visible && ticks < 250);
+}
+
 int main() {
+    red_learns_of_an_empty_mine_on_sight();
+    an_empty_mine_ends_the_conversion_on_sight();
     red_remembers_neutral_mines_until_scouted_again();
     a_tower_and_a_mine_cannot_share_a_unit();
     owned_mines_pay_by_level();

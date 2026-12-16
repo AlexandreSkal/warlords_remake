@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <cstdint>
 #include <map>
+#include <set>
 #include <deque>
 #include <optional>
 #include <string>
@@ -52,6 +53,7 @@ struct Deposit {
     std::vector<Entity> inside{}; // Off the map while they work
     int earned = 0;               // Fractions of a resource, in 1/400
     int red_last_owner = 0;
+    std::set<int> seen_empty{};   // Teams that know it ran out
     // Each Peasant adds 0.25 per second.
     int rate() const { return (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
 };
@@ -297,7 +299,8 @@ class World {
     static int conversion_time(const Entity& e) { return e.type == "palace" ? 400 : 200; }
 
     bool claimable(const Deposit& node, int team) const {
-        return node.left && node.team != team && sight(team,node.location) != Sight::Unseen;
+        const bool stocked = fog ? !node.seen_empty.contains(team) : node.left > 0;
+        return stocked && node.team != team && sight(team,node.location) != Sight::Unseen;
     }
 
     bool in_reach(const Entity& e, const Deposit& node) const {
@@ -305,6 +308,11 @@ class World {
     }
 
     void convert_mines() {
+        // Someone on the spot with nothing left to take stops at once.
+        std::erase_if(conversions,[&](const auto& entry) {
+            return !orders.contains(entry.first) && std::none_of(nodes.begin(),nodes.end(),
+                [&](const auto& node) { return in_reach(*find(entry.first),node); });
+        });
         std::vector<int> finished;
         for (auto& [id,left] : conversions)
             if (!orders.contains(id) && --left <= 0) finished.push_back(id);
@@ -312,7 +320,7 @@ class World {
             conversions.erase(id);
             const auto& owner = *find(id);
             for (auto& node : nodes) {
-                if (!in_reach(owner,node)) continue;
+                if (!node.left || !in_reach(owner,node)) continue;
                 node.team = owner.stats.team;
                 node.earned = 0;
                 node.inside.clear(); // The old owner's Peasants die
@@ -368,9 +376,11 @@ class World {
                     vision.reveal(position(e),e.type == "unit" ? 1000 : 1200);
             for (const auto& node : nodes)
                 if (node.team == team && node.left) vision.reveal(node.location,1200);
-            if (team == 2)
-                for (auto& node : nodes)
-                    if (vision.at(node.location) == Sight::Visible) node.red_last_owner = node.team;
+            for (auto& node : nodes) {
+                if (vision.at(node.location) != Sight::Visible) continue;
+                if (team == 2) node.red_last_owner = node.team;
+                if (!node.left) node.seen_empty.insert(team);
+            }
             auto& known = memories[team];
             std::erase_if(known,[&](const auto& entry) {
                 return vision.at(position(entry.second)) == Sight::Visible;
