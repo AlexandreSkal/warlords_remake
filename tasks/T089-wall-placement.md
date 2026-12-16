@@ -1,7 +1,7 @@
 ---
 id: T089
 title: Improve wall placement and preview accuracy
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T089-wall-placement

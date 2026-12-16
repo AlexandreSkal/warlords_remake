@@ -1128,7 +1128,7 @@ public:
         nav::Point p{x,z};
         if (sight(team,p) == Sight::Unseen) return false;
         for (const auto& e : active)
-            if (nav::distance2(p,position(e)) < nav::square(type->body + (e.type == "unit" ? 55 : body(e)+1))) return false;
+            if ((e.type != "unit" || !flies(e.stats.role)) && nav::distance2(p,position(e)) < nav::square(type->body + (e.type == "unit" ? 55 : body(e)+1))) return false;
         for (auto tree : trees)
             if (nav::distance2(p,tree.center) < nav::square(type->body+98)) return false;
         for (const auto& [id,job] : jobs)

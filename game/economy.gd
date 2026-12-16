@@ -313,6 +313,8 @@ func preview(point):
 		var line = map.sim.wall_line(wall_start.x,wall_start.y,roundi(p.x*100),roundi(p.z*100))
 		while sections.size() > line.size():
 			sections.pop_back().free()
+		var remaining = map.sim.economy()
+		var price = catalog.wall.price
 		for i in line.size():
 			if i == sections.size():
 				var section = ghost.duplicate()
@@ -323,6 +325,14 @@ func preview(point):
 			var pos = line[i]
 			sections[i].position = Vector3(pos.x,12,pos.y)/100
 			var valid = map.sim.can_build(builder(),"wall",pos.x,pos.y)
+			if valid:
+				for kind in price:
+					if remaining[kind] < price[kind]:
+						valid = false
+						break
+			if valid:
+				for kind in price:
+					remaining[kind] -= price[kind]
 			sections[i].material_override.albedo_color = Color("34f7ae99" if valid else "ff435d99")
 		return
 	ghost.position = p + Vector3.UP * 0.12
