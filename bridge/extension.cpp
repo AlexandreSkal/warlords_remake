@@ -16,7 +16,9 @@ protected:
         ClassDB::bind_method(D_METHOD("recruit", "id", "role"), &WarlordsSimulation::recruit);
         ClassDB::bind_method(D_METHOD("missing", "role"), &WarlordsSimulation::missing);
         ClassDB::bind_method(D_METHOD("recruits"), &WarlordsSimulation::recruits);
-        ClassDB::bind_method(D_METHOD("palace_levels"), &WarlordsSimulation::palace_prices);
+        ClassDB::bind_method(D_METHOD("upgrades","kind"), &WarlordsSimulation::upgrades);
+        ClassDB::bind_method(D_METHOD("wall_line","x1","z1","x2","z2"), &WarlordsSimulation::wall_line);
+        ClassDB::bind_method(D_METHOD("build_wall","ids","x1","z1","x2","z2","queued"), &WarlordsSimulation::build_wall);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
@@ -238,11 +240,24 @@ public:
         }
         return rows;
     }
-    // Prices of Palace levels 2 to 5.
-    Array palace_prices() const {
+    Array upgrades(const String& kind) const {
         Array rows;
-        for (const auto& next : palace_levels) rows.push_back(price(next.price));
+        for (const auto& next : human_upgrades) {
+            if (kind != next.kind) continue;
+            Dictionary row;
+            row["price"] = price(next.price);
+            row["palace"] = next.palace;
+            rows.push_back(row);
+        }
         return rows;
+    }
+    Array wall_line(int x1, int z1, int x2, int z2) const {
+        Array points;
+        for (auto p : World::wall_line({x1,z1},{x2,z2})) points.push_back(Vector2i(p.x,p.z));
+        return points;
+    }
+    int build_wall(const Array& ids, int x1, int z1, int x2, int z2, bool queued) {
+        return world.build_wall(selected(ids),x1,z1,x2,z2,queued);
     }
 
     bool attack(int id, int victim) { return world.attack(id,victim); }

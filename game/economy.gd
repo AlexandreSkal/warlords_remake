@@ -16,7 +16,7 @@ var dock = preload("res://command_panel.gd").new()
 var palette = GridContainer.new()
 var build_actions = {} # Button by kind of building
 const BUILD_KEYS = {"barracks":KEY_B,"smithy":KEY_K,"archery range":KEY_E,"stables":KEY_H,
-	"market":KEY_M,"cathedral":KEY_X,"library":KEY_I,"tower":KEY_R}
+	"market":KEY_M,"cathedral":KEY_X,"library":KEY_I,"tower":KEY_R,"eyrie":KEY_Y,"wall":KEY_J}
 var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
 var unload_button: Button
@@ -62,13 +62,13 @@ func _ready():
 	dock.setup(self,status)
 	var footer = dock.actions
 	catalog = map.sim.catalog()
-	palette.columns = 4
-	palette.add_theme_constant_override("h_separation",6)
+	palette.columns = 5
+	palette.add_theme_constant_override("h_separation",2)
 	palette.add_theme_constant_override("v_separation",4)
 	footer.add_sibling(palette)
 	for kind in BUILD_KEYS:
 		build_actions[kind] = action_button(palette,"",begin.bind(kind))
-		build_actions[kind].add_theme_font_size_override("font_size",12)
+		build_actions[kind].add_theme_font_size_override("font_size",11)
 	unload_button = action_button(footer," N  Unload all ",unload)
 	for i in 4:
 		seats.append(action_button(footer,"",leave_seat.bind(i)))
@@ -372,7 +372,7 @@ func update_sites():
 	modes[KEY_F].set_pressed_no_signal(attacking==0)
 	modes[KEY_C].set_pressed_no_signal(column)
 	modes[KEY_L].set_pressed_no_signal(not column)
-	upgrade_button.visible = kind == "palace"
+	upgrade_button.visible = kind in ["palace","eyrie"]
 	convert_button.visible = claimer != 0
 	if claimer:
 		var busy = map.sim.converting(claimer)
@@ -398,7 +398,7 @@ func update_sites():
 		badge.text = actor.get_meta("kind").capitalize()
 		var level = sites[id][3]
 		var remaining = sites[id][4]
-		if actor.get_meta("kind") == "palace":
+		if actor.get_meta("kind") in ["palace","eyrie"]:
 			badge.text += "  Lv %d" % level
 			if remaining:
 				badge.text += "  ·  %d%%" % percent(remaining,sites[id][5])
@@ -406,9 +406,15 @@ func update_sites():
 		if focus == id:
 			if upgrade_button.visible:
 				if status.text == "Upgrade started" and not remaining:
-					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
-				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0 or map.sim.converting(id)
-				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d\n%s " % [level+1,cost(map.sim.palace_levels()[level-1])]
+					status.text = "Upgrade complete" + ("  ·  " + str(UNLOCKS.get(level,"")) if kind == "palace" else "")
+				var levels = map.sim.upgrades(kind)
+				var maximum = level > levels.size()
+				var locked = not maximum and map.sim.level() < levels[level-1].palace
+				upgrade_button.disabled = maximum or map.sim.converting(id) or locked or remaining > 0 or sites[id][1] > 0 or ticks > 0
+				upgrade_button.text = " %s Lv %d  ·  Maximum " % [kind.capitalize(),level]
+				if not maximum:
+					var next = levels[level-1]
+					upgrade_button.text = " U  %s Lv %d\n%s " % [kind.capitalize(),level+1,"Palace Lv %d" % next.palace if locked else cost(next.price)]
 				if remaining:
 					upgrade_button.text = " Upgrading  ·  %d%% " % percent(remaining,sites[id][5])
 		if sites[id][1] > 0:
