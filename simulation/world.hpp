@@ -1321,7 +1321,7 @@ public:
         const auto goal = nodes[index].location;
         nav::Path path;
         if (nav::distance2(position(*unit),goal)>nav::square(unit->stats.range100)) {
-            path = nav::route(position(*unit),goal,terrain_for(*unit),unit->stats.range100);
+            path = nav::route(position(*unit),goal,obstacles(id),unit->stats.range100);
             if (path.empty()) return false;
         }
         leave_tour(id);

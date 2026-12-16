@@ -13,6 +13,8 @@ var placing = ""
 var focus := 0
 var upgrade_button: Button
 var convert_button: Button
+var raze_button: Button
+var targeting_mine = false
 var idle_button: Button
 var dock = preload("res://command_panel.gd").new()
 var palette = GridContainer.new()
@@ -84,6 +86,7 @@ func _ready():
 		recruits[entry.site].append(entry)
 	upgrade_button = action_button(footer,"Upgrade",upgrade)
 	convert_button = action_button(footer,"V  Convert",convert_mines)
+	raze_button = action_button(footer," T  Attack mine ",target_mine)
 	convert_button.tooltip_text = "Take the mines within reach"
 	for code in MODES:
 		var button = action_button(dock.tactics,OS.get_keycode_string(code)+"  "+MODES[code],tactical.bind(code))
@@ -148,12 +151,16 @@ func refresh():
 				label.text = label.text.get_slice("\n",0)
 			continue
 		var row = rows[i]
-		deposits[i].visible = true
+		deposits[i].visible = row[7] > 0 or row[8] > 0
 		var text = "%s Lv %d  ·  %d" % [row[0].capitalize(),row[4],row[3]]
-		if not row[3]:
+		if row[8]:
+			text += "\nRebuilding  %d s" % row[8]
+		elif not row[3]:
 			text += "  Run dry"
 		elif row[5] == 1:
 			text += "\n%d/8 Peasants" % row[6]
+		if row[7] and row[7] < 300+100*row[4]:
+			text += "  %d HP" % row[7]
 		deposits[i].get_node("Stock").text = text
 		deposits[i].set_meta("team",row[5])
 		Models.claim(deposits[i],row[5])
@@ -274,7 +281,14 @@ func clear_sections():
 	sections.clear()
 	wall_start = null
 
+func target_mine():
+	cancel()
+	if not map.selected.is_empty():
+		targeting_mine = true
+		status.text = "Click a visible mine to attack it, including your own"
+
 func cancel():
+	targeting_mine = false
 	clear_sections()
 	placing = ""
 	ghost.visible = false
@@ -321,6 +335,15 @@ func tactical(code):
 	update_sites()
 
 func handle(event):
+	if targeting_mine and event is InputEventMouseButton and event.pressed:
+		cancel()
+		var index = mine_at(event.position)
+		var count = 0
+		if event.button_index == MOUSE_BUTTON_LEFT and index >= 0:
+			for id in map.selected_ids():
+				count += int(map.sim.attack_mine(id,index))
+		status.text = "Attacking mine" if count else "Mine attack cancelled"
+		return true
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in MODES:
 			tactical(event.keycode)
@@ -328,6 +351,7 @@ func handle(event):
 		match event.keycode:
 			KEY_U: upgrade()
 			KEY_V: convert_mines()
+			KEY_T: target_mine()
 			KEY_PERIOD: next_idle()
 			KEY_1, KEY_2, KEY_3, KEY_4:
 				if recruiting(event.keycode-KEY_0):
@@ -399,7 +423,8 @@ func update_sites():
 		build_actions[build].text = " %s  %s\n%s " % [OS.get_keycode_string(BUILD_KEYS[build]),build.capitalize(),
 			"Palace Lv %d" % catalog[build].palace if locked else cost(catalog[build].price)]
 	var claimer = converter()
-	dock.actions.visible = focus!=0 or claimer!=0
+	raze_button.visible = not units.is_empty() and not palette.visible
+	dock.actions.visible = focus!=0 or claimer!=0 or raze_button.visible
 	dock.tactics.visible = not units.is_empty() and not palette.visible
 	var attacking = 0
 	for actor in units:

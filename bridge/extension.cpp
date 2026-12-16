@@ -22,6 +22,7 @@ protected:
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
+        ClassDB::bind_method(D_METHOD("attack_mine", "id", "index"), &WarlordsSimulation::attack_mine);
         ClassDB::bind_method(D_METHOD("deposits"), &WarlordsSimulation::deposits);
         ClassDB::bind_method(D_METHOD("sites"), &WarlordsSimulation::sites);
         ClassDB::bind_method(D_METHOD("economy"), &WarlordsSimulation::economy);
@@ -163,13 +164,15 @@ public:
         return result;
     }
 
-    // Rows of [kind, x, z, left, level, team, Peasants inside].
+    bool attack_mine(int id, int index) { return world.attack_mine(id,index); }
+
+    // Rows of [kind, x, z, left, level, team, workers, hp, rebuild seconds].
     Array deposits() const {
         Array rows;
         for (const auto& node : world.deposits())
             rows.push_back(Array::make(String(node.kind.c_str()), node.location.x / 100.0,
                                        node.location.z / 100.0, node.left, node.level, node.team,
-                                       int(node.inside.size())));
+                                       int(node.inside.size()),node.hp,(node.rebuilding+19)/20));
         return rows;
     }
 

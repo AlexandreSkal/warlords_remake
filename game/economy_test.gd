@@ -10,7 +10,7 @@ func _initialize():
 	assert(sim.economy().gold == 300 and sim.deposits().size() == 24)
 	assert(not sim.gather(1,0)) # Neutral until the Hero takes it
 	assert(not sim.build(2,"barracks",-200,0))
-	assert(sim.deposits()[0] == ["gold",-5.0,0.0,8000,2,0,0])
+	assert(sim.deposits()[0] == ["gold",-5.0,0.0,8000,2,0,0,500,0])
 	assert(not sim.convert(1) and sim.convert(2) and sim.convertible(2) == 4)
 	assert(sim.move_to(1,-300,250)) # Off the ground of the barracks
 	for i in 200:
@@ -31,6 +31,7 @@ func _initialize():
 	await process_frame
 	scene.set_process(false)
 	for mouse in [false,true]:
+		await raze_mine(scene,mouse)
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
 		await exercise_base(scene,mouse)
@@ -52,6 +53,18 @@ func _initialize():
 			assert(scene.sim.sites()[id][0] == 0)
 			assert(scene.actors.get_node(str(id)).get_meta("kind") == "wall")
 	quit()
+
+func raze_mine(scene,mouse):
+	scene.reset()
+	scene.advance(50000)
+	click(MOUSE_BUTTON_LEFT,at(0,3))
+	await command(scene,mouse,KEY_T)
+	click(MOUSE_BUTTON_LEFT,at(-5,0,0.4))
+	scene.advance(35000000)
+	var mine = scene.economy.deposits[0]
+	assert(mine.visible and mine.get_node("Stock").text.contains("Rebuilding"))
+	assert(scene.sim.economy().gold == 450 and scene.sim.deposits()[0][3] == 7700)
+	assert(not scene.sim.attack_mine(2,0))
 
 func load_rich(scene,changes := {}):
 	var text = FileAccess.get_file_as_string("res://bin/scene.json")
