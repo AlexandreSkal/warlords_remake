@@ -27,7 +27,7 @@ a task or milestone finishes. Newest entries first.
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
 - **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T081, T083.
-  T082 in progress. Blocked after review: T085. T084 and T086–T088 await dependencies.
+  T082 blocked after review 3. T085 assigned to Claude by the owner. T084 and T086–T088 await dependencies.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports gathering four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
@@ -118,14 +118,12 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 ## Next steps (suggested order)
 
-Handed over to Codex on 2026-12-15 (the owner is saving Claude tokens). Each
-task file says what is left. Use the existing worktrees and branches:
+Use the existing worktrees and branches:
 
-1. **T082** leveled mines and the Hero: about two thirds done, first by owner
-   decision (2026-12-16). It no longer waits for T081. Six files in `game/`
-   hold conflict markers and two simulation suites fail. Branch
-   `claude/T082-mines-hero`.
-2. **T085** blocked after review 3. Ground shooters need a reachable firing position against fliers above obstacles. Implementation remains on `claude/T085-eyrie-walls`.
+1. **T082** blocked after review 3 on `claude/T082-mines-hero`. Desktop,
+   simulation and Hub checks passed. Banner and ownership fixes verified.
+   Red still detects depletion outside vision. See the task for the review.
+2. **T085** in progress with the owner-assigned implementer. Ground shooters need a reachable firing position against fliers above obstacles. Implementation remains on `claude/T085-eyrie-walls`.
 3. **T084** Human research and the Market, after T082 and T085.
 4. **T087** walking speed and sight of each unit, after T082 and T085.
 5. **T086** mine razing and the stock cap, after T082.
