@@ -162,6 +162,67 @@ static void red_ignores_what_it_cannot_hit() {
     assert(look(w,1) && !look(w,2));
 }
 
+// An Eagle that hovers over a grove nobody on the ground can enter.
+static World grove(int team) {
+    World w;
+    for (int x=-200; x<=200; x+=200)
+        for (int z=-200; z<=200; z+=200) w.add_tree({x,z});
+    auto hawk = human_stats(Role::Eagle);
+    hawk.team = team;
+    hawk.max_hp = 5000;
+    w.schedule(1,{9,"unit",0,0,hawk});
+    return w;
+}
+
+static void shooters_find_a_spot_to_fire_from() {
+    auto w = grove(2);
+    w.schedule(1,{1,"unit",-12,0,human_stats(Role::Squire)});
+    w.step();
+    assert(w.attack(1,9));
+    run(w,200);
+    assert(look(w,9)->hp<5000);
+}
+
+static void red_shooters_find_one_too() {
+    auto w = grove(1);
+    w.start_match(2);
+    w.schedule(1,{1,"unit",-12,0,red(human_stats(Role::Squire))});
+    run(w,200);
+    assert(look(w,9)->hp<5000);
+}
+
+// The first to arrive do not keep the others out of range.
+static void a_group_shares_the_edge_of_the_grove() {
+    auto w = grove(2);
+    std::vector<int> squires;
+    for (int i=0; i<12; ++i) {
+        squires.push_back(20+i);
+        w.schedule(1,{20+i,"unit",-12-2*(i/4),-3+2*(i%4),human_stats(Role::Squire)});
+    }
+    w.step();
+    assert(w.attack_group(squires,9));
+    run(w,600);
+    for (int id : squires)
+        assert(nav::square(look(w,id)->x100)+nav::square(look(w,id)->z100)<=450*450);
+}
+
+// Out of reach for now. The attack resumes by itself when the flier comes closer.
+static void an_unreachable_flier_is_not_forgotten() {
+    World w;
+    for (int z=-3600; z<=3600; z+=200) w.add_tree({0,z});
+    auto hawk = red(human_stats(Role::Eagle));
+    hawk.max_hp = 5000;
+    w.schedule(1,{1,"unit",-12,0,human_stats(Role::Squire)});
+    w.schedule(1,{9,"unit",12,0,hawk});
+    w.step();
+    assert(w.attack(1,9));
+    run(w,30);
+    assert(look(w,1)->x100==-1200);
+    assert(w.move_to(9,100,0));
+    run(w,200);
+    assert(look(w,9)->hp<5000);
+}
+
 static void walls() {
     auto w = base();
     auto gold = w.balance("gold"), stone = w.balance("stone");
@@ -223,6 +284,10 @@ int main() {
     who_reaches_the_sky();
     towers_shoot_fliers_but_do_not_hold_them();
     red_ignores_what_it_cannot_hit();
+    shooters_find_a_spot_to_fire_from();
+    red_shooters_find_one_too();
+    a_group_shares_the_edge_of_the_grove();
+    an_unreachable_flier_is_not_forgotten();
     walls();
     wall_limits();
 }

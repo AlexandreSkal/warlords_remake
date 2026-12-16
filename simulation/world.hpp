@@ -344,6 +344,7 @@ class World {
     uint64_t crossing_sequence = 0;
     nav::Obstacles trees;
     std::map<int,int> targets;
+    std::map<int,uint64_t> no_way; // When to look again for a path to the target
 
     Entity* find(int id) {
         for (auto& e : active) if (e.id == id) return &e;
@@ -591,11 +592,8 @@ class World {
         }
         std::sort(candidates.begin(),candidates.end());
         for (auto [distance,id] : candidates) {
-            auto goal = position(*find(id));
             if (distance > nav::square(enemy.stats.range100)) {
-                auto blocked = terrain_for(enemy);
-                std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
-                if (nav::route(position(enemy),goal,blocked).empty()) continue;
+                if (chase(enemy,*find(id)).empty()) continue;
             }
             if (!targets.contains(enemy.id) || targets.at(enemy.id) != id)
                 attack(enemy.id,id);
@@ -628,6 +626,19 @@ class World {
         }
     }
 
+    // Ground troops cannot stand below every flier, so they walk until it is in range.
+    static bool shoots_up(const Entity& a, const Entity& b) {
+        return flies(b.stats.role) && !flies(a.stats.role);
+    }
+
+    nav::Path chase(const Entity& a, const Entity& b) const {
+        const auto goal = position(b);
+        auto blocked = terrain_for(a);
+        if (shoots_up(a,b)) return nav::route(position(a),goal,blocked,a.stats.range100);
+        std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
+        return nav::route(position(a),goal,blocked);
+    }
+
     void pursue() {
         // Out of sight, finish the walk to the last known position and give up.
         std::erase_if(targets,[&](const auto& pair) {
@@ -642,14 +653,17 @@ class World {
                 orders.erase(id);
                 continue;
             }
-            auto goal = position(b);
+            const int64_t reach = shoots_up(a,b) ? a.stats.range100 : 0;
             auto path = orders.find(id);
-            if (path != orders.end() && path->second.path.back() == goal) continue;
-            auto blocked = terrain_for(a);
-            std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
-            auto route = nav::route(position(a),goal,blocked);
-            if (route.empty()) orders.erase(id);
-            else orders[id] = std::move(route);
+            if (path != orders.end() && nav::distance2(path->second.path.back(),position(b)) <= reach*reach) continue;
+            // A failed search covers the whole map, so wait before the next one.
+            if (auto wait = no_way.find(id); wait != no_way.end() && tick_ < wait->second) continue;
+            no_way.erase(id);
+            auto route = chase(a,b);
+            if (route.empty()) {
+                orders.erase(id);
+                no_way[id] = tick_+20;
+            } else orders[id] = std::move(route);
         }
     }
 
@@ -707,6 +721,7 @@ class World {
         std::erase_if(active,[&](const Entity& e) {
             if (e.hp > 0) return false;
             orders.erase(e.id);
+            no_way.erase(e.id);
             jobs.erase(e.id);
             conversions.erase(e.id);
             stop_building(e.id);
@@ -844,7 +859,14 @@ class World {
                     return e.id < unit.id && orders.contains(e.id) && nav::distance2(position(e),from) < 160*160;
                 })) continue;
                 auto goal = order->second.path.back();
-                if (targets.contains(unit.id)) {
+                const auto* victim = targets.contains(unit.id) ? find(targets.at(unit.id)) : nullptr;
+                if (victim && shoots_up(unit,*victim)) {
+                    // Any free spot in range will do, as others may have taken the planned one.
+                    auto detour = nav::search(from,position(*victim),occupied,50,512,unit.stats.range100);
+                    if (!detour.empty()) order->second.path = std::move(detour);
+                    continue;
+                }
+                if (victim) {
                     std::erase_if(occupied,[&](const auto& disc) { return disc.center == goal; });
                 }
                 if (nav::clear(goal,goal,occupied)) {
@@ -1265,6 +1287,7 @@ public:
         if (!automatic) leave_tour(id);
         a->auto_target = automatic;
         targets[id] = victim;
+        no_way.erase(id);
         return true;
     }
 
