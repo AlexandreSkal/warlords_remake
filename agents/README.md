@@ -2,7 +2,9 @@
 
 How work is split between agents. Who does what is set by the active
 profile (`agents/profiles/`, named in `AGENTS.md`). This file describes the
-flow, which is the same for every profile.
+flow, which is the same for every profile. Codex is the default. The owner
+can open a Claude session by hand (`profiles/claude-manual.md`); nothing
+switches between agents automatically.
 
 ## Task files
 

@@ -16,8 +16,10 @@ the project are in English.
 ## Work profile and task flow
 
 Active work profile: **profile-2** (`agents/profiles/profile-2.md`):
-Codex coordinates, implements and reviews; Claude is not used for this
-project (owner, 2026-12-14). The runner is
+Codex is the default and coordinates, implements and reviews. The owner may
+open a Claude session by hand when Codex runs out of tokens; it then follows
+`agents/profiles/claude-manual.md`. **Never switch agents automatically**: no
+agent, script, hook or schedule may start Claude (owner, 2026-12-15). The runner is
 `agents/runner/codex-coordinator.sh`, started by a Windows scheduled task.
 Every owner request becomes a task file in `tasks/` before work starts.
 

@@ -1,8 +1,9 @@
 # Profile 2: Codex does everything
 
 Owner decision, 2026-12-14: Warlords work uses only Codex (GPT), so Claude
-usage stays free for other work. Claude is not started for this project,
-not even for critics.
+usage stays free for other work. Nothing in this profile starts Claude, not
+even for critics or when Codex reaches its limit. Only the owner can, by hand
+(`claude-manual.md`).
 
 ## Roles
 

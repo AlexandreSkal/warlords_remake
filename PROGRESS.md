@@ -20,7 +20,8 @@ a task or milestone finishes. Newest entries first.
   comments (T001); changes are left uncommitted for the owner.
 - Godot 4 selected for the prototype. Phase 1 separates C++ simulation from presentation. Verified on pc-gamer with `game/verify.sh`. Launch with `godot --path game`.
 - **Multi-agent workflow:** profile-2 since 2026-12-14. Codex coordinates,
-  implements and reviews; Claude is not used for Warlords. The Windows
+  implements and reviews. Claude works only in sessions the owner opens by
+  hand (`agents/profiles/claude-manual.md`), never by automatic fallback. The Windows
   scheduled task "Warlords Codex coordinator" starts
   `agents/runner/codex-coordinator.sh` hourly from 18:00 to 04:00; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the

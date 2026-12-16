@@ -2,7 +2,7 @@
 id: T000
 title: Short imperative title
 status: todo            # todo | in-progress | review | changes | blocked | done | retired
-implementer: codex       # set by the active profile
+implementer: codex       # claude only in a session the owner opened
 reviewer: codex
 branch: codex/T000-slug
 depends_on: []
