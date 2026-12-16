@@ -1,7 +1,7 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: review
+status: changes
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T081-play-wbc2
@@ -11,7 +11,7 @@ scope: [reverse-engineering/**, tasks/T081-play-wbc2.md, AGENTS.md]
 validation: [unit, manual]
 critics: [critic-data, critic-security]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -70,3 +70,10 @@ and signals the verified leader via pidfd. gameplay.md labels the worker
 estimate as inference. 29 tests OK (8 skipped). On pc-gamer a fresh prefix
 opened the game, Escape twice and a screenshot succeeded, and the process
 session was empty two seconds after stop.
+
+### Reviewer (Codex) 2
+
+1. play_wbc2.py:107–115,167–177. Verify the launcher command and private prefix before trusting gamescope.pid.
+2. play_wbc2.py:70–73,132–135. Reject symlink ancestors of the play workspace before any filesystem changes.
+
+Optional: test a foreign X session and refusal to stop a foreign process, and document both Escape keys.
