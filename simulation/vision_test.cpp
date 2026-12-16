@@ -168,7 +168,20 @@ static void sites_need_explored_ground() {
     assert(w.can_build(1,"barracks",500,0));
 }
 
+static void every_team_has_its_own_sight() {
+    World w;
+    w.enable_fog();
+    assert(w.sight(3,{0,0}) == Sight::Unseen);
+    w.schedule(1,{1,"unit",0,0,{3}});
+    w.schedule(1,{2,"unit",5,0});
+    w.schedule(1,{4,"unit",30,0});
+    w.step();
+    assert(w.sight(3,{0,0}) == Sight::Visible);
+    assert(w.attack(1,2) && !w.attack(1,4));
+}
+
 int main() {
+    every_team_has_its_own_sight();
     sites_need_explored_ground();
     aggressive_units_ignore_unseen_enemies();
     red_searches_for_hidden_enemies();

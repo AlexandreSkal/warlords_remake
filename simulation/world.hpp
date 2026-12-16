@@ -156,8 +156,7 @@ class World {
     }
 
     bool fog = false;
-    std::map<int,Vision> visions{{1,{}},{2,{}}};
-
+    std::map<int,Vision> visions;
     std::map<int,std::map<int,Entity>> memories;
 
     bool sees(int team, const Entity& e) const {
@@ -172,6 +171,7 @@ class World {
 
     void observe() {
         if (!fog) return;
+        for (const auto& e : active) visions.try_emplace(e.stats.team);
         for (auto& [team,vision] : visions) {
             vision.advance(tick_);
             for (const auto& e : active)
@@ -980,10 +980,12 @@ public:
     // Without fog every team sees the whole map, for sandbox and isolated tests.
     void enable_fog() { fog = true; }
     Sight sight(int team, nav::Point p) const {
-        return fog ? visions.at(team).at(p) : Sight::Visible;
+        if (!fog) return Sight::Visible;
+        auto vision = visions.find(team);
+        return vision == visions.end() ? Sight::Unseen : vision->second.at(p);
     }
 
-    // What a team may know. Clients and AI read this, never the raw snapshot.
+    // What a team may know. The player's client reads this, not the snapshot.
     std::vector<Sighting> view(int team) const {
         std::vector<Sighting> result;
         for (const auto& e : active)

@@ -102,6 +102,7 @@ func restart():
 		label.outline_size = 8
 		label.modulate = Color(COLORS[row[0]])
 		node.add_child(label)
+		node.visible = false
 		deposits.append(node)
 	status.text = "Select the Peasant in the straw hat to gather or build"
 	refresh()
@@ -113,6 +114,11 @@ func refresh():
 		counters[kind].text = "%s  %d" % [kind.capitalize(),wallet[kind]]
 	var rows = map.sim.deposits()
 	for i in rows.size():
+		var sight = map.fog.state_at(deposits[i].position)
+		# Out of sight, a known deposit keeps the stock last seen.
+		if sight != map.fog.VISIBLE:
+			deposits[i].visible = deposits[i].visible and sight == map.fog.EXPLORED
+			continue
 		deposits[i].visible = rows[i][3] > 0
 		deposits[i].get_node("Stock").text = "%s  %d" % [rows[i][0].capitalize(), rows[i][3]]
 
@@ -260,7 +266,7 @@ func update_sites():
 		options[tier].visible = kind == ("shrine" if tier in [3,4] else "barracks")
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
-		if not actor:
+		if not actor or actor.get_meta("remembered"):
 			continue
 		var ticks = sites[id][0]
 		actor.scale.y = 1.0 - 0.85 * ticks / 80.0

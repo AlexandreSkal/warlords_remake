@@ -32,6 +32,8 @@ protected:
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("outcome"), &WarlordsSimulation::outcome);
         ClassDB::bind_method(D_METHOD("countdown"), &WarlordsSimulation::countdown);
+        ClassDB::bind_method(D_METHOD("view"), &WarlordsSimulation::view);
+        ClassDB::bind_method(D_METHOD("vision"), &WarlordsSimulation::vision);
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
     }
 
@@ -98,15 +100,39 @@ public:
     String outcome() const { return String(world.outcome().c_str()); }
     int64_t countdown() const { return world.countdown(); }
 
+    static Array row(const Entity& e) {
+        const bool scenery = e.type == "building";
+        return Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0,
+                           scenery ? 0 : e.stats.team, scenery ? 0 : e.hp, scenery ? 0 : e.stats.max_hp,
+                           String(e.type == "unit" ? role_name(e.stats.role) : ""));
+    }
+
+    // The whole world, for tests and tools. The player's client reads view().
     Array snapshot() const {
         Array rows;
-        for (const auto& e : world.snapshot()) {
-            bool unit = e.type == "unit";
-            const char* role = role_name(e.stats.role);
-            rows.push_back(Array::make(e.id, String(e.type.c_str()), e.x100 / 100.0, e.z100 / 100.0,
-                                       e.type == "building" ? 0 : e.stats.team, e.type == "building" ? 0 : e.hp, e.type == "building" ? 0 : e.stats.max_hp, String(unit ? role : "")));
+        for (const auto& e : world.snapshot()) rows.push_back(row(e));
+        return rows;
+    }
+
+    // Snapshot rows the player may know, plus whether each one is in sight now.
+    Array view() const {
+        Array rows;
+        for (const auto& sighting : world.view(1)) {
+            Array known = row(sighting.entity);
+            known.push_back(sighting.visible);
+            rows.push_back(known);
         }
         return rows;
+    }
+
+    // One byte per map cell, row by row: 0 unseen, 1 explored, 2 visible.
+    PackedByteArray vision() const {
+        PackedByteArray cells;
+        cells.resize(Vision::side*Vision::side);
+        for (int row=0; row<Vision::side; ++row)
+            for (int col=0; col<Vision::side; ++col)
+                cells[row*Vision::side+col] = uint8_t(world.sight(1,{100*col-nav::limit,100*row-nav::limit}));
+        return cells;
     }
 };
 

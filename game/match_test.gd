@@ -1,5 +1,9 @@
 extends SceneTree
 
+# The red camp acts behind the fog, so read the simulation directly.
+func row(scene,id):
+	return scene.sim.snapshot().filter(func(entry): return entry[0]==id)[0]
+
 func _initialize():
 	root.content_scale_size = Vector2i(960,540)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -13,11 +17,11 @@ func _initialize():
 	scene.advance(59950000)
 	assert(scene.sim.sites().size() >= 3)
 	assert(not scene.sim.train_peasant(7))
-	assert(scene.actors.get_node("9").get_meta("team") == 2)
+	assert(row(scene,9)[4] == 2)
 	assert(scene.sim.outcome() == "playing")
-	assert(scene.actors.get_node("4").position == Vector3(26,0,1))
+	assert(row(scene,4).slice(2,4) == [26.0,1.0])
 	scene.advance(50000)
-	assert(scene.actors.get_node("4").position != Vector3(26,0,1))
+	assert(row(scene,4).slice(2,4) != [26.0,1.0])
 	scene.advance(120000000)
 	assert(scene.sim.outcome() == "defeat")
 	assert(scene.has_node("Match"))

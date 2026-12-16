@@ -3,6 +3,7 @@ extends Node3D
 const Models = preload("res://visuals/models.gd")
 const TICK_US = 50000
 var sim = WarlordsSimulation.new()
+var fog = preload("res://fog.gd").new(sim)
 var actors = Node3D.new()
 var remainder_us := 0
 var match_ui = preload("res://match_ui.gd").new()
@@ -28,6 +29,7 @@ func _ready():
 	home = camera.position
 	initial_zoom = camera.size
 	add_child(actors)
+	add_child(fog)
 	economy.name = "Economy"
 	var minimap = preload("res://minimap.gd").new()
 	minimap.battlefield = self
@@ -52,6 +54,7 @@ func reset():
 	for actor in actors.get_children():
 		actor.free()
 
+	fog.refresh()
 	economy.visible = true
 	economy.restart()
 	match_ui.update_match(sim.outcome(), sim.countdown())
@@ -87,7 +90,7 @@ func advance(elapsed_us: int):
 		if sim.outcome() != "playing":
 			break
 	var alive = {}
-	for row in sim.snapshot():
+	for row in sim.view():
 		alive[str(row[0])] = true
 		var actor = actors.get_node_or_null(str(row[0]))
 		if not actor:
@@ -98,7 +101,9 @@ func advance(elapsed_us: int):
 				actor.set_meta("role", row[7])
 				if enemy or row[1] == "unit":
 					actor.set_meta("enemy", enemy)
-				actor.add_child(Models.health_bar(enemy, row[6]))
+				var bar = Models.health_bar(enemy, row[6])
+				bar.value = row[5]
+				actor.add_child(bar)
 			if row[4] == 1 and row[1] == "unit":
 				var ring = TorusMesh.new()
 				ring.inner_radius = 0.65
@@ -109,6 +114,7 @@ func advance(elapsed_us: int):
 			actor.name = str(row[0])
 			actors.add_child(actor)
 		actor.position = Vector3(row[2], 0, row[3])
+		actor.set_meta("remembered", not row[8])
 
 		if row[6] > 0:
 			var health = actor.get_node("Health")
@@ -122,6 +128,7 @@ func advance(elapsed_us: int):
 			actor.free()
 	position_bars()
 
+	fog.refresh()
 	economy.refresh()
 	match_ui.update_match(sim.outcome(), sim.countdown())
 	if match_ui.result.visible:

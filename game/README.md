@@ -25,6 +25,7 @@ The build uses godot-cpp godot-4.5-stable at e83fd0904c13356ed1d4c3d09f8bb9132bd
 in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).
 It stages content/prototype/scene.json in game/bin. Rebuild after fixture changes.
 The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp, role].
+The client draws view(), which holds only what blue knows and adds an in-sight flag to each row. vision() returns the fog grid.
 See simulation/README.md for standalone commands.
 
 ## Desktop verification
@@ -37,8 +38,8 @@ diagnose an existing build. Run `game/verify_test.sh` to also exercise the
 missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
-Expect two blue units and a four-tower Palace, visible above the terrain.
-Press Enter twice. Each reset should return to exactly six actors and twelve deposits after
+Expect two blue units and a four-tower Palace in a clearing of visible ground, black fog around it.
+Press Enter twice. Each reset should return to exactly three actors and twelve deposits after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -62,6 +63,8 @@ before changing simulation rules.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
+- Unseen ground is black. Explored ground is grey and keeps terrain, deposits and
+  enemy buildings as last seen. Enemy troops show only in sight of your units or buildings.
 - Click the minimap below the match timer to center the camera.
 
 The bottom command panel shows total selection health and available actions.

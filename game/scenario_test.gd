@@ -26,6 +26,9 @@ func _initialize():
 	assert(is_equal_approx(sim.snapshot()[0][2], -2.85))
 	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))
 	sim.step()
+	assert(not sim.attack(2,4)) # Hidden by fog
+	sim.reset(FileAccess.get_file_as_string("res://bin/scene.json").replace("\"fog\": true","\"fog\": false"))
+	sim.step()
 	assert(sim.attack(2,4))
 	for tick in 220:
 		sim.step()
@@ -44,11 +47,11 @@ func _initialize():
 		scene.reset()
 		for elapsed in schedule:
 			scene.advance(elapsed)
-		if scene.sim.tick() != 2 or scene.sim.snapshot() != sim.snapshot() or scene.actors.get_child_count() != 6:
+		if scene.sim.tick() != 2 or scene.sim.snapshot() != sim.snapshot() or scene.actors.get_child_count() != 3:
 			push_error("Frame schedule or reset mismatch")
 			quit(1)
 			return
-		for row in sim.snapshot():
+		for row in sim.view():
 			var actor = scene.actors.get_node_or_null(str(row[0]))
 			if not actor or actor.position != Vector3(row[2], 0, row[3]):
 				push_error("Bad actor placement")

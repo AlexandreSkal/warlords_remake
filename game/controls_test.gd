@@ -76,8 +76,11 @@ func _initialize():
 	camera.position = start
 	click(MOUSE_BUTTON_LEFT, b)
 	camera.position = start + Vector3(26,0,0)
+	# Red is hidden until the Knight comes close enough to see it.
+	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(20,0,0)))
+	scene.advance(7000000)
 	click(MOUSE_BUTTON_RIGHT, enemy)
-	scene.advance(9000000)
+	scene.advance(3500000)
 	var red = scene.actors.get_node("4")
 	assert(red.get_node("Health").value < 150)
 	assert(scene.actors.get_node("2/Health").value < 150)
@@ -86,6 +89,9 @@ func _initialize():
 	assert(scene.actors.get_node("2/Health").value == 150)
 	mouse(MOUSE_BUTTON_LEFT, a.min(b) - Vector2.ONE * 3, true)
 	mouse(MOUSE_BUTTON_LEFT, a.max(b) + Vector2.ONE * 3, false)
+	camera.position = start + Vector3(26,0,0)
+	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(25,0,-2)))
+	scene.advance(10000000)
 	camera.position = start + Vector3(32,0,0)
 	var palace = scene.actors.get_node("7")
 	assert(palace.has_node("Health") and palace.get_node("Health").value == 500)
