@@ -1,7 +1,7 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: review
+status: blocked
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T081-play-wbc2
@@ -10,8 +10,8 @@ area: [infra, docs]
 scope: [reverse-engineering/**, tasks/T081-play-wbc2.md, AGENTS.md]
 validation: [unit, manual]
 critics: [critic-data, critic-security]
-max_attempts: 2
-attempts: 2
+max_attempts: 3
+attempts: 3
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -83,3 +83,10 @@ workspace was accepted and a foreign launch command returned PID 123.
 play_wbc2.py now validates the workspace, exact command and private working
 directory. Also tested a foreign socket session. 32 tests OK (8 skipped).
 Repeated start, two Escape keys, capture and stop successfully.
+
+### Reviewer (Codex) 3
+
+1. reverse-engineering/scripts/play_wbc2.py:138–141,151,165,169,264–266. Reject hard-linked output files or replace them atomically to avoid overwriting unrelated data.
+2. reverse-engineering/scripts/play_wbc2.py:73. Abort on unreadable prefix directories instead of silently skipping them in os.walk.
+
+Blocked after exceeding two revision attempts. Optional follow-up: wait for process exit before removing session metadata.
