@@ -348,6 +348,14 @@ func focus_site(id):
 	status.text = "Select a unit or building" if not focus else "Training takes 3s"
 	update_sites()
 
+func plant_flag(target):
+	if focus and map.sim.rally(focus,roundi(target.x*100),roundi(target.z*100)):
+		status.text = "Recruits will gather here  ·  Right-click the building to remove the flag"
+
+func remove_flag():
+	map.sim.clear_rally(focus)
+	status.text = "Flag removed"
+
 func resume_site(point):
 	var site = site_at(point)
 	if not site or not map.sim.sites()[site][0]:

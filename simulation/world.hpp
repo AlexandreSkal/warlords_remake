@@ -47,6 +47,7 @@ struct Site {
     int level = 1, upgrading = 0;
     std::deque<Role> queue;
     int remaining = 0;
+    std::optional<nav::Point> rally; // Where recruits go
     int queued() const { return int(queue.size()); }
 };
 
@@ -78,10 +79,22 @@ class World {
             Entity unit{int(next_id++),"unit",0,0,stats};
             unit.x100 = p.x;
             unit.z100 = p.z;
-            active.push_back(unit);
+            auto rally = buildings.at(site.id).rally;
+            active.push_back(unit); // Invalidates site
+            if (rally) send_to_flag(unit,*rally);
             return true;
         }
         return false;
+    }
+
+    // Peasants flagged to a known deposit start gathering there.
+    void send_to_flag(const Entity& unit, nav::Point flag) {
+        if (unit.stats.role == Role::Peasant)
+            for (size_t i=0; i<nodes.size(); ++i)
+                if (nav::distance2(nodes[i].location,flag) <= 100*100 &&
+                    sight(unit.stats.team,nodes[i].location) != Sight::Unseen &&
+                    gather(unit.id,i,unit.stats.team)) return;
+        move_group({unit.id},flag.x,flag.z);
     }
 
     void produce() {
@@ -602,6 +615,18 @@ private:
     }
 
 public:
+    bool rally(int id, int x, int z, int team = 1) {
+        if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team) return false;
+        buildings.at(id).rally = {std::clamp(x,-nav::limit,nav::limit),std::clamp(z,-nav::limit,nav::limit)};
+        return true;
+    }
+
+    bool clear_rally(int id, int team = 1) {
+        if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team) return false;
+        buildings.at(id).rally.reset();
+        return true;
+    }
+
     bool worker(int id, int team) {
         auto* e = find(id);
         return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Peasant;

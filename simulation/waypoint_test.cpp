@@ -113,7 +113,57 @@ static void points_stay_on_the_map() {
     assert((w.waypoints(1) == Points{{3600,0},{0,-3600}}));
 }
 
+static World town() {
+    World w;
+    w.schedule(1,{1,"palace",0,0});
+    w.schedule(1,{2,"palace",30,0,{2}});
+    w.schedule(1,{3,"unit",0,-5});
+    w.add_deposit("gold",{-1000,0},500);
+    w.credit("gold",100);
+    w.step();
+    return w;
+}
+
+static void recruits_walk_to_the_flag() {
+    auto w = town();
+    assert(!w.sites().at(1).rally);
+    assert(w.rally(1,800,500));
+    assert((*w.sites().at(1).rally == nav::Point{800,500}));
+    assert(!w.rally(2,800,500) && !w.rally(3,800,500) && !w.rally(99,0,0));
+    assert(w.train_peasant(1) && w.train_peasant(1));
+    run(w,60);
+    assert((w.waypoints(4) == Points{{800,500}}));
+    run(w,160);
+    // The second recruit finds room next to the first.
+    assert(at(w,4,{800,500},200) && at(w,5,{800,500},300));
+    assert(w.clear_rally(1) && !w.sites().at(1).rally);
+    assert(w.train_peasant(1));
+    run(w,80);
+    assert(at(w,6,{0,300}));
+}
+
+static void peasants_gather_at_a_flagged_deposit() {
+    auto w = town();
+    assert(w.rally(1,-1000,0) && w.train_peasant(1));
+    const auto before = w.balance("gold");
+    run(w,180);
+    assert(w.balance("gold") > before && w.idle_peasants(1).empty());
+}
+
+// A flag on blocked ground must not trap or lose the recruit.
+static void flags_anywhere_are_safe() {
+    auto w = town();
+    for (int x=-3600;x<=3600;x+=200) w.add_tree({x,-2000});
+    assert(w.rally(1,0,-3000) && w.train_peasant(1));
+    run(w,80);
+    assert(unit(w,4) && at(w,4,{0,300}));
+    assert(w.rally(1,9000,0) && (*w.sites().at(1).rally == nav::Point{3600,0}));
+}
+
 int main() {
+    recruits_walk_to_the_flag();
+    peasants_gather_at_a_flagged_deposit();
+    flags_anywhere_are_safe();
     points_stay_on_the_map();
     any_direct_order_replaces_the_route();
     part_of_a_group_can_extend_its_own_route();

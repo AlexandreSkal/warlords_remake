@@ -1,7 +1,7 @@
 ---
 id: T077
 title: Set rally flags for buildings
-status: in-progress
+status: done
 implementer: claude      # session opened by the owner, 2026-12-15
 reviewer: claude
 branch: claude/T077-rally-points
@@ -29,4 +29,11 @@ walk there when they spawn.
   removes it.
 - Peasants sent to a deposit gather from it.
 
+## Implementer report
+Failing tests came first in simulation/waypoint_test.cpp and
+game/waypoints_test.gd. Dots and flags were checked in desktop captures, on
+visible ground and over the fog. Flags can be planted during construction.
+The red camp does not use flags.
+
 ## Review
+Self-review by the implementing session. No independent reviewer ran.

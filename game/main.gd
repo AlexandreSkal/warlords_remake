@@ -164,6 +164,12 @@ func position_bars():
 			bar.position = (top - Vector2(bar.size.x / 2, bar.size.y)).round()
 
 func order_move(point: Vector2, queued := false):
+	if selected.is_empty():
+		if economy.focus and economy.site_at(point) == economy.focus:
+			economy.remove_flag()
+		elif economy.ground(point) != null:
+			march(economy.ground(point))
+		return
 	if queued:
 		var place = economy.ground(point)
 		if place != null:
@@ -181,6 +187,8 @@ func order_move(point: Vector2, queued := false):
 		march(target)
 
 func march(target: Vector3, queued := false):
+	if selected.is_empty():
+		economy.plant_flag(target)
 	var ids = []
 	for actor in selected:
 		ids.append(int(actor.name))
