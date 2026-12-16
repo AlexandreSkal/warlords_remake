@@ -377,7 +377,33 @@ static void hidden_ruins_do_not_change_the_preview() {
     assert(w.can_build(1,"barracks",0,0) && w.build(1,"barracks",0,0));
 }
 
+static void a_hidden_loss_does_not_stop_the_march() {
+    for (int team : {1,2}) {
+        World w;
+        w.enable_fog();
+        w.add_deposit("gold",{0,0},50);
+        w.schedule(1,person(1,-28,0,Role::Knight,team));
+        w.schedule(1,person(2,0,8,Role::Knight,team));
+        auto enemy = person(3,2,0,Role::Knight,3-team);
+        enemy.stats.damage = 600;
+        w.schedule(1,enemy);
+        w.step();
+        assert(w.attack_mine(1,0,team) && w.move_to(2,0,2000));
+        run(w,20);
+        assert(w.sight(team,{0,0})==Sight::Explored);
+        auto intact = w;
+        assert(w.attack_mine(3,0,3-team));
+        run(w,70);
+        run(intact,70);
+        assert(!w.deposits()[0].present() && w.sight(team,{0,0})==Sight::Explored);
+        assert(w.snapshot()[0].x100 == intact.snapshot()[0].x100);
+        run(w,120);
+        assert(w.sight(team,{0,0})==Sight::Visible && w.snapshot()[0].x100 < -600);
+    }
+}
+
 int main() {
+    a_hidden_loss_does_not_stop_the_march();
     hidden_ruins_do_not_change_the_preview();
     an_unseen_rebuild_stays_unknown();
     multiple_attackers_share_the_approach();

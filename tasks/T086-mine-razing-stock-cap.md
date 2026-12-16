@@ -1,7 +1,7 @@
 ---
 id: T086
 title: Mine depletion, razing and the stock cap
-status: changes
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T086-mine-razing
@@ -109,3 +109,10 @@ scouting. game/verify.sh, Hub 119 unit, 119 e2e and content validation passed.
 
 Preview fixed. Clean 489f42c passed game/verify.sh, windowed inspection,
 Hub 119 unit, e2e 119 twice, content validation and encoding.
+
+### Revision 2 (Codex)
+
+simulation/mine_test.cpp:399 failed comparing positions with and without
+a hidden destruction. simulation/world.hpp now keeps the march until sight
+or knowledge of the loss. Both sides passed, as did game/verify.sh, Hub
+119 unit, 119 e2e and content validation.

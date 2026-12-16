@@ -288,7 +288,11 @@ class World {
             if (owner) node.seen[owner] = node.state();
         }
         std::erase_if(mine_attacks,[&](const auto& pair) {
-            if (nodes[pair.second].available()) return false;
+            const auto& mine = nodes[pair.second];
+            if (mine.available()) return false;
+            // A distant attacker keeps marching until its team learns of the loss.
+            int team = team_of(pair.first);
+            if (sight(team,mine.location)!=Sight::Visible && mine.remembered(team).hp) return false;
             orders.erase(pair.first);
             return true;
         });
