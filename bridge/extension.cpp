@@ -32,6 +32,7 @@ protected:
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("outcome"), &WarlordsSimulation::outcome);
         ClassDB::bind_method(D_METHOD("countdown"), &WarlordsSimulation::countdown);
+        ClassDB::bind_method(D_METHOD("idle_peasants"), &WarlordsSimulation::idle_peasants);
         ClassDB::bind_method(D_METHOD("view"), &WarlordsSimulation::view);
         ClassDB::bind_method(D_METHOD("vision"), &WarlordsSimulation::vision);
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
@@ -77,6 +78,12 @@ public:
         for (const auto& [id,site] : world.sites())
             result[id] = Array::make(site.construction,site.queued(),site.remaining,site.level,site.upgrading);
         return result;
+    }
+
+    Array idle_peasants() const {
+        Array ids;
+        for (int id : world.idle_peasants(1)) ids.push_back(id);
+        return ids;
     }
 
     bool gather(int id, int index) { return world.gather(id,index); }

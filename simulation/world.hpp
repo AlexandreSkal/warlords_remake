@@ -607,6 +607,18 @@ public:
         return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Peasant;
     }
 
+    std::vector<int> idle_peasants(int team) const {
+        std::vector<int> ids;
+        for (const auto& e : active) {
+            if (e.type != "unit" || e.stats.team != team || e.stats.role != Role::Peasant) continue;
+            if (orders.contains(e.id) || jobs.contains(e.id) || targets.contains(e.id)) continue;
+            if (std::any_of(buildings.begin(),buildings.end(),
+                [&](const auto& entry) { return entry.second.builder == e.id; })) continue;
+            ids.push_back(e.id);
+        }
+        return ids;
+    }
+
     bool can_build(int builder, const std::string& kind, int x, int z, int team = 1) {
         if (!worker(builder,team)) return false;
         if (result != "playing") return false;

@@ -66,6 +66,8 @@ a 60-tick recruit. A blocked exit retries without charging again.
 Run make -C simulation economy for the isolated rules and game/verify.sh
 for the desktop integration test.
 
+idle_peasants(team) lists Peasants without a path, deposit, site or target.
+
 ## Tactical AI and outcomes
 
 The scenario's positive enemy_attack_tick enables elimination rules and

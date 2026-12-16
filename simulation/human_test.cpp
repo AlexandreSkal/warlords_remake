@@ -121,4 +121,28 @@ int main() {
         if (unit.stats.role==Role::Peasant && unit.id!=2) ++workers;
     assert(workers==1 && !w.sites().rbegin()->second.construction);
     assert(w.deposits()[3].left<500);
+
+    // A Peasant is idle unless it walks, gathers or builds.
+    w.reset();
+    w.credit("gold",50);
+    w.credit("stone",30);
+    w.add_deposit("gold",{400,0},10);
+    w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
+    w.schedule(1,{2,"unit",0,5,{2,100,20,20,210,Role::Peasant}});
+    w.schedule(1,{3,"unit",0,-5});
+    w.step();
+    const std::vector<int> none, worker{1};
+    assert(w.idle_peasants(1)==worker && w.idle_peasants(2)==std::vector<int>{2});
+    assert(w.move_to(1,100,0) && w.idle_peasants(1)==none);
+    for (int i=0;i<20;++i) w.step();
+    assert(w.idle_peasants(1)==worker && w.gather(1,0));
+    for (int i=0;i<25;++i) w.step();
+    assert(w.idle_peasants(1)==none);
+    for (int i=0;i<60;++i) w.step();
+    assert(w.deposits()[0].left==0 && w.idle_peasants(1)==worker);
+    assert(w.build(1,"barracks",-500,0));
+    for (int i=0;i<70;++i) w.step();
+    assert(w.sites().begin()->second.construction>0 && w.idle_peasants(1)==none);
+    for (int i=0;i<100;++i) w.step();
+    assert(w.sites().begin()->second.construction==0 && w.idle_peasants(1)==worker);
 }
