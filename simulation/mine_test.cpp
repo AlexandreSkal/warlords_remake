@@ -201,7 +201,27 @@ static void a_tower_and_a_mine_cannot_share_a_unit() {
     assert(w.deposits()[0].inside.size() == 1 && w.sites().at(tower).crew.empty());
 }
 
+static void red_remembers_neutral_mines_until_scouted_again() {
+    World w;
+    w.enable_fog();
+    w.schedule(1,person(1,28,0,Role::Hero));
+    w.schedule(1,person(2,0,0,Role::Hero,2));
+    w.add_deposit("gold",{2000,0},1,3,2);
+    w.add_deposit("stone",{2500,0},1000);
+    w.step();
+    assert(w.sight(2,{2500,0}) == Sight::Visible);
+    run(w,20);
+    assert(w.sight(2,{2500,0}) == Sight::Explored);
+    assert(w.convert(1));
+    run(w,210);
+    assert(w.deposits()[1].team == 1);
+    w.start_match(9000);
+    run(w,10);
+    assert(w.converting(2));
+}
+
 int main() {
+    red_remembers_neutral_mines_until_scouted_again();
     a_tower_and_a_mine_cannot_share_a_unit();
     owned_mines_pay_by_level();
     peasants_inside_raise_the_income();

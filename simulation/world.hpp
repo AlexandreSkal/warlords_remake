@@ -51,7 +51,8 @@ struct Deposit {
     int team = 0;                 // 0 is neutral
     std::vector<Entity> inside{}; // Off the map while they work
     int earned = 0;               // Fractions of a resource, in 1/400
-    // WBC2 pays 0.5, 1 or 2 per second, plus 0.2 for each Peasant.
+    int red_last_owner = 0;
+    // Each Peasant adds 0.25 per second.
     int rate() const { return (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
 };
 
@@ -367,6 +368,9 @@ class World {
                     vision.reveal(position(e),e.type == "unit" ? 1000 : 1200);
             for (const auto& node : nodes)
                 if (node.team == team && node.left) vision.reveal(node.location,1200);
+            if (team == 2)
+                for (auto& node : nodes)
+                    if (vision.at(node.location) == Sight::Visible) node.red_last_owner = node.team;
             auto& known = memories[team];
             std::erase_if(known,[&](const auto& entry) {
                 return vision.at(position(entry.second)) == Sight::Visible;
@@ -419,7 +423,9 @@ class World {
         if (claimer && !conversions.contains(claimer) && !orders.contains(claimer)) {
             std::vector<std::pair<int64_t,size_t>> choices;
             for (size_t i=0; i<nodes.size(); ++i)
-                if (claimable(nodes[i],2) && (!nodes[i].team || nav::distance2(nodes[i].location,camp) <= 1500*1500))
+                if (claimable(nodes[i],2) &&
+                    ((!fog ? nodes[i].team : nodes[i].red_last_owner) == 0 ||
+                     nav::distance2(nodes[i].location,camp) <= 1500*1500))
                     choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
             std::sort(choices.begin(),choices.end());
             for (auto [distance,index] : choices)
