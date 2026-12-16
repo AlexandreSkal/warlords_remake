@@ -1,8 +1,8 @@
 ---
 id: T085
 title: Eyrie with fliers, and walls
-status: in-progress
-implementer: claude      # owner request, 2026-12-16; last finding of review 3
+status: review
+implementer: codex       # last finding fixed by Claude, 2026-12-16 (owner request)
 reviewer: codex
 branch: claude/T085-eyrie-walls
 depends_on: [T083]
