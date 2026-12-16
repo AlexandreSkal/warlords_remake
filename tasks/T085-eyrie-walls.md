@@ -1,8 +1,8 @@
 ---
 id: T085
 title: Eyrie with fliers, and walls
-status: blocked
-implementer: codex       # started by Claude, handed over 2026-12-15
+status: in-progress
+implementer: claude      # owner request, 2026-12-16; last finding of review 3
 reviewer: codex
 branch: claude/T085-eyrie-walls
 depends_on: [T083]
@@ -10,7 +10,7 @@ area: [simulation, gameplay]
 scope: [game/**, simulation/**, bridge/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
-max_attempts: 3
+max_attempts: 4
 attempts: 3
 needs_owner_approval: false
 waiting_on:
