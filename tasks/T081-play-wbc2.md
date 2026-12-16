@@ -1,7 +1,7 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: review
+status: changes
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T081-play-wbc2
@@ -11,7 +11,7 @@ scope: [reverse-engineering/**, tasks/T081-play-wbc2.md, AGENTS.md]
 validation: [unit, manual]
 critics: [critic-data, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -54,3 +54,11 @@ Left:
 Codex verified the inherited script, tests and gameplay notes and added tool documentation to AGENTS.md and reverse-engineering/README.md. No behavior changes. python -m unittest ran 27 tests, OK (skipped=8). Manual evidence comes from the two recorded skirmishes.
 
 ## Review
+
+### Reviewer (Codex) 1
+
+1. play_wbc2.py:65–70 must isolate the whole prefix without traversing symbolic user directories, including drive mappings.
+2. play_wbc2.py:73–79,149–150 must bind input to a live private display.
+3. play_wbc2.py:89–95,133–139 must verify process identity and group before stopping.
+
+Label the worker income estimate as inference.
