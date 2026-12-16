@@ -56,6 +56,16 @@ class IsolationTests(unittest.TestCase):
             self.assertFalse((users / "alice/AppData/link").is_symlink())
             self.assertFalse((prefix / "dosdevices/z:").exists())
 
+    def test_stop_refuses_redirected_workspace(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "outside").mkdir()
+            (root / "reverse-engineering").symlink_to(root / "outside")
+            with patch.object(play, "ROOT", root), patch.object(play, "PLAY", root / "reverse-engineering/extracted/play"):
+                with self.assertRaises(RuntimeError):
+                    play.stop()
+
     def test_stale_display_file_cannot_authorize_a_connection(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as folder:

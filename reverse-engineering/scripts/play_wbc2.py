@@ -1,7 +1,7 @@
 """Play WBC2 from a script in a private, invisible display.
 
     play_wbc2.py start                       # boot the game, about 20 s
-    play_wbc2.py do key Escape wait 2 shot menu
+    play_wbc2.py do key Escape wait 2 key Escape wait 2 shot menu
     play_wbc2.py stop
 
 Actions for `do`, run in order:
@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = Path(os.environ.get("WBC2_GAME", ROOT / "game-files" / "wbc2"))
-PLAY = Path(os.environ.get("WBC2_PLAY", ROOT / "reverse-engineering" / "extracted" / "play"))
+PLAY = ROOT / "reverse-engineering" / "extracted" / "play"
 PREFIX, SHOTS = PLAY / "prefix", PLAY / "shots"
 DISPLAY_FILE, PID_FILE = PLAY / "display.txt", PLAY / "gamescope.pid"
 TITLE = "Warlords Battlecry II"
@@ -124,7 +124,14 @@ def verify_peer(connection, leader):
         raise RuntimeError("X server does not belong to this gamescope session")
 
 
+def check_workspace():
+    for path in (PLAY, PREFIX, SHOTS, DISPLAY_FILE, PID_FILE, PLAY / "asound.conf", PLAY / "log.txt"):
+        if path.resolve() != path or not path.is_relative_to(ROOT / "reverse-engineering/extracted/play"):
+            raise RuntimeError("Refusing redirected play workspace")
+
+
 def start():
+    check_workspace()
     if running():
         raise RuntimeError("Already running. Use stop first.")
     if not (GAME / "Battlecry II.exe").is_file():
@@ -165,6 +172,7 @@ def start():
 
 
 def stop():
+    check_workspace()
     pid = running()
     if pid:
         descriptor = os.pidfd_open(pid)
@@ -182,6 +190,7 @@ class Screen:
         from Xlib import XK, X, display
         from Xlib.ext import xtest
         self.X, self.XK, self.xtest = X, XK, xtest
+        check_workspace()
         leader = running()
         if not leader:
             raise RuntimeError("No live private gamescope session")
@@ -243,6 +252,8 @@ class Screen:
         size = window.get_geometry()
         pixels = window.get_image(0, 0, size.width, size.height, self.X.ZPixmap, 0xFFFFFFFF)
         path = SHOTS / f"{label}.png"
+        if path.is_symlink():
+            raise RuntimeError("Refusing redirected screenshot")
         Image.frombytes("RGB", (size.width, size.height), pixels.data, "raw", "BGRX").save(path)
         print(path)
 
