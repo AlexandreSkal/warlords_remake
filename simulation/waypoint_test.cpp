@@ -52,7 +52,7 @@ static void any_direct_order_replaces_the_route() {
     assert(w.attack(2,4) && w.waypoints(2).empty());
     assert(w.gather(3,0) && w.waypoints(3).empty());
     w = trio();
-    assert(w.build(3,"barracks",-400,800) && w.waypoints(3).empty());
+    assert(w.build(3,"barracks",-400,800) && (w.waypoints(3) == Points{{-400,800}}));
     // The others carry on without it.
     assert((w.waypoints(1) == Points{{1000,0},{1000,1000}}));
     run(w,200);

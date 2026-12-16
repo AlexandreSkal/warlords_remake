@@ -59,9 +59,13 @@ before changing simulation rules.
 
 - Left-click a unit or drag a box around both. Green rings show selection.
 - Left-click empty ground to clear. Right-click ground to move or redirect.
-- Hold Shift and right-click to add more points. The units visit them in order.
-  Green dots mark where the selected units are going. An order without Shift
-  replaces the route.
+- Hold Shift to chain commands: move, attack, gather, build or resume a site, in
+  any order. For example press B, Shift-click a site, then Shift plus right-click
+  where the Peasant should go next. Chained sites are placed and paid for at the
+  click. Green dots mark the places ahead of the selected units. An order
+  without Shift drops the rest, but placed sites stay.
+- Gathering never ends by itself. A new command interrupts it, unless it was
+  already chained when the gathering began: then the deposit runs out first.
 - Select a Palace, barracks or shrine and right-click the ground or minimap to
   plant a flag. Its recruits walk there. Peasants flagged to a deposit gather
   from it. Right-click the building to remove the flag.

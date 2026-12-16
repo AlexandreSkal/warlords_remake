@@ -30,6 +30,11 @@ protected:
         ClassDB::bind_method(D_METHOD("aggressive","id"), &WarlordsSimulation::aggressive);
         ClassDB::bind_method(D_METHOD("move_group", "ids", "x100", "z100","column"), &WarlordsSimulation::move_group,DEFVAL(false));
         ClassDB::bind_method(D_METHOD("queue_move", "ids", "x100", "z100", "column"), &WarlordsSimulation::queue_move,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("attack_group", "ids", "victim"), &WarlordsSimulation::attack_group);
+        ClassDB::bind_method(D_METHOD("queue_attack", "ids", "victim"), &WarlordsSimulation::queue_attack);
+        ClassDB::bind_method(D_METHOD("queue_gather", "ids", "index"), &WarlordsSimulation::queue_gather);
+        ClassDB::bind_method(D_METHOD("queue_resume", "ids", "site"), &WarlordsSimulation::queue_resume);
+        ClassDB::bind_method(D_METHOD("queue_build", "ids", "kind", "x100", "z100"), &WarlordsSimulation::queue_build);
         ClassDB::bind_method(D_METHOD("rally", "id", "x100", "z100"), &WarlordsSimulation::rally);
         ClassDB::bind_method(D_METHOD("clear_rally", "id"), &WarlordsSimulation::clear_rally);
         ClassDB::bind_method(D_METHOD("rally_point", "id"), &WarlordsSimulation::rally_point);
@@ -69,6 +74,14 @@ public:
     bool queue_move(const Array& selection, int x100, int z100, bool column) {
         return world.queue_move(selected(selection),x100,z100,column);
     }
+    bool attack_group(const Array& ids, int victim) { return world.attack_group(selected(ids),victim); }
+    bool queue_attack(const Array& ids, int victim) { return world.queue_attack(selected(ids),victim); }
+    bool queue_gather(const Array& ids, int index) { return world.queue_gather(selected(ids),index); }
+    bool queue_resume(const Array& ids, int site) { return world.queue_resume(selected(ids),site); }
+    bool queue_build(const Array& ids, const String& kind, int x100, int z100) {
+        return world.queue_build(selected(ids),kind.utf8().get_data(),x100,z100);
+    }
+
     bool rally(int id, int x100, int z100) { return world.rally(id,x100,z100); }
     bool clear_rally(int id) { return world.clear_rally(id); }
     // The building's flag as Vector2(x, z), or null without one.

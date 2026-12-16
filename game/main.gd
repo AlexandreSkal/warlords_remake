@@ -170,28 +170,24 @@ func order_move(point: Vector2, queued := false):
 		elif economy.ground(point) != null:
 			march(economy.ground(point))
 		return
-	if queued:
-		var place = economy.ground(point)
-		if place != null:
-			march(place,true)
-		return
 	var enemy = pick_unit(point, true)
 	if enemy:
-		for actor in selected:
-			sim.attack(int(actor.name), int(enemy.name))
+		var attack = sim.queue_attack if queued else sim.attack_group
+		attack.call(selected_ids(), int(str(enemy.name)))
 		return
-	if economy.resume_site(point) or economy.gather(point):
+	if economy.resume_site(point,queued) or economy.gather(point,queued):
 		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target != null:
-		march(target)
+		march(target,queued)
+
+func selected_ids() -> Array:
+	return selected.map(func(actor): return int(str(actor.name)))
 
 func march(target: Vector3, queued := false):
 	if selected.is_empty():
 		economy.plant_flag(target)
-	var ids = []
-	for actor in selected:
-		ids.append(int(actor.name))
+	var ids = selected_ids()
 	if not ids.is_empty():
 		var order = sim.queue_move if queued else sim.move_group
 		order.call(ids, roundi(target.x * 100), roundi(target.z * 100), economy.column)

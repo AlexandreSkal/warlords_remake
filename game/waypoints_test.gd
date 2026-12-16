@@ -37,6 +37,7 @@ func _initialize():
 	scene.set_process(false)
 	shift_queues_points()
 	flags_lead_recruits()
+	commands_chain()
 	quit()
 
 func shift_queues_points():
@@ -66,7 +67,7 @@ func shift_queues_points():
 	var minimap = scene.economy.get_node("Minimap")
 	click(minimap.global_position + minimap.size * Vector2(0.75,0.5),MOUSE_BUTTON_RIGHT,true)
 	assert(dots() == [Vector2(2,0),Vector2(18,0)])
-	# With Shift, a deposit is just another place to visit.
+	# With Shift, a deposit waits its turn.
 	pick(1)
 	order(-1,0)
 	order(-5,0,true)
@@ -117,3 +118,76 @@ func flags_lead_recruits():
 	assert(scene.economy.focus == 6 and not flag.visible)
 	# An enemy building takes no flag.
 	assert(not scene.sim.rally(7,0,0))
+
+func key(code):
+	for down in [true,false]:
+		var event = InputEventKey.new()
+		event.keycode = code
+		event.pressed = down
+		root.push_input(event,true)
+
+func peasant():
+	return scene.actors.get_node("1")
+
+func commands_chain():
+	# Build, then walk away.
+	start()
+	pick(1)
+	key(KEY_B)
+	click(screen(2,-2),MOUSE_BUTTON_LEFT,true)
+	assert(scene.economy.placing == "" and scene.sim.economy().gold == 30)
+	assert(scene.selected == [peasant()])
+	order(5,0,true)
+	assert(dots() == [Vector2(2,-2),Vector2(5,0)])
+	scene.advance(1000000)
+	var site = scene.sim.sites().keys().filter(func(id): return id > 7)[0]
+	assert(scene.sim.sites()[site][0] > 0)
+	scene.advance(9000000)
+	assert(scene.sim.sites()[site][0] == 0)
+	assert(peasant().position.distance_to(Vector3(5,0,0)) < 0.05)
+	# Walk, build, then gather. The site appears at once.
+	start()
+	pick(1)
+	order(0,0)
+	key(KEY_H)
+	click(screen(2,-2),MOUSE_BUTTON_LEFT,true)
+	assert(scene.sim.sites().size() == 3 and dots() == [Vector2(0,0),Vector2(2,-2)])
+	order(-5,0,true)
+	assert(scene.economy.status.text.contains("Gather"))
+	assert(dots().size() == 3)
+	scene.advance(12000000)
+	assert(scene.sim.economy().gold > 30)
+	# Attack, then return. Both units follow the same plan.
+	start()
+	var duel = {"version":1,"entities":[
+		{"id":1,"type":"unit","tick":1,"x":0,"z":0},
+		{"id":2,"type":"unit","tick":1,"x":0,"z":3},
+		{"id":3,"type":"unit","tick":1,"x":6,"z":0,"team":2,"hp":30}]}
+	scene.reset()
+	assert(scene.sim.reset(JSON.stringify(duel)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	scene.select([scene.actors.get_node("1"),scene.actors.get_node("2")])
+	click(screen(6,0,1),MOUSE_BUTTON_RIGHT)
+	order(-2,1,true)
+	scene.advance(9000000)
+	assert(not scene.actors.has_node("3"))
+	for id in ["1","2"]:
+		assert(scene.actors.get_node(id).position.distance_to(Vector3(-2,0,1)) < 1)
+	start()
+	assert(scene.sim.reset(JSON.stringify(duel)) == "")
+	scene.advance(50000)
+	scene.select([scene.actors.get_node("1")])
+	order(-2,1)
+	click(screen(6,0,1),MOUSE_BUTTON_RIGHT,true)
+	assert(dots() == [Vector2(-2,1),Vector2(6,0)])
+	scene.advance(9000000)
+	assert(not scene.actors.has_node("3"))
+	# Without Shift, a build order still starts over.
+	start()
+	pick(1)
+	order(5,0)
+	order(5,3,true)
+	key(KEY_B)
+	click(screen(2,-2))
+	assert(dots() == [Vector2(2,-2)])
