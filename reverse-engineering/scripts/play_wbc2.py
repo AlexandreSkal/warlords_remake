@@ -104,6 +104,12 @@ def identity(pid):
     return (pid, int(fields[2]), int(fields[3]), int(fields[19]))
 
 
+def launch_command():
+    launch = 'env | grep -E "^(DISPLAY|GAMESCOPE_WAYLAND_DISPLAY)=" > "$1"; exec wine "Battlecry II.exe"'
+    return ["gamescope", "--backend", "headless", "-W", "1024", "-H", "768", "-w", "1024", "-h", "768",
+             "--", "bash", "-c", launch, "play", str(DISPLAY_FILE)]
+
+
 def running():
     try:
         saved = tuple(map(int, PID_FILE.read_text().split()))
@@ -111,6 +117,11 @@ def running():
         if pid <= 1 or group != pid or session != pid or identity(pid) != saved:
             return None
         if Path(f"/proc/{pid}/exe").resolve().name != "gamescope":
+            return None
+        args = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        if args != [os.fsencode(arg) for arg in launch_command()] + [b""]:
+            return None
+        if Path(f"/proc/{pid}/cwd").resolve() != PREFIX / "drive_c/WBC2":
             return None
         return pid
     except (OSError, ValueError):
@@ -151,11 +162,9 @@ def start():
         shutil.copytree(GAME, private_game, symlinks=True)
         isolate(PREFIX)
     DISPLAY_FILE.unlink(missing_ok=True)
-    launch = 'env | grep -E "^(DISPLAY|GAMESCOPE_WAYLAND_DISPLAY)=" > "$1"; exec wine "Battlecry II.exe"'
     with open(PLAY / "log.txt", "w") as log:
         process = subprocess.Popen(
-            ["gamescope", "--backend", "headless", "-W", "1024", "-H", "768", "-w", "1024", "-h", "768",
-             "--", "bash", "-c", launch, "play", str(DISPLAY_FILE)],
+            launch_command(),
             cwd=private_game, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
     PID_FILE.write_text(" ".join(map(str, identity(process.pid))))
     for _ in range(60):

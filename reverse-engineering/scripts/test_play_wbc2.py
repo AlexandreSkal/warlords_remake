@@ -56,6 +56,14 @@ class IsolationTests(unittest.TestCase):
             self.assertFalse((users / "alice/AppData/link").is_symlink())
             self.assertFalse((prefix / "dosdevices/z:").exists())
 
+    def test_foreign_gamescope_command_is_not_ours(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            saved = Path(folder) / "saved"
+            saved.write_text("123 123 123 456")
+            with patch.object(play, "PID_FILE", saved), patch.object(play, "identity", return_value=(123,123,123,456)), patch.object(Path, "resolve", return_value=Path("/usr/bin/gamescope")), patch.object(Path, "read_bytes", return_value=b"gamescope\0--other\0"):
+                self.assertIsNone(play.running())
+
     def test_stop_refuses_redirected_workspace(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as folder:
@@ -68,12 +76,17 @@ class IsolationTests(unittest.TestCase):
 
     def test_stale_display_file_cannot_authorize_a_connection(self):
         from unittest.mock import patch
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "display"
-            path.write_text("DISPLAY=:9876\nGAMESCOPE_WAYLAND_DISPLAY=gamescope-0\n")
-            with patch.object(play, "DISPLAY_FILE", path), patch.object(play, "PID_FILE", path.parent / "absent"):
-                with self.assertRaises(RuntimeError):
-                    play.Screen()
+        with patch.object(play, "running", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "No live"):
+                play.Screen()
+
+    def test_connection_from_another_session_is_refused(self):
+        import socket
+        import os
+        connection, peer = socket.socketpair()
+        with connection, peer:
+            with self.assertRaises(RuntimeError):
+                play.verify_peer(connection, os.getsid(0) + 1)
 
     def test_only_the_private_display_receives_input(self):
         self.assertEqual(play.private_display("DISPLAY=:2\nGAMESCOPE_WAYLAND_DISPLAY=gamescope-0\n", ":0"), ":2")

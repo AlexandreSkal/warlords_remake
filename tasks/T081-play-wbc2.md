@@ -1,7 +1,7 @@
 ---
 id: T081
 title: Play WBC2 from a script to observe its rules
-status: changes
+status: review
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T081-play-wbc2
@@ -77,3 +77,9 @@ session was empty two seconds after stop.
 2. play_wbc2.py:70–73,132–135. Reject symlink ancestors of the play workspace before any filesystem changes.
 
 Optional: test a foreign X session and refusal to stop a foreign process, and document both Escape keys.
+
+Codex revision 2. test_play_wbc2.py first failed because a redirected
+workspace was accepted and a foreign launch command returned PID 123.
+play_wbc2.py now validates the workspace, exact command and private working
+directory. Also tested a foreign socket session. 32 tests OK (8 skipped).
+Repeated start, two Escape keys, capture and stop successfully.
