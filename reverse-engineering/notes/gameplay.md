@@ -15,6 +15,30 @@ and what is **inference**.
   boost. Stock cap: 500, plus 500 per Keep level. (Observed: income stopped at
   a cap of 1000.)
 
+## Stock, depletion and razing (from the executable)
+
+Read on 2026-12-16 from `Battlecry II.exe` (static analysis, not observed in
+play). Addresses are virtual.
+
+- Stock and rate by level (`0x414800`): 3000, 8000, 15000 and 1, 2, 4.
+- Income (`0x5201a0`, called every 4 s by `0x43b320`): rate x 2, plus 1 per
+  worker. That is 0.5, 1 and 2 per second, and 0.25 per worker, which confirms
+  the measurement below. The stock falls by the same amount. Nothing is taken
+  from the stock while the owner is at the cap for that resource.
+- **Run dry**: at 0 the rate drops to 1 for every level and the workers stop
+  counting. The mine keeps paying 0.5 per second for ever. Panel: "Run Dry!".
+- **Razed** (`0x520b10`): whoever destroys it gets 75 x rate (75, 150 or 300, at
+  most what is left) of its resource. An owner who destroys their own mine
+  gets the same. The stock loses twice that amount.
+  - With stock left: it turns neutral and rebuilds for 240 s of game time. It
+    neither pays nor can be converted meanwhile (`0x523080`). Panel:
+    "Rebuilding" and the seconds left. Then anyone can convert it.
+  - With none left, which includes every mine that ran dry: gone for good.
+- Cap (`0x5201a0`): 1000 without a Keep or with level 1, then 1500, 2000, 2500
+  and 3000.
+- A guide to the first Battlecry agrees on the rebuild: neutral again in 3-5
+  minutes (https://strategygamers.com/walkthrough/warlords-battlecry).
+
 ## Builders inside a mine
 
 - Observed: right-click with a Peasant on an own mine; it disappears inside and

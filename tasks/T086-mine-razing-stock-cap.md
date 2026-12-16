@@ -1,31 +1,70 @@
 ---
 id: T086
-title: Mine razing and the stock cap
+title: Mine depletion, razing and the stock cap
 status: todo
 implementer: codex
 reviewer: codex
 branch: codex/T086-mine-razing
 depends_on: [T082]
 area: [simulation, gameplay]
-scope: [game/**, simulation/**, bridge/**]
+scope: [game/**, simulation/**, bridge/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Specify the one-time razing payout and its recipient. The manual gives no amount.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
 
-Mines can be attacked and razed for a one-time boost, and each resource has a cap.
+A mine that runs dry keeps paying a little, mines can be razed for a one-time
+boost and come back later, and each resource has a cap.
 
 ## Context
 
 Left out of T082. From the WBC2 manual: cap of 500 plus 500 per Keep level; a razed
 mine gives a one-time boost and kills the Peasants inside. Mine hits by level:
 400, 500, 600. See `reverse-engineering/notes/gameplay.md` (T081).
+
+The payout question is answered: the amounts and the recipient come from the WBC2
+executable. See "Stock, depletion and razing" in the same notes.
+
+Owner, 2026-12-16: an exhausted mine does not stop, it pays much less. A razed
+mine that still had stock is unavailable for a time, then returns for any team
+to convert. An exhausted mine that is razed never returns.
+
+## Requirements
+
+1. Stock by level: 3000, 8000, 15000. This replaces the T082 rule that removes a
+   mine at zero stock.
+2. At zero stock a mine stays on the map with its owner, pays 0.5 per second
+   whatever its level, and can still be converted. Peasants no longer add
+   income, so they step out, as in T082, and no more may enter.
+3. Any team can attack a mine, its own included. The destroyer receives 75, 150
+   or 300 of its resource by level, at most what is left, and the stock loses
+   twice that. Peasants inside die.
+4. A razed mine with stock left turns neutral and rebuilds for 240 s. It does not
+   pay and cannot be converted, entered or attacked. Then it returns with full
+   hits and the remaining stock.
+5. A razed mine with no stock left is gone for good and frees its ground.
+6. The cap is 1000 at Palace level 1 or without one, plus 500 per further level.
+   A mine spends no stock while its owner is at the cap.
+7. The panel shows "Run dry", and "Rebuilding" with the seconds left. Under fog a
+   team sees only the last state it saw, and red plays by the same knowledge.
+
+## Choices to question
+
+- 240 s is the WBC2 time. Mine income also runs at WBC2 speed, unlike
+  construction, which is compressed. Keep it in one constant.
+- In WBC2 the workers stay inside a dry mine. Here they step out.
+
+## Acceptance checks
+
+- [ ] Simulation tests that failed first for each rule.
+- [ ] Attacking a mine works by click and by key in game/economy_test.gd.
+- [ ] `game/verify.sh` passes and the three states are checked on screen.
 
 ## Implementer report
 
