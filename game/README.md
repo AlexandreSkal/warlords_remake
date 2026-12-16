@@ -59,6 +59,9 @@ before changing simulation rules.
 
 - Left-click a unit or drag a box around both. Green rings show selection.
 - Left-click empty ground to clear. Right-click ground to move or redirect.
+- Hold Shift and right-click to add more points. The units visit them in order.
+  Green dots mark where the selected units are going. An order without Shift
+  replaces the route.
 - Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.

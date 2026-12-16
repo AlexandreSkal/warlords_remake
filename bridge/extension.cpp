@@ -29,6 +29,8 @@ protected:
         ClassDB::bind_method(D_METHOD("stance","id","aggressive"), &WarlordsSimulation::stance);
         ClassDB::bind_method(D_METHOD("aggressive","id"), &WarlordsSimulation::aggressive);
         ClassDB::bind_method(D_METHOD("move_group", "ids", "x100", "z100","column"), &WarlordsSimulation::move_group,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("queue_move", "ids", "x100", "z100", "column"), &WarlordsSimulation::queue_move,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("waypoints", "id"), &WarlordsSimulation::waypoints);
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("outcome"), &WarlordsSimulation::outcome);
         ClassDB::bind_method(D_METHOD("countdown"), &WarlordsSimulation::countdown);
@@ -53,10 +55,22 @@ public:
         for (const auto& e : world.snapshot()) if (e.id==id) return e.aggressive;
         return false;
     }
-    bool move_group(const Array& selection, int x100, int z100, bool column) {
+    static std::vector<int> selected(const Array& selection) {
         std::vector<int> ids;
         for (int i=0; i<selection.size(); ++i) ids.push_back(int(selection[i]));
-        return world.move_group(ids,x100,z100,column);
+        return ids;
+    }
+    bool move_group(const Array& selection, int x100, int z100, bool column) {
+        return world.move_group(selected(selection),x100,z100,column);
+    }
+    bool queue_move(const Array& selection, int x100, int z100, bool column) {
+        return world.queue_move(selected(selection),x100,z100,column);
+    }
+    // Points still ahead of a unit, as Vector2(x, z) in world units.
+    Array waypoints(int id) const {
+        Array points;
+        for (auto p : world.waypoints(id)) points.push_back(Vector2(p.x/100.0,p.z/100.0));
+        return points;
     }
 
     Dictionary economy() const {

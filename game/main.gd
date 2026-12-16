@@ -8,6 +8,7 @@ var actors = Node3D.new()
 var remainder_us := 0
 var match_ui = preload("res://match_ui.gd").new()
 var economy = preload("res://economy.gd").new()
+var markers = preload("res://markers.gd").new()
 var groups = preload("res://groups.gd").new()
 var camera: Camera3D
 var home: Vector3
@@ -31,6 +32,8 @@ func _ready():
 	initial_zoom = camera.size
 	add_child(actors)
 	add_child(fog)
+	markers.battlefield = self
+	add_child(markers)
 	economy.name = "Economy"
 	var minimap = preload("res://minimap.gd").new()
 	minimap.battlefield = self
@@ -160,7 +163,12 @@ func position_bars():
 			var top = camera.unproject_position(actor.position + Vector3.UP * height)
 			bar.position = (top - Vector2(bar.size.x / 2, bar.size.y)).round()
 
-func order_move(point: Vector2):
+func order_move(point: Vector2, queued := false):
+	if queued:
+		var place = economy.ground(point)
+		if place != null:
+			march(place,true)
+		return
 	var enemy = pick_unit(point, true)
 	if enemy:
 		for actor in selected:
@@ -172,12 +180,14 @@ func order_move(point: Vector2):
 	if target != null:
 		march(target)
 
-func march(target: Vector3):
+func march(target: Vector3, queued := false):
 	var ids = []
 	for actor in selected:
 		ids.append(int(actor.name))
 	if not ids.is_empty():
-		sim.move_group(ids, roundi(target.x * 100), roundi(target.z * 100), economy.column)
+		var order = sim.queue_move if queued else sim.move_group
+		order.call(ids, roundi(target.x * 100), roundi(target.z * 100), economy.column)
+	markers.refresh()
 
 func _unhandled_input(event):
 	if match_ui.result.visible:
@@ -200,7 +210,8 @@ func _unhandled_input(event):
 			box.hide()
 			select_units(event.position)
 	elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-		order_move(event.position)
+		order_move(event.position,event.shift_pressed)
+		markers.refresh()
 	elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		var scale_factor = 0.9 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 0.9
 		camera.size = clampf(camera.size * scale_factor, 6, 28)

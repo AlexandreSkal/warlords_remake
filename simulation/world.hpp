@@ -662,6 +662,7 @@ private:
 
     void assign_builder(int builder, int site, nav::Path path) {
         stop_building(builder);
+        leave_tour(builder);
         targets.erase(builder);
         jobs.erase(builder);
         orders[builder] = std::move(path);
@@ -733,6 +734,7 @@ public:
         }
         if (best.empty()) return false;
         targets.erase(id);
+        leave_tour(id);
         orders[id] = std::move(best);
         stop_building(id);
         jobs[id] = {index,chosen};
@@ -755,6 +757,7 @@ public:
             a->stats.team == b->stats.team || !knows(a->stats.team,*b)) return false;
         orders.erase(id);
         jobs.erase(id); stop_building(id);
+        if (!automatic) leave_tour(id);
         a->auto_target = automatic;
         targets[id] = victim;
         return true;
@@ -770,6 +773,7 @@ public:
                 if (path.empty()) return false;
                 jobs.erase(id); stop_building(id);
                 targets.erase(id);
+                leave_tour(id);
                 orders[id] = std::move(path);
                 return true;
             }
@@ -780,11 +784,90 @@ public:
     bool move_group(const std::vector<int>& ids, int x, int z, bool column=false) {
         if (result != "playing") return false;
         if (!plan_group(ids,x,z,column)) return false;
-        for (int id : ids) { targets.erase(id); jobs.erase(id); stop_building(id); }
+        x = std::clamp(x,-nav::limit,nav::limit);
+        z = std::clamp(z,-nav::limit,nav::limit);
+        for (int id : ids) { leave_tour(id); targets.erase(id); jobs.erase(id); stop_building(id); }
+        tours.push_back({ids,{{{x,z},column}}});
         return true;
     }
 
+    // Visit the point after the ones these units already have ahead.
+    bool queue_move(std::vector<int> ids, int x, int z, bool column=false) {
+        if (result != "playing" || ids.empty()) return false;
+        std::sort(ids.begin(),ids.end());
+        auto shares = [&](const Tour& tour) {
+            return std::any_of(ids.begin(),ids.end(),[&](int id) { return tour.has(id); });
+        };
+        auto tour = std::find_if(tours.begin(),tours.end(),shares);
+        if (tour == tours.end()) return move_group(ids,x,z,column);
+        auto stops = tour->stops;
+        stops.push_back({{std::clamp(x,-nav::limit,nav::limit),std::clamp(z,-nav::limit,nav::limit)},column});
+        // Newcomers join the stop under way. Everyone else keeps walking.
+        if (!std::all_of(ids.begin(),ids.end(),[&](int id) { return tour->has(id); })) {
+            auto next = stops.front();
+            if (!move_group(ids,next.goal.x,next.goal.z,next.column)) return false;
+        }
+        for (int id : ids) leave_tour(id);
+        tours.push_back({ids,std::move(stops)});
+        return true;
+    }
+
+    // Points still ahead of a unit, starting with the one it is walking to.
+    std::vector<nav::Point> waypoints(int id) const {
+        std::vector<nav::Point> points;
+        for (const auto& tour : tours)
+            if (tour.has(id))
+                for (const auto& stop : tour.stops) points.push_back(stop.goal);
+        return points;
+    }
+
 private:
+    // A group's movement orders. The first stop is the one under way.
+    struct Stop { nav::Point goal; bool column; };
+    struct Tour {
+        std::vector<int> ids;
+        std::deque<Stop> stops;
+        int waited = 0;
+        std::vector<nav::Point> places; // Last tick, to notice a blocked group
+        Tour(std::vector<int> ids, std::deque<Stop> stops) : ids(std::move(ids)), stops(std::move(stops)) {}
+        bool has(int id) const { return std::find(ids.begin(),ids.end(),id) != ids.end(); }
+    };
+    std::vector<Tour> tours;
+
+    void leave_tour(int id) {
+        for (auto& tour : tours) std::erase(tour.ids,id);
+    }
+
+    void advance_tours() {
+        constexpr int patience = 60; // Ticks to wait for stragglers or a blocked way
+        for (auto& tour : tours) {
+            std::erase_if(tour.ids,[&](int id) { return !find(id); });
+            std::vector<int> arrived;
+            std::vector<nav::Point> places;
+            for (int id : tour.ids) {
+                places.push_back(position(*find(id)));
+                if (!orders.contains(id)) arrived.push_back(id);
+            }
+            const bool blocked = places == tour.places;
+            tour.places = std::move(places);
+            if (arrived.empty() && !blocked) {
+                tour.waited = 0;
+                continue;
+            }
+            const bool together = arrived.size() == tour.ids.size();
+            if (!together && (tour.stops.size() == 1 || ++tour.waited < patience)) continue;
+            tour.waited = 0;
+            tour.stops.pop_front();
+            if (tour.stops.empty()) continue;
+            auto [goal,column] = tour.stops.front();
+            // A fenced-in member would spoil the plan, so then only the rest go.
+            if (plan_group(tour.ids,goal.x,goal.z,column)) arrived = tour.ids;
+            else if (together || !plan_group(arrived,goal.x,goal.z,column)) continue;
+            for (int id : arrived) targets.erase(id);
+        }
+        std::erase_if(tours,[](const Tour& tour) { return tour.ids.empty() || tour.stops.empty(); });
+    }
+
     struct March {
         int team;
         nav::Point start, goal;
@@ -964,6 +1047,7 @@ public:
         pursue();
         advance_units();
         combat();
+        advance_tours();
         harvest();
         produce();
         while (!pending.empty() && pending.begin()->first == tick_) {

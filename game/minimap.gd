@@ -84,7 +84,7 @@ func _gui_input(event):
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT:
 		accept_event()
 		if event.pressed:
-			battlefield.march(world_point(event.position))
+			battlefield.march(world_point(event.position),event.shift_pressed)
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		accept_event()
 		if event.pressed:
