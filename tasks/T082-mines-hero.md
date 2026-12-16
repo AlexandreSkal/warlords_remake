@@ -31,7 +31,9 @@ That task is not merged and does not block this one: read its notes with
 `git show origin/claude/T081-play-wbc2:reverse-engineering/notes/gameplay.md`.
 
 Owner, 2026-12-16, after playing `main`: this task goes first. The Hero must be
-able to convert, which gives its side the mines within its conversion radius,
+able to convert. Capturing resource points within a radius is a common RTS
+mechanic, written here in our own code; the WBC2 numbers are a starting
+baseline to be tuned for Warlords (see Rules in `AGENTS.md`). Converting gives its side the mines within its conversion radius,
 and the main base must have the same ability (requirement 3).
 
 ## Requirements

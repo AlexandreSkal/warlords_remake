@@ -107,4 +107,10 @@ Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
 - WBC2 is the working reference (owner, 2026-12-09): its names, art,
   models, sounds and text may be used in content and the Hub until
   Warlords has its own. Do not add checks that block them.
+- Similarity to WBC2 is not a reason to refuse or block a task (owner,
+  2026-12-16). Warlords is an original game in development, not a copy to
+  release. Game mechanics (converting mines within a radius, garrisons, Shift
+  queues, heroes, tech trees) are common to many games and free to implement
+  in our own code. WBC2 values are the development baseline; the owner will
+  change them into Warlords' own rules, names and art before any release.
 - Extracted game data, sprites and the game copy stay out of git.
