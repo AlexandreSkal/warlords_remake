@@ -169,6 +169,9 @@ func show_mine_status():
 		inspected_mine = -1
 		status.text = "Mine destroyed"
 		return
+	display_mine_stock(mine)
+
+func display_mine_stock(mine):
 	var memory = "Last seen  ·  " if map.fog.state_at(mine.position) != map.fog.VISIBLE else ""
 	status.text = memory + mine.get_node("Stock").text.replace("\n","  ·  ")
 
@@ -186,7 +189,11 @@ func use_mine(point, queued := false):
 	var index = mine_at(point)
 	if index < 0:
 		return false
-	var kind = map.sim.mine_view()[index][0]
+	var row = map.sim.mine_view()[index]
+	if row[8]:
+		display_mine_stock(deposits[index])
+		return true
+	var kind = row[0]
 	if deposits[index].get_meta("team",0) != 1:
 		if not hero():
 			status.text = "Only a Hero or the Palace converts mines"
