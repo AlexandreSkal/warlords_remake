@@ -3,6 +3,17 @@ extends Control
 const HALF_MAP = 36.0
 var battlefield: Node3D
 
+const Fog = preload("res://fog.gd")
+const GROUND_SHADER = """
+shader_type canvas_item;
+uniform sampler2D vision : filter_linear, repeat_disable;
+uniform vec4 grass : source_color;
+""" + Fog.VEIL + """
+void fragment() {
+	COLOR = vec4(mix(grass.rgb, vec3(0.02, 0.04, 0.07), veil(vision, UV)), 1.0);
+}
+"""
+
 func _ready():
 	name = "Minimap"
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -12,6 +23,19 @@ func _ready():
 	offset_top = 62
 	offset_bottom = 206
 	tooltip_text = "Click to move the camera"
+	var ground = ColorRect.new()
+	ground.name = "Ground"
+	ground.show_behind_parent = true
+	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The shader needs its code before the material uses it, or it never draws.
+	var shader = Shader.new()
+	shader.code = GROUND_SHADER
+	ground.material = ShaderMaterial.new()
+	ground.material.shader = shader
+	ground.material.set_shader_parameter("vision",battlefield.fog.texture)
+	ground.material.set_shader_parameter("grass",Color("4c7358"))
+	add_child(ground)
+	ground.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _process(_delta):
 	queue_redraw()
@@ -23,17 +47,25 @@ func ground_at(screen: Vector2):
 	var camera = battlefield.camera
 	return Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(screen),camera.project_ray_normal(screen))
 
-func _draw():
-	draw_rect(Rect2(Vector2.ZERO,size),Color("253b30"))
-	draw_rect(Rect2(Vector2.ZERO,size),Color("ba9c64"),false,2)
-	for row in battlefield.sim.deposits():
-		if row[3]>0:
-			draw_circle(map_point(Vector3(row[1],0,row[2])),2,Color("dbbd68"))
+# What the player knows, as points to draw. Deposits hide until explored.
+func markers() -> Array:
+	var marks = []
+	for node in battlefield.economy.deposits:
+		if node.visible:
+			marks.append({"kind":"deposit","at":map_point(node.position),"radius":2.0,"ink":Color("dbbd68")})
 	for actor in battlefield.actors.get_children():
 		var team = actor.get_meta("team",0)
 		if team > 0:
 			var ink = Color("75caff") if team==1 else Color("ff7f72")
-			draw_circle(map_point(actor.position),3 if actor.has_meta("kind") else 1.5,ink)
+			if actor.get_meta("remembered"):
+				ink = ink.darkened(0.35)
+			marks.append({"kind":"actor","at":map_point(actor.position),"radius":3.0 if actor.has_meta("kind") else 1.5,"ink":ink})
+	return marks
+
+func _draw():
+	draw_rect(Rect2(Vector2.ZERO,size),Color("ba9c64"),false,2)
+	for mark in markers():
+		draw_circle(mark.at,mark.radius,mark.ink)
 	var corners = PackedVector2Array()
 	var viewport_size = get_viewport_rect().size
 	for corner in [Vector2.ZERO,Vector2(viewport_size.x,0),viewport_size,Vector2(0,viewport_size.y)]:

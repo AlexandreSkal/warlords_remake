@@ -25,6 +25,10 @@ inline World load_scene(const std::string& text, bool play_match = true) {
             throw std::invalid_argument("Expected positive enemy_attack_tick");
         world.start_match(tick.asInt());
     }
+    if (play_match && doc.isMember("fog")) {
+        if (!doc["fog"].isBool()) throw std::invalid_argument("Expected boolean fog");
+        if (doc["fog"].asBool()) world.enable_fog();
+    }
     const std::set<std::string> kinds{"gold","stone","metal","crystal"};
     if (doc.isMember("enemy_gold")) {
         if (!doc["enemy_gold"].isUInt() || !doc["enemy_gold"].isInt()) throw std::invalid_argument("Invalid enemy_gold");

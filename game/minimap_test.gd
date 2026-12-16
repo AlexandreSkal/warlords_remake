@@ -25,4 +25,20 @@ func _initialize():
 	assert(scene.camera.size == zoom and not scene.dragging)
 	scene.reset()
 	assert(scene.camera.position == previous)
+	# Only explored deposits are marked: the four around the blue camp.
+	scene.advance(50000)
+	assert(minimap.markers().filter(func(mark): return mark.kind == "deposit").size() == 4)
+	assert(minimap.markers().filter(func(mark): return mark.kind == "actor").size() == 3)
+	var ground = minimap.get_node("Ground")
+	assert(ground.size == minimap.size and ground.material.get_shader_parameter("vision") == scene.fog.texture)
+	# The headless renderer draws nothing, so check real pixels on the desktop.
+	if "--capture" in OS.get_cmdline_user_args():
+		await process_frame
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var image = root.get_texture().get_image()
+		var corner = image.get_pixelv(minimap.global_position + Vector2(8,136))
+		var base = image.get_pixelv(minimap.global_position + minimap.size/2 + Vector2(2,-9))
+		assert(corner.v < 0.15 and base.g > 0.35 and base.g > base.r)
+		image.save_png("/tmp/minimap73.png")
 	quit()

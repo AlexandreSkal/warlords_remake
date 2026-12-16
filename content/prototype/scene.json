@@ -1,6 +1,7 @@
 {
   "version": 1,
   "enemy_attack_tick": 1200,
+  "fog": true,
   "entities": [
     {"id": 1, "type": "unit", "tick": 1, "x": -3, "z": 1, "team": 1, "name": "Peasant"},
     {"id": 2, "type": "unit", "tick": 1, "x": 0, "z": 3, "team": 1, "name": "Knight"},

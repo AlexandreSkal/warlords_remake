@@ -73,7 +73,7 @@ sets the start of red military orders. Load a scenario without that field
 for sandbox play. Use load_scene(text,false) for isolated navigation tests.
 Team 2 evaluates team 1 every 10 ticks, by distance then ID, skipping
 unreachable candidates. The AI uses the same pursuit, collision, damage
-and cooldown rules as player attacks. There is no fog of war. The red economy runs from the opening, evaluating
+and cooldown rules as player attacks. Red follows the same fog as blue (see Vision). The red economy runs from the opening, evaluating
 needs every ten ticks. The prototype manages one red Peasant and a camp
 near its spawn. It pays the same prices as blue, trains a Knight before
 building the shrine and upgrades after the first Black Mage, recruiting each unlock up to eight fielded or queued
@@ -85,6 +85,26 @@ Resolve outcomes after combat, production and scheduled spawns. Count active
 units and Palaces. A recruit that arrives this tick counts, an unfinished queue does
 not. The terminal states victory, defeat and draw freeze ticks and gameplay
 orders until reset. The prototype starts both teams on tick one.
+
+## Vision
+
+The scenario's boolean fog field turns on fog of war. Without it, or with
+load_scene(text,false), every team sees the whole map. Each team keeps a
+72 by 72 grid of one-unit cells with the last tick each was in sight, so a
+cell is Unseen, Explored or Visible. Units see 10 world units and buildings
+12. These are prototype values: the WBC2 view range is still unmapped.
+Terrain does not block sight.
+
+sight(team, point) reads the grid. view(team) lists what a team may know:
+its own entities, enemies in sight and remembered enemy buildings as last
+seen. snapshot() is the raw world, for tests and tools. attack rejects
+targets the team does not know. A pursuer that loses its target walks to the
+last known position and stops. New sites need explored ground.
+
+Red marches on blue's starting position, which is public, then patrols the
+ground it has not seen for longest until it finds a target. Navigation still
+avoids unseen obstacles for both teams, a small leak accepted for now.
+Run make -C simulation vision.
 
 ## Two-way gate regression
 

@@ -80,6 +80,7 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.66,0,1.45,Vector3.UP*1.79,"e54966" if enemy else "c187fc",6)
 		var badge = Label3D.new()
 		badge.name = "Badge"
+		badge.text = kind.capitalize()
 		badge.position.y = 4.2 if kind == "palace" else 3.25
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true

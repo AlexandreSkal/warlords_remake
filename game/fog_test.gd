@@ -1,0 +1,141 @@
+extends SceneTree
+
+var scene
+
+func ids():
+	return scene.actors.get_children().map(func(actor): return int(str(actor.name)))
+
+func march(x, z, seconds):
+	assert(scene.sim.move_to(2, x*100, z*100))
+	scene.advance(seconds*1000000)
+
+func _initialize():
+	root.content_scale_size = Vector2i(960,540)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	scene = load("res://main.tscn").instantiate()
+	root.add_child(scene)
+	await process_frame
+	scene.set_process(false)
+	scene.reset()
+	scene.advance(50000)
+	# The red camp starts hidden. Blue knows only its own base.
+	assert(ids() == [1,2,6])
+	enemies_come_and_go()
+	briefly_seen_buildings_are_named()
+	terrain_is_discovered()
+	stock_goes_stale()
+	memories_stay_still()
+	quit()
+
+# A quiet foggy field: blue Knight 2, a tough red Knight 3 and a red Palace 4.
+func field():
+	scene.reset()
+	var data = {"version":1,"fog":true,"resources":{"gold":0},
+		"deposits":[{"kind":"gold","x":0,"z":4,"amount":100},{"kind":"stone","x":20,"z":-4,"amount":100}],
+		"entities":[
+			{"id":2,"type":"unit","tick":1,"x":0,"z":0},
+			{"id":3,"type":"unit","tick":1,"x":20,"z":3,"team":2,"hp":5000},
+			{"id":4,"type":"palace","tick":1,"x":20,"z":0,"team":2}]}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+
+func enemies_come_and_go():
+	field()
+	assert(ids() == [2])
+	march(14,3,6)
+	assert(scene.actors.has_node("3") and scene.actors.has_node("4"))
+	assert(scene.sim.attack(2,3))
+	scene.advance(4000000)
+	assert(scene.actors.get_node("3/Health").value < 5000)
+	march(-5,0,12)
+	# Troops vanish. The Palace stays on the map as a memory.
+	assert(not scene.actors.has_node("3") and scene.actors.has_node("4"))
+	march(14,3,7)
+	# Health lost earlier is not announced as a fresh hit.
+	assert(scene.actors.get_node("3/Health").value < 5000)
+	assert(not scene.actors.get_node("3").has_node("Damage"))
+
+# A slow frame can skip past the moment a building was in sight.
+func briefly_seen_buildings_are_named():
+	field()
+	for goal in [1400,-500]:
+		assert(scene.sim.move_to(2,goal,0))
+		for tick in 150:
+			scene.sim.step()
+	scene.advance(50000)
+	assert(scene.actors.get_node("4").get_meta("remembered"))
+	assert(scene.actors.get_node("4/Badge").text == "Palace")
+
+func tree_at(x):
+	for tree in scene.get_tree().get_nodes_in_group("trees"):
+		if absf(tree.position.x - x) < 0.01:
+			return tree
+
+# Deposits and trees show up when explored and stay known afterwards.
+func terrain_is_discovered():
+	field()
+	var near = scene.economy.deposits[0]
+	var far = scene.economy.deposits[1]
+	assert(near.visible and not far.visible)
+	assert(tree_at(-2.16).visible == false and tree_at(0.16).visible == false)
+	assert(tree_at(5.4).visible)
+	assert(not tree_at(19.4).visible)
+	assert(scene.fog.state_at(Vector3(0,0,0)) == 2)
+	assert(scene.fog.state_at(Vector3(20,0,0)) == 0)
+	march(14,3,6)
+	assert(far.visible and tree_at(19.4).visible)
+	march(-5,0,9)
+	assert(far.visible and tree_at(19.4).visible)
+	assert(scene.fog.state_at(Vector3(20,0,-4)) == 1)
+	scene.reset()
+	scene.advance(50000)
+	assert(not tree_at(19.4).visible)
+	assert(scene.fog.state_at(Vector3(20,0,-4)) == 0)
+
+# Red keeps mining out of sight, but the label shows the last scouted amount.
+func stock_goes_stale():
+	scene.reset()
+	scene.advance(50000)
+	march(17,-5,9)
+	march(-1,3,5)
+	var label = scene.economy.deposits[4].get_node("Stock")
+	var scouted = label.text
+	var left = scene.sim.deposits()[4][3]
+	assert(scouted == "Gold  %d" % left)
+	scene.advance(15000000)
+	assert(scene.sim.deposits()[4][3] < left)
+	assert(label.text == scouted)
+
+func click(button, point):
+	for down in [true,false]:
+		var event = InputEventMouseButton.new()
+		event.position = point
+		event.button_index = button
+		event.pressed = down
+		root.push_input(event,true)
+
+# A remembered Palace is dimmed in place, keeps its last known level and can be attacked.
+func memories_stay_still():
+	scene.reset()
+	var peaceful = FileAccess.get_file_as_string("res://bin/scene.json").replace("\"enemy_attack_tick\": 1200","\"enemy_attack_tick\": 9000")
+	assert(scene.sim.reset(peaceful) == "")
+	scene.advance(50000)
+	march(23,-2,9)
+	march(0,3,9)
+	var palace = scene.actors.get_node("7")
+	var badge = palace.get_node("Badge").text
+	assert(badge == "Palace  Lv 1")
+	assert(palace.get_meta("remembered"))
+	scene.advance(150000000)
+	assert(scene.sim.sites()[7][3] > 1)
+	assert(palace.get_node("Badge").text == badge)
+	# Right-clicking the memory sends the Knight to attack the real building.
+	var start = scene.camera.position
+	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(scene.actors.get_node("2").position+Vector3.UP))
+	assert(scene.selected.size() == 1)
+	scene.camera.position = start + Vector3(32,0,0)
+	click(MOUSE_BUTTON_RIGHT,scene.camera.unproject_position(palace.position+Vector3.UP))
+	scene.camera.position = start
+	scene.advance(5000000)
+	assert(scene.actors.get_node("2").position.x > 10)

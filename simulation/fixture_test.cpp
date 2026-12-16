@@ -33,7 +33,10 @@ int main() {
     assert(world.deposits().size() == 12 && world.deposits()[0].left == 500);
     world.step();
     const auto& initial = world.snapshot();
-    assert(initial[2].x100>=2600 && world.can_build(1,"barracks",3200,1000));
+    assert(initial[2].x100>=2600 && !world.can_build(1,"barracks",3200,1000));
+    auto clear_sky = load_scene(json,false);
+    clear_sky.step();
+    assert(clear_sky.can_build(1,"barracks",3200,1000));
     assert(world.can_build(1,"barracks",200,-200));
     assert(initial.size()==6 && initial[4].type=="palace" && initial[5].type=="palace");
     assert(initial[4].stats.team==1 && initial[5].stats.team==2);
@@ -79,6 +82,12 @@ int main() {
     }
     assert(forest.snapshot().front().x100 == 300);
     reject(R"({"version":1,"trees100":[[1]],"entities":[]})", "tree");
+
+    auto misty = load_scene(R"({"version":1,"fog":true,"entities":[]})");
+    assert(misty.sight(1,{0,0}) == Sight::Unseen);
+    assert(load_scene(R"({"version":1,"fog":false,"entities":[]})").sight(1,{0,0}) == Sight::Visible);
+    reject(R"({"version":1,"fog":1,"entities":[]})", "fog");
+    assert(load_scene(data.str()).sight(1,{0,0}) == Sight::Unseen);
 
     // Repeated group orders across the actual groves, including blocked clicks.
     auto demo = load_scene(data.str(),false); // Isolate navigation from combat.
