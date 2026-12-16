@@ -37,6 +37,25 @@ class IsolationTests(unittest.TestCase):
             self.assertEqual(list((user / "Documents").iterdir()), [])
             self.assertEqual((home / "save.dat").read_text(), "owner")
 
+    def test_nested_links_and_drives_cannot_escape(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            home = root / "home"
+            home.mkdir()
+            (home / "untouched").symlink_to(root)
+            prefix = root / "prefix"
+            users = prefix / "drive_c/users"
+            (users / "alice/AppData").mkdir(parents=True)
+            (users / "bob").symlink_to(home)
+            (users / "alice/AppData/link").symlink_to(home)
+            (prefix / "dosdevices").mkdir()
+            (prefix / "dosdevices/z:").symlink_to("/")
+            play.isolate(prefix)
+            self.assertTrue((home / "untouched").is_symlink())
+            self.assertFalse((users / "bob").is_symlink())
+            self.assertFalse((users / "alice/AppData/link").is_symlink())
+            self.assertFalse((prefix / "dosdevices/z:").exists())
+
     def test_only_the_private_display_receives_input(self):
         self.assertEqual(play.private_display("DISPLAY=:2\nGAMESCOPE_WAYLAND_DISPLAY=gamescope-0\n", ":0"), ":2")
         for text, owner in (("DISPLAY=:0\n", ":0"), ("DISPLAY=:1\n", ":0"), ("DISPLAY=:2\nGAMESCOPE_WAYLAND_DISPLAY=g\n", ":2"), ("", None)):

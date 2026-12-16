@@ -15,6 +15,7 @@ Needs wine, gamescope, python-xlib and Pillow.
 """
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -63,11 +64,20 @@ def parse(words):
 
 
 def isolate(prefix):
-    """Wine links Documents and others to the real home. Use private folders."""
-    for folder in (prefix / "drive_c" / "users").glob("*/*"):
-        if folder.is_symlink():
-            folder.unlink()
-            folder.mkdir()
+    """Remove external mappings without descending through a link."""
+    if prefix.is_symlink():
+        raise RuntimeError("Wine prefix cannot be a symbolic link")
+    base = prefix.resolve()
+    for directory, dirs, files in os.walk(prefix, followlinks=False):
+        for item in dirs + files:
+            path = Path(directory) / item
+            if not path.is_symlink():
+                continue
+            if path.resolve().is_relative_to(base):
+                continue
+            path.unlink()
+            if item in dirs and path.parent != prefix / "dosdevices":
+                path.mkdir()
 
 
 def private_display(text, owner):
@@ -103,19 +113,24 @@ def start():
     SHOTS.mkdir(parents=True, exist_ok=True)
     (PLAY / "asound.conf").write_text("pcm.!default { type null }\nctl.!default { type null }\n")
     env = environment()
+    isolate(PREFIX)
     if not (PREFIX / "system.reg").is_file():
         subprocess.run(["wineboot", "-i"], env=env, check=True, capture_output=True)
         subprocess.run(["wine", "reg", "add", r"HKCU\Software\Wine\Drivers", "/v", "Audio", "/d", "alsa", "/f"],
                        env=env, check=True, capture_output=True)
         subprocess.run(["wineserver", "-w"], env=env, check=True)
     isolate(PREFIX)
+    private_game = PREFIX / "drive_c" / "WBC2"
+    if not private_game.exists():
+        shutil.copytree(GAME, private_game, symlinks=True)
+        isolate(PREFIX)
     DISPLAY_FILE.unlink(missing_ok=True)
     launch = 'env | grep -E "^(DISPLAY|GAMESCOPE_WAYLAND_DISPLAY)=" > "$1"; exec wine "Battlecry II.exe"'
     with open(PLAY / "log.txt", "w") as log:
         process = subprocess.Popen(
             ["gamescope", "--backend", "headless", "-W", "1024", "-H", "768", "-w", "1024", "-h", "768",
              "--", "bash", "-c", launch, "play", str(DISPLAY_FILE)],
-            cwd=GAME, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+            cwd=private_game, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
     PID_FILE.write_text(str(process.pid))
     for _ in range(60):
         time.sleep(1)
