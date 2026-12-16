@@ -78,7 +78,7 @@ func keys_save_and_recall():
 	assert(selection() == [])
 
 func buildings_join_groups():
-	start({"\"gold\": 80":"\"gold\": 700","\"stone\": 30":"\"stone\": 300","\"metal\": 20":"\"metal\": 80"})
+	start({"\"gold\": 300":"\"gold\": 700","\"stone\": 300":"\"stone\": 300","\"metal\": 300":"\"metal\": 80"})
 	assert(scene.sim.build(1,"barracks",200,-200))
 	scene.advance(7500000)
 	pick(2)
@@ -126,15 +126,10 @@ func double_press_centres():
 	key(KEY_5)
 	key(KEY_4)
 	assert(scene.camera.position == away)
-<<<<<<< HEAD
 	# A SceneTree timer may count one long frame as the wait, so watch the clock.
 	var pressed = Time.get_ticks_msec()
 	while Time.get_ticks_msec() - pressed < 400:
 		await process_frame
-=======
-	await process_frame # The first timer would count the time the test took so far
-	await create_timer(0.5).timeout
->>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 	key(KEY_4)
 	assert(scene.camera.position == away)
 
@@ -179,7 +174,7 @@ func bar_shows_groups():
 	assert(shown[0].text == "1  ×1" and not bar.get_child(1).visible)
 
 func idle_peasants_are_found(by_mouse):
-	start({"\"gold\": 80":"\"gold\": 90"})
+	start({"\"gold\": 300":"\"gold\": 90"})
 	var button = scene.economy.idle_button
 	assert(scene.sim.recruit(6,"Peasant"))
 	scene.advance(3400000)
@@ -224,7 +219,7 @@ func minimap_takes_orders():
 	assert(scene.camera.position == camera_before and selection() == [2])
 
 func recall_ends_placement():
-	start({"\"gold\": 80":"\"gold\": 100","\"stone\": 30":"\"stone\": 100"})
+	start({"\"gold\": 300":"\"gold\": 100","\"stone\": 300":"\"stone\": 100"})
 	pick(2)
 	key(KEY_1,true)
 	pick(1)

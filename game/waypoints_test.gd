@@ -27,7 +27,7 @@ func dots():
 func start():
 	scene.reset()
 	var data = FileAccess.get_file_as_string("res://bin/scene.json")
-	assert(scene.sim.reset(data.replace("\"gold\": 80","\"gold\": 130").replace("\"stone\": 30","\"stone\": 100")) == "")
+	assert(scene.sim.reset(data.replace("\"gold\": 300","\"gold\": 130").replace("\"stone\": 300","\"stone\": 100")) == "")
 	scene.advance(50000)
 
 func _initialize():

@@ -41,7 +41,7 @@ command after the ones the units already have ahead, or start it at once when
 they have none. A command that became impossible is skipped. queue_build places
 and charges for the site immediately, and its turn only decides when work
 starts. One Peasant builds while the rest of its group waits, and another takes
-over if it dies. Gathering as the last command yields to any new one.
+over if it dies. Entering a mine ends the Peasant’s route.
 waypoints(id) lists the places left, without revealing hidden enemies.
 A group plans its formation again at every point. It waits up to three seconds
 for stragglers, or when its way is blocked, then goes on. Points that cannot be
@@ -50,7 +50,7 @@ reached are skipped. Any other order makes a unit leave the route.
 rally(id, x100, z100) sets a flag on an owned building and clear_rally(id)
 removes it. Each recruit gets a move order to the flag when it spawns, so a
 group gathers side by side. A Peasant flagged within one unit of an explored
-deposit gathers there. With no path to the flag it stays at the exit.
+owned mine enters it if space remains. With no path to the flag it stays at the exit.
 Run make -C simulation waypoints queue.
 
 ## Unit combat
@@ -90,9 +90,11 @@ Run make -C simulation towers.
 
 The optional resources object holds nonnegative balances for gold, stone,
 metal and crystal. Deposits have a kind, integer world x and z, and a positive
-amount. Opening resources belong to team 1. Team 2 starts with an independent stockpile set by enemy_gold. Stocked deposits block movement and spawning within 141 hundredths. Workers gather from adjacent spots at 145 hundredths. Depletion frees the ground.
-Workers reserve separate spots and gather in 20-tick cycles, capped by supply.
-Successful movement and attack commands end their assignments.
+amount. The scene sets separate resources and enemy_resources balances.
+A Hero converts known mines in range over 200 ticks, a Palace over 400.
+A new order cancels the channel. Levels 1–3 pay 0.5, 1 and 2 per second
+until stock runs out. Up to eight Peasants can enter an owned mine.
+Each adds 0.25 per second and dies on enemy conversion.
 
 Pass a Peasant ID to can_build and build with coordinates in hundredths of world units. Construction and
 recruitment reserve costs immediately. Sites occupy space from placement and

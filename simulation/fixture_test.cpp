@@ -13,7 +13,7 @@ int main() {
     auto unattended = world;
     for (int i=0;i<1200;++i) unattended.step();
     assert(unattended.snapshot()[0].hp==10 && unattended.snapshot()[1].hp==300);
-    for (int i=0;i<2800;++i) unattended.step();
+    for (int i=0;i<4000;++i) unattended.step();
     assert(unattended.outcome() == "defeat");
     auto growth = world;
     growth.start_match(30000);

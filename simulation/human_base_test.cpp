@@ -225,7 +225,7 @@ static void red() {
     }
     std::set<std::string> kinds;
     std::set<Role> roles;
-    for (int i=0; i<24000; ++i) {
+    for (int i=0; i<30000; ++i) {
         w.step();
         if (i%100) continue;
         for (const auto& e : w.snapshot()) {

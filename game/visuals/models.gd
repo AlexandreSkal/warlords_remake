@@ -46,19 +46,15 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.37,0.12,0.34,Vector3.UP*1.58,"edb952")
 			block(root,Vector3(0.42,0.45,0.34),Vector3(0,0.85,-0.37),"855033")
 			return root
-<<<<<<< HEAD
 		if role in ["Pikeman","Squire"]:
 			load("res://visuals/humans.gd").equip(root,enemy,role)
 			return root
-		if role == "Knight Lord":
-=======
 		if role == "Hero":
 			ring(root,0.4,0.43,0.2,Vector3.UP*1.58,"ffce52",8)
 			block(root,Vector3(0.62,0.95,0.08),Vector3(0,0.75,-0.36),"8c1d2f" if enemy else "c9a03a")
 			block(root,Vector3(0.06,2.5,0.06),Vector3(-0.5,1.35,-0.1),"694029")
 			block(root,Vector3(0.05,0.55,0.75),Vector3(-0.5,2.35,0.3),"d8404f" if enemy else "2f8cff")
 		elif role == "Knight Lord":
->>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 			ring(root,0.4,0.43,0.2,Vector3.UP*1.58,"ffce52",8)
 		elif role == "Mercenary":
 			ring(root,0.42,0.26,0.24,Vector3.UP*1.46,"919ba9",8)

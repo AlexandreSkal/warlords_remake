@@ -348,22 +348,15 @@ func update_sites():
 		if seats[i].visible:
 			seats[i].text = " %s\n%d HP " % [crew[i][7],crew[i][5]]
 	var worker = builder()!=0
-<<<<<<< HEAD
 	palette.visible = worker and units.all(func(actor): return actor.get_meta("role") == "Peasant")
 	for build in build_actions:
 		var locked = catalog[build].palace > 1 and map.sim.level() < catalog[build].palace
 		build_actions[build].disabled = locked
 		build_actions[build].text = " %s  %s\n%s " % [OS.get_keycode_string(BUILD_KEYS[build]),build.capitalize(),
 			"Palace Lv %d" % catalog[build].palace if locked else cost(catalog[build].price)]
-	dock.actions.visible = focus!=0
-	dock.tactics.visible = not units.is_empty() and not palette.visible
-=======
-	for button in build_actions:
-		button.visible = worker
 	var claimer = converter()
-	dock.actions.visible = worker or focus!=0 or claimer!=0
-	dock.tactics.visible = not units.is_empty()
->>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
+	dock.actions.visible = focus!=0 or claimer!=0
+	dock.tactics.visible = not units.is_empty() and not palette.visible
 	var attacking = 0
 	for actor in units:
 		attacking += int(map.sim.aggressive(int(actor.name)))
@@ -374,7 +367,12 @@ func update_sites():
 	modes[KEY_C].set_pressed_no_signal(column)
 	modes[KEY_L].set_pressed_no_signal(not column)
 	upgrade_button.visible = kind == "palace"
-<<<<<<< HEAD
+	convert_button.visible = claimer != 0
+	if claimer:
+		var busy = map.sim.converting(claimer)
+		var count = map.sim.convertible(claimer)
+		convert_button.disabled = busy or count == 0
+		convert_button.text = " V  Converting  ·  %d%% " % map.sim.conversion(claimer) if busy else " V  Convert  ·  %d in reach " % count
 	for site in recruits:
 		for row in recruits[site]:
 			row.button.visible = kind == site
@@ -383,19 +381,7 @@ func update_sites():
 				var work = sites[focus]
 				row.button.text = row.label + (lack if lack else cost(row.price)) + " "
 				row.button.tooltip_text = "Requires " + lack if lack else ""
-				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= 5 or work[4] > 0
-=======
-	convert_button.visible = claimer != 0
-	if claimer:
-		var busy = map.sim.converting(claimer)
-		var count = map.sim.convertible(claimer)
-		convert_button.disabled = busy or count == 0
-		convert_button.text = " V  Converting  ·  %d%% " % map.sim.conversion(claimer) if busy else " V  Convert  ·  %d in reach " % count
-	peasant_button.visible = kind == "palace"
-	recruit_button.visible = kind in ["barracks","shrine"]
-	for tier in options:
-		options[tier].visible = kind == ("shrine" if tier in [3,4] else "barracks")
->>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
+				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= 5 or work[4] > 0 or map.sim.converting(focus)
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
 		if not actor or actor.get_meta("remembered"):
@@ -412,23 +398,11 @@ func update_sites():
 				badge.text += "  ·  %d%%" % percent(remaining,sites[id][5])
 		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else (Color("ffe891") if focus == id else Color.WHITE)
 		if focus == id:
-<<<<<<< HEAD
 			if upgrade_button.visible:
 				if status.text == "Upgrade started" and not remaining:
 					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
-				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0
-				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d\n%s " % [level+1,cost(map.sim.palace_levels()[level-1])]
-=======
-			recruit_button.text = " T  Knight\n20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage\n20 gold + 10 crystal "
-			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
-			peasant_button.disabled = recruit_button.disabled or remaining > 0 or map.sim.converting(id)
-			if peasant_button.visible:
-				if status.text == "Upgrade started" and not remaining:
-					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
 				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0 or map.sim.converting(id)
-				var next = level + 1
-				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d  ·  %s\n%d gold + %d stone " % [next,UNLOCKS[next],20*next,10*next]
->>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
+				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d\n%s " % [level+1,cost(map.sim.palace_levels()[level-1])]
 				if remaining:
 					upgrade_button.text = " Upgrading  ·  %d%% " % percent(remaining,sites[id][5])
 		if sites[id][1] > 0:

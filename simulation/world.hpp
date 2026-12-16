@@ -508,10 +508,13 @@ class World {
             return;
         }
         if (!save_up(building_type(kind)->price)) return;
-        for (int distance : {270,450,600,800,1000,1200})
+        for (int distance : {270,450,600,800,1000,1200}) {
+            // Keep the central lane open for the builder after the first wave.
+            if (kind == "tower" && distance < 600) continue;
             for (int offset : {0,100,-100,200,-200,300,-300,400,-400,600,-600,800,-800})
                 for (int side : {-1,1})
                     if (build(builder,kind,camp.x+offset,camp.z+side*distance,2)) return;
+        }
     }
 
     // Train the unit red has ordered least among those it can train now.

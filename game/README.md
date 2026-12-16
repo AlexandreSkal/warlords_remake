@@ -39,7 +39,7 @@ missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
 Expect two blue units and a four-tower Palace in a clearing of visible ground, black fog around it.
-Press Enter twice. Each reset should return to exactly three actors and twelve deposits after
+Press Enter twice. Each reset should return to exactly three visible actors and four visible mines after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -64,11 +64,10 @@ before changing simulation rules.
   where the Peasant should go next. Chained sites are placed and paid for at the
   click. Green dots mark the places ahead of the selected units. An order
   without Shift drops the rest, but placed sites stay.
-- Gathering never ends by itself. A new command interrupts it, unless it was
-  already chained when the gathering began: then the deposit runs out first.
+- A Peasant stays in the mine after entering it.
 - Select a Palace or production building and right-click the ground or minimap to
-  plant a flag. Its recruits walk there. Peasants flagged to a deposit gather
-  from it. Right-click the building to remove the flag.
+  plant a flag. Its recruits walk there. Peasants flagged to an owned mine enter
+  it if a place is free. Right-click the building to remove the flag.
 - Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.
@@ -106,10 +105,15 @@ relaunch Godot. A running instance retains its previously loaded extension.
 
 ## Economy
 
-Select a blue Peasant (straw hat) and right-click a labeled deposit. Up to four workers can
-gather at one deposit. Each adds 10 per second after arrival until redirected
-or depleted. No return trip is required. The opening stock supports a first
-building and recruit.
+Select the Hero and click Convert or press V. After 10 seconds, all known
+mines in reach switch sides. A new order interrupts conversion. The Palace
+can also convert in 20 seconds. Each side starts with 300 of each resource.
+The four nearby mines are level 2. Explore to find more.
+
+Owned mines produce 0.5, 1 or 2 resources per second at levels 1, 2 or 3.
+Right-click an owned mine with a Peasant selected to send it inside.
+Each of up to eight Peasants adds 0.25 per second. They die if the mine
+changes hands.
 
 - Select only Peasants to see the building menu. Click a button or press its
   key, then click a green location. A red footprint is blocked. Esc or
@@ -147,9 +151,9 @@ seconds of work. It shoots the nearest enemy in sight and in range.
 
 ## Skirmish
 
-Both sides play Humans with provisional models. Only Peasants can gather or
+Both sides play Humans with provisional models. Only Peasants can staff mines or
 build. Both camps have a Palace (500 HP).
-Click yours and press P to train a Peasant. Red starts with 10 gold and
+Click yours and press P to train a Peasant. Red starts with 300 of each resource and
 keeps a worker reserve for recovery, including before its barracks opens.
 Buildings can be attacked during construction.
 Destruction cancels the site's queue and frees its footprint.
