@@ -1,7 +1,7 @@
 ---
 id: T086
 title: Mine depletion, razing and the stock cap
-status: review
+status: changes
 implementer: codex
 reviewer: codex
 branch: codex/T086-mine-razing
@@ -11,7 +11,7 @@ scope: [game/**, simulation/**, bridge/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -100,3 +100,12 @@ simulation/mine_test.cpp:373 failed when the preview turned valid for unseen
 ruins. simulation/world.hpp uses remembered mine footprints for previews
 and checks actual ground before payment. The test now builds only after
 scouting. game/verify.sh, Hub 119 unit, 119 e2e and content validation passed.
+
+### Reviewer (Codex) 2
+
+1. simulation/world.hpp:290-293 cancels a march as soon as a mine is
+   destroyed outside vision. Continue toward the last known location until
+   the team sees it again. Cover both teams.
+
+Preview fixed. Clean 489f42c passed game/verify.sh, windowed inspection,
+Hub 119 unit, e2e 119 twice, content validation and encoding.
