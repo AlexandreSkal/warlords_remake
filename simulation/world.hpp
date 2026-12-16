@@ -450,13 +450,17 @@ class World {
         size_t workers = 0;
         for (const auto& node : nodes)
             if (node.team == 2) workers += node.inside.size();
+        // Reserve stone for the Eyrie while assigning miners to the new base.
+        auto available = [&](const std::string& kind) {
+            return balance(kind,2) - (workers >= Deposit::room && kind == "stone" && !owns("eyrie",2) ? building_type("eyrie")->price.stone : 0);
+        };
         for (int id : peasants) {
             if (id == peasants.back() || jobs.contains(id)) continue;
             if (std::any_of(buildings.begin(),buildings.end(),
                 [&](const auto& entry) { return entry.second.builder == id; })) continue;
             size_t best = nodes.size();
             for (size_t i=0; i<nodes.size(); ++i)
-                if (vacancies(i,2) > 0 && (best == nodes.size() || balance(nodes[i].kind,2) < balance(nodes[best].kind,2))) best = i;
+                if (vacancies(i,2) > 0 && (best == nodes.size() || available(nodes[i].kind) < available(nodes[best].kind))) best = i;
             if (best < nodes.size()) gather(id,best,2);
         }
         if (palace && recruits_ordered >= 2 && peasants.size() == 1 && workers < 2*Deposit::room &&

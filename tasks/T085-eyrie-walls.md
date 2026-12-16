@@ -124,3 +124,11 @@ screen. No independent reviewer ran on this revision yet.
 Known limit: around a small grove there is room for about 19 Squires in range;
 the others wait behind. T082 also changes
 world.hpp, so the second of the two to merge rebases on the other.
+
+### Integration after T082 (Codex)
+
+Reconciled simulation/Makefile, human_combat.hpp, world.hpp and game/economy.gd
+to keep both suites, Hero, conversion locks and Eyrie upgrades. The combined
+fixture_test.cpp:21 failed at growth.level(2)==5 with only 464 stone. After
+the first eight miners, red now accounts for Eyrie stone when assigning more.
+The original fixture and full game/verify.sh passed without changing deadlines.
