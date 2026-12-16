@@ -1,7 +1,7 @@
 ---
 id: T090
 title: Show the remaining rebuild time on conversion attempts
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T090-mine-feedback
