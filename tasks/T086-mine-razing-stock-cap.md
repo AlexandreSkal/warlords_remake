@@ -1,7 +1,7 @@
 ---
 id: T086
 title: Mine depletion, razing and the stock cap
-status: review
+status: changes
 implementer: codex
 reviewer: codex
 branch: codex/T086-mine-razing
@@ -11,7 +11,7 @@ scope: [game/**, simulation/**, bridge/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -84,3 +84,12 @@ to convert. An exhausted mine that is razed never returns.
   panel text. Windowed Godot showed Run dry, Rebuilding 240 s, Last seen
   at 238 s and 650 stock on return. Updated game and simulation READMEs.
 - game/verify.sh passed, Hub 119 unit and 119 e2e passed, zero content errors.
+
+### Reviewer (Codex) 1
+
+1. simulation/world.hpp:1133 exposes permanent mine destruction through
+   can_build under fog. Use remembered terrain in the preview and validate
+   actual ground before construction.
+
+Clean 018bb23 passed game/verify.sh, Hub unit 119, e2e twice 119, content
+validation and encoding checks.
