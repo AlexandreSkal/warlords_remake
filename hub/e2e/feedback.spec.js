@@ -49,7 +49,7 @@ for (const [count, label] of [[1, '1 pending comment'], [2, '2 pending comments'
   });
 }
 
-test('the fixture server disables Claude and keeps Update logs in its temporary directory', async ({ request, hub }) => {
+test('the fixture server disables Codex and keeps Update logs in its temporary directory', async ({ request, hub }) => {
   const feedback = await request.post('/api/feedback', {
     data: { target: { path: 'races/rangers/race.json', field: null }, text: 'Check the scout patrol.' },
   });
@@ -60,5 +60,5 @@ test('the fixture server disables Claude and keeps Update logs in its temporary 
   const { error } = await update.json();
   const filename = error.match(/Log: (update-[\w.-]+\.log)$/)?.[1];
   expect(filename).toBeDefined();
-  expect(await readFile(join(hub.logs, filename), 'utf8')).toContain('claude-disabled');
+  expect(await readFile(join(hub.logs, filename), 'utf8')).toContain('codex-disabled');
 });

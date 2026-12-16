@@ -5,6 +5,7 @@ After=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=%h/Projects/warlords/hub
+Environment=CODEX_BIN=%h/.local/bin/codex
 ExecStart=/usr/bin/node server/index.js
 Restart=on-failure
 RestartSec=3

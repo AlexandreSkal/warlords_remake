@@ -11,8 +11,8 @@ That is the only way Claude works on Warlords.
 - Codex, the runner, scheduled tasks, hooks and scripts never start Claude.
   When Codex reaches its limit it stops and waits for its next window.
 - Claude never starts Codex, schedules its own work, loops or wakes itself up.
-- Agents never press the Hub's Update button or call its endpoint. It runs
-  `claude -p`, so only the owner uses it.
+- The Hub's Update button runs Codex (T075) and has no fallback. Agents do not
+  press it or call its endpoint; the owner decides when to run it.
 - The active profile in `AGENTS.md` stays profile-2. Nobody edits it to switch.
 
 ## How the owner switches
