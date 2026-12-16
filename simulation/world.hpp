@@ -54,9 +54,9 @@ struct Deposit {
     std::vector<Entity> inside{}; // Off the map while they work
     int earned = 0;               // Fractions of a resource, in 1/400
     int red_last_owner = 0;
-    std::set<int> seen_empty{};   // Teams that know it ran out
+    bool available() const { return true; }
     // Each Peasant adds 0.25 per second.
-    int rate() const { return (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
+    int rate() const { return !left ? 10 : (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
 };
 
 struct Site {
@@ -251,6 +251,8 @@ class World {
     std::map<int,Job> jobs;
     std::map<int,std::map<std::string,int64_t>> stock;
 
+    int capacity(int team) const { return 500 + 500*std::max(1,level(team)); }
+
     void harvest() {
         for (auto it=jobs.begin(); it!=jobs.end();) {
             auto [id,job] = *it++;
@@ -262,15 +264,16 @@ class World {
             else if (!orders.contains(id)) jobs.erase(id);
         }
         for (auto& node : nodes) {
-            if (!node.team || !node.left) continue;
+            if (!node.team || balance(node.kind,node.team) >= capacity(node.team)) continue;
             node.earned += node.rate();
-            const int paid = std::min(node.earned/400,node.left);
+            const int paid = node.earned/400;
+            if (!paid) continue;
             node.earned %= 400;
-            node.left -= paid;
             stock[node.team][node.kind] += paid;
+            if (!node.left) continue;
+            node.left -= paid;
             if (node.left) continue;
-            node.seen_empty.insert(node.team); // Its owner loses vision on this tick.
-            // The ground is free again, so the Peasants step out around it.
+            // A dry mine remains in place, but no longer needs workers.
             for (auto& worker : node.inside) {
                 auto free = nav::formation(node.location,0,false,obstacles(-1));
                 if (free.slots.empty()) break;
@@ -301,8 +304,7 @@ class World {
     static int conversion_time(const Entity& e) { return e.type == "palace" ? 400 : 200; }
 
     bool claimable(const Deposit& node, int team) const {
-        const bool stocked = fog ? !node.seen_empty.contains(team) : node.left > 0;
-        return stocked && node.team != team && sight(team,node.location) != Sight::Unseen;
+        return node.available() && node.team != team && sight(team,node.location) != Sight::Unseen;
     }
 
     bool in_reach(const Entity& e, const Deposit& node) const {
@@ -322,7 +324,7 @@ class World {
             conversions.erase(id);
             const auto& owner = *find(id);
             for (auto& node : nodes) {
-                if (!node.left || !in_reach(owner,node)) continue;
+                if (!node.available() || !in_reach(owner,node)) continue;
                 node.team = owner.stats.team;
                 node.earned = 0;
                 node.inside.clear(); // The old owner's Peasants die
@@ -378,11 +380,10 @@ class World {
                 if (e.stats.team == team && (e.type == "unit" || buildings.contains(e.id)))
                     vision.reveal(position(e),e.type == "unit" ? e.stats.sight100 : 1200);
             for (const auto& node : nodes)
-                if (node.team == team && node.left) vision.reveal(node.location,1200);
+                if (node.team == team && node.available()) vision.reveal(node.location,1200);
             for (auto& node : nodes) {
                 if (vision.at(node.location) != Sight::Visible) continue;
                 if (team == 2) node.red_last_owner = node.team;
-                if (!node.left) node.seen_empty.insert(team);
             }
             auto& known = memories[team];
             std::erase_if(known,[&](const auto& entry) {
@@ -762,7 +763,7 @@ class World {
             result = trees;
             // Deposit base 86 + unit radius 55, in hundredths of a world unit.
             for (const auto& node : nodes)
-                if (node.left > 0) result.push_back({node.location,141});
+                if (node.available()) result.push_back({node.location,141});
         }
         for (const auto& e : active) {
             if (e.type != "unit") {
@@ -1083,7 +1084,7 @@ public:
         for (const auto& [id,job] : jobs)
             if (nav::distance2(p,job.spot) < nav::square(type->body+55)) return false;
         for (const auto& node : nodes)
-            if (node.left && nav::distance2(p,node.location) < nav::square(type->body+98)) return false;
+            if (node.available() && nav::distance2(p,node.location) < nav::square(type->body+98)) return false;
         return true;
     }
 
@@ -1760,7 +1761,7 @@ public:
             auto spawn = pending.begin()->second;
             pending.erase(pending.begin());
             if (spawn.type == "unit" && std::any_of(nodes.begin(), nodes.end(), [&](const Deposit& node) {
-                return node.left && nav::distance2(position(spawn),node.location) < 141*141;
+                return node.available() && nav::distance2(position(spawn),node.location) < 141*141;
             })) {
                 auto free = nav::formation(position(spawn),0,false,obstacles(-1));
                 if (free.slots.empty()) {

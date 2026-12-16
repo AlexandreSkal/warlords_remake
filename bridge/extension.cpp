@@ -22,7 +22,6 @@ protected:
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
-        ClassDB::bind_method(D_METHOD("known_empty", "index"), &WarlordsSimulation::known_empty);
         ClassDB::bind_method(D_METHOD("deposits"), &WarlordsSimulation::deposits);
         ClassDB::bind_method(D_METHOD("sites"), &WarlordsSimulation::sites);
         ClassDB::bind_method(D_METHOD("economy"), &WarlordsSimulation::economy);
@@ -165,11 +164,6 @@ public:
     }
 
     // Rows of [kind, x, z, left, level, team, Peasants inside].
-    bool known_empty(int index) const {
-        const auto& mines = world.deposits();
-        return index >= 0 && size_t(index) < mines.size() && mines[index].seen_empty.contains(1);
-    }
-
     Array deposits() const {
         Array rows;
         for (const auto& node : world.deposits())

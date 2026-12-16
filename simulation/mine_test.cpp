@@ -54,7 +54,10 @@ static void an_empty_mine_frees_its_peasants() {
     run(w,30);
     assert(w.snapshot().empty());
     run(w,200);
-    assert(w.balance("gold") == 13 && w.deposits()[0].left == 0);
+    assert(w.deposits()[0].left == 0);
+    auto before = w.balance("gold");
+    run(w,200);
+    assert(w.balance("gold") == before+5);
     assert(w.snapshot().size() == 2 && w.idle_peasants(1).size() == 2);
     auto a = w.snapshot()[0], b = w.snapshot()[1];
     assert(nav::square(a.x100-b.x100)+nav::square(a.z100-b.z100) >= 110*110);
@@ -206,15 +209,16 @@ static void red_remembers_neutral_mines_until_scouted_again() {
     w.enable_fog();
     w.schedule(1,person(1,28,0,Role::Hero));
     w.schedule(1,person(2,0,0,Role::Hero,2));
-    w.add_deposit("gold",{2000,0},1,3,2);
+    w.schedule(1,person(3,17,0,Role::Knight,2));
     w.add_deposit("stone",{2500,0},1000);
     w.step();
     assert(w.sight(2,{2500,0}) == Sight::Visible);
+    assert(w.move_to(3,0,300));
     run(w,20);
     assert(w.sight(2,{2500,0}) == Sight::Explored);
     assert(w.convert(1));
     run(w,210);
-    assert(w.deposits()[1].team == 1);
+    assert(w.deposits()[0].team == 1);
     w.start_match(9000);
     run(w,10);
     assert(w.converting(2));
@@ -242,11 +246,11 @@ static void red_learns_of_an_empty_mine_on_sight() {
     assert(w.queue_convert({2},1,2));
     run(w,250);
     assert(w.sight(2,{2500,0}) == Sight::Visible);
-    assert(!w.convert(2,1,2) && !w.queue_convert({2},1,2));
+    assert(w.convert(2,1,2));
 }
 
-// The order ends on the spot, without waiting for a conversion of nothing.
-static void an_empty_mine_ends_the_conversion_on_sight() {
+// A dry mine still has value.
+static void a_dry_mine_can_change_hands() {
     World w;
     w.enable_fog();
     w.schedule(1,person(1,28,0,Role::Hero));
@@ -259,13 +263,27 @@ static void an_empty_mine_ends_the_conversion_on_sight() {
     assert(w.convert(2,0,2));
     int ticks = 0;
     while (w.converting(2) && ++ticks < 600) w.step();
-    // 25 units at 3 per second is about 170 ticks. A conversion would add 200.
-    assert(w.sight(2,{2500,0}) == Sight::Visible && ticks < 250);
+    assert(w.deposits()[0].team == 2 && w.deposits()[0].left == 0);
+}
+
+static void a_full_wallet_preserves_stock() {
+    World w;
+    w.add_deposit("gold",{0,0},8000,2,1);
+    w.credit("gold",999);
+    run(w,80);
+    assert(w.balance("gold")==1000 && w.deposits()[0].left==7999);
+    w.schedule(81,{1,"palace",5,0});
+    w.credit("stone",100);
+    w.step();
+    assert(w.upgrade(1));
+    run(w,20000);
+    assert(w.level(1)==2 && w.balance("gold")==1500 && w.deposits()[0].left==7199);
 }
 
 int main() {
+    a_full_wallet_preserves_stock();
     red_learns_of_an_empty_mine_on_sight();
-    an_empty_mine_ends_the_conversion_on_sight();
+    a_dry_mine_can_change_hands();
     red_remembers_neutral_mines_until_scouted_again();
     a_tower_and_a_mine_cannot_share_a_unit();
     owned_mines_pay_by_level();

@@ -139,7 +139,7 @@ func refresh():
 		var sight = map.fog.state_at(deposits[i].position)
 		# Out of sight, a known deposit keeps the stock last seen.
 		if sight != map.fog.VISIBLE:
-			deposits[i].visible = deposits[i].visible and sight == map.fog.EXPLORED and not map.sim.known_empty(i)
+			deposits[i].visible = deposits[i].visible and sight == map.fog.EXPLORED
 			if deposits[i].get_meta("team",0) == 1 and rows[i][5] != 1:
 				# Losing control is known even when the new owner is hidden.
 				deposits[i].set_meta("team",0)
@@ -148,9 +148,11 @@ func refresh():
 				label.text = label.text.get_slice("\n",0)
 			continue
 		var row = rows[i]
-		deposits[i].visible = row[3] > 0
+		deposits[i].visible = true
 		var text = "%s Lv %d  ·  %d" % [row[0].capitalize(),row[4],row[3]]
-		if row[5] == 1:
+		if not row[3]:
+			text += "  Run dry"
+		elif row[5] == 1:
 			text += "\n%d/8 Peasants" % row[6]
 		deposits[i].get_node("Stock").text = text
 		deposits[i].set_meta("team",row[5])

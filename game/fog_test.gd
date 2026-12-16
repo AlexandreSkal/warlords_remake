@@ -174,6 +174,6 @@ func depleted_mine():
 	var mine = scene.economy.deposits[0]
 	assert(mine.visible and mine.get_node("Banner").visible)
 	scene.advance(5000000)
-	assert(scene.sim.deposits()[0][3] == 0 and scene.fog.state_at(mine.position) == 1)
-	assert(not mine.visible)
-	assert(scene.get_node("Economy/Minimap").markers().all(func(mark): return mark.kind != "deposit"))
+	assert(scene.sim.deposits()[0][3] == 0 and scene.fog.state_at(mine.position) == 2)
+	assert(mine.visible and mine.get_node("Stock").text.contains("Run dry"))
+	assert(scene.get_node("Economy/Minimap").markers().any(func(mark): return mark.kind == "deposit"))

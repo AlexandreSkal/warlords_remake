@@ -1,7 +1,7 @@
 ---
 id: T086
 title: Mine depletion, razing and the stock cap
-status: todo
+status: in-progress
 implementer: codex
 reviewer: codex
 branch: codex/T086-mine-razing

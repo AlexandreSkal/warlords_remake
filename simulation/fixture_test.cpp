@@ -24,13 +24,14 @@ int main() {
     assert(std::any_of(growth.snapshot().begin(), growth.snapshot().end(),
         [](const Entity& e){return e.stats.role==Role::Squire;}));
     assert(!unattended.sites().empty());
-    assert(unattended.deposits()[4].left < 10000 && !unattended.deposits()[4].inside.empty());
+    assert(unattended.deposits()[4].left < 8000 && !unattended.deposits()[4].inside.empty());
     bool recruited = false;
     for (auto& e : unattended.snapshot())
         if (e.id > 7 && e.stats.team == 2 && e.type == "unit") recruited = true;
     assert(recruited);
     assert(world.balance("gold") == 300 && world.balance("stone") == 300);
-    assert(world.deposits().size() == 24 && world.deposits()[0].left == 10000);
+    assert(world.deposits().size() == 24 && world.deposits()[0].left == 8000);
+    for (const auto& mine : world.deposits()) assert(mine.left == (mine.level == 1 ? 3000 : mine.level == 2 ? 8000 : 15000));
     world.step();
     const auto& initial = world.snapshot();
     assert(initial[2].x100>=2600 && !world.can_build(1,"barracks",3200,1000));

@@ -10,7 +10,7 @@ func _initialize():
 	assert(sim.economy().gold == 300 and sim.deposits().size() == 24)
 	assert(not sim.gather(1,0)) # Neutral until the Hero takes it
 	assert(not sim.build(2,"barracks",-200,0))
-	assert(sim.deposits()[0] == ["gold",-5.0,0.0,10000,2,0,0])
+	assert(sim.deposits()[0] == ["gold",-5.0,0.0,8000,2,0,0])
 	assert(not sim.convert(1) and sim.convert(2) and sim.convertible(2) == 4)
 	assert(sim.move_to(1,-300,250)) # Off the ground of the barracks
 	for i in 200:
