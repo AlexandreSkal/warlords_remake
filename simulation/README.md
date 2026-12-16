@@ -164,3 +164,11 @@ It recognizes aligned edges on cardinal and 45-degree routes with clear exit fla
 Single-file traffic waits until the preceding formation reaches the exit flank.
 Other geography falls back to ordinary navigation. A formation that has
 entered the gate keeps its progress when a new order arrives.
+
+## Flight and walls
+
+Eagles, Pegasi and Dragons cross ground obstacles. Only fliers and ranged
+attacks can target them. The prototype assumes a Dragon range of 300 and
+keeps Titans ground-only. Wall centers are spaced 110 hundredths apart.
+The preview and placement use the same line calculation. Construction
+skips blocked sites and charges only for sections actually placed.

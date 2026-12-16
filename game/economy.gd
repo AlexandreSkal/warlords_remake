@@ -7,6 +7,8 @@ var deposits = []
 var status := Label.new()
 var map
 var ghost
+var wall_start = null
+var sections = []
 var placing = ""
 var focus := 0
 var upgrade_button: Button
@@ -258,12 +260,20 @@ func begin(kind):
 		return
 	var size = catalog[kind].radius / 2.0
 	ghost.scale = Vector3(size,1,size)
+	clear_sections()
 	placing = kind
 	ghost.visible = true
 	status.text = "Place " + kind + "  ·  Left click to build  ·  Esc to cancel"
 	preview(map.get_viewport().get_mouse_position())
 
+func clear_sections():
+	for section in sections:
+		section.free()
+	sections.clear()
+	wall_start = null
+
 func cancel():
+	clear_sections()
 	placing = ""
 	ghost.visible = false
 
@@ -273,6 +283,23 @@ func ground(point):
 func preview(point):
 	var p = ground(point)
 	if p == null:
+		return
+	if wall_start != null:
+		ghost.hide()
+		var line = map.sim.wall_line(wall_start.x,wall_start.y,roundi(p.x*100),roundi(p.z*100))
+		while sections.size() > line.size():
+			sections.pop_back().free()
+		for i in line.size():
+			if i == sections.size():
+				var section = ghost.duplicate()
+				section.material_override = ghost.material_override.duplicate()
+				map.add_child(section)
+				section.show()
+				sections.append(section)
+			var pos = line[i]
+			sections[i].position = Vector3(pos.x,12,pos.y)/100
+			var valid = map.sim.can_build(builder(),"wall",pos.x,pos.y)
+			sections[i].material_override.albedo_color = Color("34f7ae99" if valid else "ff435d99")
 		return
 	ghost.position = p + Vector3.UP * 0.12
 	var allowed = map.sim.can_build(builder(),placing,roundi(p.x*100),roundi(p.z*100))
@@ -315,7 +342,7 @@ func handle(event):
 		return false
 	if event is InputEventMouseMotion:
 		preview(event.position)
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and (event.pressed or wall_start != null):
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			cancel()
 			status.text = "Placement cancelled"
@@ -325,7 +352,16 @@ func handle(event):
 			if p != null:
 				var x = roundi(p.x*100)
 				var z = roundi(p.z*100)
-				placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(builder(),placing,x,z)
+				if placing == "wall":
+					if event.pressed:
+						wall_start = Vector2i(x,z)
+						preview(event.position)
+						return true
+					placed = map.sim.build_wall(map.selected_ids(),wall_start.x,wall_start.y,x,z,event.shift_pressed) > 0
+					clear_sections()
+					ghost.show()
+				else:
+					placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(builder(),placing,x,z)
 			if placed:
 				status.text = ("Build %s next" if event.shift_pressed else "Building %s") % placing
 				cancel()

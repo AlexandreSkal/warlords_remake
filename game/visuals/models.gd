@@ -25,13 +25,35 @@ static func block(parent, size, pos, color):
 
 # Height and half width of a building's clickable shape.
 static func bounds(kind) -> Vector2:
+	if kind == "wall":
+		return Vector2(0.56,1.2)
 	if kind == "tower":
 		return Vector2(0.95,3.3)
 	return Vector2(1.2 if kind in ["archery range","library"] else 1.6,2.1)
 
 static func create(kind, enemy := false, role := "Knight"):
 	var root = Node3D.new()
-	if kind == "unit" and role in ["Catapult","Sirian"]:
+	if kind == "unit" and role in ["Eagle","Pegasus","Dragon"]:
+		root.set_meta("altitude",2.8)
+		var color = {"Eagle":"98623e","Pegasus":"f3eddb","Dragon":"45996b"}[role]
+		var body = Node3D.new()
+		root.add_child(body)
+		body.scale *= {"Eagle":0.78,"Pegasus":1.0,"Dragon":1.3}[role]
+		block(body,Vector3(0.52,0.5,1.2),Vector3.UP*0.8,color)
+		block(body,Vector3(0.4,0.48,0.48),Vector3(0,1.1,0.55),"fff3cb" if role == "Eagle" else color)
+		block(body,Vector3(0.25,0.2,0.32),Vector3(0,1,0.88),"efb445" if role == "Eagle" else color)
+		for side in [-1,1]:
+			block(body,Vector3(1,0.14,0.7),Vector3(side*0.65,1.12,0),color).rotation.z = side*0.45
+			for i in 4:
+				block(body,Vector3(0.75-i*0.09,0.1,0.16),Vector3(side*(1.38-i*0.06),1.29,i*0.17-0.32),color).rotation.z = -side*0.25
+			if role == "Pegasus":
+				for z in [-0.4,0.4]:
+					block(body,Vector3(0.13,0.52,0.15),Vector3(side*0.18,0.38,z),color)
+			if role == "Dragon":
+				ring(body,0.1,0,0.42,Vector3(side*0.14,1.3,0.5),"ffe5ae")
+		block(body,Vector3(0.28,0.23,1.25 if role == "Dragon" else 0.5),Vector3(0,0.78,-0.78),color)
+		ring(body,0.3,0.3,0.16,Vector3.UP*0.95,"af374b" if enemy else "255b9b")
+	elif kind == "unit" and role in ["Catapult","Sirian"]:
 		load("res://visuals/humans.gd").giant(root,enemy,role)
 	elif kind == "unit":
 		ring(root, 0.54, 0.54, 0.09, Vector3.ZERO, "edba60")
@@ -89,6 +111,20 @@ static func create(kind, enemy := false, role := "Knight"):
 				roof.rotation.x = side*0.55
 				block(root,Vector3(0.2,1.68,0.2),Vector3(side*1.18,1,1),"654537")
 			block(root,Vector3(0.85,1.3,0.14),Vector3(0,0.87,1.01),"563740")
+		elif kind == "wall":
+			ring(root,0.62,0.58,1.05,Vector3.ZERO,"aa9681",8)
+			ring(root,0.62,0.62,0.14,Vector3.UP*0.98,"e0c292",8)
+			for x in [-0.32,0.32]:
+				block(root,Vector3(0.33,0.25,0.65),Vector3(x,1.21,0),"ccb99b")
+		elif kind == "eyrie":
+			ring(root,1.4,0.82,2.15,Vector3.ZERO,"ae9678",8)
+			ring(root,0.88,1.55,0.5,Vector3.UP*2.15,"714a36",10)
+			for i in 10:
+				var pos = Vector3(0,2.68,1.3).rotated(Vector3.UP,i*TAU/10)
+				block(root,Vector3(1,0.24,0.3),pos,"d8ab59").rotation.y = i*TAU/10
+			for x in [-0.5,0,0.5]:
+				ring(root,0.25,0.12,0.48,Vector3(x,2.65,0),"ffe6bd")
+			block(root,Vector3(0.6,1.05,0.12),Vector3(0,1.42,1.06),"af374b" if enemy else "255b9b")
 		elif kind == "tower":
 			ring(root,1.0,0.92,0.22,Vector3.ZERO,"776455")
 			ring(root,0.8,0.66,2.3,Vector3.UP*0.2,"e2c795",8)
@@ -105,10 +141,11 @@ static func create(kind, enemy := false, role := "Knight"):
 		else:
 			load("res://visuals/humans.gd").raise(root,enemy,kind)
 		var badge = Label3D.new()
+		badge.visible = kind != "wall"
 		badge.name = "Badge"
 		badge.add_to_group("labels")
 		badge.text = kind.capitalize()
-		badge.position.y = {"palace":4.2,"tower":4.2,"cathedral":4.6,"library":3.6}.get(kind,3.25)
+		badge.position.y = {"eyrie":3.8,"wall":1.4,"palace":4.2,"tower":4.2,"cathedral":4.6,"library":3.6}.get(kind,3.25)
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true
 		badge.pixel_size = 0.0018

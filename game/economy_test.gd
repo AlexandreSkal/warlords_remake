@@ -34,6 +34,23 @@ func _initialize():
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
 		await exercise_base(scene,mouse)
+		load_rich(scene)
+		click(MOUSE_BUTTON_LEFT,at(-3,1))
+		await command(scene,mouse,KEY_J)
+		var known = scene.sim.sites().keys()
+		for down in [true,false]:
+			var event = InputEventMouseButton.new()
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.position = at(2 if down else 4.5,-4,0)
+			event.pressed = down
+			root.push_input(event,true)
+			scene.advance(100000)
+		var walls = scene.sim.sites().keys().filter(func(id): return id not in known)
+		assert(walls.size() == 3)
+		scene.advance(30000000)
+		for id in walls:
+			assert(scene.sim.sites()[id][0] == 0)
+			assert(scene.actors.get_node(str(id)).get_meta("kind") == "wall")
 	quit()
 
 func load_rich(scene,changes := {}):
@@ -187,6 +204,8 @@ func exercise_base(scene,mouse):
 		assert(blue(scene,row[2]).size() == before+1, "No " + row[2])
 		var unit = blue(scene,row[2]).back()
 		assert(scene.actors.get_node(str(unit[0])).get_meta("role") == row[2])
+		if row[0] == "eyrie":
+			assert(scene.actors.get_node(str(unit[0])).position.y > 2)
 		assert(scene.sim.move_to(unit[0],-1500,roundi(100*unit[3])) or true)
 	click(MOUSE_BUTTON_LEFT, at(9,1))
 	key(KEY_1)
