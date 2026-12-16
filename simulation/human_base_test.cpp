@@ -220,7 +220,7 @@ static void red() {
     w.schedule(1,{3,"palace",16,0,{2}});
     int x = 8;
     for (auto kind : {"gold","stone","metal","crystal"}) {
-        w.add_deposit(kind,{100*x,-900},100000);
+        w.add_deposit(kind,{100*x,-900},100000,3,2);
         x += 3;
     }
     std::set<std::string> kinds;

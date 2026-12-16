@@ -30,20 +30,19 @@ inline World load_scene(const std::string& text, bool play_match = true) {
         if (doc["fog"].asBool()) world.enable_fog();
     }
     const std::set<std::string> kinds{"gold","stone","metal","crystal"};
-    if (doc.isMember("enemy_gold")) {
-        if (!doc["enemy_gold"].isUInt() || !doc["enemy_gold"].isInt()) throw std::invalid_argument("Invalid enemy_gold");
-        world.credit("gold",doc["enemy_gold"].asInt(),2);
-    }
-    if (doc.isMember("resources")) {
-        const auto& resources = doc["resources"];
-        if (!resources.isObject()) throw std::invalid_argument("Expected resources object");
+    auto stock = [&](const char* field, int team) {
+        if (!doc.isMember(field)) return;
+        const auto& resources = doc[field];
+        if (!resources.isObject()) throw std::invalid_argument(std::string("Expected object ")+field);
         for (const auto& kind : resources.getMemberNames()) {
             auto& count = resources[kind];
             if (!kinds.contains(kind) || count.type() != Json::intValue || !count.isInt() || count.asInt()<0)
                 throw std::invalid_argument("Invalid resource " + kind);
-            world.credit(kind,count.asInt());
+            world.credit(kind,count.asInt(),team);
         }
-    }
+    };
+    stock("resources",1);
+    stock("enemy_resources",2);
     if (doc.isMember("deposits")) {
         if (!doc["deposits"].isArray()) throw std::invalid_argument("Expected deposits array");
         for (const auto& d : doc["deposits"]) {
@@ -55,7 +54,13 @@ inline World load_scene(const std::string& text, bool play_match = true) {
             int x = d["x"].asInt(), z = d["z"].asInt(), amount = d["amount"].asInt();
             if (nav::square(x) > nav::square(nav::limit/100) || nav::square(z) > nav::square(nav::limit/100) || amount <= 0)
                 throw std::invalid_argument("Invalid deposit coordinates or amount");
-            world.add_deposit(d["kind"].asString(),{100*x,100*z},amount);
+            auto choice = [&](const char* key, int fallback, int low, int high) {
+                if (!d.isMember(key)) return fallback;
+                if (d[key].type() != Json::intValue || !d[key].isInt() || d[key].asInt() < low || d[key].asInt() > high)
+                    throw std::invalid_argument(std::string("Invalid deposit ") + key);
+                return d[key].asInt();
+            };
+            world.add_deposit(d["kind"].asString(),{100*x,100*z},amount,choice("level",1,1,3),choice("team",0,0,2));
         }
     }
     if (doc.isMember("trees100")) {

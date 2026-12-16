@@ -12,13 +12,13 @@ static bool near(const World& w, int id, nav::Point p, int reach = 5) {
     return nav::distance2({int(unit(w,id)->x100),int(unit(w,id)->z100)},p) <= nav::square(reach);
 }
 
-// Peasant 1, Knight 2, a weak red Knight 3 and 20 gold at (-8,0). Sites get ids from 4.
+// Peasant 1, Knight 2, a weak red Knight 3 and a blue mine at (-8,0). Sites get ids from 4.
 static World camp() {
     World w;
     w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
     w.schedule(1,{2,"unit",0,-6});
     w.schedule(1,{3,"unit",8,-6,{2,30,1,20,210}});
-    w.add_deposit("gold",{-800,0},20);
+    w.add_deposit("gold",{-800,0},20,1,1);
     w.credit("gold",200);
     w.credit("stone",200);
     w.step();
@@ -88,25 +88,24 @@ static void attack_then_walk() {
 }
 
 static void gathering_has_its_place() {
-    // Planned ahead: build, empty the deposit, then walk away.
+    // Planned ahead: build, then go into the mine for good.
     auto w = camp();
-    assert(w.queue_build({1},"barracks",-500,600) && w.queue_gather({1},0) && w.queue_move({1},0,-900));
-    run(w,400);
-    assert(!w.sites().at(4).construction && !w.deposits()[0].left);
-    assert(near(w,1,{0,-900}));
-    // Already gathering with nothing planned: the new command goes first.
+    assert(w.queue_build({1},"barracks",-500,600) && w.queue_gather({1},0));
+    run(w,300);
+    assert(!w.sites().at(4).construction && w.deposits()[0].inside.size() == 1 && !unit(w,1));
+    // Still on the way with nothing planned: the new command goes first.
     w = camp();
     assert(w.gather(1,0));
-    run(w,50);
+    run(w,20);
     assert(w.queue_move({1},0,900));
     run(w,120);
-    assert(near(w,1,{0,900}) && w.deposits()[0].left > 0);
+    assert(near(w,1,{0,900}) && w.deposits()[0].inside.empty());
     w = camp();
     assert(w.queue_move({1},-300,0) && w.queue_gather({1},0) && !w.queue_gather({2},0));
-    run(w,60);
+    run(w,30);
     assert(w.queue_move({1},0,900));
     run(w,120);
-    assert(near(w,1,{0,900}) && w.deposits()[0].left > 0);
+    assert(near(w,1,{0,900}) && w.deposits()[0].inside.empty());
 }
 
 static void impossible_commands_are_skipped() {

@@ -126,10 +126,15 @@ func double_press_centres():
 	key(KEY_5)
 	key(KEY_4)
 	assert(scene.camera.position == away)
+<<<<<<< HEAD
 	# A SceneTree timer may count one long frame as the wait, so watch the clock.
 	var pressed = Time.get_ticks_msec()
 	while Time.get_ticks_msec() - pressed < 400:
 		await process_frame
+=======
+	await process_frame # The first timer would count the time the test took so far
+	await create_timer(0.5).timeout
+>>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 	key(KEY_4)
 	assert(scene.camera.position == away)
 
@@ -192,10 +197,11 @@ func idle_peasants_are_found(by_mouse):
 	assert(looking_at().distance_to(Vector3(-3,0,1)) < 0.05)
 	next.call()
 	assert(selection().size() == 1 and selection() != [1])
+	var recruit = selection()[0]
 	next.call()
 	assert(selection() == [1])
 	# Busy Peasants leave the count. With none idle the button hides.
-	assert(scene.sim.gather(1,0) and scene.sim.gather(8,0))
+	assert(scene.sim.move_to(1,0,-1200) and scene.sim.move_to(recruit,-900,0))
 	scene.advance(50000)
 	assert(not button.visible)
 	key(KEY_PERIOD)

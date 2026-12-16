@@ -16,13 +16,18 @@ func _initialize():
 	assert(scene.sim.countdown() == 1200)
 	scene.advance(59950000)
 	assert(scene.sim.sites().size() >= 3)
+<<<<<<< HEAD
 	assert(not scene.sim.recruit(7,"Peasant"))
 	assert(row(scene,9)[4] == 2)
+=======
+	assert(not scene.sim.train_peasant(7))
+>>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 	assert(scene.sim.outcome() == "playing")
-	assert(row(scene,4).slice(2,4) == [26.0,1.0])
-	scene.advance(50000)
-	assert(row(scene,4).slice(2,4) != [26.0,1.0])
-	scene.advance(120000000)
+	# The red Hero takes mines while the camp raises its first Knight to send.
+	assert(row(scene,4)[7] == "Hero" and scene.sim.deposits()[4][5] == 2)
+	scene.advance(10000000)
+	assert(row(scene,9)[4] == 2 and row(scene,9)[7] == "Knight" and row(scene,9)[2] < 26)
+	scene.advance(110050000)
 	assert(scene.sim.outcome() == "defeat")
 	assert(scene.has_node("Match"))
 	assert(scene.match_ui.result.visible and scene.match_ui.title.text == "Defeat")

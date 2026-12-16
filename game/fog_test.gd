@@ -98,14 +98,21 @@ func stock_goes_stale():
 	scene.reset()
 	scene.advance(50000)
 	march(17,-5,9)
-	march(-1,3,5)
 	var label = scene.economy.deposits[4].get_node("Stock")
+<<<<<<< HEAD
 	var scouted = label.text
 	var left = int(scouted.trim_prefix("Gold  "))
 	assert(left > 0)
 	for i in 40: # Until red needs gold again
 		if scene.sim.deposits()[4][3] >= left:
 			scene.advance(1000000)
+=======
+	var left = scene.sim.deposits()[4][3]
+	assert(label.text.begins_with("Gold Lv 2  ·  %d" % left))
+	march(-1,3,5)
+	var scouted = label.text
+	scene.advance(15000000)
+>>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 	assert(scene.sim.deposits()[4][3] < left)
 	assert(label.text == scouted)
 

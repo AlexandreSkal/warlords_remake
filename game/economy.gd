@@ -10,6 +10,7 @@ var ghost
 var placing = ""
 var focus := 0
 var upgrade_button: Button
+var convert_button: Button
 var idle_button: Button
 var dock = preload("res://command_panel.gd").new()
 var palette = GridContainer.new()
@@ -80,6 +81,8 @@ func _ready():
 		entry.button = action_button(footer,"",recruit.bind(entry.role))
 		recruits[entry.site].append(entry)
 	upgrade_button = action_button(footer,"Upgrade",upgrade)
+	convert_button = action_button(footer,"V  Convert",convert_mines)
+	convert_button.tooltip_text = "Take the mines within reach"
 	for code in MODES:
 		var button = action_button(dock.tactics,OS.get_keycode_string(code)+"  "+MODES[code],tactical.bind(code))
 		button.name = MODES[code]
@@ -104,15 +107,11 @@ func restart():
 		var node = Node3D.new()
 		map.add_child(node)
 		node.position = Vector3(row[1],0,row[2])
-		Models.ring(node,0.86,0.75,0.14,Vector3.ZERO,"594736",8)
-		for i in 5:
-			var offset = Vector3(0.36,0.12,0).rotated(Vector3.UP, i*TAU/5)
-			var gem = Models.ring(node,0.29,0.14,0.42 + 0.15*(i%3),offset,COLORS[row[0]],5)
-			gem.rotation.z = 0.15 * (i-2)
+		Models.mine(node,COLORS[row[0]],row[4])
 		var label = Label3D.new()
 		label.name = "Stock"
 		label.add_to_group("labels")
-		label.position.y = 1.12
+		label.position.y = 1.5 + 0.35 * row[4]
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.fixed_size = true
 		label.pixel_size = 0.0018
@@ -122,7 +121,7 @@ func restart():
 		node.add_child(label)
 		node.visible = false
 		deposits.append(node)
-	status.text = "Select the Peasant in the straw hat to gather or build"
+	status.text = "Select your Hero and press V to convert the mines around you"
 	refresh()
 
 func refresh():
@@ -140,30 +139,75 @@ func refresh():
 		if sight != map.fog.VISIBLE:
 			deposits[i].visible = deposits[i].visible and sight == map.fog.EXPLORED
 			continue
-		deposits[i].visible = rows[i][3] > 0
-		deposits[i].get_node("Stock").text = "%s  %d" % [rows[i][0].capitalize(), rows[i][3]]
+		var row = rows[i]
+		deposits[i].visible = row[3] > 0
+		var text = "%s Lv %d  ·  %d" % [row[0].capitalize(),row[4],row[3]]
+		if row[5] == 1:
+			text += "\n%d/8 Peasants" % row[6]
+		deposits[i].get_node("Stock").text = text
+		deposits[i].set_meta("team",row[5])
+		Models.claim(deposits[i],row[5])
 
-func gather(point, queued := false):
+func mine_at(point):
 	for i in deposits.size():
 		var node = deposits[i]
 		var center = map.camera.unproject_position(node.position + Vector3.UP*0.4)
 		var radius = center.distance_to(map.camera.unproject_position(node.position + Vector3.UP*0.4 + map.camera.basis.x))
-		if not node.visible or center.distance_to(point) > radius:
-			continue
-		if queued:
-			if not map.sim.queue_gather(map.selected_ids(),i):
-				return false # Without a Peasant it is just a place to visit
-			status.text = "Gather %s next" % map.sim.deposits()[i][0]
-		elif not builder():
-			status.text = "Select a Peasant first"
-		else:
-			var count := 0
-			for actor in map.selected:
-				if map.sim.gather(int(actor.name),i):
-					count += 1
-			status.text = "Gathering %s  ·  %d assigned" % [map.sim.deposits()[i][0], count] if count else "No route to deposit"
+		if node.visible and center.distance_to(point) <= radius:
+			return i
+	return -1
+
+# A Hero takes the mine under the cursor. Peasants go inside one that is ours.
+func use_mine(point, queued := false):
+	var index = mine_at(point)
+	if index < 0:
+		return false
+	var kind = map.sim.deposits()[index][0]
+	if deposits[index].get_meta("team",0) != 1:
+		if not hero():
+			status.text = "Only a Hero or the Palace converts mines"
+			return not queued and builder() != 0
+		var accepted = map.sim.queue_convert(map.selected_ids(),index) if queued else map.sim.convert(hero(),index)
+		status.text = ("Convert the %s mine next" if queued else "Converting the %s mine") % kind if accepted else "No route to the mine"
 		return true
-	return false
+	if not builder():
+		return false
+	if queued:
+		if map.sim.queue_gather(map.selected_ids(),index):
+			status.text = "Work in the %s mine next" % kind
+		else:
+			status.text = "The %s mine is full" % kind
+		return true
+	var count := 0
+	for actor in map.selected:
+		if map.sim.gather(int(actor.name),index):
+			count += 1
+	status.text = "%d sent to the %s mine  ·  They stay inside" % [count,kind] if count else "The %s mine is full or out of reach" % kind
+	return true
+
+func hero():
+	for actor in map.selected:
+		if actor.get_meta("role") == "Hero":
+			return int(actor.name)
+	return 0
+
+# The unit or building the Convert command applies to, or 0.
+func converter():
+	if hero():
+		return hero()
+	return focus if focus and map.actors.get_node(str(focus)).get_meta("kind") == "palace" else 0
+
+func convert_mines():
+	var id = converter()
+	if not id:
+		status.text = "Select a Hero or the Palace to convert mines"
+	elif map.sim.converting(id):
+		status.text = "Already converting"
+	elif map.sim.convert(id):
+		status.text = "Converting the mines within reach"
+	else:
+		status.text = "No mine to convert here" if not map.sim.convertible(id) else "Palace busy"
+	update_sites()
 
 func action_button(row, title, action):
 	var button = Button.new()
@@ -248,6 +292,7 @@ func handle(event):
 			return true
 		match event.keycode:
 			KEY_U: upgrade()
+			KEY_V: convert_mines()
 			KEY_PERIOD: next_idle()
 			KEY_1, KEY_2, KEY_3, KEY_4:
 				if recruiting(event.keycode-KEY_0):
@@ -303,6 +348,7 @@ func update_sites():
 		if seats[i].visible:
 			seats[i].text = " %s\n%d HP " % [crew[i][7],crew[i][5]]
 	var worker = builder()!=0
+<<<<<<< HEAD
 	palette.visible = worker and units.all(func(actor): return actor.get_meta("role") == "Peasant")
 	for build in build_actions:
 		var locked = catalog[build].palace > 1 and map.sim.level() < catalog[build].palace
@@ -311,6 +357,13 @@ func update_sites():
 			"Palace Lv %d" % catalog[build].palace if locked else cost(catalog[build].price)]
 	dock.actions.visible = focus!=0
 	dock.tactics.visible = not units.is_empty() and not palette.visible
+=======
+	for button in build_actions:
+		button.visible = worker
+	var claimer = converter()
+	dock.actions.visible = worker or focus!=0 or claimer!=0
+	dock.tactics.visible = not units.is_empty()
+>>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 	var attacking = 0
 	for actor in units:
 		attacking += int(map.sim.aggressive(int(actor.name)))
@@ -321,6 +374,7 @@ func update_sites():
 	modes[KEY_C].set_pressed_no_signal(column)
 	modes[KEY_L].set_pressed_no_signal(not column)
 	upgrade_button.visible = kind == "palace"
+<<<<<<< HEAD
 	for site in recruits:
 		for row in recruits[site]:
 			row.button.visible = kind == site
@@ -330,6 +384,18 @@ func update_sites():
 				row.button.text = row.label + (lack if lack else cost(row.price)) + " "
 				row.button.tooltip_text = "Requires " + lack if lack else ""
 				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= 5 or work[4] > 0
+=======
+	convert_button.visible = claimer != 0
+	if claimer:
+		var busy = map.sim.converting(claimer)
+		var count = map.sim.convertible(claimer)
+		convert_button.disabled = busy or count == 0
+		convert_button.text = " V  Converting  ·  %d%% " % map.sim.conversion(claimer) if busy else " V  Convert  ·  %d in reach " % count
+	peasant_button.visible = kind == "palace"
+	recruit_button.visible = kind in ["barracks","shrine"]
+	for tier in options:
+		options[tier].visible = kind == ("shrine" if tier in [3,4] else "barracks")
+>>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
 		if not actor or actor.get_meta("remembered"):
@@ -346,11 +412,23 @@ func update_sites():
 				badge.text += "  ·  %d%%" % percent(remaining,sites[id][5])
 		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else (Color("ffe891") if focus == id else Color.WHITE)
 		if focus == id:
+<<<<<<< HEAD
 			if upgrade_button.visible:
 				if status.text == "Upgrade started" and not remaining:
 					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
 				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0
 				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d\n%s " % [level+1,cost(map.sim.palace_levels()[level-1])]
+=======
+			recruit_button.text = " T  Knight\n20 gold + 10 metal " if actor.get_meta("kind") == "barracks" else " T  Black Mage\n20 gold + 10 crystal "
+			recruit_button.disabled = ticks > 0 or sites[id][1] >= 5
+			peasant_button.disabled = recruit_button.disabled or remaining > 0 or map.sim.converting(id)
+			if peasant_button.visible:
+				if status.text == "Upgrade started" and not remaining:
+					status.text = "Upgrade complete  ·  " + str(UNLOCKS.get(level,""))
+				upgrade_button.disabled = level == 5 or remaining > 0 or sites[id][1] > 0 or map.sim.converting(id)
+				var next = level + 1
+				upgrade_button.text = " Palace Lv 5  ·  Maximum " if level == 5 else " U  Palace Lv %d  ·  %s\n%d gold + %d stone " % [next,UNLOCKS[next],20*next,10*next]
+>>>>>>> c6521a2 (Convert leveled mines and staff them with Peasants, led by a Hero (T082))
 				if remaining:
 					upgrade_button.text = " Upgrading  ·  %d%% " % percent(remaining,sites[id][5])
 		if sites[id][1] > 0:
