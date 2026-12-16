@@ -26,6 +26,7 @@ func _initialize():
 	stock_goes_stale()
 	lost_mine()
 	depleted_mine()
+	rebuilding_under_fog()
 	memories_stay_still()
 	quit()
 
@@ -154,8 +155,9 @@ func lost_mine():
 	scene.advance(50000)
 	var mine = scene.economy.deposits[0]
 	assert(mine.get_meta("team") == 1)
+	scene.advance(20200000)
 	var stock = mine.get_node("Stock").text.get_slice("\n",0)
-	scene.advance(22000000)
+	scene.advance(1800000)
 	assert(scene.sim.deposits()[0][5] == 2 and scene.fog.state_at(mine.position) == 1)
 	assert(mine.visible and not mine.get_node("Banner").visible)
 	assert(mine.get_node("Stock").text == stock)
@@ -177,3 +179,23 @@ func depleted_mine():
 	assert(scene.sim.deposits()[0][3] == 0 and scene.fog.state_at(mine.position) == 2)
 	assert(mine.visible and mine.get_node("Stock").text.contains("Run dry"))
 	assert(scene.get_node("Economy/Minimap").markers().any(func(mark): return mark.kind == "deposit"))
+
+func rebuilding_under_fog():
+	scene.reset()
+	var data = {"version":1,"fog":true,
+		"deposits":[{"kind":"gold","x":0,"z":0,"amount":800}],
+		"entities":[{"id":2,"type":"unit","name":"Hero","tick":1,"x":-2,"z":0,"damage":600}]}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	assert(scene.sim.attack_mine(2,0))
+	scene.advance(50000)
+	var label = scene.economy.deposits[0].get_node("Stock")
+	assert(label.text.contains("Rebuilding  240 s"))
+	march(-20,0,10)
+	var memory = label.text
+	assert(memory.contains("Rebuilding") and not memory.contains("240 s"))
+	scene.advance(241000000)
+	assert(label.text == memory and not scene.sim.convert(2,0))
+	march(-3,0,10)
+	assert(not label.text.contains("Rebuilding") and scene.sim.convert(2,0))

@@ -108,7 +108,7 @@ func restart():
 	for node in deposits:
 		node.free()
 	deposits.clear()
-	for row in map.sim.deposits():
+	for row in map.sim.mine_view():
 		var node = Node3D.new()
 		map.add_child(node)
 		node.position = Vector3(row[1],0,row[2])
@@ -137,18 +137,11 @@ func refresh():
 	var idle = map.sim.idle_peasants().size()
 	idle_button.visible = idle > 0
 	idle_button.text = " .  Idle  %d " % idle
-	var rows = map.sim.deposits()
+	var rows = map.sim.mine_view()
 	for i in rows.size():
 		var sight = map.fog.state_at(deposits[i].position)
-		# Out of sight, a known deposit keeps the stock last seen.
-		if sight != map.fog.VISIBLE:
-			deposits[i].visible = deposits[i].visible and sight == map.fog.EXPLORED
-			if deposits[i].get_meta("team",0) == 1 and rows[i][5] != 1:
-				# Losing control is known even when the new owner is hidden.
-				deposits[i].set_meta("team",0)
-				Models.claim(deposits[i],0)
-				var label = deposits[i].get_node("Stock")
-				label.text = label.text.get_slice("\n",0)
+		if sight == map.fog.UNSEEN:
+			deposits[i].visible = false
 			continue
 		var row = rows[i]
 		deposits[i].visible = row[7] > 0 or row[8] > 0
@@ -179,7 +172,7 @@ func use_mine(point, queued := false):
 	var index = mine_at(point)
 	if index < 0:
 		return false
-	var kind = map.sim.deposits()[index][0]
+	var kind = map.sim.mine_view()[index][0]
 	if deposits[index].get_meta("team",0) != 1:
 		if not hero():
 			status.text = "Only a Hero or the Palace converts mines"

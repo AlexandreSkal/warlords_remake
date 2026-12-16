@@ -53,14 +53,22 @@ struct Deposit {
     int team = 0;                 // 0 is neutral
     std::vector<Entity> inside{}; // Off the map while they work
     int earned = 0;               // Fractions of a resource, in 1/400
-    int red_last_owner = 0;
     int max_hp() const { return 300 + 100*level; }
     static constexpr int rebuild_ticks = 240*20;
     int rebuilding = 0;
     int hp = max_hp();
     bool present() const { return hp || rebuilding; }
     bool available() const { return hp > 0; }
-    std::set<int> seen_razed{};
+    struct Observation { int left, team, workers, hp, rebuilding; };
+    std::map<int,Observation> seen{};
+    Observation state() const { return {left,team,int(inside.size()),hp,rebuilding}; }
+    Observation remembered(int viewer) const {
+        if (!seen.contains(viewer)) return {};
+        auto last = seen.at(viewer);
+        // Loss of control is known without disclosing the new owner.
+        if (last.team == viewer && team != viewer) last.team = last.workers = 0;
+        return last;
+    }
     // Each Peasant adds 0.25 per second.
     int rate() const { return !left ? 10 : (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
 };
@@ -274,9 +282,10 @@ class World {
             node.left = std::max(0,node.left-2*reward);
             if (node.left) node.rebuilding = Deposit::rebuild_ticks;
             node.inside.clear();
-            node.seen_razed.insert(team);
-            if (node.team) node.seen_razed.insert(node.team);
+            const int owner = node.team;
             node.team = node.earned = 0;
+            node.seen[team] = node.state();
+            if (owner) node.seen[owner] = node.state();
         }
         std::erase_if(mine_attacks,[&](const auto& pair) {
             if (nodes[pair.second].available()) return false;
@@ -339,7 +348,7 @@ class World {
     static int conversion_time(const Entity& e) { return e.type == "palace" ? 400 : 200; }
 
     bool claimable(const Deposit& node, int team) const {
-        return (fog ? !node.seen_razed.contains(team) : node.available()) && node.team != team && sight(team,node.location) != Sight::Unseen;
+        return (fog ? node.remembered(team).hp > 0 : node.available()) && node.team != team && sight(team,node.location) != Sight::Unseen;
     }
 
     bool in_reach(const Entity& e, const Deposit& node) const {
@@ -418,9 +427,7 @@ class World {
                 if (node.team == team && node.available()) vision.reveal(node.location,1200);
             for (auto& node : nodes) {
                 if (vision.at(node.location) != Sight::Visible) continue;
-                if (team == 2) node.red_last_owner = node.team;
-                if (node.available()) node.seen_razed.erase(team);
-                else node.seen_razed.insert(team);
+                node.seen[team] = node.state();
             }
             auto& known = memories[team];
             std::erase_if(known,[&](const auto& entry) {
@@ -475,7 +482,7 @@ class World {
             std::vector<std::pair<int64_t,size_t>> choices;
             for (size_t i=0; i<nodes.size(); ++i)
                 if (claimable(nodes[i],2) &&
-                    ((!fog ? nodes[i].team : nodes[i].red_last_owner) == 0 ||
+                    ((!fog ? nodes[i].team : nodes[i].remembered(2).team) == 0 ||
                      nav::distance2(nodes[i].location,camp) <= 1500*1500))
                     choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
             std::sort(choices.begin(),choices.end());
