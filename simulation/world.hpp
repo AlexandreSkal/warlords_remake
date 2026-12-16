@@ -53,10 +53,24 @@ struct Deposit {
     int team = 0;                 // 0 is neutral
     std::vector<Entity> inside{}; // Off the map while they work
     int earned = 0;               // Fractions of a resource, in 1/400
-    int red_last_owner = 0;
-    std::set<int> seen_empty{};   // Teams that know it ran out
+    int max_hp() const { return 300 + 100*level; }
+    static constexpr int rebuild_ticks = 240*20;
+    int rebuilding = 0;
+    int hp = max_hp();
+    bool present() const { return hp || rebuilding; }
+    bool available() const { return hp > 0; }
+    struct Observation { int left, team, workers, hp, rebuilding; };
+    std::map<int,Observation> seen{};
+    Observation state() const { return {left,team,int(inside.size()),hp,rebuilding}; }
+    Observation remembered(int viewer) const {
+        if (!seen.contains(viewer)) return {};
+        auto last = seen.at(viewer);
+        // Loss of control is known without disclosing the new owner.
+        if (last.team == viewer && team != viewer) last.team = last.workers = 0;
+        return last;
+    }
     // Each Peasant adds 0.25 per second.
-    int rate() const { return (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
+    int rate() const { return !left ? 10 : (level == 1 ? 10 : level == 2 ? 20 : 40) + 5*int(inside.size()); }
 };
 
 struct Site {
@@ -98,6 +112,7 @@ class World {
         for (auto& [site,work] : buildings)
             if (work.builder == id) work.builder = 0;
         boarding.erase(id);
+        mine_attacks.erase(id);
         conversions.erase(id);
     }
 
@@ -249,7 +264,42 @@ class World {
     struct Job { size_t node; nav::Point spot; }; // A Peasant on its way to a mine
     std::vector<Deposit> nodes;
     std::map<int,Job> jobs;
+    std::map<int,size_t> mine_attacks;
+
+    void strike_mines() {
+        for (auto [id,index] : mine_attacks) {
+            auto& node = nodes[index];
+            auto* unit = find(id);
+            if (!unit || !node.available() || tick_ < unit->ready ||
+                nav::distance2(position(*unit),node.location) > nav::square(unit->stats.range100)) continue;
+            unit->ready = tick_ + unit->stats.period;
+            node.hp = std::max(0,node.hp-unit->stats.damage);
+            if (node.hp) continue;
+            int team = unit->stats.team;
+            int reward = std::min(node.left,75 << (node.level-1));
+            auto& wallet = stock[team][node.kind];
+            wallet += std::min<int64_t>(reward,std::max<int64_t>(0,capacity(team)-wallet));
+            node.left = std::max(0,node.left-2*reward);
+            if (node.left) node.rebuilding = Deposit::rebuild_ticks;
+            node.inside.clear();
+            const int owner = node.team;
+            node.team = node.earned = 0;
+            node.seen[team] = node.state();
+            if (owner) node.seen[owner] = node.state();
+        }
+        std::erase_if(mine_attacks,[&](const auto& pair) {
+            const auto& mine = nodes[pair.second];
+            if (mine.available()) return false;
+            // A distant attacker keeps marching until its team learns of the loss.
+            int team = team_of(pair.first);
+            if (sight(team,mine.location)!=Sight::Visible && mine.remembered(team).hp) return false;
+            orders.erase(pair.first);
+            return true;
+        });
+    }
     std::map<int,std::map<std::string,int64_t>> stock;
+
+    int capacity(int team) const { return 500 + 500*std::max(1,level(team)); }
 
     void harvest() {
         for (auto it=jobs.begin(); it!=jobs.end();) {
@@ -262,15 +312,16 @@ class World {
             else if (!orders.contains(id)) jobs.erase(id);
         }
         for (auto& node : nodes) {
-            if (!node.team || !node.left) continue;
+            if (!node.team || balance(node.kind,node.team) >= capacity(node.team)) continue;
             node.earned += node.rate();
-            const int paid = std::min(node.earned/400,node.left);
+            const int paid = node.earned/400;
+            if (!paid) continue;
             node.earned %= 400;
-            node.left -= paid;
             stock[node.team][node.kind] += paid;
+            if (!node.left) continue;
+            node.left -= paid;
             if (node.left) continue;
-            node.seen_empty.insert(node.team); // Its owner loses vision on this tick.
-            // The ground is free again, so the Peasants step out around it.
+            // A dry mine remains in place, but no longer needs workers.
             for (auto& worker : node.inside) {
                 auto free = nav::formation(node.location,0,false,obstacles(-1));
                 if (free.slots.empty()) break;
@@ -301,8 +352,7 @@ class World {
     static int conversion_time(const Entity& e) { return e.type == "palace" ? 400 : 200; }
 
     bool claimable(const Deposit& node, int team) const {
-        const bool stocked = fog ? !node.seen_empty.contains(team) : node.left > 0;
-        return stocked && node.team != team && sight(team,node.location) != Sight::Unseen;
+        return (fog ? node.remembered(team).hp > 0 : node.available()) && node.team != team && sight(team,node.location) != Sight::Unseen;
     }
 
     bool in_reach(const Entity& e, const Deposit& node) const {
@@ -322,7 +372,7 @@ class World {
             conversions.erase(id);
             const auto& owner = *find(id);
             for (auto& node : nodes) {
-                if (!node.left || !in_reach(owner,node)) continue;
+                if (!node.available() || !in_reach(owner,node)) continue;
                 node.team = owner.stats.team;
                 node.earned = 0;
                 node.inside.clear(); // The old owner's Peasants die
@@ -378,11 +428,10 @@ class World {
                 if (e.stats.team == team && (e.type == "unit" || buildings.contains(e.id)))
                     vision.reveal(position(e),e.type == "unit" ? e.stats.sight100 : 1200);
             for (const auto& node : nodes)
-                if (node.team == team && node.left) vision.reveal(node.location,1200);
+                if (node.team == team && node.available()) vision.reveal(node.location,1200);
             for (auto& node : nodes) {
                 if (vision.at(node.location) != Sight::Visible) continue;
-                if (team == 2) node.red_last_owner = node.team;
-                if (!node.left) node.seen_empty.insert(team);
+                node.seen[team] = node.state();
             }
             auto& known = memories[team];
             std::erase_if(known,[&](const auto& entry) {
@@ -437,7 +486,7 @@ class World {
             std::vector<std::pair<int64_t,size_t>> choices;
             for (size_t i=0; i<nodes.size(); ++i)
                 if (claimable(nodes[i],2) &&
-                    ((!fog ? nodes[i].team : nodes[i].red_last_owner) == 0 ||
+                    ((!fog ? nodes[i].team : nodes[i].remembered(2).team) == 0 ||
                      nav::distance2(nodes[i].location,camp) <= 1500*1500))
                     choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
             std::sort(choices.begin(),choices.end());
@@ -559,7 +608,7 @@ class World {
     void acquire_nearby() {
         for (const auto& unit : active) {
             int id = unit.id;
-            if (!unit.aggressive || jobs.contains(id) || conversions.contains(id)) continue;
+            if (!unit.aggressive || mine_attacks.contains(id) || jobs.contains(id) || conversions.contains(id)) continue;
             if (targets.contains(id)) {
                 if (!unit.auto_target || tick_%5 || in_range(unit,*find(targets.at(id)))) continue;
             } else if (orders.contains(id)) continue;
@@ -678,6 +727,7 @@ class World {
         fired.clear();
         std::map<int,int64_t> damage;
         if (!targets.empty()) strike(damage);
+        strike_mines();
         man_towers(damage);
         if (!damage.empty()) bury(damage);
     }
@@ -762,7 +812,7 @@ class World {
             result = trees;
             // Deposit base 86 + unit radius 55, in hundredths of a world unit.
             for (const auto& node : nodes)
-                if (node.left > 0) result.push_back({node.location,141});
+                if (node.present()) result.push_back({node.location,141});
         }
         for (const auto& e : active) {
             if (e.type != "unit") {
@@ -864,9 +914,10 @@ class World {
                 })) continue;
                 auto goal = order->second.path.back();
                 const auto* victim = targets.contains(unit.id) ? find(targets.at(unit.id)) : nullptr;
-                if (victim && shoots_up(unit,*victim)) {
+                if (mine_attacks.contains(unit.id) || (victim && shoots_up(unit,*victim))) {
                     // Any free spot in range will do, as others may have taken the planned one.
-                    auto detour = nav::search(from,position(*victim),occupied,50,512,unit.stats.range100);
+                    auto center = victim ? position(*victim) : nodes[mine_attacks.at(unit.id)].location;
+                    auto detour = nav::search(from,center,occupied,50,512,unit.stats.range100);
                     if (!detour.empty()) order->second.path = std::move(detour);
                     continue;
                 }
@@ -1058,7 +1109,7 @@ public:
         std::vector<int> ids;
         for (const auto& e : active) {
             if (e.type != "unit" || e.stats.team != team || e.stats.role != Role::Peasant) continue;
-            if (orders.contains(e.id) || jobs.contains(e.id) || targets.contains(e.id)) continue;
+            if (orders.contains(e.id) || mine_attacks.contains(e.id) || jobs.contains(e.id) || targets.contains(e.id)) continue;
             if (std::any_of(buildings.begin(),buildings.end(),
                 [&](const auto& entry) { return entry.second.builder == e.id; })) continue;
             if (std::any_of(tours.begin(),tours.end(),[&](const Tour& tour) { return tour.has(e.id); })) continue;
@@ -1082,8 +1133,11 @@ public:
             if (nav::distance2(p,tree.center) < nav::square(type->body+98)) return false;
         for (const auto& [id,job] : jobs)
             if (nav::distance2(p,job.spot) < nav::square(type->body+55)) return false;
-        for (const auto& node : nodes)
-            if (node.left && nav::distance2(p,node.location) < nav::square(type->body+98)) return false;
+        for (const auto& node : nodes) {
+            if (nav::distance2(p,node.location) >= nav::square(type->body+98)) continue;
+            auto view = sight(team,node.location)==Sight::Visible ? node.state() : node.remembered(team);
+            if (view.hp || view.rebuilding) return false;
+        }
         return true;
     }
 
@@ -1143,6 +1197,9 @@ private:
     // Pay for a site and put it on the map. Returns its id, or 0.
     int place(int builder, const std::string& kind, int x, int z, int team) {
         if (!can_build(builder,kind,x,z,team) || approach(builder,{x,z},building_type(kind)->body).empty()) return 0;
+        // A footprint near the fog boundary may overlap an undiscovered mine.
+        for (const auto& node : nodes)
+            if (node.present() && nav::distance2({x,z},node.location) < nav::square(building_type(kind)->body+98)) return 0;
         pay(building_type(kind)->price,team);
         int id = int(next_id++);
         Entity site{id,kind,0,0};
@@ -1271,6 +1328,27 @@ public:
         if (result!="playing" || !e || e->type!="unit" || e->stats.team!=1) return false;
         e->aggressive = aggressive;
         if (!aggressive && targets.erase(id)) orders.erase(id);
+        return true;
+    }
+
+    bool attack_mine(int id, size_t index, int team=1) {
+        auto* unit = find(id);
+        if (result!="playing" || !unit || unit->type!="unit" || unit->stats.team!=team ||
+            index>=nodes.size() || sight(team,nodes[index].location)!=Sight::Visible ||
+            !nodes[index].available()) return false;
+        const auto goal = nodes[index].location;
+        nav::Path path;
+        if (nav::distance2(position(*unit),goal)>nav::square(unit->stats.range100)) {
+            path = nav::route(position(*unit),goal,obstacles(id),unit->stats.range100);
+            if (path.empty()) return false;
+        }
+        leave_tour(id);
+        stop_building(id);
+        jobs.erase(id);
+        targets.erase(id);
+        orders.erase(id);
+        if (!path.empty()) orders[id] = std::move(path);
+        mine_attacks[id] = index;
         return true;
     }
 
@@ -1744,6 +1822,8 @@ public:
     void step() {
         if (result != "playing") return;
         ++tick_;
+        for (auto& mine : nodes)
+            if (mine.rebuilding && !--mine.rebuilding) mine.hp = mine.max_hp();
         manage_mines();
         manage_camp();
         acquire_nearby();
@@ -1760,7 +1840,7 @@ public:
             auto spawn = pending.begin()->second;
             pending.erase(pending.begin());
             if (spawn.type == "unit" && std::any_of(nodes.begin(), nodes.end(), [&](const Deposit& node) {
-                return node.left && nav::distance2(position(spawn),node.location) < 141*141;
+                return node.present() && nav::distance2(position(spawn),node.location) < 141*141;
             })) {
                 auto free = nav::formation(position(spawn),0,false,obstacles(-1));
                 if (free.slots.empty()) {

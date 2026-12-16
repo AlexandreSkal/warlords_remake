@@ -93,11 +93,9 @@ int main() {
         assert(nav::square(unit.x100)+nav::square(unit.z100) >= 141*141);
     }
     assert(w.snapshot().front().x100 == 400);
-    run(w,400); // A level 1 mine pays its ten crystals in twenty seconds
-    assert(w.balance("crystal") == 10);
-    assert(w.move_to(1,0,0));
-    run(w,40);
-    assert(w.snapshot().front().x100 == 0 && w.snapshot().front().z100 == 0);
+    run(w,400); // The last three payouts come from a dry mine.
+    assert(w.balance("crystal") == 13 && !w.deposits()[0].left);
+    assert(!w.move_to(1,0,0)); // Still occupies its ground.
 
     w.reset();
     w.add_deposit("metal",{0,0},100);

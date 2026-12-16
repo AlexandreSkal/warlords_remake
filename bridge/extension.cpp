@@ -22,7 +22,8 @@ protected:
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
-        ClassDB::bind_method(D_METHOD("known_empty", "index"), &WarlordsSimulation::known_empty);
+        ClassDB::bind_method(D_METHOD("attack_mine", "id", "index"), &WarlordsSimulation::attack_mine);
+        ClassDB::bind_method(D_METHOD("mine_view"), &WarlordsSimulation::mine_view);
         ClassDB::bind_method(D_METHOD("deposits"), &WarlordsSimulation::deposits);
         ClassDB::bind_method(D_METHOD("sites"), &WarlordsSimulation::sites);
         ClassDB::bind_method(D_METHOD("economy"), &WarlordsSimulation::economy);
@@ -164,18 +165,19 @@ public:
         return result;
     }
 
-    // Rows of [kind, x, z, left, level, team, Peasants inside].
-    bool known_empty(int index) const {
-        const auto& mines = world.deposits();
-        return index >= 0 && size_t(index) < mines.size() && mines[index].seen_empty.contains(1);
-    }
+    bool attack_mine(int id, int index) { return world.attack_mine(id,index); }
 
-    Array deposits() const {
+    // Rows of [kind, x, z, left, level, team, workers, hp, rebuild seconds].
+    Array deposits() const { return mine_rows(false); }
+    Array mine_view() const { return mine_rows(true); }
+    Array mine_rows(bool player) const {
         Array rows;
-        for (const auto& node : world.deposits())
+        for (const auto& node : world.deposits()) {
+            auto view = player && world.sight(1,node.location)!=Sight::Visible ? node.remembered(1) : node.state();
             rows.push_back(Array::make(String(node.kind.c_str()), node.location.x / 100.0,
-                                       node.location.z / 100.0, node.left, node.level, node.team,
-                                       int(node.inside.size())));
+                                       node.location.z / 100.0, view.left, node.level, view.team,
+                                       view.workers,view.hp,(view.rebuilding+19)/20));
+        }
         return rows;
     }
 

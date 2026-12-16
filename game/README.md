@@ -113,7 +113,12 @@ The four nearby mines are level 2. Explore to find more.
 Owned mines produce 0.5, 1 or 2 resources per second at levels 1, 2 or 3.
 Right-click an owned mine with a Peasant selected to send it inside.
 Each of up to eight Peasants adds 0.25 per second. They die if the mine
-changes hands.
+changes hands or is razed. When stock runs dry, workers leave and income
+falls to 0.5 per second. Click a mine to inspect it. Select a fighter, press
+T or click Attack mine, then click a visible mine. Even your own mines are
+valid targets. With stock remaining, the mine rebuilds after 240 seconds.
+Otherwise it disappears. Storage starts at 1000 per resource and grows by
+500 per Palace upgrade. A full wallet stops extraction.
 
 - Select only Peasants to see the building menu. Click a button or press its
   key, then click a green location. A red footprint is blocked. Esc or

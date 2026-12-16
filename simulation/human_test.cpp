@@ -36,7 +36,7 @@ int main() {
     assert(!w.gather(9,0) && !w.gather(9,0,1));
     assert(w.gather(9,0,2));
     for (int i=0;i<1000;++i) w.step();
-    assert(w.balance("gold") == 0 && w.balance("gold",2) == 100);
+    assert(w.balance("gold") == 0 && w.balance("gold",2) == 102); // Includes two dry payouts.
     w.credit("stone",100,2);
     w.credit("metal",30,2);
     assert(!w.build(2,"barracks",0,0));
@@ -47,7 +47,7 @@ int main() {
     assert(w.recruit(10,Role::Pikeman,2));
     for (int i=0;i<60;++i) w.step();
     assert(w.snapshot().back().stats.team == 2 && w.snapshot().back().stats.role == Role::Pikeman);
-    assert(w.balance("gold",2) == 0 && w.balance("metal",2) == 0);
+    assert(w.balance("gold",2) == 7 && w.balance("metal",2) == 0);
 
     w.reset();
     w.start_match(1800);
