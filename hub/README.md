@@ -66,7 +66,7 @@ default Windows cache is `%LOCALAPPDATA%\ms-playwright`.
 The suite starts a loopback Hub on an OS-assigned port for each worker and
 copies the Hub and committed fixtures into a temporary directory. Feedback
 and Update logs are written there, and the fixture server uses a missing
-executable path for Claude. The Update button test intercepts the request
+executable path for Codex. The Update button test intercepts the request
 in the browser. No game files or
 generated reference data are needed. The Windows symlink case requires
 permission to create file symlinks.
@@ -251,7 +251,7 @@ Design item paths are relative to `content/`. A null field targets the whole pag
 
 Update selects up to 20 of the oldest pending comments, saves their IDs and
 an ISO 8601 timestamp in `content/feedback/update-request.json`, then starts
-one `claude -p` process in the repository root. The response includes the log
+one `codex exec` process in the content folder. The response includes the log
 filename and the number of pending comments deferred to a later run. With
 no pending comments, Update reports that there is nothing to process.
 
@@ -260,20 +260,25 @@ after a run returns HTTP 429 with a retry timestamp and a `Retry-After`
 header in seconds. Set `HUB_UPDATE_COOLDOWN_MS` in the Hub service environment
 to override the five-minute cooldown, or set it to zero to disable it.
 
-Set `CLAUDE_BIN` to override the default executable, `claude`. The process
+Set `CODEX_BIN` to override the default executable, `codex`. The systemd
+service sets it to `~/.local/bin/codex`, which is outside its PATH. The process
 receives only `PATH`, `HOME`, `LANG`, `USER`, and any `XDG_*` variables. It
 receives the snapshot and comments through standard input, with the comments
-labeled as untrusted JSON. Claude is instructed to process only the snapshot
+labeled as untrusted JSON. Codex is instructed to process only the snapshot
 IDs, edit only the targeted design JSON, and set each handled comment to
 `done` using the snapshot timestamp as `updatedAt`. Reference and collection
 comments stay pending for manual review.
 
-Read, Glob, and Grep are scoped to `content/`. Edit permission rules cover
-edits to JSON under `content/races/`, `content/world/` and
-`content/buildings/shared/`, plus JSON files directly in `content/feedback/`. Bash,
-web tools, and MCP tools are disabled.
+Codex runs without the user's configuration, hooks, rules, apps or plugins.
+Its sandbox shows commands only `content/`, the Codex installation and basic
+system files. They can write only to `races/`, `world/`, `buildings/shared/`
+and `feedback/`, and have no network. Web search is disabled. A unit test runs
+real commands in this sandbox when Codex is installed, without using tokens.
 
-Each run is limited to 30 turns. Set `HUB_UPDATE_TIMEOUT_MS` to override the
+If Codex has reached its usage limit the run fails, the comments stay pending
+and nothing else is started. Press Update again once the limit resets.
+
+Codex has no turn limit, so the timeout bounds each run. Set `HUB_UPDATE_TIMEOUT_MS` to override the
 ten-minute timeout. On timeout, the Hub logs the event and sends SIGTERM,
 then sends SIGKILL one second later if the process has yet to close. The
 next run can start after the process closes and the cooldown expires.

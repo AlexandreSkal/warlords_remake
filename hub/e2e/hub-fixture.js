@@ -39,7 +39,7 @@ export const test = base.extend({
         cwd: isolatedHub,
         env: {
           ...process.env,
-          CLAUDE_BIN: join(root, 'claude-disabled'),
+          CODEX_BIN: join(root, 'codex-disabled'),
           HUB_HOST: '127.0.0.1',
           HUB_PORT: '0',
           HUB_CONTENT_DIR: content,

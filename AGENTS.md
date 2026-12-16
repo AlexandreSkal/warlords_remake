@@ -50,7 +50,7 @@ Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
 - WBC2 data extraction: archives, units, buildings, spells, heroes, combat,
   sprites — done (open points in the notes)
 - Hub v1 with reference data and file-based feedback — done
-- Hub Update button → Claude Code headless — not started
+- Hub Update button → Codex headless (T001, T075) — done
 - Blender MCP — not started
 - Godot 4 selected for the prototype. Phase 1 foundation verified in T050–T055. Phase 2 starts with RTS controls (T056). Keep C++ simulation independent of Godot.
 

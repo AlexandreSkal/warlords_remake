@@ -58,7 +58,7 @@ Portuguese in your final message; files and commits are in English.
 
 ## Limits
 
-- Never start Claude (`claude`, its subagents or the Hub's Update button), not
+- Never start Claude (`claude` or its subagents), not
   even when the Codex limit is near. Stop and wait for the next run.
 - The usage guard ends this run when Codex reaches 100% of its limit or
   at 05:00. Commit often so a stop loses little.

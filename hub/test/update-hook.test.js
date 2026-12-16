@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { codexConfig } from '../server/update-hook.js';
 import { setTimeout as delay } from 'node:timers/promises';
 
 async function startHub(t, comments = [], preload = '', env = {}) {
@@ -27,7 +28,7 @@ async function startHub(t, comments = [], preload = '', env = {}) {
     join(root, 'hub/server/index.js'),
   ], {
     env: {
-      ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0', CLAUDE_BIN: 'fixture-claude',
+      ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0', CODEX_BIN: 'fixture-codex',
       HUB_UPDATE_COOLDOWN_MS: '0', ...env, ...(env.HUB_CONTENT_DIR && {
         HUB_CONTENT_DIR: join(root, env.HUB_CONTENT_DIR),
       }),
@@ -66,11 +67,11 @@ async function validationLog(root, logFile, signal) {
   }
 }
 
-test('Update reports no pending comments without launching Claude', { timeout: 10000 }, async t => {
+test('Update reports no pending comments without launching Codex', { timeout: 10000 }, async t => {
   const { update } = await startHub(t, [], `
     import childProcess from 'node:child_process';
     import { syncBuiltinESMExports } from 'node:module';
-    childProcess.spawn = () => { throw new Error('Unexpected Claude launch'); };
+    childProcess.spawn = () => { throw new Error('Unexpected Codex launch'); };
     syncBuiltinESMExports();
   `);
   const response = await update();
@@ -127,7 +128,7 @@ const fixtureLauncher = `
   syncBuiltinESMExports();
 `;
 
-test('Update launches Claude with scoped tools and logs the pending feedback run', { timeout: 10000 }, async t => {
+test('Update launches Codex with scoped tools and logs the pending feedback run', { timeout: 10000 }, async t => {
   const second = {
     ...feedbackFixture,
     id: 'eaca627e-5f71-4508-ba0e-f9b4d7d0ea15',
@@ -150,26 +151,35 @@ test('Update launches Claude with scoped tools and logs the pending feedback run
   assert.deepEqual(result.pendingIds, [feedbackFixture.id, second.id]);
 
   const [{ bin, args, cwd, prompt }] = await launch;
-  const flag = name => args[args.indexOf(name) + 1];
-  assert.equal(bin, 'fixture-claude');
-  assert.equal(cwd, root);
-  assert.equal(args[0], '-p');
-  assert.equal(flag('--tools'), 'Read,Glob,Grep,Edit');
-  assert.deepEqual(flag('--allowedTools').split(','), [
-    'Read(/content/**)', 'Glob(/content/**)', 'Grep(/content/**)',
-    'Edit(/content/races/**/*.json)', 'Edit(/content/world/**/*.json)', 'Edit(/content/buildings/shared/**/*.json)',
-    'Edit(/content/feedback/*.json)',
-  ]);
-  assert.match(flag('--disallowedTools'), /Bash,WebFetch,WebSearch,mcp__\*/);
-  assert.equal(flag('--permission-mode'), 'dontAsk');
+  assert.equal(bin, 'fixture-codex');
+  assert.equal(cwd, join(root, 'content'));
+  assert.equal(args[0], 'exec');
+  assert.equal(args.at(-1), '-');
+  for (const flag of ['--ephemeral', '--ignore-user-config', '--ignore-rules']) assert.ok(args.includes(flag), flag);
+  assert.ok(!args.some(arg => /dangerously|danger-full-access/.test(arg)));
+  const values = name => args.filter((_, index) => args[index - 1] === name);
+  const config = Object.fromEntries(values('-c').map(entry => {
+    const split = entry.indexOf('=');
+    return [entry.slice(0, split), entry.slice(split + 1)];
+  }));
+  assert.equal(config.approval_policy, '"never"');
+  assert.equal(config.web_search, '"disabled"');
+  assert.equal(config.default_permissions, '"hub"');
+  assert.match(config['permissions.hub'], /network=\{enabled=false\}/);
+  const writable = [...config['permissions.hub'].matchAll(/"([^"]+)"="write"/g)].map(match => match[1]);
+  assert.deepEqual(writable, ['races', 'world', 'buildings/shared', 'feedback']);
+  for (const feature of ['hooks', 'apps', 'plugins', 'multi_agent', 'browser_use', 'computer_use']) {
+    assert.ok(values('--disable').includes(feature), feature);
+  }
+  const instructions = JSON.parse(config.developer_instructions);
   const requestLine = prompt.split('\n')[0];
   assert.match(requestLine, /^Update request: /);
   assert.deepEqual(JSON.parse(requestLine.slice('Update request: '.length)), {
     timestamp: result.timestamp,
     pendingIds: result.pendingIds,
   });
-  assert.match(flag('--append-system-prompt'), /process only.*pendingIds/i);
-  assert.match(flag('--append-system-prompt'), /updatedAt.*timestamp/i);
+  assert.match(instructions, /process only.*pendingIds/i);
+  assert.match(instructions, /updatedAt.*timestamp/i);
   assert.ok(prompt.includes('UNTRUSTED USER FEEDBACK'));
   const [, payload] = /<untrusted_user_feedback>\n([\s\S]+)\n<\/untrusted_user_feedback>/.exec(prompt);
   assert.deepEqual(JSON.parse(payload), [feedbackFixture, second].map(({ id, target, text, suggestion }) => ({
@@ -201,7 +211,8 @@ test('Update batches only design feedback from the configured content directory'
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.deepEqual(result.pendingIds, [unit.id]);
-  const [{ prompt }] = await launched;
+  const [{ prompt, cwd }] = await launched;
+  assert.equal(cwd, join(root, 'custom-content'));
   assert.match(prompt, /races\/test\/units\/draft\/unit\.json/);
   assert.doesNotMatch(prompt, /knowledge\/economy\.md/);
   const snapshot = JSON.parse(await readFile(join(root, 'custom-content/feedback/update-request.json'), 'utf8'));
@@ -213,7 +224,7 @@ test('Update batches only design feedback from the configured content directory'
   server.send('finish');
 });
 
-test('Update returns 409 while Claude is active and accepts another run after it closes', { timeout: 10000 }, async t => {
+test('Update returns 409 while Codex is active and accepts another run after it closes', { timeout: 10000 }, async t => {
   const { root, server, update } = await startHub(t, [feedbackFixture], fixtureLauncher);
   const launched = once(server, 'message');
   const first = await update();
@@ -241,7 +252,7 @@ test('Update returns 409 while Claude is active and accepts another run after it
   server.send('finish');
 });
 
-test('Update limits turns and stops a timed-out Claude process that ignores SIGTERM', { timeout: 10000 }, async t => {
+test('Update stops a timed-out Codex process that ignores SIGTERM', { timeout: 10000 }, async t => {
   const { root, server, request, update } = await startHub(t, [feedbackFixture], fixtureLauncher, {
     HUB_UPDATE_TIMEOUT_MS: '250',
     HUB_UPDATE_COOLDOWN_MS: '0',
@@ -257,8 +268,7 @@ test('Update limits turns and stops a timed-out Claude process that ignores SIGT
   const response = await update();
   assert.equal(response.status, 200);
   const { logFile } = await response.json();
-  const [{ args }] = await launched;
-  assert.equal(args.includes('--max-turns') && args[args.indexOf('--max-turns') + 1], '30');
+  await launched;
   await stopped;
   await validationLog(root, logFile, t.signal);
   assert.deepEqual(messages.slice(1), ['SIGTERM', 'SIGKILL']);
@@ -319,7 +329,7 @@ test('Update returns 429 with a retry time during cooldown and can start again a
   server.send('finish');
 });
 
-test('Update forwards only the permitted environment variables to Claude', { timeout: 10000 }, async t => {
+test('Update forwards only the permitted environment variables to Codex', { timeout: 10000 }, async t => {
   const { server, update } = await startHub(t, [feedbackFixture], fixtureLauncher, {
     HOME: 'fixture-home',
     LANG: 'C',
@@ -412,4 +422,32 @@ test('Update status reports idle, active batch, and completion', { timeout: 1000
   const cooling = await update();
   assert.equal(cooling.status, 429);
   assert.ok(Number(cooling.headers.get('Retry-After')) > 0);
+});
+
+// Runs real commands in the Codex sandbox. It starts no model and uses no tokens.
+const codexBin = process.env.CODEX_BIN || 'codex';
+const codexMissing = spawnSync(codexBin, ['--version']).status !== 0 && 'Codex is not installed';
+test('the Codex sandbox confines Update to the design content', { skip: codexMissing, timeout: 30000 }, async t => {
+  const root = await mkdtemp(join(tmpdir(), 'warlords-sandbox-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  for (const path of ['races', 'world', 'buildings/shared', 'feedback', 'knowledge']) {
+    await mkdir(join(root, 'content', path), { recursive: true });
+  }
+  await writeFile(join(root, 'secret.txt'), 'fixture secret');
+  await writeFile(join(root, 'content/knowledge/note.md'), 'fixture note');
+  const config = await codexConfig(codexBin);
+  const run = script => spawnSync(codexBin, [
+    'sandbox', '-P', 'hub', ...config, '-C', join(root, 'content'), '--', 'bash', '-c', script,
+  ], { encoding: 'utf8' });
+
+  assert.equal(run('cat knowledge/note.md').stdout, 'fixture note');
+  for (const path of ['races', 'world', 'buildings/shared', 'feedback']) {
+    assert.equal(run(`echo ok > ${path}/a.json`).status, 0, path);
+  }
+  assert.equal(await readFile(join(root, 'content/races/a.json'), 'utf8'), 'ok\n');
+  assert.notEqual(run('echo no > knowledge/note.md').status, 0);
+  assert.equal(await readFile(join(root, 'content/knowledge/note.md'), 'utf8'), 'fixture note');
+  assert.doesNotMatch(run('cat ../secret.txt').stdout, /fixture secret/);
+  assert.notEqual(run('test -e "$HOME/.codex/auth.json"').status, 0);
+  assert.notEqual(run('exec 3<>/dev/tcp/127.0.0.1/5173').status, 0);
 });
