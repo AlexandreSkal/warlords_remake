@@ -1,11 +1,11 @@
 ---
 id: T082
 title: Convert mines with a hero and staff them with Peasants
-status: todo
+status: in-progress
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T082-mines-hero
-depends_on: [T080, T081]
+depends_on: [T080]
 area: [simulation, gameplay, data]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [unit, manual]
@@ -26,7 +26,13 @@ owned mines pay by themselves, and Peasants placed inside raise the income.
 
 Owner request, 2026-12-15: up to eight builders per mine, mine levels 1 to 3
 where 3 pays most, the four resources always near the base, and every other
-mine found by exploring. Numbers come from T081 (`notes/gameplay.md`).
+mine found by exploring. Numbers come from T081.
+That task is not merged and does not block this one: read its notes with
+`git show origin/claude/T081-play-wbc2:reverse-engineering/notes/gameplay.md`.
+
+Owner, 2026-12-16, after playing `main`: this task goes first. The Hero must be
+able to convert, which gives its side the mines within its conversion radius,
+and the main base must have the same ability (requirement 3).
 
 ## Requirements
 
