@@ -26,8 +26,8 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085-T087, T089.
-  T090 is ready. T084 awaits the trade rate. T088 awaits T084.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085-T087, T089-T090.
+  T084 awaits the trade rate. T088 awaits T084.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
@@ -36,6 +36,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| 5b519c3 | T090 Mine conversion feedback shows observed rebuild time, including under fog. |
 | 0a761ed | T089 Ground placement beneath fliers, cumulative wall costs and integer spacing. |
 | 816e2c4 | T086 Dry mine income, resource caps, attacks, rebuilding and remembered mine state. |
 | 573a5dc | T087 Human movement and sight by role, speed-aware gate spacing. |
@@ -126,8 +127,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 Use the existing worktrees and branches:
 
 1. **T084** Human research and the Market.
-2. **T090** Rebuilding feedback on conversion attempts.
-3. **T088** Special abilities after T084.
+2. **T088** Special abilities after T084.
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 

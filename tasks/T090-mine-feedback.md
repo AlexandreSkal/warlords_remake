@@ -1,7 +1,7 @@
 ---
 id: T090
 title: Show the remaining rebuild time on conversion attempts
-status: todo
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T090-mine-feedback
@@ -32,4 +32,11 @@ T086 review 3, game/economy.gd:196. A rebuilding mine reports no route.
 
 ## Implementer report
 
+- game/fog_test.gd: viewport clicks on visible ruins and remembered ruins after hidden recovery.
+- Red: godot --headless --path game --script fog_test.gd reported Assertion failed at fog_test.gd:202.
+- game/economy.gd: reuse the observed stock message for rebuilding mines before issuing conversion orders.
+- Green: fog_test.gd passed. game/verify.sh printed "Simulation and desktop checks passed".
+
 ## Review
+
+Reviewer (Codex): Approved. Clean checkout game/verify.sh, encoding and conflict checks passed. No blocking findings.
