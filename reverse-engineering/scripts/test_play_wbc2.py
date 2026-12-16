@@ -1,0 +1,48 @@
+"""Run from the repo root: python3 reverse-engineering/scripts/test_play_wbc2.py"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import play_wbc2 as play  # noqa: E402
+
+
+class ParseTests(unittest.TestCase):
+    def test_reads_a_sequence_of_actions(self):
+        self.assertEqual(
+            play.parse("click 10 20 wait 1.5 key ctrl+c drag 1 2 3 4 shot base".split()),
+            [("click", (10, 20)), ("wait", (1.5,)), ("key", ("ctrl+c",)), ("drag", (1, 2, 3, 4)), ("shot", ("base",))],
+        )
+
+    def test_rejects_a_bad_sequence_before_anything_runs(self):
+        for words in (["jump"], ["click", "10"], ["click", "a", "b"], ["shot", "../escape"], ["wait", "-1"]):
+            with self.subTest(words), self.assertRaises(ValueError):
+                play.parse(words)
+
+
+class IsolationTests(unittest.TestCase):
+    def test_home_links_become_private_folders(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            home = root / "home"
+            home.mkdir()
+            (home / "save.dat").write_text("owner")
+            user = root / "prefix" / "drive_c" / "users" / "someone"
+            user.mkdir(parents=True)
+            (user / "Documents").symlink_to(home)
+            (user / "AppData").mkdir()
+            play.isolate(root / "prefix")
+            self.assertTrue((user / "Documents").is_dir() and not (user / "Documents").is_symlink())
+            self.assertEqual(list((user / "Documents").iterdir()), [])
+            self.assertEqual((home / "save.dat").read_text(), "owner")
+
+    def test_only_the_private_display_receives_input(self):
+        self.assertEqual(play.private_display("DISPLAY=:2\nGAMESCOPE_WAYLAND_DISPLAY=gamescope-0\n", ":0"), ":2")
+        for text, owner in (("DISPLAY=:0\n", ":0"), ("DISPLAY=:1\n", ":0"), ("DISPLAY=:2\nGAMESCOPE_WAYLAND_DISPLAY=g\n", ":2"), ("", None)):
+            with self.subTest(text), self.assertRaises(RuntimeError):
+                play.private_display(text, owner)
+
+
+if __name__ == "__main__":
+    unittest.main()
