@@ -1,7 +1,7 @@
 ---
 id: T085
 title: Eyrie with fliers, and walls
-status: in-progress
+status: blocked
 implementer: codex       # started by Claude, handed over 2026-12-15
 reviewer: codex
 branch: claude/T085-eyrie-walls
@@ -10,8 +10,8 @@ area: [simulation, gameplay]
 scope: [game/**, simulation/**, bridge/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
-max_attempts: 2
-attempts: 0
+max_attempts: 3
+attempts: 3
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -69,4 +69,41 @@ feature. The bridge does not compile yet. Left, in order:
 Guesses, not reference data: Dragon range 300, and Titans unable to hit fliers.
 Red builds an Eyrie but no walls, and never upgrades the Eyrie.
 
+Codex completed the handoff on 2026-12-16. Changed bridge/extension.cpp,
+game/{economy,economy_test,main,visuals/models}.gd and both READMEs.
+Godot first reported missing upgrades(), then failed assertions for airborne
+height and three dragged wall sites. Both viewport and keyboard exercises
+now pass. Rendered all five models and removed a redundant shadow.
+game/verify.sh reported "Simulation and desktop checks passed".
+
 ## Review
+
+### Reviewer (Codex) 1
+
+1. simulation/world.hpp:1203 rejects unreachable fliers too late for Shift attacks.
+2. simulation/world.hpp:827 and game/economy.gd:364 must check the selected Eyrie level for recruitment feedback.
+
+Optional follow-up: integer wall geometry, cumulative preview costs and building-specific upgrade messages.
+
+Codex revision 1. simulation/eyrie_test.cpp failed on !moving.queue_attack
+and on the missing site parameter. Updated simulation/world.hpp,
+bridge/extension.cpp and game/economy.gd to reject unreachable targets,
+query the focused site and name it in upgrade messages. The focused tests
+and game/verify.sh passed.
+
+### Reviewer (Codex) 2
+
+1. simulation/world.hpp:180,627 ignores airborne occupancy when spawning consecutive fliers. Cover recruitment without a rally point and use the correct collision layer.
+
+Optional: add the Eyrie to the Palace level 3 unlock message.
+
+Codex revision 2. The new simulation/eyrie_test.cpp assertion failed because
+the Eagle and Pegasus had identical coordinates. simulation/world.hpp now
+checks occupancy on the recruit's layer. game/economy.gd lists the Eyrie at
+Palace level 3. game/verify.sh passed.
+
+### Reviewer (Codex) 3
+
+1. simulation/world.hpp:477,529. Ground shooters and AI can abandon an airborne target over an obstacle because they route to its exact location. Find a reachable firing position within range and test this case.
+
+Blocked after exceeding two revision attempts. All three earlier findings are fixed. Optional follow-up: ignore airborne units during ground placement, account for cumulative wall costs and use integer wall geometry.

@@ -124,8 +124,7 @@ task file says what is left. Use the existing worktrees and branches:
 2. **T082** leveled mines and the Hero: about two thirds done. Six files in
    `game/` hold conflict markers and two simulation suites fail. Branch
    `claude/T082-mines-hero`.
-3. **T085** Eyrie with fliers, and walls: the simulation is done and committed on
-   `claude/T085-eyrie-walls`. Left: bridge, interface, models and tests.
+3. **T085** blocked after review 3. Ground shooters need a reachable firing position against fliers above obstacles. Implementation remains on `claude/T085-eyrie-walls`.
 4. **T084** Human research and the Market, after T082 and T085.
 5. **T087** walking speed and sight of each unit, after T082 and T085.
 6. **T086** mine razing and the stock cap, after T082.
