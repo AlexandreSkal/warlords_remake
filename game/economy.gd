@@ -260,6 +260,7 @@ func update_sites():
 	if not sites.has(focus):
 		focus = 0
 	map.groups.refresh()
+	map.markers.refresh()
 	# Hiding a pressed Button cancels its pending release.
 	var kind = map.actors.get_node(str(focus)).get_meta("kind") if focus else ""
 	var units = map.selected

@@ -34,6 +34,15 @@ A greedy grid search tries 50 then 25 increments with line-of-sight shortcuts.
 Blocked units retry every five ticks. The planner does not guarantee shortest
 paths or resolve every possible crowd deadlock. Run make -C simulation crowd for an open field, a narrow gate, a column and a 50 versus 50 battle. The reported peak tick measures optimized simulation time only.
 
+## Routes
+
+queue_move(ids, x100, z100) adds a point after the ones the units already have
+ahead, or moves at once when they have none. waypoints(id) lists what is left.
+A group plans its formation again at every point. It waits up to three seconds
+for stragglers, or when its way is blocked, then goes on. Points that cannot be
+reached are skipped. Any other order makes a unit leave the route.
+Run make -C simulation waypoints.
+
 ## Unit combat
 
 Unit rows accept positive integers team, hp, damage, period (ticks) and
