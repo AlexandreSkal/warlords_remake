@@ -94,7 +94,7 @@ func flags_lead_recruits():
 	click(screen(-6,-3,1))
 	assert(flag.visible)
 	assert(scene.sim.recruit(6,"Peasant"))
-	scene.advance(10000000)
+	scene.advance(14000000)
 	var recruits = scene.sim.snapshot().filter(func(row): return row[4] == 1 and row[0] > 6)
 	assert(recruits.size() == 1)
 	assert(Vector2(recruits[0][2],recruits[0][3]).distance_to(Vector2(3,0)) < 0.1)

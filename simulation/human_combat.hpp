@@ -26,6 +26,8 @@ struct Stats {
     int crushing = 2, fire = 2;
     DamageType type = DamageType::Slashing;
     bool missile = false;
+    int speed = 15; // hundredths per tick
+    int sight100 = 1000;
     bool operator==(const Stats&) const = default;
 };
 
@@ -33,7 +35,7 @@ inline bool flies(Role role) {
     return role == Role::Eagle || role == Role::Pegasus || role == Role::Dragon;
 }
 
-inline Stats human_stats(Role role) {
+inline Stats base_human_stats(Role role) {
     // Reference records AHBX to ASCA. One missile tile is 75 hundredths. Cooldown
     // and speed are prototype values.
     using enum DamageType;
@@ -53,6 +55,30 @@ inline Stats human_stats(Role role) {
     // A level 1 Human hero, as observed in a WBC2 skirmish.
     if (role == Role::Hero) return {1,300,21,20,210,role,10,2,2,2,2,2,Slashing};
     return {1,150,30,20,210,role,11,3,4,2,3,3,Slashing};
+}
+
+inline Stats human_stats(Role role) {
+    auto stats = base_human_stats(role);
+    // Compress the reference speed ranks around the original Knight pace.
+    switch (role) {
+    case Role::Catapult: stats.speed = 9; break;
+    case Role::Peasant: case Role::BlackMage: case Role::WhiteMage: stats.speed = 11; break;
+    case Role::Pikeman: case Role::RedMage: stats.speed = 12; break;
+    case Role::Hero: stats.speed = 13; break;
+    case Role::Squire: case Role::Eagle: stats.speed = 14; break;
+    case Role::Knight: case Role::Dragon: break;
+    case Role::KnightLord: case Role::Sirian: stats.speed = 16; break;
+    case Role::Pegasus: stats.speed = 17; break;
+    case Role::Mercenary: stats.speed = 18; break;
+    }
+    switch (role) {
+    case Role::Knight: case Role::KnightLord: stats.sight100 = 900; break;
+    case Role::Catapult: case Role::Mercenary: stats.sight100 = 1200; break;
+    case Role::Dragon: stats.sight100 = 1400; break;
+    case Role::Eagle: stats.sight100 = 1600; break;
+    default: break;
+    }
+    return stats;
 }
 
 // Land fighters cannot strike fliers. Neither can a Catapult.

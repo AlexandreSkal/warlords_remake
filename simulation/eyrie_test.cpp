@@ -272,7 +272,7 @@ static void wall_limits() {
     assert(queued.move_group({1},0,600));
     assert(queued.build_wall({1},500,0,610,0,true)==2);
     assert(queued.waypoints(1).size()==3);
-    run(queued,40);
+    run(queued,55); // 600 hundredths at the Peasant pace of 11.
     assert(look(queued,1)->z100>500);
     run(queued,300);
     for (const auto& [id,site] : queued.sites()) assert(!site.construction);

@@ -376,7 +376,7 @@ class World {
             vision.advance(tick_);
             for (const auto& e : active)
                 if (e.stats.team == team && (e.type == "unit" || buildings.contains(e.id)))
-                    vision.reveal(position(e),e.type == "unit" ? 1000 : 1200);
+                    vision.reveal(position(e),e.type == "unit" ? e.stats.sight100 : 1200);
             for (const auto& node : nodes)
                 if (node.team == team && node.left) vision.reveal(node.location,1200);
             for (auto& node : nodes) {
@@ -817,10 +817,10 @@ class World {
     }
 
     void advance_units() {
-        constexpr int speed = 15; // hundredths per tick
         for (auto& unit : active) {
             auto order = orders.find(unit.id);
             if (order == orders.end()) continue;
+            const int speed = unit.stats.speed;
             auto& movement=order->second;
             if (movement.wait_for) {
                 if (std::any_of(orders.begin(),orders.end(),[&](const auto& entry) {
@@ -1603,6 +1603,7 @@ private:
                 for(int id:ids) if(!orders.contains(id) || !find(id) || targets.contains(id)) return false;
                 auto distance=[&](int id){return nav::distance2(position(*find(id)),lane.front());};
                 std::stable_sort(ids.begin(),ids.end(),[&](int l,int r){return distance(l)<distance(r);});
+                auto departure = waits ? 0 : tick_;
                 for(size_t i=0;i<ids.size();++i) {
                     auto path=nav::route(position(*find(ids[i])),lane.front(),terrain);
                     if(path.empty() || nav::route(lane.back(),group.slots[i],terrain).empty()) return false;
@@ -1611,8 +1612,10 @@ private:
                     plan.remaining=lane;
                     plan.remaining.pop_front();
                     plan.remaining.push_back(group.slots[i]);
-                    // Two unit diameters of headway at 15 hundredths per tick.
-                    plan.depart=(waits ? 0 : tick_)+16*i;
+                    // Give the preceding unit 240 hundredths to clear the entrance.
+                    plan.depart=departure;
+                    const int speed = find(ids[i])->stats.speed;
+                    departure += (240+speed-1)/speed;
                     if (single_a) {
                         if (waits) plan.wait_for=crossing_sequence+1;
                         else plan.crossing=crossing_sequence+1;

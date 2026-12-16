@@ -180,7 +180,31 @@ static void every_team_has_its_own_sight() {
     assert(w.attack(1,2) && !w.attack(1,4));
 }
 
+static void mixed_march_keeps_individual_pace() {
+    World w;
+    w.schedule(1,{1,"unit",0,-2,human_stats(Role::Catapult)});
+    w.schedule(1,{2,"unit",0,2,human_stats(Role::Mercenary)});
+    w.step();
+    assert(w.move_group({1,2},2400,0));
+    run(w,30);
+    assert(w.snapshot()[0].x100 < 350 && w.snapshot()[1].x100 > 480);
+}
+
+static void scouts_reveal_different_distances() {
+    for (auto [role,radius] : {std::pair{Role::Knight,9}, {Role::Peasant,10},
+            {Role::Catapult,12}, {Role::Dragon,14}, {Role::Eagle,16}}) {
+        World w;
+        w.enable_fog();
+        w.schedule(1,{1,"unit",0,0,human_stats(role)});
+        w.step();
+        assert(w.sight(1,{radius*100-50,0}) == Sight::Visible);
+        assert(w.sight(1,{radius*100+50,0}) == Sight::Unseen);
+    }
+}
+
 int main() {
+    scouts_reveal_different_distances();
+    mixed_march_keeps_individual_pace();
     every_team_has_its_own_sight();
     sites_need_explored_ground();
     aggressive_units_ignore_unseen_enemies();
