@@ -22,6 +22,31 @@ class ParseTests(unittest.TestCase):
 
 
 class IsolationTests(unittest.TestCase):
+    def test_unreadable_prefix_subdirectory_aborts_isolation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            private = Path(folder) / "private"
+            private.mkdir(mode=0)
+            try:
+                with self.assertRaises(PermissionError):
+                    play.isolate(Path(folder))
+            finally:
+                private.chmod(0o700)
+
+    def test_hard_linked_screenshot_preserves_original(self):
+        from unittest.mock import Mock, patch
+        with tempfile.TemporaryDirectory() as folder:
+            original = Path(folder) / "original"
+            original.write_bytes(b"keep")
+            (Path(folder) / "menu.png").hardlink_to(original)
+            screen = Mock()
+            window = screen.window.return_value
+            window.get_geometry.return_value = Mock(width=1, height=1)
+            window.get_image.return_value.data = bytes(4)
+            with patch.object(play, "SHOTS", Path(folder)):
+                with self.assertRaises(RuntimeError):
+                    play.Screen.shot(screen, "menu")
+            self.assertEqual(original.read_bytes(), b"keep")
+
     def test_home_links_become_private_folders(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

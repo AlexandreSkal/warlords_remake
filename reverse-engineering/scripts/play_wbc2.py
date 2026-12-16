@@ -70,7 +70,10 @@ def isolate(prefix):
     if prefix.is_symlink():
         raise RuntimeError("Wine prefix cannot be a symbolic link")
     base = prefix.resolve()
-    for directory, dirs, files in os.walk(prefix, followlinks=False):
+    def abort(error):
+        raise error
+
+    for directory, dirs, files in os.walk(prefix, followlinks=False, onerror=abort):
         for item in dirs + files:
             path = Path(directory) / item
             if not path.is_symlink():
@@ -80,6 +83,8 @@ def isolate(prefix):
             path.unlink()
             if item in dirs and path.parent != prefix / "dosdevices":
                 path.mkdir()
+            elif item in dirs:
+                dirs.remove(item)
 
 
 def private_display(text, owner):
@@ -135,10 +140,21 @@ def verify_peer(connection, leader):
         raise RuntimeError("X server does not belong to this gamescope session")
 
 
+def check_output(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return
+    if path.is_symlink() or info.st_nlink != 1:
+        raise RuntimeError("Refusing redirected output")
+
+
 def check_workspace():
     for path in (PLAY, PREFIX, SHOTS, DISPLAY_FILE, PID_FILE, PLAY / "asound.conf", PLAY / "log.txt"):
         if path.resolve() != path or not path.is_relative_to(ROOT / "reverse-engineering/extracted/play"):
             raise RuntimeError("Refusing redirected play workspace")
+    for path in (DISPLAY_FILE, PID_FILE, PLAY / "asound.conf", PLAY / "log.txt"):
+        check_output(path)
 
 
 def start():
@@ -150,6 +166,7 @@ def start():
     SHOTS.mkdir(parents=True, exist_ok=True)
     (PLAY / "asound.conf").write_text("pcm.!default { type null }\nctl.!default { type null }\n")
     env = environment()
+    PREFIX.mkdir(exist_ok=True)
     isolate(PREFIX)
     if not (PREFIX / "system.reg").is_file():
         subprocess.run(["wineboot", "-i"], env=env, check=True, capture_output=True)
@@ -261,8 +278,7 @@ class Screen:
         size = window.get_geometry()
         pixels = window.get_image(0, 0, size.width, size.height, self.X.ZPixmap, 0xFFFFFFFF)
         path = SHOTS / f"{label}.png"
-        if path.is_symlink():
-            raise RuntimeError("Refusing redirected screenshot")
+        check_output(path)
         Image.frombytes("RGB", (size.width, size.height), pixels.data, "raw", "BGRX").save(path)
         print(path)
 
