@@ -24,6 +24,7 @@ func _initialize():
 	briefly_seen_buildings_are_named()
 	terrain_is_discovered()
 	stock_goes_stale()
+	lost_mine()
 	memories_stay_still()
 	quit()
 
@@ -139,3 +140,24 @@ func memories_stay_still():
 	scene.camera.position = start
 	scene.advance(5000000)
 	assert(scene.actors.get_node("2").position.x > 10)
+
+func lost_mine():
+	scene.reset()
+	var data = {"version":1,"fog":true,"enemy_attack_tick":9000,
+		"deposits":[{"kind":"gold","x":0,"z":0,"amount":100,"team":1}],
+		"entities":[
+			{"id":2,"type":"unit","name":"Hero","tick":1,"x":-16,"z":0},
+			{"id":4,"type":"palace","tick":1,"x":4,"z":0,"team":2}]}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	var mine = scene.economy.deposits[0]
+	assert(mine.get_meta("team") == 1)
+	var stock = mine.get_node("Stock").text.get_slice("\n",0)
+	scene.advance(22000000)
+	assert(scene.sim.deposits()[0][5] == 2 and scene.fog.state_at(mine.position) == 1)
+	assert(mine.visible and not mine.get_node("Banner").visible)
+	assert(mine.get_node("Stock").text == stock)
+	scene.select([scene.actors.get_node("2")])
+	click(MOUSE_BUTTON_RIGHT,scene.camera.unproject_position(mine.position + Vector3.UP*0.4))
+	assert(scene.economy.status.text == "Converting the gold mine")
