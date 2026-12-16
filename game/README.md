@@ -65,7 +65,13 @@ before changing simulation rules.
 - Pan with WASD or the arrow keys. Scroll to zoom. Enter resets the demo.
 - Unseen ground is black. Explored ground is grey and keeps terrain, deposits and
   enemy buildings as last seen. Enemy troops show only in sight of your units or buildings.
-- Click the minimap below the match timer to center the camera.
+- Click the minimap below the match timer to center the camera. Right-click it
+  to move the selection there.
+- Ctrl plus a digit saves the selected units or building as a group. Shift plus
+  the digit adds to it. The digit selects the group and a double press centers
+  the camera. Saved groups appear above the command panel and can be clicked.
+  With a barracks or shrine selected, 2 through 5 recruit instead.
+- Press the period key or the Idle button to find the next idle Peasant.
 
 The bottom command panel shows total selection health and available actions.
 Select a Palace for upgrades, a production building for its recruits, or a

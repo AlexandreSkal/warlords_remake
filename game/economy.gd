@@ -12,6 +12,7 @@ var focus := 0
 var recruit_button: Button
 var peasant_button: Button
 var upgrade_button: Button
+var idle_button: Button
 var dock = preload("res://command_panel.gd").new()
 var build_actions = []
 var modes = {}
@@ -51,6 +52,8 @@ func _ready():
 		label.add_theme_font_size_override("font_size",16)
 		row.add_child(label)
 		counters[kind] = label
+	idle_button = action_button(row,"",next_idle)
+	idle_button.tooltip_text = "Press . to find the next idle Peasant"
 	dock.setup(self,status)
 	var footer = dock.actions
 	for kind in ["barracks","shrine"]:
@@ -112,6 +115,9 @@ func refresh():
 	var wallet = map.sim.economy()
 	for kind in counters:
 		counters[kind].text = "%s  %d" % [kind.capitalize(),wallet[kind]]
+	var idle = map.sim.idle_peasants().size()
+	idle_button.visible = idle > 0
+	idle_button.text = " .  Idle  %d " % idle
 	var rows = map.sim.deposits()
 	for i in rows.size():
 		var sight = map.fog.state_at(deposits[i].position)
@@ -161,6 +167,17 @@ func builder():
 			return int(actor.name)
 	return 0
 
+func next_idle():
+	var ids = map.sim.idle_peasants()
+	if ids.is_empty():
+		status.text = "No idle Peasants"
+		return
+	var current = ids.find(builder())
+	var actor = map.actors.get_node_or_null(str(ids[(current+1) % ids.size()]))
+	if actor:
+		map.select([actor])
+		map.look_at_ground(actor.position)
+
 func begin(kind):
 	if not builder():
 		status.text = "Select a Peasant to build"
@@ -208,6 +225,7 @@ func handle(event):
 			return true
 		match event.keycode:
 			KEY_U: upgrade()
+			KEY_PERIOD: next_idle()
 			KEY_2, KEY_3, KEY_4, KEY_5:
 				advanced(event.keycode - KEY_0)
 				return true
@@ -241,6 +259,7 @@ func update_sites():
 	var sites = map.sim.sites()
 	if not sites.has(focus):
 		focus = 0
+	map.groups.refresh()
 	# Hiding a pressed Button cancels its pending release.
 	var kind = map.actors.get_node(str(focus)).get_meta("kind") if focus else ""
 	var units = map.selected
@@ -317,8 +336,14 @@ func site_at(point):
 			best = distance
 	return picked
 
+func recruiting():
+	return focus != 0 and map.actors.get_node(str(focus)).get_meta("kind") in ["barracks","shrine"]
+
 func select_site(point):
-	focus = site_at(point)
+	focus_site(site_at(point))
+
+func focus_site(id):
+	focus = id
 	status.text = "Select a unit or building" if not focus else "Training takes 3s"
 	update_sites()
 

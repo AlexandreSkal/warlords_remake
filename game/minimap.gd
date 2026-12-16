@@ -22,7 +22,7 @@ func _ready():
 	offset_right = -14
 	offset_top = 62
 	offset_bottom = 206
-	tooltip_text = "Click to move the camera"
+	tooltip_text = "Click to move the camera\nRight-click to move the selection"
 	var ground = ColorRect.new()
 	ground.name = "Ground"
 	ground.show_behind_parent = true
@@ -42,6 +42,10 @@ func _process(_delta):
 
 func map_point(world: Vector3) -> Vector2:
 	return (Vector2(world.x,world.z)/(2*HALF_MAP)+Vector2.ONE/2)*size
+
+func world_point(point: Vector2) -> Vector3:
+	var flat = (point/size-Vector2.ONE/2)*(2*HALF_MAP)
+	return Vector3(flat.x,0,flat.y)
 
 func ground_at(screen: Vector2):
 	var camera = battlefield.camera
@@ -77,15 +81,12 @@ func _draw():
 		draw_polyline(corners,Color("f6ead4"),1.5,true)
 
 func _gui_input(event):
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT:
+		accept_event()
+		if event.pressed:
+			battlefield.march(world_point(event.position))
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		accept_event()
 		if event.pressed:
-			var target = (event.position/size-Vector2.ONE/2)*(2*HALF_MAP)
-			var ground = ground_at(get_viewport_rect().size/2)
-			if ground != null:
-				var delta = Vector3(target.x-ground.x,0,target.y-ground.z)
-				var home = battlefield.home
-				var offset = battlefield.camera.position-home+delta
-				battlefield.camera.position = home+offset.clamp(Vector3(-HALF_MAP,0,-HALF_MAP),Vector3(HALF_MAP,0,HALF_MAP))
-				battlefield.position_bars()
-				queue_redraw()
+			battlefield.look_at_ground(world_point(event.position))
+			queue_redraw()

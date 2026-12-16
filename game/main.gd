@@ -8,6 +8,7 @@ var actors = Node3D.new()
 var remainder_us := 0
 var match_ui = preload("res://match_ui.gd").new()
 var economy = preload("res://economy.gd").new()
+var groups = preload("res://groups.gd").new()
 var camera: Camera3D
 var home: Vector3
 var initial_zoom: float
@@ -34,6 +35,8 @@ func _ready():
 	var minimap = preload("res://minimap.gd").new()
 	minimap.battlefield = self
 	economy.add_child(minimap)
+	groups.battlefield = self
+	economy.add_child(groups)
 	add_child(economy)
 	match_ui.name = "Match"
 	add_child(match_ui)
@@ -54,6 +57,7 @@ func reset():
 	for actor in actors.get_children():
 		actor.free()
 
+	groups.clear()
 	fog.refresh()
 	economy.visible = true
 	economy.restart()
@@ -76,6 +80,12 @@ func _process(delta):
 	if not economy.placing.is_empty():
 		economy.preview(get_viewport().get_mouse_position())
 	advance(roundi(delta * 1000000))
+
+func look_at_ground(target: Vector3):
+	var seen = economy.ground(get_viewport().get_visible_rect().size / 2)
+	var offset = camera.position - home + Vector3(target.x-seen.x,0,target.z-seen.z)
+	camera.position = home + offset.clamp(Vector3(-36,0,-36), Vector3(36,0,36))
+	position_bars()
 
 func advance(elapsed_us: int):
 	if match_ui.result.visible:
@@ -159,8 +169,10 @@ func order_move(point: Vector2):
 	if economy.resume_site(point) or economy.gather(point):
 		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
-	if target == null:
-		return
+	if target != null:
+		march(target)
+
+func march(target: Vector3):
 	var ids = []
 	for actor in selected:
 		ids.append(int(actor.name))
@@ -170,7 +182,7 @@ func order_move(point: Vector2):
 func _unhandled_input(event):
 	if match_ui.result.visible:
 		return
-	if economy.handle(event):
+	if groups.handle(event) or economy.handle(event):
 		return
 	if event is InputEventMouseMotion and dragging:
 		var area = Rect2(drag_start, event.position - drag_start).abs()
@@ -209,27 +221,31 @@ func pick_unit(point: Vector2, enemy: bool):
 	return picked
 
 func select_units(point: Vector2):
-	for actor in selected:
-		actor.get_node("Selected").visible = false
-	selected.clear()
+	var found: Array[Node3D] = []
 	var area = Rect2(drag_start, point - drag_start).abs()
 	if area.size.length() > 5:
 		for actor in actors.get_children():
 			if actor.has_node("Selected") and area.has_point(camera.unproject_position(actor.position + Vector3.UP)):
-				selected.append(actor)
+				found.append(actor)
 	else:
 		var actor = pick_unit(point, false)
 		if actor:
-			selected.append(actor)
+			found.append(actor)
+	select(found)
 	if area.size.length() <= 5 and selected.is_empty():
 		economy.select_site(point)
-	else:
-		economy.focus = 0
-		var names: Array[String] = []
-		for actor in selected:
-			names.append(actor.get_meta("role"))
-		var label = names[0] if names.size() == 1 else "%d selected" % names.size()
-		economy.status.text = label + ("  ·  Gather or build" if economy.builder() else "  ·  Military")
-		economy.update_sites()
+
+func select(units: Array):
+	economy.cancel()
+	for actor in selected:
+		actor.get_node("Selected").visible = false
+	selected.assign(units)
 	for actor in selected:
 		actor.get_node("Selected").visible = true
+	economy.focus = 0
+	var names: Array[String] = []
+	for actor in selected:
+		names.append(actor.get_meta("role"))
+	var label = names[0] if names.size() == 1 else "%d selected" % names.size()
+	economy.status.text = label + ("  ·  Gather or build" if economy.builder() else "  ·  Military")
+	economy.update_sites()

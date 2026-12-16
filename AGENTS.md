@@ -42,7 +42,7 @@ Every owner request becomes a task file in `tasks/` before work starts.
   Push at every milestone.
 
 ## Milestones
-Phase 3 starts with T072 minimap, followed by T073 fog and T074 control groups.
+Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
 
 - Reverse-engineering workspace (Ghidra + REA) — done
 - WBC2 data extraction: archives, units, buildings, spells, heroes, combat,
