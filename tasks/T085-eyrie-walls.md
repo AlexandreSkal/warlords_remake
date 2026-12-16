@@ -107,3 +107,20 @@ Palace level 3. game/verify.sh passed.
 1. simulation/world.hpp:477,529. Ground shooters and AI can abandon an airborne target over an obstacle because they route to its exact location. Find a reachable firing position within range and test this case.
 
 Blocked after exceeding two revision attempts. All three earlier findings are fixed. Optional follow-up: ignore airborne units during ground placement, account for cumulative wall costs and use integer wall geometry.
+
+Claude revision 3, 2026-12-16 (owner request, one more attempt allowed).
+simulation/eyrie_test.cpp first failed in three new cases: a blue and a red
+Squire against an Eagle over a grove, and twelve Squires where the first to
+arrive kept the rest out of range. Ground shooters now walk to the first point
+within range of a flier (`nav::search` takes a range; `chase()` in
+simulation/world.hpp serves both `engage()` and `pursue()`), and look for
+another free spot in range when theirs is taken. After a failed search a unit
+waits 20 ticks before the next one, because each covers the whole map: with an
+unreachable flier the cost fell from 36 to 1.8 ms per tick and unit. A fourth
+case, written after that change, covers the attack resuming by itself.
+game/verify.sh passed ("Simulation and desktop checks passed"). Not checked on
+screen. No independent reviewer ran on this revision yet.
+
+Known limit: around a small grove there is room for about 19 Squires in range;
+the others wait behind. T082 also changes
+world.hpp, so the second of the two to merge rebases on the other.
