@@ -326,7 +326,37 @@ static void ruins_return_only_with_stock() {
     }
 }
 
+static void an_unseen_rebuild_stays_unknown() {
+    World w;
+    w.enable_fog();
+    auto red = person(1,-2,0,Role::Hero,2);
+    red.stats.damage=600;
+    w.schedule(1,red);
+    w.add_deposit("gold",{0,0},1000);
+    w.step();
+    assert(w.attack_mine(1,0,2));
+    w.step();
+    assert(w.move_to(1,-2000,0));
+    run(w,4800);
+    assert(w.deposits()[0].hp==400 && !w.convert(1,0,2));
+    assert(w.move_to(1,-300,0));
+    run(w,200);
+    assert(w.convert(1,0,2));
+}
+
+static void multiple_attackers_share_the_approach() {
+    World w;
+    w.add_deposit("gold",{0,0},1000);
+    for(int i=1;i<=3;++i) w.schedule(1,person(i,-6-i,2*i-4,Role::Knight));
+    w.step();
+    for(int i=1;i<=3;++i) assert(w.attack_mine(i,0));
+    run(w,180);
+    assert(!w.deposits()[0].hp);
+}
+
 int main() {
+    an_unseen_rebuild_stays_unknown();
+    multiple_attackers_share_the_approach();
     ruins_return_only_with_stock();
     razing_rewards_the_destroyer();
     a_full_wallet_preserves_stock();

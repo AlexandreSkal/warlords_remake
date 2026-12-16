@@ -903,9 +903,10 @@ class World {
                 })) continue;
                 auto goal = order->second.path.back();
                 const auto* victim = targets.contains(unit.id) ? find(targets.at(unit.id)) : nullptr;
-                if (victim && shoots_up(unit,*victim)) {
+                if (mine_attacks.contains(unit.id) || (victim && shoots_up(unit,*victim))) {
                     // Any free spot in range will do, as others may have taken the planned one.
-                    auto detour = nav::search(from,position(*victim),occupied,50,512,unit.stats.range100);
+                    auto center = victim ? position(*victim) : nodes[mine_attacks.at(unit.id)].location;
+                    auto detour = nav::search(from,center,occupied,50,512,unit.stats.range100);
                     if (!detour.empty()) order->second.path = std::move(detour);
                     continue;
                 }
