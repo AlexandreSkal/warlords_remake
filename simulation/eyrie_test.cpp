@@ -110,6 +110,9 @@ static void who_reaches_the_sky() {
     w.schedule(1,{9,"unit",2,0,hawk});
     w.step();
     assert(!w.attack(1,9) && !w.attack(3,9) && w.attack(2,9) && w.attack(4,9));
+    auto moving = w;
+    assert(moving.move_group({1,3},900,0));
+    assert(!moving.queue_attack({1,3},9));
     // A mixed group sends only those who can.
     assert(w.attack_group({1,2},9));
     run(w,100);

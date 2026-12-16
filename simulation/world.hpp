@@ -1404,7 +1404,11 @@ private:
         auto* target = find(victim);
         auto* unit = ids.empty() ? nullptr : find(ids.front());
         return result == "playing" && unit && target && unit->stats.team != target->stats.team &&
-            (target->type == "unit" || buildings.contains(victim)) && knows(unit->stats.team,*target);
+            (target->type == "unit" || buildings.contains(victim)) && knows(unit->stats.team,*target) &&
+            std::any_of(ids.begin(),ids.end(),[&](int id) {
+                auto* actor = find(id);
+                return actor && actor->stats.team == unit->stats.team && reaches(actor->stats,target->stats);
+            });
     }
 
     // Put one command into effect. False when nobody can carry it out.
