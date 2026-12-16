@@ -2,7 +2,7 @@ extends MeshInstance3D
 
 # Veils the ground from the simulation's vision grid. One cell is one world unit.
 const SIDE = 72
-const GROUND = 110.0
+const GROUND = 300.0 # Reaches past the view from any corner of the map
 enum {UNSEEN, EXPLORED, VISIBLE}
 const VEIL = """
 float veil(sampler2D cells, vec2 uv) {

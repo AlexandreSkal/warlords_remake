@@ -14,7 +14,7 @@ cmp content/prototype/scene.json game/bin/scene.json
 game/smoke.sh
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
-for test in visuals/preview_test.gd scenario_test.gd controls_test.gd economy_test.gd panel_test.gd minimap_test.gd fog_test.gd groups_test.gd waypoints_test.gd crowd_test.gd match_test.gd; do
+for test in visuals/preview_test.gd scenario_test.gd controls_test.gd economy_test.gd panel_test.gd minimap_test.gd fog_test.gd groups_test.gd waypoints_test.gd camera_test.gd crowd_test.gd match_test.gd; do
     timeout 30 godot --headless --path game --script "$test" 2>&1 | tee "$log"
     if grep -q 'ERROR:' "$log"; then exit 1; fi
 done

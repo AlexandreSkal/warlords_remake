@@ -80,6 +80,7 @@ static func create(kind, enemy := false, role := "Knight"):
 			ring(root,0.66,0,1.45,Vector3.UP*1.79,"e54966" if enemy else "c187fc",6)
 		var badge = Label3D.new()
 		badge.name = "Badge"
+		badge.add_to_group("labels")
 		badge.text = kind.capitalize()
 		badge.position.y = 4.2 if kind == "palace" else 3.25
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -112,13 +113,14 @@ static func landscape(parent):
 	sun.rotation_degrees = Vector3(-52,-35,0)
 	sun.light_energy = 0.65
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 220
 	parent.add_child(sun)
 	var sky = Environment.new()
 	sky.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	sky.ambient_light_color = Color("d8e3ff")
 	sky.ambient_light_energy = 0.52
 	camera.environment = sky
-	block(parent, Vector3(110,0.2,110), Vector3.DOWN * 0.1, "739657")
+	block(parent, Vector3(300,0.2,300), Vector3.DOWN * 0.1, "739657")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 31
 	for i in 1550:

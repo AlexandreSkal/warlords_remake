@@ -64,7 +64,7 @@ func _initialize():
 	scene._process(0.5)
 	assert(camera.position.distance_to(start) > 1)
 	scene._process(10)
-	assert(camera.position.x - start.x == 36)
+	assert(is_equal_approx(camera.position.x - start.x,36))
 	Input.action_release("ui_right")
 	scene.reset()
 	assert(camera.position == start and camera.size == zoom)

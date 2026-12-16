@@ -9,7 +9,7 @@ fi
 [[ $(git -C "$sdk" rev-parse HEAD) == "$revision" ]] || { echo "Expected godot-cpp $revision" >&2; exit 1; }
 scons -C "$sdk" -j"${JOBS:-8}" build_profile="$PWD/bridge/profile.json" target=template_debug
 mkdir -p game/bin
-g++ -std=c++20 -fPIC -shared -Wl,-z,defs -I"$sdk/include" -I"$sdk/gen/include" \
+g++ -std=c++20 -O2 -fPIC -shared -Wl,-z,defs -I"$sdk/include" -I"$sdk/gen/include" \
     -I"$sdk/gdextension" -Isimulation bridge/extension.cpp \
     "$sdk/bin/libgodot-cpp.linux.template_debug.x86_64.a" -ljsoncpp -o game/bin/libwarlords.so
 cp content/prototype/scene.json game/bin/

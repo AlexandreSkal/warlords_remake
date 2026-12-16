@@ -2,6 +2,10 @@ extends Node3D
 
 const Models = preload("res://visuals/models.gd")
 const TICK_US = 50000
+# Height of the view in world units. The farthest shows the whole map.
+const ZOOM_NEAR = 10.0
+const ZOOM_START = 34.0
+const ZOOM_FAR = 62.0
 var sim = WarlordsSimulation.new()
 var fog = preload("res://fog.gd").new(sim)
 var actors = Node3D.new()
@@ -12,7 +16,6 @@ var markers = preload("res://markers.gd").new()
 var groups = preload("res://groups.gd").new()
 var camera: Camera3D
 var home: Vector3
-var initial_zoom: float
 var selected: Array[Node3D] = []
 
 var drag_start: Vector2
@@ -26,10 +29,10 @@ func _ready():
 
 	Models.landscape(self)
 	camera = get_viewport().get_camera_3d()
-	camera.size = 21
-	camera.position += Vector3(-1,0,-1)
+	camera.size = ZOOM_START
+	# Stand back so the wide view never dips below the ground.
+	camera.position += Vector3(-1,0,-1) + camera.basis.z * 80
 	home = camera.position
-	initial_zoom = camera.size
 	add_child(actors)
 	add_child(fog)
 	markers.battlefield = self
@@ -52,7 +55,7 @@ func reset():
 		get_tree().quit(1)
 		return
 	camera.position = home
-	camera.size = initial_zoom
+	camera.size = ZOOM_START
 	remainder_us = 0
 	selected.clear()
 	dragging = false
@@ -151,13 +154,18 @@ func advance(elapsed_us: int):
 		economy.visible = false
 
 func position_bars():
+	for label in get_tree().get_nodes_in_group("labels"):
+		label.pixel_size = 0.0018 * clampf(ZOOM_START / camera.size,0.6,1)
+	var scale_px = get_viewport().get_visible_rect().size.y / camera.size
 	for actor in actors.get_children():
 		var bar = actor.get_node_or_null("Health")
 		if bar and actor.has_meta("role") and actor.get_meta("role") != "":
 			var crowded = actors.get_child_count() > 25
 			bar.visible = not crowded or bar.value < bar.max_value
-			bar.size = Vector2(30,7) if crowded else Vector2(76,11)
 		if bar:
+			var small = actors.get_child_count() > 25 and not actor.has_meta("kind")
+			var width = clampf(scale_px * (1.2 if small else 2.0),12,40 if small else 76)
+			bar.size = Vector2(width,clampf(width/7,4,11))
 			var badge = actor.get_node_or_null("Badge")
 			var height = badge.position.y * actor.scale.y + 0.65 if badge else 2.1
 			var top = camera.unproject_position(actor.position + Vector3.UP * height)
@@ -218,7 +226,8 @@ func _unhandled_input(event):
 		markers.refresh()
 	elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		var scale_factor = 0.9 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 0.9
-		camera.size = clampf(camera.size * scale_factor, 6, 28)
+		camera.size = clampf(camera.size * scale_factor, ZOOM_NEAR, ZOOM_FAR)
+		position_bars()
 
 func pick_unit(point: Vector2, enemy: bool):
 	var best = INF

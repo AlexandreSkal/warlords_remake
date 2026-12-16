@@ -200,4 +200,19 @@ static void diagonal_crossing() {
     assert(false && "diagonal crossing stalled");
 }
 
-int main() { diagonal_crossing(); crossing(false,0,210); crossing(false,0,210,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
+// A whole civilization selected at once still obeys a single order.
+static void whole_army() {
+    World w;
+    std::vector<int> ids;
+    for(int i=0;i<400;++i) {
+        ids.push_back(i+1);
+        w.schedule(1,{i+1,"unit",-34+2*(i/20),-20+2*(i%20)});
+    }
+    w.step();
+    assert(w.move_group(ids,1500,0));
+    for(int tick=0;tick<900;++tick) w.step();
+    clearance(w);
+    for(const auto& e:w.snapshot()) assert(w.waypoints(e.id).empty() && e.x100>-1200);
+}
+
+int main() { whole_army(); diagonal_crossing(); crossing(false,0,210); crossing(false,0,210,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
