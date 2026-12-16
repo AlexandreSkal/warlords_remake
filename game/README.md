@@ -62,6 +62,9 @@ before changing simulation rules.
 - Hold Shift and right-click to add more points. The units visit them in order.
   Green dots mark where the selected units are going. An order without Shift
   replaces the route.
+- Select a Palace, barracks or shrine and right-click the ground or minimap to
+  plant a flag. Its recruits walk there. Peasants flagged to a deposit gather
+  from it. Right-click the building to remove the flag.
 - Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
 - Health bars follow units. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.

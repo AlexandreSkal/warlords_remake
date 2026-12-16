@@ -36,6 +36,7 @@ func _initialize():
 	await process_frame
 	scene.set_process(false)
 	shift_queues_points()
+	flags_lead_recruits()
 	quit()
 
 func shift_queues_points():
@@ -72,3 +73,47 @@ func shift_queues_points():
 	assert(dots().size() == 2)
 	scene.reset()
 	assert(dots() == [])
+
+func flags_lead_recruits():
+	start()
+	var flag = scene.markers.flag
+	assert(not flag.visible)
+	# Nothing selected: a right-click does nothing.
+	order(3,0)
+	click(screen(-6,-3,1))
+	assert(scene.economy.focus == 6 and not flag.visible)
+	order(3,0)
+	assert(flag.visible and flag.position.distance_to(Vector3(3,0,0)) < 0.05)
+	assert(scene.economy.status.text.begins_with("Recruits will gather here"))
+	# Only the selected building shows its flag.
+	pick(2)
+	assert(not flag.visible)
+	click(screen(-6,-3,1))
+	assert(flag.visible)
+	assert(scene.sim.train_peasant(6))
+	scene.advance(10000000)
+	var recruits = scene.sim.snapshot().filter(func(row): return row[4] == 1 and row[0] > 6)
+	assert(recruits.size() == 1)
+	assert(Vector2(recruits[0][2],recruits[0][3]).distance_to(Vector2(3,0)) < 0.1)
+	# The minimap moves the flag. Right-clicking the building removes it.
+	var minimap = scene.economy.get_node("Minimap")
+	click(minimap.global_position + minimap.size * Vector2(0.75,0.5),MOUSE_BUTTON_RIGHT)
+	assert(flag.position.distance_to(Vector3(18,0,0)) < 0.05)
+	order(-6,-3)
+	assert(not flag.visible)
+	assert(scene.economy.focus == 6)
+	order(3,0)
+	scene.reset()
+	assert(not flag.visible)
+	# Barracks and shrines have their own flags.
+	start()
+	assert(scene.sim.build(1,"barracks",200,-200))
+	scene.advance(50000)
+	click(screen(2,-2,0.2))
+	assert(scene.economy.focus == 8)
+	order(5,0)
+	assert(flag.visible)
+	click(screen(-6,-3,1))
+	assert(scene.economy.focus == 6 and not flag.visible)
+	# An enemy building takes no flag.
+	assert(not scene.sim.rally(7,0,0))

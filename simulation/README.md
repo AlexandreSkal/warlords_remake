@@ -41,6 +41,11 @@ ahead, or moves at once when they have none. waypoints(id) lists what is left.
 A group plans its formation again at every point. It waits up to three seconds
 for stragglers, or when its way is blocked, then goes on. Points that cannot be
 reached are skipped. Any other order makes a unit leave the route.
+
+rally(id, x100, z100) sets a flag on an owned building and clear_rally(id)
+removes it. Each recruit gets a move order to the flag when it spawns, so a
+group gathers side by side. A Peasant flagged within one unit of an explored
+deposit gathers there. With no path to the flag it stays at the exit.
 Run make -C simulation waypoints.
 
 ## Unit combat
