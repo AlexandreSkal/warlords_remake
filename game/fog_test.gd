@@ -25,6 +25,7 @@ func _initialize():
 	terrain_is_discovered()
 	stock_goes_stale()
 	lost_mine()
+	depleted_mine()
 	memories_stay_still()
 	quit()
 
@@ -161,3 +162,18 @@ func lost_mine():
 	scene.select([scene.actors.get_node("2")])
 	click(MOUSE_BUTTON_RIGHT,scene.camera.unproject_position(mine.position + Vector3.UP*0.4))
 	assert(scene.economy.status.text == "Converting the gold mine")
+
+func depleted_mine():
+	scene.reset()
+	var data = {"version":1,"fog":true,
+		"deposits":[{"kind":"gold","x":0,"z":0,"amount":2,"team":1}],
+		"entities":[{"id":2,"type":"unit","name":"Hero","tick":1,"x":-16,"z":0}]}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	var mine = scene.economy.deposits[0]
+	assert(mine.visible and mine.get_node("Banner").visible)
+	scene.advance(5000000)
+	assert(scene.sim.deposits()[0][3] == 0 and scene.fog.state_at(mine.position) == 1)
+	assert(not mine.visible)
+	assert(scene.get_node("Economy/Minimap").markers().all(func(mark): return mark.kind != "deposit"))

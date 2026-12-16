@@ -1,7 +1,7 @@
 ---
 id: T082
 title: Convert mines with a hero and staff them with Peasants
-status: changes
+status: review
 implementer: codex       # review 3 finding fixed by Claude, 2026-12-16 (owner request)
 reviewer: codex
 branch: claude/T082-mines-hero
@@ -179,3 +179,12 @@ independent reviewer ran on this revision yet.
 Clean 7e3ee31 passed game/verify.sh, Hub unit (119), e2e (119 twice),
 content validation and encoding. Windowed Godot showed conversion progress,
 staffing and loss of ownership in fog.
+
+### Revision 4 (Codex)
+
+game/fog_test.gd:178 failed at assert(not mine.visible) for an isolated
+mine after its last payout. simulation/world.hpp now records depletion for
+the owner. bridge/extension.cpp exposes the player's knowledge to
+game/economy.gd, which hides the exhausted mine and its minimap marker.
+game/verify.sh passed including both map assertions. Hub unit and e2e
+passed, content validation reported no errors.

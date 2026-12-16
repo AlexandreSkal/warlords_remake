@@ -268,6 +268,7 @@ class World {
             node.left -= paid;
             stock[node.team][node.kind] += paid;
             if (node.left) continue;
+            node.seen_empty.insert(node.team); // Its owner loses vision on this tick.
             // The ground is free again, so the Peasants step out around it.
             for (auto& worker : node.inside) {
                 auto free = nav::formation(node.location,0,false,obstacles(-1));
