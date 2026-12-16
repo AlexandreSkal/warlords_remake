@@ -4,7 +4,7 @@ Handoff log for agents (Claude Code, Codex). Read this after `AGENTS.md` at
 the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
-## Current state (2026-12-15)
+## Current state (2026-12-16)
 
 - **GitHub origin** (2026-12-14): Warlords history is published at
   https://github.com/AlexandreSkal/warlords_remake. The gaming PC tracks
@@ -27,6 +27,7 @@ a task or milestone finishes. Newest entries first.
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
 - **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T080, T083.
+  Blocked after review: T081 and T085. T082, T084 and T086–T088 await dependencies.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports gathering four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only gathering and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
@@ -119,8 +120,7 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 Handed over to Codex on 2026-12-15 (the owner is saving Claude tokens). Each
 task file says what is left. Use the existing worktrees and branches:
 
-1. **T081** script that plays WBC2, with notes: nearly done. Left: README and
-   AGENTS mentions, review, merge. Branch `claude/T081-play-wbc2`.
+1. **T081** blocked after review 3. Protect hard-linked output files and fail on unreadable prefix directories. Implementation remains on `claude/T081-play-wbc2`.
 2. **T082** leveled mines and the Hero: about two thirds done. Six files in
    `game/` hold conflict markers and two simulation suites fail. Branch
    `claude/T082-mines-hero`.
