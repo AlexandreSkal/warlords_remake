@@ -1,7 +1,7 @@
 ---
 id: T082
 title: Convert mines with a hero and staff them with Peasants
-status: review
+status: changes
 implementer: codex       # review 3 finding fixed by Claude, 2026-12-16 (owner request)
 reviewer: codex
 branch: claude/T082-mines-hero
@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 4
-attempts: 3
+attempts: 4
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -168,3 +168,14 @@ nothing left in reach now ends on the spot.
 game/verify.sh passed ("Simulation and desktop checks passed"). The Hub gates
 were not rerun, and nothing was checked on screen after this change. No
 independent reviewer ran on this revision yet.
+
+### Reviewer (Codex) 4
+
+1. simulation/world.hpp:378 and game/economy.gd:139-147 lose sight before
+   recording depletion of an isolated owned mine. Remember exhaustion for
+   the owner and remove its stale flag and stock from both maps without
+   leaking depletion to opponents.
+
+Clean 7e3ee31 passed game/verify.sh, Hub unit (119), e2e (119 twice),
+content validation and encoding. Windowed Godot showed conversion progress,
+staffing and loss of ownership in fog.
