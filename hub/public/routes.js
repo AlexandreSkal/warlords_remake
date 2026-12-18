@@ -22,6 +22,8 @@ export const routes = [
     ({ article }, search) => '/guide' + (article ? '/' + article : '') + search],
   ['legacy-tasks', /^\/tasks(?:\/(?<task>T\d+))?\/?$/,
     ({ task }, search) => '/production/tasks' + (task ? '/' + task : '') + search],
+  ['reference-aoe2-ui', /^\/reference\/aoe2\/ui\/?$/],
+  ['reference-aoe2', /^\/reference\/aoe2(?:\/(?<section>units|buildings|techs|civs)(?:\/(?<id>[a-z0-9-]+))?)?\/?$/],
   ['reference-ui', /^\/reference\/ui\/?$/],
   ['reference', /^\/reference(?:\/(?<dataset>[a-z0-9-]+)(?:\/(?<index>\d+))?)?\/?$/],
   ['reference-record', /^\/reference\/(?<dataset>[a-z0-9-]+)\/(?<key>[A-Za-z0-9-]+(?:\/[a-z0-9-]+)?)\/?$/],

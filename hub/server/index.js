@@ -28,6 +28,7 @@ import { contentFilesRoute, readContentFile } from './content-files.js';
 import { editablePath } from '../public/editable.js';
 import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
+import { aoe2Sections, loadAoe2, loadAoe2Overview, loadAoe2Ui, serveAoe2Asset } from './aoe2.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -39,6 +40,7 @@ const feedback = join(content, 'feedback');
 const reference = resolve(process.env.HUB_REFERENCE_DIR || join(hub, '../reverse-engineering/extracted'));
 const modelRoot = join(content, 'models');
 const uiNotes = join(hub, '../reverse-engineering/notes/wbc2-ui.json');
+const aoe2UiNotes = join(hub, '../reverse-engineering/notes/aoe2-ui.json');
 const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
 const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
@@ -541,6 +543,14 @@ createServer({ requireHostHeader: false }, async (request, response) => {
       }
       if (pathname === '/api/reference/ui') return json(response, 200, await loadUiReference(uiNotes, reference));
       if (pathname.startsWith('/reference-assets/ui/')) return await serveUiAsset(response, pathname, { reference, serve, json });
+      if (pathname === '/api/reference/aoe2') return json(response, 200, await loadAoe2Overview(reference));
+      if (pathname === '/api/reference/aoe2/ui') return json(response, 200, await loadAoe2Ui(aoe2UiNotes, uiNotes, reference));
+      if (pathname.startsWith('/api/reference/aoe2/')) {
+        const section = pathname.slice('/api/reference/aoe2/'.length);
+        if (!Object.hasOwn(aoe2Sections, section)) return json(response, 404, { error: 'Unknown AoE2 section' });
+        return json(response, 200, await loadAoe2(reference, section));
+      }
+      if (pathname.startsWith('/reference-assets/aoe2/')) return await serveAoe2Asset(response, pathname, { reference, serve, json });
       if (pathname.startsWith('/api/reference/')) {
         const manualDetail = /^\/api\/reference\/manual\/(\d+)$/.exec(pathname);
         const result = manualDetail

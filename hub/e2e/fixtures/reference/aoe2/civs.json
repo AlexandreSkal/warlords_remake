@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1,
+  "name": "Britons",
+  "key": "britons",
+  "hud_style": "West",
+  "era": "base",
+  "summary": "Foot Archer civilization",
+  "description": "Foot Archer civilization\n\n• Shepherds work +25% faster",
+  "unique_units": [
+   "Longbowman",
+   "Elite Longbowman"
+  ],
+  "unique_techs": [
+   "Yeomen",
+   "Warwolf"
+  ],
+  "icon": "icons/civs/britons.png"
+ }
+]

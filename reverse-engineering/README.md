@@ -98,3 +98,38 @@ python reverse-engineering/scripts/play_wbc2.py stop
 The script uses a private headless display. Its prefix, logs, saves and
 screenshots live under `reverse-engineering/extracted/play/`. See
 [gameplay observations](notes/gameplay.md) for mine and worker measurements.
+
+## Second reference: Age of Empires II DE
+
+Age of Empires II: Definitive Edition (Steam app 813780) is installed on
+pc-gamer at `~/.local/share/Steam/steamapps/common/AoE2DE`. It is studied
+read-only, like WBC2: never write to the install, never launch it from a
+script (it needs Steam and a login). Findings: `notes/aoe2.md`; the HUD
+regions shown in the Hub: `notes/aoe2-ui.json`.
+
+Inventory of what the extractor reads:
+
+| Install path | Contents |
+|---|---|
+| `resources/_common/dat/empires2_x2_p1.dat` | Genie data file (version `VER 8.9`): units, buildings, techs, civs |
+| `resources/_common/dat/civilizations.json`, `CivTechTrees/*.json` | civilisation list, per-civ tech tree (age, building, availability) |
+| `resources/en/strings/key-value/key-value-strings-utf8.txt` | English strings (`<id> "<text>"`) |
+| `widgetui/*.json`, `widgetui/materials.json` | in-game HUD layout at 3840x2160 and the textures of each widget |
+| `widgetui/textures/ingame/{units,buildings,tech,panels}/` | command icons (DDS) and HUD panel art (PNG) |
+
+The `.dat` file is parsed with `genieutils-py` (pinned 0.1.2) in a project
+venv that sees system Pillow; `.venv/` is ignored by git:
+
+```bash
+python3 -m venv --system-site-packages reverse-engineering/.venv
+reverse-engineering/.venv/bin/pip install genieutils-py==0.1.2
+reverse-engineering/.venv/bin/python reverse-engineering/scripts/extract_aoe2.py   # ~40 s
+(cd reverse-engineering/scripts && python3 -m unittest test_aoe2)
+```
+
+Output in `extracted/aoe2/` (ignored by git): `units.json`,
+`buildings.json`, `techs.json`, `civs.json`, `index.json` (counts, data
+version, Steam build), `icons/{units,buildings,techs,civs}/` (96 px PNG)
+and `ui/` (`hud.png` rebuilt from the layout files, `layout.json` with every
+widget box, panel textures). `--install`, `--out` and `--no-art` change the
+defaults. The Hub reads this folder (`/reference/aoe2`).

@@ -1,0 +1,26 @@
+{
+  "Collection": {
+    "Name": "CommandPanel",
+    "ViewPort": { "xorigin": 0, "yorigin": 2159, "width": 2246, "height": 413, "alignment": "BottomLeft" },
+    "xopen": 2404,
+    "Widgets": [
+      { "Widget": { "Type": "Base", "Name": "BackgroundRight",
+        "ViewPort": { "xorigin": 0, "yorigin": 0, "width": 1888, "height": 413, "alignment": "TopRight" },
+        "ChildWidgets": [
+          { "Widget": { "Name": "Portrait", "Type": "CommandButton",
+            "ViewPort": { "xorigin": 60, "yorigin": 60, "width": 120, "height": 120, "alignment": "TopLeft" } } }
+        ] } },
+      { "Widget": { "Type": "Base", "Name": "BackgroundLeft",
+        "ViewPort": { "xorigin": 0, "yorigin": 0, "width": 660, "height": 413, "alignment": "TopLeft" },
+        "ChildWidgets": [
+          { "Widget": { "Name": "Buttons", "Type": "Anchor", "Anchor": { "xorigin": 45, "yorigin": 90 },
+            "ChildWidgets": [
+              { "Widget": { "Name": "Button11", "Type": "CommandButton",
+                "ViewPort": { "xorigin": 0, "yorigin": 0, "width": 80, "height": 80, "alignment": "TopLeft" } } },
+              { "Widget": { "Name": "Wood", "Type": "Base",
+                "ViewPort": { "xorigin": 100, "yorigin": 100, "width": 84, "height": 84, "alignment": "CentreCentre" } } }
+            ] } }
+        ] } }
+    ]
+  }
+}

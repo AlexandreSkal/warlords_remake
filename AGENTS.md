@@ -55,6 +55,8 @@ Balance plan (T098-T107, 2026-12-18) is done: Hub Balance/Mechanics/Attributes,
 simulation reads them, match start, F1-F9 actions, day/night, grid, elevation.
 
 - Reverse-engineering workspace (Ghidra + REA) — done
+- AoE2 DE reference (T116): read-only extraction from the Steam install into
+  `reverse-engineering/extracted/aoe2/` — done
 - WBC2 data extraction: archives, units, buildings, spells, heroes, combat,
   sprites — done (open points in the notes)
 - Hub v1 with reference data and file-based feedback — done

@@ -24,9 +24,10 @@ export const test = base.extend({
       if (comparisonsFixture) {
         await cp(join(fixtures, comparisonsFixture), join(root, 'reverse-engineering', 'comparisons.json'));
       }
-      // The UI reference reads its hand-written regions from the committed notes.
-      await cp(join(hub, '../reverse-engineering/notes/wbc2-ui.json'),
-        join(root, 'reverse-engineering', 'notes', 'wbc2-ui.json'));
+      // The UI references read their hand-written regions from the committed notes.
+      for (const notes of ['wbc2-ui.json', 'aoe2-ui.json']) {
+        await cp(join(hub, '../reverse-engineering/notes', notes), join(root, 'reverse-engineering', 'notes', notes));
+      }
       // The Update hook resolves its log directory from the server module's location.
       const isolatedHub = join(root, 'hub');
       await Promise.all(['server', 'public', 'node_modules/three', 'package.json'].map(path =>

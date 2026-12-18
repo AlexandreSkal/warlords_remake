@@ -1,0 +1,63 @@
+{
+  "format": "warlords-aoe2-ui",
+  "version": 1,
+  "screen": { "width": 3840, "height": 2160 },
+  "observed": "Not observed in play. Boxes come from the game's own HUD layout files (widgetui/*.json, 3840x2160 design size) read by extract_aoe2.py; the picture is rebuilt from those files and the panel textures, with a Britons Town Center selected as the example. Boxes marked approximate are placed by the game at run time and need a screenshot to confirm. Game build 26272505 (Steam).",
+  "screens": [
+    {
+      "id": "hud",
+      "title": "In-game HUD, Town Center selected",
+      "image": "hud.png",
+      "sprites": ["resource-panel.png", "menu-panel.png", "command-panel-collapsed.png", "single-selection-panel.png", "map-panel.png"],
+      "notes": "Four corner panels and an open centre. Top left: resources, population, idle villager and age. Top right: menu buttons. Bottom left: the 5x3 command grid. Bottom centre-left: the selection panel, which slides out from behind the command grid. Bottom right: the minimap with four buttons on its corners. The middle of the bottom edge is game world, not panel.",
+      "regions": [
+        { "id": "resources", "label": "Resource bar", "box": [15, 15, 795, 84], "source": "widgetui", "text": "Wood, food, gold and stone stockpiles, each with the number of villagers gathering it under its icon (resourcepanel.json)." },
+        { "id": "population", "label": "Population", "box": [813, 15, 227, 84], "source": "widgetui", "text": "Current / housing cap; villager count under the icon. Flashes when housed." },
+        { "id": "idle-villager", "label": "Idle villager button", "box": [1045, 22, 70, 70], "source": "widgetui", "text": "Cycles through idle villagers; shows how many there are." },
+        { "id": "age", "label": "Age and age-up progress", "box": [1130, 1, 498, 122], "source": "widgetui", "text": "Age shield (Dark Age shown) and a progress bar with the age name while researching the next age." },
+        { "id": "menu", "label": "Menu buttons", "box": [3198, 4, 591, 104], "source": "widgetui", "text": "Tech tree, objectives, chat, diplomacy, settings and game menu (menupanel.json)." },
+        { "id": "notifications", "label": "Event and chat messages", "box": [40, 305, 600, 800], "source": "widgetui", "text": "Event log above, chat below, on the left edge under the resource bar (notificationpanel.json)." },
+        { "id": "game-notification", "label": "Game notification banner", "box": [1140, 110, 520, 100], "source": "widgetui", "text": "Player defeated, objective changed: a banner near the top centre (GameNotificationPanel.json)." },
+        { "id": "objectives", "label": "Objectives panel", "box": [3340, 275, 480, 800], "source": "widgetui", "text": "Opened from the menu; lists scenario objectives on the right edge." },
+        { "id": "commands", "label": "Command grid", "box": [45, 1836, 456, 268], "source": "widgetui", "text": "Fifteen 80 px buttons, five per row, three rows. A Town Center shows Villager, Loom, Wheelbarrow, Town Watch and Feudal Age at the button ids of the data file. Buttons have hot keys (dat/hotkeys.json)." },
+        { "id": "selection", "label": "Selection panel", "box": [560, 1746, 1324, 413], "source": "widgetui", "text": "Single selection: name, portrait, hit points, stats, owner. Collapses behind the command grid (xclosed/xopen in commandpanel.json)." },
+        { "id": "name", "label": "Selected name", "box": [584, 1839, 500, 42], "source": "widgetui", "text": "Name of the selected unit or building." },
+        { "id": "owner", "label": "Owner and civilisation", "box": [906, 1840, 800, 40], "source": "widgetui", "text": "Player name and civilisation, right-aligned; stance below it." },
+        { "id": "portrait", "label": "Portrait", "box": [586, 1876, 120, 120], "source": "widgetui", "text": "Icon of the selection; a command button (click to centre)." },
+        { "id": "hit-points", "label": "Hit points", "box": [581, 1998, 200, 63], "source": "widgetui", "text": "Health bar under the portrait (plus a charge bar for some units) and current/maximum HP." },
+        { "id": "stats", "label": "Stats", "box": [716, 1876, 560, 240], "source": "approximate", "text": "Attack, armour, pierce armour, range, speed, garrison and resources carried. All icons share one origin in the file and are laid out at run time." },
+        { "id": "production", "label": "Production progress", "box": [926, 1951, 280, 20], "source": "widgetui", "text": "Progress of the unit or technology being made." },
+        { "id": "queue", "label": "Production queue", "box": [716, 1876, 1100, 282], "source": "approximate", "text": "Queued units and technologies; the QueueButtons anchor has no fixed size, the game places the icons at run time." },
+        { "id": "group", "label": "Multiple selection grid", "box": [1026, 1838, 480, 320], "source": "widgetui", "text": "With a group selected: up to 21 80 px unit buttons that replace the single-selection details." },
+        { "id": "minimap", "label": "Minimap", "box": [3091, 1762, 720, 398], "source": "widgetui", "text": "Diamond-shaped map view in the bottom-right panel." },
+        { "id": "flare", "label": "Signal flare", "box": [3130, 1840, 69, 69], "source": "widgetui", "text": "Top-left corner button of the minimap." },
+        { "id": "player-stats", "label": "Player statistics", "box": [3720, 1840, 69, 69], "source": "widgetui", "text": "Top-right corner button: score and statistics overlay." },
+        { "id": "minimap-colour", "label": "Minimap colours", "box": [3130, 2030, 69, 69], "source": "widgetui", "text": "Bottom-left corner button: colour mode." },
+        { "id": "minimap-filter", "label": "Minimap filter", "box": [3720, 2030, 69, 69], "source": "widgetui", "text": "Bottom-right corner button: show combat, economy or all." }
+      ]
+    }
+  ],
+  "compare": [
+    { "topic": "Resources", "wbc2": "hud-hero/resources", "aoe2": "resources", "note": "WBC2: a short counter top right. AoE2: four resources with gatherer counts top left." },
+    { "topic": "Population and army", "wbc2": "hud-hero/army", "aoe2": "population", "note": "WBC2 shows army size top left; AoE2 shows population / cap." },
+    { "topic": "Idle workers", "wbc2": null, "aoe2": "idle-villager", "note": "No idle-worker button in WBC2." },
+    { "topic": "Minimap", "wbc2": "hud-hero/minimap", "aoe2": "minimap", "note": "WBC2: small square bottom left of centre. AoE2: wide diamond bottom right with four mode buttons." },
+    { "topic": "Selection details", "wbc2": "hud-hero/info", "aoe2": "selection", "note": "Both put the selected unit's stats at the bottom centre." },
+    { "topic": "Portrait", "wbc2": "hud-hero/portrait", "aoe2": "portrait", "note": "WBC2 has a large hero portrait; AoE2 a 120 px icon inside the selection panel." },
+    { "topic": "Commands", "wbc2": "hud-hero/commands", "aoe2": "commands", "note": "WBC2: a 3x3-like block right of centre. AoE2: a 5x3 grid bottom left." },
+    { "topic": "Production queue", "wbc2": "hud-production-queue/queue", "aoe2": "queue", "note": "Both show the queue inside the selection panel when a building is selected." },
+    { "topic": "Messages", "wbc2": "hud-hero/message-bar", "aoe2": "notifications", "note": "WBC2: one bar at the top centre. AoE2: event and chat log on the left edge plus a top-centre banner." },
+    { "topic": "Group selection", "wbc2": "hud-group/group", "aoe2": "group", "note": "WBC2: a row of small portraits. AoE2: a grid of up to 21 unit buttons." },
+    { "topic": "Game menu", "wbc2": null, "aoe2": "menu", "note": "AoE2 keeps six menu buttons top right; WBC2 opens its menu from a key." }
+  ],
+  "captures": [
+    "In-game HUD with a Town Center selected, 1920x1080, UI scale 100%, Dark Age (confirms resource bar, command grid, selection panel).",
+    "Town Center training three villagers (production queue and progress bar).",
+    "A group of 20+ mixed units selected (multiple selection grid and control-group buttons).",
+    "A single archer selected (stats row: attack, armour, range, speed).",
+    "Minimap with the four corner buttons hovered one by one (tooltips).",
+    "Palisade wall and a gate being placed, and a gate selected (lock/unlock commands).",
+    "Tech tree screen (menu button top right) for one civilisation.",
+    "Chat open and an event message on the left edge."
+  ]
+}

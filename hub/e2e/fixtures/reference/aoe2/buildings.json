@@ -1,0 +1,31 @@
+[
+ {
+  "id": 87,
+  "name": "Archery Range",
+  "internal_name": "ARRG",
+  "age": "Feudal Age",
+  "hp": 1500,
+  "attack": null,
+  "range": null,
+  "melee_armor": 1,
+  "pierce_armor": 10,
+  "line_of_sight": 6,
+  "garrison": 0,
+  "size": "3 × 3",
+  "cost": {
+   "wood": 175
+  },
+  "build_time": 50,
+  "built_by": "Villager",
+  "armors": {
+   "Base Melee": 1
+  },
+  "civs": [
+   "Britons",
+   "Franks"
+  ],
+  "in_tech_tree": true,
+  "description": "Trains archers.",
+  "icon_id": 0
+ }
+]

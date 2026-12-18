@@ -226,6 +226,27 @@ empty state.
 - `GET /reference-assets/ui/<name>.png` and
   `/reference-assets/ui/sprites/<name>.png` serve those images.
 
+### AoE2 reference
+
+`/reference/aoe2` (menu **Reference: AoE2**) is the Age of Empires II DE
+reference beside WBC2: units (filter by class, age, civilisation), buildings,
+technologies, civilisations, a detail page per record, and
+`/reference/aoe2/ui`, the HUD with numbered regions and a side-by-side WBC2
+comparison. Rows, icons and the HUD picture come from `<reference>/aoe2/`,
+built by `reverse-engineering/scripts/extract_aoe2.py` (see
+`reverse-engineering/README.md`); regions, the comparison and the list of
+screenshots to capture are hand-written in
+`../reverse-engineering/notes/aoe2-ui.json`. Missing data shows an empty state.
+
+- `GET /api/reference/aoe2` returns `{ manifest, missing, sections }`.
+- `GET /api/reference/aoe2/<units|buildings|techs|civs>` returns
+  `{ rows, missing, manifest }`; `icon` is an asset URL or null.
+- `GET /api/reference/aoe2/ui` returns `{ observed, screen, screens, compare,
+  captures, wbc2, missing }`.
+- `GET /reference-assets/aoe2/ui/<name>.png` and
+  `/reference-assets/aoe2/icons/<units|buildings|techs|civs>/<name>.png`
+  serve the images.
+
 ### Reference pairings
 
 The Hub stores pairings in `../reverse-engineering/comparisons.json`.
