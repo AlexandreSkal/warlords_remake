@@ -83,7 +83,7 @@ export function editForm(path) {
   if (!target) return Object.assign(section, { textContent: 'This file cannot be edited from the Hub.' });
   const kind = editableKinds[target.kind];
   const status = el('p', { role: 'status', class: 'edit-status' });
-  const summary = el('div', { role: 'alert', class: 'edit-errors' });
+  const summary = el('div', { 'aria-live': 'polite', class: 'edit-errors' });
   let sha256 = null;
   let draft = null;
 
@@ -124,6 +124,8 @@ export function editForm(path) {
       return;
     }
     status.textContent = 'Saving…';
+    const button = event.target.querySelector('button[type="submit"]');
+    button.disabled = true;
     let response;
     let result = {};
     try {
@@ -135,6 +137,8 @@ export function editForm(path) {
     } catch {
       status.textContent = 'Not saved: the Hub did not answer. Your draft is kept.';
       return;
+    } finally {
+      button.disabled = false;
     }
     if (response.ok) {
       sha256 = result.sha256;

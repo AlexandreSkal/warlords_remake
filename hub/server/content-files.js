@@ -107,10 +107,19 @@ async function writeAtomically(directory, file, data, beforeReplace, create) {
   }
 }
 
+const backupLimit = Number.parseInt(process.env.HUB_BACKUP_LIMIT ?? '', 10) > 0
+  ? Number.parseInt(process.env.HUB_BACKUP_LIMIT, 10) : 1000;
+let backupSequence = 0;
+
+// Copies the previous file, then drops the oldest copies past the limit so
+// saves from the LAN cannot fill the disk.
 async function backup(backups, path, data) {
   await mkdir(backups, { recursive: true, mode: 0o700 });
-  const name = new Date().toISOString().replaceAll(':', '-') + '-' + randomUUID() + '-' + path.replaceAll('/', '__');
+  const name = new Date().toISOString().replaceAll(':', '-') + '-' +
+    String(++backupSequence).padStart(9, '0') + '-' + randomUUID().slice(0, 8) + '-' + path.replaceAll('/', '__');
   await writeFile(join(backups, name), data, { flag: 'wx', mode: 0o600 });
+  const copies = (await readdir(backups)).filter(file => /^\d{4}-\d\d-\d\dT.*\.json$/.test(file)).sort();
+  await Promise.all(copies.slice(0, -backupLimit).map(file => unlink(join(backups, file)).catch(() => {})));
 }
 
 export async function saveContentFile(content, backups, input) {

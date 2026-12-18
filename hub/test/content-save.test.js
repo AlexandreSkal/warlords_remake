@@ -16,7 +16,7 @@ const mechanic = {
 };
 const original = JSON.stringify(mechanic, null, 2) + '\n';
 
-async function startHub(t) {
+async function startHub(t, env = {}) {
   const root = await mkdtemp(join(tmpdir(), 'warlords-save-'));
   const content = join(root, 'content');
   const backups = join(root, 'backups');
@@ -26,7 +26,7 @@ async function startHub(t) {
   await writeFile(join(content, 'mechanics', 'conversion.json'), original);
   await writeFile(join(content, 'races', 'humans', 'race.json'), '{"name":"Humans"}');
   const server = spawn(process.execPath, [fileURLToPath(new URL('../server/index.js', import.meta.url))], {
-    env: { ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0', HUB_CONTENT_DIR: content, HUB_BACKUP_DIR: backups },
+    env: { ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0', HUB_CONTENT_DIR: content, HUB_BACKUP_DIR: backups, ...env },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   const lines = createInterface({ input: server.stdout });
@@ -161,4 +161,18 @@ test('comments can target editable files and their fields', async t => {
   assert.equal((await comment({ path: 'mechanics/conversion.json', field: null })).status, 201);
   assert.equal((await comment({ path: 'mechanics/conversion.json', field: 'missing' })).status, 400);
   assert.equal((await comment({ path: 'mechanics/absent.json', field: null })).status, 400);
+});
+
+test('the backup folder keeps only the newest copies', async t => {
+  const { backups, save } = await startHub(t, { HUB_BACKUP_LIMIT: '2' });
+  let current = original;
+  for (const status of ['accepted', 'implemented', 'verified']) {
+    const document = { ...mechanic, status };
+    const response = await save({ path: 'mechanics/conversion.json', sha256: sha256(current), document });
+    assert.equal(response.status, 200);
+    current = JSON.stringify(document, null, 2) + '\n';
+  }
+  const kept = (await readdir(backups)).sort();
+  assert.equal(kept.length, 2);
+  assert.match(await readFile(join(backups, kept[1]), 'utf8'), /"status": "implemented"/);
 });

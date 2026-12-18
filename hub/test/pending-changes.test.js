@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, symlink, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -32,15 +32,19 @@ test('pending changes list content files changed since the last commit, with a d
   await unlink(join(content, 'races/humans/race.json'));
   await write('README.md', 'changed outside content\n');
   await write('content/feedback/new.json', '{}\n');
+  await write('secret.txt', 'outside secret\n');
+  await symlink(join(root, 'secret.txt'), join(content, 'leak.json'));
 
   const { available, files } = await pendingChanges(content);
   assert.equal(available, true);
   assert.deepEqual(files.map(({ path, status }) => [path, status]), [
     ['attributes/command.json', 'added'],
+    ['leak.json', 'added'],
     ['mechanics/conversion.json', 'modified'],
     ['races/humans/race.json', 'deleted'],
   ]);
-  const [added, modified, deleted] = files;
+  const [added, leak, modified, deleted] = files;
+  assert.doesNotMatch(leak.diff, /outside secret/);
   assert.match(modified.diff, /^- {2}"status": "proposed"$/m);
   assert.match(modified.diff, /^\+ {2}"status": "accepted"$/m);
   assert.match(added.diff, /^\+\{"name":"Command"\}$/m);

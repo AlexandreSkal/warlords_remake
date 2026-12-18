@@ -148,7 +148,8 @@ directory); `npm run validate-content` checks these folders too.
   the value read, or `null` to create a new file. The server answers 409
   when the file changed since it was read, checks again right before the
   atomic rename, and copies the previous file into `backups/` (gitignored;
-  `HUB_BACKUP_DIR` overrides it). Invalid documents get 400 with `errors`;
+  `HUB_BACKUP_DIR` overrides it). The newest 1,000 copies are kept
+  (`HUB_BACKUP_LIMIT`). Invalid documents get 400 with `errors`;
   bodies over 256 KiB get 413. Only the three folders are writable, and
   symbolic links in them are refused.
 

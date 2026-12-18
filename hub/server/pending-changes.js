@@ -1,7 +1,8 @@
 // Files under content/ that differ from the last commit, with a diff, for the
 // Pending changes page. Hub edits stay uncommitted until an agent reviews them.
 import { execFile } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { open } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
@@ -24,10 +25,23 @@ function cap(diff) {
 }
 
 async function untrackedDiff(content, path) {
-  const data = await readFile(join(content, path)).catch(() => null);
-  if (data === null) return '';
+  // Read only what the page shows; untracked files can be large models.
+  let data;
+  try {
+    // Git lists a symbolic link as one file; do not follow it out of content/.
+    const handle = await open(join(content, path), constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+    try {
+      const buffer = Buffer.alloc(diffLimit + 1);
+      const { bytesRead } = await handle.read(buffer, 0, buffer.length, 0);
+      data = buffer.subarray(0, bytesRead);
+    } finally {
+      await handle.close();
+    }
+  } catch {
+    return '';
+  }
   if (data.includes(0)) return 'Binary file ' + path + '\n';
-  const text = data.subarray(0, diffLimit + 1).toString('utf8');
+  const text = data.toString('utf8');
   const lines = text.split('\n');
   if (lines.at(-1) === '') lines.pop();
   return `--- /dev/null\n+++ b/${path}\n` + lines.map(line => '+' + line).join('\n') + '\n';
