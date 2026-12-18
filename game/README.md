@@ -24,7 +24,7 @@ bridge/build.sh records an md5 of every input in game/bin/build.stamp. At start 
 (game/build_check.gd) and shows an "Out-of-date build" banner when sources or balance files changed since,
 including Hub edits. Close Godot, run bridge/build.sh and start again.
 
-Press Enter to reset. Each tick is 50 ms. Close Godot before rebuilding.
+Restart from the Esc menu. Each tick is 50 ms. Close Godot before rebuilding.
 The build uses godot-cpp godot-4.5-stable at e83fd0904c13356ed1d4c3d09f8bb9132bdc6b77
 in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).
 It stages content/prototype/scene.json in game/bin. Rebuild after fixture changes.
@@ -45,6 +45,25 @@ after every reset; units, trees, mines, ghosts and markers stand on it, and
 clicks follow the view ray to the first raised surface. The fog veil is still
 drawn at height 0, so over a hill it sits slightly offset.
 
+## Start screen, settings and menu (T119)
+
+The game opens on the start screen (start_screen.tscn, the main scene): Play
+starts the skirmish (main.tscn, which tests still load on their own),
+Settings and Quit. Settings: conversion radius always shown or only while Alt
+is held (this covers the old T110 backlog item), window or fullscreen, and
+the window size 1280x720, 1600x900 or 1920x1080 (fullscreen uses the
+desktop's). Each change is applied and saved at once in user://settings.cfg;
+the start screen loads and applies the file. A match loaded without the start
+screen uses the defaults (radius always shown).
+
+Esc in a match first cancels placement or targeting; otherwise it opens the
+menu: Continue (or Esc), Restart match, Settings (Esc or Back returns),
+Back to start screen. The match waits while the menu is open. Space no
+longer restarts. Files: settings.gd, settings_panel.gd, start_screen.gd,
+game_menu.gd, menu_style.gd (WBC2-like brown and gold, to be restyled by T120).
+Tests: start_screen_test.gd, menu_test.gd, camera_test.gd (arrows, edge, not
+WASD); they use their own settings files and delete them.
+
 ## Desktop verification
 
 After the one-time setup above, run `game/verify.sh` from the repository root.
@@ -57,7 +76,7 @@ missing-library diagnostic in a temporary directory.
 For a desktop check run `godot --path game --resolution 1920x1080`.
 Expect two blue units, a Peasant and the Hero, in a clearing of visible ground, black fog around it.
 There is no Palace yet. A pale ring around the Hero shows how far it converts.
-Press Enter twice. Each reset should return to exactly two visible actors and four visible mines after
+Press Esc and Restart match twice. Each reset should return to exactly two visible actors and four visible mines after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -91,8 +110,10 @@ plain letters give generic orders.
 | G / F | Aggressive / defensive stance |
 | L / C | Line / column formation |
 | . | Next idle Peasant |
-| Esc | Cancel placement or targeting |
-| Enter | Reset the demo |
+| Esc | Cancel placement or targeting; otherwise open the menu (T119) |
+| Arrow keys | Move the camera (so do the mouse at the screen edge and middle drag) |
+| Alt (held) | Show the conversion radius, when Settings hide it |
+| Enter | Play again after a victory or defeat |
 
 A building queues up to 99 units (a technical limit); each recruit button
 shows how many of its type are queued, and a loop mark when the type repeats.
@@ -141,7 +162,7 @@ is in reach where the walk ends. A queued spell with nobody able to cast is skip
 - Right-click a red unit, building or mine to attack. Units retaliate in range. Ground orders disengage.
 - A health bar appears over anything hurt (units, buildings, temples, mines) and hides again at full health. The selection panel always shows health. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.
-- Pan with WASD or the arrow keys. Scroll to zoom, from a close view to the whole map. Enter resets the demo.
+- Pan with the arrow keys or the mouse at the screen edge (WASD is kept for hotkeys). Scroll to zoom, from a close view to the whole map. Middle drag pulls the map along.
 - Unseen ground is black. Explored ground is grey and keeps terrain, deposits and
   enemy buildings as last seen. Enemy troops show only in sight of your units or buildings.
 - Click the minimap below the match timer to center the camera. Right-click it

@@ -55,7 +55,8 @@ func refresh():
 	if place != null:
 		flag.position = Vector3(place.x,battlefield.terrain.height(place.x,place.y),place.y)
 
-# Always shown, for new players (owner, T102). T110 may add an option to hide them.
+# Shown by default, for new players (owner, T102). Settings may show them only
+# while Alt is held (T119); main.gd toggles converters.visible.
 func draw_conversion_radii():
 	var shown = []
 	for actor in battlefield.actors.get_children():

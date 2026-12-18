@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Scenes = preload("res://test_scenes.gd")
+const UI = preload("res://ui_helpers.gd")
 
 var scene
 
@@ -54,4 +55,54 @@ func _initialize():
 	assert(is_equal_approx(scene.camera.size,scene.ZOOM_NEAR))
 	scene.reset()
 	assert(scene.camera.size == scene.ZOOM_START)
+	# T119: the arrow keys and the mouse at a screen edge move the camera; WASD does not.
+	var origin = scene.camera.position
+	for code in [KEY_W, KEY_A, KEY_S, KEY_D]:
+		UI.hold(code, true)
+		scene._process(0.5)
+		UI.hold(code, false)
+	assert(scene.camera.position == origin)
+	var moved = {}
+	for code in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:
+		scene.camera.position = origin
+		UI.hold(code, true)
+		scene._process(0.5)
+		UI.hold(code, false)
+		moved[code] = scene.camera.position - origin
+		assert(moved[code].length() > 1)
+	var edges = {KEY_LEFT: Vector2(1,270), KEY_RIGHT: Vector2(959,270), KEY_UP: Vector2(480,1), KEY_DOWN: Vector2(480,539)}
+	for code in edges:
+		scene.camera.position = origin
+		var motion = InputEventMouseMotion.new()
+		motion.position = edges[code]
+		root.push_input(motion, true)
+		scene._process(0.5)
+		assert((scene.camera.position - origin).is_equal_approx(moved[code]), str(code))
+	# Away from the edges the camera stays.
+	var motion = InputEventMouseMotion.new()
+	motion.position = Vector2(480,270)
+	root.push_input(motion, true)
+	scene.camera.position = origin
+	scene._process(0.5)
+	assert(scene.camera.position == origin)
+	# Middle drag pulls the ground along with the cursor.
+	scene.camera.position = origin
+	var grab = Vector2(400,300)
+	var held = scene.economy.ground(grab)
+	var drag = InputEventMouseButton.new()
+	drag.button_index = MOUSE_BUTTON_MIDDLE
+	drag.position = grab
+	drag.pressed = true
+	root.push_input(drag, true)
+	var pull = InputEventMouseMotion.new()
+	pull.position = grab + Vector2(120,-80)
+	pull.relative = Vector2(120,-80)
+	pull.button_mask = MOUSE_BUTTON_MASK_MIDDLE
+	root.push_input(pull, true)
+	drag = drag.duplicate()
+	drag.position = pull.position
+	drag.pressed = false
+	root.push_input(drag, true)
+	var under = scene.economy.ground(pull.position)
+	assert(Vector2(under.x,under.z).distance_to(Vector2(held.x,held.z)) < 0.05, str(under, held))
 	quit()
