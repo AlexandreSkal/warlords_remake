@@ -1,7 +1,7 @@
 ---
 id: T100
 title: Seed Balance, Mechanics and Attributes from WBC2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T100-balance-content
@@ -125,3 +125,5 @@ Decisions and gaps for the owner:
   checked against the manual by the Python test.
 
 ## Review
+
+Claude coordinator review: unit 151/151, e2e 130/130, Python unittest OK rerun on pc-gamer. Merged. No independent reviewer ran.
