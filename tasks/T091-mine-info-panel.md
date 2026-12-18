@@ -2,7 +2,7 @@
 id: T091
 title: Move mine details from the map into the selection panel
 status: todo
-implementer: codex
+implementer: claude
 reviewer: codex
 branch: codex/T091-mine-info-panel
 depends_on: [T090]

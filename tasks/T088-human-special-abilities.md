@@ -2,7 +2,7 @@
 id: T088
 title: Special abilities of Human units
 status: todo
-implementer: codex
+implementer: claude
 reviewer: codex
 branch: codex/T088-human-special-abilities
 depends_on: [T084, T087]

@@ -2,7 +2,7 @@
 id: T084
 title: Human research and the Market
 status: todo
-implementer: codex
+implementer: claude
 reviewer: codex
 branch: codex/T084-human-research
 depends_on: [T082, T085]
