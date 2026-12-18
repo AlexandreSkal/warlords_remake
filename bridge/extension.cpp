@@ -21,7 +21,12 @@ protected:
         ClassDB::bind_method(D_METHOD("usable","id"), &WarlordsSimulation::usable);
         ClassDB::bind_method(D_METHOD("ruins"), &WarlordsSimulation::ruins);
         ClassDB::bind_method(D_METHOD("heal_group","ids"), &WarlordsSimulation::heal_group);
-        ClassDB::bind_method(D_METHOD("cast","ids","slot"), &WarlordsSimulation::cast);
+        ClassDB::bind_method(D_METHOD("cast_one","ids","code","x100","z100"), &WarlordsSimulation::cast_one);
+        ClassDB::bind_method(D_METHOD("queue_cast","ids","code","x100","z100"), &WarlordsSimulation::queue_cast);
+        ClassDB::bind_method(D_METHOD("queue_convert_here","ids"), &WarlordsSimulation::queue_convert_here);
+        ClassDB::bind_method(D_METHOD("repair_group","ids","site"), &WarlordsSimulation::repair_group);
+        ClassDB::bind_method(D_METHOD("queue_repair","ids","site"), &WarlordsSimulation::queue_repair);
+        ClassDB::bind_method(D_METHOD("repairing","id"), &WarlordsSimulation::repairing);
         ClassDB::bind_method(D_METHOD("spells"), &WarlordsSimulation::spells);
         ClassDB::bind_method(D_METHOD("mana","id"), &WarlordsSimulation::mana);
         ClassDB::bind_method(D_METHOD("terrified","id"), &WarlordsSimulation::terrified);
@@ -305,23 +310,18 @@ public:
     }
     bool study(int id, const String& code) { return world.study(id,code.utf8().get_data()); }
     bool can_study(int id, const String& code) const { return world.can_study(id,code.utf8().get_data()); }
-    // White Mages among the ids cast Heal Group; returns how many did.
-    // Each selected caster casts its spell in this key slot (0 is Q, 1 is Z).
-    // Returns the names of the spells that were cast.
-    Array cast(const Array& ids, int slot) {
-        Array names;
-        for (int i=0; i<ids.size(); ++i) {
-            const int id = int(ids[i]);
-            for (const auto& e : world.snapshot()) {
-                if (e.id != id || e.type != "unit") continue;
-                auto list = spells_of(e.stats.role);
-                if (slot >= 0 && slot < int(list.size()) && world.cast(id,list[slot]->code) &&
-                    !names.has(String(list[slot]->name))) names.push_back(String(list[slot]->name));
-                break;
-            }
-        }
-        return names;
+    // One mage of the spell's type among the ids casts it, the closest to
+    // the point with enough mana. Returns its id, or 0.
+    int cast_one(const Array& ids, const String& code, int x100, int z100) {
+        return world.cast_one(selected(ids),code.utf8().get_data(),{x100,z100});
     }
+    bool queue_cast(const Array& ids, const String& code, int x100, int z100) {
+        return world.queue_cast(selected(ids),code.utf8().get_data(),x100,z100);
+    }
+    bool queue_convert_here(const Array& ids) { return world.queue_convert_here(selected(ids)); }
+    bool repair_group(const Array& ids, int site) { return world.repair_group(selected(ids),site); }
+    bool queue_repair(const Array& ids, int site) { return world.queue_repair(selected(ids),site); }
+    bool repairing(int id) const { return world.repairing(id); }
     // Spells by caster: code, name, caster, slot, mana, summary.
     Array spells() const {
         Array rows;

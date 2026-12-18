@@ -51,9 +51,13 @@ func _initialize():
 		await exercise_convert_building(scene,mouse)
 		await exercise_temples(scene,mouse)
 		await exercise_base(scene,mouse)
+		await exercise_mixed(scene,mouse)
+		await exercise_queue(scene,mouse)
+		await exercise_repair(scene,mouse)
 		load_rich(scene,{"stone":120})
 		click(MOUSE_BUTTON_LEFT,at(-3,1))
-		await command(scene,mouse,KEY_J)
+		await command(scene,mouse,KEY_TAB) # Page 2: F1 Eyrie, F2 Wall
+		await command(scene,mouse,KEY_F2)
 		var known = scene.sim.sites().keys()
 		for down in [true,false]:
 			var event = InputEventMouseButton.new()
@@ -122,7 +126,7 @@ func exercise_economy(scene,mouse):
 	assert(not scene.economy.convert_button.is_visible_in_tree())
 	click(MOUSE_BUTTON_LEFT, camera.unproject_position(Vector3(0,1,3)))
 	assert(scene.economy.convert_button.text.contains("4 in reach"))
-	await command(scene,mouse,KEY_V)
+	await command(scene,mouse,KEY_F1) # The Hero's first action converts
 	scene.advance(3000000)
 	assert(scene.economy.convert_button.disabled and scene.economy.convert_button.text.contains("%"))
 	scene.advance(7000000)
@@ -143,7 +147,7 @@ func exercise_economy(scene,mouse):
 	assert(rings(scene) == [[Vector2(0,3),8.0]])
 	click(MOUSE_BUTTON_LEFT,at(0,3))
 	assert(scene.economy.palette.visible and scene.economy.build_actions.palace.text.contains("100 gold + 100 stone"))
-	await command(scene,mouse,KEY_P)
+	await command(scene,mouse,KEY_F2) # Convert F1, then the building menu
 	assert(scene.economy.placing == "palace")
 	click(MOUSE_BUTTON_LEFT,at(-6,-3,0))
 	scene.advance(50000)
@@ -156,20 +160,20 @@ func exercise_economy(scene,mouse):
 	# The Palace converts too, and cannot train meanwhile.
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-6,1,-3)))
 	assert(scene.economy.focus == 6)
-	await command(scene,mouse,KEY_V)
+	await command(scene,mouse,KEY_F3) # Peasant F1, Upgrade F2, Convert F3
 	scene.advance(1000000)
-	key(KEY_P)
+	key(KEY_F1)
 	assert(scene.sim.sites()[6][1] == 0 and scene.economy.recruits.palace[0].button.disabled)
 	scene.advance(20000000)
 	for i in 4:
 		assert(scene.sim.deposits()[i][5] == 1)
 	load_rich(scene,{"gold":99},true)
 	click(MOUSE_BUTTON_LEFT,at(-3,1))
-	key(KEY_B)
+	key(KEY_F2)
 	assert(scene.economy.placing.is_empty() and scene.economy.status.text == "Need 100 gold and 100 stone")
 	load_rich(scene,{"gold":130,"stone":100,"metal":40,"crystal":0},true)
 	click(MOUSE_BUTTON_LEFT, at(-3,1))
-	await command(scene,mouse,KEY_B)
+	await command(scene,mouse,KEY_F2)
 	click(MOUSE_BUTTON_LEFT, at(-6,-3,0))
 	assert(scene.sim.sites().size() == 6) # Two Palaces and four temples
 	click(MOUSE_BUTTON_LEFT, at(2,-2,0))
@@ -180,17 +184,17 @@ func exercise_economy(scene,mouse):
 	scene.advance(5750000)
 	assert(scene.sim.sites()[8][0] == 0)
 	click(MOUSE_BUTTON_LEFT, at(2,-2))
-	key(KEY_2)
+	key(KEY_F2)
 	assert(scene.sim.sites()[8][1] == 0 and scene.economy.status.text == "Squire requires Archery Range")
-	await command(scene,mouse,KEY_1)
+	await command(scene,mouse,KEY_F1)
 	assert(scene.sim.sites()[8][1] == 1 and scene.sim.economy().metal == 0)
-	key(KEY_1)
+	key(KEY_F1)
 	assert(scene.sim.sites()[8][1] == 1 and scene.economy.status.text == "Need 40 metal")
-	key(KEY_P)
-	assert(scene.sim.sites()[8][1] == 1)
+	key(KEY_F3)
+	assert(scene.sim.sites()[8][1] == 1 and scene.economy.status.text == "No action on F3")
 	click(MOUSE_BUTTON_LEFT, at(-6,-3))
 	assert(scene.economy.recruits.palace[0].button.visible and not scene.economy.recruits.barracks[0].button.visible)
-	await command(scene,mouse,KEY_P)
+	await command(scene,mouse,KEY_F1)
 	assert(scene.sim.sites()[6][1] == 1)
 	scene.advance(3500000)
 	assert(blue(scene,"Pikeman").size() == 1 and blue(scene,"Peasant").size() == 2)
@@ -198,7 +202,7 @@ func exercise_economy(scene,mouse):
 	var recruit = scene.actors.get_node(str(blue(scene,"Pikeman")[0][0]))
 	click(MOUSE_BUTTON_LEFT, root.get_camera_3d().unproject_position(recruit.position + Vector3.UP))
 	assert(scene.selected == [recruit] and not scene.economy.palette.visible)
-	key(KEY_B)
+	key(KEY_F2)
 	assert(scene.economy.placing.is_empty())
 	scene.reset()
 	scene.advance(50000)
@@ -211,13 +215,14 @@ func exercise_base(scene,mouse):
 	click(MOUSE_BUTTON_LEFT, at(-3,1))
 	for kind in ["stables","archery range","market","cathedral","library"]:
 		assert(scene.economy.build_actions[kind].disabled)
-	key(KEY_H)
+	key(KEY_F5)
 	assert(scene.economy.placing.is_empty() and scene.economy.status.text == "Stables requires Palace Lv 2")
 	var sites = {}
 	# The Palace comes first: the match starts without one (T102).
-	var plan = [["palace",KEY_P,-6,-3],["barracks",KEY_B,3,-4],["smithy",KEY_K,8,-4],["",KEY_U],
-		["archery range",KEY_E,0,-1],["stables",KEY_H,4,-8],["market",KEY_M,-1,9],["",KEY_U],
-		["cathedral",KEY_X,9,1],["",KEY_U],["library",KEY_I,-6,4],["",KEY_U],["tower",KEY_R,10,-9],["eyrie",KEY_Y,-8,8]]
+	# A Peasant's menu: F1 Palace to F9 Tower, then Tab for Eyrie (F1), Wall and Repair.
+	var plan = [["palace",KEY_F1,-6,-3],["barracks",KEY_F2,3,-4],["smithy",KEY_F3,8,-4],["",KEY_F2],
+		["archery range",KEY_F4,0,-1],["stables",KEY_F5,4,-8],["market",KEY_F6,-1,9],["",KEY_F2],
+		["cathedral",KEY_F7,9,1],["",KEY_F2],["library",KEY_F8,-6,4],["",KEY_F2],["tower",KEY_F9,10,-9],["eyrie",KEY_F1,-8,8,true]]
 	for step in plan:
 		if step[0] == "":
 			click(MOUSE_BUTTON_LEFT, at(-6,-3))
@@ -230,6 +235,8 @@ func exercise_base(scene,mouse):
 			continue
 		scene.select([scene.actors.get_node("1")])
 		scene.advance(50000)
+		if step.size() > 4:
+			await command(scene,mouse,KEY_TAB)
 		await command(scene,mouse,step[1])
 		assert(scene.economy.placing == step[0])
 		var known = scene.sim.sites().keys()
@@ -244,13 +251,13 @@ func exercise_base(scene,mouse):
 	for target_level in [2,3]:
 		click(MOUSE_BUTTON_LEFT, at(-8,8))
 		scene.advance(50000)
-		await command(scene,mouse,KEY_U)
+		await command(scene,mouse,KEY_F4) # After Eagle, Pegasus and Dragon
 		scene.advance(16500000)
 		assert(scene.sim.sites()[sites.eyrie][3] == target_level)
-	for row in [["barracks",KEY_1,"Pikeman"],["barracks",KEY_2,"Squire"],["smithy",KEY_1,"Catapult"],
-			["stables",KEY_1,"Mercenary"],["stables",KEY_2,"Knight"],["stables",KEY_3,"Knight Lord"],
-			["library",KEY_1,"White Mage"],["library",KEY_2,"Red Mage"],["library",KEY_3,"Black Mage"],
-			["eyrie",KEY_1,"Eagle"],["eyrie",KEY_2,"Pegasus"],["eyrie",KEY_3,"Dragon"],["cathedral",KEY_1,"Sirian"]]:
+	for row in [["barracks",KEY_F1,"Pikeman"],["barracks",KEY_F2,"Squire"],["smithy",KEY_F1,"Catapult"],
+			["stables",KEY_F1,"Mercenary"],["stables",KEY_F2,"Knight"],["stables",KEY_F3,"Knight Lord"],
+			["library",KEY_F1,"White Mage"],["library",KEY_F2,"Red Mage"],["library",KEY_F3,"Black Mage"],
+			["eyrie",KEY_F1,"Eagle"],["eyrie",KEY_F2,"Pegasus"],["eyrie",KEY_F3,"Dragon"],["cathedral",KEY_F1,"Sirian"]]:
 		var place = scene.actors.get_node(str(sites[row[0]])).position
 		click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
 		assert(scene.economy.focus == sites[row[0]], "Cannot select " + row[0])
@@ -265,18 +272,19 @@ func exercise_base(scene,mouse):
 			assert(scene.actors.get_node(str(unit[0])).position.y > 2)
 		assert(scene.sim.move_to(unit[0],-1500,roundi(100*unit[3])) or true)
 	click(MOUSE_BUTTON_LEFT, at(9,1))
-	key(KEY_1)
+	key(KEY_F1)
 	assert(scene.economy.status.text == "Only one Sirian")
 	await exercise_research(scene,mouse,sites)
 
 # Every research by its button or key. Slots shift as research is learned.
 func exercise_research(scene,mouse,sites):
-	var plan = [["palace",KEY_Q,"PPGU"],["palace",KEY_Q,"PRGU"],
-		["smithy",KEY_Z,"PAR0"],["smithy",KEY_Q,"PWE0"],["smithy",KEY_Q,"PWE1"],["smithy",KEY_Q,"PAR1"],
-		["stables",KEY_Q,"PWAR"],
-		["archery range",KEY_O,"PFLA"],["archery range",KEY_Z,"PBOW"],["archery range",KEY_Q,"PFLE"],
-		["market",KEY_Q,"PIB0"],["market",KEY_Z,"PTRA"],["market",KEY_Q,"PIB1"],["market",KEY_Q,"PIB2"],
-		["cathedral",KEY_Z,"PKNI"],["cathedral",KEY_Q,"PHOC"],["cathedral",KEY_Q,"PPAL"]]
+	# Research follows the recruits (and the Palace's Upgrade and Convert) on the F keys.
+	var plan = [["palace",KEY_F4,"PPGU"],["palace",KEY_F4,"PRGU"],
+		["smithy",KEY_F3,"PAR0"],["smithy",KEY_F2,"PWE0"],["smithy",KEY_F2,"PWE1"],["smithy",KEY_F2,"PAR1"],
+		["stables",KEY_F4,"PWAR"],
+		["archery range",KEY_F3,"PFLA"],["archery range",KEY_F2,"PBOW"],["archery range",KEY_F1,"PFLE"],
+		["market",KEY_F1,"PIB0"],["market",KEY_F2,"PTRA"],["market",KEY_F1,"PIB1"],["market",KEY_F1,"PIB2"],
+		["cathedral",KEY_F3,"PKNI"],["cathedral",KEY_F2,"PHOC"],["cathedral",KEY_F2,"PPAL"]]
 	for step in plan:
 		var place = scene.actors.get_node(str(sites[step[0]])).position
 		click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
@@ -296,23 +304,25 @@ func exercise_research(scene,mouse,sites):
 
 func exercise_trade(scene,mouse):
 	assert(scene.economy.pair_button.text.contains("Gold → Metal"))
+	# Income II (F1), then the pair (F2) and the sale (F3).
+	assert(scene.economy.pair_button.text.begins_with(" F2 ") and scene.economy.trade_button.text.begins_with(" F3 "))
 	for pair in ["Gold → Stone","Gold → Crystal","Metal → Gold"]:
-		await command(scene,mouse,KEY_O)
+		await command(scene,mouse,KEY_F2)
 		assert(scene.economy.pair_button.text.contains(pair))
 	var metal = scene.sim.economy().metal
-	await command(scene,mouse,KEY_Z)
+	await command(scene,mouse,KEY_F3)
 	assert(metal - scene.sim.economy().metal == 100)
 	assert(scene.economy.status.text.begins_with("Sold 100 metal"))
 	if not mouse:
 		for down in [true,false]:
 			var event = InputEventKey.new()
-			event.keycode = KEY_Z
+			event.keycode = KEY_F3
 			event.shift_pressed = true
 			event.pressed = down
 			root.push_input(event,true)
 		assert(metal - scene.sim.economy().metal == 600)
 
-# A walking White Mage does not heal by itself; Q or its button casts Heal Group.
+# A walking White Mage does not heal by itself; F1 or its button casts Heal Group.
 func exercise_heal(scene,mouse):
 	scene.reset()
 	var data = {"version":1,"deposits":[],"entities":[
@@ -324,7 +334,7 @@ func exercise_heal(scene,mouse):
 	scene.advance(50000)
 	scene.select([scene.actors.get_node("1")])
 	scene.advance(50000)
-	await command(scene,mouse,KEY_Q)
+	await command(scene,mouse,KEY_F1)
 	assert(scene.economy.status.text.begins_with("No one hurt"))
 	assert(scene.sim.move_group([1,2],0,-3000))
 	assert(scene.sim.attack(3,2))
@@ -333,10 +343,10 @@ func exercise_heal(scene,mouse):
 			break
 		scene.advance(50000)
 	assert(scene.sim.snapshot().any(func(row): return row[0] == 2 and row[5] < row[6]))
-	await command(scene,mouse,KEY_Q)
+	await command(scene,mouse,KEY_F1)
 	assert(scene.economy.status.text == "Healing the group")
 
-# Q and Z cast each mage's two spells (T096).
+# F1 and F2 cast each mage's two spells (T096, T104).
 func exercise_spells(scene,mouse):
 	scene.reset()
 	var data = {"version":1,"deposits":[],"entities":[
@@ -347,7 +357,7 @@ func exercise_spells(scene,mouse):
 	assert(scene.sim.reset(JSON.stringify(data)) == "")
 	scene.economy.restart()
 	scene.advance(50000)
-	for row in [[1,KEY_Q,"Ring of Fire"],[1,KEY_Z,"Resist Fire"],[2,KEY_Q,"Hand of Ice"],[2,KEY_Z,"Drain Mana"]]:
+	for row in [[1,KEY_F1,"Ring of Fire"],[1,KEY_F2,"Resist Fire"],[2,KEY_F1,"Hand of Ice"],[2,KEY_F2,"Drain Mana"]]:
 		scene.select([scene.actors.get_node(str(row[0]))])
 		scene.advance(50000)
 		var mana = scene.sim.mana(row[0])
@@ -374,7 +384,7 @@ func exercise_convert_building(scene,mouse):
 	scene.select([scene.actors.get_node("1")])
 	scene.advance(50000)
 	assert(scene.economy.convert_button.text.contains("1 in reach"))
-	await command(scene,mouse,KEY_V)
+	await command(scene,mouse,KEY_F1)
 	assert(scene.economy.status.text.begins_with("Converting"))
 	scene.advance(11000000)
 	assert(scene.sim.snapshot().any(func(row): return row[0] == 2 and row[4] == 1))
@@ -402,12 +412,12 @@ func exercise_temples(scene,mouse):
 	scene.select([scene.actors.get_node("1")])
 	scene.advance(50000)
 	assert(scene.economy.convert_button.text.contains("4 in reach"))
-	await command(scene,mouse,KEY_V)
+	await command(scene,mouse,KEY_F1)
 	scene.advance(11000000)
 	for id in [2,3,4,5]:
 		assert(scene.actors.get_node(str(id)).get_meta("team") == 1, "Temple %d not taken" % id)
-	for row in [[2,KEY_1,"Archon"],[3,KEY_1,"Dragon"],[4,KEY_1,"Air Elemental"],[4,KEY_2,"Fire Elemental"],
-			[4,KEY_3,"Earth Elemental"],[4,KEY_4,"Water Elemental"],[5,KEY_1,"Daemon"]]:
+	for row in [[2,KEY_F1,"Archon"],[3,KEY_F1,"Dragon"],[4,KEY_F1,"Air Elemental"],[4,KEY_F2,"Fire Elemental"],
+			[4,KEY_F3,"Earth Elemental"],[4,KEY_F4,"Water Elemental"],[5,KEY_F1,"Daemon"]]:
 		var place = scene.actors.get_node(str(row[0])).position
 		click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
 		assert(scene.economy.focus == row[0], "Cannot select temple %d" % row[0])
@@ -436,12 +446,12 @@ func exercise_tower(scene,mouse):
 	scene.advance(50000)
 	var camera = root.get_camera_3d()
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-3,1,1)))
-	key(KEY_R)
+	key(KEY_F9)
 	assert(scene.economy.placing.is_empty() and scene.economy.status.text == "Need 350 gold and 250 stone")
 	data.resources.stone = 250
 	assert(scene.sim.reset(JSON.stringify(data)) == "")
 	scene.advance(50000)
-	await command(scene,mouse,KEY_R)
+	await command(scene,mouse,KEY_F9)
 	assert(scene.economy.placing == "tower")
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,0,0)))
 	scene.advance(50000)
@@ -477,7 +487,7 @@ func exercise_tower(scene,mouse):
 		seat.pressed.emit()
 	scene.advance(50000)
 	assert(scene.sim.crew(6).size() == 1 and scene.actors.has_node("2"))
-	await command(scene,mouse,KEY_N)
+	await command(scene,mouse,KEY_F1) # Unload all leads; each seat follows
 	scene.advance(50000)
 	assert(scene.sim.crew(6).is_empty() and scene.actors.has_node("1"))
 	assert(not scene.economy.unload_button.visible)
@@ -499,6 +509,142 @@ func exercise_tower(scene,mouse):
 		scene.advance(50000)
 		flown = maxi(flown,scene.markers.missiles.get_child_count())
 	assert(flown > 0 and scene.actors.get_node("20/Health").value < before)
+
+func custom(scene,entities,deposits := []):
+	scene.reset()
+	var data = {"version":1,"deposits":deposits,"entities":entities,
+		"resources":{"gold":2000,"stone":2000,"metal":2000,"crystal":2000}}
+	var problem = scene.sim.reset(JSON.stringify(data))
+	assert(problem == "", str(problem))
+	scene.economy.restart()
+	scene.advance(50000)
+
+func numbered(scene):
+	return scene.economy.hotkeys.map(func(button): return button.get_meta("body","").get_slice("\n",0))
+
+# T104: a mixed group lists every type's actions, grouped by type, F1 on;
+# Tab turns the page past nine. One mage of the type casts: the closest to
+# the cursor with the mana.
+func exercise_mixed(scene,mouse):
+	custom(scene,[
+		{"id":1,"type":"unit","name":"Peasant","tick":1,"x":-6,"z":0},
+		{"id":2,"type":"unit","name":"White Mage","tick":1,"x":-3,"z":0},
+		{"id":3,"type":"unit","name":"Red Mage","tick":1,"x":0,"z":0},
+		{"id":4,"type":"unit","name":"Red Mage","tick":1,"x":3,"z":0},
+		{"id":5,"type":"unit","name":"Knight","tick":1,"x":6,"z":0,"team":2}])
+	scene.select([1,2,3,4].map(func(id): return scene.actors.get_node(str(id))))
+	scene.advance(50000)
+	assert(numbered(scene) == ["Palace","Barracks","Smithy","Archery Range","Stables","Market","Cathedral","Library","Tower"])
+	assert(scene.economy.page_button.visible and scene.economy.page_button.text.contains("1/2"))
+	await command(scene,mouse,KEY_TAB)
+	assert(numbered(scene) == ["Eyrie","Wall","Repair","Heal Group 15","Ring of Fire 30","Resist Fire 7"])
+	# Without the Peasant both spell sets fit on one page.
+	scene.select([2,3,4].map(func(id): return scene.actors.get_node(str(id))))
+	scene.advance(50000)
+	assert(numbered(scene) == ["Heal Group 15","Ring of Fire 30","Resist Fire 7"])
+	assert(not scene.economy.page_button.visible)
+	Input.warp_mouse(at(6,0,0))
+	await command(scene,mouse,KEY_F2)
+	assert(scene.economy.status.text == "Ring of Fire cast")
+	assert(scene.sim.mana(4) < 40 and scene.sim.mana(3) == 40 and scene.sim.mana(2) == 40)
+
+# T104: Shift + right-click, Shift + a spell key, Shift + right-click: the mage
+# walks, casts where the first walk ends, then walks on. The Hero converts the
+# same way.
+func exercise_queue(scene,mouse):
+	custom(scene,[
+		{"id":1,"type":"unit","name":"Red Mage","tick":1,"x":0,"z":0},
+		{"id":2,"type":"unit","name":"Knight","tick":1,"x":-9,"z":0,"team":2}])
+	scene.select([scene.actors.get_node("1")])
+	scene.advance(50000)
+	shift_click(MOUSE_BUTTON_RIGHT,at(-6,0,0))
+	await shifted(scene,mouse,KEY_F1)
+	assert(scene.economy.status.text == "Ring of Fire next")
+	shift_click(MOUSE_BUTTON_RIGHT,at(-6,6,0))
+	scene.advance(500000)
+	assert(scene.sim.mana(1) == 40)
+	scene.advance(5000000)
+	var knight = scene.sim.snapshot().filter(func(row): return row[0] == 2)[0]
+	assert(scene.sim.mana(1) < 40 and knight[5] < knight[6])
+	scene.advance(5000000)
+	var mage = scene.actors.get_node("1").position
+	assert(Vector2(mage.x,mage.z).distance_to(Vector2(-6,6)) < 1.0)
+	custom(scene,[{"id":1,"type":"unit","name":"Hero","tick":1,"x":0,"z":0}],
+		[{"kind":"gold","x":-20,"z":0,"level":1,"amount":500}])
+	scene.select([scene.actors.get_node("1")])
+	scene.advance(50000)
+	shift_click(MOUSE_BUTTON_RIGHT,at(-15,0,0))
+	await shifted(scene,mouse,KEY_F1)
+	assert(scene.economy.status.text == "Convert there next", scene.economy.status.text)
+	shift_click(MOUSE_BUTTON_RIGHT,at(-15,8,0))
+	scene.advance(25000000)
+	assert(scene.sim.deposits()[0][5] == 1)
+	var hero = scene.actors.get_node("1").position
+	assert(Vector2(hero.x,hero.z).distance_to(Vector2(-15,8)) < 1.0)
+
+# T104: Peasants and the Hero repair a damaged building of their own, by the
+# command (Shift queues it) or a right-click with Peasants. The bar hides when full.
+func exercise_repair(scene,mouse):
+	custom(scene,[
+		{"id":1,"type":"unit","name":"Peasant","tick":1,"x":-4,"z":0},
+		{"id":2,"type":"barracks","tick":1,"x":4,"z":0,"team":1},
+		{"id":3,"type":"unit","name":"Knight","tick":1,"x":7,"z":0,"team":2,"damage":60}])
+	assert(scene.sim.attack(3,2))
+	scene.advance(3000000)
+	assert(scene.sim.move_to(3,6000,0))
+	scene.advance(50000)
+	var bar = scene.actors.get_node("2/Health")
+	assert(bar.visible and bar.value < bar.max_value)
+	scene.select([scene.actors.get_node("1")])
+	scene.advance(50000)
+	await command(scene,mouse,KEY_TAB)
+	assert(numbered(scene)[2] == "Repair")
+	await command(scene,mouse,KEY_F3)
+	assert(scene.economy.targeting_repair)
+	click(MOUSE_BUTTON_LEFT,at(4,0))
+	assert(scene.economy.status.text == "Repairing  ·  Free" and scene.sim.repairing(1))
+	var gold = scene.sim.economy().gold
+	scene.advance(2000000)
+	assert(bar.value > 0 and scene.sim.repairing(1))
+	scene.sim.move_to(1,-400,0) # Called away: the right-click sends it back
+	scene.advance(50000)
+	assert(not scene.sim.repairing(1))
+	click(MOUSE_BUTTON_RIGHT,at(4,0))
+	assert(scene.sim.repairing(1))
+	scene.advance(40000000)
+	assert(bar.value == bar.max_value and not bar.visible and not scene.sim.repairing(1))
+	assert(scene.sim.economy().gold == gold)
+
+func shift_click(button, point):
+	for down in [true,false]:
+		var event = InputEventMouseButton.new()
+		event.button_index = button
+		event.position = point
+		event.pressed = down
+		event.shift_pressed = true
+		root.push_input(event,true)
+
+# A command with Shift held: its key with Shift, or a click on its button.
+func shifted(scene,mouse,code):
+	if not mouse:
+		for down in [true,false]:
+			var event = InputEventKey.new()
+			event.keycode = code
+			event.shift_pressed = true
+			event.pressed = down
+			root.push_input(event,true)
+		return
+	hold_shift(true)
+	scene.advance(50000) # The panel follows Shift at its next refresh
+	await command(scene,mouse,code)
+	hold_shift(false)
+
+func hold_shift(down):
+	var event = InputEventKey.new()
+	event.keycode = KEY_SHIFT
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 func command(scene,mouse,code):
 	if not mouse:

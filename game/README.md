@@ -56,12 +56,51 @@ the world from the fixture and clear cached visuals. Port the input handling,
 camera, meshes and adapter. Compare the new host with the standalone tests
 before changing simulation rules.
 
+## Key map (T104)
+
+Digits are for control groups, F keys run the actions of the selection, and
+plain letters give generic orders.
+
+| Keys | What they do |
+|---|---|
+| 1-9 | Select a control group; press twice to centre the camera |
+| Ctrl + 1-9 / Shift + 1-9 | Save the selection as a group / add it to the group |
+| F1-F9 | The actions shown on the command panel, numbered on each button |
+| Tab | Next page of actions, when there are more than nine |
+| Shift + any order | Queue it after the orders ahead (right-click, F keys, placements) |
+| T | Attack a mine (click it) |
+| G / F | Aggressive / defensive stance |
+| L / C | Line / column formation |
+| . | Next idle Peasant |
+| Esc | Cancel placement or targeting |
+| Enter | Reset the demo |
+
+What the F keys hold depends on the selection:
+
+- A building: its recruits in order, then Upgrade, Convert (Palace), up to
+  three studies, the Market pair and sale, Unload all and one key per unit in
+  a tower. At the Palace: F1 Peasant, F2 Upgrade, F3 Convert, F4 onwards research.
+- Units: the actions of every type selected, grouped by type in this order:
+  Hero (Convert, then the building menu and Repair), Peasant (building menu:
+  F1 Palace, F2 Barracks, F3 Smithy, F4 Archery Range, F5 Stables, F6 Market,
+  F7 Cathedral, F8 Library, F9 Tower; Tab: F1 Eyrie, F2 Wall, F3 Repair),
+  White Mage, Red Mage, Black Mage (their spells). An action shared by two
+  types is listed once. A Hero alone has F1 Convert and the menu from F2.
+- A spell key makes one mage of that type cast: the one closest to the cursor
+  that has the mana. The others keep their orders.
+
+Shift chains every command: move, attack, build, gather, garrison, convert,
+spells and repair. For example, with a Red Mage, Shift + right-click a point,
+Shift + its Ring of Fire key, Shift + right-click another point: the mage walks,
+casts where the first walk ends, then walks on. A queued conversion takes what
+is in reach where the walk ends. A queued spell with nobody able to cast is skipped.
+
 ## Phase 2 controls
 
 - Left-click a unit or drag a box around both. Green rings show selection.
 - Left-click empty ground to clear. Right-click ground to move or redirect.
 - Hold Shift to chain commands: move, attack, gather, build or resume a site, in
-  any order. For example press B, Shift-click a site, then Shift plus right-click
+  any order. For example press F2 (Barracks), Shift-click a site, then Shift plus right-click
   where the Peasant should go next. Chained sites are placed and paid for at the
   click. Green dots mark the places ahead of the selected units. An order
   without Shift drops the rest, but placed sites stay.
@@ -80,7 +119,7 @@ before changing simulation rules.
 - Ctrl plus a digit saves the selected units or building as a group. Shift plus
   the digit adds to it. The digit selects the group and a double press centers
   the camera. Saved groups appear above the command panel and can be clicked.
-  With a production building selected, its digits recruit instead.
+  Digits select groups even with a building selected; recruits are on F keys.
 - Press the period key or the Idle button to find the next idle Peasant.
 
 The bottom command panel shows total selection health and available actions.
@@ -88,22 +127,22 @@ Select a Palace for upgrades, a production building for its recruits, or a
 Peasant to build. Click the highlighted command choices or use their keys.
 
 - Research: a selected Palace, Smithy, Stables, Archery Range, Market or
-  Cathedral offers up to three studies on Q, Z and O. A study occupies the
+  Cathedral offers up to three studies on the F keys after its recruits. A study occupies the
   building, is paid once and improves units alive and to come.
-- V with a Hero or the Palace converts the mines and enemy buildings in
+- Convert (F1 on a Hero, F3 on the Palace) converts the mines and enemy buildings in
   reach, the enemy Palace included. A converted building keeps its hit points;
   its queue and research are lost and its garrison is put out. A building of
   another race would count as owned but offer nothing.
 - Mages hold up to 40 mana, start full and regain one a second. With mages
-  selected, Q casts each one's first spell and Z its second:
+  selected, each spell has its own F key and one mage of its type casts it:
   White Mage Heal Group (15); Red Mage Ring of Fire (30) and Resist Fire (7);
   Black Mage Hand of Ice (10) and Drain Mana (12). Black Mages gain 5 mana per
   kill. A dying Sirian explodes and hurts every unit around it.
   Idle White Mages cast it by themselves when an ally near them is hurt.
 - Sirians and Dragons cause Terror: struck enemies run away at -2 speed for
   15 compressed seconds, with a violet health bar, and cannot attack.
-- Market, after Trade: O picks the pair (Gold → Metal and so on), Z sells 100
-  for 50, Shift+Z sells 500. Purchases stop at the stock cap.
+- Market, after Trade: one F key picks the pair (Gold → Metal and so on), the
+  next sells 100 for 50, Shift with it sells 500. Purchases stop at the stock cap.
 
 - G selects aggressive stance. Idle units seek enemy troops within twelve world units.
 - F selects defensive stance, ends pursuit and retains in-range retaliation.
@@ -123,7 +162,7 @@ relaunch Godot. A running instance retains its previously loaded extension.
 
 ## Economy
 
-Select the Hero and click Convert or press V. After 10 seconds, all known
+Select the Hero and click Convert or press F1. After 10 seconds, all known
 mines in reach switch sides. A new order interrupts conversion. Each side
 starts with 300 of each resource and no Palace. The four nearby mines are
 level 3. Explore to find more.
@@ -132,7 +171,7 @@ The pale rings show how far your Hero and each finished Palace convert. The
 Hero's ring (8 units) reaches the four start mines; Command widens it. A
 Palace converts within 15 units in 20 seconds and trains nothing meanwhile.
 
-Select the Hero or a Peasant and press P or click Palace, then click a green
+Select a Peasant and press F1 (F2 with the Hero) or click Palace, then click a green
 location, to found a Palace for 100 gold and 100 stone. You may build several.
 
 Owned mines produce 0.5, 1 or 2 resources per second at levels 1, 2 or 3.
@@ -146,51 +185,58 @@ Otherwise it disappears. Storage starts at 1000 per resource and grows by
 500 per Palace upgrade. A full wallet stops extraction.
 
 - Select Peasants or the Hero to see the building menu. Click a button or press its
-  key, then click a green location. A red footprint is blocked. Esc or
+  F key (shown on it; Tab for the second page), then click a green location. A red footprint is blocked. Esc or
   right-click cancels. Prices and requirements follow WBC2 and show on the buttons.
 
-  | Key | Building | Palace | Trains |
+  | Peasant key | Building | Palace | Trains |
   |---|---|---|---|
-  | P | Palace | - | Peasant (P with the Palace selected) |
-  | B | Barracks | 1 | Pikeman, Squire (needs an Archery Range) |
-  | K | Smithy | 1 | Catapult (needs a Library) |
-  | E | Archery Range | 2 | unlocks the Squire |
-  | H | Stables | 2 | Mercenary, Knight (Cathedral), Knight Lord (Cathedral and Library) |
-  | M | Market | 2 | nothing yet, research comes with T084 |
-  | X | Cathedral | 3 | Sirian, the Titan (Palace 5, one at a time) |
-  | I | Library | 4 | White Mage, Red and Black Mage (Palace 5) |
-  | R | Tower | 1 | holds four units |
-  | Y | Eyrie | 3 | Eagle, Pegasus (Eyrie 2), Dragon (Eyrie 3) |
-  | J | Wall | 1 | click for one section or drag a line |
+  | F1 | Palace | - | Peasant (F1 with the Palace selected) |
+  | F2 | Barracks | 1 | Pikeman, Squire (needs an Archery Range) |
+  | F3 | Smithy | 1 | Catapult (needs a Library) |
+  | F4 | Archery Range | 2 | unlocks the Squire |
+  | F5 | Stables | 2 | Mercenary, Knight (Cathedral), Knight Lord (Cathedral and Library) |
+  | F6 | Market | 2 | nothing yet, research comes with T084 |
+  | F7 | Cathedral | 3 | Sirian, the Titan (Palace 5, one at a time) |
+  | F8 | Library | 4 | White Mage, Red and Black Mage (Palace 5) |
+  | F9 | Tower | 1 | holds four units |
+  | Tab, F1 | Eyrie | 3 | Eagle, Pegasus (Eyrie 2), Dragon (Eyrie 3) |
+  | Tab, F2 | Wall | 1 | click for one section or drag a line |
 
-- Select a building and press 1, 2 or 3, or click, to train its units. Press P
+- Select a building and press F1, F2 or F3, or click, to train its units. Press F1
   at the Palace for a Peasant. A gray button names what is missing.
 - Construction takes 4 to 10 seconds of a Peasant's work. A new order pauses
   it. Right-click the site with a Peasant to resume.
 - Each building queues up to five recruits. Clear an exit if a finished recruit
   cannot leave. Enter resets all progress.
 
-Select the Eyrie and press U at Palace levels 4 and 5 to upgrade it.
+Select the Eyrie and press F4 at Palace levels 4 and 5 to upgrade it.
 Hold Shift when releasing a wall drag to queue construction. Each valid
 section costs 20 gold and 40 stone. Blocked sections leave gaps.
 
+## Repair
+
+Peasants and the Hero repair damaged buildings of their own for free, 10 hit
+points a second each (a guess). Select them, press Repair (Peasants: Tab, F3)
+and click the building, or right-click it with Peasants selected. Shift queues
+it. The health bar hides again when the building is whole.
+
 ## Towers
 
-With a Peasant selected, press R for a Tower: 350 gold, 250 stone and ten
+With a Peasant selected, press F9 for a Tower: 350 gold, 250 stone and ten
 seconds of work. It shoots the nearest enemy in sight and in range.
 
 - Select it to see its range as a yellow circle. Right-click an enemy to make
   it the preferred target.
 - Select units and right-click the tower to send them in, up to four. Each one
   adds the bonus from the WBC2 manual. A spellcaster changes the missile.
-- Press N to send everyone out, or click one unit's button. The crew of a
+- Press F1 (Unload all) to send everyone out, or a unit's own F key or button. The crew of a
   destroyed tower ends up on its ground, unharmed.
 
 ## Skirmish
 
 Both sides play Humans with provisional models. Only Peasants can staff mines.
 Peasants and the Hero build. Neither camp starts with a Palace (500 HP): red
-founds its own. Click yours and press P to train a Peasant. Red starts with 300 of each resource and
+founds its own. Click yours and press F1 to train a Peasant. Red starts with 300 of each resource and
 keeps a worker reserve for recovery, including before its barracks opens.
 Buildings can be attacked during construction.
 Destruction cancels the site's queue and frees its footprint.
@@ -204,14 +250,14 @@ Press Enter to restart.
 ## Common temples
 
 Four neutral temples stand on the map: Celestial and Dragon on the blue half,
-Elemental and Infernal on the red half. A Hero (V) or a Palace converts one in
-reach like a mine; select it and press 1 to 4 to train Archons, Dragons,
+Elemental and Infernal on the red half. A Hero or a Palace (Convert) converts one in
+reach like a mine; select it and press F1 to F4 to train Archons, Dragons,
 Elementals or Daemons. Any race may use a temple. A destroyed temple stays a
 ruin for 240 seconds and comes back neutral.
 
 ## Palace progression
 
-Select the Palace and press U. The four upgrades cost 300 gold + 100 stone,
+Select the Palace and press F2. The four upgrades cost 300 gold + 100 stone,
 500 + 100, 1000 + 200, and 1000 gold + 500 of everything else. Each adds 100 HP
 and opens the buildings and units of its level. The Palace trains nothing
 while it grows. Pikemen do triple damage to cavalry, the Titan ignores armor

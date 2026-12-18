@@ -53,8 +53,6 @@ func handle(event) -> bool:
 		save(slot,[])
 	elif event.shift_pressed:
 		save(slot,living(slot))
-	elif battlefield.economy.recruiting(slot):
-		return false # Digits recruit in a selected building
 	else:
 		recall(slot)
 	return true
