@@ -84,6 +84,9 @@ protected:
         ClassDB::bind_method(D_METHOD("unload", "tower", "unit"), &WarlordsSimulation::unload,DEFVAL(0));
         ClassDB::bind_method(D_METHOD("crew", "tower"), &WarlordsSimulation::crew);
         ClassDB::bind_method(D_METHOD("tower", "id"), &WarlordsSimulation::tower);
+        ClassDB::bind_method(D_METHOD("unit_stats", "id"), &WarlordsSimulation::unit_stats);
+        ClassDB::bind_method(D_METHOD("patrol", "ids", "x100", "z100", "column"), &WarlordsSimulation::patrol,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("destroy", "ids"), &WarlordsSimulation::destroy);
         ClassDB::bind_method(D_METHOD("shots"), &WarlordsSimulation::shots);
         ClassDB::bind_method(D_METHOD("catalog"), &WarlordsSimulation::catalog);
         ClassDB::bind_method(D_METHOD("rally", "id", "x100", "z100"), &WarlordsSimulation::rally);
@@ -144,6 +147,10 @@ public:
     bool queue_move(const Array& selection, int x100, int z100, bool column) {
         return world.queue_move(selected(selection),x100,z100,column);
     }
+    bool patrol(const Array& selection, int x100, int z100, bool column) {
+        return world.patrol(selected(selection),x100,z100,column);
+    }
+    int destroy(const Array& ids) { return world.destroy(selected(ids)); }
     bool attack_group(const Array& ids, int victim) { return world.attack_group(selected(ids),victim); }
     bool queue_attack(const Array& ids, int victim) { return world.queue_attack(selected(ids),victim); }
     bool attack_mine_group(const Array& ids, int index) { return index >= 0 && world.attack_mine_group(selected(ids),index); }
@@ -164,6 +171,23 @@ public:
         if (world.sites().contains(tower))
             for (const auto& e : world.crew(tower)) rows.push_back(row(e));
         return rows;
+    }
+
+    // What the selection panel shows of a unit, as WBC2 does (T120): Combat,
+    // Hits, Speed, Damage, Range (0 for melee) and View, in world units.
+    Dictionary unit_stats(int id) const {
+        Dictionary result;
+        for (const auto& e : world.snapshot()) {
+            if (e.id != id || e.type != "unit") continue;
+            result["combat"] = e.stats.combat;
+            result["hits"] = e.hp;
+            result["max_hits"] = e.stats.max_hp;
+            result["speed"] = e.stats.speed;
+            result["damage"] = e.stats.damage;
+            result["range"] = e.stats.missile ? e.stats.range100 / 100.0 : 0.0;
+            result["view"] = e.stats.sight100 / 100.0;
+        }
+        return result;
     }
 
     Dictionary tower(int id) const {
