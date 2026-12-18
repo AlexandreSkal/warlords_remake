@@ -1,0 +1,82 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "movement-speed",
+  "name": "Movement speed",
+  "status": "implemented",
+  "category": "movement",
+  "summary": "Turns a unit's Speed (reference scale) into its pace on the map, in hundredths of a world unit per tick. A unit takes the row with the highest Speed not above its own.",
+  "tables": [
+    {
+      "id": "pace",
+      "name": "Pace by Speed",
+      "columns": [
+        "Speed",
+        "Hundredths per tick"
+      ],
+      "rows": [
+        [
+          0,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          25,
+          22
+        ]
+      ]
+    }
+  ],
+  "notes": "Prototype compression of the reference ranks around the Knight's pace of 15 (T101, from the values in human_combat.hpp). Rows past 17 are extrapolated."
+}

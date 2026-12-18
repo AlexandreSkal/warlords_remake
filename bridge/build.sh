@@ -13,6 +13,11 @@ g++ -std=c++20 -O2 -fPIC -shared -Wl,-z,defs -I"$sdk/include" -I"$sdk/gen/includ
     -I"$sdk/gdextension" -Isimulation bridge/extension.cpp \
     "$sdk/bin/libgodot-cpp.linux.template_debug.x86_64.a" -ljsoncpp -o game/bin/libwarlords.so
 cp content/prototype/scene.json game/bin/
+# The match reads unit and mechanic values from these at every reset (T101).
+rm -rf game/bin/content
+mkdir -p game/bin/content/balance
+cp -r content/balance/units game/bin/content/balance/
+cp -r content/mechanics game/bin/content/
 # Load the extension before the first editor scan parses native class references.
 mkdir -p game/.godot
 printf '%s\n' res://warlords.gdextension > game/.godot/extension_list.cfg

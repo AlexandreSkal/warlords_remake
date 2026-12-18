@@ -5,7 +5,10 @@
 #include <set>
 #include <stdexcept>
 
-inline World load_scene(const std::string& text, bool play_match = true) {
+// The catalog holds the unit and mechanic values of the match, normally read
+// from the Balance files (balance.hpp). Without one the built-in values apply.
+inline World load_scene(const std::string& text, bool play_match = true,
+                        const Catalog& catalog = Catalog::builtin()) {
     Json::CharReaderBuilder reader;
     Json::Value doc;
     std::string error;
@@ -19,6 +22,7 @@ inline World load_scene(const std::string& text, bool play_match = true) {
         throw std::invalid_argument("Expected entities array");
 
     World world;
+    world.use(catalog);
     if (play_match && doc.isMember("enemy_attack_tick")) {
         auto& tick = doc["enemy_attack_tick"];
         if (tick.type() != Json::intValue || !tick.isInt() || tick.asInt() < 1)
@@ -126,7 +130,7 @@ inline World load_scene(const std::string& text, bool play_match = true) {
             while (index <= role_count-1 && name != role_name(Role(index))) ++index;
             if (index > role_count-1) throw std::invalid_argument("Unknown Human unit name");
             stats.role = Role(index);
-            stats = human_stats(stats.role);
+            stats = catalog.stats(stats.role);
             stats.team = stat("team",stats.team);
             stats.max_hp = stat("hp",stats.max_hp);
             stats.damage = stat("damage",stats.damage);

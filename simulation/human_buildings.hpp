@@ -191,7 +191,7 @@ inline void improve(Stats& s, const std::string& code) {
     if ((code == "PWE0" || code == "PWE1") && !s.missile) s.damage += 5;
     if (code == "PAR0" || code == "PAR1")
         for (int* armor : {&s.piercing,&s.crushing,&s.slashing,&s.fire}) *armor += 1;
-    if (code == "PWAR" && cavalry(s.role)) s.combat += 2;
+    if (code == "PWAR" && s.cavalry) s.combat += 2;
     if (code == "PFLE" && s.role == Role::Squire) s.damage += 5;
     if (code == "PBOW" && s.role == Role::Squire) s.range100 += 150; // Two missile tiles
     if (code == "PFLA" && s.role == Role::Squire) s.type = DamageType::Fire;

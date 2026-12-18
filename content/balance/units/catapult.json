@@ -43,6 +43,13 @@
     {
       "mechanic": "splash-damage",
       "note": "Manual: Causes splash damage. Can pick up and throw cows (not modelled)."
+    },
+    {
+      "mechanic": "allowed-targets",
+      "params": {
+        "air": false
+      },
+      "note": "Cannot strike fliers, as in the game today (reaches in human_combat.hpp)."
     }
   ],
   "notes": "WBC2 baseline from ASCA (game record; manual for view, build time and army points). Manual: Causes splash damage. Can pick up and throw cows."

@@ -30,5 +30,14 @@
     "crystal": 250,
     "stone": 0
   },
-  "notes": "WBC2 baseline from AAEF (game record; manual for view, build time and army points). Manual: Causes Fear. Can set enemy units alight."
+  "notes": "WBC2 baseline from AAEF (game record; manual for view, build time and army points). Manual: Causes Fear. Can set enemy units alight.",
+  "rules": [
+    {
+      "mechanic": "fear-effect",
+      "params": {
+        "effect": "terror"
+      },
+      "note": "Manual, Psychological Effects: elementals cause fear. The game applies Terror (T088)."
+    }
+  ]
 }

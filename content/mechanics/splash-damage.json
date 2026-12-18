@@ -14,5 +14,5 @@
       "description": "Radius around the target in unit widths."
     }
   ],
-  "notes": "Simulation: splashes() and splash = 150 hundredths in world.hpp (Catapult, Sirian, Dragon)."
+  "notes": "Simulation: splashes() and splash = 150 hundredths in world.hpp (Catapult, Sirian, Dragon). Since T101 the units with this rule splash, and the radius default is read (one radius for all units)."
 }

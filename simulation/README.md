@@ -19,6 +19,32 @@ back to world units. New orders replace the destination before the next step.
 Human speeds use compressed reference ranks from 9 to 18 hundredths per tick.
 Untyped actors keep 15. Diagonal movement uses an integer distance estimate.
 
+## Balance files
+
+A match takes its unit and mechanic values from a Catalog. balance.hpp builds
+it from parsed content files: balance_unit_ids() names the Balance file of
+each role (titan-human is the Sirian, human-hero the Hero) and
+balance_mechanic_ids() the mechanics it reads. The host reads the files and
+passes them to load_catalog, then to load_scene. The game stages them in
+game/bin/content and reads them at every reset.
+
+Units give hits, damage, combat, speed, range, view, damage type, armor, cost
+and build time. Speed goes through the movement-speed table and view through
+the sight table. Range counts missile tiles of 75 hundredths; none is melee at
+210. Tags flier and cavalry and the rules splash-damage, fear-effect (terror
+only), ignore-armor, damage-multiplier (against cavalry only) and
+allowed-targets (air) set the traits. Mechanics give the conversion radii,
+Command step and times, the repair interval, the splash radius and the terror
+time. Times are reference seconds at 8 ticks per 3, rounded down; other values
+round half up to whole numbers or hundredths. Every number is first rounded
+half up to thousandths. Unknown formats, versions or missing files are refused
+with the file named. Attack period, missile tile, melee reach, mine income,
+building sight and tower support are still constants.
+
+Without a catalog the built-in values of human_combat.hpp and
+human_buildings.hpp apply. Standalone tests use them. Run make -C simulation
+balance for the loader.
+
 ## Navigation
 
 The fixture stores tree centers as optional trees100 pairs in hundredths.

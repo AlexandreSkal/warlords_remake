@@ -13,7 +13,7 @@
     "combat": 20,
     "damage": 50,
     "speed": 14,
-    "range": 2,
+    "range": 4,
     "view": "very-long",
     "setupPoints": 16,
     "buildTime": 360,
@@ -46,5 +46,5 @@
       "note": "Manual: Does splash damage."
     }
   ],
-  "notes": "WBC2 baseline from AADR (game record; manual for view, build time and army points). Manual: Causes Terror. Does splash damage."
+  "notes": "WBC2 baseline from AADR (game record; manual for view, build time and army points). Manual: Causes Terror. Does splash damage. Prototype (T101): range 4 (300 hundredths) as the game used; the record gives 2, shorter than melee reach."
 }

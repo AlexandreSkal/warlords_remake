@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "repair",
+  "name": "Repair",
+  "status": "implemented",
+  "category": "buildings",
+  "summary": "Peasants and the Hero mend damaged, finished buildings of their own side for free. Each repairer next to the building adds one hit point per interval.",
+  "parameters": [
+    {
+      "id": "seconds-per-hit",
+      "type": "number",
+      "default": 0.75,
+      "description": "Reference seconds (8 ticks per 3) each repairer needs per hit point. 0.75 is 2 ticks, 10 hit points per real second."
+    }
+  ],
+  "notes": "T104: rate and price are guesses; WBC2 values unknown. The simulation reads seconds-per-hit (T101)."
+}

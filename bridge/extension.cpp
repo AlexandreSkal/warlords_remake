@@ -1,4 +1,6 @@
+#include "balance.hpp"
 #include "fixture.hpp"
+#include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/godot.hpp>
 
@@ -85,10 +87,25 @@ protected:
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
     }
 
+    // Content files staged by bridge/build.sh, read again at every reset.
+    static Json::Value staged(const std::string& path) {
+        const String full = String("res://bin/content/") + String::utf8(path.c_str());
+        if (!FileAccess::file_exists(full)) throw std::invalid_argument(path + ": missing, run bridge/build.sh");
+        return parse_document(FileAccess::get_file_as_string(full).utf8().get_data(),path);
+    }
+    static Catalog balance() {
+        BalanceFiles files;
+        for (const auto& id : balance_unit_ids()) files.units[id] = staged("balance/units/" + id + ".json");
+        for (const auto& id : balance_mechanic_ids()) files.mechanics[id] = staged("mechanics/" + id + ".json");
+        return load_catalog(files);
+    }
+
 public:
+    // Starts a match from the scene, with the units and mechanics of the
+    // Balance files. Returns an empty string, or why the match cannot start.
     String reset(const String& json) {
         try {
-            world = load_scene(json.utf8().get_data());
+            world = load_scene(json.utf8().get_data(),true,balance());
             return {};
         } catch (const std::exception& e) {
             return String::utf8(e.what());
@@ -267,7 +284,7 @@ public:
     }
     Array recruits() const {
         Array rows;
-        for (const auto& type : human_recruits) {
+        for (const auto& type : world.catalog().recruits) {
             Dictionary entry;
             entry["role"] = role_name(type.role);
             entry["site"] = type.site;
