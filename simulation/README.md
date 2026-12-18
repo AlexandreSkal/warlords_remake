@@ -269,11 +269,17 @@ skips blocked sites and charges only for sections actually placed.
 
 ## Gates
 
-A gate (T114) is a building of gate-size cells (building-grid, 1 by
-default) whose price and Peasant work come from mechanics/gate (40 gold,
-60 stone, 30 reference seconds). Peasants and the Hero build it on free
-cells or over their own wall sections: the sections it covers are taken
-down when the site is placed, with nothing paid back. Enemy walls and
+A gate (T114, T118) is a building gate-length cells long (building-grid,
+4 by default) and one cell deep, whose price and Peasant work come from
+mechanics/gate (80 gold, 160 stone, 50 reference seconds). It runs along
+x, or along z when turned (Entity::turned); its footprint is a World::Box
+with half sides along each axis, made of one-cell squares for obstacles,
+reach and attack range. Other buildings stay square. Peasants and the Hero
+build it on free cells, facing as asked, or over their own wall sections:
+facing() turns it with the wall under the click, and the sections it
+covers are taken down when the site is placed, with nothing paid back. A
+section with a wall beside it across the gate (a bend, crossing or thick
+wall) refuses it: "Gate must run along a straight wall". Enemy walls and
 other buildings stay "Cell occupied". A finished gate is no obstacle for
 units of its side, so their routes, groups and area flood fill pass
 through it; for everyone else, and for its own side while under

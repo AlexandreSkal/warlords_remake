@@ -46,7 +46,7 @@ static func bounds(kind) -> Vector2:
 	if kind == "wall":
 		return Vector2(0.56,1.2)
 	if kind == "gate":
-		return Vector2(0.9,1.6)
+		return Vector2(2.0,1.6)
 	if kind == "tower":
 		return Vector2(0.95,3.3)
 	return Vector2(1.2 if kind in ["archery range","library"] else 1.6,2.1)
@@ -139,15 +139,16 @@ static func create(kind, enemy := false, role := "Knight", neutral := false):
 			for x in [-0.32,0.32]:
 				block(root,Vector3(0.33,0.25,0.65),Vector3(x,1.21,0),"ccb99b")
 		elif kind == "gate":
-			# Two posts and a lintel across x; the door between them hides
-			# while the gate is open, and an iron bar shows when locked (T114).
-			for x in [-0.72,0.72]:
-				ring(root,0.3,0.27,1.55,Vector3(x,0,0),"aa9681",8)
-			block(root,Vector3(1.8,0.24,0.5),Vector3(0,1.6,0),"e0c292")
-			block(root,Vector3(0.5,0.18,0.12),Vector3(0,1.6,0.3),"af374b" if enemy else "255b9b")
-			var door = block(root,Vector3(1.16,1.2,0.16),Vector3(0,0.62,0),"7a4a2c")
+			# Four cells across x (T118): posts at the ends and the middle and
+			# a lintel; the door between them hides while the gate is open,
+			# and an iron bar shows when locked (T114).
+			for x in [-3.6,0.0,3.6]:
+				ring(root,0.42,0.38,1.6,Vector3(x,0,0),"aa9681",8)
+			block(root,Vector3(7.8,0.26,0.55),Vector3(0,1.6,0),"e0c292")
+			block(root,Vector3(0.6,0.2,0.12),Vector3(0,1.6,0.33),"af374b" if enemy else "255b9b")
+			var door = block(root,Vector3(6.6,1.2,0.16),Vector3(0,0.62,0),"7a4a2c")
 			door.name = "Door"
-			var bar = block(root,Vector3(1.4,0.12,0.12),Vector3(0,0.7,0.16),"3b3a40")
+			var bar = block(root,Vector3(7.0,0.12,0.12),Vector3(0,0.7,0.16),"3b3a40")
 			bar.name = "Bar"
 			bar.visible = false
 		elif kind == "eyrie":

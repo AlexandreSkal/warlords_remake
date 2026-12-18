@@ -45,10 +45,11 @@ protected:
         ClassDB::bind_method(D_METHOD("build_wall","ids","x1","z1","x2","z2","queued"), &WarlordsSimulation::build_wall);
         ClassDB::bind_method(D_METHOD("lock_gate","id","locked"), &WarlordsSimulation::lock_gate);
         ClassDB::bind_method(D_METHOD("gates"), &WarlordsSimulation::gates);
-        ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
-        ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
-        ClassDB::bind_method(D_METHOD("build_refusal", "builder", "kind", "x", "z"), &WarlordsSimulation::build_refusal);
-        ClassDB::bind_method(D_METHOD("site", "kind", "x", "z"), &WarlordsSimulation::site);
+        ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z", "turned"), &WarlordsSimulation::build,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z", "turned"), &WarlordsSimulation::can_build,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("build_refusal", "builder", "kind", "x", "z", "turned"), &WarlordsSimulation::build_refusal,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("site", "kind", "x", "z", "turned"), &WarlordsSimulation::site,DEFVAL(false));
+        ClassDB::bind_method(D_METHOD("facing", "kind", "x", "z", "turned"), &WarlordsSimulation::facing);
         ClassDB::bind_method(D_METHOD("cell"), &WarlordsSimulation::cell);
         ClassDB::bind_method(D_METHOD("cells", "kind"), &WarlordsSimulation::cells);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
@@ -77,7 +78,7 @@ protected:
         ClassDB::bind_method(D_METHOD("conversion", "id"), &WarlordsSimulation::conversion);
         ClassDB::bind_method(D_METHOD("conversion_radius", "id"), &WarlordsSimulation::conversion_radius);
         ClassDB::bind_method(D_METHOD("queue_resume", "ids", "site"), &WarlordsSimulation::queue_resume);
-        ClassDB::bind_method(D_METHOD("queue_build", "ids", "kind", "x100", "z100"), &WarlordsSimulation::queue_build);
+        ClassDB::bind_method(D_METHOD("queue_build", "ids", "kind", "x100", "z100", "turned"), &WarlordsSimulation::queue_build,DEFVAL(false));
         ClassDB::bind_method(D_METHOD("garrison", "ids", "tower"), &WarlordsSimulation::garrison);
         ClassDB::bind_method(D_METHOD("queue_garrison", "ids", "tower"), &WarlordsSimulation::queue_garrison);
         ClassDB::bind_method(D_METHOD("unload", "tower", "unit"), &WarlordsSimulation::unload,DEFVAL(0));
@@ -149,8 +150,8 @@ public:
     bool queue_attack_mine(const Array& ids, int index) { return index >= 0 && world.queue_attack_mine(selected(ids),index); }
     bool queue_gather(const Array& ids, int index) { return world.queue_gather(selected(ids),index); }
     bool queue_resume(const Array& ids, int site) { return world.queue_resume(selected(ids),site); }
-    bool queue_build(const Array& ids, const String& kind, int x100, int z100) {
-        return world.queue_build(selected(ids),kind.utf8().get_data(),x100,z100);
+    bool queue_build(const Array& ids, const String& kind, int x100, int z100, bool turned) {
+        return world.queue_build(selected(ids),kind.utf8().get_data(),x100,z100,1,turned);
     }
 
     bool garrison(const Array& ids, int tower) { return world.garrison(selected(ids),tower); }
@@ -191,8 +192,11 @@ public:
             entry["price"] = price(world.catalog().rules.price(type.kind));
             entry["palace"] = type.palace;
             entry["ticks"] = world.catalog().rules.ticks(type.kind);
-            // Footprint in cells and half its side in world units (T106).
+            // Footprint in cells and half its side in world units (T106); a
+            // long one (the gate, T118) is length cells along x, or along z
+            // when turned, and cells deep.
             entry["cells"] = world.catalog().rules.footprint(type.kind);
+            entry["length"] = world.catalog().rules.length(type.kind);
             entry["radius"] = world.catalog().rules.footprint(type.kind)*nav::cell/200.0;
             result[type.kind] = entry;
         }
@@ -268,24 +272,30 @@ public:
     int conversion(int id) const { return world.conversion(id); }
     // In world units; 0 for anything that cannot convert now.
     double conversion_radius(int id) const { return world.conversion_radius(id)/100.0; }
-    bool can_build(int builder, const String& kind, int x, int z) {
-        return world.can_build(builder,kind.utf8().get_data(),x,z);
+    // Turned asks a long building (a gate) to run along z (T118).
+    bool can_build(int builder, const String& kind, int x, int z, bool turned) {
+        return world.can_build(builder,kind.utf8().get_data(),x,z,1,turned);
     }
     // Why the builder may not raise this building at x, z, or "" (T112).
-    String build_refusal(int builder, const String& kind, int x, int z) {
-        return String::utf8(world.build_refusal(builder,kind.utf8().get_data(),x,z).c_str());
+    String build_refusal(int builder, const String& kind, int x, int z, bool turned) {
+        return String::utf8(world.build_refusal(builder,kind.utf8().get_data(),x,z,1,turned).c_str());
     }
     // Where a building of this kind asked for at x, z (hundredths) would stand.
-    Vector2i site(const String& kind, int x, int z) const {
-        auto p = world.site(kind.utf8().get_data(),x,z);
+    Vector2i site(const String& kind, int x, int z, bool turned) const {
+        auto p = world.site(kind.utf8().get_data(),x,z,turned);
         return Vector2i(p.x,p.z);
+    }
+    // Whether a building asked for at x, z runs along z: over the player's
+    // wall a gate takes the wall's direction, elsewhere it is as asked (T118).
+    bool facing(const String& kind, int x, int z, bool turned) const {
+        return world.facing(kind.utf8().get_data(),x,z,turned);
     }
     // Side of a map cell, in hundredths.
     int cell() const { return nav::cell; }
     // Cells on each side of a building, temple or mine ("mine") footprint.
     int cells(const String& kind) const { return world.catalog().rules.footprint(kind.utf8().get_data()); }
-    bool build(int builder, const String& kind, int x, int z) {
-        return world.build(builder,kind.utf8().get_data(),x,z);
+    bool build(int builder, const String& kind, int x, int z, bool turned) {
+        return world.build(builder,kind.utf8().get_data(),x,z,1,turned);
     }
     bool resume_build(int builder, int id) { return world.resume(builder,id); }
     bool upgrade(int id) { return world.upgrade(id); }
@@ -428,27 +438,17 @@ public:
 
     bool lock_gate(int id, bool locked) { return world.lock_gate(id,locked); }
     // Gates the player sees (T114): id to [state, along_x, locked]. The state is
-    // "open", "closed" or "locked"; along_x is true when the wall it stands
-    // in runs along x (a section beside it at the same z), as the door does;
-    // locked is the owner's order, which waits for the gate to empty.
+    // "open", "closed" or "locked"; along_x is true when the gate runs along
+    // x, as its door does (T118: it is not turned); locked is the owner's
+    // order, which waits for the gate to empty.
     Dictionary gates() const {
         Dictionary result;
-        const auto& rules = world.catalog().rules;
         for (const auto& e : world.snapshot()) {
             if (e.type != "gate" || (e.stats.team != 1 && world.sight(1,{int(e.x100),int(e.z100)}) != Sight::Visible)) continue;
-            const int64_t half = rules.footprint("gate")*nav::cell/2;
-            bool beside_x = false, beside_z = false;
-            for (const auto& other : world.snapshot()) {
-                if (other.id == e.id || (other.type != "wall" && other.type != "gate")) continue;
-                const int64_t reach = half + rules.footprint(other.type)*nav::cell/2;
-                const int64_t dx = std::abs(other.x100-e.x100), dz = std::abs(other.z100-e.z100);
-                beside_x |= dx == reach && dz < reach;
-                beside_z |= dz == reach && dx < reach;
-            }
             const String state = world.gate_state(e.id) == "open" && e.stats.team == 1 ? "open" :
                                  world.gate_state(e.id) == "locked" ? "locked" : "closed";
             const auto site = world.sites().find(e.id);
-            result[e.id] = Array::make(state,beside_x || !beside_z,e.stats.team == 1 && site != world.sites().end() && site->second.locked);
+            result[e.id] = Array::make(state,!e.turned,e.stats.team == 1 && site != world.sites().end() && site->second.locked);
         }
         return result;
     }

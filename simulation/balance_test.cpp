@@ -120,22 +120,23 @@ int main() {
         if (p["id"] == "tower-size") p["default"] = 0;
     assert(refusal(broken) == "mechanics/building-grid tower-size: expected a whole number of cells from 1 to 5");
 
-    // The gate (T114): footprint from building-grid, price and Peasant work
-    // from mechanics/gate.
+    // The gate (T114, T118): gate-length cells long and one deep, from
+    // building-grid; price and Peasant work from mechanics/gate.
     const auto plain = load_catalog(content()).rules;
-    assert(plain.footprint("gate") == 1);
-    assert((plain.price("gate") == Price{40,0,0,60}) && plain.ticks("gate") == 80);
+    assert(plain.footprint("gate") == 1 && plain.length("gate") == 4);
+    assert(plain.length("palace") == plain.footprint("palace"));
+    assert((plain.price("gate") == Price{80,0,0,160}) && plain.ticks("gate") == 133);
     auto gate = content();
     for (auto& p : gate.mechanics["building-grid"]["parameters"])
-        if (p["id"] == "gate-size") p["default"] = 2;
+        if (p["id"] == "gate-length") p["default"] = 2;
     for (auto& p : gate.mechanics["gate"]["parameters"]) {
         if (p["id"] == "gold") p["default"] = 15;
         if (p["id"] == "crystal") p["default"] = 5;
         if (p["id"] == "build-seconds") p["default"] = 6;
     }
     const auto gated = load_catalog(gate).rules;
-    assert(gated.footprint("gate") == 2 && gated.ticks("gate") == 16);
-    assert((gated.price("gate") == Price{15,0,5,60}));
+    assert(gated.footprint("gate") == 1 && gated.length("gate") == 2 && gated.ticks("gate") == 16);
+    assert((gated.price("gate") == Price{15,0,5,160}));
     auto free_gate = content();
     for (auto& p : free_gate.mechanics["gate"]["parameters"])
         if (p["id"] == "build-seconds") p["default"] = 0;

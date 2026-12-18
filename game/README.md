@@ -247,11 +247,14 @@ Select the Eyrie and press F4 at Palace levels 4 and 5 to upgrade it.
 Hold Shift when releasing a wall drag to queue construction. Each valid
 section costs 20 gold and 40 stone. Blocked sections leave gaps.
 
-Gates (T114): place a Gate (Tab, F3 for a Peasant) on a section of your own
-wall, which it replaces with no refund, or on free ground. It costs 40 gold and
-60 stone (content/mechanics/gate.json) and fills gate-size cells (1). Your
-units walk through it and the door opens while they pass; enemies must go
-round or break it, and a destroyed gate leaves a gap. Select the gate and press
+Gates (T114, T118): a gate is 4 cells long and 1 deep (gate-length in
+content/mechanics/building-grid.json). Place a Gate (Tab, F3 for a Peasant) on
+your own straight wall: the ghost turns with the wall and the gate replaces
+the 4 sections it covers, with no refund; a bend refuses it. On free ground R,
+or the "R Turn gate" button, turns it. It costs 80 gold and 160 stone and 50 s
+of work (content/mechanics/gate.json). Your units walk through all 4 cells,
+side by side, and the door opens while they pass; enemies must go round or
+break it, and a destroyed gate leaves a 4-cell gap. Select the gate and press
 F1 or click Lock gate to shut it to everyone (an iron bar shows); it closes
 once your units in it have left. F1 again unlocks it.
 

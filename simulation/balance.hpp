@@ -156,6 +156,12 @@ inline Catalog load_catalog(const BalanceFiles& files) {
         return n;
     };
     for (const auto& type : human_buildings) {
+        // A gate is one cell deep and gate-length cells long (T118).
+        if (std::string(type.kind) == "gate") {
+            rules.footprints["gate"] = 1;
+            rules.lengths["gate"] = cells("gate-length");
+            continue;
+        }
         std::string id = temple(type.kind) ? "temple" : type.kind;
         std::replace(id.begin(),id.end(),' ','-');
         rules.footprints[type.kind] = cells(id + "-size");

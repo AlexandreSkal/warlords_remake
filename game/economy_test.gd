@@ -816,21 +816,23 @@ func exercise_many_towers(scene,mouse):
 # locks and unlocks on F1. Drawn closed, open while its units pass, locked.
 # Trees close the rest of the row z = -9, so the wall is the only way.
 func exercise_gate(scene,mouse):
+	# A row of trees at z = -9 with eight wall sections (x -3 to 11) in it:
+	# room for two four-cell gates (T118).
 	var trees = []
+	var walls = []
 	for i in 108:
 		var x = -5300 + 200*i
-		if x not in [100,300,500]:
+		if x < -300 or x > 1100:
 			trees.append([x,-900])
+	for i in 8:
+		walls.append({"id":10+i,"type":"wall","tick":1,"x":-3+2*i,"z":-9,"team":1})
 	custom(scene,[
 		{"id":1,"type":"unit","name":"Peasant","tick":1,"x":-3,"z":1},
 		{"id":2,"type":"unit","name":"Hero","tick":1,"x":3,"z":1},
-		{"id":10,"type":"wall","tick":1,"x":1,"z":-9,"team":1},
-		{"id":11,"type":"wall","tick":1,"x":3,"z":-9,"team":1},
-		{"id":12,"type":"wall","tick":1,"x":5,"z":-9,"team":1},
-		{"id":20,"type":"unit","name":"Knight","tick":1,"x":3,"z":-15,"team":2}],[],trees)
+		{"id":20,"type":"unit","name":"Knight","tick":1,"x":3,"z":-15,"team":2}] + walls,[],trees)
 	var gates = []
 	for builder in [1,2]:
-		var x = 3 if builder == 1 else 5
+		var x = 0 if builder == 1 else 8
 		scene.select([scene.actors.get_node(str(builder))])
 		scene.advance(50000)
 		await command(scene,mouse,KEY_TAB)
@@ -838,8 +840,18 @@ func exercise_gate(scene,mouse):
 		assert(slot >= 0, str(numbered(scene)))
 		await command(scene,mouse,KEY_F1+slot)
 		assert(scene.economy.placing == "gate")
-		# The ghost over the own wall is green: the gate replaces the section.
+		# On free ground the ghost is four cells along x; R or its button turns it.
+		scene.economy.preview(at(-10,-3,0))
+		assert(scene.economy.ghost.scale.x == 8.0 and scene.economy.ghost.scale.z == 2.0, str(scene.economy.ghost.scale))
+		await command(scene,mouse,KEY_R)
+		scene.economy.preview(at(-10,-3,0))
+		assert(scene.economy.ghost.scale.x == 2.0 and scene.economy.ghost.scale.z == 8.0, str(scene.economy.ghost.scale))
+		# Over the own wall it turns back along the wall, and is green: the
+		# gate replaces four sections.
 		scene.economy.preview(at(x,-9,0))
+		assert(scene.economy.ghost.scale.x == 8.0 and scene.economy.ghost.scale.z == 2.0, str(scene.economy.ghost.scale))
+		var ghost = scene.economy.ghost.position
+		assert(Vector2(ghost.x,ghost.z).is_equal_approx(Vector2(x,-9)), str(ghost))
 		assert(scene.economy.ghost.material_override.albedo_color.g > 0.8, scene.economy.status.text)
 		var known = scene.sim.sites().keys()
 		click(MOUSE_BUTTON_LEFT,at(x,-9,0))
@@ -847,7 +859,8 @@ func exercise_gate(scene,mouse):
 		var fresh = scene.sim.sites().keys().filter(func(id): return id not in known)
 		assert(fresh.size() == 1)
 		gates.append(fresh[0])
-		assert(not scene.sim.sites().has(11 if builder == 1 else 12))
+		for i in 4:
+			assert(not scene.sim.sites().has(10+i+(0 if builder == 1 else 4)))
 		scene.advance(30000000)
 		assert(scene.sim.sites()[fresh[0]][0] == 0)
 		assert(scene.actors.get_node(str(fresh[0])).get_meta("kind") == "gate")
@@ -864,7 +877,7 @@ func exercise_gate(scene,mouse):
 	assert(not scene.sim.move_to(20,300,100))
 	# Select the gate and lock it: F1 or its button.
 	scene.select([])
-	click(MOUSE_BUTTON_LEFT,at(3,-9))
+	click(MOUSE_BUTTON_LEFT,at(0,-9))
 	assert(scene.economy.focus == gate, str(scene.economy.focus))
 	await command(scene,mouse,KEY_F1)
 	assert(scene.sim.gates()[gate][0] == "locked" and scene.sim.gates()[gate][2])
@@ -885,6 +898,17 @@ func exercise_gate(scene,mouse):
 			opened = opened or not actor.get_node("Door").visible
 	assert(opened)
 	assert(scene.sim.snapshot().filter(func(row): return row[0] == 1)[0][3] < -9)
+	# A gate turned on free ground runs along z.
+	scene.select([scene.actors.get_node("2")])
+	scene.advance(50000)
+	await command(scene,mouse,KEY_TAB)
+	await command(scene,mouse,KEY_F1+numbered(scene).find("Gate"))
+	await command(scene,mouse,KEY_R)
+	var known = scene.sim.sites().keys()
+	click(MOUSE_BUTTON_LEFT,at(4,4,0))
+	assert(scene.economy.status.text == "Building gate", scene.economy.status.text)
+	var turned = scene.sim.sites().keys().filter(func(id): return id not in known)
+	assert(turned.size() == 1 and not scene.sim.gates()[turned[0]][1])
 	scene.select([])
 
 func command(scene,mouse,code):

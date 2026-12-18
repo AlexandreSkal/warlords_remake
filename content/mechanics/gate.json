@@ -5,12 +5,12 @@
   "name": "Gate",
   "status": "implemented",
   "category": "buildings",
-  "summary": "A gate in a wall. Peasants and the Hero build it on free cells or over their own wall sections, which it replaces with nothing paid back. Finished, it lets its own side's units through and is a wall to everyone else; enemies attack it like any building, and a destroyed gate leaves a gap. Its owner can lock it shut to everyone.",
+  "summary": "A gate in a wall, 4 cells long and 1 deep (gate-length in building-grid), like Age of Empires. Peasants and the Hero build it on free cells, turned with R, or over their own straight wall, where it turns with the wall and replaces the sections it covers with nothing paid back; a bend refuses it. Finished, it opens all its cells to its own side's units, so several cross side by side, and is a wall to everyone else; enemies attack it like any building, and a destroyed gate leaves a 4-cell gap. Its owner can lock it shut to everyone.",
   "parameters": [
     {
       "id": "gold",
       "type": "number",
-      "default": 40,
+      "default": 80,
       "description": "Gold price."
     },
     {
@@ -28,15 +28,15 @@
     {
       "id": "stone",
       "type": "number",
-      "default": 60,
+      "default": 160,
       "description": "Stone price."
     },
     {
       "id": "build-seconds",
       "type": "number",
-      "default": 30,
-      "description": "Peasant work in reference seconds (8 ticks per 3): 30 is 80 ticks, twice a wall section."
+      "default": 50,
+      "description": "Peasant work in reference seconds (8 ticks per 3): 50 is 133 ticks."
     }
   ],
-  "notes": "Owner, 2026-12-18 (T114). WBC2 Humans have no gate; AoE2 gates open for their owner and allies, can be locked and must be destroyed by enemies. Price and time are guesses, a little above a wall section (20 gold, 40 stone, 15 s). Hits and armor are the wall's (600, 4/4/4/4/3), compiled in human_buildings.hpp. The footprint is gate-size in building-grid. A locked gate closes once no unit of its side stands in it."
+  "notes": "Owner, 2026-12-18 (T114, T118). WBC2 Humans have no gate; AoE2 gates open for their owner and allies, can be locked and must be destroyed by enemies. T118 (owner): the one-cell gate let too few units through; it became 4 cells by 1, AoE2 style, at 80 gold, 160 stone and 50 s. Hits and armor are the wall's (600, 4/4/4/4/3), compiled in human_buildings.hpp. Over an own wall the gate takes the wall's direction; a gate that would replace a section with a wall beside it across the gate (a bend, crossing or thick wall) is refused. Enemies strike it at any of its cells. A locked gate closes once no unit of its side stands in it."
 }
