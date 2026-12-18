@@ -7,7 +7,7 @@ test.describe.configure({ mode: 'serial' });
 
 test('edit a balance value, save it and see it in Pending changes', async ({ page, hub }) => {
   await page.goto('/balance');
-  await page.getByRole('link', { name: 'Knight' }).click();
+  await page.getByRole('link', { name: 'Edit Knight' }).click();
   await expect(page).toHaveURL(/\/edit\/balance\/units\/knight$/);
   const form = page.getByRole('region', { name: 'Edit file' });
   const hits = form.getByLabel('Hits *');
@@ -58,7 +58,8 @@ test('a save after the file changed on disk keeps the draft and reports the conf
 test('the mechanics catalog links to its files and the form fits a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('/mechanics');
-  await page.getByRole('region', { name: 'Mechanic catalog' }).getByRole('link', { name: 'Conversion' }).click();
+  await page.getByRole('region', { name: 'Mechanic catalog' }).getByRole('link', { name: /^Conversion/ }).click();
+  await page.getByRole('link', { name: 'Edit this mechanic' }).click();
   await expect(page.getByRole('region', { name: 'Edit file' }).getByLabel('Summary *')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });

@@ -3,7 +3,7 @@ title: Balancing, data and telemetry
 area: Content and production
 order: 2
 status: draft
-sections: [/systems/combat, /systems/economy, /systems/progression]
+sections: [/mechanics/combat, /mechanics/economy, /mechanics/progression]
 ---
 
 ## Summary

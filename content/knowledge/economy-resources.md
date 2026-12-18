@@ -3,7 +3,7 @@ title: Economy and resources
 area: Systems
 order: 1
 status: draft
-sections: [/systems/economy]
+sections: [/mechanics/economy]
 ---
 
 ## Summary

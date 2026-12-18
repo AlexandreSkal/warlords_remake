@@ -95,6 +95,25 @@ dialog::backdrop { background: #000a; }
 .diff-context { color: var(--muted); }
 .pending-changes { list-style: none; padding: 0; }
 .pending-changes summary { cursor: pointer; padding: .4rem 0; }
+/* Balance table, sheets and the mechanics catalog (T100). */
+.muted { color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .5rem; }
+.balance-table th, .balance-table td { min-width: 0; padding: .3rem .4rem; white-space: nowrap; }
+.balance-table thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.balance-table input { width: 5.2rem; padding: .3rem; }
+.balance-table select { padding: .3rem; }
+.balance-table [hidden] { display: none; }
+.quiet-link { font-size: .85em; color: var(--muted); }
+.sheet-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); column-gap: 1.2rem; margin: 0 0 .8rem; }
+.catalog-list { list-style: none; padding: 0; }
+.catalog-list li, .sheet-rules li { padding: .45rem 0; border-top: 1px solid var(--border); }
+.catalog-list p, .sheet-rules p { margin: .2rem 0 0; }
+.sheet-rules { list-style: none; padding: 0; }
+.sheet-rules button { margin-inline-start: .5rem; }
+.status-badge { display: inline-block; font-size: .8em; padding: .05rem .45rem; border: 1px solid var(--border); border-radius: .8rem; }
+.status-implemented, .status-verified { border-color: #9fe0a8; color: #9fe0a8; }
+.status-accepted { border-color: var(--accent); color: var(--accent); }
+caption { text-align: left; padding: .4rem .8rem; color: var(--muted); }
 #notice { position: fixed; bottom: 1rem; right: 1rem; max-width: calc(100vw - 2rem); background: var(--surface); border: 1px solid var(--accent); padding: .8rem 1rem; border-radius: .4rem; }
 @media (max-width: 700px) {
   .layout { grid-template-columns: minmax(0, 1fr); }

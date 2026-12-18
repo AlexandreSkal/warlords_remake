@@ -1,0 +1,16 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "morale-aura",
+  "name": "Morale aura",
+  "status": "proposed",
+  "category": "combat",
+  "summary": "Units near the source gain a bonus to a stat.",
+  "parameters": [
+    { "id": "radius", "type": "number", "default": 3, "description": "Aura radius in cells." },
+    { "id": "bonus", "type": "number", "default": 1, "description": "Amount added." }
+  ],
+  "tables": [
+    { "id": "morale", "name": "Hero Morale", "columns": ["Morale skill", "Combat inside"], "rows": [[1, 0], [2, 1]] }
+  ]
+}

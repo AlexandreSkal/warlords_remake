@@ -27,7 +27,9 @@ function guideExcerpt(html, href) {
 export function designNotes(section, primaryArticle) {
   return asyncPanel('Design notes', null, async () => {
     const index = await api('/api/knowledge');
-    const articles = index.filter(({ id, sections }) => id === primaryArticle || sections?.includes(section));
+    // Articles written before T100 may still declare the old /systems/ paths.
+    const declares = sections => sections?.some(item => item.replace(/^\/systems\//, '/mechanics/') === section);
+    const articles = index.filter(({ id, sections }) => id === primaryArticle || declares(sections));
     if (!articles.length) return empty('No related Guide articles.');
     const notes = await Promise.all(articles.map(async ({ id, title }) => {
       const href = '/guide/' + id;

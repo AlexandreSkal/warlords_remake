@@ -3,7 +3,7 @@ title: Units and combat
 area: Systems
 order: 3
 status: draft
-sections: [/systems/combat]
+sections: [/mechanics/combat]
 ---
 
 ## Summary

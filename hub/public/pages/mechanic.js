@@ -3,7 +3,7 @@ import { display, el, empty, link, main } from '../dom.js';
 import { designNotes } from '../components/design-notes.js';
 import { entityColumns } from '../components/entity.js';
 import { asyncPanel } from '../components/panel.js';
-import { mechanics as systems } from './mechanics.js';
+import { mechanicItems, mechanics as systems } from './mechanics.js';
 
 const fields = {
   combat: {
@@ -58,9 +58,19 @@ function referencePanel(id) {
     el('h2', {}, 'WBC2 reference'), link(label, '/reference/' + dataset));
 }
 
+// The rule types of this category from the mechanics catalog.
+function catalogPanel(id) {
+  return asyncPanel('Catalog', null, async () => {
+    const { mechanics } = await api('/api/balance');
+    const items = mechanics.map(entry => entry.document).filter(mechanic => mechanic.category === id)
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return items.length ? mechanicItems(items) : empty('No rule types in this category yet.');
+  }, 'Could not load the mechanics catalog.');
+}
+
 export default function render({ system: id }) {
   const { name } = systems.find(system => system.id === id);
   document.title = name + ' · Warlords Hub';
   main.append(el('h1', { class: 'page-heading' }, name),
-    entityColumns([systemRules(id)], [referencePanel(id), designNotes('/systems/' + id, primaryArticles[id])]));
+    entityColumns([systemRules(id), catalogPanel(id)], [referencePanel(id), designNotes('/mechanics/' + id, primaryArticles[id])]));
 }

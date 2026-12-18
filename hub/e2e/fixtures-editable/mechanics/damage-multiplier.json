@@ -1,0 +1,13 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "damage-multiplier",
+  "name": "Damage multiplier",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Damage is multiplied against targets with a tag.",
+  "parameters": [
+    { "id": "vs-tag", "type": "id", "description": "Target tag." },
+    { "id": "multiplier", "type": "number", "default": 2, "description": "Damage multiplier." }
+  ]
+}

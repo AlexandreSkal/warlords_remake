@@ -8,6 +8,8 @@ import { entitySection, entityColumns, recordFields, appearsIn, changesPanel } f
 import { modelPanel } from '../components/model-panel.js';
 import { referencePanel } from '../components/reference-panel.js';
 import { buildingUrl, raceUrl } from '../urls.js';
+import { balanceSheetPanel } from '../components/balance-sheet.js';
+import { findSheet, loadBalance } from '../balance-data.js';
 
 function statRows(unit, stats, prefix = 'stats') {
   return Object.entries(stats).flatMap(([key, value]) => {
@@ -44,8 +46,20 @@ export default async function render({ race, unit: id }) {
   const owner = data.races.find(record => record.id === race);
   if (entry && !unit) {
     heading(entry.name);
-    main.append(recordCard(catalog, 'units', entry));
+    main.append(recordCard(catalog, 'units', entry), balanceSheetPanel(race, id));
     return;
+  }
+  if (!unit) {
+    // Units known only from their balance sheet (no design file or catalog entry).
+    const balance = await loadBalance().catch(() => null);
+    const sheet = balance && findSheet(balance.units, race, id);
+    if (sheet) {
+      if (owner || catalog) main.append(link('Back to ' + (owner ?? catalog).name, raceUrl(owner ?? catalog)));
+      heading(sheet.document.name, sheet.path);
+      const card = catalog?.units.find(item => item.code === sheet.document.reference);
+      main.append(card ? recordCard(catalog, 'units', card) : '', balanceSheetPanel(race, id));
+      return;
+    }
   }
   if (!unit && owner) return missing(owner.name, raceUrl(owner));
   if (!unit) return emptyPage({ title: 'Unit', subject: 'unit data',
@@ -59,6 +73,7 @@ export default async function render({ race, unit: id }) {
   main.append(entityColumns([
     ...recordFields(unit, { description: 'Description', role: 'Role' }),
     entitySection(unit, 'Stats', 'stats', stats.length ? el('dl', {}, stats) : null),
+    balanceSheetPanel(race, id),
     ...recordFields(unit, { tags: 'Tags', bonuses: 'Bonuses', cost: 'Cost' }),
     entitySection(unit, 'Production', 'producedBy', production(unit, buildings)),
     ...recordFields(unit, { abilities: 'Abilities', upgrades: 'Upgrades', veterancy: 'Veterancy', notes: 'Notes' }),
