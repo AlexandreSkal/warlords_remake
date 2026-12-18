@@ -1,7 +1,7 @@
 ---
 id: T101
 title: The simulation reads unit values from the Balance files
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T101-sim-reads-balance
@@ -106,3 +106,5 @@ are not applied (no unit has those tags). Hub edits reach the game after
 `bridge/build.sh` (or copying the folders) and a reset.
 
 ## Review
+
+Claude coordinator review: simulation tests, game/verify.sh and hub npm test rerun on pc-gamer, green. Merged. No independent reviewer ran. Owner points: Daemon flier tag, conversion time 75 s vs WBC2 33 s, Hub edits reach the game after bridge/build.sh.
