@@ -1,7 +1,7 @@
 ---
 id: T119
 title: Start screen, settings and in-match menu; camera on arrows and screen edge
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T119-start-screen
@@ -102,3 +102,8 @@ Known gaps:
   so Enter or Space activates the focused button (Godot default).
 
 ## Review
+
+Claude coordinator review, 2026-12-18: re-ran `make -C simulation test` and
+`game/verify.sh` (pass) in the worktree; read the report. Fullscreen and
+resolutions were only checked on a test window (headless); the owner checks
+them in a real window. No independent reviewer ran.
