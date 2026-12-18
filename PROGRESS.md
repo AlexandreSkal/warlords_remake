@@ -27,6 +27,12 @@ a task or milestone finishes. Newest entries first.
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
 - **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T097.
+  Queued 2026-12-18 (owner, balance and match plan): Hub track T098 (menu,
+  Claude) -> T099 (safe editing) -> T100 (Balance/Mechanics/Attributes from
+  WBC2); game track T102 (match start) -> T103 (mine attack, HP bars) -> T104
+  (F1-F9 actions, Shift queue for every command); then T101 (sim reads
+  Balance, needs T100 and T104) -> T105 (day/night) -> T106 (grid) -> T107
+  (elevation). Backlog, blocked: T108-T111.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 216x216 map (T093) puts red about 120 units away and allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
