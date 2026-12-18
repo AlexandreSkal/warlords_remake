@@ -68,3 +68,39 @@ play). Addresses are virtual.
 - Palace 100 gold + 100 stone, about 60 s. Peasant 20 gold, 25 s.
 - Keys: Esc stop, M move, A attack, P patrol, G guard, Ctrl+C convert,
   S spellbook, B build, K buy units and skills, X rally point, E repair.
+
+## Day, night and weather (from the executable)
+
+Read on 2026-12-18 from `Battlecry II.exe` (static analysis of the Ghidra
+decompilation in `extracted/decompiled`, not observed in play). Addresses are
+virtual; offsets are fields of the world object at `DAT_009b4d2c`.
+
+- **No running cycle.** The world keeps an hour clock: hour `+0x2b5f7`
+  (0..23), two boundary hours `+0x2b5f8`/`+0x2b5f9`, an enable flag
+  `+0x2b5f6` and an hour length `+0x2b5fa` (x18 frames). `0x493950`, called
+  every frame by `0x488f90`, advances the hour only while `+0x2b5f6` is set,
+  and starts a fade to day (`0x491cf0`) or night (`0x491c60`) when the hour
+  reaches a boundary. A byte search of the code for `0x2b5f6` finds only
+  writes of 0 (init `0x490ee0`, end of a fade `0x4933d0`) and the save-game
+  loader (`0x495f20`, chunk `SOLC`, record of 0x2c bytes written by `0x495dd0`).
+  Nothing in the shipped game turns the clock on; the campaign `.SCN` files
+  have no `SOLC` chunk. Inference: WBC2 has no automatic day/night cycle.
+- **Start and changes.** Init sets hour 1 with boundaries 2/0, which reads as
+  day (`0x491d80` true). Day and night change only through spells and events:
+  Sunshine ("Stops rain and makes it daytime"), Darkstorm ("Changes it to
+  night and starts it raining"), Change Weather (dialog: Daytime & Fine,
+  Daytime & Raining, Nighttime & Fine, Nighttime & Raining, strings at
+  `0x6225a0`, set up by `0x562a40`), the hero ability Light/Darkness ("Changes
+  day to night and night to day"), and scenario actions (`0x4967d0`, 14 time
+  and weather choices; `0x4a0c20`; `0x508df0` cases 0x11/0x12). A fade lasts
+  4 steps (`0x4933d0`).
+- **Combat** (`0x512a20`, effective Combat): with a world present, by day
+  (`0x491d80`) units with race flag 8 get +1 (High Elf). By night
+  (`0x491dd0`) flags 0x100 or 4 get +2 (Orc, Undead), 0x20 +1 (Dark Elf),
+  0x41 -1 (Human, Barbarian), and unit `AUXX` another +5. Without rain
+  (`0x493e20` = byte `+0x2b5c0`) flags 0x80010 get +1 (Fey, Wood Elf); in rain
+  flag 2 gets -1 (Dwarves) and flags 0x800004 +1 (Undead, Daemon). The result
+  is never below 1. Same numbers as the manual's Weather_Effects table. The
+  flag-to-race reading is inferred from that table.
+- Warlords uses a cycle anyway (owner, T105): 8 minutes of day and 4 of
+  night, editable in `content/mechanics/weather-modifier.json`.
