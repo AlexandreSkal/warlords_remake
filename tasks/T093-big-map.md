@@ -1,7 +1,7 @@
 ---
 id: T093
 title: Make the map three times wider with mines spread across it
-status: todo
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T093-big-map
@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -56,5 +56,32 @@ bigger, with more mines to convert along the way.
 - `game/verify.sh` passes; check on screen.
 
 ## Implementer report
+
+Claude, 2026-12-17 (manual session, no independent reviewer ran).
+
+- Map 216x216, shifted east: x from -54 to 162, z from -108 to 108
+  (`nav::west`, `nav::east`, `nav::center_x`, `nav::limit`). Blue keeps its
+  base where it was, so the blue-side tests stay valid; red mirrors it through
+  (54,0): Palace at (114,3), about 120 units from blue's (3.2x the old 38).
+- `content/prototype/make_scene.py` writes `scene.json`: 96 mines (8 base,
+  4 level-1 mines about 28 units from each base, 80 on a jittered grid; level
+  1 near the bases, 2 farther, 3 in the middle and corners), all mirrored
+  with the same kind and level. Four `temple_sites` at (36,±50) and (72,∓50).
+  Trees: the old blue-side groves, a wall along x=54 with gates at the
+  centre and both flanks (|z|<=10 and 52..64), a few groves, all mirrored.
+- Vision, fog texture (216 cells), minimap, camera limits, ground, grass and
+  red's scouting grid cover the whole map. Fixture scenes accept
+  `temple_sites` (`World::temple_sites()`).
+- Red AI: idle troops by the camp muster 15 units in front of it, toward the
+  player; without that, recruits blocked the doors of the tree-lined base.
+  Build spots reach 16 units. Red now holds a mine more than 30 units away
+  in the growth test.
+- Timing tests changed for the distance: unattended defeat by 7200 ticks
+  (was 5200), red Palace 5 with the attack at 40000 (was 30000), hidden-unit
+  search up to 40000 ticks, Godot marches and attacks on red scaled.
+- Performance: simulation crowd test peak tick 4.9 ms (gate battle) on
+  pc-gamer; `game/verify.sh` runs in seconds. Frame rate with 400 units per
+  side on screen was not measured (no display from this session).
+- Not checked on screen: Godot screenshots came out blank from this session.
 
 ## Review

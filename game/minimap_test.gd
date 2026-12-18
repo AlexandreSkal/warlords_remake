@@ -21,7 +21,7 @@ func _initialize():
 		root.push_input(event,true)
 	assert(scene.camera.position.x > previous.x + 12)
 	var center = minimap.ground_at(root.get_visible_rect().size / 2)
-	assert(center.distance_to(Vector3(18,0,0)) < 0.05)
+	assert(center.distance_to(Vector3(108,0,0)) < 0.05)
 	assert(scene.camera.size == zoom and not scene.dragging)
 	scene.reset()
 	assert(scene.camera.position == previous)

@@ -1,8 +1,11 @@
 extends MeshInstance3D
 
 # Veils the ground from the simulation's vision grid. One cell is one world unit.
-const SIDE = 72
-const GROUND = 300.0 # Reaches past the view from any corner of the map
+# The map is 216 units square, from x=-54 to 162 and z=-108 to 108 (T093).
+const SIDE = 216
+const CENTER_X = 54.0
+const WEST = CENTER_X - SIDE/2.0
+const GROUND = 520.0 # Reaches past the view from any corner of the map
 enum {UNSEEN, EXPLORED, VISIBLE}
 const VEIL = """
 float veil(sampler2D cells, vec2 uv) {
@@ -33,6 +36,7 @@ func _init(simulation):
 	plane.size = Vector2.ONE * GROUND
 	mesh = plane
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	position.x = CENTER_X
 	texture = ImageTexture.create_from_image(Image.create_empty(SIDE,SIDE,false,Image.FORMAT_R8))
 	var shader = Shader.new()
 	shader.code = SHADER
@@ -52,6 +56,6 @@ func refresh():
 		tree.visible = state_at(tree.position) != UNSEEN
 
 func state_at(world: Vector3) -> int:
-	var column = clampi(floori(world.x + SIDE/2.0),0,SIDE-1)
+	var column = clampi(floori(world.x - WEST),0,SIDE-1)
 	var row = clampi(floori(world.z + SIDE/2.0),0,SIDE-1)
 	return cells[row*SIDE + column]

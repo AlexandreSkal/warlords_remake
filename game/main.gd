@@ -6,6 +6,9 @@ const TICK_US = 50000
 const ZOOM_NEAR = 10.0
 const ZOOM_START = 34.0
 const ZOOM_FAR = 62.0
+# How far the view may travel from the blue base, over the 216-unit map.
+const MAP_MIN = Vector3(-54,0,-108)
+const MAP_MAX = Vector3(162,0,108)
 var sim = WarlordsSimulation.new()
 var fog = preload("res://fog.gd").new(sim)
 var actors = Node3D.new()
@@ -84,7 +87,7 @@ func _process(delta):
 	var right = camera.basis.x
 	var motion = right * direction.x + right.cross(Vector3.UP) * direction.y
 	var offset = camera.position - home + motion.limit_length() * delta * camera.size
-	camera.position = home + offset.clamp(Vector3(-36,0,-36), Vector3(36,0,36))
+	camera.position = home + offset.clamp(MAP_MIN, MAP_MAX)
 	if not economy.placing.is_empty():
 		economy.preview(get_viewport().get_mouse_position())
 	advance(roundi(delta * 1000000))
@@ -92,7 +95,7 @@ func _process(delta):
 func look_at_ground(target: Vector3):
 	var seen = economy.ground(get_viewport().get_visible_rect().size / 2)
 	var offset = camera.position - home + Vector3(target.x-seen.x,0,target.z-seen.z)
-	camera.position = home + offset.clamp(Vector3(-36,0,-36), Vector3(36,0,36))
+	camera.position = home + offset.clamp(MAP_MIN, MAP_MAX)
 	position_bars()
 
 func advance(elapsed_us: int):

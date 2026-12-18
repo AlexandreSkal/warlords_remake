@@ -100,12 +100,12 @@ func terrain_is_discovered():
 func stock_goes_stale():
 	scene.reset()
 	scene.advance(50000)
-	march(17,-5,9)
+	march(106,-2,42) # Beside red's gold mine, 113 units east
 	var left = scene.sim.deposits()[4][3]
 	assert(scene.economy.mine_text(4).begins_with("Gold mine  Lv 2\nStock %d" % left))
-	march(-1,3,5)
+	march(92,-2,6)
 	var scouted = scene.economy.mine_text(4)
-	scene.advance(15000000)
+	scene.advance(10000000)
 	assert(scene.sim.deposits()[4][3] < left)
 	assert(scene.economy.mine_text(4) == scouted)
 
@@ -123,8 +123,8 @@ func memories_stay_still():
 	var peaceful = FileAccess.get_file_as_string("res://bin/scene.json").replace("\"enemy_attack_tick\": 1200","\"enemy_attack_tick\": 9000")
 	assert(scene.sim.reset(peaceful) == "")
 	scene.advance(50000)
-	march(23,-2,12)
-	march(0,3,12)
+	march(106,0,42)
+	march(0,3,42)
 	var palace = scene.actors.get_node("7")
 	var badge = palace.get_node("Badge").text
 	assert(badge == "Palace  Lv 1")
@@ -136,7 +136,7 @@ func memories_stay_still():
 	var start = scene.camera.position
 	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(scene.actors.get_node("2").position+Vector3.UP))
 	assert(scene.selected.size() == 1)
-	scene.camera.position = start + Vector3(32,0,0)
+	scene.camera.position = start + Vector3(114,0,0)
 	click(MOUSE_BUTTON_RIGHT,scene.camera.unproject_position(palace.position+Vector3.UP))
 	scene.camera.position = start
 	scene.advance(5000000)

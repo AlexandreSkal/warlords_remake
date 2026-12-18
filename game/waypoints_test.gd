@@ -68,7 +68,7 @@ func shift_queues_points():
 	assert(dots() == [Vector2(2,0)])
 	var minimap = scene.economy.get_node("Minimap")
 	click(minimap.global_position + minimap.size * Vector2(0.75,0.5),MOUSE_BUTTON_RIGHT,true)
-	assert(dots() == [Vector2(2,0),Vector2(18,0)])
+	assert(dots() == [Vector2(2,0),Vector2(108,0)])
 	# With Shift, a neutral mine is just a place to visit for a Peasant.
 	pick(1)
 	order(-1,0)
@@ -101,7 +101,7 @@ func flags_lead_recruits():
 	# The minimap moves the flag. Right-clicking the building removes it.
 	var minimap = scene.economy.get_node("Minimap")
 	click(minimap.global_position + minimap.size * Vector2(0.75,0.5),MOUSE_BUTTON_RIGHT)
-	assert(flag.position.distance_to(Vector3(18,0,0)) < 0.05)
+	assert(flag.position.distance_to(Vector3(108,0,0)) < 0.05)
 	order(-6,-3)
 	assert(not flag.visible)
 	assert(scene.economy.focus == 6)

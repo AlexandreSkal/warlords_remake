@@ -19,6 +19,10 @@ int main() {
     growth.start_match(40000);
     for(int i=0;i<34000;++i) growth.step(); // The bigger map leaves red fewer mines at first
     assert(growth.level(2)==5);
+    // Red expands beyond its base: it holds a mine more than 30 units away.
+    assert(std::any_of(growth.deposits().begin(),growth.deposits().end(),[](const Deposit& mine) {
+        return mine.team == 2 && nav::distance2(mine.location,{11100,-100}) > 3000*3000;
+    }));
     assert(std::any_of(growth.snapshot().begin(),growth.snapshot().end(),
         [](const Entity& e){return e.type=="library" && e.stats.team==2;}));
     assert(std::any_of(growth.snapshot().begin(), growth.snapshot().end(),
