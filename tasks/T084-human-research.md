@@ -13,8 +13,8 @@ critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Choose the resource exchange rate for Market Trade. Help.cfg describes the swap without a rate.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -38,6 +38,16 @@ side H, and the order in `[DEPENDENCIES]`
 | Market | Income I, II, III: +1, +2, +4 from all mines. Trade: swap one resource for another |
 | Cathedral | Holy Relic: 25% faster conversion. Knightly Order, Rites of Dawn, Paladin, Grand Paladin, Holy Word: read Help.cfg |
 | Library | Mysticism I and II, Spell and Arcane Research: read Help.cfg |
+
+Trade rate (owner, 2026-12-17: use the same calculation as WBC2). Trading
+gives 50% of what is paid: `game-files/wbc2/English/Skills.cfg`
+`[SPECL_TEXT_105]` says the Trading hero specialty gives "66% rather than 50%"
+at Markets, Inns and Traders. Trade needs the Trade research first (Game.txt
+`[0118]` "Requires: Trade Skill"). Implement the 50% rate, rounded down,
+between any two of gold, metal, stone and crystal. Keep the rate in data so the
+66% Trading specialty and the Transmute spell (50/70/90%, Alchemy_Spells.txt)
+can raise it later; both stay out of this task. The amount per trade is not
+found in the data: use 100 paid per click (Shift for 500) and mark it as a guess.
 
 Prices and times are not extracted yet. `[RULES]` holds overrides for some races
 only. Look for the base record first, and mark any invented price as a guess.
