@@ -930,10 +930,23 @@ class World {
         last_hit.clear();
     }
 
-    // Resist Fire turns fire blows aside.
+    // Resist Fire turns fire blows aside. Both sides fight with the Combat of
+    // the time of day.
     int64_t hit(const Entity& a, const Entity& b, int roll, bool adjacent) {
         if (a.stats.type == DamageType::Fire && b.fireproof_until > tick_) return 0;
-        return strike_damage(a.stats,b.stats,roll,adjacent);
+        auto striker = a.stats, target = b.stats;
+        striker.combat = combat_now(a);
+        target.combat = combat_now(b);
+        return strike_damage(striker,target,roll,adjacent);
+    }
+
+    // A unit's Combat with its race's day or night and fine-weather modifier.
+    // There is no rain yet. Like WBC2 (0x512a20) it never drops below 1.
+    // Buildings and untyped sandbox actors keep theirs.
+    int combat_now(const Entity& e) const {
+        if (e.type != "unit" || !e.stats.combat) return e.stats.combat;
+        const auto& weather = catalog_.weather_combat(e.stats.role);
+        return std::max(1,e.stats.combat + (night() ? weather.night : weather.day) + weather.fine);
     }
 
     void strike(std::map<int,int64_t>& damage) {
@@ -2365,6 +2378,22 @@ public:
     void use(Catalog catalog) { catalog_ = std::move(catalog); }
     const Catalog& catalog() const { return catalog_; }
     uint64_t tick() const { return tick_; }
+    // Each cycle starts with day_ticks of day, then night_ticks of night.
+    bool night() const {
+        const uint64_t day = catalog_.rules.day_ticks, cycle = day + catalog_.rules.night_ticks;
+        return tick_ % cycle >= day;
+    }
+    // Ticks until day turns to night or night to day.
+    uint64_t daylight_change() const {
+        const uint64_t day = catalog_.rules.day_ticks, cycle = day + catalog_.rules.night_ticks;
+        const uint64_t at = tick_ % cycle;
+        return at < day ? day - at : cycle - at;
+    }
+    // The Combat a unit fights with now; 0 when there is no such entity.
+    int combat(int id) const {
+        const auto* e = find(id);
+        return e ? combat_now(*e) : 0;
+    }
 
     void schedule(uint64_t tick, Entity entity) {
         if (tick <= tick_) return;

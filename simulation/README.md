@@ -45,6 +45,17 @@ Without a catalog the built-in values of human_combat.hpp and
 human_buildings.hpp apply. Standalone tests use them. Run make -C simulation
 balance for the loader.
 
+## Day and night
+
+Each match starts by day. A cycle lasts day-minutes of day, then night-minutes
+of night (weather-modifier: 8 and 4, at 20 ticks a second). night() and
+daylight_change() read the clock; combat(id) is a unit's Combat now. The
+combat-by-race table gives each unit, by its Balance race (humans reads the
+Human row), a Day or Night modifier plus the Fine one; both sides of every
+blow use it and Combat stays at least 1. The Hero takes hero-race. There is
+no rain: Fine always applies, Rain is unused. Buildings, towers and untyped
+actors keep their Combat. Run make -C simulation daynight.
+
 ## Navigation
 
 The fixture stores tree centers as optional trees100 pairs in hundredths.

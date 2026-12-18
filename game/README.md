@@ -28,6 +28,8 @@ It also stages content/balance/units and content/mechanics in game/bin/content.
 reset() reads unit and mechanic values from them each time, so run bridge/build.sh
 (or copy the folders) after a Hub edit and press Enter. A bad file makes reset fail.
 The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp, role].
+night() and daylight_change() give the time of day: the top right panel shows
+Day or Night and the time left, and night dims the sun and turns the light blue.
 The client draws view(), which holds only what blue knows and adds an in-sight flag to each row. vision() returns the fog grid.
 See simulation/README.md for standalone commands.
 

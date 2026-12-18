@@ -18,6 +18,7 @@ var economy = preload("res://economy.gd").new()
 var markers = preload("res://markers.gd").new()
 var groups = preload("res://groups.gd").new()
 var camera: Camera3D
+var sun: DirectionalLight3D
 var home: Vector3
 var selected: Array[Node3D] = []
 
@@ -32,6 +33,7 @@ func _ready():
 
 	Models.landscape(self)
 	camera = get_viewport().get_camera_3d()
+	sun = get_node("Sun")
 	camera.size = ZOOM_START
 	# Stand back so the wide view never dips below the ground.
 	camera.position += Vector3(-1,0,-1) + camera.basis.z * 80
@@ -73,6 +75,7 @@ func reset():
 	economy.visible = true
 	economy.restart()
 	match_ui.update_match(sim.outcome(), sim.countdown())
+	show_daylight()
 
 func _unhandled_key_input(event):
 	if event.is_action_pressed("ui_accept"):
@@ -163,11 +166,21 @@ func advance(elapsed_us: int):
 	economy.refresh()
 	position_bars() # After the mines' health is read
 	match_ui.update_match(sim.outcome(), sim.countdown())
+	show_daylight()
 	if match_ui.result.visible:
 		dragging = false
 		box.hide()
 		economy.cancel()
 		economy.visible = false
+
+# Night dims the sun and turns the ambient light blue.
+func show_daylight():
+	var night = sim.night()
+	match_ui.update_daylight(night, sim.daylight_change())
+	sun.light_energy = 0.22 if night else 0.65
+	sun.light_color = Color("8fa6ff") if night else Color.WHITE
+	camera.environment.ambient_light_color = Color("6f82c8") if night else Color("d8e3ff")
+	camera.environment.ambient_light_energy = 0.34 if night else 0.52
 
 # Destroyed temples stay as broken stones with the time left until they return.
 func draw_ruins():

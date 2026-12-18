@@ -81,6 +81,8 @@ protected:
         ClassDB::bind_method(D_METHOD("tick"), &WarlordsSimulation::tick);
         ClassDB::bind_method(D_METHOD("outcome"), &WarlordsSimulation::outcome);
         ClassDB::bind_method(D_METHOD("countdown"), &WarlordsSimulation::countdown);
+        ClassDB::bind_method(D_METHOD("night"), &WarlordsSimulation::night);
+        ClassDB::bind_method(D_METHOD("daylight_change"), &WarlordsSimulation::daylight_change);
         ClassDB::bind_method(D_METHOD("idle_peasants"), &WarlordsSimulation::idle_peasants);
         ClassDB::bind_method(D_METHOD("view"), &WarlordsSimulation::view);
         ClassDB::bind_method(D_METHOD("vision"), &WarlordsSimulation::vision);
@@ -381,6 +383,8 @@ public:
     int64_t tick() const { return world.tick(); }
     String outcome() const { return String(world.outcome().c_str()); }
     int64_t countdown() const { return world.countdown(); }
+    bool night() const { return world.night(); }
+    int64_t daylight_change() const { return world.daylight_change(); }
 
     static Array row(const Entity& e) {
         const bool scenery = e.type == "building";

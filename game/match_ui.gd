@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 var timer := Label.new()
+var daylight := Label.new()
 var title := Label.new()
 var result := ColorRect.new()
 var detail := Label.new()
@@ -20,6 +21,13 @@ func _ready():
 	timer.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	timer.position += Vector2(-14,14)
 	timer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Day or night, under the attack timer.
+	add_child(daylight)
+	daylight.add_theme_stylebox_override("normal", panel)
+	daylight.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	daylight.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	daylight.position += Vector2(-14,62)
+	daylight.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	add_child(result)
 	result.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -43,6 +51,7 @@ func _ready():
 func update_match(state: String, ticks: int):
 	result.visible = state != "playing"
 	timer.visible = not result.visible
+	daylight.visible = not result.visible
 	if not result.visible:
 		timer.text = "Enemy attacks in %ds" % ceili(ticks / 20.0) if ticks else "Enemy attacking"
 		timer.modulate = Color("ffd783" if ticks else "ff9584")
@@ -54,3 +63,9 @@ func update_match(state: String, ticks: int):
 		"defeat": "No allied units remain on the field.",
 		"draw": "Both armies fell at the same time."
 	}[state]
+
+# ticks: until the time of day changes, at 20 ticks a second.
+func update_daylight(night: bool, ticks: int):
+	var seconds = ceili(ticks / 20.0)
+	daylight.text = "%s · %s in %d:%02d" % ["Night" if night else "Day", "day" if night else "night", seconds / 60, seconds % 60]
+	daylight.modulate = Color("9fb4ff") if night else Color("fff1b8")

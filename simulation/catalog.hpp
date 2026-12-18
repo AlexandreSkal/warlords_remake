@@ -17,17 +17,28 @@ struct Rules {
     int repair_ticks = ::repair_ticks;
     int splash_radius = 150;
     int terror_ticks = ::terror_ticks;
+    // Day, then night, in ticks of 50 ms (weather-modifier: 8 and 4 minutes).
+    int day_ticks = 8*60*20, night_ticks = 4*60*20;
     bool operator==(const Rules&) const = default;
+};
+
+// Combat a unit gains or loses by day, by night, in fine weather and in rain,
+// from its race's row of the weather-modifier table.
+struct WeatherCombat {
+    int day = 0, night = 0, fine = 0, rain = 0;
+    bool operator==(const WeatherCombat&) const = default;
 };
 
 // Everything a match knows about its units: stats and traits per role, what
 // each building trains at what price and time, and the mechanic values.
 struct Catalog {
     std::array<Stats,role_count> units{};
+    std::array<WeatherCombat,role_count> weather{};
     std::vector<RecruitType> recruits;
     Rules rules;
 
     const Stats& stats(Role role) const { return units[int(role)]; }
+    const WeatherCombat& weather_combat(Role role) const { return weather[int(role)]; }
     // A unit trained in more than one building is looked up by the building.
     const RecruitType* recruit(Role role, const std::string& site = "") const {
         for (const auto& type : recruits)
@@ -39,6 +50,9 @@ struct Catalog {
     static Catalog builtin() {
         Catalog catalog;
         for (int i = 0; i < role_count; ++i) catalog.units[i] = human_stats(Role(i));
+        // Humans, and the Hero, who is Human, fight at -1 by night. The temple
+        // creatures have no race row.
+        for (int i = 0; i <= int(Role::Pegasus); ++i) catalog.weather[i].night = -1;
         catalog.recruits.assign(std::begin(human_recruits),std::end(human_recruits));
         return catalog;
     }
