@@ -34,6 +34,7 @@ func _initialize():
 		await raze_mine(scene,mouse)
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
+		await exercise_heal(scene,mouse)
 		await exercise_base(scene,mouse)
 		load_rich(scene,{"stone":120})
 		click(MOUSE_BUTTON_LEFT,at(-3,1))
@@ -274,6 +275,30 @@ func exercise_trade(scene,mouse):
 			event.pressed = down
 			root.push_input(event,true)
 		assert(metal - scene.sim.economy().metal == 600)
+
+# A walking White Mage does not heal by itself; Q or its button casts Heal Group.
+func exercise_heal(scene,mouse):
+	scene.reset()
+	var data = {"version":1,"deposits":[],"entities":[
+		{"id":1,"type":"unit","name":"White Mage","tick":1,"x":0,"z":0},
+		{"id":2,"type":"unit","name":"Knight","tick":1,"x":1,"z":0},
+		{"id":3,"type":"unit","name":"Pikeman","tick":1,"x":3,"z":0,"team":2,"damage":40}]}
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	scene.select([scene.actors.get_node("1")])
+	scene.advance(50000)
+	await command(scene,mouse,KEY_Q)
+	assert(scene.economy.status.text.begins_with("No one hurt"))
+	assert(scene.sim.move_group([1,2],0,-3000))
+	assert(scene.sim.attack(3,2))
+	for i in 100:
+		if scene.sim.snapshot().any(func(row): return row[0] == 2 and row[5] < row[6]):
+			break
+		scene.advance(50000)
+	assert(scene.sim.snapshot().any(func(row): return row[0] == 2 and row[5] < row[6]))
+	await command(scene,mouse,KEY_Q)
+	assert(scene.economy.status.text == "Healing the group")
 
 func exercise_tower(scene,mouse):
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))

@@ -141,6 +141,8 @@ func advance(elapsed_us: int):
 			if health.value > row[5]:
 				Models.show_damage(actor, health.value - row[5])
 			health.value = row[5]
+			# Terrified units flee with a violet health bar.
+			health.modulate = Color("d79bff") if row[1] == "unit" and sim.terrified(row[0]) else Color.WHITE
 	for actor in actors.get_children():
 		if not alive.has(str(actor.name)):
 			selected.erase(actor)

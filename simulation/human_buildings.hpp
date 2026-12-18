@@ -22,6 +22,13 @@ struct BuildingType {
 };
 
 inline constexpr int palace_body = 202;
+
+// Terror: run away from enemies at -2 speed for 15 seconds.
+inline constexpr int terror_ticks = compressed(15);
+inline constexpr int terror_flight = 1000; // How far a terrified unit runs, in hundredths
+// Heal Group (spells.json): 50 points to every ally in the command radius.
+// Its 15 mana are modelled as the time to regain them at one per second.
+inline constexpr int heal_amount = 50, heal_radius = 600, heal_ticks = compressed(15);
 inline constexpr BuildingType human_buildings[] = {
     {"palace",       "Palace",       1,{},               compressed(60),500,15, 4,3,4,3,3, palace_body},   // BKP0
     {"barracks",     "Barracks",     1,{100,0,0,100},    compressed(30),600,10, 4,3,4,4,3, palace_body},   // BABA

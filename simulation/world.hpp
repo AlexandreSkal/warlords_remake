@@ -25,6 +25,7 @@ struct Entity {
     int hp;
     uint64_t ready = 0;
     bool aggressive = false, auto_target = false;
+    uint64_t terror_until = 0, cast_ready = 0;
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
         if (const auto* made = building_type(type)) {
@@ -771,8 +772,10 @@ class World {
                 reaches(defender->stats,find(id)->stats))
                 strikes.try_emplace(victim,id);
         }
+        std::vector<std::pair<int,int>> frightened; // Victim, then the one it flees
         for (auto [id,victim] : strikes) {
             auto* a = find(id);
+            if (a->terror_until > tick_) continue;
             if (tick_ >= a->ready && in_range(*a,*find(victim))) {
                 auto* b = find(victim);
                 bool adjacent = nav::distance2(position(*a),position(*b)) < 200*200;
@@ -786,8 +789,32 @@ class World {
                             damage[near.id] += strike_damage(a->stats,near.stats,roll,adjacent);
                 a->ready = tick_ + a->stats.period;
                 if (a->stats.missile) fired.push_back({id,victim,a->stats.type});
+                if (terrifies(a->stats.role) && b->type == "unit" && !terrifies(b->stats.role) && b->stats.role != Role::Hero)
+                    frightened.emplace_back(victim,id);
             }
         }
+        for (auto [victim,source] : frightened) frighten(victim,source);
+    }
+
+    // The victim drops its fight and runs straight away from the source.
+    void frighten(int victim, int source) {
+        auto* b = find(victim);
+        const auto from = position(*find(source)), at = position(*b);
+        b->terror_until = tick_ + terror_ticks;
+        targets.erase(victim);
+        mine_attacks.erase(victim);
+        const double dx = double(at.x-from.x), dz = double(at.z-from.z);
+        const double length = std::max(1.0,std::hypot(dx,dz));
+        move_group({victim},int(at.x+dx/length*terror_flight),int(at.z+dz/length*terror_flight));
+        b = find(victim);
+        b->terror_until = tick_ + terror_ticks;
+    }
+
+    // Idle White Mages cast Heal Group when an ally near them is hurt.
+    void heal_on_their_own() {
+        for (const auto& e : active)
+            if (e.type == "unit" && e.stats.role == Role::WhiteMage && !orders.contains(e.id) && !targets.contains(e.id))
+                heal_group(e.id,e.stats.team);
     }
 
     // Resolve every strike before removing casualties, including mutual kills.
@@ -900,7 +927,7 @@ class World {
         for (auto& unit : active) {
             auto order = orders.find(unit.id);
             if (order == orders.end()) continue;
-            const int speed = unit.stats.speed;
+            const int speed = unit.stats.speed - (unit.terror_until > tick_ ? 2 : 0);
             auto& movement=order->second;
             if (movement.wait_for) {
                 if (std::any_of(orders.begin(),orders.end(),[&](const auto& entry) {
@@ -1437,10 +1464,36 @@ public:
         return true;
     }
 
+    bool terrified(int id) const {
+        const auto* e = find(id);
+        return e && e->terror_until > tick_;
+    }
+
+    void wound(int id, int amount) {
+        if (auto* e = find(id)) e->hp = std::max(1,e->hp-amount);
+    }
+
+    // Heals every hurt ally near a White Mage, if it has recovered from its last cast.
+    bool heal_group(int id, int team = 1) {
+        auto* mage = find(id);
+        if (result != "playing" || !mage || mage->type != "unit" || mage->stats.role != Role::WhiteMage ||
+            mage->stats.team != team || tick_ < mage->cast_ready) return false;
+        const auto center = position(*mage);
+        auto near = [&](const Entity& e) {
+            return e.type == "unit" && e.stats.team == team && e.hp < e.stats.max_hp &&
+                nav::distance2(position(e),center) <= nav::square(heal_radius);
+        };
+        if (std::none_of(active.begin(),active.end(),near)) return false;
+        for (auto& e : active) if (near(e)) e.hp = std::min(e.stats.max_hp,e.hp+heal_amount);
+        find(id)->cast_ready = tick_ + heal_ticks;
+        return true;
+    }
+
     bool attack(int id, int victim, bool automatic=false) {
         if (result != "playing") return false;
         auto* a = find(id);
         auto* b = find(victim);
+        if (a && a->terror_until > tick_) return false;
         const bool tower = a && buildings.contains(id) && building_type(a->type)->range100;
         if (!a || !b || (a->type != "unit" && !tower) || (b->type != "unit" && !buildings.contains(victim)) ||
             a->stats.team == b->stats.team || !knows(a->stats.team,*b) ||
@@ -1930,6 +1983,7 @@ public:
         advance_units();
         board();
         combat();
+        heal_on_their_own();
         advance_tours();
         convert_mines();
         harvest();
