@@ -1,0 +1,8 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "conversion",
+  "name": "Conversion",
+  "status": "proposed",
+  "summary": "Heroes convert mines within a radius that grows with Command."
+}

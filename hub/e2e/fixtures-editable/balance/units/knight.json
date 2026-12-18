@@ -1,0 +1,22 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "knight",
+  "name": "Knight",
+  "race": "humans",
+  "stats": {
+    "hits": 150,
+    "combat": 12,
+    "damage": 30,
+    "speed": 14
+  },
+  "damageType": "slashing",
+  "rules": [
+    {
+      "mechanic": "morale-aura",
+      "params": {
+        "radius": 4
+      }
+    }
+  ]
+}

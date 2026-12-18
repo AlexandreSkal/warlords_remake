@@ -25,6 +25,7 @@ import { historyRoute } from './history.js';
 import { loadSearchIndex } from './search-index.js';
 import { rejectUnlistedHost } from './host-check.js';
 import { contentFilesRoute } from './content-files.js';
+import { pendingChangesRoute } from './pending-changes.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -516,6 +517,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
       if (pathname === '/api/content') return json(response, 200, await hubContent(searchParams.has('dashboard')));
       if (/^\/api\/tech-tree(?:\/reference)?$/.test(pathname) || (pathname.startsWith('/model-assets/') && buildingAsset.test(pathname.slice('/model-assets/'.length)))) return await techTreeRoute(response, pathname, searchParams, { content, reference, serve, json });
       if (pathname.startsWith('/api/systems/')) return await systemsRoute(response, pathname, { content, reference, json });
+      if (pathname === '/api/pending-changes') return await pendingChangesRoute(response, content, json);
       if (pathname === '/api/changes') return await historyRoute(response, searchParams, content, json);
       if (pathname === '/api/feedback') {
         const comments = await readFeedback(feedback);

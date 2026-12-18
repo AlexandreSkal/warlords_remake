@@ -72,6 +72,12 @@ const paths = {
   '/production/playtests': 'playtests',
   '/production/playtests/skirmish': 'playtests',
   '/production/assets': 'assets',
+  '/production/changes': 'pending-changes',
+  '/edit/mechanics/conversion': 'edit-record',
+  '/edit/balance/units/knight': 'edit-record',
+  '/edit/attributes/command': 'edit-record',
+  '/edit/races/humans': 'missing',
+  '/edit/mechanics/Bad': 'missing',
   '/guide': 'guide',
   '/guide/patrol': 'guide',
   '/systems/ai': 'missing',
@@ -92,6 +98,7 @@ test('route parameters preserve IDs and the reference index', () => {
   assert.deepEqual(matchRoute('/world/maps/valley').params, { world: undefined, map: 'valley' });
   assert.deepEqual(matchRoute('/world/frontier/maps/valley').params, { world: 'frontier', map: 'valley' });
   assert.deepEqual(matchRoute('/reference/spells/air/7').params, { dataset: 'spells', key: 'air/7' });
+  assert.deepEqual(matchRoute('/edit/balance/units/knight').params, { folder: 'balance/units', id: 'knight' });
 });
 
 test('every page route has a default renderer and legacy redirects declare their destination', async () => {
