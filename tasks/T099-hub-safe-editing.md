@@ -11,7 +11,7 @@ scope: [hub/server/**, hub/public/**, hub/test/**, hub/e2e/**, content/AGENTS.md
 validation: [unit, e2e]
 critics: [critic-security, critic-data, critic-ui]
 max_attempts: 2
-attempts: 1
+attempts: 0
 needs_owner_approval: false
 waiting_on:
 owner_action:
