@@ -47,7 +47,7 @@ at Markets, Inns and Traders. Trade needs the Trade research first (Game.txt
 between any two of gold, metal, stone and crystal. Keep the rate in data so the
 66% Trading specialty and the Transmute spell (50/70/90%, Alchemy_Spells.txt)
 can raise it later; both stay out of this task. The amount per trade is not
-found in the data: use 100 paid per click (Shift for 500) and mark it as a guess.
+found in the data. Owner, 2026-12-17: 100 paid per click (Shift for 500).
 
 Prices and times are not extracted yet. `[RULES]` holds overrides for some races
 only. Look for the base record first, and mark any invented price as a guess.
