@@ -1,7 +1,7 @@
 ---
 id: T120
 title: Classic UI: WBC2 layout for 1920x1080, letter hotkeys, build and recruit dialog
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T120-classic-ui
@@ -190,3 +190,11 @@ Knight k, ...), research the next free ones; O is reserved in the produce dialog
 - Non-16:9 windows scale by height only; very narrow windows are not handled.
 
 ## Review
+
+Claude coordinator review, 2026-12-18: re-ran `make -C simulation test`,
+`game/verify.sh`, Hub `npm test` (165) and `npm run test:e2e` (139), all
+pass; looked at the 1920x1080 captures. Accepted the out-of-scope bridge and
+simulation additions (patrol, destroy, unit stats), needed for the WBC2
+commands. Gaps reported to the owner: placeholder pictures, Guard without a
+follow target, approximate attack-move, 9-button grid hides Mine in mixed
+groups, card names cut ("Archery Range"). No independent reviewer ran.
