@@ -5,7 +5,7 @@
   "name": "Building grid",
   "status": "implemented",
   "category": "buildings",
-  "summary": "Buildings, mines, temples and trees fill whole cells, 2 world units a side: the Palace 2x2, a tower 1x1, a mine 2x2, a tree 1x1. Units walk freely between free cells; a one-cell gap lets one unit pass at a time.",
+  "summary": "Buildings, mines, temples and trees fill whole cells, 2 world units a side: the Palace 2x2, a tower, wall section and gate 1x1, a mine 2x2, a tree 1x1. Units walk freely between free cells; a one-cell gap lets one unit pass at a time.",
   "parameters": [
     {
       "id": "palace-size",
@@ -72,6 +72,12 @@
       "type": "integer",
       "default": 1,
       "description": "Wall section footprint, cells per side."
+    },
+    {
+      "id": "gate-size",
+      "type": "integer",
+      "default": 1,
+      "description": "Gate footprint, cells per side (T114). A one-cell gate lets one unit through at a time; gates side by side make a wider way."
     },
     {
       "id": "mine-size",

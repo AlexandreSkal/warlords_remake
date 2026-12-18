@@ -33,7 +33,7 @@ inline std::vector<std::string> balance_unit_ids() {
 }
 inline std::vector<std::string> balance_mechanic_ids() {
     return {"conversion","repair","splash-damage","fear-effect","movement-speed","sight","damage-multiplier","weather-modifier",
-            "building-grid","slope-speed","high-ground"};
+            "building-grid","slope-speed","high-ground","gate"};
 }
 
 inline Json::Value parse_document(const std::string& text, const std::string& name) {
@@ -161,6 +161,12 @@ inline Catalog load_catalog(const BalanceFiles& files) {
         rules.footprints[type.kind] = cells(id + "-size");
     }
     rules.footprints["mine"] = cells("mine-size");
+    // The gate's price and Peasant work (T114); other buildings keep the compiled table.
+    const auto& gate = mechanic("gate");
+    const auto cost = [&](const char* id) { return whole(parameter(gate,id),at("gate",id)); };
+    rules.prices["gate"] = {cost("gold"),cost("metal"),cost("crystal"),cost("stone")};
+    rules.build_ticks["gate"] = ticks(parameter(gate,"build-seconds"),at("gate","build-seconds"));
+    if (rules.build_ticks["gate"] < 1) fail("mechanics/gate","build-seconds must last a tick");
     // Slopes and high ground (T107), in thousandths.
     const auto& slope = mechanic("slope-speed");
     rules.uphill = int(thousandths(parameter(slope,"uphill"),at("slope-speed","uphill")));

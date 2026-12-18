@@ -57,6 +57,7 @@ func _initialize():
 		await exercise_queue(scene,mouse)
 		await exercise_repair(scene,mouse)
 		await exercise_production(scene,mouse)
+		await exercise_gate(scene,mouse)
 		load_rich(scene,{"stone":120})
 		click(MOUSE_BUTTON_LEFT,at(-3,1))
 		await command(scene,mouse,KEY_TAB) # Page 2: F1 Eyrie, F2 Wall
@@ -228,7 +229,7 @@ func exercise_base(scene,mouse):
 	assert(scene.economy.placing.is_empty() and scene.economy.status.text == "Stables requires Palace Lv 2")
 	var sites = {}
 	# The Palace comes first: the match starts without one (T102).
-	# A Peasant's menu: F1 Palace to F9 Tower, then Tab for Eyrie (F1), Wall and Repair.
+	# A Peasant's menu: F1 Palace to F9 Tower, then Tab for Eyrie (F1), Wall, Gate and Repair.
 	# Sites lie on the grid (T106) clear of the mines, trees and each other.
 	var plan = [["palace",KEY_F1,-6,-4],["barracks",KEY_F2,8,-2],["smithy",KEY_F3,14,-2],["",KEY_F2],
 		["archery range",KEY_F4,-12,-2],["stables",KEY_F5,-2,-8],["market",KEY_F6,14,-8],["",KEY_F2],
@@ -520,10 +521,12 @@ func exercise_tower(scene,mouse):
 		flown = maxi(flown,scene.markers.missiles.get_child_count())
 	assert(flown > 0 and scene.actors.get_node("20/Health").value < before)
 
-func custom(scene,entities,deposits := []):
+func custom(scene,entities,deposits := [],trees := []):
 	scene.reset()
 	var data = {"version":1,"deposits":deposits,"entities":entities,
 		"resources":{"gold":2000,"stone":2000,"metal":2000,"crystal":2000}}
+	if not trees.is_empty():
+		data["trees100"] = trees
 	var problem = scene.sim.reset(JSON.stringify(data))
 	assert(problem == "", str(problem))
 	scene.economy.restart()
@@ -547,7 +550,7 @@ func exercise_mixed(scene,mouse):
 	assert(numbered(scene) == ["Palace","Barracks","Smithy","Archery Range","Stables","Market","Cathedral","Library","Tower"])
 	assert(scene.economy.page_button.visible and scene.economy.page_button.text.contains("1/2"))
 	await command(scene,mouse,KEY_TAB)
-	assert(numbered(scene) == ["Eyrie","Wall","Repair","Heal Group 15","Ring of Fire 30","Resist Fire 7"])
+	assert(numbered(scene) == ["Eyrie","Wall","Gate","Repair","Heal Group 15","Ring of Fire 30","Resist Fire 7"])
 	# Without the Peasant both spell sets fit on one page.
 	scene.select([2,3,4].map(func(id): return scene.actors.get_node(str(id))))
 	scene.advance(50000)
@@ -608,8 +611,8 @@ func exercise_repair(scene,mouse):
 	scene.select([scene.actors.get_node("1")])
 	scene.advance(50000)
 	await command(scene,mouse,KEY_TAB)
-	assert(numbered(scene)[2] == "Repair")
-	await command(scene,mouse,KEY_F3)
+	assert(numbered(scene)[3] == "Repair") # After Eyrie, Wall and Gate (T114)
+	await command(scene,mouse,KEY_F4)
 	assert(scene.economy.targeting_repair)
 	click(MOUSE_BUTTON_LEFT,at(4,0))
 	assert(scene.economy.status.text == "Repairing  ·  Free" and scene.sim.repairing(1))
@@ -807,6 +810,82 @@ func exercise_many_towers(scene,mouse):
 		root.push_input(event,true)
 	assert(scene.economy.status.text == "A mine is in the way  ·  Choose another spot", scene.economy.status.text)
 	key(KEY_ESCAPE)
+
+# Owner, T114: a gate in a wall. A Peasant (Tab, F3) and the Hero (its page)
+# build one over a wall section, by key and by button; the selected gate
+# locks and unlocks on F1. Drawn closed, open while its units pass, locked.
+# Trees close the rest of the row z = -9, so the wall is the only way.
+func exercise_gate(scene,mouse):
+	var trees = []
+	for i in 108:
+		var x = -5300 + 200*i
+		if x not in [100,300,500]:
+			trees.append([x,-900])
+	custom(scene,[
+		{"id":1,"type":"unit","name":"Peasant","tick":1,"x":-3,"z":1},
+		{"id":2,"type":"unit","name":"Hero","tick":1,"x":3,"z":1},
+		{"id":10,"type":"wall","tick":1,"x":1,"z":-9,"team":1},
+		{"id":11,"type":"wall","tick":1,"x":3,"z":-9,"team":1},
+		{"id":12,"type":"wall","tick":1,"x":5,"z":-9,"team":1},
+		{"id":20,"type":"unit","name":"Knight","tick":1,"x":3,"z":-15,"team":2}],[],trees)
+	var gates = []
+	for builder in [1,2]:
+		var x = 3 if builder == 1 else 5
+		scene.select([scene.actors.get_node(str(builder))])
+		scene.advance(50000)
+		await command(scene,mouse,KEY_TAB)
+		var slot = numbered(scene).find("Gate")
+		assert(slot >= 0, str(numbered(scene)))
+		await command(scene,mouse,KEY_F1+slot)
+		assert(scene.economy.placing == "gate")
+		# The ghost over the own wall is green: the gate replaces the section.
+		scene.economy.preview(at(x,-9,0))
+		assert(scene.economy.ghost.material_override.albedo_color.g > 0.8, scene.economy.status.text)
+		var known = scene.sim.sites().keys()
+		click(MOUSE_BUTTON_LEFT,at(x,-9,0))
+		assert(scene.economy.status.text == "Building gate", scene.economy.status.text)
+		var fresh = scene.sim.sites().keys().filter(func(id): return id not in known)
+		assert(fresh.size() == 1)
+		gates.append(fresh[0])
+		assert(not scene.sim.sites().has(11 if builder == 1 else 12))
+		scene.advance(30000000)
+		assert(scene.sim.sites()[fresh[0]][0] == 0)
+		assert(scene.actors.get_node(str(fresh[0])).get_meta("kind") == "gate")
+	assert(scene.sim.economy().gold == 2000-2*scene.economy.catalog.gate.price.gold)
+	# Builders step back: a gate opens only while its own units are at it.
+	assert(scene.sim.move_to(1,-300,100) and scene.sim.move_to(2,900,100))
+	scene.advance(5000000)
+	var gate = gates[0]
+	var actor = scene.actors.get_node(str(gate))
+	# In a wall along x the door spans x; it is shut while nobody passes.
+	assert(scene.sim.gates()[gate][0] == "closed" and scene.sim.gates()[gate][1])
+	assert(actor.get_node("Door").visible)
+	# The enemy finds no way through.
+	assert(not scene.sim.move_to(20,300,100))
+	# Select the gate and lock it: F1 or its button.
+	scene.select([])
+	click(MOUSE_BUTTON_LEFT,at(3,-9))
+	assert(scene.economy.focus == gate, str(scene.economy.focus))
+	await command(scene,mouse,KEY_F1)
+	assert(scene.sim.gates()[gate][0] == "locked" and scene.sim.gates()[gate][2])
+	assert(scene.economy.status.text.begins_with("Gate locked"), scene.economy.status.text)
+	assert(actor.get_node("Door").visible and actor.get_node("Bar").visible)
+	# With the Hero's gate locked too, the Peasant has no way across.
+	assert(scene.sim.move_to(1,300,-1300) and scene.sim.lock_gate(gates[1],true))
+	assert(not scene.sim.move_to(1,300,-1300) and scene.sim.lock_gate(gates[1],false))
+	await command(scene,mouse,KEY_F1)
+	assert(scene.sim.gates()[gate][0] == "closed" and not scene.sim.gates()[gate][2])
+	assert(not actor.get_node("Bar").visible)
+	# Own units walk through; the door opens for them.
+	assert(scene.sim.move_to(1,300,-1300))
+	var opened = false
+	for i in 300:
+		scene.advance(100000)
+		if scene.sim.gates()[gate][0] == "open":
+			opened = opened or not actor.get_node("Door").visible
+	assert(opened)
+	assert(scene.sim.snapshot().filter(func(row): return row[0] == 1)[0][3] < -9)
+	scene.select([])
 
 func command(scene,mouse,code):
 	if not mouse:

@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
@@ -178,17 +179,22 @@ inline bool on_edge(const Disc& d) {
                      : line(d.center.z,-limit) && line(d.center.x-along,west);
 }
 
-// The areas for these obstacles. The last result is kept, as most calls in a
-// tick see the same buildings, mines and trees.
+// The areas for these obstacles. The last few results are kept, as most calls
+// in a tick see the same buildings, mines and trees; a side's open gates
+// (T114) make its set differ from the other side's.
 inline const Regions& regions(const Obstacles& obstacles) {
-    thread_local Regions cache;
+    thread_local std::array<Regions,4> kept;
+    thread_local size_t oldest = 0;
     thread_local std::vector<int> key;
     key.clear();
     for (const auto& d : obstacles) {
         if (on_grid(d)) key.insert(key.end(),{d.center.x,d.center.z,d.radius,-1});
         else if (on_edge(d)) key.insert(key.end(),{d.center.x,d.center.z,d.reach.x,d.reach.z});
     }
-    if (key == cache.key && !cache.label.empty()) return cache;
+    for (const auto& entry : kept)
+        if (key == entry.key && !entry.label.empty()) return entry;
+    auto& cache = kept[oldest];
+    oldest = (oldest+1)%kept.size();
     const int n = Regions::side;
     cache.key = key;
     cache.label.assign(size_t(n)*n,-1);

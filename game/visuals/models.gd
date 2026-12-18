@@ -45,6 +45,8 @@ static func temple(root, kind, banner):
 static func bounds(kind) -> Vector2:
 	if kind == "wall":
 		return Vector2(0.56,1.2)
+	if kind == "gate":
+		return Vector2(0.9,1.6)
 	if kind == "tower":
 		return Vector2(0.95,3.3)
 	return Vector2(1.2 if kind in ["archery range","library"] else 1.6,2.1)
@@ -136,6 +138,18 @@ static func create(kind, enemy := false, role := "Knight", neutral := false):
 			ring(root,0.62,0.62,0.14,Vector3.UP*0.98,"e0c292",8)
 			for x in [-0.32,0.32]:
 				block(root,Vector3(0.33,0.25,0.65),Vector3(x,1.21,0),"ccb99b")
+		elif kind == "gate":
+			# Two posts and a lintel across x; the door between them hides
+			# while the gate is open, and an iron bar shows when locked (T114).
+			for x in [-0.72,0.72]:
+				ring(root,0.3,0.27,1.55,Vector3(x,0,0),"aa9681",8)
+			block(root,Vector3(1.8,0.24,0.5),Vector3(0,1.6,0),"e0c292")
+			block(root,Vector3(0.5,0.18,0.12),Vector3(0,1.6,0.3),"af374b" if enemy else "255b9b")
+			var door = block(root,Vector3(1.16,1.2,0.16),Vector3(0,0.62,0),"7a4a2c")
+			door.name = "Door"
+			var bar = block(root,Vector3(1.4,0.12,0.12),Vector3(0,0.7,0.16),"3b3a40")
+			bar.name = "Bar"
+			bar.visible = false
 		elif kind == "eyrie":
 			ring(root,1.4,0.82,2.15,Vector3.ZERO,"ae9678",8)
 			ring(root,0.88,1.55,0.5,Vector3.UP*2.15,"714a36",10)
@@ -163,11 +177,11 @@ static func create(kind, enemy := false, role := "Knight", neutral := false):
 		else:
 			load("res://visuals/humans.gd").raise(root,enemy,kind)
 		var badge = Label3D.new()
-		badge.visible = kind != "wall"
+		badge.visible = kind not in ["wall","gate"]
 		badge.name = "Badge"
 		badge.add_to_group("labels")
 		badge.text = kind.capitalize()
-		badge.position.y = {"eyrie":3.8,"wall":1.4,"palace":4.2,"tower":4.2,"cathedral":4.6,"library":3.6}.get(kind,4.6 if kind.ends_with(" temple") else 3.25)
+		badge.position.y = {"eyrie":3.8,"wall":1.4,"gate":1.9,"palace":4.2,"tower":4.2,"cathedral":4.6,"library":3.6}.get(kind,4.6 if kind.ends_with(" temple") else 3.25)
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true
 		badge.pixel_size = 0.0018

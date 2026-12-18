@@ -23,7 +23,7 @@ var dock = preload("res://command_panel.gd").new()
 var palette = GridContainer.new()
 var build_actions = {} # Button by kind of building
 # The building menu in F-key order. The Palace founds the base, so it leads (T102).
-const BUILD_ORDER = ["palace","barracks","smithy","archery range","stables","market","cathedral","library","tower","eyrie","wall"]
+const BUILD_ORDER = ["palace","barracks","smithy","archery range","stables","market","cathedral","library","tower","eyrie","wall","gate"]
 # Types whose actions the panel lists, in this order, for a mixed selection (T104).
 const ACTING_ROLES = ["Hero","Peasant","White Mage","Red Mage","Black Mage"]
 const PAGE_SIZE = 9 # F1 to F9; Tab shows the next page
@@ -38,6 +38,7 @@ var ctrl_held := false  # Ctrl on the key that ran the current action (repeat, T
 var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
 var unload_button: Button
+var lock_button: Button # Locks or unlocks the selected gate (T114)
 var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
@@ -103,6 +104,8 @@ func _ready():
 	repair_button = action_button(palette,"",begin_repair)
 	repair_button.tooltip_text = "Click a damaged building of yours. Right-click one with Peasants also repairs"
 	unload_button = action_button(footer,"",unload)
+	lock_button = action_button(footer,"",toggle_lock)
+	lock_button.tooltip_text = "A locked gate lets nobody through, your units included"
 	for i in 4:
 		seats.append(action_button(footer,"",leave_seat.bind(i)))
 		seats[i].tooltip_text = "Send this unit out"
@@ -593,6 +596,11 @@ func update_sites():
 		display_mine_stock(deposits[inspected_mine])
 	unload_button.visible = not crew.is_empty()
 	label(unload_button,"Unload all")
+	var gates = map.sim.gates()
+	lock_button.visible = kind == "gate" and gates.has(focus)
+	if lock_button.visible:
+		label(lock_button,"Unlock gate\nLet your units pass" if gates[focus][2] else "Lock gate\nShut to everyone")
+	draw_gates(gates)
 	for i in seats.size():
 		seats[i].visible = i < crew.size()
 		if seats[i].visible:
@@ -703,7 +711,7 @@ func command_order() -> Array:
 		for kind in recruits:
 			for row in recruits[kind]:
 				list.append(row.button)
-		list.append_array([upgrade_button,convert_button])
+		list.append_array([lock_button,upgrade_button,convert_button])
 		list.append_array(study_buttons)
 		list.append_array([pair_button,trade_button,unload_button])
 		list.append_array(seats)
@@ -791,6 +799,25 @@ func leave_seat(index):
 	var crew = map.sim.crew(focus)
 	if index < crew.size():
 		status.text = "%s leaves the tower" % crew[index][7] if map.sim.unload(focus,crew[index][0]) else "No room to leave"
+	update_sites()
+
+# Gates turn with their wall, hide the door while open and show a bar when locked.
+func draw_gates(gates):
+	for id in gates:
+		var actor = map.actors.get_node_or_null(str(id))
+		if not actor or not actor.has_node("Door"):
+			continue
+		actor.rotation.y = 0.0 if gates[id][1] else PI/2
+		actor.get_node("Door").visible = gates[id][0] != "open"
+		actor.get_node("Bar").visible = gates[id][0] == "locked"
+
+func toggle_lock():
+	if focused_kind() != "gate" or not map.sim.gates().has(focus):
+		status.text = "Select one of your gates"
+		return
+	var lock = not map.sim.gates()[focus][2]
+	if map.sim.lock_gate(focus,lock):
+		status.text = "Gate locked  ·  Nobody passes" if lock else "Gate unlocked  ·  Your units pass, enemies do not"
 	update_sites()
 
 func focused_kind() -> String:
@@ -913,6 +940,8 @@ func focus_site(id):
 	status.text = "Select a unit or building" if not focus else "Choose what to train" if recruits.has(focused_kind()) else focused_kind().capitalize()
 	if focused_tower():
 		status.text = "Right-click an enemy to attack it  ·  Send units here to garrison"
+	elif focused_kind() == "gate":
+		status.text = "Gate  ·  Your units pass, enemies do not  ·  F1 locks it"
 	update_sites()
 
 func plant_flag(target):

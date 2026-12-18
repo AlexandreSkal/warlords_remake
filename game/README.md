@@ -113,7 +113,7 @@ What the F keys hold depends on the selection:
 - Units: the actions of every type selected, grouped by type in this order:
   Hero (Convert, then the building menu and Repair), Peasant (building menu:
   F1 Palace, F2 Barracks, F3 Smithy, F4 Archery Range, F5 Stables, F6 Market,
-  F7 Cathedral, F8 Library, F9 Tower; Tab: F1 Eyrie, F2 Wall, F3 Repair),
+  F7 Cathedral, F8 Library, F9 Tower; Tab: F1 Eyrie, F2 Wall, F3 Gate, F4 Repair),
   White Mage, Red Mage, Black Mage (their spells). An action shared by two
   types is listed once. A Hero alone has F1 Convert and the menu from F2.
 - A spell key makes one mage of that type cast: the one closest to the cursor
@@ -234,6 +234,7 @@ Otherwise it disappears. Storage starts at 1000 per resource and grows by
   | F9 | Tower | 1 | holds four units |
   | Tab, F1 | Eyrie | 3 | Eagle, Pegasus (Eyrie 2), Dragon (Eyrie 3) |
   | Tab, F2 | Wall | 1 | click for one section or drag a line |
+  | Tab, F3 | Gate | 1 | your units pass, enemies do not |
 
 - Select a building and press F1, F2 or F3, or click, to train its units. Press F1
   at the Palace for a Peasant. A gray button names what is missing.
@@ -245,6 +246,14 @@ Otherwise it disappears. Storage starts at 1000 per resource and grows by
 Select the Eyrie and press F4 at Palace levels 4 and 5 to upgrade it.
 Hold Shift when releasing a wall drag to queue construction. Each valid
 section costs 20 gold and 40 stone. Blocked sections leave gaps.
+
+Gates (T114): place a Gate (Tab, F3 for a Peasant) on a section of your own
+wall, which it replaces with no refund, or on free ground. It costs 40 gold and
+60 stone (content/mechanics/gate.json) and fills gate-size cells (1). Your
+units walk through it and the door opens while they pass; enemies must go
+round or break it, and a destroyed gate leaves a gap. Select the gate and press
+F1 or click Lock gate to shut it to everyone (an iron bar shows); it closes
+once your units in it have left. F1 again unlocks it.
 
 ## Repair
 
