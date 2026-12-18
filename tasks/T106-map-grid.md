@@ -1,7 +1,7 @@
 ---
 id: T106
 title: Map grid: buildings and trees occupy cells
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T106-map-grid
@@ -95,3 +95,5 @@ models are not rescaled to their squares; the overlay always shows while
 placing (no toggle); the units-per-cell parameter is descriptive only.
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran. Gate battle peak tick about 10% slower (4.9 ms).
