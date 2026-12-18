@@ -1540,27 +1540,50 @@ public:
     }
 
     bool can_build(int builder, const std::string& kind, int x, int z, int team = 1) {
-        if (!builds(builder,team)) return false;
-        if (result != "playing") return false;
+        return build_refusal(builder,kind,x,z,team).empty();
+    }
+
+    // Why a building of this kind may not go up at x, z, or "" when it may.
+    std::string build_refusal(int builder, const std::string& kind, int x, int z, int team = 1) {
+        if (!builds(builder,team)) return "Select a Peasant or your Hero to build";
+        if (result != "playing") return "The match is over";
         const auto* type = building_type(kind);
-        if (!type || temple(kind) || !affords(type->price,team) ||
-            (type->palace > 1 && level(team) < type->palace) || next_id > INT32_MAX ||
-            !fits(kind,x,z)) return false;
+        if (!type || temple(kind)) return "Cannot build that";
+        if (type->palace > 1 && level(team) < type->palace) return "Requires Palace Lv " + std::to_string(type->palace);
+        if (!affords(type->price,team)) return shortfall(type->price,team);
+        if (next_id > INT32_MAX) return "Too many buildings";
+        if (!fits(kind,x,z)) return "Too close to the map edge";
         const auto p = site(kind,x,z);
         const int half = cells(kind)*nav::cell/2;
-        if (sight(team,p) == Sight::Unseen || !on_level(p,half)) return false;
-        for (const auto& e : active)
-            if (e.type == "unit" ? !e.stats.flier && touches(position(e),p,half) : overlap(p,half,position(e),body(e))) return false;
+        if (sight(team,p) == Sight::Unseen) return "Explore this ground first";
+        if (!on_level(p,half)) return "Ground must be level";
+        for (const auto& e : active) {
+            if (e.type != "unit" && overlap(p,half,position(e),body(e))) return "Cell occupied";
+            if (e.type == "unit" && !e.stats.flier && touches(position(e),p,half)) return "Units stand in the way";
+        }
         for (auto tree : trees)
-            if (overlap(p,half,tree.center,nav::cell/2)) return false;
+            if (overlap(p,half,tree.center,nav::cell/2)) return "Trees in the way";
         for (const auto& [id,job] : jobs)
-            if (touches(job.spot,p,half)) return false;
+            if (touches(job.spot,p,half)) return "Units stand in the way";
         for (const auto& node : nodes) {
             if (!overlap(p,half,node.location,mine_body())) continue;
             auto view = sight(team,node.location)==Sight::Visible ? node.state() : node.remembered(team);
-            if (view.hp || view.rebuilding) return false;
+            if (view.hp || view.rebuilding) return "A mine is in the way";
         }
-        return true;
+        // Level ground on a plateau without a ramp, or closed in (T112).
+        if (approach(builder,p,half).empty()) return "No way to reach the site";
+        return "";
+    }
+
+    // "Not enough gold and stone": the resources a price needs more of.
+    std::string shortfall(const Price& price, int team) const {
+        std::vector<std::string> lacking;
+        for (auto [kind,amount] : {std::pair<const char*,int>{"gold",price.gold},{"metal",price.metal},{"crystal",price.crystal},{"stone",price.stone}})
+            if (balance(kind,team) < amount) lacking.push_back(kind);
+        std::string text = "Not enough ";
+        for (size_t i=0; i<lacking.size(); ++i)
+            text += (i ? (i+1 == lacking.size() ? " and " : ", ") : "") + lacking[i];
+        return text;
     }
 
     // Whether a slot is at the level of the click, or on a ramp next to it:
@@ -1648,7 +1671,6 @@ private:
         const auto p = site(kind,x,z);
         x = p.x;
         z = p.z;
-        if (approach(builder,p,cells(kind)*nav::cell/2).empty()) return 0;
         // A footprint near the fog boundary may overlap an undiscovered mine.
         for (const auto& node : nodes)
             if (node.present() && overlap(p,cells(kind)*nav::cell/2,node.location,mine_body())) return 0;

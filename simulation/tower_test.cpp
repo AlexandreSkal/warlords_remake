@@ -230,7 +230,29 @@ static void collapse() {
     assert(w.move_to(1,-600,0));
 }
 
+// Owner, T112: nothing stops at two towers. With the price at hand one
+// Peasant raises four in a row, and the Hero a fifth.
+static void many_towers() {
+    World w;
+    w.schedule(1,{1,"unit",-3,0,human_stats(Role::Peasant)});
+    w.schedule(1,{2,"unit",-3,4,human_stats(Role::Hero)});
+    w.credit("gold",5*350);
+    w.credit("stone",5*250);
+    w.step();
+    for (int x : {0,400,800,1200}) {
+        assert(w.build(1,"tower",x,-600));
+        run(w,300);
+    }
+    assert(w.build(2,"tower",0,600));
+    run(w,300);
+    int towers = 0;
+    for (const auto& e : w.snapshot())
+        if (e.type == "tower") towers += !w.sites().at(e.id).construction;
+    assert(towers == 5 && w.balance("gold") == 0 && w.balance("stone") == 0);
+}
+
 int main() {
+    many_towers();
     construction();
     footprint();
     shooting();
