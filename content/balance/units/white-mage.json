@@ -1,0 +1,51 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "white-mage",
+  "name": "White Mage",
+  "race": "humans",
+  "reference": "AHGW",
+  "tags": [
+    "general",
+    "spellcaster"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 10,
+    "damage": 25,
+    "speed": 8,
+    "range": 6,
+    "view": "average",
+    "setupPoints": 4,
+    "buildTime": 120,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    },
+    {
+      "mechanic": "spellcaster",
+      "params": {
+        "spells": "cure, heal-group"
+      },
+      "note": "Manual: Casts Cure and Heal Group spells."
+    }
+  ],
+  "notes": "WBC2 baseline from AHGW (game record; manual for view, build time and army points). Manual: Converts buildings. Casts Cure and Heal Group spells."
+}

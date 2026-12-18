@@ -1,0 +1,16 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "merchant-skill",
+  "name": "Merchant",
+  "kind": "hero-skill",
+  "summary": "The Merchant skill shows a hero's ability to haggle and find bargains. A high Merchant score means that you build units and buildings cheaper than normal, while a low Merchant skill has the opposite effect.",
+  "formula": "INT+CHA",
+  "affects": [
+    "Cost of buildings, units and skills"
+  ],
+  "mechanics": [
+    "merchant"
+  ],
+  "notes": "WBC2 reference card formula INT+CHA; PDF manual CH+CH. The two sources disagree; the card is used here."
+}

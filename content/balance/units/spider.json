@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "spider",
+  "name": "Spider",
+  "race": "dark-elves",
+  "reference": "AKKX",
+  "tags": [
+    "creature"
+  ],
+  "stats": {
+    "hits": 25,
+    "combat": 3,
+    "damage": 15,
+    "speed": 14,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 15,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 0,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 30
+  },
+  "notes": "WBC2 baseline from AKKX (game record; manual for view, build time and army points). Manual: Causes Poison."
+}

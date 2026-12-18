@@ -1,0 +1,16 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "range",
+  "name": "Missile range",
+  "kind": "unit-stat",
+  "summary": "Reach of missile attacks; 0 means melee only. WBC2 record field 0x36.",
+  "affects": [
+    "Attack reach"
+  ],
+  "mechanics": [
+    "missile-hit-table",
+    "high-ground",
+    "allowed-targets"
+  ]
+}

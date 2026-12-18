@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "sylph",
+  "name": "Sylph",
+  "race": "fey",
+  "reference": "AFJX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 5,
+    "combat": 1,
+    "damage": 6,
+    "speed": 17,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 1,
+    "buildTime": 15,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 0,
+    "crushing": 0,
+    "slashing": 0,
+    "fire": 0,
+    "magic": 5
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 25,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AFJX (game record; manual for view, build time and army points)."
+}

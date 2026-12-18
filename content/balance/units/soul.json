@@ -1,0 +1,31 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "soul",
+  "name": "Soul",
+  "race": "neutral",
+  "reference": "ACSO",
+  "stats": {
+    "hits": 10,
+    "combat": 1,
+    "damage": 0,
+    "speed": 0,
+    "range": 0,
+    "setupPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 0,
+    "crushing": 0,
+    "slashing": 0,
+    "fire": 0,
+    "magic": 0
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ACSO (game record; manual for view, build time and army points). No WBC2 manual row."
+}

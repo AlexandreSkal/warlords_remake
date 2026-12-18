@@ -66,3 +66,24 @@ test('the content directory report includes balance, mechanics and attributes fi
       ({ path: 'balance/units/knight.json#' + field, message: 'Required' })),
   ]);
 });
+
+test('rules and attributes that name an unknown mechanic fail the CLI and the folder report', async t => {
+  const sheet = { format: 'warlords-balance-unit', version: 1, id: 'pikeman', name: 'Pikeman', race: 'humans',
+    stats: { hits: 40, combat: 7, damage: 10, speed: 9 }, damageType: 'piercing',
+    rules: [{ mechanic: 'conversion' }, { mechanic: 'teleport', params: { range: 3 } }] };
+  const root = await contentRoot(t, {
+    'mechanics/conversion.json': mechanic,
+    'balance/units/pikeman.json': sheet,
+    'attributes/command.json': { format: 'warlords-attribute', version: 1, id: 'command', name: 'Command',
+      kind: 'hero-skill', summary: 'Raises the conversion radius.', mechanics: ['conversion', 'morale-aura'] },
+  });
+  const single = run(root, 'balance/units/pikeman.json');
+  assert.equal(single.status, 1);
+  assert.deepEqual(JSON.parse(single.stdout).errors,
+    [{ path: 'balance/units/pikeman.json#rules.1.mechanic', message: 'Unknown mechanic teleport' }]);
+  const report = await validateContentDirectory(root);
+  assert.deepEqual(report.errors, [
+    { path: 'attributes/command.json#mechanics.1', message: 'Unknown mechanic morale-aura' },
+    { path: 'balance/units/pikeman.json#rules.1.mechanic', message: 'Unknown mechanic teleport' },
+  ]);
+});

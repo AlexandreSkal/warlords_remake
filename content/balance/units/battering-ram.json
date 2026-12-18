@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "battering-ram",
+  "name": "Battering Ram",
+  "race": "dwarves",
+  "races": [
+    "dwarves",
+    "minotaurs",
+    "dark-dwarves"
+  ],
+  "reference": "ASBA",
+  "tags": [
+    "siege"
+  ],
+  "stats": {
+    "hits": 250,
+    "combat": 10,
+    "damage": 80,
+    "speed": 3,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 50,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 4,
+    "slashing": 4,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 100,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ASBA (game record; manual for view, build time and army points). Manual: Does quadruple damage to buildings."
+}

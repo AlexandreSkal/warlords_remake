@@ -1,0 +1,58 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "titan-daemon",
+  "name": "Titan (Daemon)",
+  "race": "daemons",
+  "reference": "ATVX",
+  "tags": [
+    "titan"
+  ],
+  "stats": {
+    "hits": 750,
+    "combat": 26,
+    "damage": 130,
+    "speed": 13,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 20,
+    "buildTime": 600,
+    "armyPoints": 4
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 6,
+    "crushing": 6,
+    "slashing": 6,
+    "fire": 6,
+    "magic": 6
+  },
+  "cost": {
+    "gold": 1200,
+    "metal": 1200,
+    "crystal": 1200,
+    "stone": 1200
+  },
+  "rules": [
+    {
+      "mechanic": "fear-effect",
+      "params": {
+        "effect": "terror"
+      },
+      "note": "Manual: Causes Terror."
+    },
+    {
+      "mechanic": "splash-damage",
+      "note": "Manual: Causes splash damage."
+    },
+    {
+      "mechanic": "ignore-armor",
+      "note": "Manual: Ignores enemy armor."
+    },
+    {
+      "mechanic": "death-explosion",
+      "note": "Manual: Explodes on death."
+    }
+  ],
+  "notes": "WBC2 baseline from ATVX (game record; manual for view, build time and army points). Manual: Causes Terror. Causes splash damage. Ignores enemy armor. Explodes on death."
+}

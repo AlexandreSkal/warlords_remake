@@ -1,0 +1,204 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "training",
+  "name": "Training",
+  "status": "proposed",
+  "category": "progression",
+  "summary": "The hero's Training skill changes hero XP after a battle, ability points on level up and the starting XP of units the hero produces.",
+  "tables": [
+    {
+      "id": "training",
+      "name": "Effects by hero Training skill",
+      "columns": [
+        "Training skill",
+        "Hero XP (%)",
+        "Ability points",
+        "Unit XP"
+      ],
+      "rows": [
+        [
+          1,
+          -25,
+          0,
+          0
+        ],
+        [
+          2,
+          -20,
+          0,
+          0
+        ],
+        [
+          3,
+          -15,
+          0,
+          0
+        ],
+        [
+          4,
+          -10,
+          0,
+          0
+        ],
+        [
+          5,
+          -5,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          5,
+          0,
+          0
+        ],
+        [
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          9,
+          15,
+          0,
+          1
+        ],
+        [
+          10,
+          20,
+          0,
+          2
+        ],
+        [
+          11,
+          25,
+          0,
+          3
+        ],
+        [
+          12,
+          30,
+          0,
+          4
+        ],
+        [
+          13,
+          35,
+          1,
+          5
+        ],
+        [
+          14,
+          40,
+          1,
+          6
+        ],
+        [
+          15,
+          45,
+          1,
+          7
+        ],
+        [
+          16,
+          50,
+          1,
+          8
+        ],
+        [
+          17,
+          53,
+          1,
+          9
+        ],
+        [
+          18,
+          56,
+          1,
+          10
+        ],
+        [
+          19,
+          59,
+          2,
+          11
+        ],
+        [
+          20,
+          62,
+          2,
+          12
+        ],
+        [
+          21,
+          65,
+          2,
+          14
+        ],
+        [
+          22,
+          67,
+          2,
+          16
+        ],
+        [
+          23,
+          69,
+          2,
+          18
+        ],
+        [
+          24,
+          71,
+          2,
+          20
+        ],
+        [
+          25,
+          73,
+          3,
+          22
+        ],
+        [
+          26,
+          75,
+          3,
+          24
+        ],
+        [
+          27,
+          77,
+          3,
+          26
+        ],
+        [
+          28,
+          78,
+          3,
+          28
+        ],
+        [
+          29,
+          79,
+          3,
+          30
+        ],
+        [
+          30,
+          80,
+          3,
+          35
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: WBC2 manual appendix, Training.txt. Not in the simulation."
+}

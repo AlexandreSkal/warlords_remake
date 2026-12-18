@@ -1,0 +1,11 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "build-time",
+  "name": "Build time",
+  "kind": "unit-stat",
+  "summary": "Seconds to train the unit (WBC2 manual).",
+  "affects": [
+    "Production"
+  ]
+}

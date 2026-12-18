@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "ancienttreant",
+  "name": "AncientTreant",
+  "race": "wood-elves",
+  "reference": "AWKX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 250,
+    "combat": 20,
+    "damage": 60,
+    "speed": 4,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 6,
+    "buildTime": 200,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 6,
+    "crushing": 5,
+    "slashing": 4,
+    "fire": 1,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 400
+  },
+  "notes": "WBC2 baseline from AWKX (game record; manual for view, build time and army points). Manual: Causes Fear. Casts Entangle spell. Splits into 2 Treants on death."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "gladewarden",
+  "name": "Gladewarden",
+  "race": "wood-elves",
+  "reference": "AWMX",
+  "tags": [
+    "archer"
+  ],
+  "stats": {
+    "hits": 15,
+    "combat": 5,
+    "damage": 10,
+    "speed": 10,
+    "range": 8,
+    "view": "long",
+    "setupPoints": 2,
+    "buildTime": 45,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 50,
+    "crystal": 50,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AWMX (game record; manual for view, build time and army points)."
+}

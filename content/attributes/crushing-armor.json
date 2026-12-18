@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "crushing-armor",
+  "name": "Crushing armor",
+  "kind": "armor-type",
+  "summary": "Armor rating against crushing damage, from 0 (150% damage taken) to 9 (no damage).",
+  "affects": [
+    "Damage taken from crushing attacks"
+  ],
+  "mechanics": [
+    "armor",
+    "ignore-armor"
+  ]
+}

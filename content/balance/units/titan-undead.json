@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "titan-undead",
+  "name": "Titan (Undead)",
+  "race": "undead",
+  "reference": "ATUX",
+  "tags": [
+    "titan"
+  ],
+  "stats": {
+    "hits": 750,
+    "combat": 21,
+    "damage": 90,
+    "speed": 14,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 20,
+    "buildTime": 600,
+    "armyPoints": 4
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 6,
+    "crushing": 5,
+    "slashing": 6,
+    "fire": 6,
+    "magic": 6
+  },
+  "cost": {
+    "gold": 1200,
+    "metal": 1200,
+    "crystal": 1200,
+    "stone": 1200
+  },
+  "notes": "WBC2 baseline from ATUX (game record; manual for view, build time and army points). Manual: Causes Terror. Ignores enemy armor. Explodes on death."
+}

@@ -1,0 +1,28 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "damage-multiplier",
+  "name": "Damage multiplier",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "The unit's damage is multiplied against targets with a given tag (for example cavalry) or race.",
+  "parameters": [
+    {
+      "id": "vs-tag",
+      "type": "id",
+      "description": "Target tag that takes the extra damage (cavalry, evil, good, ...)."
+    },
+    {
+      "id": "vs-race",
+      "type": "id",
+      "description": "Target race that takes the extra damage."
+    },
+    {
+      "id": "multiplier",
+      "type": "number",
+      "default": 2,
+      "description": "Damage multiplier against matching targets."
+    }
+  ],
+  "notes": "Simulation today: only the Pikeman x3 against cavalry, hard-coded in strike_damage. The Paladin research (Knights x2) is listed but not applied by tag. Tags \"good\" and \"evil\" are not defined on any unit yet; the owner decides which races or units they cover."
+}

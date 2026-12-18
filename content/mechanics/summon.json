@@ -1,0 +1,23 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "summon",
+  "name": "Summon",
+  "status": "proposed",
+  "category": "magic",
+  "summary": "The unit can call other units onto the battlefield.",
+  "parameters": [
+    {
+      "id": "unit",
+      "type": "id",
+      "description": "Balance sheet id of the summoned unit."
+    },
+    {
+      "id": "count",
+      "type": "integer",
+      "default": 1,
+      "description": "Units per summon."
+    }
+  ],
+  "notes": "WBC2: the Daemon summons Imps. Cost and cooldown not documented. Not in the simulation."
+}

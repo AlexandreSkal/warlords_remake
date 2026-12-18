@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "oakman",
+  "name": "Oakman",
+  "race": "fey",
+  "reference": "AFBX",
+  "tags": [
+    "builder"
+  ],
+  "stats": {
+    "hits": 70,
+    "combat": 2,
+    "damage": 15,
+    "speed": 4,
+    "range": 0,
+    "view": "short",
+    "setupPoints": 1,
+    "buildTime": 25,
+    "armyPoints": 1
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 0,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 40
+  },
+  "notes": "WBC2 baseline from AFBX (game record; manual for view, build time and army points). Manual: Can be put into mines."
+}

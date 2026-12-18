@@ -3,7 +3,7 @@ title: Combat positioning
 area: Systems
 order: 2
 status: reviewed
-sections: [/systems/combat]
+sections: [/mechanics/combat]
 ---
 
 ## Summary

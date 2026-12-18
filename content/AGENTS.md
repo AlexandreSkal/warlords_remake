@@ -19,6 +19,12 @@ The fields are defined in `hub/public/editable.js`. Unknown fields and
 versions are rejected. Mechanics carry `status`: `proposed`, `accepted`,
 `implemented` or `verified`.
 
+Every rule on a balance sheet names a mechanic id from `mechanics/`, and its
+`params` keys must be parameters that mechanic declares. Attribute
+`mechanics` lists must name existing mechanics too. Unknown ids fail
+validation. Hero skill attributes end in `-skill` (`command-skill`) so they
+never clash with unit stats (`combat`, `speed`).
+
 ## Rules
 
 1. Re-read the file right before you edit it. The owner may have saved a

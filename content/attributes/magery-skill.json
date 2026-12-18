@@ -1,0 +1,18 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "magery-skill",
+  "name": "Magery",
+  "kind": "hero-skill",
+  "summary": "Magery indicates your hero's skill with magic. A high Magery score means that you have more Mana Points for spellcasting and that those points regenerate faster. It also applies a bonus to casting abilities in all spheres of magic.",
+  "formula": "INT+INT",
+  "affects": [
+    "Maximum mana",
+    "Mana regeneration",
+    "Casting bonus"
+  ],
+  "mechanics": [
+    "spellcaster"
+  ],
+  "notes": "WBC2 reference card formula INT+INT; PDF manual IQ+IQ."
+}

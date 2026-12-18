@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "giant",
+  "name": "Giant",
+  "race": "orcs",
+  "reference": "AOGX",
+  "tags": [
+    "general"
+  ],
+  "stats": {
+    "hits": 260,
+    "combat": 16,
+    "damage": 50,
+    "speed": 10,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 6,
+    "buildTime": 80,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 4,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 100,
+    "crystal": 0,
+    "stone": 150
+  },
+  "notes": "WBC2 baseline from AOGX (game record; manual for view, build time and army points). Manual: Converts buildings. Causes Fear. Does splash damage."
+}

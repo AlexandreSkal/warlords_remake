@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "hits",
+  "name": "Hits",
+  "kind": "unit-stat",
+  "summary": "Hit points: the damage a unit or building takes before it dies.",
+  "affects": [
+    "Survival"
+  ],
+  "mechanics": [
+    "armor",
+    "hp-bar-visibility"
+  ]
+}

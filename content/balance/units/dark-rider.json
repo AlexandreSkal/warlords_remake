@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dark-rider",
+  "name": "Dark Rider",
+  "race": "dark-elves",
+  "reference": "AKCX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 8,
+    "damage": 25,
+    "speed": 14,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 75,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 100,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AKCX (game record; manual for view, build time and army points)."
+}

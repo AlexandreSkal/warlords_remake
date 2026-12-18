@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "str",
+  "name": "Strength (STR)",
+  "kind": "hero-stat",
+  "summary": "Physical power of the hero. Each hero skill is the sum of two stats.",
+  "affects": [
+    "Skill: Combat",
+    "Skill: Health",
+    "Skill: Training",
+    "Skill: Conversion"
+  ],
+  "notes": "From the WBC2 reference card skill formulas (extracted/hero-skills.json)."
+}

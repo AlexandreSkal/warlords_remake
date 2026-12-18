@@ -1,0 +1,452 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "morale-aura",
+  "name": "Morale aura",
+  "status": "proposed",
+  "category": "combat",
+  "summary": "Units inside a source's command radius gain a bonus to a stat. For the hero the radius grows with Command and the Combat and Speed bonus comes from Morale; the effect lingers after a unit leaves the radius. Units can also raise the hero's own skill (Knight Lord +1 Morale).",
+  "parameters": [
+    {
+      "id": "radius",
+      "type": "number",
+      "description": "Aura radius in cells; for heroes it grows with Command."
+    },
+    {
+      "id": "stat",
+      "type": "id",
+      "default": "combat",
+      "description": "Stat or skill raised: combat, speed, morale, ..."
+    },
+    {
+      "id": "bonus",
+      "type": "number",
+      "default": 1,
+      "description": "Amount added to the stat."
+    },
+    {
+      "id": "target",
+      "type": "id",
+      "default": "units",
+      "description": "Who gains it: units (in radius) or hero (the army's hero)."
+    }
+  ],
+  "tables": [
+    {
+      "id": "morale",
+      "name": "Hero Morale: bonus inside and outside the radius",
+      "columns": [
+        "Morale skill",
+        "Combat inside",
+        "Speed inside",
+        "Combat outside",
+        "Speed outside"
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          11,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          12,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          13,
+          3,
+          1,
+          1,
+          0
+        ],
+        [
+          14,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          15,
+          3,
+          2,
+          2,
+          0
+        ],
+        [
+          16,
+          4,
+          2,
+          2,
+          0
+        ],
+        [
+          17,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          18,
+          5,
+          3,
+          2,
+          1
+        ],
+        [
+          19,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          20,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          21,
+          6,
+          4,
+          3,
+          1
+        ],
+        [
+          22,
+          6,
+          5,
+          3,
+          2
+        ],
+        [
+          23,
+          6,
+          5,
+          4,
+          2
+        ],
+        [
+          24,
+          7,
+          5,
+          4,
+          2
+        ],
+        [
+          25,
+          7,
+          6,
+          4,
+          2
+        ],
+        [
+          26,
+          7,
+          6,
+          4,
+          2
+        ],
+        [
+          27,
+          8,
+          6,
+          4,
+          2
+        ],
+        [
+          28,
+          8,
+          6,
+          4,
+          2
+        ],
+        [
+          29,
+          8,
+          6,
+          4,
+          2
+        ],
+        [
+          30,
+          9,
+          7,
+          5,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "command",
+      "name": "Hero Command: army limit, retinue and morale time",
+      "columns": [
+        "Command skill",
+        "Bonus army limit",
+        "Units in retinue",
+        "Morale effect time (sec)"
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          2
+        ],
+        [
+          4,
+          2,
+          2,
+          3
+        ],
+        [
+          5,
+          2,
+          3,
+          3
+        ],
+        [
+          6,
+          3,
+          3,
+          4
+        ],
+        [
+          7,
+          3,
+          3,
+          4
+        ],
+        [
+          8,
+          4,
+          4,
+          5
+        ],
+        [
+          9,
+          4,
+          4,
+          5
+        ],
+        [
+          10,
+          5,
+          4,
+          6
+        ],
+        [
+          11,
+          5,
+          5,
+          6
+        ],
+        [
+          12,
+          6,
+          5,
+          7
+        ],
+        [
+          13,
+          6,
+          5,
+          7
+        ],
+        [
+          14,
+          7,
+          6,
+          8
+        ],
+        [
+          15,
+          7,
+          6,
+          8
+        ],
+        [
+          16,
+          8,
+          6,
+          9
+        ],
+        [
+          17,
+          8,
+          7,
+          9
+        ],
+        [
+          18,
+          9,
+          7,
+          10
+        ],
+        [
+          19,
+          9,
+          7,
+          10
+        ],
+        [
+          20,
+          10,
+          8,
+          11
+        ],
+        [
+          21,
+          11,
+          8,
+          11
+        ],
+        [
+          22,
+          12,
+          8,
+          12
+        ],
+        [
+          23,
+          13,
+          8,
+          12
+        ],
+        [
+          24,
+          14,
+          8,
+          13
+        ],
+        [
+          25,
+          15,
+          8,
+          13
+        ],
+        [
+          26,
+          16,
+          8,
+          14
+        ],
+        [
+          27,
+          17,
+          8,
+          14
+        ],
+        [
+          28,
+          18,
+          8,
+          15
+        ],
+        [
+          29,
+          19,
+          8,
+          15
+        ],
+        [
+          30,
+          20,
+          8,
+          16
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: WBC2 manual appendix, Morale.txt and Command.txt. Above 30 Morale: +1 per 10 points inside, +1 per 20 outside. Above 30 Command: +1 army limit per point, retinue stays 8, +1 sec per 2 points. Command skill 1 or less gives no bonus army limit. Not in the simulation."
+}

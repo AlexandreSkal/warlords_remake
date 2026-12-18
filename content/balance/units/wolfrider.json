@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "wolfrider",
+  "name": "Wolfrider",
+  "race": "orcs",
+  "reference": "AOCX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 10,
+    "damage": 20,
+    "speed": 15,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 60,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 2,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 100,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AOCX (game record; manual for view, build time and army points). Manual: Can be upgraded to have Disease."
+}

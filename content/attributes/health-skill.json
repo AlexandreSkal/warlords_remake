@@ -1,0 +1,14 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "health-skill",
+  "name": "Health",
+  "kind": "hero-skill",
+  "summary": "This is a measure of the amount of damage your hero can withstand. A high Health score means that you will have more Hits, and that you will regenerate faster when damaged.",
+  "formula": "STR+DEX",
+  "affects": [
+    "Hero hit points",
+    "Hero regeneration"
+  ],
+  "notes": "WBC2 reference card formula STR+DEX; PDF manual ST+DX."
+}

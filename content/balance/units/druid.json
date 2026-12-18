@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "druid",
+  "name": "Druid",
+  "race": "wood-elves",
+  "reference": "AWNX",
+  "tags": [
+    "spellcaster"
+  ],
+  "stats": {
+    "hits": 60,
+    "combat": 7,
+    "damage": 15,
+    "speed": 11,
+    "range": 6,
+    "view": "extreme",
+    "setupPoints": 3,
+    "buildTime": 80,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 50,
+    "metal": 0,
+    "crystal": 150,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AWNX (game record; manual for view, build time and army points). Manual: Casts Lightning and Light/Darkness spells."
+}

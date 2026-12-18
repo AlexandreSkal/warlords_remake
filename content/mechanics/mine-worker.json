@@ -1,0 +1,10 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "mine-worker",
+  "name": "Mine worker",
+  "status": "implemented",
+  "category": "economy",
+  "summary": "The unit can be put into a mine to raise its income.",
+  "notes": "Simulation: peasants enter mines (mine_test.cpp). WBC2: Peasant, Quasit and the other builders."
+}

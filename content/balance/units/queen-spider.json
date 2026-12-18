@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "queen-spider",
+  "name": "Queen Spider",
+  "race": "dark-elves",
+  "reference": "AKLX",
+  "tags": [
+    "creature"
+  ],
+  "stats": {
+    "hits": 65,
+    "combat": 7,
+    "damage": 20,
+    "speed": 15,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 2,
+    "buildTime": 35,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 1,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 10,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 60
+  },
+  "notes": "WBC2 baseline from AKLX (game record; manual for view, build time and army points). Manual: Can lay eggs in vanquished foes that hatch into Spiders."
+}

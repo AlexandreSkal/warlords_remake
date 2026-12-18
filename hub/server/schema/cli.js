@@ -1,14 +1,22 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateEditable } from '../../public/editable.js';
+import { mechanicCatalog, validateEditable } from '../../public/editable.js';
 import { validateContentDirectory } from './read-content.js';
 
 const root = resolve(process.env.HUB_CONTENT_DIR || fileURLToPath(new URL('../../../content/', import.meta.url)));
 
 // With file arguments, check only those editable files (for agents after an
 // edit). Without arguments, check the whole content folder.
+async function loadCatalog() {
+  const names = await readdir(resolve(root, 'mechanics')).catch(() => []);
+  const documents = await Promise.all(names.filter(name => name.endsWith('.json')).map(name =>
+    readFile(resolve(root, 'mechanics', name), 'utf8').then(text => JSON.parse(text.replace(/^\uFEFF/, ''))).catch(() => null)));
+  return mechanicCatalog(documents);
+}
+
 async function validateFiles(paths) {
+  const catalog = await loadCatalog();
   const errors = [];
   let validatedFiles = 0;
   for (const argument of paths) {
@@ -25,7 +33,7 @@ async function validateFiles(paths) {
       continue;
     }
     validatedFiles++;
-    errors.push(...validateEditable(path, data)
+    errors.push(...validateEditable(path, data, { catalog })
       .map(({ field, message }) => ({ path: field ? path + '#' + field : path, message })));
   }
   return { errors, warnings: [], validatedFiles };

@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "hp-bar-visibility",
+  "name": "Health bar visibility",
+  "status": "accepted",
+  "category": "interface",
+  "summary": "A unit's health bar is hidden at full hit points, appears once it takes damage and hides again when it is back to full.",
+  "parameters": [
+    {
+      "id": "show-at-full",
+      "type": "boolean",
+      "default": false,
+      "description": "Show the bar at full hit points."
+    }
+  ],
+  "notes": "Owner decision, 2026-12-18. The game shows every bar today (game/main.gd)."
+}

@@ -1,0 +1,43 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "peasant",
+  "name": "Peasant",
+  "race": "humans",
+  "reference": "AHBX",
+  "tags": [
+    "builder"
+  ],
+  "stats": {
+    "hits": 10,
+    "combat": 1,
+    "damage": 5,
+    "speed": 8,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 25,
+    "armyPoints": 0.25
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 20,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "mine-worker",
+      "note": "Manual: Can be put into mines. Is only worth 1/4 army point."
+    }
+  ],
+  "notes": "WBC2 baseline from AHBX (game record; manual for view, build time and army points). Manual: Can be put into mines. Is only worth 1/4 army point."
+}

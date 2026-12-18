@@ -1,0 +1,211 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "spellcaster",
+  "name": "Spellcaster",
+  "status": "implemented",
+  "category": "magic",
+  "summary": "The unit has mana and casts the listed spells. A hero's Magery sets maximum mana, regeneration and a casting bonus.",
+  "parameters": [
+    {
+      "id": "spells",
+      "type": "text",
+      "description": "Comma-separated spell ids."
+    }
+  ],
+  "tables": [
+    {
+      "id": "magery",
+      "name": "Hero Magery: mana and casting",
+      "columns": [
+        "Magery skill",
+        "Maximum mana",
+        "Seconds per mana point",
+        "Casting bonus"
+      ],
+      "rows": [
+        [
+          1,
+          2,
+          45,
+          -4
+        ],
+        [
+          2,
+          4,
+          37,
+          -3
+        ],
+        [
+          3,
+          6,
+          30,
+          -2
+        ],
+        [
+          4,
+          8,
+          25,
+          -2
+        ],
+        [
+          5,
+          10,
+          20,
+          -2
+        ],
+        [
+          6,
+          12,
+          16,
+          -1
+        ],
+        [
+          7,
+          14,
+          14,
+          -1
+        ],
+        [
+          8,
+          16,
+          12,
+          -1
+        ],
+        [
+          9,
+          18,
+          11,
+          0
+        ],
+        [
+          10,
+          20,
+          10,
+          0
+        ],
+        [
+          11,
+          25,
+          9.5,
+          0
+        ],
+        [
+          12,
+          30,
+          9,
+          0
+        ],
+        [
+          13,
+          35,
+          8.5,
+          1
+        ],
+        [
+          14,
+          40,
+          8,
+          1
+        ],
+        [
+          15,
+          50,
+          7.5,
+          1
+        ],
+        [
+          16,
+          60,
+          7.25,
+          2
+        ],
+        [
+          17,
+          70,
+          7,
+          2
+        ],
+        [
+          18,
+          80,
+          6.75,
+          2
+        ],
+        [
+          19,
+          90,
+          6.5,
+          3
+        ],
+        [
+          20,
+          100,
+          6.25,
+          3
+        ],
+        [
+          21,
+          105,
+          6,
+          4
+        ],
+        [
+          22,
+          110,
+          5.8,
+          4
+        ],
+        [
+          23,
+          115,
+          5.6,
+          5
+        ],
+        [
+          24,
+          120,
+          5.4,
+          5
+        ],
+        [
+          25,
+          125,
+          5.2,
+          6
+        ],
+        [
+          26,
+          130,
+          5,
+          6
+        ],
+        [
+          27,
+          135,
+          4.9,
+          7
+        ],
+        [
+          28,
+          140,
+          4.8,
+          7
+        ],
+        [
+          29,
+          145,
+          4.7,
+          8
+        ],
+        [
+          30,
+          150,
+          4.6,
+          8
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet."
+}

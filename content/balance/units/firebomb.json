@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "firebomb",
+  "name": "Firebomb",
+  "race": "dark-dwarves",
+  "reference": "AASX",
+  "tags": [
+    "siege"
+  ],
+  "stats": {
+    "hits": 5,
+    "combat": 5,
+    "damage": 40,
+    "speed": 14,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 2,
+    "buildTime": 25,
+    "armyPoints": 1
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 25,
+    "crystal": 25,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AASX (game record; manual for view, build time and army points). Manual: Explodes on death."
+}

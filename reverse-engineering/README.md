@@ -63,6 +63,13 @@ python3 reverse-engineering/scripts/test_combat.py
 rea decompile-all "game-files/wbc2/Battlecry II.exe" --output reverse-engineering/extracted/decompiled
 ```
 
+Seed the Hub balance sheets (`content/balance/units/`, committed) from
+`units-merged.json`. Existing sheets are kept; `--force` overwrites them:
+
+```bash
+python3 reverse-engineering/scripts/seed_balance.py reverse-engineering/extracted content/balance/units
+```
+
 Findings: `notes/xcr-format.md`, `notes/units.md`, `notes/buildings.md`,
 `notes/spells.md`, `notes/combat.md`, `notes/heroes.md`, `notes/sprites.md`.
 

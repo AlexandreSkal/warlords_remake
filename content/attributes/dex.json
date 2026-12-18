@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "dex",
+  "name": "Dexterity (DEX)",
+  "kind": "hero-stat",
+  "summary": "Agility and reflexes of the hero. Each hero skill is the sum of two stats.",
+  "affects": [
+    "Skill: Health",
+    "Skill: Speed",
+    "Skill: Morale",
+    "Skill: Resistance"
+  ],
+  "notes": "From the WBC2 reference card skill formulas (extracted/hero-skills.json)."
+}

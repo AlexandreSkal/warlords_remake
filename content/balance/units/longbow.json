@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "longbow",
+  "name": "Longbow",
+  "race": "high-elves",
+  "reference": "AEMX",
+  "tags": [
+    "archer"
+  ],
+  "stats": {
+    "hits": 30,
+    "combat": 4,
+    "damage": 8,
+    "speed": 11,
+    "range": 8,
+    "view": "long",
+    "setupPoints": 2,
+    "buildTime": 40,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 70,
+    "metal": 50,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEMX (game record; manual for view, build time and army points)."
+}

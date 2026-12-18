@@ -1,0 +1,65 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "daemon",
+  "name": "Daemon",
+  "race": "common",
+  "reference": "AADE",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 240,
+    "combat": 15,
+    "damage": 50,
+    "speed": 12,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 6,
+    "buildTime": 90,
+    "armyPoints": 4
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 550,
+    "metal": 550,
+    "crystal": 0,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "fear-effect",
+      "params": {
+        "effect": "chaos"
+      },
+      "note": "Manual: Causes Chaos."
+    },
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-tag": "good",
+        "multiplier": 2
+      },
+      "note": "Manual: Does double damage to all good units."
+    },
+    {
+      "mechanic": "summon",
+      "params": {
+        "unit": "imp"
+      },
+      "note": "Manual: Summons Imps."
+    },
+    {
+      "mechanic": "devour-souls",
+      "note": "Manual: Can devour Souls to gain mana."
+    }
+  ],
+  "notes": "WBC2 baseline from AADE (game record; manual for view, build time and army points). Manual: Causes Chaos. Does double damage to all good units. Summons Imps. Can devour Souls to gain mana."
+}

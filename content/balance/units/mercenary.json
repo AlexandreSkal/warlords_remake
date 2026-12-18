@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "mercenary",
+  "name": "Mercenary",
+  "race": "humans",
+  "reference": "AHCX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 9,
+    "damage": 20,
+    "speed": 17,
+    "range": 0,
+    "view": "long",
+    "setupPoints": 3,
+    "buildTime": 40,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AHCX (game record; manual for view, build time and army points)."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dwarf-crossbow",
+  "name": "Dwarf Crossbow",
+  "race": "dwarves",
+  "reference": "ADMX",
+  "tags": [
+    "archer"
+  ],
+  "stats": {
+    "hits": 50,
+    "combat": 3,
+    "damage": 15,
+    "speed": 4,
+    "range": 10,
+    "view": "average",
+    "setupPoints": 2,
+    "buildTime": 45,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 0,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 75,
+    "metal": 40,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ADMX (game record; manual for view, build time and army points)."
+}

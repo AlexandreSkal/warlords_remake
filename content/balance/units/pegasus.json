@@ -1,0 +1,43 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "pegasus",
+  "name": "Pegasus",
+  "race": "humans",
+  "races": [
+    "humans",
+    "barbarians",
+    "high-elves",
+    "fey"
+  ],
+  "reference": "AAPE",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 110,
+    "combat": 9,
+    "damage": 30,
+    "speed": 16,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 4,
+    "buildTime": 60,
+    "armyPoints": 2
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 100,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AAPE (game record; manual for view, build time and army points)."
+}

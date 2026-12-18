@@ -1,0 +1,18 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "training-skill",
+  "name": "Training",
+  "kind": "hero-skill",
+  "summary": "Training measures your hero's ability to teach and to be taught. A high Training score gives more initial XP to troops you produce.  It also gives the Hero a bonus to his own XP at the end of a battle.  Furthermore it gives a bonus to Ability Points when gaining levels.",
+  "formula": "STR+INT",
+  "affects": [
+    "Hero XP after a battle",
+    "Ability points on level up",
+    "Starting XP of produced units"
+  ],
+  "mechanics": [
+    "training"
+  ],
+  "notes": "WBC2 reference card formula STR+INT; PDF manual ST+IQ."
+}

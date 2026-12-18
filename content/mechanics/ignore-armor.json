@@ -1,0 +1,10 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "ignore-armor",
+  "name": "Ignore armor",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "The unit's damage ignores the target's armor.",
+  "notes": "Simulation: DamageType::Pure, used by the Sirian titan."
+}

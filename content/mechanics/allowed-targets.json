@@ -1,0 +1,30 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "allowed-targets",
+  "name": "Allowed targets",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Which targets a unit may attack: ground units, air units (fliers) and buildings.",
+  "parameters": [
+    {
+      "id": "ground",
+      "type": "boolean",
+      "default": true,
+      "description": "Can attack ground units."
+    },
+    {
+      "id": "air",
+      "type": "boolean",
+      "default": true,
+      "description": "Can attack fliers."
+    },
+    {
+      "id": "buildings",
+      "type": "boolean",
+      "default": true,
+      "description": "Can attack buildings."
+    }
+  ],
+  "notes": "Simulation today (reaches in human_combat.hpp): land melee cannot strike fliers, missiles can, Catapults cannot. Per-unit overrides from data are not read yet. WBC2 manual: Harpy cannot attack fliers."
+}

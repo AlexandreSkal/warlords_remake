@@ -1,0 +1,36 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "skeletoncavalry",
+  "name": "SkeletonCavalry",
+  "race": "neutral",
+  "reference": "AUCX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 10,
+    "damage": 30,
+    "speed": 14,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 1,
+    "slashing": 3,
+    "fire": 2,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 120,
+    "metal": 120,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AUCX (game record; manual for view, build time and army points). Manual: Resistant to missiles."
+}

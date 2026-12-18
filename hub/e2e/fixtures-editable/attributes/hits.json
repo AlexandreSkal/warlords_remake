@@ -1,0 +1,10 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "hits",
+  "name": "Hits",
+  "kind": "unit-stat",
+  "summary": "Hit points before the unit dies.",
+  "affects": ["Survival"],
+  "mechanics": ["damage-multiplier"]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "quasit",
+  "name": "Quasit",
+  "race": "daemons",
+  "reference": "AVBX",
+  "tags": [
+    "builder"
+  ],
+  "stats": {
+    "hits": 30,
+    "combat": 2,
+    "damage": 10,
+    "speed": 14,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 1,
+    "buildTime": 20,
+    "armyPoints": 1
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 30,
+    "metal": 0,
+    "crystal": 30,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "mine-worker",
+      "note": "Manual: Can be put into mines."
+    },
+    {
+      "mechanic": "poison",
+      "note": "Manual: Poisons."
+    }
+  ],
+  "notes": "WBC2 baseline from AVBX (game record; manual for view, build time and army points). Manual: Can be put into mines. Poisons."
+}

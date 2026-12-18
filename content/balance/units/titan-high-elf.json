@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "titan-high-elf",
+  "name": "Titan (High Elf)",
+  "race": "high-elves",
+  "reference": "ATEX",
+  "tags": [
+    "titan"
+  ],
+  "stats": {
+    "hits": 800,
+    "combat": 25,
+    "damage": 160,
+    "speed": 15,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 20,
+    "buildTime": 600,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 6,
+    "crushing": 6,
+    "slashing": 6,
+    "fire": 6,
+    "magic": 6
+  },
+  "cost": {
+    "gold": 1200,
+    "metal": 1200,
+    "crystal": 1200,
+    "stone": 1200
+  },
+  "notes": "WBC2 baseline from ATEX (game record; manual for view, build time and army points). Manual: Causes Terror. Causes splash damage. Ignores enemy armor. Explodes on death."
+}

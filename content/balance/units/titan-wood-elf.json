@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "titan-wood-elf",
+  "name": "Titan (Wood Elf)",
+  "race": "wood-elves",
+  "reference": "ATWX",
+  "tags": [
+    "titan"
+  ],
+  "stats": {
+    "hits": 800,
+    "combat": 27,
+    "damage": 145,
+    "speed": 11,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 20,
+    "buildTime": 600,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 7,
+    "crushing": 7,
+    "slashing": 7,
+    "fire": 5,
+    "magic": 7
+  },
+  "cost": {
+    "gold": 1200,
+    "metal": 1200,
+    "crystal": 1200,
+    "stone": 1200
+  },
+  "notes": "WBC2 baseline from ATWX (game record; manual for view, build time and army points). Manual: Causes Terror. Causes splash damage. Ignores enemy armor. Explodes on death."
+}

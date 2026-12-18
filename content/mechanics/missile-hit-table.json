@@ -1,0 +1,122 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "missile-hit-table",
+  "name": "Missile hit table",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "A missile hits with a chance set by the attacker's Combat alone. A hit does normal damage, a miss does none. The prototype halves the attacker's Combat at point blank.",
+  "tables": [
+    {
+      "id": "hit-chance",
+      "name": "Hit chance by attacker Combat (%)",
+      "columns": [
+        "Attacker Combat",
+        "Hit chance"
+      ],
+      "rows": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          4,
+          30
+        ],
+        [
+          5,
+          35
+        ],
+        [
+          6,
+          40
+        ],
+        [
+          7,
+          45
+        ],
+        [
+          8,
+          50
+        ],
+        [
+          9,
+          55
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          11,
+          65
+        ],
+        [
+          12,
+          70
+        ],
+        [
+          13,
+          75
+        ],
+        [
+          14,
+          78
+        ],
+        [
+          15,
+          81
+        ],
+        [
+          16,
+          84
+        ],
+        [
+          17,
+          87
+        ],
+        [
+          18,
+          90
+        ],
+        [
+          19,
+          92
+        ],
+        [
+          20,
+          94
+        ],
+        [
+          21,
+          95
+        ],
+        [
+          22,
+          96
+        ],
+        [
+          23,
+          97
+        ],
+        [
+          24,
+          98
+        ],
+        [
+          25,
+          99
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: WBC2 manual appendix, Missile_Combat.txt (25 means 25 or more). Simulation: missile_odds in simulation/human_combat.hpp."
+}

@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "ballista",
+  "name": "Ballista",
+  "race": "dwarves",
+  "races": [
+    "dwarves",
+    "dark-dwarves"
+  ],
+  "reference": "ADNX",
+  "tags": [
+    "siege"
+  ],
+  "stats": {
+    "hits": 50,
+    "combat": 8,
+    "damage": 30,
+    "speed": 3,
+    "range": 14,
+    "view": "average",
+    "setupPoints": 4,
+    "buildTime": 100,
+    "armyPoints": 4
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 100,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ADNX (game record; manual for view, build time and army points). Manual: Bolts do carry through damage."
+}

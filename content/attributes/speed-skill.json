@@ -1,0 +1,17 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "speed-skill",
+  "name": "Speed",
+  "kind": "hero-skill",
+  "summary": "This is a measure of how fast your hero can move. A high Speed score means that not only will you move faster, but you will also be able to make faster attacks in combat.",
+  "formula": "DEX+DEX",
+  "affects": [
+    "Hero movement speed",
+    "Hero attack rate"
+  ],
+  "mechanics": [
+    "slope-speed"
+  ],
+  "notes": "WBC2 reference card formula DEX+DEX; PDF manual DX+DX."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "goblin-shaman",
+  "name": "Goblin Shaman",
+  "race": "orcs",
+  "reference": "AONX",
+  "tags": [
+    "spellcaster"
+  ],
+  "stats": {
+    "hits": 70,
+    "combat": 10,
+    "damage": 25,
+    "speed": 12,
+    "range": 6,
+    "view": "long",
+    "setupPoints": 4,
+    "buildTime": 60,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AONX (game record; manual for view, build time and army points). Manual: Casts Lightning, Berserker, and Light/Darkness spells."
+}

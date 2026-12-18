@@ -1,0 +1,14 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "quasit",
+  "name": "Quasit",
+  "race": "daemons",
+  "stats": {
+    "hits": 15,
+    "combat": 2,
+    "damage": 5,
+    "speed": 12
+  },
+  "damageType": "magic"
+}

@@ -62,7 +62,10 @@ const paths = {
   '/mechanics/economy': 'mechanic',
   '/mechanics/combat': 'mechanic',
   '/mechanics/progression': 'mechanic',
-  '/mechanics/ai': 'missing',
+  '/mechanics/morale-aura': 'mechanic-entry',
+  '/mechanics/ai/extra': 'missing',
+  '/attributes/command-skill': 'attribute',
+  '/attributes/Bad': 'missing',
   '/balance': 'balance',
   '/attributes': 'attributes',
   '/production': 'production',
@@ -183,7 +186,7 @@ describe('Hub delivery', () => {
       assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8', path);
       assert.match(await response.text(), /<script type="module" src="\/bootstrap\.js"><\/script>/);
     }
-    for (const path of ['/mechanics/ai', '/design/missing', '/reference/units/0/extra/path']) {
+    for (const path of ['/mechanics/ai/extra', '/design/missing', '/reference/units/0/extra/path']) {
       assert.equal((await fetch(origin + path)).status, 404, path);
     }
   });

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "kobold",
+  "name": "Kobold",
+  "race": "orcs",
+  "reference": "AOBX",
+  "tags": [
+    "builder"
+  ],
+  "stats": {
+    "hits": 20,
+    "combat": 1,
+    "damage": 5,
+    "speed": 8,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 25,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 3,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 25,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AOBX (game record; manual for view, build time and army points). Manual: Can be put into mines. Causes Poison."
+}

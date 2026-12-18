@@ -1,0 +1,19 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "combat",
+  "name": "Combat",
+  "kind": "unit-stat",
+  "summary": "Fighting skill. Compared with the defender in melee; alone sets the missile hit chance.",
+  "affects": [
+    "Hit chance",
+    "Chance to be hit in melee"
+  ],
+  "mechanics": [
+    "melee-hit-table",
+    "missile-hit-table",
+    "morale-aura",
+    "weather-modifier",
+    "race-bonus"
+  ]
+}

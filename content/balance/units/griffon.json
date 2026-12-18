@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "griffon",
+  "name": "Griffon",
+  "race": "dwarves",
+  "races": [
+    "dwarves",
+    "minotaurs",
+    "wood-elves"
+  ],
+  "reference": "AARI",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 140,
+    "combat": 10,
+    "damage": 30,
+    "speed": 14,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 4,
+    "buildTime": 45,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 110
+  },
+  "notes": "WBC2 baseline from AARI (game record; manual for view, build time and army points)."
+}

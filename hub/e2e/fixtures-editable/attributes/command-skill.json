@@ -1,0 +1,11 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "command-skill",
+  "name": "Command",
+  "kind": "hero-skill",
+  "summary": "Presence of the hero on the battlefield.",
+  "formula": "CHA+CHA",
+  "affects": ["Morale radius"],
+  "mechanics": ["morale-aura"]
+}

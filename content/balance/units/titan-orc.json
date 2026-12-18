@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "titan-orc",
+  "name": "Titan (Orc)",
+  "race": "orcs",
+  "reference": "ATOX",
+  "tags": [
+    "titan"
+  ],
+  "stats": {
+    "hits": 820,
+    "combat": 25,
+    "damage": 100,
+    "speed": 12,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 20,
+    "buildTime": 600,
+    "armyPoints": 4
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 7,
+    "crushing": 7,
+    "slashing": 7,
+    "fire": 6,
+    "magic": 6
+  },
+  "cost": {
+    "gold": 1200,
+    "metal": 1200,
+    "crystal": 1200,
+    "stone": 1200
+  },
+  "notes": "WBC2 baseline from ATOX (game record; manual for view, build time and army points). Manual: Causes Terror. Turn enemies into 100 Stone. Ignores enemy armor. Explodes on death."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "lightning-hawk",
+  "name": "Lightning Hawk",
+  "race": "fey",
+  "reference": "AALH",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 30,
+    "combat": 6,
+    "damage": 10,
+    "speed": 11,
+    "range": 4,
+    "view": "extreme",
+    "setupPoints": 2,
+    "buildTime": 45,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 0,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 40,
+    "metal": 80,
+    "crystal": 20,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AALH (game record; manual for view, build time and army points). Manual: Cannot attack fliers."
+}

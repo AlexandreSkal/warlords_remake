@@ -153,8 +153,30 @@ directory); `npm run validate-content` checks these folders too.
   bodies over 256 KiB get 413. Only the three folders are writable, and
   symbolic links in them are refused.
 
-Balance, Mechanics and Attributes list their files and link to
-`/edit/<folder>/<id>`, a generic form that checks a draft while typing and
+Rules on balance sheets and attribute links are checked against the
+mechanic catalog: an unknown mechanic id or an undeclared rule parameter
+fails the save, the CLI and the folder report.
+`GET /api/balance` returns `{ units, mechanics, attributes }`, each entry
+`{ path, sha256, document, errors }`.
+
+- **Balance** (`/balance?race=<race>`): one sortable table of every sheet,
+  filtered by race. Changing a cell saves that file with its sha256; a 409
+  keeps the value and offers to reload the unit.
+- **Unit pages** (`/races/<race>/units/<unit>`) show the matching sheet
+  (same race or listed in `races`, same id or WBC2 code) with links to
+  attributes and mechanics, and add or remove rules. A new rule gets the
+  mechanic's parameter defaults.
+- **Mechanics** groups the catalog by category under the Combat, Economy
+  and Progression overviews; `/mechanics/<id>` shows parameters, tables,
+  linked attributes and the units that use it. Guide articles declare
+  `sections: [/mechanics/<id>]` (old `/systems/` paths still match).
+- **Attributes** groups by kind; `/attributes/<id>` lists what it affects
+  and its mechanics.
+
+The 144 sheets are seeded from WBC2 by
+`reverse-engineering/scripts/seed_balance.py`.
+
+Every page links to `/edit/<folder>/<id>`, a generic form that checks a draft while typing and
 keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 (`/production/changes`, `GET /api/pending-changes`) lists the files under
 `content/` that differ from the last commit, with a diff. Comments in

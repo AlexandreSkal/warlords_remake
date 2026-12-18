@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "giant-bat",
+  "name": "Giant Bat",
+  "race": "undead",
+  "races": [
+    "undead",
+    "minotaurs",
+    "orcs"
+  ],
+  "reference": "AABA",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 20,
+    "combat": 2,
+    "damage": 7,
+    "speed": 14,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 1,
+    "buildTime": 10,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 0,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 10,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AABA (game record; manual for view, build time and army points). Manual: Is only worth ½ army point."
+}

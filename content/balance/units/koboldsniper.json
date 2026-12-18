@@ -1,0 +1,36 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "koboldsniper",
+  "name": "KoboldSniper",
+  "race": "neutral",
+  "reference": "AOOX",
+  "tags": [
+    "archer"
+  ],
+  "stats": {
+    "hits": 40,
+    "combat": 7,
+    "damage": 25,
+    "speed": 10,
+    "range": 12,
+    "view": "average",
+    "setupPoints": 2,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 3,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 60,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AOOX (game record; manual for view, build time and army points)."
+}

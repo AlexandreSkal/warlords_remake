@@ -1,0 +1,11 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "setup-points",
+  "name": "Setup points",
+  "kind": "unit-stat",
+  "summary": "Points a unit costs when armies are set up before a battle.",
+  "affects": [
+    "Army setup"
+  ]
+}

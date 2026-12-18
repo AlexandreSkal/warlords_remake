@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "mystic",
+  "name": "Mystic",
+  "race": "high-elves",
+  "reference": "AENX",
+  "tags": [
+    "spellcaster"
+  ],
+  "stats": {
+    "hits": 50,
+    "combat": 8,
+    "damage": 15,
+    "speed": 10,
+    "range": 6,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 70,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 100,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AENX (game record; manual for view, build time and army points). Manual: Casts White Ward and Ring of Ice spells."
+}

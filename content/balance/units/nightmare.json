@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "nightmare",
+  "name": "Nightmare",
+  "race": "daemons",
+  "reference": "AVCX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 9,
+    "damage": 30,
+    "speed": 17,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 40,
+    "armyPoints": 2
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 100,
+    "crystal": 100,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AVCX (game record; manual for view, build time and army points)."
+}

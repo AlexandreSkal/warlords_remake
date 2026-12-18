@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "magic-armor",
+  "name": "Magic armor",
+  "kind": "armor-type",
+  "summary": "Armor rating against magic damage, from 0 (150% damage taken) to 9 (no damage).",
+  "affects": [
+    "Damage taken from magic attacks"
+  ],
+  "mechanics": [
+    "armor",
+    "ignore-armor"
+  ]
+}

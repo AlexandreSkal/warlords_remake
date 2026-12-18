@@ -1,0 +1,17 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "speed",
+  "name": "Speed",
+  "kind": "unit-stat",
+  "summary": "Movement speed on the WBC2 scale (higher is faster).",
+  "affects": [
+    "Movement",
+    "Fleeing"
+  ],
+  "mechanics": [
+    "slope-speed",
+    "morale-aura",
+    "fear-effect"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "pikeman",
+  "name": "Pikeman",
+  "race": "humans",
+  "reference": "AHIX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 40,
+    "combat": 7,
+    "damage": 10,
+    "speed": 9,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 20,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 40,
+    "crystal": 0,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-tag": "cavalry",
+        "multiplier": 3
+      },
+      "note": "Manual: Does triple damage to cavalry."
+    }
+  ],
+  "notes": "WBC2 baseline from AHIX (game record; manual for view, build time and army points). Manual: Does triple damage to cavalry."
+}

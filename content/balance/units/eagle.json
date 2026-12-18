@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "eagle",
+  "name": "Eagle",
+  "race": "humans",
+  "races": [
+    "humans",
+    "dwarves",
+    "barbarians"
+  ],
+  "reference": "AAEG",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 60,
+    "combat": 7,
+    "damage": 10,
+    "speed": 12,
+    "range": 0,
+    "view": "extreme",
+    "setupPoints": 2,
+    "buildTime": 30,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 0,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 45,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AAEG (game record; manual for view, build time and army points)."
+}

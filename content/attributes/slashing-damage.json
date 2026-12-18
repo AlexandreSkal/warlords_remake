@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "slashing-damage",
+  "name": "Slashing damage",
+  "kind": "damage-type",
+  "summary": "Damage type of a unit's attack; the target's slashing armor reduces it.",
+  "affects": [
+    "Which armor rating applies"
+  ],
+  "mechanics": [
+    "armor",
+    "damage-multiplier"
+  ]
+}

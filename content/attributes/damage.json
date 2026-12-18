@@ -1,0 +1,19 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "damage",
+  "name": "Damage",
+  "kind": "unit-stat",
+  "summary": "Base damage of one hit, before hit quality and armor.",
+  "affects": [
+    "Damage dealt"
+  ],
+  "mechanics": [
+    "melee-hit-table",
+    "armor",
+    "damage-multiplier",
+    "high-ground",
+    "splash-damage",
+    "ignore-armor"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "knight-ahjx",
+  "name": "Knight",
+  "race": "neutral",
+  "reference": "AHJX",
+  "stats": {
+    "hits": 120,
+    "combat": 10,
+    "damage": 25,
+    "speed": 10,
+    "range": 0,
+    "setupPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 60,
+    "metal": 40,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AHJX (game record; manual for view, build time and army points). No WBC2 manual row."
+}

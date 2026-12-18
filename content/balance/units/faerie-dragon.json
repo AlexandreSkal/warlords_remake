@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "faerie-dragon",
+  "name": "Faerie Dragon",
+  "race": "fey",
+  "reference": "AFMX",
+  "tags": [
+    "missile"
+  ],
+  "stats": {
+    "hits": 35,
+    "combat": 3,
+    "damage": 6,
+    "speed": 11,
+    "range": 6,
+    "view": "very-long",
+    "setupPoints": 2,
+    "buildTime": 55,
+    "armyPoints": 1
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 90,
+    "metal": 40,
+    "crystal": 20,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AFMX (game record; manual for view, build time and army points)."
+}
