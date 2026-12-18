@@ -24,5 +24,5 @@
       "description": "Damage multiplier against matching targets."
     }
   ],
-  "notes": "Simulation today: only the Pikeman x3 against cavalry, hard-coded in strike_damage. The Paladin research (Knights x2) is listed but not applied by tag. Tags \"good\" and \"evil\" are not defined on any unit yet; the owner decides which races or units they cover."
+  "notes": "Simulation today: the multiplier against the cavalry tag is read from each unit's rule (T101); other tags and vs-race are not applied. The Paladin research (Knights x2) is listed but not applied by tag. Tags \"good\" and \"evil\" are not defined on any unit yet; the owner decides which races or units they cover."
 }

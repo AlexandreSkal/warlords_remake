@@ -26,5 +26,5 @@
       "description": "Can attack buildings."
     }
   ],
-  "notes": "Simulation today (reaches in human_combat.hpp): land melee cannot strike fliers, missiles can, Catapults cannot. Per-unit overrides from data are not read yet. WBC2 manual: Harpy cannot attack fliers."
+  "notes": "Simulation today (reaches in human_combat.hpp): land melee cannot strike fliers, missiles can, Catapults cannot. Since T101 the simulation reads the air parameter from each unit's rule (the Catapult has air false); ground and buildings are not read. WBC2 manual: Harpy cannot attack fliers."
 }

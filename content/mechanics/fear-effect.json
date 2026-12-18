@@ -26,5 +26,5 @@
       "description": "Speed lost while fleeing."
     }
   ],
-  "notes": "Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled; their WBC2 effects are not yet documented in notes/."
+  "notes": "Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled; their WBC2 effects are not yet documented in notes/. Since T101 units with effect terror cause it and the duration default is read; speed-penalty is not."
 }
