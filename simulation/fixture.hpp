@@ -84,10 +84,12 @@ inline World load_scene(const std::string& text, bool play_match = true) {
         int tick = row["tick"].asInt();
         if (id <= 0 || tick <= 0) throw std::invalid_argument("Expected positive id and tick");
         if (!ids.insert(id).second) throw std::invalid_argument("duplicate id " + std::to_string(id));
-        if (row["type"] != "unit" && row["type"] != "building" && row["type"] != "palace")
+        if (!row["type"].isString() || (row["type"] != "unit" && row["type"] != "building" &&
+                                         !building_type(row["type"].asString())))
             throw std::invalid_argument("Unknown type for id " + std::to_string(id));
         Stats stats;
-        if (row["type"] == "palace") {
+        // Any Human building may be placed finished; it needs a side.
+        if (building_type(row["type"].asString())) {
             if (!row["team"].isInt() || (row["team"] != 1 && row["team"] != 2))
                 throw std::invalid_argument("Expected Palace team");
             stats.team = row["team"].asInt();

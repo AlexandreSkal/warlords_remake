@@ -18,6 +18,7 @@ protected:
         ClassDB::bind_method(D_METHOD("recruits"), &WarlordsSimulation::recruits);
         ClassDB::bind_method(D_METHOD("upgrades","kind"), &WarlordsSimulation::upgrades);
         ClassDB::bind_method(D_METHOD("researches"), &WarlordsSimulation::researches);
+        ClassDB::bind_method(D_METHOD("usable","id"), &WarlordsSimulation::usable);
         ClassDB::bind_method(D_METHOD("heal_group","ids"), &WarlordsSimulation::heal_group);
         ClassDB::bind_method(D_METHOD("terrified","id"), &WarlordsSimulation::terrified);
         ClassDB::bind_method(D_METHOD("learned"), &WarlordsSimulation::learned);
@@ -291,6 +292,7 @@ public:
         return count;
     }
     bool terrified(int id) const { return world.terrified(id); }
+    bool usable(int id) const { return world.usable(id); }
     bool trade(const String& from, const String& to, int amount) {
         return world.trade(from.utf8().get_data(),to.utf8().get_data(),amount);
     }

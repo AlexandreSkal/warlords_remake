@@ -89,6 +89,10 @@ Peasant to build. Click the highlighted command choices or use their keys.
 - Research: a selected Palace, Smithy, Stables, Archery Range, Market or
   Cathedral offers up to three studies on Q, Z and O. A study occupies the
   building, is paid once and improves units alive and to come.
+- V with a Hero or the Palace converts the mines and enemy buildings in
+  reach, the enemy Palace included. A converted building keeps its hit points;
+  its queue and research are lost and its garrison is put out. A building of
+  another race would count as owned but offer nothing.
 - White Mages: Q or the Heal Group button heals 50 to allies around them.
   Idle White Mages cast it by themselves when an ally near them is hurt.
 - Sirians and Dragons cause Terror: struck enemies run away at -2 speed for

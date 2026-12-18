@@ -249,7 +249,7 @@ func hero():
 func converter():
 	if hero():
 		return hero()
-	return focus if focus and map.actors.get_node(str(focus)).get_meta("kind") == "palace" else 0
+	return focus if focus and map.actors.get_node(str(focus)).get_meta("kind") == "palace" and map.sim.usable(focus) else 0
 
 func convert_mines():
 	var id = converter()
@@ -258,9 +258,9 @@ func convert_mines():
 	elif map.sim.converting(id):
 		status.text = "Already converting"
 	elif map.sim.convert(id):
-		status.text = "Converting the mines within reach"
+		status.text = "Converting the mines and buildings within reach"
 	else:
-		status.text = "No mine to convert here" if not map.sim.convertible(id) else "Palace busy"
+		status.text = "Nothing to convert here" if not map.sim.convertible(id) else "Palace busy"
 	update_sites()
 
 func action_button(row, title, action):
@@ -466,7 +466,8 @@ func update_sites():
 	map.groups.refresh()
 	map.markers.refresh()
 	# Hiding a pressed Button cancels its pending release.
-	var kind = map.actors.get_node(str(focus)).get_meta("kind") if focus else ""
+	# A building of another race is owned but offers nothing.
+	var kind = map.actors.get_node(str(focus)).get_meta("kind") if focus and map.sim.usable(focus) else ""
 	var units = map.selected
 	var tower = focused_tower()
 	var crew = map.sim.crew(focus) if tower else []

@@ -112,6 +112,13 @@ func advance(elapsed_us: int):
 	for row in sim.view():
 		alive[str(row[0])] = true
 		var actor = actors.get_node_or_null(str(row[0]))
+		# A converted building is drawn again in its new owner's colours.
+		if actor and actor.get_meta("team") != row[4]:
+			selected.erase(actor)
+			if economy.focus == row[0]:
+				economy.focus = 0
+			actor.free()
+			actor = null
 		if not actor:
 			var enemy = row[4] > 1
 			actor = Models.create(row[1], enemy, row[7])
