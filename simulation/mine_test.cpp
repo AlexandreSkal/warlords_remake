@@ -402,7 +402,29 @@ static void a_hidden_loss_does_not_stop_the_march() {
     }
 }
 
+// A right-click on an enemy mine sends the whole group, or adds it after their orders.
+static void a_group_attacks_an_enemy_mine() {
+    World w;
+    w.add_deposit("gold",{0,0},1000,1,2);
+    w.add_deposit("gold",{0,3000},1000,1,2);
+    for(int i=1;i<=2;++i) w.schedule(1,person(i,-8,2*i-3,Role::Knight));
+    w.schedule(1,person(3,-6,-6,Role::Knight,2));
+    w.step();
+    assert(!w.attack_mine_group({3},0) && !w.attack_mine_group({1,2},5));
+    assert(w.attack_mine_group({1,2},0));
+    run(w,200);
+    assert(!w.deposits()[0].hp && w.deposits()[1].hp==400);
+    // Shift: walk past the second mine first, then raze it.
+    assert(w.move_group({1,2},1000,2000));
+    assert(w.queue_attack_mine({1,2},1));
+    run(w,30);
+    assert(w.deposits()[1].hp==400);
+    run(w,600);
+    assert(!w.deposits()[1].hp);
+}
+
 int main() {
+    a_group_attacks_an_enemy_mine();
     a_hidden_loss_does_not_stop_the_march();
     hidden_ruins_do_not_change_the_preview();
     an_unseen_rebuild_stays_unknown();

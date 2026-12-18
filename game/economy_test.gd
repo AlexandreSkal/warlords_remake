@@ -13,7 +13,7 @@ func _initialize():
 	assert(not sim.gather(1,0)) # Neutral until the Hero takes it
 	assert(not sim.build(2,"barracks",-200,0))
 	# The four start mines are level 3 (T102). The Hero's radius reaches them all.
-	assert(sim.deposits()[0] == ["gold",-5.0,0.0,15000,3,0,0,600,0])
+	assert(sim.deposits()[0] == ["gold",-5.0,0.0,15000,3,0,0,600,0,600])
 	assert(sim.conversion_radius(2) == 8.0 and sim.conversion_radius(1) == 0.0)
 	assert(not sim.convert(1) and sim.convert(2) and sim.convertible(2) == 4)
 	assert(sim.move_to(1,-300,250)) # Off the ground of the barracks

@@ -140,6 +140,7 @@ func restart():
 		map.add_child(node)
 		node.position = Vector3(row[1],0,row[2])
 		Models.mine(node,COLORS[row[0]],row[4])
+		node.add_child(Models.health_bar(false,row[9]))
 		node.visible = false
 		deposits.append(node)
 	status.text = "Select your Hero and press V to convert the mines around you"
@@ -168,8 +169,12 @@ func refresh():
 			parts.append("Run dry")
 		elif row[5] == 1:
 			parts.append("%d/8 Peasants" % row[6])
-		if row[7] and row[7] < 300+100*row[4]:
-			parts.append("%d HP" % row[7])
+		if row[7]:
+			parts.append("%d / %d HP" % [row[7],row[9]])
+		var bar = deposits[i].get_node("Health")
+		bar.max_value = row[9]
+		bar.value = row[7]
+		Models.tint_health(bar,["c9c1ae","53edaa","ff5361"][clampi(row[5],0,2)])
 		deposits[i].set_meta("heading","%s mine  Lv %d" % [row[0].capitalize(),row[4]])
 		deposits[i].set_meta("details","  ·  ".join(parts))
 		deposits[i].set_meta("team",row[5])
@@ -221,6 +226,13 @@ func use_mine(point, queued := false):
 		display_mine_stock(deposits[index])
 		return true
 	var kind = row[0]
+	# An enemy mine is attacked, like an enemy building. V converts it.
+	if deposits[index].get_meta("team",0) > 1:
+		var raze = map.sim.queue_attack_mine if queued else map.sim.attack_mine_group
+		if not raze.call(map.selected_ids(),index):
+			return false
+		status.text = ("Attack the %s mine next" if queued else "Attacking the %s mine") % kind
+		return true
 	if deposits[index].get_meta("team",0) != 1:
 		if not hero():
 			status.text = "Only a Hero or the Palace converts mines"

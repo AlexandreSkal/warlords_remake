@@ -266,6 +266,9 @@ static func health_bar(enemy: bool, maximum: int):
 	bar.add_theme_stylebox_override("fill", fill)
 	return bar
 
+static func tint_health(bar, color):
+	bar.get_theme_stylebox("fill").bg_color = Color(color)
+
 static func show_damage(actor, amount):
 	var previous = actor.get_node_or_null("Damage")
 	if previous:

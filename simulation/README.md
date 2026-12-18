@@ -37,7 +37,7 @@ paths or resolve every possible crowd deadlock. Run make -C simulation crowd for
 
 ## Routes
 
-queue_move, queue_attack, queue_gather, queue_resume and queue_build add a
+queue_move, queue_attack, queue_attack_mine, queue_gather, queue_resume and queue_build add a
 command after the ones the units already have ahead, or start it at once when
 they have none. A command that became impossible is skipped. queue_build places
 and charges for the site immediately, and its turn only decides when work

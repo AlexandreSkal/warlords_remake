@@ -69,8 +69,8 @@ before changing simulation rules.
 - Select a Palace or production building and right-click the ground or minimap to
   plant a flag. Its recruits walk there. Peasants flagged to an owned mine enter
   it if a place is free. Right-click the building to remove the flag.
-- Right-click a red unit or building to attack. Units retaliate in range. Ground orders disengage.
-- Health bars follow units. Floating numbers show damage. Defeated units disappear.
+- Right-click a red unit, building or mine to attack. Units retaliate in range. Ground orders disengage.
+- A health bar appears over anything hurt (units, buildings, temples, mines) and hides again at full health. The selection panel always shows health. Floating numbers show damage. Defeated units disappear.
 - Try a duel, reset, then attack with both blue units.
 - Pan with WASD or the arrow keys. Scroll to zoom, from a close view to the whole map. Enter resets the demo.
 - Unseen ground is black. Explored ground is grey and keeps terrain, deposits and
@@ -117,7 +117,6 @@ it fits. Otherwise units take individual paths and regroup. Blocked clicks
 use nearby free slots on the map. If no route exists, the previous
 order remains active.
 Larger groups of up to 100 units spread into ranks with 2.4 units between centers.
-Above 25 actors, only damaged troops show individual health bars.
 The camera starts at size 21 and supports zooming out to 28.
 Rebuild with game/verify.sh after updating the native simulation, then
 relaunch Godot. A running instance retains its previously loaded extension.
@@ -142,7 +141,7 @@ Each of up to eight Peasants adds 0.25 per second. They die if the mine
 changes hands or is razed. When stock runs dry, workers leave and income
 falls to 0.5 per second. Click a mine to inspect it. Select a fighter, press
 T or click Attack mine, then click a visible mine. Even your own mines are
-valid targets. With stock remaining, the mine rebuilds after 240 seconds.
+valid targets. Right-click (Shift to queue) attacks a visible enemy mine. With stock remaining, the mine rebuilds after 240 seconds.
 Otherwise it disappears. Storage starts at 1000 per resource and grows by
 500 per Palace upgrade. A full wallet stops extraction.
 
