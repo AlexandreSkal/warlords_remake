@@ -46,6 +46,8 @@ Every owner request becomes a task file in `tasks/` before work starts.
 
 ## Milestones
 Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
+Balance plan (T098-T107, 2026-12-18) is done: Hub Balance/Mechanics/Attributes,
+simulation reads them, match start, F1-F9 actions, day/night, grid, elevation.
 
 - Reverse-engineering workspace (Ghidra + REA) — done
 - WBC2 data extraction: archives, units, buildings, spells, heroes, combat,
@@ -74,7 +76,10 @@ Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
 - `tasks/`: task files, the contract between implementer and reviewer.
 - `.claude/agents/`: Claude subagents (`game-critic`).
 - `content/`: Warlords design content (races, units, worlds, models,
-  feedback), all files.
+  feedback), all files. `content/balance/units/`, `content/mechanics/` and
+  `content/attributes/` are the balance source of truth: edited in the Hub
+  (T099), validated by `node hub/server/schema/cli.js`, read by the
+  simulation (T101). Agents follow `content/AGENTS.md` when editing them.
 
 ## Tools
 
