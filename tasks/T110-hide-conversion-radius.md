@@ -1,7 +1,7 @@
 ---
 id: T110
 title: Option to hide conversion radii and show them while Alt is held
-status: blocked
+status: retired
 implementer: codex
 reviewer: codex
 branch: codex/T110-hide-conversion-radius
@@ -25,3 +25,5 @@ inverts it: hidden, shown while Alt is held (after T102).
 ## Implementer report
 
 ## Review
+
+Retired 2026-12-18: the owner pulled the option into T119 (Settings).

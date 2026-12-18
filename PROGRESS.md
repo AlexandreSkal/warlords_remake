@@ -31,11 +31,14 @@ a task or milestone finishes. Newest entries first.
   WBC2, done); game track T102 (match start, done) -> T103 (mine attack, HP bars, done) -> T104
   (F1-F9 actions, Shift queue for every command, done); then T101 (sim reads
   Balance, done) -> T105 (day/night, done) -> T106 (grid, done) -> T107
-  (elevation, done). Backlog, blocked: T108-T111.
+  (elevation, done). Backlog, blocked: T108, T109, T111.
   Queued 2026-12-18 (owner, Claude): game track T112 (tower limit, done) -> T113
   (unlimited queue, repeat production, done) -> T114 (wall gates, done); reference track
-  T115 (WBC2 UI, done) -> T116 (AoE2 DE reference, done) -> T117 (UI layout, owner
-  approval).
+  T115 (WBC2 UI, done) -> T116 (AoE2 DE reference, done); T117 (own UI layout)
+  retired. Queued 2026-12-18 (owner, Claude, Q1-Q18): T118 (4-cell gates) and
+  T119 (start screen, settings, Esc menu, camera on arrows) -> T120 (Classic UI:
+  WBC2 layout on 1920x1080, letter hotkeys, card dialog; old HUD and F1-F9
+  removed). T110 retired into T119.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 216x216 map (T093) puts red about 120 units away and allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Selection actions use F1-F9 (T104); digits select control groups. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.

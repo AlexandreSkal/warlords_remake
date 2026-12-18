@@ -1,7 +1,7 @@
 ---
 id: T117
 title: Plan and build a definitive game UI layout
-status: in-progress
+status: retired
 implementer: claude
 reviewer: claude
 branch: claude/T117-ui-layout
@@ -12,7 +12,7 @@ validation: [unit, manual]
 critics: [critic-ui]
 max_attempts: 2
 attempts: 0
-needs_owner_approval: true
+needs_owner_approval: false
 waiting_on:
 owner_action:
 ---
@@ -91,3 +91,7 @@ Next: owner answers the questions and approves; then phase 2 builds the
 layout in Godot after T113 merges.
 
 ## Review
+
+Retired by the owner, 2026-12-18 (Claude session): only one UI for now, the
+Classic UI (WBC2 layout on 1920x1080), built in T120. The Hub proposal page
+stays as reference.
