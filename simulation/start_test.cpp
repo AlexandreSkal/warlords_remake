@@ -46,6 +46,12 @@ static void hero_and_peasant_build_palaces() {
     assert(palaces(w,1,true) == 2 && w.level(1) == 1);
     assert(!w.sites().at(first).construction && !w.sites().at(second).construction);
     assert(w.recruit(first,Role::Peasant) && w.recruit(second,Role::Peasant));
+    // In a group with its Hero, the Peasant does the work.
+    w.credit("gold",100);
+    w.credit("stone",100);
+    assert(w.queue_build({1,2},"barracks",0,-900));
+    run(w,1);
+    for (const auto& [id,site] : w.sites()) if (site.construction) assert(site.builder == 2);
 }
 
 // Every Palace converts the mines in its own radius, once it stands, and
@@ -61,6 +67,7 @@ static void a_palace_converts_its_mines() {
     const int palace = newest(w);
     run(w,10);
     assert(w.sites().at(palace).construction && !w.convert(palace)); // Still a site
+    assert(w.conversion_radius(palace) == 0);
     run(w,compressed(60)+100);
     assert(!w.sites().at(palace).construction);
     assert(w.conversion_radius(palace) == 1500 && w.convertible(palace) == 1);

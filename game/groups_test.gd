@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Scenes = preload("res://test_scenes.gd")
+
 var scene
 
 func key(code, ctrl := false, shift := false):
@@ -29,7 +31,7 @@ func selection():
 
 func start(changes := {}):
 	scene.reset()
-	var data = FileAccess.get_file_as_string("res://bin/scene.json")
+	var data = Scenes.scene_with_palaces()
 	for text in changes:
 		assert(data.contains(text))
 		data = data.replace(text,changes[text])

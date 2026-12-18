@@ -20,7 +20,8 @@ var idle_button: Button
 var dock = preload("res://command_panel.gd").new()
 var palette = GridContainer.new()
 var build_actions = {} # Button by kind of building
-const BUILD_KEYS = {"barracks":KEY_B,"smithy":KEY_K,"archery range":KEY_E,"stables":KEY_H,
+# P builds a Palace with a Peasant or Hero selected, and trains a Peasant at a Palace.
+const BUILD_KEYS = {"palace":KEY_P,"barracks":KEY_B,"smithy":KEY_K,"archery range":KEY_E,"stables":KEY_H,
 	"market":KEY_M,"cathedral":KEY_X,"library":KEY_I,"tower":KEY_R,"eyrie":KEY_Y,"wall":KEY_J}
 var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
@@ -82,8 +83,9 @@ func _ready():
 	palette.add_theme_constant_override("h_separation",2)
 	palette.add_theme_constant_override("v_separation",4)
 	footer.add_sibling(palette)
+	# The Palace founds the base, so it leads the command row (T102).
 	for kind in BUILD_KEYS:
-		build_actions[kind] = action_button(palette,"",begin.bind(kind))
+		build_actions[kind] = action_button(footer if kind == "palace" else palette,"",begin.bind(kind))
 		build_actions[kind].add_theme_font_size_override("font_size",11)
 	unload_button = action_button(footer," N  Unload all ",unload)
 	for i in 4:
@@ -286,6 +288,10 @@ func builder():
 			return int(actor.name)
 	return 0
 
+# Who raises buildings: a Peasant if one is selected, else the Hero (T102).
+func constructor():
+	return builder() if builder() else hero()
+
 func next_idle():
 	var ids = map.sim.idle_peasants()
 	if ids.is_empty():
@@ -298,8 +304,8 @@ func next_idle():
 		map.look_at_ground(actor.position)
 
 func begin(kind):
-	if not builder():
-		status.text = "Select a Peasant to build"
+	if not constructor():
+		status.text = "Select a Peasant or your Hero to build"
 		return
 	if map.sim.level() < catalog[kind].palace and catalog[kind].palace > 1:
 		status.text = "%s requires Palace Lv %d" % [kind.capitalize(),catalog[kind].palace]
@@ -356,7 +362,7 @@ func preview(point):
 				sections.append(section)
 			var pos = line[i]
 			sections[i].position = Vector3(pos.x,12,pos.y)/100
-			var valid = map.sim.can_build(builder(),"wall",pos.x,pos.y)
+			var valid = map.sim.can_build(constructor(),"wall",pos.x,pos.y)
 			if valid:
 				for kind in price:
 					if remaining[kind] < price[kind]:
@@ -368,7 +374,7 @@ func preview(point):
 			sections[i].material_override.albedo_color = Color("34f7ae99" if valid else "ff435d99")
 		return
 	ghost.position = p + Vector3.UP * 0.12
-	var allowed = map.sim.can_build(builder(),placing,roundi(p.x*100),roundi(p.z*100))
+	var allowed = map.sim.can_build(constructor(),placing,roundi(p.x*100),roundi(p.z*100))
 	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
 
 func tactical(code):
@@ -407,7 +413,9 @@ func handle(event):
 				if recruiting(event.keycode-KEY_0):
 					recruit(recruits[focused_kind()][event.keycode-KEY_1].role)
 				return true
-			KEY_P: recruit("Peasant")
+			KEY_P:
+				if not palette.visible:
+					recruit("Peasant")
 			KEY_Z, KEY_O:
 				if event.keycode == KEY_Z and spell_buttons[1].visible:
 					cast(1)
@@ -427,7 +435,7 @@ func handle(event):
 			KEY_ESCAPE:
 				cancel()
 				status.text = "Placement cancelled"
-		if event.keycode in BUILD_KEYS.values():
+		if event.keycode in BUILD_KEYS.values() and (event.keycode != KEY_P or palette.visible):
 			begin(BUILD_KEYS.find_key(event.keycode))
 	if placing.is_empty():
 		return false
@@ -452,7 +460,7 @@ func handle(event):
 					clear_sections()
 					ghost.show()
 				else:
-					placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(builder(),placing,x,z)
+					placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(constructor(),placing,x,z)
 			if placed:
 				status.text = ("Build %s next" if event.shift_pressed else "Building %s") % placing
 				cancel()
@@ -483,8 +491,10 @@ func update_sites():
 		seats[i].visible = i < crew.size()
 		if seats[i].visible:
 			seats[i].text = " %s\n%d HP " % [crew[i][7],crew[i][5]]
-	var worker = builder()!=0
-	palette.visible = worker and units.all(func(actor): return actor.get_meta("role") == "Peasant")
+	# Peasants and the Hero build (T102). The Hero alone gets the building menu
+	# and keeps Convert and Attack mine; its stance keys still work.
+	var labourers = builder()!=0 and units.all(func(actor): return actor.get_meta("role") == "Peasant")
+	palette.visible = labourers or (units.size() == 1 and hero()!=0)
 	for build in build_actions:
 		var locked = catalog[build].palace > 1 and map.sim.level() < catalog[build].palace
 		build_actions[build].disabled = locked
@@ -502,8 +512,9 @@ func update_sites():
 				"  ·  ".join(rows.map(func(row): return "%s %d" % [row.name,row.mana])),most]
 			button.tooltip_text = "\n".join(rows.map(func(row): return "%s: %s" % [row.name,row.summary]))
 	var claimer = converter()
-	raze_button.visible = not units.is_empty() and not palette.visible
-	dock.actions.visible = focus!=0 or claimer!=0 or raze_button.visible
+	raze_button.visible = not units.is_empty() and not labourers
+	build_actions.palace.visible = palette.visible
+	dock.actions.visible = focus!=0 or claimer!=0 or raze_button.visible or palette.visible
 	dock.tactics.visible = not units.is_empty() and not palette.visible
 	var attacking = 0
 	for actor in units:
@@ -748,7 +759,7 @@ func resume_site(point, queued := false):
 			return false
 		status.text = "Build this site next"
 		return true
-	status.text = "Construction resumed" if map.sim.resume_build(builder(),site) else "Select a Peasant to resume"
+	status.text = "Construction resumed" if map.sim.resume_build(constructor(),site) else "Select a Peasant or your Hero to resume"
 	return true
 
 func upgrade():

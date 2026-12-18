@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Scenes = preload("res://test_scenes.gd")
+
 func _initialize():
 	var sim = ClassDB.instantiate("WarlordsSimulation")
 	assert(sim.has_method("economy"))
@@ -10,7 +12,9 @@ func _initialize():
 	assert(sim.economy().gold == 300 and sim.deposits().size() == 96)
 	assert(not sim.gather(1,0)) # Neutral until the Hero takes it
 	assert(not sim.build(2,"barracks",-200,0))
-	assert(sim.deposits()[0] == ["gold",-5.0,0.0,8000,2,0,0,500,0])
+	# The four start mines are level 3 (T102). The Hero's radius reaches them all.
+	assert(sim.deposits()[0] == ["gold",-5.0,0.0,15000,3,0,0,600,0])
+	assert(sim.conversion_radius(2) == 8.0 and sim.conversion_radius(1) == 0.0)
 	assert(not sim.convert(1) and sim.convert(2) and sim.convertible(2) == 4)
 	assert(sim.move_to(1,-300,250)) # Off the ground of the barracks
 	for i in 200:
@@ -18,11 +22,19 @@ func _initialize():
 	assert(sim.deposits()[0][5] == 1 and sim.convertible(2) == 0)
 	for i in 200:
 		sim.step()
-	assert(sim.economy().gold == 310)
+	assert(sim.economy().gold == 320)
 	assert(sim.can_build(1,"barracks",-200,0))
-	assert(sim.sites()[6] == [0,0,0,1,0,0,0,""])
-	assert(sim.recruit(6,"Peasant") and not sim.recruit(6,"Pikeman") and not sim.recruit(6,"Nobody"))
-	assert(sim.sites()[6] == [0,1,66,1,0,66,0,""])
+	# No Palace at the start (T102): the Hero founds it where it used to stand.
+	assert(sim.level() == 0 and not sim.snapshot().any(func(row): return row[1] == "palace" and row[4] == 1))
+	assert(sim.build(2,"palace",-600,-300))
+	var palace = sim.snapshot().filter(func(row): return row[1] == "palace" and row[4] == 1)[0][0]
+	assert(sim.conversion_radius(palace) == 0.0)
+	for i in 300:
+		sim.step()
+	assert(sim.sites()[palace] == [0,0,0,1,0,0,0,""] and sim.level() == 1)
+	assert(sim.conversion_radius(palace) == 15.0)
+	assert(sim.recruit(palace,"Peasant") and not sim.recruit(palace,"Pikeman") and not sim.recruit(palace,"Nobody"))
+	assert(sim.sites()[palace] == [0,1,66,1,0,66,0,""])
 	assert(sim.missing("Pikeman") == "" and sim.missing("Squire") == "Archery Range")
 	root.content_scale_size = Vector2i(960,540)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -73,11 +85,11 @@ func raze_mine(scene,mouse):
 	scene.advance(35000000)
 	var mine = scene.economy.deposits[0]
 	assert(mine.visible and scene.economy.mine_text(0).contains("Rebuilding"))
-	assert(scene.sim.economy().gold == 450 and scene.sim.deposits()[0][3] == 7700)
+	assert(scene.sim.economy().gold == 600 and scene.sim.deposits()[0][3] == 14400)
 	assert(not scene.sim.attack_mine(2,0))
 
-func load_rich(scene,changes := {}):
-	var text = FileAccess.get_file_as_string("res://bin/scene.json")
+func load_rich(scene,changes := {},palaces := false):
+	var text = Scenes.scene_with_palaces() if palaces else FileAccess.get_file_as_string("res://bin/scene.json")
 	var resources = {"gold":20000,"stone":20000,"metal":20000,"crystal":20000}
 	resources.merge(changes,true)
 	var pattern = RegEx.create_from_string("\"resources\": \\{[^}]*\\}")
@@ -90,6 +102,10 @@ func load_rich(scene,changes := {}):
 
 func at(x, z, height := 1.0):
 	return root.get_camera_3d().unproject_position(Vector3(x,height,z))
+
+# Conversion rings on screen: centre and radius in world units.
+func rings(scene):
+	return scene.markers.rings().map(func(ring): return [Vector2(snappedf(ring.position.x,0.01),snappedf(ring.position.z,0.01)),snappedf(ring.scale.x,0.01)])
 
 func blue(scene,role):
 	return scene.sim.snapshot().filter(func(row): return row[4]==1 and row[7]==role)
@@ -120,21 +136,38 @@ func exercise_economy(scene,mouse):
 	scene.advance(5000000)
 	assert(scene.sim.deposits()[0][6] == 1 and scene.selected.is_empty())
 	assert(scene.economy.mine_text(0).contains("1/8 Peasants"))
-	# The Palace converts too, and cannot train meanwhile.
+	# No Palace at the start (T102). The Hero builds one with P; a ring shows
+	# its conversion radius, as it shows the Hero's.
 	scene.reset()
 	scene.advance(50000)
+	assert(rings(scene) == [[Vector2(0,3),8.0]])
+	click(MOUSE_BUTTON_LEFT,at(0,3))
+	assert(scene.economy.palette.visible and scene.economy.build_actions.palace.text.contains("100 gold + 100 stone"))
+	await command(scene,mouse,KEY_P)
+	assert(scene.economy.placing == "palace")
+	click(MOUSE_BUTTON_LEFT,at(-6,-3,0))
+	scene.advance(50000)
+	assert(scene.sim.sites().has(6) and scene.actors.get_node("6").get_meta("kind") == "palace")
+	assert(scene.sim.economy().gold == 200 and scene.sim.economy().stone == 200)
+	assert(rings(scene).size() == 1) # Not before it stands
+	scene.advance(12000000)
+	assert(scene.sim.sites()[6][0] == 0 and scene.sim.level() == 1)
+	assert(rings(scene).has([Vector2(-6,-3),15.0]))
+	# The Palace converts too, and cannot train meanwhile.
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-6,1,-3)))
+	assert(scene.economy.focus == 6)
 	await command(scene,mouse,KEY_V)
 	scene.advance(1000000)
 	key(KEY_P)
 	assert(scene.sim.sites()[6][1] == 0 and scene.economy.recruits.palace[0].button.disabled)
 	scene.advance(20000000)
-	assert(scene.sim.deposits()[0][5] == 1 and scene.sim.deposits()[1][5] == 1)
-	load_rich(scene,{"gold":99})
+	for i in 4:
+		assert(scene.sim.deposits()[i][5] == 1)
+	load_rich(scene,{"gold":99},true)
 	click(MOUSE_BUTTON_LEFT,at(-3,1))
 	key(KEY_B)
 	assert(scene.economy.placing.is_empty() and scene.economy.status.text == "Need 100 gold and 100 stone")
-	load_rich(scene,{"gold":130,"stone":100,"metal":40,"crystal":0})
+	load_rich(scene,{"gold":130,"stone":100,"metal":40,"crystal":0},true)
 	click(MOUSE_BUTTON_LEFT, at(-3,1))
 	await command(scene,mouse,KEY_B)
 	click(MOUSE_BUTTON_LEFT, at(-6,-3,0))
@@ -169,8 +202,8 @@ func exercise_economy(scene,mouse):
 	assert(scene.economy.placing.is_empty())
 	scene.reset()
 	scene.advance(50000)
-	assert(scene.sim.sites().size() == 6 and scene.sim.economy().gold == 300)
-	assert(not scene.actors.has_node("9"))
+	assert(scene.sim.sites().size() == 4 and scene.sim.economy().gold == 300) # Temples only
+	assert(not scene.actors.has_node("6") and not scene.actors.has_node("9"))
 
 # Every building, Palace level and recruit of the Human base, in tier order.
 func exercise_base(scene,mouse):
@@ -181,18 +214,19 @@ func exercise_base(scene,mouse):
 	key(KEY_H)
 	assert(scene.economy.placing.is_empty() and scene.economy.status.text == "Stables requires Palace Lv 2")
 	var sites = {}
-	var plan = [["barracks",KEY_B,3,-4],["smithy",KEY_K,8,-4],["",KEY_U],
-		["archery range",KEY_E,0,-1],["stables",KEY_H,4,8],["market",KEY_M,-1,9],["",KEY_U],
-		["cathedral",KEY_X,9,1],["",KEY_U],["library",KEY_I,-6,4],["",KEY_U],["tower",KEY_R,9,6],["eyrie",KEY_Y,-8,8]]
+	# The Palace comes first: the match starts without one (T102).
+	var plan = [["palace",KEY_P,-6,-3],["barracks",KEY_B,3,-4],["smithy",KEY_K,8,-4],["",KEY_U],
+		["archery range",KEY_E,0,-1],["stables",KEY_H,4,-8],["market",KEY_M,-1,9],["",KEY_U],
+		["cathedral",KEY_X,9,1],["",KEY_U],["library",KEY_I,-6,4],["",KEY_U],["tower",KEY_R,10,-9],["eyrie",KEY_Y,-8,8]]
 	for step in plan:
 		if step[0] == "":
 			click(MOUSE_BUTTON_LEFT, at(-6,-3))
 			var level = scene.sim.level()
 			await command(scene,mouse,step[1])
-			assert(scene.sim.sites()[6][4] > 0)
+			assert(scene.sim.sites()[sites.palace][4] > 0)
 			scene.advance(16500000)
 			assert(scene.sim.level() == level+1)
-			assert(scene.actors.get_node("6/Health").value == 500+100*level)
+			assert(scene.actors.get_node(str(sites.palace)+"/Health").value == 500+100*level)
 			continue
 		scene.select([scene.actors.get_node("1")])
 		scene.advance(50000)
@@ -233,7 +267,6 @@ func exercise_base(scene,mouse):
 	click(MOUSE_BUTTON_LEFT, at(9,1))
 	key(KEY_1)
 	assert(scene.economy.status.text == "Only one Sirian")
-	sites.palace = 6
 	await exercise_research(scene,mouse,sites)
 
 # Every research by its button or key. Slots shift as research is learned.
@@ -412,12 +445,12 @@ func exercise_tower(scene,mouse):
 	assert(scene.economy.placing == "tower")
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,0,0)))
 	scene.advance(50000)
-	assert(scene.sim.sites()[8][0] > 190 and scene.sim.economy().stone == 0)
-	var tower = scene.actors.get_node("8")
+	assert(scene.sim.sites()[6][0] > 190 and scene.sim.economy().stone == 0)
+	var tower = scene.actors.get_node("6")
 	assert(tower.get_meta("kind") == "tower")
 	assert(tower.scale.y < 0.3)
 	scene.advance(15000000)
-	assert(scene.sim.sites()[8][0] == 0 and is_equal_approx(tower.scale.y,1))
+	assert(scene.sim.sites()[6][0] == 0 and is_equal_approx(tower.scale.y,1))
 	# The Hero and the Peasant enter by right-click.
 	var inside = [camera.unproject_position(Vector3(0,1,3)),camera.unproject_position(scene.actors.get_node("1").position+Vector3.UP)]
 	for point in inside:
@@ -426,9 +459,9 @@ func exercise_tower(scene,mouse):
 		click(MOUSE_BUTTON_RIGHT,camera.unproject_position(Vector3(2,1.5,0)))
 		scene.advance(5000000)
 		assert(scene.selected.is_empty())
-	assert(scene.sim.crew(8).size() == 2 and not scene.actors.has_node("2"))
+	assert(scene.sim.crew(6).size() == 2 and not scene.actors.has_node("2"))
 	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2,1.5,0)))
-	assert(scene.economy.focus == 8)
+	assert(scene.economy.focus == 6)
 	assert(scene.markers.reach.visible)
 	assert(scene.economy.dock.details.text.contains("Combat 22"))
 	assert(scene.economy.dock.details.text.contains("2/4"))
@@ -443,10 +476,10 @@ func exercise_tower(scene,mouse):
 	else:
 		seat.pressed.emit()
 	scene.advance(50000)
-	assert(scene.sim.crew(8).size() == 1 and scene.actors.has_node("2"))
+	assert(scene.sim.crew(6).size() == 1 and scene.actors.has_node("2"))
 	await command(scene,mouse,KEY_N)
 	scene.advance(50000)
-	assert(scene.sim.crew(8).is_empty() and scene.actors.has_node("1"))
+	assert(scene.sim.crew(6).is_empty() and scene.actors.has_node("1"))
 	assert(not scene.economy.unload_button.visible)
 	# An enemy in range is shot, and can be picked by right-click.
 	data.entities.append({"id":20,"type":"unit","tick":1,"x":6,"z":0,"team":2,"name":"Knight","hp":9000})

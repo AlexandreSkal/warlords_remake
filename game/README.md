@@ -38,8 +38,9 @@ diagnose an existing build. Run `game/verify_test.sh` to also exercise the
 missing-library diagnostic in a temporary directory.
 
 For a desktop check run `godot --path game --resolution 1920x1080`.
-Expect two blue units and a four-tower Palace in a clearing of visible ground, black fog around it.
-Press Enter twice. Each reset should return to exactly three visible actors and four visible mines after
+Expect two blue units, a Peasant and the Hero, in a clearing of visible ground, black fog around it.
+There is no Palace yet. A pale ring around the Hero shows how far it converts.
+Press Enter twice. Each reset should return to exactly two visible actors and four visible mines after
 one tick. Close the window and check `git status --short` for generated files.
 For a reproducible image run
 `godot --path game --resolution 1920x1080 --script scenario_test.gd -- --capture`.
@@ -124,9 +125,16 @@ relaunch Godot. A running instance retains its previously loaded extension.
 ## Economy
 
 Select the Hero and click Convert or press V. After 10 seconds, all known
-mines in reach switch sides. A new order interrupts conversion. The Palace
-can also convert in 20 seconds. Each side starts with 300 of each resource.
-The four nearby mines are level 2. Explore to find more.
+mines in reach switch sides. A new order interrupts conversion. Each side
+starts with 300 of each resource and no Palace. The four nearby mines are
+level 3. Explore to find more.
+
+The pale rings show how far your Hero and each finished Palace convert. The
+Hero's ring (8 units) reaches the four start mines; Command widens it. A
+Palace converts within 15 units in 20 seconds and trains nothing meanwhile.
+
+Select the Hero or a Peasant and press P or click Palace, then click a green
+location, to found a Palace for 100 gold and 100 stone. You may build several.
 
 Owned mines produce 0.5, 1 or 2 resources per second at levels 1, 2 or 3.
 Right-click an owned mine with a Peasant selected to send it inside.
@@ -138,12 +146,13 @@ valid targets. With stock remaining, the mine rebuilds after 240 seconds.
 Otherwise it disappears. Storage starts at 1000 per resource and grows by
 500 per Palace upgrade. A full wallet stops extraction.
 
-- Select only Peasants to see the building menu. Click a button or press its
+- Select Peasants or the Hero to see the building menu. Click a button or press its
   key, then click a green location. A red footprint is blocked. Esc or
   right-click cancels. Prices and requirements follow WBC2 and show on the buttons.
 
   | Key | Building | Palace | Trains |
   |---|---|---|---|
+  | P | Palace | - | Peasant (P with the Palace selected) |
   | B | Barracks | 1 | Pikeman, Squire (needs an Archery Range) |
   | K | Smithy | 1 | Catapult (needs a Library) |
   | E | Archery Range | 2 | unlocks the Squire |
@@ -180,9 +189,9 @@ seconds of work. It shoots the nearest enemy in sight and in range.
 
 ## Skirmish
 
-Both sides play Humans with provisional models. Only Peasants can staff mines or
-build. Both camps have a Palace (500 HP).
-Click yours and press P to train a Peasant. Red starts with 300 of each resource and
+Both sides play Humans with provisional models. Only Peasants can staff mines.
+Peasants and the Hero build. Neither camp starts with a Palace (500 HP): red
+founds its own. Click yours and press P to train a Peasant. Red starts with 300 of each resource and
 keeps a worker reserve for recovery, including before its barracks opens.
 Buildings can be attacked during construction.
 Destruction cancels the site's queue and frees its footprint.

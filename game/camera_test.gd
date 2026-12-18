@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Scenes = preload("res://test_scenes.gd")
+
 var scene
 
 func wheel(button, times):
@@ -21,6 +23,8 @@ func _initialize():
 	await process_frame
 	scene.set_process(false)
 	scene.reset()
+	assert(scene.sim.reset(Scenes.scene_with_palaces()) == "")
+	scene.economy.restart()
 	scene.advance(50000)
 	# The opening view covers the base and 15 units of ground around it.
 	for side in [Vector3(15,0,0),Vector3(-15,0,0),Vector3(0,0,15),Vector3(0,0,-15)]:

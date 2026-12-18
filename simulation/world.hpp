@@ -1580,10 +1580,10 @@ public:
                    buildings_in_reach(*e).size());
     }
 
-    // How far a Hero or Palace converts, in hundredths, or 0.
+    // How far a Hero or finished Palace converts, in hundredths, or 0.
     int conversion_radius(int id) const {
         const auto* e = find(id);
-        return e ? reach(*e) : 0;
+        return e && !(buildings.contains(id) && buildings.at(id).construction) ? reach(*e) : 0;
     }
 
     // Percent done, or 0 when not converting.
@@ -1957,8 +1957,9 @@ private:
             if (!plan_group(ids,stop.goal.x,stop.goal.z,stop.column)) return false;
             for (int id : ids) { targets.erase(id); jobs.erase(id); stop_building(id); }
             return true;
-        case Command::Construct:
-            return std::any_of(ids.begin(),ids.end(),[&](int id) { return construct(id,stop.subject,team); });
+        case Command::Construct: // A Peasant of the group before its Hero
+            return std::any_of(ids.begin(),ids.end(),[&](int id) { return worker(id,team) && construct(id,stop.subject,team); }) ||
+                std::any_of(ids.begin(),ids.end(),[&](int id) { return construct(id,stop.subject,team); });
         case Command::Gather:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return gather(id,stop.subject,team); });
         case Command::Convert:

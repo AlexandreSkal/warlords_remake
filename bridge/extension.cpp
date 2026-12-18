@@ -55,6 +55,7 @@ protected:
         ClassDB::bind_method(D_METHOD("convertible", "id"), &WarlordsSimulation::convertible);
         ClassDB::bind_method(D_METHOD("converting", "id"), &WarlordsSimulation::converting);
         ClassDB::bind_method(D_METHOD("conversion", "id"), &WarlordsSimulation::conversion);
+        ClassDB::bind_method(D_METHOD("conversion_radius", "id"), &WarlordsSimulation::conversion_radius);
         ClassDB::bind_method(D_METHOD("queue_resume", "ids", "site"), &WarlordsSimulation::queue_resume);
         ClassDB::bind_method(D_METHOD("queue_build", "ids", "kind", "x100", "z100"), &WarlordsSimulation::queue_build);
         ClassDB::bind_method(D_METHOD("garrison", "ids", "tower"), &WarlordsSimulation::garrison);
@@ -222,6 +223,8 @@ public:
     int convertible(int id) { return world.convertible(id); }
     bool converting(int id) const { return world.converting(id); }
     int conversion(int id) const { return world.conversion(id); }
+    // In world units; 0 for anything that cannot convert now.
+    double conversion_radius(int id) const { return world.conversion_radius(id)/100.0; }
     bool can_build(int builder, const String& kind, int x, int z) {
         return world.can_build(builder,kind.utf8().get_data(),x,z);
     }

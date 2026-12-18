@@ -28,7 +28,7 @@ func _initialize():
 	# Only explored deposits are marked: the four around the blue camp.
 	scene.advance(50000)
 	assert(minimap.markers().filter(func(mark): return mark.kind == "deposit").size() == 4)
-	assert(minimap.markers().filter(func(mark): return mark.kind == "actor").size() == 3)
+	assert(minimap.markers().filter(func(mark): return mark.kind == "actor").size() == 2) # No Palace yet (T102)
 	var ground = minimap.get_node("Ground")
 	assert(ground.size == minimap.size and ground.material.get_shader_parameter("vision") == scene.fog.texture)
 	# The headless renderer draws nothing, so check real pixels on the desktop.
