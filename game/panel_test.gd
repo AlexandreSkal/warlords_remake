@@ -1,5 +1,10 @@
 extends SceneTree
 
+# Stances on the two gems (V red Aggressive, D blue Defensive) and the
+# formation on F, each by key and by click (T120).
+const UI = preload("res://ui_helpers.gd")
+const Style = preload("res://classic_style.gd")
+
 var scene
 func mouse(point,down,button=MOUSE_BUTTON_LEFT):
 	var event = InputEventMouseButton.new()
@@ -8,21 +13,20 @@ func mouse(point,down,button=MOUSE_BUTTON_LEFT):
 	event.pressed = down
 	root.push_input(event,true)
 
-func command(label,code,by_mouse):
+func command(code,by_mouse):
 	await process_frame
 	await process_frame
-	var button = scene.economy.find_child(label,true,false)
-	assert(button and button.is_visible_in_tree())
+	var control = UI.control_for(scene.economy,code)
+	assert(control and control.is_visible_in_tree())
 	for down in [true,false]:
 		if by_mouse:
-			mouse(button.get_global_rect().get_center(),down)
+			mouse(UI.centre(control),down)
 		else:
 			var event = InputEventKey.new()
 			event.keycode = code
 			event.pressed = down
 			root.push_input(event,true)
 		scene.advance(100000)
-	assert(button.button_pressed)
 
 func _initialize():
 	root.content_scale_size = Vector2i(960,540)
@@ -39,21 +43,24 @@ func _initialize():
 		mouse(a.min(b)-Vector2.ONE*5,true)
 		mouse(a.max(b)+Vector2.ONE*5,false)
 		assert(scene.selected.size()==2)
-		await command("Aggressive",KEY_G,by_mouse)
-		assert(scene.sim.aggressive(2))
-		await command("Defensive",KEY_F,by_mouse)
-		assert(not scene.sim.aggressive(2))
-		await command("Column",KEY_C,by_mouse)
+		await command(KEY_V,by_mouse)
+		assert(scene.sim.aggressive(2) and scene.economy.aggressive_gem.button_pressed)
+		await command(KEY_D,by_mouse)
+		assert(not scene.sim.aggressive(2) and scene.economy.defensive_gem.button_pressed)
+		await command(KEY_F,by_mouse)
+		assert(scene.economy.column)
+		# The start mines stay clear of the bottom left block.
 		for index in [2,3]:
 			var point = scene.camera.unproject_position(scene.economy.deposits[index].position)
-			assert(point.y + 12 < scene.economy.dock.get_parent().get_global_rect().position.y)
+			assert(point.y + 12 < Style.screen_rect(scene.economy.region("block")).position.y)
 		var goal = scene.camera.unproject_position(Vector3(6,0,0))
 		mouse(goal,true,MOUSE_BUTTON_RIGHT)
 		mouse(goal,false,MOUSE_BUTTON_RIGHT)
 		scene.advance(5000000)
 		var delta = scene.selected[0].position - scene.selected[1].position
 		assert(is_equal_approx(absf(delta.x),1.5) and is_zero_approx(delta.z))
-		await command("Line",KEY_L,by_mouse)
+		await command(KEY_F,by_mouse)
+		assert(not scene.economy.column)
 		if by_mouse and "--capture" in OS.get_cmdline_user_args():
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("/tmp/panel68.png")

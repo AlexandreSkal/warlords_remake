@@ -49,7 +49,8 @@ func bars_follow_damage_and_healing():
 	assert(bar(2).visible and not bar(1).visible)
 	# The selection panel always shows health, also at full.
 	scene.select([scene.actors.get_node("1")])
-	assert(scene.economy.dock.life.visible and scene.economy.dock.details.text.contains("HP"))
+	scene.advance(50000)
+	assert(scene.economy.panel.life.visible and scene.economy.panel.stat_values.Hits.text.contains(" / "))
 	# The Pikeman leaves; the White Mage heals the Knight back to full.
 	assert(scene.sim.move_to(3,6000,0))
 	for i in 400:

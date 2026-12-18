@@ -69,7 +69,7 @@ func shift_queues_points():
 	order(2,0)
 	assert(dots() == [Vector2(2,0)])
 	var minimap = scene.economy.get_node("Minimap")
-	click(minimap.global_position + minimap.size * Vector2(0.75,0.5),MOUSE_BUTTON_RIGHT,true)
+	click(on_minimap(minimap),MOUSE_BUTTON_RIGHT,true)
 	assert(dots() == [Vector2(2,0),Vector2(108,0)])
 	# With Shift, a neutral mine is just a place to visit for a Peasant.
 	pick(1)
@@ -102,7 +102,7 @@ func flags_lead_recruits():
 	assert(Vector2(recruits[0][2],recruits[0][3]).distance_to(Vector2(3,0)) < 0.1)
 	# The minimap moves the flag. Right-clicking the building removes it.
 	var minimap = scene.economy.get_node("Minimap")
-	click(minimap.global_position + minimap.size * Vector2(0.75,0.5),MOUSE_BUTTON_RIGHT)
+	click(on_minimap(minimap),MOUSE_BUTTON_RIGHT)
 	assert(flag.position.distance_to(Vector3(108,0,0)) < 0.05)
 	order(-6,-5)
 	assert(not flag.visible)
@@ -137,7 +137,8 @@ func commands_chain():
 	# Build, then walk away.
 	start()
 	pick(1)
-	key(KEY_F2) # Barracks (T104)
+	key(KEY_B)
+	key(KEY_B) # Barracks (T120)
 	click(screen(-2,-2),MOUSE_BUTTON_LEFT,true)
 	assert(scene.economy.placing == "" and scene.sim.economy().gold == 30)
 	assert(scene.selected == [peasant()])
@@ -153,7 +154,8 @@ func commands_chain():
 	start()
 	pick(1)
 	order(0,0)
-	key(KEY_F3) # Smithy (T104)
+	key(KEY_B)
+	key(KEY_S) # Smithy (T120)
 	click(screen(-2,-2),MOUSE_BUTTON_LEFT,true)
 	assert(scene.sim.sites().size() == 7 and dots() == [Vector2(0,0),Vector2(-2,-2)])
 	assert(scene.sim.convert(2))
@@ -200,6 +202,12 @@ func commands_chain():
 	pick(1)
 	order(5,0)
 	order(5,3,true)
-	key(KEY_F2) # Barracks (T104)
+	key(KEY_B)
+	key(KEY_B) # Barracks (T120)
 	click(screen(-2,-2))
 	assert(dots() == [Vector2(-2,-2)])
+
+# A point on the minimap, on the screen: its layer is scaled (T120).
+func on_minimap(minimap):
+	var area = minimap.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, minimap.size)
+	return area.position + area.size * Vector2(0.75,0.5)

@@ -11,10 +11,7 @@ func _ready():
 	name = "Groups"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation",5)
-	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	offset_left = 14
-	offset_bottom = -128
-	grow_vertical = Control.GROW_DIRECTION_BEGIN
+	# The Classic UI places the bar just above the bottom left block (T120).
 	for index in 10:
 		var slot = (index+1) % 10
 		var button = battlefield.economy.action_button(self,"",recall.bind(slot))
@@ -23,7 +20,6 @@ func _ready():
 		button.tooltip_text = "Press %d to select, twice to centre" % slot
 
 func refresh():
-	offset_bottom = -battlefield.economy.dock.get_parent().size.y - 16
 	var current = battlefield.selected.map(func(actor): return int(str(actor.name)))
 	if battlefield.economy.focus:
 		current = [battlefield.economy.focus]

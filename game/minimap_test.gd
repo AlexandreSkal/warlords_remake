@@ -12,7 +12,9 @@ func _initialize():
 	assert(minimap != null)
 	var previous = scene.camera.position
 	var zoom = scene.camera.size
-	var point = minimap.get_global_rect().position + minimap.size * Vector2(0.75,0.5)
+	# The Classic UI scales its layer, so read the rectangle on the screen (T120).
+	var area = minimap.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, minimap.size)
+	var point = area.position + area.size * Vector2(0.75,0.5)
 	for down in [true,false]:
 		var event = InputEventMouseButton.new()
 		event.position = point
@@ -37,8 +39,8 @@ func _initialize():
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var image = root.get_texture().get_image()
-		var corner = image.get_pixelv(minimap.global_position + Vector2(8,136))
-		var base = image.get_pixelv(minimap.global_position + minimap.size/2 + Vector2(2,-9))
+		var corner = image.get_pixelv(area.position + Vector2(8,area.size.y-8))
+		var base = image.get_pixelv(area.position + area.size/2 + Vector2(2,-9))
 		assert(corner.v < 0.15 and base.g > 0.35 and base.g > base.r)
 		image.save_png("/tmp/minimap73.png")
 	quit()
