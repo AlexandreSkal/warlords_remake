@@ -56,10 +56,15 @@ const paths = {
   '/world/neutral': 'neutral',
   '/world/neutral/units/wolf': 'neutral',
   '/world/neutral/objects/mine': 'neutral',
-  '/systems': 'systems',
-  '/systems/economy': 'system',
-  '/systems/combat': 'system',
-  '/systems/progression': 'system',
+  '/systems': 'legacy-systems',
+  '/systems/combat': 'legacy-systems',
+  '/mechanics': 'mechanics',
+  '/mechanics/economy': 'mechanic',
+  '/mechanics/combat': 'mechanic',
+  '/mechanics/progression': 'mechanic',
+  '/mechanics/ai': 'missing',
+  '/balance': 'balance',
+  '/attributes': 'attributes',
   '/production': 'production',
   '/production/tasks': 'tasks',
   '/production/tasks/T101': 'tasks',
@@ -91,7 +96,7 @@ test('route parameters preserve IDs and the reference index', () => {
 
 test('every page route has a default renderer and legacy redirects declare their destination', async () => {
   const legacy = new Set(['design', 'legacy-races', 'legacy-race', 'legacy-unit', 'levels',
-    'models', 'knowledge', 'legacy-tasks', 'production']);
+    'models', 'knowledge', 'legacy-tasks', 'production', 'legacy-systems']);
   for (const [id, , redirect] of routes) {
     assert.equal(typeof redirect === 'function', legacy.has(id), id);
     if (redirect) continue;
@@ -171,7 +176,7 @@ describe('Hub delivery', () => {
       assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8', path);
       assert.match(await response.text(), /<script type="module" src="\/bootstrap\.js"><\/script>/);
     }
-    for (const path of ['/systems/ai', '/design/missing', '/reference/units/0/extra/path']) {
+    for (const path of ['/mechanics/ai', '/design/missing', '/reference/units/0/extra/path']) {
       assert.equal((await fetch(origin + path)).status, 404, path);
     }
   });

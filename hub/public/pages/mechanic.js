@@ -3,7 +3,7 @@ import { display, el, empty, link, main } from '../dom.js';
 import { designNotes } from '../components/design-notes.js';
 import { entityColumns } from '../components/entity.js';
 import { asyncPanel } from '../components/panel.js';
-import { systems } from './systems.js';
+import { mechanics as systems } from './mechanics.js';
 
 const fields = {
   combat: {
