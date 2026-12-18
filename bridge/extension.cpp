@@ -40,6 +40,7 @@ protected:
         ClassDB::bind_method(D_METHOD("build_wall","ids","x1","z1","x2","z2","queued"), &WarlordsSimulation::build_wall);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
+        ClassDB::bind_method(D_METHOD("build_refusal", "builder", "kind", "x", "z"), &WarlordsSimulation::build_refusal);
         ClassDB::bind_method(D_METHOD("site", "kind", "x", "z"), &WarlordsSimulation::site);
         ClassDB::bind_method(D_METHOD("cell"), &WarlordsSimulation::cell);
         ClassDB::bind_method(D_METHOD("cells", "kind"), &WarlordsSimulation::cells);
@@ -262,6 +263,10 @@ public:
     double conversion_radius(int id) const { return world.conversion_radius(id)/100.0; }
     bool can_build(int builder, const String& kind, int x, int z) {
         return world.can_build(builder,kind.utf8().get_data(),x,z);
+    }
+    // Why the builder may not raise this building at x, z, or "" (T112).
+    String build_refusal(int builder, const String& kind, int x, int z) {
+        return String::utf8(world.build_refusal(builder,kind.utf8().get_data(),x,z).c_str());
     }
     // Where a building of this kind asked for at x, z (hundredths) would stand.
     Vector2i site(const String& kind, int x, int z) const {
