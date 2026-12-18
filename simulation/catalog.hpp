@@ -28,12 +28,24 @@ struct Rules {
     // A tree fills one cell. Kinds not listed take two.
     std::map<std::string,int> footprints = {
         {"palace",2},{"barracks",2},{"smithy",2},{"archery range",2},{"stables",2},
-        {"market",2},{"eyrie",2},{"cathedral",2},{"library",2},{"tower",1},{"wall",1},
+        {"market",2},{"eyrie",2},{"cathedral",2},{"library",2},{"tower",1},{"wall",1},{"gate",1},
         {"celestial temple",2},{"dragon temple",2},{"elemental temple",2},
         {"infernal temple",2},{"mine",2}};
     int footprint(const std::string& kind) const {
         auto size = footprints.find(kind);
         return size == footprints.end() ? 2 : size->second;
+    }
+    // Prices and Peasant work read from content, by kind (mechanics/gate,
+    // T114). Kinds not listed keep the values of human_buildings.
+    std::map<std::string,Price> prices = {{"gate",building_type("gate")->price}};
+    std::map<std::string,int> build_ticks = {{"gate",building_type("gate")->ticks}};
+    Price price(const std::string& kind) const {
+        auto found = prices.find(kind);
+        return found != prices.end() ? found->second : building_type(kind)->price;
+    }
+    int ticks(const std::string& kind) const {
+        auto found = build_ticks.find(kind);
+        return found != build_ticks.end() ? found->second : building_type(kind)->ticks;
     }
     bool operator==(const Rules&) const = default;
 };

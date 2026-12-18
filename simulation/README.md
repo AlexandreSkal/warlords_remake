@@ -266,3 +266,21 @@ keeps Titans ground-only. A wall section fills one cell and a line takes
 every cell it crosses, so a wall leaves no gap.
 The preview and placement use the same line calculation. Construction
 skips blocked sites and charges only for sections actually placed.
+
+## Gates
+
+A gate (T114) is a building of gate-size cells (building-grid, 1 by
+default) whose price and Peasant work come from mechanics/gate (40 gold,
+60 stone, 30 reference seconds). Peasants and the Hero build it on free
+cells or over their own wall sections: the sections it covers are taken
+down when the site is placed, with nothing paid back. Enemy walls and
+other buildings stay "Cell occupied". A finished gate is no obstacle for
+units of its side, so their routes, groups and area flood fill pass
+through it; for everyone else, and for its own side while under
+construction, it is a wall. Enemies attack it like any building and a
+destroyed gate leaves its cells free. lock_gate(id, true) shuts it to
+everyone; it closes once no unit of its side stands in it, so nobody is
+shut inside. gate_state(id) is locked, open (a unit of its side within a
+cell of it) or closed, for the renderer. The area cache keeps the last
+four obstacle sets, as the sides see gates differently. Run make -C
+simulation gates.

@@ -98,6 +98,8 @@ struct Site {
     int study_left = 0;
     std::vector<Role> cycle;  // Types on repeat, in the order marked (T113)
     size_t cycle_next = 0;    // Place after the last trained, taken modulo the cycle size
+    bool locked = false;      // A gate its owner closed to everyone (T114)
+    bool shut = false;        // Locked and empty: nobody passes
     int queued() const { return int(queue.size()); }
 };
 
@@ -473,6 +475,7 @@ class World {
         site.studying.clear();
         site.rally.reset();
         site.builder = 0;
+        site.locked = site.shut = false;
         conversions.erase(id);
         targets.erase(id);
         std::erase_if(targets,[&](const auto& pair) { return pair.second == id && team_of(pair.first) == team; });
@@ -771,7 +774,7 @@ class World {
                 save_up(next_upgrade("palace",buildings.at(palace).level)->price)) upgrade(palace,2);
             return;
         }
-        if (!save_up(building_type(kind)->price)) return;
+        if (!save_up(catalog_.rules.price(kind))) return;
         for (int distance : {270,450,600,800,1000,1200,1400,1600}) {
             // Keep the central lane open for the builder after the first wave.
             if (kind == "tower" && distance < 600) continue;
@@ -1122,13 +1125,15 @@ class World {
 
     // What stops land units, or the given unit. Fliers only avoid each other.
     // Without a mover other units are left out, and -1 counts all units on the chosen layer.
-    nav::Obstacles obstacles(int mover = 0) const {
+    // A mover walks through its own side's gates; without one, passer names the side.
+    nav::Obstacles obstacles(int mover = 0, int passer = 0) const {
         const auto self = std::find_if(active.begin(),active.end(),[&](const Entity& e) { return e.id == mover; });
         const bool flying = mover > 0 && self != active.end() && self->stats.flier;
-        return layer_obstacles(mover,flying);
+        if (mover > 0 && self != active.end()) passer = self->stats.team;
+        return layer_obstacles(mover,flying,passer);
     }
 
-    nav::Obstacles layer_obstacles(int mover, bool flying) const {
+    nav::Obstacles layer_obstacles(int mover, bool flying, int passer = 0) const {
         nav::Obstacles result;
         if (!flying) {
             result = trees;
@@ -1138,15 +1143,38 @@ class World {
         }
         for (const auto& e : active) {
             if (e.type != "unit") {
-                if (!flying) result.push_back(nav::block(position(e),cells(e.type)));
+                if (!flying && !opens_for(e,passer)) result.push_back(nav::block(position(e),cells(e.type)));
             } else if (mover && e.id != mover && e.stats.flier == flying)
                 result.push_back({position(e), 110});
         }
         return result;
     }
 
+    // A finished gate lets its own side through unless it is shut (T114).
+    bool opens_for(const Entity& e, int team) const {
+        if (!team || e.type != "gate" || e.stats.team != team) return false;
+        auto site = buildings.find(e.id);
+        return site != buildings.end() && !site->second.construction && !site->second.shut;
+    }
+
+    // A locked gate closes once no unit of its side stands in it, so that
+    // nobody is shut inside.
+    void close_gates() {
+        for (auto& [id,site] : buildings) {
+            if (!site.locked) {
+                site.shut = false;
+                continue;
+            }
+            const auto& gate = *find(id);
+            site.shut = std::none_of(active.begin(),active.end(),[&](const Entity& u) {
+                return u.type == "unit" && !u.stats.flier && u.stats.team == gate.stats.team &&
+                       touches(position(u),position(gate),body(gate));
+            });
+        }
+    }
+
     nav::Obstacles terrain_for(const Entity& unit) const {
-        return unit.stats.flier ? nav::Obstacles{} : obstacles();
+        return unit.stats.flier ? nav::Obstacles{} : obstacles(0,unit.stats.team);
     }
 
     // Speed on a slope (T107): slower where the next step climbs, faster where
@@ -1480,7 +1508,7 @@ public:
         if (site.upgrading || site.construction)
             for (const auto& e : active)
                 if (e.id == id)
-                    return site.upgrading ? next_upgrade(e.type,site.level)->ticks : building_type(e.type)->ticks;
+                    return site.upgrading ? next_upgrade(e.type,site.level)->ticks : catalog_.rules.ticks(e.type);
         if (!site.studying.empty()) return research_type(site.studying)->ticks;
         return site.queued() ? recruit_type(site.queue.front(),find(id)->type)->ticks : 0;
     }
@@ -1610,7 +1638,7 @@ public:
         const auto* type = building_type(kind);
         if (!type || temple(kind)) return "Cannot build that";
         if (type->palace > 1 && level(team) < type->palace) return "Requires Palace Lv " + std::to_string(type->palace);
-        if (!affords(type->price,team)) return shortfall(type->price,team);
+        if (!affords(catalog_.rules.price(kind),team)) return shortfall(catalog_.rules.price(kind),team);
         if (next_id > INT32_MAX) return "Too many buildings";
         if (!fits(kind,x,z)) return "Too close to the map edge";
         const auto p = site(kind,x,z);
@@ -1618,7 +1646,7 @@ public:
         if (sight(team,p) == Sight::Unseen) return "Explore this ground first";
         if (!on_level(p,half)) return "Ground must be level";
         for (const auto& e : active) {
-            if (e.type != "unit" && overlap(p,half,position(e),body(e))) return "Cell occupied";
+            if (e.type != "unit" && overlap(p,half,position(e),body(e)) && !replaces(kind,e,team)) return "Cell occupied";
             if (e.type == "unit" && !e.stats.flier && touches(position(e),p,half)) return "Units stand in the way";
         }
         for (auto tree : trees)
@@ -1725,6 +1753,11 @@ private:
         return true;
     }
 
+    // A gate goes up in place of its own side's wall sections (T114).
+    static bool replaces(const std::string& kind, const Entity& e, int team) {
+        return kind == "gate" && e.type == "wall" && e.stats.team == team;
+    }
+
     // Pay for a site and put it on the map. Returns its id, or 0.
     int place(int builder, const std::string& kind, int x, int z, int team) {
         if (!can_build(builder,kind,x,z,team)) return 0;
@@ -1734,7 +1767,15 @@ private:
         // A footprint near the fog boundary may overlap an undiscovered mine.
         for (const auto& node : nodes)
             if (node.present() && overlap(p,cells(kind)*nav::cell/2,node.location,mine_body())) return 0;
-        pay(building_type(kind)->price,team);
+        // The wall sections under a gate are taken down, nothing paid back.
+        std::map<int,int64_t> removed;
+        for (auto& e : active)
+            if (replaces(kind,e,team) && overlap(p,cells(kind)*nav::cell/2,position(e),body(e))) {
+                e.hp = 0;
+                removed[e.id] = 0;
+            }
+        if (!removed.empty()) bury(removed);
+        pay(catalog_.rules.price(kind),team);
         int id = int(next_id++);
         Entity site{id,kind,0,0};
         site.stats.team = team;
@@ -1742,7 +1783,7 @@ private:
         site.z100 = z;
         active.push_back(site);
         Site work;
-        work.construction = building_type(kind)->ticks;
+        work.construction = catalog_.rules.ticks(kind);
         buildings.emplace(id,std::move(work));
         return id;
     }
@@ -1847,7 +1888,7 @@ private:
         const auto blocked = obstacles(id);
         nav::Path best;
         // Others may stand in front, so fall back to a path that ignores units.
-        for (const auto& around : {blocked,obstacles()}) {
+        for (const auto& around : {blocked,obstacles(0,team_of(id))}) {
             const int reach = mine_body()+78;
             for (auto offset : {nav::Point{-reach,0},{0,reach},{reach,0},{0,-reach},
                                 {-reach,-reach},{-reach,reach},{reach,reach},{reach,-reach}}) {
@@ -2114,6 +2155,32 @@ public:
     bool queue_build(const std::vector<int>& ids, const std::string& kind, int x, int z, int team = 1) {
         int site = place(builder_among(ids,team),kind,x,z,team);
         return site && enqueue(ids,construction_of(site));
+    }
+
+    // The owner locks a gate shut to everyone, or opens it again (T114).
+    bool lock_gate(int id, bool locked, int team = 1) {
+        const auto* gate = find(id);
+        if (result != "playing" || !gate || gate->type != "gate" || gate->stats.team != team || !buildings.contains(id))
+            return false;
+        buildings.at(id).locked = locked;
+        close_gates();
+        return true;
+    }
+
+    // "locked" when shut, "open" while a unit of its side is at it, else
+    // "closed"; "" for anything but a gate. For the renderer: the simulation
+    // lets the side through whenever it is not shut.
+    std::string gate_state(int id) const {
+        const auto* gate = find(id);
+        auto site = buildings.find(id);
+        if (!gate || gate->type != "gate" || site == buildings.end()) return "";
+        if (site->second.shut) return "locked";
+        if (site->second.construction) return "closed";
+        const int reach = body(*gate)+nav::cell;
+        return std::any_of(active.begin(),active.end(),[&](const Entity& u) {
+            return u.type == "unit" && !u.stats.flier && u.stats.team == gate->stats.team &&
+                   touches(position(u),position(*gate),reach);
+        }) ? "open" : "closed";
     }
 
     // Wall sections on the cells from one point towards another (T106). Each
@@ -2394,7 +2461,7 @@ private:
 
     // Only meter departures when two large formations actually converge.
     void coordinate(March march) {
-        auto terrain=obstacles();
+        auto terrain=obstacles(0,march.team);
         std::erase_if(marches,[&](const March& group) {
             for(size_t i=0;i<group.ids.size();++i) {
                 auto order=orders.find(group.ids[i]);
@@ -2512,7 +2579,7 @@ private:
         const bool preferred = (std::abs(dx) > std::abs(dz)) != column;
         // A group with anyone on foot travels as one on the ground.
         const bool flying = std::all_of(units.begin(),units.end(),[](auto* e) { return e->stats.flier; });
-        auto blocked = flying ? nav::Obstacles{} : obstacles();
+        auto blocked = flying ? nav::Obstacles{} : obstacles(0,units.front()->stats.team);
         for (const auto& e : active)
             if (e.type == "unit" && e.stats.flier == flying && std::find(ids.begin(),ids.end(),e.id) == ids.end())
                 blocked.push_back({position(e),110});
@@ -2587,6 +2654,7 @@ public:
         ++tick_;
         for (auto& mine : nodes)
             if (mine.rebuilding && !--mine.rebuilding) mine.hp = mine.max_hp();
+        close_gates();
         manage_mines();
         manage_camp();
         acquire_nearby();
