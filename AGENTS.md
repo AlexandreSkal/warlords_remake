@@ -52,7 +52,8 @@ Every owner request becomes a task file in `tasks/` before work starts.
 ## Milestones
 Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
 Balance plan (T098-T107, 2026-12-18) is done: Hub Balance/Mechanics/Attributes,
-simulation reads them, match start, F1-F9 actions, day/night, grid, elevation.
+simulation reads them, match start, F1-F9 actions (replaced by letters in T120),
+day/night, grid, elevation.
 
 - Reverse-engineering workspace (Ghidra + REA) — done
 - AoE2 DE reference (T116): read-only extraction from the Steam install into

@@ -26,7 +26,7 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100, T101-T107, T112-T116, T118, T119.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100, T101-T107, T112-T116, T118-T120.
   Queued 2026-12-18 (owner, balance and match plan): Hub track T098 (menu, done) -> T099 (safe editing, done) -> T100 (Balance/Mechanics/Attributes from
   WBC2, done); game track T102 (match start, done) -> T103 (mine attack, HP bars, done) -> T104
   (F1-F9 actions, Shift queue for every command, done); then T101 (sim reads
@@ -36,12 +36,12 @@ a task or milestone finishes. Newest entries first.
   (unlimited queue, repeat production, done) -> T114 (wall gates, done); reference track
   T115 (WBC2 UI, done) -> T116 (AoE2 DE reference, done); T117 (own UI layout)
   retired. Queued 2026-12-18 (owner, Claude, Q1-Q18): T118 (4-cell gates, done) and
-  T119 (start screen, settings, Esc menu, camera on arrows, done) -> T120 (Classic UI:
+  T119 (start screen, settings, Esc menu, camera on arrows, done) -> T120 (done, Classic UI:
   WBC2 layout on 1920x1080, letter hotkeys, card dialog; old HUD and F1-F9
   removed). T110 retired into T119.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
-  Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 216x216 map (T093) puts red about 120 units away and allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Selection actions use F1-F9 (T104); digits select control groups. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
+  Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 216x216 map (T093) puts red about 120 units away and allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Selection actions use WBC2 letters in the Classic UI (T120); digits select control groups. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
 
 ## Done (milestones)
 
@@ -52,6 +52,7 @@ a task or milestone finishes. Newest entries first.
 | T093 | 216x216 map shifted east, red base mirrored about 120 units away, 96 mines, four temple sites, red troops muster by camp. |
 | T097 | Hub `/world/etheria`: WBC2 campaign map, clickable provinces with bonus, tribute, rules, neighbours and starting races. |
 | T092 | Hub Common race: temples and the units every race shares (Archon, Daemon, Dragon) leave the race rosters. |
+| T120 | Classic UI is the only HUD: WBC2 layout on 1920x1080 (top bar, bottom-left hero/selection/3x3 block, open middle, minimap right), own art from game/art/make_ui_art.py, B/W/K/S card dialogs with 6-slot queue, letter hotkeys replace F1-F9; scales below 1080p. |
 | T119 | Start screen (Play, Settings, Quit); settings saved in user://settings.cfg (radius always/Alt, fullscreen, 16:9 resolution); Esc menu (Continue, Restart, Settings, Back); camera on arrows, screen edge and middle drag; WASD freed. |
 | T118 | Gates 4 cells long, 1 deep: snap to the wall direction and replace 4 straight sections, R turns on free ground; 80 gold, 160 stone, 50 s. |
 | T114 | One-cell gates on free ground or over own walls: own units pass, enemies must break them, lock with F1; price and size in content. |
