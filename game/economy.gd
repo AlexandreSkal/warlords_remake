@@ -7,6 +7,8 @@ var deposits = []
 var status := Label.new()
 var map
 var ghost
+var grid_lines: MeshInstance3D # The map cells around the site being placed (T106)
+const GRID_REACH = 8 # Cells shown on each side of the site
 var wall_start = null
 var sections = []
 var placing = ""
@@ -135,9 +137,21 @@ func _ready():
 	modes[KEY_F].tooltip_text = "End pursuit and retaliate in range"
 	modes[KEY_L].tooltip_text = "Move side by side"
 	modes[KEY_C].tooltip_text = "Move in single file"
-	ghost = Models.ring(map,2,2,0.05,Vector3.ZERO,"ffffff",32)
+	# A square of one world unit, scaled to the footprint of what is placed.
+	ghost = Models.block(map,Vector3(1,0.05,1),Vector3.ZERO,"ffffff")
 	ghost.material_override.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	grid_lines = MeshInstance3D.new()
+	grid_lines.name = "Grid"
+	grid_lines.mesh = ImmediateMesh.new()
+	var ink = StandardMaterial3D.new()
+	ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ink.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ink.albedo_color = Color(1,1,1,0.28)
+	grid_lines.material_override = ink
+	grid_lines.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	grid_lines.visible = false
+	map.add_child(grid_lines)
 
 func restart():
 	column = false
@@ -224,7 +238,9 @@ func mine_at(point):
 	for i in deposits.size():
 		var node = deposits[i]
 		var center = map.camera.unproject_position(node.position + Vector3.UP*0.4)
-		var radius = center.distance_to(map.camera.unproject_position(node.position + Vector3.UP*0.4 + map.camera.basis.x))
+		# The whole footprint picks the mine, not just its middle.
+		var half = map.sim.cells("mine") * map.sim.cell() / 200.0
+		var radius = center.distance_to(map.camera.unproject_position(node.position + Vector3.UP*0.4 + map.camera.basis.x*half))
 		if node.visible and center.distance_to(point) <= radius:
 			return i
 	return -1
@@ -360,8 +376,8 @@ func begin(kind):
 		return
 	if not affordable(catalog[kind].price):
 		return
-	var size = catalog[kind].radius / 2.0
-	ghost.scale = Vector3(size,1,size)
+	var side = catalog[kind].radius * 2.0
+	ghost.scale = Vector3(side,1,side)
 	clear_sections()
 	placing = kind
 	ghost.visible = true
@@ -387,14 +403,33 @@ func cancel():
 	clear_sections()
 	placing = ""
 	ghost.visible = false
+	grid_lines.visible = false
 
 func ground(point):
 	return Plane(Vector3.UP,0).intersects_ray(map.camera.project_ray_origin(point),map.camera.project_ray_normal(point))
+
+# Lines between the map cells around a site, in world units.
+func draw_grid(center: Vector2):
+	var cell = map.sim.cell() / 100.0
+	var mesh: ImmediateMesh = grid_lines.mesh
+	mesh.clear_surfaces()
+	var x0 = (floor(center.x / cell) - GRID_REACH) * cell
+	var z0 = (floor(center.y / cell) - GRID_REACH) * cell
+	var length = (2 * GRID_REACH + 1) * cell
+	mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	for i in 2 * GRID_REACH + 2:
+		mesh.surface_add_vertex(Vector3(x0 + i * cell, 0.08, z0))
+		mesh.surface_add_vertex(Vector3(x0 + i * cell, 0.08, z0 + length))
+		mesh.surface_add_vertex(Vector3(x0, 0.08, z0 + i * cell))
+		mesh.surface_add_vertex(Vector3(x0 + length, 0.08, z0 + i * cell))
+	mesh.surface_end()
+	grid_lines.visible = true
 
 func preview(point):
 	var p = ground(point)
 	if p == null:
 		return
+	draw_grid(Vector2(p.x,p.z))
 	if wall_start != null:
 		ghost.hide()
 		var line = map.sim.wall_line(wall_start.x,wall_start.y,roundi(p.x*100),roundi(p.z*100))
@@ -422,7 +457,9 @@ func preview(point):
 					remaining[kind] -= price[kind]
 			sections[i].material_override.albedo_color = Color("34f7ae99" if valid else "ff435d99")
 		return
-	ghost.position = p + Vector3.UP * 0.12
+	# The site snaps to the cells, as the simulation will place it.
+	var site = map.sim.site(placing,roundi(p.x*100),roundi(p.z*100))
+	ghost.position = Vector3(site.x,12,site.y) / 100
 	var allowed = map.sim.can_build(constructor(),placing,roundi(p.x*100),roundi(p.z*100))
 	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
 

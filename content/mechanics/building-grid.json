@@ -3,9 +3,9 @@
   "version": 1,
   "id": "building-grid",
   "name": "Building grid",
-  "status": "accepted",
+  "status": "implemented",
   "category": "buildings",
-  "summary": "Buildings occupy whole cells: the Palace 2x2, a tower 1x1, a mine 2x2. One cell lets one unit pass at a time.",
+  "summary": "Buildings, mines, temples and trees fill whole cells, 2 world units a side: the Palace 2x2, a tower 1x1, a mine 2x2, a tree 1x1. Units walk freely between free cells; a one-cell gap lets one unit pass at a time.",
   "parameters": [
     {
       "id": "palace-size",
@@ -14,10 +14,64 @@
       "description": "Palace footprint, cells per side."
     },
     {
+      "id": "barracks-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Barracks footprint, cells per side."
+    },
+    {
+      "id": "smithy-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Smithy footprint, cells per side."
+    },
+    {
+      "id": "archery-range-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Archery Range footprint, cells per side."
+    },
+    {
+      "id": "stables-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Stables footprint, cells per side."
+    },
+    {
+      "id": "market-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Market footprint, cells per side."
+    },
+    {
+      "id": "eyrie-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Eyrie footprint, cells per side."
+    },
+    {
+      "id": "cathedral-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Cathedral footprint, cells per side."
+    },
+    {
+      "id": "library-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Library footprint, cells per side."
+    },
+    {
       "id": "tower-size",
       "type": "integer",
       "default": 1,
       "description": "Tower footprint, cells per side."
+    },
+    {
+      "id": "wall-size",
+      "type": "integer",
+      "default": 1,
+      "description": "Wall section footprint, cells per side."
     },
     {
       "id": "mine-size",
@@ -26,11 +80,17 @@
       "description": "Mine footprint, cells per side."
     },
     {
+      "id": "temple-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Footprint of each common temple, cells per side."
+    },
+    {
       "id": "units-per-cell",
       "type": "integer",
       "default": 1,
       "description": "Units that can pass a one-cell gap side by side."
     }
   ],
-  "notes": "Owner decision, 2026-12-18. The simulation has building footprints; these sizes are not verified against them."
+  "notes": "Owner decision, 2026-12-18 (T106). Cells are 2 world units (200 hundredths) a side, edges on even coordinates; the map is 108x108 cells. Units have a radius of 0.55, so a free cell leaves a lane of 0.9 for their centers: one unit passes, two side by side (1.1 apart) do not. The cell size is fixed in the simulation (nav::cell) for that reason, and units-per-cell describes the result rather than setting it. Placement snaps to the cells: an odd footprint centers on a cell, an even one on a cell corner. Pathfinding treats filled cells as walls with rounded corners; cells that touch by a side or a corner close the way. Sizes are whole cells from 1 to 5. Larger 2x2 units are future work."
 }

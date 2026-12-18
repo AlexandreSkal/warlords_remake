@@ -26,11 +26,11 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100, T101-T105.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100, T101-T106.
   Queued 2026-12-18 (owner, balance and match plan): Hub track T098 (menu, done) -> T099 (safe editing, done) -> T100 (Balance/Mechanics/Attributes from
   WBC2, done); game track T102 (match start, done) -> T103 (mine attack, HP bars, done) -> T104
   (F1-F9 actions, Shift queue for every command, done); then T101 (sim reads
-  Balance, done) -> T105 (day/night, done) -> T106 (grid) -> T107
+  Balance, done) -> T105 (day/night, done) -> T106 (grid, done) -> T107
   (elevation). Backlog, blocked: T108-T111.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
@@ -45,6 +45,7 @@ a task or milestone finishes. Newest entries first.
 | T093 | 216x216 map shifted east, red base mirrored about 120 units away, 96 mines, four temple sites, red troops muster by camp. |
 | T097 | Hub `/world/etheria`: WBC2 campaign map, clickable provinces with bonus, tribute, rules, neighbours and starting races. |
 | T092 | Hub Common race: temples and the units every race shares (Archon, Daemon, Dragon) leave the race rosters. |
+| T106 | Map grid of 2-unit cells: buildings, mines, temples and trees fill cells, placement snaps, a one-cell gap passes one unit. |
 | T105 | Day/night cycle (8/4 game minutes, editable) with WBC2 race Combat modifiers; WBC2 itself has no automatic cycle. |
 | T101 | The simulation loads the 21 prototype units and conversion/repair/splash/terror parameters from content/balance and content/mechanics; unknown formats are refused. |
 | T104 | Actions on F1-F9 with Tab pages, digits for control groups, mixed groups list every type, Shift queues spells and conversion, building repair. |

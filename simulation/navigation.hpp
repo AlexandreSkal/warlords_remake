@@ -6,6 +6,7 @@
 #include <deque>
 #include <map>
 #include <queue>
+#include <tuple>
 #include <vector>
 
 namespace nav {
@@ -20,8 +21,28 @@ struct Point {
     auto operator<=>(const Point&) const = default;
 };
 using Path = std::deque<Point>;
-struct Disc { Point center; int radius; };
+// A disc, or with square set an axis-aligned square of half side radius.
+struct Disc { Point center; int radius; bool square = false; };
 using Obstacles = std::vector<Disc>;
+
+// The map grid (T106). Buildings, mines, temples and trees fill whole cells;
+// units move freely between free cells. Cell edges lie on multiples of cell,
+// which also hold the map borders (108 cells a side). With units of radius
+// unit_radius, a free cell leaves a lane of cell-2*unit_radius = 90 for unit
+// centers: one unit passes, two side by side (110 apart) do not.
+constexpr int cell = 200;
+constexpr int unit_radius = 55;
+static_assert(cell > 2*unit_radius && cell < 4*unit_radius, "one cell must pass exactly one unit");
+inline int floor_div(int value, int by) { return value/by - (value%by != 0 && (value < 0) != (by < 0)); }
+// Center of an n-cell footprint nearest to the coordinate: on a cell center for
+// odd n, on a cell edge for even n.
+inline int snap(int value, int cells) {
+    const int half = cells*cell/2;
+    int low = floor_div(value-half,cell)*cell + half;
+    return value-low >= cell/2 ? low+cell : low;
+}
+// An n-cell footprint as an obstacle for unit centers.
+inline Disc block(Point center, int cells) { return {center, cells*cell/2 + unit_radius, true}; }
 
 inline int64_t square(int64_t n) { return n*n; }
 inline int64_t distance2(Point a, Point b) {
@@ -31,17 +52,46 @@ inline bool inside(Point p) {
     return p.x >= west && p.x <= east && p.z >= -limit && p.z <= limit;
 }
 
-// Test the whole segment against expanded obstacle footprints.
+// Whether the segment enters the open rectangle of half sides rx and rz around c.
+inline bool crosses(Point a, Point b, Point c, int rx, int rz) {
+    // Clip the parameter t in [0,1] by both slabs, as fractions num/den, den > 0.
+    int64_t lo_n = 0, lo_d = 1, hi_n = 1, hi_d = 1;
+    for (auto [from,to,middle,r] : {std::tuple{a.x,b.x,c.x,rx},std::tuple{a.z,b.z,c.z,rz}}) {
+        int64_t d = int64_t(to)-from, low = int64_t(middle)-r-from, high = int64_t(middle)+r-from;
+        if (d == 0) {
+            if (low >= 0 || high <= 0) return false;
+            continue;
+        }
+        if (d < 0) { d = -d; low = -low; high = -high; std::swap(low,high); }
+        if (low*lo_d > lo_n*d) { lo_n = low; lo_d = d; }
+        if (high*hi_d < hi_n*d) { hi_n = high; hi_d = d; }
+    }
+    return lo_n*hi_d < hi_n*lo_d;
+}
+
+// Whether the segment comes closer than r to c.
+inline bool touches(Point a, Point b, Point c, int r) {
+    int64_t dx = b.x-a.x, dz = b.z-a.z;
+    int64_t dot = dx*(c.x-a.x) + dz*(c.z-a.z), length = distance2(a,b);
+    if (dot <= 0 || dot >= length) return distance2(dot <= 0 ? a : b,c) < square(r);
+    return square(dx*(c.z-a.z)-dz*(c.x-a.x)) < square(r)*length;
+}
+
+// Test the whole segment against expanded obstacle footprints. A square
+// obstacle is a footprint of half side radius-unit_radius grown by a unit's
+// radius: its corners are rounded.
 inline bool clear(Point a, Point b, const Obstacles& obstacles) {
-    auto length = distance2(a,b);
-    for (auto [c,r] : obstacles) {
+    for (auto [c,r,box] : obstacles) {
         if (c.x < std::min(a.x,b.x)-r || c.x > std::max(a.x,b.x)+r ||
             c.z < std::min(a.z,b.z)-r || c.z > std::max(a.z,b.z)+r) continue;
-        int dx = b.x-a.x, dz = b.z-a.z;
-        int dot = dx*(c.x-a.x) + dz*(c.z-a.z);
-        if (dot <= 0 || dot >= length) {
-            if (distance2(dot <= 0 ? a : b,c) < square(r)) return false;
-        } else if (square(dx*(c.z-a.z)-dz*(c.x-a.x)) < square(r)*length) return false;
+        if (!box) {
+            if (touches(a,b,c,r)) return false;
+            continue;
+        }
+        const int h = r-unit_radius;
+        if (crosses(a,b,c,r,h) || crosses(a,b,c,h,r)) return false;
+        for (int sx : {-1,1}) for (int sz : {-1,1})
+            if (touches(a,b,{c.x+sx*h,c.z+sz*h},unit_radius)) return false;
     }
     return true;
 }
@@ -86,7 +136,76 @@ inline Path search(Point start, Point goal, const Obstacles& obstacles, int step
     return {};
 }
 
+// Connected areas of free cells, from the obstacles that fill whole cells.
+// Units only ever add to what blocks, so cells in different areas cannot be
+// joined: a route between them is refused without a search.
+struct Regions {
+    static constexpr int side = (east-west)/cell;
+    std::vector<int> key;   // Centres and radii of the grid obstacles
+    std::vector<int> label; // 0 for a filled cell
+    // The area of the cell that holds p, or 0 when filled or off the map.
+    int at(Point p) const {
+        if (!inside(p)) return 0;
+        int i = std::min(side-1,(p.x-west)/cell), j = std::min(side-1,(p.z+limit)/cell);
+        return label[size_t(j)*side+i];
+    }
+};
+
+// Whether an obstacle fills whole cells of the grid.
+inline bool on_grid(const Disc& d) {
+    const int h = d.radius-unit_radius;
+    return d.square && h > 0 && h%(cell/2) == 0 &&
+        ((d.center.x-west-h)%cell+cell)%cell == 0 && ((d.center.z+limit-h)%cell+cell)%cell == 0;
+}
+
+// The areas for these obstacles. The last result is kept, as most calls in a
+// tick see the same buildings, mines and trees.
+inline const Regions& regions(const Obstacles& obstacles) {
+    thread_local Regions cache;
+    thread_local std::vector<int> key;
+    key.clear();
+    for (const auto& d : obstacles)
+        if (on_grid(d)) key.insert(key.end(),{d.center.x,d.center.z,d.radius});
+    if (key == cache.key && !cache.label.empty()) return cache;
+    const int n = Regions::side;
+    cache.key = key;
+    cache.label.assign(size_t(n)*n,-1);
+    for (const auto& d : obstacles) {
+        if (!on_grid(d)) continue;
+        const int h = d.radius-unit_radius;
+        const int i0 = (d.center.x-h-west)/cell, j0 = (d.center.z-h+limit)/cell, k = 2*h/cell;
+        for (int j=std::max(0,j0); j<std::min(n,j0+k); ++j)
+            for (int i=std::max(0,i0); i<std::min(n,i0+k); ++i) cache.label[size_t(j)*n+i] = 0;
+    }
+    int next = 0;
+    std::vector<int> stack;
+    for (int first=0; first<n*n; ++first) {
+        if (cache.label[first] != -1) continue;
+        cache.label[first] = ++next;
+        stack.push_back(first);
+        while (!stack.empty()) {
+            int c = stack.back();
+            stack.pop_back();
+            int i = c%n, j = c/n;
+            for (auto [di,dj] : {std::pair{1,0},{-1,0},{0,1},{0,-1}}) {
+                int a = i+di, b = j+dj;
+                if (a < 0 || b < 0 || a >= n || b >= n || cache.label[size_t(b)*n+a] != -1) continue;
+                cache.label[size_t(b)*n+a] = next;
+                stack.push_back(b*n+a);
+            }
+        }
+    }
+    return cache;
+}
+
 inline Path route(Point start, Point goal, const Obstacles& obstacles, int range=0) {
+    if (!range) {
+        // Nobody stands on a goal that touches what blocks.
+        if (!clear(goal,goal,obstacles)) return {};
+        const auto& areas = regions(obstacles);
+        const int from = areas.at(start), to = areas.at(goal);
+        if (from && to != from) return {};
+    }
     auto path = search(start,goal,obstacles,50,100000,range);
     if (path.empty()) path = search(start,goal,obstacles,25,100000,range);
     return path;
@@ -114,10 +233,14 @@ inline Path passing_lane(Point start, Point goal, Point opposing, const Obstacle
     for(auto a:terrain) for(auto b:terrain) {
         auto p=axes(a.center), q=axes(b.center);
         if(std::abs(p.x-q.x)>2 || (p.x-start.x)*dir<900 || (goal.x-p.x)*dir<900) continue;
-        int lo=p.z+a.radius, hi=q.z-b.radius;
+        // Across a 45-degree route a square reaches out to its corner.
+        auto extent=[&](const Disc& d){ return diagonal && d.square ? (d.radius-unit_radius)*1414/1000+unit_radius : d.radius; };
+        int lo=p.z+extent(a), hi=q.z-extent(b);
         if(hi-lo<60 || hi-lo>400) continue;
         int mid=(lo+hi)/2;
         if(std::abs(mid-start.z)>500 || std::abs(mid-goal.z)>500) continue;
+        // Cells two apart with a third between them leave no opening.
+        if(!clear(world({p.x,mid}),world({p.x,mid}),terrain)) continue;
         if((axes(opposing).x-p.x)*dir<900) continue;
         single_file = hi-lo < 220;
         Path lane;

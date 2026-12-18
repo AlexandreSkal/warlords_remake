@@ -5,6 +5,12 @@ static void run(World& w, int ticks) {
     while (ticks-- > 0) w.step();
 }
 
+// A unit's body stays off the square of the given half side (T106).
+static bool outside(const Entity& e, nav::Point center, int half) {
+    int64_t dx = std::max<int64_t>(0,std::abs(e.x100-center.x)-half), dz = std::max<int64_t>(0,std::abs(e.z100-center.z)-half);
+    return dx*dx + dz*dz >= 55*55;
+}
+
 int main() {
     World w;
     w.schedule(1,{8,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
@@ -41,7 +47,8 @@ int main() {
     w.step();
     auto recruit = w.snapshot().back();
     assert(recruit.id == 11 && recruit.type == "unit" && recruit.stats.team == 1);
-    assert(nav::square(recruit.x100)+nav::square(recruit.z100+500) >= 257*257);
+    // The barracks asked for at (0,-5) stands on the cells x -2 to 2, z -6 to -2.
+    assert(outside(recruit,{0,-400},200));
     run(w,53);
     auto second = w.snapshot().back();
     assert(second.id == 12 && w.sites().at(10).queued() == 0);
@@ -49,7 +56,7 @@ int main() {
     assert(w.move_group({11,12},500,500));
 
     w.reset();
-    w.schedule(1,{1,"unit",-2,-2,{1,100,20,20,210,Role::Peasant}});
+    w.schedule(1,{1,"unit",-3,-3,{1,100,20,20,210,Role::Peasant}});
     w.step();
     w.credit("gold",100);
     w.credit("metal",40);
@@ -69,18 +76,19 @@ int main() {
 
     // A worker en route reserves its approach even before reaching the deposit.
     w.reset();
-    w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
+    // The mine fills x 4 to 8; the Peasant will stand at x 3.22 in front of it.
+    w.schedule(1,{1,"unit",-2,0,{1,100,20,20,210,Role::Peasant}});
     w.add_deposit("gold",{600,0},100,1,1);
     w.credit("gold",100);
     w.credit("stone",100);
     w.step();
-    assert(w.can_build(1,"barracks",300,0));
+    assert(w.can_build(1,"barracks",200,0));
     assert(w.gather(1,0));
-    assert(!w.can_build(1,"barracks",300,0));
-    assert(!w.build(1,"barracks",300,0));
+    assert(!w.can_build(1,"barracks",200,0));
+    assert(!w.build(1,"barracks",200,0));
     assert(w.balance("gold") == 100 && w.balance("stone") == 100);
     assert(w.move_to(1,0,200));
-    assert(w.can_build(1,"barracks",300,0));
+    assert(w.can_build(1,"barracks",200,0));
 
     w.reset();
     w.add_deposit("crystal",{0,0},10,1,1);
@@ -89,8 +97,7 @@ int main() {
     assert(w.move_to(1,400,0));
     for (int t=0; t<120; ++t) {
         w.step();
-        auto& unit = w.snapshot().front();
-        assert(nav::square(unit.x100)+nav::square(unit.z100) >= 141*141);
+        assert(outside(w.snapshot().front(),{0,0},200));
     }
     assert(w.snapshot().front().x100 == 400);
     run(w,400); // The last three payouts come from a dry mine.
@@ -103,7 +110,7 @@ int main() {
     w.step();
     assert(w.snapshot().size() == 1);
     auto spawn = w.snapshot().front();
-    assert(nav::square(spawn.x100)+nav::square(spawn.z100) >= 141*141);
+    assert(outside(spawn,{0,0},200));
     assert(w.move_to(1,400,0));
     run(w,100);
     assert(w.snapshot().front().x100 == 400);

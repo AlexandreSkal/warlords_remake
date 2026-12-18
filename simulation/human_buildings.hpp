@@ -17,11 +17,8 @@ struct BuildingType {
     int ticks;  // Peasant work
     int hits, combat;
     int piercing, crushing, slashing, fire, magic;
-    int body;   // Radius on the ground, in hundredths of a world unit
     int damage = 0, range100 = 0, speed = 0; // Towers only
 };
-
-inline constexpr int palace_body = 202;
 
 // A Hero's conversion of the mines and enemy buildings in reach; a Palace takes
 // twice as long. For buildings this is a guess: the reference time is unknown.
@@ -32,7 +29,7 @@ inline constexpr int repair_ticks = 2;
 
 // Conversion radii, in hundredths (owner, T102). A starting Hero reaches the
 // four mines around its start position with a small margin: the farthest is
-// 7.62 units away. Each Command point above the start adds a fifth of a unit,
+// 7.28 units away. Each Command point above the start adds a fifth of a unit,
 // a guess. The manual says the Keep covers a wide area: 15 units is a guess.
 inline constexpr int hero_conversion_radius = 800;
 inline constexpr int command_radius_step = 20;
@@ -45,23 +42,23 @@ inline constexpr int terror_flight = 1000; // How far a terrified unit runs, in 
 // Its 15 mana are modelled as the time to regain them at one per second.
 inline constexpr int heal_amount = 50, heal_radius = 600, heal_ticks = compressed(15);
 inline constexpr BuildingType human_buildings[] = {
-    {"palace",       "Palace",       1,{100,0,0,100},    compressed(60),500,15, 4,3,4,3,3, palace_body},   // BKP0
-    {"barracks",     "Barracks",     1,{100,0,0,100},    compressed(30),600,10, 4,3,4,4,3, palace_body},   // BABA
-    {"smithy",       "Smithy",       1,{100,0,0,100},    compressed(30),500,10, 4,3,4,2,2, 190},           // BPSM
-    {"archery range","Archery Range",2,{100,0,0,0},      compressed(45),400,10, 4,4,4,0,2, 140},           // BPAC
-    {"stables",      "Stables",      2,{150,0,0,150},    compressed(30),600,10, 3,3,3,0,2, 190},           // BPSB
-    {"market",       "Market",       2,{200,0,0,50},     compressed(30),450,10, 4,3,3,0,2, 190},           // BPMA
-    {"eyrie",        "Eyrie",        3,{100,0,0,200},    compressed(45),300,10, 4,4,4,2,2, 130},           // BAE0
-    {"cathedral",    "Cathedral",    3,{200,0,0,200},    compressed(45),600,10, 4,4,4,2,2, 180},           // BPCA
-    {"library",      "Library",      4,{100,0,0,200},    compressed(30),650,10, 4,4,4,3,2, 150},           // BPLI
-    {"tower",        "Tower",        1,{350,0,0,250},    compressed(75),300,13, 4,4,4,4,3, 100, 25,900,1}, // BWTC
-    {"wall",         "Wall",         1,{20,0,0,40},      compressed(15),600,20, 4,4,4,4,3, 50},            // BWG0
+    {"palace",       "Palace",       1,{100,0,0,100},    compressed(60),500,15, 4,3,4,3,3}, // BKP0
+    {"barracks",     "Barracks",     1,{100,0,0,100},    compressed(30),600,10, 4,3,4,4,3}, // BABA
+    {"smithy",       "Smithy",       1,{100,0,0,100},    compressed(30),500,10, 4,3,4,2,2}, // BPSM
+    {"archery range","Archery Range",2,{100,0,0,0},      compressed(45),400,10, 4,4,4,0,2}, // BPAC
+    {"stables",      "Stables",      2,{150,0,0,150},    compressed(30),600,10, 3,3,3,0,2}, // BPSB
+    {"market",       "Market",       2,{200,0,0,50},     compressed(30),450,10, 4,3,3,0,2}, // BPMA
+    {"eyrie",        "Eyrie",        3,{100,0,0,200},    compressed(45),300,10, 4,4,4,2,2}, // BAE0
+    {"cathedral",    "Cathedral",    3,{200,0,0,200},    compressed(45),600,10, 4,4,4,2,2}, // BPCA
+    {"library",      "Library",      4,{100,0,0,200},    compressed(30),650,10, 4,4,4,3,2}, // BPLI
+    {"tower",        "Tower",        1,{350,0,0,250},    compressed(75),300,13, 4,4,4,4,3, 25,900,1}, // BWTC
+    {"wall",         "Wall",         1,{20,0,0,40},      compressed(15),600,20, 4,4,4,4,3}, // BWG0
     // Common temples stand on the map from the start; nobody builds them.
-    // Combat 10 and the radius are guesses.
-    {"celestial temple","Celestial Temple",1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTCE
-    {"dragon temple",   "Dragon Temple",   1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTDR
-    {"elemental temple","Elemental Temple",1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTEL
-    {"infernal temple", "Infernal Temple", 1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTIN
+    // Combat 10 is a guess. Footprints in cells are in Rules::footprints.
+    {"celestial temple","Celestial Temple",1,{},         0,600,10, 4,4,4,4,4}, // BTCE
+    {"dragon temple",   "Dragon Temple",   1,{},         0,600,10, 4,4,4,4,4}, // BTDR
+    {"elemental temple","Elemental Temple",1,{},         0,600,10, 4,4,4,4,4}, // BTEL
+    {"infernal temple", "Infernal Temple", 1,{},         0,600,10, 4,4,4,4,4}, // BTIN
 };
 
 // Neutral at the start, taken by conversion, usable by any race.
@@ -71,9 +68,6 @@ inline const BuildingType* building_type(const std::string& kind) {
     for (const auto& type : human_buildings) if (kind == type.kind) return &type;
     return nullptr;
 }
-
-// Wall sections this far apart leave no gap for a unit.
-inline constexpr int wall_step = 110;
 
 // The levels above the first, from BKP1 to BKP4 and BAE1 to BAE2. Each adds 100 hits.
 struct Upgrade { const char* kind; int level; Price price; int ticks; int palace = 1; };

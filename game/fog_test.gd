@@ -72,9 +72,9 @@ func briefly_seen_buildings_are_named():
 	assert(scene.actors.get_node("4").get_meta("remembered"))
 	assert(scene.actors.get_node("4/Badge").text == "Palace")
 
-func tree_at(x):
+func tree_at(x, z):
 	for tree in scene.get_tree().get_nodes_in_group("trees"):
-		if absf(tree.position.x - x) < 0.01:
+		if absf(tree.position.x - x) < 0.01 and absf(tree.position.z - z) < 0.01:
 			return tree
 
 # Deposits and trees show up when explored and stay known afterwards.
@@ -83,19 +83,20 @@ func terrain_is_discovered():
 	var near = scene.economy.deposits[0]
 	var far = scene.economy.deposits[1]
 	assert(near.visible and not far.visible)
-	assert(tree_at(-2.16).visible == false and tree_at(0.16).visible == false)
-	assert(tree_at(5.4).visible)
-	assert(not tree_at(19.4).visible)
+	# Trees stand on the centers of map cells (T106).
+	assert(tree_at(-1,11).visible == false and tree_at(3,11).visible == false)
+	assert(tree_at(5,-5).visible)
+	assert(not tree_at(19,7).visible)
 	assert(scene.fog.state_at(Vector3(0,0,0)) == 2)
 	assert(scene.fog.state_at(Vector3(20,0,0)) == 0)
 	march(15,2,7)
-	assert(far.visible and tree_at(19.4).visible)
+	assert(far.visible and tree_at(19,7).visible)
 	march(-5,0,9)
-	assert(far.visible and tree_at(19.4).visible)
+	assert(far.visible and tree_at(19,7).visible)
 	assert(scene.fog.state_at(Vector3(20,0,-4)) == 1)
 	scene.reset()
 	scene.advance(50000)
-	assert(not tree_at(19.4).visible)
+	assert(not tree_at(19,7).visible)
 	assert(scene.fog.state_at(Vector3(20,0,-4)) == 0)
 
 # Red keeps mining out of sight, but the label shows the last scouted amount.
@@ -125,7 +126,7 @@ func memories_stay_still():
 	var peaceful = Scenes.scene_with_palaces().replace("\"enemy_attack_tick\": 1200","\"enemy_attack_tick\": 9000")
 	assert(scene.sim.reset(peaceful) == "")
 	scene.advance(50000)
-	march(106,0,42)
+	march(107,1,42)
 	march(0,3,42)
 	var palace = scene.actors.get_node("7")
 	var badge = palace.get_node("Badge").text
@@ -142,7 +143,8 @@ func memories_stay_still():
 	scene.camera.position = start + Vector3(114,0,0)
 	click(MOUSE_BUTTON_RIGHT,scene.camera.unproject_position(palace.position+Vector3.UP))
 	scene.camera.position = start
-	scene.advance(5000000)
+	# The path now bends around the grid mines next to the start.
+	scene.advance(7000000)
 	assert(scene.actors.get_node("2").position.x > 10)
 
 func lost_mine():

@@ -6,6 +6,7 @@
 // integer arithmetic, so the same files give the same match on every machine.
 #include "catalog.hpp"
 #include <json/json.h>
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <cstdint>
@@ -31,7 +32,8 @@ inline std::vector<std::string> balance_unit_ids() {
     return {std::begin(balance_unit_names),std::end(balance_unit_names)};
 }
 inline std::vector<std::string> balance_mechanic_ids() {
-    return {"conversion","repair","splash-damage","fear-effect","movement-speed","sight","damage-multiplier","weather-modifier"};
+    return {"conversion","repair","splash-damage","fear-effect","movement-speed","sight","damage-multiplier","weather-modifier",
+            "building-grid"};
 }
 
 inline Json::Value parse_document(const std::string& text, const std::string& name) {
@@ -142,6 +144,23 @@ inline Catalog load_catalog(const BalanceFiles& files) {
     const auto minutes = [&](const char* id) {
         return int(thousandths(parameter(weather,id),at("weather-modifier",id))*1200/1000);
     };
+    // Footprints in whole cells (T106): "<kind>-size", spaces as hyphens; the
+    // common temples share temple-size.
+    const auto& grid = mechanic("building-grid");
+    const auto cells = [&](const std::string& id) {
+        const auto& value = parameter(grid,id);
+        const std::string where = "mechanics/building-grid " + id;
+        if (!value.isNumeric() || value.isBool() || thousandths(value,where) % 1000) fail(where,"expected a whole number of cells from 1 to 5");
+        const int n = whole(value,where);
+        if (n < 1 || n > 5) fail(where,"expected a whole number of cells from 1 to 5");
+        return n;
+    };
+    for (const auto& type : human_buildings) {
+        std::string id = temple(type.kind) ? "temple" : type.kind;
+        std::replace(id.begin(),id.end(),' ','-');
+        rules.footprints[type.kind] = cells(id + "-size");
+    }
+    rules.footprints["mine"] = cells("mine-size");
     rules.day_ticks = minutes("day-minutes");
     rules.night_ticks = minutes("night-minutes");
     if (rules.day_ticks + rules.night_ticks < 1) fail("mechanics/weather-modifier","day and night together must last a tick");

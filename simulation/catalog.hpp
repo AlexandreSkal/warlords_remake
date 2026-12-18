@@ -1,6 +1,7 @@
 #pragma once
 #include "human_buildings.hpp"
 #include <array>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -19,6 +20,17 @@ struct Rules {
     int terror_ticks = ::terror_ticks;
     // Day, then night, in ticks of 50 ms (weather-modifier: 8 and 4 minutes).
     int day_ticks = 8*60*20, night_ticks = 4*60*20;
+    // Footprints in cells per side, by building kind and "mine" (building-grid).
+    // A tree fills one cell. Kinds not listed take two.
+    std::map<std::string,int> footprints = {
+        {"palace",2},{"barracks",2},{"smithy",2},{"archery range",2},{"stables",2},
+        {"market",2},{"eyrie",2},{"cathedral",2},{"library",2},{"tower",1},{"wall",1},
+        {"celestial temple",2},{"dragon temple",2},{"elemental temple",2},
+        {"infernal temple",2},{"mine",2}};
+    int footprint(const std::string& kind) const {
+        auto size = footprints.find(kind);
+        return size == footprints.end() ? 2 : size->second;
+    }
     bool operator==(const Rules&) const = default;
 };
 

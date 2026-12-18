@@ -6,17 +6,18 @@ func _initialize():
 	var sim = ClassDB.instantiate("WarlordsSimulation")
 	assert(sim.has_method("economy"))
 	assert(sim.upgrades("eyrie")[0].palace == 4)
-	assert(sim.wall_line(0,0,220,0) == [Vector2i.ZERO,Vector2i(110,0),Vector2i(220,0)])
+	# Wall sections stand one per cell, on cell centres (T106).
+	assert(sim.wall_line(0,0,220,0) == [Vector2i(100,100),Vector2i(300,100)])
 	assert(sim.reset(FileAccess.get_file_as_string("res://bin/scene.json")) == "")
 	sim.step()
 	assert(sim.economy().gold == 300 and sim.deposits().size() == 96)
 	assert(not sim.gather(1,0)) # Neutral until the Hero takes it
 	assert(not sim.build(2,"barracks",-200,0))
 	# The four start mines are level 3 (T102). The Hero's radius reaches them all.
-	assert(sim.deposits()[0] == ["gold",-5.0,0.0,15000,3,0,0,600,0,600])
+	assert(sim.deposits()[0] == ["gold",-6.0,0.0,15000,3,0,0,600,0,600])
 	assert(sim.conversion_radius(2) == 8.0 and sim.conversion_radius(1) == 0.0)
 	assert(not sim.convert(1) and sim.convert(2) and sim.convertible(2) == 4)
-	assert(sim.move_to(1,-300,250)) # Off the ground of the barracks
+	assert(sim.move_to(1,-300,300)) # Off the ground of the barracks
 	for i in 200:
 		sim.step()
 	assert(sim.deposits()[0][5] == 1 and sim.convertible(2) == 0)
@@ -26,7 +27,7 @@ func _initialize():
 	assert(sim.can_build(1,"barracks",-200,0))
 	# No Palace at the start (T102): the Hero founds it where it used to stand.
 	assert(sim.level() == 0 and not sim.snapshot().any(func(row): return row[1] == "palace" and row[4] == 1))
-	assert(sim.build(2,"palace",-600,-300))
+	assert(sim.build(2,"palace",-600,-600))
 	var palace = sim.snapshot().filter(func(row): return row[1] == "palace" and row[4] == 1)[0][0]
 	assert(sim.conversion_radius(palace) == 0.0)
 	for i in 300:
@@ -62,12 +63,12 @@ func _initialize():
 		for down in [true,false]:
 			var event = InputEventMouseButton.new()
 			event.button_index = MOUSE_BUTTON_LEFT
-			event.position = at(2 if down else 6,-4,0)
+			event.position = at(1 if down else 7,-9,0) # Four cells, clear of the stone mine
 			event.pressed = down
 			root.push_input(event,true)
 			scene.advance(100000)
 			if down:
-				scene.economy.preview(at(6,-4,0))
+				scene.economy.preview(at(7,-9,0))
 				var sections = scene.economy.sections
 				assert(sections.size()==4)
 				assert(sections[2].material_override.albedo_color.g > 0.8)
@@ -149,16 +150,22 @@ func exercise_economy(scene,mouse):
 	assert(scene.economy.palette.visible and scene.economy.build_actions.palace.text.contains("100 gold + 100 stone"))
 	await command(scene,mouse,KEY_F2) # Convert F1, then the building menu
 	assert(scene.economy.placing == "palace")
-	click(MOUSE_BUTTON_LEFT,at(-6,-3,0))
+	# The ghost snaps to the map cells, which show while placing (T106).
+	scene.economy.preview(at(-5.3,-3.6,0))
+	var ghost = scene.economy.ghost.position
+	assert(scene.economy.grid_lines.visible and Vector2(ghost.x,ghost.z).is_equal_approx(Vector2(-6,-4)))
+	assert(scene.economy.ghost.scale.x == 4.0)
+	click(MOUSE_BUTTON_LEFT,at(-6,-4,0))
 	scene.advance(50000)
+	assert(not scene.economy.grid_lines.visible)
 	assert(scene.sim.sites().has(6) and scene.actors.get_node("6").get_meta("kind") == "palace")
 	assert(scene.sim.economy().gold == 200 and scene.sim.economy().stone == 200)
 	assert(rings(scene).size() == 1) # Not before it stands
 	scene.advance(12000000)
 	assert(scene.sim.sites()[6][0] == 0 and scene.sim.level() == 1)
-	assert(rings(scene).has([Vector2(-6,-3),15.0]))
+	assert(rings(scene).has([Vector2(-6,-4),15.0]))
 	# The Palace converts too, and cannot train meanwhile.
-	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-6,1,-3)))
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-6,1,-4)))
 	assert(scene.economy.focus == 6)
 	await command(scene,mouse,KEY_F3) # Peasant F1, Upgrade F2, Convert F3
 	scene.advance(1000000)
@@ -174,16 +181,16 @@ func exercise_economy(scene,mouse):
 	load_rich(scene,{"gold":130,"stone":100,"metal":40,"crystal":0},true)
 	click(MOUSE_BUTTON_LEFT, at(-3,1))
 	await command(scene,mouse,KEY_F2)
-	click(MOUSE_BUTTON_LEFT, at(-6,-3,0))
+	click(MOUSE_BUTTON_LEFT, at(-6,-4,0))
 	assert(scene.sim.sites().size() == 6) # Two Palaces and four temples
-	click(MOUSE_BUTTON_LEFT, at(2,-2,0))
+	click(MOUSE_BUTTON_LEFT, at(2,0,0))
 	scene.advance(50000)
 	assert(scene.sim.sites().size() == 7 and scene.actors.has_node("8"))
 	assert(scene.actors.get_node("8").get_meta("kind") == "barracks")
 	assert(scene.sim.economy().stone == 0 and scene.sim.economy().gold == 30)
 	scene.advance(5750000)
 	assert(scene.sim.sites()[8][0] == 0)
-	click(MOUSE_BUTTON_LEFT, at(2,-2))
+	click(MOUSE_BUTTON_LEFT, at(2,0))
 	key(KEY_F2)
 	assert(scene.sim.sites()[8][1] == 0 and scene.economy.status.text == "Squire requires Archery Range")
 	await command(scene,mouse,KEY_F1)
@@ -192,7 +199,7 @@ func exercise_economy(scene,mouse):
 	assert(scene.sim.sites()[8][1] == 1 and scene.economy.status.text == "Need 40 metal")
 	key(KEY_F3)
 	assert(scene.sim.sites()[8][1] == 1 and scene.economy.status.text == "No action on F3")
-	click(MOUSE_BUTTON_LEFT, at(-6,-3))
+	click(MOUSE_BUTTON_LEFT, at(-6,-4))
 	assert(scene.economy.recruits.palace[0].button.visible and not scene.economy.recruits.barracks[0].button.visible)
 	await command(scene,mouse,KEY_F1)
 	assert(scene.sim.sites()[6][1] == 1)
@@ -220,12 +227,13 @@ func exercise_base(scene,mouse):
 	var sites = {}
 	# The Palace comes first: the match starts without one (T102).
 	# A Peasant's menu: F1 Palace to F9 Tower, then Tab for Eyrie (F1), Wall and Repair.
-	var plan = [["palace",KEY_F1,-6,-3],["barracks",KEY_F2,3,-4],["smithy",KEY_F3,8,-4],["",KEY_F2],
-		["archery range",KEY_F4,0,-1],["stables",KEY_F5,4,-8],["market",KEY_F6,-1,9],["",KEY_F2],
-		["cathedral",KEY_F7,9,1],["",KEY_F2],["library",KEY_F8,-6,4],["",KEY_F2],["tower",KEY_F9,10,-9],["eyrie",KEY_F1,-8,8,true]]
+	# Sites lie on the grid (T106) clear of the mines, trees and each other.
+	var plan = [["palace",KEY_F1,-6,-4],["barracks",KEY_F2,8,-2],["smithy",KEY_F3,14,-2],["",KEY_F2],
+		["archery range",KEY_F4,-12,-2],["stables",KEY_F5,-2,-8],["market",KEY_F6,14,-8],["",KEY_F2],
+		["cathedral",KEY_F7,9,1],["",KEY_F2],["library",KEY_F8,-6,4],["",KEY_F2],["tower",KEY_F9,11,-9],["eyrie",KEY_F1,-8,8,true]]
 	for step in plan:
 		if step[0] == "":
-			click(MOUSE_BUTTON_LEFT, at(-6,-3))
+			click(MOUSE_BUTTON_LEFT, at(-6,-4))
 			var level = scene.sim.level()
 			await command(scene,mouse,step[1])
 			assert(scene.sim.sites()[sites.palace][4] > 0)

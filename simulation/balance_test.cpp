@@ -98,4 +98,25 @@ int main() {
     const auto changed = load_catalog(traits);
     assert(!changed.stats(Role::Knight).cavalry && changed.stats(Role::Mercenary).cavalry);
     assert(changed.stats(Role::Pikeman).vs_cavalry == 150);
+
+    // Footprints come from the building-grid mechanic (T106): a Palace of 3x3
+    // cells stands on a cell center, a mine of 1x1 too.
+    auto grid = content();
+    for (auto& p : grid.mechanics["building-grid"]["parameters"]) {
+        if (p["id"] == "palace-size") p["default"] = 3;
+        if (p["id"] == "mine-size") p["default"] = 1;
+    }
+    const auto sized = load_catalog(grid);
+    assert(sized.rules.footprint("palace") == 3 && sized.rules.footprint("mine") == 1);
+    assert(sized.rules.footprint("tower") == 1 && sized.rules.footprint("barracks") == 2);
+    assert(sized.rules.footprint("dragon temple") == 2 && sized.rules.footprint("archery range") == 2);
+    auto big = load_scene(R"({"version":1,"entities":[{"id":1,"type":"palace","tick":1,"x":0,"z":0,"team":1}],
+        "deposits":[{"kind":"gold","x":10,"z":0,"amount":100}]})", true, sized);
+    big.step();
+    assert(named(big,1).x100 == 100 && named(big,1).z100 == 100);
+    assert(big.deposits()[0].location == (nav::Point{1100,100}));
+    auto broken = content();
+    for (auto& p : broken.mechanics["building-grid"]["parameters"])
+        if (p["id"] == "tower-size") p["default"] = 0;
+    assert(refusal(broken) == "mechanics/building-grid tower-size: expected a whole number of cells from 1 to 5");
 }

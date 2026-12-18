@@ -96,18 +96,20 @@ int main() {
     assert(world.snapshot()[0].x100==525 && world.snapshot()[1].x100==675);
 
     // Two units that meet face to face must not mirror each other forever.
+    // Mines and buildings stand on the grid (T106): the barracks fills x 26 to
+    // 30, z -4 to 0, the Palace x 30 to 34, z -2 to 2.
     World dance;
     auto at = [](Entity e, int x, int z) { e.x100 = x; e.z100 = z; return e; };
-    dance.add_deposit("gold",{2500,-500},1000);
-    dance.add_deposit("stone",{3300,-500},1000);
-    dance.add_deposit("metal",{3300,500},1000);
-    dance.add_deposit("crystal",{2500,500},1000);
+    dance.add_deposit("gold",{2400,-800},1000);
+    dance.add_deposit("stone",{3400,-800},1000);
+    dance.add_deposit("metal",{3400,800},1000);
+    dance.add_deposit("crystal",{2400,800},1000);
     dance.schedule(1,at(Entity{4,"unit",0,0},2530,-72));
-    dance.schedule(1,at(Entity{5,"unit",0,0},2606,12));
+    dance.schedule(1,at(Entity{5,"unit",0,0},2606,70));
     dance.schedule(1,at(Entity{7,"palace",0,0},3200,0));
-    dance.schedule(1,at(Entity{8,"barracks",0,0},2800,-270));
+    dance.schedule(1,at(Entity{8,"barracks",0,0},2800,-200));
     dance.step();
-    assert(dance.move_to(4,3155,500) && dance.move_to(5,2355,-500));
+    assert(dance.move_to(4,3100,500) && dance.move_to(5,2355,-500));
     for (int i=0; i<400; ++i) dance.step();
-    assert(dance.snapshot()[0].x100 == 3155 && dance.snapshot()[1].x100 == 2355);
+    assert(dance.snapshot()[0].x100 == 3100 && dance.snapshot()[1].x100 == 2355);
 }

@@ -145,8 +145,7 @@ class World {
         if (tick_ % catalog_.rules.repair_ticks) return;
         for (auto [id,site] : repairs) {
             auto* building = find(site);
-            if (orders.contains(id) ||
-                nav::distance2(position(*find(id)),position(*building)) > nav::square(body(*building)+108)) continue;
+            if (orders.contains(id) || !beside(position(*find(id)),position(*building),body(*building))) continue;
             building->hp = std::min(building->stats.max_hp,building->hp+1);
         }
     }
@@ -154,10 +153,30 @@ class World {
     static constexpr size_t tower_places = 4;
     std::map<int,int> boarding; // Units walking to a tower they will enter
 
-    static int body(const Entity& e) {
-        const auto* type = building_type(e.type);
-        return type ? type->body : palace_body;
+    // Half the side of a building's footprint, in hundredths (T106).
+    int body(const Entity& e) const { return cells(e.type)*nav::cell/2; }
+    int cells(const std::string& kind) const { return catalog_.rules.footprint(kind); }
+    int mine_body() const { return cells("mine")*nav::cell/2; }
+    // A Peasant this close to a mine's edge goes in: room for two side by side
+    // in front of the same spot.
+    static constexpr int mine_door = 160;
+    // How close a melee or missile unit must come to a mine's center.
+    int mine_reach(const Entity& unit) const { return unit.stats.range100 + mine_body() - nav::unit_radius; }
+    // Next to a footprint: within margin of its edge along each axis.
+    static bool beside(nav::Point p, nav::Point center, int body, int margin = 108) {
+        return std::max(std::abs(p.x-center.x),std::abs(p.z-center.z)) <= body+margin;
     }
+    // A unit's body at p reaches into the square of half side around center.
+    static bool touches(nav::Point p, nav::Point center, int half) {
+        const int64_t dx = std::max<int64_t>(0,std::abs(p.x-center.x)-half), dz = std::max<int64_t>(0,std::abs(p.z-center.z)-half);
+        return dx*dx + dz*dz < nav::square(nav::unit_radius);
+    }
+    // Two squares, given by center and half side, share some area.
+    static bool overlap(nav::Point a, int half_a, nav::Point b, int half_b) {
+        return std::abs(a.x-b.x) < half_a+half_b && std::abs(a.z-b.z) < half_a+half_b;
+    }
+    // Where an n-cell footprint asked for at p lands.
+    static nav::Point snapped(nav::Point p, int n) { return {nav::snap(p.x,n),nav::snap(p.z,n)}; }
 
     bool has_room(int id) const {
         auto site = buildings.find(id);
@@ -242,8 +261,10 @@ class World {
         if (next_id > INT32_MAX) return false;
         auto blocked = layer_obstacles(-1, catalog_.stats(role).flier);
         auto origin = position(site);
-        for (auto delta : {nav::Point{0,300},{300,0},{-300,0},{0,-300},
-                           {210,210},{-210,210},{210,-210},{-210,-210}}) {
+        // Beside each side of the footprint, then by its corners.
+        const int side = body(site)+100, corner = body(site)+60;
+        for (auto delta : {nav::Point{0,side},{side,0},{-side,0},{0,-side},
+                           {corner,corner},{-corner,corner},{corner,-corner},{-corner,-corner}}) {
             nav::Point p{origin.x+delta.x,origin.z+delta.z};
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
             auto stats = catalog_.stats(role);
@@ -283,7 +304,7 @@ class World {
             }
             if (site.construction) {
                 if (site.builder && !orders.contains(site.builder) &&
-                    nav::distance2(position(*find(site.builder)),position(*find(id))) <= nav::square(body(*find(id))+108)) {
+                    beside(position(*find(site.builder)),position(*find(id)),body(*find(id)))) {
                     if (!--site.construction) site.builder = 0;
                 }
                 continue;
@@ -314,7 +335,7 @@ class World {
             auto& node = nodes[index];
             auto* unit = find(id);
             if (!unit || !node.available() || tick_ < unit->ready ||
-                nav::distance2(position(*unit),node.location) > nav::square(unit->stats.range100)) continue;
+                nav::distance2(position(*unit),node.location) > nav::square(mine_reach(*unit))) continue;
             unit->ready = tick_ + unit->stats.period;
             node.hp = std::max(0,node.hp-unit->stats.damage);
             if (node.hp) continue;
@@ -351,7 +372,7 @@ class World {
             if (!node.left || node.team != find(id)->stats.team) {
                 jobs.erase(id);
                 orders.erase(id);
-            } else if (nav::distance2(position(*find(id)),node.location) <= 200*200) work_in(id,job.node);
+            } else if (beside(position(*find(id)),node.location,mine_body(),mine_door)) work_in(id,job.node);
             else if (!orders.contains(id)) jobs.erase(id);
         }
         for (auto& node : nodes) {
@@ -500,7 +521,7 @@ class World {
         return nullptr;
     }
 
-    static bool in_range(const Entity& a, const Entity& b) {
+    bool in_range(const Entity& a, const Entity& b) const {
         return nav::distance2(position(a),position(b)) <= nav::square(int64_t(a.stats.range100) + (b.type == "unit" ? 0 : body(b)-55));
     }
 
@@ -1092,13 +1113,12 @@ class World {
         nav::Obstacles result;
         if (!flying) {
             result = trees;
-            // Deposit base 86 + unit radius 55, in hundredths of a world unit.
             for (const auto& node : nodes)
-                if (node.present()) result.push_back({node.location,141});
+                if (node.present()) result.push_back(nav::block(node.location,cells("mine")));
         }
         for (const auto& e : active) {
             if (e.type != "unit") {
-                if (!flying) result.push_back({position(e), body(e)+55});
+                if (!flying) result.push_back(nav::block(position(e),cells(e.type)));
             } else if (mover && e.id != mover && e.stats.flier == flying)
                 result.push_back({position(e), 110});
         }
@@ -1124,8 +1144,8 @@ class World {
             if (target.x+offset.x != line.slots[i].x || target.z+offset.z != line.slots[i].z)
                 return false;
             offsets.push_back(offset);
-            for (auto [center,radius] : blocked)
-                corridor.push_back({{center.x-offset.x,center.z-offset.z},radius});
+            for (auto [center,radius,box] : blocked)
+                corridor.push_back({{center.x-offset.x,center.z-offset.z},radius,box});
         }
         auto route = nav::route(first,target,corridor);
         if (route.empty()) return false;
@@ -1187,6 +1207,16 @@ class World {
                 }
             }
             if (!nav::clear(from,next,occupied)) {
+                // Rounded steps can press a unit against the corner of a cell it
+                // was passing: walk around it to the next waypoint.
+                if ((tick_+unit.id)%5==0 && !nav::clear(from,next,terrain_for(unit))) {
+                    auto around = nav::search(from,waypoint,occupied,25,96);
+                    if (!around.empty()) {
+                        movement.path.pop_front();
+                        movement.path.insert(movement.path.begin(),around.begin(),around.end());
+                        continue;
+                    }
+                }
                 const bool crowded = active.size()>25 || targets.contains(unit.id);
                 if ((tick_ + (crowded ? unit.id : 0)) % 5 != 0) continue;
                 // Face to face, both would dodge the same way forever. The newer one
@@ -1199,7 +1229,7 @@ class World {
                 if (mine_attacks.contains(unit.id) || (victim && shoots_up(unit,*victim))) {
                     // Any free spot in range will do, as others may have taken the planned one.
                     auto center = victim ? position(*victim) : nodes[mine_attacks.at(unit.id)].location;
-                    auto detour = nav::search(from,center,occupied,50,512,unit.stats.range100);
+                    auto detour = nav::search(from,center,occupied,50,512,victim ? unit.stats.range100 : mine_reach(unit));
                     if (!detour.empty()) order->second.path = std::move(detour);
                     continue;
                 }
@@ -1216,6 +1246,9 @@ class World {
                     // Something was built or stopped where a worker meant to stand.
                     auto path = approach(unit.id,position(*find(site)),body(*find(site)));
                     if (!path.empty()) order->second.path = std::move(path);
+                } else if (!nav::clear(goal,goal,terrain_for(unit))) {
+                    // A building now stands where the unit was going: stop here.
+                    orders.erase(order);
                 }
                 continue;
             }
@@ -1483,34 +1516,44 @@ public:
         const auto* type = building_type(kind);
         if (!type || temple(kind) || !affords(type->price,team) ||
             (type->palace > 1 && level(team) < type->palace) || next_id > INT32_MAX ||
-            x < nav::west+200 || x > nav::east-200 || z < 200-nav::limit || z > nav::limit-200) return false;
-        nav::Point p{x,z};
+            !fits(kind,x,z)) return false;
+        const auto p = site(kind,x,z);
+        const int half = cells(kind)*nav::cell/2;
         if (sight(team,p) == Sight::Unseen) return false;
         for (const auto& e : active)
-            if ((e.type != "unit" || !e.stats.flier) && nav::distance2(p,position(e)) < nav::square(type->body + (e.type == "unit" ? 55 : body(e)+1))) return false;
+            if (e.type == "unit" ? !e.stats.flier && touches(position(e),p,half) : overlap(p,half,position(e),body(e))) return false;
         for (auto tree : trees)
-            if (nav::distance2(p,tree.center) < nav::square(type->body+98)) return false;
+            if (overlap(p,half,tree.center,nav::cell/2)) return false;
         for (const auto& [id,job] : jobs)
-            if (nav::distance2(p,job.spot) < nav::square(type->body+55)) return false;
+            if (touches(job.spot,p,half)) return false;
         for (const auto& node : nodes) {
-            if (nav::distance2(p,node.location) >= nav::square(type->body+98)) continue;
+            if (!overlap(p,half,node.location,mine_body())) continue;
             auto view = sight(team,node.location)==Sight::Visible ? node.state() : node.remembered(team);
             if (view.hp || view.rebuilding) return false;
         }
         return true;
     }
 
+    // Where a building of this kind asked for at x, z stands: on the grid.
+    nav::Point site(const std::string& kind, int x, int z) const { return snapped({x,z},cells(kind)); }
+    // Its footprint lies on the map, with a cell to spare at the border.
+    bool fits(const std::string& kind, int x, int z) const {
+        const auto p = site(kind,x,z);
+        const int half = cells(kind)*nav::cell/2 + nav::cell;
+        return p.x-half >= nav::west && p.x+half <= nav::east && p.z-half >= -nav::limit && p.z+half <= nav::limit;
+    }
+
 private:
     // Walk up to a building of the given size, placed or about to be.
     nav::Path approach(int id, nav::Point center, int body) {
         auto start = position(*find(id));
-        if (nav::distance2(start,center) <= nav::square(body+108)) return {start};
+        if (beside(start,center,body)) return {start};
         auto blocked = obstacles(id);
-        blocked.push_back({center,body+55});
+        blocked.push_back({center,body+nav::unit_radius,true});
         std::vector<nav::Point> spots;
-        const int reach = body+78, slant = reach*5/7;
+        const int reach = body+78;
         for (auto d : {nav::Point{0,reach},{0,-reach},{reach,0},{-reach,0},
-                       {slant,slant},{slant,-slant},{-slant,slant},{-slant,-slant}}) {
+                       {reach,reach},{reach,-reach},{-reach,reach},{-reach,-reach}}) {
             nav::Point spot{center.x+d.x,center.z+d.z};
             if (nav::inside(spot) && nav::clear(spot,spot,blocked)) spots.push_back(spot);
         }
@@ -1555,10 +1598,14 @@ private:
 
     // Pay for a site and put it on the map. Returns its id, or 0.
     int place(int builder, const std::string& kind, int x, int z, int team) {
-        if (!can_build(builder,kind,x,z,team) || approach(builder,{x,z},building_type(kind)->body).empty()) return 0;
+        if (!can_build(builder,kind,x,z,team)) return 0;
+        const auto p = site(kind,x,z);
+        x = p.x;
+        z = p.z;
+        if (approach(builder,p,cells(kind)*nav::cell/2).empty()) return 0;
         // A footprint near the fog boundary may overlap an undiscovered mine.
         for (const auto& node : nodes)
-            if (node.present() && nav::distance2({x,z},node.location) < nav::square(building_type(kind)->body+98)) return 0;
+            if (node.present() && overlap(p,cells(kind)*nav::cell/2,node.location,mine_body())) return 0;
         pay(building_type(kind)->price,team);
         int id = int(next_id++);
         Entity site{id,kind,0,0};
@@ -1573,8 +1620,9 @@ private:
     }
 
 public:
+    // A mine fills the cells of its footprint nearest to the location.
     void add_deposit(std::string kind, nav::Point location, int amount, int level = 1, int team = 0) {
-        nodes.push_back({kind,location,amount,level,team});
+        nodes.push_back({kind,snapped(location,cells("mine")),amount,level,team});
     }
     const auto& deposits() const { return nodes; }
     int64_t balance(const std::string& kind, int team = 1) const {
@@ -1672,7 +1720,9 @@ private:
         nav::Path best;
         // Others may stand in front, so fall back to a path that ignores units.
         for (const auto& around : {blocked,obstacles()}) {
-            for (auto offset : {nav::Point{-145,0},{0,145},{145,0},{0,-145}}) {
+            const int reach = mine_body()+78;
+            for (auto offset : {nav::Point{-reach,0},{0,reach},{reach,0},{0,-reach},
+                                {-reach,-reach},{-reach,reach},{reach,reach},{reach,-reach}}) {
                 nav::Point p{center.x+offset.x,center.z+offset.z};
                 if (!nav::inside(p) || !nav::clear(p,p,around)) continue;
                 // Prefer a direct approach over walking around the mine.
@@ -1705,8 +1755,8 @@ public:
             !nodes[index].available()) return false;
         const auto goal = nodes[index].location;
         nav::Path path;
-        if (nav::distance2(position(*unit),goal)>nav::square(unit->stats.range100)) {
-            path = nav::route(position(*unit),goal,obstacles(id),unit->stats.range100);
+        if (nav::distance2(position(*unit),goal)>nav::square(mine_reach(*unit))) {
+            path = nav::route(position(*unit),goal,obstacles(id),mine_reach(*unit));
             if (path.empty()) return false;
         }
         leave_tour(id);
@@ -1800,7 +1850,12 @@ public:
         return true;
     }
 
-    void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
+    // A tree fills the cell that holds the point. One tree per cell.
+    void add_tree(nav::Point tree) {
+        auto block = nav::block(snapped(tree,1),1);
+        if (std::none_of(trees.begin(),trees.end(),[&](const auto& t) { return t.center == block.center; }))
+            trees.push_back(block);
+    }
     void add_temple_site(nav::Point site) { temples.push_back(site); }
     // Temples take ids from their own range, so that the ids of what the
     // players make do not depend on the map.
@@ -1930,27 +1985,18 @@ public:
         return site && enqueue(ids,construction_of(site));
     }
 
-    // Wall sections from one point towards another, close enough to touch.
-    static std::vector<nav::Point> wall_line(nav::Point from, nav::Point to) {
-        // Bound drags outside the map before squaring the projection products.
-        const int64_t dx = int64_t(to.x)-from.x, dz = int64_t(to.z)-from.z;
-        if (std::abs(dx)>4*nav::limit || std::abs(dz)>4*nav::limit) return {};
-        const auto length2 = dx*dx + dz*dz;
-        std::vector<nav::Point> line{from};
-        for (int distance=wall_step; nav::square(distance)<=length2; distance+=wall_step) {
-            // Round each projection at its half-integer boundary without a square root.
-            auto offset = [&](int64_t delta) {
-                const auto scaled = nav::square(2*delta*distance);
-                int low=0, high=distance;
-                while (low<high) {
-                    int mid=(low+high)/2;
-                    if (scaled >= nav::square(2*mid+1)*length2) low=mid+1;
-                    else high=mid;
-                }
-                return delta<0 ? -low : low;
-            };
-            line.push_back({from.x+offset(dx),from.z+offset(dz)});
-        }
+    // Wall sections on the cells from one point towards another (T106). Each
+    // section touches the previous one by a side or a corner, which no unit passes.
+    std::vector<nav::Point> wall_line(nav::Point from, nav::Point to) const {
+        // Bound drags outside the map.
+        if (std::abs(int64_t(to.x)-from.x)>4*nav::limit || std::abs(int64_t(to.z)-from.z)>4*nav::limit) return {};
+        const int n = cells("wall"), step = n*nav::cell;
+        const auto a = snapped(from,n), b = snapped(to,n);
+        const int dx = (b.x-a.x)/step, dz = (b.z-a.z)/step, count = std::max(std::abs(dx),std::abs(dz));
+        // Round half away from zero.
+        auto part = [&](int delta, int i) { return (2*delta*i + (delta<0 ? -count : count))/(2*count); };
+        std::vector<nav::Point> line{a};
+        for (int i=1; i<=count; ++i) line.push_back({a.x+part(dx,i)*step,a.z+part(dz,i)*step});
         return line;
     }
 
@@ -2427,7 +2473,7 @@ public:
             auto spawn = pending.begin()->second;
             pending.erase(pending.begin());
             if (spawn.type == "unit" && std::any_of(nodes.begin(), nodes.end(), [&](const Deposit& node) {
-                return node.present() && nav::distance2(position(spawn),node.location) < 141*141;
+                return node.present() && touches(position(spawn),node.location,mine_body());
             })) {
                 auto free = nav::formation(position(spawn),0,false,obstacles(-1));
                 if (free.slots.empty()) {
@@ -2442,6 +2488,12 @@ public:
                 camp_found = true;
             }
             if (spawn.stats.team == 1 && (!blue_start || spawn.type == "palace")) blue_start = position(spawn);
+            if (spawn.type != "unit") {
+                // Buildings and temples stand on the grid.
+                auto p = snapped(position(spawn),cells(spawn.type));
+                spawn.x100 = p.x;
+                spawn.z100 = p.z;
+            }
             if (building_type(spawn.type)) buildings[spawn.id].construction = 0;
             active.push_back(spawn);
         }

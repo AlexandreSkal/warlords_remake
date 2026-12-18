@@ -105,8 +105,9 @@ static void gathering_has_its_place() {
     run(w,120);
     assert(near(w,1,{0,900}) && w.deposits()[0].inside.empty());
     w = camp();
-    assert(w.queue_move({1},-300,0) && w.queue_gather({1},0) && !w.queue_gather({2},0));
-    run(w,30);
+    // The mine fills x -10 to -6 (T106); a Peasant goes in from x -4.4.
+    assert(w.queue_move({1},-100,0) && w.queue_gather({1},0) && !w.queue_gather({2},0));
+    run(w,20);
     assert(w.queue_move({1},0,900));
     run(w,120);
     assert(near(w,1,{0,900}) && w.deposits()[0].inside.empty());

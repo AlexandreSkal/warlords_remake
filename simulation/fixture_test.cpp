@@ -63,7 +63,7 @@ int main() {
     clear_sky.credit("gold",20);
     clear_sky.credit("stone",70);
     assert(clear_sky.can_build(1,"barracks",3200,1000));
-    assert(world.can_build(1,"barracks",200,-200));
+    assert(world.can_build(1,"barracks",-200,-200));
     // T102: no Palace at the start. Four units and the four temples.
     assert(initial.size()==8 && world.level(1)==0 && world.level(2)==0);
     assert(std::none_of(initial.begin(),initial.end(),[](const Entity& e) { return e.type=="palace"; }));
@@ -82,7 +82,7 @@ int main() {
     // The Hero founds the base: a Palace for 100 gold and 100 stone trains Peasants.
     {
         auto founding = world;
-        assert(founding.build(2,"palace",-600,-300));
+        assert(founding.build(2,"palace",-200,-200));
         int palace = 0;
         for (const auto& e : founding.snapshot()) if (e.type == "palace") palace = e.id;
         for (int i=0; i<400 && founding.sites().at(palace).construction; ++i) founding.step();
@@ -109,10 +109,10 @@ int main() {
     assert(opening.convert(2));
     for (int i=0;i<200;++i) opening.step();
     for (int i=0;i<4;++i) assert(opening.deposits()[i].team==1);
-    json.replace(json.find("-3"), 2, "-4");
+    json.replace(json.find("-3"), 2, "-2");
     world = load_scene(json);
     world.step();
-    assert(world.snapshot()[0].x100 == -400);
+    assert(world.snapshot()[0].x100 == -200);
 
     auto reject = [&](std::string bad, std::string reason) {
         auto before = world.snapshot();
@@ -127,7 +127,7 @@ int main() {
     reject(std::string(json).replace(json.find("\"id\": 4"), 7, "\"id\": 1"), "duplicate");
     reject(json + "extra", "JSON");
     reject("{", "JSON");
-    reject(std::string(json).replace(json.find("-4"), 2, "2.5"), "x");
+    reject(std::string(json).replace(json.find("-2"), 2, "2.5"), "x");
     reject("{}", "version");
     reject(R"({"version":1,"entities":[],"resources":{"gold":-1}})","gold");
     for (std::string wrong : {"\"level\":0","\"level\":4","\"level\":1.5","\"team\":3"})
@@ -145,8 +145,10 @@ int main() {
     assert(forest.move_to(1,300,0));
     for (int i=0; i<100; ++i) {
         forest.step();
+        // The tree fills the cell x and z from 0 to 2 (T106).
         auto& unit = forest.snapshot().front();
-        assert(unit.x100*unit.x100 + unit.z100*unit.z100 >= 120*120);
+        const int64_t dx = std::max<int64_t>(0,std::abs(unit.x100-100)-100), dz = std::max<int64_t>(0,std::abs(unit.z100-100)-100);
+        assert(dx*dx + dz*dz >= 55*55);
     }
     assert(forest.snapshot().front().x100 == 300);
     reject(R"({"version":1,"trees100":[[1]],"entities":[]})", "tree");
