@@ -343,7 +343,7 @@ public:
         cells.resize(Vision::side*Vision::side);
         for (int row=0; row<Vision::side; ++row)
             for (int col=0; col<Vision::side; ++col)
-                cells[row*Vision::side+col] = uint8_t(world.sight(1,{100*col-nav::limit,100*row-nav::limit}));
+                cells[row*Vision::side+col] = uint8_t(world.sight(1,{100*col+nav::west,100*row-nav::limit}));
         return cells;
     }
 };

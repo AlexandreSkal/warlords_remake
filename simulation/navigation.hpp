@@ -9,7 +9,12 @@
 #include <vector>
 
 namespace nav {
-constexpr int limit = 3600;
+// The map is 216x216 world units. z runs from -limit to limit; x is shifted
+// east so that blue keeps its base near the origin and red mirrors it through
+// (center_x, 0).
+constexpr int limit = 10800;
+constexpr int center_x = 5400;
+constexpr int west = center_x-limit, east = center_x+limit;
 struct Point {
     int x, z;
     auto operator<=>(const Point&) const = default;
@@ -23,7 +28,7 @@ inline int64_t distance2(Point a, Point b) {
     return square(a.x-b.x) + square(a.z-b.z);
 }
 inline bool inside(Point p) {
-    return p.x >= -limit && p.x <= limit && p.z >= -limit && p.z <= limit;
+    return p.x >= west && p.x <= east && p.z >= -limit && p.z <= limit;
 }
 
 // Test the whole segment against expanded obstacle footprints.

@@ -4,7 +4,7 @@ title: Make the map three times wider with mines spread across it
 status: todo
 implementer: claude
 reviewer: codex
-branch: codex/T093-big-map
+branch: claude/T093-big-map
 depends_on: []
 area: [simulation, gameplay]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]

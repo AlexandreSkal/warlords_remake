@@ -79,7 +79,7 @@ static void levels() {
 // A solid wall of trees and a building do not stop a flier.
 static void flight() {
     World w;
-    for (int z=-3600; z<=3600; z+=200) w.add_tree({0,z});
+    for (int z=-nav::limit; z<=nav::limit; z+=200) w.add_tree({0,z});
     w.schedule(1,{1,"unit",-5,0,human_stats(Role::Eagle)});
     w.schedule(1,{2,"unit",-5,3,human_stats(Role::Knight)});
     w.schedule(1,{3,"palace",5,0});
@@ -209,7 +209,7 @@ static void a_group_shares_the_edge_of_the_grove() {
 // Out of reach for now. The attack resumes by itself when the flier comes closer.
 static void an_unreachable_flier_is_not_forgotten() {
     World w;
-    for (int z=-3600; z<=3600; z+=200) w.add_tree({0,z});
+    for (int z=-nav::limit; z<=nav::limit; z+=200) w.add_tree({0,z});
     auto hawk = red(human_stats(Role::Eagle));
     hawk.max_hp = 5000;
     w.schedule(1,{1,"unit",-12,0,human_stats(Role::Squire)});
