@@ -15,9 +15,11 @@ function item(row, designs) {
 
 export function catalog(trees, buildings, units, designs = {}) {
   const warnings = [];
-  const races = trees.map(({ race, buildings: entries = [] }) => {
-    const id = slug(race);
-    const owner = designs.races?.find(d => d.id === id);
+  const names = trees.map(tree => tree.race);
+  // Units in every race mask come from neutral temples, not from a race.
+  const shared = row => names.length > 1 && names.every(race => belongs(row, race));
+
+  function build({ id, name, race, rows, tiers = new Map(), tier, owner }) {
     const local = kind => (designs[kind] ?? []).filter(d => d.race === id ||
       (kind === 'buildings' && !d.race && owner?.sharedBuildings?.includes(d.id)));
     const roster = new Map();
@@ -26,29 +28,28 @@ export function catalog(trees, buildings, units, designs = {}) {
       if (!roster.has(row.code)) roster.set(row.code, { ...item(row, local('units')), trainedAt: [] });
       return roster.get(row.code);
     }
-    for (const row of units.filter(valid)) if (belongs(row, race)) addUnit(row);
-    const tiers = new Map(entries.map(entry => [entry.code, entry]));
-    const rows = buildings.filter(row => valid(row) && (belongs(row, race) || tiers.has(row.code)))
-      .sort((a,b) => (a.level ?? 0) - (b.level ?? 0));
+    for (const row of units.filter(valid)) {
+      if (race ? belongs(row, race) && !shared(row) : shared(row)) addUnit(row);
+    }
     for (const row of rows) {
       const key = row.upgrade_chain ? row.code.slice(0, -1) : row.code;
       const entry = tiers.get(row.code);
       if (!groups.has(key)) {
         const base = item(row, local('buildings'));
-        groups.set(key, { ...base, tier: entry?.tier ?? (/wall/i.test(row.name) ? 'W' : '?'),
+        groups.set(key, { ...base, tier: tier ?? entry?.tier ?? (/wall/i.test(row.name) ? 'W' : '?'),
           levels: [], trains: [] });
       }
       const building = groups.get(key);
       const { cost_gold, cost_metal, cost_stone, cost_crystal } = row;
       building.levels.push({ code: row.code, level: (row.level ?? 0) + 1,
         cost: { gold: cost_gold, metal: cost_metal, stone: cost_stone, crystal: cost_crystal } });
-      for (const name of row.produces ?? []) {
-        const matches = units.filter(unit => valid(unit) && unit.name.toLowerCase() === name.toLowerCase());
-        const candidates = matches.filter(unit => belongs(unit, race));
+      for (const recruit of row.produces ?? []) {
+        const matches = units.filter(unit => valid(unit) && unit.name.toLowerCase() === recruit.toLowerCase());
+        const candidates = race ? matches.filter(unit => belongs(unit, race)) : [];
         // Shared producers can train units omitted from the race mask.
         const match = candidates.length === 1 ? candidates[0] : matches.length === 1 ? matches[0] : null;
         if (!match) {
-          warnings.push({ path: 'buildings.json', message: race + ' / ' + row.name + ' (' + row.code + '): unresolved recruit ' + name });
+          warnings.push({ path: 'buildings.json', message: name + ' / ' + row.name + ' (' + row.code + '): unresolved recruit ' + recruit });
           continue;
         }
         const unit = addUnit(match);
@@ -59,9 +60,24 @@ export function catalog(trees, buildings, units, designs = {}) {
       }
     }
     const records = [...groups.values()];
-    return { id, name: owner?.name ?? race, buildings: records, units: [...roster.values()],
+    return { id, name: owner?.name ?? name, buildings: records, units: [...roster.values()],
       icon: records.find(b => b.code.startsWith('BK') || /palace|keep/i.test(b.name))?.icon };
+  }
+
+  const byLevel = (a, b) => (a.level ?? 0) - (b.level ?? 0);
+  const races = trees.map(({ race, buildings: entries = [] }) => {
+    const id = slug(race);
+    const tiers = new Map(entries.map(entry => [entry.code, entry]));
+    const rows = buildings.filter(row => valid(row) && (belongs(row, race) || tiers.has(row.code))).sort(byLevel);
+    return build({ id, name: race, race, rows, tiers, owner: designs.races?.find(d => d.id === id) });
   });
+  const temples = buildings.filter(row => valid(row) && !row.races?.length && row.produces?.length).sort(byLevel);
+  const common = build({ id: 'common', name: 'Common', rows: temples, tier: 'C',
+    owner: designs.races?.find(d => d.id === 'common') });
+  if (common.buildings.length || common.units.length) {
+    common.icon ??= common.buildings[0]?.icon;
+    races.push(common);
+  }
   return { races, warnings };
 }
 

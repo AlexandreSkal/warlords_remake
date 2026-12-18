@@ -1,7 +1,7 @@
 ---
 id: T092
 title: Group shared temple units under a Common race in the Hub
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T092-common-race
@@ -44,11 +44,27 @@ race called Common.
 
 ## Acceptance checks
 
-- [ ] Catalog test fails before and passes after: no Archon in Humans, Common
+- [x] Catalog test fails before and passes after: no Archon in Humans, Common
       holds Celestial Temple training Archon.
-- [ ] Navigation lists Common when reference races exist.
-- [ ] `npm test` in `hub/` passes.
+- [x] Navigation lists Common when reference races exist.
+- [x] `npm test` in `hub/` passes.
 
 ## Implementer report
 
+- Changed: `hub/server/catalog.js` (shared build helper, Common race),
+  `hub/server/navigation.js` (lists Common), `hub/public/pages/races.js`
+  ("Common buildings" heading), tests in `hub/test/catalog.test.js` and
+  `hub/test/navigation.test.js`.
+- Before: the new catalog test failed (`['humans','daemons']` without
+  `common`); the navigation test failed without Common.
+- After: `npm test` in `hub/` passes 120 of 120.
+- Real data: Archon left all twelve races. Dragon stays only where the race
+  Eyrie trains it; Daemon stays in Daemons (trained at their own building).
+  Common holds Celestial, Dragon, Elemental and Infernal Temples and 15
+  units, with no unresolved recruit warnings. `/races/common/buildings`
+  served 200 on a temporary Hub at port 5199.
+
 ## Review
+
+Claude session opened by the owner; Claude reviewed its own work with
+critic-ui and critic-data as checklists. No independent reviewer ran.

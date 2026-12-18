@@ -11,6 +11,7 @@ test('navigation keeps reference order, design names and additional designs', as
   const { navigationRaces } = await import('../server/navigation.js');
   const designs = [{id:'other', name:'Other'}, {id:'high-elves', name:'Elves', draft:true}];
   assert.deepEqual(await navigationRaces(root, designs), [
-    {id:'high-elves', name:'Elves'}, {id:'humans', name:'Humans'}, {id:'other', name:'Other'}
+    {id:'high-elves', name:'Elves'}, {id:'humans', name:'Humans'}, {id:'common', name:'Common'},
+    {id:'other', name:'Other'}
   ]);
 });

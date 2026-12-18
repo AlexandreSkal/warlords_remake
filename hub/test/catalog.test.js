@@ -13,3 +13,32 @@ test('Minotaurs share upgraded Eyrie training and report unresolved recruits', a
   assert.deepEqual(races[0].units.map(unit => unit.trainedAt), [['bae0'],['bae0'],['bae0']]);
   assert.match(warnings[0].message, /Minotaurs.*Eyrie.*Unknown/);
 });
+
+test('units every race shares move to a Common race with their temples', async () => {
+  const { catalog } = await import('../server/catalog.js');
+  const all = ['Humans', 'Daemons'];
+  const trees = all.map(race => ({ race, buildings: [] }));
+  const buildings = [
+    { name: 'Eyrie', code: 'BAE2', level: 0, races: ['Daemons'], produces: ['Dragon'] },
+    { name: 'Celestial Temple', code: 'BTCE', level: 0, races: [], produces: ['Archon'] },
+    { name: 'Infernal Temple', code: 'BTIN', level: 0, races: [], produces: ['Daemon', 'Quasit'] },
+    { name: 'Gold Mine', code: 'BRG0', level: 0, races: [] },
+  ];
+  const units = [
+    { name: 'Archon', code: 'AAAR', races: all },
+    { name: 'Daemon', code: 'AADE', races: all },
+    { name: 'Dragon', code: 'AADR', races: all },
+    { name: 'Quasit', code: 'AVBX', races: ['Daemons'] },
+  ];
+  const { races } = catalog(trees, buildings, units);
+  const byId = Object.fromEntries(races.map(race => [race.id, race]));
+  assert.deepEqual(races.map(race => race.id), ['humans', 'daemons', 'common']);
+  assert.deepEqual(byId.humans.units.map(unit => unit.name), []);
+  assert.deepEqual(byId.daemons.units.map(unit => unit.name), ['Quasit', 'Dragon']);
+  const common = byId.common;
+  assert.equal(common.name, 'Common');
+  assert.deepEqual(common.buildings.map(b => [b.name, b.tier, b.trains]),
+    [['Celestial Temple', 'C', ['aaar']], ['Infernal Temple', 'C', ['aade', 'avbx']]]);
+  assert.deepEqual(common.units.map(unit => [unit.name, unit.trainedAt]).sort(),
+    [['Archon', ['btce']], ['Daemon', ['btin']], ['Dragon', []], ['Quasit', ['btin']]]);
+});

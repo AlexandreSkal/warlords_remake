@@ -26,7 +26,7 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085-T087, T089-T090.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085-T087, T089-T090, T092.
   T091 and T084 are ready (trade at the WBC2 rate, 50%). T088 awaits T084.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
@@ -36,6 +36,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T092 | Hub Common race: temples and the units every race shares (Archon, Daemon, Dragon) leave the race rosters. |
 | 5b519c3 | T090 Mine conversion feedback shows observed rebuild time, including under fog. |
 | 0a761ed | T089 Ground placement beneath fliers, cumulative wall costs and integer spacing. |
 | 816e2c4 | T086 Dry mine income, resource caps, attacks, rebuilding and remembered mine state. |

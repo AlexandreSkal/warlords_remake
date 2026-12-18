@@ -44,7 +44,7 @@ export function recordCard(race, kind, record) {
   return el('article', { class: 'card catalog-record' },
     icon(record), el('h3', {}, link(record.name, path + kind + '/' + record.id)),
     record.notes && el('p', {}, record.notes),
-    building ? el('div', {}, 'Tier ' + record.tier, record.levels.map(level => {
+    building ? el('div', {}, record.tier === 'C' ? 'Common' : 'Tier ' + record.tier, record.levels.map(level => {
       const cost = Object.entries(level.cost).filter(([,v]) => v != null).map(([k,v]) => v + ' ' + k);
       return el('p', {}, 'Level ' + level.level + ' · ' + (cost.join(', ') || 'Cost unavailable'), ' ', reference(level.code));
     })) : el('div', {}, el('p', {}, stats.map(k => k + ' ' + record[k]).join(' · ')), reference(record.code)),
@@ -61,7 +61,7 @@ export function catalogGrid(race, kind) {
   if (kind === 'units') return grid(race.units);
   const tiers = [...new Set(race.buildings.map(b => String(b.tier)))].sort();
   return el('div', {}, tiers.map(tier => el('section', {},
-    el('h2', {}, ({ T: 'Towers', W: 'Walls' })[tier] ?? 'Tier ' + tier),
+    el('h2', {}, ({ T: 'Towers', W: 'Walls', C: 'Common buildings' })[tier] ?? 'Tier ' + tier),
     grid(race.buildings.filter(b => String(b.tier) === tier)))));
 }
 
