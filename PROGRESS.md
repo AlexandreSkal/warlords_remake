@@ -26,8 +26,8 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T087, T089-T092.
-  T088 and T093-T095 are with a manual Claude session (owner, 2026-12-17).
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T092.
+  T093-T096 are with a manual Claude session (owner, 2026-12-17).
   Queued for Codex: T093 map 216x216, T094 Common temples, T095 building conversion.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
@@ -128,10 +128,10 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 Use the existing worktrees and branches:
 
-1. **T088** Special abilities after T084.
-2. **T093** Map three times wider, 40+ more mines, sites for the temples.
-3. **T094** Common temples converted like mines; train dragons, angels, demons, elementals.
-4. **T095** Convert enemy buildings; only own-race buildings work.
+1. **T093** Map three times wider, 40+ more mines, sites for the temples.
+2. **T094** Common temples converted like mines; train dragons, angels, demons, elementals.
+3. **T095** Convert enemy buildings; only own-race buildings work.
+4. **T096** Remaining Human spells and the Sirian explosion (split from T088).
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 
