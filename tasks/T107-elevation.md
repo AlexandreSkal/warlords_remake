@@ -1,7 +1,7 @@
 ---
 id: T107
 title: Elevation: three heights, slope speed and high-ground shots
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T107-elevation
@@ -101,3 +101,5 @@ cannot sit across levels by convention only (generator asserts, loader does
 not check); hills do not block sight.
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran.
