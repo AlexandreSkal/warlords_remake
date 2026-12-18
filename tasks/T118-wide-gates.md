@@ -1,7 +1,7 @@
 ---
 id: T118
 title: Four-cell gates that turn with the wall, AoE2 style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T118-wide-gates
@@ -132,3 +132,9 @@ Gaps:
 - Red AI still neither builds gates nor breaches walls on purpose.
 
 ## Review
+
+Claude coordinator review, 2026-12-18: re-ran `make -C simulation test`
+(pass, peak tick 5.68 ms) and `game/verify.sh` (pass) in the worktree; read
+the report. Gaps accepted for now and reported to the owner (gate keeps one
+wall section's 600 hits for 4 cells; selection only near the gate centre; red
+AI builds no gates). No independent reviewer ran.
