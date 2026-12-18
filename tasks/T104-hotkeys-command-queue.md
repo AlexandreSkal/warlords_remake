@@ -1,7 +1,7 @@
 ---
 id: T104
 title: Actions on F1-F9, mixed groups and a Shift queue for every command
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T104-hotkeys-command-queue
@@ -110,3 +110,5 @@ Gaps and decisions for the owner:
   tests at 960x540.
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran.
