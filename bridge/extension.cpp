@@ -43,6 +43,8 @@ protected:
         ClassDB::bind_method(D_METHOD("trade","from","to","amount"), &WarlordsSimulation::trade);
         ClassDB::bind_method(D_METHOD("wall_line","x1","z1","x2","z2"), &WarlordsSimulation::wall_line);
         ClassDB::bind_method(D_METHOD("build_wall","ids","x1","z1","x2","z2","queued"), &WarlordsSimulation::build_wall);
+        ClassDB::bind_method(D_METHOD("lock_gate","id","locked"), &WarlordsSimulation::lock_gate);
+        ClassDB::bind_method(D_METHOD("gates"), &WarlordsSimulation::gates);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
         ClassDB::bind_method(D_METHOD("build_refusal", "builder", "kind", "x", "z"), &WarlordsSimulation::build_refusal);
@@ -186,9 +188,9 @@ public:
         Dictionary result;
         for (const auto& type : human_buildings) {
             Dictionary entry;
-            entry["price"] = price(type.price);
+            entry["price"] = price(world.catalog().rules.price(type.kind));
             entry["palace"] = type.palace;
-            entry["ticks"] = type.ticks;
+            entry["ticks"] = world.catalog().rules.ticks(type.kind);
             // Footprint in cells and half its side in world units (T106).
             entry["cells"] = world.catalog().rules.footprint(type.kind);
             entry["radius"] = world.catalog().rules.footprint(type.kind)*nav::cell/200.0;
@@ -422,6 +424,33 @@ public:
     }
     int build_wall(const Array& ids, int x1, int z1, int x2, int z2, bool queued) {
         return world.build_wall(selected(ids),x1,z1,x2,z2,queued);
+    }
+
+    bool lock_gate(int id, bool locked) { return world.lock_gate(id,locked); }
+    // Gates the player sees (T114): id to [state, along_x, locked]. The state is
+    // "open", "closed" or "locked"; along_x is true when the wall it stands
+    // in runs along x (a section beside it at the same z), as the door does;
+    // locked is the owner's order, which waits for the gate to empty.
+    Dictionary gates() const {
+        Dictionary result;
+        const auto& rules = world.catalog().rules;
+        for (const auto& e : world.snapshot()) {
+            if (e.type != "gate" || (e.stats.team != 1 && world.sight(1,{int(e.x100),int(e.z100)}) != Sight::Visible)) continue;
+            const int64_t half = rules.footprint("gate")*nav::cell/2;
+            bool beside_x = false, beside_z = false;
+            for (const auto& other : world.snapshot()) {
+                if (other.id == e.id || (other.type != "wall" && other.type != "gate")) continue;
+                const int64_t reach = half + rules.footprint(other.type)*nav::cell/2;
+                const int64_t dx = std::abs(other.x100-e.x100), dz = std::abs(other.z100-e.z100);
+                beside_x |= dx == reach && dz < reach;
+                beside_z |= dz == reach && dx < reach;
+            }
+            const String state = world.gate_state(e.id) == "open" && e.stats.team == 1 ? "open" :
+                                 world.gate_state(e.id) == "locked" ? "locked" : "closed";
+            const auto site = world.sites().find(e.id);
+            result[e.id] = Array::make(state,beside_x || !beside_z,e.stats.team == 1 && site != world.sites().end() && site->second.locked);
+        }
+        return result;
     }
 
     bool attack(int id, int victim) { return world.attack(id,victim); }
