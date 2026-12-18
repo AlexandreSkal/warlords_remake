@@ -96,6 +96,8 @@ struct Site {
     std::string race = "Human"; // Only its own race can use it
     std::string studying;     // Research under way, by code
     int study_left = 0;
+    std::vector<Role> cycle;  // Types on repeat, in the order marked (T113)
+    size_t cycle_next = 0;    // Place after the last trained, taken modulo the cycle size
     int queued() const { return int(queue.size()); }
 };
 
@@ -317,11 +319,15 @@ class World {
                 }
                 continue;
             }
-            if (!site.queued()) continue;
+            if (!site.queued()) {
+                feed(id);
+                continue;
+            }
             if (site.remaining) --site.remaining;
             if (!site.remaining && spawn_recruit(*find(id),site.queue.front())) {
                 site.queue.pop_front();
                 if (site.queued()) site.remaining = recruit_type(site.queue.front(),find(id)->type)->ticks;
+                else feed(id);
             }
         }
     }
@@ -461,6 +467,8 @@ class World {
         }
         site.crew.clear();
         site.queue.clear();
+        site.cycle.clear();
+        site.cycle_next = 0;
         site.remaining = site.upgrading = site.study_left = site.target = 0;
         site.studying.clear();
         site.rally.reset();
@@ -1405,16 +1413,65 @@ public:
         return buildings.contains(id) && (temple(find(id)->type) || buildings.at(id).race == race_of(team_of(id)));
     }
 
+    // Technical limit of one building's queue (T113). Units on repeat are
+    // not counted: the cycle adds one when the queue runs empty.
+    static constexpr int max_queue = 99;
+
+    // Paid when it joins the queue; unqueue gives the price back.
     bool recruit(int id, Role role, int team = 1) {
         const auto* type = buildings.contains(id) ? recruit_type(role,find(id)->type) : nullptr;
         if (result != "playing" || !type || find(id)->stats.team != team || !usable(id) || next_id > INT32_MAX) return false;
         auto& site = buildings.at(id);
-        if (site.upgrading || !site.studying.empty() || conversions.contains(id) || site.construction || site.queued() >= 5 || site.level < type->level || !affords(type->price,team) ||
-            !missing(*type,team,0).empty()) return false;
+        if (site.upgrading || !site.studying.empty() || conversions.contains(id) || site.construction || site.queued() >= max_queue ||
+            site.level < type->level || !affords(type->price,team) || !missing(*type,team,0).empty()) return false;
         pay(type->price,team);
         if (!site.queued()) site.remaining = type->ticks;
         site.queue.push_back(role);
         return true;
+    }
+
+    // Takes the unit at this place of the queue out, price back. The first
+    // is the one in training: the next starts from scratch.
+    bool unqueue(int id, int index, int team = 1) {
+        if (result != "playing" || !buildings.contains(id) || team_of(id) != team) return false;
+        auto& site = buildings.at(id);
+        if (index < 0 || index >= site.queued()) return false;
+        refund(recruit_type(site.queue[index],find(id)->type)->price,team);
+        site.queue.erase(site.queue.begin()+index);
+        if (!index) site.remaining = site.queued() ? recruit_type(site.queue.front(),find(id)->type)->ticks : 0;
+        return true;
+    }
+
+    // Marks a type of this building as repeating, or clears it (T113).
+    bool toggle_repeat(int id, Role role, int team = 1) {
+        if (result != "playing" || !buildings.contains(id) || team_of(id) != team || !usable(id) ||
+            !recruit_type(role,find(id)->type)) return false;
+        auto& site = buildings.at(id);
+        auto found = std::find(site.cycle.begin(),site.cycle.end(),role);
+        if (found == site.cycle.end()) {
+            site.cycle.push_back(role);
+            return true;
+        }
+        if (size_t(found-site.cycle.begin()) < site.cycle_next) --site.cycle_next;
+        site.cycle.erase(found);
+        if (site.cycle.empty()) site.cycle_next = 0;
+        return true;
+    }
+    const std::vector<Role>& repeating(int id) const { return buildings.at(id).cycle; }
+
+    // An idle building trains the next type of its cycle, paid as it starts.
+    // Short of resources it waits for that type; one it can no longer train
+    // (a lost requirement, a second unique unit) is passed over.
+    void feed(int id) {
+        auto& site = buildings.at(id);
+        const int team = team_of(id);
+        for (size_t n=0; n<site.cycle.size(); ++n) {
+            const size_t k = (site.cycle_next+n) % site.cycle.size();
+            const auto* type = recruit_type(site.cycle[k],find(id)->type);
+            if (!missing(*type,team,0).empty() || site.level < type->level) continue;
+            if (recruit(id,site.cycle[k],team)) site.cycle_next = k+1;
+            return;
+        }
     }
 
     // Ticks the work under way in a building takes from start to end.
@@ -1488,6 +1545,9 @@ private:
         wallet["metal"] -= price.metal;
         wallet["crystal"] -= price.crystal;
         wallet["stone"] -= price.stone;
+    }
+    void refund(const Price& price, int team) {
+        pay({-price.gold,-price.metal,-price.crystal,-price.stone},team);
     }
 
 public:

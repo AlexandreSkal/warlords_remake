@@ -34,6 +34,7 @@ var page_button: Button
 var repair_button: Button
 var targeting_repair = false
 var shift_held := false # Shift on the key that ran the current action
+var ctrl_held := false  # Ctrl on the key that ran the current action (repeat, T113)
 var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
 var unload_button: Button
@@ -108,9 +109,17 @@ func _ready():
 	for entry in map.sim.recruits():
 		if not recruits.has(entry.site):
 			recruits[entry.site] = []
-		entry.label = "%s\n" % entry.role
 		entry.button = action_button(footer,"",recruit.bind(entry.role))
+		entry.button.add_theme_constant_override("icon_max_width",16)
 		recruits[entry.site].append(entry)
+	for i in dock.QUEUE_SHOWN:
+		var slot = action_button(dock.queue_row,"",queue_hint)
+		slot.add_theme_font_size_override("font_size",11)
+		slot.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		slot.tooltip_text = "Right-click to remove it, price back  ·  Backspace removes the last"
+		slot.gui_input.connect(queue_click.bind(i))
+		dock.queue_row.move_child(slot,i)
+		dock.queue_slots.append(slot)
 	studies = map.sim.researches()
 	for i in RESEARCH_SLOTS:
 		study_buttons.append(action_button(footer,"",study.bind(i)))
@@ -333,14 +342,20 @@ func action_button(row, title, action):
 func queued() -> bool:
 	return shift_held or Input.is_key_pressed(KEY_SHIFT)
 
+# Whether a recruit action marks its type as repeating instead (Ctrl, T113).
+func repeating() -> bool:
+	return ctrl_held or Input.is_key_pressed(KEY_CTRL)
+
 # F1 to F9 run the actions shown on the current page, as a click would.
-func hotkey(index: int, shift := false):
+func hotkey(index: int, shift := false, ctrl := false):
 	if index >= hotkeys.size():
 		status.text = "No action on F%d" % (index+1)
 		return
 	shift_held = shift
+	ctrl_held = ctrl
 	hotkeys[index].get_meta("action").call()
 	shift_held = false
+	ctrl_held = false
 
 func next_page():
 	page = (page+1) % maxi(1,pages)
@@ -508,12 +523,16 @@ func handle(event):
 			tactical(event.keycode)
 			return true
 		if event.keycode >= KEY_F1 and event.keycode <= KEY_F9:
-			hotkey(event.keycode-KEY_F1,event.shift_pressed)
+			hotkey(event.keycode-KEY_F1,event.shift_pressed,event.ctrl_pressed)
 			return true
 		match event.keycode:
 			KEY_TAB:
 				next_page()
 				return true
+			KEY_BACKSPACE:
+				if focus:
+					dequeue(map.sim.production(focus).size()-1)
+					return true
 			KEY_T: target_mine()
 			KEY_PERIOD: next_idle()
 			KEY_ESCAPE:
@@ -622,15 +641,20 @@ func update_sites():
 		# With Shift held the Hero may queue a conversion for where it will be.
 		convert_button.disabled = (busy or count == 0) and not (hero() and Input.is_key_pressed(KEY_SHIFT))
 		label(convert_button,"Converting  ·  %d%%" % map.sim.conversion(claimer) if busy else "Convert\n%d in reach" % count)
+	var line = map.sim.production(focus) if kind else []
+	var cycle = map.sim.repeating(focus) if kind else []
 	for site in recruits:
 		for row in recruits[site]:
 			row.button.visible = kind == site
 			if kind == site:
 				var lack = map.sim.missing(row.role,focus)
 				var work = sites[focus]
-				label(row.button,row.label + (lack if lack else cost(row.price)))
-				row.button.tooltip_text = "Requires " + lack if lack else ""
-				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= 5 or work[4] > 0 or map.sim.converting(focus)
+				var count = line.count(row.role)
+				label(row.button,"%s%s\n%s" % [row.role,"  ×%d" % count if count else "",lack if lack else cost(row.price)])
+				row.button.icon = dock.loop_texture if row.role in cycle else null
+				row.button.tooltip_text = ("Requires %s\n" % lack if lack else "") + "Ctrl+click or Ctrl+its key: repeat it"
+				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= map.sim.max_queue() or work[4] > 0 or map.sim.converting(focus)
+	update_queue(line,cycle,sites)
 	update_studies(kind,sites)
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
@@ -665,6 +689,8 @@ func update_sites():
 		if sites[id][1] > 0:
 			var progress = "%d%%" % percent(sites[id][2],sites[id][5]) if sites[id][2] else "Exit blocked"
 			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
+		elif focus == id and not cycle.is_empty() and not ticks and not remaining:
+			badge.text += "  ·  Repeat waits for resources"
 		if ticks:
 			badge.text += "  %d%%" % percent(ticks,sites[id][5])
 	number_actions()
@@ -949,6 +975,38 @@ func upgrade():
 		status.text = "Upgrade started" if map.sim.upgrade(focus) else "Insufficient resources"
 	refresh()
 
+# The queue of the selected building, first six, and its repeat cycle (T113).
+func update_queue(line, cycle, sites):
+	dock.queue_row.visible = focus != 0 and not (line.is_empty() and cycle.is_empty())
+	for i in dock.QUEUE_SHOWN:
+		var slot = dock.queue_slots[i]
+		slot.visible = i < line.size()
+		if slot.visible:
+			var work = sites[focus]
+			slot.text = " %s%s " % [line[i],"  %d%%" % percent(work[2],work[5]) if i == 0 and work[2] else ""]
+	dock.queue_more.visible = line.size() > dock.QUEUE_SHOWN
+	dock.queue_more.text = "+%d" % (line.size()-dock.QUEUE_SHOWN)
+	dock.cycle_icon.visible = not cycle.is_empty()
+	dock.cycle_text.visible = not cycle.is_empty()
+	dock.cycle_text.text = "Repeat  " + " → ".join(cycle)
+	dock.cycle_text.tooltip_text = "Trained in this order when the queue runs empty, each paid as it starts"
+
+func queue_hint():
+	status.text = "Right-click a queued unit to remove it  ·  Backspace removes the last"
+
+func queue_click(event, index):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		dequeue(index)
+
+# Takes a queued unit out of the selected building; its price comes back.
+func dequeue(index):
+	var line = map.sim.production(focus) if focus else []
+	if index < 0 or index >= line.size():
+		status.text = "Nothing queued"
+	elif map.sim.unqueue(focus,index):
+		status.text = "%s removed from the queue  ·  Price returned" % line[index]
+	refresh()
+
 func recruit(role):
 	var site = ""
 	var price = {}
@@ -961,14 +1019,22 @@ func recruit(role):
 	if focused_kind() != site:
 		status.text = "Select your " + site.capitalize()
 		return
+	if repeating():
+		if map.sim.toggle_repeat(focus,role):
+			var on = role in map.sim.repeating(focus)
+			status.text = ("%s on repeat" if on else "%s off repeat  ·  Stops after the unit under way") % role
+		else:
+			status.text = "Cannot repeat " + role
+		refresh()
+		return
 	var work = map.sim.sites()[focus]
 	var lack = map.sim.missing(role,focus)
 	if work[4]:
 		status.text = site.capitalize() + " upgrading"
 	elif work[0]:
 		status.text = "Construction in progress"
-	elif work[1] >= 5:
-		status.text = "Queue full"
+	elif work[1] >= map.sim.max_queue():
+		status.text = "Queue full  ·  %d units" % work[1]
 	elif lack:
 		status.text = lack if lack.begins_with("Only") else "%s requires %s" % [role,lack]
 	elif affordable(price) and map.sim.recruit(focus,role):

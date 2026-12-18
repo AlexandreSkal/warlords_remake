@@ -56,6 +56,7 @@ func _initialize():
 		await exercise_mixed(scene,mouse)
 		await exercise_queue(scene,mouse)
 		await exercise_repair(scene,mouse)
+		await exercise_production(scene,mouse)
 		load_rich(scene,{"stone":120})
 		click(MOUSE_BUTTON_LEFT,at(-3,1))
 		await command(scene,mouse,KEY_TAB) # Page 2: F1 Eyrie, F2 Wall
@@ -623,6 +624,108 @@ func exercise_repair(scene,mouse):
 	scene.advance(40000000)
 	assert(bar.value == bar.max_value and not bar.visible and not scene.sim.repairing(1))
 	assert(scene.sim.economy().gold == gold)
+
+# T113: twelve Pikemen in one queue, one taken out by right-click on its slot
+# or by Backspace; White, Red and Black Mage on repeat by Ctrl + their key or
+# Ctrl + click come out W, R, B, W, R, B; repeat off stops after the one under way.
+func exercise_production(scene,mouse):
+	scene.reset()
+	var data = {"version":1,"deposits":[],
+		"resources":{"gold":20000,"stone":20000,"metal":20000,"crystal":20000},"entities":[
+		{"id":1,"type":"unit","name":"Peasant","tick":1,"x":-14,"z":0},
+		{"id":6,"type":"palace","tick":1,"x":-20,"z":0,"team":1}]}
+	var problem = scene.sim.reset(JSON.stringify(data))
+	assert(problem == "", str(problem))
+	scene.economy.restart()
+	scene.advance(50000)
+	for level in 4:
+		assert(scene.sim.upgrade(6))
+		scene.advance(17000000)
+	assert(scene.sim.level() == 5)
+	var sites = {}
+	for row in [["barracks",-200,-800],["library",-200,800]]:
+		assert(scene.sim.build(1,row[0],row[1],row[2]), "Cannot build " + row[0])
+		scene.advance(25000000)
+		sites[row[0]] = scene.sim.snapshot().filter(func(e): return e[1] == row[0])[0][0]
+		assert(scene.sim.sites()[sites[row[0]]][0] == 0, "Unfinished " + row[0])
+		assert(scene.sim.rally(sites[row[0]],1500,row[2]))
+	# Twelve Pikemen, no cap of five. Six slots show, a counter the rest.
+	click(MOUSE_BUTTON_LEFT,at(-2,-8))
+	assert(scene.economy.focus == sites.barracks)
+	for i in 12:
+		await command(scene,mouse,KEY_F1)
+	assert(scene.sim.sites()[sites.barracks][1] == 12)
+	var pike = scene.economy.recruits.barracks[0].button
+	assert(pike.get_meta("body").begins_with("Pikeman  ×12"), pike.get_meta("body"))
+	assert(scene.economy.dock.queue_row.is_visible_in_tree())
+	assert(scene.economy.dock.queue_slots.all(func(slot): return slot.visible))
+	assert(scene.economy.dock.queue_more.text == "+6")
+	await process_frame
+	var frame = scene.economy.dock.get_parent().get_global_rect().grow(1)
+	for part in scene.economy.dock.queue_slots + [scene.economy.dock.queue_more,pike]:
+		assert(frame.encloses(part.get_global_rect()), "Outside the panel: " + str(part.get_global_rect()))
+	var metal = scene.sim.economy().metal
+	if mouse:
+		var slot = scene.economy.dock.queue_slots[2]
+		await process_frame
+		click(MOUSE_BUTTON_RIGHT,slot.get_global_rect().get_center())
+	else:
+		key(KEY_BACKSPACE)
+	scene.advance(50000)
+	assert(scene.sim.sites()[sites.barracks][1] == 11)
+	assert(scene.sim.economy().metal == metal+40)
+	assert(scene.economy.status.text.begins_with("Pikeman removed"), scene.economy.status.text)
+	scene.advance(31000000)
+	assert(blue(scene,"Pikeman").size() == 11)
+	assert(not scene.economy.dock.queue_row.is_visible_in_tree())
+	# White, Red and Black on repeat, in the order marked.
+	click(MOUSE_BUTTON_LEFT,at(-2,8))
+	assert(scene.economy.focus == sites.library)
+	for code in [KEY_F1,KEY_F2,KEY_F3]:
+		await with_ctrl(scene,mouse,code)
+	assert(scene.economy.status.text == "Black Mage on repeat", scene.economy.status.text)
+	assert(scene.sim.repeating(sites.library) == ["White Mage","Red Mage","Black Mage"])
+	assert(scene.economy.recruits.library.all(func(row): return row.button.icon != null))
+	assert(scene.economy.dock.cycle_text.is_visible_in_tree())
+	assert(scene.economy.dock.cycle_text.text.contains("White Mage → Red Mage → Black Mage"))
+	scene.advance(97000000)
+	assert(mages(scene) == ["White Mage","Red Mage","Black Mage","White Mage","Red Mage","Black Mage"], str(mages(scene)))
+	# Repeat off for all three: the White Mage under way is the last.
+	for code in [KEY_F1,KEY_F2,KEY_F3]:
+		await with_ctrl(scene,mouse,code)
+	assert(scene.economy.status.text.begins_with("Black Mage off repeat"), scene.economy.status.text)
+	assert(scene.sim.repeating(sites.library).is_empty() and scene.sim.sites()[sites.library][1] == 1)
+	assert(scene.economy.recruits.library.all(func(row): return row.button.icon == null))
+	scene.advance(34000000)
+	assert(mages(scene).size() == 7 and mages(scene).back() == "White Mage")
+	assert(scene.sim.sites()[sites.library][1] == 0)
+
+# Blue mages in the order they were trained.
+func mages(scene):
+	var rows = scene.sim.snapshot().filter(func(row): return row[4] == 1 and row[7].ends_with("Mage"))
+	rows.sort_custom(func(a, b): return a[0] < b[0])
+	return rows.map(func(row): return row[7])
+
+# A command with Ctrl held: its key with Ctrl, or a click on its button.
+func with_ctrl(scene,mouse,code):
+	if not mouse:
+		for down in [true,false]:
+			var event = InputEventKey.new()
+			event.keycode = code
+			event.ctrl_pressed = true
+			event.pressed = down
+			root.push_input(event,true)
+		return
+	hold_key(KEY_CTRL,true)
+	await command(scene,mouse,code)
+	hold_key(KEY_CTRL,false)
+
+func hold_key(code, down):
+	var event = InputEventKey.new()
+	event.keycode = code
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 func shift_click(button, point):
 	for down in [true,false]:

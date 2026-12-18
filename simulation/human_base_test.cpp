@@ -1,6 +1,7 @@
 #include "world.hpp"
 #include <cassert>
 #include <set>
+#include <vector>
 
 static void run(World& w, int ticks) {
     while (ticks-- > 0) w.step();
@@ -151,7 +152,6 @@ static void queue() {
     auto w = base();
     const int barracks = raise(w,"barracks",700,0);
     for (int i=0; i<5; ++i) assert(w.recruit(barracks,Role::Pikeman));
-    assert(!w.recruit(barracks,Role::Pikeman));
     run(w,53*5);
     assert(!w.sites().at(barracks).queued());
     World poor;
@@ -161,6 +161,88 @@ static void queue() {
     assert(!poor.recruit(1,Role::Peasant));
     poor.credit("gold",1);
     assert(poor.recruit(1,Role::Peasant) && !poor.recruit(1,Role::Peasant) && poor.balance("gold")==0);
+}
+
+// The units a building turns out, in order, over some ticks.
+static std::vector<Role> output(World& w, int ticks) {
+    std::vector<Role> roles;
+    int last = newest(w);
+    while (ticks-- > 0) {
+        w.step();
+        for (const auto& e : w.snapshot())
+            if (e.id > last && e.type == "unit") roles.push_back(e.stats.role);
+        last = std::max(last,newest(w));
+    }
+    return roles;
+}
+
+// T113: no five-unit cap, only the technical limit World::max_queue.
+static void long_queue() {
+    auto w = base();
+    const int barracks = raise(w,"barracks",700,0);
+    assert(w.rally(barracks,700,2500));
+    const int metal = w.balance("metal");
+    for (int i=0; i<12; ++i) assert(w.recruit(barracks,Role::Pikeman));
+    assert(w.sites().at(barracks).queued()==12 && metal-w.balance("metal")==12*40);
+    assert(output(w,53*12+40)==std::vector<Role>(12,Role::Pikeman));
+    for (int i=0; i<World::max_queue; ++i) assert(w.recruit(barracks,Role::Pikeman));
+    assert(!w.recruit(barracks,Role::Pikeman) && w.sites().at(barracks).queued()==World::max_queue);
+    // Taking a unit out of the queue gives its price back.
+    const int before = w.balance("metal");
+    assert(w.unqueue(barracks,5) && w.balance("metal")==before+40);
+    assert(w.sites().at(barracks).queued()==World::max_queue-1);
+    assert(!w.unqueue(barracks,World::max_queue) && !w.unqueue(barracks,0,2) && !w.unqueue(1,0));
+    // Taking out the one in training starts the next from scratch.
+    run(w,10);
+    assert(w.unqueue(barracks,0) && w.sites().at(barracks).remaining==53);
+}
+
+// T113: White, Red and Black on repeat come out W, R, B, W, R, B; a unit
+// queued by hand goes first; repeat off stops after the unit under way.
+static void repeat_cycle() {
+    auto w = base();
+    grow(w,5);
+    const int library = raise(w,"library",700,0);
+    assert(w.rally(library,700,2500));
+    const Role W = Role::WhiteMage, R = Role::RedMage, B = Role::BlackMage;
+    assert(w.toggle_repeat(library,W) && w.toggle_repeat(library,R) && w.toggle_repeat(library,B));
+    assert(w.repeating(library)==(std::vector<Role>{W,R,B}));
+    assert(!w.toggle_repeat(library,Role::Pikeman) && !w.toggle_repeat(library,W,2));
+    const int crystal = w.balance("crystal");
+    // Paid as each one starts: the first is under way at once.
+    w.step();
+    assert(w.sites().at(library).queued()==1 && crystal-w.balance("crystal")==200);
+    assert(output(w,6*320+30)==(std::vector<Role>{W,R,B,W,R,B}));
+    // A Black Mage queued by hand comes after the White one under way and
+    // before the cycle goes on with Red.
+    assert(w.recruit(library,B));
+    assert(output(w,2*320+20)==(std::vector<Role>{W,B}));
+    // Repeat off for all three: the Red Mage under way is the last.
+    assert(w.toggle_repeat(library,R) && w.toggle_repeat(library,W) && w.toggle_repeat(library,B));
+    assert(w.repeating(library).empty() && w.sites().at(library).queued()==1);
+    assert(output(w,3*320)==std::vector<Role>{R});
+    assert(!w.sites().at(library).queued());
+    // Types marked while the first is under way follow it.
+    assert(w.toggle_repeat(library,W));
+    w.step();
+    assert(w.toggle_repeat(library,R) && w.toggle_repeat(library,B));
+    assert(output(w,3*320)==(std::vector<Role>{W,R,B}));
+    // Short of crystal, the cycle waits for it and keeps its order.
+    World poor = base();
+    grow(poor,5);
+    const int books = raise(poor,"library",700,0);
+    assert(poor.rally(books,700,2500));
+    for (auto kind : {"gold","crystal"}) poor.credit(kind,-poor.balance(kind));
+    assert(poor.toggle_repeat(books,B) && poor.toggle_repeat(books,W));
+    run(poor,50);
+    assert(!poor.sites().at(books).queued());
+    poor.credit("crystal",200);
+    assert(output(poor,400).empty() && !poor.sites().at(books).queued()); // Black needs gold too
+    poor.credit("gold",200);
+    assert(output(poor,340)==std::vector<Role>{B});
+    assert(poor.balance("gold")==0 && poor.balance("crystal")==0);
+    poor.credit("crystal",200);
+    assert(output(poor,340)==std::vector<Role>{W});
 }
 
 // Losing the Cathedral closes the Knight again.
@@ -244,6 +326,8 @@ int main() {
     palace();
     army();
     queue();
+    long_queue();
+    repeat_cycle();
     lost_requirement();
     special_attacks();
     garrison_sizes();

@@ -187,6 +187,13 @@ Reference seconds become 8 ticks per 3, so a Barracks takes 80 ticks.
 recruit(id, role) queues a unit and missing(role) names what a team lacks for
 it. Palace level one is not checked for buildings. level(team) counts finished
 Palaces only.
+A building queues up to World::max_queue (99) units, a technical limit, each
+paid as it joins; unqueue(id, index) takes one out and gives its price back.
+toggle_repeat(id, role) marks a type as repeating (T113): when the queue runs
+empty the building trains the marked types in the order they were marked,
+cycling, each paid as it starts. Short of resources it waits for that type;
+a type it can no longer train is passed over. Units queued by hand go first;
+unmarking stops after the unit under way.
 Splash around Catapult and Titan targets is 150 hundredths, a guess. Terror,
 spells and different walking speeds are not modelled. Run make -C simulation base.
 

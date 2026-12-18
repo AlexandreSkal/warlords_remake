@@ -6,6 +6,31 @@ var life = ProgressBar.new()
 var actions = HBoxContainer.new()
 var tactics = HBoxContainer.new()
 var crest = Control.new()
+# T113: the queue of the selected building and its repeat cycle.
+const QUEUE_SHOWN = 6 # Slots shown; a counter stands for the rest (as in WBC2)
+var queue_row = HBoxContainer.new()
+var queue_slots = []
+var queue_more = Label.new()
+var cycle_icon = TextureRect.new()
+var cycle_text = Label.new()
+var loop_texture: ImageTexture
+
+# A loop arrow, the mark of a type on repeat.
+static func loop_icon() -> ImageTexture:
+	var image = Image.create(16,16,false,Image.FORMAT_RGBA8)
+	var ink = Color("ffd27a")
+	var centre = Vector2(7.5,7.5)
+	for y in 16:
+		for x in 16:
+			var offset = Vector2(x,y) - centre
+			var angle = rad_to_deg(offset.angle())
+			if offset.length() >= 3.6 and offset.length() <= 5.6 and not (angle > -75 and angle < -15):
+				image.set_pixel(x,y,ink)
+	# The arrow head where the ring opens.
+	for row in 4:
+		for x in range(-row,row+1):
+			image.set_pixel(clampi(12+x,0,15),clampi(1+row,0,15),ink)
+	return ImageTexture.create_from_image(image)
 
 static func surface(fill, edge):
 	var box = StyleBoxFlat.new()
@@ -59,9 +84,22 @@ func setup(layer,status):
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stack.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(stack)
-	for row in [actions,tactics]:
+	for row in [actions,queue_row,tactics]:
 		row.add_theme_constant_override("separation",7)
 		stack.add_child(row)
+	loop_texture = loop_icon()
+	queue_row.visible = false
+	queue_more.add_theme_font_size_override("font_size",12)
+	queue_more.modulate = Color("c4d8e0")
+	queue_row.add_child(queue_more)
+	cycle_icon.texture = loop_texture
+	cycle_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	queue_row.add_child(cycle_icon)
+	cycle_text.add_theme_font_size_override("font_size",12)
+	cycle_text.modulate = Color("ffd27a")
+	cycle_text.clip_text = true
+	cycle_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	queue_row.add_child(cycle_text)
 	status.add_theme_font_size_override("font_size",13)
 	status.modulate = Color("bcd1dc")
 	status.clip_text = true
@@ -91,7 +129,7 @@ func describe(units,site,sites,tower := {},crew := 0):
 			heading.text += "  Lv %d" % data[3]
 		details.text = "%d / %d HP" % [hp,maximum]
 		if data[1]:
-			details.text += "  ·  Q %d/5" % data[1]
+			details.text += "  ·  Queue %d" % data[1]
 		if not tower.is_empty():
 			details.text += "  ·  Crew %d/4\nCombat %d  ·  Damage %d" % [crew,tower.combat,tower.damage]
 	elif units.size():
