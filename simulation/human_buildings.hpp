@@ -26,6 +26,9 @@ inline constexpr int palace_body = 202;
 // A Hero's conversion of the mines and enemy buildings in reach; a Palace takes
 // twice as long. For buildings this is a guess: the reference time is unknown.
 inline constexpr int conversion_ticks = 200;
+// Peasants and the Hero repair their own buildings for free, one hit point
+// every repair_ticks each (10 a second). Rate and price are guesses (T104).
+inline constexpr int repair_ticks = 2;
 
 // Conversion radii, in hundredths (owner, T102). A starting Hero reaches the
 // four mines around its start position with a small margin: the farthest is

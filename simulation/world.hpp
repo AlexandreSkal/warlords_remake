@@ -121,6 +121,26 @@ class World {
         boarding.erase(id);
         mine_attacks.erase(id);
         conversions.erase(id);
+        repairs.erase(id);
+    }
+
+    std::map<int,int> repairs; // Peasant or Hero, then the building it mends
+
+    // Repairers next to their building add a hit point every repair_ticks.
+    void mend() {
+        std::erase_if(repairs,[&](const auto& pair) {
+            const auto* site = find(pair.second);
+            if (site && site->hp < site->stats.max_hp && buildings.contains(pair.second)) return false;
+            orders.erase(pair.first);
+            return true;
+        });
+        if (tick_ % repair_ticks) return;
+        for (auto [id,site] : repairs) {
+            auto* building = find(site);
+            if (orders.contains(id) ||
+                nav::distance2(position(*find(id)),position(*building)) > nav::square(body(*building)+108)) continue;
+            building->hp = std::min(building->stats.max_hp,building->hp+1);
+        }
     }
 
     static constexpr size_t tower_places = 4;
@@ -750,7 +770,7 @@ class World {
     void acquire_nearby() {
         for (const auto& unit : active) {
             int id = unit.id;
-            if (!unit.aggressive || mine_attacks.contains(id) || jobs.contains(id) || conversions.contains(id)) continue;
+            if (!unit.aggressive || mine_attacks.contains(id) || jobs.contains(id) || conversions.contains(id) || repairs.contains(id)) continue;
             if (targets.contains(id)) {
                 if (!unit.auto_target || tick_%5 || in_range(unit,*find(targets.at(id)))) continue;
             } else if (orders.contains(id)) continue;
@@ -1427,7 +1447,7 @@ public:
         std::vector<int> ids;
         for (const auto& e : active) {
             if (e.type != "unit" || e.stats.team != team || e.stats.role != Role::Peasant) continue;
-            if (orders.contains(e.id) || mine_attacks.contains(e.id) || jobs.contains(e.id) || targets.contains(e.id)) continue;
+            if (orders.contains(e.id) || mine_attacks.contains(e.id) || jobs.contains(e.id) || targets.contains(e.id) || repairs.contains(e.id)) continue;
             if (std::any_of(buildings.begin(),buildings.end(),
                 [&](const auto& entry) { return entry.second.builder == e.id; })) continue;
             if (std::any_of(tours.begin(),tours.end(),[&](const Tour& tour) { return tour.has(e.id); })) continue;
@@ -1840,6 +1860,49 @@ public:
             buildings.at(site).construction && enqueue(ids,construction_of(site));
     }
 
+    // Every Peasant and Hero among the ids repairs the building (T104).
+    bool repair_group(const std::vector<int>& ids, int site, int team = 1) {
+        return builder_among(ids,team) && damaged(site,team) && begin(ids,{Command::Repair,position(*find(site)),false,site});
+    }
+
+    bool queue_repair(const std::vector<int>& ids, int site, int team = 1) {
+        return builder_among(ids,team) && damaged(site,team) && enqueue(ids,{Command::Repair,position(*find(site)),false,site});
+    }
+
+    bool repairing(int id) const { return repairs.contains(id); }
+
+    // One mage of the spell's type casts it: the closest to the target that
+    // can. Returns its id, or 0 when nobody could. The others keep their orders.
+    int cast_one(const std::vector<int>& ids, const std::string& code, nav::Point target, int team = 1) {
+        const auto* spell = spell_type(code);
+        if (!spell) return 0;
+        std::vector<std::pair<int64_t,int>> casters;
+        for (int id : ids)
+            if (const auto* e = find(id); e && e->type == "unit" && e->stats.role == spell->caster && e->stats.team == team)
+                casters.emplace_back(nav::distance2(position(*e),target),id);
+        std::sort(casters.begin(),casters.end());
+        for (auto [distance,id] : casters)
+            if (cast(id,code,team)) return id;
+        return 0;
+    }
+
+    // Cast where the orders ahead end, or at the target without any.
+    bool queue_cast(const std::vector<int>& ids, const std::string& code, int x, int z, int team = 1) {
+        const auto* spell = spell_type(code);
+        if (!spell || std::none_of(ids.begin(),ids.end(),[&](int id) {
+            const auto* e = find(id);
+            return e && e->type == "unit" && e->stats.team == team && e->stats.role == spell->caster;
+        })) return false;
+        return enqueue(ids,{Command::Cast,last_goal(ids,{x,z}),false,int(spell-human_spells)});
+    }
+
+    // Convert whatever is in reach where the orders ahead end.
+    bool queue_convert_here(const std::vector<int>& ids, int team = 1) {
+        if (std::none_of(ids.begin(),ids.end(),[&](int id) { return hero(id,team); })) return false;
+        const auto* first = find(ids.front());
+        return enqueue(ids,{Command::Convert,last_goal(ids,position(*first)),false,-1});
+    }
+
     // The site is placed and paid for now. A Peasant starts it in its turn.
     bool queue_build(const std::vector<int>& ids, const std::string& kind, int x, int z, int team = 1) {
         int site = place(builder_among(ids,team),kind,x,z,team);
@@ -1899,12 +1962,12 @@ public:
     }
 
 private:
-    enum class Command { Move, Construct, Gather, Attack, Garrison, Convert, Raze };
+    enum class Command { Move, Construct, Gather, Attack, Garrison, Convert, Raze, Cast, Repair };
     struct Stop {
         Command command;
         nav::Point goal;
         bool column = false; // Move
-        int subject = 0;     // Site or tower id, mine index or victim id
+        int subject = 0;     // Site or tower id, mine index, victim id or spell index
     };
 
     // Orders a group carries out in turn. The first stop is the one under way.
@@ -1917,6 +1980,13 @@ private:
         bool has(int id) const { return std::find(ids.begin(),ids.end(),id) != ids.end(); }
     };
     std::vector<Tour> tours;
+
+    // Where the last order ahead of these units ends, or the fallback.
+    nav::Point last_goal(const std::vector<int>& ids, nav::Point fallback) const {
+        for (const auto& tour : tours)
+            if (std::any_of(ids.begin(),ids.end(),[&](int id) { return tour.has(id); })) return tour.stops.back().goal;
+        return fallback;
+    }
 
     void leave_tour(int id) {
         for (auto& tour : tours) std::erase(tour.ids,id);
@@ -1984,6 +2054,10 @@ private:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return enter(id,stop.subject); });
         case Command::Raze:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return attack_mine(id,stop.subject,team); });
+        case Command::Cast:
+            return cast_one(ids,human_spells[stop.subject].code,stop.goal,team) != 0;
+        case Command::Repair:
+            return std::count_if(ids.begin(),ids.end(),[&](int id) { return mend_with(id,stop.subject,team); });
         }
         return false;
     }
@@ -1991,6 +2065,27 @@ private:
     bool shelter(const std::vector<int>& ids, int tower) const {
         return result == "playing" && !ids.empty() && has_room(tower) && team_of(ids.front()) == team_of(tower) &&
             std::any_of(active.begin(),active.end(),[&](const Entity& e) { return e.id == tower && e.type == "tower"; });
+    }
+
+    // Send a Peasant or Hero to repair a damaged, finished building of its team.
+    bool mend_with(int id, int site, int team) {
+        const auto* building = find(site);
+        if (!builds(id,team) || !damaged(site,team)) return false;
+        auto path = approach(id,position(*building),body(*building));
+        if (path.empty()) return false;
+        stop_building(id);
+        leave_tour(id);
+        targets.erase(id);
+        jobs.erase(id);
+        orders[id] = std::move(path);
+        repairs[id] = site;
+        return true;
+    }
+
+    bool damaged(int site, int team) const {
+        const auto* building = find(site);
+        return result == "playing" && building && buildings.contains(site) && building->stats.team == team &&
+            !buildings.at(site).construction && building->hp < building->stats.max_hp;
     }
 
     bool enter(int id, int tower) {
@@ -2045,6 +2140,8 @@ private:
         if (stop.command == Command::Attack) return !busy(targets);
         if (stop.command == Command::Raze) return !busy(mine_attacks);
         if (stop.command == Command::Garrison) return !busy(boarding);
+        if (stop.command == Command::Cast) return true; // At once, or skipped
+        if (stop.command == Command::Repair) return !busy(repairs);
         auto site = buildings.find(stop.subject);
         if (site == buildings.end() || !site->second.construction) return true;
         // If the builder left or died, another Peasant takes over.
@@ -2285,6 +2382,7 @@ public:
         convert_mines();
         harvest();
         produce();
+        mend();
         while (!pending.empty() && pending.begin()->first == tick_) {
             auto spawn = pending.begin()->second;
             pending.erase(pending.begin());
