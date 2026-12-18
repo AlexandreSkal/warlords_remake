@@ -2,9 +2,9 @@
 id: T107
 title: Elevation: three heights, slope speed and high-ground shots
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T107-elevation
+implementer: claude
+reviewer: claude
+branch: claude/T107-elevation
 depends_on: [T106]
 area: [simulation, gameplay, art]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]

@@ -2,9 +2,9 @@
 id: T105
 title: Day and night cycle with race combat modifiers
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T105-day-night
+implementer: claude
+reviewer: claude
+branch: claude/T105-day-night
 depends_on: [T101]
 area: [gameplay, data]
 scope: [simulation/**, bridge/**, game/**, content/mechanics/**, reverse-engineering/notes/**]

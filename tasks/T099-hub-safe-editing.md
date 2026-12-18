@@ -2,9 +2,9 @@
 id: T099
 title: Edit balance, mechanics and attributes files safely from the Hub
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T099-hub-safe-editing
+implementer: claude
+reviewer: claude
+branch: claude/T099-hub-safe-editing
 depends_on: [T098]
 area: [hub]
 scope: [hub/server/**, hub/public/**, hub/test/**, hub/e2e/**, content/AGENTS.md, .gitignore]

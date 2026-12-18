@@ -2,9 +2,9 @@
 id: T101
 title: The simulation reads unit values from the Balance files
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T101-sim-reads-balance
+implementer: claude
+reviewer: claude
+branch: claude/T101-sim-reads-balance
 depends_on: [T100, T104]
 area: [simulation, gameplay]
 scope: [simulation/**, bridge/**, game/**]

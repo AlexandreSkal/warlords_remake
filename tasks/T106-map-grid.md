@@ -2,9 +2,9 @@
 id: T106
 title: Map grid: buildings and trees occupy cells
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T106-map-grid
+implementer: claude
+reviewer: claude
+branch: claude/T106-map-grid
 depends_on: [T104, T105]
 area: [simulation, gameplay]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]

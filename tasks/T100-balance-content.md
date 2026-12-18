@@ -2,9 +2,9 @@
 id: T100
 title: Seed Balance, Mechanics and Attributes from WBC2
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T100-balance-content
+implementer: claude
+reviewer: claude
+branch: claude/T100-balance-content
 depends_on: [T099]
 area: [hub, data]
 scope: [content/balance/**, content/mechanics/**, content/attributes/**, hub/public/**, hub/server/**, hub/test/**, hub/e2e/**, reverse-engineering/scripts/**]

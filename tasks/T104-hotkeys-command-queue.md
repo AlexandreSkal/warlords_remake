@@ -2,9 +2,9 @@
 id: T104
 title: Actions on F1-F9, mixed groups and a Shift queue for every command
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T104-hotkeys-command-queue
+implementer: claude
+reviewer: claude
+branch: claude/T104-hotkeys-command-queue
 depends_on: [T103]
 area: [gameplay]
 scope: [simulation/**, bridge/**, game/**]

@@ -2,9 +2,9 @@
 id: T102
 title: Start without a Palace, build several, Palace converts, level 3 mines
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T102-match-start
+implementer: claude
+reviewer: claude
+branch: claude/T102-match-start
 depends_on: []
 area: [simulation, gameplay]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]

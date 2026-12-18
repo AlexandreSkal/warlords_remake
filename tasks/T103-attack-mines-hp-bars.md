@@ -2,9 +2,9 @@
 id: T103
 title: Right-click attacks enemy mines; HP bars appear only when damaged
 status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T103-attack-mines-hp-bars
+implementer: claude
+reviewer: claude
+branch: claude/T103-attack-mines-hp-bars
 depends_on: [T102]
 area: [gameplay]
 scope: [simulation/**, bridge/**, game/**]
