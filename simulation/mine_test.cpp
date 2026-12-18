@@ -181,7 +181,7 @@ static void a_tower_and_a_mine_cannot_share_a_unit() {
     w.schedule(1,person(1,-3,0,Role::Peasant));
     w.schedule(1,person(2,0,4,Role::Hero));
     w.schedule(1,person(3,3,4,Role::Peasant));
-    w.add_deposit("gold",{700,0},1000,3);
+    w.add_deposit("gold",{650,0},1000,3); // Within the Hero's 8 units
     w.credit("gold",350);
     w.credit("stone",250);
     w.step();

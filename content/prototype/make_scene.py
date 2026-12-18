@@ -34,16 +34,14 @@ def scene():
         entities.append({"id": red_id, "type": "unit", "tick": 1, "x": x, "z": z, "team": 2,
                          "name": unit["name"]})
     entities.sort(key=lambda e: e["id"])
-    x, z = mirror(-6, -3)
-    entities += [{"id": 6, "type": "palace", "tick": 1, "x": -6, "z": -3, "team": 1},
-                 {"id": 7, "type": "palace", "tick": 1, "x": x, "z": z, "team": 2}]
+    # No Palace at the start (T102): the Hero and the Peasant found the base.
 
-    # The four level-2 mines of each base, blue first, in the same kind order.
+    # The four level-3 mines of each base, blue first, in the same kind order.
     base = [("gold", -5, 0), ("stone", -3, -4), ("metal", 0, 5), ("crystal", 5, 3)]
-    deposits = [{"kind": k, "x": x, "z": z, "level": 2, "amount": STOCK[2]} for k, x, z in base]
+    deposits = [{"kind": k, "x": x, "z": z, "level": 3, "amount": STOCK[3]} for k, x, z in base]
     for k, x, z in base:
         mx, mz = mirror(x, z)
-        deposits.append({"kind": k, "x": mx, "z": mz, "level": 2, "amount": STOCK[2]})
+        deposits.append({"kind": k, "x": mx, "z": mz, "level": 3, "amount": STOCK[3]})
 
     # Trees: the old blue-side groves, a wall across the middle with three
     # gates (centre and both flanks), and their mirror images.

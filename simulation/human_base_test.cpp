@@ -49,7 +49,7 @@ static void grow(World& w, int level) {
 static void prices() {
     struct Row { const char* kind; int palace, gold, stone, hits; };
     for (auto [kind,palace,gold,stone,hits] : {
-            Row{"barracks",1,100,100,600}, {"smithy",1,100,100,500}, {"stables",2,150,150,600},
+            Row{"palace",1,100,100,500}, {"barracks",1,100,100,600}, {"smithy",1,100,100,500}, {"stables",2,150,150,600},
             {"archery range",2,100,0,400}, {"market",2,200,50,450}, {"cathedral",3,200,200,600},
             {"library",4,100,200,650}, {"tower",1,350,250,300}}) {
         auto w = base();
@@ -64,7 +64,8 @@ static void prices() {
         assert(look(w,newest(w)).hp==hits);
     }
     auto w = base();
-    for (auto kind : {"shrine","palace","unit",""}) assert(!w.can_build(2,kind,700,0));
+    for (auto kind : {"shrine","unit","",
+                      "celestial temple"}) assert(!w.can_build(2,kind,700,0));
 }
 
 static void palace() {

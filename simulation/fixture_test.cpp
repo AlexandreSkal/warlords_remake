@@ -3,6 +3,8 @@
 #include <fstream>
 #include <sstream>
 
+static nav::Point at(const Entity& e) { return {int(e.x100),int(e.z100)}; }
+
 int main() {
     std::ifstream file("../content/prototype/scene.json");
     std::ostringstream data;
@@ -28,13 +30,18 @@ int main() {
     assert(std::any_of(growth.snapshot().begin(), growth.snapshot().end(),
         [](const Entity& e){return e.stats.role==Role::Squire;}));
     assert(!unattended.sites().empty());
-    assert(unattended.deposits()[4].left < 8000 && !unattended.deposits()[4].inside.empty());
+    assert(unattended.deposits()[4].left < 15000 && !unattended.deposits()[4].inside.empty());
+    // T102: red founds its own Palace near its start and keeps it.
+    assert(std::any_of(unattended.snapshot().begin(),unattended.snapshot().end(),[&](const Entity& e) {
+        return e.type == "palace" && e.stats.team == 2 && !unattended.sites().at(e.id).construction &&
+            nav::distance2(at(e),{11100,-100}) < 2000*2000;
+    }));
     bool recruited = false;
     for (auto& e : unattended.snapshot())
         if (e.id > 7 && e.stats.team == 2 && e.type == "unit") recruited = true;
     assert(recruited);
     assert(world.balance("gold") == 300 && world.balance("stone") == 300);
-    assert(world.deposits().size() == 96 && world.deposits()[0].left == 8000);
+    assert(world.deposits().size() == 96 && world.deposits()[0].left == 15000);
     // T093: 216x216, bases three times farther apart, everything mirrored
     // through the map centre (54,0).
     assert(nav::east - nav::west == 21600 && 2*nav::limit == 21600);
@@ -57,30 +64,47 @@ int main() {
     clear_sky.credit("stone",70);
     assert(clear_sky.can_build(1,"barracks",3200,1000));
     assert(world.can_build(1,"barracks",200,-200));
-    assert(initial.size()==10 && initial[4].type=="palace" && initial[5].type=="palace");
+    // T102: no Palace at the start. Four units and the four temples.
+    assert(initial.size()==8 && world.level(1)==0 && world.level(2)==0);
+    assert(std::none_of(initial.begin(),initial.end(),[](const Entity& e) { return e.type=="palace"; }));
     // T094: one neutral temple of each kind, standing on the temple sites.
     std::set<std::string> kinds;
-    for (size_t i=6; i<10; ++i) {
+    for (size_t i=4; i<8; ++i) {
         assert(temple(initial[i].type) && initial[i].stats.team == 0 && world.sites().contains(initial[i].id));
         const nav::Point at{int(initial[i].x100),int(initial[i].z100)};
         assert(std::count(world.temple_sites().begin(),world.temple_sites().end(),at) == 1);
         kinds.insert(initial[i].type);
     }
     assert(kinds.size() == 4);
-    assert(initial[5].x100 - initial[4].x100 >= 11000);
-    assert(initial[4].stats.team==1 && initial[5].stats.team==2);
+    assert(initial[2].x100 - initial[1].x100 >= 10800);
+    assert(initial[1].stats.team==1 && initial[2].stats.team==2);
     assert(initial[1].stats.role==Role::Hero && initial[2].stats.role==Role::Hero);
-    assert(world.balance("gold",2)==300 && !world.recruit(7,Role::Peasant));
-    assert(world.recruit(6,Role::Peasant) && !world.recruit(6,Role::Pikeman));
+    // The Hero founds the base: a Palace for 100 gold and 100 stone trains Peasants.
+    {
+        auto founding = world;
+        assert(founding.build(2,"palace",-600,-300));
+        int palace = 0;
+        for (const auto& e : founding.snapshot()) if (e.type == "palace") palace = e.id;
+        for (int i=0; i<400 && founding.sites().at(palace).construction; ++i) founding.step();
+        assert(!founding.sites().at(palace).construction && founding.level(1) == 1);
+        assert(founding.balance("gold") == 200 && founding.balance("stone") == 200);
+        assert(founding.recruit(palace,Role::Peasant) && !founding.recruit(palace,Role::Pikeman));
+    }
     // One of each mine by both camps, all neutral. The others wait to be found.
     for (size_t i=0;i<world.deposits().size();++i) {
         const auto& mine = world.deposits()[i];
         assert(mine.team==0 && mine.level>=1 && mine.level<=3);
         assert(world.sight(i<4 ? 1 : 2,mine.location) == (i<8 ? Sight::Visible : Sight::Unseen));
         assert(world.sight(i<4 ? 2 : 1,mine.location) == Sight::Unseen);
-        if (i<8) assert(mine.level==2);
+        if (i<8) assert(mine.level==3);
     }
-    // One conversion takes the whole base.
+    // One conversion takes the whole base. The Hero's radius reaches the
+    // farthest start mine with less than a unit to spare.
+    int64_t farthest = 0;
+    for (int i=0; i<4; ++i)
+        farthest = std::max(farthest,nav::distance2(world.deposits()[i].location,at(initial[1])));
+    const int radius = world.conversion_radius(2);
+    assert(nav::square(radius) >= farthest && nav::square(radius-100) < farthest);
     auto opening = world;
     assert(opening.convert(2));
     for (int i=0;i<200;++i) opening.step();

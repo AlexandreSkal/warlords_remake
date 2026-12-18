@@ -12,7 +12,7 @@ constexpr int compressed(int seconds) { return seconds*8/3; }
 struct BuildingType {
     const char* kind;
     const char* name;
-    int palace; // Level needed. One is not enforced: every side starts there.
+    int palace; // Level needed. One is not enforced: a side may build before its first Palace.
     Price price;
     int ticks;  // Peasant work
     int hits, combat;
@@ -27,6 +27,14 @@ inline constexpr int palace_body = 202;
 // twice as long. For buildings this is a guess: the reference time is unknown.
 inline constexpr int conversion_ticks = 200;
 
+// Conversion radii, in hundredths (owner, T102). A starting Hero reaches the
+// four mines around its start position with a small margin: the farthest is
+// 7.62 units away. Each Command point above the start adds a fifth of a unit,
+// a guess. The manual says the Keep covers a wide area: 15 units is a guess.
+inline constexpr int hero_conversion_radius = 800;
+inline constexpr int command_radius_step = 20;
+inline constexpr int palace_conversion_radius = 1500;
+
 // Terror: run away from enemies at -2 speed for 15 seconds.
 inline constexpr int terror_ticks = compressed(15);
 inline constexpr int terror_flight = 1000; // How far a terrified unit runs, in hundredths
@@ -34,7 +42,7 @@ inline constexpr int terror_flight = 1000; // How far a terrified unit runs, in 
 // Its 15 mana are modelled as the time to regain them at one per second.
 inline constexpr int heal_amount = 50, heal_radius = 600, heal_ticks = compressed(15);
 inline constexpr BuildingType human_buildings[] = {
-    {"palace",       "Palace",       1,{},               compressed(60),500,15, 4,3,4,3,3, palace_body},   // BKP0
+    {"palace",       "Palace",       1,{100,0,0,100},    compressed(60),500,15, 4,3,4,3,3, palace_body},   // BKP0
     {"barracks",     "Barracks",     1,{100,0,0,100},    compressed(30),600,10, 4,3,4,4,3, palace_body},   // BABA
     {"smithy",       "Smithy",       1,{100,0,0,100},    compressed(30),500,10, 4,3,4,2,2, 190},           // BPSM
     {"archery range","Archery Range",2,{100,0,0,0},      compressed(45),400,10, 4,4,4,0,2, 140},           // BPAC
