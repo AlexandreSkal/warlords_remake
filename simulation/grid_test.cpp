@@ -1,4 +1,5 @@
 #include "world.hpp"
+#include "elevation.hpp"
 #include <cassert>
 #include <iostream>
 
@@ -105,7 +106,51 @@ static void wall_cells() {
     assert((w.wall_line({0,0},{0,700}) == std::vector<nav::Point>{{0,0},{0,400},{0,800}}));
 }
 
+// Owner, T112: a refused building order says why, and the site the ghost
+// shows as free is one the builder can raise. Every kind uses the same rules.
+static void refusals() {
+    nav::Elevation ground;
+    ground.raise({1000,-1000,3000,1000},1);   // A plateau with no ramp
+    World w;
+    w.set_ground(ground);
+    w.schedule(1,{1,"unit",-10,-10,human_stats(Role::Peasant)});
+    w.schedule(1,{2,"unit",-14,-10,human_stats(Role::Pikeman)});
+    w.schedule(1,{3,"tower",-20,0});
+    w.add_tree({130,-170});                    // Fills x 0 to 2, z -2 to 0
+    w.add_deposit("gold",{-650,630},100);      // Fills x -8 to -4, z 4 to 8
+    w.credit("gold",340);
+    w.credit("stone",5000);
+    w.step();
+    assert(w.build_refusal(1,"tower",400,400) == "Not enough gold");
+    w.credit("gold",5000);
+    assert(w.build_refusal(1,"tower",400,400) == "");
+    assert(w.build_refusal(2,"tower",400,400) == "Select a Peasant or your Hero to build");
+    assert(w.build_refusal(1,"stables",400,400) == "Requires Palace Lv 2");
+    assert(w.build_refusal(1,"tower",-1990,10) == "Cell occupied");
+    assert(w.build_refusal(1,"tower",100,-100) == "Trees in the way");
+    assert(w.build_refusal(1,"tower",-600,600) == "A mine is in the way");
+    assert(w.build_refusal(1,"tower",-1400,-1000) == "Units stand in the way");
+    assert(w.build_refusal(1,"tower",nav::east-50,0) == "Too close to the map edge");
+    assert(w.build_refusal(1,"palace",1000,0) == "Ground must be level");
+    for (std::string kind : {"tower","palace","barracks","wall"}) {
+        // Level ground on top, but no way up: refused before any payment.
+        assert(w.build_refusal(1,kind,2000,0) == "No way to reach the site");
+        assert(!w.can_build(1,kind,2000,0) && !w.build(1,kind,2000,0));
+        assert(w.can_build(1,kind,400,-600) == w.build_refusal(1,kind,400,-600).empty());
+    }
+    assert(w.balance("gold") == 5340);
+    World fogged;
+    fogged.enable_fog();
+    fogged.schedule(1,{1,"unit",0,0,human_stats(Role::Peasant)});
+    fogged.credit("gold",5000);
+    fogged.credit("stone",5000);
+    fogged.step();
+    assert(fogged.build_refusal(1,"tower",400,0) == "");
+    assert(fogged.build_refusal(1,"tower",8000,0) == "Explore this ground first");
+}
+
 int main() {
+    refusals();
     placement_snaps();
     wall_cells();
     palace_next_to_tree();

@@ -381,8 +381,16 @@ func begin(kind):
 	clear_sections()
 	placing = kind
 	ghost.visible = true
-	status.text = "Place " + kind + "  ·  Left click to build  ·  Esc to cancel"
+	status.text = placement_hint()
 	preview(map.get_viewport().get_mouse_position())
+
+func placement_hint():
+	return "Place " + placing + "  ·  Left click to build  ·  Esc to cancel"
+
+# Why the simulation refuses this site, for the status line (T112).
+func refusal(kind, x, z):
+	var reason = map.sim.build_refusal(constructor(),kind,x,z)
+	return (reason if reason else "Site blocked") + "  ·  Choose another spot"
 
 func clear_sections():
 	for section in sections:
@@ -461,8 +469,10 @@ func preview(point):
 	# The site snaps to the cells, as the simulation will place it.
 	var site = map.sim.site(placing,roundi(p.x*100),roundi(p.z*100))
 	ghost.position = Vector3(site.x,12,site.y) / 100 + Vector3.UP*map.terrain.height(site.x/100.0,site.y/100.0)
-	var allowed = map.sim.can_build(constructor(),placing,roundi(p.x*100),roundi(p.z*100))
-	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
+	var reason = map.sim.build_refusal(constructor(),placing,roundi(p.x*100),roundi(p.z*100))
+	ghost.material_override.albedo_color = Color("ff435d99" if reason else "34f7ae99")
+	# The status line says why a red site is refused, and the hint on a green one.
+	status.text = refusal(placing,roundi(p.x*100),roundi(p.z*100)) if reason else placement_hint()
 
 func tactical(code):
 	if not modes[code].visible:
@@ -520,6 +530,7 @@ func handle(event):
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			var p = ground(event.position)
 			var placed = false
+			var reason = "Site blocked  ·  Choose another spot"
 			if p != null:
 				var x = roundi(p.x*100)
 				var z = roundi(p.z*100)
@@ -528,17 +539,20 @@ func handle(event):
 						wall_start = Vector2i(x,z)
 						preview(event.position)
 						return true
+					# A line with no section placed gives the first section's reason.
+					reason = refusal("wall",wall_start.x,wall_start.y)
 					placed = map.sim.build_wall(map.selected_ids(),wall_start.x,wall_start.y,x,z,event.shift_pressed) > 0
 					clear_sections()
 					ghost.show()
 				else:
+					reason = refusal(placing,x,z)
 					placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(constructor(),placing,x,z)
 			if placed:
 				status.text = ("Build %s next" if event.shift_pressed else "Building %s") % placing
 				cancel()
 				map.markers.refresh()
 			else:
-				status.text = "Site blocked  ·  Choose open ground"
+				status.text = reason
 		else:
 			return false
 	return true

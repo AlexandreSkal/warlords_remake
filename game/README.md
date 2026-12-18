@@ -202,7 +202,10 @@ Otherwise it disappears. Storage starts at 1000 per resource and grows by
 500 per Palace upgrade. A full wallet stops extraction.
 
 - Select Peasants or the Hero to see the building menu. Click a button or press its
-  F key (shown on it; Tab for the second page), then click a green location. A red footprint is blocked. Esc or
+  F key (shown on it; Tab for the second page), then click a green location. A red footprint is blocked and the status line
+  says why: not enough of a resource, Palace level, map edge, unexplored ground,
+  ground not level, cell occupied, units, trees or a mine in the way, or no way
+  for the builder to reach it (T112). A refused click keeps placement on. Esc or
   right-click cancels. Prices and requirements follow WBC2 and show on the buttons.
 
   | Peasant key | Building | Palace | Trains |

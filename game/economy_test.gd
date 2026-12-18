@@ -47,6 +47,7 @@ func _initialize():
 		await raze_mine(scene,mouse)
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
+		await exercise_many_towers(scene,mouse)
 		await exercise_heal(scene,mouse)
 		await exercise_spells(scene,mouse)
 		await exercise_convert_building(scene,mouse)
@@ -653,6 +654,56 @@ func hold_shift(down):
 	event.pressed = down
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
+
+# Owner, T112: a third tower and more, by F9 and by the button, and a refused
+# site says why, on the ghost and on the click.
+func exercise_many_towers(scene,mouse):
+	load_rich(scene,{"gold":5*350,"stone":5*250})
+	var camera = root.get_camera_3d()
+	click(MOUSE_BUTTON_LEFT,at(-3,1))
+	assert(scene.selected.size() == 1 and scene.economy.builder() == 1)
+	for x in [2,4,6,8]:
+		await command(scene,mouse,KEY_F9)
+		assert(scene.economy.placing == "tower")
+		click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(x,0,-2)))
+		assert(scene.economy.status.text == "Building tower", scene.economy.status.text)
+		for i in 20:
+			scene.advance(1000000)
+	var towers = scene.sim.snapshot().filter(func(row): return row[1] == "tower" and row[4] == 1)
+	assert(towers.size() == 4 and towers.all(func(row): return scene.sim.sites()[row[0]][0] == 0))
+	# Refused: on a tower, on a mine, then for want of gold. Placement stays on.
+	await command(scene,mouse,KEY_F9)
+	scene.economy.preview(camera.unproject_position(Vector3(2.5,0,-1.5)))
+	assert(scene.economy.ghost.material_override.albedo_color.r > 0.8)
+	assert(scene.economy.status.text == "Cell occupied  ·  Choose another spot", scene.economy.status.text)
+	scene.economy.preview(camera.unproject_position(Vector3(3,0,3)))
+	assert(scene.economy.status.text.begins_with("Place tower"))
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(2.5,0,-1.5)))
+	assert(scene.economy.status.text == "Cell occupied  ·  Choose another spot", scene.economy.status.text)
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-6,0,0)))
+	assert(scene.economy.status.text == "A mine is in the way  ·  Choose another spot", scene.economy.status.text)
+	assert(scene.economy.placing == "tower")
+	assert(scene.sim.build(1,"barracks",-400,-400))
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(3,0,3)))
+	assert(scene.economy.status.text == "Not enough gold and stone  ·  Choose another spot", scene.economy.status.text)
+	key(KEY_ESCAPE)
+	# Other buildings and the wall give their reasons the same way.
+	load_rich(scene)
+	click(MOUSE_BUTTON_LEFT,at(-3,1))
+	await command(scene,mouse,KEY_F2) # Barracks
+	click(MOUSE_BUTTON_LEFT,camera.unproject_position(Vector3(-6,0,0)))
+	assert(scene.economy.status.text == "A mine is in the way  ·  Choose another spot", scene.economy.status.text)
+	key(KEY_ESCAPE)
+	await command(scene,mouse,KEY_TAB)
+	await command(scene,mouse,KEY_F2) # Wall
+	for down in [true,false]:
+		var event = InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = camera.unproject_position(Vector3(-6,0,0))
+		event.pressed = down
+		root.push_input(event,true)
+	assert(scene.economy.status.text == "A mine is in the way  ·  Choose another spot", scene.economy.status.text)
+	key(KEY_ESCAPE)
 
 func command(scene,mouse,code):
 	if not mouse:
