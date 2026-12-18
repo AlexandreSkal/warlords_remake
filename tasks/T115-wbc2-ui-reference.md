@@ -1,7 +1,7 @@
 ---
 id: T115
 title: WBC2 user interface reference in the Hub
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T115-wbc2-ui-reference
@@ -89,3 +89,5 @@ does not list `capture_ui.py collect` among the rebuild commands; the gems,
 portrait badge and most command icons are not identified.
 
 ## Review
+
+Claude coordinator review: hub unit and e2e rerun on pc-gamer, green. Images copied to the primary checkout extracted/ui. Merged. No independent reviewer ran.
