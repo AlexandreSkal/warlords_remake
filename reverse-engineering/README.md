@@ -53,6 +53,7 @@ python3 reverse-engineering/scripts/extract_manuals.py game-files/wbc2 reverse-e
 python3 reverse-engineering/scripts/xcr_tool.py extract-all game-files/wbc2 reverse-engineering/extracted/xcr
 python3 reverse-engineering/scripts/parse_units.py reverse-engineering/extracted
 python3 reverse-engineering/scripts/parse_buildings.py game-files/wbc2 reverse-engineering/extracted
+python3 reverse-engineering/scripts/parse_campaign.py game-files/wbc2 reverse-engineering/extracted   # Etheria map, after the XCR archives
 python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/parse_heroes.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/extract_combat.py game-files/wbc2 reverse-engineering/extracted

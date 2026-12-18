@@ -1,0 +1,61 @@
+[
+  {
+    "id": 0,
+    "name": "Siria",
+    "description": "Human heartland.",
+    "x": 200,
+    "y": 300,
+    "capital": true,
+    "race": "Humans",
+    "owner": "Humans",
+    "neighbours": [
+      1
+    ],
+    "tribute": 2,
+    "bonus_type": 0,
+    "bonus_value": 0,
+    "bonus": "Allows you to lead the Humans",
+    "rules": [],
+    "victory": []
+  },
+  {
+    "id": 1,
+    "name": "Bonebridge",
+    "description": "Undead marshes.",
+    "x": 600,
+    "y": 150,
+    "capital": false,
+    "race": "Undead",
+    "owner": null,
+    "neighbours": [
+      0
+    ],
+    "tribute": 0,
+    "bonus_type": 11,
+    "bonus_value": 123,
+    "bonus": "Unlocks a new unit (Skeleton Cavalry)",
+    "rules": [
+      "No towers or walls may be built"
+    ],
+    "victory": [
+      "Raze all enemy buildings to win"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Sundered Isle",
+    "description": "Daemon island.",
+    "x": 600,
+    "y": 450,
+    "capital": true,
+    "race": "Daemons",
+    "owner": "Daemons",
+    "neighbours": [],
+    "tribute": 2,
+    "bonus_type": 0,
+    "bonus_value": 0,
+    "bonus": "Allows you to lead the Daemons",
+    "rules": [],
+    "victory": []
+  }
+]

@@ -537,6 +537,16 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         }
         return json(response, result ? 200 : 404, result ?? { error: 'Unknown reference dataset' });
       }
+      const campaignAsset = /^\/reference-assets\/campaign\/(map|regions)\.png$/.exec(pathname);
+      if (campaignAsset) {
+        const file = join(reference, 'campaign', campaignAsset[1] + '.png');
+        try {
+          await stat(file);
+        } catch {
+          return json(response, 404, { error: 'Campaign map not found' });
+        }
+        return await serve(response, file, 'image/png');
+      }
       if (pathname.startsWith('/reference-assets/icons/')) {
         const relative = decodeURIComponent(pathname.slice('/reference-assets/'.length));
         if (!/^icons\/[a-z]+\/[A-Za-z0-9_-]+\.png$/.test(relative)) return json(response, 404, { error: 'Icon not found' });

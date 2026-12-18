@@ -10,6 +10,7 @@ const datasets = {
   items: ['Items', 'items.json'],
   'tech-tree': ['Tech tree', 'tech-tree.json'],
   combat: ['Combat', 'combat.json'],
+  campaign: ['Campaign provinces', 'campaign.json'],
 };
 
 const referencePath = key => 'reverse-engineering/extracted/' + datasets[key][1];

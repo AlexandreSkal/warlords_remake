@@ -1,7 +1,7 @@
 ---
 id: T097
 title: Show the WBC2 campaign map of Etheria in the Hub with region bonuses
-status: in-progress
+status: done
 implementer: claude      # session opened by the owner, 2026-12-17
 reviewer: claude
 branch: claude/T097-etheria-map
@@ -47,10 +47,26 @@ home race, neighbours and battle rules, and where each race lives.
 
 ## Acceptance checks
 
-- [ ] Extractor test with a synthetic record fails first.
-- [ ] Hub unit and e2e tests for the page (fixture data).
-- [ ] Real data served on pc-gamer and checked on screen.
+- [x] Extractor test with a synthetic record fails first.
+- [x] Hub unit and e2e tests for the page (fixture data).
+- [x] Real data served on pc-gamer and checked on screen.
 
 ## Implementer report
 
+- `reverse-engineering/scripts/parse_campaign.py` and `test_campaign.py`
+  (synthetic records and a column-major region map; failed before the
+  script existed). Layout and evidence in `reverse-engineering/notes/campaign.md`.
+- Hub: `/world/etheria` (`hub/public/pages/etheria.js`), dataset `campaign`
+  in the reference library, images at `/reference-assets/campaign/`.
+  Hover highlights, click or the province list shows name, description,
+  race at the start, capital, bonus, tribute, battle rules, victory and
+  neighbours; race legend with capitals; `?province=` deep link.
+- `e2e/etheria.spec.js` failed without the page, passes with it. Unit 120/120.
+  Full e2e: 120 passed, 1 failed in `catalog.spec.js:6` (expects 12 race
+  cards, gets 13): it fails the same way on main since T092 added Common.
+- Real data: 67 provinces, 12 capitals, all bonuses resolved; page checked
+  in a browser at 1400x900 against the real extracted data.
+
 ## Review
+
+Only self-review ran (owner-opened Claude session); no independent reviewer.

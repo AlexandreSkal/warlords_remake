@@ -54,6 +54,7 @@ export const referenceFiles = {
   items: 'items.json',
   'tech-tree': 'tech-tree.json',
   combat: 'combat.json',
+  campaign: 'campaign.json',
 };
 
 async function entries(directory) {
