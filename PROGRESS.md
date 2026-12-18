@@ -26,7 +26,7 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T092, T095.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T092, T095, T097.
   T093, T094 and T096 are with a manual Claude session (owner, 2026-12-17).
   Queued for Codex: T093 map 216x216, T094 Common temples, T095 building conversion.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
@@ -37,6 +37,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T097 | Hub `/world/etheria`: WBC2 campaign map, clickable provinces with bonus, tribute, rules, neighbours and starting races. |
 | T092 | Hub Common race: temples and the units every race shares (Archon, Daemon, Dragon) leave the race rosters. |
 | 5b519c3 | T090 Mine conversion feedback shows observed rebuild time, including under fog. |
 | 0a761ed | T089 Ground placement beneath fliers, cumulative wall costs and integer spacing. |
