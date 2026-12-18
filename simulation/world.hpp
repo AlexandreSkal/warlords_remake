@@ -82,6 +82,8 @@ struct Site {
     std::optional<nav::Point> rally; // Where recruits go
     std::vector<Entity> crew; // Units inside a tower
     int target = 0;           // Enemy a tower was told to prefer
+    std::string studying;     // Research under way, by code
+    int study_left = 0;
     int queued() const { return int(queue.size()); }
 };
 
@@ -213,6 +215,7 @@ class World {
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
             auto stats = human_stats(role);
             stats.team = site.stats.team;
+            for (const auto& code : learned(stats.team)) improve(stats,code);
             Entity unit{int(next_id++),"unit",0,0,stats};
             unit.x100 = p.x;
             unit.z100 = p.z;
@@ -249,6 +252,13 @@ class World {
                 if (site.builder && !orders.contains(site.builder) &&
                     nav::distance2(position(*find(site.builder)),position(*find(id))) <= nav::square(body(*find(id))+108)) {
                     if (!--site.construction) site.builder = 0;
+                }
+                continue;
+            }
+            if (!site.studying.empty()) {
+                if (!--site.study_left) {
+                    learn(team_of(id),site.studying);
+                    site.studying.clear();
                 }
                 continue;
             }
@@ -313,7 +323,7 @@ class World {
         }
         for (auto& node : nodes) {
             if (!node.team || balance(node.kind,node.team) >= capacity(node.team)) continue;
-            node.earned += node.rate();
+            node.earned += node.rate() + income_bonus(knows(node.team,"PIB0"),knows(node.team,"PIB1"),knows(node.team,"PIB2"));
             const int paid = node.earned/400;
             if (!paid) continue;
             node.earned %= 400;
@@ -349,7 +359,11 @@ class World {
     static constexpr int reach = 1000; // How far one conversion works
     std::map<int,int> conversions;     // Ticks left for a Hero or Palace
 
-    static int conversion_time(const Entity& e) { return e.type == "palace" ? 400 : 200; }
+    // Holy Relic makes conversions a quarter faster.
+    int conversion_time(const Entity& e) const {
+        const int ticks = e.type == "palace" ? 400 : 200;
+        return knows(e.stats.team,"PHOC") ? ticks*3/4 : ticks;
+    }
 
     bool claimable(const Deposit& node, int team) const {
         return (fog ? node.remembered(team).hp > 0 : node.available()) && node.team != team && sight(team,node.location) != Sight::Unseen;
@@ -398,6 +412,10 @@ class World {
 
     Entity* find(int id) {
         for (auto& e : active) if (e.id == id) return &e;
+        return nullptr;
+    }
+    const Entity* find(int id) const {
+        for (const auto& e : active) if (e.id == id) return &e;
         return nullptr;
     }
 
@@ -542,6 +560,8 @@ class World {
         // Two recruits join before every step, until the army is at full size.
         const int done = steps_taken();
         const bool full = troops >= 6+2*std::max(1,level(2));
+        // With the base complete, red also studies what it can afford.
+        if (done == int(std::size(red_steps)) && study_next()) return;
         if (!full && recruits_ordered < 2*done) reinforce();
         else if (done < int(std::size(red_steps)) && possible(red_steps[done],palace))
             take_step(red_steps[done],builder,palace);
@@ -587,6 +607,16 @@ class World {
                 for (int side : {-1,1})
                     if (build(builder,kind,camp.x+offset,camp.z+side*distance,2)) return;
         }
+    }
+
+    // Red studies in table order, keeping a Peasant's worth of gold aside.
+    bool study_next() {
+        for (const auto& type : human_research) {
+            if (!save_up(type.price)) continue;
+            for (const auto& e : active)
+                if (e.type == type.site && e.stats.team == 2 && study(e.id,type.code,2)) return true;
+        }
+        return false;
     }
 
     // Train the unit red has ordered least among those it can train now.
@@ -1012,7 +1042,7 @@ public:
         if (result!="playing" || !e || !buildings.contains(id) || e->stats.team!=team) return false;
         auto& site = buildings.at(id);
         const auto* next = next_upgrade(e->type,site.level);
-        if (!next || conversions.contains(id) || site.construction || site.upgrading || site.queued() || !affords(next->price,team) ||
+        if (!next || conversions.contains(id) || site.construction || site.upgrading || !site.studying.empty() || site.queued() || !affords(next->price,team) ||
             (next->palace > 1 && level(team) < next->palace)) return false;
         pay(next->price,team);
         site.upgrading = next->ticks;
@@ -1049,7 +1079,7 @@ public:
         if (result != "playing" || !type || !buildings.contains(id) || find(id)->stats.team != team ||
             find(id)->type != type->site || next_id > INT32_MAX) return false;
         auto& site = buildings.at(id);
-        if (site.upgrading || conversions.contains(id) || site.construction || site.queued() >= 5 || site.level < type->level || !affords(type->price,team) ||
+        if (site.upgrading || !site.studying.empty() || conversions.contains(id) || site.construction || site.queued() >= 5 || site.level < type->level || !affords(type->price,team) ||
             !missing(role,team).empty()) return false;
         pay(type->price,team);
         if (!site.queued()) site.remaining = type->ticks;
@@ -1064,10 +1094,64 @@ public:
             for (const auto& e : active)
                 if (e.id == id)
                     return site.upgrading ? next_upgrade(e.type,site.level)->ticks : building_type(e.type)->ticks;
+        if (!site.studying.empty()) return research_type(site.studying)->ticks;
         return site.queued() ? recruit_type(site.queue.front())->ticks : 0;
     }
 
+    const std::set<std::string>& learned(int team) const {
+        static const std::set<std::string> none;
+        auto found = knowledge.find(team);
+        return found == knowledge.end() ? none : found->second;
+    }
+    bool knows(int team, const std::string& code) const { return learned(team).contains(code); }
+
+    // Whether a team may start this research in this building now.
+    bool can_study(int id, const std::string& code, int team = 1) const {
+        const auto* type = research_type(code);
+        const auto* e = find(id);
+        if (result != "playing" || !type || !e || e->stats.team != team || e->type != type->site || !buildings.contains(id)) return false;
+        const auto& site = buildings.at(id);
+        if (site.construction || site.upgrading || site.queued() || !site.studying.empty() || conversions.contains(id) ||
+            site.level < type->level || knows(team,code) || (type->needs && !knows(team,type->needs))) return false;
+        // Paid once per team: no second building may study it at the same time.
+        for (const auto& [other,busy] : buildings)
+            if (busy.studying == code && team_of(other) == team) return false;
+        return affords(type->price,team);
+    }
+
+    bool study(int id, const std::string& code, int team = 1) {
+        if (!can_study(id,code,team)) return false;
+        const auto* type = research_type(code);
+        pay(type->price,team);
+        auto& site = buildings.at(id);
+        site.studying = code;
+        site.study_left = type->ticks;
+        return true;
+    }
+
+    // Sell at a Market: the team gets trade_percent of what it pays, rounded down.
+    bool trade(const std::string& from, const std::string& to, int amount, int team = 1) {
+        static const std::set<std::string> kinds{"gold","metal","crystal","stone"};
+        if (result != "playing" || amount <= 0 || from == to || !kinds.contains(from) || !kinds.contains(to) ||
+            !knows(team,"PTRA") || !owns("market",team) || balance(from,team) < amount) return false;
+        stock[team][from] -= amount;
+        auto& wallet = stock[team][to];
+        wallet += std::min<int64_t>(int64_t(amount)*trade_percent/100,std::max<int64_t>(0,capacity(team)-wallet));
+        return true;
+    }
+
 private:
+    std::map<int,std::set<std::string>> knowledge;
+
+    // Existing units learn at once, inside towers and mines too.
+    void learn(int team, const std::string& code) {
+        if (!knowledge[team].insert(code).second) return;
+        auto teach = [&](Entity& e) { if (e.type == "unit" && e.stats.team == team) improve(e.stats,code); };
+        for (auto& e : active) teach(e);
+        for (auto& [id,site] : buildings) for (auto& e : site.crew) teach(e);
+        for (auto& node : nodes) for (auto& e : node.inside) teach(e);
+    }
+
     void pay(const Price& price, int team) {
         auto& wallet = stock[team];
         wallet["gold"] -= price.gold;
@@ -1276,7 +1360,8 @@ private:
         auto* e = find(id);
         if (result != "playing" || !e || e->stats.team != team) return false;
         const bool walks = hero(id,team);
-        if (!walks && (e->type != "palace" || buildings.at(id).upgrading || buildings.at(id).queued())) return false;
+        if (!walks && (e->type != "palace" || buildings.at(id).upgrading || buildings.at(id).queued() ||
+                       !buildings.at(id).studying.empty())) return false;
         nav::Path path;
         if (index >= 0 && size_t(index) < nodes.size()) {
             if (!claimable(nodes[index],team)) return false;

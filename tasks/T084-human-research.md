@@ -4,7 +4,7 @@ title: Human research and the Market
 status: todo
 implementer: claude
 reviewer: codex
-branch: codex/T084-human-research
+branch: claude/T084-human-research
 depends_on: [T082, T085]
 area: [simulation, gameplay]
 scope: [game/**, simulation/**, bridge/**]
