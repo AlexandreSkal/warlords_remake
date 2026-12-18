@@ -24,6 +24,7 @@ import { decisionsRoute } from './decisions.js';
 import { historyRoute } from './history.js';
 import { loadSearchIndex } from './search-index.js';
 import { rejectUnlistedHost } from './host-check.js';
+import { contentFilesRoute } from './content-files.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -34,6 +35,7 @@ const knowledge = join(content, 'knowledge');
 const feedback = join(content, 'feedback');
 const reference = resolve(process.env.HUB_REFERENCE_DIR || join(hub, '../reverse-engineering/extracted'));
 const modelRoot = join(content, 'models');
+const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
 const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
@@ -48,7 +50,7 @@ function json(response, status, data) {
   response.end(JSON.stringify(data));
 }
 
-async function body(request) {
+async function body(request, limit = 32_768, tooLarge = 'Comment is too large') {
   if (request.headers['content-type']?.split(';')[0] !== 'application/json') {
     throw Object.assign(new Error('Expected JSON'), { status: 415 });
   }
@@ -56,14 +58,14 @@ async function body(request) {
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > 32_768) {
+    if (size > limit) {
       // Drain the request without retaining its body.
       chunks.length = 0;
     } else {
       chunks.push(chunk);
     }
   }
-  if (size > 32_768) throw Object.assign(new Error('Comment is too large'), { status: 413 });
+  if (size > limit) throw Object.assign(new Error(tooLarge), { status: 413 });
   try {
     return JSON.parse(Buffer.concat(chunks).toString('utf8'));
   } catch {
@@ -449,6 +451,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
   try {
     if (rejectUnlistedHost(request, response, json)) return;
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
+    if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;
     if (request.method === 'GET') {

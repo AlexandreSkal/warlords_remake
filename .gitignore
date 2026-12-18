@@ -5,8 +5,9 @@
 /reverse-engineering/extracted/
 /reverse-engineering/ghidra-projects/
 
-# Hub Update run logs
+# Hub Update run logs and backups of files saved from the Hub
 /hub/logs/
+/hub/backups/
 
 # Secrets
 .env
