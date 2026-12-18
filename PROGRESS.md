@@ -26,8 +26,8 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085-T087, T089-T090, T092.
-  T091 and T084 are ready (trade at the WBC2 rate, 50%). T088 awaits T084.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085-T087, T089-T092.
+  T084 and T088 are with a manual Claude session (owner, 2026-12-17).
   Queued for Codex: T093 map 216x216, T094 Common temples, T095 building conversion.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
@@ -128,12 +128,11 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 Use the existing worktrees and branches:
 
-1. **T091** Mine details only in the selection panel, no text over mines.
-2. **T084** Human research and the Market.
-3. **T088** Special abilities after T084.
-4. **T093** Map three times wider, 40+ more mines, sites for the temples.
-5. **T094** Common temples converted like mines; train dragons, angels, demons, elementals.
-6. **T095** Convert enemy buildings; only own-race buildings work.
+1. **T084** Human research and the Market.
+2. **T088** Special abilities after T084.
+3. **T093** Map three times wider, 40+ more mines, sites for the temples.
+4. **T094** Common temples converted like mines; train dragons, angels, demons, elementals.
+5. **T095** Convert enemy buildings; only own-race buildings work.
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 
