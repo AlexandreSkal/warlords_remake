@@ -8,7 +8,11 @@
     {"id": 4, "type": "unit", "tick": 1, "x": 108, "z": -3, "team": 2, "name": "Hero"},
     {"id": 5, "type": "unit", "tick": 1, "x": 111, "z": -1, "team": 2, "name": "Peasant"},
     {"id": 6, "type": "palace", "tick": 1, "x": -6, "z": -3, "team": 1},
-    {"id": 7, "type": "palace", "tick": 1, "x": 114, "z": 3, "team": 2}
+    {"id": 7, "type": "palace", "tick": 1, "x": 114, "z": 3, "team": 2},
+    {"id": 8, "type": "celestial temple", "tick": 1, "x": 36, "z": -50, "team": 0},
+    {"id": 9, "type": "dragon temple", "tick": 1, "x": 36, "z": 50, "team": 0},
+    {"id": 10, "type": "elemental temple", "tick": 1, "x": 72, "z": 50, "team": 0},
+    {"id": 11, "type": "infernal temple", "tick": 1, "x": 72, "z": -50, "team": 0}
   ],
   "resources": {"gold": 300, "stone": 300, "metal": 300, "crystal": 300},
   "enemy_resources": {"gold": 300, "stone": 300, "metal": 300, "crystal": 300},

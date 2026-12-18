@@ -4,7 +4,7 @@ title: Common temples as convertible map buildings
 status: todo
 implementer: claude
 reviewer: codex
-branch: codex/T094-common-temples
+branch: claude/T094-common-temples
 depends_on: [T093]
 area: [simulation, gameplay]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]

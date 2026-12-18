@@ -45,7 +45,16 @@ inline constexpr BuildingType human_buildings[] = {
     {"library",      "Library",      4,{100,0,0,200},    compressed(30),650,10, 4,4,4,3,2, 150},           // BPLI
     {"tower",        "Tower",        1,{350,0,0,250},    compressed(75),300,13, 4,4,4,4,3, 100, 25,900,1}, // BWTC
     {"wall",         "Wall",         1,{20,0,0,40},      compressed(15),600,20, 4,4,4,4,3, 50},            // BWG0
+    // Common temples stand on the map from the start; nobody builds them.
+    // Combat 10 and the radius are guesses.
+    {"celestial temple","Celestial Temple",1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTCE
+    {"dragon temple",   "Dragon Temple",   1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTDR
+    {"elemental temple","Elemental Temple",1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTEL
+    {"infernal temple", "Infernal Temple", 1,{},         0,600,10, 4,4,4,4,4, 190},                        // BTIN
 };
+
+// Neutral at the start, taken by conversion, usable by any race.
+inline bool temple(const std::string& kind) { return kind.ends_with(" temple"); }
 
 inline const BuildingType* building_type(const std::string& kind) {
     for (const auto& type : human_buildings) if (kind == type.kind) return &type;
@@ -95,10 +104,20 @@ inline constexpr RecruitType human_recruits[] = {
     {Role::Eagle,     "eyrie",    {45,0,0,0},            compressed(30)},
     {Role::Pegasus,   "eyrie",    {100,0,100,0},         compressed(60),1,{},false,2},
     {Role::Dragon,    "eyrie",    {1000,0,1000,0},       compressed(360),1,{},false,3},
+    // Temples, from the [PRODUCTION] rows of BTCE to BTIN and the unit records.
+    {Role::Archon,        "celestial temple",{600,0,600,0},  compressed(120)},
+    {Role::Dragon,        "dragon temple",   {1000,0,1000,0},compressed(360)},
+    {Role::AirElemental,  "elemental temple",{0,0,300,0},    compressed(80)},
+    {Role::FireElemental, "elemental temple",{0,100,250,0},  compressed(80)},
+    {Role::EarthElemental,"elemental temple",{0,0,0,300},    compressed(80)},
+    {Role::WaterElemental,"elemental temple",{0,0,200,0},    compressed(60)},
+    {Role::Daemon,        "infernal temple", {550,550,0,0},  compressed(90)},
 };
 
-inline const RecruitType* recruit_type(Role role) {
-    for (const auto& type : human_recruits) if (type.role == role) return &type;
+// A unit trained in more than one building is looked up by the building.
+inline const RecruitType* recruit_type(Role role, const std::string& site = "") {
+    for (const auto& type : human_recruits)
+        if (type.role == role && (site.empty() || site == type.site)) return &type;
     return nullptr;
 }
 

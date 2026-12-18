@@ -3,11 +3,13 @@
 #include <cstdint>
 
 enum class Role { Knight, Peasant, BlackMage, Mercenary, RedMage, WhiteMage, KnightLord,
-                  Pikeman, Squire, Catapult, Sirian, Hero, Eagle, Pegasus, Dragon };
-inline constexpr int role_count = 15;
+                  Pikeman, Squire, Catapult, Sirian, Hero, Eagle, Pegasus, Dragon,
+                  Archon, Daemon, AirElemental, FireElemental, EarthElemental, WaterElemental };
+inline constexpr int role_count = 21;
 inline const char* role_name(Role role) {
     constexpr const char* names[] = {"Knight","Peasant","Black Mage","Mercenary","Red Mage","White Mage","Knight Lord",
-                                     "Pikeman","Squire","Catapult","Sirian","Hero","Eagle","Pegasus","Dragon"};
+                                     "Pikeman","Squire","Catapult","Sirian","Hero","Eagle","Pegasus","Dragon",
+                                     "Archon","Daemon","Air Elemental","Fire Elemental","Earth Elemental","Water Elemental"};
     return names[int(role)];
 }
 
@@ -52,6 +54,13 @@ inline Stats base_human_stats(Role role) {
     if (role == Role::Pegasus) return {1,110,30,20,210,role,9,2,2,2,2,2,Crushing};
     if (role == Role::Dragon) return {1,400,50,20,300,role,20,3,4,4,4,4,Fire,true};
     if (role == Role::Sirian) return {1,850,140,20,210,role,35,6,7,6,7,6,Pure};
+    // Common creatures from the temples, records AAAR to AAEW.
+    if (role == Role::Archon) return {1,180,40,20,210,role,16,2,2,4,2,4,Fire};
+    if (role == Role::Daemon) return {1,240,50,20,210,role,15,3,3,4,3,4,Slashing};
+    if (role == Role::AirElemental) return {1,150,25,20,210,role,13,3,3,3,3,3,Crushing};
+    if (role == Role::FireElemental) return {1,120,25,20,600,role,10,2,2,4,2,4,Fire,true};
+    if (role == Role::EarthElemental) return {1,200,50,20,210,role,18,4,4,3,4,4,Crushing};
+    if (role == Role::WaterElemental) return {1,150,50,20,300,role,10,4,4,2,4,1,Magic,true};
     // A level 1 Human hero, as observed in a WBC2 skirmish.
     if (role == Role::Hero) return {1,300,21,20,210,role,10,2,2,2,2,2,Slashing};
     return {1,150,30,20,210,role,11,3,4,2,3,3,Slashing};
@@ -70,12 +79,22 @@ inline Stats human_stats(Role role) {
     case Role::KnightLord: case Role::Sirian: stats.speed = 16; break;
     case Role::Pegasus: stats.speed = 17; break;
     case Role::Mercenary: stats.speed = 18; break;
+    // Temple creatures, mapped from reference speeds 3 to 16 (a guess).
+    case Role::Archon: break;
+    case Role::Daemon: stats.speed = 13; break;
+    case Role::AirElemental: stats.speed = 17; break;
+    case Role::FireElemental: stats.speed = 12; break;
+    case Role::EarthElemental: stats.speed = 8; break;
+    case Role::WaterElemental: stats.speed = 10; break;
     }
     switch (role) {
     case Role::Knight: case Role::KnightLord: stats.sight100 = 900; break;
     case Role::Catapult: case Role::Mercenary: stats.sight100 = 1200; break;
     case Role::Dragon: stats.sight100 = 1400; break;
     case Role::Eagle: stats.sight100 = 1600; break;
+    case Role::Archon: stats.sight100 = 1200; break;
+    case Role::Daemon: stats.sight100 = 1400; break;
+    case Role::FireElemental: stats.sight100 = 800; break;
     default: break;
     }
     return stats;
@@ -87,7 +106,11 @@ inline bool reaches(const Stats& a, const Stats& b) {
 }
 
 // Enemies struck by these run away (manual, Psychological Effects).
-inline bool terrifies(Role role) { return role == Role::Sirian || role == Role::Dragon; }
+inline bool elemental(Role role) {
+    return role == Role::AirElemental || role == Role::FireElemental ||
+           role == Role::EarthElemental || role == Role::WaterElemental;
+}
+inline bool terrifies(Role role) { return role == Role::Sirian || role == Role::Dragon || elemental(role); }
 
 // Blows that also hurt the enemies around the target.
 inline bool splashes(Role role) {
@@ -138,7 +161,10 @@ inline int64_t strike_damage(const Stats& a, const Stats& b, int roll, bool adja
 }
 
 // Only small or medium land units fit in a tower.
-inline bool garrisons(Role role) { return !flies(role) && role != Role::Catapult && role != Role::Sirian; }
+inline bool garrisons(Role role) {
+    return !flies(role) && role != Role::Catapult && role != Role::Sirian && role != Role::Archon &&
+           role != Role::Daemon && !elemental(role);
+}
 
 // What one unit adds to the tower it stands in (manual, page 19).
 struct Support { int speed, combat, damage, range; };
@@ -149,7 +175,9 @@ inline Support tower_support(Role role) {
     case Role::Knight: case Role::Mercenary: case Role::KnightLord: return {2,6,0,0};
     case Role::BlackMage: case Role::RedMage: case Role::WhiteMage: return {0,0,20,1};
     case Role::Hero: return {2,6,20,2};
-    case Role::Catapult: case Role::Sirian: case Role::Eagle: case Role::Pegasus: case Role::Dragon: break;
+    case Role::Catapult: case Role::Sirian: case Role::Eagle: case Role::Pegasus: case Role::Dragon:
+    case Role::Archon: case Role::Daemon: case Role::AirElemental: case Role::FireElemental:
+    case Role::EarthElemental: case Role::WaterElemental: break;
     }
     return {};
 }

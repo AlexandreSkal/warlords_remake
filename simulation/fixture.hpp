@@ -99,9 +99,11 @@ inline World load_scene(const std::string& text, bool play_match = true) {
                                          !building_type(row["type"].asString())))
             throw std::invalid_argument("Unknown type for id " + std::to_string(id));
         Stats stats;
-        // Any Human building may be placed finished; it needs a side.
+        // Any Human building may be placed finished; it needs a side. Temples
+        // may also be neutral.
         if (building_type(row["type"].asString())) {
-            if (!row["team"].isInt() || (row["team"] != 1 && row["team"] != 2))
+            const bool neutral = temple(row["type"].asString()) && row["team"] == 0;
+            if (!row["team"].isInt() || (row["team"] != 1 && row["team"] != 2 && !neutral))
                 throw std::invalid_argument("Expected Palace team");
             stats.team = row["team"].asInt();
         }
