@@ -1,0 +1,195 @@
+{
+  "format": "warlords-wbc2-ui",
+  "version": 1,
+  "screen": { "width": 1024, "height": 768 },
+  "observed": "2026-12-18 with play_wbc2.py: skirmish, random map, hidden map, a level 1 hero without profession (Dwarf start), game version 1.04. Boxes are measured on the screenshots in pixels of a 1024x768 screen; the menus draw in the top-left 800x600.",
+  "screens": [
+    {
+      "id": "main-menu",
+      "title": "Main menu",
+      "image": "main-menu.png",
+      "fallback": "sprites/MMBackground.png",
+      "notes": "Seven round buttons around a centre panel. Hovering a button lights it and shows its name and a one-line description in the centre. Skirmish is hovered here.",
+      "regions": [
+        { "id": "title", "label": "Game title", "box": [170, 5, 470, 105], "text": "Logo, not interactive." },
+        { "id": "campaign", "label": "Campaign", "box": [30, 115, 140, 150], "text": "Map scroll: the Etheria campaign." },
+        { "id": "skirmish", "label": "Skirmish", "box": [30, 300, 140, 150], "text": "Single helmet: a set scenario or random map against the AI." },
+        { "id": "multiplayer", "label": "Multiplayer", "box": [135, 450, 160, 135], "text": "Two helmets: IPX, TCP/IP, modem or Internet." },
+        { "id": "exit", "label": "Exit", "box": [345, 515, 110, 80], "text": "Portcullis at the bottom." },
+        { "id": "tutorial", "label": "Tutorial", "box": [510, 450, 155, 135], "text": "Scroll with a ribbon." },
+        { "id": "editor", "label": "Editor", "box": [630, 300, 145, 150], "text": "Anvil: the scenario editor." },
+        { "id": "options", "label": "Options", "box": [635, 115, 140, 150], "text": "Compass: graphics, sound and gameplay options." },
+        { "id": "description", "label": "Hover description", "box": [200, 180, 420, 230], "text": "Name and description of the hovered button; the WBC logo otherwise." },
+        { "id": "version", "label": "Version", "box": [5, 575, 30, 18], "text": "Game version (1.04)." }
+      ]
+    },
+    {
+      "id": "skirmish-setup",
+      "title": "Skirmish setup",
+      "image": "skirmish-setup.png",
+      "notes": "Reached after Skirmish and Select your Hero. A help popup covers it on first visit. Each side slot is a drop-down: the player's hero, AI levels (Squire to Emperor), Open or Closed.",
+      "regions": [
+        { "id": "map-info", "label": "Map summary", "box": [25, 15, 135, 135], "text": "Size, terrain, temples, animals and resources of the chosen map." },
+        { "id": "map-list", "label": "Map list", "box": [165, 15, 355, 135], "text": "Random Map first, then scenarios; filters for size and player count in the corners." },
+        { "id": "map-scroll", "label": "List scroll bar", "box": [528, 5, 25, 155], "text": "Skull slider." },
+        { "id": "sides", "label": "Sides", "box": [25, 200, 140, 180], "text": "Six slots: hero, AI level, Open or Closed." },
+        { "id": "colours", "label": "Team colours", "box": [172, 200, 22, 180], "text": "One gem per side." },
+        { "id": "race", "label": "Race", "box": [212, 200, 152, 180], "text": "Random or a race; locked for open slots." },
+        { "id": "resources", "label": "Starting resources", "box": [370, 200, 152, 180], "text": "Per side." },
+        { "id": "options", "label": "Game options", "box": [580, 40, 195, 215], "text": "Resolution, victory, keep level, map visibility, fog of war, handicap, quests." },
+        { "id": "more", "label": "More options and Rules", "box": [600, 305, 160, 70], "text": "Open further dialogs." },
+        { "id": "army-points", "label": "Army setup points", "box": [590, 395, 175, 75], "text": "Slider for a starting army." },
+        { "id": "back", "label": "Back", "box": [20, 490, 95, 95], "text": "Thumb down." },
+        { "id": "start", "label": "Start", "box": [690, 490, 95, 95], "text": "Thumb up starts the battle." }
+      ]
+    },
+    {
+      "id": "hud-hero",
+      "title": "In-game HUD, hero selected",
+      "image": "hud-hero.png",
+      "notes": "The map fills the screen; a bar of counters sits on top and the control panel (189 px with its ornament, about 168 px of solid panel) at the bottom. The hero portrait is always shown, whatever is selected.",
+      "regions": [
+        { "id": "army", "label": "Army size", "box": [4, 4, 62, 20], "text": "Units / army limit." },
+        { "id": "message-bar", "label": "Message and information bar", "box": [184, 4, 498, 41], "text": "Up to three lines: game messages and the description of the hovered or selected object. Space jumps to the last message." },
+        { "id": "resources", "label": "Resources", "box": [798, 4, 222, 20], "text": "Gold, metal, stone and crystal, about 55 x 20 each." },
+        { "id": "selection-ring", "label": "Selection on the map", "box": [378, 452, 48, 40], "text": "Ring under the unit and a health bar." },
+        { "id": "locked", "label": "Locked picture", "box": [9, 624, 99, 128], "text": "A unit or building locked with Ctrl L (1024x768 and above); empty here." },
+        { "id": "minimap", "label": "Minimap", "box": [132, 624, 128, 128], "text": "Black where unexplored (hidden map)." },
+        { "id": "portrait", "label": "Hero portrait", "box": [293, 629, 104, 122], "text": "Click selects the hero, double-click centres, right-click shows the attributes. A shield badge sits top-left and a blue orb with a number bottom-right (meaning not checked)." },
+        { "id": "info", "label": "Selection panel", "box": [413, 619, 310, 144], "text": "Hero figure, name, Combat, Hits, Speed, Damage, Range and View." },
+        { "id": "gems", "label": "Gem buttons", "box": [727, 652, 24, 96], "text": "Blue and red gems; function not checked." },
+        { "id": "commands", "label": "Command buttons", "box": [770, 630, 118, 118], "text": "3 x 3 grid of 36 px buttons, Keypad 1-9. For the hero: orders, convert (flag), Spellbook (lightning, tooltip 'Spellbook (s)') and build." },
+        { "id": "selected-picture", "label": "Selected picture", "box": [916, 624, 99, 128], "text": "Picture of the selected unit or building with its health bar." }
+      ]
+    },
+    {
+      "id": "hud-hero-attributes",
+      "title": "Hero attributes on the portrait",
+      "image": "hud-hero-attributes.png",
+      "notes": "Right-click on the portrait swaps it for the four hero attributes with their values; right-click again restores it.",
+      "regions": [
+        { "id": "attributes", "label": "Hero attributes", "box": [293, 629, 104, 122], "text": "Four attribute icons with values (5 each at level 1)." },
+        { "id": "info", "label": "Selection panel", "box": [413, 619, 310, 144], "text": "Unchanged: the hero's stats." }
+      ]
+    },
+    {
+      "id": "hud-group",
+      "title": "In-game HUD, group of units selected",
+      "image": "hud-group.png",
+      "notes": "Four Dwarf Runners selected with a drag box. The selected picture stays empty for a group.",
+      "regions": [
+        { "id": "group", "label": "Group portraits", "box": [419, 634, 116, 30], "text": "One small portrait per unit, about 28 px each. Click selects one, right-click removes it, Ctrl-click selects that type." },
+        { "id": "commands", "label": "Command buttons", "box": [770, 630, 118, 118], "text": "The group's orders; builders get a build button." },
+        { "id": "selected-picture", "label": "Selected picture", "box": [916, 624, 99, 128], "text": "Empty for a group." },
+        { "id": "selection-rings", "label": "Selection on the map", "box": [55, 385, 165, 50], "text": "A ring and a health bar under each unit." }
+      ]
+    },
+    {
+      "id": "hud-building",
+      "title": "In-game HUD, building selected",
+      "image": "hud-building.png",
+      "notes": "A finished Citadel (Dwarf keep) selected. The message bar shows the building's level, army limit, what it builds and researches.",
+      "regions": [
+        { "id": "message-bar", "label": "Building summary", "box": [184, 4, 498, 41], "text": "Level, army limit, Build and Research lines." },
+        { "id": "info", "label": "Selection panel", "box": [413, 619, 310, 144], "text": "Building picture, name with level, hits." },
+        { "id": "commands", "label": "Command buttons", "box": [770, 630, 118, 118], "text": "Produce, stop, rally, repair (anvil, 'Repair (e)') and other building orders." },
+        { "id": "selected-picture", "label": "Selected picture", "box": [916, 624, 99, 128], "text": "The building and its health bar." }
+      ]
+    },
+    {
+      "id": "hud-production-queue",
+      "title": "In-game HUD, production queue",
+      "image": "hud-production-queue.png",
+      "notes": "An Armory with four Runners queued. The selection panel turns into the queue while the building produces.",
+      "regions": [
+        { "id": "progress", "label": "Progress", "box": [430, 632, 36, 34], "text": "Percent done of the first item." },
+        { "id": "continuous", "label": "Continuous production", "box": [500, 644, 140, 16], "text": "Check box: repeat the queue." },
+        { "id": "queue", "label": "Queue", "box": [423, 686, 244, 60], "text": "Six slots with a count badge; right-click removes an item." },
+        { "id": "commands", "label": "Command buttons", "box": [770, 630, 118, 118], "text": "Building orders." }
+      ]
+    },
+    {
+      "id": "build-dialog",
+      "title": "Build dialog (B)",
+      "image": "build-dialog.png",
+      "notes": "Opened with B or the build button while the hero is selected. Unaffordable or locked buildings are grey. Hovering a cell fills the description box. After a click the building follows the cursor on a placement grid.",
+      "regions": [
+        { "id": "frame", "label": "Dialog frame", "box": [484, 100, 512, 410], "text": "Ornate frame over the right half of the map." },
+        { "id": "grid", "label": "Building cells", "box": [543, 175, 386, 188], "text": "4 x 2 cells of about 93 x 90 px with the cost in the bottom-left corner." },
+        { "id": "extra-cell", "label": "Ninth cell", "box": [543, 370, 92, 92], "text": "Third row holds one more building." },
+        { "id": "description", "label": "Description", "box": [640, 370, 290, 92], "text": "Name with its hot key letter, description and requirements." },
+        { "id": "close", "label": "Close", "box": [718, 466, 38, 38], "text": "Red cross; Esc closes too." }
+      ]
+    },
+    {
+      "id": "production-dialog",
+      "title": "Production dialog (K)",
+      "image": "production-dialog.png",
+      "notes": "Same frame as the build dialog, opened with K or the produce button on a building. Each click queues one more item. The Citadel offered its upgrade and Palace Messenger; the Armory offers its four infantry types.",
+      "regions": [
+        { "id": "frame", "label": "Dialog frame", "box": [484, 100, 512, 410], "text": "Same frame as the build dialog." },
+        { "id": "grid", "label": "Item cells", "box": [543, 175, 386, 188], "text": "Units, upgrades and research with their cost." },
+        { "id": "description", "label": "Description", "box": [640, 370, 290, 92], "text": "Name, army points, hot key letter, description and requirements." },
+        { "id": "close", "label": "Close", "box": [718, 466, 38, 38], "text": "Red cross." },
+        { "id": "queue", "label": "Queue below", "box": [423, 686, 244, 60], "text": "The queue in the control panel stays visible." }
+      ]
+    },
+    {
+      "id": "game-menu",
+      "title": "Game menu (Alt G)",
+      "image": "game-menu.png",
+      "notes": "In-match menu in the same ornate frame.",
+      "regions": [
+        { "id": "frame", "label": "Menu frame", "box": [630, 100, 375, 425], "text": "Titled 'Warlords Battlecry Menu'." },
+        { "id": "buttons", "label": "Menu buttons", "box": [687, 183, 262, 252], "text": "Load Game, Save Game, Pause Game, Options, Victory Conditions, Resign, Quit; about 260 x 28 px each." },
+        { "id": "close", "label": "Close", "box": [800, 462, 36, 36], "text": "Red cross." }
+      ]
+    },
+    {
+      "id": "minimap",
+      "title": "Minimap",
+      "image": "minimap.png",
+      "frame": [132, 624, 128, 128],
+      "notes": "Cut from the hero HUD. With a hidden map only the explored corner shows; the rest is black.",
+      "regions": [
+        { "id": "explored", "label": "Explored area", "box": [229, 735, 31, 17], "text": "Terrain colours and unit dots." },
+        { "id": "view", "label": "View rectangle", "box": [237, 738, 20, 14], "text": "Green box: the part of the map on screen." }
+      ]
+    },
+    {
+      "id": "message-bar",
+      "title": "Message and information bar",
+      "image": "message-bar.png",
+      "frame": [184, 4, 498, 41],
+      "notes": "Cut from the HUD while the Armory was hovered. No separate message log screen was found: messages appear here and Space cycles back through them.",
+      "regions": [
+        { "id": "heading", "label": "Heading line", "box": [186, 5, 300, 13], "text": "Object name, level and army effect in capitals." },
+        { "id": "details", "label": "Detail lines", "box": [186, 18, 300, 26], "text": "What it builds and researches, or the message text." }
+      ]
+    },
+    {
+      "id": "control-panel",
+      "title": "Control panel bitmap",
+      "image": "sprites/ControlPanel_1024.png",
+      "frame": [0, 579, 1024, 189],
+      "notes": "GlobalPict/ControlPanel_1024.bmp, the panel drawn at 1024x768 (other sizes: 800, 1280, 1600). Black areas are the windows the game fills.",
+      "regions": [
+        { "id": "locked", "label": "Locked picture", "box": [9, 624, 99, 128], "text": "Window for the locked picture." },
+        { "id": "minimap", "label": "Minimap", "box": [132, 624, 128, 128], "text": "Window for the minimap." },
+        { "id": "portrait", "label": "Hero portrait", "box": [293, 629, 104, 122], "text": "Window for the hero portrait." },
+        { "id": "info", "label": "Selection panel", "box": [413, 619, 310, 144], "text": "Window for the selection panel; the two gems sit on its right edge." },
+        { "id": "commands", "label": "Command buttons", "box": [770, 630, 118, 118], "text": "Nine button sockets, 3 x 3." },
+        { "id": "selected-picture", "label": "Selected picture", "box": [916, 624, 99, 128], "text": "Window for the selected picture." }
+      ]
+    },
+    {
+      "id": "spellbook",
+      "title": "Spellbook (S)",
+      "image": null,
+      "fallback": "sprites/SpellPopup.png",
+      "notes": "Not captured: the level 1 hero had no profession and no spells, so S and the Spellbook button opened nothing. Shown here are interface bitmaps the spellbook likely uses (SpellPopup, SpellButtons, SphereButtons, SSPSpellSpheres). From the manual: S opens the book, S then a school letter turns to that school, 1-0 casts, F1-F8 set and use shortcuts.",
+      "sprites": ["sprites/SpellButtons1.png", "sprites/SphereButtons.png", "sprites/SSPSpellSpheres.png"],
+      "regions": []
+    }
+  ]
+}

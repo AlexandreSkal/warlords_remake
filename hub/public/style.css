@@ -197,3 +197,15 @@ audio { max-width: 100%; }
 .etheria-neighbours, .etheria-legend ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
 .etheria-legend li { display: flex; align-items: center; gap: 0.3rem; }
 .etheria-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; vertical-align: middle; }
+
+/* Reference: WBC2 > UI (T115). */
+.ui-shot { position: relative; margin-block: .5rem; }
+.ui-shot img { display: block; width: 100%; height: auto; }
+.ui-shot-detail img { image-rendering: pixelated; }
+.ui-region { position: absolute; box-sizing: border-box; border: 2px solid var(--accent); pointer-events: none; }
+.ui-region-number { position: absolute; top: 0; left: 0; padding: 0 .25rem; font-size: .75rem;
+  background: var(--accent); color: var(--button-text); }
+.ui-sprites { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
+.ui-sprites img, .ui-bitmap { max-width: 100%; }
+.ui-table-wrap { overflow-x: auto; }
+main figure { margin: 0; }
