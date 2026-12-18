@@ -16,6 +16,8 @@ inline const char* role_name(Role role) {
 // Pure damage ignores armor.
 enum class DamageType { Piercing, Crushing, Slashing, Fire, Magic, Pure };
 
+// Built-in baseline for standalone tests. A match loads these traits from the
+// Balance files instead (balance.hpp).
 inline bool cavalry(Role role) {
     return role == Role::Mercenary || role == Role::Knight || role == Role::KnightLord;
 }
@@ -31,6 +33,10 @@ struct Stats {
     int speed = 15; // hundredths per tick
     int sight100 = 1000;
     int command = 0; // Heroes only: widens the conversion radius
+    // Traits from the unit's tags and rules (balance.hpp), set by human_stats here.
+    bool flier = false, cavalry = false, splash = false, terror = false;
+    bool air_attack = false;   // Can strike fliers
+    int vs_cavalry = 100;      // Damage against cavalry, in percent
     bool operator==(const Stats&) const = default;
 };
 
@@ -39,6 +45,18 @@ inline constexpr int hero_command = 10;
 
 inline bool flies(Role role) {
     return role == Role::Eagle || role == Role::Pegasus || role == Role::Dragon;
+}
+
+// Enemies struck by these run away (manual, Psychological Effects).
+inline bool elemental(Role role) {
+    return role == Role::AirElemental || role == Role::FireElemental ||
+           role == Role::EarthElemental || role == Role::WaterElemental;
+}
+inline bool terrifies(Role role) { return role == Role::Sirian || role == Role::Dragon || elemental(role); }
+
+// Blows that also hurt the enemies around the target.
+inline bool splashes(Role role) {
+    return role == Role::Catapult || role == Role::Sirian || role == Role::Dragon;
 }
 
 inline Stats base_human_stats(Role role) {
@@ -91,6 +109,12 @@ inline Stats human_stats(Role role) {
     case Role::EarthElemental: stats.speed = 8; break;
     case Role::WaterElemental: stats.speed = 10; break;
     }
+    stats.flier = flies(role);
+    stats.cavalry = cavalry(role);
+    stats.splash = splashes(role);
+    stats.terror = terrifies(role);
+    stats.air_attack = stats.flier || (stats.missile && role != Role::Catapult);
+    if (role == Role::Pikeman) stats.vs_cavalry = 300;
     switch (role) {
     case Role::Knight: case Role::KnightLord: stats.sight100 = 900; break;
     case Role::Catapult: case Role::Mercenary: stats.sight100 = 1200; break;
@@ -106,19 +130,7 @@ inline Stats human_stats(Role role) {
 
 // Land fighters cannot strike fliers. Neither can a Catapult.
 inline bool reaches(const Stats& a, const Stats& b) {
-    return !flies(b.role) || flies(a.role) || (a.missile && a.role != Role::Catapult);
-}
-
-// Enemies struck by these run away (manual, Psychological Effects).
-inline bool elemental(Role role) {
-    return role == Role::AirElemental || role == Role::FireElemental ||
-           role == Role::EarthElemental || role == Role::WaterElemental;
-}
-inline bool terrifies(Role role) { return role == Role::Sirian || role == Role::Dragon || elemental(role); }
-
-// Blows that also hurt the enemies around the target.
-inline bool splashes(Role role) {
-    return role == Role::Catapult || role == Role::Sirian || role == Role::Dragon;
+    return !b.flier || a.air_attack;
 }
 
 inline int armor_against(const Stats& s, DamageType type) {
@@ -148,7 +160,7 @@ inline constexpr int armor_percent[] = {150,120,100,80,60,50,40,30,20};
 inline int64_t strike_damage(const Stats& a, const Stats& b, int roll, bool adjacent=false) {
     if (!a.combat) return a.damage;
     int64_t damage = a.damage;
-    if (a.role == Role::Pikeman && cavalry(b.role)) damage *= 3;
+    if (b.cavalry) damage = damage*a.vs_cavalry/100;
     if (a.missile) {
         // Halved at point blank. No elevation or weather modifiers.
         if (roll > missile_odds[std::clamp(adjacent ? a.combat/2 : a.combat,0,25)]) return 0;

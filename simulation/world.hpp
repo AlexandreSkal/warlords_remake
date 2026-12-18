@@ -13,6 +13,7 @@
 #include <tuple>
 #include <vector>
 
+#include "catalog.hpp"
 #include "human_buildings.hpp"
 #include "human_combat.hpp"
 #include "human_spells.hpp"
@@ -31,6 +32,11 @@ struct Entity {
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
         if (type == "unit" && caster(stats.role)) mana8 = mana_max*mana_scale;
+        // Untyped sandbox actors take the built-in traits of their role.
+        if (type == "unit" && !stats.combat) {
+            this->stats.flier = flies(stats.role);
+            this->stats.cavalry = cavalry(stats.role);
+        }
         if (const auto* made = building_type(type)) {
             auto& s = this->stats;
             hp = s.max_hp = made->hits;
@@ -112,6 +118,8 @@ struct Shot {
 
 class World {
     int64_t next_id = 1;
+    Catalog catalog_ = Catalog::builtin();
+    const RecruitType* recruit_type(Role role, const std::string& site = "") const { return catalog_.recruit(role,site); }
     std::map<int,Site> buildings;
 
     // Leave any site, tower or mine this unit was busy with.
@@ -134,7 +142,7 @@ class World {
             orders.erase(pair.first);
             return true;
         });
-        if (tick_ % repair_ticks) return;
+        if (tick_ % catalog_.rules.repair_ticks) return;
         for (auto [id,site] : repairs) {
             auto* building = find(site);
             if (orders.contains(id) ||
@@ -232,13 +240,13 @@ class World {
 
     bool spawn_recruit(const Entity& site, Role role) {
         if (next_id > INT32_MAX) return false;
-        auto blocked = layer_obstacles(-1, flies(role));
+        auto blocked = layer_obstacles(-1, catalog_.stats(role).flier);
         auto origin = position(site);
         for (auto delta : {nav::Point{0,300},{300,0},{-300,0},{0,-300},
                            {210,210},{-210,210},{210,-210},{-210,-210}}) {
             nav::Point p{origin.x+delta.x,origin.z+delta.z};
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
-            auto stats = human_stats(role);
+            auto stats = catalog_.stats(role);
             stats.team = site.stats.team;
             for (const auto& code : learned(stats.team)) improve(stats,code);
             Entity unit{int(next_id++),"unit",0,0,stats};
@@ -384,16 +392,17 @@ class World {
     std::map<int,int> conversions;     // Ticks left for a Hero or Palace
 
     // How far one conversion works, in hundredths; 0 for those who cannot convert.
-    static int reach(const Entity& e) {
-        if (e.type == "palace") return palace_conversion_radius;
+    int reach(const Entity& e) const {
+        const auto& rules = catalog_.rules;
+        if (e.type == "palace") return rules.palace_radius;
         if (e.type == "unit" && e.stats.role == Role::Hero)
-            return std::max(0,hero_conversion_radius + command_radius_step*(e.stats.command-hero_command));
+            return std::max(0,rules.hero_radius + rules.radius_per_command*(e.stats.command-rules.base_command));
         return 0;
     }
 
     // Holy Relic makes conversions a quarter faster.
     int conversion_time(const Entity& e) const {
-        const int ticks = e.type == "palace" ? 2*conversion_ticks : conversion_ticks;
+        const int ticks = e.type == "palace" ? catalog_.rules.palace_convert_ticks : catalog_.rules.convert_ticks;
         return knows(e.stats.team,"PHOC") ? ticks*3/4 : ticks;
     }
 
@@ -754,7 +763,7 @@ class World {
     // Train the unit red has ordered least among those it can train now.
     void reinforce() {
         const RecruitType* choice = nullptr;
-        for (const auto& type : human_recruits) {
+        for (const auto& type : catalog_.recruits) {
             if (type.role == Role::Peasant || type.unique || !owns(type.site,2) || !missing(type,2,0).empty()) continue;
             if (!choice || ordered[type.role] < ordered[choice->role]) choice = &type;
         }
@@ -863,7 +872,7 @@ class World {
 
     // Ground troops cannot stand below every flier, so they walk until it is in range.
     static bool shoots_up(const Entity& a, const Entity& b) {
-        return flies(b.stats.role) && !flies(a.stats.role);
+        return b.stats.flier && !a.stats.flier;
     }
 
     nav::Path chase(const Entity& a, const Entity& b) const {
@@ -903,7 +912,6 @@ class World {
     }
 
     std::minstd_rand combat_roll{42};
-    static constexpr int splash = 150; // One and a half units around the target
 
     // Spells cast since the last tick land with this tick's blows.
     std::map<int,int64_t> spell_damage;
@@ -947,15 +955,15 @@ class World {
                 const int roll = 1+combat_roll()%100;
                 damage[victim] += hit(*a,*b,roll,adjacent);
                 last_hit[victim] = id;
-                if (splashes(a->stats.role))
+                if (a->stats.splash)
                     for (const auto& near : active)
                         if (near.id != victim && near.stats.team != a->stats.team &&
                             (near.type == "unit" || buildings.contains(near.id)) && reaches(a->stats,near.stats) &&
-                            nav::distance2(position(near),position(*b)) <= splash*splash)
+                            nav::distance2(position(near),position(*b)) <= nav::square(catalog_.rules.splash_radius))
                             damage[near.id] += hit(*a,near,roll,adjacent);
                 a->ready = tick_ + a->stats.period;
                 if (a->stats.missile) fired.push_back({id,victim,a->stats.type});
-                if (terrifies(a->stats.role) && b->type == "unit" && !terrifies(b->stats.role) && b->stats.role != Role::Hero)
+                if (a->stats.terror && b->type == "unit" && !b->stats.terror && b->stats.role != Role::Hero)
                     frightened.emplace_back(victim,id);
             }
         }
@@ -966,14 +974,14 @@ class World {
     void frighten(int victim, int source) {
         auto* b = find(victim);
         const auto from = position(*find(source)), at = position(*b);
-        b->terror_until = tick_ + terror_ticks;
+        b->terror_until = tick_ + catalog_.rules.terror_ticks;
         targets.erase(victim);
         mine_attacks.erase(victim);
         const double dx = double(at.x-from.x), dz = double(at.z-from.z);
         const double length = std::max(1.0,std::hypot(dx,dz));
         move_group({victim},int(at.x+dx/length*terror_flight),int(at.z+dz/length*terror_flight));
         b = find(victim);
-        b->terror_until = tick_ + terror_ticks;
+        b->terror_until = tick_ + catalog_.rules.terror_ticks;
     }
 
     // Idle White Mages heal hurt allies around them. Red's other mages cast
@@ -1063,7 +1071,7 @@ class World {
     // Without a mover other units are left out, and -1 counts all units on the chosen layer.
     nav::Obstacles obstacles(int mover = 0) const {
         const auto self = std::find_if(active.begin(),active.end(),[&](const Entity& e) { return e.id == mover; });
-        const bool flying = mover > 0 && self != active.end() && flies(self->stats.role);
+        const bool flying = mover > 0 && self != active.end() && self->stats.flier;
         return layer_obstacles(mover,flying);
     }
 
@@ -1078,14 +1086,14 @@ class World {
         for (const auto& e : active) {
             if (e.type != "unit") {
                 if (!flying) result.push_back({position(e), body(e)+55});
-            } else if (mover && e.id != mover && flies(e.stats.role) == flying)
+            } else if (mover && e.id != mover && e.stats.flier == flying)
                 result.push_back({position(e), 110});
         }
         return result;
     }
 
     nav::Obstacles terrain_for(const Entity& unit) const {
-        return flies(unit.stats.role) ? nav::Obstacles{} : obstacles();
+        return unit.stats.flier ? nav::Obstacles{} : obstacles();
     }
 
     // Translate each footprint into the first slot's coordinate system.
@@ -1466,7 +1474,7 @@ public:
         nav::Point p{x,z};
         if (sight(team,p) == Sight::Unseen) return false;
         for (const auto& e : active)
-            if ((e.type != "unit" || !flies(e.stats.role)) && nav::distance2(p,position(e)) < nav::square(type->body + (e.type == "unit" ? 55 : body(e)+1))) return false;
+            if ((e.type != "unit" || !e.stats.flier) && nav::distance2(p,position(e)) < nav::square(type->body + (e.type == "unit" ? 55 : body(e)+1))) return false;
         for (auto tree : trees)
             if (nav::distance2(p,tree.center) < nav::square(type->body+98)) return false;
         for (const auto& [id,job] : jobs)
@@ -2292,7 +2300,7 @@ private:
         }
         group.start.x/=count;
         group.start.z/=count;
-        if (!flies(units.front()->stats.role)) coordinate(std::move(group));
+        if (!units.front()->stats.flier) coordinate(std::move(group));
         return true;
     }
 
@@ -2311,10 +2319,10 @@ private:
         const int half = 75 * (int(units.size())-1);
         const bool preferred = (std::abs(dx) > std::abs(dz)) != column;
         // A group with anyone on foot travels as one on the ground.
-        const bool flying = std::all_of(units.begin(),units.end(),[](auto* e) { return flies(e->stats.role); });
+        const bool flying = std::all_of(units.begin(),units.end(),[](auto* e) { return e->stats.flier; });
         auto blocked = flying ? nav::Obstacles{} : obstacles();
         for (const auto& e : active)
-            if (e.type == "unit" && flies(e.stats.role) == flying && std::find(ids.begin(),ids.end(),e.id) == ids.end())
+            if (e.type == "unit" && e.stats.flier == flying && std::find(ids.begin(),ids.end(),e.id) == ids.end())
                 blocked.push_back({position(e),110});
 
         if (units.size()>10) return plan_ranks(units,{x,z},preferred,column,blocked);
@@ -2352,7 +2360,10 @@ public:
     const std::string& outcome() const { return result; }
     uint64_t countdown() const { return attack_tick > tick_ ? attack_tick-tick_ : 0; }
     void start_match(uint64_t tick) { attack_tick = tick; }
-    void reset() { *this = World{}; }
+    // A match keeps the catalog it was given across resets.
+    void reset() { auto kept = std::move(catalog_); *this = World{}; catalog_ = std::move(kept); }
+    void use(Catalog catalog) { catalog_ = std::move(catalog); }
+    const Catalog& catalog() const { return catalog_; }
     uint64_t tick() const { return tick_; }
 
     void schedule(uint64_t tick, Entity entity) {
