@@ -130,7 +130,7 @@ export async function renderReference({ dataset: key, index, key: stableKey }) {
     const items = Object.entries(datasets)
       .filter(([id]) => id !== 'manual' || !manual || manual.missing || manual.rows.length > 0)
       .map(([id, [name]]) => ({ id, name: id === 'manual' && manual ? manualLabel(manual) : name }));
-    main.append(cards(items, item => referenceUrl(item.id)));
+    main.append(cards([...items, { id: 'ui', name: 'User interface' }], item => referenceUrl(item.id)));
     return;
   }
   if (!Object.hasOwn(datasets, key)) return missing();

@@ -27,6 +27,7 @@ import { rejectUnlistedHost } from './host-check.js';
 import { contentFilesRoute, readContentFile } from './content-files.js';
 import { editablePath } from '../public/editable.js';
 import { pendingChangesRoute } from './pending-changes.js';
+import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -37,6 +38,7 @@ const knowledge = join(content, 'knowledge');
 const feedback = join(content, 'feedback');
 const reference = resolve(process.env.HUB_REFERENCE_DIR || join(hub, '../reverse-engineering/extracted'));
 const modelRoot = join(content, 'models');
+const uiNotes = join(hub, '../reverse-engineering/notes/wbc2-ui.json');
 const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
 const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
@@ -537,6 +539,8 @@ createServer({ requireHostHeader: false }, async (request, response) => {
           missing,
         });
       }
+      if (pathname === '/api/reference/ui') return json(response, 200, await loadUiReference(uiNotes, reference));
+      if (pathname.startsWith('/reference-assets/ui/')) return await serveUiAsset(response, pathname, { reference, serve, json });
       if (pathname.startsWith('/api/reference/')) {
         const manualDetail = /^\/api\/reference\/manual\/(\d+)$/.exec(pathname);
         const result = manualDetail

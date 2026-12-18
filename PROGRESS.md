@@ -26,7 +26,7 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100, T101-T107.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100, T101-T107, T115.
   Queued 2026-12-18 (owner, balance and match plan): Hub track T098 (menu, done) -> T099 (safe editing, done) -> T100 (Balance/Mechanics/Attributes from
   WBC2, done); game track T102 (match start, done) -> T103 (mine attack, HP bars, done) -> T104
   (F1-F9 actions, Shift queue for every command, done); then T101 (sim reads
@@ -34,7 +34,7 @@ a task or milestone finishes. Newest entries first.
   (elevation, done). Backlog, blocked: T108-T111.
   Queued 2026-12-18 (owner, Claude): game track T112 (tower limit) -> T113
   (unlimited queue, repeat production) -> T114 (wall gates); reference track
-  T115 (WBC2 UI) -> T116 (AoE2 DE reference) -> T117 (UI layout, owner
+  T115 (WBC2 UI, done) -> T116 (AoE2 DE reference) -> T117 (UI layout, owner
   approval).
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
@@ -49,6 +49,7 @@ a task or milestone finishes. Newest entries first.
 | T093 | 216x216 map shifted east, red base mirrored about 120 units away, 96 mines, four temple sites, red troops muster by camp. |
 | T097 | Hub `/world/etheria`: WBC2 campaign map, clickable provinces with bonus, tribute, rules, neighbours and starting races. |
 | T092 | Hub Common race: temples and the units every race shares (Archon, Daemon, Dragon) leave the race rosters. |
+| T115 | Hub Reference > User interface: WBC2 screens captured with play_wbc2, labelled regions at 1024x768, hotkey table. |
 | T107 | Three terrain heights with ramps and cliffs; slope speed x0.8/x1.2; ranged x1.2 from higher ground; three hills per side. |
 | T106 | Map grid of 2-unit cells: buildings, mines, temples and trees fill cells, placement snaps, a one-cell gap passes one unit. |
 | T105 | Day/night cycle (8/4 game minutes, editable) with WBC2 race Combat modifiers; WBC2 itself has no automatic cycle. |

@@ -209,6 +209,23 @@ The default reference directory is `../reverse-engineering/extracted/` relative 
   to refresh the labels. The `raw` and `raw_by_file` fields are collapsed
   in record details and omitted from tables and comparisons.
 
+### WBC2 user interface
+
+`/reference/ui` (card **User interface** on `/reference`) shows the WBC2
+screens with numbered region boxes, a table of the regions (position and
+size on a 1024x768 screen) and the manual's hot keys. The regions are
+hand-written in `../reverse-engineering/notes/wbc2-ui.json`; the images and
+`hotkeys.json` come from `<reference>/ui/`, built by
+`reverse-engineering/scripts/capture_ui.py collect` (see
+`reverse-engineering/notes/wbc2-ui.md`). Missing images and hot keys show an
+empty state.
+
+- `GET /api/reference/ui` returns `{ observed, screen, screens, hotkeys, missing }`.
+  Each screen carries `frame`, `regions`, and `image`, `fallback` and
+  `sprites` URLs only for files that exist.
+- `GET /reference-assets/ui/<name>.png` and
+  `/reference-assets/ui/sprites/<name>.png` serve those images.
+
 ### Reference pairings
 
 The Hub stores pairings in `../reverse-engineering/comparisons.json`.

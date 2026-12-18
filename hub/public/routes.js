@@ -22,6 +22,7 @@ export const routes = [
     ({ article }, search) => '/guide' + (article ? '/' + article : '') + search],
   ['legacy-tasks', /^\/tasks(?:\/(?<task>T\d+))?\/?$/,
     ({ task }, search) => '/production/tasks' + (task ? '/' + task : '') + search],
+  ['reference-ui', /^\/reference\/ui\/?$/],
   ['reference', /^\/reference(?:\/(?<dataset>[a-z0-9-]+)(?:\/(?<index>\d+))?)?\/?$/],
   ['reference-record', /^\/reference\/(?<dataset>[a-z0-9-]+)\/(?<key>[A-Za-z0-9-]+(?:\/[a-z0-9-]+)?)\/?$/],
   ['vision', /^\/design\/vision\/?$/],
