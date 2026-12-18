@@ -12,6 +12,10 @@ static bool near(const World& w, int id, nav::Point p, int reach = 5) {
     return nav::distance2({int(unit(w,id)->x100),int(unit(w,id)->z100)},p) <= nav::square(reach);
 }
 
+
+static int e_hp(const World& w, int id) { return unit(w,id)->hp; }
+static int e_max(const World& w, int id) { return unit(w,id)->stats.max_hp; }
+
 // Peasant 1, Knight 2, a weak red Knight 3 and a blue mine at (-8,0). Sites get ids from 4.
 static World camp() {
     World w;
@@ -162,7 +166,121 @@ static void the_way_to_a_site_can_change() {
     assert(w.sites().at(4).construction == 0);
 }
 
+
+static Stats as(Role role, int team = 1) {
+    auto stats = human_stats(role);
+    stats.team = team;
+    return stats;
+}
+
+// T104: Shift + right-click a point, a spell key, another point. The mage
+// walks, casts where the first walk ends, then walks on.
+static void move_cast_move() {
+    World w;
+    w.schedule(1,{1,"unit",0,0,as(Role::RedMage)});
+    w.schedule(1,{2,"unit",-30,0,as(Role::Knight,2)}); // Stands near the first stop
+    w.step();
+    assert(w.queue_move({1},-2600,0) && w.queue_cast({1},"RING",0,0) && w.queue_move({1},-2600,1200));
+    run(w,30);
+    assert(w.mana(1) == mana_max && unit(w,2)->hp == unit(w,2)->stats.max_hp);
+    for (int i=0; i<400 && w.mana(1) == mana_max; ++i) w.step();
+    assert(near(w,1,{-2600,0},200) && w.mana(1) < mana_max);
+    run(w,2);
+    assert(unit(w,2)->hp < unit(w,2)->stats.max_hp);
+    run(w,200);
+    assert(near(w,1,{-2600,1200}) && w.waypoints(1).empty());
+}
+
+// Without mana the queued spell is skipped and the walk goes on.
+static void a_spell_without_mana_is_skipped() {
+    World w;
+    w.schedule(1,{1,"unit",0,0,as(Role::RedMage)});
+    w.schedule(1,{2,"unit",3,3,as(Role::Knight,2)});
+    w.step();
+    assert(w.cast(1,"RING")); // 10 mana left
+    assert(w.queue_move({1},0,600) && w.queue_cast({1},"RING",0,0) && w.queue_move({1},0,1200));
+    assert(!w.queue_cast({1},"HEAL",0,0)); // No White Mage among them
+    run(w,200);
+    assert(near(w,1,{0,1200}) && w.mana(1) > 10);
+}
+
+// In a mixed group only one mage of the spell's type casts: the closest to the
+// target that has the mana.
+static void one_caster_of_the_type() {
+    World w;
+    w.schedule(1,{1,"unit",0,0,as(Role::RedMage)});
+    w.schedule(1,{2,"unit",5,0,as(Role::RedMage)});
+    w.schedule(1,{3,"unit",0,5,as(Role::WhiteMage)});
+    w.schedule(1,{4,"unit",3,0,as(Role::Knight,2)});
+    w.step();
+    assert(w.cast_one({1,2,3},"RING",{800,0}) == 2);
+    assert(w.mana(2) == mana_max-30 && w.mana(1) == mana_max && w.mana(3) == mana_max);
+    run(w,2);
+    // Mage 2 is short of mana now: mage 1 casts, though farther away.
+    assert(w.cast_one({1,2,3},"RING",{800,0}) == 1);
+    assert(w.cast_one({1,2,3},"RING",{800,0}) == 0);
+    assert(w.cast_one({3},"RING",{800,0}) == 0);
+}
+
+// Shift + a point, the convert key, another point: the Hero converts where
+// the first walk ends, then walks on.
+static void move_convert_move() {
+    World w;
+    w.schedule(1,{1,"unit",0,0,as(Role::Hero)});
+    w.add_deposit("gold",{-3000,0},500);
+    w.step();
+    assert(w.queue_move({1},-2700,0) && w.queue_convert_here({1}) && w.queue_move({1},-2700,1500));
+    assert(!w.queue_convert_here({}));
+    for (int i=0; i<300 && !w.converting(1); ++i) w.step();
+    assert(w.converting(1) && near(w,1,{-2700,0},100));
+    for (int i=0; i<400 && w.converting(1); ++i) w.step();
+    assert(w.deposits()[0].team == 1);
+    run(w,200);
+    assert(near(w,1,{-2700,1500}));
+}
+
+// Peasants and the Hero repair a damaged building of their own, for free.
+// Nothing to repair at full health; the work ends when it is full.
+static void repair_a_building() {
+    auto w = camp();
+    w.schedule(w.tick()+1,{20,"barracks",6,0,Stats{1}});
+    w.schedule(w.tick()+1,{21,"unit",0,3,as(Role::Hero)});
+    w.step();
+    assert(!w.repair_group({1},20));
+    w.wound(20,100);
+    const int hurt = e_hp(w,20);
+    assert(!w.repair_group({2},20) && !w.repair_group({1},3));
+    const auto stone = w.balance("stone");
+    assert(w.repair_group({1,21},20) && w.repairing(1) && w.repairing(21));
+    run(w,60);
+    assert(e_hp(w,20) > hurt && e_hp(w,20) < hurt+100);
+    run(w,200);
+    assert(e_hp(w,20) == e_max(w,20) && !w.repairing(1) && !w.repairing(21));
+    assert(w.balance("stone") == stone && w.idle_peasants(1).size() == 1);
+}
+
+// Repair queues like any order: walk, repair, walk on.
+static void move_repair_move() {
+    auto w = camp();
+    w.schedule(w.tick()+1,{20,"barracks",6,0,Stats{1}});
+    w.step();
+    w.wound(20,40);
+    assert(w.queue_move({1},0,800) && w.queue_repair({1},20) && w.queue_move({1},0,-900));
+    run(w,40);
+    assert(!w.repairing(1));
+    for (int i=0; i<200 && !w.repairing(1); ++i) w.step();
+    assert(w.repairing(1));
+    run(w,300);
+    assert(near(w,1,{0,-900}) && e_hp(w,20) == e_max(w,20));
+}
+
 int main() {
+    move_cast_move();
+    a_spell_without_mana_is_skipped();
+    one_caster_of_the_type();
+    move_convert_move();
+    repair_a_building();
+    move_repair_move();
     the_way_to_a_site_can_change();
     attack_points_follow_a_visible_victim();
     build_then_walk();

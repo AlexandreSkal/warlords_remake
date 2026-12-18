@@ -20,9 +20,18 @@ var idle_button: Button
 var dock = preload("res://command_panel.gd").new()
 var palette = GridContainer.new()
 var build_actions = {} # Button by kind of building
-# P builds a Palace with a Peasant or Hero selected, and trains a Peasant at a Palace.
-const BUILD_KEYS = {"palace":KEY_P,"barracks":KEY_B,"smithy":KEY_K,"archery range":KEY_E,"stables":KEY_H,
-	"market":KEY_M,"cathedral":KEY_X,"library":KEY_I,"tower":KEY_R,"eyrie":KEY_Y,"wall":KEY_J}
+# The building menu in F-key order. The Palace founds the base, so it leads (T102).
+const BUILD_ORDER = ["palace","barracks","smithy","archery range","stables","market","cathedral","library","tower","eyrie","wall"]
+# Types whose actions the panel lists, in this order, for a mixed selection (T104).
+const ACTING_ROLES = ["Hero","Peasant","White Mage","Red Mage","Black Mage"]
+const PAGE_SIZE = 9 # F1 to F9; Tab shows the next page
+var hotkeys = []    # The action buttons on F1, F2... of the page shown
+var page := 0
+var pages := 1
+var page_button: Button
+var repair_button: Button
+var targeting_repair = false
+var shift_held := false # Shift on the key that ran the current action
 var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
 var unload_button: Button
@@ -30,7 +39,7 @@ var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
 const MODES = {KEY_G:"Aggressive",KEY_F:"Defensive",KEY_L:"Line",KEY_C:"Column"}
-const RESEARCH_KEYS = [KEY_Q,KEY_Z,KEY_O] # One per research a building offers at a time
+const RESEARCH_SLOTS = 3 # Research a building offers at a time
 const TRADE_KINDS = ["gold","metal","stone","crystal"]
 var studies = []         # Every research, from the simulation
 var study_buttons = []
@@ -39,7 +48,7 @@ var trade_pay = "gold"
 var trade_get = "metal"
 var pair_button: Button
 var trade_button: Button
-var spell_buttons = [] # Q, then Z: each selected mage casts its spell in that slot
+var spell_buttons = [] # One per spell; one mage of its type casts it
 var spell_book = []
 const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral, Eyrie",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
 
@@ -83,23 +92,25 @@ func _ready():
 	palette.add_theme_constant_override("h_separation",2)
 	palette.add_theme_constant_override("v_separation",4)
 	footer.add_sibling(palette)
-	# The Palace founds the base, so it leads the command row (T102).
-	for kind in BUILD_KEYS:
-		build_actions[kind] = action_button(footer if kind == "palace" else palette,"",begin.bind(kind))
+	# Unit actions fill the grid; generic letter orders share the tactics row.
+	convert_button = action_button(palette,"",convert_mines)
+	for kind in BUILD_ORDER:
+		build_actions[kind] = action_button(palette,"",begin.bind(kind))
 		build_actions[kind].add_theme_font_size_override("font_size",11)
-	unload_button = action_button(footer," N  Unload all ",unload)
+	repair_button = action_button(palette,"",begin_repair)
+	repair_button.tooltip_text = "Click a damaged building of yours. Right-click one with Peasants also repairs"
+	unload_button = action_button(footer,"",unload)
 	for i in 4:
 		seats.append(action_button(footer,"",leave_seat.bind(i)))
 		seats[i].tooltip_text = "Send this unit out"
 	for entry in map.sim.recruits():
 		if not recruits.has(entry.site):
 			recruits[entry.site] = []
-		var shortcut = "P" if entry.site == "palace" else str(recruits[entry.site].size()+1)
-		entry.label = " %s  %s\n" % [shortcut,entry.role]
+		entry.label = "%s\n" % entry.role
 		entry.button = action_button(footer,"",recruit.bind(entry.role))
 		recruits[entry.site].append(entry)
 	studies = map.sim.researches()
-	for i in RESEARCH_KEYS.size():
+	for i in RESEARCH_SLOTS:
 		study_buttons.append(action_button(footer,"",study.bind(i)))
 		study_codes.append("")
 	pair_button = action_button(footer,"",cycle_trade)
@@ -107,12 +118,14 @@ func _ready():
 	trade_button = action_button(footer,"",trade)
 	trade_button.tooltip_text = "Hold Shift to sell 500"
 	spell_book = map.sim.spells()
-	for slot in 2:
-		spell_buttons.append(action_button(footer,"",cast.bind(slot)))
-	upgrade_button = action_button(footer,"Upgrade",upgrade)
-	convert_button = action_button(footer,"V  Convert",convert_mines)
-	raze_button = action_button(footer," T  Attack mine ",target_mine)
-	convert_button.tooltip_text = "Take the mines within reach"
+	for spell in spell_book:
+		spell_buttons.append(action_button(palette,"",cast.bind(spell.code)))
+	upgrade_button = action_button(footer,"",upgrade)
+	convert_button.tooltip_text = "Take the mines within reach  ·  Shift queues it where the orders ahead end"
+	page_button = action_button(palette,"",next_page)
+	page_button.add_theme_font_size_override("font_size",11)
+	page_button.tooltip_text = "Show the other actions"
+	raze_button = action_button(dock.tactics," T  Attack mine ",target_mine)
 	for code in MODES:
 		var button = action_button(dock.tactics,OS.get_keycode_string(code)+"  "+MODES[code],tactical.bind(code))
 		button.name = MODES[code]
@@ -143,7 +156,7 @@ func restart():
 		node.add_child(Models.health_bar(false,row[9]))
 		node.visible = false
 		deposits.append(node)
-	status.text = "Select your Hero and press V to convert the mines around you"
+	status.text = "Select your Hero and press F1 to convert the mines around you"
 	refresh()
 
 func refresh():
@@ -269,6 +282,11 @@ func converter():
 
 func convert_mines():
 	var id = converter()
+	if id and id == hero() and queued():
+		var accepted = map.sim.queue_convert_here(map.selected_ids())
+		status.text = "Convert there next" if accepted else "Nothing to convert"
+		map.markers.refresh()
+		return
 	if not id:
 		status.text = "Select a Hero or the Palace to convert mines"
 	elif map.sim.converting(id):
@@ -291,8 +309,26 @@ func action_button(row, title, action):
 	button.add_theme_stylebox_override("hover_pressed",dock.surface("85622e","ffe4a5"))
 	button.add_theme_stylebox_override("disabled",dock.surface("172c3d","314657"))
 	button.pressed.connect(action)
+	button.set_meta("action",action)
 	row.add_child(button)
 	return button
+
+# Whether the action under way should wait for the orders ahead (Shift).
+func queued() -> bool:
+	return shift_held or Input.is_key_pressed(KEY_SHIFT)
+
+# F1 to F9 run the actions shown on the current page, as a click would.
+func hotkey(index: int, shift := false):
+	if index >= hotkeys.size():
+		status.text = "No action on F%d" % (index+1)
+		return
+	shift_held = shift
+	hotkeys[index].get_meta("action").call()
+	shift_held = false
+
+func next_page():
+	page = (page+1) % maxi(1,pages)
+	update_sites()
 
 func builder():
 	for actor in map.selected:
@@ -347,6 +383,7 @@ func target_mine():
 func cancel():
 	inspected_mine = -1
 	targeting_mine = false
+	targeting_repair = false
 	clear_sections()
 	placing = ""
 	ghost.visible = false
@@ -412,43 +449,28 @@ func handle(event):
 				count += int(map.sim.attack_mine(id,index))
 		status.text = "Attacking mine" if count else "Mine attack cancelled"
 		return true
+	if targeting_repair and event is InputEventMouseButton and event.pressed:
+		var done = event.button_index == MOUSE_BUTTON_LEFT and repair_site(event.position,event.shift_pressed)
+		cancel()
+		if not done:
+			status.text = "Repair cancelled"
+		return true
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in MODES:
 			tactical(event.keycode)
 			return true
+		if event.keycode >= KEY_F1 and event.keycode <= KEY_F9:
+			hotkey(event.keycode-KEY_F1,event.shift_pressed)
+			return true
 		match event.keycode:
-			KEY_U: upgrade()
-			KEY_V: convert_mines()
+			KEY_TAB:
+				next_page()
+				return true
 			KEY_T: target_mine()
 			KEY_PERIOD: next_idle()
-			KEY_1, KEY_2, KEY_3, KEY_4:
-				if recruiting(event.keycode-KEY_0):
-					recruit(recruits[focused_kind()][event.keycode-KEY_1].role)
-				return true
-			KEY_P:
-				if not palette.visible:
-					recruit("Peasant")
-			KEY_Z, KEY_O:
-				if event.keycode == KEY_Z and spell_buttons[1].visible:
-					cast(1)
-				elif not trade_button.visible:
-					study(RESEARCH_KEYS.find(event.keycode))
-				elif event.keycode == KEY_O:
-					cycle_trade()
-				else:
-					trade(event.shift_pressed)
-				return true
-			KEY_Q:
-				if spell_buttons[0].visible:
-					cast(0)
-				else:
-					study(0)
-			KEY_N: unload()
 			KEY_ESCAPE:
 				cancel()
 				status.text = "Placement cancelled"
-		if event.keycode in BUILD_KEYS.values() and (event.keycode != KEY_P or palette.visible):
-			begin(BUILD_KEYS.find_key(event.keycode))
 	if placing.is_empty():
 		return false
 	if event is InputEventMouseMotion:
@@ -499,35 +521,35 @@ func update_sites():
 	if inspected_mine >= 0 and deposits[inspected_mine].visible:
 		display_mine_stock(deposits[inspected_mine])
 	unload_button.visible = not crew.is_empty()
+	label(unload_button,"Unload all")
 	for i in seats.size():
 		seats[i].visible = i < crew.size()
 		if seats[i].visible:
-			seats[i].text = " %s\n%d HP " % [crew[i][7],crew[i][5]]
-	# Peasants and the Hero build (T102). The Hero alone gets the building menu
-	# and keeps Convert and Attack mine; its stance keys still work.
+			label(seats[i],"%s\n%d HP" % [crew[i][7],crew[i][5]])
+	# Peasants and the Hero build (T102) and repair (T104).
 	var labourers = builder()!=0 and units.all(func(actor): return actor.get_meta("role") == "Peasant")
-	palette.visible = labourers or (units.size() == 1 and hero()!=0)
+	var building = constructor() != 0
 	for build in build_actions:
 		var locked = catalog[build].palace > 1 and map.sim.level() < catalog[build].palace
+		build_actions[build].visible = building
 		build_actions[build].disabled = locked
-		build_actions[build].text = " %s  %s\n%s " % [OS.get_keycode_string(BUILD_KEYS[build]),build.capitalize(),
-			"Palace Lv %d" % catalog[build].palace if locked else cost(catalog[build].price)]
-	for slot in spell_buttons.size():
-		var rows = slot_spells(units,slot)
-		var button = spell_buttons[slot]
-		button.visible = not focus and not rows.is_empty()
+		label(build_actions[build],"%s\n%s" % [build.capitalize(),"Palace Lv %d" % catalog[build].palace if locked else cost(catalog[build].price)])
+	repair_button.visible = building
+	label(repair_button,"Repair\nFree")
+	for i in spell_buttons.size():
+		var row = spell_book[i]
+		var casters = units.filter(func(actor): return actor.get_meta("role","") == row.caster)
+		var button = spell_buttons[i]
+		button.visible = not focus and not casters.is_empty()
 		if button.visible:
 			var most = 0
-			for actor in units:
+			for actor in casters:
 				most = maxi(most,map.sim.mana(int(str(actor.name))))
-			button.text = " %s  %s\n%d mana " % ["Q" if slot == 0 else "Z",
-				"  ·  ".join(rows.map(func(row): return "%s %d" % [row.name,row.mana])),most]
-			button.tooltip_text = "\n".join(rows.map(func(row): return "%s: %s" % [row.name,row.summary]))
+			label(button,"%s %d\n%d mana" % [row.name,row.mana,most])
+			button.tooltip_text = "%s: %s\nOne %s casts it  ·  Shift queues it" % [row.name,row.summary,row.caster]
 	var claimer = converter()
 	raze_button.visible = not units.is_empty() and not labourers
-	build_actions.palace.visible = palette.visible
-	dock.actions.visible = focus!=0 or claimer!=0 or raze_button.visible or palette.visible
-	dock.tactics.visible = not units.is_empty() and not palette.visible
+	dock.tactics.visible = not units.is_empty()
 	var attacking = 0
 	for actor in units:
 		attacking += int(map.sim.aggressive(int(actor.name)))
@@ -539,18 +561,22 @@ func update_sites():
 	modes[KEY_L].set_pressed_no_signal(not column)
 	upgrade_button.visible = kind in ["palace","eyrie"]
 	convert_button.visible = claimer != 0
+	var home = dock.actions if focus else palette
+	if convert_button.get_parent() != home:
+		convert_button.reparent(home)
 	if claimer:
 		var busy = map.sim.converting(claimer)
 		var count = map.sim.convertible(claimer)
-		convert_button.disabled = busy or count == 0
-		convert_button.text = " V  Converting  ·  %d%% " % map.sim.conversion(claimer) if busy else " V  Convert  ·  %d in reach " % count
+		# With Shift held the Hero may queue a conversion for where it will be.
+		convert_button.disabled = (busy or count == 0) and not (hero() and Input.is_key_pressed(KEY_SHIFT))
+		label(convert_button,"Converting  ·  %d%%" % map.sim.conversion(claimer) if busy else "Convert\n%d in reach" % count)
 	for site in recruits:
 		for row in recruits[site]:
 			row.button.visible = kind == site
 			if kind == site:
 				var lack = map.sim.missing(row.role,focus)
 				var work = sites[focus]
-				row.button.text = row.label + (lack if lack else cost(row.price)) + " "
+				label(row.button,row.label + (lack if lack else cost(row.price)))
 				row.button.tooltip_text = "Requires " + lack if lack else ""
 				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= 5 or work[4] > 0 or map.sim.converting(focus)
 	update_studies(kind,sites)
@@ -578,17 +604,75 @@ func update_sites():
 				var maximum = level > levels.size()
 				var locked = not maximum and map.sim.level() < levels[level-1].palace
 				upgrade_button.disabled = maximum or map.sim.converting(id) or locked or remaining > 0 or sites[id][1] > 0 or ticks > 0
-				upgrade_button.text = " %s Lv %d  ·  Maximum " % [kind.capitalize(),level]
+				label(upgrade_button,"%s Lv %d  ·  Maximum" % [kind.capitalize(),level])
 				if not maximum:
 					var next = levels[level-1]
-					upgrade_button.text = " U  %s Lv %d\n%s " % [kind.capitalize(),level+1,"Palace Lv %d" % next.palace if locked else cost(next.price)]
+					label(upgrade_button,"%s Lv %d\n%s" % [kind.capitalize(),level+1,"Palace Lv %d" % next.palace if locked else cost(next.price)])
 				if remaining:
-					upgrade_button.text = " Upgrading  ·  %d%% " % percent(remaining,sites[id][5])
+					label(upgrade_button,"Upgrading  ·  %d%%" % percent(remaining,sites[id][5]))
 		if sites[id][1] > 0:
 			var progress = "%d%%" % percent(sites[id][2],sites[id][5]) if sites[id][2] else "Exit blocked"
 			badge.text = "%d queued  ·  %s" % [sites[id][1],progress]
 		if ticks:
 			badge.text += "  %d%%" % percent(ticks,sites[id][5])
+	number_actions()
+
+# The action buttons for the selection in F-key order: a building's own, or
+# every acting type's in ACTING_ROLES order, each action listed once.
+func command_order() -> Array:
+	var list = []
+	if focus:
+		for kind in recruits:
+			for row in recruits[kind]:
+				list.append(row.button)
+		list.append_array([upgrade_button,convert_button])
+		list.append_array(study_buttons)
+		list.append_array([pair_button,trade_button,unload_button])
+		list.append_array(seats)
+		return list.filter(func(button): return button.visible)
+	var roles = map.selected.map(func(actor): return actor.get_meta("role",""))
+	for role in ACTING_ROLES:
+		if role not in roles:
+			continue
+		var group = []
+		if role == "Hero":
+			group.append(convert_button)
+		if role in ["Hero","Peasant"]:
+			for kind in BUILD_ORDER:
+				group.append(build_actions[kind])
+			group.append(repair_button)
+		for i in spell_book.size():
+			if spell_book[i].caster == role:
+				group.append(spell_buttons[i])
+		for button in group:
+			if button.visible and button not in list:
+				list.append(button)
+	return list
+
+# Number the actions F1 to F9, page by page. Tab or the page button turns the page.
+func number_actions():
+	var order = command_order()
+	pages = maxi(1,ceili(order.size() / float(PAGE_SIZE)))
+	page = mini(page,pages-1)
+	hotkeys = order.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE)
+	for i in order.size():
+		var button = order[i]
+		var shown = i >= page*PAGE_SIZE and i < (page+1)*PAGE_SIZE
+		button.visible = shown
+		if shown:
+			button.text = " F%d  %s " % [i-page*PAGE_SIZE+1,button.get_meta("body","")]
+			if button.get_parent() == palette:
+				palette.move_child(button,i-page*PAGE_SIZE)
+	page_button.visible = pages > 1
+	page_button.text = " Tab  Page %d/%d " % [page+1,pages]
+	if page_button.visible:
+		palette.move_child(page_button,-1)
+	palette.visible = not focus and not hotkeys.is_empty()
+	dock.actions.visible = focus != 0 and not hotkeys.is_empty()
+
+# The text of an action button without its key, which number_actions adds.
+static func label(button, body):
+	button.set_meta("body",body)
 
 func site_at(point):
 	var picked = 0
@@ -650,20 +734,19 @@ func update_studies(kind, sites):
 		if not button.visible:
 			continue
 		var row = rows[i]
-		var key = OS.get_keycode_string(RESEARCH_KEYS[i])
 		var low = work[3] < row.level
 		button.tooltip_text = row.effect
 		if work[7] == row.code:
-			button.text = " %s\nStudying  ·  %d%% " % [row.name,percent(work[6],work[5])]
+			label(button,"%s\nStudying  ·  %d%%" % [row.name,percent(work[6],work[5])])
 		else:
-			button.text = " %s  %s\n%s " % [key,row.name,"%s Lv %d" % [kind.capitalize(),row.level] if low else cost(row.price)]
+			label(button,"%s\n%s" % [row.name,"%s Lv %d" % [kind.capitalize(),row.level] if low else cost(row.price)])
 		button.disabled = low or work[7] != "" or work[0] > 0 or work[1] > 0 or work[4] > 0 or map.sim.converting(focus)
 	var market = kind == "market" and "PTRA" in map.sim.learned()
 	for button in [pair_button,trade_button]:
 		button.visible = market
 	if market:
-		pair_button.text = " O  %s → %s " % [trade_pay.capitalize(),trade_get.capitalize()]
-		trade_button.text = " Z  Sell 100\nShift 500 "
+		label(pair_button,"%s → %s" % [trade_pay.capitalize(),trade_get.capitalize()])
+		label(trade_button,"Sell 100\nShift 500")
 
 func study(slot):
 	if slot >= study_buttons.size() or not study_buttons[slot].visible:
@@ -676,21 +759,23 @@ func study(slot):
 		status.text = "Studying " + row.name if map.sim.study(focus,row.code) else row.name + " unavailable now"
 	refresh()
 
-# The spells the selected units cast with one key slot.
-func slot_spells(units, slot) -> Array:
-	var roles = units.map(func(actor): return actor.get_meta("role",""))
-	return spell_book.filter(func(row): return row.slot == slot and row.caster in roles)
-
-func cast(slot):
-	if not spell_buttons[slot].visible:
-		status.text = "Select a mage"
+# One mage of the spell's type casts it: the one closest to the cursor with the
+# mana. With Shift it casts where the orders ahead of the selection end.
+func cast(code):
+	var row = spell_book.filter(func(entry): return entry.code == code)[0]
+	if not map.selected.any(func(actor): return actor.get_meta("role","") == row.caster):
+		status.text = "Select a " + row.caster
 		return
-	var names = map.sim.cast(map.selected_ids(),slot)
-	if names.is_empty():
-		var healing = slot_spells(map.selected,slot).all(func(row): return row.code == "HEAL")
-		status.text = "No one hurt nearby, or not enough mana" if healing else "No one in reach, or not enough mana"
+	var p = ground(map.get_viewport().get_mouse_position())
+	var x = roundi(p.x*100) if p != null else 0
+	var z = roundi(p.z*100) if p != null else 0
+	if queued():
+		status.text = (row.name + " next") if map.sim.queue_cast(map.selected_ids(),code,x,z) else "Nobody can cast " + row.name
+		map.markers.refresh()
+	elif map.sim.cast_one(map.selected_ids(),code,x,z):
+		status.text = "Healing the group" if code == "HEAL" else row.name + " cast"
 	else:
-		status.text = "Healing the group" if names == ["Heal Group"] else "  ·  ".join(names) + " cast"
+		status.text = "No one hurt nearby, or not enough mana" if code == "HEAL" else "No one in reach, or not enough mana"
 	refresh()
 
 # Steps through the twelve pairs: Gold → Metal, Gold → Stone, ... Crystal → Stone.
@@ -709,7 +794,7 @@ func cycle_trade():
 # Sell 100 at the Market for half as much of another resource, or 500 with Shift.
 func trade(many = null):
 	if many == null:
-		many = Input.is_key_pressed(KEY_SHIFT)
+		many = queued()
 	var amount = 500 if many else 100
 	var before = map.sim.economy()[trade_get]
 	if map.sim.trade(trade_pay,trade_get,amount):
@@ -717,9 +802,6 @@ func trade(many = null):
 	else:
 		status.text = "Need %d %s" % [amount,trade_pay]
 	refresh()
-
-func recruiting(digit: int) -> bool:
-	return focused_kind() != "palace" and digit >= 1 and digit <= recruits.get(focused_kind(),[]).size()
 
 static func percent(left, total) -> int:
 	return 100 - ceili(left * 100.0 / maxi(1,total))
@@ -748,6 +830,7 @@ func select_site(point):
 
 func focus_site(id):
 	inspected_mine = -1
+	page = 0
 	focus = id
 	status.text = "Select a unit or building" if not focus else "Choose what to train" if recruits.has(focused_kind()) else focused_kind().capitalize()
 	if focused_tower():
@@ -772,6 +855,37 @@ func resume_site(point, queued := false):
 		status.text = "Build this site next"
 		return true
 	status.text = "Construction resumed" if map.sim.resume_build(constructor(),site) else "Select a Peasant or your Hero to resume"
+	return true
+
+# Repair: the F-key waits for a click on a damaged building of yours.
+func begin_repair():
+	cancel()
+	if not constructor():
+		status.text = "Select a Peasant or your Hero to repair"
+		return
+	targeting_repair = true
+	status.text = "Click a damaged building of yours to repair it  ·  Shift queues it"
+
+# Peasants and the Hero mend a damaged building of their own. False when the
+# point holds no such building, so a right-click can mean something else.
+func repair_site(point, queued_order := false):
+	var site = site_at(point)
+	# A right-click repairs with Peasants; the Hero repairs by the command.
+	var worker = constructor() if targeting_repair else builder()
+	if not site or not worker or map.sim.sites()[site][0]:
+		return false
+	var bar = map.actors.get_node(str(site)).get_node_or_null("Health")
+	if not bar or bar.value >= bar.max_value:
+		if not targeting_repair:
+			return false
+		status.text = "Nothing to repair"
+		return true
+	var order = map.sim.queue_repair if queued_order else map.sim.repair_group
+	if not order.call(map.selected_ids(),site):
+		status.text = "Cannot reach it"
+		return true
+	status.text = "Repair it next" if queued_order else "Repairing  ·  Free"
+	map.markers.refresh()
 	return true
 
 func upgrade():

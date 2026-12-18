@@ -95,16 +95,17 @@ func buildings_join_groups():
 	key(KEY_3)
 	key(KEY_1)
 	assert(scene.economy.focus == 6 and scene.economy.upgrade_button.visible)
-	key(KEY_U)
+	key(KEY_F2) # F1 trains a Peasant, F2 upgrades (T104)
 	scene.advance(8050000)
 	assert(scene.sim.level() == 2)
-	# From the Palace or troops, digits recall. At the barracks, 1 and 2 recruit.
+	# Digits always recall, at a barracks too; F1 recruits there (T104).
 	key(KEY_2)
 	assert(scene.economy.focus == 8 and scene.sim.sites()[8][1] == 0)
 	key(KEY_1)
-	assert(scene.sim.sites()[8][1] == 1)
+	assert(scene.economy.focus == 6 and scene.sim.sites()[8][1] == 0)
 	key(KEY_2)
-	assert(scene.economy.focus == 8)
+	key(KEY_F1)
+	assert(scene.economy.focus == 8 and scene.sim.sites()[8][1] == 1)
 	key(KEY_3)
 	assert(selection() == [2] and scene.economy.focus == 0)
 
@@ -225,7 +226,7 @@ func recall_ends_placement():
 	pick(2)
 	key(KEY_1,true)
 	pick(1)
-	key(KEY_B)
+	key(KEY_F2) # F1 Palace, F2 Barracks
 	assert(scene.economy.placing == "barracks")
 	key(KEY_1)
 	assert(scene.economy.placing == "" and not scene.economy.ghost.visible)

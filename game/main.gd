@@ -238,7 +238,7 @@ func order_move(point: Vector2, queued := false):
 		if not attack.call(selected_ids(), int(str(enemy.name))) and enemy.has_meta("altitude"):
 			economy.status.text = "Cannot reach fliers"
 		return
-	if economy.resume_site(point,queued) or economy.shelter(point,queued) or economy.use_mine(point,queued):
+	if economy.resume_site(point,queued) or economy.repair_site(point,queued) or economy.shelter(point,queued) or economy.use_mine(point,queued):
 		return
 	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
 	if target != null:
@@ -322,6 +322,7 @@ func select(units: Array):
 	for actor in selected:
 		actor.get_node("Selected").visible = true
 	economy.focus = 0
+	economy.page = 0
 	var names: Array[String] = []
 	for actor in selected:
 		names.append(actor.get_meta("role"))
