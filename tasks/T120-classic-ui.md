@@ -1,7 +1,7 @@
 ---
 id: T120
 title: Classic UI: WBC2 layout for 1920x1080, letter hotkeys, build and recruit dialog
-status: todo
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T120-classic-ui
@@ -11,7 +11,7 @@ scope: [game/**, content/ui/**, hub/**, tools/**]
 validation: [unit, manual]
 critics: [critic-ui, critic-gameplay]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -75,5 +75,118 @@ current one is removed and there is no selector.
       `npm run test:e2e` pass.
 
 ## Implementer report
+
+Commits: ccb0ac9 (sim + bridge), 2f30b7e (art), fa5ef49 (Classic UI in
+Godot, old HUD removed), 146f0fe (content, Hub, README, captures).
+
+Outside the declared scope: `simulation/world.hpp` and
+`simulation/waypoint_test.cpp` (patrol loop and destroy orders),
+`bridge/extension.cpp` (`unit_stats`, `patrol`, `destroy`), and two lines in
+`AGENTS.md` (Classic UI is the only HUD; art script). No other sim rule changed.
+
+### Changed files
+
+- Simulation/bridge: `Tour.loop` + `World::patrol`, `World::destroy` (own units and
+  buildings, never the Hero); bridge `unit_stats(id)` (combat, hits, max_hits,
+  speed, damage, range, view), `patrol`, `destroy`.
+- Art: `game/art/make_ui_art.py` (Python + Pillow) draws frames, panels, round
+  buttons, gems, cards, close button, hero portrait and 25 command icons into
+  `game/art/ui/` (232 KB, no WBC2 bitmap).
+- Godot, new: `classic_layout.gd` (regions at 1920x1080, scale = height/1080,
+  open bottom-middle rect), `classic_style.gd`, `messages.gd` (30-message
+  history), `card_dialog.gd`, `selection_panel.gd`, `classic_ui_test.gd`,
+  `capture_hud.gd`.
+- Godot, changed: `economy.gd` (rewritten as the Classic UI controller),
+  `main.gd`, `groups.gd`, `minimap.gd`, `ui_helpers.gd`, `verify.sh`, and the
+  tests `economy_test.gd`, `panel_test.gd`, `groups_test.gd`, `menu_test.gd`,
+  `minimap_test.gd`, `waypoints_test.gd`, `health_bar_test.gd`, `fog_test.gd`.
+  Removed: `command_panel.gd` (old dock, F1-F9 pages).
+- Content/Hub: `content/ui/layout.json` is now the approved Classic UI
+  (17 regions at both resolutions, key table, captures, open questions; the
+  T117 proposal stays in git history); the six HUD records describe the
+  new places; `content/ui/screenshots/classic-{hero,building}[-1280x720].png`
+  replace the old `current-*.png`; `hub/server/ui-layout.js` validates
+  `keyTable` and `screenshots`; `hub/public/pages/game-ui-layout.js` shows the
+  key table and the captures; `game-ui.js` links "Classic UI layout".
+- Docs: `game/README.md` (Classic UI section, key table, capture command,
+  every F-key mention replaced).
+
+### Red/green evidence
+
+- Sim: `waypoint_test.cpp` failed to compile ("no member named destroy" /
+  patrol) before `world.hpp`; then `make -C simulation test` passed.
+- Godot: each new behaviour was added to the test first and failed
+  (e.g. classic_ui_test: daylight label 167 > 162 px, dialog 536 px tall,
+  region("groups") missing; economy_test: no P/G/A targeting, no Ctrl+D, no
+  "(1 of N)" message counter, no Continuous Production), then fixed.
+- `game/verify.sh` (venv): "Simulation and desktop checks passed", 19 Godot
+  scripts incl. classic_ui_test.gd and economy_test.gd in key and mouse modes.
+- Hub: ui-layout.test.js failed on the new key table/screenshot validation
+  (actual [] vs ['keyTable.1','screenshots.1']) and the e2e page test timed out
+  on the missing "Classic UI layout" link; then green.
+  `npm test` 165/165, `npm run test:e2e` 139/139,
+  `node hub/server/schema/cli.js` 0 errors (223 files).
+
+### Layout checks (classic_ui_test.gd)
+
+At 1920x1080 and 1280x720: the layer scale is height/1080; every region's
+screen rect matches the layout times the scale; the block sits at the
+bottom-left corner, the minimap frame at the bottom-right corner, the message
+bar centred, the resources at the right end; no two regions overlap; no
+visible control that takes the mouse touches the open bottom-middle rect
+(nothing, unit and building selected) and a right-click there gives orders;
+the card dialog sits above the block.
+
+### Key table
+
+| Key | Action | Where |
+|---|---|---|
+| A | Attack: enemy unit, building or mine; ground = advance on Aggressive | Command grid |
+| G | Guard: go there and hold on Defensive | Command grid |
+| P | Patrol between here and the point | Command grid |
+| F | Formation Line/Column | Command grid |
+| B | Buildings dialog | Command grid |
+| W | Walls, towers, gates dialog | Command grid |
+| K | Produce dialog (units, research) | Command grid |
+| E | Repair | Command grid |
+| Ctrl+C | Convert | Command grid |
+| S | Spells dialog | Command grid |
+| T | Attack mine | Command grid |
+| U | Upgrade | Command grid |
+| L | Lock/open gate | Command grid |
+| X | Unload tower | Command grid |
+| N | Next market pair | Command grid |
+| M | Sell 100 (Shift: 500) | Command grid |
+| R | Turn gate while placing | Command grid |
+| V / D | Aggressive / Defensive | Red / blue gem |
+| Ctrl+D | Destroy selection (not the Hero) | Selection panel |
+| H | Select Hero; again centres | Hero portrait |
+| O | Continuous Production | Selection panel |
+| Backspace | Remove last queued, refund | Selection panel |
+| Tab | Next production building | Top bar |
+| Space | Last message; again older; centres | Message bar |
+| . | Next idle Peasant | Top bar |
+| letter / Ctrl+letter | Pick card / repeat unit type | Card dialog |
+| Esc | Close dialog, else cancel, else menu | Anywhere |
+| Shift | Queue orders | Anywhere |
+| 1-9 (Ctrl, Shift) | Groups: select, save, add; twice centres | Control groups |
+| Arrows, edge | Camera | Anywhere |
+
+Letters WBC2 lacks or that moved: V/D (stances, because G and F are Guard and
+Formation), T, U, L, X, N, M, R, O, H, Ctrl+D. Card letters: buildings p b s a
+t m c l e; walls t w g; units first free letter (Pikeman p, Squire s,
+Knight k, ...), research the next free ones; O is reserved in the produce dialog.
+
+### Known gaps
+
+- Guard is move + Defensive stance; it does not follow a chosen unit.
+- A on ground is an approximate attack-move (Aggressive stance + march).
+- The grid has 9 buttons; Hero + Peasant + Mage drops the Mine button (T and A
+  on a mine still work).
+- Tower seats are click-only (no letters); X unloads all.
+- Unit and building pictures are initials on a plate (placeholders).
+- The queue is shown in the selection panel (as in WBC2), not inside the dialog.
+- "Archery Range" is cut at the card edge.
+- Non-16:9 windows scale by height only; very narrow windows are not handled.
 
 ## Review
