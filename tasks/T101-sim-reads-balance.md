@@ -11,7 +11,7 @@ scope: [simulation/**, bridge/**, game/**]
 validation: [unit]
 critics: [critic-architecture, critic-gameplay]
 max_attempts: 2
-attempts: 1
+attempts: 0
 needs_owner_approval: false
 waiting_on:
 owner_action:
