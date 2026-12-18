@@ -1,0 +1,30 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "fear-effect",
+  "name": "Fear effects",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Psychological effects from some units: Awe, Chaos and Terror. Terror makes enemies flee at reduced speed. The hero's Resistance helps troops overcome them.",
+  "parameters": [
+    {
+      "id": "effect",
+      "type": "id",
+      "default": "terror",
+      "description": "awe, chaos or terror."
+    },
+    {
+      "id": "duration",
+      "type": "number",
+      "default": 15,
+      "description": "Seconds the effect lasts."
+    },
+    {
+      "id": "speed-penalty",
+      "type": "number",
+      "default": 2,
+      "description": "Speed lost while fleeing."
+    }
+  ],
+  "notes": "Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled; their WBC2 effects are not yet documented in notes/."
+}

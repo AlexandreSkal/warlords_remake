@@ -1,0 +1,65 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "harpy",
+  "name": "Harpy",
+  "race": "undead",
+  "races": [
+    "undead",
+    "orcs",
+    "dark-elves",
+    "daemons"
+  ],
+  "reference": "AAHA",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 55,
+    "combat": 8,
+    "damage": 20,
+    "speed": 9,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 4,
+    "buildTime": 45,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 60,
+    "metal": 0,
+    "crystal": 60,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "allowed-targets",
+      "params": {
+        "ground": true,
+        "air": false,
+        "buildings": true
+      },
+      "note": "Manual: Cannot attack fliers."
+    },
+    {
+      "mechanic": "poison",
+      "note": "Manual: Causes Poison."
+    },
+    {
+      "mechanic": "spellcaster",
+      "params": {
+        "spells": "drain-mana"
+      },
+      "note": "Manual: Casts Drain Mana spell."
+    }
+  ],
+  "notes": "WBC2 baseline from AAHA (game record; manual for view, build time and army points). Manual: Cannot attack fliers. Causes Poison. Casts Drain Mana spell."
+}

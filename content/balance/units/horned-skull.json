@@ -1,0 +1,31 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "horned-skull",
+  "name": "Horned Skull",
+  "race": "minotaurs",
+  "reference": "AMMX",
+  "stats": {
+    "hits": 120,
+    "combat": 12,
+    "damage": 25,
+    "speed": 11,
+    "range": 6,
+    "setupPoints": 5
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 50
+  },
+  "notes": "WBC2 baseline from AMMX (game record; manual for view, build time and army points). No WBC2 manual row."
+}

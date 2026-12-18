@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "blackguard",
+  "name": "Blackguard",
+  "race": "dark-elves",
+  "reference": "AKGX",
+  "tags": [
+    "general"
+  ],
+  "stats": {
+    "hits": 160,
+    "combat": 18,
+    "damage": 40,
+    "speed": 12,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 5,
+    "buildTime": 120,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 4,
+    "slashing": 4,
+    "fire": 6,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 150,
+    "metal": 0,
+    "crystal": 150,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AKGX (game record; manual for view, build time and army points). Manual: Converts buildings. Casts Invisibility spell."
+}

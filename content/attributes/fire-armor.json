@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "fire-armor",
+  "name": "Fire armor",
+  "kind": "armor-type",
+  "summary": "Armor rating against fire damage, from 0 (150% damage taken) to 9 (no damage).",
+  "affects": [
+    "Damage taken from fire attacks"
+  ],
+  "mechanics": [
+    "armor",
+    "ignore-armor"
+  ]
+}

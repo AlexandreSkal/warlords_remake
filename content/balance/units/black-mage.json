@@ -1,0 +1,58 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "black-mage",
+  "name": "Black Mage",
+  "race": "humans",
+  "reference": "AHGB",
+  "tags": [
+    "general",
+    "spellcaster"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 10,
+    "damage": 40,
+    "speed": 8,
+    "range": 6,
+    "view": "average",
+    "setupPoints": 5,
+    "buildTime": 120,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 200,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    },
+    {
+      "mechanic": "spellcaster",
+      "params": {
+        "spells": "hand-of-ice, drain-mana"
+      },
+      "note": "Manual: Casts Hand of Ice and Drain Mana spells."
+    },
+    {
+      "mechanic": "mana-on-kill",
+      "params": {
+        "mana": 5
+      },
+      "note": "Manual: Gains 5 mana for each enemy unit killed."
+    }
+  ],
+  "notes": "WBC2 baseline from AHGB (game record; manual for view, build time and army points). Manual: Converts buildings. Casts Hand of Ice and Drain Mana spells. Gains 5 mana for each enemy unit killed."
+}

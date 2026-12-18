@@ -1,0 +1,18 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "combat-skill",
+  "name": "Combat",
+  "kind": "hero-skill",
+  "summary": "This is a measure of your hero's skill in battle. A high Combat skill means that you will hit enemies more often in combat, and in turn be hit less often.",
+  "formula": "STR+STR",
+  "affects": [
+    "Hit chance in melee and missile attacks",
+    "Chance to be hit"
+  ],
+  "mechanics": [
+    "melee-hit-table",
+    "missile-hit-table"
+  ],
+  "notes": "WBC2 reference card formula STR+STR; PDF manual ST+ST."
+}

@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "pixie",
+  "name": "Pixie",
+  "race": "wood-elves",
+  "races": [
+    "wood-elves",
+    "fey"
+  ],
+  "reference": "AEXX",
+  "tags": [
+    "missile"
+  ],
+  "stats": {
+    "hits": 20,
+    "combat": 3,
+    "damage": 7,
+    "speed": 16,
+    "range": 6,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 30,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 100,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEXX (game record; manual for view, build time and army points)."
+}

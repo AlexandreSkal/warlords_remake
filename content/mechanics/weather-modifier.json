@@ -1,0 +1,109 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "weather-modifier",
+  "name": "Day, night and weather",
+  "status": "proposed",
+  "category": "combat",
+  "summary": "Each race's units gain or lose Combat by day, by night, in fine weather and in rain.",
+  "tables": [
+    {
+      "id": "combat-by-race",
+      "name": "Combat modifier by race",
+      "columns": [
+        "Race",
+        "Day",
+        "Night",
+        "Fine",
+        "Rain"
+      ],
+      "rows": [
+        [
+          "Barbarian",
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          "Daemon",
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          "Dark Dwarf",
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          "Dark Elf",
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "Dwarf",
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          "Fey",
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          "High Elf",
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          "Human",
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          "Minotaur",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "Orc",
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          "Undead",
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          "Wood Elf",
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: WBC2 manual appendix, Weather_Effects.txt. The prototype has no day/night or weather."
+}

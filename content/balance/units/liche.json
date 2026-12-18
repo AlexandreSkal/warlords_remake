@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "liche",
+  "name": "Liche",
+  "race": "undead",
+  "reference": "AUMX",
+  "tags": [
+    "missile"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 10,
+    "damage": 20,
+    "speed": 8,
+    "range": 6,
+    "view": "long",
+    "setupPoints": 4,
+    "buildTime": 1,
+    "armyPoints": 1
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 4,
+    "crushing": 1,
+    "slashing": 2,
+    "fire": 3,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AUMX (game record; manual for view, build time and army points)."
+}

@@ -1,0 +1,22 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "command-skill",
+  "name": "Command",
+  "kind": "hero-skill",
+  "summary": "This is a measure of the hero's presence on the battlefield. A high Command score means that your Morale bonus can affect troops in a wider area.  It also increases the range of spell effects & allows more troops in your Retinue.",
+  "formula": "CHA+CHA",
+  "affects": [
+    "Morale radius",
+    "Spell effect range",
+    "Army limit",
+    "Retinue size",
+    "Morale effect time",
+    "Conversion radius"
+  ],
+  "mechanics": [
+    "morale-aura",
+    "conversion"
+  ],
+  "notes": "WBC2 reference card formula CHA+CHA; PDF manual IQ+CH. The two sources disagree; the card is used here."
+}

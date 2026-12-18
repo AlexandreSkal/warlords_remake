@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "mana-on-kill",
+  "name": "Mana on kill",
+  "status": "implemented",
+  "category": "magic",
+  "summary": "The unit gains mana for each enemy unit it kills.",
+  "parameters": [
+    {
+      "id": "mana",
+      "type": "number",
+      "default": 5,
+      "description": "Mana gained per kill."
+    }
+  ],
+  "notes": "Simulation: kill_mana = 5 for the Black Mage."
+}

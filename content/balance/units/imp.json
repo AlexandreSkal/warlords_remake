@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "imp",
+  "name": "Imp",
+  "race": "dark-elves",
+  "races": [
+    "dark-elves",
+    "daemons",
+    "wood-elves"
+  ],
+  "reference": "AAIM",
+  "tags": [
+    "missile"
+  ],
+  "stats": {
+    "hits": 25,
+    "combat": 2,
+    "damage": 10,
+    "speed": 15,
+    "range": 2,
+    "view": "average",
+    "setupPoints": 2,
+    "buildTime": 40,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 65,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AAIM (game record; manual for view, build time and army points)."
+}

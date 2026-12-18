@@ -1,0 +1,24 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "high-ground",
+  "name": "High ground",
+  "status": "accepted",
+  "category": "combat",
+  "summary": "A ranged attack from a higher cell than its target does more damage.",
+  "parameters": [
+    {
+      "id": "multiplier",
+      "type": "number",
+      "default": 1.2,
+      "description": "Damage multiplier for ranged attacks from a higher cell."
+    },
+    {
+      "id": "ranged-only",
+      "type": "boolean",
+      "default": true,
+      "description": "Applies to missile attacks only."
+    }
+  ],
+  "notes": "Owner decision, 2026-12-18. Not in the simulation: it has no elevation modifiers yet."
+}

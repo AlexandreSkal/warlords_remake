@@ -1,0 +1,51 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "archon",
+  "name": "Archon",
+  "race": "common",
+  "reference": "AAAR",
+  "stats": {
+    "hits": 180,
+    "combat": 16,
+    "damage": 40,
+    "speed": 15,
+    "range": 0,
+    "view": "long",
+    "setupPoints": 6,
+    "buildTime": 120,
+    "armyPoints": 2
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 600,
+    "metal": 0,
+    "crystal": 600,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "fear-effect",
+      "params": {
+        "effect": "awe"
+      },
+      "note": "Manual: Causes Awe."
+    },
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-tag": "evil",
+        "multiplier": 2
+      },
+      "note": "Manual: Does double damage to evil units."
+    }
+  ],
+  "notes": "WBC2 baseline from AAAR (game record; manual for view, build time and army points). Manual: Causes Awe. Does double damage to evil units."
+}

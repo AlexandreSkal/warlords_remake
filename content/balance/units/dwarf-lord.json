@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dwarf-lord",
+  "name": "Dwarf Lord",
+  "race": "dwarves",
+  "reference": "ADGX",
+  "tags": [
+    "general"
+  ],
+  "stats": {
+    "hits": 280,
+    "combat": 16,
+    "damage": 60,
+    "speed": 4,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 5,
+    "buildTime": 100,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 3,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 100,
+    "crystal": 0,
+    "stone": 100
+  },
+  "notes": "WBC2 baseline from ADGX (game record; manual for view, build time and army points). Manual: Converts buildings. Resistant to missiles. Does double damage to buildings."
+}

@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "firebat",
+  "name": "Firebat",
+  "race": "dark-dwarves",
+  "races": [
+    "dark-dwarves",
+    "daemons"
+  ],
+  "reference": "AAFB",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 20,
+    "combat": 3,
+    "damage": 12,
+    "speed": 14,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 1,
+    "buildTime": 20,
+    "armyPoints": 1
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 6,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 20,
+    "metal": 30,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AAFB (game record; manual for view, build time and army points)."
+}

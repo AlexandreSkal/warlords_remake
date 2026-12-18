@@ -1,0 +1,13 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "view",
+  "name": "View",
+  "kind": "unit-stat",
+  "summary": "Sight range class from the WBC2 manual: very short, short, average, long, very long, extreme.",
+  "affects": [
+    "Vision",
+    "Fog of war"
+  ],
+  "notes": "WBC2 records are not decoded for view; the manual gives classes only."
+}

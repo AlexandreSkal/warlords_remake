@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "banshee",
+  "name": "Banshee",
+  "race": "fey",
+  "reference": "AFGX",
+  "tags": [
+    "general"
+  ],
+  "stats": {
+    "hits": 140,
+    "combat": 13,
+    "damage": 30,
+    "speed": 10,
+    "range": 0,
+    "view": "long",
+    "setupPoints": 5,
+    "buildTime": 90,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 3,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AFGX (game record; manual for view, build time and army points). Manual: Converts buildings. Attacks multiple enemies at once. Casts Scare spell."
+}

@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "sprite",
+  "name": "Sprite",
+  "race": "wood-elves",
+  "races": [
+    "wood-elves",
+    "fey"
+  ],
+  "reference": "AASP",
+  "tags": [
+    "archer"
+  ],
+  "stats": {
+    "hits": 25,
+    "combat": 2,
+    "damage": 10,
+    "speed": 14,
+    "range": 6,
+    "view": "very-long",
+    "setupPoints": 3,
+    "buildTime": 30,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 0,
+    "slashing": 1,
+    "fire": 2,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 80,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AASP (game record; manual for view, build time and army points)."
+}

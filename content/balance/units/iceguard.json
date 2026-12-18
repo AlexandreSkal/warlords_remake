@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "iceguard",
+  "name": "Iceguard",
+  "race": "high-elves",
+  "reference": "AEIX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 30,
+    "combat": 12,
+    "damage": 15,
+    "speed": 11,
+    "range": 0,
+    "view": "long",
+    "setupPoints": 1,
+    "buildTime": 30,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 30,
+    "metal": 25,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEIX (game record; manual for view, build time and army points)."
+}

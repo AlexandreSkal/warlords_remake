@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "goblin",
+  "name": "Goblin",
+  "race": "orcs",
+  "reference": "AOSX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 18,
+    "combat": 2,
+    "damage": 10,
+    "speed": 14,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 1,
+    "buildTime": 15,
+    "armyPoints": 1
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 30,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AOSX (game record; manual for view, build time and army points). Manual: Causes Disease."
+}

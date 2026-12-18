@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "slashing-armor",
+  "name": "Slashing armor",
+  "kind": "armor-type",
+  "summary": "Armor rating against slashing damage, from 0 (150% damage taken) to 9 (no damage).",
+  "affects": [
+    "Damage taken from slashing attacks"
+  ],
+  "mechanics": [
+    "armor",
+    "ignore-armor"
+  ]
+}

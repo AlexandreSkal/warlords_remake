@@ -1,0 +1,54 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "summoner",
+  "name": "Summoner",
+  "race": "daemons",
+  "reference": "AVGX",
+  "tags": [
+    "general"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 10,
+    "damage": 40,
+    "speed": 11,
+    "range": 6,
+    "view": "average",
+    "setupPoints": 6,
+    "buildTime": 80,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 200,
+    "metal": 200,
+    "crystal": 100,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    },
+    {
+      "mechanic": "spellcaster",
+      "params": {
+        "spells": "banish, daemongate"
+      },
+      "note": "Manual: Casts Banish and Daemongate spells."
+    },
+    {
+      "mechanic": "devour-souls",
+      "note": "Manual: Can devour Souls to gain mana."
+    }
+  ],
+  "notes": "WBC2 baseline from AVGX (game record; manual for view, build time and army points). Manual: Converts buildings. Casts Banish and Daemongate spells. Can devour Souls to gain mana."
+}

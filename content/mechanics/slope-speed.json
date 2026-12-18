@@ -1,0 +1,24 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "slope-speed",
+  "name": "Slope speed",
+  "status": "accepted",
+  "category": "movement",
+  "summary": "Units move slower uphill and faster downhill.",
+  "parameters": [
+    {
+      "id": "uphill",
+      "type": "number",
+      "default": 0.8,
+      "description": "Speed multiplier going up."
+    },
+    {
+      "id": "downhill",
+      "type": "number",
+      "default": 1.2,
+      "description": "Speed multiplier going down."
+    }
+  ],
+  "notes": "Owner decision, 2026-12-18. Not in the simulation (no terrain height yet)."
+}

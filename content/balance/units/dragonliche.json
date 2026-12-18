@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dragonliche",
+  "name": "DragonLiche",
+  "race": "undead",
+  "races": [
+    "undead",
+    "dark-elves"
+  ],
+  "reference": "AADU",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 350,
+    "combat": 20,
+    "damage": 45,
+    "speed": 12,
+    "range": 2,
+    "view": "very-long",
+    "setupPoints": 16,
+    "buildTime": 360,
+    "armyPoints": 4
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 5,
+    "crushing": 4,
+    "slashing": 4,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 1000,
+    "metal": 0,
+    "crystal": 1000,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AADU (game record; manual for view, build time and army points). Manual: Causes Terror. Does splash damage."
+}

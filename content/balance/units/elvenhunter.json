@@ -1,0 +1,36 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "elvenhunter",
+  "name": "ElvenHunter",
+  "race": "neutral",
+  "reference": "AEEX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 9,
+    "damage": 20,
+    "speed": 16,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 3,
+    "armyPoints": 2
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 150,
+    "metal": 50,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEEX (game record; manual for view, build time and army points)."
+}

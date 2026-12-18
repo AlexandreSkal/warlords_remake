@@ -1,0 +1,14 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "army-points",
+  "name": "Army points",
+  "kind": "unit-stat",
+  "summary": "Share of the army limit the unit takes; the Peasant takes 1/4.",
+  "affects": [
+    "Army limit"
+  ],
+  "mechanics": [
+    "morale-aura"
+  ]
+}

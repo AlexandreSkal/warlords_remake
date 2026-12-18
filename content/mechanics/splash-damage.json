@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "splash-damage",
+  "name": "Splash damage",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "A blow also hurts enemies around the target.",
+  "parameters": [
+    {
+      "id": "radius",
+      "type": "number",
+      "default": 1.5,
+      "description": "Radius around the target in unit widths."
+    }
+  ],
+  "notes": "Simulation: splashes() and splash = 150 hundredths in world.hpp (Catapult, Sirian, Dragon)."
+}

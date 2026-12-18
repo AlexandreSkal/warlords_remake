@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dwarf-infantry",
+  "name": "Dwarf Infantry",
+  "race": "dwarves",
+  "reference": "ADIX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 80,
+    "combat": 5,
+    "damage": 10,
+    "speed": 4,
+    "range": 0,
+    "view": "short",
+    "setupPoints": 1,
+    "buildTime": 30,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 50,
+    "metal": 50,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ADIX (game record; manual for view, build time and army points). Manual: Does triple damage to Elves."
+}

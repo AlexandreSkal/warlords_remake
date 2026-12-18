@@ -123,7 +123,7 @@ test('mechanics have a category, parameter defaults and lookup tables', () => {
     tables: [{ id: 'morale', name: 'Morale', columns: ['Skill', 'Combat'], rows: [[1, 0], [2, 1]] }] };
   assert.deepEqual(validateEditable('mechanics/morale-aura.json', full), []);
   assert.deepEqual(messages(validateEditable('mechanics/morale-aura.json', { ...full, category: 'magic-ish' })),
-    ['category: Use one of combat, economy, progression, movement, buildings, interface']);
+    ['category: Use one of combat, magic, economy, progression, movement, buildings, interface']);
   assert.deepEqual(messages(validateEditable('mechanics/morale-aura.json',
     { ...full, tables: [{ ...full.tables[0], rows: [[1, 0, 3]] }] })),
   ['tables.0.rows.0: Expected 2 values, one per column']);

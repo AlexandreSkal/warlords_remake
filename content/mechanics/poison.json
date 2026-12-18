@@ -1,0 +1,22 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "poison",
+  "name": "Poison",
+  "status": "proposed",
+  "category": "combat",
+  "summary": "Hits poison the target, which keeps losing hit points for a while.",
+  "parameters": [
+    {
+      "id": "damage",
+      "type": "number",
+      "description": "Damage per second while poisoned."
+    },
+    {
+      "id": "duration",
+      "type": "number",
+      "description": "Seconds the poison lasts."
+    }
+  ],
+  "notes": "WBC2 values are not documented. Not in the simulation (human_spells.hpp: no poison yet)."
+}

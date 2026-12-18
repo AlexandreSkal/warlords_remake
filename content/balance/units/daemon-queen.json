@@ -1,0 +1,31 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "daemon-queen",
+  "name": "Daemon Queen",
+  "race": "daemons",
+  "reference": "AVIX",
+  "stats": {
+    "hits": 100,
+    "combat": 8,
+    "damage": 20,
+    "speed": 12,
+    "range": 0,
+    "setupPoints": 4
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 2,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 100,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AVIX (game record; manual for view, build time and army points). No WBC2 manual row. Unverified candidate for the manual's Succubus (notes/units.md)."
+}

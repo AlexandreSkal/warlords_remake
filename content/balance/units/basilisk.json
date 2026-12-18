@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "basilisk",
+  "name": "Basilisk",
+  "race": "minotaurs",
+  "races": [
+    "minotaurs",
+    "orcs"
+  ],
+  "reference": "AOXX",
+  "tags": [
+    "missile"
+  ],
+  "stats": {
+    "hits": 70,
+    "combat": 5,
+    "damage": 20,
+    "speed": 4,
+    "range": 6,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 40,
+    "armyPoints": 2
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 4,
+    "crushing": 4,
+    "slashing": 4,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 60,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AOXX (game record; manual for view, build time and army points). Manual: Turns enemy units to 100 stone."
+}

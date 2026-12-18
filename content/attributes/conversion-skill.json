@@ -1,0 +1,17 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "conversion-skill",
+  "name": "Conversion",
+  "kind": "hero-skill",
+  "summary": "Conversion shows a hero's skill at converting buildings to his side. A high Conversion score means that you can convert faster. As long as the hero is alive, his generals can convert using his Conversion score (which is usually better than their own).",
+  "formula": "STR+CHA",
+  "affects": [
+    "Time to convert buildings",
+    "Generals convert with the hero score"
+  ],
+  "mechanics": [
+    "conversion"
+  ],
+  "notes": "WBC2 reference card formula STR+CHA; PDF manual ST+CH."
+}

@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "thrall",
+  "name": "Thrall",
+  "race": "barbarians",
+  "races": [
+    "barbarians",
+    "minotaurs"
+  ],
+  "reference": "ABBX",
+  "tags": [
+    "builder"
+  ],
+  "stats": {
+    "hits": 10,
+    "combat": 1,
+    "damage": 5,
+    "speed": 6,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 20,
+    "armyPoints": 1
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 0,
+    "crushing": 0,
+    "slashing": 0,
+    "fire": 1,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 10,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ABBX (game record; manual for view, build time and army points). Manual: Can be put into mines."
+}

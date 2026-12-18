@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "wyvern",
+  "name": "Wyvern",
+  "race": "high-elves",
+  "races": [
+    "high-elves",
+    "dark-dwarves"
+  ],
+  "reference": "AAWY",
+  "tags": [
+    "creature",
+    "flier"
+  ],
+  "stats": {
+    "hits": 140,
+    "combat": 12,
+    "damage": 35,
+    "speed": 15,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 4,
+    "buildTime": 50,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 150,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AAWY (game record; manual for view, build time and army points)."
+}

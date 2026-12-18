@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "vampire",
+  "name": "Vampire",
+  "race": "undead",
+  "reference": "AUGX",
+  "tags": [
+    "general"
+  ],
+  "stats": {
+    "hits": 200,
+    "combat": 16,
+    "damage": 35,
+    "speed": 12,
+    "range": 0,
+    "view": "long",
+    "setupPoints": 6,
+    "buildTime": 100,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 4,
+    "slashing": 4,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AUGX (game record; manual for view, build time and army points). Manual: Convert buildings. Drains enemy hits. Summons bats."
+}

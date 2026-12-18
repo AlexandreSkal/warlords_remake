@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "ogre",
+  "name": "Ogre",
+  "race": "orcs",
+  "reference": "AOJX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 180,
+    "combat": 12,
+    "damage": 30,
+    "speed": 8,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 5,
+    "buildTime": 60,
+    "armyPoints": 2
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 3,
+    "slashing": 2,
+    "fire": 4,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 100,
+    "crystal": 0,
+    "stone": 100
+  },
+  "notes": "WBC2 baseline from AOJX (game record; manual for view, build time and army points). Manual: Can attack fliers."
+}

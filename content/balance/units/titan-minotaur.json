@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "titan-minotaur",
+  "name": "Titan (Minotaur)",
+  "race": "minotaurs",
+  "reference": "ATMX",
+  "tags": [
+    "titan"
+  ],
+  "stats": {
+    "hits": 750,
+    "combat": 20,
+    "damage": 90,
+    "speed": 13,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 20,
+    "buildTime": 600,
+    "armyPoints": 4
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 6,
+    "crushing": 6,
+    "slashing": 6,
+    "fire": 6,
+    "magic": 6
+  },
+  "cost": {
+    "gold": 1200,
+    "metal": 1200,
+    "crystal": 1200,
+    "stone": 1200
+  },
+  "notes": "WBC2 baseline from ATMX (game record; manual for view, build time and army points). Manual: Causes Terror. Ignores enemy armor. Explodes on death."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dwarf-runner",
+  "name": "Dwarf Runner",
+  "race": "dwarves",
+  "reference": "ADSX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 40,
+    "combat": 2,
+    "damage": 5,
+    "speed": 8,
+    "range": 0,
+    "view": "long",
+    "setupPoints": 1,
+    "buildTime": 25,
+    "armyPoints": 1
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 40,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ADSX (game record; manual for view, build time and army points). Manual: Resistant to missiles."
+}

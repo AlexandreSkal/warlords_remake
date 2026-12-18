@@ -1,0 +1,19 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "resistance-skill",
+  "name": "Resistance",
+  "kind": "hero-skill",
+  "summary": "Resistance indicates your hero's mental & physical toughness. A high Resistance score helps your troops overcome psychological effects such as Dragon Fear. It also increases your armor and lowers the chance of assassination.",
+  "formula": "DEX+INT",
+  "affects": [
+    "Troops overcoming fear effects",
+    "Hero armor",
+    "Chance of assassination"
+  ],
+  "mechanics": [
+    "fear-effect",
+    "armor"
+  ],
+  "notes": "WBC2 reference card formula DEX+INT; PDF manual IQ+DX."
+}

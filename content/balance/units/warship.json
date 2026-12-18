@@ -1,0 +1,34 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "warship",
+  "name": "Warship",
+  "race": "neutral",
+  "reference": "ASFC",
+  "tags": [
+    "ship"
+  ],
+  "stats": {
+    "hits": 250,
+    "combat": 10,
+    "damage": 40,
+    "speed": 4,
+    "range": 8,
+    "setupPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 150,
+    "metal": 150,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ASFC (game record; manual for view, build time and army points). No WBC2 manual row."
+}

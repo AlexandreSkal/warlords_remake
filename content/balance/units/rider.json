@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "rider",
+  "name": "Rider",
+  "race": "barbarians",
+  "reference": "ABCX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 105,
+    "combat": 7,
+    "damage": 15,
+    "speed": 16,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 45,
+    "armyPoints": 2
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 72,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ABCX (game record; manual for view, build time and army points)."
+}

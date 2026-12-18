@@ -1,0 +1,142 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "merchant",
+  "name": "Merchant prices",
+  "status": "proposed",
+  "category": "economy",
+  "summary": "The hero's Merchant skill scales the cost of buildings, units and skills.",
+  "tables": [
+    {
+      "id": "cost",
+      "name": "Cost by hero Merchant skill",
+      "columns": [
+        "Merchant skill",
+        "Cost (%)"
+      ],
+      "rows": [
+        [
+          1,
+          140
+        ],
+        [
+          2,
+          135
+        ],
+        [
+          3,
+          130
+        ],
+        [
+          4,
+          125
+        ],
+        [
+          5,
+          120
+        ],
+        [
+          6,
+          115
+        ],
+        [
+          7,
+          110
+        ],
+        [
+          8,
+          105
+        ],
+        [
+          9,
+          102
+        ],
+        [
+          10,
+          100
+        ],
+        [
+          11,
+          98
+        ],
+        [
+          12,
+          96
+        ],
+        [
+          13,
+          94
+        ],
+        [
+          14,
+          92
+        ],
+        [
+          15,
+          90
+        ],
+        [
+          16,
+          88
+        ],
+        [
+          17,
+          86
+        ],
+        [
+          18,
+          85
+        ],
+        [
+          19,
+          84
+        ],
+        [
+          20,
+          83
+        ],
+        [
+          21,
+          82
+        ],
+        [
+          22,
+          81
+        ],
+        [
+          23,
+          80
+        ],
+        [
+          24,
+          79
+        ],
+        [
+          25,
+          78
+        ],
+        [
+          26,
+          77
+        ],
+        [
+          27,
+          76
+        ],
+        [
+          28,
+          75
+        ],
+        [
+          29,
+          74
+        ],
+        [
+          30,
+          74
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: WBC2 manual appendix, Merchant.txt; above 30 the cost keeps decreasing gradually. Not in the simulation."
+}

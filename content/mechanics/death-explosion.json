@@ -1,0 +1,22 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "death-explosion",
+  "name": "Explodes on death",
+  "status": "proposed",
+  "category": "combat",
+  "summary": "When the unit dies it explodes and damages units around it.",
+  "parameters": [
+    {
+      "id": "damage",
+      "type": "number",
+      "description": "Damage dealt to each unit in the radius."
+    },
+    {
+      "id": "radius",
+      "type": "number",
+      "description": "Explosion radius in unit widths."
+    }
+  ],
+  "notes": "WBC2 manual lists it for all titans; damage and radius are not documented. Not in the simulation."
+}

@@ -1,0 +1,36 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "building-grid",
+  "name": "Building grid",
+  "status": "accepted",
+  "category": "buildings",
+  "summary": "Buildings occupy whole cells: the Palace 2x2, a tower 1x1, a mine 2x2. One cell lets one unit pass at a time.",
+  "parameters": [
+    {
+      "id": "palace-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Palace footprint, cells per side."
+    },
+    {
+      "id": "tower-size",
+      "type": "integer",
+      "default": 1,
+      "description": "Tower footprint, cells per side."
+    },
+    {
+      "id": "mine-size",
+      "type": "integer",
+      "default": 2,
+      "description": "Mine footprint, cells per side."
+    },
+    {
+      "id": "units-per-cell",
+      "type": "integer",
+      "default": 1,
+      "description": "Units that can pass a one-cell gap side by side."
+    }
+  ],
+  "notes": "Owner decision, 2026-12-18. The simulation has building footprints; these sizes are not verified against them."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "squire",
+  "name": "Squire",
+  "race": "humans",
+  "reference": "AHMX",
+  "tags": [
+    "archer"
+  ],
+  "stats": {
+    "hits": 30,
+    "combat": 2,
+    "damage": 8,
+    "speed": 12,
+    "range": 6,
+    "view": "average",
+    "setupPoints": 2,
+    "buildTime": 25,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 2,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 60,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AHMX (game record; manual for view, build time and army points)."
+}

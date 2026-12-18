@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "gobshooter",
+  "name": "Gobshooter",
+  "race": "orcs",
+  "reference": "ASGS",
+  "tags": [
+    "siege"
+  ],
+  "stats": {
+    "hits": 80,
+    "combat": 10,
+    "damage": 35,
+    "speed": 3,
+    "range": 14,
+    "view": "average",
+    "setupPoints": 5,
+    "buildTime": 100,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 3,
+    "slashing": 4,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 300,
+    "metal": 300,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ASGS (game record; manual for view, build time and army points). Manual: Does splash damage. Chance of Goblin surviving."
+}

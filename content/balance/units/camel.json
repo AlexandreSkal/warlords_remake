@@ -1,0 +1,31 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "camel",
+  "name": "Camel",
+  "race": "neutral",
+  "reference": "ACCA",
+  "stats": {
+    "hits": 25,
+    "combat": 1,
+    "damage": 0,
+    "speed": 7,
+    "range": 0,
+    "setupPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ACCA (game record; manual for view, build time and army points). No WBC2 manual row."
+}

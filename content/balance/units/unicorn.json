@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "unicorn",
+  "name": "Unicorn",
+  "race": "high-elves",
+  "races": [
+    "high-elves",
+    "fey"
+  ],
+  "reference": "AEDX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 14,
+    "damage": 25,
+    "speed": 16,
+    "range": 0,
+    "view": "long",
+    "setupPoints": 4,
+    "buildTime": 90,
+    "armyPoints": 2
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 150,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEDX (game record; manual for view, build time and army points). Manual: Causes Awe. Casts Healing and Curing spells."
+}

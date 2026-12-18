@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "barbarian",
+  "name": "Barbarian",
+  "race": "barbarians",
+  "reference": "ABIX",
+  "tags": [
+    "missile"
+  ],
+  "stats": {
+    "hits": 45,
+    "combat": 2,
+    "damage": 10,
+    "speed": 8,
+    "range": 4,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 33,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 45,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ABIX (game record; manual for view, build time and army points). Manual: Spears do carry through damage."
+}

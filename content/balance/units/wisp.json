@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "wisp",
+  "name": "Wisp",
+  "race": "high-elves",
+  "races": [
+    "high-elves",
+    "wood-elves",
+    "dark-elves"
+  ],
+  "reference": "AEBX",
+  "tags": [
+    "builder"
+  ],
+  "stats": {
+    "hits": 10,
+    "combat": 1,
+    "damage": 5,
+    "speed": 12,
+    "range": 4,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 30,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 50,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEBX (game record; manual for view, build time and army points). Manual: Can merge 4 of them to make an Ancient Wisp."
+}

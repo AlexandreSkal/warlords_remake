@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "ancient-wisp",
+  "name": "Ancient Wisp",
+  "race": "high-elves",
+  "races": [
+    "high-elves",
+    "wood-elves",
+    "dark-elves"
+  ],
+  "reference": "AEAX",
+  "tags": [
+    "missile"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 8,
+    "damage": 20,
+    "speed": 8,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 1,
+    "armyPoints": 2
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 4,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEAX (game record; manual for view, build time and army points). Manual: Generates crystal equal to a level 2 crystal mine."
+}

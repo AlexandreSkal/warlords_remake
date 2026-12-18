@@ -1,0 +1,17 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "morale-skill",
+  "name": "Morale",
+  "kind": "hero-skill",
+  "summary": "Morale measures your hero's effect upon the troops he leads. A high Morale score means that your troops move faster and fight better when they are in your Command radius. A very high Morale can even apply a bonus to troops not in this radius.",
+  "formula": "DEX+CHA",
+  "affects": [
+    "Combat and Speed of units in the command radius",
+    "Bonus outside the radius at high values"
+  ],
+  "mechanics": [
+    "morale-aura"
+  ],
+  "notes": "WBC2 reference card formula DEX+CHA; PDF manual DX+CH."
+}

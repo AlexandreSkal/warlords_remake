@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dragon-knight",
+  "name": "Dragon Knight",
+  "race": "high-elves",
+  "reference": "AECX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 14,
+    "damage": 30,
+    "speed": 15,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 70,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 6,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 90,
+    "metal": 110,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AECX (game record; manual for view, build time and army points). Manual: Can attack fliers."
+}

@@ -1,0 +1,62 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "armor",
+  "name": "Armor",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Each unit has an armor rating per damage type (piercing, crushing, slashing, fire, magic). After a hit the damage is scaled by the defender's armor against the attacker's damage type; armor 9 or more blocks all damage. At least 1 point gets through below armor 9.",
+  "tables": [
+    {
+      "id": "damage-taken",
+      "name": "Damage taken by armor rating (%)",
+      "columns": [
+        "Defender armor",
+        "Damage"
+      ],
+      "rows": [
+        [
+          0,
+          150
+        ],
+        [
+          1,
+          120
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          80
+        ],
+        [
+          4,
+          60
+        ],
+        [
+          5,
+          50
+        ],
+        [
+          6,
+          40
+        ],
+        [
+          7,
+          30
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: WBC2 manual appendix, Armor.txt. Simulation: armor_percent and armor_against in simulation/human_combat.hpp."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dark-archer",
+  "name": "Dark Archer",
+  "race": "dark-elves",
+  "reference": "AKMX",
+  "tags": [
+    "archer"
+  ],
+  "stats": {
+    "hits": 25,
+    "combat": 3,
+    "damage": 8,
+    "speed": 11,
+    "range": 8,
+    "view": "long",
+    "setupPoints": 2,
+    "buildTime": 45,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 75,
+    "metal": 0,
+    "crystal": 30,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AKMX (game record; manual for view, build time and army points). Manual: Fires poison arrows."
+}

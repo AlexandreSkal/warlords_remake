@@ -1,0 +1,42 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "phoenix",
+  "name": "Phoenix",
+  "race": "high-elves",
+  "races": [
+    "high-elves",
+    "wood-elves",
+    "dark-elves"
+  ],
+  "reference": "AAPH",
+  "tags": [
+    "flier"
+  ],
+  "stats": {
+    "hits": 35,
+    "combat": 3,
+    "damage": 6,
+    "speed": 12,
+    "range": 6,
+    "view": "very-long",
+    "setupPoints": 2,
+    "buildTime": 30,
+    "armyPoints": 1
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 0,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 5,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 20,
+    "metal": 0,
+    "crystal": 40,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AAPH (game record; manual for view, build time and army points). Manual: Converts buildings."
+}

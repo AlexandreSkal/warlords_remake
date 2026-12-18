@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "titan-dark-elf",
+  "name": "Titan (Dark Elf)",
+  "race": "dark-elves",
+  "reference": "ATKX",
+  "tags": [
+    "titan"
+  ],
+  "stats": {
+    "hits": 720,
+    "combat": 20,
+    "damage": 90,
+    "speed": 16,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 20,
+    "buildTime": 600,
+    "armyPoints": 4
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 6,
+    "crushing": 5,
+    "slashing": 6,
+    "fire": 6,
+    "magic": 7
+  },
+  "cost": {
+    "gold": 1200,
+    "metal": 1200,
+    "crystal": 1200,
+    "stone": 1200
+  },
+  "notes": "WBC2 baseline from ATKX (game record; manual for view, build time and army points). Manual: Causes Terror. Ignores enemy armor. Explodes on death."
+}

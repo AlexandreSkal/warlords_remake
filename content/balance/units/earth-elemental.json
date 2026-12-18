@@ -1,0 +1,34 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "earth-elemental",
+  "name": "Earth Elemental",
+  "race": "neutral",
+  "reference": "AAEE",
+  "stats": {
+    "hits": 200,
+    "combat": 18,
+    "damage": 50,
+    "speed": 3,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 6,
+    "buildTime": 80,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 4,
+    "slashing": 4,
+    "fire": 4,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 300
+  },
+  "notes": "WBC2 baseline from AAEE (game record; manual for view, build time and army points). Manual: Causes Fear. Quadruple damage to buildings."
+}

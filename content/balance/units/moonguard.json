@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "moonguard",
+  "name": "Moonguard",
+  "race": "high-elves",
+  "reference": "AEGX",
+  "tags": [
+    "general"
+  ],
+  "stats": {
+    "hits": 120,
+    "combat": 15,
+    "damage": 25,
+    "speed": 12,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 6,
+    "buildTime": 75,
+    "armyPoints": 1
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 200,
+    "crystal": 50,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AEGX (game record; manual for view, build time and army points). Manual: Converts buildings. Can fire multiple arrows."
+}

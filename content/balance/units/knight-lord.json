@@ -1,0 +1,48 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "knight-lord",
+  "name": "Knight Lord",
+  "race": "humans",
+  "reference": "AHEX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 220,
+    "combat": 16,
+    "damage": 40,
+    "speed": 15,
+    "range": 0,
+    "view": "short",
+    "setupPoints": 6,
+    "buildTime": 200,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 4,
+    "slashing": 4,
+    "fire": 3,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 300,
+    "metal": 300,
+    "crystal": 0,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "morale-aura",
+      "params": {
+        "stat": "morale",
+        "bonus": 1,
+        "target": "hero"
+      },
+      "note": "Manual: Each Knight Lord adds +1 to the hero's Morale skill."
+    }
+  ],
+  "notes": "WBC2 baseline from AHEX (game record; manual for view, build time and army points). Manual: Each Knight Lord adds +1 to the hero's Morale skill."
+}

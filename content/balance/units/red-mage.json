@@ -1,0 +1,51 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "red-mage",
+  "name": "Red Mage",
+  "race": "humans",
+  "reference": "AHGR",
+  "tags": [
+    "general",
+    "spellcaster"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 10,
+    "damage": 35,
+    "speed": 9,
+    "range": 8,
+    "view": "average",
+    "setupPoints": 4,
+    "buildTime": 120,
+    "armyPoints": 1
+  },
+  "damageType": "fire",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 5,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 0,
+    "crystal": 100,
+    "stone": 0
+  },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    },
+    {
+      "mechanic": "spellcaster",
+      "params": {
+        "spells": "ring-of-fire, resist-fire"
+      },
+      "note": "Manual: Casts Ring of Fire and Resist Fire spells."
+    }
+  ],
+  "notes": "WBC2 baseline from AHGR (game record; manual for view, build time and army points). Manual: Converts buildings. Casts Ring of Fire and Resist Fire spells."
+}

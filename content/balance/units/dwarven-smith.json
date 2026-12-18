@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "dwarven-smith",
+  "name": "Dwarven Smith",
+  "race": "dwarves",
+  "reference": "ADBX",
+  "tags": [
+    "builder"
+  ],
+  "stats": {
+    "hits": 50,
+    "combat": 3,
+    "damage": 5,
+    "speed": 4,
+    "range": 0,
+    "view": "short",
+    "setupPoints": 1,
+    "buildTime": 35,
+    "armyPoints": 1
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 2,
+    "magic": 4
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 40,
+    "crystal": 0,
+    "stone": 40
+  },
+  "notes": "WBC2 baseline from ADBX (game record; manual for view, build time and army points). Manual: Can be put into mines - counts for 2 men."
+}

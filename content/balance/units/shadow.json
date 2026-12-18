@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "shadow",
+  "name": "Shadow",
+  "race": "dark-dwarves",
+  "races": [
+    "dark-dwarves",
+    "undead"
+  ],
+  "reference": "AUXX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 100,
+    "combat": 10,
+    "damage": 15,
+    "speed": 10,
+    "range": 0,
+    "view": "very-long",
+    "setupPoints": 3,
+    "buildTime": 50,
+    "armyPoints": 1
+  },
+  "damageType": "magic",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 3,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 0,
+    "metal": 0,
+    "crystal": 200,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AUXX (game record; manual for view, build time and army points). Manual: Can attack fliers. Drains enemy XP. Gets +5 to combat at night."
+}

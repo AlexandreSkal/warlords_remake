@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "piercing-damage",
+  "name": "Piercing damage",
+  "kind": "damage-type",
+  "summary": "Damage type of a unit's attack; the target's piercing armor reduces it.",
+  "affects": [
+    "Which armor rating applies"
+  ],
+  "mechanics": [
+    "armor",
+    "damage-multiplier"
+  ]
+}

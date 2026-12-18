@@ -1,0 +1,41 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "skeleton",
+  "name": "Skeleton",
+  "race": "undead",
+  "races": [
+    "undead",
+    "dark-elves"
+  ],
+  "reference": "AUIX",
+  "tags": [
+    "infantry"
+  ],
+  "stats": {
+    "hits": 20,
+    "combat": 2,
+    "damage": 10,
+    "speed": 10,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 24,
+    "armyPoints": 1
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 5,
+    "crushing": 0,
+    "slashing": 2,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 25,
+    "metal": 25,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AUIX (game record; manual for view, build time and army points). Manual: Resistant to missiles. Can morph to Wight or Wraith."
+}

@@ -1,0 +1,49 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "catapult",
+  "name": "Catapult",
+  "race": "humans",
+  "races": [
+    "humans",
+    "dwarves",
+    "minotaurs",
+    "dark-dwarves"
+  ],
+  "reference": "ASCA",
+  "tags": [
+    "siege"
+  ],
+  "stats": {
+    "hits": 50,
+    "combat": 10,
+    "damage": 60,
+    "speed": 3,
+    "range": 14,
+    "view": "long",
+    "setupPoints": 4,
+    "buildTime": 45,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 2,
+    "slashing": 3,
+    "fire": 0,
+    "magic": 1
+  },
+  "cost": {
+    "gold": 120,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 60
+  },
+  "rules": [
+    {
+      "mechanic": "splash-damage",
+      "note": "Manual: Causes splash damage. Can pick up and throw cows (not modelled)."
+    }
+  ],
+  "notes": "WBC2 baseline from ASCA (game record; manual for view, build time and army points). Manual: Causes splash damage. Can pick up and throw cows."
+}

@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "woodrider",
+  "name": "Woodrider",
+  "race": "wood-elves",
+  "reference": "AWCX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 90,
+    "combat": 9,
+    "damage": 15,
+    "speed": 16,
+    "range": 0,
+    "view": "average",
+    "setupPoints": 3,
+    "buildTime": 75,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 2,
+    "crushing": 2,
+    "slashing": 2,
+    "fire": 1,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 150,
+    "metal": 50,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from AWCX (game record; manual for view, build time and army points)."
+}

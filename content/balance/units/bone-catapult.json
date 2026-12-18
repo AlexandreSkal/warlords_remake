@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "bone-catapult",
+  "name": "Bone Catapult",
+  "race": "undead",
+  "reference": "ASBC",
+  "tags": [
+    "siege"
+  ],
+  "stats": {
+    "hits": 80,
+    "combat": 10,
+    "damage": 60,
+    "speed": 3,
+    "range": 12,
+    "view": "long",
+    "setupPoints": 4,
+    "buildTime": 50,
+    "armyPoints": 4
+  },
+  "damageType": "crushing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 1,
+    "slashing": 3,
+    "fire": 3,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 120,
+    "metal": 0,
+    "crystal": 0,
+    "stone": 80
+  },
+  "notes": "WBC2 baseline from ASBC (game record; manual for view, build time and army points). Manual: Causes splash damage."
+}

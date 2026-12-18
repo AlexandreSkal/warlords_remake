@@ -1,0 +1,17 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "devour-souls",
+  "name": "Devour souls",
+  "status": "proposed",
+  "category": "magic",
+  "summary": "The unit can consume Souls left on the battlefield to gain mana.",
+  "parameters": [
+    {
+      "id": "mana",
+      "type": "number",
+      "description": "Mana gained per Soul."
+    }
+  ],
+  "notes": "WBC2: Daemon and Summoner devour; Succubus leaves Souls. Not in the simulation."
+}

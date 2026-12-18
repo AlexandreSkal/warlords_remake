@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "scorpion",
+  "name": "Scorpion",
+  "race": "high-elves",
+  "reference": "ASSC",
+  "tags": [
+    "siege"
+  ],
+  "stats": {
+    "hits": 125,
+    "combat": 14,
+    "damage": 60,
+    "speed": 4,
+    "range": 12,
+    "view": "average",
+    "setupPoints": 6,
+    "buildTime": 100,
+    "armyPoints": 4
+  },
+  "damageType": "piercing",
+  "armor": {
+    "piercing": 4,
+    "crushing": 3,
+    "slashing": 4,
+    "fire": 2,
+    "magic": 3
+  },
+  "cost": {
+    "gold": 100,
+    "metal": 200,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "WBC2 baseline from ASSC (game record; manual for view, build time and army points). Manual: Can shoot multiple bolts."
+}

@@ -11,7 +11,7 @@ const optional = spec => ({ ...spec, optional: true });
 export const mechanicStatuses = ['proposed', 'accepted', 'implemented', 'verified'];
 export const damageTypes = ['piercing', 'crushing', 'slashing', 'fire', 'magic'];
 export const viewRanges = ['very-short', 'short', 'average', 'long', 'very-long', 'extreme'];
-export const mechanicCategories = ['combat', 'economy', 'progression', 'movement', 'buildings', 'interface'];
+export const mechanicCategories = ['combat', 'magic', 'economy', 'progression', 'movement', 'buildings', 'interface'];
 
 export const editableKinds = {
   'balance-unit': {
@@ -53,8 +53,8 @@ export const editableKinds = {
       } } }),
       tables: optional({ type: 'list', max: 10, items: { type: 'table', fields: {
         id, name,
-        columns: { type: 'list', max: 12, items: { type: 'string', max: 60 } },
-        rows: { type: 'list', max: 60, items: { type: 'list', max: 12, items: { type: 'scalar', max: 60 } } },
+        columns: { type: 'list', max: 16, items: { type: 'string', max: 60 } },
+        rows: { type: 'list', max: 60, items: { type: 'list', max: 16, items: { type: 'scalar', max: 60 } } },
       } } }),
       notes: optional(text),
     },

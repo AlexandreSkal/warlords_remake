@@ -1,0 +1,15 @@
+{
+  "format": "warlords-attribute",
+  "version": 1,
+  "id": "cha",
+  "name": "Charisma (CHA)",
+  "kind": "hero-stat",
+  "summary": "Presence and leadership of the hero. Each hero skill is the sum of two stats.",
+  "affects": [
+    "Skill: Command",
+    "Skill: Morale",
+    "Skill: Conversion",
+    "Skill: Merchant"
+  ],
+  "notes": "From the WBC2 reference card skill formulas (extracted/hero-skills.json)."
+}
