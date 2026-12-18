@@ -28,6 +28,7 @@ import { contentFilesRoute, readContentFile } from './content-files.js';
 import { editablePath } from '../public/editable.js';
 import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
+import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { aoe2Sections, loadAoe2, loadAoe2Overview, loadAoe2Ui, serveAoe2Asset } from './aoe2.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
@@ -541,6 +542,8 @@ createServer({ requireHostHeader: false }, async (request, response) => {
           missing,
         });
       }
+      if (pathname === '/api/ui/layout') return json(response, 200, await loadLayoutPage(content, uiNotes, aoe2UiNotes));
+      if (pathname.startsWith('/ui-assets/')) return await serveLayoutAsset(response, pathname, content, { serve, json });
       if (pathname === '/api/reference/ui') return json(response, 200, await loadUiReference(uiNotes, reference));
       if (pathname.startsWith('/reference-assets/ui/')) return await serveUiAsset(response, pathname, { reference, serve, json });
       if (pathname === '/api/reference/aoe2') return json(response, 200, await loadAoe2Overview(reference));

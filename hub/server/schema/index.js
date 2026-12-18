@@ -1,3 +1,5 @@
+import { validateLayout } from '../ui-layout.js';
+
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const reservedWorldIds = new Set(['campaign', 'neutral']);
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -146,6 +148,10 @@ export function validateContent(files) {
 
   for (const [path, data] of entries) {
     const fail = (field, message) => errors.push({ path: field ? `${path}#${field}` : path, message });
+    if (path === 'ui/layout.json') {
+      for (const { field, message } of validateLayout(data)) fail(field, message);
+      continue;
+    }
     const ui = /^ui\/([a-z0-9-]+)\.json$/.exec(path);
     if (ui) {
       if (!isObject(data)) { fail('', 'Expected a HUD record'); continue; }
