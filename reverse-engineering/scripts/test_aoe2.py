@@ -198,3 +198,40 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(boxes["MapPanel/Background"], [3440, 1960, 400, 200])
         self.assertEqual(image.getpixel((1820, 1030))[:3], (255, 0, 0))
         self.assertNotEqual(image.getpixel((1700, 1030))[:3], (255, 0, 0))
+
+
+class NotesTests(unittest.TestCase):
+    NOTES = SCRIPTS.parent / "notes" / "aoe2-ui.json"
+    LAYOUT = SCRIPTS.parent / "extracted" / "aoe2" / "ui" / "layout.json"
+
+    def test_regions_lie_on_screen_and_comparisons_name_known_regions(self):
+        notes = json.loads(self.NOTES.read_text(encoding="utf-8"))
+        width, height = notes["screen"]["width"], notes["screen"]["height"]
+        ids = {region["id"] for screen in notes["screens"] for region in screen["regions"]}
+        for screen in notes["screens"]:
+            for region in screen["regions"]:
+                x, y, w, h = region["box"]
+                self.assertTrue(0 <= x and 0 <= y and x + w <= width and y + h <= height, region["id"])
+                self.assertIn(region["source"], {"widgetui", "approximate"})
+        wbc2 = json.loads((SCRIPTS.parent / "notes" / "wbc2-ui.json").read_text(encoding="utf-8"))
+        wbc2_ids = {f"{s['id']}/{r['id']}" for s in wbc2["screens"] for r in s.get("regions", [])}
+        for row in notes["compare"]:
+            self.assertIn(row["aoe2"], ids, row["topic"])
+            self.assertTrue(row["wbc2"] is None or row["wbc2"] in wbc2_ids, row["topic"])
+
+    @unittest.skipUnless(LAYOUT.is_file(), "run extract_aoe2.py first")
+    def test_widgetui_regions_match_the_extracted_layout(self):
+        notes = json.loads(self.NOTES.read_text(encoding="utf-8"))
+        boxes = json.loads(self.LAYOUT.read_text(encoding="utf-8"))["boxes"]
+        expected = {
+            "idle-villager": "ResourcePanel/Background/Idle",
+            "portrait": "CommandPanel/BackgroundRight/Clipped/ObjectImage",
+            "name": "CommandPanel/BackgroundRight/Clipped/ObjectName",
+            "production": "CommandPanel/BackgroundRight/Clipped/Progress",
+            "flare": "MapPanel/Background/ButtonFlare",
+            "game-notification": "GameNotificationPanel/Background",
+            "objectives": "ObjectivesPanel/Content/ObjectivesBox",
+        }
+        regions = {r["id"]: r["box"] for s in notes["screens"] for r in s["regions"]}
+        for region, widget in expected.items():
+            self.assertEqual(regions[region], boxes[widget], region)
