@@ -150,3 +150,15 @@ test('new files are created only when absent, and requests are capped and host-c
   assert.equal(textBody.status, 415);
   assert.equal(await readFile(join(content, 'mechanics', 'conversion.json'), 'utf8'), original);
 });
+
+test('comments can target editable files and their fields', async t => {
+  const { base } = await startHub(t);
+  const comment = target => fetch(base + '/api/feedback', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ target, text: 'Accept this mechanic.', suggestion: '' }),
+  });
+  assert.equal((await comment({ path: 'mechanics/conversion.json', field: 'status' })).status, 201);
+  assert.equal((await comment({ path: 'mechanics/conversion.json', field: null })).status, 201);
+  assert.equal((await comment({ path: 'mechanics/conversion.json', field: 'missing' })).status, 400);
+  assert.equal((await comment({ path: 'mechanics/absent.json', field: null })).status, 400);
+});

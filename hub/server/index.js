@@ -24,7 +24,8 @@ import { decisionsRoute } from './decisions.js';
 import { historyRoute } from './history.js';
 import { loadSearchIndex } from './search-index.js';
 import { rejectUnlistedHost } from './host-check.js';
-import { contentFilesRoute } from './content-files.js';
+import { contentFilesRoute, readContentFile } from './content-files.js';
+import { editablePath } from '../public/editable.js';
 import { pendingChangesRoute } from './pending-changes.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
@@ -102,7 +103,10 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   const data = loadedContent ?? await loadContent(content);
   const hero = /^races\/([a-z0-9-]+)\/hero\.json$/.exec(target.path);
   const owner = hero && data.races.find(race => race.id === hero[1]);
-  const record = Object.values(data).flat().find(item => item.path === target.path) ||
+  const editable = editablePath(target.path) &&
+    await readContentFile(content, target.path).then(file => file.document, () => null);
+  const record = (editable !== null && typeof editable === 'object' ? editable : null) ||
+    Object.values(data).flat().find(item => item.path === target.path) ||
     (owner ? await raceHero(owner) : null);
   if (record) {
     if (target.field === null) return true;
@@ -417,7 +421,9 @@ async function inboxRows(comments) {
   return Promise.all(comments.map(async comment => {
     const { target } = comment;
     const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data, loadRows, loadManual);
-    let targetUrl = buildings.get(target?.path);
+    const editable = editablePath(target?.path);
+    let targetUrl = buildings.get(target?.path) ??
+      (editable ? '/edit/' + target.path.slice(0, -('/' + editable.id + '.json').length) + '/' + editable.id : undefined);
     const record = !orphaned && referenceTarget(target?.path);
     if (record) {
       const { dataset, key } = record;

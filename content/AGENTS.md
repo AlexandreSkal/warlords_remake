@@ -1,0 +1,41 @@
+# Editing content files
+
+Rules for any agent (Codex, Claude, Hub Update) that edits files under
+`content/`. The owner edits the same files from the Hub, so nothing may be
+overwritten silently.
+
+## Editable item files
+
+One JSON file per item, each with `format` and `version`:
+
+| Folder | Format | Version |
+|---|---|---|
+| `balance/units/<id>.json` | `warlords-balance-unit` | 1 |
+| `mechanics/<id>.json` | `warlords-mechanic` | 1 |
+| `attributes/<id>.json` | `warlords-attribute` | 1 |
+
+The file name is the `id`: lowercase letters, digits and single hyphens.
+The fields are defined in `hub/public/editable.js`. Unknown fields and
+versions are rejected. Mechanics carry `status`: `proposed`, `accepted`,
+`implemented` or `verified`.
+
+## Rules
+
+1. Re-read the file right before you edit it. The owner may have saved a
+   change from the Hub since you last read it.
+2. Change only the fields you were asked to change. Keep every other field
+   and its value as it is, including fields you do not understand.
+3. Validate after editing:
+   `node hub/server/schema/cli.js content/<folder>/<id>.json` from the
+   repository root (exit code 0 means valid). Without arguments it checks
+   the whole content folder. Inside the Hub Update sandbox the validator is
+   not available; the Hub validates the files after the run and sets the
+   comments whose file fails back to `pending`.
+4. Write atomically: write a temporary file in the same folder, then rename
+   it over the original. Never leave a half-written file.
+5. If the edit would not validate, do not keep it. Restore the file and leave
+   the comment `pending` with the reason in your report.
+6. Edits saved from the Hub stay uncommitted on `main`. The agent that
+   reviews them uses the **Pending changes** page (`/production/changes`)
+   and commits them. Hub Update runs never commit.
+7. Never put secrets, tokens or passwords in content files.
