@@ -83,6 +83,28 @@ A greedy grid search tries 50 then 25 increments with line-of-sight shortcuts.
 Blocked units retry every five ticks. The planner does not guarantee shortest
 paths or resolve every possible crowd deadlock. Run make -C simulation crowd for an open field, a narrow gate, a column and a 50 versus 50 battle. The reported peak tick measures optimized simulation time only.
 
+## Elevation
+
+Every cell is low, middle or high ground (levels 0 to 2, elevation.hpp, T107).
+The scene's optional ground array raises rectangles of cells in order
+({x0,z0,x1,z1,level} in world units with even edges); ramps
+({x0,z0,x1,z1,level,up}) rise one level from level at the low end toward up
+(+x, -x, +z or -z) along their whole length. Two cells join where their ground
+meets at the same height along the shared edge; elsewhere the edge is a cliff.
+Cliffs are stadium obstacles (a run of edges grown by the unit radius, rounded
+ends) that the area flood fill also respects; fliers ignore them. A ramp of
+one cell's width passes one unit, like a one-cell gap.
+Each tick a walker whose next step climbs moves at uphill times its speed and
+one whose step descends at downhill times (slope-speed: 0.8 and 1.2); the
+fraction carries over the ticks, so the average is exact. A ranged blow, unit
+or tower, from a cell whose ground is higher than the target's deals
+high-ground times its damage (1.2), rounded half up; melee only when
+ranged-only is false. ground() counts a ramp half a level above its low end.
+Fliers neither give nor take the bonus, and spells are unchanged. Buildings
+need level ground: every footprint cell at one level, none on a ramp. Groups
+line up at the level of the click. Sight ignores heights. Run make -C
+simulation elevation.
+
 ## Routes
 
 queue_move, queue_attack, queue_attack_mine, queue_gather, queue_resume and queue_build add a

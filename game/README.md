@@ -34,6 +34,12 @@ The client draws view(), which holds only what blue knows and adds an in-sight f
 While a building is placed, its ghost snaps to the map cells with site(kind, x, z)
 and white lines show the cells around it; cell() and cells(kind) give the cell
 side and a footprint. See simulation/README.md for standalone commands.
+Raised ground (T107): grounds() gives each map cell's ground (0, 2, 4 for low,
+middle, high; odd on a ramp) and ground_height(x, z) the height in levels.
+terrain.gd draws plateau tops, ramps and rock walls at 1.2 world units a level
+after every reset; units, trees, mines, ghosts and markers stand on it, and
+clicks follow the view ray to the first raised surface. The fog veil is still
+drawn at height 0, so over a hill it sits slightly offset.
 
 ## Desktop verification
 
