@@ -83,6 +83,7 @@ struct Site {
     std::optional<nav::Point> rally; // Where recruits go
     std::vector<Entity> crew; // Units inside a tower
     int target = 0;           // Enemy a tower was told to prefer
+    std::string race = "Human"; // Only its own race can use it
     std::string studying;     // Research under way, by code
     int study_left = 0;
     int queued() const { return int(queue.size()); }
@@ -362,12 +363,51 @@ class World {
 
     // Holy Relic makes conversions a quarter faster.
     int conversion_time(const Entity& e) const {
-        const int ticks = e.type == "palace" ? 400 : 200;
+        const int ticks = e.type == "palace" ? 2*conversion_ticks : conversion_ticks;
         return knows(e.stats.team,"PHOC") ? ticks*3/4 : ticks;
     }
 
     bool claimable(const Deposit& node, int team) const {
         return (fog ? node.remembered(team).hp > 0 : node.available()) && node.team != team && sight(team,node.location) != Sight::Unseen;
+    }
+
+    // Enemy buildings a converter knows of and stands close enough to.
+    std::vector<int> buildings_in_reach(const Entity& e) const {
+        std::vector<int> ids;
+        const int team = e.stats.team;
+        for (const auto& b : active)
+            if (buildings.contains(b.id) && b.stats.team != team && b.stats.team != 0 && knows(team,b) &&
+                nav::distance2(position(e),position(b)) <= nav::square(reach+body(b)))
+                ids.push_back(b.id);
+        return ids;
+    }
+
+    bool anything_in_reach(const Entity& e) const {
+        return !buildings_in_reach(e).empty() ||
+            std::any_of(nodes.begin(),nodes.end(),[&](const auto& node) { return in_reach(e,node); });
+    }
+
+    // A converted building keeps its hit points and level. Its work is lost
+    // without refund and its garrison is put out.
+    void take_over(int id, int team) {
+        auto& site = buildings.at(id);
+        const int old = find(id)->stats.team;
+        unload(id,0,old);
+        for (auto& unit : site.crew) {
+            unit.x100 = find(id)->x100;
+            unit.z100 = find(id)->z100 + body(*find(id)) + 60;
+            active.push_back(unit); // Invalidates pointers
+        }
+        site.crew.clear();
+        site.queue.clear();
+        site.remaining = site.upgrading = site.study_left = site.target = 0;
+        site.studying.clear();
+        site.rally.reset();
+        site.builder = 0;
+        conversions.erase(id);
+        targets.erase(id);
+        std::erase_if(targets,[&](const auto& pair) { return pair.second == id && team_of(pair.first) == team; });
+        find(id)->stats.team = team;
     }
 
     bool in_reach(const Entity& e, const Deposit& node) const {
@@ -377,8 +417,7 @@ class World {
     void convert_mines() {
         // Someone on the spot with nothing left to take stops at once.
         std::erase_if(conversions,[&](const auto& entry) {
-            return !orders.contains(entry.first) && std::none_of(nodes.begin(),nodes.end(),
-                [&](const auto& node) { return in_reach(*find(entry.first),node); });
+            return !orders.contains(entry.first) && !anything_in_reach(*find(entry.first));
         });
         std::vector<int> finished;
         for (auto& [id,left] : conversions)
@@ -386,12 +425,14 @@ class World {
         for (int id : finished) {
             conversions.erase(id);
             const auto& owner = *find(id);
+            const int team = owner.stats.team;
             for (auto& node : nodes) {
                 if (!node.available() || !in_reach(owner,node)) continue;
-                node.team = owner.stats.team;
+                node.team = team;
                 node.earned = 0;
                 node.inside.clear(); // The old owner's Peasants die
             }
+            for (int building : buildings_in_reach(owner)) take_over(building,team);
         }
     }
 
@@ -456,8 +497,9 @@ class World {
             std::erase_if(known,[&](const auto& entry) {
                 return vision.at(position(entry.second)) == Sight::Visible;
             });
+            // Own buildings are remembered too, for when they are lost out of sight.
             for (const auto& e : active)
-                if (buildings.contains(e.id) && e.stats.team != team && sees(team,e))
+                if (buildings.contains(e.id) && sees(team,e))
                     known.insert_or_assign(e.id,e);
         }
     }
@@ -501,6 +543,9 @@ class World {
             else if (e.stats.role == Role::Hero) claimer = e.id;
             else if (e.stats.role == Role::Peasant) peasants.push_back(e.id);
         }
+        // Red's Hero takes the player's buildings it knows of when it stands by them.
+        if (claimer && !conversions.contains(claimer) && !orders.contains(claimer) &&
+            !buildings_in_reach(*find(claimer)).empty()) convert(claimer,-1,2);
         if (claimer && !conversions.contains(claimer) && !orders.contains(claimer)) {
             std::vector<std::pair<int64_t,size_t>> choices;
             for (size_t i=0; i<nodes.size(); ++i)
@@ -1058,15 +1103,17 @@ public:
             balance("crystal",team) >= price.crystal && balance("stone",team) >= price.stone;
     }
 
+    // The highest Palace a team holds: a converted one may be lower.
     int level(int team) const {
+        int best = 0;
         for (const auto& e : active)
-            if (e.type=="palace" && e.stats.team==team) return buildings.at(e.id).level;
-        return 0;
+            if (e.type=="palace" && e.stats.team==team) best = std::max(best,buildings.at(e.id).level);
+        return best;
     }
 
     bool upgrade(int id, int team=1) {
         auto* e = find(id);
-        if (result!="playing" || !e || !buildings.contains(id) || e->stats.team!=team) return false;
+        if (result!="playing" || !e || !buildings.contains(id) || e->stats.team!=team || !usable(id)) return false;
         auto& site = buildings.at(id);
         const auto* next = next_upgrade(e->type,site.level);
         if (!next || conversions.contains(id) || site.construction || site.upgrading || !site.studying.empty() || site.queued() || !affords(next->price,team) ||
@@ -1101,9 +1148,18 @@ public:
         return taken ? std::string("Only one ") + role_name(role) : "";
     }
 
+    // Every side is Human until other races arrive; a test may say otherwise.
+    std::map<int,std::string> races;
+    std::string race_of(int team) const { return races.contains(team) ? races.at(team) : "Human"; }
+    void set_race(int id, const std::string& race) { buildings.at(id).race = race; }
+    // A building works only for an owner of its own race.
+    bool usable(int id) const {
+        return buildings.contains(id) && buildings.at(id).race == race_of(team_of(id));
+    }
+
     bool recruit(int id, Role role, int team = 1) {
         const auto* type = recruit_type(role);
-        if (result != "playing" || !type || !buildings.contains(id) || find(id)->stats.team != team ||
+        if (result != "playing" || !type || !buildings.contains(id) || find(id)->stats.team != team || !usable(id) ||
             find(id)->type != type->site || next_id > INT32_MAX) return false;
         auto& site = buildings.at(id);
         if (site.upgrading || !site.studying.empty() || conversions.contains(id) || site.construction || site.queued() >= 5 || site.level < type->level || !affords(type->price,team) ||
@@ -1136,7 +1192,7 @@ public:
     bool can_study(int id, const std::string& code, int team = 1) const {
         const auto* type = research_type(code);
         const auto* e = find(id);
-        if (result != "playing" || !type || !e || e->stats.team != team || e->type != type->site || !buildings.contains(id)) return false;
+        if (result != "playing" || !type || !e || e->stats.team != team || e->type != type->site || !usable(id)) return false;
         const auto& site = buildings.at(id);
         if (site.construction || site.upgrading || site.queued() || !site.studying.empty() || conversions.contains(id) ||
             site.level < type->level || knows(team,code) || (type->needs && !knows(team,type->needs))) return false;
@@ -1369,7 +1425,8 @@ public:
     int convertible(int id, int team = 1) {
         auto* e = find(id);
         if (!e || e->stats.team != team) return 0;
-        return int(std::count_if(nodes.begin(),nodes.end(),[&](const auto& node) { return in_reach(*e,node); }));
+        return int(std::count_if(nodes.begin(),nodes.end(),[&](const auto& node) { return in_reach(*e,node); }) +
+                   buildings_in_reach(*e).size());
     }
 
     // Percent done, or 0 when not converting.
@@ -1397,7 +1454,7 @@ private:
                 if (walks) path = path_to_mine(id,index,spot);
                 if (path.empty() && !in_reach(*e,nodes[index])) return false;
             }
-        } else if (index >= 0 || std::none_of(nodes.begin(),nodes.end(),[&](const auto& node) { return in_reach(*e,node); }))
+        } else if (index >= 0 || !anything_in_reach(*e))
             return false;
         if (walks) {
             targets.erase(id);
@@ -2004,7 +2061,7 @@ public:
             }
             if (spawn.stats.team == 2 && spawn.stats.role == Role::Peasant) camp = position(spawn);
             if (spawn.stats.team == 1 && (!blue_start || spawn.type == "palace")) blue_start = position(spawn);
-            if (spawn.type == "palace") buildings[spawn.id].construction = 0;
+            if (building_type(spawn.type)) buildings[spawn.id].construction = 0;
             active.push_back(spawn);
         }
         observe();
@@ -2025,8 +2082,16 @@ public:
         for (const auto& e : active)
             if (sees(team,e)) result.push_back({e,true});
         if (auto known = memories.find(team); known != memories.end())
-            for (const auto& [id,e] : known->second)
-                if (sight(team,position(e)) != Sight::Visible) result.push_back({e,false});
+            for (auto [id,e] : known->second) {
+                if (sight(team,position(e)) == Sight::Visible) continue;
+                if (e.stats.team == team) {
+                    // A team knows it lost a building, not who holds it now.
+                    if (!find(id)) continue;
+                    if (find(id)->stats.team == team) continue;
+                    e.stats.team = 0;
+                }
+                result.push_back({e,false});
+            }
         return result;
     }
 

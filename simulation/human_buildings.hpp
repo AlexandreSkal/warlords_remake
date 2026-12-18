@@ -23,6 +23,10 @@ struct BuildingType {
 
 inline constexpr int palace_body = 202;
 
+// A Hero's conversion of the mines and enemy buildings in reach; a Palace takes
+// twice as long. For buildings this is a guess: the reference time is unknown.
+inline constexpr int conversion_ticks = 200;
+
 // Terror: run away from enemies at -2 speed for 15 seconds.
 inline constexpr int terror_ticks = compressed(15);
 inline constexpr int terror_flight = 1000; // How far a terrified unit runs, in hundredths

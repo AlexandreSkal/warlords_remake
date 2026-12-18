@@ -1,17 +1,17 @@
 ---
 id: T095
 title: Convert enemy buildings; only own-race buildings work
-status: todo
+status: done
 implementer: claude
 reviewer: codex
-branch: codex/T095-convert-buildings
+branch: claude/T095-convert-buildings
 depends_on: [T094]
 area: [simulation, gameplay]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -53,5 +53,32 @@ carries its race; mines and temples carry none.
 - `game/verify.sh` passes; check on screen.
 
 ## Implementer report
+
+Claude, 2026-12-17 (manual session, no independent reviewer ran).
+
+- `World::buildings_in_reach()`: enemy buildings the converter's team knows,
+  within the conversion reach plus the building's radius. A finished
+  conversion takes them with the mines (`take_over()`): team changes, hit
+  points and level stay, queue, research, upgrade, rally and target are
+  dropped without refund, the garrison is put out on its old side.
+- Time: the mine time, 200 ticks for a Hero and 400 for a Palace
+  (`conversion_ticks`). A guess: the WBC2 time is unknown.
+- Race: `Site::race` ("Human"), `World::race_of()` and `usable()`. A foreign
+  building refuses recruit, study and upgrade; the UI hides its buttons and a
+  foreign Palace does not convert. Tested with `set_race(id,"Orc")`.
+- Victory needs no change: a converted Palace counts for its new team.
+  `level(team)` now takes the team's highest Palace, since a team may hold two.
+- Red: its idle Hero converts the player's known buildings in reach before
+  looking for mines. In the current small map this can take the blue Palace
+  early when red converts the mines by the blue base; T093 moves the bases
+  apart.
+- Fog: teams remember their own buildings too; one lost out of sight shows
+  as last seen with no owner (team 0), like mines.
+- Fixture scenes accept any Human building with a team (needed for tests).
+- Godot redraws a building whose team changed. V converts by button and key
+  in `exercise_convert_building` (`game/economy_test.gd`).
+- Tests: `simulation/convert_test.cpp` (failed first), `game/verify.sh`
+  passes. Not checked on screen: Godot screenshots came out blank from this
+  session.
 
 ## Review

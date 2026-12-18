@@ -35,6 +35,7 @@ func _initialize():
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
 		await exercise_heal(scene,mouse)
+		await exercise_convert_building(scene,mouse)
 		await exercise_base(scene,mouse)
 		load_rich(scene,{"stone":120})
 		click(MOUSE_BUTTON_LEFT,at(-3,1))
@@ -299,6 +300,30 @@ func exercise_heal(scene,mouse):
 	assert(scene.sim.snapshot().any(func(row): return row[0] == 2 and row[5] < row[6]))
 	await command(scene,mouse,KEY_Q)
 	assert(scene.economy.status.text == "Healing the group")
+
+# V with the Hero selected takes the red Barracks beside it.
+func exercise_convert_building(scene,mouse):
+	scene.reset()
+	var data = {"version":1,"deposits":[],"entities":[
+		{"id":1,"type":"unit","name":"Hero","tick":1,"x":0,"z":0},
+		{"id":2,"type":"barracks","tick":1,"x":4,"z":0,"team":2},
+		{"id":3,"type":"palace","tick":1,"x":-20,"z":0,"team":1}]}
+	var problem = scene.sim.reset(JSON.stringify(data))
+	assert(problem == "", str(problem))
+	scene.economy.restart()
+	scene.advance(50000)
+	assert(scene.actors.get_node("2").get_meta("team") == 2)
+	scene.select([scene.actors.get_node("1")])
+	scene.advance(50000)
+	assert(scene.economy.convert_button.text.contains("1 in reach"))
+	await command(scene,mouse,KEY_V)
+	assert(scene.economy.status.text.begins_with("Converting"))
+	scene.advance(11000000)
+	assert(scene.sim.snapshot().any(func(row): return row[0] == 2 and row[4] == 1))
+	assert(scene.actors.get_node("2").get_meta("team") == 1)
+	var place = scene.actors.get_node("2").position
+	click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
+	assert(scene.economy.focus == 2)
 
 func exercise_tower(scene,mouse):
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))
