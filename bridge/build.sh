@@ -18,6 +18,11 @@ rm -rf game/bin/content
 mkdir -p game/bin/content/balance
 cp -r content/balance/units game/bin/content/balance/
 cp -r content/mechanics game/bin/content/
+# The game warns when these inputs change after this build (game/build_check.gd).
+find bridge -maxdepth 1 -type f > game/bin/build.inputs
+ls simulation/*.hpp content/balance/units/*.json content/mechanics/*.json content/prototype/scene.json >> game/bin/build.inputs
+xargs md5sum < game/bin/build.inputs > game/bin/build.stamp
+rm game/bin/build.inputs
 # Load the extension before the first editor scan parses native class references.
 mkdir -p game/.godot
 printf '%s\n' res://warlords.gdextension > game/.godot/extension_list.cfg

@@ -15,6 +15,7 @@ var terrain = preload("res://terrain.gd").new(sim)
 var actors = Node3D.new()
 var remainder_us := 0
 var match_ui = preload("res://match_ui.gd").new()
+var build_warning = Label.new()
 var economy = preload("res://economy.gd").new()
 var markers = preload("res://markers.gd").new()
 var groups = preload("res://groups.gd").new()
@@ -53,7 +54,26 @@ func _ready():
 	add_child(economy)
 	match_ui.name = "Match"
 	add_child(match_ui)
+	var banner = CanvasLayer.new()
+	banner.layer = 10
+	build_warning.visible = false
+	build_warning.position = Vector2(12, 40)
+	build_warning.add_theme_color_override("font_color", Color(1, 0.35, 0.3))
+	build_warning.add_theme_font_size_override("font_size", 18)
+	banner.add_child(build_warning)
+	add_child(banner)
+	var BuildCheck = preload("res://build_check.gd")
+	var stale = BuildCheck.stale(BuildCheck.repo_root())
+	if stale:
+		show_build_warning(stale)
 	reset()
+
+# New scripts on an old native build misread the simulation (2026-12-18).
+func show_build_warning(paths: Array):
+	build_warning.text = "Out-of-date build (%d changed files). Close Godot, run bridge/build.sh and start again.\n%s" % [
+		paths.size(), ", ".join(paths.slice(0, 3)) + (" ..." if paths.size() > 3 else "")]
+	build_warning.visible = true
+	push_warning(build_warning.text)
 
 func reset():
 	var error = sim.reset(FileAccess.get_file_as_string("res://bin/scene.json"))

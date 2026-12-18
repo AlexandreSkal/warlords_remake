@@ -20,6 +20,10 @@ Install Git, GNU Make, g++, Python with venv and JsonCpp development files
     godot --headless --path game --script scenario_test.gd
     godot --path game
 
+bridge/build.sh records an md5 of every input in game/bin/build.stamp. At start the game compares them
+(game/build_check.gd) and shows an "Out-of-date build" banner when sources or balance files changed since,
+including Hub edits. Close Godot, run bridge/build.sh and start again.
+
 Press Enter to reset. Each tick is 50 ms. Close Godot before rebuilding.
 The build uses godot-cpp godot-4.5-stable at e83fd0904c13356ed1d4c3d09f8bb9132bdc6b77
 in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).

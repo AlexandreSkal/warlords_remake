@@ -41,6 +41,11 @@ Every owner request becomes a task file in `tasks/` before work starts.
   the project is organised. Day-to-day detail goes to `PROGRESS.md`.
 - Commit messages: what changed and why; end with the attribution trailer
   of the agent that did the work.
+- After merging anything that touches `simulation/`, `bridge/`, `game/` or
+  `content/` into `main`, run `bridge/build.sh` and `game/verify.sh` in the
+  primary checkout (close the owner's Godot first). Worktree builds do not
+  update it; the game shows an "Out-of-date build" banner when
+  `game/bin/build.stamp` no longer matches the sources (2026-12-18).
 - GitHub origin: https://github.com/AlexandreSkal/warlords_remake.
   Push at every milestone.
 
