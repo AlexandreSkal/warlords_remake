@@ -214,7 +214,23 @@ static void groups_stay_on_the_level() {
     }
 }
 
+// The prototype map has middle and high ground, and a walker reaches the top
+// of every hill from either start.
+static void prototype_hills() {
+    const auto text = text_of("../content/prototype/scene.json");
+    auto w = load_scene(text,false);
+    const auto doc = parse_document(text,"scene");
+    assert(doc["ground"].size() >= 6 && doc["ramps"].size() >= 6);
+    w.step();
+    for (const auto& hill : doc["ground"]) {
+        const nav::Point top{100*hill["x0"].asInt()+100,100*hill["z0"].asInt()+100}; // Its first cell
+        assert(w.ground().ground(top) == 2*hill["level"].asInt());
+        for (int id : {1,5}) assert(w.move_to(id,top.x,top.z));
+    }
+}
+
 int main() {
+    prototype_hills();
     groups_stay_on_the_level();
     values_from_files();
     scene_ground();

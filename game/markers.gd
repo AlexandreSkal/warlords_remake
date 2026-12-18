@@ -42,18 +42,18 @@ func refresh():
 		var dot = trail.get_child(i)
 		dot.visible = i < points.size()
 		if dot.visible:
-			dot.position = Vector3(points[i].x,0.1,points[i].y)
+			dot.position = Vector3(points[i].x,0.1+battlefield.terrain.height(points[i].x,points[i].y),points[i].y)
 	var tower = battlefield.economy.focused_tower()
 	reach.visible = tower != null
 	if tower:
 		var radius = battlefield.sim.tower(battlefield.economy.focus).range
 		reach.scale = Vector3(radius,1,radius)
-		reach.position = Vector3(tower.position.x,0.08,tower.position.z)
+		reach.position = tower.position + Vector3.UP*0.08
 	draw_conversion_radii()
 	var place = battlefield.sim.rally_point(battlefield.economy.focus)
 	flag.visible = place != null
 	if place != null:
-		flag.position = Vector3(place.x,0,place.y)
+		flag.position = Vector3(place.x,battlefield.terrain.height(place.x,place.y),place.y)
 
 # Always shown, for new players (owner, T102). T110 may add an option to hide them.
 func draw_conversion_radii():
@@ -76,7 +76,7 @@ func draw_conversion_radii():
 		var ring = converters.get_child(i)
 		ring.visible = i < shown.size()
 		if ring.visible:
-			ring.position = Vector3(shown[i][0].x,0.06,shown[i][0].z)
+			ring.position = shown[i][0] + Vector3.UP*0.06
 			ring.scale = Vector3(shown[i][1],1,shown[i][1])
 
 func rings() -> Array:

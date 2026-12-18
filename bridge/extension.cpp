@@ -89,6 +89,8 @@ protected:
         ClassDB::bind_method(D_METHOD("idle_peasants"), &WarlordsSimulation::idle_peasants);
         ClassDB::bind_method(D_METHOD("view"), &WarlordsSimulation::view);
         ClassDB::bind_method(D_METHOD("vision"), &WarlordsSimulation::vision);
+        ClassDB::bind_method(D_METHOD("grounds"), &WarlordsSimulation::grounds);
+        ClassDB::bind_method(D_METHOD("ground_height","x","z"), &WarlordsSimulation::ground_height);
         ClassDB::bind_method(D_METHOD("snapshot"), &WarlordsSimulation::snapshot);
     }
 
@@ -426,6 +428,19 @@ public:
     }
 
     // One byte per map cell, row by row: 0 unseen, 1 explored, 2 visible.
+    // The ground of each map cell (T107), x first from the corner of lowest x
+    // and z: 0, 2 and 4 for low, middle and high, odd on a ramp between them.
+    PackedByteArray grounds() const {
+        PackedByteArray cells;
+        const auto all = world.ground().grounds();
+        cells.resize(int64_t(all.size()));
+        for (size_t i=0; i<all.size(); ++i) cells[int64_t(i)] = all[i];
+        return cells;
+    }
+    // Height of the ground at x, z in world units, in levels (1.0 is middle ground).
+    double ground_height(double x, double z) const {
+        return world.ground().height({int(std::lround(x*100)),int(std::lround(z*100))})/double(nav::Elevation::rise);
+    }
     PackedByteArray vision() const {
         PackedByteArray cells;
         cells.resize(Vision::side*Vision::side);
