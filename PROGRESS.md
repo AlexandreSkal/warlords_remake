@@ -32,6 +32,10 @@ a task or milestone finishes. Newest entries first.
   (F1-F9 actions, Shift queue for every command, done); then T101 (sim reads
   Balance, done) -> T105 (day/night, done) -> T106 (grid, done) -> T107
   (elevation, done). Backlog, blocked: T108-T111.
+  Queued 2026-12-18 (owner, Claude): game track T112 (tower limit) -> T113
+  (unlimited queue, repeat production) -> T114 (wall gates); reference track
+  T115 (WBC2 UI) -> T116 (AoE2 DE reference) -> T117 (UI layout, owner
+  approval).
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 216x216 map (T093) puts red about 120 units away and allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Selection actions use F1-F9 (T104); digits select control groups. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
