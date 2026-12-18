@@ -1,7 +1,7 @@
 ---
 id: T116
 title: Age of Empires II DE reference workspace and Hub section
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T116-aoe2-reference
@@ -89,3 +89,5 @@ applied; the extracted output is only in this worktree (copy
 extractor there after merge, venv included).
 
 ## Review
+
+Claude coordinator review: hub unit 156 and e2e 136 rerun on pc-gamer, green. Extracted aoe2 copied to the primary checkout. Merged. No independent reviewer ran.
