@@ -29,6 +29,15 @@ var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
 const MODES = {KEY_G:"Aggressive",KEY_F:"Defensive",KEY_L:"Line",KEY_C:"Column"}
+const RESEARCH_KEYS = [KEY_Q,KEY_Z,KEY_O] # One per research a building offers at a time
+const TRADE_KINDS = ["gold","metal","stone","crystal"]
+var studies = []         # Every research, from the simulation
+var study_buttons = []
+var study_codes = []     # The research behind each visible button
+var trade_pay = "gold"
+var trade_get = "metal"
+var pair_button: Button
+var trade_button: Button
 const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral, Eyrie",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
 
 func panel():
@@ -85,6 +94,14 @@ func _ready():
 		entry.label = " %s  %s\n" % [shortcut,entry.role]
 		entry.button = action_button(footer,"",recruit.bind(entry.role))
 		recruits[entry.site].append(entry)
+	studies = map.sim.researches()
+	for i in RESEARCH_KEYS.size():
+		study_buttons.append(action_button(footer,"",study.bind(i)))
+		study_codes.append("")
+	pair_button = action_button(footer,"",cycle_trade)
+	pair_button.tooltip_text = "Choose what to sell and what to get"
+	trade_button = action_button(footer,"",trade)
+	trade_button.tooltip_text = "Hold Shift to sell 500"
 	upgrade_button = action_button(footer,"Upgrade",upgrade)
 	convert_button = action_button(footer,"V  Convert",convert_mines)
 	raze_button = action_button(footer," T  Attack mine ",target_mine)
@@ -104,6 +121,8 @@ func _ready():
 
 func restart():
 	column = false
+	trade_pay = "gold"
+	trade_get = "metal"
 	focus = 0
 	cancel()
 	for node in deposits:
@@ -384,6 +403,15 @@ func handle(event):
 					recruit(recruits[focused_kind()][event.keycode-KEY_1].role)
 				return true
 			KEY_P: recruit("Peasant")
+			KEY_Z, KEY_O:
+				if not trade_button.visible:
+					study(RESEARCH_KEYS.find(event.keycode))
+				elif event.keycode == KEY_O:
+					cycle_trade()
+				else:
+					trade(event.shift_pressed)
+				return true
+			KEY_Q: study(0)
 			KEY_N: unload()
 			KEY_ESCAPE:
 				cancel()
@@ -479,6 +507,7 @@ func update_sites():
 				row.button.text = row.label + (lack if lack else cost(row.price)) + " "
 				row.button.tooltip_text = "Requires " + lack if lack else ""
 				row.button.disabled = lack != "" or work[0] > 0 or work[1] >= 5 or work[4] > 0 or map.sim.converting(focus)
+	update_studies(kind,sites)
 	for id in sites:
 		var actor = map.actors.get_node_or_null(str(id))
 		if not actor or actor.get_meta("remembered"):
@@ -559,6 +588,72 @@ func focused_kind() -> String:
 	return map.actors.get_node(str(focus)).get_meta("kind") if focus else ""
 
 # Whether a digit trains a unit in the selected building.
+# The research a building offers now: not learned, its need learned first.
+func offered(kind) -> Array:
+	var known = map.sim.learned()
+	return studies.filter(func(row): return row.site == kind and row.code not in known and (row.needs == "" or row.needs in known))
+
+func update_studies(kind, sites):
+	var rows = offered(kind) if focus else []
+	var work = sites.get(focus,[0,0,0,1,0,0,0,""])
+	for i in study_buttons.size():
+		var button = study_buttons[i]
+		button.visible = i < rows.size()
+		study_codes[i] = rows[i].code if button.visible else ""
+		if not button.visible:
+			continue
+		var row = rows[i]
+		var key = OS.get_keycode_string(RESEARCH_KEYS[i])
+		var low = work[3] < row.level
+		button.tooltip_text = row.effect
+		if work[7] == row.code:
+			button.text = " %s\nStudying  ·  %d%% " % [row.name,percent(work[6],work[5])]
+		else:
+			button.text = " %s  %s\n%s " % [key,row.name,"%s Lv %d" % [kind.capitalize(),row.level] if low else cost(row.price)]
+		button.disabled = low or work[7] != "" or work[0] > 0 or work[1] > 0 or work[4] > 0 or map.sim.converting(focus)
+	var market = kind == "market" and "PTRA" in map.sim.learned()
+	for button in [pair_button,trade_button]:
+		button.visible = market
+	if market:
+		pair_button.text = " O  %s → %s " % [trade_pay.capitalize(),trade_get.capitalize()]
+		trade_button.text = " Z  Sell 100\nShift 500 "
+
+func study(slot):
+	if slot >= study_buttons.size() or not study_buttons[slot].visible:
+		status.text = "Select a building with research"
+		return
+	var row = studies.filter(func(entry): return entry.code == study_codes[slot])[0]
+	if study_buttons[slot].disabled:
+		status.text = row.name + " unavailable now"
+	elif affordable(row.price):
+		status.text = "Studying " + row.name if map.sim.study(focus,row.code) else row.name + " unavailable now"
+	refresh()
+
+# Steps through the twelve pairs: Gold → Metal, Gold → Stone, ... Crystal → Stone.
+func cycle_trade():
+	var i = TRADE_KINDS.find(trade_get)
+	while true:
+		i += 1
+		if i == TRADE_KINDS.size():
+			i = 0
+			trade_pay = TRADE_KINDS[(TRADE_KINDS.find(trade_pay)+1) % TRADE_KINDS.size()]
+		if TRADE_KINDS[i] != trade_pay:
+			break
+	trade_get = TRADE_KINDS[i]
+	update_sites()
+
+# Sell 100 at the Market for half as much of another resource, or 500 with Shift.
+func trade(many = null):
+	if many == null:
+		many = Input.is_key_pressed(KEY_SHIFT)
+	var amount = 500 if many else 100
+	var before = map.sim.economy()[trade_get]
+	if map.sim.trade(trade_pay,trade_get,amount):
+		status.text = "Sold %d %s for %d %s" % [amount,trade_pay,map.sim.economy()[trade_get]-before,trade_get]
+	else:
+		status.text = "Need %d %s" % [amount,trade_pay]
+	refresh()
+
 func recruiting(digit: int) -> bool:
 	return focused_kind() != "palace" and digit >= 1 and digit <= recruits.get(focused_kind(),[]).size()
 
