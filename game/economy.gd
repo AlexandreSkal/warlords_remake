@@ -39,6 +39,8 @@ var recruits = {} # By kind of building, rows of {role, price, button}
 var catalog = {}
 var unload_button: Button
 var lock_button: Button # Locks or unlocks the selected gate (T114)
+var turned := false # The gate being placed runs along z (T118)
+var turn_button: Button # Turns it, like R
 var seats = [] # One button for each unit inside the selected tower
 var modes = {}
 var column = false
@@ -140,6 +142,9 @@ func _ready():
 	page_button.add_theme_font_size_override("font_size",11)
 	page_button.tooltip_text = "Show the other actions"
 	raze_button = action_button(dock.tactics," T  Attack mine ",target_mine)
+	turn_button = action_button(dock.tactics," R  Turn gate ",turn_gate)
+	turn_button.tooltip_text = "On free ground; over your wall the gate follows the wall"
+	turn_button.visible = false
 	for code in MODES:
 		var button = action_button(dock.tactics,OS.get_keycode_string(code)+"  "+MODES[code],tactical.bind(code))
 		button.name = MODES[code]
@@ -394,20 +399,40 @@ func begin(kind):
 		return
 	if not affordable(catalog[kind].price):
 		return
-	var side = catalog[kind].radius * 2.0
-	ghost.scale = Vector3(side,1,side)
 	clear_sections()
 	placing = kind
+	turned = false
+	shape_ghost(false)
+	turn_button.visible = long(kind)
 	ghost.visible = true
 	status.text = placement_hint()
 	preview(map.get_viewport().get_mouse_position())
 
 func placement_hint():
-	return "Place " + placing + "  ·  Left click to build  ·  Esc to cancel"
+	return "Place " + placing + "  ·  Left click to build  ·  " + ("R turns it  ·  " if long(placing) else "") + "Esc to cancel"
+
+# A building longer than deep (the gate, T118) turns.
+func long(kind) -> bool:
+	return catalog.has(kind) and catalog[kind].length != catalog[kind].cells
+
+# The ghost covers the footprint: length along x, or along z when facing z.
+func shape_ghost(facing):
+	var depth = catalog[placing].radius * 2.0
+	var length = catalog[placing].length * map.sim.cell() / 100.0
+	ghost.scale = Vector3(depth if facing else length,1,length if facing else depth)
+
+# R or the Turn button: the gate runs the other way on free ground. Over your
+# wall it keeps following the wall.
+func turn_gate():
+	if not long(placing):
+		return
+	turned = not turned
+	status.text = placement_hint()
+	preview(map.get_viewport().get_mouse_position())
 
 # Why the simulation refuses this site, for the status line (T112).
 func refusal(kind, x, z):
-	var reason = map.sim.build_refusal(constructor(),kind,x,z)
+	var reason = map.sim.build_refusal(constructor(),kind,x,z,turned)
 	return (reason if reason else "Site blocked") + "  ·  Choose another spot"
 
 func clear_sections():
@@ -428,6 +453,7 @@ func cancel():
 	targeting_repair = false
 	clear_sections()
 	placing = ""
+	turn_button.visible = false
 	ghost.visible = false
 	grid_lines.visible = false
 
@@ -484,13 +510,18 @@ func preview(point):
 					remaining[kind] -= price[kind]
 			sections[i].material_override.albedo_color = Color("34f7ae99" if valid else "ff435d99")
 		return
-	# The site snaps to the cells, as the simulation will place it.
-	var site = map.sim.site(placing,roundi(p.x*100),roundi(p.z*100))
+	# The site snaps to the cells, as the simulation will place it; over
+	# your wall a gate turns with the wall (T118).
+	var x = roundi(p.x*100)
+	var z = roundi(p.z*100)
+	var facing = map.sim.facing(placing,x,z,turned)
+	shape_ghost(facing)
+	var site = map.sim.site(placing,x,z,facing)
 	ghost.position = Vector3(site.x,12,site.y) / 100 + Vector3.UP*map.terrain.height(site.x/100.0,site.y/100.0)
-	var reason = map.sim.build_refusal(constructor(),placing,roundi(p.x*100),roundi(p.z*100))
+	var reason = map.sim.build_refusal(constructor(),placing,x,z,turned)
 	ghost.material_override.albedo_color = Color("ff435d99" if reason else "34f7ae99")
 	# The status line says why a red site is refused, and the hint on a green one.
-	status.text = refusal(placing,roundi(p.x*100),roundi(p.z*100)) if reason else placement_hint()
+	status.text = refusal(placing,x,z) if reason else placement_hint()
 
 func tactical(code):
 	if not modes[code].visible:
@@ -537,6 +568,10 @@ func handle(event):
 					dequeue(map.sim.production(focus).size()-1)
 					return true
 			KEY_T: target_mine()
+			KEY_R:
+				if long(placing):
+					turn_gate()
+					return true
 			KEY_PERIOD: next_idle()
 			KEY_ESCAPE:
 				cancel()
@@ -568,7 +603,7 @@ func handle(event):
 					ghost.show()
 				else:
 					reason = refusal(placing,x,z)
-					placed = map.sim.queue_build(map.selected_ids(),placing,x,z) if event.shift_pressed else map.sim.build(constructor(),placing,x,z)
+					placed = map.sim.queue_build(map.selected_ids(),placing,x,z,turned) if event.shift_pressed else map.sim.build(constructor(),placing,x,z,turned)
 			if placed:
 				status.text = ("Build %s next" if event.shift_pressed else "Building %s") % placing
 				cancel()
