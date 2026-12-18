@@ -18,6 +18,8 @@ export async function navigationRaces(reference, designs) {
       names.set(race.toLowerCase().replaceAll(' ', '-'), race);
     }
   }
+  // Catalog race for units every race shares (T092).
+  names.set('common', 'Common');
   for (const { id, name } of designs) names.set(id, name);
   return Array.from(names, ([id, name]) => ({ id, name }));
 }
