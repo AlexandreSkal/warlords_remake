@@ -224,6 +224,7 @@ static func landscape(parent):
 	sun.light_energy = 0.65
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 220
+	sun.name = "Sun"
 	parent.add_child(sun)
 	var sky = Environment.new()
 	sky.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
