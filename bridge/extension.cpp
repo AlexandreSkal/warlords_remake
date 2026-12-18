@@ -18,6 +18,8 @@ protected:
         ClassDB::bind_method(D_METHOD("recruits"), &WarlordsSimulation::recruits);
         ClassDB::bind_method(D_METHOD("upgrades","kind"), &WarlordsSimulation::upgrades);
         ClassDB::bind_method(D_METHOD("researches"), &WarlordsSimulation::researches);
+        ClassDB::bind_method(D_METHOD("heal_group","ids"), &WarlordsSimulation::heal_group);
+        ClassDB::bind_method(D_METHOD("terrified","id"), &WarlordsSimulation::terrified);
         ClassDB::bind_method(D_METHOD("learned"), &WarlordsSimulation::learned);
         ClassDB::bind_method(D_METHOD("study","id","code"), &WarlordsSimulation::study);
         ClassDB::bind_method(D_METHOD("can_study","id","code"), &WarlordsSimulation::can_study);
@@ -282,6 +284,13 @@ public:
     }
     bool study(int id, const String& code) { return world.study(id,code.utf8().get_data()); }
     bool can_study(int id, const String& code) const { return world.can_study(id,code.utf8().get_data()); }
+    // White Mages among the ids cast Heal Group; returns how many did.
+    int heal_group(const Array& ids) {
+        int count = 0;
+        for (int i=0; i<ids.size(); ++i) count += world.heal_group(int(ids[i]));
+        return count;
+    }
+    bool terrified(int id) const { return world.terrified(id); }
     bool trade(const String& from, const String& to, int amount) {
         return world.trade(from.utf8().get_data(),to.utf8().get_data(),amount);
     }

@@ -89,6 +89,10 @@ Peasant to build. Click the highlighted command choices or use their keys.
 - Research: a selected Palace, Smithy, Stables, Archery Range, Market or
   Cathedral offers up to three studies on Q, Z and O. A study occupies the
   building, is paid once and improves units alive and to come.
+- White Mages: Q or the Heal Group button heals 50 to allies around them.
+  Idle White Mages cast it by themselves when an ally near them is hurt.
+- Sirians and Dragons cause Terror: struck enemies run away at -2 speed for
+  15 compressed seconds, with a violet health bar, and cannot attack.
 - Market, after Trade: O picks the pair (Gold → Metal and so on), Z sells 100
   for 50, Shift+Z sells 500. Purchases stop at the stock cap.
 

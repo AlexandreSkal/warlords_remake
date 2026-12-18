@@ -38,6 +38,7 @@ var trade_pay = "gold"
 var trade_get = "metal"
 var pair_button: Button
 var trade_button: Button
+var heal_button: Button
 const UNLOCKS = {2:"Stables, Archery Range, Market",3:"Cathedral, Eyrie",4:"Library, White Mage",5:"Red Mage, Black Mage, Sirian"}
 
 func panel():
@@ -102,6 +103,8 @@ func _ready():
 	pair_button.tooltip_text = "Choose what to sell and what to get"
 	trade_button = action_button(footer,"",trade)
 	trade_button.tooltip_text = "Hold Shift to sell 500"
+	heal_button = action_button(footer," Q  Heal Group ",heal)
+	heal_button.tooltip_text = "Selected White Mages heal 50 to allies around them"
 	upgrade_button = action_button(footer,"Upgrade",upgrade)
 	convert_button = action_button(footer,"V  Convert",convert_mines)
 	raze_button = action_button(footer," T  Attack mine ",target_mine)
@@ -411,7 +414,11 @@ func handle(event):
 				else:
 					trade(event.shift_pressed)
 				return true
-			KEY_Q: study(0)
+			KEY_Q:
+				if heal_button.visible:
+					heal()
+				else:
+					study(0)
 			KEY_N: unload()
 			KEY_ESCAPE:
 				cancel()
@@ -478,6 +485,7 @@ func update_sites():
 		build_actions[build].disabled = locked
 		build_actions[build].text = " %s  %s\n%s " % [OS.get_keycode_string(BUILD_KEYS[build]),build.capitalize(),
 			"Palace Lv %d" % catalog[build].palace if locked else cost(catalog[build].price)]
+	heal_button.visible = not focus and units.any(func(actor): return actor.get_meta("role") == "White Mage")
 	var claimer = converter()
 	raze_button.visible = not units.is_empty() and not palette.visible
 	dock.actions.visible = focus!=0 or claimer!=0 or raze_button.visible
@@ -630,6 +638,14 @@ func study(slot):
 	refresh()
 
 # Steps through the twelve pairs: Gold → Metal, Gold → Stone, ... Crystal → Stone.
+func heal():
+	if not heal_button.visible:
+		status.text = "Select a White Mage"
+		return
+	var count = map.sim.heal_group(map.selected_ids())
+	status.text = "Healing the group" if count else "No one hurt nearby, or the mages are recovering"
+	refresh()
+
 func cycle_trade():
 	var i = TRADE_KINDS.find(trade_get)
 	while true:

@@ -86,6 +86,9 @@ inline bool reaches(const Stats& a, const Stats& b) {
     return !flies(b.role) || flies(a.role) || (a.missile && a.role != Role::Catapult);
 }
 
+// Enemies struck by these run away (manual, Psychological Effects).
+inline bool terrifies(Role role) { return role == Role::Sirian || role == Role::Dragon; }
+
 // Blows that also hurt the enemies around the target.
 inline bool splashes(Role role) {
     return role == Role::Catapult || role == Role::Sirian || role == Role::Dragon;
