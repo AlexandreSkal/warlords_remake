@@ -26,9 +26,8 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T092, T095, T097.
-  T093, T094 and T096 are with a manual Claude session (owner, 2026-12-17).
-  Queued for Codex: T093 map 216x216, T094 Common temples, T095 building conversion.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T093, T095, T097.
+  T094 and T096 are with a manual Claude session (owner, 2026-12-17).
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 216x216 map (T093) puts red about 120 units away and allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
@@ -37,6 +36,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T093 | 216x216 map shifted east, red base mirrored about 120 units away, 96 mines, four temple sites, red troops muster by camp. |
 | T097 | Hub `/world/etheria`: WBC2 campaign map, clickable provinces with bonus, tribute, rules, neighbours and starting races. |
 | T092 | Hub Common race: temples and the units every race shares (Archon, Daemon, Dragon) leave the race rosters. |
 | 5b519c3 | T090 Mine conversion feedback shows observed rebuild time, including under fog. |
@@ -129,9 +129,8 @@ Findings are in `reverse-engineering/notes/*.md` (one file per topic).
 
 Use the existing worktrees and branches:
 
-1. **T093** Map three times wider, 40+ more mines, sites for the temples.
-2. **T094** Common temples converted like mines; train dragons, angels, demons, elementals.
-3. **T096** Remaining Human spells and the Sirian explosion (split from T088).
+1. **T094** Common temples converted like mines; train dragons, angels, demons, elementals.
+2. **T096** Remaining Human spells and the Sirian explosion (split from T088).
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 
