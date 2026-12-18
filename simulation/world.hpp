@@ -603,6 +603,7 @@ class World {
             if (id != palace) troops += site.queued();
             troops += int(site.crew.size());
         }
+        muster();
         // Two recruits join before every step, until the army is at full size.
         const int done = steps_taken();
         const bool full = troops >= 6+2*std::max(1,level(2));
@@ -612,6 +613,22 @@ class World {
         else if (done < int(std::size(red_steps)) && possible(red_steps[done],palace))
             take_step(red_steps[done],builder,palace);
         else if (!full) reinforce();
+    }
+
+    // Idle red troops by the camp gather in front of it, toward the player,
+    // so that they do not block the doors of the buildings that train them.
+    void muster() {
+        if (!blue_start) return;
+        const double dx = double(blue_start->x-camp.x), dz = double(blue_start->z-camp.z);
+        const double length = std::max(1.0,std::hypot(dx,dz));
+        const int x = camp.x + int(dx/length*1500), z = camp.z + int(dz/length*1500);
+        std::vector<int> idle;
+        for (const auto& e : active)
+            if (e.type == "unit" && e.stats.team == 2 && e.stats.role != Role::Peasant && e.stats.role != Role::Hero &&
+                !orders.contains(e.id) && !targets.contains(e.id) && !conversions.contains(e.id) &&
+                nav::distance2(position(e),camp) < 1000*1000 && nav::distance2(position(e),{x,z}) > 500*500)
+                idle.push_back(e.id);
+        if (!idle.empty()) move_group(idle,x,z);
     }
 
     // How red grows. An empty step raises the Palace.
@@ -646,7 +663,7 @@ class World {
             return;
         }
         if (!save_up(building_type(kind)->price)) return;
-        for (int distance : {270,450,600,800,1000,1200}) {
+        for (int distance : {270,450,600,800,1000,1200,1400,1600}) {
             // Keep the central lane open for the builder after the first wave.
             if (kind == "tower" && distance < 600) continue;
             for (int offset : {0,100,-100,200,-200,300,-300,400,-400,600,-600,800,-800})
@@ -742,8 +759,8 @@ class World {
         if (blue_start && !vision.last_seen(*blue_start)) consider(*blue_start);
         else
             // Stops 12 units apart overlap within a unit's sight.
-            for (int x=-3000; x<=3000; x+=1200)
-                for (int z=-3000; z<=3000; z+=1200) consider({x,z});
+            for (int x=nav::west+600; x<=nav::east-600; x+=1200)
+                for (int z=600-nav::limit; z<=nav::limit-600; z+=1200) consider({x,z});
         std::sort(stops.begin(),stops.end());
         for (const auto& [seen,distance,goal] : stops) {
             auto blocked = terrain_for(unit);
@@ -1252,7 +1269,7 @@ public:
     bool rally(int id, int x, int z, int team = 1) {
         if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team ||
             !trains(find(id)->type)) return false;
-        buildings.at(id).rally = {std::clamp(x,-nav::limit,nav::limit),std::clamp(z,-nav::limit,nav::limit)};
+        buildings.at(id).rally = {std::clamp(x,nav::west,nav::east),std::clamp(z,-nav::limit,nav::limit)};
         return true;
     }
 
@@ -1291,7 +1308,7 @@ public:
         const auto* type = building_type(kind);
         if (!type || kind == "palace" || !affords(type->price,team) ||
             (type->palace > 1 && level(team) < type->palace) || next_id > INT32_MAX ||
-            x < 200-nav::limit || x > nav::limit-200 || z < 200-nav::limit || z > nav::limit-200) return false;
+            x < nav::west+200 || x > nav::east-200 || z < 200-nav::limit || z > nav::limit-200) return false;
         nav::Point p{x,z};
         if (sight(team,p) == Sight::Unseen) return false;
         for (const auto& e : active)
@@ -1569,6 +1586,9 @@ public:
     }
 
     void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
+    void add_temple_site(nav::Point site) { temples.push_back(site); }
+    const std::vector<nav::Point>& temple_sites() const { return temples; }
+    std::vector<nav::Point> temples;
 
     bool move_to(int id, int x100, int z100) {
         if (result != "playing") return false;
@@ -1707,7 +1727,7 @@ private:
     }
 
     static Stop move_stop(int x, int z, bool column) {
-        return {Command::Move,{std::clamp(x,-nav::limit,nav::limit),std::clamp(z,-nav::limit,nav::limit)},column};
+        return {Command::Move,{std::clamp(x,nav::west,nav::east),std::clamp(z,-nav::limit,nav::limit)},column};
     }
 
     Stop construction_of(int site) { return {Command::Construct,position(*find(site)),false,site}; }
@@ -1963,7 +1983,7 @@ private:
     }
 
     bool plan_group(const std::vector<int>& ids, int x, int z, bool column) {
-        x = std::clamp(x,-nav::limit,nav::limit);
+        x = std::clamp(x,nav::west,nav::east);
         z = std::clamp(z,-nav::limit,nav::limit);
         std::vector<const Entity*> units;
         int64_t dx = 0, dz = 0;

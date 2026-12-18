@@ -7,7 +7,7 @@ func _initialize():
 	assert(sim.wall_line(0,0,220,0) == [Vector2i.ZERO,Vector2i(110,0),Vector2i(220,0)])
 	assert(sim.reset(FileAccess.get_file_as_string("res://bin/scene.json")) == "")
 	sim.step()
-	assert(sim.economy().gold == 300 and sim.deposits().size() == 24)
+	assert(sim.economy().gold == 300 and sim.deposits().size() == 96)
 	assert(not sim.gather(1,0)) # Neutral until the Hero takes it
 	assert(not sim.build(2,"barracks",-200,0))
 	assert(sim.deposits()[0] == ["gold",-5.0,0.0,8000,2,0,0,500,0])

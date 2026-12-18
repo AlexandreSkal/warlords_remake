@@ -109,7 +109,7 @@ Peasant to build. Click the highlighted command choices or use their keys.
 Units route around trees, buildings and other units. Up to ten units form a line
 with 1.5 units between centers. An aligned line follows a shared route when
 it fits. Otherwise units take individual paths and regroup. Blocked clicks
-use nearby free slots within ±36 world units. If no route exists, the previous
+use nearby free slots on the map. If no route exists, the previous
 order remains active.
 Larger groups of up to 100 units spread into ranks with 2.4 units between centers.
 Above 25 actors, only damaged troops show individual health bars.
@@ -183,7 +183,7 @@ keeps a worker reserve for recovery, including before its barracks opens.
 Buildings can be attacked during construction.
 Destruction cancels the site's queue and frees its footprint.
 
-Pan east to reach the red camp on the 72 by 72 map. Red troops advance
+Pan east to reach the red camp on the 216 by 216 map, about 120 units away. Red troops advance
 after 60 seconds. Both teams use the same Human combat profiles.
 Eliminate enemy units and their Palace to win. The other buildings and
 pending recruits do not keep a side alive. A simultaneous wipe is a draw.

@@ -1,6 +1,7 @@
 extends Control
 
-const HALF_MAP = 36.0
+const HALF_MAP = 108.0
+const CENTER = Vector2(54,0) # Map centre, in world x and z
 const OWNERS = [Color("dbbd68"),Color("75caff"),Color("ff7f72")] # Neutral, blue, red
 var battlefield: Node3D
 
@@ -42,10 +43,10 @@ func _process(_delta):
 	queue_redraw()
 
 func map_point(world: Vector3) -> Vector2:
-	return (Vector2(world.x,world.z)/(2*HALF_MAP)+Vector2.ONE/2)*size
+	return ((Vector2(world.x,world.z)-CENTER)/(2*HALF_MAP)+Vector2.ONE/2)*size
 
 func world_point(point: Vector2) -> Vector3:
-	var flat = (point/size-Vector2.ONE/2)*(2*HALF_MAP)
+	var flat = (point/size-Vector2.ONE/2)*(2*HALF_MAP)+CENTER
 	return Vector3(flat.x,0,flat.y)
 
 func ground_at(screen: Vector2):

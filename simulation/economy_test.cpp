@@ -19,7 +19,7 @@ int main() {
     assert(!w.build(8,"barracks",300,0));
     assert(!w.build(8,"barracks",-300,0));
     assert(!w.build(8,"barracks",0,500));
-    assert(!w.build(8,"barracks",3500,0));
+    assert(!w.build(8,"barracks",nav::east-100,0));
     assert(!w.build(8,"unknown",0,-500));
     assert(w.balance("gold") == 150 && w.balance("stone") == 130);
     assert(w.build(8,"barracks",0,-500));

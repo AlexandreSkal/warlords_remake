@@ -150,7 +150,7 @@ static void red_searches_for_hidden_enemies() {
     assert(w.move_to(1,-2000,3000));
     run(w,400);
     assert(unit(w,2).x100 < 1000 && unit(w,2).z100 == 0);
-    for (int i=0; i<6000 && w.outcome() == "playing"; ++i) w.step();
+    for (int i=0; i<40000 && w.outcome() == "playing"; ++i) w.step(); // A 216-unit map to search
     assert(w.outcome() == "defeat");
 }
 

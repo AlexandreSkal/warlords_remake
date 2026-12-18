@@ -208,11 +208,11 @@ static func landscape(parent):
 	sky.ambient_light_color = Color("d8e3ff")
 	sky.ambient_light_energy = 0.52
 	camera.environment = sky
-	block(parent, Vector3(300,0.2,300), Vector3.DOWN * 0.1, "739657")
+	block(parent, Vector3(520,0.2,520), Vector3(54,-0.1,0), "739657")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 31
-	for i in 1550:
-		var point = Vector3(rng.randf_range(-36,36),0,rng.randf_range(-36,36))
+	for i in 4000:
+		var point = Vector3(rng.randf_range(-54,162),0,rng.randf_range(-108,108))
 		ring(parent, rng.randf_range(0.1,0.6), 0.08, 0.018, point, ["83a554","699354","8ca956"][i%3], 6)
 	var fixture = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))
 	for coords in fixture.get("trees100", []):

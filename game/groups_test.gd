@@ -214,8 +214,8 @@ func minimap_takes_orders():
 	assert(knight.position == Vector3(0,0,3))
 	pick(2)
 	click(goal,MOUSE_BUTTON_RIGHT)
-	scene.advance(9000000)
-	assert(knight.position.distance_to(Vector3(18,0,0)) < 0.3)
+	scene.advance(45000000) # 108 units east
+	assert(knight.position.distance_to(Vector3(108,0,0)) < 0.3)
 	assert(scene.camera.position == camera_before and selection() == [2])
 
 func recall_ends_placement():

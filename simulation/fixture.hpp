@@ -52,7 +52,7 @@ inline World load_scene(const std::string& text, bool play_match = true) {
                 if (d[field].type() != Json::intValue || !d[field].isInt())
                     throw std::invalid_argument("Expected integer deposit field");
             int x = d["x"].asInt(), z = d["z"].asInt(), amount = d["amount"].asInt();
-            if (nav::square(x) > nav::square(nav::limit/100) || nav::square(z) > nav::square(nav::limit/100) || amount <= 0)
+            if (!nav::inside({100*x,100*z}) || amount <= 0)
                 throw std::invalid_argument("Invalid deposit coordinates or amount");
             auto choice = [&](const char* key, int fallback, int low, int high) {
                 if (!d.isMember(key)) return fallback;
@@ -71,6 +71,17 @@ inline World load_scene(const std::string& text, bool play_match = true) {
             nav::Point point{tree[0].asInt(),tree[1].asInt()};
             if (!nav::inside(point)) throw std::invalid_argument("Invalid tree location");
             world.add_tree(point);
+        }
+    }
+    // Free ground kept for the Common temples (T094).
+    if (doc.isMember("temple_sites")) {
+        if (!doc["temple_sites"].isArray()) throw std::invalid_argument("Expected temple_sites array");
+        for (const auto& site : doc["temple_sites"]) {
+            if (!site.isObject() || !site["x"].isInt() || !site["z"].isInt())
+                throw std::invalid_argument("Expected temple site coordinates");
+            nav::Point point{100*site["x"].asInt(),100*site["z"].asInt()};
+            if (!nav::inside(point)) throw std::invalid_argument("Invalid temple site");
+            world.add_temple_site(point);
         }
     }
     std::set<int> ids;

@@ -13,12 +13,16 @@ int main() {
     auto unattended = world;
     for (int i=0;i<1200;++i) unattended.step();
     assert(unattended.snapshot()[0].hp==10 && unattended.snapshot()[1].hp==300);
-    for (int i=0;i<4000;++i) unattended.step();
+    for (int i=0;i<6000;++i) unattended.step(); // Red marches 120 units first
     assert(unattended.outcome() == "defeat");
     auto growth = world;
-    growth.start_match(30000);
-    for(int i=0;i<24000;++i) growth.step();
+    growth.start_match(40000);
+    for(int i=0;i<34000;++i) growth.step(); // The bigger map leaves red fewer mines at first
     assert(growth.level(2)==5);
+    // Red expands beyond its base: it holds a mine more than 30 units away.
+    assert(std::any_of(growth.deposits().begin(),growth.deposits().end(),[](const Deposit& mine) {
+        return mine.team == 2 && nav::distance2(mine.location,{11100,-100}) > 3000*3000;
+    }));
     assert(std::any_of(growth.snapshot().begin(),growth.snapshot().end(),
         [](const Entity& e){return e.type=="library" && e.stats.team==2;}));
     assert(std::any_of(growth.snapshot().begin(), growth.snapshot().end(),
@@ -30,7 +34,19 @@ int main() {
         if (e.id > 7 && e.stats.team == 2 && e.type == "unit") recruited = true;
     assert(recruited);
     assert(world.balance("gold") == 300 && world.balance("stone") == 300);
-    assert(world.deposits().size() == 24 && world.deposits()[0].left == 8000);
+    assert(world.deposits().size() == 96 && world.deposits()[0].left == 8000);
+    // T093: 216x216, bases three times farther apart, everything mirrored
+    // through the map centre (54,0).
+    assert(nav::east - nav::west == 21600 && 2*nav::limit == 21600);
+    for (const auto& mine : world.deposits()) {
+        assert(nav::inside(mine.location));
+        nav::Point twin{2*nav::center_x - mine.location.x, -mine.location.z};
+        assert(std::any_of(world.deposits().begin(),world.deposits().end(),[&](const Deposit& other) {
+            return other.location == twin && other.kind == mine.kind && other.level == mine.level;
+        }));
+    }
+    assert(world.temple_sites().size() == 4);
+    for (auto site : world.temple_sites()) assert(nav::inside(site));
     for (const auto& mine : world.deposits()) assert(mine.left == (mine.level == 1 ? 3000 : mine.level == 2 ? 8000 : 15000));
     world.step();
     const auto& initial = world.snapshot();
@@ -42,6 +58,7 @@ int main() {
     assert(clear_sky.can_build(1,"barracks",3200,1000));
     assert(world.can_build(1,"barracks",200,-200));
     assert(initial.size()==6 && initial[4].type=="palace" && initial[5].type=="palace");
+    assert(initial[5].x100 - initial[4].x100 >= 11000);
     assert(initial[4].stats.team==1 && initial[5].stats.team==2);
     assert(initial[1].stats.role==Role::Hero && initial[2].stats.role==Role::Hero);
     assert(world.balance("gold",2)==300 && !world.recruit(7,Role::Peasant));
@@ -113,7 +130,7 @@ int main() {
     for (int i=0; i<100; ++i) {
         int x = (i*947)%3300-1650, z = (i*523)%3300-1650;
         assert(demo.move_group({1,2},x,z));
-        for (int tick=0; tick<450; ++tick) {
+        for (int tick=0; tick<600; ++tick) { // Peasants walk up to 46 units
             demo.step();
             auto& a = demo.snapshot()[0];
             auto& b = demo.snapshot()[1];

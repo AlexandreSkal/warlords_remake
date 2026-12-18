@@ -99,7 +99,7 @@ static void unreachable_points_are_skipped() {
     World w;
     w.schedule(1,{1,"unit",0,0});
     w.step();
-    for (int x=-3600;x<=3600;x+=200) w.add_tree({x,-2000});
+    for (int x=nav::west;x<=nav::east;x+=200) w.add_tree({x,-2000});
     assert(w.queue_move({1},600,0) && w.queue_move({1},0,-3000) && w.queue_move({1},600,600));
     run(w,150);
     assert(at(w,1,{600,600}) && w.waypoints(1).empty());
@@ -109,8 +109,8 @@ static void points_stay_on_the_map() {
     World w;
     w.schedule(1,{1,"unit",0,0});
     w.step();
-    assert(w.queue_move({1},9000,0) && w.queue_move({1},0,-9000));
-    assert((w.waypoints(1) == Points{{3600,0},{0,-3600}}));
+    assert(w.queue_move({1},99000,0) && w.queue_move({1},0,-99000));
+    assert((w.waypoints(1) == Points{{nav::east,0},{0,-nav::limit}}));
 }
 
 static World town() {
@@ -152,11 +152,11 @@ static void peasants_gather_at_a_flagged_deposit() {
 // A flag on blocked ground must not trap or lose the recruit.
 static void flags_anywhere_are_safe() {
     auto w = town();
-    for (int x=-3600;x<=3600;x+=200) w.add_tree({x,-2000});
+    for (int x=nav::west;x<=nav::east;x+=200) w.add_tree({x,-2000});
     assert(w.rally(1,0,-3000) && w.recruit(1,Role::Peasant));
     run(w,80);
     assert(unit(w,4) && at(w,4,{0,300}));
-    assert(w.rally(1,9000,0) && (*w.sites().at(1).rally == nav::Point{3600,0}));
+    assert(w.rally(1,99000,0) && (*w.sites().at(1).rally == nav::Point{nav::east,0}));
 }
 
 int main() {

@@ -22,8 +22,12 @@ func _initialize():
 	# The red Hero takes mines while the camp raises its first Pikeman to send.
 	assert(row(scene,4)[7] == "Hero" and scene.sim.deposits()[4][5] == 2)
 	scene.advance(10000000)
-	assert(row(scene,9)[4] == 2 and row(scene,9)[7] == "Pikeman" and row(scene,9)[2] < 26)
-	scene.advance(190050000)
+	assert(row(scene,9)[4] == 2 and row(scene,9)[7] == "Pikeman" and row(scene,9)[2] < 108)
+	# Red marches about 120 units before it wins.
+	for i in 60:
+		if scene.sim.outcome() != "playing":
+			break
+		scene.advance(10000000)
 	assert(scene.sim.outcome() == "defeat")
 	assert(scene.has_node("Match"))
 	assert(scene.match_ui.result.visible and scene.match_ui.title.text == "Defeat")
