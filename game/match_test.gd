@@ -15,7 +15,7 @@ func _initialize():
 	assert(scene.sim.has_method("outcome"))
 	assert(scene.sim.countdown() == 1200)
 	scene.advance(59950000)
-	assert(scene.sim.sites().size() >= 3)
+	assert(scene.sim.sites().size() >= 7) # Palaces, temples and a red building
 	assert(not scene.sim.recruit(7,"Peasant"))
 	assert(row(scene,9)[4] == 2)
 	assert(scene.sim.outcome() == "playing")

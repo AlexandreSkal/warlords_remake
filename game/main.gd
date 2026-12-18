@@ -124,7 +124,7 @@ func advance(elapsed_us: int):
 			actor = null
 		if not actor:
 			var enemy = row[4] > 1
-			actor = Models.create(row[1], enemy, row[7])
+			actor = Models.create(row[1], enemy, row[7], row[4] == 0)
 			actor.set_meta("team", row[4])
 			if row[6] > 0:
 				actor.set_meta("role", row[7])
@@ -158,6 +158,7 @@ func advance(elapsed_us: int):
 			selected.erase(actor)
 			actor.free()
 	position_bars()
+	draw_ruins()
 
 	fog.refresh()
 	economy.refresh()
@@ -167,6 +168,33 @@ func advance(elapsed_us: int):
 		box.hide()
 		economy.cancel()
 		economy.visible = false
+
+# Destroyed temples stay as broken stones with the time left until they return.
+func draw_ruins():
+	var ruins = get_node_or_null("Ruins")
+	if not ruins:
+		ruins = Node3D.new()
+		ruins.name = "Ruins"
+		add_child(ruins)
+	for child in ruins.get_children():
+		child.free()
+	for row in sim.ruins():
+		var ruin = Node3D.new()
+		ruin.name = "Ruin"
+		ruin.position = Vector3(row[1],0,row[2])
+		Models.ring(ruin,1.9,1.75,0.3,Vector3.ZERO,"6f685e",12)
+		for i in 3:
+			Models.ring(ruin,0.17,0.15,0.5+0.3*i,Vector3(0,0.3,1.25).rotated(Vector3.UP,i*2.1),"a89f8c",8)
+		var label = Label3D.new()
+		label.text = "%s ruin  ·  %d s" % [row[0].capitalize(),row[3]]
+		label.position.y = 2.2
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.fixed_size = true
+		label.pixel_size = 0.0018
+		label.font_size = 22
+		label.modulate = Color("cfc6b2")
+		ruin.add_child(label)
+		ruins.add_child(ruin)
 
 func position_bars():
 	for label in get_tree().get_nodes_in_group("labels"):

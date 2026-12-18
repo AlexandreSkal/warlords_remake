@@ -189,6 +189,14 @@ Eliminate enemy units and their Palace to win. The other buildings and
 pending recruits do not keep a side alive. A simultaneous wipe is a draw.
 Press Enter to restart.
 
+## Common temples
+
+Four neutral temples stand on the map: Celestial and Dragon on the blue half,
+Elemental and Infernal on the red half. A Hero (V) or a Palace converts one in
+reach like a mine; select it and press 1 to 4 to train Archons, Dragons,
+Elementals or Daemons. Any race may use a temple. A destroyed temple stays a
+ruin for 240 seconds and comes back neutral.
+
 ## Palace progression
 
 Select the Palace and press U. The four upgrades cost 300 gold + 100 stone,

@@ -921,10 +921,7 @@ class World {
             stop_building(e.id);
             if (temple(e.type)) {
                 // The ruin comes back neutral, untouched, after the mine time.
-                Entity back{int(next_id++),e.type,0,0,Stats{0}};
-                back.x100 = e.x100;
-                back.z100 = e.z100;
-                pending.emplace(tick_+Deposit::rebuild_ticks,back);
+                add_temple(e.type,position(e),tick_+Deposit::rebuild_ticks);
             }
             if (auto site = buildings.find(e.id); site != buildings.end()) {
                 if (!site->second.crew.empty()) ruins.emplace_back(position(e),std::move(site->second.crew));
@@ -1619,6 +1616,16 @@ public:
 
     void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
     void add_temple_site(nav::Point site) { temples.push_back(site); }
+    // Temples take ids from their own range, so that the ids of what the
+    // players make do not depend on the map.
+    static constexpr int first_temple_id = 900000000;
+    int next_temple_id = first_temple_id;
+    void add_temple(const std::string& kind, nav::Point at, uint64_t tick = 1) {
+        Entity e{next_temple_id++,kind,0,0,Stats{0}};
+        e.x100 = at.x;
+        e.z100 = at.z;
+        pending.emplace(std::max<uint64_t>(tick,tick_+1),e);
+    }
     // Destroyed temples and the tick each comes back.
     struct Ruin { std::string kind; nav::Point location; uint64_t back; };
     std::vector<Ruin> ruins() const {

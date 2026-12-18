@@ -74,6 +74,7 @@ inline World load_scene(const std::string& text, bool play_match = true) {
         }
     }
     // Free ground kept for the Common temples (T094).
+    std::vector<std::pair<std::string,nav::Point>> shrines;
     if (doc.isMember("temple_sites")) {
         if (!doc["temple_sites"].isArray()) throw std::invalid_argument("Expected temple_sites array");
         for (const auto& site : doc["temple_sites"]) {
@@ -82,6 +83,12 @@ inline World load_scene(const std::string& text, bool play_match = true) {
             nav::Point point{100*site["x"].asInt(),100*site["z"].asInt()};
             if (!nav::inside(point)) throw std::invalid_argument("Invalid temple site");
             world.add_temple_site(point);
+            // A site may name the neutral temple standing on it (T094).
+            if (site.isMember("kind")) {
+                if (!site["kind"].isString() || !temple(site["kind"].asString()) || !building_type(site["kind"].asString()))
+                    throw std::invalid_argument("Unknown temple kind");
+                shrines.emplace_back(site["kind"].asString(),point);
+            }
         }
     }
     std::set<int> ids;
@@ -128,5 +135,6 @@ inline World load_scene(const std::string& text, bool play_match = true) {
         }
         world.schedule(tick, {id, row["type"].asString(), row["x"].asInt(), row["z"].asInt(),stats});
     }
+    for (const auto& [kind,point] : shrines) world.add_temple(kind,point);
     return world;
 }

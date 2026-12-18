@@ -23,6 +23,24 @@ static func block(parent, size, pos, color):
 	mesh.size = size
 	return part(parent, mesh, pos, color)
 
+# A round shrine of six columns under a dome, with a glowing heart in the
+# colour of its creatures and a banner in its owner's colour. A placeholder.
+static func temple(root, kind, banner):
+	var glow = {"celestial temple":"fff0a0","dragon temple":"45996b",
+		"elemental temple":"4fb3e8","infernal temple":"d2402a"}[kind]
+	ring(root,1.9,1.75,0.3,Vector3.ZERO,"8f8678",12)
+	ring(root,1.55,1.55,0.18,Vector3.UP*0.3,"c9bfa9",12)
+	for i in 6:
+		ring(root,0.17,0.15,1.7,Vector3(0,0.48,1.25).rotated(Vector3.UP,i*TAU/6),"ece2c9",8)
+	ring(root,1.6,1.5,0.22,Vector3.UP*2.18,"c9bfa9",12)
+	ring(root,1.45,0.1,1.0,Vector3.UP*2.4,glow,12)
+	var heart = part(root,SphereMesh.new(),Vector3.UP*1.2,glow)
+	heart.scale = Vector3.ONE*0.7
+	heart.material_override.emission_enabled = true
+	heart.material_override.emission = Color(glow)
+	ring(root,0.04,0.04,1.1,Vector3(0,3.3,0),"694029")
+	block(root,Vector3(0.66,0.36,0.05),Vector3(0.33,4.2,0),banner)
+
 # Height and half width of a building's clickable shape.
 static func bounds(kind) -> Vector2:
 	if kind == "wall":
@@ -31,7 +49,7 @@ static func bounds(kind) -> Vector2:
 		return Vector2(0.95,3.3)
 	return Vector2(1.2 if kind in ["archery range","library"] else 1.6,2.1)
 
-static func create(kind, enemy := false, role := "Knight"):
+static func create(kind, enemy := false, role := "Knight", neutral := false):
 	var root = Node3D.new()
 	if kind == "unit" and role in ["Eagle","Pegasus","Dragon"]:
 		root.set_meta("altitude",2.8)
@@ -53,6 +71,8 @@ static func create(kind, enemy := false, role := "Knight"):
 				ring(body,0.1,0,0.42,Vector3(side*0.14,1.3,0.5),"ffe5ae")
 		block(body,Vector3(0.28,0.23,1.25 if role == "Dragon" else 0.5),Vector3(0,0.78,-0.78),color)
 		ring(body,0.3,0.3,0.16,Vector3.UP*0.95,"af374b" if enemy else "255b9b")
+	elif kind == "unit" and role in load("res://visuals/common.gd").ROLES:
+		load("res://visuals/common.gd").creature(root,enemy,role)
 	elif kind == "unit" and role in ["Catapult","Sirian"]:
 		load("res://visuals/humans.gd").giant(root,enemy,role)
 	elif kind == "unit":
@@ -138,6 +158,8 @@ static func create(kind, enemy := false, role := "Knight"):
 				slit.rotation.y = i*TAU/4
 			ring(root,0.05,0.05,1.5,Vector3.UP*2.6,"694029")
 			block(root,Vector3(0.72,0.4,0.06),Vector3(0.36,3.85,0),"af374b" if enemy else "255b9b")
+		elif kind.ends_with(" temple"):
+			temple(root,kind,"cfc6b2" if neutral else "af374b" if enemy else "255b9b")
 		else:
 			load("res://visuals/humans.gd").raise(root,enemy,kind)
 		var badge = Label3D.new()
@@ -145,7 +167,7 @@ static func create(kind, enemy := false, role := "Knight"):
 		badge.name = "Badge"
 		badge.add_to_group("labels")
 		badge.text = kind.capitalize()
-		badge.position.y = {"eyrie":3.8,"wall":1.4,"palace":4.2,"tower":4.2,"cathedral":4.6,"library":3.6}.get(kind,3.25)
+		badge.position.y = {"eyrie":3.8,"wall":1.4,"palace":4.2,"tower":4.2,"cathedral":4.6,"library":3.6}.get(kind,4.6 if kind.ends_with(" temple") else 3.25)
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.fixed_size = true
 		badge.pixel_size = 0.0018

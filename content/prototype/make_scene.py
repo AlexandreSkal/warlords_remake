@@ -96,8 +96,8 @@ def scene():
     # One neutral temple of each kind (T094). Four kinds cannot be mirrored, so
     # blue's side holds the Celestial and Dragon temples, red's the other two.
     kinds = ["celestial temple", "dragon temple", "elemental temple", "infernal temple"]
-    for index, (kind, site) in enumerate(zip(kinds, sites)):
-        entities.append({"id": 8 + index, "type": kind, "tick": 1, **site, "team": 0})
+    for kind, site in zip(kinds, sites):
+        site["kind"] = kind
     return {
         "version": 1,
         "enemy_attack_tick": 1200,

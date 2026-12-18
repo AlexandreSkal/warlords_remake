@@ -142,7 +142,7 @@ func commands_chain():
 	order(5,0,true)
 	assert(dots() == [Vector2(2,-2),Vector2(5,0)])
 	scene.advance(1000000)
-	var site = scene.sim.sites().keys().filter(func(id): return id > 7)[0]
+	var site = scene.sim.sites().keys().filter(func(id): return id > 7 and id < 900000000)[0]
 	assert(scene.sim.sites()[site][0] > 0)
 	scene.advance(9000000)
 	assert(scene.sim.sites()[site][0] == 0)
@@ -153,7 +153,7 @@ func commands_chain():
 	order(0,0)
 	key(KEY_K)
 	click(screen(2,-2),MOUSE_BUTTON_LEFT,true)
-	assert(scene.sim.sites().size() == 3 and dots() == [Vector2(0,0),Vector2(2,-2)])
+	assert(scene.sim.sites().size() == 7 and dots() == [Vector2(0,0),Vector2(2,-2)])
 	assert(scene.sim.convert(2))
 	scene.advance(10000000)
 	order(-5,0,true)
