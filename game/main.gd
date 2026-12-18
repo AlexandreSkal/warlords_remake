@@ -1,6 +1,7 @@
 extends Node3D
 
 const Models = preload("res://visuals/models.gd")
+const Settings = preload("res://settings.gd")
 const TICK_US = 50000
 # Height of the view in world units. The farthest shows the whole map.
 const ZOOM_NEAR = 10.0
@@ -9,6 +10,7 @@ const ZOOM_FAR = 62.0
 # How far the view may travel from the blue base, over the 216-unit map.
 const MAP_MIN = Vector3(-54,0,-108)
 const MAP_MAX = Vector3(162,0,108)
+const EDGE = 8 # Pixels at the screen edge that move the camera (T119)
 var sim = WarlordsSimulation.new()
 var fog = preload("res://fog.gd").new(sim)
 var terrain = preload("res://terrain.gd").new(sim)
@@ -19,6 +21,8 @@ var build_warning = Label.new()
 var economy = preload("res://economy.gd").new()
 var markers = preload("res://markers.gd").new()
 var groups = preload("res://groups.gd").new()
+var menu = preload("res://game_menu.gd").new()
+var pointer = null # Last mouse position in the window, for edge scrolling
 var camera: Camera3D
 var sun: DirectionalLight3D
 var home: Vector3
@@ -54,6 +58,8 @@ func _ready():
 	add_child(economy)
 	match_ui.name = "Match"
 	add_child(match_ui)
+	menu.battlefield = self
+	add_child(menu)
 	var banner = CanvasLayer.new()
 	banner.layer = 10
 	build_warning.visible = false
@@ -100,16 +106,35 @@ func reset():
 	match_ui.update_match(sim.outcome(), sim.countdown())
 	show_daylight()
 
+# Restart is in the Esc menu (T119); Enter still plays again after a match.
 func _unhandled_key_input(event):
-	if event.is_action_pressed("ui_accept"):
+	if match_ui.result.visible and event.pressed and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
 		reset()
 
+func _input(event):
+	if event is InputEventMouse:
+		pointer = event.position
+
+func _notification(what):
+	if what in [NOTIFICATION_WM_MOUSE_EXIT, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		pointer = null
+
+# Arrow keys, or the mouse at the screen edge (T119). WASD is kept for hotkeys.
+func scroll_direction() -> Vector2:
+	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if pointer != null:
+		var size = get_viewport().get_visible_rect().size
+		direction.x += int(pointer.x >= size.x - EDGE) - int(pointer.x < EDGE)
+		direction.y += int(pointer.y >= size.y - EDGE) - int(pointer.y < EDGE)
+	return direction
+
 func _process(delta):
+	if menu.visible:
+		return
+	markers.converters.visible = Settings.radius_always or Input.is_key_pressed(KEY_ALT)
 	if match_ui.result.visible:
 		return
-	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	direction.x += int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A))
-	direction.y += int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W))
+	var direction = scroll_direction()
 	var right = camera.basis.x
 	var motion = right * direction.x + right.cross(Vector3.UP) * direction.y
 	var offset = camera.position - home + motion.limit_length() * delta * camera.size
@@ -117,6 +142,17 @@ func _process(delta):
 	if not economy.placing.is_empty():
 		economy.preview(get_viewport().get_mouse_position())
 	advance(roundi(delta * 1000000))
+
+# Middle drag: the ground under the cursor follows it (T119).
+func drag_camera(from: Vector2, to: Vector2):
+	var ground = Plane(Vector3.UP)
+	var before = ground.intersects_ray(camera.project_ray_origin(from), camera.project_ray_normal(from))
+	var after = ground.intersects_ray(camera.project_ray_origin(to), camera.project_ray_normal(to))
+	if before == null or after == null:
+		return
+	var offset = camera.position - home + before - after
+	camera.position = home + offset.clamp(MAP_MIN, MAP_MAX)
+	position_bars()
 
 func look_at_ground(target: Vector3):
 	var seen = economy.ground(get_viewport().get_visible_rect().size / 2)
@@ -293,7 +329,18 @@ func march(target: Vector3, queued := false):
 	markers.refresh()
 
 func _unhandled_input(event):
+	if menu.visible:
+		return
+	# Esc cancels placement or targeting first, then opens the menu (T119).
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE \
+			and economy.placing.is_empty() and not economy.targeting_mine and not economy.targeting_repair:
+		get_viewport().set_input_as_handled()
+		menu.open()
+		return
 	if match_ui.result.visible:
+		return
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
+		drag_camera(event.position - event.relative, event.position)
 		return
 	if groups.handle(event) or economy.handle(event):
 		return
