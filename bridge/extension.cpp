@@ -40,6 +40,9 @@ protected:
         ClassDB::bind_method(D_METHOD("build_wall","ids","x1","z1","x2","z2","queued"), &WarlordsSimulation::build_wall);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
         ClassDB::bind_method(D_METHOD("can_build", "builder", "kind", "x", "z"), &WarlordsSimulation::can_build);
+        ClassDB::bind_method(D_METHOD("site", "kind", "x", "z"), &WarlordsSimulation::site);
+        ClassDB::bind_method(D_METHOD("cell"), &WarlordsSimulation::cell);
+        ClassDB::bind_method(D_METHOD("cells", "kind"), &WarlordsSimulation::cells);
         ClassDB::bind_method(D_METHOD("gather", "id", "index"), &WarlordsSimulation::gather);
         ClassDB::bind_method(D_METHOD("attack_mine", "id", "index"), &WarlordsSimulation::attack_mine);
         ClassDB::bind_method(D_METHOD("mine_view"), &WarlordsSimulation::mine_view);
@@ -178,7 +181,9 @@ public:
             entry["price"] = price(type.price);
             entry["palace"] = type.palace;
             entry["ticks"] = type.ticks;
-            entry["radius"] = type.body / 100.0;
+            // Footprint in cells and half its side in world units (T106).
+            entry["cells"] = world.catalog().rules.footprint(type.kind);
+            entry["radius"] = world.catalog().rules.footprint(type.kind)*nav::cell/200.0;
             result[type.kind] = entry;
         }
         return result;
@@ -256,6 +261,15 @@ public:
     bool can_build(int builder, const String& kind, int x, int z) {
         return world.can_build(builder,kind.utf8().get_data(),x,z);
     }
+    // Where a building of this kind asked for at x, z (hundredths) would stand.
+    Vector2i site(const String& kind, int x, int z) const {
+        auto p = world.site(kind.utf8().get_data(),x,z);
+        return Vector2i(p.x,p.z);
+    }
+    // Side of a map cell, in hundredths.
+    int cell() const { return nav::cell; }
+    // Cells on each side of a building, temple or mine ("mine") footprint.
+    int cells(const String& kind) const { return world.catalog().rules.footprint(kind.utf8().get_data()); }
     bool build(int builder, const String& kind, int x, int z) {
         return world.build(builder,kind.utf8().get_data(),x,z);
     }
@@ -370,7 +384,7 @@ public:
     }
     Array wall_line(int x1, int z1, int x2, int z2) const {
         Array points;
-        for (auto p : World::wall_line({x1,z1},{x2,z2})) points.push_back(Vector2i(p.x,p.z));
+        for (auto p : world.wall_line({x1,z1},{x2,z2})) points.push_back(Vector2i(p.x,p.z));
         return points;
     }
     int build_wall(const Array& ids, int x1, int z1, int x2, int z2, bool queued) {

@@ -226,10 +226,10 @@ static void an_unreachable_flier_is_not_forgotten() {
 static void walls() {
     auto w = base();
     auto gold = w.balance("gold"), stone = w.balance("stone");
-    // From -5 to +5: ten units every 1.1 is ten sections.
+    // From -5 to +5 on the cells of row z 10 to 12: six sections of one cell.
     const int count = w.build_wall({2},-500,1000,500,1000);
-    assert(count==10 && w.sites().size()==11);
-    assert(gold-w.balance("gold")==200 && stone-w.balance("stone")==400);
+    assert(count==6 && w.sites().size()==7);
+    assert(gold-w.balance("gold")==120 && stone-w.balance("stone")==240);
     assert(look(w,3)->type=="wall" && look(w,3)->hp==600 && look(w,3)->x100==-500);
     run(w,1200);
     for (const auto& [id,site] : w.sites()) assert(!site.construction);
@@ -242,8 +242,11 @@ static void walls() {
     bool around = false;
     for (int i=0; i<200; ++i) {
         w.step();
-        around |= std::abs(look(w,50)->x100)>550;
-        assert(look(w,50)->z100!=1000 || std::abs(look(w,50)->x100)>550);
+        around |= std::abs(look(w,50)->x100)>600;
+        // Never on a section: rows z 10 to 12, x -6 to 6.
+        const auto* knight = look(w,50);
+        const int64_t dx = std::max<int64_t>(0,std::abs(knight->x100)-600), dz = std::max<int64_t>(0,std::abs(knight->z100-1100)-100);
+        assert(dx*dx+dz*dz >= 55*55);
     }
     assert(around && look(w,50)->z100==1300);
     assert(!w.recruit(3,Role::Pikeman) && !w.rally(3,0,0));
@@ -287,11 +290,15 @@ static void fliers_leave_ground_free() {
     assert(!w.can_build(2,"wall",900,0));
 }
 
+// Sections fill the cells from the first click to the last, touching by a
+// side or a corner (T106).
 static void wall_spacing() {
-    auto line = World::wall_line({0,0},{330,-440});
-    assert((line == std::vector<nav::Point>{{0,0},{66,-88},{132,-176},{198,-264},{264,-352},{330,-440}}));
-    assert((World::wall_line({0,0},{-156,156}) == std::vector<nav::Point>{{0,0},{-78,78},{-156,156}}));
-    assert(World::wall_line({0,0},{-155,155}).size()==2);
+    World w;
+    auto line = w.wall_line({0,0},{330,-440});
+    assert((line == std::vector<nav::Point>{{100,100},{100,-100},{300,-300},{300,-500}}));
+    assert((w.wall_line({50,50},{850,50}) == std::vector<nav::Point>{{100,100},{300,100},{500,100},{700,100},{900,100}}));
+    assert(w.wall_line({0,0},{-156,156}).size()==2);
+    assert(w.wall_line({120,180},{120,180}).size()==1);
 }
 
 int main() {

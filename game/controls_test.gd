@@ -23,11 +23,11 @@ func _initialize():
 	var camera = root.get_camera_3d()
 	var a = camera.unproject_position(Vector3(-3,1,1))
 	var b = camera.unproject_position(Vector3(0,1,3))
-	var goal = camera.unproject_position(Vector3(-1,0,-2))
+	var goal = camera.unproject_position(Vector3(0,0,-1))
 	click(MOUSE_BUTTON_LEFT, a)
 	click(MOUSE_BUTTON_RIGHT, goal)
 	scene.advance(2000000)
-	assert(scene.actors.get_node("1").position.distance_to(Vector3(-1,0,-2)) < 0.02)
+	assert(scene.actors.get_node("1").position.distance_to(Vector3(0,0,-1)) < 0.02)
 	assert(scene.actors.get_node("2").position == Vector3(0,0,3))
 	scene.reset()
 	scene.advance(50000)
@@ -38,7 +38,7 @@ func _initialize():
 	var first = scene.actors.get_node("1").position
 	var second = scene.actors.get_node("2").position
 	assert(first.distance_to(second) >= 1.2)
-	assert(((first + second) / 2).distance_to(Vector3(-1,0,-2)) < 0.02)
+	assert(((first + second) / 2).distance_to(Vector3(0,0,-1)) < 0.02)
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(5,0,-2)))
 	for tick in 160:
 		scene.advance(50000)

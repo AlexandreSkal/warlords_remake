@@ -48,14 +48,16 @@ static void construction() {
     assert(!w.recruit(10,Role::Pikeman) && !w.upgrade(10));
 }
 
-// Thinner than a barracks, so it fits closer to its neighbours.
+// A tower fills one cell, x and z from 0 to 2 when asked at the origin; a
+// barracks fills two by two. Neighbours may touch it (T106).
 static void footprint() {
     auto w = guarded();
     w.credit("gold",2000);
     w.credit("stone",2000);
-    assert(!w.can_build(1,"tower",200,0) && w.can_build(1,"tower",0,-210));
-    assert(!w.can_build(1,"barracks",0,-300) && w.can_build(1,"barracks",0,-310));
-    assert(w.move_to(1,0,-170));
+    assert(look(w,2)->x100==100 && look(w,2)->z100==100);
+    assert(!w.can_build(1,"tower",150,150) && w.can_build(1,"tower",100,-100));
+    assert(!w.can_build(1,"barracks",200,0) && w.can_build(1,"barracks",400,0));
+    assert(w.move_to(1,100,-60));
 }
 
 static void shooting() {
@@ -145,7 +147,10 @@ static void garrison() {
 
     assert(w.garrison({21,22},2));
     run(w,120);
-    assert(w.tower(2)==(Tower{19,65,1050,3,DamageType::Magic})); // Two casters, one tile each
+    // Two casters, one tile each. The Red Mage, closer to the tower (one cell
+    // from the origin, T106), enters first and decides the missile.
+    assert(w.crew(2)[1].id==22);
+    assert(w.tower(2)==(Tower{19,65,1050,3,DamageType::Fire}));
 
     // Four places. The last unit stays outside and stops waiting.
     assert(w.garrison({23,24},2));

@@ -106,7 +106,7 @@ static void mines_change_hands_and_lose_their_workers() {
     World w;
     w.schedule(1,person(1,-3,0,Role::Peasant));
     w.schedule(1,person(2,8,0,Role::Hero,2));
-    w.schedule(1,person(3,-3,2,Role::Peasant));
+    w.schedule(1,person(3,-6,4,Role::Peasant));
     w.add_deposit("gold",{0,0},1000,3,1);
     w.step();
     assert(w.gather(1,0));
@@ -207,9 +207,9 @@ static void a_tower_and_a_mine_cannot_share_a_unit() {
 static void red_remembers_neutral_mines_until_scouted_again() {
     World w;
     w.enable_fog();
-    w.schedule(1,person(1,28,0,Role::Hero));
+    w.schedule(1,person(1,29,0,Role::Hero));
     w.schedule(1,person(2,0,0,Role::Hero,2));
-    w.schedule(1,person(3,17,0,Role::Knight,2));
+    w.schedule(1,person(3,18,0,Role::Knight,2));
     w.add_deposit("stone",{2500,0},1000);
     w.step();
     assert(w.sight(2,{2500,0}) == Sight::Visible);
@@ -228,9 +228,10 @@ static void red_remembers_neutral_mines_until_scouted_again() {
 static void red_learns_of_an_empty_mine_on_sight() {
     World w;
     w.enable_fog();
-    w.schedule(1,person(1,28,0,Role::Hero));
+    // The stone mine fills x 24 to 28 (T106), so the Hero stands at 29.
+    w.schedule(1,person(1,29,0,Role::Hero));
     w.schedule(1,person(2,0,0,Role::Hero,2));
-    w.add_deposit("gold",{2000,0},1000,3,2);
+    w.add_deposit("gold",{2200,0},1000,3,2);
     w.add_deposit("stone",{2500,0},10,3);
     w.step();
     assert(w.sight(2,{2500,0}) == Sight::Visible);
@@ -253,8 +254,8 @@ static void red_learns_of_an_empty_mine_on_sight() {
 static void a_dry_mine_can_change_hands() {
     World w;
     w.enable_fog();
-    w.schedule(1,person(1,28,0,Role::Hero));
-    w.schedule(1,person(2,16,0,Role::Hero,2));
+    w.schedule(1,person(1,29,0,Role::Hero));
+    w.schedule(1,person(2,17,0,Role::Hero,2));
     w.add_deposit("stone",{2500,0},10,3);
     w.step();
     assert(w.move_to(2,-500,0) && w.convert(1));

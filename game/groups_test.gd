@@ -81,7 +81,7 @@ func keys_save_and_recall():
 
 func buildings_join_groups():
 	start({"\"gold\": 300":"\"gold\": 700","\"stone\": 300":"\"stone\": 300","\"metal\": 300":"\"metal\": 80"})
-	assert(scene.sim.build(1,"barracks",200,-200))
+	assert(scene.sim.build(1,"barracks",-200,-200))
 	scene.advance(7500000)
 	pick(2)
 	key(KEY_3,true)
@@ -199,7 +199,7 @@ func idle_peasants_are_found(by_mouse):
 	next.call()
 	assert(selection() == [1])
 	# Busy Peasants leave the count. With none idle the button hides.
-	assert(scene.sim.move_to(1,0,-1200) and scene.sim.move_to(recruit,-900,0))
+	assert(scene.sim.move_to(1,0,-1400) and scene.sim.move_to(recruit,-900,0))
 	scene.advance(50000)
 	assert(not button.visible)
 	key(KEY_PERIOD)

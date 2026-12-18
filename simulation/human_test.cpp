@@ -82,7 +82,8 @@ int main() {
 
     // Only the Palace trains Peasants, independently of the military queue.
     w.reset();
-    w.schedule(1,{1,"unit",0,0,{1,100,20,20,210,Role::Peasant}});
+    // Next to the barracks, which fills x 2 to 6 (T106), so work starts at once.
+    w.schedule(1,{1,"unit",1,0,{1,100,20,20,210,Role::Peasant}});
     w.step();
     w.credit("gold",120);
     w.credit("stone",100);

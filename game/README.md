@@ -31,7 +31,9 @@ The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot(
 night() and daylight_change() give the time of day: the top right panel shows
 Day or Night and the time left, and night dims the sun and turns the light blue.
 The client draws view(), which holds only what blue knows and adds an in-sight flag to each row. vision() returns the fog grid.
-See simulation/README.md for standalone commands.
+While a building is placed, its ghost snaps to the map cells with site(kind, x, z)
+and white lines show the cells around it; cell() and cells(kind) give the cell
+side and a footprint. See simulation/README.md for standalone commands.
 
 ## Desktop verification
 

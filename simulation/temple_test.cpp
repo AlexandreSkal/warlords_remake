@@ -137,7 +137,8 @@ static void ruin_returns() {
     assert(w.ruins().empty());
     const Entity* back = nullptr;
     for (const auto& e : w.snapshot()) if (e.type == "dragon temple") back = &e;
-    assert(back && back->stats.team == 0 && back->hp == 600 && back->x100 == 500 && back->z100 == 0);
+    // Where it stood: on the grid, the 2x2 temple asked for at 5 is centered at 6.
+    assert(back && back->stats.team == 0 && back->hp == 600 && back->x100 == 600 && back->z100 == 0);
     assert(w.sites().contains(back->id));
 }
 

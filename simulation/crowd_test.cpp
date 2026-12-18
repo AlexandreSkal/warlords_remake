@@ -8,6 +8,20 @@ static void clearance(const World& w) {
         if(a.id<b.id) assert(nav::square(a.x100-b.x100)+nav::square(a.z100-b.z100)>=110*110);
 }
 
+// A unit's body overlaps the cell of a tree at the given center (T106).
+static bool on_tree(int64_t x, int64_t z, nav::Point tree) {
+    int64_t dx = std::max<int64_t>(0,std::abs(x-tree.x)-100), dz = std::max<int64_t>(0,std::abs(z-tree.z)-100);
+    return dx*dx + dz*dz < 55*55;
+}
+
+// A wall of tree cells along x in [0,200], open on the cells listed by center z.
+static std::vector<nav::Point> tree_wall(std::vector<int> open, int reach=3600) {
+    std::vector<nav::Point> trees;
+    for (int z=-reach+100; z<reach; z+=200)
+        if (std::find(open.begin(),open.end(),z) == open.end()) trees.push_back({100,z});
+    return trees;
+}
+
 static void march(bool choke) {
     World w;
     std::vector<int> ids;
@@ -15,8 +29,9 @@ static void march(bool choke) {
         ids.push_back(i+1);
         w.schedule(1,{i+1,"unit",-28+2*(i/10),-9+2*(i%10)});
     }
-    if(choke) for(int z=300;z<=3600;z+=200)
-        for(int side:{-1,1}) w.add_tree({0,side*z});
+    // Two free cells, z from -2 to 2.
+    auto trees = choke ? tree_wall({-100,100}) : std::vector<nav::Point>{};
+    for(auto tree:trees) w.add_tree(tree);
     w.step();
     assert(w.move_group(ids,1900,0));
     int arrived=0;
@@ -25,9 +40,7 @@ static void march(bool choke) {
         clearance(w);
         arrived=0;
         for(auto& e:w.snapshot()) {
-            if(choke && std::abs(e.x100)<147)
-                for(int z=300;z<=3600;z+=200)
-                    assert(nav::square(e.x100)+nav::square(std::abs(e.z100)-z)>=147*147);
+            for(auto tree:trees) assert(!on_tree(e.x100,e.z100,tree));
             if(std::abs(e.x100-1900)<=1080 && std::abs(e.z100)<=1080 && std::abs(e.x100-1900)%240==120 && std::abs(e.z100)%240==120) ++arrived;
         }
         if(arrived==100) {
@@ -117,11 +130,12 @@ static void late_order() {
         if(before[i].stats.team==1 && before[i].x100>0) assert(w.snapshot()[i].x100>=before[i].x100);
 }
 
-static void crossing(bool vertical,int delay=0,int opening=300,bool block_destination=false,Role role=Role::Knight) {
+// Two armies cross a gate of two free cells (two lanes), or of one (single file).
+static void crossing(bool vertical,int delay=0,int gap=2,bool block_destination=false,Role role=Role::Knight) {
     World w;
     std::vector<int> groups[2];
-    for(int z=opening;z<=3600;z+=200)
-        for(int side:{-1,1}) w.add_tree(vertical ? nav::Point{side*z,0} : nav::Point{0,side*z});
+    auto trees = gap==2 ? tree_wall({-100,100}) : tree_wall({-100});
+    for(auto tree:trees) w.add_tree(vertical ? nav::Point{tree.z,tree.x} : tree);
     for(int i=0;i<50;++i) for(int side:{0,1}) {
         auto stats=human_stats(role);
         stats.team=side+1;
@@ -145,9 +159,9 @@ static void crossing(bool vertical,int delay=0,int opening=300,bool block_destin
         int in_throat=0;
         for(auto& e:w.snapshot()) {
             auto x=vertical?e.z100:e.x100, z=vertical?e.x100:e.z100;
-            if(std::abs(x)<147) for(int tree=opening;tree<=3600;tree+=200)
-                assert(nav::square(x)+nav::square(std::abs(z)-tree)>=147*147);
-            if(opening==210 && std::abs(x)<=55) {
+            for(auto tree:trees) assert(!on_tree(x,z,tree));
+            // In the wall's column, one side at a time.
+            if(gap==1 && x>=0 && x<=200) {
                 assert(in_throat==0 || in_throat==e.stats.team);
                 in_throat=e.stats.team;
             }
@@ -167,8 +181,12 @@ static void diagonal_crossing() {
     World w;
     std::vector<int> groups[2];
     auto rotate=[](int x,int z) { return nav::Point{(x-z)*707/1000,(x+z)*707/1000}; };
-    for(int z=300;z<=5100;z+=200)
-        for(int side:{-1,1}) w.add_tree(rotate(0,side*z));
+    // Tree cells along x = -z, touching by their corners, which no unit
+    // passes. One cell is open: on the grid a 45-degree gate is single file.
+    std::vector<nav::Point> trees;
+    for(int k=0;k<=25;++k) trees.push_back({-100-200*k,100+200*k});
+    for(int k=1;k<=25;++k) trees.push_back({100+200*k,-100-200*k});
+    for(auto tree:trees) w.add_tree(tree);
     for(int i=0;i<50;++i) for(int side:{0,1}) {
         int id=1+i+50*side;
         Entity unit{id,"unit",0,0,{side+1}};
@@ -188,10 +206,7 @@ static void diagonal_crossing() {
         clearance(w);
         bool arrived=true;
         for(const auto& unit:w.snapshot()) {
-            for(int z=300;z<=5100;z+=200) for(int side:{-1,1}) {
-                auto tree=rotate(0,side*z);
-                assert(nav::square(unit.x100-tree.x)+nav::square(unit.z100-tree.z)>=147*147);
-            }
+            for(auto tree:trees) assert(!on_tree(unit.x100,unit.z100,tree));
             auto goal=rotate(unit.stats.team==1?2600:-2600,0);
             arrived &= nav::square(unit.x100-goal.x)+nav::square(unit.z100-goal.z)<=1550*1550;
         }
@@ -215,4 +230,4 @@ static void whole_army() {
     for(const auto& e:w.snapshot()) assert(w.waypoints(e.id).empty() && e.x100>-1200);
 }
 
-int main() { crossing(false,0,210,false,Role::Catapult); whole_army(); diagonal_crossing(); crossing(false,0,210); crossing(false,0,210,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }
+int main() { crossing(false,0,1,false,Role::Catapult); whole_army(); diagonal_crossing(); crossing(false,0,1); crossing(false,0,1,true); late_order(); stationary_opponents(); crossing(false); crossing(true); crossing(false,10); march(false); march(true); column(); battle(); battle(true); }

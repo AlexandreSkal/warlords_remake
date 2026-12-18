@@ -60,8 +60,19 @@ actors keep their Combat. Run make -C simulation daynight.
 
 The fixture stores tree centers as optional trees100 pairs in hundredths.
 The renderer and simulation use the same coordinates. Navigation bounds
-are ±3600. Expanded circular clearances are 147 for trees, 257 for buildings
-and 110 between unit centers. Each step checks the whole movement segment.
+are ±3600. The map is a grid of cells of nav::cell = 200 hundredths (two
+units) with edges on multiples of 200 (T106). Trees take one cell; buildings,
+temples and mines take a square of cells read from the content
+(mechanics/building-grid, Rules::footprint): Palace and mines 2x2, tower and
+wall 1x1. Footprints snap: odd sizes centre on a cell, even sizes on a cell
+corner. A blocked square is its cells grown by the unit radius 55 with rounded
+corners, and units keep 110 between centres. Units still move continuously,
+not cell by cell. A cell is wider than one unit (110) and narrower than two,
+so a one-cell gap lets exactly one unit through and cells touching at a corner
+let nobody pass. Each step checks the whole movement segment. Routes between
+two areas that no free cell joins are refused at once: a flood fill of the
+free cells, cached per set of grid obstacles, labels the areas. A unit whose
+goal is covered by a new building stops where it is.
 
 Use move_group(ids, x100, z100) for desktop orders, including single clicks.
 The simulation tries the line perpendicular to the dominant travel axis,
@@ -222,6 +233,7 @@ entered the gate keeps its progress when a new order arrives.
 
 Eagles, Pegasi and Dragons cross ground obstacles. Only fliers and ranged
 attacks can target them. The prototype assumes a Dragon range of 300 and
-keeps Titans ground-only. Wall centers are spaced 110 hundredths apart.
+keeps Titans ground-only. A wall section fills one cell and a line takes
+every cell it crosses, so a wall leaves no gap.
 The preview and placement use the same line calculation. Construction
 skips blocked sites and charges only for sections actually placed.
