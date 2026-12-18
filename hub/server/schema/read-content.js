@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCatalog } from '../catalog.js';
+import { editablePath, validateEditable } from '../../public/editable.js';
 import { validateContent } from './index.js';
 
 const layouts = [
@@ -14,6 +15,7 @@ const layouts = [
   'magic/*/school.json', 'magic/*/spells/*/spell.json',
   'world/world.json', 'world/maps/*/map.json',
   'neutral/units/*/{id}.json', 'neutral/objects/*/{id}.json',
+  'balance/units/*.json', 'mechanics/*.json', 'attributes/*.json',
 ].map(layout => layout.split('/'));
 
 function matches(segment, name, parent) {
@@ -21,6 +23,12 @@ function matches(segment, name, parent) {
   if (segment === '*.json') return /^[a-z0-9-]+\.json$/.test(name);
   if (segment === '{id}.json') return name === `${parent}.json`;
   return segment === name;
+}
+
+export function editableErrors(files) {
+  return Object.entries(files).filter(([path]) => editablePath(path))
+    .flatMap(([path, data]) => validateEditable(path, data)
+      .map(({ field, message }) => ({ path: field ? path + '#' + field : path, message })));
 }
 
 export async function validateContentDirectory(root) {
@@ -72,9 +80,10 @@ export async function validateContentDirectory(root) {
   }
 
   await readDirectory([]);
+  const editable = editableErrors(files);
   const report = validateContent(files);
   const reference = process.env.HUB_REFERENCE_DIR || fileURLToPath(new URL('../../../reverse-engineering/extracted/', import.meta.url));
   const { warnings: training } = await loadCatalog(reference);
   warnings.push(...training);
-  return { errors: [...errors, ...report.errors], warnings: [...warnings, ...report.warnings], validatedFiles: Object.keys(files).length };
+  return { errors: [...errors, ...editable, ...report.errors], warnings: [...warnings, ...report.warnings], validatedFiles: Object.keys(files).length };
 }

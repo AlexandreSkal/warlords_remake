@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 test('Hub icon artwork consists of standalone SVG files with safe drawing elements', () => {
   const root = fileURLToPath(new URL('../public/icons/', import.meta.url));
-  const names = 'home game studio models races buildings units tech-tree ui world tasks feedback playtests assets guide mechanics balance attributes reference collapse'.split(' ');
+  const names = 'home game studio models races buildings units tech-tree ui world tasks feedback changes playtests assets guide mechanics balance attributes reference collapse'.split(' ');
   assert.deepEqual(readdirSync(root).sort(), names.map(name => name + '.svg').sort());
   const result = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', String.raw`
 from pathlib import Path

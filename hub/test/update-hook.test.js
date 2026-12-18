@@ -167,7 +167,7 @@ test('Update launches Codex with scoped tools and logs the pending feedback run'
   assert.equal(config.default_permissions, '"hub"');
   assert.match(config['permissions.hub'], /network=\{enabled=false\}/);
   const writable = [...config['permissions.hub'].matchAll(/"([^"]+)"="write"/g)].map(match => match[1]);
-  assert.deepEqual(writable, ['races', 'world', 'buildings/shared', 'feedback']);
+  assert.deepEqual(writable, ['races', 'world', 'buildings/shared', 'balance', 'mechanics', 'attributes', 'feedback']);
   for (const feature of ['hooks', 'apps', 'plugins', 'multi_agent', 'browser_use', 'computer_use']) {
     assert.ok(values('--disable').includes(feature), feature);
   }
@@ -430,7 +430,7 @@ const codexMissing = spawnSync(codexBin, ['--version']).status !== 0 && 'Codex i
 test('the Codex sandbox confines Update to the design content', { skip: codexMissing, timeout: 30000 }, async t => {
   const root = await mkdtemp(join(tmpdir(), 'warlords-sandbox-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  for (const path of ['races', 'world', 'buildings/shared', 'feedback', 'knowledge']) {
+  for (const path of ['races', 'world', 'buildings/shared', 'mechanics', 'feedback', 'knowledge']) {
     await mkdir(join(root, 'content', path), { recursive: true });
   }
   await writeFile(join(root, 'secret.txt'), 'fixture secret');
@@ -441,7 +441,7 @@ test('the Codex sandbox confines Update to the design content', { skip: codexMis
   ], { encoding: 'utf8' });
 
   assert.equal(run('cat knowledge/note.md').stdout, 'fixture note');
-  for (const path of ['races', 'world', 'buildings/shared', 'feedback']) {
+  for (const path of ['races', 'world', 'buildings/shared', 'mechanics', 'feedback']) {
     assert.equal(run(`echo ok > ${path}/a.json`).status, 0, path);
   }
   assert.equal(await readFile(join(root, 'content/races/a.json'), 'utf8'), 'ok\n');
@@ -450,4 +450,54 @@ test('the Codex sandbox confines Update to the design content', { skip: codexMis
   assert.doesNotMatch(run('cat ../secret.txt').stdout, /fixture secret/);
   assert.notEqual(run('test -e "$HOME/.codex/auth.json"').status, 0);
   assert.notEqual(run('exec 3<>/dev/tcp/127.0.0.1/5173').status, 0);
+});
+
+const mechanicFile = {
+  format: 'warlords-mechanic', version: 1, id: 'conversion', name: 'Conversion',
+  status: 'proposed', summary: 'Heroes convert mines within a radius.',
+};
+
+test('Update includes the content editing rules and batches editable files', { timeout: 10000 }, async t => {
+  const comment = { ...feedbackFixture, target: { path: 'mechanics/conversion.json', field: 'status' } };
+  const { root, server, update } = await startHub(t, [comment], fixtureLauncher);
+  await writeFile(join(root, 'content/AGENTS.md'), '# Content rules\n\nFixture rule: re-read before editing.\n');
+  const launched = once(server, 'message');
+  const result = await (await update()).json();
+  assert.deepEqual(result.pendingIds, [comment.id]);
+  const [{ prompt, args }] = await launched;
+  assert.match(prompt, /<content_editing_rules>\n# Content rules\n\nFixture rule: re-read before editing\.\n\n<\/content_editing_rules>/);
+  const config = args.filter((_, index) => args[index - 1] === '-c').find(entry => entry.startsWith('developer_instructions='));
+  assert.match(JSON.parse(config.slice('developer_instructions='.length)), /fails validation.*pending/i);
+  server.send('finish');
+});
+
+test('a comment whose edit fails validation stays pending after Update', { timeout: 10000 }, async t => {
+  const broken = { ...feedbackFixture, target: { path: 'mechanics/conversion.json', field: 'status' } };
+  const fine = { ...feedbackFixture, id: 'eaca627e-5f71-4508-ba0e-f9b4d7d0ea18',
+    target: { path: 'mechanics/morale.json', field: 'name' } };
+  const { root, server, update } = await startHub(t, [broken, fine], fixtureLauncher);
+  await mkdir(join(root, 'content/mechanics'));
+  await writeFile(join(root, 'content/mechanics/conversion.json'), JSON.stringify(mechanicFile));
+  await writeFile(join(root, 'content/mechanics/morale.json'), JSON.stringify({ ...mechanicFile, id: 'morale' }));
+  const launched = once(server, 'message');
+  const result = await (await update()).json();
+  await launched;
+  // What Codex would do: an invalid edit for one comment, a valid one for the other.
+  await writeFile(join(root, 'content/mechanics/conversion.json'), JSON.stringify({ ...mechanicFile, status: 'done' }));
+  await writeFile(join(root, 'content/mechanics/morale.json'), JSON.stringify({ ...mechanicFile, id: 'morale', name: 'Morale' }));
+  for (const comment of [broken, fine]) {
+    await writeFile(join(root, 'content/feedback', comment.id + '.json'),
+      JSON.stringify({ ...comment, status: 'done', updatedAt: result.timestamp }));
+  }
+  server.send('finish');
+  const report = await validationLog(root, result.logFile, t.signal);
+  assert.deepEqual(report.errors.map(error => error.path), ['mechanics/conversion.json#status']);
+  const feedback = id => readFile(join(root, 'content/feedback', id + '.json'), 'utf8').then(JSON.parse);
+  for (;;) {
+    if ((await feedback(broken.id)).status === 'pending') break;
+    await delay(10, undefined, { signal: t.signal });
+  }
+  assert.equal((await feedback(fine.id)).status, 'done');
+  assert.match(await readFile(join(root, 'hub/logs', result.logFile), 'utf8'),
+    new RegExp('Kept pending because its file fails validation: ' + broken.id));
 });

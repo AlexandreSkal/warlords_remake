@@ -33,7 +33,7 @@ test('the Hub requires an allowed Host before dispatching requests', { timeout: 
   });
 
   for (const host of ['evil.example', '', undefined, '127.0.0.2', 'localhost:bad', 'localhost, hub.test']) {
-    for (const path of ['/', '/api/comparisons', '/missing-route']) {
+    for (const path of ['/', '/api/comparisons', '/api/content-file', '/missing-route']) {
       assert.equal(await status(host, path), 421, `${JSON.stringify(host)} at ${path}`);
     }
   }

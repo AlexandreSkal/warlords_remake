@@ -124,6 +124,42 @@ that the indexed reference comments were created against. Comments without
 a unique stable reference key retain their index and are marked unresolved.
 Changed targets keep their original path and field in `target.legacy`.
 
+## Editing balance, mechanics and attributes
+
+The Hub edits three content folders, one JSON file per item, each with
+`format` and `version` (rules for agents: `../content/AGENTS.md`):
+
+| Folder | Format | Version |
+|---|---|---|
+| `balance/units/<id>.json` | `warlords-balance-unit` | 1 |
+| `mechanics/<id>.json` | `warlords-mechanic` | 1 |
+| `attributes/<id>.json` | `warlords-attribute` | 1 |
+
+The formats live in `public/editable.js`, shared by the server, the browser
+form and the CLI. Unknown fields and versions are rejected. Mechanics carry
+`status`: `proposed`, `accepted`, `implemented` or `verified`. Check one
+file with `node server/schema/cli.js <file>` (paths relative to the current
+directory); `npm run validate-content` checks these folders too.
+
+- `GET /api/content-files?folder=<folder>` lists a folder's files.
+- `GET /api/content-file?path=<path>` returns `path`, `sha256`, `document`
+  and validation `errors`.
+- `POST /api/content-file` takes `{ path, sha256, document }`. `sha256` is
+  the value read, or `null` to create a new file. The server answers 409
+  when the file changed since it was read, checks again right before the
+  atomic rename, and copies the previous file into `backups/` (gitignored;
+  `HUB_BACKUP_DIR` overrides it). The newest 1,000 copies are kept
+  (`HUB_BACKUP_LIMIT`). Invalid documents get 400 with `errors`;
+  bodies over 256 KiB get 413. Only the three folders are writable, and
+  symbolic links in them are refused.
+
+Balance, Mechanics and Attributes list their files and link to
+`/edit/<folder>/<id>`, a generic form that checks a draft while typing and
+keeps it when a save fails. Edits stay uncommitted. **Pending changes**
+(`/production/changes`, `GET /api/pending-changes`) lists the files under
+`content/` that differ from the last commit, with a diff. Comments in
+`content/feedback/` are left to the Feedback inbox.
+
 ## Reference data
 
 The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime.
@@ -271,8 +307,11 @@ comments stay pending for manual review.
 
 Codex runs without the user's configuration, hooks, rules, apps or plugins.
 Its sandbox shows commands only `content/`, the Codex installation and basic
-system files. They can write only to `races/`, `world/`, `buildings/shared/`
-and `feedback/`, and have no network. Web search is disabled. A unit test runs
+system files. They can write only to `races/`, `world/`, `buildings/shared/`,
+`balance/`, `mechanics/`, `attributes/` and `feedback/`, and have no network.
+The prompt includes `content/AGENTS.md`. After the run the Hub validates the
+content; a comment marked done whose balance, mechanics or attributes file
+fails validation is set back to `pending` and noted in the run log. Web search is disabled. A unit test runs
 real commands in this sandbox when Codex is installed, without using tokens.
 
 If Codex has reached its usage limit the run fails, the comments stay pending

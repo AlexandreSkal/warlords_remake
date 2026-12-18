@@ -1,5 +1,5 @@
 import { test as base } from '@playwright/test';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { cp, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,7 +12,10 @@ const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 export const test = base.extend({
   referenceFixture: ['reference', { option: true, scope: 'worker' }],
   comparisonsFixture: [null, { option: true, scope: 'worker' }],
-  hub: [async ({ referenceFixture, comparisonsFixture }, use) => {
+  // Adds editable balance and mechanics files and commits the content folder
+  // to a fresh git repository, so Pending changes has a baseline.
+  editableContent: [false, { option: true, scope: 'worker' }],
+  hub: [async ({ referenceFixture, comparisonsFixture, editableContent }, use) => {
     const root = await mkdtemp(join(tmpdir(), 'warlords-e2e-'));
     let server;
     let exited;
@@ -27,6 +30,14 @@ export const test = base.extend({
         cp(join(hub, path), join(isolatedHub, path), { recursive: true })));
       const content = join(root, 'content');
       const tasks = join(root, 'tasks');
+      if (editableContent) {
+        await cp(join(fixtures, '..', 'fixtures-editable'), content, { recursive: true });
+        const git = (...args) => execFileSync('git', ['-c', 'user.name=e2e', '-c', 'user.email=e2e@example.invalid',
+          '-c', 'commit.gpgsign=false', ...args], { cwd: content, stdio: 'ignore' });
+        git('init', '-q');
+        git('add', '-A');
+        git('commit', '-q', '-m', 'fixture');
+      }
       let taskSymlink = true;
       try {
         await symlink(join(root, 'outside-task.md'), join(tasks, 'T098-link.md'), 'file');
@@ -70,7 +81,7 @@ export const test = base.extend({
         lines.close();
         server.stdout.resume();
       }
-      await use({ baseURL, feedback: join(content, 'feedback'), logs: join(root, 'hub', 'logs'), taskSymlink });
+      await use({ baseURL, content, feedback: join(content, 'feedback'), logs: join(root, 'hub', 'logs'), taskSymlink });
     } finally {
       if (server) {
         server.kill();

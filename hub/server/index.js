@@ -24,6 +24,9 @@ import { decisionsRoute } from './decisions.js';
 import { historyRoute } from './history.js';
 import { loadSearchIndex } from './search-index.js';
 import { rejectUnlistedHost } from './host-check.js';
+import { contentFilesRoute, readContentFile } from './content-files.js';
+import { editablePath } from '../public/editable.js';
+import { pendingChangesRoute } from './pending-changes.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(hub, 'public');
@@ -34,6 +37,7 @@ const knowledge = join(content, 'knowledge');
 const feedback = join(content, 'feedback');
 const reference = resolve(process.env.HUB_REFERENCE_DIR || join(hub, '../reverse-engineering/extracted'));
 const modelRoot = join(content, 'models');
+const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
 const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
@@ -48,7 +52,7 @@ function json(response, status, data) {
   response.end(JSON.stringify(data));
 }
 
-async function body(request) {
+async function body(request, limit = 32_768, tooLarge = 'Comment is too large') {
   if (request.headers['content-type']?.split(';')[0] !== 'application/json') {
     throw Object.assign(new Error('Expected JSON'), { status: 415 });
   }
@@ -56,14 +60,14 @@ async function body(request) {
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > 32_768) {
+    if (size > limit) {
       // Drain the request without retaining its body.
       chunks.length = 0;
     } else {
       chunks.push(chunk);
     }
   }
-  if (size > 32_768) throw Object.assign(new Error('Comment is too large'), { status: 413 });
+  if (size > limit) throw Object.assign(new Error(tooLarge), { status: 413 });
   try {
     return JSON.parse(Buffer.concat(chunks).toString('utf8'));
   } catch {
@@ -99,7 +103,10 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   const data = loadedContent ?? await loadContent(content);
   const hero = /^races\/([a-z0-9-]+)\/hero\.json$/.exec(target.path);
   const owner = hero && data.races.find(race => race.id === hero[1]);
-  const record = Object.values(data).flat().find(item => item.path === target.path) ||
+  const editable = editablePath(target.path) &&
+    await readContentFile(content, target.path).then(file => file.document, () => null);
+  const record = (editable !== null && typeof editable === 'object' ? editable : null) ||
+    Object.values(data).flat().find(item => item.path === target.path) ||
     (owner ? await raceHero(owner) : null);
   if (record) {
     if (target.field === null) return true;
@@ -414,7 +421,9 @@ async function inboxRows(comments) {
   return Promise.all(comments.map(async comment => {
     const { target } = comment;
     const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data, loadRows, loadManual);
-    let targetUrl = buildings.get(target?.path);
+    const editable = editablePath(target?.path);
+    let targetUrl = buildings.get(target?.path) ??
+      (editable ? '/edit/' + target.path.slice(0, -('/' + editable.id + '.json').length) + '/' + editable.id : undefined);
     const record = !orphaned && referenceTarget(target?.path);
     if (record) {
       const { dataset, key } = record;
@@ -449,6 +458,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
   try {
     if (rejectUnlistedHost(request, response, json)) return;
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
+    if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;
     if (request.method === 'GET') {
@@ -513,6 +523,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
       if (pathname === '/api/content') return json(response, 200, await hubContent(searchParams.has('dashboard')));
       if (/^\/api\/tech-tree(?:\/reference)?$/.test(pathname) || (pathname.startsWith('/model-assets/') && buildingAsset.test(pathname.slice('/model-assets/'.length)))) return await techTreeRoute(response, pathname, searchParams, { content, reference, serve, json });
       if (pathname.startsWith('/api/systems/')) return await systemsRoute(response, pathname, { content, reference, json });
+      if (pathname === '/api/pending-changes') return await pendingChangesRoute(response, content, json);
       if (pathname === '/api/changes') return await historyRoute(response, searchParams, content, json);
       if (pathname === '/api/feedback') {
         const comments = await readFeedback(feedback);
