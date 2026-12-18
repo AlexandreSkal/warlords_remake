@@ -1,7 +1,7 @@
 ---
 id: T091
 title: Move mine details from the map into the selection panel
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T091-mine-info-panel
