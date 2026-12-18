@@ -1,8 +1,9 @@
 {
   "id": "message-log",
-  "name": "Message log",
-  "area": "right",
-  "purpose": "Displays recent game messages.",
-  "notes": "Notifications provide context for events on the battlefield.",
-  "draft": true
+  "name": "Message bar",
+  "area": "top",
+  "purpose": "Shows the newest game message.",
+  "notes": "Top centre. Unit ready, under attack, building complete, level reached, research learned, mine taken or lost. Space or a click shows older messages (n of N) and centres on where they happened.",
+  "wbc2": "Message and information bar",
+  "draft": false
 }

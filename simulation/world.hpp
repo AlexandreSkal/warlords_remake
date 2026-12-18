@@ -2166,6 +2166,30 @@ public:
         return mine_target(ids,index,team) && begin(ids,{Command::Raze,nodes[index].location,false,int(index)});
     }
 
+    // Back and forth between where the leader stands and the point, until
+    // another order replaces it (T120).
+    bool patrol(const std::vector<int>& ids, int x, int z, bool column=false) {
+        const auto* leader = ids.empty() ? nullptr : find(ids.front());
+        if (result != "playing" || !leader || leader->type != "unit") return false;
+        const auto home = position(*leader);
+        if (!begin(ids,move_stop(x,z,column))) return false;
+        tours.back().stops.push_back(move_stop(home.x,home.z,column));
+        tours.back().loop = true;
+        return true;
+    }
+
+    // Own units and buildings fall at once; the Hero never (T120). How many fell.
+    int destroy(const std::vector<int>& ids, int team = 1) {
+        std::map<int,int64_t> damage;
+        for (int id : ids)
+            if (const auto* e = find(id); e && e->hp > 0 && e->stats.team == team && !hero(id,team) &&
+                (e->type == "unit" || buildings.contains(id)))
+                damage[id] = e->hp;
+        if (result != "playing" || damage.empty()) return 0;
+        bury(damage);
+        return int(damage.size());
+    }
+
     // The queue_* orders run after the ones these units already have ahead.
     bool queue_move(const std::vector<int>& ids, int x, int z, bool column=false) {
         return enqueue(ids,move_stop(x,z,column));
@@ -2329,6 +2353,7 @@ private:
         std::vector<int> ids;
         std::deque<Stop> stops;
         int waited = 0;
+        bool loop = false; // A patrol: each stop done goes back to the end
         std::vector<nav::Point> places; // Last tick, to notice a blocked group
         Tour(std::vector<int> ids, std::deque<Stop> stops) : ids(std::move(ids)), stops(std::move(stops)) {}
         bool has(int id) const { return std::find(ids.begin(),ids.end(),id) != ids.end(); }
@@ -2529,6 +2554,7 @@ private:
             else if (!finished(tour)) ready.clear();
             if (!ready.empty()) {
                 tour.waited = 0;
+                if (tour.loop) tour.stops.push_back(tour.stops.front());
                 tour.stops.pop_front();
                 // A fenced-in member would spoil the plan, so then only the rest go.
                 // With nobody able to go, the next tick skips the command.

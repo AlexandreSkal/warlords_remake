@@ -39,10 +39,10 @@ function wireframe(records) {
 
 export default async function render() {
   heading('UI');
-  main.append(el('p', {}, link('Layout proposal', '/game/ui/layout'), ' · where each HUD region sits at 1920x1080 and 1280x720 (T117).'));
+  main.append(el('p', {}, link('Classic UI layout', '/game/ui/layout'), ' · where each HUD region sits at 1920x1080 and 1280x720, the keys and in-game captures (T120).'));
   const { ui = [] } = await api('/api/content');
   if (!ui.length) return main.append(empty('No interface designs yet.'));
-  main.append(el('p', {}, 'Draft HUD layout · 16:9 schematic. Select an area to inspect its record.'),
+  main.append(el('p', {}, 'HUD components · 16:9 schematic. Select an area to inspect its record.'),
     wireframe(ui), ...ui.map(item => el('article', { id: item.id, class: 'panel', tabindex: -1 },
       el('div', { class: 'section-heading' }, el('h2', {}, item.name), commentButton(item.path, null, item.path)),
       el('small', {}, (item.draft ? 'Draft · ' : '') + item.area),

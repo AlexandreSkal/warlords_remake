@@ -159,7 +159,48 @@ static void flags_anywhere_are_safe() {
     assert(w.rally(1,99000,0) && (*w.sites().at(1).rally == nav::Point{nav::east,0}));
 }
 
+// T120: P sends a group back and forth until another order replaces it.
+static bool reach(World& w, int id, nav::Point p, int ticks) {
+    for (int i=0; i<ticks; ++i) {
+        if (at(w,id,p,60)) return true;
+        w.step();
+    }
+    return at(w,id,p,60);
+}
+
+static void patrols_go_back_and_forth() {
+    World w;
+    w.schedule(1,{1,"unit",0,0});
+    w.step();
+    assert(!w.patrol({},600,0) && !w.patrol({9},600,0));
+    assert(w.patrol({1},600,0));
+    assert((w.waypoints(1) == Points{{600,0},{0,0}}));
+    assert(reach(w,1,{600,0},80));
+    assert(reach(w,1,{0,0},80));
+    assert(reach(w,1,{600,0},80));
+    assert(w.move_group({1},0,600));
+    assert(reach(w,1,{0,600},80));
+    run(w,80);
+    assert(at(w,1,{0,600}) && w.waypoints(1).empty());
+}
+
+// T120: Ctrl+D destroys own units and buildings, never the Hero or the enemy's.
+static void own_units_and_buildings_are_destroyed() {
+    World w;
+    w.schedule(1,{1,"unit",0,0});
+    auto hero = human_stats(Role::Hero);
+    w.schedule(1,{2,"unit",0,4,hero});
+    w.schedule(1,{3,"barracks",8,0,{1}});
+    w.schedule(1,{4,"unit",-8,0,{2}});
+    w.step();
+    assert(w.destroy({2}) == 0 && w.destroy({4}) == 0 && w.destroy({99}) == 0);
+    assert(w.destroy({1,2,3}) == 2);
+    assert(!unit(w,1) && unit(w,2) && !unit(w,3) && unit(w,4) && !w.sites().contains(3));
+}
+
 int main() {
+    patrols_go_back_and_forth();
+    own_units_and_buildings_are_destroyed();
     recruits_walk_to_the_flag();
     peasants_gather_at_a_flagged_deposit();
     flags_anywhere_are_safe();

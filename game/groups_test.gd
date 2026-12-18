@@ -1,6 +1,8 @@
 extends SceneTree
 
 const Scenes = preload("res://test_scenes.gd")
+const UI = preload("res://ui_helpers.gd")
+const Style = preload("res://classic_style.gd")
 
 var scene
 
@@ -65,7 +67,7 @@ func keys_save_and_recall():
 	key(KEY_1)
 	assert(selection() == [1])
 	assert(scene.actors.get_node("1/Selected").visible and not scene.actors.get_node("2/Selected").visible)
-	assert(scene.economy.palette.visible)
+	assert(scene.economy.commands.Build.visible)
 	key(KEY_0)
 	assert(selection() == [2])
 	# Shift adds to a group. An empty group leaves the selection alone.
@@ -94,18 +96,20 @@ func buildings_join_groups():
 	# A recalled Palace takes its own commands.
 	key(KEY_3)
 	key(KEY_1)
-	assert(scene.economy.focus == 6 and scene.economy.upgrade_button.visible)
-	key(KEY_F2) # F1 trains a Peasant, F2 upgrades (T104)
+	assert(scene.economy.focus == 6 and scene.economy.commands.Upgrade.visible)
+	key(KEY_U) # U upgrades (T120)
 	scene.advance(8050000)
 	assert(scene.sim.level() == 2)
-	# Digits always recall, at a barracks too; F1 recruits there (T104).
+	# Digits always recall, at a barracks too; K then P recruits there (T120).
 	key(KEY_2)
 	assert(scene.economy.focus == 8 and scene.sim.sites()[8][1] == 0)
 	key(KEY_1)
 	assert(scene.economy.focus == 6 and scene.sim.sites()[8][1] == 0)
 	key(KEY_2)
-	key(KEY_F1)
+	key(KEY_K)
+	key(KEY_P)
 	assert(scene.economy.focus == 8 and scene.sim.sites()[8][1] == 1)
+	key(KEY_ESCAPE)
 	key(KEY_3)
 	assert(selection() == [2] and scene.economy.focus == 0)
 
@@ -150,10 +154,12 @@ func bar_shows_groups():
 	var shown = bar.get_children().filter(func(button): return button.visible)
 	assert(shown.map(func(button): return button.text) == ["1  ×2","3  ×1"])
 	assert(shown[1].button_pressed and not shown[0].button_pressed)
-	# Clicking recalls without disturbing the battlefield behind it.
-	var point = shown[0].get_global_rect().get_center()
+	# Clicking recalls without disturbing the battlefield behind it. The bar
+	# sits just above the bottom left block (T120).
+	var point = UI.centre(shown[0])
 	assert(root.get_visible_rect().has_point(point))
-	assert(not scene.economy.dock.get_parent().get_global_rect().has_point(point))
+	var block = Style.screen_rect(scene.economy.region("block"))
+	assert(not block.has_point(point) and point.y < block.position.y and point.x < block.end.x)
 	click(point)
 	assert(selection() == [1,2] and not scene.dragging)
 	# Casualties leave their groups. An empty group leaves the bar.
@@ -186,7 +192,7 @@ func idle_peasants_are_found(by_mouse):
 	assert(button.is_visible_in_tree() and button.text.contains("2"))
 	var next = func():
 		if by_mouse:
-			click(button.get_global_rect().get_center())
+			click(UI.centre(button))
 		else:
 			key(KEY_PERIOD)
 	scene.camera.position = scene.home + Vector3(20,0,10)
@@ -211,7 +217,7 @@ func minimap_takes_orders():
 	var minimap = scene.economy.get_node("Minimap")
 	var camera_before = scene.camera.position
 	var knight = scene.actors.get_node("2")
-	var goal = minimap.global_position + minimap.size * Vector2(0.75,0.5)
+	var goal = Style.screen_rect(minimap).position + Style.screen_rect(minimap).size * Vector2(0.75,0.5)
 	click(goal,MOUSE_BUTTON_RIGHT)
 	scene.advance(500000)
 	assert(knight.position == Vector3(0,0,3))
@@ -226,7 +232,8 @@ func recall_ends_placement():
 	pick(2)
 	key(KEY_1,true)
 	pick(1)
-	key(KEY_F2) # F1 Palace, F2 Barracks
+	key(KEY_B)
+	key(KEY_B) # B opens the buildings; b is the Barracks card
 	assert(scene.economy.placing == "barracks")
 	key(KEY_1)
 	assert(scene.economy.placing == "" and not scene.economy.ghost.visible)

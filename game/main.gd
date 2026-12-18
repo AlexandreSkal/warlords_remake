@@ -58,12 +58,13 @@ func _ready():
 	add_child(economy)
 	match_ui.name = "Match"
 	add_child(match_ui)
+	economy.attach_clock(match_ui)
 	menu.battlefield = self
 	add_child(menu)
 	var banner = CanvasLayer.new()
 	banner.layer = 10
 	build_warning.visible = false
-	build_warning.position = Vector2(12, 40)
+	build_warning.position = Vector2(12, 96) # Under the top bar
 	build_warning.add_theme_color_override("font_color", Color(1, 0.35, 0.3))
 	build_warning.add_theme_font_size_override("font_size", 18)
 	banner.add_child(build_warning)
@@ -331,9 +332,9 @@ func march(target: Vector3, queued := false):
 func _unhandled_input(event):
 	if menu.visible:
 		return
-	# Esc cancels placement or targeting first, then opens the menu (T119).
+	# Esc closes a dialog or cancels placement or targeting first, then opens the menu (T119).
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE \
-			and economy.placing.is_empty() and not economy.targeting_mine and not economy.targeting_repair:
+			and not economy.busy():
 		get_viewport().set_input_as_handled()
 		menu.open()
 		return
@@ -405,10 +406,10 @@ func select(units: Array):
 	for actor in selected:
 		actor.get_node("Selected").visible = true
 	economy.focus = 0
-	economy.page = 0
+	economy.close_dialog()
 	var names: Array[String] = []
 	for actor in selected:
 		names.append(actor.get_meta("role"))
 	var label = names[0] if names.size() == 1 else "%d selected" % names.size()
-	economy.status.text = label + ("  ·  Convert mines" if economy.hero() else "  ·  Mine or build" if economy.builder() else "  ·  Military")
+	economy.status.text = label + ("  ·  Ctrl+C converts mines  ·  B builds" if economy.hero() else "  ·  Mine or build: B, W" if economy.builder() else "  ·  A attack, G guard, P patrol")
 	economy.update_sites()

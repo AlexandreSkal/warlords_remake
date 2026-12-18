@@ -186,9 +186,9 @@ func depleted_mine():
 	for node in scene.economy.deposits:
 		assert(node.find_children("*","Label3D").is_empty())
 	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(Vector3(0,0.4,0)))
-	assert(scene.economy.dock.heading.text == "Gold mine  Lv 1")
-	assert(scene.economy.dock.details.text.contains("Run dry") and scene.economy.dock.details.text.contains("Yours"))
-	assert(not scene.economy.dock.life.visible)
+	assert(scene.economy.panel.heading.text == "Gold mine  Lv 1")
+	assert(scene.economy.panel.details.text.contains("Run dry") and scene.economy.panel.details.text.contains("Yours"))
+	assert(not scene.economy.panel.life.visible)
 	assert(scene.get_node("Economy/Minimap").markers().any(func(mark): return mark.kind == "deposit"))
 
 func rebuilding_under_fog():
@@ -203,7 +203,7 @@ func rebuilding_under_fog():
 	scene.advance(50000)
 	assert(scene.economy.mine_text(0).contains("Rebuilding") and not scene.economy.mine_text(0).contains(" s"))
 	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(Vector3(0,0.4,0)))
-	assert(scene.economy.dock.details.text.contains("Rebuilding") and not scene.economy.dock.details.text.contains("240"))
+	assert(scene.economy.panel.details.text.contains("Rebuilding") and not scene.economy.panel.details.text.contains("240"))
 	scene.select([scene.actors.get_node("2")])
 	var point = scene.camera.unproject_position(Vector3(0,0.4,0))
 	click(MOUSE_BUTTON_RIGHT,point)
@@ -219,6 +219,6 @@ func rebuilding_under_fog():
 	# Under fog the panel shows the remembered mine, marked as last seen.
 	scene.select([])
 	click(MOUSE_BUTTON_LEFT,point)
-	assert(scene.economy.dock.details.text.begins_with("Last seen") and scene.economy.dock.details.text.contains("Rebuilding"))
+	assert(scene.economy.panel.details.text.begins_with("Last seen") and scene.economy.panel.details.text.contains("Rebuilding"))
 	march(-3,0,10)
 	assert(not scene.economy.mine_text(0).contains("Rebuilding") and scene.sim.convert(2,0))

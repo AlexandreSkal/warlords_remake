@@ -19,11 +19,8 @@ void fragment() {
 func _ready():
 	name = "Minimap"
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	offset_left = -158
-	offset_right = -14
-	offset_top = 62
-	offset_bottom = 206
+	# The Classic UI places it in its frame at the bottom right (T120).
+	size = Vector2(256,256)
 	tooltip_text = "Click to move the camera\nRight-click to move the selection"
 	var ground = ColorRect.new()
 	ground.name = "Ground"

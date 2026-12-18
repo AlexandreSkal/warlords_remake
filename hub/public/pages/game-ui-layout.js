@@ -71,11 +71,12 @@ function regionArticle(region, resolutions) {
     el('p', {}, el('strong', {}, 'Why: '), region.compare.why));
 }
 
-function compareTable(layout) {
+function compareTable(layout, approved) {
   const [first] = layout.resolutions;
+  const [before, after] = approved ? ['Before ' + layout.task, 'Classic UI'] : ['Current Warlords', 'proposal'];
   return el('div', { class: 'ui-table-wrap' }, el('table', { class: 'layout-compare' },
-    el('caption', {}, 'Current Warlords, proposal, WBC2 and AoE2'),
-    el('thead', {}, el('tr', {}, ['Region', 'Current Warlords', 'Proposal (' + first.id + ')', 'WBC2', 'AoE2', 'Why']
+    el('caption', {}, `${before}, ${after}, WBC2 and AoE2`),
+    el('thead', {}, el('tr', {}, ['Region', before, (approved ? 'Classic UI' : 'Proposal') + ' (' + first.id + ')', 'WBC2', 'AoE2', 'Why']
       .map(text => el('th', { scope: 'col' }, text)))),
     el('tbody', {}, layout.regions.map(region => el('tr', {},
       el('th', { scope: 'row' }, link(region.name, '#region-' + region.id)),
@@ -104,12 +105,30 @@ function currentSection(current) {
     el('h3', {}, 'Missing today'), el('ul', {}, current.missing.map(text => el('li', {}, text))));
 }
 
+function keyTable(rows) {
+  return el('section', { class: 'panel', 'aria-labelledby': 'keys' },
+    el('h2', { id: 'keys' }, 'Keys'),
+    el('div', { class: 'ui-table-wrap' }, el('table', {},
+      el('caption', {}, 'Keys'),
+      el('thead', {}, el('tr', {}, ['Key', 'Action', 'Where'].map(text => el('th', { scope: 'col' }, text)))),
+      el('tbody', {}, rows.map(({ key, action, where }) => el('tr', {},
+        el('th', { scope: 'row' }, el('kbd', {}, key)), el('td', {}, action), el('td', {}, where)))))));
+}
+
+function screenshots(shots) {
+  return el('section', { class: 'panel', 'aria-labelledby': 'shots' },
+    el('h2', { id: 'shots' }, 'In game'),
+    el('p', {}, 'Captured by game/capture_hud.gd under a headless gamescope.'),
+    el('div', { class: 'ui-compare' }, shots.map(({ src, alt, width, height }) =>
+      el('figure', {}, el('img', { src, alt, width, height, class: 'layout-shot' }), el('figcaption', {}, alt)))));
+}
+
 export default async function gameUiLayout() {
   main.append(link('UI', '/game/ui'));
-  heading('UI layout proposal');
   const { layout, errors } = await api('/api/ui/layout');
-  if (!layout) return main.append(empty('No layout proposal yet. Add content/ui/layout.json.'));
-  const approved = layout.status === 'approved';
+  const approved = layout?.status === 'approved';
+  heading(!layout || approved ? 'Classic UI layout' : 'UI layout proposal');
+  if (!layout) return main.append(empty('No layout yet. Add content/ui/layout.json.'));
   main.append(el('p', { role: 'status', class: approved ? '' : 'draft' }, approved
     ? 'Approved by the owner (' + layout.task + ').'
     : 'Proposal (' + layout.task + ') · waiting for owner approval before it is built in Godot.'));
@@ -120,23 +139,28 @@ export default async function gameUiLayout() {
   main.append(el('p', {}, layout.summary),
     el('nav', { 'aria-label': 'Sections' }, el('ul', {},
       el('li', {}, link('Wireframes', '#wireframes')), el('li', {}, link('Regions', '#regions')),
-      el('li', {}, link('Side by side', '#compare')), el('li', {}, link('Current game', '#current')),
+      ...(layout.keyTable ? [el('li', {}, link('Keys', '#keys'))] : []),
+      ...(layout.screenshots ? [el('li', {}, link('In game', '#shots'))] : []),
+      el('li', {}, link('Side by side', '#compare')),
+      ...(layout.current ? [el('li', {}, link('Current game', '#current'))] : []),
       el('li', {}, link('Open questions', '#questions')))),
     el('section', { class: 'panel', 'aria-labelledby': 'wireframes' },
       el('h2', { id: 'wireframes' }, 'Wireframes'),
       el('p', {}, 'Select a region to read its contents, keys and references.'),
       layout.resolutions.map(screen => el('figure', { 'aria-label': 'Wireframe at ' + screen.id },
         wireframe(screen, layout.regions.map(region => ({ ...region, box: region.boxes[screen.id] })),
-          { label: 'Proposed HUD at ' + screen.id }),
+          { label: (approved ? 'HUD at ' : 'Proposed HUD at ') + screen.id }),
         el('figcaption', {}, screen.id + ' · ' + layout.regions.length + ' regions')))),
     el('section', { 'aria-labelledby': 'regions' },
       el('h2', { id: 'regions' }, 'Regions'),
       layout.regions.map(region => regionArticle(region, layout.resolutions))),
+    ...(layout.keyTable ? [keyTable(layout.keyTable)] : []),
+    ...(layout.screenshots ? [screenshots(layout.screenshots)] : []),
     el('section', { class: 'panel', 'aria-labelledby': 'compare' },
       el('h2', { id: 'compare' }, 'Side by side'),
       el('p', {}, 'Reference pages: ', link('WBC2 user interface', '/reference/ui'), ' · ',
         link('AoE2 user interface', '/reference/aoe2/ui')),
-      compareTable(layout)),
+      compareTable(layout, approved)),
     ...(layout.current ? [currentSection(layout.current)] : []),
     el('section', { class: 'panel', 'aria-labelledby': 'questions' },
       el('h2', { id: 'questions' }, 'Open questions'),

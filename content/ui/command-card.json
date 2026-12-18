@@ -1,8 +1,9 @@
 {
   "id": "command-card",
-  "name": "Command card",
-  "area": "bottom",
-  "purpose": "Lists actions for the current selection.",
-  "notes": "The available actions depend on the selected unit or building.",
-  "draft": true
+  "name": "Command grid",
+  "area": "corner-bottom-left",
+  "purpose": "Runs the commands of the selection: 3x3 round buttons with letter hotkeys.",
+  "notes": "Right of the selection panel in the bottom-left block. Buildings, walls, production and spells open a card dialog above the block (B, W, K, S). Keys in ui/layout.json.",
+  "wbc2": "Command buttons",
+  "draft": false
 }

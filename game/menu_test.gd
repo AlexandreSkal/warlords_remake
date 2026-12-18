@@ -22,7 +22,17 @@ func _initialize():
 	assert(not menu.visible)
 	# Placement first: Esc cancels it, the next Esc opens the menu.
 	scene.select([scene.actors.get_node("1")])
-	UI.key(root, KEY_F1)
+	# A card dialog first (T120): Esc closes it, not the menu.
+	UI.key(root, KEY_B)
+	assert(scene.economy.dialog.visible)
+	UI.key(root, KEY_ESCAPE)
+	assert(not scene.economy.dialog.visible and not menu.visible)
+	# Its close button too.
+	UI.key(root, KEY_B)
+	await UI.click(root, scene.economy.dialog.close_button)
+	assert(not scene.economy.dialog.visible and not menu.visible)
+	UI.key(root, KEY_B)
+	UI.key(root, KEY_P)
 	assert(scene.economy.placing == "palace")
 	UI.key(root, KEY_ESCAPE)
 	assert(scene.economy.placing == "" and not menu.visible)
