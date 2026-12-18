@@ -1,7 +1,7 @@
 ---
 id: T113
 title: Unlimited recruit queue and repeating production cycles
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T113-production-queue
@@ -103,3 +103,5 @@ Critic checklists (gameplay, UI): no blocking point found; the upgrade/research
 wait above and full refund on removal are design choices for the owner.
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran.
