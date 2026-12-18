@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { el, main, empty } from '../dom.js';
+import { el, link, main, empty } from '../dom.js';
 import { heading } from '../components/page.js';
 import { commentButton } from '../components/comments.js';
 
@@ -39,6 +39,7 @@ function wireframe(records) {
 
 export default async function render() {
   heading('UI');
+  main.append(el('p', {}, link('Layout proposal', '/game/ui/layout'), ' · where each HUD region sits at 1920x1080 and 1280x720 (T117).'));
   const { ui = [] } = await api('/api/content');
   if (!ui.length) return main.append(empty('No interface designs yet.'));
   main.append(el('p', {}, 'Draft HUD layout · 16:9 schematic. Select an area to inspect its record.'),

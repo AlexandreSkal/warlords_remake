@@ -1,0 +1,293 @@
+{
+  "format": "warlords-ui-layout",
+  "version": 1,
+  "status": "proposal",
+  "task": "T117",
+  "summary": "A thin top bar for the economy and the clock, a message log on the left edge, and one bottom band read left to right: where (minimap), who leads (hero), what is selected (selection), what it makes (queue), what it can do (commands). The battlefield keeps the middle of the screen; the band takes 24% of the height at 1920x1080 and 28% at 1280x720.",
+  "resolutions": [
+    { "id": "1920x1080", "width": 1920, "height": 1080 },
+    { "id": "1280x720", "width": 1280, "height": 720 }
+  ],
+  "regions": [
+    {
+      "id": "resource-bar",
+      "name": "Resource bar",
+      "boxes": { "1920x1080": [0, 0, 760, 44], "1280x720": [0, 0, 520, 32] },
+      "contents": ["Race crest", "Gold, metal, stone and crystal with income per minute on hover", "Army count: units now; army points used / cap once the simulation has a cap"],
+      "interactions": ["Hover a resource for income and gatherers", "Click a resource to select its gatherers (later)"],
+      "keys": [],
+      "wbc2": { "screen": "hud-hero", "region": "resources" },
+      "aoe2": { "screen": "hud", "region": "resources" },
+      "compare": {
+        "current": "Top left panel: HUMANS and four counters; no army count.",
+        "wbc2": "Short counter top right; army size apart, top left.",
+        "aoe2": "Four resources with gatherer counts top left, population beside them.",
+        "why": "Top left is where both references and the current game put it. The army count joins the resources so all spending limits read in one line."
+      }
+    },
+    {
+      "id": "idle-peasant",
+      "short": "Idle",
+      "name": "Idle peasant button",
+      "boxes": { "1920x1080": [768, 0, 120, 44], "1280x720": [528, 0, 96, 32] },
+      "contents": ["Peasant icon", "Number of idle Peasants"],
+      "interactions": ["Click selects and centres the next idle Peasant", "Hidden when none is idle"],
+      "keys": [".: select the next idle Peasant"],
+      "wbc2": null,
+      "aoe2": { "screen": "hud", "region": "idle-villager" },
+      "compare": {
+        "current": "Inside the resource panel: '. Idle 1'.",
+        "wbc2": "No button; '.' selects the next idle builder.",
+        "aoe2": "Idle villager button right of the population.",
+        "why": "Kept beside the resources, as in AoE2 and today, but as its own button so it can blink when a Peasant goes idle."
+      }
+    },
+    {
+      "id": "day-night",
+      "short": "Day/night",
+      "name": "Day/night and match clock",
+      "boxes": { "1920x1080": [1608, 0, 232, 64], "1280x720": [1056, 0, 176, 48] },
+      "contents": ["Sun or moon icon", "Time to the next change (Day · night in 7:55)", "Match notice (Enemy attacks in 55s) on the second line, only when one exists"],
+      "interactions": ["Hover for the day and night rules"],
+      "keys": [],
+      "wbc2": null,
+      "aoe2": { "screen": "hud", "region": "age" },
+      "compare": {
+        "current": "Two labels top right; the day/night label overlaps the minimap.",
+        "wbc2": "No day/night clock on the HUD.",
+        "aoe2": "Age and age-up progress in a top-centre badge.",
+        "why": "Top right is free once the minimap moves down. One badge for time-related state, the way AoE2 shows the age."
+      }
+    },
+    {
+      "id": "menu",
+      "name": "Game menu button",
+      "short": "Menu",
+      "boxes": { "1920x1080": [1848, 0, 72, 44], "1280x720": [1236, 0, 44, 32] },
+      "contents": ["Menu icon", "Opens: pause, keys, options, restart, quit"],
+      "interactions": ["Click opens the menu and pauses a single-player match"],
+      "keys": ["Esc: cancel the current placement or target first, otherwise open the menu", "F10: open the menu"],
+      "wbc2": { "screen": "game-menu", "region": "frame" },
+      "aoe2": { "screen": "hud", "region": "menu" },
+      "compare": {
+        "current": "None: Esc cancels placement; Enter or Space resets the match.",
+        "wbc2": "No button; a key opens a framed menu in the middle of the screen.",
+        "aoe2": "Six menu buttons top right.",
+        "why": "One small button in the AoE2 corner is enough; Esc keeps today's cancel and opens the menu only when nothing is pending."
+      }
+    },
+    {
+      "id": "build-warning",
+      "short": "Build warning",
+      "name": "Build-warning banner",
+      "boxes": { "1920x1080": [660, 52, 600, 48], "1280x720": [440, 40, 400, 40] },
+      "contents": ["Out-of-date build: changed file count and the first three paths", "Later: other blocking notices (game paused, desync)"],
+      "interactions": ["Click to copy the rebuild command", "Stays until the game restarts"],
+      "keys": [],
+      "wbc2": null,
+      "aoe2": { "screen": "hud", "region": "game-notification" },
+      "compare": {
+        "current": "Red text at (12, 40) on its own layer; it covers the resource panel.",
+        "wbc2": "None.",
+        "aoe2": "Game notification banner at the top centre.",
+        "why": "A developer warning must be seen but must not hide the resources: the top centre is empty and is where AoE2 puts banners."
+      }
+    },
+    {
+      "id": "message-log",
+      "name": "Message log",
+      "boxes": { "1920x1080": [8, 52, 520, 240], "1280x720": [6, 40, 360, 160] },
+      "contents": ["Last 6 events, newest at the bottom, fading after 10 s", "Colours: alert red (attack, refused build), gold (done: unit ready, research), white (info)", "Build refusals (T112) stay in the log after the cursor moves"],
+      "interactions": ["Click a message to jump the camera to its place", "Hover keeps it from fading", "Clicks pass through empty space to the map"],
+      "keys": ["Space: jump to the last message, again for older ones (Space resets the match today; see the questions)"],
+      "wbc2": { "screen": "hud-hero", "region": "message-bar" },
+      "aoe2": { "screen": "hud", "region": "notifications" },
+      "compare": {
+        "current": "None: one status line inside the bottom dock, overwritten by every action.",
+        "wbc2": "One message bar at the top centre; Space cycles older messages.",
+        "aoe2": "Event and chat log on the left edge.",
+        "why": "AoE2's place keeps the top centre for banners; WBC2's Space key gives a fast jump. A log keeps refusals readable after the next action."
+      }
+    },
+    {
+      "id": "status-line",
+      "short": "Status line",
+      "name": "Status line and build refusals",
+      "boxes": { "1920x1080": [456, 776, 700, 32], "1280x720": [338, 502, 442, 26] },
+      "contents": ["Hint for the current mode (placing, repair, target)", "Why a red ghost is refused (T112): Not enough gold, Too close to a mine, Tower limit reached", "Hover help for the button under the cursor"],
+      "interactions": ["Read only; text changes with the cursor", "Refusals are also copied to the message log when a click is refused"],
+      "keys": [],
+      "wbc2": { "screen": "message-bar", "region": "details" },
+      "aoe2": null,
+      "compare": {
+        "current": "Last line of the bottom dock (Line · Right-click ground to move).",
+        "wbc2": "Detail lines of the top message bar.",
+        "aoe2": "Tooltips over the command grid; no fixed line.",
+        "why": "The eye is on the ghost and the commands while placing, so the reason sits just above the selection panel, not at the top."
+      }
+    },
+    {
+      "id": "control-groups",
+      "short": "Control groups",
+      "name": "Control groups bar",
+      "boxes": { "1920x1080": [456, 812, 700, 32], "1280x720": [338, 532, 442, 24] },
+      "contents": ["Ten tabs 1-9 and 0: key, icon of the main type, count", "Empty groups hidden"],
+      "interactions": ["Click selects the group; double-click centres", "Ctrl+click saves the selection to it; Shift+click adds to it"],
+      "keys": ["0-9: select", "Ctrl+0-9: save", "Shift+0-9: add", "Same key twice: centre"],
+      "wbc2": null,
+      "aoe2": null,
+      "compare": {
+        "current": "Buttons above the dock at the bottom left, moved by hand when the dock grows.",
+        "wbc2": "No bar; groups only by key.",
+        "aoe2": "No bar; groups only by key.",
+        "why": "Neither reference shows groups. A fixed strip above the selection (as in StarCraft II) shows them without moving when the panel changes."
+      }
+    },
+    {
+      "id": "minimap",
+      "name": "Minimap",
+      "boxes": { "1920x1080": [0, 820, 260, 260], "1280x720": [0, 544, 176, 176] },
+      "contents": ["Terrain, fog, units by team colour, mines by owner", "Camera frame", "Pings for attacks and messages"],
+      "interactions": ["Left click or drag moves the camera", "Right click orders the selection there; Shift queues it"],
+      "keys": [],
+      "wbc2": { "screen": "hud-hero", "region": "minimap" },
+      "aoe2": { "screen": "hud", "region": "minimap" },
+      "compare": {
+        "current": "144 px square top right under the clock, overlapping it.",
+        "wbc2": "128 px square, bottom left of centre.",
+        "aoe2": "Wide diamond bottom right with four mode buttons.",
+        "why": "Square as in WBC2 since the map is square. Bottom left puts it on the band and far from the commands, so the right hand stays on the grid."
+      }
+    },
+    {
+      "id": "hero-panel",
+      "name": "Hero panel",
+      "boxes": { "1920x1080": [268, 848, 180, 232], "1280x720": [182, 560, 150, 160] },
+      "contents": ["Hero portrait", "Name and level, XP bar", "Health and mana bars", "Spell cooldowns and effects as small icons", "Dead: respawn timer"],
+      "interactions": ["Click selects the Hero, double-click centres", "Right click opens the hero sheet (attributes, items) later"],
+      "keys": ["H: select the Hero, again to centre"],
+      "wbc2": { "screen": "hud-hero", "region": "portrait" },
+      "aoe2": null,
+      "compare": {
+        "current": "None: the Hero shows only when selected, in the dock.",
+        "wbc2": "Large hero portrait beside the selection panel, always shown.",
+        "aoe2": "No heroes; the portrait is inside the selection panel.",
+        "why": "Heroes are the core of Warlords as in WBC2: always visible, next to the selection so a glance covers both."
+      }
+    },
+    {
+      "id": "selection-panel",
+      "name": "Selection panel",
+      "boxes": { "1920x1080": [456, 848, 700, 232], "1280x720": [338, 560, 442, 160] },
+      "contents": ["See the four states below"],
+      "interactions": ["Click a portrait selects only that unit; Shift+click removes it; Ctrl+click keeps its type", "Hover a stat for its full value"],
+      "keys": ["Ctrl+Tab: next type in a mixed group"],
+      "states": [
+        { "id": "single", "name": "Single unit", "contents": ["Portrait, name, level", "Health bar and numbers", "Attack, armour, speed, range", "Stance (Aggressive or Defensive) and formation"] },
+        { "id": "group", "name": "Group of one type", "contents": ["Grid of up to 24 small portraits with health bars", "Count and type", "Shared stats"] },
+        { "id": "building", "name": "Building", "contents": ["Picture, name, level", "Health or construction progress", "Garrison seats (Unload)", "Upgrade state; the queue sits to the right"] },
+        { "id": "mixed", "name": "Mixed group", "contents": ["Portraits sorted by type, the active type framed", "Type tabs with counts", "The command grid lists every type's actions, grouped by type (T104)"] }
+      ],
+      "wbc2": { "screen": "hud-hero", "region": "info" },
+      "aoe2": { "screen": "hud", "region": "selection" },
+      "compare": {
+        "current": "Crest, heading, one detail line and a health bar inside the dock; groups show only a count.",
+        "wbc2": "Selection panel centre bottom; groups as a row of small portraits.",
+        "aoe2": "Selection panel centre bottom; groups as a grid of up to 21 buttons.",
+        "why": "Both references agree on centre bottom. AoE2's grid scales to big armies better than WBC2's row."
+      }
+    },
+    {
+      "id": "production-queue",
+      "name": "Production queue",
+      "boxes": { "1920x1080": [1164, 848, 300, 232], "1280x720": [786, 560, 196, 160] },
+      "contents": ["Building: unit in progress with a progress bar, then queued icons with counts", "Repeat cycle (T113): the marked types in order (White, Red, Black) with a loop arrow", "Research and upgrade in progress", "Unit: its Shift order queue (T104)"],
+      "interactions": ["Right click a queued icon cancels one with a refund, as in WBC2", "Click the repeat icon on a type toggles it", "Right click on the map sets the rally point"],
+      "keys": ["Ctrl+F-key: toggle repeat on that unit"],
+      "wbc2": { "screen": "hud-production-queue", "region": "queue" },
+      "aoe2": { "screen": "hud", "region": "queue" },
+      "compare": {
+        "current": "Text on the building in the world: '3 queued · 40%'.",
+        "wbc2": "Queue inside the selection panel with a continuous-production toggle.",
+        "aoe2": "Queue inside the selection panel.",
+        "why": "Both references show the queue in the panel. A fixed slot beside the selection keeps the panel from reflowing and has room for the repeat cycle."
+      }
+    },
+    {
+      "id": "command-grid",
+      "name": "Command grid",
+      "boxes": { "1920x1080": [1472, 848, 448, 232], "1280x720": [988, 560, 292, 160] },
+      "contents": ["Five columns: F1-F5, then F6-F9 and the Tab page tile (Page 1/2)", "Each button: icon, F-key, cost or lock reason", "Bottom row: T Attack mine, G Aggressive, F Defensive, L Line, C Column"],
+      "interactions": ["Click runs the action; Shift+click queues it", "Disabled buttons say why on hover and in the status line"],
+      "keys": ["F1-F9: the actions on the shown page", "Tab: next page", "Shift+F-key: queue the action", "T G F L C: attack mine, stances, formations"],
+      "wbc2": { "screen": "hud-hero", "region": "commands" },
+      "aoe2": { "screen": "hud", "region": "commands" },
+      "compare": {
+        "current": "Five-column grid with F1-F9 and Tab Page 1/2 plus a tactics row, inside the dock.",
+        "wbc2": "A 3x3-like block right of centre; builds in a dialog.",
+        "aoe2": "A 5x3 grid bottom left.",
+        "why": "Keep today's five columns and keys (T104 muscle memory, AoE2's width). Bottom right keeps it far from the minimap and next to the queue it feeds."
+      }
+    }
+  ],
+  "current": {
+    "screen": { "id": "960x540", "width": 960, "height": 540 },
+    "captured": "Godot capture of game/ at 63beb1c (panel_test.gd and daynight_test.gd with --capture), 2026-12-18",
+    "screenshots": [
+      { "src": "/ui-assets/current-selection.png", "alt": "Current game: two units selected, command grid with F1-F9 and Tab Page 1/2" },
+      { "src": "/ui-assets/current-night.png", "alt": "Current game at night: nothing selected, day/night label over the minimap" }
+    ],
+    "regions": [
+      { "id": "resources", "name": "Resource panel", "box": [14, 14, 582, 48], "source": "game/economy.gd panel()", "notes": "HUMANS, four counters, idle button" },
+      { "id": "match", "name": "Match notice", "box": [752, 14, 194, 42], "source": "game/match_ui.gd", "notes": "Enemy attacks in 55s" },
+      { "id": "daylight", "name": "Day/night label", "box": [776, 62, 170, 40], "source": "game/match_ui.gd", "notes": "Overlaps the minimap" },
+      { "id": "minimap", "name": "Minimap", "box": [802, 62, 144, 144], "source": "game/minimap.gd", "notes": "Top right" },
+      { "id": "warning", "name": "Build warning", "box": [12, 40, 600, 44], "source": "game/main.gd", "notes": "Only when the build is stale; covers the resource panel" },
+      { "id": "groups", "name": "Control groups", "box": [14, 330, 200, 30], "source": "game/groups.gd", "notes": "Above the dock, only when groups exist" },
+      { "id": "dock", "name": "Command dock", "box": [12, 366, 936, 164], "source": "game/command_panel.gd, game/economy.gd", "notes": "Crest and selection text, F1-F9 grid, tactics row, status line; height changes with the selection" }
+    ],
+    "missing": ["Hero panel", "Message log", "Army count", "Production queue in the HUD (text above the building)", "Portraits for groups"]
+  },
+  "questions": [
+    {
+      "question": "Space and Enter reset the match today (Godot ui_accept). Move restart into the menu so Space can jump to the last message as in WBC2?",
+      "recommendation": "Yes: restart only from the menu (with a confirm); Space jumps to the last message."
+    },
+    {
+      "question": "Minimap bottom left (proposal, like WBC2 and StarCraft) or bottom right (AoE2)?",
+      "recommendation": "Bottom left: the right hand stays on commands and the queue, and the minimap is far from the F-key grid."
+    },
+    {
+      "question": "Keep the five-column command grid (F1-F5 / F6-F9 + Tab) or switch to a 3x3 grid like WBC2?",
+      "recommendation": "Keep five columns: it matches the F-key row order, the T104 tests and AoE2's grid width."
+    },
+    {
+      "question": "Hero panel always visible, even when the Hero is not selected?",
+      "recommendation": "Yes: health and mana at a glance, click or H to select, as in WBC2."
+    },
+    {
+      "question": "Which key selects the Hero: H (proposal) or Ctrl+H as in WBC2?",
+      "recommendation": "H, with H again to centre; H is free today and Ctrl stays for group saves."
+    },
+    {
+      "question": "Message log on the left edge (AoE2) or one bar at the top centre (WBC2)?",
+      "recommendation": "Left edge with six fading lines, plus Space to jump to the last message (WBC2)."
+    },
+    {
+      "question": "How to toggle repeat on a unit type: Ctrl+F-key and a click on its icon in the queue?",
+      "recommendation": "Yes, both; repeat shows as a loop arrow on the grid button and as the cycle in the queue."
+    },
+    {
+      "question": "Army count: unit count (WBC2 army size) or army points used / cap (AoE2 population)? The simulation has no cap yet.",
+      "recommendation": "Unit count now; switch to points used / cap when a cap is added, in the same slot."
+    },
+    {
+      "question": "Band height: fixed 260 px at 1080p (24% of the screen) or a smaller band with a size option?",
+      "recommendation": "Fixed now; add a UI scale option later (AoE3 lesson: keep the HUD small and test it with fresh eyes)."
+    },
+    {
+      "question": "Today the HUD is laid out in window pixels (the captures are 960x540). Should the new HUD anchor each region to a screen edge with the sizes above, rather than scale one 1920x1080 picture?",
+      "recommendation": "Anchor to edges with the per-resolution sizes (1280x720 gets a relatively taller band so text stays readable); pick the nearer size set by window height."
+    }
+  ]
+}

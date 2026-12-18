@@ -213,3 +213,12 @@ audio { max-width: 100%; }
 .aoe2-description { white-space: pre-line; }
 .ui-sprites-small img { max-height: 8rem; width: auto; }
 main figure { margin: 0; }
+.layout-wireframe { display: block; width: 100%; height: auto; max-width: 960px; }
+.layout-screen { fill: #10161c; stroke: #637781; stroke-width: 3; }
+.layout-field { fill: #aab7c1; }
+.layout-region { fill: #20313e; stroke: #ebc783; stroke-width: 2; }
+.layout-label { fill: #ebc783; }
+.layout-wireframe a:focus-visible .layout-region, .layout-wireframe a:hover .layout-region { fill: #2f4a5e; stroke: #fff; stroke-width: 6; }
+.layout-region-card:focus { outline: 2px solid var(--accent); }
+.layout-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1rem; }
+.layout-shot { display: block; width: 100%; height: auto; }
