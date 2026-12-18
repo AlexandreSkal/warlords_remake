@@ -24,6 +24,9 @@ Press Enter to reset. Each tick is 50 ms. Close Godot before rebuilding.
 The build uses godot-cpp godot-4.5-stable at e83fd0904c13356ed1d4c3d09f8bb9132bdc6b77
 in ~/.local/opt/warlords/godot-cpp (override with GODOT_CPP).
 It stages content/prototype/scene.json in game/bin. Rebuild after fixture changes.
+It also stages content/balance/units and content/mechanics in game/bin/content.
+reset() reads unit and mechanic values from them each time, so run bridge/build.sh
+(or copy the folders) after a Hub edit and press Enter. A bad file makes reset fail.
 The bridge exposes reset(json), step(), tick(), attack(id, target) and snapshot() rows [id, type, x, z, team, hp, max_hp, role].
 The client draws view(), which holds only what blue knows and adds an in-sight flag to each row. vision() returns the fog grid.
 See simulation/README.md for standalone commands.

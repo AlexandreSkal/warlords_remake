@@ -11,6 +11,8 @@ if [[ ! -s game/bin/libwarlords.so ]]; then
     exit 1
 fi
 cmp content/prototype/scene.json game/bin/scene.json
+diff -r content/balance/units game/bin/content/balance/units
+diff -r content/mechanics game/bin/content/mechanics
 game/smoke.sh
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
