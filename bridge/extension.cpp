@@ -17,6 +17,11 @@ protected:
         ClassDB::bind_method(D_METHOD("missing", "role", "site"), &WarlordsSimulation::missing,DEFVAL(0));
         ClassDB::bind_method(D_METHOD("recruits"), &WarlordsSimulation::recruits);
         ClassDB::bind_method(D_METHOD("upgrades","kind"), &WarlordsSimulation::upgrades);
+        ClassDB::bind_method(D_METHOD("researches"), &WarlordsSimulation::researches);
+        ClassDB::bind_method(D_METHOD("learned"), &WarlordsSimulation::learned);
+        ClassDB::bind_method(D_METHOD("study","id","code"), &WarlordsSimulation::study);
+        ClassDB::bind_method(D_METHOD("can_study","id","code"), &WarlordsSimulation::can_study);
+        ClassDB::bind_method(D_METHOD("trade","from","to","amount"), &WarlordsSimulation::trade);
         ClassDB::bind_method(D_METHOD("wall_line","x1","z1","x2","z2"), &WarlordsSimulation::wall_line);
         ClassDB::bind_method(D_METHOD("build_wall","ids","x1","z1","x2","z2","queued"), &WarlordsSimulation::build_wall);
         ClassDB::bind_method(D_METHOD("build", "builder", "kind", "x", "z"), &WarlordsSimulation::build);
@@ -184,7 +189,8 @@ public:
     Dictionary sites() const {
         Dictionary result;
         for (const auto& [id,site] : world.sites())
-            result[id] = Array::make(site.construction,site.queued(),site.remaining,site.level,site.upgrading,world.duration(id));
+            result[id] = Array::make(site.construction,site.queued(),site.remaining,site.level,site.upgrading,world.duration(id),
+                                     site.study_left,String(site.studying.c_str()));
         return result;
     }
 
@@ -252,6 +258,32 @@ public:
             rows.push_back(row);
         }
         return rows;
+    }
+    // Research of every building: code, name, site, price, building level, need, effect.
+    Array researches() const {
+        Array rows;
+        for (const auto& type : human_research) {
+            Dictionary row;
+            row["code"] = type.code;
+            row["name"] = type.name;
+            row["site"] = type.site;
+            row["price"] = price(type.price);
+            row["level"] = type.level;
+            row["needs"] = type.needs ? String(type.needs) : String();
+            row["effect"] = type.effect;
+            rows.push_back(row);
+        }
+        return rows;
+    }
+    Array learned() const {
+        Array codes;
+        for (const auto& code : world.learned(1)) codes.push_back(String(code.c_str()));
+        return codes;
+    }
+    bool study(int id, const String& code) { return world.study(id,code.utf8().get_data()); }
+    bool can_study(int id, const String& code) const { return world.can_study(id,code.utf8().get_data()); }
+    bool trade(const String& from, const String& to, int amount) {
+        return world.trade(from.utf8().get_data(),to.utf8().get_data(),amount);
     }
     Array wall_line(int x1, int z1, int x2, int z2) const {
         Array points;

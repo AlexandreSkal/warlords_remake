@@ -1,6 +1,6 @@
 CXXFLAGS = -std=c++20 -Wall -Wextra -Werror
 .PHONY: test
-test: crowd core fixture navigation combat economy match humans vision waypoints queue towers base mines eyrie
+test: crowd core fixture navigation combat economy match humans vision waypoints queue towers base mines eyrie research
 
 core:
 	mkdir -p build
@@ -90,3 +90,9 @@ eyrie:
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -O2 eyrie_test.cpp -o build/eyrie_test
 	./build/eyrie_test
+
+.PHONY: research
+research:
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) research_test.cpp -o build/research_test
+	./build/research_test

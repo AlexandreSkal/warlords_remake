@@ -20,9 +20,9 @@ func _initialize():
 		sim.step()
 	assert(sim.economy().gold == 310)
 	assert(sim.can_build(1,"barracks",-200,0))
-	assert(sim.sites()[6] == [0,0,0,1,0,0])
+	assert(sim.sites()[6] == [0,0,0,1,0,0,0,""])
 	assert(sim.recruit(6,"Peasant") and not sim.recruit(6,"Pikeman") and not sim.recruit(6,"Nobody"))
-	assert(sim.sites()[6] == [0,1,66,1,0,66])
+	assert(sim.sites()[6] == [0,1,66,1,0,66,0,""])
 	assert(sim.missing("Pikeman") == "" and sim.missing("Squire") == "Archery Range")
 	root.content_scale_size = Vector2i(960,540)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -229,6 +229,51 @@ func exercise_base(scene,mouse):
 	click(MOUSE_BUTTON_LEFT, at(9,1))
 	key(KEY_1)
 	assert(scene.economy.status.text == "Only one Sirian")
+	sites.palace = 6
+	await exercise_research(scene,mouse,sites)
+
+# Every research by its button or key. Slots shift as research is learned.
+func exercise_research(scene,mouse,sites):
+	var plan = [["palace",KEY_Q,"PPGU"],["palace",KEY_Q,"PRGU"],
+		["smithy",KEY_Z,"PAR0"],["smithy",KEY_Q,"PWE0"],["smithy",KEY_Q,"PWE1"],["smithy",KEY_Q,"PAR1"],
+		["stables",KEY_Q,"PWAR"],
+		["archery range",KEY_O,"PFLA"],["archery range",KEY_Z,"PBOW"],["archery range",KEY_Q,"PFLE"],
+		["market",KEY_Q,"PIB0"],["market",KEY_Z,"PTRA"],["market",KEY_Q,"PIB1"],["market",KEY_Q,"PIB2"],
+		["cathedral",KEY_Z,"PKNI"],["cathedral",KEY_Q,"PHOC"],["cathedral",KEY_Q,"PPAL"]]
+	for step in plan:
+		var place = scene.actors.get_node(str(sites[step[0]])).position
+		click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
+		assert(scene.economy.focus == sites[step[0]], "Cannot select " + step[0])
+		await command(scene,mouse,step[1])
+		assert(scene.sim.sites()[sites[step[0]]][7] == step[2], "Not studying " + step[2])
+		scene.advance(25000000)
+		assert(step[2] in scene.sim.learned(), "Not learned " + step[2])
+		if step[2] == "PTRA":
+			await exercise_trade(scene,mouse)
+	# Nothing is left to study in these buildings.
+	for kind in ["smithy","archery range","cathedral","stables"]:
+		var place = scene.actors.get_node(str(sites[kind])).position
+		click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
+		scene.advance(50000)
+		assert(scene.economy.study_buttons.all(func(button): return not button.visible))
+
+func exercise_trade(scene,mouse):
+	assert(scene.economy.pair_button.text.contains("Gold → Metal"))
+	for pair in ["Gold → Stone","Gold → Crystal","Metal → Gold"]:
+		await command(scene,mouse,KEY_O)
+		assert(scene.economy.pair_button.text.contains(pair))
+	var metal = scene.sim.economy().metal
+	await command(scene,mouse,KEY_Z)
+	assert(metal - scene.sim.economy().metal == 100)
+	assert(scene.economy.status.text.begins_with("Sold 100 metal"))
+	if not mouse:
+		for down in [true,false]:
+			var event = InputEventKey.new()
+			event.keycode = KEY_Z
+			event.shift_pressed = true
+			event.pressed = down
+			root.push_input(event,true)
+		assert(metal - scene.sim.economy().metal == 600)
 
 func exercise_tower(scene,mouse):
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))

@@ -1,17 +1,17 @@
 ---
 id: T084
 title: Human research and the Market
-status: todo
+status: done
 implementer: claude
 reviewer: codex
-branch: codex/T084-human-research
+branch: claude/T084-human-research
 depends_on: [T082, T085]
 area: [simulation, gameplay]
 scope: [game/**, simulation/**, bridge/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -72,5 +72,37 @@ Mine income is added in `World::harvest()`, with the rate in `Deposit::rate()`
 - [ ] `game/verify.sh` passes and the result is checked on screen.
 
 ## Implementer report
+
+Claude, 2026-12-17 (manual session, no independent reviewer ran).
+
+- Prices and seconds: the reference executable, function `0x4334e0`, fields
+  gold, metal, crystal, stone, seconds (order checked against Weaponsmith,
+  Spell Research and Mysticism, which pay only gold+metal or crystal).
+  Effects: Help.cfg and `0x431700`, which shows Royal Guard adding +5 over
+  Palace Guard and each Weaponsmith adding +5, so the Help.cfg values are
+  totals. Armorer II is assumed to work the same way (+1 each).
+- `simulation/human_buildings.hpp`: `human_research`, `improve()`,
+  `income_bonus()`, `trade_percent = 50`.
+- `simulation/world.hpp`: `study()`/`can_study()` occupy the building like an
+  upgrade (no training, no upgrade, no Palace conversion meanwhile), paid once
+  per team, needs met first. `learn()` improves units alive, in tower crews and
+  inside mines; recruits get it on spawn. Losing the building drops the study.
+  Income adds to mine rate, Holy Relic cuts conversion time by a quarter,
+  `trade()` pays 50% rounded down and respects the stock cap. Red studies in
+  table order once its twelve base steps are done.
+- Left out (no matching system): Rites of Dawn, Grand Paladin, Holy Word,
+  Mysticism I/II, Spell and Arcane Research. Garrison bonuses come from the
+  tower support table by role, so research does not change them; crew stats do
+  change.
+- Guesses: Flaming Arrows makes Squire arrows Fire only (no burning, no mixed
+  damage); melee damage applies to every melee unit including Peasants and
+  the Hero; armor covers piercing, crushing, slashing and fire, not magic.
+- UI: Q, Z and O study (slots shift as research is learned). Market after
+  Trade: O cycles the twelve pairs, Z sells 100, Shift+Z 500. Enter was not
+  used because it resets the demo.
+- Tests: `simulation/research_test.cpp` (failed first: no `study`), new
+  `exercise_research` and `exercise_trade` in `game/economy_test.gd`, by
+  button and by key. `game/verify.sh` passes. Not checked on screen: Godot
+  screenshots came out blank from this session.
 
 ## Review

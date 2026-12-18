@@ -90,3 +90,70 @@ inline const RecruitType* recruit_type(Role role) {
     for (const auto& type : human_recruits) if (type.role == role) return &type;
     return nullptr;
 }
+
+// Research, from Building.cfg [PRODUCTION] side H. Prices and seconds come from
+// the reference executable (0x4334e0); effects from Help.cfg and 0x431700.
+// Left out: Rites of Dawn (no night), Grand Paladin (no Undead), Holy Word
+// (no evil units), Mysticism and Spell or Arcane Research (no spells).
+struct ResearchType {
+    const char* code;
+    const char* name;
+    const char* site;
+    Price price;
+    int ticks;
+    int level = 1;              // Of the building that offers it
+    const char* needs = nullptr; // Research learned first
+    const char* effect = "";
+};
+
+inline constexpr ResearchType human_research[] = {
+    {"PPGU","Palace Guard",   "palace",       {150,150,0,0},    compressed(60), 1,nullptr,"+4 Combat for Pikemen"},
+    {"PRGU","Royal Guard",    "palace",       {250,250,0,0},    compressed(90), 3,"PPGU", "+9 Combat for Pikemen"},
+    {"PWE0","Weaponsmith I",  "smithy",       {200,200,0,0},    compressed(60), 1,nullptr,"+5 melee damage"},
+    {"PWE1","Weaponsmith II", "smithy",       {400,400,0,0},    compressed(90), 1,"PWE0", "+10 melee damage"},
+    {"PAR0","Armorer I",      "smithy",       {200,200,0,0},    compressed(60), 1,nullptr,"+1 Armor for all units"},
+    {"PAR1","Armorer II",     "smithy",       {400,400,0,0},    compressed(90), 1,"PAR0", "+2 Armor for all units"},
+    {"PWAR","Warhorse",       "stables",      {200,0,0,0},      compressed(60), 1,nullptr,"+2 Combat for cavalry"},
+    {"PFLE","Fletcher",       "archery range",{300,0,0,0},      compressed(60), 1,nullptr,"+5 arrow damage"},
+    {"PBOW","Bowyer",         "archery range",{200,0,0,0},      compressed(60), 1,nullptr,"+2 arrow range"},
+    {"PFLA","Flaming Arrows", "archery range",{800,0,1000,0},   compressed(180),1,nullptr,"Arrows do fire damage"},
+    {"PIB0","Income I",       "market",       {120,120,120,120},compressed(60), 1,nullptr,"+1 income from all mines"},
+    {"PIB1","Income II",      "market",       {200,200,200,200},compressed(90), 1,"PIB0", "+2 income from all mines"},
+    {"PIB2","Income III",     "market",       {300,300,300,300},compressed(120),1,"PIB1", "+4 income from all mines"},
+    {"PTRA","Trade",          "market",       {500,500,500,500},compressed(60), 1,nullptr,"Trade one resource for another"},
+    {"PHOC","Holy Relic",     "cathedral",    {200,0,400,0},    compressed(120),1,nullptr,"25% faster conversions"},
+    {"PKNI","Knightly Order", "cathedral",    {0,200,300,0},    compressed(60), 1,nullptr,"+2 Combat and +2 Speed for Knights"},
+    {"PPAL","Paladin",        "cathedral",    {0,400,400,0},    compressed(120),1,nullptr,"Knights do double damage"},
+};
+
+inline const ResearchType* research_type(const std::string& code) {
+    for (const auto& type : human_research) if (code == type.code) return &type;
+    return nullptr;
+}
+
+// What a Market pays back, in percent of what is sold (Skills.cfg SPECL_TEXT_105).
+inline constexpr int trade_percent = 50;
+
+// The rate a mine gains from the Income research, in the units of Deposit::rate().
+inline int income_bonus(bool first, bool second, bool third) {
+    return 10*(third ? 4 : second ? 2 : first ? 1 : 0);
+}
+
+inline bool knight(Role role) { return role == Role::Knight || role == Role::KnightLord; }
+
+// Each research adds to what the earlier ones gave, so that the totals match
+// Help.cfg: Royal Guard +5 over Palace Guard, Weaponsmith II +5 over I.
+inline void improve(Stats& s, const std::string& code) {
+    if (!s.combat) return;
+    if (code == "PPGU" && s.role == Role::Pikeman) s.combat += 4;
+    if (code == "PRGU" && s.role == Role::Pikeman) s.combat += 5;
+    if ((code == "PWE0" || code == "PWE1") && !s.missile) s.damage += 5;
+    if (code == "PAR0" || code == "PAR1")
+        for (int* armor : {&s.piercing,&s.crushing,&s.slashing,&s.fire}) *armor += 1;
+    if (code == "PWAR" && cavalry(s.role)) s.combat += 2;
+    if (code == "PFLE" && s.role == Role::Squire) s.damage += 5;
+    if (code == "PBOW" && s.role == Role::Squire) s.range100 += 150; // Two missile tiles
+    if (code == "PFLA" && s.role == Role::Squire) s.type = DamageType::Fire;
+    if (code == "PKNI" && knight(s.role)) { s.combat += 2; s.speed += 2; }
+    if (code == "PPAL" && knight(s.role)) s.damage *= 2;
+}
