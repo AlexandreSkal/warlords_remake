@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Scenes = preload("res://test_scenes.gd")
+
 var scene
 
 func ids():
@@ -18,8 +20,8 @@ func _initialize():
 	scene.set_process(false)
 	scene.reset()
 	scene.advance(50000)
-	# The red camp starts hidden. Blue knows only its own base.
-	assert(ids() == [1,2,6])
+	# The red camp starts hidden. Blue knows only its own two units: no Palace yet.
+	assert(ids() == [1,2])
 	enemies_come_and_go()
 	briefly_seen_buildings_are_named()
 	terrain_is_discovered()
@@ -102,7 +104,7 @@ func stock_goes_stale():
 	scene.advance(50000)
 	march(106,-2,42) # Beside red's gold mine, 113 units east
 	var left = scene.sim.deposits()[4][3]
-	assert(scene.economy.mine_text(4).begins_with("Gold mine  Lv 2\nStock %d" % left))
+	assert(scene.economy.mine_text(4).begins_with("Gold mine  Lv 3\nStock %d" % left))
 	march(92,-2,6)
 	var scouted = scene.economy.mine_text(4)
 	scene.advance(10000000)
@@ -120,14 +122,15 @@ func click(button, point):
 # A remembered Palace is dimmed in place, keeps its last known level and can be attacked.
 func memories_stay_still():
 	scene.reset()
-	var peaceful = FileAccess.get_file_as_string("res://bin/scene.json").replace("\"enemy_attack_tick\": 1200","\"enemy_attack_tick\": 9000")
+	var peaceful = Scenes.scene_with_palaces().replace("\"enemy_attack_tick\": 1200","\"enemy_attack_tick\": 9000")
 	assert(scene.sim.reset(peaceful) == "")
 	scene.advance(50000)
 	march(106,0,42)
 	march(0,3,42)
 	var palace = scene.actors.get_node("7")
 	var badge = palace.get_node("Badge").text
-	assert(badge == "Palace  Lv 1")
+	# Richer start mines (T102) may leave a Peasant in its queue when last seen.
+	assert(badge == "Palace  Lv 1" or badge.ends_with("%") and badge.contains("queued"))
 	assert(palace.get_meta("remembered"))
 	scene.advance(150000000)
 	assert(scene.sim.sites()[7][3] > 1)

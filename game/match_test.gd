@@ -4,6 +4,10 @@ extends SceneTree
 func row(scene,id):
 	return scene.sim.snapshot().filter(func(entry): return entry[0]==id)[0]
 
+# Red rows of a building kind or a unit role.
+func red(scene,name):
+	return scene.sim.snapshot().filter(func(entry): return entry[4]==2 and (entry[1]==name or entry[7]==name))
+
 func _initialize():
 	root.content_scale_size = Vector2i(960,540)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -15,14 +19,17 @@ func _initialize():
 	assert(scene.sim.has_method("outcome"))
 	assert(scene.sim.countdown() == 1200)
 	scene.advance(59950000)
-	assert(scene.sim.sites().size() >= 7) # Palaces, temples and a red building
-	assert(not scene.sim.recruit(7,"Peasant"))
-	assert(row(scene,9)[4] == 2)
+	# Red founded its own Palace (T102), then a Barracks.
+	var palace = red(scene,"palace")
+	assert(palace.size() == 1 and scene.sim.sites()[palace[0][0]][0] == 0)
+	assert(not scene.sim.recruit(palace[0][0],"Peasant")) # Not blue's
+	assert(red(scene,"barracks").size() == 1)
 	assert(scene.sim.outcome() == "playing")
 	# The red Hero takes mines while the camp raises its first Pikeman to send.
 	assert(row(scene,4)[7] == "Hero" and scene.sim.deposits()[4][5] == 2)
 	scene.advance(10000000)
-	assert(row(scene,9)[4] == 2 and row(scene,9)[7] == "Pikeman" and row(scene,9)[2] < 108)
+	var pikemen = red(scene,"Pikeman")
+	assert(pikemen.size() > 0 and pikemen[0][2] < 108)
 	# Red marches about 120 units before it wins.
 	for i in 60:
 		if scene.sim.outcome() != "playing":

@@ -361,8 +361,15 @@ class World {
         std::erase_if(active,[&](const Entity& e) { return e.id == id; });
     }
 
-    static constexpr int reach = 1000; // How far one conversion works
     std::map<int,int> conversions;     // Ticks left for a Hero or Palace
+
+    // How far one conversion works, in hundredths; 0 for those who cannot convert.
+    static int reach(const Entity& e) {
+        if (e.type == "palace") return palace_conversion_radius;
+        if (e.type == "unit" && e.stats.role == Role::Hero)
+            return std::max(0,hero_conversion_radius + command_radius_step*(e.stats.command-hero_command));
+        return 0;
+    }
 
     // Holy Relic makes conversions a quarter faster.
     int conversion_time(const Entity& e) const {
@@ -380,7 +387,7 @@ class World {
         const int team = e.stats.team;
         for (const auto& b : active)
             if (buildings.contains(b.id) && b.stats.team != team && (b.stats.team != 0 || temple(b.type)) && knows(team,b) &&
-                nav::distance2(position(e),position(b)) <= nav::square(reach+body(b)))
+                nav::distance2(position(e),position(b)) <= nav::square(reach(e)+body(b)))
                 ids.push_back(b.id);
         return ids;
     }
@@ -414,7 +421,7 @@ class World {
     }
 
     bool in_reach(const Entity& e, const Deposit& node) const {
-        return claimable(node,e.stats.team) && nav::distance2(position(e),node.location) <= nav::square(reach);
+        return claimable(node,e.stats.team) && nav::distance2(position(e),node.location) <= nav::square(reach(e));
     }
 
     void convert_mines() {
@@ -526,8 +533,10 @@ class World {
         else if (!blue) result = "defeat";
     }
 
-    // The opposing camp is anchored to its first Peasant's starting position.
+    // The opposing camp is anchored to its first Peasant's starting position,
+    // or its first unit's when it starts without a Peasant.
     nav::Point camp{};
+    bool camp_found = false;
     std::optional<nav::Point> blue_start;
     int recruits_ordered = 0;
     std::map<Role,int> ordered;
@@ -546,6 +555,9 @@ class World {
             else if (e.stats.role == Role::Hero) claimer = e.id;
             else if (e.stats.role == Role::Peasant) peasants.push_back(e.id);
         }
+        // A Hero raising the Palace finishes it first.
+        if (claimer && std::any_of(buildings.begin(),buildings.end(),
+            [&](const auto& entry) { return entry.second.builder == claimer; })) claimer = 0;
         // Red's Hero takes the player's buildings it knows of when it stands by them.
         if (claimer && !conversions.contains(claimer) && !orders.contains(claimer) &&
             !buildings_in_reach(*find(claimer)).empty()) convert(claimer,-1,2);
@@ -566,6 +578,8 @@ class World {
                     shrines.push_back(e.id);
                 }
             std::sort(choices.begin(),choices.end());
+            // With nothing known to take, red's Hero explores around its camp.
+            if (choices.empty()) explore(*find(claimer));
             for (auto [distance,index] : choices) {
                 if (index < temple_mark) {
                     if (convert(claimer,int(index),2)) break;
@@ -606,16 +620,27 @@ class World {
 
     void manage_camp() {
         if (!attack_tick || tick_%10 != 0) return;
-        int palace = 0, builder = 0, troops = 0;
+        int palace = 0, builder = 0, troops = 0, leader = 0;
+        bool founding = false;
         for (const auto& e : active) {
             if (e.stats.team != 2) continue;
-            if (e.type == "palace") palace = e.id;
+            if (e.type == "palace") {
+                if (buildings.at(e.id).construction) founding = true;
+                else palace = e.id;
+            }
             if (e.type != "unit") continue;
             if (e.stats.role == Role::Peasant) builder = e.id;
-            else if (e.stats.role != Role::Hero) ++troops;
+            else if (e.stats.role == Role::Hero) leader = e.id;
+            else ++troops;
         }
+        // Red starts without a Palace (T102). Its Hero founds one when no Peasant can.
+        if (!builder && !palace) builder = leader;
         if (!builder) {
             if (palace && !buildings.at(palace).queued()) recruit(palace,Role::Peasant,2);
+            return;
+        }
+        if (!palace && !founding) {
+            take_step("palace",builder,0);
             return;
         }
         for (auto& [id,site] : buildings) {
@@ -770,6 +795,26 @@ class World {
             return true;
         }
         return false;
+    }
+
+    // Walk to the nearest ground never seen within 30 units of the camp.
+    void explore(const Entity& unit) {
+        if (!fog) return;
+        const auto& vision = visions.at(unit.stats.team);
+        std::vector<std::pair<int64_t,nav::Point>> stops;
+        for (int x=nav::west+600; x<=nav::east-600; x+=1200)
+            for (int z=600-nav::limit; z<=nav::limit-600; z+=1200)
+                if (!vision.last_seen({x,z}) && nav::distance2(camp,{x,z}) <= 3000*3000)
+                    stops.emplace_back(nav::distance2(position(unit),{x,z}),nav::Point{x,z});
+        std::sort(stops.begin(),stops.end(),[](const auto& a, const auto& b) { return a.first < b.first; });
+        for (const auto& [distance,goal] : stops) {
+            auto blocked = terrain_for(unit);
+            std::erase_if(blocked,[&](const auto& d) { return d.center == goal; });
+            auto path = nav::route(position(unit),goal,blocked);
+            if (path.empty()) continue;
+            orders[unit.id] = std::move(path);
+            return;
+        }
     }
 
     // Starting positions are public. Beyond them, revisit the stalest ground.
@@ -1197,11 +1242,12 @@ public:
             balance("crystal",team) >= price.crystal && balance("stone",team) >= price.stone;
     }
 
-    // The highest Palace a team holds: a converted one may be lower.
+    // The highest finished Palace a team holds: a converted one may be lower.
     int level(int team) const {
         int best = 0;
         for (const auto& e : active)
-            if (e.type=="palace" && e.stats.team==team) best = std::max(best,buildings.at(e.id).level);
+            if (e.type=="palace" && e.stats.team==team && !buildings.at(e.id).construction)
+                best = std::max(best,buildings.at(e.id).level);
         return best;
     }
 
@@ -1365,6 +1411,13 @@ public:
         return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Peasant;
     }
 
+    // Peasants and Heroes raise buildings, the Palace included.
+    bool builds(int id, int team) {
+        auto* e = find(id);
+        return e && e->type == "unit" && e->stats.team == team &&
+            (e->stats.role == Role::Peasant || e->stats.role == Role::Hero);
+    }
+
     bool hero(int id, int team) {
         auto* e = find(id);
         return e && e->type == "unit" && e->stats.team == team && e->stats.role == Role::Hero;
@@ -1384,10 +1437,10 @@ public:
     }
 
     bool can_build(int builder, const std::string& kind, int x, int z, int team = 1) {
-        if (!worker(builder,team)) return false;
+        if (!builds(builder,team)) return false;
         if (result != "playing") return false;
         const auto* type = building_type(kind);
-        if (!type || kind == "palace" || temple(kind) || !affords(type->price,team) ||
+        if (!type || temple(kind) || !affords(type->price,team) ||
             (type->palace > 1 && level(team) < type->palace) || next_id > INT32_MAX ||
             x < nav::west+200 || x > nav::east-200 || z < 200-nav::limit || z > nav::limit-200) return false;
         nav::Point p{x,z};
@@ -1441,7 +1494,7 @@ private:
 
 public:
     bool resume(int builder,int id,int team = 1) {
-        return worker(builder,team) && buildings.contains(id) && begin({builder},construction_of(id));
+        return builds(builder,team) && buildings.contains(id) && begin({builder},construction_of(id));
     }
 
     bool build(int builder, const std::string& kind, int x, int z, int team = 1) {
@@ -1451,7 +1504,7 @@ public:
 
 private:
     bool construct(int builder, int id, int team) {
-        if (result != "playing" || !worker(builder,team) || !buildings.contains(id) ||
+        if (result != "playing" || !builds(builder,team) || !buildings.contains(id) ||
             find(id)->stats.team != team || !buildings.at(id).construction) return false;
         auto path = approach(builder,position(*find(id)),body(*find(id)));
         if (path.empty()) return false;
@@ -1527,6 +1580,12 @@ public:
                    buildings_in_reach(*e).size());
     }
 
+    // How far a Hero or finished Palace converts, in hundredths, or 0.
+    int conversion_radius(int id) const {
+        const auto* e = find(id);
+        return e && !(buildings.contains(id) && buildings.at(id).construction) ? reach(*e) : 0;
+    }
+
     // Percent done, or 0 when not converting.
     int conversion(int id) const {
         auto left = conversions.find(id);
@@ -1542,12 +1601,12 @@ private:
         auto* e = find(id);
         if (result != "playing" || !e || e->stats.team != team) return false;
         const bool walks = hero(id,team);
-        if (!walks && (e->type != "palace" || buildings.at(id).upgrading || buildings.at(id).queued() ||
+        if (!walks && (e->type != "palace" || buildings.at(id).construction || buildings.at(id).upgrading || buildings.at(id).queued() ||
                        !buildings.at(id).studying.empty())) return false;
         nav::Path path;
         if (index >= 0 && size_t(index) < nodes.size()) {
             if (!claimable(nodes[index],team)) return false;
-            if (nav::distance2(position(*e),nodes[index].location) > nav::square(reach/2)) {
+            if (nav::distance2(position(*e),nodes[index].location) > nav::square(reach(*e)/2)) {
                 nav::Point spot{};
                 if (walks) path = path_to_mine(id,index,spot);
                 if (path.empty() && !in_reach(*e,nodes[index])) return false;
@@ -1768,13 +1827,13 @@ public:
     }
 
     bool queue_resume(const std::vector<int>& ids, int site, int team = 1) {
-        return peasant_among(ids,team) && buildings.contains(site) && find(site)->stats.team == team &&
+        return builder_among(ids,team) && buildings.contains(site) && find(site)->stats.team == team &&
             buildings.at(site).construction && enqueue(ids,construction_of(site));
     }
 
     // The site is placed and paid for now. A Peasant starts it in its turn.
     bool queue_build(const std::vector<int>& ids, const std::string& kind, int x, int z, int team = 1) {
-        int site = place(peasant_among(ids,team),kind,x,z,team);
+        int site = place(builder_among(ids,team),kind,x,z,team);
         return site && enqueue(ids,construction_of(site));
     }
 
@@ -1808,7 +1867,7 @@ public:
         // Place the whole line first, so that no section lands on the way to another.
         std::vector<int> line;
         for (auto p : wall_line({x1,z1},{x2,z2}))
-            if (int site = place(peasant_among(ids,team),"wall",p.x,p.z,team)) line.push_back(site);
+            if (int site = place(builder_among(ids,team),"wall",p.x,p.z,team)) line.push_back(site);
         for (int site : line) {
             if (queued || site != line.front()) enqueue(ids,construction_of(site));
             else begin(ids,construction_of(site));
@@ -1870,6 +1929,13 @@ private:
         return 0;
     }
 
+    // A Peasant if there is one, else a Hero.
+    int builder_among(const std::vector<int>& ids, int team) {
+        if (int id = peasant_among(ids,team)) return id;
+        for (int id : ids) if (builds(id,team)) return id;
+        return 0;
+    }
+
     bool attackable(const std::vector<int>& ids, int victim) {
         auto* target = find(victim);
         auto* unit = ids.empty() ? nullptr : find(ids.front());
@@ -1891,8 +1957,9 @@ private:
             if (!plan_group(ids,stop.goal.x,stop.goal.z,stop.column)) return false;
             for (int id : ids) { targets.erase(id); jobs.erase(id); stop_building(id); }
             return true;
-        case Command::Construct:
-            return std::any_of(ids.begin(),ids.end(),[&](int id) { return construct(id,stop.subject,team); });
+        case Command::Construct: // A Peasant of the group before its Hero
+            return std::any_of(ids.begin(),ids.end(),[&](int id) { return worker(id,team) && construct(id,stop.subject,team); }) ||
+                std::any_of(ids.begin(),ids.end(),[&](int id) { return construct(id,stop.subject,team); });
         case Command::Gather:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return gather(id,stop.subject,team); });
         case Command::Convert:
@@ -2215,7 +2282,10 @@ public:
                 spawn.x100 = free.slots.front().x;
                 spawn.z100 = free.slots.front().z;
             }
-            if (spawn.stats.team == 2 && spawn.stats.role == Role::Peasant) camp = position(spawn);
+            if (spawn.stats.team == 2 && spawn.type == "unit" && (spawn.stats.role == Role::Peasant || !camp_found)) {
+                camp = position(spawn);
+                camp_found = true;
+            }
             if (spawn.stats.team == 1 && (!blue_start || spawn.type == "palace")) blue_start = position(spawn);
             if (building_type(spawn.type)) buildings[spawn.id].construction = 0;
             active.push_back(spawn);

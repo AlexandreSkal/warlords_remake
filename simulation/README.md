@@ -93,6 +93,9 @@ The optional resources object holds nonnegative balances for gold, stone,
 metal and crystal. Deposits have a kind, integer world x and z, and a positive
 amount. The scene sets separate resources and enemy_resources balances.
 A Hero converts known mines in range over 200 ticks, a Palace over 400.
+A Hero's radius is 8 units, enough for the four mines around a start position,
+plus a fifth of a unit per Command point above 10. A finished Palace converts
+within 15 units. conversion_radius(id) gives the radius in hundredths.
 A new order cancels the channel. Levels 1–3 pay 0.5, 1 and 2 per second
 until stock runs out. Up to eight Peasants can enter an owned mine.
 Each adds 0.25 per second and dies on enemy conversion or razing. Dry mines
@@ -102,7 +105,9 @@ Palace level above one. Full wallets pause extraction. Razing awards up to
 for 4800 ticks if stock remains. Otherwise the ground is free. Teams remember
 only observed states until they scout again.
 
-Pass a Peasant ID to can_build and build with coordinates in hundredths of world units. Construction and
+Pass a Peasant or Hero ID to can_build and build with coordinates in hundredths of world units.
+Matches start without a Palace. Either builds one for 100 gold and 100 stone, and a
+team may hold several. Construction and
 recruitment reserve costs immediately. Sites occupy space from placement and
 run independent queues. A blocked exit retries without charging again.
 
@@ -110,7 +115,8 @@ human_buildings.hpp holds the Human tree from Building.cfg and the .bui and
 .arm records: price, time, strength, Palace level and what each unit needs.
 Reference seconds become 8 ticks per 3, so a Barracks takes 80 ticks.
 recruit(id, role) queues a unit and missing(role) names what a team lacks for
-it. Palace level one is never checked, since every side starts with a Palace.
+it. Palace level one is not checked for buildings. level(team) counts finished
+Palaces only.
 Splash around Catapult and Titan targets is 150 hundredths, a guess. Terror,
 spells and different walking speeds are not modelled. Run make -C simulation base.
 
@@ -128,7 +134,9 @@ Team 2 evaluates team 1 every 10 ticks, by distance then ID, skipping
 unreachable candidates. The AI uses the same pursuit, collision, damage
 and cooldown rules as player attacks. Red follows the same fog as blue (see Vision). The red economy runs from the opening, evaluating
 needs every ten ticks. The prototype manages one red Peasant and a camp
-near its spawn. It pays the same prices as blue and follows red_steps through
+near its spawn. Without a Palace, red founds one first, with its Hero when no
+Peasant is left. When red's Hero knows no mine to take, it explores unseen
+ground within 30 units of the camp. It pays the same prices as blue and follows red_steps through
 the whole tree, adding two recruits before each step. It trains the unlocked
 unit it has ordered least, up to six troops plus two per Palace level. Red reserves 20 gold for one replacement Peasant from its Palace. Unit names
 are those of role_name, with Knight as the default. Run make -C simulation humans

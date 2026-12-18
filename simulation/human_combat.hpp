@@ -30,8 +30,12 @@ struct Stats {
     bool missile = false;
     int speed = 15; // hundredths per tick
     int sight100 = 1000;
+    int command = 0; // Heroes only: widens the conversion radius
     bool operator==(const Stats&) const = default;
 };
+
+// Command skill of a level 1 Hero. A guess, like its Conversion skill of 10.
+inline constexpr int hero_command = 10;
 
 inline bool flies(Role role) {
     return role == Role::Eagle || role == Role::Pegasus || role == Role::Dragon;
@@ -73,7 +77,7 @@ inline Stats human_stats(Role role) {
     case Role::Catapult: stats.speed = 9; break;
     case Role::Peasant: case Role::BlackMage: case Role::WhiteMage: stats.speed = 11; break;
     case Role::Pikeman: case Role::RedMage: stats.speed = 12; break;
-    case Role::Hero: stats.speed = 13; break;
+    case Role::Hero: stats.speed = 13; stats.command = hero_command; break;
     case Role::Squire: case Role::Eagle: stats.speed = 14; break;
     case Role::Knight: case Role::Dragon: break;
     case Role::KnightLord: case Role::Sirian: stats.speed = 16; break;

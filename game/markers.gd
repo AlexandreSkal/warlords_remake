@@ -6,6 +6,7 @@ var battlefield
 var trail := Node3D.new()
 var flag := Node3D.new()
 var reach: MeshInstance3D # How far the selected tower shoots
+var converters := Node3D.new() # How far our Hero and each finished Palace convert (T102)
 var missiles := Node3D.new()
 const MISSILES = ["e9d8ae","8d9299","e9d8ae","ff6a2b","b06bff"] # By damage type
 
@@ -14,6 +15,7 @@ func _ready():
 	add_child(flag)
 	flag.visible = false
 	add_child(missiles)
+	add_child(converters)
 	var circle = TorusMesh.new()
 	circle.inner_radius = 0.985
 	circle.rings = 96
@@ -47,10 +49,38 @@ func refresh():
 		var radius = battlefield.sim.tower(battlefield.economy.focus).range
 		reach.scale = Vector3(radius,1,radius)
 		reach.position = Vector3(tower.position.x,0.08,tower.position.z)
+	draw_conversion_radii()
 	var place = battlefield.sim.rally_point(battlefield.economy.focus)
 	flag.visible = place != null
 	if place != null:
 		flag.position = Vector3(place.x,0,place.y)
+
+# Always shown, for new players (owner, T102). T110 may add an option to hide them.
+func draw_conversion_radii():
+	var shown = []
+	for actor in battlefield.actors.get_children():
+		if actor.get_meta("team",0) != 1 or actor.get_meta("remembered",false):
+			continue
+		if actor.get_meta("role","") != "Hero" and actor.get_meta("kind","") != "palace":
+			continue
+		var radius = battlefield.sim.conversion_radius(int(str(actor.name)))
+		if radius > 0:
+			shown.append([actor.position,radius])
+	while converters.get_child_count() < shown.size():
+		var circle = TorusMesh.new()
+		circle.inner_radius = 0.985
+		circle.outer_radius = 1.0
+		circle.rings = 128
+		over_fog(Models.part(converters,circle,Vector3.ZERO,"8fd8ffb0"))
+	for i in converters.get_child_count():
+		var ring = converters.get_child(i)
+		ring.visible = i < shown.size()
+		if ring.visible:
+			ring.position = Vector3(shown[i][0].x,0.06,shown[i][0].z)
+			ring.scale = Vector3(shown[i][1],1,shown[i][1])
+
+func rings() -> Array:
+	return converters.get_children().filter(func(ring): return ring.visible)
 
 # Missiles between actors on screen, so a hidden shooter stays hidden.
 func shoot(shots: Array):

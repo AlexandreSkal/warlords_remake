@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Scenes = preload("res://test_scenes.gd")
+
 var scene
 
 func click(point, button := MOUSE_BUTTON_LEFT, shift := false):
@@ -26,7 +28,7 @@ func dots():
 
 func start():
 	scene.reset()
-	var data = FileAccess.get_file_as_string("res://bin/scene.json")
+	var data = Scenes.scene_with_palaces()
 	assert(scene.sim.reset(data.replace("\"gold\": 300","\"gold\": 130").replace("\"stone\": 300","\"stone\": 100")) == "")
 	scene.advance(50000)
 

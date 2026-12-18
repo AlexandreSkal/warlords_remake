@@ -26,9 +26,9 @@ a task or milestone finishes. Newest entries first.
   `agents/runner/codex-coordinator.sh` hourly from 18:25 to 04:25; it ends
   at 05:00 every day and at 100% of the Codex limit, then continues on the
   next run.
-- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100.
+- **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T084-T100, T102.
   Queued 2026-12-18 (owner, balance and match plan): Hub track T098 (menu, done) -> T099 (safe editing, done) -> T100 (Balance/Mechanics/Attributes from
-  WBC2, done); game track T102 (match start) -> T103 (mine attack, HP bars) -> T104
+  WBC2, done); game track T102 (match start, done) -> T103 (mine attack, HP bars) -> T104
   (F1-F9 actions, Shift queue for every command); then T101 (sim reads
   Balance, needs T100 and T104) -> T105 (day/night) -> T106 (grid) -> T107
   (elevation). Backlog, blocked: T108-T111.
@@ -45,6 +45,7 @@ a task or milestone finishes. Newest entries first.
 | T093 | 216x216 map shifted east, red base mirrored about 120 units away, 96 mines, four temple sites, red troops muster by camp. |
 | T097 | Hub `/world/etheria`: WBC2 campaign map, clickable provinces with bonus, tribute, rules, neighbours and starting races. |
 | T092 | Hub Common race: temples and the units every race shares (Archon, Daemon, Dragon) leave the race rosters. |
+| T102 | Matches start without a Palace; Hero and Peasants build several Palaces; Palaces convert (radius 15); start mines level 3; Hero radius 8 reaches all four; rings always drawn. |
 | T100 | Hub Balance table for 144 WBC2 units, 25 mechanics and 33 attributes; unit rules must reference a mechanic. |
 | T099 | Hub edits balance, mechanics and attributes files: versioned formats, shared validator, sha256 conflict check, backups, Pending changes page, content/AGENTS.md. |
 | T098 | Hub menu: Game holds Races, Balance, Mechanics (ex-Systems) and Attributes; Studio keeps production tools. |

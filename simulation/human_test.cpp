@@ -58,15 +58,23 @@ int main() {
     w.add_deposit("metal",{1600,500},500,3,2);
     w.add_deposit("crystal",{800,500},500,3,2);
     w.credit("gold",80);
+    // What red needs for the Palace it founds first (T102).
+    w.credit("gold",120,2);
+    w.credit("stone",100,2);
     for (int i=0;i<100;++i) w.step();
     assert(w.balance("gold",2)>0 && w.balance("gold")==80);
     for (int i=0;i<1650;++i) w.step();
     int pikemen = 0;
     for (auto& e : w.snapshot()) pikemen += e.stats.team == 2 && e.stats.role == Role::Pikeman;
-    assert(w.sites().size()==1 && pikemen>=4);
-    for (auto& [id,site] : w.sites()) pikemen += site.queued();
-    assert(500-w.deposits()[0].left == 100 + w.balance("gold",2));
-    assert(500-w.deposits()[1].left == 100 + w.balance("stone",2));
+    // Red founds its Palace first (T102), then its Barracks.
+    assert(w.sites().size()==2 && w.level(2)==1 && w.owns("barracks",2) && pikemen>=2);
+    int peasants = -1; // Beyond the first
+    for (auto& e : w.snapshot()) peasants += e.stats.team == 2 && e.stats.role == Role::Peasant;
+    for (auto& mine : w.deposits()) peasants += int(mine.inside.size());
+    for (auto& [id,site] : w.sites())
+        for (auto role : site.queue) (role == Role::Peasant ? peasants : pikemen) += 1;
+    assert(500-w.deposits()[0].left + 120 == 200 + 20*peasants + w.balance("gold",2));
+    assert(500-w.deposits()[1].left + 100 == 200 + w.balance("stone",2));
     assert(500-w.deposits()[2].left == 40*pikemen + w.balance("metal",2));
     assert(w.balance("gold")==80);
     for (int i=0;i<500;++i) w.step();

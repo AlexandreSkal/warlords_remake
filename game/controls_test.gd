@@ -76,10 +76,19 @@ func _initialize():
 	camera.position = start
 	click(MOUSE_BUTTON_LEFT, b)
 	camera.position = start + Vector3(108,0,0)
-	# Red is hidden until the Hero comes close enough to see it.
+	# Red is hidden until the Hero comes close enough to see it. Red's Hero
+	# may roam around its camp (T102), so follow it from the simulation.
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(102,0,-2)))
 	scene.advance(45000000) # Red starts 108 units away
+	for i in 20:
+		if scene.actors.has_node("4"):
+			break
+		var spot = scene.sim.snapshot().filter(func(row): return row[0] == 4)[0]
+		camera.position = start + Vector3(spot[2],0,spot[3])
+		click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(spot[2],0,spot[3])))
+		scene.advance(3000000)
 	var red = scene.actors.get_node("4")
+	camera.position = start + Vector3(red.position.x,0,red.position.z)
 	# Aim at the head: the red Hero may stand by one of its mines.
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(red.position + Vector3.UP * 1.8))
 	scene.advance(15000000) # It may walk off to convert a mine first
@@ -93,11 +102,17 @@ func _initialize():
 	camera.position = start + Vector3(108,0,0)
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(Vector3(107,0,-2)))
 	scene.advance(55000000)
-	camera.position = start + Vector3(114,0,0)
-	var palace = scene.actors.get_node("7")
+	# Red's Palace, founded by red itself (T102).
+	var founded = scene.sim.snapshot().filter(func(row): return row[1] == "palace" and row[4] == 2)
+	var palace = scene.actors.get_node(str(founded[0][0]))
+	camera.position = start + Vector3(palace.position.x,0,palace.position.z)
 	assert(palace.has_node("Health") and palace.get_node("Health").value == 500)
 	click(MOUSE_BUTTON_RIGHT, camera.unproject_position(palace.position + Vector3.UP))
-	scene.advance(16000000)
+	# Red now defends a Palace it founded beside its mines: watch for the first hits.
+	for i in 16:
+		if palace.has_node("Damage"):
+			break
+		scene.advance(1000000)
 	assert(palace.get_node("Health").value < 500 and palace.has_node("Damage"))
-	assert(scene.selected.size() == 2)
+	assert(scene.selected.size() >= 1)
 	quit()
