@@ -3,7 +3,7 @@
   "version": 1,
   "id": "slope-speed",
   "name": "Slope speed",
-  "status": "accepted",
+  "status": "implemented",
   "category": "movement",
   "summary": "Units move slower uphill and faster downhill.",
   "parameters": [
@@ -20,5 +20,5 @@
       "description": "Speed multiplier going down."
     }
   ],
-  "notes": "Owner decision, 2026-12-18. Not in the simulation (no terrain height yet)."
+  "notes": "Owner decision, 2026-12-18. Implemented in T107: a ramp rises by one level along its length. Each tick a walker whose next step climbs moves at uphill times its speed, one whose step descends at downhill times; across a ramp and on level ground the speed is unchanged. The fraction carries over the ticks, so the average is exact. Fliers ignore slopes. Height changes without a ramp are cliffs that only fliers cross."
 }

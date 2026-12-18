@@ -1,6 +1,6 @@
 CXXFLAGS = -std=c++20 -Wall -Wextra -Werror
 .PHONY: test
-test: crowd core fixture navigation combat economy match humans vision waypoints queue towers base mines eyrie research abilities conversion temples spells start balance daynight grid
+test: crowd core fixture navigation combat economy match humans vision waypoints queue towers base mines eyrie research abilities conversion temples spells start balance daynight grid elevation
 
 core:
 	mkdir -p build
@@ -144,3 +144,9 @@ grid:
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -O2 grid_test.cpp -o build/grid_test
 	./build/grid_test
+
+.PHONY: elevation
+elevation:
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) -O2 elevation_test.cpp -ljsoncpp -o build/elevation_test
+	./build/elevation_test

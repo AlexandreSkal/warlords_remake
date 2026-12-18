@@ -20,6 +20,10 @@ struct Rules {
     int terror_ticks = ::terror_ticks;
     // Day, then night, in ticks of 50 ms (weather-modifier: 8 and 4 minutes).
     int day_ticks = 8*60*20, night_ticks = 4*60*20;
+    // Speed going up and down a ramp (slope-speed), and the damage of a
+    // ranged attack from a higher cell (high-ground), in thousandths.
+    int uphill = 800, downhill = 1200, high_ground = 1200;
+    bool high_ground_ranged_only = true;
     // Footprints in cells per side, by building kind and "mine" (building-grid).
     // A tree fills one cell. Kinds not listed take two.
     std::map<std::string,int> footprints = {

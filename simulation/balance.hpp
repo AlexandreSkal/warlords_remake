@@ -33,7 +33,7 @@ inline std::vector<std::string> balance_unit_ids() {
 }
 inline std::vector<std::string> balance_mechanic_ids() {
     return {"conversion","repair","splash-damage","fear-effect","movement-speed","sight","damage-multiplier","weather-modifier",
-            "building-grid"};
+            "building-grid","slope-speed","high-ground"};
 }
 
 inline Json::Value parse_document(const std::string& text, const std::string& name) {
@@ -161,6 +161,17 @@ inline Catalog load_catalog(const BalanceFiles& files) {
         rules.footprints[type.kind] = cells(id + "-size");
     }
     rules.footprints["mine"] = cells("mine-size");
+    // Slopes and high ground (T107), in thousandths.
+    const auto& slope = mechanic("slope-speed");
+    rules.uphill = int(thousandths(parameter(slope,"uphill"),at("slope-speed","uphill")));
+    rules.downhill = int(thousandths(parameter(slope,"downhill"),at("slope-speed","downhill")));
+    if (rules.uphill < 1 || rules.downhill < 1 || rules.uphill > 10000 || rules.downhill > 10000)
+        fail("mechanics/slope-speed","speeds must be above 0 and at most 10");
+    const auto& high = mechanic("high-ground");
+    rules.high_ground = int(thousandths(parameter(high,"multiplier"),at("high-ground","multiplier")));
+    if (rules.high_ground > 10000) fail("mechanics/high-ground","multiplier must be at most 10");
+    if (!parameter(high,"ranged-only").isBool()) fail("mechanics/high-ground","ranged-only must be true or false");
+    rules.high_ground_ranged_only = parameter(high,"ranged-only").asBool();
     rules.day_ticks = minutes("day-minutes");
     rules.night_ticks = minutes("night-minutes");
     if (rules.day_ticks + rules.night_ticks < 1) fail("mechanics/weather-modifier","day and night together must last a tick");
