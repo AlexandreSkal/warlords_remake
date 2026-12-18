@@ -1,7 +1,7 @@
 ---
 id: T114
 title: Gates in walls: own units pass, enemies do not
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T114-wall-gates
@@ -115,3 +115,5 @@ reads state; ordered maps, no randomness or clock; the region cache result is
 a pure function of its key) found nothing beyond the gaps above.
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran.
