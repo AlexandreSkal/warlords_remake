@@ -1,0 +1,22 @@
+[
+ {
+  "id": 437,
+  "name": "Thumb Ring",
+  "age": "Castle Age",
+  "building": "Archery Range",
+  "cost": {
+   "food": 300,
+   "wood": 250
+  },
+  "research_time": 45,
+  "requires": [
+   "Castle Age"
+  ],
+  "unique_to": null,
+  "civs": [
+   "Franks"
+  ],
+  "description": "Archers fire faster.",
+  "icon_id": 112
+ }
+]

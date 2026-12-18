@@ -1,0 +1,12 @@
+{
+ "game": "Age of Empires II: Definitive Edition",
+ "data_version": "VER 8.9",
+ "build": "26272505",
+ "counts": {
+  "units": 3,
+  "buildings": 1,
+  "techs": 1,
+  "civs": 1
+ },
+ "stats_from": "Gaia (civilisation 0) unit table"
+}

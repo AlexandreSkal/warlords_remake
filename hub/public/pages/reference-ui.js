@@ -1,34 +1,7 @@
 import { api } from '../api.js';
 import { el, empty, link, main } from '../dom.js';
 import { heading } from '../components/page.js';
-
-const percent = value => (Math.round(value * 10000) / 100) + '%';
-
-// The image covers screen.frame; regions are boxes in 1024x768 screen pixels.
-function shot(screen, src) {
-  const [left, top, width, height] = screen.frame;
-  const boxes = screen.regions.map(({ box: [x, y, w, h] }, index) => el('span', {
-    class: 'ui-region', 'aria-hidden': 'true',
-    style: `left: ${percent((x - left) / width)}; top: ${percent((y - top) / height)}; `
-      + `width: ${percent(w / width)}; height: ${percent(h / height)}`,
-  }, el('span', { class: 'ui-region-number' }, String(index + 1))));
-  const small = width < 600;
-  return el('div', {
-    class: 'ui-shot' + (small ? ' ui-shot-detail' : ''),
-    style: `max-width: ${Math.min(1024, small ? width * 3 : width)}px`,
-  }, el('img', { src, alt: screen.title, width, height }), boxes);
-}
-
-function regionTable(screen) {
-  if (!screen.regions.length) return null;
-  return el('div', { class: 'ui-table-wrap' }, el('table', {},
-    el('caption', {}, 'Regions of ' + screen.title),
-    el('thead', {}, el('tr', {}, ['#', 'Region', 'Position (x, y)', 'Size (w × h)', 'What sits there']
-      .map(label => el('th', { scope: 'col' }, label)))),
-    el('tbody', {}, screen.regions.map(({ label, box: [x, y, w, h], text }, index) => el('tr', {},
-      el('td', {}, String(index + 1)), el('th', { scope: 'row' }, label),
-      el('td', {}, `${x}, ${y}`), el('td', {}, `${w} × ${h}`), el('td', {}, text ?? ''))))));
-}
+import { regionTable, shot } from '../components/ui-shot.js';
 
 function screenSection(screen) {
   const bitmap = 'Interface bitmap from the game files, not a screenshot';

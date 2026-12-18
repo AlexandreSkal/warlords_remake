@@ -1,0 +1,107 @@
+[
+ {
+  "id": 4,
+  "name": "Archer",
+  "internal_name": "ARCHR",
+  "class": "Archer",
+  "age": "Feudal Age",
+  "building": "Archery Range",
+  "hp": 30,
+  "attack": 4,
+  "melee_armor": 0,
+  "pierce_armor": 0,
+  "range": 4,
+  "min_range": 0,
+  "reload_time": 2,
+  "accuracy": 80,
+  "speed": 0.96,
+  "line_of_sight": 6,
+  "garrison": 0,
+  "cost": {
+   "wood": 25,
+   "gold": 45
+  },
+  "train_time": 35,
+  "attacks": {
+   "Base Pierce": 4,
+   "Spearmen": 3
+  },
+  "armors": {
+   "Base Melee": 0,
+   "Base Pierce": 0
+  },
+  "civs": [
+   "Britons",
+   "Franks"
+  ],
+  "in_tech_tree": true,
+  "description": "All-purpose Foot Archer.",
+  "icon_id": 17,
+  "icon": "icons/units/17.png"
+ },
+ {
+  "id": 38,
+  "name": "Knight",
+  "internal_name": "KNGHT",
+  "class": "Cavalry",
+  "age": "Castle Age",
+  "building": "Stable",
+  "hp": 100,
+  "attack": 10,
+  "melee_armor": 2,
+  "pierce_armor": 2,
+  "range": 0,
+  "min_range": 0,
+  "reload_time": 1.8,
+  "accuracy": 100,
+  "speed": 1.35,
+  "line_of_sight": 4,
+  "garrison": 0,
+  "cost": {
+   "food": 60,
+   "gold": 75
+  },
+  "train_time": 30,
+  "attacks": {
+   "Base Melee": 10
+  },
+  "armors": {
+   "Base Melee": 2,
+   "Base Pierce": 2,
+   "Cavalry": 0
+  },
+  "civs": [
+   "Franks"
+  ],
+  "in_tech_tree": true,
+  "description": "Heavy cavalry.",
+  "icon_id": 44
+ },
+ {
+  "id": 2000,
+  "name": "Campaign Hero",
+  "internal_name": "HERO",
+  "class": "Hero",
+  "age": null,
+  "building": null,
+  "hp": 500,
+  "attack": 20,
+  "melee_armor": 3,
+  "pierce_armor": 3,
+  "range": 0,
+  "min_range": 0,
+  "reload_time": 2,
+  "accuracy": 100,
+  "speed": 1.1,
+  "line_of_sight": 6,
+  "garrison": 0,
+  "cost": {},
+  "train_time": null,
+  "attacks": {},
+  "armors": {},
+  "civs": [],
+  "in_tech_tree": false,
+  "description": "",
+  "icon_id": -1
+ }
+]

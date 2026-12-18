@@ -208,4 +208,8 @@ audio { max-width: 100%; }
 .ui-sprites { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
 .ui-sprites img, .ui-bitmap { max-width: 100%; }
 .ui-table-wrap { overflow-x: auto; }
+.ui-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; align-items: start; }
+.aoe2-filters { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.aoe2-description { white-space: pre-line; }
+.ui-sprites-small img { max-height: 8rem; width: auto; }
 main figure { margin: 0; }
