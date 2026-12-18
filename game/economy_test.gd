@@ -68,7 +68,7 @@ func raze_mine(scene,mouse):
 	click(MOUSE_BUTTON_LEFT,at(-5,0,0.4))
 	scene.advance(35000000)
 	var mine = scene.economy.deposits[0]
-	assert(mine.visible and mine.get_node("Stock").text.contains("Rebuilding"))
+	assert(mine.visible and scene.economy.mine_text(0).contains("Rebuilding"))
 	assert(scene.sim.economy().gold == 450 and scene.sim.deposits()[0][3] == 7700)
 	assert(not scene.sim.attack_mine(2,0))
 
@@ -115,7 +115,7 @@ func exercise_economy(scene,mouse):
 	assert(scene.economy.status.text.begins_with("1 sent to the gold mine"))
 	scene.advance(5000000)
 	assert(scene.sim.deposits()[0][6] == 1 and scene.selected.is_empty())
-	assert(scene.economy.deposits[0].get_node("Stock").text.contains("1/8 Peasants"))
+	assert(scene.economy.mine_text(0).contains("1/8 Peasants"))
 	# The Palace converts too, and cannot train meanwhile.
 	scene.reset()
 	scene.advance(50000)

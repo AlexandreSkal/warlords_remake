@@ -1,17 +1,17 @@
 ---
 id: T091
 title: Move mine details from the map into the selection panel
-status: todo
+status: done
 implementer: claude
 reviewer: codex
-branch: codex/T091-mine-info-panel
+branch: claude/T091-mine-info-panel
 depends_on: [T090]
 area: [gameplay]
 scope: [game/**]
 validation: [unit, manual]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -52,5 +52,21 @@ countdown is not needed anywhere.
 - `game/verify.sh` passes; check on screen.
 
 ## Implementer report
+
+Claude, 2026-12-17 (manual session, no independent reviewer ran).
+
+- `game/economy.gd`: the `Stock` Label3D is gone. `refresh()` stores a
+  heading ("Gold mine  Lv 2") and details ("Stock N  ·  Yours  ·  3/8
+  Peasants", then "Run dry" or "Rebuilding", HP when damaged) as metadata
+  on each mine; `mine_text(i)` returns both. A left-click on a mine with
+  nothing selected fills the selection panel heading and details and hides
+  the HP bar; `update_sites()` keeps it filled. Under fog the details start
+  with "Last seen". No rebuild seconds anywhere.
+- Fog memory still comes from `mine_view()` (T090), so nothing live leaks.
+- Tests: `fog_test.gd` (no Label3D on mines, panel after a click, remembered
+  values under fog, no seconds), `economy_test.gd` and `camera_test.gd`
+  read `mine_text()`. They failed first (`mine_text` missing), then passed.
+- `game/verify.sh --check-only` passes. Not checked on screen: Godot
+  screenshots came out blank from this session.
 
 ## Review
