@@ -14,7 +14,9 @@ func _initialize():
 		quit(1)
 		return
 	sim.step()
-	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,10,10,"Peasant"], [2,"unit",0.0,3.0,1,300,300,"Hero"], [4,"unit",108.0,-3.0,2,300,300,"Hero"], [5,"unit",111.0,-1.0,2,10,10,"Peasant"], [6,"palace",-6.0,-3.0,1,500,500,""], [7,"palace",114.0,3.0,2,500,500,""]]:
+	if sim.snapshot() != [[1,"unit",-3.0,1.0,1,10,10,"Peasant"], [2,"unit",0.0,3.0,1,300,300,"Hero"], [4,"unit",108.0,-3.0,2,300,300,"Hero"], [5,"unit",111.0,-1.0,2,10,10,"Peasant"], [6,"palace",-6.0,-3.0,1,500,500,""], [7,"palace",114.0,3.0,2,500,500,""],
+			[900000000,"celestial temple",36.0,-50.0,0,600,600,""], [900000001,"dragon temple",36.0,50.0,0,600,600,""],
+			[900000002,"elemental temple",72.0,50.0,0,600,600,""], [900000003,"infernal temple",72.0,-50.0,0,600,600,""]]:
 		push_error("Unexpected native snapshot")
 		quit(1)
 		return

@@ -93,6 +93,11 @@ def scene():
         deposits.append({**mine, "x": x, "z": z})
 
     sites = [{"x": x, "z": z} for x, z in temples] + [dict(zip("xz", mirror(x, z))) for x, z in temples]
+    # One neutral temple of each kind (T094). Four kinds cannot be mirrored, so
+    # blue's side holds the Celestial and Dragon temples, red's the other two.
+    kinds = ["celestial temple", "dragon temple", "elemental temple", "infernal temple"]
+    for kind, site in zip(kinds, sites):
+        site["kind"] = kind
     return {
         "version": 1,
         "enemy_attack_tick": 1200,

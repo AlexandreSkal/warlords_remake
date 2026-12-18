@@ -57,7 +57,16 @@ int main() {
     clear_sky.credit("stone",70);
     assert(clear_sky.can_build(1,"barracks",3200,1000));
     assert(world.can_build(1,"barracks",200,-200));
-    assert(initial.size()==6 && initial[4].type=="palace" && initial[5].type=="palace");
+    assert(initial.size()==10 && initial[4].type=="palace" && initial[5].type=="palace");
+    // T094: one neutral temple of each kind, standing on the temple sites.
+    std::set<std::string> kinds;
+    for (size_t i=6; i<10; ++i) {
+        assert(temple(initial[i].type) && initial[i].stats.team == 0 && world.sites().contains(initial[i].id));
+        const nav::Point at{int(initial[i].x100),int(initial[i].z100)};
+        assert(std::count(world.temple_sites().begin(),world.temple_sites().end(),at) == 1);
+        kinds.insert(initial[i].type);
+    }
+    assert(kinds.size() == 4);
     assert(initial[5].x100 - initial[4].x100 >= 11000);
     assert(initial[4].stats.team==1 && initial[5].stats.team==2);
     assert(initial[1].stats.role==Role::Hero && initial[2].stats.role==Role::Hero);

@@ -522,7 +522,7 @@ func update_sites():
 		if not actor or actor.get_meta("remembered"):
 			continue
 		var ticks = sites[id][0]
-		actor.scale.y = 1.0 - 0.85 * ticks / catalog[actor.get_meta("kind")].ticks
+		actor.scale.y = 1.0 - (0.85 * ticks / catalog[actor.get_meta("kind")].ticks if ticks else 0.0)
 		var badge = actor.get_node("Badge")
 		badge.text = actor.get_meta("kind").capitalize()
 		var level = sites[id][3]
@@ -531,7 +531,8 @@ func update_sites():
 			badge.text += "  Lv %d" % level
 			if remaining:
 				badge.text += "  ·  %d%%" % percent(remaining,sites[id][5])
-		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else (Color("ffe891") if focus == id else Color.WHITE)
+		# Neutral temples carry a stone-grey name.
+		badge.modulate = Color("ff9185") if actor.get_meta("team") == 2 else Color("cfc6b2") if actor.get_meta("team") == 0 else (Color("ffe891") if focus == id else Color.WHITE)
 		if focus == id:
 			if upgrade_button.visible:
 				if status.text == "Upgrade started" and not remaining:
@@ -739,9 +740,10 @@ func upgrade():
 func recruit(role):
 	var site = ""
 	var price = {}
+	# A Dragon comes from an Eyrie or a Dragon Temple: prefer the one selected.
 	for kind in recruits:
 		for row in recruits[kind]:
-			if row.role == role:
+			if row.role == role and site != focused_kind():
 				site = kind
 				price = row.price
 	if focused_kind() != site:

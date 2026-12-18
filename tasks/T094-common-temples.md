@@ -1,17 +1,17 @@
 ---
 id: T094
 title: Common temples as convertible map buildings
-status: todo
+status: done
 implementer: claude
 reviewer: codex
-branch: codex/T094-common-temples
+branch: claude/T094-common-temples
 depends_on: [T093]
 area: [simulation, gameplay]
 scope: [simulation/**, bridge/**, game/**, content/prototype/**]
 validation: [unit, manual]
 critics: [critic-architecture, critic-gameplay, critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -64,5 +64,47 @@ Mine conversion, attack and the 240 s rebuild are in `simulation/world.hpp`
 - `game/verify.sh` passes; check on screen. Mark guesses (models, ranges).
 
 ## Implementer report
+
+Claude, 2026-12-17 (manual session, no independent reviewer ran).
+
+- Temples are buildings with team 0, not mines: `human_buildings` gains
+  `celestial/dragon/elemental/infernal temple` (600 hits, armor 4; combat 10
+  and radius 190 are guesses) and `temple(kind)`. That reuses the building
+  conversion (`buildings_in_reach`, `take_over`, which clears the queue), the
+  recruit queue, rally, fog memory and attacks; only the return after
+  destruction borrows `Deposit::rebuild_ticks` (240 s).
+- Scene: `temple_sites` entries name a kind; the fixture places one neutral
+  temple per site through `World::add_temple`. Temples take ids from
+  900000000 up, so map ids do not shift the ids of what players make. Four
+  kinds cannot be mirrored: Celestial and Dragon stand on blue's half,
+  Elemental and Infernal on red's (all 36 units from the centre line).
+- Six new roles (Archon, Daemon, four Elementals) with stats from
+  `units-merged.json` (AAAR, AADE, AAEA/F/E/W); speed mapping and sight are
+  guesses; elementals cause fear (Terror from T088). Not modelled: Earth
+  Elemental's x4 damage to buildings, Fire Elemental setting units alight.
+  Temple creatures do not garrison towers. Dragon is trained by the Eyrie
+  (Lv 3) or the Dragon Temple; `recruit_type(role, site)` picks the row.
+- Recruit prices and times from Building.cfg / units-merged (Archon 600g
+  600c 120 s, Dragon 1000g 1000c 360 s, Daemon 550g 550m 90 s, Air 300c
+  80 s, Fire 100m 250c 80 s, Earth 300s 80 s, Water 200c 60 s). Any race may
+  use a temple (`usable`).
+- Destroyed: the temple leaves `World::ruins()` and comes back neutral, full
+  hit points, at the same place after 240 s. Godot draws explored ruins as
+  broken columns with the seconds left.
+- Neutral temples are never attacked automatically; a player order can.
+- Red: its Hero counts explored temples it does not hold (by its memory) as
+  conversion targets, sorted with mines by distance from camp, walks there
+  and converts; `reinforce` then trains temple creatures like other units.
+- Godot: temple model (placeholder shrine, glow in the creature colour,
+  owner banner; grey for neutral), placeholder creature shapes
+  (`game/visuals/common.gd`), grey name badge for neutral temples. Keys 1–4
+  and buttons train from a selected temple.
+- Tests: `simulation/temple_test.cpp` (records, Hero and Palace conversion,
+  training at any race, enemy reconversion with queue loss, ruin and return,
+  neutral left alone, red converts and trains), fixture checks the four
+  temples, `exercise_temples` in `game/economy_test.gd` (V converts four;
+  every creature by key and by button). `make -C simulation test` and
+  `game/verify.sh` pass.
+- Not checked on screen: Godot screenshots come out blank in this session.
 
 ## Review

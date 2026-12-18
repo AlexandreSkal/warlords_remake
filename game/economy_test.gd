@@ -36,6 +36,7 @@ func _initialize():
 		await exercise_tower(scene,mouse)
 		await exercise_heal(scene,mouse)
 		await exercise_convert_building(scene,mouse)
+		await exercise_temples(scene,mouse)
 		await exercise_base(scene,mouse)
 		load_rich(scene,{"stone":120})
 		click(MOUSE_BUTTON_LEFT,at(-3,1))
@@ -136,10 +137,10 @@ func exercise_economy(scene,mouse):
 	click(MOUSE_BUTTON_LEFT, at(-3,1))
 	await command(scene,mouse,KEY_B)
 	click(MOUSE_BUTTON_LEFT, at(-6,-3,0))
-	assert(scene.sim.sites().size() == 2)
+	assert(scene.sim.sites().size() == 6) # Two Palaces and four temples
 	click(MOUSE_BUTTON_LEFT, at(2,-2,0))
 	scene.advance(50000)
-	assert(scene.sim.sites().size() == 3 and scene.actors.has_node("8"))
+	assert(scene.sim.sites().size() == 7 and scene.actors.has_node("8"))
 	assert(scene.actors.get_node("8").get_meta("kind") == "barracks")
 	assert(scene.sim.economy().stone == 0 and scene.sim.economy().gold == 30)
 	scene.advance(5750000)
@@ -167,7 +168,7 @@ func exercise_economy(scene,mouse):
 	assert(scene.economy.placing.is_empty())
 	scene.reset()
 	scene.advance(50000)
-	assert(scene.sim.sites().size() == 2 and scene.sim.economy().gold == 300)
+	assert(scene.sim.sites().size() == 6 and scene.sim.economy().gold == 300)
 	assert(not scene.actors.has_node("9"))
 
 # Every building, Palace level and recruit of the Human base, in tier order.
@@ -324,6 +325,42 @@ func exercise_convert_building(scene,mouse):
 	var place = scene.actors.get_node("2").position
 	click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
 	assert(scene.economy.focus == 2)
+
+# The Hero takes four neutral temples with V; each creature by button and key.
+func exercise_temples(scene,mouse):
+	scene.reset()
+	var data = {"version":1,"deposits":[],
+		"resources":{"gold":20000,"stone":20000,"metal":20000,"crystal":20000},"entities":[
+		{"id":1,"type":"unit","name":"Hero","tick":1,"x":0,"z":0},
+		{"id":2,"type":"celestial temple","tick":1,"x":6,"z":-6,"team":0},
+		{"id":3,"type":"dragon temple","tick":1,"x":6,"z":6,"team":0},
+		{"id":4,"type":"elemental temple","tick":1,"x":-6,"z":6,"team":0},
+		{"id":5,"type":"infernal temple","tick":1,"x":-6,"z":-6,"team":0},
+		{"id":6,"type":"palace","tick":1,"x":-20,"z":0,"team":1}]}
+	var problem = scene.sim.reset(JSON.stringify(data))
+	assert(problem == "", str(problem))
+	scene.economy.restart()
+	scene.advance(50000)
+	assert(scene.actors.get_node("3").get_meta("team") == 0)
+	scene.select([scene.actors.get_node("1")])
+	scene.advance(50000)
+	assert(scene.economy.convert_button.text.contains("4 in reach"))
+	await command(scene,mouse,KEY_V)
+	scene.advance(11000000)
+	for id in [2,3,4,5]:
+		assert(scene.actors.get_node(str(id)).get_meta("team") == 1, "Temple %d not taken" % id)
+	for row in [[2,KEY_1,"Archon"],[3,KEY_1,"Dragon"],[4,KEY_1,"Air Elemental"],[4,KEY_2,"Fire Elemental"],
+			[4,KEY_3,"Earth Elemental"],[4,KEY_4,"Water Elemental"],[5,KEY_1,"Daemon"]]:
+		var place = scene.actors.get_node(str(row[0])).position
+		click(MOUSE_BUTTON_LEFT, at(place.x,place.z))
+		assert(scene.economy.focus == row[0], "Cannot select temple %d" % row[0])
+		var before = blue(scene,row[2]).size()
+		await command(scene,mouse,row[1])
+		assert(scene.sim.sites()[row[0]][1] == 1, "Not queued: " + row[2])
+		scene.advance(50000000 if row[2] == "Dragon" else 17000000)
+		assert(blue(scene,row[2]).size() == before+1, "No " + row[2])
+		var unit = blue(scene,row[2]).back()
+		assert(scene.actors.get_node(str(unit[0])).get_meta("role") == row[2])
 
 func exercise_tower(scene,mouse):
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))

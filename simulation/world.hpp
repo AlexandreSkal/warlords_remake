@@ -268,7 +268,7 @@ class World {
             if (site.remaining) --site.remaining;
             if (!site.remaining && spawn_recruit(*find(id),site.queue.front())) {
                 site.queue.pop_front();
-                if (site.queued()) site.remaining = recruit_type(site.queue.front())->ticks;
+                if (site.queued()) site.remaining = recruit_type(site.queue.front(),find(id)->type)->ticks;
             }
         }
     }
@@ -376,7 +376,7 @@ class World {
         std::vector<int> ids;
         const int team = e.stats.team;
         for (const auto& b : active)
-            if (buildings.contains(b.id) && b.stats.team != team && b.stats.team != 0 && knows(team,b) &&
+            if (buildings.contains(b.id) && b.stats.team != team && (b.stats.team != 0 || temple(b.type)) && knows(team,b) &&
                 nav::distance2(position(e),position(b)) <= nav::square(reach+body(b)))
                 ids.push_back(b.id);
         return ids;
@@ -481,7 +481,7 @@ class World {
 
     void observe() {
         if (!fog) return;
-        for (const auto& e : active) visions.try_emplace(e.stats.team);
+        for (const auto& e : active) if (e.stats.team) visions.try_emplace(e.stats.team);
         for (auto& [team,vision] : visions) {
             vision.advance(tick_);
             for (const auto& e : active)
@@ -553,9 +553,30 @@ class World {
                     ((!fog ? nodes[i].team : nodes[i].remembered(2).team) == 0 ||
                      nav::distance2(nodes[i].location,camp) <= 1500*1500))
                     choices.emplace_back(nav::distance2(nodes[i].location,camp),i);
+            // Temples red has explored and does not hold, as far as it knows, count as mines.
+            const size_t temple_mark = nodes.size();
+            std::vector<int> shrines;
+            for (const auto& e : active)
+                if (temple(e.type) && knows(2,e) &&
+                    (sees(2,e) ? e.stats.team : memories.at(2).at(e.id).stats.team) != 2) {
+                    choices.emplace_back(nav::distance2(position(e),camp),temple_mark+shrines.size());
+                    shrines.push_back(e.id);
+                }
             std::sort(choices.begin(),choices.end());
-            for (auto [distance,index] : choices)
-                if (convert(claimer,index,2)) break;
+            for (auto [distance,index] : choices) {
+                if (index < temple_mark) {
+                    if (convert(claimer,int(index),2)) break;
+                    continue;
+                }
+                const auto& shrine = *find(shrines[index-temple_mark]);
+                auto path = approach(claimer,position(shrine),body(shrine));
+                if (path.empty()) continue;
+                targets.erase(claimer);
+                stop_building(claimer);
+                leave_tour(claimer);
+                orders[claimer] = std::move(path);
+                break;
+            }
         }
         // Without a Hero the Palace still recovers the mines around it.
         if (!claimer && palace && !conversions.contains(palace)) convert(palace,-1,2);
@@ -686,7 +707,7 @@ class World {
     void reinforce() {
         const RecruitType* choice = nullptr;
         for (const auto& type : human_recruits) {
-            if (type.role == Role::Peasant || type.unique || !owns(type.site,2) || !missing(type.role,2).empty()) continue;
+            if (type.role == Role::Peasant || type.unique || !owns(type.site,2) || !missing(type,2,0).empty()) continue;
             if (!choice || ordered[type.role] < ordered[choice->role]) choice = &type;
         }
         if (!choice || !save_up(choice->price)) return;
@@ -898,6 +919,10 @@ class World {
             jobs.erase(e.id);
             conversions.erase(e.id);
             stop_building(e.id);
+            if (temple(e.type)) {
+                // The ruin comes back neutral, untouched, after the mine time.
+                add_temple(e.type,position(e),tick_+Deposit::rebuild_ticks);
+            }
             if (auto site = buildings.find(e.id); site != buildings.end()) {
                 if (!site->second.crew.empty()) ruins.emplace_back(position(e),std::move(site->second.crew));
                 buildings.erase(site);
@@ -1149,7 +1174,12 @@ public:
 
     // What a team still lacks to train a unit, or an empty string.
     std::string missing(Role role, int team = 1, int site_id = 0) const {
-        const auto& type = *recruit_type(role);
+        const auto* e = site_id ? find(site_id) : nullptr;
+        const auto* found = recruit_type(role,e ? e->type : "");
+        return found ? missing(*found,team,site_id) : "Nothing here trains it";
+    }
+    std::string missing(const RecruitType& type, int team, int site_id) const {
+        const Role role = type.role;
         for (auto kind : type.needs)
             if (kind && !owns(kind,team)) return building_type(kind)->name;
         if (type.level > 1 && std::none_of(active.begin(),active.end(),[&](const Entity& e) {
@@ -1171,16 +1201,15 @@ public:
     void set_race(int id, const std::string& race) { buildings.at(id).race = race; }
     // A building works only for an owner of its own race.
     bool usable(int id) const {
-        return buildings.contains(id) && buildings.at(id).race == race_of(team_of(id));
+        return buildings.contains(id) && (temple(find(id)->type) || buildings.at(id).race == race_of(team_of(id)));
     }
 
     bool recruit(int id, Role role, int team = 1) {
-        const auto* type = recruit_type(role);
-        if (result != "playing" || !type || !buildings.contains(id) || find(id)->stats.team != team || !usable(id) ||
-            find(id)->type != type->site || next_id > INT32_MAX) return false;
+        const auto* type = buildings.contains(id) ? recruit_type(role,find(id)->type) : nullptr;
+        if (result != "playing" || !type || find(id)->stats.team != team || !usable(id) || next_id > INT32_MAX) return false;
         auto& site = buildings.at(id);
         if (site.upgrading || !site.studying.empty() || conversions.contains(id) || site.construction || site.queued() >= 5 || site.level < type->level || !affords(type->price,team) ||
-            !missing(role,team).empty()) return false;
+            !missing(*type,team,0).empty()) return false;
         pay(type->price,team);
         if (!site.queued()) site.remaining = type->ticks;
         site.queue.push_back(role);
@@ -1195,7 +1224,7 @@ public:
                 if (e.id == id)
                     return site.upgrading ? next_upgrade(e.type,site.level)->ticks : building_type(e.type)->ticks;
         if (!site.studying.empty()) return research_type(site.studying)->ticks;
-        return site.queued() ? recruit_type(site.queue.front())->ticks : 0;
+        return site.queued() ? recruit_type(site.queue.front(),find(id)->type)->ticks : 0;
     }
 
     const std::set<std::string>& learned(int team) const {
@@ -1306,7 +1335,7 @@ public:
         if (!worker(builder,team)) return false;
         if (result != "playing") return false;
         const auto* type = building_type(kind);
-        if (!type || kind == "palace" || !affords(type->price,team) ||
+        if (!type || kind == "palace" || temple(kind) || !affords(type->price,team) ||
             (type->palace > 1 && level(team) < type->palace) || next_id > INT32_MAX ||
             x < nav::west+200 || x > nav::east-200 || z < 200-nav::limit || z > nav::limit-200) return false;
         nav::Point p{x,z};
@@ -1587,6 +1616,24 @@ public:
 
     void add_tree(nav::Point tree) { trees.push_back({tree, 147}); }
     void add_temple_site(nav::Point site) { temples.push_back(site); }
+    // Temples take ids from their own range, so that the ids of what the
+    // players make do not depend on the map.
+    static constexpr int first_temple_id = 900000000;
+    int next_temple_id = first_temple_id;
+    void add_temple(const std::string& kind, nav::Point at, uint64_t tick = 1) {
+        Entity e{next_temple_id++,kind,0,0,Stats{0}};
+        e.x100 = at.x;
+        e.z100 = at.z;
+        pending.emplace(std::max<uint64_t>(tick,tick_+1),e);
+    }
+    // Destroyed temples and the tick each comes back.
+    struct Ruin { std::string kind; nav::Point location; uint64_t back; };
+    std::vector<Ruin> ruins() const {
+        std::vector<Ruin> result;
+        for (const auto& [tick,e] : pending)
+            if (temple(e.type)) result.push_back({e.type,position(e),tick});
+        return result;
+    }
     const std::vector<nav::Point>& temple_sites() const { return temples; }
     std::vector<nav::Point> temples;
 

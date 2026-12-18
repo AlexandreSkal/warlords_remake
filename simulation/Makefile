@@ -1,6 +1,6 @@
 CXXFLAGS = -std=c++20 -Wall -Wextra -Werror
 .PHONY: test
-test: crowd core fixture navigation combat economy match humans vision waypoints queue towers base mines eyrie research abilities conversion
+test: crowd core fixture navigation combat economy match humans vision waypoints queue towers base mines eyrie research abilities conversion temples
 
 core:
 	mkdir -p build
@@ -108,3 +108,9 @@ conversion:
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) convert_test.cpp -o build/convert_test
 	./build/convert_test
+
+.PHONY: temples
+temples:
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) temple_test.cpp -o build/temple_test
+	./build/temple_test

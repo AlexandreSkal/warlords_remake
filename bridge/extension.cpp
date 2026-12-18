@@ -19,6 +19,7 @@ protected:
         ClassDB::bind_method(D_METHOD("upgrades","kind"), &WarlordsSimulation::upgrades);
         ClassDB::bind_method(D_METHOD("researches"), &WarlordsSimulation::researches);
         ClassDB::bind_method(D_METHOD("usable","id"), &WarlordsSimulation::usable);
+        ClassDB::bind_method(D_METHOD("ruins"), &WarlordsSimulation::ruins);
         ClassDB::bind_method(D_METHOD("heal_group","ids"), &WarlordsSimulation::heal_group);
         ClassDB::bind_method(D_METHOD("terrified","id"), &WarlordsSimulation::terrified);
         ClassDB::bind_method(D_METHOD("learned"), &WarlordsSimulation::learned);
@@ -178,6 +179,15 @@ public:
     // Rows of [kind, x, z, left, level, team, workers, hp, rebuild seconds].
     Array deposits() const { return mine_rows(false); }
     Array mine_view() const { return mine_rows(true); }
+    // Destroyed temples blue has explored: kind, x, z, seconds until they return.
+    Array ruins() const {
+        Array rows;
+        for (const auto& ruin : world.ruins())
+            if (world.sight(1,ruin.location) != Sight::Unseen)
+                rows.push_back(Array::make(String(ruin.kind.c_str()),ruin.location.x/100.0,ruin.location.z/100.0,
+                                           int((ruin.back-world.tick()+19)/20)));
+        return rows;
+    }
     Array mine_rows(bool player) const {
         Array rows;
         for (const auto& node : world.deposits()) {
