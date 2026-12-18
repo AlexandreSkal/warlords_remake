@@ -97,7 +97,7 @@ struct Site {
     std::string studying;     // Research under way, by code
     int study_left = 0;
     std::vector<Role> cycle;  // Types on repeat, in the order marked (T113)
-    size_t cycle_next = 0;    // The one the cycle trains next
+    size_t cycle_next = 0;    // Place after the last trained, taken modulo the cycle size
     int queued() const { return int(queue.size()); }
 };
 
@@ -1454,7 +1454,7 @@ public:
         }
         if (size_t(found-site.cycle.begin()) < site.cycle_next) --site.cycle_next;
         site.cycle.erase(found);
-        if (site.cycle_next >= site.cycle.size()) site.cycle_next = 0;
+        if (site.cycle.empty()) site.cycle_next = 0;
         return true;
     }
     const std::vector<Role>& repeating(int id) const { return buildings.at(id).cycle; }
@@ -1469,7 +1469,7 @@ public:
             const size_t k = (site.cycle_next+n) % site.cycle.size();
             const auto* type = recruit_type(site.cycle[k],find(id)->type);
             if (!missing(*type,team,0).empty() || site.level < type->level) continue;
-            if (recruit(id,site.cycle[k],team)) site.cycle_next = (k+1) % site.cycle.size();
+            if (recruit(id,site.cycle[k],team)) site.cycle_next = k+1;
             return;
         }
     }

@@ -16,6 +16,11 @@ protected:
         ClassDB::bind_method(D_METHOD("upgrade","id"), &WarlordsSimulation::upgrade);
         ClassDB::bind_method(D_METHOD("level"), &WarlordsSimulation::level);
         ClassDB::bind_method(D_METHOD("recruit", "id", "role"), &WarlordsSimulation::recruit);
+        ClassDB::bind_method(D_METHOD("unqueue", "id", "index"), &WarlordsSimulation::unqueue);
+        ClassDB::bind_method(D_METHOD("toggle_repeat", "id", "role"), &WarlordsSimulation::toggle_repeat);
+        ClassDB::bind_method(D_METHOD("production", "id"), &WarlordsSimulation::production);
+        ClassDB::bind_method(D_METHOD("repeating", "id"), &WarlordsSimulation::repeating);
+        ClassDB::bind_method(D_METHOD("max_queue"), &WarlordsSimulation::max_queue);
         ClassDB::bind_method(D_METHOD("missing", "role", "site"), &WarlordsSimulation::missing,DEFVAL(0));
         ClassDB::bind_method(D_METHOD("recruits"), &WarlordsSimulation::recruits);
         ClassDB::bind_method(D_METHOD("upgrades","kind"), &WarlordsSimulation::upgrades);
@@ -292,6 +297,27 @@ public:
         const auto* type = recruit_named(role);
         return type && world.recruit(id,type->role);
     }
+    // T113: queue without the cap of five, and types on repeat.
+    bool unqueue(int id, int index) { return world.unqueue(id,index); }
+    bool toggle_repeat(int id, const String& role) {
+        const auto* type = recruit_named(role);
+        return type && world.toggle_repeat(id,type->role);
+    }
+    // The units queued in a building, the one in training first.
+    Array production(int id) const {
+        Array roles;
+        if (world.sites().contains(id))
+            for (Role role : world.sites().at(id).queue) roles.push_back(String(role_name(role)));
+        return roles;
+    }
+    // Its types on repeat, in the order they were marked.
+    Array repeating(int id) const {
+        Array roles;
+        if (world.sites().contains(id))
+            for (Role role : world.repeating(id)) roles.push_back(String(role_name(role)));
+        return roles;
+    }
+    int max_queue() const { return World::max_queue; }
     // What blue still lacks for a unit, or an empty string.
     String missing(const String& role, int site) const {
         const auto* type = recruit_named(role);

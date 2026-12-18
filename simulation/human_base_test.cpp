@@ -222,6 +222,11 @@ static void repeat_cycle() {
     assert(w.repeating(library).empty() && w.sites().at(library).queued()==1);
     assert(output(w,3*320)==std::vector<Role>{R});
     assert(!w.sites().at(library).queued());
+    // Types marked while the first is under way follow it.
+    assert(w.toggle_repeat(library,W));
+    w.step();
+    assert(w.toggle_repeat(library,R) && w.toggle_repeat(library,B));
+    assert(output(w,3*320)==(std::vector<Role>{W,R,B}));
     // Short of crystal, the cycle waits for it and keeps its order.
     World poor = base();
     grow(poor,5);

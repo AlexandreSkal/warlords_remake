@@ -85,12 +85,25 @@ plain letters give generic orders.
 | F1-F9 | The actions shown on the command panel, numbered on each button |
 | Tab | Next page of actions, when there are more than nine |
 | Shift + any order | Queue it after the orders ahead (right-click, F keys, placements) |
+| Ctrl + a recruit's F key (or Ctrl + click) | Mark that unit type as repeating, or clear the mark (T113) |
+| Backspace | Remove the last unit queued in the selected building, price back |
 | T | Attack a mine (click it) |
 | G / F | Aggressive / defensive stance |
 | L / C | Line / column formation |
 | . | Next idle Peasant |
 | Esc | Cancel placement or targeting |
 | Enter | Reset the demo |
+
+A building queues up to 99 units (a technical limit); each recruit button
+shows how many of its type are queued, and a loop mark when the type repeats.
+Under the buttons the queue panel shows the first six units, the first with
+its progress, a +N counter for the rest, and the repeat cycle. Right-click a
+queued unit to remove it; its price comes back. When the queue runs empty the
+building trains the repeating types in the order they were marked, cycling,
+each paid as it starts; short of resources it waits. Units queued by hand go
+first. Clearing a mark stops after the unit under way. WBC2 has one
+Continuous Production box per building instead (see
+reverse-engineering/notes/gameplay.md).
 
 What the F keys hold depends on the selection:
 

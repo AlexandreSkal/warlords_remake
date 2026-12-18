@@ -104,3 +104,39 @@ virtual; offsets are fields of the world object at `DAT_009b4d2c`.
   flag-to-race reading is inferred from that table.
 - Warlords uses a cycle anyway (owner, T105): 8 minutes of day and 4 of
   night, editable in `content/mechanics/weather-modifier.json`.
+
+## Production queue and Continuous Production (T113)
+
+- **Queue length.** The manual (`extracted/manual.txt`, "Producing a Unit",
+  page 23) says to click a unit several times, or a mix of units, to queue
+  them; the queue "only graphically displays the first six units being
+  produced, and a counter at the end for extra units". The panel code agrees:
+  `0x4cfbc0` draws the slots and, when the queue holds more than six, prints
+  the count minus six. No cap of five was found; the limit, if any, was not
+  located in the time box.
+- **Continuous Production is one checkbox per building, not per unit.**
+  Game.txt `[0623]` "Continuous Production", `[0624]`/`[0625]` "When a unit
+  has finished building it is added back onto the rear of the current
+  queue". `0x4cfbc0` draws a 12 x 12 box with that label (string 0x26f)
+  beside the queue and fills it when the building's byte `+0x17c` is set;
+  the panel handler `0x4cda90` (button 0x36) flips that byte. So with White,
+  Red and Black queued and the box ticked, WBC2 produces W, R, B, W, R, B:
+  each finished unit goes back to the end. The manual phrases it as "select
+  any one available unit and click the Continuous Production button ... to
+  have that unit produced continuously", and Tips says "using the continuous
+  production button for one unit".
+- **Payment.** "The unit cost is deducted from your resources at the instant
+  that a unit starts production" (manual, page 23).
+- **Removing.** Hot_Keys.txt: "Remove items from a building queue:
+  Right-Click on item picture"; the tooltip (Game.txt `[0021]`/`[0022]`) says
+  "Click to remove this item from queue". The manual: "To remove a unit from
+  the queue, click on it in the queue. To stop production, click Stop".
+  Keypad 1-9 selects the matching item in a production dialog.
+- **Warlords (owner, T113).** The owner asked for a repeat mark per unit type
+  rather than WBC2's single box: Ctrl + the recruit key or Ctrl + click marks
+  a type; marked types are trained in the order marked, cycling, after the
+  units queued by hand. Same result as WBC2 for W, R, B. Warlords keeps its
+  own payment rule: a queued unit is paid when queued (price back when it is
+  removed); a repeating one is paid as it starts. Right-click on a queued slot
+  or Backspace removes a unit. The queue is capped at 99 units, a technical
+  limit only.
