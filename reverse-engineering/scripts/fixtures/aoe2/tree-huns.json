@@ -1,0 +1,10 @@
+{
+  "civ_id": "HUNS",
+  "civ_techs_buildings": [],
+  "civ_techs_units": [
+    { "Name": "Archer", "Node Type": "Unit", "Use Type": "Unit", "Node Status": "ResearchRequired",
+      "Age ID": 2, "Building ID": 87, "Node ID": 4 },
+    { "Name": "Thumb Ring", "Node Type": "Research", "Use Type": "Tech", "Node Status": "ResearchRequired",
+      "Age ID": 3, "Building ID": 87, "Node ID": 437 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "civ_id": "BRITONS",
+  "civ_techs_buildings": [
+    { "Name": "Archery Range", "Node Type": "BuildingTech", "Use Type": "Building", "Node Status": "ResearchedCompleted",
+      "Age ID": 2, "Building ID": 87, "Node ID": 87 }
+  ],
+  "civ_techs_units": [
+    { "Name": "Archer", "Node Type": "Unit", "Use Type": "Unit", "Node Status": "ResearchedCompleted",
+      "Age ID": 2, "Building ID": 87, "Node ID": 4 },
+    { "Name": "Thumb Ring", "Node Type": "Research", "Use Type": "Tech", "Node Status": "NotAvailable",
+      "Age ID": 3, "Building ID": 87, "Node ID": 437 }
+  ]
+}

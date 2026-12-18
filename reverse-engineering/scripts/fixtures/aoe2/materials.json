@@ -1,0 +1,17 @@
+{
+  "Materials": [
+    { "MaterialDef": { "Name": "ResourceWood", "Type": "Atlas", "TextureRef": "ResourceWood", "AtlasRef": "ingamepanels" } },
+    { "MaterialDef": { "Name": "CivWestMapPanel", "Type": "Atlas", "TextureRef": "CivWestMapPanel", "AtlasRef": "CivWest" } },
+    { "MaterialDef": { "Name": "Logo", "Type": "Texture", "TextureRef": "LogoTexture" } },
+    { "MaterialDef": { "Name": "FlatColor", "Type": "Color" } }
+  ],
+  "AtlasTextures": [
+    { "AtlasDef": { "Name": "ingamepanels", "Textures": [
+      { "RefName": "ResourceWood", "FileName": "textures/ingame/panels/resource_wood.png" } ] } },
+    { "AtlasDef": { "Name": "CivWest", "Textures": [
+      { "RefName": "CivWestMapPanel", "FileName": "textures/ingame/panels/WEST/map-panel.png" } ] } }
+  ],
+  "GlobalTextures": [
+    { "TextureDef": { "Name": "LogoTexture", "FileName": "textures/menu/logo.png" } }
+  ]
+}

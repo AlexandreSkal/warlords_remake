@@ -1,0 +1,8 @@
+// comment line
+// ### ASCII printable characters ###
+5081 "Long Swordsman"
+5107   "Longbowman"
+26107 "Create <b>Longbowman<b> (<cost>)\nBritish unique unit. Long range."
+IDS_SOME_KEY "keyed strings are ignored"
+
+9999 "Quote \"inside\""
