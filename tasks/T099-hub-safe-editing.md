@@ -1,7 +1,7 @@
 ---
 id: T099
 title: Edit balance, mechanics and attributes files safely from the Hub
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T099-hub-safe-editing
@@ -129,3 +129,5 @@ Decisions for the owner / reviewer:
 - Blockers: none.
 
 ## Review
+
+Claude coordinator review: unit 142/142 and e2e 125/125 rerun on pc-gamer; save path checks read. Merged. No independent reviewer ran.
