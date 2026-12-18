@@ -114,17 +114,6 @@ func restart():
 		map.add_child(node)
 		node.position = Vector3(row[1],0,row[2])
 		Models.mine(node,COLORS[row[0]],row[4])
-		var label = Label3D.new()
-		label.name = "Stock"
-		label.add_to_group("labels")
-		label.position.y = 1.5 + 0.35 * row[4]
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.fixed_size = true
-		label.pixel_size = 0.0018
-		label.font_size = 22
-		label.outline_size = 8
-		label.modulate = Color(COLORS[row[0]])
-		node.add_child(label)
 		node.visible = false
 		deposits.append(node)
 	status.text = "Select your Hero and press V to convert the mines around you"
@@ -146,16 +135,17 @@ func refresh():
 			continue
 		var row = rows[i]
 		deposits[i].visible = row[7] > 0 or row[8] > 0
-		var text = "%s Lv %d  ·  %d" % [row[0].capitalize(),row[4],row[3]]
+		var parts = ["Stock %d" % row[3],["Neutral","Yours","Enemy"][clampi(row[5],0,2)]]
 		if row[8]:
-			text += "\nRebuilding  %d s" % row[8]
+			parts.append("Rebuilding")
 		elif not row[3]:
-			text += "  Run dry"
+			parts.append("Run dry")
 		elif row[5] == 1:
-			text += "\n%d/8 Peasants" % row[6]
+			parts.append("%d/8 Peasants" % row[6])
 		if row[7] and row[7] < 300+100*row[4]:
-			text += "  %d HP" % row[7]
-		deposits[i].get_node("Stock").text = text
+			parts.append("%d HP" % row[7])
+		deposits[i].set_meta("heading","%s mine  Lv %d" % [row[0].capitalize(),row[4]])
+		deposits[i].set_meta("details","  ·  ".join(parts))
 		deposits[i].set_meta("team",row[5])
 		Models.claim(deposits[i],row[5])
 
@@ -171,9 +161,20 @@ func show_mine_status():
 		return
 	display_mine_stock(mine)
 
+# What the player knows of a mine: a heading line, then the details.
+func mine_text(index):
+	return "%s\n%s" % [deposits[index].get_meta("heading",""),deposits[index].get_meta("details","")]
+
+# Mines have no text in the world. Their details go to the status line and,
+# while one is inspected with nothing else selected, the selection panel.
 func display_mine_stock(mine):
 	var memory = "Last seen  ·  " if map.fog.state_at(mine.position) != map.fog.VISIBLE else ""
-	status.text = memory + mine.get_node("Stock").text.replace("\n","  ·  ")
+	var details = memory + mine.get_meta("details","")
+	status.text = memory + mine.get_meta("heading","") + "  ·  " + mine.get_meta("details","")
+	if map.selected.is_empty() and not focus:
+		dock.heading.text = mine.get_meta("heading","")
+		dock.details.text = details
+		dock.life.visible = false
 
 func mine_at(point):
 	for i in deposits.size():
@@ -435,6 +436,8 @@ func update_sites():
 	var tower = focused_tower()
 	var crew = map.sim.crew(focus) if tower else []
 	dock.describe(units,map.actors.get_node(str(focus)) if focus else null,sites,map.sim.tower(focus) if tower else {},crew.size())
+	if inspected_mine >= 0 and deposits[inspected_mine].visible:
+		display_mine_stock(deposits[inspected_mine])
 	unload_button.visible = not crew.is_empty()
 	for i in seats.size():
 		seats[i].visible = i < crew.size()

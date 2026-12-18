@@ -101,14 +101,13 @@ func stock_goes_stale():
 	scene.reset()
 	scene.advance(50000)
 	march(17,-5,9)
-	var label = scene.economy.deposits[4].get_node("Stock")
 	var left = scene.sim.deposits()[4][3]
-	assert(label.text.begins_with("Gold Lv 2  ·  %d" % left))
+	assert(scene.economy.mine_text(4).begins_with("Gold mine  Lv 2\nStock %d" % left))
 	march(-1,3,5)
-	var scouted = label.text
+	var scouted = scene.economy.mine_text(4)
 	scene.advance(15000000)
 	assert(scene.sim.deposits()[4][3] < left)
-	assert(label.text == scouted)
+	assert(scene.economy.mine_text(4) == scouted)
 
 func click(button, point):
 	for down in [true,false]:
@@ -156,11 +155,11 @@ func lost_mine():
 	var mine = scene.economy.deposits[0]
 	assert(mine.get_meta("team") == 1)
 	scene.advance(20200000)
-	var stock = mine.get_node("Stock").text.get_slice("\n",0)
+	var stock = scene.economy.mine_text(0).get_slice("  ·  ",0)
 	scene.advance(1800000)
 	assert(scene.sim.deposits()[0][5] == 2 and scene.fog.state_at(mine.position) == 1)
 	assert(mine.visible and not mine.get_node("Banner").visible)
-	assert(mine.get_node("Stock").text == stock)
+	assert(scene.economy.mine_text(0).get_slice("  ·  ",0) == stock)
 	scene.select([scene.actors.get_node("2")])
 	click(MOUSE_BUTTON_RIGHT,scene.camera.unproject_position(mine.position + Vector3.UP*0.4))
 	assert(scene.economy.status.text == "Converting the gold mine")
@@ -177,9 +176,14 @@ func depleted_mine():
 	assert(mine.visible and mine.get_node("Banner").visible)
 	scene.advance(5000000)
 	assert(scene.sim.deposits()[0][3] == 0 and scene.fog.state_at(mine.position) == 2)
-	assert(mine.visible and mine.get_node("Stock").text.contains("Run dry"))
+	assert(mine.visible and scene.economy.mine_text(0).contains("Run dry"))
+	# Nothing is written over mines. A click shows the details in the selection panel.
+	for node in scene.economy.deposits:
+		assert(node.find_children("*","Label3D").is_empty())
 	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(Vector3(0,0.4,0)))
-	assert(scene.economy.status.text.contains("Run dry"))
+	assert(scene.economy.dock.heading.text == "Gold mine  Lv 1")
+	assert(scene.economy.dock.details.text.contains("Run dry") and scene.economy.dock.details.text.contains("Yours"))
+	assert(not scene.economy.dock.life.visible)
 	assert(scene.get_node("Economy/Minimap").markers().any(func(mark): return mark.kind == "deposit"))
 
 func rebuilding_under_fog():
@@ -192,21 +196,24 @@ func rebuilding_under_fog():
 	scene.advance(50000)
 	assert(scene.sim.attack_mine(2,0))
 	scene.advance(50000)
-	var label = scene.economy.deposits[0].get_node("Stock")
-	assert(label.text.contains("Rebuilding  240 s"))
+	assert(scene.economy.mine_text(0).contains("Rebuilding") and not scene.economy.mine_text(0).contains(" s"))
 	click(MOUSE_BUTTON_LEFT,scene.camera.unproject_position(Vector3(0,0.4,0)))
-	assert(scene.economy.status.text.contains("Rebuilding  240 s"))
+	assert(scene.economy.dock.details.text.contains("Rebuilding") and not scene.economy.dock.details.text.contains("240"))
 	scene.select([scene.actors.get_node("2")])
 	var point = scene.camera.unproject_position(Vector3(0,0.4,0))
 	click(MOUSE_BUTTON_RIGHT,point)
-	assert(scene.economy.status.text.contains("Rebuilding  240 s"))
+	assert(scene.economy.status.text.contains("Rebuilding") and not scene.economy.status.text.contains("240"))
 	march(-20,0,10)
-	var memory = label.text
-	assert(memory.contains("Rebuilding") and not memory.contains("240 s"))
+	var memory = scene.economy.mine_text(0)
+	assert(memory.contains("Rebuilding"))
 	scene.advance(241000000)
-	assert(label.text == memory and not scene.sim.convert(2,0))
+	assert(scene.economy.mine_text(0) == memory and not scene.sim.convert(2,0))
 	click(MOUSE_BUTTON_RIGHT,point)
 	assert(scene.economy.status.text.begins_with("Last seen"))
-	assert(scene.economy.status.text.contains(memory.get_slice("\n",1)))
+	assert(scene.economy.status.text.contains("Rebuilding"))
+	# Under fog the panel shows the remembered mine, marked as last seen.
+	scene.select([])
+	click(MOUSE_BUTTON_LEFT,point)
+	assert(scene.economy.dock.details.text.begins_with("Last seen") and scene.economy.dock.details.text.contains("Rebuilding"))
 	march(-3,0,10)
-	assert(not label.text.contains("Rebuilding") and scene.sim.convert(2,0))
+	assert(not scene.economy.mine_text(0).contains("Rebuilding") and scene.sim.convert(2,0))

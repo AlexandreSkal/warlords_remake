@@ -28,7 +28,7 @@ func _initialize():
 	var bar = scene.actors.get_node("2/Health")
 	scene.position_bars()
 	var near = bar.size.x
-	var labels = [scene.actors.get_node("6/Badge"),scene.economy.deposits[0].get_node("Stock")]
+	var labels = [scene.actors.get_node("6/Badge")]
 	var text = labels.map(func(label): return label.pixel_size)
 	# Zoomed out, the whole map is in view and nothing is cut by the camera.
 	wheel(MOUSE_BUTTON_WHEEL_DOWN,40)
