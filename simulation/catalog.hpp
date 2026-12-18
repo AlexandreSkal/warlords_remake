@@ -35,6 +35,13 @@ struct Rules {
         auto size = footprints.find(kind);
         return size == footprints.end() ? 2 : size->second;
     }
+    // Long footprints (T118): cells along their length, footprint cells deep.
+    // A gate runs along x, or along z when turned. Kinds not listed are square.
+    std::map<std::string,int> lengths = {{"gate",4}};
+    int length(const std::string& kind) const {
+        auto size = lengths.find(kind);
+        return size == lengths.end() ? footprint(kind) : size->second;
+    }
     // Prices and Peasant work read from content, by kind (mechanics/gate,
     // T114). Kinds not listed keep the values of human_buildings.
     std::map<std::string,Price> prices = {{"gate",building_type("gate")->price}};

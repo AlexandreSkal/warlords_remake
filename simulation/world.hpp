@@ -30,6 +30,7 @@ struct Entity {
     bool aggressive = false, auto_target = false;
     uint64_t terror_until = 0, fireproof_until = 0;
     int mana8 = 0; // In eighths of a point; mages start full
+    bool turned = false; // A long footprint (a gate) runs along z, not x (T118)
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
         if (type == "unit" && caster(stats.role)) mana8 = mana_max*mana_scale;
@@ -150,7 +151,7 @@ class World {
         if (tick_ % catalog_.rules.repair_ticks) return;
         for (auto [id,site] : repairs) {
             auto* building = find(site);
-            if (orders.contains(id) || !beside(position(*find(id)),position(*building),body(*building))) continue;
+            if (orders.contains(id) || !beside(position(*find(id)),box(*building))) continue;
             building->hp = std::min(building->stats.max_hp,building->hp+1);
         }
     }
@@ -158,8 +159,43 @@ class World {
     static constexpr size_t tower_places = 4;
     std::map<int,int> boarding; // Units walking to a tower they will enter
 
-    // Half the side of a building's footprint, in hundredths (T106).
-    int body(const Entity& e) const { return cells(e.type)*nav::cell/2; }
+    // A footprint: its center and half sides along x and z, in hundredths
+    // (T106). Footprints are squares, except long ones such as the gate, which
+    // run along x, or along z when turned (T118).
+    struct Box { nav::Point center; int hx, hz; };
+    Box box(const std::string& kind, nav::Point p, bool turned = false) const {
+        const int depth = cells(kind), length = catalog_.rules.length(kind);
+        return {p,(turned ? depth : length)*nav::cell/2,(turned ? length : depth)*nav::cell/2};
+    }
+    Box box(const Entity& e) const { return box(e.type,position(e),e.turned); }
+    Box mine_box(nav::Point p) const { return {p,mine_body(),mine_body()}; }
+    // The squares a box is made of: itself, or squares as deep as a long box
+    // along its length. Reach and range are measured to the nearest of them.
+    static std::vector<Box> squares(const Box& b) {
+        if (b.hx == b.hz) return {b};
+        const int h = std::min(b.hx,b.hz);
+        const bool along_x = b.hx > b.hz;
+        const int end = (along_x ? b.hx : b.hz) - h;
+        std::vector<Box> parts;
+        for (int d=-end; ; d+=2*h) {
+            d = std::min(d,end);
+            parts.push_back({{b.center.x+(along_x ? d : 0),b.center.z+(along_x ? 0 : d)},h,h});
+            if (d == end) break;
+        }
+        return parts;
+    }
+    // A footprint as obstacles for unit centers.
+    static void block(nav::Obstacles& result, const Box& b) {
+        for (const auto& part : squares(b)) result.push_back({part.center,part.hx+nav::unit_radius,true});
+    }
+    // Whether p lies within reach of a footprint: of the center of one of its
+    // squares, plus half that square's side.
+    static bool within(nav::Point p, const Box& b, int64_t reach) {
+        const auto parts = squares(b);
+        return std::any_of(parts.begin(),parts.end(),[&](const Box& part) {
+            return nav::distance2(p,part.center) <= nav::square(reach+part.hx);
+        });
+    }
     int cells(const std::string& kind) const { return catalog_.rules.footprint(kind); }
     int mine_body() const { return cells("mine")*nav::cell/2; }
     // A Peasant this close to a mine's edge goes in: room for two side by side
@@ -168,17 +204,17 @@ class World {
     // How close a melee or missile unit must come to a mine's center.
     int mine_reach(const Entity& unit) const { return unit.stats.range100 + mine_body() - nav::unit_radius; }
     // Next to a footprint: within margin of its edge along each axis.
-    static bool beside(nav::Point p, nav::Point center, int body, int margin = 108) {
-        return std::max(std::abs(p.x-center.x),std::abs(p.z-center.z)) <= body+margin;
+    static bool beside(nav::Point p, const Box& b, int margin = 108) {
+        return std::abs(p.x-b.center.x) <= b.hx+margin && std::abs(p.z-b.center.z) <= b.hz+margin;
     }
-    // A unit's body at p reaches into the square of half side around center.
-    static bool touches(nav::Point p, nav::Point center, int half) {
-        const int64_t dx = std::max<int64_t>(0,std::abs(p.x-center.x)-half), dz = std::max<int64_t>(0,std::abs(p.z-center.z)-half);
+    // A unit's body at p reaches into the footprint.
+    static bool touches(nav::Point p, const Box& b) {
+        const int64_t dx = std::max<int64_t>(0,std::abs(p.x-b.center.x)-b.hx), dz = std::max<int64_t>(0,std::abs(p.z-b.center.z)-b.hz);
         return dx*dx + dz*dz < nav::square(nav::unit_radius);
     }
-    // Two squares, given by center and half side, share some area.
-    static bool overlap(nav::Point a, int half_a, nav::Point b, int half_b) {
-        return std::abs(a.x-b.x) < half_a+half_b && std::abs(a.z-b.z) < half_a+half_b;
+    // Two footprints share some area.
+    static bool overlap(const Box& a, const Box& b) {
+        return std::abs(a.center.x-b.center.x) < a.hx+b.hx && std::abs(a.center.z-b.center.z) < a.hz+b.hz;
     }
     // Where an n-cell footprint asked for at p lands.
     static nav::Point snapped(nav::Point p, int n) { return {nav::snap(p.x,n),nav::snap(p.z,n)}; }
@@ -199,7 +235,8 @@ class World {
             auto unit = std::find_if(active.begin(),active.end(),[id](const Entity& e) { return e.id == id; });
             const auto& door = *find(tower);
             // Two units from the wall, so that nobody can stand in the doorway.
-            if (nav::distance2(position(*unit),position(door)) > nav::square(body(door)+200)) {
+            // Towers are square.
+            if (nav::distance2(position(*unit),position(door)) > nav::square(box(door).hx+200)) {
                 if (!orders.contains(id)) boarding.erase(id);
                 continue;
             }
@@ -267,9 +304,10 @@ class World {
         auto blocked = layer_obstacles(-1, catalog_.stats(role).flier);
         auto origin = position(site);
         // Beside each side of the footprint, then by its corners.
-        const int side = body(site)+100, corner = body(site)+60;
-        for (auto delta : {nav::Point{0,side},{side,0},{-side,0},{0,-side},
-                           {corner,corner},{-corner,corner},{corner,-corner},{-corner,-corner}}) {
+        const auto shape = box(site);
+        const int sx = shape.hx+100, sz = shape.hz+100, cx = shape.hx+60, cz = shape.hz+60;
+        for (auto delta : {nav::Point{0,sz},{sx,0},{-sx,0},{0,-sz},
+                           {cx,cz},{-cx,cz},{cx,-cz},{-cx,-cz}}) {
             nav::Point p{origin.x+delta.x,origin.z+delta.z};
             if (!nav::inside(p) || !nav::clear(p,p,blocked)) continue;
             auto stats = catalog_.stats(role);
@@ -309,7 +347,7 @@ class World {
             }
             if (site.construction) {
                 if (site.builder && !orders.contains(site.builder) &&
-                    beside(position(*find(site.builder)),position(*find(id)),body(*find(id)))) {
+                    beside(position(*find(site.builder)),box(*find(id)))) {
                     if (!--site.construction) site.builder = 0;
                 }
                 continue;
@@ -381,7 +419,7 @@ class World {
             if (!node.left || node.team != find(id)->stats.team) {
                 jobs.erase(id);
                 orders.erase(id);
-            } else if (beside(position(*find(id)),node.location,mine_body(),mine_door)) work_in(id,job.node);
+            } else if (beside(position(*find(id)),mine_box(node.location),mine_door)) work_in(id,job.node);
             else if (!orders.contains(id)) jobs.erase(id);
         }
         for (auto& node : nodes) {
@@ -446,7 +484,7 @@ class World {
         const int team = e.stats.team;
         for (const auto& b : active)
             if (buildings.contains(b.id) && b.stats.team != team && (b.stats.team != 0 || temple(b.type)) && knows(team,b) &&
-                nav::distance2(position(e),position(b)) <= nav::square(reach(e)+body(b)))
+                within(position(e),box(b),reach(e)))
                 ids.push_back(b.id);
         return ids;
     }
@@ -464,7 +502,7 @@ class World {
         unload(id,0,old);
         for (auto& unit : site.crew) {
             unit.x100 = find(id)->x100;
-            unit.z100 = find(id)->z100 + body(*find(id)) + 60;
+            unit.z100 = find(id)->z100 + box(*find(id)).hz + 60;
             active.push_back(unit); // Invalidates pointers
         }
         site.crew.clear();
@@ -535,7 +573,8 @@ class World {
     }
 
     bool in_range(const Entity& a, const Entity& b) const {
-        return nav::distance2(position(a),position(b)) <= nav::square(int64_t(a.stats.range100) + (b.type == "unit" ? 0 : body(b)-55));
+        if (b.type == "unit") return nav::distance2(position(a),position(b)) <= nav::square(int64_t(a.stats.range100));
+        return within(position(a),box(b),int64_t(a.stats.range100)-55);
     }
 
     bool fog = false;
@@ -649,7 +688,7 @@ class World {
                     continue;
                 }
                 const auto& shrine = *find(shrines[index-temple_mark]);
-                auto path = approach(claimer,position(shrine),body(shrine));
+                auto path = approach(claimer,box(shrine));
                 if (path.empty()) continue;
                 targets.erase(claimer);
                 stop_building(claimer);
@@ -909,11 +948,21 @@ class World {
         return b.stats.flier && !a.stats.flier;
     }
 
+    // Leave a victim out of what blocks a walk to goal, its center: a
+    // building with every square of its footprint (T118).
+    void leave_out(nav::Obstacles& blocked, const Entity& victim, nav::Point goal) const {
+        const auto shape = victim.type == "unit" ? Box{goal,0,0} : box(victim);
+        std::erase_if(blocked,[&](const auto& disc) {
+            return disc.center == goal || (std::abs(disc.center.x-shape.center.x) < shape.hx &&
+                                           std::abs(disc.center.z-shape.center.z) < shape.hz);
+        });
+    }
+
     nav::Path chase(const Entity& a, const Entity& b) const {
         const auto goal = position(b);
         auto blocked = terrain_for(a);
         if (shoots_up(a,b)) return nav::route(position(a),goal,blocked,a.stats.range100);
-        std::erase_if(blocked,[&](const auto& disc) { return disc.center == goal; });
+        leave_out(blocked,b,goal);
         return nav::route(position(a),goal,blocked);
     }
 
@@ -1143,7 +1192,7 @@ class World {
         }
         for (const auto& e : active) {
             if (e.type != "unit") {
-                if (!flying && !opens_for(e,passer)) result.push_back(nav::block(position(e),cells(e.type)));
+                if (!flying && !opens_for(e,passer)) block(result,box(e));
             } else if (mover && e.id != mover && e.stats.flier == flying)
                 result.push_back({position(e), 110});
         }
@@ -1168,7 +1217,7 @@ class World {
             const auto& gate = *find(id);
             site.shut = std::none_of(active.begin(),active.end(),[&](const Entity& u) {
                 return u.type == "unit" && !u.stats.flier && u.stats.team == gate.stats.team &&
-                       touches(position(u),position(gate),body(gate));
+                       touches(position(u),box(gate));
             });
         }
     }
@@ -1298,9 +1347,7 @@ class World {
                     if (!detour.empty()) order->second.path = std::move(detour);
                     continue;
                 }
-                if (victim) {
-                    std::erase_if(occupied,[&](const auto& disc) { return disc.center == goal; });
-                }
+                if (victim) leave_out(occupied,*victim,goal);
                 if (nav::clear(goal,goal,occupied)) {
                     auto detour = crowded ? nav::search(from,goal,occupied,50,96)
                                           : nav::route(from,goal,occupied);
@@ -1309,7 +1356,7 @@ class World {
                     if (!detour.empty()) order->second.path = std::move(detour);
                 } else if (int site = destination(unit.id)) {
                     // Something was built or stopped where a worker meant to stand.
-                    auto path = approach(unit.id,position(*find(site)),body(*find(site)));
+                    auto path = approach(unit.id,box(*find(site)));
                     if (!path.empty()) order->second.path = std::move(path);
                 } else if (!nav::clear(goal,goal,terrain_for(unit))) {
                     // A building now stands where the unit was going: stop here.
@@ -1369,7 +1416,7 @@ public:
         if (result != "playing" || !buildings.contains(id) || find(id)->stats.team != team) return false;
         auto& crew = buildings.at(id).crew;
         const auto door = position(*find(id));
-        const int reach = body(*find(id))+78;
+        const int reach = box(*find(id)).hx+78; // Towers are square
         return std::erase_if(crew,[&](const Entity& e) {
             return (!unit || e.id == unit) && step_out(e,door,reach);
         });
@@ -1627,12 +1674,30 @@ public:
         return ids;
     }
 
-    bool can_build(int builder, const std::string& kind, int x, int z, int team = 1) {
-        return build_refusal(builder,kind,x,z,team).empty();
+    bool can_build(int builder, const std::string& kind, int x, int z, int team = 1, bool turned = false) {
+        return build_refusal(builder,kind,x,z,team,turned).empty();
+    }
+
+    // Which way a building asked for at x, z faces (T118): a long one (a
+    // gate) over a section of its side's wall runs along that wall; elsewhere,
+    // or where sections meet both ways, as asked. Square buildings do not turn.
+    bool facing(const std::string& kind, int x, int z, bool asked, int team = 1) const {
+        if (catalog_.rules.length(kind) == cells(kind)) return false;
+        const int n = cells("wall"), step = n*nav::cell;
+        const auto c = snapped({x,z},n);
+        const auto wall = [&](int dx, int dz) {
+            return std::any_of(active.begin(),active.end(),[&](const Entity& e) {
+                return replaces(kind,e,team) && position(e) == nav::Point{c.x+dx,c.z+dz};
+            });
+        };
+        if (!wall(0,0)) return asked;
+        const bool along_x = wall(-step,0) || wall(step,0), along_z = wall(0,-step) || wall(0,step);
+        return along_x == along_z ? asked : along_z;
     }
 
     // Why a building of this kind may not go up at x, z, or "" when it may.
-    std::string build_refusal(int builder, const std::string& kind, int x, int z, int team = 1) {
+    // A long building turns as facing() says, from turned as asked (T118).
+    std::string build_refusal(int builder, const std::string& kind, int x, int z, int team = 1, bool turned = false) {
         if (!builds(builder,team)) return "Select a Peasant or your Hero to build";
         if (result != "playing") return "The match is over";
         const auto* type = building_type(kind);
@@ -1640,26 +1705,39 @@ public:
         if (type->palace > 1 && level(team) < type->palace) return "Requires Palace Lv " + std::to_string(type->palace);
         if (!affords(catalog_.rules.price(kind),team)) return shortfall(catalog_.rules.price(kind),team);
         if (next_id > INT32_MAX) return "Too many buildings";
-        if (!fits(kind,x,z)) return "Too close to the map edge";
-        const auto p = site(kind,x,z);
-        const int half = cells(kind)*nav::cell/2;
+        turned = facing(kind,x,z,turned,team);
+        if (!fits(kind,x,z,turned)) return "Too close to the map edge";
+        const auto p = site(kind,x,z,turned);
+        const auto shape = box(kind,p,turned);
         if (sight(team,p) == Sight::Unseen) return "Explore this ground first";
-        if (!on_level(p,half)) return "Ground must be level";
+        if (!on_level(shape)) return "Ground must be level";
         for (const auto& e : active) {
-            if (e.type != "unit" && overlap(p,half,position(e),body(e)) && !replaces(kind,e,team)) return "Cell occupied";
-            if (e.type == "unit" && !e.stats.flier && touches(position(e),p,half)) return "Units stand in the way";
+            if (e.type != "unit" && overlap(shape,box(e)) && !replaces(kind,e,team)) return "Cell occupied";
+            if (e.type == "unit" && !e.stats.flier && touches(position(e),shape)) return "Units stand in the way";
+        }
+        // The sections a gate replaces belong to one straight wall: none has
+        // a section beside it across the gate (a bend, crossing or thick wall).
+        const int across = cells("wall")*nav::cell;
+        for (const auto& e : active) {
+            if (!replaces(kind,e,team) || !overlap(shape,box(e))) continue;
+            for (int side : {-across,across}) {
+                const nav::Point beside_it = turned ? nav::Point{int(e.x100)+side,int(e.z100)} : nav::Point{int(e.x100),int(e.z100)+side};
+                if (std::any_of(active.begin(),active.end(),[&](const Entity& o) {
+                    return replaces(kind,o,team) && position(o) == beside_it;
+                })) return "Gate must run along a straight wall";
+            }
         }
         for (auto tree : trees)
-            if (overlap(p,half,tree.center,nav::cell/2)) return "Trees in the way";
+            if (overlap(shape,{tree.center,nav::cell/2,nav::cell/2})) return "Trees in the way";
         for (const auto& [id,job] : jobs)
-            if (touches(job.spot,p,half)) return "Units stand in the way";
+            if (touches(job.spot,shape)) return "Units stand in the way";
         for (const auto& node : nodes) {
-            if (!overlap(p,half,node.location,mine_body())) continue;
+            if (!overlap(shape,mine_box(node.location))) continue;
             auto view = sight(team,node.location)==Sight::Visible ? node.state() : node.remembered(team);
             if (view.hp || view.rebuilding) return "A mine is in the way";
         }
         // Level ground on a plateau without a ramp, or closed in (T112).
-        if (approach(builder,p,half).empty()) return "No way to reach the site";
+        if (approach(builder,shape).empty()) return "No way to reach the site";
         return "";
     }
 
@@ -1680,37 +1758,43 @@ public:
         return std::abs(land.ground(p)-land.ground(goal)) <= 1;
     }
 
-    // Whether the cells of the square of half side half around p lie at one
-    // level, off ramps (T107).
-    bool on_level(nav::Point p, int half) const {
-        const int first = land.ground({p.x-half+nav::cell/2,p.z-half+nav::cell/2});
+    // Whether the cells of a footprint lie at one level, off ramps (T107).
+    bool on_level(const Box& b) const {
+        const auto& p = b.center;
+        const int first = land.ground({p.x-b.hx+nav::cell/2,p.z-b.hz+nav::cell/2});
         if (first%2) return false;
-        for (int x=p.x-half+nav::cell/2; x<p.x+half; x+=nav::cell)
-            for (int z=p.z-half+nav::cell/2; z<p.z+half; z+=nav::cell)
+        for (int x=p.x-b.hx+nav::cell/2; x<p.x+b.hx; x+=nav::cell)
+            for (int z=p.z-b.hz+nav::cell/2; z<p.z+b.hz; z+=nav::cell)
                 if (land.ground({x,z}) != first) return false;
         return true;
     }
 
     // Where a building of this kind asked for at x, z stands: on the grid.
-    nav::Point site(const std::string& kind, int x, int z) const { return snapped({x,z},cells(kind)); }
+    // Turned, a long one runs along z (T118).
+    nav::Point site(const std::string& kind, int x, int z, bool turned = false) const {
+        const auto b = box(kind,{x,z},turned);
+        return {nav::snap(x,2*b.hx/nav::cell),nav::snap(z,2*b.hz/nav::cell)};
+    }
     // Its footprint lies on the map, with a cell to spare at the border.
-    bool fits(const std::string& kind, int x, int z) const {
-        const auto p = site(kind,x,z);
-        const int half = cells(kind)*nav::cell/2 + nav::cell;
-        return p.x-half >= nav::west && p.x+half <= nav::east && p.z-half >= -nav::limit && p.z+half <= nav::limit;
+    bool fits(const std::string& kind, int x, int z, bool turned = false) const {
+        const auto b = box(kind,site(kind,x,z,turned),turned);
+        const auto& p = b.center;
+        return p.x-b.hx-nav::cell >= nav::west && p.x+b.hx+nav::cell <= nav::east &&
+               p.z-b.hz-nav::cell >= -nav::limit && p.z+b.hz+nav::cell <= nav::limit;
     }
 
 private:
-    // Walk up to a building of the given size, placed or about to be.
-    nav::Path approach(int id, nav::Point center, int body) {
+    // Walk up to a building's footprint, placed or about to be.
+    nav::Path approach(int id, const Box& shape) {
         auto start = position(*find(id));
-        if (beside(start,center,body)) return {start};
+        if (beside(start,shape)) return {start};
         auto blocked = obstacles(id);
-        blocked.push_back({center,body+nav::unit_radius,true});
+        block(blocked,shape);
         std::vector<nav::Point> spots;
-        const int reach = body+78;
-        for (auto d : {nav::Point{0,reach},{0,-reach},{reach,0},{-reach,0},
-                       {reach,reach},{reach,-reach},{-reach,reach},{-reach,-reach}}) {
+        const auto center = shape.center;
+        const int rx = shape.hx+78, rz = shape.hz+78;
+        for (auto d : {nav::Point{0,rz},{0,-rz},{rx,0},{-rx,0},
+                       {rx,rz},{rx,-rz},{-rx,rz},{-rx,-rz}}) {
             nav::Point spot{center.x+d.x,center.z+d.z};
             if (nav::inside(spot) && nav::clear(spot,spot,blocked)) spots.push_back(spot);
         }
@@ -1738,8 +1822,8 @@ public:
         return builds(builder,team) && buildings.contains(id) && begin({builder},construction_of(id));
     }
 
-    bool build(int builder, const std::string& kind, int x, int z, int team = 1) {
-        int id = place(builder,kind,x,z,team);
+    bool build(int builder, const std::string& kind, int x, int z, int team = 1, bool turned = false) {
+        int id = place(builder,kind,x,z,team,turned);
         return id && resume(builder,id,team);
     }
 
@@ -1747,7 +1831,7 @@ private:
     bool construct(int builder, int id, int team) {
         if (result != "playing" || !builds(builder,team) || !buildings.contains(id) ||
             find(id)->stats.team != team || !buildings.at(id).construction) return false;
-        auto path = approach(builder,position(*find(id)),body(*find(id)));
+        auto path = approach(builder,box(*find(id)));
         if (path.empty()) return false;
         assign_builder(builder,id,std::move(path));
         return true;
@@ -1759,18 +1843,20 @@ private:
     }
 
     // Pay for a site and put it on the map. Returns its id, or 0.
-    int place(int builder, const std::string& kind, int x, int z, int team) {
-        if (!can_build(builder,kind,x,z,team)) return 0;
-        const auto p = site(kind,x,z);
+    int place(int builder, const std::string& kind, int x, int z, int team, bool turned = false) {
+        if (!can_build(builder,kind,x,z,team,turned)) return 0;
+        turned = facing(kind,x,z,turned,team);
+        const auto p = site(kind,x,z,turned);
+        const auto shape = box(kind,p,turned);
         x = p.x;
         z = p.z;
         // A footprint near the fog boundary may overlap an undiscovered mine.
         for (const auto& node : nodes)
-            if (node.present() && overlap(p,cells(kind)*nav::cell/2,node.location,mine_body())) return 0;
+            if (node.present() && overlap(shape,mine_box(node.location))) return 0;
         // The wall sections under a gate are taken down, nothing paid back.
         std::map<int,int64_t> removed;
         for (auto& e : active)
-            if (replaces(kind,e,team) && overlap(p,cells(kind)*nav::cell/2,position(e),body(e))) {
+            if (replaces(kind,e,team) && overlap(shape,box(e))) {
                 e.hp = 0;
                 removed[e.id] = 0;
             }
@@ -1779,6 +1865,7 @@ private:
         int id = int(next_id++);
         Entity site{id,kind,0,0};
         site.stats.team = team;
+        site.turned = turned;
         site.x100 = x;
         site.z100 = z;
         active.push_back(site);
@@ -2152,8 +2239,8 @@ public:
     }
 
     // The site is placed and paid for now. A Peasant starts it in its turn.
-    bool queue_build(const std::vector<int>& ids, const std::string& kind, int x, int z, int team = 1) {
-        int site = place(builder_among(ids,team),kind,x,z,team);
+    bool queue_build(const std::vector<int>& ids, const std::string& kind, int x, int z, int team = 1, bool turned = false) {
+        int site = place(builder_among(ids,team),kind,x,z,team,turned);
         return site && enqueue(ids,construction_of(site));
     }
 
@@ -2176,10 +2263,12 @@ public:
         if (!gate || gate->type != "gate" || site == buildings.end()) return "";
         if (site->second.shut) return "locked";
         if (site->second.construction) return "closed";
-        const int reach = body(*gate)+nav::cell;
+        auto near = box(*gate);
+        near.hx += nav::cell;
+        near.hz += nav::cell;
         return std::any_of(active.begin(),active.end(),[&](const Entity& u) {
             return u.type == "unit" && !u.stats.flier && u.stats.team == gate->stats.team &&
-                   touches(position(u),position(*gate),reach);
+                   touches(position(u),near);
         }) ? "open" : "closed";
     }
 
@@ -2336,7 +2425,7 @@ private:
     bool mend_with(int id, int site, int team) {
         const auto* building = find(site);
         if (!builds(id,team) || !damaged(site,team)) return false;
-        auto path = approach(id,position(*building),body(*building));
+        auto path = approach(id,box(*building));
         if (path.empty()) return false;
         stop_building(id);
         leave_tour(id);
@@ -2357,7 +2446,7 @@ private:
         const auto* unit = find(id);
         if (!unit || unit->type != "unit" || !garrisons(unit->stats.role) ||
             !shelter({id},tower)) return false;
-        auto path = approach(id,position(*find(tower)),body(*find(tower)));
+        auto path = approach(id,box(*find(tower)));
         if (path.empty()) return false;
         stop_building(id);
         leave_tour(id);
@@ -2676,7 +2765,7 @@ public:
             auto spawn = pending.begin()->second;
             pending.erase(pending.begin());
             if (spawn.type == "unit" && std::any_of(nodes.begin(), nodes.end(), [&](const Deposit& node) {
-                return node.present() && touches(position(spawn),node.location,mine_body());
+                return node.present() && touches(position(spawn),mine_box(node.location));
             })) {
                 auto free = nav::formation(position(spawn),0,false,obstacles(-1));
                 if (free.slots.empty()) {
@@ -2693,7 +2782,7 @@ public:
             if (spawn.stats.team == 1 && (!blue_start || spawn.type == "palace")) blue_start = position(spawn);
             if (spawn.type != "unit") {
                 // Buildings and temples stand on the grid.
-                auto p = snapped(position(spawn),cells(spawn.type));
+                auto p = site(spawn.type,int(spawn.x100),int(spawn.z100),spawn.turned);
                 spawn.x100 = p.x;
                 spawn.z100 = p.z;
             }

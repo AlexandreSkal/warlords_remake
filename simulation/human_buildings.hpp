@@ -57,8 +57,8 @@ inline constexpr BuildingType human_buildings[] = {
     {"tower",        "Tower",        1,{350,0,0,250},    compressed(75),300,13, 4,4,4,4,3, 25,900,1}, // BWTC
     {"wall",         "Wall",         1,{20,0,0,40},      compressed(15),600,20, 4,4,4,4,3}, // BWG0
     // A gate in a wall (T114): WBC2 Humans have none. Wall hits and armor;
-    // price and time are guesses, read from mechanics/gate in a match.
-    {"gate",         "Gate",         1,{40,0,0,60},      compressed(30),600,20, 4,4,4,4,3},
+    // price and time are the owner's (T118), read from mechanics/gate in a match.
+    {"gate",         "Gate",         1,{80,0,0,160},     compressed(50),600,20, 4,4,4,4,3},
     // Common temples stand on the map from the start; nobody builds them.
     // Combat 10 is a guess. Footprints in cells are in Rules::footprints.
     {"celestial temple","Celestial Temple",1,{},         0,600,10, 4,4,4,4,4}, // BTCE

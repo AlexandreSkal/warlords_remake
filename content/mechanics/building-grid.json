@@ -5,7 +5,7 @@
   "name": "Building grid",
   "status": "implemented",
   "category": "buildings",
-  "summary": "Buildings, mines, temples and trees fill whole cells, 2 world units a side: the Palace 2x2, a tower, wall section and gate 1x1, a mine 2x2, a tree 1x1. Units walk freely between free cells; a one-cell gap lets one unit pass at a time.",
+  "summary": "Buildings, mines, temples and trees fill whole cells, 2 world units a side: the Palace 2x2, a tower and wall section 1x1, a gate 4x1 along its wall, a mine 2x2, a tree 1x1. Units walk freely between free cells; a one-cell gap lets one unit pass at a time.",
   "parameters": [
     {
       "id": "palace-size",
@@ -74,10 +74,10 @@
       "description": "Wall section footprint, cells per side."
     },
     {
-      "id": "gate-size",
+      "id": "gate-length",
       "type": "integer",
-      "default": 1,
-      "description": "Gate footprint, cells per side (T114). A one-cell gate lets one unit through at a time; gates side by side make a wider way."
+      "default": 4,
+      "description": "Gate length in cells (T118); a gate is one cell deep and runs along its wall, so four units pass side by side."
     },
     {
       "id": "mine-size",
@@ -98,5 +98,5 @@
       "description": "Units that can pass a one-cell gap side by side."
     }
   ],
-  "notes": "Owner decision, 2026-12-18 (T106). Cells are 2 world units (200 hundredths) a side, edges on even coordinates; the map is 108x108 cells. Units have a radius of 0.55, so a free cell leaves a lane of 0.9 for their centers: one unit passes, two side by side (1.1 apart) do not. The cell size is fixed in the simulation (nav::cell) for that reason, and units-per-cell describes the result rather than setting it. Placement snaps to the cells: an odd footprint centers on a cell, an even one on a cell corner. Pathfinding treats filled cells as walls with rounded corners; cells that touch by a side or a corner close the way. Sizes are whole cells from 1 to 5. Larger 2x2 units are future work."
+  "notes": "Owner decision, 2026-12-18 (T106). Cells are 2 world units (200 hundredths) a side, edges on even coordinates; the map is 108x108 cells. Units have a radius of 0.55, so a free cell leaves a lane of 0.9 for their centers: one unit passes, two side by side (1.1 apart) do not. The cell size is fixed in the simulation (nav::cell) for that reason, and units-per-cell describes the result rather than setting it. Placement snaps to the cells: an odd footprint centers on a cell, an even one on a cell corner. Pathfinding treats filled cells as walls with rounded corners; cells that touch by a side or a corner close the way. Sizes are whole cells from 1 to 5. Footprints are squares except the gate, which is gate-length by 1 and turns: along x or along z (T118). Larger 2x2 units are future work."
 }
