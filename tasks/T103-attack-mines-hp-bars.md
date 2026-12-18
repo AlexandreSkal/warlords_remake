@@ -1,7 +1,7 @@
 ---
 id: T103
 title: Right-click attacks enemy mines; HP bars appear only when damaged
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T103-attack-mines-hp-bars
@@ -73,3 +73,5 @@ healing and on mine rebuild. Hero right-click on an enemy mine no longer
 converts it (owner: attack exactly like enemy buildings).
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran. Building repair does not exist yet; added to T104 (repair is one of the queued commands).
