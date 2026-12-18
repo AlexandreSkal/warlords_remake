@@ -28,6 +28,7 @@ a task or milestone finishes. Newest entries first.
   next run.
 - **Tasks:** done: T001, T002, T005-T009, T011-T022, T024-T030, T033, T036-T083, T085-T087, T089-T090, T092.
   T091 and T084 are ready (trade at the WBC2 rate, 50%). T088 awaits T084.
+  Queued for Codex: T093 map 216x216, T094 Common temples, T095 building conversion.
   Retired 2026-12-14 (owner): T003, T010, T023, T031, T032, T034, T035.
   The Hub redesign and reference pairing cleanup are live on pc-gamer.
   Phase 2 started. The prototype supports conversion of mines for four resources, constructing the Human base, recruiting units and fighting the red opponent. Humans have Peasant-only mine staffing and construction. The red camp funds its own Knights and Black Mages. Each Palace trains Peasants and sustains its team. Owned structures take typed damage. The 72x72 map allows 60 seconds before red advances. Five Palace levels unlock advanced troops for both camps. Advanced recruitment supports clicks and keys 2 through 5. The contextual command panel supports stances and formations. Groups of up to 400 use multiple ranks. Opposing formations can share aligned two-lane gates. Phase 3 has the clickable minimap and fog of war for both teams. Control groups, an idle Peasant finder and minimap orders complete Phase 3.
@@ -130,6 +131,9 @@ Use the existing worktrees and branches:
 1. **T091** Mine details only in the selection panel, no text over mines.
 2. **T084** Human research and the Market.
 3. **T088** Special abilities after T084.
+4. **T093** Map three times wider, 40+ more mines, sites for the temples.
+5. **T094** Common temples converted like mines; train dragons, angels, demons, elementals.
+6. **T095** Convert enemy buildings; only own-race buildings work.
 
 After those: compare multiple match seeds and investigate unresolved missile modifiers.
 
