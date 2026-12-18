@@ -1,0 +1,37 @@
+{
+  "format": "warlords-balance-unit",
+  "version": 1,
+  "id": "knight",
+  "name": "Knight",
+  "race": "humans",
+  "reference": "AHDX",
+  "tags": [
+    "cavalry"
+  ],
+  "stats": {
+    "hits": 500,
+    "combat": 11,
+    "damage": 30,
+    "speed": 14,
+    "range": 0,
+    "view": "short",
+    "setupPoints": 4,
+    "buildTime": 110,
+    "armyPoints": 2
+  },
+  "damageType": "slashing",
+  "armor": {
+    "piercing": 3,
+    "crushing": 3,
+    "slashing": 4,
+    "fire": 3,
+    "magic": 2
+  },
+  "cost": {
+    "gold": 150,
+    "metal": 150,
+    "crystal": 0,
+    "stone": 0
+  },
+  "notes": "Test fixture (T101): the Knight of content/balance with 500 hits."
+}

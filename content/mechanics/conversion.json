@@ -10,17 +10,38 @@
     {
       "id": "radius",
       "type": "number",
-      "description": "Base conversion radius in cells."
+      "description": "Base conversion radius in cells.",
+      "default": 8
     },
     {
       "id": "radius-per-command",
       "type": "number",
-      "description": "Extra cells per point of Command."
+      "description": "Extra cells per point of Command.",
+      "default": 0.2
     },
     {
       "id": "time",
       "type": "number",
-      "description": "Seconds to convert; by default from the hero's Conversion skill table."
+      "description": "Seconds to convert; by default from the hero's Conversion skill table.",
+      "default": 75
+    },
+    {
+      "id": "base-command",
+      "type": "number",
+      "default": 10,
+      "description": "Command of a starting hero. The radius grows by radius-per-command for each point above it."
+    },
+    {
+      "id": "palace-radius",
+      "type": "number",
+      "default": 15,
+      "description": "Conversion radius of a finished Palace, in cells."
+    },
+    {
+      "id": "palace-time",
+      "type": "number",
+      "default": 150,
+      "description": "Seconds a Palace takes to convert."
     }
   ],
   "tables": [
@@ -155,5 +176,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Conversion.txt; above 30: -1 sec per 10 points. Simulation today: converters (Palace, mages) convert buildings and mines in reach (world.hpp convert, convert_mines); the radius is fixed and the Command and Conversion skills are not modelled."
+  "notes": "Source: WBC2 manual appendix, Conversion.txt; above 30: -1 sec per 10 points. Simulation today: converters (Palace, mages) convert buildings and mines in reach (world.hpp convert, convert_mines); the radius is fixed and the Command and Conversion skills are not modelled. The simulation reads radius, radius-per-command, base-command, palace-radius, time and palace-time from this file (T101); times are reference seconds at 8 ticks per 3. It does not use the time table yet: a Hero takes the time default."
 }

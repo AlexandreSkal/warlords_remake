@@ -1,0 +1,46 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "sight",
+  "name": "Sight",
+  "status": "implemented",
+  "category": "movement",
+  "summary": "How far a unit sees through the fog of war, by its View class, in world units (cells). A unit without a View sees as far as average.",
+  "tables": [
+    {
+      "id": "view-range",
+      "name": "Sight by View",
+      "columns": [
+        "View",
+        "Cells"
+      ],
+      "rows": [
+        [
+          "very-short",
+          8
+        ],
+        [
+          "short",
+          9
+        ],
+        [
+          "average",
+          10
+        ],
+        [
+          "long",
+          12
+        ],
+        [
+          "very-long",
+          14
+        ],
+        [
+          "extreme",
+          16
+        ]
+      ]
+    }
+  ],
+  "notes": "Prototype distances (simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation."
+}

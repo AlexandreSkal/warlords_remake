@@ -5,9 +5,6 @@
   "name": "Daemon",
   "race": "common",
   "reference": "AADE",
-  "tags": [
-    "flier"
-  ],
   "stats": {
     "hits": 240,
     "combat": 15,
@@ -61,5 +58,5 @@
       "note": "Manual: Can devour Souls to gain mana."
     }
   ],
-  "notes": "WBC2 baseline from AADE (game record; manual for view, build time and army points). Manual: Causes Chaos. Does double damage to all good units. Summons Imps. Can devour Souls to gain mana."
+  "notes": "WBC2 baseline from AADE (game record; manual for view, build time and army points). Manual: Causes Chaos. Does double damage to all good units. Summons Imps. Can devour Souls to gain mana. Prototype (T101): flier tag removed because the game does not fly Daemons yet; WBC2 Daemons fly. Owner to decide."
 }
