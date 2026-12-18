@@ -35,6 +35,7 @@ func _initialize():
 		await exercise_economy(scene,mouse)
 		await exercise_tower(scene,mouse)
 		await exercise_heal(scene,mouse)
+		await exercise_spells(scene,mouse)
 		await exercise_convert_building(scene,mouse)
 		await exercise_temples(scene,mouse)
 		await exercise_base(scene,mouse)
@@ -301,6 +302,29 @@ func exercise_heal(scene,mouse):
 	assert(scene.sim.snapshot().any(func(row): return row[0] == 2 and row[5] < row[6]))
 	await command(scene,mouse,KEY_Q)
 	assert(scene.economy.status.text == "Healing the group")
+
+# Q and Z cast each mage's two spells (T096).
+func exercise_spells(scene,mouse):
+	scene.reset()
+	var data = {"version":1,"deposits":[],"entities":[
+		{"id":1,"type":"unit","name":"Red Mage","tick":1,"x":0,"z":0},
+		{"id":2,"type":"unit","name":"Black Mage","tick":1,"x":0,"z":2},
+		{"id":3,"type":"unit","name":"Knight","tick":1,"x":3,"z":1,"team":2},
+		{"id":4,"type":"unit","name":"White Mage","tick":1,"x":-3,"z":5,"team":2}]} # Too far to heal the Knight
+	assert(scene.sim.reset(JSON.stringify(data)) == "")
+	scene.economy.restart()
+	scene.advance(50000)
+	for row in [[1,KEY_Q,"Ring of Fire"],[1,KEY_Z,"Resist Fire"],[2,KEY_Q,"Hand of Ice"],[2,KEY_Z,"Drain Mana"]]:
+		scene.select([scene.actors.get_node(str(row[0]))])
+		scene.advance(50000)
+		var mana = scene.sim.mana(row[0])
+		await command(scene,mouse,row[1])
+		assert(scene.economy.status.text == row[2] + " cast", scene.economy.status.text)
+		assert(scene.sim.mana(row[0]) < mana)
+	assert(scene.sim.mana(4) == 0)
+	scene.advance(100000)
+	var knight = scene.sim.snapshot().filter(func(row): return row[0] == 3)[0]
+	assert(knight[5] == 150-60-20)
 
 # V with the Hero selected takes the red Barracks beside it.
 func exercise_convert_building(scene,mouse):
