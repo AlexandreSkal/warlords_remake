@@ -11,6 +11,7 @@ const MAP_MIN = Vector3(-54,0,-108)
 const MAP_MAX = Vector3(162,0,108)
 var sim = WarlordsSimulation.new()
 var fog = preload("res://fog.gd").new(sim)
+var terrain = preload("res://terrain.gd").new(sim)
 var actors = Node3D.new()
 var remainder_us := 0
 var match_ui = preload("res://match_ui.gd").new()
@@ -38,6 +39,7 @@ func _ready():
 	# Stand back so the wide view never dips below the ground.
 	camera.position += Vector3(-1,0,-1) + camera.basis.z * 80
 	home = camera.position
+	add_child(terrain)
 	add_child(actors)
 	add_child(fog)
 	markers.battlefield = self
@@ -59,6 +61,7 @@ func reset():
 		push_error(error)
 		get_tree().quit(1)
 		return
+	terrain.build()
 	camera.position = home
 	camera.size = ZOOM_START
 	remainder_us = 0
@@ -145,7 +148,7 @@ func advance(elapsed_us: int):
 				highlight.visible = false
 			actor.name = str(row[0])
 			actors.add_child(actor)
-		actor.position = Vector3(row[2], actor.get_meta("altitude",0), row[3])
+		actor.position = Vector3(row[2], actor.get_meta("altitude",0) + terrain.height(row[2],row[3]), row[3])
 		actor.set_meta("remembered", not row[8])
 
 		if row[6] > 0:
@@ -194,7 +197,7 @@ func draw_ruins():
 	for row in sim.ruins():
 		var ruin = Node3D.new()
 		ruin.name = "Ruin"
-		ruin.position = Vector3(row[1],0,row[2])
+		ruin.position = Vector3(row[1],terrain.height(row[1],row[2]),row[2])
 		Models.ring(ruin,1.9,1.75,0.3,Vector3.ZERO,"6f685e",12)
 		for i in 3:
 			Models.ring(ruin,0.17,0.15,0.5+0.3*i,Vector3(0,0.3,1.25).rotated(Vector3.UP,i*2.1),"a89f8c",8)
@@ -253,7 +256,7 @@ func order_move(point: Vector2, queued := false):
 		return
 	if economy.resume_site(point,queued) or economy.repair_site(point,queued) or economy.shelter(point,queued) or economy.use_mine(point,queued):
 		return
-	var target = Plane(Vector3.UP, 0).intersects_ray(camera.project_ray_origin(point), camera.project_ray_normal(point))
+	var target = economy.ground(point)
 	if target != null:
 		march(target,queued)
 

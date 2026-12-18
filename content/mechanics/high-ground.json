@@ -3,7 +3,7 @@
   "version": 1,
   "id": "high-ground",
   "name": "High ground",
-  "status": "accepted",
+  "status": "implemented",
   "category": "combat",
   "summary": "A ranged attack from a higher cell than its target does more damage.",
   "parameters": [
@@ -20,5 +20,5 @@
       "description": "Applies to missile attacks only."
     }
   ],
-  "notes": "Owner decision, 2026-12-18. Not in the simulation: it has no elevation modifiers yet."
+  "notes": "Owner decision, 2026-12-18. Implemented in T107: every cell is low, middle or high ground and a ramp lies between the two levels it joins. A ranged blow (unit missile or tower) from a cell higher than the target's deals the multiplier, rounded half up; melee does too when ranged-only is false. Fliers are on no cell: they neither give nor take the bonus. Spells are not attacks and are unchanged."
 }

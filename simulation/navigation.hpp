@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <deque>
+#include <functional>
 #include <map>
 #include <queue>
 #include <tuple>
@@ -22,7 +23,9 @@ struct Point {
 };
 using Path = std::deque<Point>;
 // A disc, or with square set an axis-aligned square of half side radius.
-struct Disc { Point center; int radius; bool square = false; };
+// With a reach, a stadium: the segment from center-reach to center+reach,
+// along x or z, grown by radius (a cliff edge, T107).
+struct Disc { Point center; int radius; bool square = false; Point reach{}; };
 using Obstacles = std::vector<Disc>;
 
 // The map grid (T106). Buildings, mines, temples and trees fill whole cells;
@@ -81,9 +84,14 @@ inline bool touches(Point a, Point b, Point c, int r) {
 // obstacle is a footprint of half side radius-unit_radius grown by a unit's
 // radius: its corners are rounded.
 inline bool clear(Point a, Point b, const Obstacles& obstacles) {
-    for (auto [c,r,box] : obstacles) {
-        if (c.x < std::min(a.x,b.x)-r || c.x > std::max(a.x,b.x)+r ||
-            c.z < std::min(a.z,b.z)-r || c.z > std::max(a.z,b.z)+r) continue;
+    for (const auto& [c,r,box,reach] : obstacles) {
+        if (c.x < std::min(a.x,b.x)-r-reach.x || c.x > std::max(a.x,b.x)+r+reach.x ||
+            c.z < std::min(a.z,b.z)-r-reach.z || c.z > std::max(a.z,b.z)+r+reach.z) continue;
+        if (reach.x || reach.z) {
+            if (crosses(a,b,c,reach.x ? reach.x : r,reach.z ? reach.z : r) ||
+                touches(a,b,{c.x-reach.x,c.z-reach.z},r) || touches(a,b,{c.x+reach.x,c.z+reach.z},r)) return false;
+            continue;
+        }
         if (!box) {
             if (touches(a,b,c,r)) return false;
             continue;
@@ -136,12 +144,13 @@ inline Path search(Point start, Point goal, const Obstacles& obstacles, int step
     return {};
 }
 
-// Connected areas of free cells, from the obstacles that fill whole cells.
+// Connected areas of free cells, from the obstacles that fill whole cells
+// and the cliffs between cells.
 // Units only ever add to what blocks, so cells in different areas cannot be
 // joined: a route between them is refused without a search.
 struct Regions {
     static constexpr int side = (east-west)/cell;
-    std::vector<int> key;   // Centres and radii of the grid obstacles
+    std::vector<int> key;   // The grid obstacles and cliff edges
     std::vector<int> label; // 0 for a filled cell
     // The area of the cell that holds p, or 0 when filled or off the map.
     int at(Point p) const {
@@ -158,18 +167,46 @@ inline bool on_grid(const Disc& d) {
         ((d.center.x-west-h)%cell+cell)%cell == 0 && ((d.center.z+limit-h)%cell+cell)%cell == 0;
 }
 
+// Whether an obstacle is a run of cell edges (a cliff): a stadium of the
+// unit radius along a cell line, from one cell corner to another.
+inline bool on_edge(const Disc& d) {
+    if (d.square || d.radius != unit_radius || (d.reach.x != 0) == (d.reach.z != 0)) return false;
+    const auto line = [](int v, int origin) { return ((v-origin)%cell+cell)%cell == 0; };
+    const int along = d.reach.x+d.reach.z;
+    if (along%(cell/2)) return false;
+    return d.reach.z ? line(d.center.x,west) && line(d.center.z-along,-limit)
+                     : line(d.center.z,-limit) && line(d.center.x-along,west);
+}
+
 // The areas for these obstacles. The last result is kept, as most calls in a
 // tick see the same buildings, mines and trees.
 inline const Regions& regions(const Obstacles& obstacles) {
     thread_local Regions cache;
     thread_local std::vector<int> key;
     key.clear();
-    for (const auto& d : obstacles)
-        if (on_grid(d)) key.insert(key.end(),{d.center.x,d.center.z,d.radius});
+    for (const auto& d : obstacles) {
+        if (on_grid(d)) key.insert(key.end(),{d.center.x,d.center.z,d.radius,-1});
+        else if (on_edge(d)) key.insert(key.end(),{d.center.x,d.center.z,d.reach.x,d.reach.z});
+    }
     if (key == cache.key && !cache.label.empty()) return cache;
     const int n = Regions::side;
     cache.key = key;
     cache.label.assign(size_t(n)*n,-1);
+    // Cliff edges: across[j*(n+1)+i] closes the line x = west+i*cell in row j,
+    // along[j*n+i] the line z = -limit+j*cell in column i.
+    std::vector<char> across(size_t(n)*(n+1),0), along(size_t(n)*(n+1),0);
+    for (const auto& d : obstacles) {
+        if (!on_edge(d)) continue;
+        if (d.reach.z) {
+            const int i = (d.center.x-west)/cell;
+            for (int j=(d.center.z-d.reach.z+limit)/cell; j<(d.center.z+d.reach.z+limit)/cell; ++j)
+                if (i >= 0 && i <= n && j >= 0 && j < n) across[size_t(j)*(n+1)+i] = 1;
+        } else {
+            const int j = (d.center.z+limit)/cell;
+            for (int i=(d.center.x-d.reach.x-west)/cell; i<(d.center.x+d.reach.x-west)/cell; ++i)
+                if (j >= 0 && j <= n && i >= 0 && i < n) along[size_t(j)*n+i] = 1;
+        }
+    }
     for (const auto& d : obstacles) {
         if (!on_grid(d)) continue;
         const int h = d.radius-unit_radius;
@@ -190,6 +227,7 @@ inline const Regions& regions(const Obstacles& obstacles) {
             for (auto [di,dj] : {std::pair{1,0},{-1,0},{0,1},{0,-1}}) {
                 int a = i+di, b = j+dj;
                 if (a < 0 || b < 0 || a >= n || b >= n || cache.label[size_t(b)*n+a] != -1) continue;
+                if (di ? across[size_t(j)*(n+1)+std::max(i,a)] : along[size_t(std::max(j,b))*n+i]) continue;
                 cache.label[size_t(b)*n+a] = next;
                 stack.push_back(b*n+a);
             }
@@ -231,6 +269,7 @@ inline Path passing_lane(Point start, Point goal, Point opposing, const Obstacle
     int dir=goal.x>start.x ? 1 : -1;
     int right=vertical && !diagonal ? -dir : dir;
     for(auto a:terrain) for(auto b:terrain) {
+        if(a.reach!=Point{} || b.reach!=Point{}) continue; // Cliffs make no gate
         auto p=axes(a.center), q=axes(b.center);
         if(std::abs(p.x-q.x)>2 || (p.x-start.x)*dir<900 || (goal.x-p.x)*dir<900) continue;
         // Across a 45-degree route a square reaches out to its corner.
@@ -260,14 +299,16 @@ struct Line {
 };
 
 // Try both orientations at the click, then search concentric square rings.
-inline Line formation(Point goal, int half, bool preferred, const Obstacles& blocked) {
+// Slots must also be allowed, when a test is given (the level of the click).
+inline Line formation(Point goal, int half, bool preferred, const Obstacles& blocked,
+                      const std::function<bool(Point)>& allowed = {}) {
     Line line{};
     auto fits = [&](Point center, bool along_z) {
         line.along_z = along_z;
         line.slots.clear();
         for (int offset=-half; offset<=half; offset+=150) {
             Point p{center.x+(along_z ? 0 : offset),center.z+(along_z ? offset : 0)};
-            if (!inside(p) || !clear(p,p,blocked)) return false;
+            if (!inside(p) || !clear(p,p,blocked) || (allowed && !allowed(p))) return false;
             line.slots.push_back(p);
         }
         return true;

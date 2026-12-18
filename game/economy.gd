@@ -165,7 +165,7 @@ func restart():
 	for row in map.sim.mine_view():
 		var node = Node3D.new()
 		map.add_child(node)
-		node.position = Vector3(row[1],0,row[2])
+		node.position = Vector3(row[1],map.terrain.height(row[1],row[2]),row[2])
 		Models.mine(node,COLORS[row[0]],row[4])
 		node.add_child(Models.health_bar(false,row[9]))
 		node.visible = false
@@ -406,7 +406,7 @@ func cancel():
 	grid_lines.visible = false
 
 func ground(point):
-	return Plane(Vector3.UP,0).intersects_ray(map.camera.project_ray_origin(point),map.camera.project_ray_normal(point))
+	return map.terrain.pick(map.camera,point)
 
 # Lines between the map cells around a site, in world units.
 func draw_grid(center: Vector2):
@@ -416,12 +416,13 @@ func draw_grid(center: Vector2):
 	var x0 = (floor(center.x / cell) - GRID_REACH) * cell
 	var z0 = (floor(center.y / cell) - GRID_REACH) * cell
 	var length = (2 * GRID_REACH + 1) * cell
+	var y = 0.08 + map.terrain.height(center.x,center.y)
 	mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	for i in 2 * GRID_REACH + 2:
-		mesh.surface_add_vertex(Vector3(x0 + i * cell, 0.08, z0))
-		mesh.surface_add_vertex(Vector3(x0 + i * cell, 0.08, z0 + length))
-		mesh.surface_add_vertex(Vector3(x0, 0.08, z0 + i * cell))
-		mesh.surface_add_vertex(Vector3(x0 + length, 0.08, z0 + i * cell))
+		mesh.surface_add_vertex(Vector3(x0 + i * cell, y, z0))
+		mesh.surface_add_vertex(Vector3(x0 + i * cell, y, z0 + length))
+		mesh.surface_add_vertex(Vector3(x0, y, z0 + i * cell))
+		mesh.surface_add_vertex(Vector3(x0 + length, y, z0 + i * cell))
 	mesh.surface_end()
 	grid_lines.visible = true
 
@@ -445,7 +446,7 @@ func preview(point):
 				section.show()
 				sections.append(section)
 			var pos = line[i]
-			sections[i].position = Vector3(pos.x,12,pos.y)/100
+			sections[i].position = Vector3(pos.x,12,pos.y)/100 + Vector3.UP*map.terrain.height(pos.x/100.0,pos.y/100.0)
 			var valid = map.sim.can_build(constructor(),"wall",pos.x,pos.y)
 			if valid:
 				for kind in price:
@@ -459,7 +460,7 @@ func preview(point):
 		return
 	# The site snaps to the cells, as the simulation will place it.
 	var site = map.sim.site(placing,roundi(p.x*100),roundi(p.z*100))
-	ghost.position = Vector3(site.x,12,site.y) / 100
+	ghost.position = Vector3(site.x,12,site.y) / 100 + Vector3.UP*map.terrain.height(site.x/100.0,site.y/100.0)
 	var allowed = map.sim.can_build(constructor(),placing,roundi(p.x*100),roundi(p.z*100))
 	ghost.material_override.albedo_color = Color("34f7ae99" if allowed else "ff435d99")
 

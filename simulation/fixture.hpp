@@ -2,6 +2,7 @@
 #include "world.hpp"
 #include <json/json.h>
 #include <sstream>
+#include <map>
 #include <set>
 #include <stdexcept>
 
@@ -76,6 +77,30 @@ inline World load_scene(const std::string& text, bool play_match = true,
             if (!nav::inside(point)) throw std::invalid_argument("Invalid tree location");
             world.add_tree(point);
         }
+    }
+    // Heights (T107): rectangles of cells raised in order, then ramps, all in
+    // world units with even edges.
+    if (doc.isMember("ground") || doc.isMember("ramps")) {
+        nav::Elevation land;
+        const auto box = [](const Json::Value& area, const char* what) {
+            if (!area.isObject()) throw std::invalid_argument(std::string("Expected ") + what + " objects");
+            for (auto field : {"x0","z0","x1","z1","level"})
+                if (area[field].type() != Json::intValue || !area[field].isInt())
+                    throw std::invalid_argument(std::string("Expected integer ") + what + " " + field);
+            return nav::Box{100*area["x0"].asInt(),100*area["z0"].asInt(),100*area["x1"].asInt(),100*area["z1"].asInt()};
+        };
+        for (const char* key : {"ground","ramps"})
+            if (doc.isMember(key) && !doc[key].isArray()) throw std::invalid_argument(std::string("Expected ") + key + " array");
+        for (const auto& area : doc["ground"]) land.raise(box(area,"ground"),area["level"].asInt());
+        const std::map<std::string,nav::Ramp::Up> ups{{"+x",nav::Ramp::plus_x},{"-x",nav::Ramp::minus_x},
+                                                      {"+z",nav::Ramp::plus_z},{"-z",nav::Ramp::minus_z}};
+        for (const auto& ramp : doc["ramps"]) {
+            const auto area = box(ramp,"ramp");
+            if (!ramp["up"].isString() || !ups.contains(ramp["up"].asString()))
+                throw std::invalid_argument("Expected ramp up +x, -x, +z or -z");
+            land.add_ramp({area,ramp["level"].asInt(),ups.at(ramp["up"].asString())});
+        }
+        world.set_ground(std::move(land));
     }
     // Free ground kept for the Common temples (T094).
     std::vector<std::pair<std::string,nav::Point>> shrines;

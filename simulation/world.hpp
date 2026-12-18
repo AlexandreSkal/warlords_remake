@@ -1,4 +1,5 @@
 #pragma once
+#include "elevation.hpp"
 #include "navigation.hpp"
 #include "vision.hpp"
 #include <algorithm>
@@ -251,7 +252,7 @@ class World {
             }
             if (!victim || tick_ < base->ready) continue;
             const bool adjacent = nav::distance2(position(*base),position(*victim)) < 200*200;
-            damage[victim->id] += strike_damage(stats,victim->stats,1+combat_roll()%100,adjacent);
+            damage[victim->id] += from_above(armed,*victim,strike_damage(stats,victim->stats,1+combat_roll()%100,adjacent));
             find(id)->ready = tick_ + 160/(7+arms.speed);
             fired.push_back({id,victim->id,arms.type});
         }
@@ -509,6 +510,7 @@ class World {
     std::map<int,Order> orders;
     uint64_t crossing_sequence = 0;
     nav::Obstacles trees;
+    nav::Elevation land; // Heights, ramps and cliffs (T107)
     std::map<int,int> targets;
     std::map<int,uint64_t> no_way; // When to look again for a path to the target
 
@@ -958,7 +960,16 @@ class World {
         auto striker = a.stats, target = b.stats;
         striker.combat = combat_now(a);
         target.combat = combat_now(b);
-        return strike_damage(striker,target,roll,adjacent);
+        return from_above(a,b,strike_damage(striker,target,roll,adjacent));
+    }
+
+    // High ground (T107): a ranged attack from a higher cell than its target's
+    // deals more. A ramp lies between the levels it joins. Fliers are on no cell.
+    int64_t from_above(const Entity& a, const Entity& b, int64_t damage) const {
+        const auto& rules = catalog_.rules;
+        if (!damage || land.flat() || (rules.high_ground_ranged_only && !a.stats.missile) ||
+            a.stats.flier || b.stats.flier || land.ground(position(a)) <= land.ground(position(b))) return damage;
+        return (damage*rules.high_ground + 500)/1000;
     }
 
     // A unit's Combat with its race's day or night and fine-weather modifier.
@@ -1115,6 +1126,7 @@ class World {
             result = trees;
             for (const auto& node : nodes)
                 if (node.present()) result.push_back(nav::block(node.location,cells("mine")));
+            result.insert(result.end(),land.cliffs().begin(),land.cliffs().end());
         }
         for (const auto& e : active) {
             if (e.type != "unit") {
@@ -1127,6 +1139,20 @@ class World {
 
     nav::Obstacles terrain_for(const Entity& unit) const {
         return unit.stats.flier ? nav::Obstacles{} : obstacles();
+    }
+
+    // Speed on a slope (T107): slower where the next step climbs, faster where
+    // it descends. The scaled speed keeps its fraction over the ticks, so a
+    // walk averages exactly speed times the multiplier.
+    int pace(nav::Point from, int64_t dx, int64_t dz, int64_t distance, int speed) const {
+        nav::Point probe = {from.x+int(dx),from.z+int(dz)};
+        if (distance > speed) probe = {from.x+int(speed*dx/distance),from.z+int(speed*dz/distance)};
+        const int before = land.height(from), after = land.height(probe);
+        if (before == after) return speed;
+        const auto& rules = catalog_.rules;
+        const int64_t scaled = int64_t(speed)*(after > before ? rules.uphill : rules.downhill);
+        const int64_t t = int64_t(tick_);
+        return std::max<int>(1,int(scaled*(t+1)/1000 - scaled*t/1000));
     }
 
     // Translate each footprint into the first slot's coordinate system.
@@ -1144,8 +1170,10 @@ class World {
             if (target.x+offset.x != line.slots[i].x || target.z+offset.z != line.slots[i].z)
                 return false;
             offsets.push_back(offset);
-            for (auto [center,radius,box] : blocked)
-                corridor.push_back({{center.x-offset.x,center.z-offset.z},radius,box});
+            for (auto disc : blocked) {
+                disc.center = {disc.center.x-offset.x,disc.center.z-offset.z};
+                corridor.push_back(disc);
+            }
         }
         auto route = nav::route(first,target,corridor);
         if (route.empty()) return false;
@@ -1172,7 +1200,7 @@ class World {
         for (auto& unit : active) {
             auto order = orders.find(unit.id);
             if (order == orders.end()) continue;
-            const int speed = unit.stats.speed - (unit.terror_until > tick_ ? 2 : 0);
+            int speed = unit.stats.speed - (unit.terror_until > tick_ ? 2 : 0);
             auto& movement=order->second;
             if (movement.wait_for) {
                 if (std::any_of(orders.begin(),orders.end(),[&](const auto& entry) {
@@ -1189,6 +1217,7 @@ class World {
                           + 3 * std::min(std::abs(dx), std::abs(dz)) / 8;
             auto from = position(unit);
             auto next = order->second.path.front();
+            if (!unit.stats.flier && !land.flat()) speed = pace(from,dx,dz,distance,speed);
             if (distance > speed) {
                 next.x = from.x + (speed * dx + (dx<0 ? -1 : 1)*distance/2) / distance;
                 next.z = from.z + (speed * dz + (dz<0 ? -1 : 1)*distance/2) / distance;
@@ -1519,7 +1548,7 @@ public:
             !fits(kind,x,z)) return false;
         const auto p = site(kind,x,z);
         const int half = cells(kind)*nav::cell/2;
-        if (sight(team,p) == Sight::Unseen) return false;
+        if (sight(team,p) == Sight::Unseen || !on_level(p,half)) return false;
         for (const auto& e : active)
             if (e.type == "unit" ? !e.stats.flier && touches(position(e),p,half) : overlap(p,half,position(e),body(e))) return false;
         for (auto tree : trees)
@@ -1531,6 +1560,23 @@ public:
             auto view = sight(team,node.location)==Sight::Visible ? node.state() : node.remembered(team);
             if (view.hp || view.rebuilding) return false;
         }
+        return true;
+    }
+
+    // Whether a slot is at the level of the click, or on a ramp next to it:
+    // a group sent to a plateau lines up on it, not at the foot of its cliff.
+    bool near_level(nav::Point p, nav::Point goal) const {
+        return std::abs(land.ground(p)-land.ground(goal)) <= 1;
+    }
+
+    // Whether the cells of the square of half side half around p lie at one
+    // level, off ramps (T107).
+    bool on_level(nav::Point p, int half) const {
+        const int first = land.ground({p.x-half+nav::cell/2,p.z-half+nav::cell/2});
+        if (first%2) return false;
+        for (int x=p.x-half+nav::cell/2; x<p.x+half; x+=nav::cell)
+            for (int z=p.z-half+nav::cell/2; z<p.z+half; z+=nav::cell)
+                if (land.ground({x,z}) != first) return false;
         return true;
     }
 
@@ -1857,6 +1903,9 @@ public:
             trees.push_back(block);
     }
     void add_temple_site(nav::Point site) { temples.push_back(site); }
+    // The heights of the map, before the match starts (T107).
+    void set_ground(nav::Elevation ground) { land = std::move(ground); }
+    const nav::Elevation& ground() const { return land; }
     // Temples take ids from their own range, so that the ids of what the
     // players make do not depend on the map.
     static constexpr int first_temple_id = 900000000;
@@ -2329,13 +2378,15 @@ private:
         else if (width < 10) ++width;
         int depth = (count+width-1)/width;
         std::vector<nav::Point> slots;
+        const bool flying = std::all_of(units.begin(),units.end(),[](auto* e) { return e->stats.flier; });
         for(int pad=0;pad<=2*nav::limit && int(slots.size())<count;pad+=240) {
             int across=120*(width-1)+pad, back=120*(depth-1)+pad;
             for(int u=-back;u<=back;u+=240) {
                 for(int v=-across;v<=across && int(slots.size())<count;v+=240) {
                     if(pad && std::abs(u)!=back && std::abs(v)!=across) continue;
                     nav::Point point{goal.x+(along_z?u:v),goal.z+(along_z?v:u)};
-                    if(nav::inside(point) && nav::clear(point,point,blocked)) slots.push_back(point);
+                    if(nav::inside(point) && nav::clear(point,point,blocked) &&
+                       (flying || near_level(point,goal))) slots.push_back(point);
                 }
             }
         }
@@ -2389,7 +2440,9 @@ private:
         // Leave half a world unit of approach room around trees for regrouping.
         if (units.size() > 1 && !flying)
             for (size_t i=0; i<trees.size(); ++i) placement[i].radius += 50;
-        auto line = nav::formation({x,z},half,preferred,placement);
+        const nav::Point goal{x,z};
+        auto line = flying ? nav::formation(goal,half,preferred,placement)
+                           : nav::formation(goal,half,preferred,placement,[&](nav::Point p) { return near_level(p,goal); });
         if (line.slots.empty()) return false;
         auto axis = [&](auto e) { return line.along_z ? e->z100 : e->x100; };
         std::sort(units.begin(),units.end(),[&](auto a, auto b) {

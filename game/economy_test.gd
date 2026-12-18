@@ -441,7 +441,7 @@ func exercise_tower(scene,mouse):
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://bin/scene.json"))
 	data.erase("enemy_attack_tick")
 	data.erase("fog")
-	for row in data.entities + data.deposits:
+	for row in data.entities + data.deposits + data.ground + data.ramps:
 		for field in row:
 			if row[field] is float:
 				row[field] = int(row[field])
