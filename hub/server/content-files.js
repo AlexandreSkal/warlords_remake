@@ -5,7 +5,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { link, lstat, mkdir, open, readdir, readFile, realpath, rename, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { editableKinds, editablePath, validateEditable } from '../public/editable.js';
+import { editableKinds, editablePath, mechanicCatalog, validateEditable } from '../public/editable.js';
 
 export const saveLimit = 256 * 1024;
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -55,7 +55,13 @@ async function current(file) {
   }
 }
 
-export async function readContentFile(content, path) {
+// The mechanic catalog read from disk, used to check rule references.
+export async function loadMechanicCatalog(content) {
+  const files = await readFolder(content, 'mechanics', null);
+  return mechanicCatalog(files.map(file => file.document));
+}
+
+export async function readContentFile(content, path, catalog = null) {
   const { file } = await target(content, path);
   const data = await current(file);
   if (data === null) throw fail(404, 'File not found');
@@ -63,21 +69,42 @@ export async function readContentFile(content, path) {
   let errors;
   try {
     document = JSON.parse(data.toString('utf8').replace(/^﻿/, ''));
-    errors = validateEditable(path, document);
+    errors = validateEditable(path, document, { catalog });
   } catch {
     errors = [{ field: '', message: 'Invalid JSON' }];
   }
   return { path, sha256: hash(data), document, errors };
 }
 
-export async function listContentFiles(content, folder) {
+async function fileNames(content, folder) {
   const kind = Object.values(editableKinds).find(item => item.folder === folder);
   if (!kind) throw fail(400, 'Unknown folder');
   const directory = await editableDirectory(content, folder, false);
   if (!directory) return [];
-  const names = (await readdir(directory, { withFileTypes: true }))
+  return (await readdir(directory, { withFileTypes: true }))
     .filter(entry => entry.isFile() && editablePath(folder + '/' + entry.name))
     .map(entry => entry.name).sort();
+}
+
+// Every file of a folder with its document, sha256 and validation errors.
+// Unreadable files are skipped.
+async function readFolder(content, folder, catalog) {
+  const files = await Promise.all((await fileNames(content, folder)).map(name =>
+    readContentFile(content, folder + '/' + name, catalog).catch(() => null)));
+  return files.filter(file => file?.document);
+}
+
+// Balance sheets, mechanics and attributes in one answer, for the Balance
+// table and the unit, mechanic and attribute pages.
+export async function balanceData(content) {
+  const catalog = await loadMechanicCatalog(content);
+  const [units, mechanics, attributes] = await Promise.all(['balance/units', 'mechanics', 'attributes']
+    .map(folder => readFolder(content, folder, catalog)));
+  return { units, mechanics, attributes };
+}
+
+export async function listContentFiles(content, folder) {
+  const names = await fileNames(content, folder);
   return Promise.all(names.map(async name => {
     const path = folder + '/' + name;
     const { document, errors } = await readContentFile(content, path).catch(() => ({ errors: [{}] }));
@@ -132,7 +159,7 @@ export async function saveContentFile(content, backups, input) {
   if (sha256 !== null && (typeof sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sha256))) {
     throw fail(400, 'Reload the file to get its current sha256.');
   }
-  const errors = validateEditable(path, document);
+  const errors = validateEditable(path, document, { catalog: await loadMechanicCatalog(content) });
   if (errors.length) throw fail(400, 'The file is not valid.', { errors });
   const data = Buffer.from(JSON.stringify(document, null, 2) + '\n');
   if (data.length > saveLimit) throw fail(413, 'Request is too large');
@@ -161,13 +188,17 @@ export async function saveContentFile(content, backups, input) {
 }
 
 export async function contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups }) {
+  if (pathname === '/api/balance' && request.method === 'GET') {
+    json(response, 200, await balanceData(content));
+    return true;
+  }
   if (pathname === '/api/content-files' && request.method === 'GET') {
     json(response, 200, await listContentFiles(content, searchParams.get('folder')));
     return true;
   }
   if (pathname !== '/api/content-file') return false;
   if (request.method === 'GET') {
-    json(response, 200, await readContentFile(content, searchParams.get('path')));
+    json(response, 200, await readContentFile(content, searchParams.get('path'), await loadMechanicCatalog(content)));
     return true;
   }
   if (request.method !== 'POST') return false;

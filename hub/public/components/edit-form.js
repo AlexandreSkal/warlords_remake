@@ -59,7 +59,7 @@ function control(spec, value, parts, idPrefix) {
 }
 
 function controls(spec, value, parts, idPrefix) {
-  if (spec.type === 'object') {
+  if (spec.type === 'object' || spec.type === 'table') {
     const fields = Object.entries(spec.fields).filter(([key]) => !(parts.length === 0 && key === 'id'))
       .map(([key, child]) => controls(child, value?.[key], [...parts, key], idPrefix));
     return parts.length ? el('fieldset', {}, el('legend', {}, label(parts.at(-1))), fields) : fields;

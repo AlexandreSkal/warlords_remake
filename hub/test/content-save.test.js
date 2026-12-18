@@ -176,3 +176,32 @@ test('the backup folder keeps only the newest copies', async t => {
   assert.equal(kept.length, 2);
   assert.match(await readFile(join(backups, kept[1]), 'utf8'), /"status": "implemented"/);
 });
+
+test('a balance sheet whose rule names an unknown mechanic is rejected', async t => {
+  const { content, save } = await startHub(t);
+  const sheet = { format: 'warlords-balance-unit', version: 1, id: 'knight', name: 'Knight', race: 'humans',
+    stats: { hits: 150, combat: 11, damage: 30, speed: 14 }, damageType: 'slashing',
+    rules: [{ mechanic: 'conversion' }] };
+  assert.equal((await save({ path: 'balance/units/knight.json', sha256: null, document: sheet })).status, 201);
+  const bad = { ...sheet, rules: [{ mechanic: 'teleport' }] };
+  const written = await readFile(join(content, 'balance', 'units', 'knight.json'), 'utf8');
+  const response = await save({ path: 'balance/units/knight.json', sha256: sha256(written), document: bad });
+  assert.equal(response.status, 400);
+  assert.deepEqual((await response.json()).errors, [{ field: 'rules.0.mechanic', message: 'Unknown mechanic teleport' }]);
+  assert.equal(await readFile(join(content, 'balance', 'units', 'knight.json'), 'utf8'), written);
+});
+
+test('the balance route returns every sheet with its sha256 and the mechanic catalog', async t => {
+  const { content, base } = await startHub(t);
+  const sheet = { format: 'warlords-balance-unit', version: 1, id: 'knight', name: 'Knight', race: 'humans',
+    stats: { hits: 150, combat: 11, damage: 30, speed: 14 }, damageType: 'slashing' };
+  await mkdir(join(content, 'balance', 'units'), { recursive: true });
+  const text = JSON.stringify(sheet, null, 2) + '\n';
+  await writeFile(join(content, 'balance', 'units', 'knight.json'), text);
+  const response = await fetch(base + '/api/balance');
+  assert.equal(response.status, 200);
+  const { units, mechanics, attributes } = await response.json();
+  assert.deepEqual(units, [{ path: 'balance/units/knight.json', sha256: sha256(text), document: sheet, errors: [] }]);
+  assert.deepEqual(mechanics.map(item => item.document.id), ['conversion']);
+  assert.deepEqual(attributes, []);
+});

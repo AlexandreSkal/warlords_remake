@@ -10,6 +10,8 @@ const optional = spec => ({ ...spec, optional: true });
 
 export const mechanicStatuses = ['proposed', 'accepted', 'implemented', 'verified'];
 export const damageTypes = ['piercing', 'crushing', 'slashing', 'fire', 'magic'];
+export const viewRanges = ['very-short', 'short', 'average', 'long', 'very-long', 'extreme'];
+export const mechanicCategories = ['combat', 'economy', 'progression', 'movement', 'buildings', 'interface'];
 
 export const editableKinds = {
   'balance-unit': {
@@ -17,9 +19,12 @@ export const editableKinds = {
     fields: {
       id, name, race: id,
       reference: optional({ type: 'string', max: 16 }),
+      races: optional({ type: 'list', max: 20, items: id }),
+      tags: optional({ type: 'list', max: 20, items: id }),
       stats: { type: 'object', fields: {
         hits: amount, combat: amount, damage: amount, speed: amount,
-        range: optional(amount), view: optional(amount), setupPoints: optional(amount),
+        range: optional(amount), view: optional({ type: 'enum', values: viewRanges }), setupPoints: optional(amount),
+        buildTime: optional(amount), armyPoints: optional(amount),
       } },
       damageType: { type: 'enum', values: damageTypes },
       armor: optional({ type: 'object', fields: Object.fromEntries(damageTypes.map(type => [type, optional(amount)])) }),
@@ -29,6 +34,7 @@ export const editableKinds = {
       rules: optional({ type: 'list', max: 50, items: { type: 'object', fields: {
         mechanic: id,
         params: optional({ type: 'map', max: 20, values: { type: 'scalar', max: 200 } }),
+        note: optional({ type: 'string', max: 300 }),
       } } }),
       notes: optional(text),
     },
@@ -38,10 +44,17 @@ export const editableKinds = {
     fields: {
       id, name,
       status: { type: 'enum', values: mechanicStatuses },
+      category: optional({ type: 'enum', values: mechanicCategories }),
       summary: text,
       parameters: optional({ type: 'list', max: 20, items: { type: 'object', fields: {
         id, type: { type: 'enum', values: ['number', 'integer', 'boolean', 'text', 'id'] },
+        default: optional({ type: 'scalar', max: 200 }),
         description: optional(text),
+      } } }),
+      tables: optional({ type: 'list', max: 10, items: { type: 'table', fields: {
+        id, name,
+        columns: { type: 'list', max: 12, items: { type: 'string', max: 60 } },
+        rows: { type: 'list', max: 60, items: { type: 'list', max: 12, items: { type: 'scalar', max: 60 } } },
       } } }),
       notes: optional(text),
     },
@@ -52,6 +65,7 @@ export const editableKinds = {
       id, name,
       kind: { type: 'enum', values: ['hero-skill', 'hero-stat', 'unit-stat', 'armor-type', 'damage-type'] },
       summary: text,
+      formula: optional({ type: 'string', max: 60 }),
       affects: optional({ type: 'list', max: 20, items: name }),
       mechanics: optional({ type: 'list', max: 50, items: id }),
       notes: optional(text),
@@ -107,6 +121,16 @@ function check(spec, value, field, errors, draft) {
         else check(spec.values, item, field + '.' + key, errors, draft);
       }
       return;
+    case 'table':
+      checkFields(spec.fields, value, field, errors, draft);
+      if (Array.isArray(value?.columns) && Array.isArray(value?.rows)) {
+        value.rows.forEach((row, index) => {
+          if (Array.isArray(row) && row.length !== value.columns.length) {
+            errors.push({ field: field + '.rows.' + index, message: `Expected ${value.columns.length} values, one per column` });
+          }
+        });
+      }
+      return;
     case 'object':
       checkFields(spec.fields, value, field, errors, draft);
   }
@@ -125,9 +149,47 @@ function checkFields(fields, value, prefix, errors, draft) {
   }
 }
 
+// Builds the catalog used to cross-check references: mechanic id -> the ids
+// of its parameters. Takes the mechanic documents (invalid entries skipped).
+export function mechanicCatalog(documents) {
+  const mechanics = new Map();
+  for (const document of documents) {
+    if (!isObject(document) || typeof document.id !== 'string') continue;
+    const parameters = Array.isArray(document.parameters) ? document.parameters : [];
+    mechanics.set(document.id, parameters.map(parameter => parameter?.id).filter(value => typeof value === 'string'));
+  }
+  return { mechanics };
+}
+
+function checkReferences(kind, document, catalog, errors) {
+  const known = catalog.mechanics;
+  if (kind === 'balance-unit' && Array.isArray(document.rules)) {
+    document.rules.forEach((rule, index) => {
+      if (!isObject(rule) || typeof rule.mechanic !== 'string') return;
+      const at = 'rules.' + index;
+      if (!known.has(rule.mechanic)) return errors.push({ field: at + '.mechanic', message: 'Unknown mechanic ' + rule.mechanic });
+      if (!isObject(rule.params)) return;
+      for (const key of Object.keys(rule.params)) {
+        if (!known.get(rule.mechanic).includes(key)) {
+          errors.push({ field: at + '.params.' + key, message: `${rule.mechanic} has no parameter ${key}` });
+        }
+      }
+    });
+  }
+  if (kind === 'attribute' && Array.isArray(document.mechanics)) {
+    document.mechanics.forEach((mechanic, index) => {
+      if (typeof mechanic === 'string' && !known.has(mechanic)) {
+        errors.push({ field: 'mechanics.' + index, message: 'Unknown mechanic ' + mechanic });
+      }
+    });
+  }
+}
+
 // Returns a list of { field, message }; empty when the file is valid. With
 // `draft`, missing required fields are allowed so a form can check while typing.
-export function validateEditable(path, document, { draft = false } = {}) {
+// With `catalog` (from mechanicCatalog), rule and attribute references to
+// mechanics must exist, and rule parameters must be declared by the mechanic.
+export function validateEditable(path, document, { draft = false, catalog = null } = {}) {
   const target = editablePath(path);
   if (!target) return [{ field: '', message: 'This path cannot be edited from the Hub' }];
   if (!isObject(document)) return [{ field: '', message: 'Expected an object' }];
@@ -143,5 +205,6 @@ export function validateEditable(path, document, { draft = false } = {}) {
       !errors.some(error => error.field === 'id')) {
     errors.push({ field: 'id', message: `Must match the file name (${target.id})` });
   }
+  if (catalog) checkReferences(target.kind, document, catalog, errors);
   return errors;
 }

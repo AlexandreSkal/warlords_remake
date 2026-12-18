@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCatalog } from '../catalog.js';
-import { editablePath, validateEditable } from '../../public/editable.js';
+import { editablePath, mechanicCatalog, validateEditable } from '../../public/editable.js';
 import { validateContent } from './index.js';
 
 const layouts = [
@@ -26,8 +26,10 @@ function matches(segment, name, parent) {
 }
 
 export function editableErrors(files) {
+  const catalog = mechanicCatalog(Object.entries(files)
+    .filter(([path]) => editablePath(path)?.kind === 'mechanic').map(([, data]) => data));
   return Object.entries(files).filter(([path]) => editablePath(path))
-    .flatMap(([path, data]) => validateEditable(path, data)
+    .flatMap(([path, data]) => validateEditable(path, data, { catalog })
       .map(({ field, message }) => ({ path: field ? path + '#' + field : path, message })));
 }
 
