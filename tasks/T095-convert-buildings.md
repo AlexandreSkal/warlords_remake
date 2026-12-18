@@ -2,7 +2,7 @@
 id: T095
 title: Convert enemy buildings; only own-race buildings work
 status: todo
-implementer: codex
+implementer: claude
 reviewer: codex
 branch: codex/T095-convert-buildings
 depends_on: [T094]

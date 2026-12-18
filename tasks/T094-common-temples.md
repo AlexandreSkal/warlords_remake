@@ -2,7 +2,7 @@
 id: T094
 title: Common temples as convertible map buildings
 status: todo
-implementer: codex
+implementer: claude
 reviewer: codex
 branch: codex/T094-common-temples
 depends_on: [T093]

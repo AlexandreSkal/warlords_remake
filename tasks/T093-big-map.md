@@ -2,7 +2,7 @@
 id: T093
 title: Make the map three times wider with mines spread across it
 status: todo
-implementer: codex
+implementer: claude
 reviewer: codex
 branch: codex/T093-big-map
 depends_on: []
