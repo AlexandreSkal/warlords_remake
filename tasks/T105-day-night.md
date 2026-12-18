@@ -1,7 +1,7 @@
 ---
 id: T105
 title: Day and night cycle with race combat modifiers
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T105-day-night
@@ -93,3 +93,5 @@ Gaps and notes for the owner:
   capture also fails); lighting was checked by the test only.
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran. Finding: WBC2 has no automatic cycle (day/night by spells and scenario events); the 8/4 min cycle is the owner default.
