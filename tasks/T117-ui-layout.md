@@ -1,7 +1,7 @@
 ---
 id: T117
 title: Plan and build a definitive game UI layout
-status: todo
+status: in-progress
 implementer: claude
 reviewer: claude
 branch: claude/T117-ui-layout
