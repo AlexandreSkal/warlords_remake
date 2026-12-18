@@ -1563,6 +1563,12 @@ public:
         return true;
     }
 
+    // Whether a slot is at the level of the click, or on a ramp next to it:
+    // a group sent to a plateau lines up on it, not at the foot of its cliff.
+    bool near_level(nav::Point p, nav::Point goal) const {
+        return std::abs(land.ground(p)-land.ground(goal)) <= 1;
+    }
+
     // Whether the cells of the square of half side half around p lie at one
     // level, off ramps (T107).
     bool on_level(nav::Point p, int half) const {
@@ -2372,13 +2378,15 @@ private:
         else if (width < 10) ++width;
         int depth = (count+width-1)/width;
         std::vector<nav::Point> slots;
+        const bool flying = std::all_of(units.begin(),units.end(),[](auto* e) { return e->stats.flier; });
         for(int pad=0;pad<=2*nav::limit && int(slots.size())<count;pad+=240) {
             int across=120*(width-1)+pad, back=120*(depth-1)+pad;
             for(int u=-back;u<=back;u+=240) {
                 for(int v=-across;v<=across && int(slots.size())<count;v+=240) {
                     if(pad && std::abs(u)!=back && std::abs(v)!=across) continue;
                     nav::Point point{goal.x+(along_z?u:v),goal.z+(along_z?v:u)};
-                    if(nav::inside(point) && nav::clear(point,point,blocked)) slots.push_back(point);
+                    if(nav::inside(point) && nav::clear(point,point,blocked) &&
+                       (flying || near_level(point,goal))) slots.push_back(point);
                 }
             }
         }
@@ -2432,7 +2440,9 @@ private:
         // Leave half a world unit of approach room around trees for regrouping.
         if (units.size() > 1 && !flying)
             for (size_t i=0; i<trees.size(); ++i) placement[i].radius += 50;
-        auto line = nav::formation({x,z},half,preferred,placement);
+        const nav::Point goal{x,z};
+        auto line = flying ? nav::formation(goal,half,preferred,placement)
+                           : nav::formation(goal,half,preferred,placement,[&](nav::Point p) { return near_level(p,goal); });
         if (line.slots.empty()) return false;
         auto axis = [&](auto e) { return line.along_z ? e->z100 : e->x100; };
         std::sort(units.begin(),units.end(),[&](auto a, auto b) {

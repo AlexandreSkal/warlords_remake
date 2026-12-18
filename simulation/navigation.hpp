@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <deque>
+#include <functional>
 #include <map>
 #include <queue>
 #include <tuple>
@@ -298,14 +299,16 @@ struct Line {
 };
 
 // Try both orientations at the click, then search concentric square rings.
-inline Line formation(Point goal, int half, bool preferred, const Obstacles& blocked) {
+// Slots must also be allowed, when a test is given (the level of the click).
+inline Line formation(Point goal, int half, bool preferred, const Obstacles& blocked,
+                      const std::function<bool(Point)>& allowed = {}) {
     Line line{};
     auto fits = [&](Point center, bool along_z) {
         line.along_z = along_z;
         line.slots.clear();
         for (int offset=-half; offset<=half; offset+=150) {
             Point p{center.x+(along_z ? 0 : offset),center.z+(along_z ? offset : 0)};
-            if (!inside(p) || !clear(p,p,blocked)) return false;
+            if (!inside(p) || !clear(p,p,blocked) || (allowed && !allowed(p))) return false;
             line.slots.push_back(p);
         }
         return true;

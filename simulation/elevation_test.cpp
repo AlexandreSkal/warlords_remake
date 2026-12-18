@@ -193,7 +193,29 @@ static void buildings_on_level_ground() {
     assert(w.can_build(1,"tower",1100,100));
 }
 
+// A group sent near the edge of a plateau lines up on the plateau, not at
+// the foot of its cliff; so does a group of more than ten.
+static void groups_stay_on_the_level() {
+    nav::Elevation ground;
+    ground.raise({1000,-1000,3000,1000},1);
+    ground.add_ramp({{600,-200,1000,200},0,nav::Ramp::plus_x});
+    for (int size : {6,12}) {
+        World w;
+        w.set_ground(ground);
+        std::vector<int> ids;
+        for (int i=0; i<size; ++i) {
+            ids.push_back(1+i);
+            w.schedule(1,{1+i,"unit",-8-2*(i/6),-5+2*(i%6)});
+        }
+        w.step();
+        assert(w.move_group(ids,2000,900));
+        for (int tick=0; tick<3000; ++tick) w.step();
+        for (int id : ids) assert(w.ground().ground({int(look(w,id)->x100),int(look(w,id)->z100)}) == 2);
+    }
+}
+
 int main() {
+    groups_stay_on_the_level();
     values_from_files();
     scene_ground();
     buildings_on_level_ground();
