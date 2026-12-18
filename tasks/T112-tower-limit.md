@@ -1,7 +1,7 @@
 ---
 id: T112
 title: Find and fix why only two towers can be built
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T112-tower-limit
@@ -101,3 +101,5 @@ the clipped status line at 960x540. Nit left: the pre-placement check says
 "Need 350 gold and 250 stone", the click-time one "Not enough gold and stone".
 
 ## Review
+
+Claude coordinator review: simulation tests and game/verify.sh rerun on pc-gamer, green. Merged. No independent reviewer ran. No tower cap existed: gold income limits towers; refusals now name the reason.
