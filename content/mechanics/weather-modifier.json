@@ -3,9 +3,29 @@
   "version": 1,
   "id": "weather-modifier",
   "name": "Day, night and weather",
-  "status": "proposed",
+  "status": "implemented",
   "category": "combat",
   "summary": "Each race's units gain or lose Combat by day, by night, in fine weather and in rain.",
+  "parameters": [
+    {
+      "id": "day-minutes",
+      "type": "number",
+      "default": 8,
+      "description": "Minutes of play (20 ticks a second) of day at the start of every cycle. WBC2 has no running cycle (see notes); owner default."
+    },
+    {
+      "id": "night-minutes",
+      "type": "number",
+      "default": 4,
+      "description": "Minutes of play of night after each day. 0 keeps it always day."
+    },
+    {
+      "id": "hero-race",
+      "type": "text",
+      "default": "Human",
+      "description": "Race row the Hero uses. Heroes share one Balance file whose race is neutral; the prototype Hero is Human."
+    }
+  ],
   "tables": [
     {
       "id": "combat-by-race",
@@ -105,5 +125,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Weather_Effects.txt. The prototype has no day/night or weather."
+  "notes": "Source: WBC2 manual appendix, Weather_Effects.txt. WBC2 (Battlecry II.exe, 0x512a20) applies the same table through race flags of each unit, adds +5 by night to unit AUXX, and keeps Combat at 1 or more. WBC2 starts every match by day and changes it only by spells (Sunshine, Darkstorm, Change Weather, Light/Darkness) and scenario events; its hour clock is off in the code (reverse-engineering/notes/gameplay.md). Simulation (T105): a cycle of day-minutes of day and night-minutes of night from tick 0; a unit's race row (balance race, plural accepted: humans reads Human) changes the Combat of both sides in every melee and missile blow. There is no rain: the Fine column always applies and the Rain column is read but unused. Buildings and towers keep their Combat."
 }

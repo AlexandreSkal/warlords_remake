@@ -41,6 +41,17 @@ half up to thousandths. Unknown formats, versions or missing files are refused
 with the file named. Attack period, missile tile, melee reach, mine income,
 building sight and tower support are still constants.
 
+## Day and night
+
+Each match starts by day. A cycle lasts day-minutes of day, then night-minutes
+of night (weather-modifier: 8 and 4, at 20 ticks a second). night() and
+daylight_change() read the clock; combat(id) is a unit's Combat now. The
+combat-by-race table gives each unit, by its Balance race (humans reads the
+Human row), a Day or Night modifier plus the Fine one; both sides of every
+blow use it and Combat stays at least 1. The Hero takes hero-race. There is
+no rain: Fine always applies, Rain is unused. Buildings, towers and untyped
+actors keep their Combat. Run make -C simulation daynight.
+
 Without a catalog the built-in values of human_combat.hpp and
 human_buildings.hpp apply. Standalone tests use them. Run make -C simulation
 balance for the loader.

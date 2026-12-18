@@ -6,6 +6,7 @@
 // integer arithmetic, so the same files give the same match on every machine.
 #include "catalog.hpp"
 #include <json/json.h>
+#include <cctype>
 #include <cmath>
 #include <cstdint>
 #include <map>
@@ -30,7 +31,7 @@ inline std::vector<std::string> balance_unit_ids() {
     return {std::begin(balance_unit_names),std::end(balance_unit_names)};
 }
 inline std::vector<std::string> balance_mechanic_ids() {
-    return {"conversion","repair","splash-damage","fear-effect","movement-speed","sight","damage-multiplier"};
+    return {"conversion","repair","splash-damage","fear-effect","movement-speed","sight","damage-multiplier","weather-modifier"};
 }
 
 inline Json::Value parse_document(const std::string& text, const std::string& name) {
@@ -136,6 +137,50 @@ inline Catalog load_catalog(const BalanceFiles& files) {
     rules.terror_ticks = ticks(parameter(fear,"duration"),at("fear-effect","duration"));
     const auto& multiplier = mechanic("damage-multiplier");
 
+    // Day and night last whole minutes of play or fractions of them, at 20 ticks a second.
+    const auto& weather = mechanic("weather-modifier");
+    const auto minutes = [&](const char* id) {
+        return int(thousandths(parameter(weather,id),at("weather-modifier",id))*1200/1000);
+    };
+    rules.day_ticks = minutes("day-minutes");
+    rules.night_ticks = minutes("night-minutes");
+    if (rules.day_ticks + rules.night_ticks < 1) fail("mechanics/weather-modifier","day and night together must last a tick");
+    // Race rows by name, lower case with hyphens: "High Elf" is high-elf. A
+    // race id may be the plural: "humans" reads the Human row. Races without a
+    // row (common, neutral) have no modifier.
+    const auto slug = [](const std::string& name) {
+        std::string id;
+        for (char c : name) id += c == ' ' ? '-' : char(std::tolower(static_cast<unsigned char>(c)));
+        return id;
+    };
+    std::map<std::string,WeatherCombat> by_race;
+    {
+        const auto& rows = table(weather,"combat-by-race");
+        Json::Value columns;
+        for (const auto& t : weather["tables"]) if (t["id"] == "combat-by-race") columns = t["columns"];
+        std::map<std::string,int> column;
+        for (Json::ArrayIndex i = 0; i < columns.size(); ++i) column[columns[i].asString()] = int(i);
+        for (const char* name : {"Race","Day","Night","Fine","Rain"})
+            if (!column.contains(name)) fail("mechanics/weather-modifier",std::string("combat-by-race needs a ") + name + " column");
+        for (const auto& row : rows) {
+            if (!row.isArray() || row.size() != columns.size() || !row[column["Race"]].isString())
+                fail("mechanics/weather-modifier","combat-by-race rows need a race and four modifiers");
+            const auto value = [&](const char* name) {
+                const auto& cell = row[column[name]];
+                if (!cell.isInt()) fail("mechanics/weather-modifier",std::string("combat-by-race ") + name + " must be a whole number");
+                return cell.asInt();
+            };
+            by_race[slug(row[column["Race"]].asString())] = {value("Day"),value("Night"),value("Fine"),value("Rain")};
+        }
+    }
+    const auto race_row = [&](const std::string& name) {
+        const auto race = slug(name);
+        if (by_race.contains(race)) return by_race.at(race);
+        if (race.ends_with('s') && by_race.contains(race.substr(0,race.size()-1))) return by_race.at(race.substr(0,race.size()-1));
+        return WeatherCombat{};
+    };
+    if (!parameter(weather,"hero-race").isString()) fail("mechanics/weather-modifier","hero-race must name a race");
+
     // Speed on the reference scale to hundredths of a unit per tick: the row
     // with the highest speed not above the unit's.
     std::vector<std::pair<int,int>> paces;
@@ -208,6 +253,9 @@ inline Catalog load_catalog(const BalanceFiles& files) {
         }
         s.air_attack = air.value_or(s.flier || s.missile);
         if (role == Role::Hero) s.command = rules.base_command;
+        // The Hero file is shared by every race; the prototype Hero is the hero-race.
+        catalog.weather[i] = race_row(role == Role::Hero ? parameter(weather,"hero-race").asString()
+                                                          : doc["race"].asString());
         catalog.units[i] = s;
 
         // Training price and time, for the roles a building trains.
