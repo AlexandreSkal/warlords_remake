@@ -3,7 +3,8 @@ import { expect, test } from './hub-fixture.js';
 test.use({ referenceFixture: 'catalog' });
 test('race cards connect recruits, trainers and reference records', async ({page,request}) => {
   await page.goto('/races');
-  await expect(page.locator('.race-catalog article')).toHaveCount(12);
+  // Twelve reference races plus Common (T092).
+  await expect(page.locator('.race-catalog article')).toHaveCount(13);
   await page.locator('main a[href="/races/minotaurs/units"]').click();
   await expect(page.locator('article a[href="/reference/manual/0"]')).toBeVisible();
   await expect(page.locator('main')).toContainText('Trained at');

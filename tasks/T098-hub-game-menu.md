@@ -1,7 +1,7 @@
 ---
 id: T098
 title: Reorganize the Hub menu: mechanics under Game
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T098-hub-game-menu
@@ -42,10 +42,29 @@ mechanics belong under Game; Studio keeps production and reference tools.
 
 ## Acceptance checks
 
-- [ ] Unit test: routes for /balance, /mechanics, /attributes; /systems redirects.
-- [ ] e2e: the Game section holds the new links; Studio no longer has Systems.
-- [ ] `npm test` and `npm run test:e2e` in `hub/` pass.
+- [x] Unit test: routes for /balance, /mechanics, /attributes; /systems redirects.
+- [x] e2e: the Game section holds the new links; Studio no longer has Systems.
+- [x] `npm test` and `npm run test:e2e` in `hub/` pass.
 
 ## Implementer report
 
+- Nav (`hub/public/index.html`, `components/nav.js`): Game holds Races,
+  Balance, Mechanics, Attributes, UI, World, Etheria; the 3D Models level is
+  gone. Studio no longer lists Systems.
+- `pages/systems.js` and `system.js` became `mechanics.js` and `mechanic.js`
+  at `/mechanics` and `/mechanics/<id>`; `/systems...` redirects there
+  (`legacy-systems` route). Balance and Attributes are empty-state pages
+  pointing to T100. New icons `balance`, `attributes`; `systems` icon renamed
+  `mechanics`.
+- Kept on purpose: design notes still match Guide `sections:` entries named
+  `/systems/<id>` in `content/knowledge`, so article links keep working
+  through the redirect. Renaming them belongs with T100.
+- Also fixed `e2e/catalog.spec.js`, broken by T092: Races shows 13 cards
+  (12 + Common). T092 had been verified with unit tests only.
+- Before: router and icon unit tests failed on the new routes and icons.
+  After: `npm test` 120/120, `npm run test:e2e` 122/122.
+
 ## Review
+
+Claude session opened by the owner; self-reviewed with critic-ui as a
+checklist. No independent reviewer ran.
