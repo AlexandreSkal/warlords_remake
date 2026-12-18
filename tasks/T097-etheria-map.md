@@ -1,10 +1,10 @@
 ---
-id: T096
+id: T097
 title: Show the WBC2 campaign map of Etheria in the Hub with region bonuses
 status: in-progress
 implementer: claude      # session opened by the owner, 2026-12-17
 reviewer: claude
-branch: claude/T096-etheria-map
+branch: claude/T097-etheria-map
 depends_on: []
 area: [hub, data]
 scope: [reverse-engineering/scripts/**, reverse-engineering/README.md, reverse-engineering/notes/**, hub/**]
