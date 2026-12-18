@@ -1,8 +1,9 @@
 {
   "id": "minimap",
   "name": "Minimap",
-  "area": "corner-top-left",
+  "area": "corner-bottom-right",
   "purpose": "Shows the battlefield at a smaller scale.",
-  "notes": "The overview relates the current camera position to the map.",
-  "draft": true
+  "notes": "Bottom-right frame, 300 x 300 at 1920x1080. Click moves the camera; right click orders units there.",
+  "wbc2": "Minimap",
+  "draft": false
 }

@@ -1,4 +1,4 @@
-// Game > UI > Layout proposal (T117). The layout is hand-written in content/ui/layout.json:
+// Game > UI > Layout (T117 proposal, T120 Classic UI). The layout is hand-written in content/ui/layout.json:
 // one box per region and resolution, plus what each region holds, its keys, the WBC2 and
 // AoE2 regions it draws on, and the owner's open questions.
 import { readFile, stat } from 'node:fs/promises';
@@ -93,6 +93,24 @@ export function validateLayout(layout) {
       if (!isObject(item) || !text(item.name) || !validBox(item.box)
         || item.box[0] + item.box[2] > screen.width || item.box[1] + item.box[3] > screen.height) {
         fail(`current.regions.${index}`, 'Expected { name, box } on the current screen');
+      }
+    });
+  }
+  // The approved layout (T120) adds its key table and in-game captures.
+  if (layout.keyTable !== undefined) {
+    if (!Array.isArray(layout.keyTable)) fail('keyTable', 'Expected a list of keys');
+    else layout.keyTable.forEach((row, index) => {
+      if (!isObject(row) || !text(row.key) || !text(row.action) || !text(row.where)) {
+        fail(`keyTable.${index}`, 'Expected { key, action, where }');
+      }
+    });
+  }
+  if (layout.screenshots !== undefined) {
+    if (!Array.isArray(layout.screenshots)) fail('screenshots', 'Expected a list of screenshots');
+    else layout.screenshots.forEach((shot, index) => {
+      if (!isObject(shot) || !/^\/ui-assets\/[a-z0-9-]+\.png$/.test(shot.src ?? '') || !text(shot.alt)
+        || !Number.isInteger(shot.width) || !Number.isInteger(shot.height)) {
+        fail(`screenshots.${index}`, 'Expected { src: /ui-assets/<name>.png, alt, width, height }');
       }
     });
   }

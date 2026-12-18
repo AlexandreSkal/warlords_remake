@@ -2,7 +2,8 @@
   "id": "selection-panel",
   "name": "Selection panel",
   "area": "corner-bottom-left",
-  "purpose": "Identifies the selected units or building.",
-  "notes": "The control panel lets the player inspect a member of a group.",
-  "draft": true
+  "purpose": "Describes the selection: one unit, a group, a building or a mine.",
+  "notes": "Between the hero portrait and the gems. Units show Combat, Hits, Speed, Damage, Range and View; buildings show their queue with Continuous Production.",
+  "wbc2": "Selection panel",
+  "draft": false
 }

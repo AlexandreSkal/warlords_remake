@@ -1,8 +1,9 @@
 {
   "id": "hero-panel",
-  "name": "Hero panel",
-  "area": "left",
-  "purpose": "Shows the hero’s status.",
-  "notes": "Health and mana indicate the hero’s current condition.",
-  "draft": true
+  "name": "Hero portrait",
+  "area": "corner-bottom-left",
+  "purpose": "Shows the Hero at all times.",
+  "notes": "Leftmost in the bottom-left block: picture, name, health. Click or H selects the Hero; again centres the camera.",
+  "wbc2": "Hero portrait",
+  "draft": false
 }

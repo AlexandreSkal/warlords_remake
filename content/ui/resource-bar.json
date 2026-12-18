@@ -1,8 +1,9 @@
 {
   "id": "resource-bar",
-  "name": "Resource bar",
-  "area": "top",
-  "purpose": "Displays available resources.",
-  "notes": "The counters cover gold, metal, stone and crystal.",
-  "draft": true
+  "name": "Resources",
+  "area": "corner-top-right",
+  "purpose": "Displays gold, metal, stone and crystal.",
+  "notes": "Top right, beside the day/night clock. The army size sits at the top left.",
+  "wbc2": "Resources",
+  "draft": false
 }

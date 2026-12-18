@@ -75,7 +75,9 @@ simulation reads them, match start, F1-F9 actions, day/night, grid, elevation.
   in `~/Games/Heroic/Warlords Battlecry 2`).
 - `simulation/`: portable C++20 core. Run `make -C simulation test`.
 - `bridge/`: Godot native adapter. Build before opening the project.
-- `game/`: Godot 4 desktop project. Run `game/verify.sh` for desktop checks. See `game/README.md`.
+- `game/`: Godot 4 desktop project. Run `game/verify.sh` for desktop checks. See `game/README.md`
+  The only HUD is the Classic UI (T120, `content/ui/layout.json`); its art is
+  drawn by `game/art/make_ui_art.py`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.
