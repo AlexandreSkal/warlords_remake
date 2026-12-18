@@ -63,7 +63,8 @@ static void who_fears() {
     assert(!w.terrified(3));
 }
 
-// Heal Group restores 50 to every ally near the White Mage, then waits.
+// Heal Group restores 50 to every ally near the White Mage, for 15 of its
+// 40 mana (T096).
 static void heal_group() {
     World w;
     w.schedule(1,{1,"unit",0,0,on(Role::WhiteMage,1)});
@@ -79,9 +80,11 @@ static void heal_group() {
     assert(!w.heal_group(2));
     assert(w.heal_group(1));
     assert(look(w,2).hp == 100 && look(w,3).hp == 40 && look(w,4).hp == 50 && look(w,5).hp == 50);
-    assert(!w.heal_group(1)); // Recovering
-    run(w,heal_ticks);
-    assert(look(w,2).hp == 150); // Cast again on its own once recovered
+    assert(w.heal_group(1) && look(w,2).hp == 150);
+    w.wound(2,100);
+    assert(!w.heal_group(1)); // 10 mana left
+    run(w,compressed(6));
+    assert(look(w,2).hp == 100); // Cast again on its own once it has 15
 }
 
 // An idle White Mage heals by itself when an ally near it is hurt.

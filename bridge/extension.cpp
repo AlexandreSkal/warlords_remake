@@ -21,6 +21,9 @@ protected:
         ClassDB::bind_method(D_METHOD("usable","id"), &WarlordsSimulation::usable);
         ClassDB::bind_method(D_METHOD("ruins"), &WarlordsSimulation::ruins);
         ClassDB::bind_method(D_METHOD("heal_group","ids"), &WarlordsSimulation::heal_group);
+        ClassDB::bind_method(D_METHOD("cast","ids","slot"), &WarlordsSimulation::cast);
+        ClassDB::bind_method(D_METHOD("spells"), &WarlordsSimulation::spells);
+        ClassDB::bind_method(D_METHOD("mana","id"), &WarlordsSimulation::mana);
         ClassDB::bind_method(D_METHOD("terrified","id"), &WarlordsSimulation::terrified);
         ClassDB::bind_method(D_METHOD("learned"), &WarlordsSimulation::learned);
         ClassDB::bind_method(D_METHOD("study","id","code"), &WarlordsSimulation::study);
@@ -296,6 +299,39 @@ public:
     bool study(int id, const String& code) { return world.study(id,code.utf8().get_data()); }
     bool can_study(int id, const String& code) const { return world.can_study(id,code.utf8().get_data()); }
     // White Mages among the ids cast Heal Group; returns how many did.
+    // Each selected caster casts its spell in this key slot (0 is Q, 1 is Z).
+    // Returns the names of the spells that were cast.
+    Array cast(const Array& ids, int slot) {
+        Array names;
+        for (int i=0; i<ids.size(); ++i) {
+            const int id = int(ids[i]);
+            for (const auto& e : world.snapshot()) {
+                if (e.id != id || e.type != "unit") continue;
+                auto list = spells_of(e.stats.role);
+                if (slot >= 0 && slot < int(list.size()) && world.cast(id,list[slot]->code) &&
+                    !names.has(String(list[slot]->name))) names.push_back(String(list[slot]->name));
+                break;
+            }
+        }
+        return names;
+    }
+    // Spells by caster: code, name, caster, slot, mana, summary.
+    Array spells() const {
+        Array rows;
+        for (const auto& spell : human_spells) {
+            Dictionary row;
+            row["code"] = spell.code;
+            row["name"] = spell.name;
+            row["caster"] = role_name(spell.caster);
+            auto list = spells_of(spell.caster);
+            row["slot"] = int(std::find(list.begin(),list.end(),&spell)-list.begin());
+            row["mana"] = spell.mana;
+            row["summary"] = spell.summary;
+            rows.push_back(row);
+        }
+        return rows;
+    }
+    int mana(int id) const { return world.mana(id); }
     int heal_group(const Array& ids) {
         int count = 0;
         for (int i=0; i<ids.size(); ++i) count += world.heal_group(int(ids[i]));

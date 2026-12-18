@@ -93,7 +93,11 @@ Peasant to build. Click the highlighted command choices or use their keys.
   reach, the enemy Palace included. A converted building keeps its hit points;
   its queue and research are lost and its garrison is put out. A building of
   another race would count as owned but offer nothing.
-- White Mages: Q or the Heal Group button heals 50 to allies around them.
+- Mages hold up to 40 mana, start full and regain one a second. With mages
+  selected, Q casts each one's first spell and Z its second:
+  White Mage Heal Group (15); Red Mage Ring of Fire (30) and Resist Fire (7);
+  Black Mage Hand of Ice (10) and Drain Mana (12). Black Mages gain 5 mana per
+  kill. A dying Sirian explodes and hurts every unit around it.
   Idle White Mages cast it by themselves when an ally near them is hurt.
 - Sirians and Dragons cause Terror: struck enemies run away at -2 speed for
   15 compressed seconds, with a violet health bar, and cannot attack.

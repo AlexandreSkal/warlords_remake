@@ -15,6 +15,7 @@
 
 #include "human_buildings.hpp"
 #include "human_combat.hpp"
+#include "human_spells.hpp"
 #include <random>
 
 struct Entity {
@@ -25,9 +26,11 @@ struct Entity {
     int hp;
     uint64_t ready = 0;
     bool aggressive = false, auto_target = false;
-    uint64_t terror_until = 0, cast_ready = 0;
+    uint64_t terror_until = 0, fireproof_until = 0;
+    int mana8 = 0; // In eighths of a point; mages start full
     Entity(int id, const std::string& type, int x, int z, Stats stats = {})
         : id(id), type(type), x100(100LL*x), z100(100LL*z), stats(stats), hp(stats.max_hp) {
+        if (type == "unit" && caster(stats.role)) mana8 = mana_max*mana_scale;
         if (const auto* made = building_type(type)) {
             auto& s = this->stats;
             hp = s.max_hp = made->hits;
@@ -837,13 +840,27 @@ class World {
     std::minstd_rand combat_roll{42};
     static constexpr int splash = 150; // One and a half units around the target
 
+    // Spells cast since the last tick land with this tick's blows.
+    std::map<int,int64_t> spell_damage;
+    std::vector<Shot> spell_shots;
+    std::map<int,int> last_hit; // Who struck each victim this tick
+
     void combat() {
-        fired.clear();
-        std::map<int,int64_t> damage;
+        fired = std::move(spell_shots);
+        spell_shots.clear();
+        auto damage = std::move(spell_damage);
+        spell_damage.clear();
         if (!targets.empty()) strike(damage);
         strike_mines();
         man_towers(damage);
         if (!damage.empty()) bury(damage);
+        last_hit.clear();
+    }
+
+    // Resist Fire turns fire blows aside.
+    int64_t hit(const Entity& a, const Entity& b, int roll, bool adjacent) {
+        if (a.stats.type == DamageType::Fire && b.fireproof_until > tick_) return 0;
+        return strike_damage(a.stats,b.stats,roll,adjacent);
     }
 
     void strike(std::map<int,int64_t>& damage) {
@@ -863,13 +880,14 @@ class World {
                 auto* b = find(victim);
                 bool adjacent = nav::distance2(position(*a),position(*b)) < 200*200;
                 const int roll = 1+combat_roll()%100;
-                damage[victim] += strike_damage(a->stats,b->stats,roll,adjacent);
+                damage[victim] += hit(*a,*b,roll,adjacent);
+                last_hit[victim] = id;
                 if (splashes(a->stats.role))
                     for (const auto& near : active)
                         if (near.id != victim && near.stats.team != a->stats.team &&
                             (near.type == "unit" || buildings.contains(near.id)) && reaches(a->stats,near.stats) &&
                             nav::distance2(position(near),position(*b)) <= splash*splash)
-                            damage[near.id] += strike_damage(a->stats,near.stats,roll,adjacent);
+                            damage[near.id] += hit(*a,near,roll,adjacent);
                 a->ready = tick_ + a->stats.period;
                 if (a->stats.missile) fired.push_back({id,victim,a->stats.type});
                 if (terrifies(a->stats.role) && b->type == "unit" && !terrifies(b->stats.role) && b->stats.role != Role::Hero)
@@ -893,18 +911,51 @@ class World {
         b->terror_until = tick_ + terror_ticks;
     }
 
-    // Idle White Mages cast Heal Group when an ally near them is hurt.
-    void heal_on_their_own() {
-        for (const auto& e : active)
-            if (e.type == "unit" && e.stats.role == Role::WhiteMage && !orders.contains(e.id) && !targets.contains(e.id))
-                heal_group(e.id,e.stats.team);
+    // Idle White Mages heal hurt allies around them. Red's other mages cast
+    // on crowds of two or more and drain enemy casters.
+    int enemies_near(const Entity& c, int radius, bool casters_only = false) const {
+        return int(std::count_if(active.begin(),active.end(),[&](const Entity& e) {
+            return e.type == "unit" && e.stats.team != c.stats.team && e.stats.team != 0 &&
+                (!casters_only || e.mana8 >= 10*mana_scale) &&
+                nav::distance2(position(e),position(c)) <= nav::square(radius);
+        }));
+    }
+    void cast_on_their_own() {
+        for (size_t i=0; i<active.size(); ++i) {
+            const Entity c = active[i];
+            if (c.type != "unit" || !caster(c.stats.role)) continue;
+            const int team = c.stats.team;
+            if (c.stats.role == Role::WhiteMage && !orders.contains(c.id) && !targets.contains(c.id))
+                cast(c.id,"HEAL",team);
+            if (team != 2) continue;
+            if (c.stats.role == Role::RedMage && enemies_near(c,spell_type("RING")->radius) >= 2) cast(c.id,"RING",team);
+            if (c.stats.role == Role::BlackMage) {
+                if (enemies_near(c,spell_type("DRAIN")->radius,true)) cast(c.id,"DRAIN",team);
+                else if (enemies_near(c,spell_type("ICE")->radius) >= 2) cast(c.id,"ICE",team);
+            }
+        }
     }
 
     // Resolve every strike before removing casualties, including mutual kills.
-    void bury(const std::map<int,int64_t>& damage) {
-        for (auto [id,amount] : damage) {
-            auto* unit = find(id);
-            unit->hp = std::max<int64_t>(0,unit->hp-amount);
+    void bury(std::map<int,int64_t> damage) {
+      // A dying Sirian's blast may kill again, so repeat until no one falls.
+      while (!damage.empty()) {
+        for (auto [id,amount] : damage)
+            if (auto* unit = find(id)) unit->hp = std::max<int64_t>(0,unit->hp-amount);
+        damage.clear();
+        for (const auto& e : active) {
+            if (e.hp > 0 || e.type != "unit") continue;
+            if (auto killer = last_hit.find(e.id); killer != last_hit.end())
+                if (auto* mage = find(killer->second); mage && mage->hp && mage->stats.role == Role::BlackMage &&
+                                                       mage->stats.team != e.stats.team)
+                    mage->mana8 = std::min(mana_max*mana_scale,mage->mana8+kill_mana*mana_scale);
+            if (e.stats.role != Role::Sirian) continue;
+            for (const auto& near : active)
+                if (near.id != e.id && near.type == "unit" && near.hp > 0 &&
+                    nav::distance2(position(near),position(e)) <= nav::square(sirian_blast_radius)) {
+                    damage[near.id] += sirian_blast_damage;
+                    fired.push_back({e.id,near.id,DamageType::Fire});
+                }
         }
         std::erase_if(targets,[&](const auto& pair) {
             if (find(pair.first)->hp && find(pair.second)->hp) return false;
@@ -936,6 +987,7 @@ class World {
                 crew[i].z100 = place.z + (i/2 ? 55 : -55);
                 active.push_back(crew[i]);
             }
+      }
     }
 
     static nav::Point position(const Entity& e) {
@@ -1576,19 +1628,53 @@ public:
         if (auto* e = find(id)) e->hp = std::max(1,e->hp-amount);
     }
 
-    // Heals every hurt ally near a White Mage, if it has recovered from its last cast.
-    bool heal_group(int id, int team = 1) {
-        auto* mage = find(id);
-        if (result != "playing" || !mage || mage->type != "unit" || mage->stats.role != Role::WhiteMage ||
-            mage->stats.team != team || tick_ < mage->cast_ready) return false;
-        const auto center = position(*mage);
-        auto near = [&](const Entity& e) {
-            return e.type == "unit" && e.stats.team == team && e.hp < e.stats.max_hp &&
-                nav::distance2(position(e),center) <= nav::square(heal_radius);
-        };
-        if (std::none_of(active.begin(),active.end(),near)) return false;
-        for (auto& e : active) if (near(e)) e.hp = std::min(e.stats.max_hp,e.hp+heal_amount);
-        find(id)->cast_ready = tick_ + heal_ticks;
+    // Heal Group: every hurt ally near a White Mage gets 50 back.
+    bool heal_group(int id, int team = 1) { return cast(id,"HEAL",team); }
+
+    int mana(int id) const {
+        const auto* e = find(id);
+        return e ? e->mana8/mana_scale : 0;
+    }
+
+    // A spell around the caster. Nothing is spent when it would do nothing.
+    bool cast(int id, const std::string& code, int team = 1) {
+        const auto* spell = spell_type(code);
+        auto* c = find(id);
+        if (result != "playing" || !spell || !c || c->type != "unit" || c->stats.team != team ||
+            c->stats.role != spell->caster || c->mana8 < spell->mana*mana_scale || c->terror_until > tick_) return false;
+        const auto center = position(*c);
+        std::vector<Entity*> allies, enemies;
+        for (auto& e : active) {
+            if (e.type != "unit" || nav::distance2(position(e),center) > nav::square(spell->radius)) continue;
+            if (e.stats.team == team) allies.push_back(&e);
+            else if (e.stats.team != 0) enemies.push_back(&e);
+        }
+        switch (spell->effect) {
+        case SpellEffect::Heal:
+            std::erase_if(allies,[](const Entity* e) { return e->hp >= e->stats.max_hp; });
+            if (allies.empty()) return false;
+            for (auto* e : allies) e->hp = std::min(e->stats.max_hp,e->hp+spell->amount);
+            break;
+        case SpellEffect::Burn: case SpellEffect::Freeze: {
+            if (enemies.empty()) return false;
+            const bool fire = spell->effect == SpellEffect::Burn;
+            for (auto* e : enemies) {
+                spell_damage[e->id] += fire && e->fireproof_until > tick_ ? 0 : spell->amount;
+                last_hit[e->id] = id;
+                spell_shots.push_back({id,e->id,fire ? DamageType::Fire : DamageType::Magic});
+            }
+            break;
+        }
+        case SpellEffect::ResistFire:
+            for (auto* e : allies) e->fireproof_until = tick_ + spell->ticks;
+            break;
+        case SpellEffect::Drain:
+            std::erase_if(enemies,[](const Entity* e) { return e->mana8 == 0; });
+            if (enemies.empty()) return false;
+            for (auto* e : enemies) e->mana8 = 0;
+            break;
+        }
+        c->mana8 -= spell->mana*mana_scale;
         return true;
     }
 
@@ -2107,7 +2193,10 @@ public:
         advance_units();
         board();
         combat();
-        heal_on_their_own();
+        for (auto& e : active)
+            if (e.type == "unit" && caster(e.stats.role))
+                e.mana8 = std::min(mana_max*mana_scale,e.mana8+mana_regen);
+        cast_on_their_own();
         advance_tours();
         convert_mines();
         harvest();
