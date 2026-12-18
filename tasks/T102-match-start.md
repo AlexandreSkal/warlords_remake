@@ -1,7 +1,7 @@
 ---
 id: T102
 title: Start without a Palace, build several, Palace converts, level 3 mines
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T102-match-start
@@ -110,3 +110,5 @@ Open for the owner:
   into balance data.
 
 ## Review
+
+Claude coordinator review: make -C simulation test and game/verify.sh rerun on pc-gamer, both green. Merged. No independent reviewer ran. Open owner points: Palace radius 15 and Command step 0.2 are provisional (editable in the conversion mechanic once T101 lands).
