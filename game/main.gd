@@ -157,11 +157,11 @@ func advance(elapsed_us: int):
 		if not alive.has(str(actor.name)):
 			selected.erase(actor)
 			actor.free()
-	position_bars()
 	draw_ruins()
 
 	fog.refresh()
 	economy.refresh()
+	position_bars() # After the mines' health is read
 	match_ui.update_match(sim.outcome(), sim.countdown())
 	if match_ui.result.visible:
 		dragging = false
@@ -202,12 +202,9 @@ func position_bars():
 	var scale_px = get_viewport().get_visible_rect().size.y / camera.size
 	for actor in actors.get_children():
 		var bar = actor.get_node_or_null("Health")
-		if bar and actor.has_meta("role") and actor.get_meta("role") != "":
-			var crowded = actors.get_child_count() > 25
-			bar.visible = not crowded or bar.value < bar.max_value
 		if bar:
-			if actor.get_meta("kind","") == "wall":
-				bar.visible = bar.value < bar.max_value
+			# Only what is hurt shows a bar; the selection panel always gives the health.
+			bar.visible = bar.value < bar.max_value
 			var small = actors.get_child_count() > 25 and not actor.has_meta("kind")
 			var width = clampf(scale_px * (1.2 if small else 2.0),12,40 if small else 76)
 			bar.size = Vector2(width,clampf(width/7,4,11))
@@ -215,6 +212,13 @@ func position_bars():
 			var height = badge.position.y * actor.scale.y + 0.65 if badge else actor.get_meta("tall",2.1)
 			var top = camera.unproject_position(actor.position + Vector3.UP * height)
 			bar.position = (top - Vector2(bar.size.x / 2, bar.size.y)).round()
+	for mine in economy.deposits:
+		var bar = mine.get_node("Health")
+		bar.visible = mine.visible and bar.value > 0 and bar.value < bar.max_value
+		var width = clampf(scale_px * 2.0,12,76)
+		bar.size = Vector2(width,clampf(width/7,4,11))
+		var top = camera.unproject_position(mine.position + Vector3.UP * 1.6)
+		bar.position = (top - Vector2(bar.size.x / 2, bar.size.y)).round()
 
 func order_move(point: Vector2, queued := false):
 	if selected.is_empty():

@@ -1806,6 +1806,11 @@ public:
         return attackable(ids,victim) && begin(ids,{Command::Attack,position(*find(victim)),false,victim});
     }
 
+    // Every unit of the group strikes the mine, as attack_mine does for one.
+    bool attack_mine_group(const std::vector<int>& ids, size_t index, int team = 1) {
+        return mine_target(ids,index,team) && begin(ids,{Command::Raze,nodes[index].location,false,int(index)});
+    }
+
     // The queue_* orders run after the ones these units already have ahead.
     bool queue_move(const std::vector<int>& ids, int x, int z, bool column=false) {
         return enqueue(ids,move_stop(x,z,column));
@@ -1813,6 +1818,10 @@ public:
 
     bool queue_attack(const std::vector<int>& ids, int victim) {
         return attackable(ids,victim) && enqueue(ids,{Command::Attack,position(*find(victim)),false,victim});
+    }
+
+    bool queue_attack_mine(const std::vector<int>& ids, size_t index, int team = 1) {
+        return mine_target(ids,index,team) && enqueue(ids,{Command::Raze,nodes[index].location,false,int(index)});
     }
 
     bool queue_gather(const std::vector<int>& ids, size_t index, int team = 1) {
@@ -1890,7 +1899,7 @@ public:
     }
 
 private:
-    enum class Command { Move, Construct, Gather, Attack, Garrison, Convert };
+    enum class Command { Move, Construct, Gather, Attack, Garrison, Convert, Raze };
     struct Stop {
         Command command;
         nav::Point goal;
@@ -1947,6 +1956,11 @@ private:
             });
     }
 
+    bool mine_target(const std::vector<int>& ids, size_t index, int team) const {
+        return result == "playing" && !ids.empty() && team_of(ids.front()) == team && index < nodes.size() &&
+            nodes[index].available() && sight(team,nodes[index].location) == Sight::Visible;
+    }
+
     // Put one command into effect. False when nobody can carry it out.
     bool execute(const std::vector<int>& ids, const Stop& stop) {
         const auto* leader = ids.empty() ? nullptr : find(ids.front());
@@ -1968,6 +1982,8 @@ private:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return attack(id,stop.subject); });
         case Command::Garrison:
             return std::count_if(ids.begin(),ids.end(),[&](int id) { return enter(id,stop.subject); });
+        case Command::Raze:
+            return std::count_if(ids.begin(),ids.end(),[&](int id) { return attack_mine(id,stop.subject,team); });
         }
         return false;
     }
@@ -2027,6 +2043,7 @@ private:
         if (stop.command == Command::Gather) return !busy(jobs);
         if (stop.command == Command::Convert) return !busy(conversions);
         if (stop.command == Command::Attack) return !busy(targets);
+        if (stop.command == Command::Raze) return !busy(mine_attacks);
         if (stop.command == Command::Garrison) return !busy(boarding);
         auto site = buildings.find(stop.subject);
         if (site == buildings.end() || !site->second.construction) return true;
