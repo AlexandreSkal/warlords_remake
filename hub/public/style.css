@@ -151,3 +151,17 @@ audio { max-width: 100%; }
   box-shadow: inset 0 0 0 3px var(--backdrop);
 }
 .card:hover, .card:focus-within, .card:focus-visible { border-color: var(--accent); }
+
+/* WBC2 campaign map (Etheria) */
+.etheria-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 0.5rem 0; }
+.etheria { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 900px) { .etheria { grid-template-columns: 1fr; } }
+.etheria-map { position: relative; max-width: 800px; }
+.etheria-map img, .etheria-overlay { display: block; width: 100%; height: auto; }
+.etheria-overlay { position: absolute; inset: 0; }
+.etheria-details dl > div { margin: 0.4rem 0; }
+.etheria-details dt { font-weight: bold; }
+.etheria-details dd { margin: 0; }
+.etheria-neighbours, .etheria-legend ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
+.etheria-legend li { display: flex; align-items: center; gap: 0.3rem; }
+.etheria-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; vertical-align: middle; }
