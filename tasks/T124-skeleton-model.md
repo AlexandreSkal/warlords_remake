@@ -1,7 +1,7 @@
 ---
 id: T124
 title: Model the V3 Skeleton in Blender
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T124-skeleton-model
@@ -11,7 +11,7 @@ scope: [art/models/undead/**, AGENTS.md, AGENTS.md, PROGRESS.md]
 validation: [manual]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -35,4 +35,8 @@ Model the skeleton, kettle helmet, sword and Swiss shield separately.
 
 ## Acceptance checks
 
-- [ ] Reopen the blend, verify editable parts, inspect renders against the concept.
+- [x] Reopen the blend, verify editable parts, inspect renders against the concept.
+
+## Implementer report
+
+The asset check first failed with Missing Blender asset. Blender 5.3.1 reopened the saved file and verified four editable mesh collections with materials. Inspected all four Cycles views. Static modeling asset at provisional 1.80 m scale.
