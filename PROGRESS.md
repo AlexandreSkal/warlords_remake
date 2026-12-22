@@ -6,6 +6,8 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T123 complete. Skeleton now wears a weathered kettle helmet and carries a Swiss shield and worn sword. Local comparison updated. Keep the original 46 px projection as a blockout reference.
+
 - T122 complete. Revised Undead concepts and scale.md supersede T121. Local comparisons are in reverse-engineering/extracted/undead-study/undead.pdf. Next, match the Skeleton blockout to the Pikeman projection.
 
 - T121 (2026-12-22) complete. Skeleton, Liche and DragonLiche modeling sheets are in `art/concepts/undead/`. Suggested next step is a Skeleton blockout in Blender.
