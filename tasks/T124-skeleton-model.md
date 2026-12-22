@@ -1,7 +1,7 @@
 ---
 id: T124
 title: Model the V3 Skeleton in Blender
-status: review
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T124-skeleton-model
@@ -40,3 +40,7 @@ Model the skeleton, kettle helmet, sword and Swiss shield separately.
 ## Implementer report
 
 The asset check first failed with Missing Blender asset. Blender 5.3.1 reopened the saved file and verified four editable mesh collections with materials. Inspected all four Cycles views. Static modeling asset at provisional 1.80 m scale.
+
+## Review
+
+Independent Codex visual review approved the silhouette, equipment and materials.
