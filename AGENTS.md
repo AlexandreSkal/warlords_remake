@@ -68,6 +68,7 @@ day/night, grid, elevation.
 ## Structure
 
 - `PROGRESS.md`: handoff log (read first).
+- `art/concepts/<race>/`: original modeling reference sheets named by unit ID.
 - `reverse-engineering/`: study of the reference game Warlords Battlecry 2
   (WBC2). `README.md` (toolchain, rebuild commands), `notes/` (findings),
   `scripts/` (extractors + tests), `transcribed/` (hand transcriptions,

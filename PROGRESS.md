@@ -6,6 +6,8 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T121 (2026-12-22) complete. Skeleton, Liche and DragonLiche modeling sheets are in `art/concepts/undead/`. Suggested next step is a Skeleton blockout in Blender.
+
 - **GitHub origin** (2026-12-14): Warlords history is published at
   https://github.com/AlexandreSkal/warlords_remake. The gaming PC tracks
   `origin/main` and can push over SSH.
