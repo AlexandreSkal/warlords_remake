@@ -1,7 +1,7 @@
 ---
 id: T125
 title: Correct Skeleton proportions, rig and animate three actions
-status: review
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T125-skeleton-motion
@@ -40,3 +40,7 @@ Keep gear attached and make Walk, Attack and Death playable separately.
 ## Implementer report
 
 Original leg lengths failed the proportions check. After correction, the missing rig failed the animation check. Blender 5.3.1 reopened the final file and passed verify.py for all actions. Inspected four stills and motion samples. All four MP4 files decoded cleanly. No engine changes.
+
+## Review
+
+Independent Codex visual review approved the corrected proportions and key poses.
