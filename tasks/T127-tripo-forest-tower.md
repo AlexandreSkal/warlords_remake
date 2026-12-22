@@ -1,17 +1,17 @@
 ---
 id: T127
 title: Prepare Forest Tower reference images for Tripo3D
-status: in-progress
+status: review
 implementer: codex
 reviewer: codex
-branch: codex/T127-tripo-skeleton
+branch: codex/T127-tripo-forest-tower
 depends_on: []
 area: [art]
 scope: [art/concepts/forest-tower/tripo/**, AGENTS.md, PROGRESS.md]
 validation: [manual]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -35,4 +35,8 @@ Include unambiguous views, practical settings and sources.
 
 ## Acceptance checks
 
-- [ ] Inspect images, dimensions, view order and instructions.
+- [x] Inspect images, dimensions, view order and instructions.
+
+## Implementer report
+
+Verified four orthographic PNGs at 1536 x 1536 with matching 1287 px subject height and 125 px top margin. Checked side directions, roof plan, oblique and separate single-view concept. No Tripo submission.
