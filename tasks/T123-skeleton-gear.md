@@ -1,7 +1,7 @@
 ---
 id: T123
 title: Weather Skeleton gear and replace cap and shield
-status: review
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T123-skeleton-gear
@@ -40,3 +40,7 @@ Show a realistic helmet, detailed Swiss shield and worn metal on all three items
 ## Implementer report
 
 Inspected the three views, isolated gear and local four-page comparison PDF. The 46 px reference still measures the original.
+
+## Review
+
+Independent Codex review approved the equipment and comparison.
