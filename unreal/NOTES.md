@@ -49,3 +49,19 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
 - Blender Skeleton import and animation playback.
 - 400 animated units FPS.
 - `simulation/` as a UE module.
+
+## Tripo Studio MCP (2026-12-22)
+
+- Skill `tripo-studio-mcp` 0.1.16 from Tripo-Developer/Tripo-Studio-MCP,
+  copied into the user skill folders (Orca profile and `~/.claude`).
+- MCP server `tripo` (user scope, Orca profile):
+  https://msapi.tripo3d.ai/mcp, OAuth with dynamic client registration.
+  `claude mcp login tripo` needs a TTY; from an agent shell run it under
+  `script` with `--no-browser` and open the single printed URL (the
+  terminal hyperlink repeats the URL, so copying it raw doubles it).
+- 40 tools: text/image/multiview to model, texture, PBR, remesh, smart
+  low poly, UV unwrap, segment, rig, motion presets, text to motion,
+  retarget, export (glb, fbx, usdz), uploads. The Tripo DCC Bridge is not
+  needed (Windows/macOS only).
+- Read-only check passed: model assets and model tasks listed (0 each on
+  a new account).
