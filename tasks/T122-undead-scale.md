@@ -1,7 +1,7 @@
 ---
 id: T122
 title: Match Undead concepts to game sprites and measure scale
-status: todo
+status: review
 implementer: codex
 reviewer: codex
 branch: codex/T122-undead-scale
@@ -11,7 +11,7 @@ scope: [art/concepts/undead/**, AGENTS.md, PROGRESS.md]
 validation: [manual]
 critics: [critic-ui]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -35,5 +35,9 @@ Compare each revised design with original frames and a common in-game scale. Kee
 
 ## Acceptance checks
 
-- [ ] Three readable PNG sheets with distinct silhouettes and modeling views.
+- [x] Three readable PNG sheets with distinct silhouettes and modeling views.
 
+
+## Implementer report
+
+Revised three PNGs, recorded scale measurements and checked all four local PDF pages. Original sprites remain ignored.
