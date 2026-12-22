@@ -1,7 +1,7 @@
 ---
 id: T121
 title: Design three Undead modeling sheets
-status: review
+status: done
 implementer: codex
 reviewer: codex
 branch: codex/T121-undead-concepts
@@ -43,4 +43,4 @@ Visually inspected three 1536x1024 PNGs. Use the DragonLiche side view for tail 
 
 ## Review
 
-Pending.
+Independent Codex review approved the silhouettes, views and faction consistency.
