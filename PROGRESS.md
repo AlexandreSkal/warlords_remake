@@ -6,6 +6,8 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T127 complete. Forest Tower Tripo inputs and source guidance are in art/concepts/forest-tower/tripo/. Four matched views verified locally. Tripo generation remains untested.
+
 - T125 complete. Skeleton proportions corrected, 20-bone rig and Walk, Attack and Death saved in art/models/undead/skeleton/skeleton.blend. See README.md for playback and verify.py for checks. Next, verify scale and export requirements before Godot integration.
 
 - T124 complete. Editable Skeleton V3 and four Cycles renders are in art/models/undead/skeleton/. Provisional height 1.80 m. Next, validate the in-game projection before retopology and rigging.

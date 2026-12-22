@@ -69,6 +69,7 @@ day/night, grid, elevation.
 
 - `PROGRESS.md`: handoff log (read first).
 - `art/concepts/<race>/`: original modeling reference sheets named by unit ID.
+- `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
 - `reverse-engineering/`: study of the reference game Warlords Battlecry 2
   (WBC2). `README.md` (toolchain, rebuild commands), `notes/` (findings),
