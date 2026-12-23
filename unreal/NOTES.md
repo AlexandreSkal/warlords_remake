@@ -316,3 +316,22 @@ Fixes after the owner's first Play test (2026-12-22,
   needed (Windows/macOS only).
 - Read-only check passed: model assets and model tasks listed (0 each on
   a new account).
+
+## Terrain look study (T146, 2026-12-23)
+
+`/Game/Warlords/Maps/L_TerrainLook`: the T143 scene on a new ground with
+meadow, dirt trails and black dead soil, and grass that moves. Rebuild:
+
+1. `python3 scripts/assets/fetch_polyhaven.py`, then `split_for_unreal.py`
+   for the three new models (stones, dry branches, weed).
+2. `python3 scripts/terrain/make_terrain_look.py WarlordsSpike/SourceArt/TerrainLook`
+   and `blender -b --python scripts/blender/grass_tufts.py -- WarlordsSpike/SourceArt/TerrainLook/grass`.
+3. `scripts/headless.sh scripts/ue/import_nature.py scripts/ue/terrain_look_materials.py
+   scripts/ue/build_terrain_look.py "scripts/ue/build_terrain_look.py --scene"`.
+4. `scripts/capture_look.sh <out-dir>` for pictures and frame time.
+
+- `headless.sh` and `capture_look.sh` need no window and no MCP, so they run
+  beside an editor open on another worktree.
+- Blending, grass colour and wind are HLSL text (`ue/terrain_look_*.ush`).
+- Grass density is per 100 m2 (10 x 10 m), not per 10 m2.
+- Grass takes some hundred frames to appear after the camera moves.

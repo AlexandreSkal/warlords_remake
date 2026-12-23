@@ -38,11 +38,15 @@ INSTANCES = {
     "MI_DeadTrunk": ("surface", "dead_tree_trunk_02", None),
     "MI_Stump": ("surface", "tree_stump_01", None),
     "MI_RockMoss": ("surface", "rock_moss_set_01", None),
+    "MI_Stones": ("surface", "namaqualand_stones_01", None),
+    "MI_DryBranch": ("surface", "dry_branches_medium_01", None),
+    "MI_Weed": ("foliage", "weed_plant_02", None),
 }
 # Darker than the scans: the needles' two-sided lighting and the pale
 # bark read too bright under the cold dark-fantasy grade.
 TINTS = {"MI_FirTree_Twig": (0.35, 0.45, 0.3), "MI_FirSapling_Twigs": (0.35, 0.45, 0.3),
-         "MI_FirTree_Bark": (0.5, 0.5, 0.5), "MI_FirSapling_Branches": (0.5, 0.5, 0.5)}
+         "MI_FirTree_Bark": (0.5, 0.5, 0.5), "MI_FirSapling_Branches": (0.5, 0.5, 0.5),
+         "MI_Stones": (0.3, 0.3, 0.32), "MI_DryBranch": (0.45, 0.42, 0.4), "MI_Weed": (0.4, 0.45, 0.3)}
 # The big firs' needles are modelled geometry; their alpha map is for a
 # different atlas layout and would cut most needles away (Poly Haven's own
 # Blender material does not use it).
@@ -54,6 +58,9 @@ SLOTS = {
     "dead_tree_trunk_02": (None, "MI_DeadTrunk"),
     "tree_stump_01": (None, "MI_Stump"),
     "rock_moss_set_01": (None, "MI_RockMoss"),
+    "namaqualand_stones_01": (None, "MI_Stones"),
+    "dry_branches_medium_01": (None, "MI_DryBranch"),
+    "weed_plant_02": (None, "MI_Weed"),
 }
 FOLIAGE_SHAPE = unreal.NaniteShapePreservation.VOXELIZE
 MAPS = (("diff", "color", "BaseColor"), ("nor_gl", "normal_gl", "Normal"),
@@ -184,4 +191,6 @@ def main():
             eal.save_loaded_asset(mesh)
             log(f"SM_{name}: {'imported' if fresh else 'kept'}, {len(slots)} slots, nanite {shape}")
 
-main()
+
+if __name__ == "__main__":
+    main()

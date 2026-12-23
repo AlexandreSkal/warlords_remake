@@ -80,6 +80,14 @@ def finish(m):
     eal.save_loaded_asset(m)
 
 
+def struct(cls, **props):
+    """These editor structs take no constructor arguments."""
+    v = cls()
+    for k, x in props.items():
+        v.set_editor_property(k, x)
+    return v
+
+
 class Graph:
     def __init__(self, m):
         self.m = m
@@ -126,6 +134,20 @@ class Graph:
             e.set_editor_property("parameter_name", param)
         if uv is not None:
             self.link(uv, "", e, "UVs")
+        return e
+
+    def hlsl(self, code, inputs, outputs):
+        """Custom HLSL node. inputs: {name: (expression, output)}; outputs:
+        {name: number of floats}, the first one is the node's own result."""
+        types = {1: unreal.CustomMaterialOutputType.CMOT_FLOAT1, 2: unreal.CustomMaterialOutputType.CMOT_FLOAT2,
+                 3: unreal.CustomMaterialOutputType.CMOT_FLOAT3}
+        names = list(outputs)
+        e = self.node(unreal.MaterialExpressionCustom, code=code, output_type=types[outputs[names[0]]],
+                      inputs=[struct(unreal.CustomInput, input_name=n) for n in inputs],
+                      additional_outputs=[struct(unreal.CustomOutput, output_name=n, output_type=types[outputs[n]])
+                                          for n in names[1:]])
+        for n, (src, out) in inputs.items():
+            self.link(src, out, e, n)
         return e
 
     def scalar(self, name, value):

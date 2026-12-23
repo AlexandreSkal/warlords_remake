@@ -1,0 +1,59 @@
+// Ground of the terrain look study (T146): meadow turf, dirt trail and dead
+// black soil. Inputs: W* landscape weights, Noise* 0..1, and per ground
+// texture C colour, N normal (-1..1), A occlusion/roughness/metal.
+float3 Luma = float3(0.3, 0.59, 0.11);
+float nb = saturate((NoiseBig - 0.5) * 1.8 + 0.5);
+float nm = saturate((NoiseMid - 0.5) * 1.8 + 0.5);
+float nf = saturate((NoiseFine - 0.5) * 1.8 + 0.5);
+float rag = (nm - 0.5) * 0.5 + (nf - 0.5) * 0.7;
+
+// Ragged edges: the noise decides where a soft weight becomes a hard one.
+float road = saturate((WRoad - 0.45 + rag * 0.55) * 3.0 + 0.5) * step(0.02, WRoad);
+float dead = saturate((WDead - 0.45 + rag * 0.70) * 2.6 + 0.5) * step(0.02, WDead);
+
+// Meadow: dull green turf over soil, with bare and yellowed places.
+float turfL = dot(TurfC, Luma);
+float3 green = lerp(float3(0.10, 0.125, 0.045), float3(0.17, 0.155, 0.075), saturate(nb * 1.3 - 0.35));
+float3 turf = green * (0.22 + 0.95 * turfL);
+float bare = saturate((nf * 0.55 + nm * 0.6 - 0.68) * 5.0);
+float3 col = lerp(turf, MudC * float3(0.40, 0.37, 0.31), bare * 0.75);
+float3 nor = lerp(TurfN, MudN, bare);
+float rgh = lerp(0.88, MudA.g, bare);
+float ao = lerp(TurfA.r, MudA.r, bare);
+
+// Dead ground: black clods, scorched and cold.
+float burnt = saturate((nm - 0.45) * 4.0);
+float3 ash = lerp(dot(BurntC, Luma).xxx, BurntC, 0.25) * float3(0.17, 0.17, 0.18);
+float3 black = lerp(dot(ClodC, Luma) * float3(0.165, 0.160, 0.165), ash, burnt * 0.6);
+col = lerp(col, black, dead);
+nor = lerp(nor, normalize(lerp(ClodN, BurntN, burnt * 0.6) * float3(1.5, 1.5, 1)), dead);
+rgh = lerp(rgh, lerp(ClodA.g, BurntA.g, burnt * 0.6), dead);
+ao = lerp(ao, ClodA.r, dead);
+
+// Trail: trodden brown mud, stony in places.
+float stony = saturate((nf - 0.5) * 3.5) * 0.7;
+float3 dirt = lerp(MudC * float3(0.46, 0.41, 0.36), StonyC * float3(0.42, 0.40, 0.38), stony);
+col = lerp(col, dirt, road);
+nor = lerp(nor, normalize(lerp(MudN, StonyN, stony) * float3(1.4, 1.4, 1)), road);
+rgh = lerp(rgh, lerp(MudA.g, StonyA.g, stony), road);
+ao = lerp(ao, lerp(MudA.r, StonyA.r, stony), road);
+
+// Water lies in the low spots of trail and dead ground.
+float low = saturate(1.0 - (dot(MudC, Luma) * 3.2 + (nf - 0.5) * 0.5));
+float damp = saturate((nm - 0.32) * 2.4) * saturate(road * 0.95 + dead * 0.8);
+float pool = saturate((nm * 0.75 + (1 - nf) * 0.35 - 0.74) * 8.0) * saturate(road + dead * 0.7);
+col *= lerp(1.0, 0.58, damp);
+rgh = lerp(rgh, 0.36, damp * (0.45 + 0.55 * low));
+rgh = lerp(rgh, 0.07, pool);
+col = lerp(col, float3(0.012, 0.012, 0.012), pool * 0.7);
+nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.93));
+
+col *= 0.8 + 0.4 * nb;
+float live = saturate(1 - road * 1.3) * saturate(1 - dead * 1.15);
+OutNormal = nor;
+OutRough = rgh;
+OutAO = ao;
+OutMeadow = live * saturate(1.15 - bare * 0.85);
+OutTall = live * saturate((nm - 0.52) * 4.0) * saturate((nb - 0.35) * 3.0);
+OutStones = saturate(dead * 0.9 + road * 0.35) * saturate((nf - 0.42) * 4.0);
+return col;

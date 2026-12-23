@@ -25,6 +25,15 @@ ASSETS = {
     "forest_leaves_04": ("texture", "2k"),
     "brown_mud_leaves_01": ("texture", "2k"),
     "mossy_rock": ("texture", "2k"),
+    # terrain look study (T146)
+    "leafy_grass": ("texture", "2k"),
+    "brown_mud_02": ("texture", "2k"),
+    "brown_mud_03": ("texture", "2k"),
+    "brown_mud_rocks_01": ("texture", "2k"),
+    "burned_ground_01": ("texture", "2k"),
+    "namaqualand_stones_01": ("model", "1k"),
+    "dry_branches_medium_01": ("model", "1k"),
+    "weed_plant_02": ("model", "1k"),
     # scatter
     "fir_tree_01": ("model", "1k"),
     "fir_sapling_medium": ("model", "1k"),
