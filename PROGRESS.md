@@ -6,7 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
-- T130 in review (2026-12-22, branch claude/T130-dwarf-gear-tiers). Dwarf Infantry in art/models/dwarves/dwarf-infantry/: one rigged body (Walk, Attack, Idle) with helmet, axe and shield on bone sockets; gear-tiers.json maps armor/weapon level to gear; apply_tier.py swaps tiers; verify.py (85 checks) passes. Tier-2 helmet and axe made in Tripo. Waiting on owner approval of the previews. Next: one-handed attack clip, engine swap on upgrade (after T126).
+- T130 complete (2026-12-22). Dwarf Infantry in art/models/dwarves/dwarf-infantry/: one rigged body (Walk, Attack, Idle) with helmet, axe and shield on bone sockets; gear-tiers.json maps armor/weapon level to gear; apply_tier.py swaps tiers; verify.py (85 checks) passes. Tier-2 helmet and axe made in Tripo. Owner approved the previews. Next: one-handed attack clip, engine swap on upgrade (after T126).
 
 - T128 complete (2026-12-22). Unit art standard concept → Tripo → Blender → Unreal in art/pipeline/README.md; Dwarf Infantry pilot (T-pose body, separate axe, helmet, shield; Smart Mesh P2 quads; UE5-named rig; walk clip) in art/pipeline/pilot-dwarf-infantry.md. Heavy Tripo files stay outside git in ~/Projects/warlords-media/ (owner: not versioned). Next: T129 Hub art versions.
 

@@ -1,7 +1,7 @@
 ---
 id: T130
 title: Assemble Dwarf Infantry with swappable gear on sockets and switch gear by upgrade tier
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T130-dwarf-gear-tiers
@@ -13,8 +13,8 @@ critics: [critic-architecture, game-critic]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Review the final previews in art/models/dwarves/dwarf-infantry/previews/ and approve or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -125,8 +125,8 @@ concepts), `art/pipeline/` (socket and pivot conventions), this file,
 - [x] Tier previews and Attack clips render; the axe stays in the hand and
       the helmet on the head in every frame (inspected at full size).
 - [x] Socket and pivot conventions documented in `art/pipeline/README.md`.
-- [ ] Owner approved the tier-2 concepts before the 3D runs (done,
-      2026-12-22), and the final previews (pending).
+- [x] Owner approved the tier-2 concepts before the 3D runs and the final
+      previews (2026-12-22).
 
 ## Follow-ups (not in this task)
 
@@ -201,4 +201,4 @@ owner's request). Self-check against `critic-architecture` and
 `game-critic`: nothing in `simulation/`, `bridge/`, `game/` or `content/`
 changed; the tier map holds mesh ids only, so the simulation keeps knowing
 upgrade levels only; heavy sources stay outside git; the blend rebuilds
-from a script. Open: owner approval of the final previews.
+from a script. Owner approved the final previews on 2026-12-22.
