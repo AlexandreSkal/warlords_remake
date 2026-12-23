@@ -190,13 +190,23 @@ shows one card per item (for example `concept/body`, `concept/helmet`,
 `model/body`, `animation/walk`). A card shows one version, the latest whose
 verdict is not `hard_fail`, and says which one is approved; the Version
 dropdown reaches all the others (T147). It also has the verdict, Tripo or
-Blender data, the history, a compare dialog (side by side, image wipe, synced
+Blender data, a compare dialog (side by side, image wipe, synced
 video frame steps), uploads, approvals and requests, which act on the version
 shown. Unit pages link to it from the Art pipeline panel.
 
 - Slot names decide the grouping: `<item>-t<N>` (gear tier) and
   `<item>-tripo` (Tripo take) join the card of `<item>`. Any other name, such
   as `attack-leap`, is an item with its own card.
+- Genealogy (T148): `/production/art/<race>/<unit>/tree`, linked from the page
+  and from each card (it replaced the History list). A canvas of version cards
+  joined by what each was made from: drag, wheel or buttons to zoom, `?at=<slot>@<vNNN>`
+  to open on one. A slot shows its latest version until it is opened. Choosing a
+  card lights its lineage; approve, request and delete are in the side panel.
+  `public/art-tree.js` builds the graph and layout, without DOM.
+- `sources` on a version (optional, `["concept/axe@v001"]`) says what it was
+  made from in other slots; `basedOn` is the earlier version in its own. The
+  server refuses missing sources and loops, and a deleted version hands its
+  origins to what was made from it. Uploads take `from=` (repeatable).
 - Views cards show every picture. Views and Model list each concept item, with
   "Not made yet." when it has nothing there. `concept/character` and
   `concept/option-<x>` show the whole unit, so they get no such place.

@@ -26,6 +26,7 @@ const types = {
 };
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const versionPattern = /^v\d{3,}$/;
+const sourcePattern = /^([a-z]+)\/([a-z0-9]+(?:-[a-z0-9]+)*)@(v\d{3,})$/;
 const filePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/;
 const manifestName = 'art.json';
 const textLimit = 4000;
@@ -104,6 +105,10 @@ export function validateArt(art) {
     for (const version of slot.versions) {
       if (!Array.isArray(version?.files) || version.files.some(file => !filePattern.test(file?.name ?? '') || !fileKind(file.name))) {
         errors.push(key + ' ' + version?.id + ': invalid files');
+      }
+      if (version?.sources !== undefined && (!Array.isArray(version.sources) ||
+          version.sources.some(source => !stages.includes(sourcePattern.exec(source)?.[1])))) {
+        errors.push(key + ' ' + version.id + ': invalid sources');
       }
       if (version?.verdict && !verdicts.includes(version.verdict.result)) errors.push(key + ' ' + version.id + ': invalid verdict');
     }
@@ -216,6 +221,60 @@ export async function createArt(content, { race, unit, name, unitId }) {
   });
 }
 
+const refOf = (key, version) => key + '@' + version.id;
+const findVersion = (art, ref) => {
+  const [key, id] = ref.split('@');
+  return art.slots[key]?.versions.find(version => version.id === id);
+};
+// What a version was made from: the one before it in its slot and its sources in others (T148).
+function originsOf(key, version) {
+  const based = version.basedOn && Number(version.basedOn.slice(1)) < Number(version.id.slice(1)) ? [key + '@' + version.basedOn] : [];
+  return [...based, ...(version.sources ?? [])];
+}
+
+// Checks the sources of a version against the manifest: they exist and never lead back to it.
+function checkSources(art, sources, target = null) {
+  if (sources === undefined || sources === null) return [];
+  if (!Array.isArray(sources) || sources.length > 40) throw fail(400, 'Sources must be a list like concept/axe@v001.');
+  const unique = [...new Set(sources)];
+  for (const source of unique) {
+    if (typeof source !== 'string' || !sourcePattern.test(source)) throw fail(400, 'Write a source as stage/slot@vNNN.');
+    if (!findVersion(art, source)) throw fail(400, 'Source ' + source + ' does not exist.');
+  }
+  const seen = new Set();
+  const todo = [...unique];
+  while (todo.length) {
+    const ref = todo.pop();
+    if (ref === target) throw fail(409, 'A version cannot come from itself or from what was made from it.');
+    const version = !seen.has(ref) && findVersion(art, ref);
+    seen.add(ref);
+    if (version) todo.push(...originsOf(ref.split('@')[0], version));
+  }
+  return unique;
+}
+
+function setSources(version, sources) {
+  if (sources.length) version.sources = sources;
+  else delete version.sources;
+}
+
+// Before a version goes, what was made from it takes over its origins.
+function handOverOrigins(art, key, gone) {
+  const ref = refOf(key, gone);
+  for (const [otherKey, slot] of Object.entries(art.slots)) {
+    for (const version of slot.versions) {
+      const own = version.sources ?? [];
+      if (version !== gone && otherKey === key && version.basedOn === gone.id) {
+        version.basedOn = gone.basedOn;
+        setSources(version, [...new Set([...own, ...(gone.sources ?? [])])]);
+      } else if (own.includes(ref)) {
+        setSources(version, [...new Set(own.flatMap(source => source === ref ? originsOf(key, gone) : [source]))]
+          .filter(source => findVersion(art, source)));
+      }
+    }
+  }
+}
+
 async function updateSlot(content, input, change) {
   checkSlot(input);
   return await serialized(async () => {
@@ -224,7 +283,7 @@ async function updateSlot(content, input, change) {
     if (!art) throw fail(404, 'No art for this unit. Create it first.');
     const key = input.stage + '/' + input.slot;
     const slot = art.slots[key] ?? { approved: null, status: 'wip', requests: [], versions: [] };
-    await change(slot, { directory });
+    await change(slot, { directory, art });
     art.slots[key] = slot;
     await writeJson(directory, manifestName, art);
     return art;
@@ -273,9 +332,11 @@ export async function addFile({ content, media }, input) {
   const tool = checkTool(input.tool);
   const kind = fileKind(name);
   const store = kind === 'image' ? 'content' : 'media';
-  return updateSlot(content, input, async slot => {
+  return updateSlot(content, input, async (slot, { art }) => {
+    const sources = checkSources(art, input.sources);
     let target;
     if (version) {
+      if (sources.length) throw fail(400, 'Set the sources when the version is created, or link it.');
       target = slot.versions.find(entry => entry.id === version);
       if (!target) throw fail(404, 'Version not found.');
       if (target !== slot.versions.at(-1) || slot.approved === version) {
@@ -288,6 +349,7 @@ export async function addFile({ content, media }, input) {
         id: 'v' + String(next).padStart(3, '0'), created: new Date().toISOString(), author, note,
         basedOn, files: [], tool, verdict,
       };
+      setSources(target, sources);
     }
     const root = store === 'content' ? content : media;
     const directory = await unitDirectory(root, input.race, input.unit, { create: true });
@@ -310,6 +372,16 @@ export async function approveVersion(content, input) {
     if (target.verdict?.result === 'hard_fail') throw fail(409, 'A version with a hard failure cannot be approved.');
     slot.approved = target.id;
     slot.status = 'approved';
+  });
+}
+
+// Records what a version was made from in other slots; an empty list clears it.
+export async function linkVersion(content, input) {
+  if (!versionPattern.test(input.version ?? '')) throw fail(400, 'Invalid version.');
+  return updateSlot(content, input, async (slot, { art }) => {
+    const target = slot.versions.find(entry => entry.id === input.version);
+    if (!target) throw fail(404, 'Version not found.');
+    setSources(target, checkSources(art, input.sources, refOf(input.stage + '/' + input.slot, target)));
   });
 }
 
@@ -374,11 +446,13 @@ export async function deleteArt({ content, media }, input) {
     if (version === undefined || (target.versions.length === 1 && target.versions[0].id === version)) {
       if (version !== undefined && target.versions[0].id !== version) throw fail(404, 'Version not found.');
       await move([stage, slot]);
+      for (const gone of [...target.versions].reverse()) handOverOrigins(art, key, gone);
       delete art.slots[key];
     } else {
       const index = target.versions.findIndex(entry => entry.id === version);
       if (index < 0) throw fail(404, 'Version not found.');
       await move([stage, slot, version]);
+      handOverOrigins(art, key, target.versions[index]);
       target.versions.splice(index, 1);
       if (target.approved === version) {
         target.approved = null;
@@ -526,6 +600,7 @@ export async function artRoute(request, response, pathname, searchParams, { body
           ...target, name: searchParams.get('name'), version: searchParams.get('version'),
           note: searchParams.get('note') ?? '', author: searchParams.get('author') ?? 'owner',
           basedOn: searchParams.get('basedOn'),
+          sources: searchParams.getAll('from'),
           verdict: verdict ? { result: verdict, reason: searchParams.get('reason') ?? '' } : null,
           data: limited(request, maxUpload),
         });
