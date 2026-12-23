@@ -184,12 +184,13 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 
 ## Art pipeline
 
-`/production/unit-standard` (T153) shows the steps every unit follows and what
-each unit in Unreal misses (`content/art/unit-standard.json` against
+`/production/unit-standard`, **Art flow** in the menu (T153, T155), shows the
+ten art steps every unit follows and what each unit in Unreal misses (`content/art/unit-standard.json` against
 `unreal-units.json`); Home and the art pages repeat the warning.
 
 `/production/art` lists every unit with art and its progress per stage
-(concept, views, model, rig, animation). `/production/art/<race>/<unit>`
+(concept, views, model, rig, animation), plus the art steps done and the next
+one. `/production/art/<race>/<unit>`
 shows one card per item (for example `concept/body`, `concept/helmet`,
 `model/body`, `animation/walk`). A card shows one version, the latest whose
 verdict is not `hard_fail`, and says which one is approved; the Version
@@ -198,6 +199,13 @@ Blender data, a compare dialog (side by side, image wipe, synced
 video frame steps), uploads, approvals and requests, which act on the version
 shown. Unit pages link to it from the Art pipeline panel.
 
+- Sections (T155): Concept, Views, Model, Rig and Animation start closed and
+  are built when opened; Go to the card in Full unit opens the right one. They
+  stay as the owner left them until the page is left.
+- Art steps (T155): the checklist at the end of the page
+  (`GET`/`POST /api/art-steps/<race>/<unit>`, `server/art-steps.js`). Marks are
+  in `steps` of `art.json`; a step needs the ones before it and the files in
+  `needs`. A newly approved concept sends the later steps back to redo.
 - Slot names decide the grouping: `<item>-t<N>` (gear tier) and
   `<item>-tripo` (Tripo take) join the card of `<item>`. Any other name, such
   as `attack-leap`, is an item with its own card.

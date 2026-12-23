@@ -12,6 +12,6 @@ export async function standardWarning(art = null) {
   const text = art ? 'This unit is in the game out of the standard. '
     : failing.length + (failing.length === 1 ? ' unit in the game is' : ' units in the game are') + ' out of the standard. ';
   return el('section', { class: 'panel standard-warning', role: 'alert', 'aria-label': 'Units out of the standard' },
-    el('p', {}, el('strong', {}, text), link('Unit standard', standardUrl)),
+    el('p', {}, el('strong', {}, text), link('Art flow', standardUrl)),
     art ? el('ul', {}, failing.flatMap(unit => unit.problems.map(problem => el('li', {}, problem.text)))) : null);
 }

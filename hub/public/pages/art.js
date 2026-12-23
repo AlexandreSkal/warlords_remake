@@ -1,6 +1,6 @@
 import { el, empty, link, main } from '../dom.js';
 import { heading } from '../components/page.js';
-import { standardWarning } from '../components/unit-standard.js';
+import { standardUrl, standardWarning } from '../components/unit-standard.js';
 import { artUrl, createArt, stages } from '../art-data.js';
 
 function field(label, name, value = '', attrs = {}) {
@@ -38,7 +38,7 @@ export default async function render() {
   heading('Art pipeline');
   main.append(el('p', { class: 'muted' },
     'Concept, views, 3D model, rig and animation for every unit, with the approved version and the full history. ',
-    'The standard is art/pipeline/README.md.'));
+    'Every unit follows the ten steps of the ', link('Art flow', standardUrl), '.'));
   const warning = await standardWarning();
   if (warning) main.append(warning);
   const response = await fetch('/api/art');
@@ -49,11 +49,13 @@ export default async function render() {
   }
   if (!units.length) main.append(empty('No unit art yet.'));
   else {
-    const header = el('tr', {}, el('th', { scope: 'col' }, 'Unit'), el('th', { scope: 'col' }, 'Cover'),
+    const header = el('tr', {}, el('th', { scope: 'col' }, 'Unit'), el('th', { scope: 'col' }, 'Cover'), el('th', { scope: 'col' }, 'Steps'),
       stages.map(([, label]) => el('th', { scope: 'col' }, label)), el('th', { scope: 'col' }, 'Requests'));
     const rows = units.map(entry => el('tr', {},
       el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit)), el('br'), el('small', {}, entry.race)),
       el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
+      el('td', {}, entry.steps ? [el('strong', {}, entry.steps.done + ' of ' + entry.steps.total), el('br'),
+        el('small', {}, entry.steps.next ? 'Next: ' + entry.steps.next : 'All done')] : '—'),
       entry.error ? el('td', { colspan: String(stages.length), class: 'field-error' }, entry.error)
         : stages.map(([id]) => el('td', {}, id + ' ' + entry.stages[id].approved + '/' + entry.stages[id].slots)),
       el('td', {}, entry.openRequests ? entry.openRequests + ' open' : '—')));

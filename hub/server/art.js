@@ -9,7 +9,9 @@ import { createReadStream } from 'node:fs';
 import { cp, link, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, stat, unlink } from 'node:fs/promises';
 import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
+import { artSteps, stepProgress } from './art-steps.js';
 import { writeJson } from './files.js';
+import { loadUnitStandard } from './unit-standard.js';
 
 export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
@@ -86,6 +88,9 @@ export function validateArt(art) {
   for (const field of ['race', 'unit']) if (!idPattern.test(art[field] ?? '')) errors.push(field + ' is not a valid id');
   if (typeof art.name !== 'string' || !art.name) errors.push('name is required');
   if (art.unitId !== undefined && !idPattern.test(art.unitId ?? '')) errors.push('unitId is not a valid id');
+  if (art.steps !== undefined && (!art.steps || typeof art.steps !== 'object' || Array.isArray(art.steps) ||
+      Object.entries(art.steps).some(([id, mark]) => !idPattern.test(id) || typeof mark?.done !== 'string' || typeof mark.by !== 'string' ||
+        (mark.concept !== null && !versionPattern.test(mark.concept ?? ''))))) errors.push('steps must hold done, by and concept');
   if (!art.slots || typeof art.slots !== 'object' || Array.isArray(art.slots)) return [...errors, 'slots must be an object'];
   for (const [key, slot] of Object.entries(art.slots)) {
     const [stage, name, extra] = key.split('/');
@@ -397,6 +402,35 @@ export async function requestVersion(content, input) {
   });
 }
 
+// Marks a step of the art flow done, or undoes it with the ones after it (T155).
+// Returns the new progress.
+export async function setStep(content, { race, unit, step, done = true, by }) {
+  const author = text(by, 'author') || 'owner';
+  if (typeof done !== 'boolean') throw fail(400, 'Done must be true or false.');
+  return serialized(async () => {
+    const art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    const standard = await loadUnitStandard(content);
+    if (!standard) throw fail(409, 'No unit standard.');
+    const { steps, concept } = stepProgress(standard, art);
+    const index = steps.findIndex(entry => entry.id === step);
+    if (index < 0) throw fail(400, 'Unknown step. Use ' + steps.map(entry => entry.id).join(', ') + '.');
+    if (done) {
+      const before = steps.slice(0, index).find(entry => entry.state !== 'done');
+      if (before) throw fail(409, 'Do "' + before.name + '" first.');
+      if (steps[index].state === 'done') throw fail(409, '"' + steps[index].name + '" is already done.');
+      if (steps[index].missing.length) throw fail(409, 'Missing: ' + steps[index].missing.join('; ') + '.');
+    }
+    const marks = { ...art.steps };
+    // What came after this step was made from what is being redone.
+    for (const entry of steps.slice(index)) delete marks[entry.id];
+    if (done) marks[step] = { done: new Date().toISOString(), by: author, concept };
+    art.steps = marks;
+    await writeJson(await unitDirectory(content, race, unit), manifestName, art);
+    return stepProgress(standard, art);
+  });
+}
+
 // Move a folder (if present) under <media>/.trash/<stamp>-<label>/<store>/.
 async function toTrash(source, trash, store) {
   const info = await lstat(source).catch(error => {
@@ -475,6 +509,7 @@ export async function listArt(content) {
     if (error.code === 'ENOENT') return [];
     throw error;
   });
+  const standard = await loadUnitStandard(content);
   const entries = [];
   for (const race of races.filter(entry => entry.isDirectory() && idPattern.test(entry.name))) {
     const units = await readdir(join(base, race.name), { withFileTypes: true });
@@ -502,7 +537,10 @@ export async function listArt(content) {
           cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name) };
         }
       }
-      entries.push({ race: art.race, unit: art.unit, name: art.name, stages: summary, openRequests, cover: cover?.url ?? null });
+      const progress = standard && stepProgress(standard, art);
+      const steps = progress && { done: progress.done, total: progress.total,
+        next: progress.steps.find(step => step.id === progress.next)?.name ?? null };
+      entries.push({ race: art.race, unit: art.unit, name: art.name, stages: summary, openRequests, cover: cover?.url ?? null, steps });
     }
   }
   return entries.sort((a, b) => a.race.localeCompare(b.race) || a.unit.localeCompare(b.unit));
@@ -573,6 +611,24 @@ function limited(request, maxUpload) {
 export async function artRoute(request, response, pathname, searchParams, { body, json, content, media, maxUpload }) {
   if (pathname.startsWith('/art-media/') && ['GET', 'HEAD'].includes(request.method)) {
     await serveMedia(request, response, pathname, { content, media, json });
+    return true;
+  }
+  const stepsPath = /^\/api\/art-steps\/([^/]+)\/([^/]+)$/.exec(pathname);
+  if (stepsPath && ['GET', 'POST'].includes(request.method)) {
+    const [, race, unit] = stepsPath;
+    try {
+      if (request.method === 'POST') {
+        const input = await body(request) ?? {};
+        json(response, 200, await setStep(content, { race, unit, step: input.step, done: input.done, by: 'owner' }));
+      } else {
+        const art = await readArt(content, { race, unit });
+        const progress = art && await artSteps(content, art);
+        json(response, progress ? 200 : 404, progress ?? { error: 'No art steps for this unit.' });
+      }
+    } catch (error) {
+      if (!error.status) throw error;
+      json(response, error.status, { error: error.message });
+    }
     return true;
   }
   if (pathname !== '/api/art' && !pathname.startsWith('/api/art/')) return false;
