@@ -1283,6 +1283,111 @@
           }
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:03:28.084Z",
+          "author": "codex",
+          "note": "Option A, shield-wall veteran: fur hat, long mail, plate arms, scutum (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2480349,
+              "sha256": "519a4450ee1c1b913ed629dac80914edbabc8e2d690963a3edf9341e28ad436b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "landscape concept sheet, three full-body views of the SAME dwarf side by side, equal scale, not overlapping, whole figure and gear inside the frame, plain pure white background, flat even light, no shadow, no text, no labels. View 1 (left): front, eye level. View 2 (middle): from the front and high above, camera pitched 38 degrees down, as in a real-time strategy game. View 3 (right): from directly behind and high above, camera pitched 38 degrees down, like image 2. FIXED in every option: - Serious, grounded, realistic, like a live-action epic fantasy film. Not a cartoon, not a toy, no oversized head, hands or boots. An original character, not an existing film character. - Powerful heavy dwarf warrior, about 4.5 heads tall, barrel chest, very broad shoulders, thick neck and forearms, SHORT sturdy legs, planted stance. Weathered face, dense beard, face clearly visible in view 1. - Hat clearly round and wide but moderate: from above, shoulders, axe and shield must still show around it. - Broad single-bladed battle axe in his right hand, properly gripped, blade about as long as his forearm. - Shield on his left forearm. In view 3 the inside of the shield with its straps is visible. - Team colour deep royal blue on the cloth over shoulders and upper back, and on the shield face. No other blue. - Emblem on the shield: one large simple flat black blacksmith's anvil, fully visible, nothing covering it, no metal boss. - Real worn materials: scratched steel, cracked leather, coarse wool. THIS OPTION: \"Shield-wall veteran\", the closest to image 1. Wide round hat of thick brown fur. Heavy draped wool cowl. Long riveted chainmail to the knee, polished but dented plate arms, wide belt. Auburn beard with two braids. Shield: Roman-style scutum, a tall rectangle with rounded, almost oval corners, curved like part of a cylinder, wooden with an iron rim. Colours: brown, steel, blue."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Hat hides most of the face from the game camera; elevated views may be steeper than 38 degrees; blue is darker than the guide"
+          }
+        }
+      ]
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:03:28.141Z",
+          "author": "codex",
+          "note": "Option B, forge guard: iron kettle hat, dark lamellar and brass, pavise (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2028712,
+              "sha256": "0ef2588b1994623d3ccac0c71abb0ce8ebc80c65fa20c9d837eed5646b4e21b7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "landscape concept sheet, three full-body views of the SAME dwarf side by side, equal scale, not overlapping, whole figure and gear inside the frame, plain pure white background, flat even light, no shadow, no text, no labels. View 1 (left): front, eye level. View 2 (middle): from the front and high above, camera pitched 38 degrees down, as in a real-time strategy game. View 3 (right): from directly behind and high above, camera pitched 38 degrees down, like image 2. FIXED in every option: - Serious, grounded, realistic, like a live-action epic fantasy film. Not a cartoon, not a toy, no oversized head, hands or boots. An original character, not an existing film character. - Powerful heavy dwarf warrior, about 4.5 heads tall, barrel chest, very broad shoulders, thick neck and forearms, SHORT sturdy legs, planted stance. Weathered face, dense beard, face clearly visible in view 1. - Hat clearly round and wide but moderate: from above, shoulders, axe and shield must still show around it. - Broad single-bladed battle axe in his right hand, properly gripped, blade about as long as his forearm. - Shield on his left forearm. In view 3 the inside of the shield with its straps is visible. - Team colour deep royal blue on the cloth over shoulders and upper back, and on the shield face. No other blue. - Emblem on the shield: one large simple flat black blacksmith's anvil, fully visible, nothing covering it, no metal boss. - Real worn materials: scratched steel, cracked leather, coarse wool. THIS OPTION: \"Forge guard\", the heavy armoured one. Wide-brimmed round iron kettle hat with a dark leather roll under the brim. Body covered in layered dark iron plates: broad stepped pauldrons, lamellar cuirass and tassets, plated boots; aged brass rivets and edges. Short blue shoulder cape over the back plate. Black-grey beard, thick and square, bound with one brass clasp. Shield: medieval pavise, a tall flat-bottomed rectangle with rounded top corners and a raised vertical ridge down the middle, iron-bound, the anvil painted across the ridge. Colours: near-black iron, brass, blue."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Faint ground shadows; the shield ridge splits the anvil; front plate darker, reads less from afar"
+          }
+        }
+      ]
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:03:28.205Z",
+          "author": "codex",
+          "note": "Option C, mountain clansman: sheepskin hat and mantle, leather, oval shield (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2213265,
+              "sha256": "d9136b6f596191a7c592097e463521952777102142e0e18a36c786bba0cda968"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "landscape concept sheet, three full-body views of the SAME dwarf side by side, equal scale, not overlapping, whole figure and gear inside the frame, plain pure white background, flat even light, no shadow, no text, no labels. View 1 (left): front, eye level. View 2 (middle): from the front and high above, camera pitched 38 degrees down, as in a real-time strategy game. View 3 (right): from directly behind and high above, camera pitched 38 degrees down, like image 2. FIXED in every option: - Serious, grounded, realistic, like a live-action epic fantasy film. Not a cartoon, not a toy, no oversized head, hands or boots. An original character, not an existing film character. - Powerful heavy dwarf warrior, about 4.5 heads tall, barrel chest, very broad shoulders, thick neck and forearms, SHORT sturdy legs, planted stance. Weathered face, dense beard, face clearly visible in view 1. - Hat clearly round and wide but moderate: from above, shoulders, axe and shield must still show around it. - Broad single-bladed battle axe in his right hand, properly gripped, blade about as long as his forearm. - Shield on his left forearm. In view 3 the inside of the shield with its straps is visible. - Team colour deep royal blue on the cloth over shoulders and upper back, and on the shield face. No other blue. - Emblem on the shield: one large simple flat black blacksmith's anvil, fully visible, nothing covering it, no metal boss. - Real worn materials: scratched steel, cracked leather, coarse wool. THIS OPTION: \"Mountain clansman\", the rugged one, almost no metal armour. Broad round shaggy sheepskin hat, dark brown. Big shaggy fur mantle on the shoulders with a wide blue wool cloth wrapped over it, falling on the upper back. Thick tooled leather jerkin over a padded wool tunic, leather bracers, rope, pouches and a miner's lamp on the belt, fur-wrapped boots. Huge wild copper-red beard, unbraided, with a few iron rings. Shield: long flat Celtic oval shield, wooden planks bound with thick rawhide and iron strips, with a wide blue painted field. Colours: earthy browns, raw wool, copper, blue."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Faint ground shadows; hat narrower than WBC2; fur and small belt items are hard to model"
+          }
+        }
+      ]
     }
   }
 }

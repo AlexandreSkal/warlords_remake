@@ -62,6 +62,12 @@ another port (the firewall only opens 5173). Never approve for the owner.
    image is for and what not to copy from it.
 4. Review against the image rules below and the style guide, record prompt,
    provider and verdict with `art-cli.js`, and leave it in review.
+   **First show three options** (owner, 2026-12-23): three clearly different
+   reimaginings of the same WBC2 unit, one sheet each, with the front at eye
+   level and the front and back from the game camera (38 degrees). The owner
+   picks or refines one; only then make the full-detail `character-front`,
+   and 3D after that is approved. These sheets are for choosing, never an
+   input for Tripo.
 5. Work in batches of 3–4 units of one race, different from each other
    first; adjust the guide from the owner's answer before the next batch.
 
