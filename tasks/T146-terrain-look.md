@@ -75,6 +75,12 @@ of the first round was measured with a second editor open.
   `DefaultScalability.ini`; `shadow_flicker.py`: largest jump 0.70 points,
   now 0.10.
 - Every unit poses every frame again: 40 units 10.2 ms, 300 units 32.1 ms.
+- Calmer ground ("exagerou um pouco no detalhe"): `DETAIL` 0.45 in
+  `terrain_look_ground.ush` (1 = as before) reads textures blurrier and
+  lowers bumps; about a third less grass. 40 units: 10.2 to 9.7 ms.
+  `unreal/captures/t146-calmer-ground.jpg`, before above, after below.
+- Priced, not changed (ms saved of 10): Lumen light bounce 1.1, soft sun
+  shadow edges 0.4, ambient occlusion 0.4, reflections 0.2, grass shadows 0.
 
 ## Open
 

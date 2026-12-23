@@ -4,6 +4,9 @@
 // ground texture C colour, N normal, A occlusion/roughness/metal.
 // Only grounds that show at this pixel are sampled, so a new ground costs
 // nothing where it is not painted.
+// How busy the ground is, 1 = the full photo textures. Calmer ground lets the
+// units stand out: textures are read a step blurrier and bumps are lower.
+#define DETAIL 0.45
 #define TAP(X, CM, CC, NN, AA) \
     CC = X##C.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM).rgb; \
     NN = UnpackNormalMap(X##N.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM)).xyz; \
@@ -12,7 +15,8 @@
 #define EDGE(W, AMOUNT, HARD) (saturate((W - 0.45 + rag * AMOUNT) * HARD + 0.5) * step(0.02, W))
 
 const float3 Luma = float3(0.3, 0.59, 0.11);
-float2 dx = ddx(P.xy), dy = ddy(P.xy);
+float soft = lerp(4.0, 1.0, DETAIL);
+float2 dx = ddx(P.xy) * soft, dy = ddy(P.xy) * soft;
 float nb = saturate((NoiseBig - 0.5) * 1.8 + 0.5);
 float nm = saturate((NoiseMid - 0.5) * 1.8 + 0.5);
 float nf = saturate((NoiseFine - 0.5) * 1.8 + 0.5);
@@ -127,6 +131,8 @@ rgh = lerp(rgh, 0.07, pool);
 col = lerp(col, float3(0.012, 0.012, 0.012), pool * 0.7);
 nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.93));
 
+nor = normalize(lerp(float3(0, 0, 1), nor, lerp(0.4, 1.0, DETAIL)));
+ao = lerp(1, ao, lerp(0.4, 1.0, DETAIL));
 col *= 0.8 + 0.4 * nb;
 OutNormal = nor;
 OutRough = rgh;
@@ -138,5 +144,6 @@ OutDry = desert * saturate((nm - 0.55) * 3.0) * 0.35 + snow * saturate((nf - 0.5
 OutReeds = swamp * saturate((nm * 0.7 + nf * 0.4 - 0.5) * 4.0);
 return col;
 #undef TAP
+#undef DETAIL
 #undef EDGE
 #undef ADD

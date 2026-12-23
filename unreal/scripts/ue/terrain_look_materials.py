@@ -69,9 +69,9 @@ def grass_types(meshes, mats):
     near, stones = 16000, 14000
     weed = eal.load_asset(f"{MESHES}/SM_weed_plant_02_a")
     spec = {
-        "GT_Meadow": [(meshes["grass_short"], "M_GrassStill", 650, (0.8, 1.35), near, False),
-                      (meshes["grass_mid"], "M_GrassStill", 290, (0.7, 1.2), near, True),
-                      (meshes["grass_mid"], "M_GrassBlade", 190, (0.9, 1.4), near, True)],
+        "GT_Meadow": [(meshes["grass_short"], "M_GrassStill", 420, (0.8, 1.35), near, False),
+                      (meshes["grass_mid"], "M_GrassStill", 170, (0.7, 1.2), near, True),
+                      (meshes["grass_mid"], "M_GrassBlade", 170, (0.9, 1.4), near, True)],
         "GT_Tall": [(meshes["grass_tall"], "M_GrassBlade", 130, (0.7, 1.25), near, True),
                     (weed, None, 25, (1.2, 2.2), 12000, True)],
         "GT_Dry": [(meshes["grass_tall"], "MI_GrassStraw", 90, (0.7, 1.4), near, True)],
