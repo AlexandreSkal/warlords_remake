@@ -491,6 +491,45 @@
             "result": "pass",
             "reason": "verify.py 143 checks; close-ups inspected"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-23T03:05:48.431Z",
+          "author": "claude",
+          "note": "Four new attack actions beside Attack (T141); body, gear and older actions unchanged",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "dwarf-infantry.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 7922680,
+              "sha256": "25508f08af5d0f4315fcc0a29240f5a939164fec550fde4674d7758090c965e0"
+            },
+            {
+              "name": "gear-tiers.json",
+              "kind": "file",
+              "store": "media",
+              "size": 468,
+              "sha256": "5c7716053eb30b58e0f238a2c3fdbcdf2d58af17df2dd963089046cfa36f5a3a"
+            },
+            {
+              "name": "clips.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1026,
+              "sha256": "bd1535f440e72f661582b608e1378ceaf70dc968f14ad85d45cc1314c0ca4c02"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "version": "5.3.1",
+            "verify": "art/models/dwarves/dwarf-infantry/verify.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          }
         }
       ]
     },
@@ -1179,6 +1218,237 @@
           "verdict": {
             "result": "hard_fail",
             "reason": "rejected in T132; kept as AttackTripo in the blend"
+          }
+        }
+      ]
+    },
+    "animation/attack-diagonal": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:47.965Z",
+          "author": "claude",
+          "note": "Step forward, cut from high right to low left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackdiagonal-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 91700,
+              "sha256": "860c49ad8decf7ee15042d2817c25ee9fe4f2bba19e145522ddee56a46d7aa1a"
+            },
+            {
+              "name": "attackdiagonal-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 95159,
+              "sha256": "b1d8770ed703a92f96dc552d371c7bfcec703578c672625e776d85956007b5f9"
+            },
+            {
+              "name": "attackdiagonal-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 239316,
+              "sha256": "605b0fb6d61f734f64c976d884859e96d9ca3be5d5098b9da67992e2f903570c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          }
+        }
+      ]
+    },
+    "animation/attack-backhand": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.079Z",
+          "author": "claude",
+          "note": "Coil to the left, sweep out to the right",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackbackhand-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 89468,
+              "sha256": "ce1195c5c06f2ba4420f9e9498c02ee2f6ee0f2b76104920b21e932d9c977b48"
+            },
+            {
+              "name": "attackbackhand-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 98035,
+              "sha256": "2aea492e907d445204f3707e721318b1bc732679a04dab4ef73aaa8157f7a27f"
+            },
+            {
+              "name": "attackbackhand-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 232708,
+              "sha256": "0eff488a1280fa15cecfef91052d47d14dfb757b7ef880f30a73d6af9861546d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          }
+        }
+      ]
+    },
+    "animation/attack-leap": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.188Z",
+          "author": "claude",
+          "note": "Crouch, hop forward, slam the axe down on landing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackleap-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 98250,
+              "sha256": "f19b6c75bb03d18be3cd9e62d40c601e9276fb81c1348b3e85c8c9ed0954b55d"
+            },
+            {
+              "name": "attackleap-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 104092,
+              "sha256": "51fc373f7ba0d47aee34bdc804d7d5cbfeae0c4241462c96052661df846a31a5"
+            },
+            {
+              "name": "attackleap-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 239675,
+              "sha256": "e72e80231a481fc114c8941a4f155e26645cd4716749b941ba382aa4dc7658af"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          }
+        }
+      ]
+    },
+    "animation/attack-shield-bash": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.295Z",
+          "author": "claude",
+          "note": "Step in and punch with the shield, axe held back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackshieldbash-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 91512,
+              "sha256": "5500255553214d4a8e747ad7a5b9402f50e9e725d441d8bc16dc2e9e51f10fd1"
+            },
+            {
+              "name": "attackshieldbash-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 90420,
+              "sha256": "7dda0393bf84042ad548b8ef44e4113f41516c681c315ef3af28bda425715697"
+            },
+            {
+              "name": "attackshieldbash-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 243116,
+              "sha256": "e8e70417308bc7f2fd683545fdd182e69001500a9dfd13bbe440674f41a7d2ec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          }
+        }
+      ]
+    },
+    "animation/attack-mix": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.397Z",
+          "author": "claude",
+          "note": "Idle, then all five attacks in a row, then Idle: chop, diagonal, backhand, leap, shield bash",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "mix-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 432527,
+              "sha256": "e273de696f326ffad3ca125dc03b6d70f55080fd63c32c85d6351509c6f7ed09"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
           }
         }
       ]

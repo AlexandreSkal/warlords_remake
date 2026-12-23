@@ -22,7 +22,8 @@ import contact  # noqa: E402
 
 RIG = 'DwarfRig'
 BODY = 'DwarfBody'
-ACTIONS = ('Walk', 'Attack', 'AttackSlash', 'Idle')
+VARIANTS = ('AttackDiagonal', 'AttackBackhand', 'AttackLeap', 'AttackShieldBash')
+ACTIONS = ('Walk', 'Attack', 'AttackSlash', 'Idle') + VARIANTS
 BODY_HEIGHT = 1.35          # metres, without helmet (README: provisional)
 HEIGHT_TOL = 0.02
 FOLLOW_TOL = 0.001          # gear-to-bone drift allowed during actions (m)
@@ -47,7 +48,16 @@ THUMB_WRAP = 90             # degrees from the palm to the thumb tip
 SHIELD_ALONG = (0.70, 1.05)  # shield centre between elbow (0) and wrist (1)
 SHIELD_GAP = (-0.012, 0.012)  # forearm surface to the back of the shield
 BODY_DEPTH = 0.010          # gear inside the body, away from the holding arm
-HOLD_ACTIONS = ('Idle', 'Walk', 'Attack')   # AttackSlash is kept only for reference
+HOLD_ACTIONS = ('Idle', 'Walk', 'Attack') + VARIANTS   # AttackSlash is kept only for reference
+
+# Attack variants (T141): they stand in for Attack, and move like a real blow.
+REACH = 0.50                # the striking part is this far in front at the hit (m)
+BLADE_LEADS = 0.6           # cosine between the blade edge and the axe's path before the hit
+WRIST_BEND = 65             # degrees between forearm and hand
+FOOT_SLIDE = 0.004          # metres a foot may move per frame while on the floor
+FOOT_DOWN = 0.006           # a ball lower than this above its Idle height is on the floor
+JOINT_TURN = (32, 75)       # degrees a joint may turn per frame: outside the strike, in it
+DIFFERENT = 0.15            # mean distance between the axe or shield paths of two attacks (m)
 
 failures = []
 
@@ -190,6 +200,84 @@ def check_attack(rig, scene):
               f'Attack {label} frame matches Idle frame 1 ({ang:.1f} deg, {dist * 100:.1f} cm)')
 
 
+def check_variants(rig, scene):
+    """Every clip of the melee set can replace Attack, and each moves its own way."""
+    clips = json.load(open(os.path.join(HERE, 'clips.json')))
+    melee = clips.get('sets', {}).get('melee', [])
+    names = [e['clip'] for e in melee]
+    check(sorted(names) == sorted(('Attack',) + VARIANTS), f'clips.json melee set lists every attack ({names})')
+    check(all(e.get('weight', 0) > 0 for e in melee), 'every melee clip has a weight')
+    names = [n for n in names if n in bpy.data.actions]
+    ref = clips['Attack']
+    axe, shield = bpy.data.objects[AXE], bpy.data.objects['shield_t1']
+    f0, f1 = ref['frames']
+    hit = ref['events']['hit']
+    idle = pose_of(rig, scene, 'Idle', int(round(bpy.data.actions['Idle'].frame_range[0])))
+    ball0 = {b: (rig.matrix_world @ rig.pose.bones[b].head).copy() for b in ('ball_l', 'ball_r')}
+    paths = {}
+    for name in names:
+        spec = clips[name]
+        act = bpy.data.actions[name]
+        check(tuple(int(round(x)) for x in act.frame_range) == (f0, f1) and spec['frames'] == [f0, f1]
+              and spec['events']['hit'] == hit and spec['fps'] == ref['fps'],
+              f'{name}: same frames and hit as Attack ({f0}-{f1}, hit {hit})')
+        set_action(rig, name)
+        head, boss, edge, bend, balls = [], [], [], [], {'ball_l': [], 'ball_r': []}
+        joints = []
+        for f in range(f0, f1 + 1):
+            scene.frame_set(f)
+            m = axe.matrix_world
+            head.append(m @ Vector((0.06, 0, AXE_HEAD_Z)))
+            edge.append((m.to_3x3() @ Vector((1, 0, 0))).normalized())
+            boss.append(shield.matrix_world.translation.copy())
+            pb = rig.pose.bones
+            joints.append({b: pb[b].matrix_basis.to_quaternion() for b in LOOP_BONES})
+            fore = pb['hand_r'].head - pb['lowerarm_r'].head
+            hand = (pb['index_01_r'].head + pb['pinky_01_r'].head) / 2 - pb['hand_r'].head
+            bend.append(math.degrees(fore.angle(hand)))
+            for b in balls:
+                balls[b].append((rig.matrix_world @ pb[b].head).copy())
+        paths[name] = head + boss
+        i = hit - f0
+        strike = boss if spec.get('striker') == 'shield' else head
+        speed = [(strike[k + 1] - strike[k]).length for k in range(len(strike) - 1)]
+        fast = max(range(len(speed)), key=lambda k: speed[k])
+        check(abs(fast - i) <= 2, f'{name}: strikes fastest near the hit (frame {f0 + fast}->{f0 + fast + 1}, hit {hit})')
+        reach = REACH - 0.15 if strike is boss else REACH
+        check(-strike[i].y >= reach, f'{name}: reaches {-strike[i].y:.2f} m in front at the hit (at least {reach:.2f})')
+        if strike is head:
+            lead = edge[i].dot((head[i] - head[i - 1]).normalized())
+            check(lead >= BLADE_LEADS, f'{name}: the blade leads the cut at the hit ({lead:.2f})')
+        worst = max(range(len(bend)), key=lambda k: bend[k])
+        check(bend[worst] <= WRIST_BEND, f'{name}: wrist bends at most {WRIST_BEND} deg ({bend[worst]:.0f} at frame {f0 + worst})')
+        turns = {False: (0, '', 0), True: (0, '', 0)}
+        for k in range(len(joints) - 1):
+            strike_now = i - 3 <= k <= i + 1
+            for b in LOOP_BONES:
+                a = math.degrees(joints[k][b].rotation_difference(joints[k + 1][b]).angle)
+                turns[strike_now] = max(turns[strike_now], (min(a, 360 - a), b, f0 + k))
+        for strike_now, limit in zip((False, True), JOINT_TURN):
+            a, b, f = turns[strike_now]
+            check(a <= limit, f'{name}: no joint jumps {"in" if strike_now else "outside"} the strike '
+                  f'({b} turns {a:.0f} deg at frame {f}, limit {limit})')
+        slide = 0.0
+        for b, pts in balls.items():
+            for k in range(len(pts) - 1):
+                if max(pts[k].z, pts[k + 1].z) - ball0[b].z < FOOT_DOWN:
+                    slide = max(slide, (pts[k + 1] - pts[k]).to_2d().length)
+        check(slide <= FOOT_SLIDE, f'{name}: feet on the floor do not slide ({slide * 1000:.1f} mm per frame)')
+        low = min(p.z - ball0[b].z for b, pts in balls.items() for p in pts)
+        check(low >= -0.01, f'{name}: feet stay above the floor ({low * 1000:.0f} mm)')
+        for label, f in (('first', f0), ('last', f1)):
+            pose = pose_of(rig, scene, name, f)
+            ang = max(math.degrees(pose[b].to_quaternion().rotation_difference(idle[b].to_quaternion()).angle) for b in LOOP_BONES)
+            dist = max((pose[b].translation - idle[b].translation).length for b in LOOP_BONES)
+            check(ang <= 1 and dist <= 0.005, f'{name}: {label} frame is Idle frame 1 ({ang:.1f} deg, {dist * 1000:.1f} mm)')
+    for a, b in itertools.combinations(paths, 2):
+        d = sum((p - q).length for p, q in zip(paths[a], paths[b])) / len(paths[a])
+        check(d >= DIFFERENT, f'{a} and {b} move differently (gear paths {d * 100:.0f} cm apart)')
+
+
 def finger_pose(rig):
     inv = rig.pose.bones['hand_r'].matrix.inverted()
     return {b: inv @ rig.pose.bones[b].matrix for b in contact.HAND_R if b != 'hand_r'}
@@ -248,6 +336,8 @@ def check_hold(rig, body, scene, weapons, shield):
         slip = max(slip, max((now[b].translation - rest[b].translation).length for b in rest))
     check(slip <= 0.002, f'AttackSlash: the right hand keeps its grip (finger joints move {slip * 1000:.1f} mm)')
     for name in HOLD_ACTIONS:
+        if name not in bpy.data.actions:
+            continue    # reported above
         act = set_action(rig, name)
         f0, f1 = (int(round(x)) for x in act.frame_range)
         worst = {}
@@ -393,6 +483,7 @@ def main():
             check(fwd <= 0.08, f'Walk stays in place (pelvis moves {fwd:.3f} m forward/back; sway {sway:.3f} m)')
             check(max(lows) <= 0.04, f'Walk keeps a foot on the floor in every sampled frame ({max(lows):.3f})')
     check_attack(rig, scene)
+    check_variants(rig, scene)
     weapons = sorted(g for g, sock in slot_of.items() if sock == 'hand_r_weapon')
     check_hold(rig, body, scene, weapons, bpy.data.objects['shield_t1'])
     apply_tier.apply({t: 1 for t in tracks}, tiers)
