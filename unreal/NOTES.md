@@ -69,6 +69,29 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
 - Agents see the game through `SceneCaptureToolset.CaptureGameViewport`
   (needs the PIE world from `ListWorlds`).
 
+## RTS sample with Skeleton units (2026-12-23)
+
+- UE 5.9 ships a free top-down strategy sample as the Third Person
+  template's Strategy variant (`Templates/TemplateResources/Standard/
+  Variant_Strategy`). `scripts/setup_strategy_content.sh` copies it to
+  `/Game/Variant_Strategy`; its level `LVL_Strategy` is now the startup
+  map. It brings an RTS camera, click and box selection, right-click move
+  orders that spread a group with an Environment Query, and 6 sample
+  units (Manny/Quinn).
+- `scripts/ue/add_skeleton_units.py` makes `BP_SkeletonUnit` (child of
+  `BP_StrategyUnit`) and places 5 at the player start. The sample's
+  construction script replaces the mesh with Manny or Quinn, and a class
+  default alone does not survive it; `ue/dsl/BP_SkeletonUnit.dsl`
+  overrides the construction script to set the Skeleton mesh.
+- The Blueprint DSL toolset reads and writes Blueprint graphs as text
+  (Read showed the whole BP_StrategyUnit graph), so Blueprint changes can
+  be reviewed in git as `.dsl` files.
+- Checked in Play: 5 Skeletons idle at the start, and a move order sends
+  them running as a group around the walls (navmesh path following).
+- `scripts/launch_editor.sh` opens the editor and waits for MCP: a
+  relaunch right after closing fails to bind port 8000 unless it waits
+  for the old sockets to clear.
+
 ## Still to measure
 
 - 400 animated units FPS.
