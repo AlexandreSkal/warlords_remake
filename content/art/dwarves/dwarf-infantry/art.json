@@ -2080,7 +2080,11 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. From above it reads as a human, not a dwarf; team blue almost gone"
-          }
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
         }
       ]
     },
@@ -2116,7 +2120,11 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Best dwarf silhouette; team blue still weak in battle; torn edges need simplifying for 3D"
-          }
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
         }
       ]
     },
@@ -2152,7 +2160,11 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Close to 6 heads, reads as a human from above; team blue weak"
-          }
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
         }
       ]
     }
