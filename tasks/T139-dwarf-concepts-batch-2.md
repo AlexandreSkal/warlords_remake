@@ -1,7 +1,7 @@
 ---
 id: T139
 title: Dwarf Lord, Dwarven Smith and Dwarf Runner character concepts
-status: in-progress
+status: blocked
 implementer: claude
 reviewer: claude
 branch: claude/T139-dwarf-concepts-2
@@ -13,8 +13,8 @@ critics: [game-critic]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Canva AI credits ran out; renew them or choose another image generator
 ---
 
 ## Goal
@@ -35,5 +35,16 @@ decides there and the work goes on (owner, 2026-12-22).
 - [ ] `node hub/server/art-cli.js validate` reports no problems.
 
 ## Implementer report
+
+- Dwarf Lord v001: pass, full resolution, in the Hub.
+- Dwarven Smith v001: design good, but only the 200 px preview is stored.
+  The full image (1264 px) is Canva media `MAHegorxddg`; upscale it and add
+  it as v002.
+- Dwarf Runner: not generated. Three requests returned no job; the upscale
+  request then reported "Not enough AI credits". References already
+  uploaded: portrait `MAHegoc2JE0`, style anchor `MAHegjSnCWc`.
+
+Next, once a generator is available: Smith v002, Runner v001, then Titan,
+Griffon, Ballista and Battering Ram, each with its own flow.
 
 ## Review
