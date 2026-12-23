@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Say what the homelab is (machine, how to reach it, dashboard or proxy used) and choose link/proxy (A) or move the Hub there (B).
+owner_action: Confirm option A or B, give the name the Hub should have, and install an SSH key for the N150 (or create the proxy host by hand).
 ---
 
 ## Goal
@@ -23,8 +23,10 @@ Owner request (2026-12-22): include the Warlords Hub in the homelab.
 
 ## Context
 
-- No homelab is recorded in this repository, in `home-repo` or in
-  `knowledge-base`; they only describe this PC and its two Windows VMs.
+- The homelab is the owner's N150 mini PC (`n150-alex.local`, Debian 13).
+  Seen from the LAN on 2026-12-22: Nginx Proxy Manager (80, 443, admin on
+  81), Portainer (9000), Home Assistant (8123), Prometheus (9090), SSH (22).
+  No SSH access from this PC yet. Not recorded in `knowledge-base`.
 - The Hub runs here as the systemd user service `warlords-hub`, port 5173.
   Lingering is off, so it runs only while the owner is logged in.
 - It writes `content/`, reads `reverse-engineering/extracted/` (about 1.5 GB)
@@ -35,8 +37,9 @@ Owner request (2026-12-22): include the Warlords Hub in the homelab.
 
 ## Options
 
-- A (recommended). The Hub stays on this PC; the homelab gets a dashboard
-  entry or a reverse proxy name. One copy of the content, and Update and the
+- A (recommended). The Hub stays on this PC; Nginx Proxy Manager on the N150
+  gets a proxy host for it (this PC, port 5173). The name must resolve on the
+  LAN and be listed in `HUB_ALLOWED_HOSTS`. One copy of the content, and Update and the
   agents keep working. The PC must be on; enable lingering so the Hub starts
   at boot.
 - B. The Hub runs on the homelab. Available with the PC off, but it needs
