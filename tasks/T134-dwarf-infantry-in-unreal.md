@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T134-dwarf-unreal
 depends_on: [T126, T132]
 area: [art, infra]
-scope: [unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
+scope: [.mcp.json, unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/blender/check_dwarf_export.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
 validation: [unit, manual]
 critics: [critic-architecture]
 max_attempts: 2
@@ -83,7 +83,7 @@ notes. No change to `game/`, `simulation/`, `bridge/` or `content/`.
 
 ## Acceptance checks
 
-- [ ] Export test fails before the export script exists and passes after.
+- [x] Export test fails before the export script exists and passes after.
 - [ ] In Play: the dwarves stand at the right size next to the Skeletons,
       with helmet, axe and shield in place, can be selected and moved,
       walk with the retargeted locomotion and play Attack when sent onto
@@ -92,7 +92,23 @@ notes. No change to `game/`, `simulation/`, `bridge/` or `content/`.
 
 ## Implementer report
 
-(Changed files, test output, captures, blockers.)
+Claude, 2026-12-22 (part 1, without the editor).
+
+- Branch starts from `claude/T126-unreal-spike` (scripts live there) with
+  `main` merged in; `.mcp.json` conflict resolved by keeping both servers
+  (`unreal-mcp`, `blender`).
+- `test_export_dwarf.sh` failed first (`export_dwarf_infantry.py could
+  not be opened`), then passed: 55 checks, 0 failures. Pose fidelity:
+  hand_r and pelvis at Attack 14, Walk 20 and Idle 100 match the source
+  blend within 0.00 cm.
+- FBX files exported to the T126 project's
+  `SourceArt/DwarfInfantry/` (outside git) and checked there.
+- `setup_dwarf_infantry.py`, `add_dwarf_units.py` and `BP_DwarfUnit.dsl`
+  are written but not run: the T126 session held the editor (owner chose
+  to prepare now, map later). DSL syntax taken from a read-only DSL
+  `Read` of `BP_StrategyUnit`. Untested points: FBX options under
+  Interchange (gear on the dwarf skeleton), adding components through
+  `SubobjectDataSubsystem`, the Response Animation property name, facing.
 
 ## Review
 

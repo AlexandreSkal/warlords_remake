@@ -135,6 +135,43 @@ Findings:
   not re-added). `build_dark_plains.py` now refuses to run unless the
   open world is `L_DarkPlains`.
 
+## Dwarf Infantry units (T134, prepared 2026-12-22)
+
+The Dwarf Infantry (T130 gear, T132 attack) joins the Skeletons as RTS
+units. Prepared while another session held the editor; the editor steps
+are not run yet.
+
+1. `blender -b --factory-startup --python-exit-code 1 -P
+   scripts/blender/export_dwarf_infantry.py -- WarlordsSpike/SourceArt/DwarfInfantry`
+   writes `SK_DwarfInfantry.fbx` (rig, body, Idle 1-369, Walk 1-57,
+   Attack 1-29) and one `SK_DwarfInfantry_<gear>.fbx` per gear piece, in
+   centimetres with bone scale 1. `scripts/test_export_dwarf.sh` checks
+   the files by re-importing them (55 checks: size, scale, actions, the
+   hand and pelvis match the source blend at the hit frame, each gear
+   piece weighted 1.0 to its bone and following it rigidly). Done; the
+   files are in place.
+2. `scripts/run_py.sh scripts/ue/setup_dwarf_infantry.py`: imports body
+   and gear to `/Game/Warlords/DwarfInfantry`, retargets `ABP_Unarmed`
+   from Manny, makes `BP_DwarfUnit` (child of `BP_StrategyUnit`) with
+   gear components Helmet, Weapon, Shield and the dwarf Attack as
+   Response Animation. Not run yet.
+3. Write `scripts/ue/dsl/BP_DwarfUnit.dsl` into `BP_DwarfUnit` through
+   `BlueprintToolsets.BlueprintDslToolset.Write`: sets the dwarf mesh
+   (the sample's script would swap it for Manny) and the leader pose of
+   the gear components. Not run yet.
+4. `scripts/run_py.sh scripts/ue/add_dwarf_units.py` places 5 dwarves
+   3 m in front of the Skeletons on the open level. Not run yet.
+
+Gear: Unreal gets no sockets from Blender empties. Each piece is a
+skeletal mesh on the dwarf skeleton, skinned 1.0 to its socket's bone at
+its rest-pose place, following the body with Set Leader Pose. A tier swap
+is a change of the component's mesh (`gear-tiers.json`).
+
+To check in Play: facing (the source faces -Y in Blender; it should face
++Y in the asset like Manny), size next to the Skeletons, gear in place,
+selection and move orders, locomotion speed for the shorter legs, Attack
+when sent onto another unit.
+
 ## Still to measure
 
 - 400 animated units FPS.
