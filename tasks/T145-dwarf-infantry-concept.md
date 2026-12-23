@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Approve concept/character (latest version) in the Hub.
+owner_action: Confirm the light-model rules (Tripo and Blender) and the Hub organisation from the other chats; then approve v005 and start the 3D.
 ---
 
 ## Goal
@@ -147,3 +147,12 @@ no 3D until the owner closes the concept.
   a little shorter than humans, a skeleton as tall as a human, an orc taller
   than a human but not by much. Scenes so far assume dwarf 1.40 m and
   skeleton 1.70 m.
+- **On hold (owner, 2026-12-23):** no modelling until the owner confirms two
+  results from other chats: the Tripo and Blender rules for light models, and
+  the Hub organisation. Read both before starting.
+- Proposal for the 3D: model body, hat, axe and shield apart, then join them
+  in Blender into one skinned mesh with one skeleton and one texture set, and
+  export one mesh per gear combination (2 armour x 2 weapon tiers = 4).
+  Heroes keep loose pieces. Measure 200-400 units joined against separate in
+  Unreal before making it a rule. The rules from the other chat win if they
+  differ.
