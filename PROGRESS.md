@@ -6,6 +6,8 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T130 complete (2026-12-22). Dwarf Infantry in art/models/dwarves/dwarf-infantry/: one rigged body (Walk, Attack, Idle) with helmet, axe and shield on bone sockets; gear-tiers.json maps armor/weapon level to gear; apply_tier.py swaps tiers; verify.py (85 checks) passes. Tier-2 helmet and axe made in Tripo. Owner approved the previews. Next: one-handed attack clip, engine swap on upgrade (after T126).
+
 - T128 complete (2026-12-22). Unit art standard concept → Tripo → Blender → Unreal in art/pipeline/README.md; Dwarf Infantry pilot (T-pose body, separate axe, helmet, shield; Smart Mesh P2 quads; UE5-named rig; walk clip) in art/pipeline/pilot-dwarf-infantry.md. Heavy Tripo files stay outside git in ~/Projects/warlords-media/ (owner: not versioned). Next: T129 Hub art versions.
 - T129 complete (2026-12-22). Hub art pipeline at /production/art: per-unit slots (concept, views, model, rig, animation) with immutable versions, approve pointer, verdicts, requests, history and compare; manifests in content/art/, heavy files in ~/Projects/warlords-media/art/; agents use hub/server/art-cli.js. Dwarf Infantry and Skeleton imported. Open: requests do not create feedback items yet; model compare has no shared camera. Next: T130 Dwarf Infantry gear on sockets.
 
