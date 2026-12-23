@@ -44,9 +44,33 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
   through `execute_python` at x = 0, 200, 400. `scripts/mcp_call.py` is
   the probe client.
 
+## Playable Tripo Skeleton (2026-12-23)
+
+- Source: owner's Tripo export `skeleton 2.zip` (FBX + 2K PBR textures),
+  80k faces, already rigged with the UE5 Mannequin bone names (87 bones)
+  and one clip, `hit_to_head`. Kept in `WarlordsSpike/SourceArt/`
+  (ignored, owner asset).
+- Tripo's FBX imports with a scale of 100 on `root` and bones in metres.
+  Retargeted clips drop that scale and the mesh collapses to ~1 cm.
+  `scripts/blender/fbx_for_unreal.py` re-exports it in centimetres
+  (scene unit 0.01, transforms applied, FBX_SCALE_NONE) at 1.80 m; then
+  every bone has scale 1.
+- `scripts/setup_spike_content.sh` copies the engine's Third Person
+  template (Manny, input, level). Template files are read-only and must be
+  made writable or the editor cannot save them.
+- `scripts/ue/setup_skeleton2.py` (run with `scripts/run_py.sh`, editor
+  open) imports the mesh, calls
+  `IKRetargetBatchOperation.auto_generate_retarget_assets` (both skeletons
+  matched the "Fortnite Humanoid" template), retargets `ABP_Unarmed` and
+  its 21 clips (idle, walk and jog in 8 directions, jump, fall, land), and
+  makes `BP_Skeleton2Character` the game mode pawn. No credits spent; no
+  Blueprint edited by hand.
+- Checked in Play: the Skeleton stands in idle at 1.80 m, facing forward.
+- Agents see the game through `SceneCaptureToolset.CaptureGameViewport`
+  (needs the PIE world from `ListWorlds`).
+
 ## Still to measure
 
-- Blender Skeleton import and animation playback.
 - 400 animated units FPS.
 - `simulation/` as a UE module.
 
