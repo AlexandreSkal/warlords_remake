@@ -156,7 +156,9 @@ test('the full unit shows the assembled model and compares it with the WBC2 orig
   await page.goto('/production/art/rangers/moss-sentinel');
   const full = page.getByRole('region', { name: 'Full unit' });
   await expect(full.getByRole('img', { name: 'WBC2 original' })).toHaveAttribute('src', '/reference-assets/icons/units/sentinel.png');
-  await expect(full.getByRole('img', { name: 'Assembled model' })).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled/v001/assembled.png');
+  await expect(full.getByRole('img', { name: 'Assembled model', exact: true })).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled/v001/assembled.png');
+  await expect(full.getByRole('img', { name: 'Assembled model · t2' })).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled-t2/v001/tier2.png');
+  await expect(full.getByText('Assembled model · t2 · v001')).toBeVisible();
   await full.getByRole('button', { name: 'Open 3D view' }).click();
   await expect(full.getByLabel('Interactive 3D model')).toBeVisible();
   await full.getByRole('button', { name: 'Compare with WBC2' }).click();

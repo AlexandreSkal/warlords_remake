@@ -399,7 +399,7 @@
       ]
     },
     "rig/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -426,6 +426,38 @@
           "verdict": {
             "result": "pass",
             "reason": "UE5 names, ik bones present"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T01:41:59.996Z",
+          "author": "claude",
+          "note": "T130 rig: 1.35 m, sockets head_helmet, hand_r_weapon, lowerarm_l_shield; gear tiers; Walk, Attack, Idle",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "dwarf-infantry.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 7963153,
+              "sha256": "ed0783a73958b1e6cd799da4b2ae287a6445342f4d10439d1a167a7e24d35768"
+            },
+            {
+              "name": "gear-tiers.json",
+              "kind": "file",
+              "store": "media",
+              "size": 468,
+              "sha256": "5c7716053eb30b58e0f238a2c3fdbcdf2d58af17df2dd963089046cfa36f5a3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "version": "5.3.1",
+            "verify": "art/models/dwarves/dwarf-infantry/verify.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 85 checks pass"
           }
         }
       ]
@@ -489,7 +521,7 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -523,6 +555,283 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "preview: open T-pose hands, shield back still mirrors the front"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T01:41:58.854Z",
+          "author": "claude",
+          "note": "T130 tier 1: helmet_t1, axe_t1, shield_t1 on sockets (Idle pose)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "tier1-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 49591,
+              "sha256": "cb16a55742135e4a3f5f0a7e9990f17f49a63be9efa5d3204f6b0b581c70785d"
+            },
+            {
+              "name": "tier1-rts.png",
+              "kind": "image",
+              "store": "content",
+              "size": 60266,
+              "sha256": "a8815579961f59cbb80d7e496ec8ec849887927d6ec4dc81ab9600e3509baf75"
+            },
+            {
+              "name": "tier1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3174888,
+              "sha256": "8141b21fc210ec924b16c694e3f26f7a2e709fc1a6f23d2061d0b9ffeb146f9f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/export_tier_glb.py",
+            "source": "art/models/dwarves/dwarf-infantry/dwarf-infantry.blend",
+            "pose": "Idle frame 1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "owner approved the T130 previews"
+          }
+        }
+      ]
+    },
+    "model/assembled-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:41:59.098Z",
+          "author": "claude",
+          "note": "T130 tier 2 (armor 2, weapon 2): helmet_t2, axe_t2, shield_t1",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "tier2-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 50147,
+              "sha256": "6a1ff3dbab3f73deeedab88e1966929b9a93082aa8414a4901177363bafa80d0"
+            },
+            {
+              "name": "tier2-rts.png",
+              "kind": "image",
+              "store": "content",
+              "size": 60950,
+              "sha256": "c34626964ffe961fb229e87efe7e753cf6144208cbd38e1733b68f7a0ba51e0f"
+            },
+            {
+              "name": "tier2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3273768,
+              "sha256": "7a2e62fc34e0d46f4b71f7cfb86eb9720a8d74ca86a474834129df14c55d6ac7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/export_tier_glb.py",
+            "source": "art/models/dwarves/dwarf-infantry/dwarf-infantry.blend",
+            "pose": "Idle frame 1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "owner approved the T130 previews"
+          }
+        }
+      ]
+    },
+    "concept/helmet-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:41:59.354Z",
+          "author": "claude",
+          "note": "Tier-2 helmet from the tier-1 piece (T130, Canva)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet-t2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2786129,
+              "sha256": "030b1dd9ed5ab4496eba95000e8899a9a7aa18f15f8f02a91d435fc94f356759"
+            }
+          ],
+          "tool": {
+            "provider": "canva"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "approved by the owner before the 3D run"
+          }
+        }
+      ]
+    },
+    "concept/axe-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:41:59.475Z",
+          "author": "claude",
+          "note": "Tier-2 axe from the tier-1 piece (T130, Canva)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-axe-t2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 951058,
+              "sha256": "dbe48c455930aa7392331ac1a1aabf6d3c6ff57291e264176ef2de9e4a2df0cd"
+            }
+          ],
+          "tool": {
+            "provider": "canva"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "approved by the owner before the 3D run"
+          }
+        }
+      ]
+    },
+    "model/helmet-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:41:59.598Z",
+          "author": "claude",
+          "note": "Tier-2 helmet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-t2-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12618748,
+              "sha256": "442d11d7e67c1b99076bc0fbf39a4f8db64b39c7785539f6df8a47340de7e21f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a063-dfb7-7dd5-9bc2-7a4647847c49",
+            "settings": "HD v3.1, PBR 2K, delight"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "used in the T130 assembly"
+          }
+        }
+      ]
+    },
+    "model/axe-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:41:59.683Z",
+          "author": "claude",
+          "note": "Tier-2 axe",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "axe-t2-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12351276,
+              "sha256": "54b52dcf0885521ac3222b0361499ee573a871d062a19e91f4baaf19167f1747"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a064-12fe-70e0-a8c1-9a679258e709",
+            "settings": "HD v3.1, PBR 2K, delight"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "used in the T130 assembly"
+          }
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:41:59.870Z",
+          "author": "claude",
+          "note": "Tripo slash on the T130 rig, tier 1 (T132 replaces it with a one-handed chop)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attack-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 311421,
+              "sha256": "738df6e78cb305a8ea5eef06dca9eb3f6717581fc33707a26b4d264d69b4ffa2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a05d-da64-7bb2-932e-0fca374647d2",
+            "preset": "slash",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "6.6 s, both arms rise"
+          }
+        }
+      ]
+    },
+    "animation/attack-t2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:41:59.933Z",
+          "author": "claude",
+          "note": "Same slash with tier-2 gear",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attack-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 330760,
+              "sha256": "95f2613b4e668a6243aa2089f248803740de680958597480ebfec26d0841dea9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a05d-da64-7bb2-932e-0fca374647d2",
+            "preset": "slash",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "6.6 s, both arms rise"
           }
         }
       ]
