@@ -37,21 +37,71 @@ def aim(right, up, width, turn):
         r.turn(1)
 
 
-def measure():
-    """Mean frame time over 120 frames of the first view, no pictures taken."""
-    if s["i"] != 0 or s["film"]:
+def grass_variant(spec):
+    """Change the grass in memory, before it grows, to price it:
+    still = no wind at all, moving = wind on every tuft, noshadow, none."""
+    if not spec:
         return
-    left = s["next"] - s["n"]
-    if left == 130:
+    root = "/Game/Warlords/TerrainLook/"
+    still, blade = unreal.load_asset(root + "M_GrassStill"), unreal.load_asset(root + "M_GrassBlade")
+    for name in ("GT_Meadow", "GT_Tall", "GT_Dry", "GT_Reeds"):
+        gt = unreal.load_asset(root + name)
+        rows = [] if spec == "none" else list(gt.get_editor_property("grass_varieties"))
+        for v in rows:
+            if "grass_" not in v.get_editor_property("grass_mesh").get_name():
+                continue
+            if spec == "noshadow":
+                v.set_editor_property("cast_dynamic_shadow", False)
+            else:
+                v.set_editor_property("override_materials", [still if spec == "still" else blade])
+        gt.set_editor_property("grass_varieties", rows)
+    print("LOOK variant", spec)
+
+
+def army(count):
+    """Fill the view with more units, half Dwarves and half Skeletons."""
+    world = rig().get_owner()
+    a = math.radians(135)
+    kinds = [unreal.load_class(None, path) for path in (
+        "/Game/Warlords/DwarfInfantry/BP_DwarfUnit.BP_DwarfUnit_C", "/Game/Warlords/Skeleton2/BP_SkeletonUnit.BP_SkeletonUnit_C")]
+    wide, made = 26, 0
+    for i in range(count):
+        right, up = (i % wide - (wide - 1) / 2) * 1.35, 8 - (i // wide) * 1.35
+        at = unreal.Vector(100 * (up * math.cos(a) - right * math.sin(a)), 100 * (up * math.sin(a) + right * math.cos(a)), 130)
+        made += unreal.RTSBenchmark.spawn_unit(world, kinds[right > 0], at, 135)
+    print(f"LOOK army: {made} more units")
+
+
+SERIES = [""] + [x for x in os.environ.get("LOOK_SERIES", "").split("|") if x]
+FRAMES, SETTLE = 200, 100
+
+
+def measure():
+    """Mean frame time of the first view as it is, then after each console
+    command of LOOK_SERIES (they add up). Returns True while busy."""
+    if s["i"] != 0 or s["film"] or s["n"] < s["next"] or s.get("priced"):
+        return False
+    step, frame = divmod(s.setdefault("m", 0), FRAMES + SETTLE)
+    if step >= len(SERIES):
+        s["priced"] = True
+        return False
+    if frame == 0 and SERIES[step]:
+        command(SERIES[step])
+    elif frame == SETTLE:
         s["clock"] = time.perf_counter()
-    elif left == 10:
-        ms = (time.perf_counter() - s["clock"]) / 120 * 1000
-        print(f"LOOK {shots[0][0]}: {ms:.1f} ms per frame at 1920x1080")
+    elif frame == FRAMES + SETTLE - 1:
+        ms = (time.perf_counter() - s["clock"]) / (FRAMES - 1) * 1000
+        print(f"LOOK {shots[0][0]}: {ms:.1f} ms per frame at 1920x1080 {SERIES[step]}")
+        if os.environ.get("LOOK_PROFILE") and step == 0:
+            command("ProfileGPU")
+    s["m"] += 1
+    return True
 
 
 def tick(_):
     s["n"] += 1
-    measure()
+    if measure():
+        return
     if s["n"] < s["next"]:
         return
     if rig() is None:
@@ -62,6 +112,8 @@ def tick(_):
         return
     if s["i"] == -1:
         command("r.ScreenPercentage 100")
+        if os.environ.get("LOOK_ARMY"):
+            army(int(os.environ["LOOK_ARMY"]))
         for extra in filter(None, os.environ.get("LOOK_CVARS", "").split(",")):
             command(extra)
     elif not s.get("shot"):
@@ -83,7 +135,17 @@ def tick(_):
         return
     _, right, up, width, turn = shots[s["i"]]
     aim(float(right), float(up), float(width), int(turn))
-    s["next"] = s["n"] + (300 if s["i"] == 0 else 150)  # grass grows in over some frames
+    s["next"] = s["n"] + (900 if s["i"] == 0 else 200)  # grass grows in over some frames
 
 
-handle = unreal.register_slate_post_tick_callback(tick)
+def safe_tick(dt):
+    try:
+        tick(dt)
+    except Exception as err:
+        print("LOOK FAILED", repr(err))
+        unreal.unregister_slate_post_tick_callback(handle)
+        unreal.SystemLibrary.execute_console_command(None, "quit")
+
+
+grass_variant(os.environ.get("LOOK_GRASS", ""))
+handle = unreal.register_slate_post_tick_callback(safe_tick)

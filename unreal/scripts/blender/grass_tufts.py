@@ -19,9 +19,9 @@ out = sys.argv[sys.argv.index("--") + 1]
 os.makedirs(out, exist_ok=True)
 # name: blades, tuft radius, blade height range, width, lean (cm)
 KINDS = {
-    "grass_short": (46, 34, (9, 20), 2.0, 9),
-    "grass_mid": (40, 30, (17, 34), 2.2, 15),
-    "grass_tall": (26, 18, (34, 62), 2.4, 26),
+    "grass_short": (46, 34, (5, 11), 2.0, 6),
+    "grass_mid": (40, 30, (9, 19), 2.1, 10),
+    "grass_tall": (26, 18, (18, 36), 2.3, 17),
 }
 ROWS = 3
 

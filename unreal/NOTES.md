@@ -335,3 +335,13 @@ meadow, dirt trails and black dead soil, and grass that moves. Rebuild:
 - Blending, grass colour and wind are HLSL text (`ue/terrain_look_*.ush`).
 - Grass density is per 100 m2 (10 x 10 m), not per 10 m2.
 - Grass takes some hundred frames to appear after the camera moves.
+- Layers: Grass, Forest, Desert, Snow, Swamp, Dead, Road; zones are in
+  `ZONES` in `terrain/make_terrain_look.py`.
+- `capture_look.sh` prices changes: `LOOK_GRASS=none|still|moving|noshadow`,
+  `LOOK_ARMY=260`, `LOOK_SERIES="cvar 1|cvar 2"` (add up in one run),
+  `LOOK_PROFILE=1`. Check that nothing else uses the machine: another
+  editor or a browser test run spoils the numbers.
+- Changing grass and calling `grass.FlushCache` in a -game run removes the
+  grass for good; change the grass types before it grows.
+- Update rate optimization with blending costs nearly as much as posing.
+- Single Layer Water needs Opacity 0, or it renders black.

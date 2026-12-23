@@ -60,7 +60,7 @@ def landscape(data):
                                unreal.IntPoint(comps, comps), 1, 63, eal.load_asset(f"{ROOT}/M_TerrainLook"))
     ls.set_actor_label("Landscape_TerrainLook")
     land.import_heightmap_from_file(ls, "Layer", os.path.join(DATA, "heightmap.png"))
-    for name in ("Grass", "Road", "Dead"):
+    for name in data["layers"]:
         path = f"{ROOT}/{name}_LayerInfo"
         info = eal.load_asset(path) if eal.does_asset_exist(path) else land.create_target_layer_info(name, ROOT)
         eal.save_loaded_asset(info)
@@ -68,6 +68,19 @@ def landscape(data):
         land.import_weightmap_from_file(ls, "Layer", name, os.path.join(DATA, f"weight_{name}.png"))
     o, e = ls.get_actor_bounds(False)
     print(f"landscape {land.get_landscape_resolution(ls)}, centre {o}, half size {e}")
+
+
+def water(data):
+    """One sheet per wet zone, all at the level the heights were made for."""
+    for name in ("Lake", "Swamp"):
+        (right, up), radius = data["zones"][name]
+        a = spawn(unreal.StaticMeshActor, (*on_screen(right, up), data["water_cm"]), label="Water_" + name)
+        c = a.static_mesh_component
+        c.set_static_mesh(eal.load_asset("/Engine/BasicShapes/Plane"))
+        c.set_material(0, eal.load_asset(f"{ROOT}/M_LookWater"))
+        a.set_actor_scale3d(unreal.Vector(radius * 3.2, radius * 3.2, 1))
+        c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        c.set_editor_property("cast_shadow", False)
 
 
 def scatter(data):
@@ -166,6 +179,7 @@ else:
     data = json.load(open(os.path.join(DATA, "scatter.json")))
     fresh_level()
     landscape(data)
+    water(data)
     scatter(data)
     light()
     save()

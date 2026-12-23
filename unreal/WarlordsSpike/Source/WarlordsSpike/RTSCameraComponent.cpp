@@ -2,13 +2,17 @@
 
 #include "Camera/CameraComponent.h"
 #include "Engine/GameViewportClient.h"
+#include "Components/DirectionalLightComponent.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
 #include "LandscapeProxy.h"
 #include "RTSCameraMath.h"
+#include "RTSUnitAnimation.h"
+#include "RTSUnitLight.h"
 #include "Widgets/Input/SComboBox.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Text/STextBlock.h"
@@ -38,6 +42,26 @@ void URTSCameraComponent::BeginPlay()
 		Fov = Presets[Preset].Fov;
 	}
 	AddPresetList();
+	PrepareUnits();
+}
+
+void URTSCameraComponent::PrepareUnits()
+{
+	UnitLight = RTSUnitLight::Create(*GetOwner(), UnitLightIntensity);
+	UnitLight->RegisterComponent();
+	const auto Prepare = [](AActor* Actor)
+	{
+		if (Actor && Actor->IsA<APawn>())
+		{
+			RTSUnitLight::AddReceiver(*Actor);
+			RTSUnitAnimation::MakeCheap(*Actor);
+		}
+	};
+	for (TActorIterator<APawn> It(GetWorld()); It; ++It)
+	{
+		Prepare(*It);
+	}
+	SpawnHandle = GetWorld()->AddOnActorSpawnedHandler(FOnActorSpawned::FDelegate::CreateLambda(Prepare));
 }
 
 void URTSCameraComponent::EndPlay(const EEndPlayReason::Type Reason)
@@ -48,6 +72,7 @@ void URTSCameraComponent::EndPlay(const EEndPlayReason::Type Reason)
 		Viewport->RemoveViewportWidgetContent(PresetList.ToSharedRef());
 	}
 	PresetList.Reset();
+	GetWorld()->RemoveOnActorSpawnedHandler(SpawnHandle);
 	Super::EndPlay(Reason);
 }
 
@@ -170,6 +195,9 @@ void URTSCameraComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	FVector Focus = Pawn->GetActorLocation();
 	FocusZ = FMath::FInterpTo(FocusZ, GroundHeight(Focus), DeltaTime, Smoothing);
 	Focus.Z = FocusZ;
+
+	UnitLight->SetIntensity(UnitLightIntensity);
+	UnitLight->SetWorldRotation(RTSUnitLight::Direction(Yaw));
 
 	const float Distance = RTSCamera::DistanceForWidth(Width, Fov);
 	Camera->SetFieldOfView(Fov);

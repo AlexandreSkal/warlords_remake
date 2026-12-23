@@ -4,8 +4,8 @@
 A 252 m square at 0.5 m per quad (505 x 505 vertices), centred on the
 origin, laid out for the RTS home camera (yaw 135). Positions are in
 screen metres (right, up) from the middle of the view:
-  living meadow on the left, dead black ground on the right, small dirt
-  trails between them and the castle, a trampled yard at the gate.
+  meadow around the castle, dead black ground on the right, and further
+  out swamp, lake, desert, snow and forest, joined by small dirt trails.
 Writes heightmap.png, weight_<layer>.png (Grass, Road, Dead; they sum to
 255) and scatter.json. Row 0 is the landscape's min Y edge.
 
@@ -25,19 +25,27 @@ N, STEP = 505, 0.5
 HALF = (N - 1) * STEP / 2
 Z_STEP_CM = 100 / 128
 HOME = math.radians(135)
-LAYERS = ("Grass", "Road", "Dead")
+LAYERS = ("Grass", "Forest", "Desert", "Snow", "Swamp", "Dead", "Road")
+WATER = -0.6  # metres; one level for lake and swamp pools
+# kind of ground: centre (right, up), radius
+ZONES = {"Swamp": ((-64, -4), 25), "Lake": ((-46, -62), 25), "Desert": ((54, -66), 36),
+         "Snow": ((56, 62), 33), "Forest": ((-52, 62), 32)}
 
 # trail points (right, up) in metres, and half width
 TRAILS = [
     ([(1, 17), (0, 10), (-2, 4), (1, -3), (6, -10), (9, -20), (4, -34), (-6, -55), (-4, -120)], 1.7),
-    ([(-2, 4), (-10, 2), (-20, -1), (-32, 3), (-48, 0), (-75, 8), (-122, 2)], 1.2),
+    ([(-2, 4), (-10, 2), (-20, -1), (-32, 3), (-48, 2), (-75, 10), (-122, 2)], 1.2),
     ([(-10, 2), (-15, 7), (-20, 9)], 0.8),
     ([(1, -3), (10, -3), (17, 1), (30, 2), (48, 10), (80, 8), (122, 20)], 1.3),
     ([(17, 1), (21, 7), (23, 10)], 0.8),
     ([(6, -10), (-6, -13), (-14, -11)], 0.7),
+    ([(4, -34), (20, -44), (38, -58), (56, -66), (80, -90)], 1.2),       # to the desert
+    ([(30, 2), (38, 22), (44, 42), (56, 62), (62, 100)], 1.2),          # to the snow
+    ([(-20, 9), (-32, 24), (-42, 44), (-52, 62), (-50, 105)], 1.2),     # to the forest
+    ([(4, -34), (-10, -46), (-22, -56)], 1.0),                          # to the lake
 ]
 # dead ground: centre (right, up), radius
-DEAD = [((27, -11), 17), ((46, -2), 20), ((60, -30), 34), ((-30, -26), 5), ((-11, -5), 2.2),
+DEAD = [((27, -11), 17), ((46, -2), 20), ((62, -22), 15), ((-30, -26), 5), ((-11, -5), 2.2),
         ((5, 4), 2.0), ((-25, 14), 4), ((12, -24), 5)]
 YARD = ((1, 13), 7.0)
 
@@ -93,13 +101,35 @@ def build(seed):
         dead = np.maximum(dead, 1 - smoothstep(rad * 0.7, rad * 1.1, d))
     # islands of dry grass survive inside the dead ground
     dead *= 1 - 0.8 * smoothstep(0.28, 0.5, mid + 0.4 * fine)
-    dead *= 1 - road
-    grass = np.clip(1 - road - dead, 0, 1)
+
+    def zone(name, wobble=0.35, soft=0.14):
+        (r, u), rad = ZONES[name]
+        d = np.hypot(R - r, U - u) / rad + wobble * big + 0.10 * mid
+        return d, 1 - smoothstep(1 - soft, 1 + soft, d)
 
     away = smoothstep(28, 90, np.hypot(R, U))
-    h = 0.35 * big + 7.0 * away * (0.5 + 0.9 * big) + 0.10 * mid
-    h += -0.16 * road + dead * (-0.12 + 0.22 * fine)
-    return R, U, h, {"Grass": grass, "Road": road, "Dead": dead}
+    h = 0.35 * big + 2.6 * away * (0.5 + 0.9 * big) + 0.10 * mid
+    h += dead * (-0.12 + 0.22 * fine)
+    h = np.maximum(h, WATER + 0.3)                          # water only where it is meant to be
+    w = {}
+    for name, level in (("Swamp", WATER + 0.02 + 0.75 * mid + 0.2 * fine),
+                        ("Desert", 0.9 + 1.0 * np.sin(R * 0.23 + 4 * big) * np.sin(U * 0.11 + 3 * mid) + 0.5 * big),
+                        ("Snow", 1.6 + 2.2 * big + 0.25 * mid), ("Forest", 0.8 + 1.6 * big + 0.2 * mid)):
+        d, w[name] = zone(name)
+        k = 1 - smoothstep(0.75, 1.3, d)
+        h = h * (1 - k) + level * k
+    d, _ = zone("Lake", 0.45)
+    k = 1 - smoothstep(0.8, 1.45, d)
+    h = h * (1 - k) + (WATER + 0.35 - 3.4 * (1 - smoothstep(0.35, 1.02, d))) * k
+    w["Swamp"] = np.maximum(w["Swamp"], 1 - smoothstep(1.0, 1.22, d + 0.12 * fine))   # muddy shore
+    h = np.where(road > 0.2, np.maximum(h, WATER + 0.22), h) - 0.12 * road            # trails stay dry
+
+    # Each layer covers what comes before it, so the weights sum to one.
+    w.update(Dead=dead, Road=road, Grass=np.ones((N, N)))
+    for i, name in enumerate(LAYERS):
+        for under in LAYERS[:i]:
+            w[under] = w[under] * (1 - w[name])
+    return R, U, h, w
 
 
 def scatter(rng, R, U, h, w):
@@ -118,33 +148,36 @@ def scatter(rng, R, U, h, w):
                                               round(rng.uniform(0, 360), 1), round(scale, 3)])
 
     rocks = [f"rock_moss_set_01_rock0{k}" for k in range(1, 7)]
+    firs = ["fir_tree_01_a", "fir_tree_01_b", "fir_tree_01_c"]
+    young = ["fir_sapling_medium_a", "fir_sapling_medium_b"]
+    twigs = ["dry_branches_medium_01_a", "dry_branches_medium_01_b"]
+    dead_wood = ["dead_tree_trunk_02", "tree_stump_01"]
+    # per ground: chance per try, meshes, scale range, sink in cm
+    rules = {
+        "Forest": [(0.55, firs, (0.45, 0.75), 20), (0.12, young, (0.6, 1.0), 10), (0.05, dead_wood, (0.7, 1.1), 10),
+                   (0.05, rocks, (0.4, 1.2), 10)],
+        "Desert": [(0.035, ["namaqualand_boulder_03"], (0.25, 0.9), 15), (0.04, twigs, (0.9, 1.7), -8)],
+        "Snow": [(0.13, firs, (0.4, 0.7), 20), (0.07, young, (0.6, 1.0), 10), (0.05, rocks, (0.5, 1.6), 12)],
+        "Swamp": [(0.06, dead_wood, (0.7, 1.3), 25), (0.08, twigs, (1.0, 2.0), -2), (0.03, rocks, (0.3, 0.8), 10)],
+        "Dead": [(0.10, rocks, (0.25, 0.9), 6), (0.12, twigs, (0.9, 1.8), -8), (0.04, dead_wood, (0.6, 1.1), 10)],
+        "Grass": [(0.018, rocks, (0.3, 0.9), 10), (0.006, young, (0.4, 0.7), 10)],
+    }
     for _ in range(5200):
         r, u = rng.uniform(-115, 115), rng.uniform(-115, 115)
         at = cell(r, u)
         if not at:
             continue
         _, _, i, j = at
-        dist = math.hypot(r, u)
-        live, dead, road = w["Grass"][i, j], w["Dead"][i, j], w["Road"][i, j]
         roll = rng.random()
-        clear = abs(r) < 14 and -13 < u < 16          # where armies stand
-        behind = u > 34 + 5 * math.sin(r / 9) or abs(r) > 52 or u < -48
-        if behind and road < 0.1 and roll < 0.5 and dead < 0.4:
-            put(str(rng.choice(["fir_tree_01_a", "fir_tree_01_b", "fir_tree_01_c"])), r, u, rng.uniform(0.45, 0.75), 20)
-        elif behind and road < 0.1 and roll < 0.6:
-            put(str(rng.choice(["fir_sapling_medium_a", "fir_sapling_medium_b"])), r, u, rng.uniform(0.6, 1.0), 10)
-        elif clear or road > 0.35:
-            continue
-        elif dead > 0.6 and roll < 0.10:
-            put(str(rng.choice(rocks)), r, u, rng.uniform(0.25, 0.9), 6)
-        elif dead > 0.6 and roll < 0.22:
-            put(str(rng.choice(["dry_branches_medium_01_a", "dry_branches_medium_01_b"])), r, u, rng.uniform(0.9, 1.8), -8)
-        elif dead > 0.6 and roll < 0.26:
-            put(str(rng.choice(["dead_tree_trunk_02", "tree_stump_01"])), r, u, rng.uniform(0.6, 1.1), 10)
-        elif live > 0.6 and roll < 0.018:
-            put(str(rng.choice(rocks)), r, u, rng.uniform(0.3, 0.9), 10)
-        elif live > 0.6 and dist > 24 and roll < 0.024:
-            put("fir_sapling_medium_a", r, u, rng.uniform(0.4, 0.7), 10)
+        if (abs(r) < 14 and -13 < u < 16) or w["Road"][i, j] > 0.25 or h[i, j] < WATER - 0.35:
+            continue  # armies, trails and deep water stay clear
+        kind = next((k for k in rules if w[k][i, j] > 0.6), None)
+        rim = math.hypot(r, u) > 104
+        for chance, meshes, (lo, hi), sink in (rules["Forest"] if rim and kind == "Grass" else rules.get(kind, [])):
+            if roll < chance:
+                put(str(rng.choice(meshes)), r, u, rng.uniform(lo, hi), sink)
+                break
+            roll -= chance
     return inst
 
 
@@ -157,13 +190,13 @@ def main():
     R, U, h, w = build(a.seed)
     Image.fromarray(np.clip(np.round(32768 + h * 100 / Z_STEP_CM), 0, 65535).astype(np.uint16)).save(
         os.path.join(a.out_dir, "heightmap.png"))
-    g, road, dead = (np.round(w[k] * 255).astype(int) for k in LAYERS)
-    g = 255 - road - dead
-    assert g.min() >= -1
-    for name, v in zip(LAYERS, (g, road, dead)):
+    w8 = {k: np.round(w[k] * 255).astype(int) for k in LAYERS[1:]}
+    w8["Grass"] = 255 - sum(w8.values())
+    assert w8["Grass"].min() >= -3  # rounding only
+    for name, v in w8.items():
         Image.fromarray(np.clip(v, 0, 255).astype(np.uint8), "L").save(os.path.join(a.out_dir, f"weight_{name}.png"))
     inst = scatter(np.random.default_rng(a.seed + 1), R, U, h, w)
-    json.dump({"step_cm": STEP * 100, "vertices": N, "instances": inst}, open(os.path.join(a.out_dir, "scatter.json"), "w"))
+    json.dump({"step_cm": STEP * 100, "water_cm": WATER * 100, "layers": LAYERS, "zones": ZONES, "vertices": N, "instances": inst}, open(os.path.join(a.out_dir, "scatter.json"), "w"))
     print(f"height {h.min():.1f}..{h.max():.1f} m; " + ", ".join(f"{k} {w[k].mean():.0%}" for k in LAYERS))
     print(", ".join(f"{k} {len(v)}" for k, v in inst.items()))
 

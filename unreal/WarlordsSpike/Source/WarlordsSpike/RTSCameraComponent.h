@@ -7,6 +7,7 @@
 class APlayerController;
 class SWidget;
 class UCameraComponent;
+class UDirectionalLightComponent;
 
 /** One way to look at the battlefield. */
 USTRUCT(BlueprintType)
@@ -49,6 +50,9 @@ public:
 	/** How fast the picture follows a change; higher is snappier. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Camera") float Smoothing = 10.f;
 
+	/** Light on the side of the units that faces the player; 0 turns it off. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Camera") float UnitLightIntensity = 3.f;
+
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void SetPreset(int32 Index);
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void Turn(int32 Direction);
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void ResetTurn();
@@ -64,8 +68,12 @@ private:
 	float GroundHeight(const FVector& At) const;
 	FText PresetLabel(int32 Index) const;
 	void AddPresetList();
+	/** Unit light and cheap animation, for units now and later. */
+	void PrepareUnits();
 
 	UPROPERTY() TObjectPtr<UCameraComponent> Camera;
+	UPROPERTY() TObjectPtr<UDirectionalLightComponent> UnitLight;
+	FDelegateHandle SpawnHandle;
 	int32 Preset = 1;
 	float Yaw = 135.f;
 	float TargetYaw = 135.f;

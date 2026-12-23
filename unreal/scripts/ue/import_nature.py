@@ -39,6 +39,7 @@ INSTANCES = {
     "MI_Stump": ("surface", "tree_stump_01", None),
     "MI_RockMoss": ("surface", "rock_moss_set_01", None),
     "MI_Stones": ("surface", "namaqualand_stones_01", None),
+    "MI_Boulder": ("surface", "namaqualand_boulder_03", None),
     "MI_DryBranch": ("surface", "dry_branches_medium_01", None),
     "MI_Weed": ("foliage", "weed_plant_02", None),
 }
@@ -46,7 +47,7 @@ INSTANCES = {
 # bark read too bright under the cold dark-fantasy grade.
 TINTS = {"MI_FirTree_Twig": (0.35, 0.45, 0.3), "MI_FirSapling_Twigs": (0.35, 0.45, 0.3),
          "MI_FirTree_Bark": (0.5, 0.5, 0.5), "MI_FirSapling_Branches": (0.5, 0.5, 0.5),
-         "MI_Stones": (0.3, 0.3, 0.32), "MI_DryBranch": (0.45, 0.42, 0.4), "MI_Weed": (0.4, 0.45, 0.3)}
+         "MI_Stones": (0.3, 0.3, 0.32), "MI_Boulder": (0.75, 0.62, 0.48), "MI_DryBranch": (0.45, 0.42, 0.4), "MI_Weed": (0.4, 0.45, 0.3)}
 # The big firs' needles are modelled geometry; their alpha map is for a
 # different atlas layout and would cut most needles away (Poly Haven's own
 # Blender material does not use it).
@@ -59,6 +60,7 @@ SLOTS = {
     "tree_stump_01": (None, "MI_Stump"),
     "rock_moss_set_01": (None, "MI_RockMoss"),
     "namaqualand_stones_01": (None, "MI_Stones"),
+    "namaqualand_boulder_03": (None, "MI_Boulder"),
     "dry_branches_medium_01": (None, "MI_DryBranch"),
     "weed_plant_02": (None, "MI_Weed"),
 }
