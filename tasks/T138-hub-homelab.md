@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Confirm option A or B, give the name the Hub should have, and install an SSH key for the N150 (or create the proxy host by hand).
+owner_action: Install the SSH key ~/.ssh/n150-homelab.pub (made on pc-gamer) on the N150, for a user that may run Docker.
 ---
 
 ## Goal
@@ -59,5 +59,16 @@ Owner request (2026-12-22): include the Warlords Hub in the homelab.
 - [ ] It still answers after a restart of the host.
 
 ## Implementer report
+
+Prepared on pc-gamer (2026-12-22); the N150 side is not done:
+
+- Owner: "do it whichever way you can". Taking option A: the Hub stays on
+  pc-gamer and the N150 forwards a port to it, so no DNS name is needed.
+  Planned address: `http://n150-alex.local:5173`, LAN only.
+- Lingering is on, so the Hub starts at boot without a login (not yet tested
+  with a restart of the PC).
+- The Hub accepts the hosts `n150-alex.local` and `192.168.68.76` through the
+  user drop-in `warlords-hub.service.d/homelab.conf` (not in the repository).
+- Blocked: the N150 refuses SSH from pc-gamer and no access is recorded here.
 
 ## Review
