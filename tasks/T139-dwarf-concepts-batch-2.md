@@ -1,9 +1,9 @@
 ---
 id: T139
 title: Dwarf Lord, Dwarven Smith and Dwarf Runner character concepts
-status: blocked
-implementer: claude
-reviewer: claude
+status: in-progress
+implementer: codex
+reviewer: codex
 branch: claude/T139-dwarf-concepts-2
 depends_on: [T135]
 area: [art]
@@ -13,8 +13,8 @@ critics: [game-critic]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Canva AI credits ran out; renew them or choose another image generator
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -33,6 +33,26 @@ decides there and the work goes on (owner, 2026-12-22).
 
 - [ ] Three concepts in the main Hub, status review, images served.
 - [ ] `node hub/server/art-cli.js validate` reports no problems.
+
+## Handoff to Codex (owner, 2026-12-22)
+
+Continue on the same branch and worktree. Canva has no credits left, so use
+Codex's own image generation. Attach the reference images; do not work from
+text alone.
+
+1. Dwarf Runner v001: silhouette from
+   `reverse-engineering/extracted/reference-sheets/dwarves/dwarf-runner-portrait.png`
+   (primary checkout), style from `content/art/dwarves/dwarf-crossbow/concept/character/v002/`,
+   design from `art/pipeline/styles/dwarves.md`. Catalog id `adsx`.
+2. Dwarven Smith v002: full resolution redo of the design in v001 (200 px
+   preview), keeping it as close as possible.
+3. 2048 px PNG, white background, subject 70-90 % of the frame. Compare side
+   by side with the other Dwarves; a style mismatch is `soft_fail`, not pass.
+4. Add with `art-cli.js` and leave in review; never approve for the owner.
+
+If no image generation is available, or no reference can be attached, do not
+draw a substitute with code: set `status: blocked`, `waiting_on: owner` and
+say which of the two is missing.
 
 ## Implementer report
 
