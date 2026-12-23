@@ -17,6 +17,7 @@ function createForm() {
     field('Race', 'race', params.get('race') ?? '', { pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
     field('Unit id', 'unit', params.get('unit') ?? '', { pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
     field('Name', 'name', params.get('name') ?? ''),
+    params.get('unitId') ? el('input', { type: 'hidden', name: 'unitId', value: params.get('unitId') }) : null,
     el('button', { type: 'submit' }, 'Create'), error);
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -25,7 +26,8 @@ function createForm() {
       await createArt(data);
       location.assign(artUrl(data.race, data.unit));
     } catch (failure) {
-      error.textContent = failure.message;
+      error.replaceChildren(failure.message, ' ',
+        failure.existing ? link('Open it', artUrl(failure.existing.race, failure.existing.unit)) : '');
     }
   });
   return form;

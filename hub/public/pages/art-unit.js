@@ -1,13 +1,21 @@
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
+import { api } from '../api.js';
 import {
-  approve, frameButtons, loadArt, mediaUrl, primaryFile, requestVersion, stages, upload, versionMedia,
+  approve, catalogUnit, deleteArt, frameButtons, loadArt, mediaUrl, primaryFile, requestVersion, stages, upload, versionMedia,
 } from '../art-data.js';
 
 const shown = new Map();
 const openHistory = new Set();
 let art;
+let wbc2 = null; // { url, code, name } of the matching WBC2 unit portrait
 const page = el('div');
+
+// Ask before deleting; the server moves the files to its trash.
+function confirmDelete(message, task, errorBox) {
+  if (!window.confirm(message + ' The files go to the trash folder.')) return;
+  void act(task, errorBox);
+}
 
 function status(message) {
   return el('p', { class: 'field-error', role: 'alert' }, message);
@@ -93,7 +101,9 @@ function historyList(key, slot, errorBox) {
       el('strong', {}, versionLabel(slot, version)), details(version),
       el('div', { class: 'actions' },
         button('Show ' + version.id, () => { shown.set(key, version.id); draw(); }, { class: 'quiet' }),
-        canApprove ? button('Approve ' + version.id, () => act(() => approve(art, key, version.id), errorBox), { class: 'quiet' }) : null)));
+        canApprove ? button('Approve ' + version.id, () => act(() => approve(art, key, version.id), errorBox), { class: 'quiet' }) : null,
+        button('Delete ' + version.id, () => confirmDelete('Delete ' + key + ' ' + version.id + '?',
+          () => deleteArt(art, key, version.id), errorBox), { class: 'quiet danger' }))));
   });
   return el('ul', { class: 'art-history', 'aria-label': 'Versions of ' + key }, items);
 }
@@ -127,11 +137,13 @@ function slotCard(key, slot) {
         if (openHistory.has(key)) openHistory.delete(key); else openHistory.add(key);
         draw();
       }, { class: 'quiet', 'aria-expanded': String(openHistory.has(key)) }),
-      button('Compare', () => compare(key, slot), { class: 'quiet', ...(slot.versions.length < 2 ? { disabled: '' } : {}) }),
+      button('Compare', () => compare(key, slot), { class: 'quiet', ...(slot.versions.length < 2 && !wbc2 ? { disabled: '' } : {}) }),
       button('Request new version', () => {
         request.hidden = !request.hidden;
         if (!request.hidden) request.querySelector('textarea').focus();
-      }, { class: 'quiet' })),
+      }, { class: 'quiet' }),
+      button('Delete slot', () => confirmDelete('Delete the slot ' + key + ' and its ' + slot.versions.length + ' version(s)?',
+        () => deleteArt(art, key), errorBox), { class: 'quiet danger' })),
     request, history,
     el('details', { class: 'art-upload-box' }, el('summary', {}, 'Upload a new version'), uploadForm(key, slot, version, errorBox)),
     errorBox);
@@ -156,25 +168,29 @@ function addSlotForm(stage, label) {
   return form;
 }
 
-function compare(key, slot) {
-  const ids = slot.versions.map(version => version.id);
-  const latest = ids.at(-1);
-  let left = slot.approved && slot.approved !== latest ? slot.approved : ids.at(-2);
-  let right = latest;
+// Compare two versions of a slot, or a version with the WBC2 original portrait.
+function compare(key, slot, start = {}) {
+  const original = wbc2 && { id: 'WBC2', files: [{ name: 'wbc2', kind: 'image' }], original: true };
+  const choices = [...(original ? [original] : []), ...slot.versions];
+  const ids = choices.map(version => version.id);
+  const latest = slot.versions.at(-1)?.id;
+  let left = start.left ?? (slot.versions.length < 2 ? ids[0] : slot.approved && slot.approved !== latest ? slot.approved : slot.versions.at(-2).id);
+  let right = start.right ?? latest;
   let mode = 'side';
   const dialog = el('dialog', { class: 'art-compare', 'aria-label': 'Compare ' + key });
   const picker = (label, value, change) => {
     const id = 'compare-' + label.toLowerCase();
-    const select = el('select', { id }, ids.map(id => el('option', { value: id }, id)));
+    const select = el('select', { id }, ids.map(id => el('option', { value: id }, id === 'WBC2' ? 'WBC2 original' : id)));
     select.value = value;
     select.addEventListener('change', () => change(select.value));
     return el('span', { class: 'edit-field' }, el('label', { for: id }, label), select);
   };
+  const urlFor = (version, file) => version.original ? wbc2.url : mediaUrl(art, key, version.id, file.name);
   const body = el('div', { class: 'compare-body' });
   const draw = () => {
-    const versions = [left, right].map(id => slot.versions.find(version => version.id === id));
+    const versions = [left, right].map(id => choices.find(version => version.id === id));
     const files = versions.map(primaryFile);
-    const urls = versions.map((version, index) => files[index] && mediaUrl(art, key, version.id, files[index].name));
+    const urls = versions.map((version, index) => files[index] && urlFor(version, files[index]));
     const names = ['Left ' + left, 'Right ' + right];
     const kind = files[0]?.kind === files[1]?.kind ? files[0]?.kind : 'mixed';
     if (kind === 'image' && mode === 'wipe') {
@@ -187,7 +203,7 @@ function compare(key, slot) {
     } else if (kind === 'video') {
       const videos = urls.map((url, index) => el('video', { src: url, muted: '', loop: '', playsinline: '', preload: 'auto', 'aria-label': names[index] }));
       videos.forEach(video => { video.muted = true; });
-      const fps = versions[0].tool?.fps ?? 24;
+      const fps = versions.find(version => !version.original)?.tool?.fps ?? 24;
       const steps = videos.map(video => frameButtons(video, fps));
       body.replaceChildren(el('div', { class: 'compare-pair' }, videos.map((video, index) =>
         el('figure', {}, video, el('figcaption', {}, names[index])))),
@@ -197,8 +213,10 @@ function compare(key, slot) {
         button('Previous frame', () => steps.forEach(([previous]) => previous.click()), { class: 'quiet' }),
         button('Next frame', () => steps.forEach(([, next]) => next.click()), { class: 'quiet' })));
     } else {
-      body.replaceChildren(el('div', { class: 'compare-pair' }, versions.map((version, index) =>
-        el('figure', {}, versionMedia(art, key, version, names[index]), el('figcaption', {}, versionLabel(slot, version)), details(version)))));
+      body.replaceChildren(el('div', { class: 'compare-pair' }, versions.map((version, index) => version.original
+        ? el('figure', {}, el('img', { src: wbc2.url, alt: names[index], class: 'art-original' }),
+          el('figcaption', {}, 'WBC2 original · ' + wbc2.name + ' (' + wbc2.code + ')'))
+        : el('figure', {}, versionMedia(art, key, version, names[index]), el('figcaption', {}, versionLabel(slot, version)), details(version)))));
     }
   };
   dialog.append(
@@ -216,9 +234,35 @@ function compare(key, slot) {
   dialog.showModal();
 }
 
+const approvedOf = slot => slot && slot.versions.find(version => version.id === slot.approved);
+
+// The whole unit at a glance: assembled model, full character concept and the WBC2 original.
+function fullUnit() {
+  const figures = [];
+  if (wbc2) {
+    figures.push(el('figure', { class: 'art-full-item' }, el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
+      el('figcaption', {}, 'WBC2 original (' + wbc2.code + ')')));
+  }
+  for (const [key, label] of [['concept/character', 'Character concept'], ['model/assembled', 'Assembled model']]) {
+    const version = approvedOf(art.slots[key]);
+    if (version) {
+      figures.push(el('figure', { class: 'art-full-item' }, versionMedia(art, key, version, label),
+        el('figcaption', {}, label + ' · ' + version.id)));
+    }
+  }
+  const target = ['model/assembled', 'concept/character', 'concept/body'].find(key => approvedOf(art.slots[key]));
+  return el('section', { class: 'panel art-full', 'aria-label': 'Full unit' },
+    el('h2', {}, 'Full unit'),
+    figures.length > (wbc2 ? 1 : 0) ? null
+      : el('p', { class: 'empty' }, 'No assembled model or character concept approved yet. Add a model/assembled or concept/character slot.'),
+    el('div', { class: 'art-full-grid' }, figures),
+    wbc2 && target ? el('div', { class: 'actions' }, button('Compare with WBC2', () =>
+      compare(target, art.slots[target], { left: 'WBC2', right: art.slots[target].approved }))) : null);
+}
+
 function draw() {
   const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
-  page.replaceChildren(...stages.map(([stage, label]) => {
+  page.replaceChildren(fullUnit(), ...stages.map(([stage, label]) => {
     const keys = Object.keys(art.slots).filter(key => key.startsWith(stage + '/')).sort();
     return el('section', { class: 'panel art-stage', 'aria-label': label },
       el('h2', {}, label),
@@ -238,7 +282,15 @@ export default async function render({ race, unit }) {
     return;
   }
   heading(art.name + ' · Art');
+  const catalog = await api('/api/catalog').catch(() => null);
+  const entry = catalogUnit(catalog, art);
+  wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon, code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
+  const errorBox = el('div');
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
-    link('Unit page', '/races/' + race + '/units/' + unit)), page);
+    entry ? link('Unit page', '/races/' + art.race + '/units/' + entry.id) : null, ' ',
+    button('Delete this unit art', () => {
+      if (!window.confirm('Delete all art of ' + art.name + '? The files go to the trash folder.')) return;
+      deleteArt(art).then(() => location.assign('/production/art'), error => errorBox.replaceChildren(status(error.message)));
+    }, { class: 'quiet danger' })), errorBox, page);
   draw();
 }

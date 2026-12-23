@@ -125,6 +125,17 @@ notes. Put them in the version's notes.
    bones* on, smoothing *Face*. Check scale in Unreal (root bone ×100 is
    the common bug).
 
+### Assembled preview (T131)
+
+`tools/assemble_unit.py` parents each gear GLB to a bone of the rigged body
+using `assembly/<unit>.json` (bone, size, grip point, location, rotation) and
+writes `assembled.blend` (keeps the actions) and a static `assembled.glb`.
+Render the views with `tools/render_views.py` and the clips with
+`tools/render_clip.py assembled.blend`. Add them to the Hub as
+`model/assembled` and as a new version of the animation slot; the Hub's
+Full unit section shows them next to the WBC2 portrait. This is a preview:
+T130 replaces the fixed offsets with sockets.
+
 ### Sockets and gear tiers (T130)
 
 One body and one set of actions serve every gear tier. Gear never has keys

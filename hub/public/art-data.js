@@ -11,8 +11,10 @@ export function mediaUrl(art, key, version, file) {
   return '/art-media/' + [art.race, art.unit, ...key.split('/'), version, file].map(encodeURIComponent).join('/');
 }
 
-export async function loadArt(race, unit) {
-  const response = await fetch('/api/art/' + race + '/' + unit);
+// Finds art by unit id, linked unitId or the same name in the race (T131).
+export async function loadArt(race, unit, name) {
+  const query = name ? '?' + new URLSearchParams({ name }) : '';
+  const response = await fetch('/api/art/' + race + '/' + unit + query);
   if (response.status === 404) return null;
   const data = await response.json();
   if (!response.ok) throw new Error(data?.error || 'Could not load art.');
@@ -26,7 +28,29 @@ async function post(path, input) {
   return data;
 }
 
-export const createArt = input => post('/api/art', input);
+export async function createArt(input) {
+  const response = await fetch('/api/art', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data?.error || 'Request failed.'), { existing: data?.existing });
+  return data;
+}
+
+// Deletes the unit art, a slot or a version; the server keeps the files in its trash.
+export async function deleteArt(art, key, version) {
+  const path = '/api/art/' + art.race + '/' + art.unit + (key ? '/' + key + (version ? '/' + version : '') : '');
+  const response = await fetch(path, { method: 'DELETE' });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error || 'Delete failed.');
+  return data;
+}
+
+const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+// The catalog unit (WBC2 reference) that matches this art, or null.
+export function catalogUnit(catalog, art) {
+  const race = catalog?.races?.find(entry => entry.id === art.race);
+  return race?.units.find(entry => entry.id === art.unitId) ?? race?.units.find(entry => entry.id === art.unit)
+    ?? race?.units.find(entry => clean(entry.name) === clean(art.name)) ?? null;
+}
 const slotPath = (art, key) => '/api/art/' + art.race + '/' + art.unit + '/' + key;
 export const approve = (art, key, version) => post(slotPath(art, key) + '/approve', { version });
 export const requestVersion = (art, key, note, from) => post(slotPath(art, key) + '/request', { note, from });

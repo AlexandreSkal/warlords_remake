@@ -1,0 +1,14 @@
+{
+  "unit": "dwarves/dwarf-infantry",
+  "body": "dwarves/dwarf-infantry/tripo/body-p2-rig-walk.fbx",
+  "note": "Paths are relative to ~/Projects/warlords-media. Body faces +X, arms along Y (left +Y). Sizes are the gear's largest dimension in body units (body height 0.94).",
+  "gear": [
+    { "name": "helmet", "file": "dwarves/dwarf-infantry/tripo/helmet-hd31.plain.glb", "bone": "head",
+      "size": 0.2, "location": [0.025, 0.0, 0.875], "rotation": [0, 0, 0] },
+    { "name": "axe", "file": "dwarves/dwarf-infantry/tripo/axe-hd31.plain.glb", "bone": "hand_r",
+      "size": 0.42, "grip": [0.0, -0.035, -0.3], "location": [0.01, -0.42, 0.716], "rotation": [0, 0, 90] },
+    { "name": "shield", "file": "dwarves/dwarf-infantry/tripo/shield-hd31.plain.glb", "bone": "lowerarm_l",
+      "size": 0.4, "location": [0.125, 0.33, 0.71], "rotation": [0, 0, 0] }
+  ],
+  "decimate_faces": 12000
+}

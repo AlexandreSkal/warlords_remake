@@ -59,7 +59,15 @@ Versions are immutable: add a new version, approve an older one to go back.
   the latest unapproved version.
 - `art-cli.js request ... <note>` records a request; `approve ... vNNN` is
   the owner's call unless the task says otherwise.
+- `art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]` removes a
+  version, a slot or the unit art; files move to `<media>/.trash/`.
 - `art-cli.js validate` checks every manifest.
+
+Unit pages find art by unit id, by the manifest's `unitId` (set with
+`create ... --unit-id <catalog id>`) or by the same name in the race, so a
+unit named like its catalog entry ("Dwarf Infantry" for `adix`) links by
+itself. Creating art for a name that already has art in the race fails.
+Keep the unit name identical to the catalog name.
 
 Images stay in `content/art/`; videos, GLB, FBX and blend files go to the
 media folder outside git (`HUB_ART_MEDIA_DIR`, default

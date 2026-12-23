@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // Command line for the unit art pipeline (T129), used by agents and import scripts.
-//   node hub/server/art-cli.js create <race> <unit> <name>
+//   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>]
 //   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n]
 //        [--based-on vNNN] [--version vNNN] [--tool '{"provider":"tripo","task":"..."}']
 //        [--verdict pass|soft_fail|hard_fail] [--reason text]
 //   node hub/server/art-cli.js approve <race> <unit> <stage> <slot> <vNNN>
 //   node hub/server/art-cli.js request <race> <unit> <stage> <slot> <note> [--from vNNN]
+//   node hub/server/art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]   (moves files to the trash)
 //   node hub/server/art-cli.js validate
 // Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
 import { createReadStream } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addFile, approveVersion, createArt, listArt, requestVersion } from './art.js';
+import { addFile, approveVersion, createArt, deleteArt, listArt, requestVersion } from './art.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
@@ -31,7 +32,7 @@ const { positional: [command, ...args], options } = parse(process.argv.slice(2))
 try {
   if (command === 'create') {
     const [race, unit, name] = args;
-    await createArt(content, { race, unit, name });
+    await createArt(content, { race, unit, name, unitId: options['unit-id'] });
     console.log('Created art for ' + race + '/' + unit);
   } else if (command === 'add') {
     const [race, unit, stage, slot, file] = args;
@@ -53,6 +54,11 @@ try {
     const [race, unit, stage, slot, note] = args;
     await requestVersion(content, { race, unit, stage, slot, note, from: options.from });
     console.log('Requested a new version of ' + stage + '/' + slot);
+  } else if (command === 'delete') {
+    const [race, unit, stage, slot, version] = args;
+    if (!unit || (stage && !slot)) throw new Error('Usage: delete <race> <unit> [<stage> <slot> [vNNN]]');
+    await deleteArt({ content, media }, { race, unit, stage, slot, version });
+    console.log('Deleted ' + (stage ? stage + '/' + slot + (version ? ' ' + version : '') : race + '/' + unit) + ' (moved to the trash)');
   } else if (command === 'validate') {
     const units = await listArt(content);
     const broken = units.filter(unit => unit.error);
@@ -60,7 +66,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, add, approve, request, validate.');
+    throw new Error('Commands: create, add, approve, request, delete, validate.');
   }
 } catch (error) {
   console.error(error.message);

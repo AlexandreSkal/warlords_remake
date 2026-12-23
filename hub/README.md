@@ -202,6 +202,15 @@ link to it from the Art pipeline panel.
 - The 3D view decodes Tripo's meshopt GLBs; the page CSP allows
   `wasm-unsafe-eval` for that decoder.
 - Agents use `node hub/server/art-cli.js` (see `content/AGENTS.md`).
+- Linking (T131): `GET /api/art/<race>/<unit>?name=` also matches the
+  manifest's `unitId` or the same name in the race, so catalog unit pages
+  (`/races/dwarves/units/adix`) show art made as `dwarves/dwarf-infantry`.
+  A second art with the same name in a race is refused (409 with `existing`).
+- Delete: `DELETE /api/art/<race>/<unit>[/<stage>/<slot>[/<vNNN>]]`, with a
+  confirmation in the page. Files move to `<media>/.trash/`.
+- Full unit: the top of the unit art page shows the WBC2 portrait of the
+  matching catalog unit, the approved `concept/character` and
+  `model/assembled`; Compare offers the WBC2 portrait as a side.
 
 ## Reference data
 

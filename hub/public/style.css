@@ -257,3 +257,9 @@ main figure { margin: 0; }
 .compare-body input[type="range"] { width: 100%; }
 .art-version { margin: 0; font-size: 1rem; }
 .art-viewer:empty { display: none; }
+
+/* T131: full unit, WBC2 original, delete */
+.art-full-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
+.art-full-item { margin: 0; }
+.art-full-item img, .art-original { width: 100%; max-height: 28rem; object-fit: contain; image-rendering: auto; background: #0b0b0b; }
+button.danger { border-color: #b4483c; color: #f0a39a; }

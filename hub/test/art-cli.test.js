@@ -31,4 +31,9 @@ test('the art CLI creates, adds files with tool data and approves', async t => {
   await assert.rejects(call('add', 'dwarves', 'dwarf-infantry', 'sketch', 'x', join(directory, 'body.png')), /Unknown stage/);
   const { stdout: report } = await call('validate');
   assert.match(report, /1 unit, no problems/);
+  assert.match((await call('delete', 'dwarves', 'dwarf-infantry', 'animation', 'walk', 'v001')).stdout, /Deleted animation\/walk v001/);
+  assert.match((await call('delete', 'dwarves', 'dwarf-infantry')).stdout, /Deleted dwarves\/dwarf-infantry/);
+  assert.match((await call('validate')).stdout, /0 units, no problems/);
+  await call('create', 'dwarves', 'dwarf-infantry', 'Dwarf Infantry', '--unit-id', 'adix');
+  await assert.rejects(call('create', 'dwarves', 'adix', 'Dwarf Infantry'), /already has art at dwarves\/dwarf-infantry/);
 });

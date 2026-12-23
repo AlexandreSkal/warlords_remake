@@ -5,8 +5,9 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import test from 'node:test';
 import {
-  addFile, approveVersion, artRoute, createArt, listArt, readArt, requestVersion, validateArt,
+  addFile, approveVersion, artRoute, createArt, deleteArt, findArt, listArt, readArt, requestVersion, validateArt,
 } from '../server/art.js';
+import { readdir } from 'node:fs/promises';
 
 async function roots(t) {
   const directory = await mkdtemp(join(tmpdir(), 'warlords-art-'));
@@ -233,4 +234,73 @@ test('concurrent uploads to one slot get distinct versions', async t => {
   assert.deepEqual(saved.slots['concept/body'].versions.map(version => version.id), ['v001', 'v002', 'v003']);
   await writeFile(join(content, 'art/dwarves/dwarf-infantry/art.json'), '{"format":"other"}');
   await assert.rejects(readArt(content, unit), { status: 500 });
+});
+
+test('unit pages find art by id, by linked unit id or by the same name in the race', async t => {
+  const { content } = await roots(t);
+  await createArt(content, { ...unit, name: 'Dwarf Infantry' });
+  await createArt(content, { race: 'undead', unit: 'skeleton-archer', name: 'Bone Archer', unitId: 'aubx' });
+  assert.equal((await findArt(content, { race: 'dwarves', unit: 'dwarf-infantry' })).unit, 'dwarf-infantry');
+  assert.equal((await findArt(content, { race: 'dwarves', unit: 'adix', name: '  dwarf  INFANTRY ' })).unit, 'dwarf-infantry');
+  assert.equal((await findArt(content, { race: 'undead', unit: 'aubx', name: 'Other name' })).unit, 'skeleton-archer');
+  assert.equal(await findArt(content, { race: 'humans', unit: 'adix', name: 'Dwarf Infantry' }), null);
+  assert.equal(await findArt(content, { race: 'dwarves', unit: 'adhx', name: 'Dwarf Hero' }), null);
+});
+
+test('creating art for a name or unit id that already has art in the race is refused', async t => {
+  const { content } = await roots(t);
+  await createArt(content, { ...unit, name: 'Dwarf Infantry', unitId: 'adix' });
+  await assert.rejects(createArt(content, { race: 'dwarves', unit: 'adix', name: 'Dwarf infantry' }),
+    error => error.status === 409 && /dwarves\/dwarf-infantry/.test(error.message) && error.existing.unit === 'dwarf-infantry');
+  await assert.rejects(createArt(content, { race: 'dwarves', unit: 'other', name: 'Other', unitId: 'adix' }), { status: 409 });
+  await assert.rejects(createArt(content, { race: 'dwarves', unit: 'x', name: 'X', unitId: 'Bad Id' }), { status: 400 });
+  assert.equal((await createArt(content, { race: 'humans', unit: 'adix', name: 'Dwarf Infantry' })).race, 'humans');
+});
+
+test('deleting moves files to the trash: a version, a slot, then the whole unit', async t => {
+  const { content, media } = await roots(t);
+  await createArt(content, { ...unit, name: 'Dwarf Infantry' });
+  const add = (slot, name) => addFile({ content, media }, { ...unit, stage: 'model', slot, name, data: png });
+  await add('body', 'a.png');
+  await addFile({ content, media }, { ...unit, stage: 'model', slot: 'body', name: 'a.glb', data: png, version: 'v001' });
+  await add('body', 'b.png');
+  await approveVersion(content, { ...unit, stage: 'model', slot: 'body', version: 'v002' });
+  await add('shield', 's.png');
+
+  let art = await deleteArt({ content, media }, { ...unit, stage: 'model', slot: 'body', version: 'v001' });
+  assert.deepEqual(art.slots['model/body'].versions.map(version => version.id), ['v002']);
+  assert.equal(art.slots['model/body'].approved, 'v002');
+  await assert.rejects(stat(join(content, 'art/dwarves/dwarf-infantry/model/body/v001')), { code: 'ENOENT' });
+  await assert.rejects(stat(join(media, 'art/dwarves/dwarf-infantry/model/body/v001')), { code: 'ENOENT' });
+  const trash = join(media, '.trash');
+  assert.equal((await readdir(trash)).length, 1);
+
+  art = await deleteArt({ content, media }, { ...unit, stage: 'model', slot: 'body', version: 'v002' });
+  assert.equal(art.slots['model/body'], undefined, 'the last version takes the slot with it');
+  art = await deleteArt({ content, media }, { ...unit, stage: 'model', slot: 'shield' });
+  assert.deepEqual(art.slots, {});
+  await assert.rejects(deleteArt({ content, media }, { ...unit, stage: 'model', slot: 'shield' }), { status: 404 });
+  await assert.rejects(deleteArt({ content, media }, { ...unit, stage: 'model', slot: 'x', version: 'v009' }), { status: 404 });
+
+  assert.equal(await deleteArt({ content, media }, unit), null);
+  assert.equal(await readArt(content, unit), null);
+  assert.deepEqual(await listArt(content), []);
+  assert.ok((await readdir(trash)).length >= 4, 'every deletion keeps a copy in the trash');
+  await assert.rejects(deleteArt({ content, media }, unit), { status: 404 });
+});
+
+test('the routes find linked art and delete', async t => {
+  const { content, media } = await roots(t);
+  const call = (...args) => callRoute({ content, media }, ...args);
+  await createArt(content, { ...unit, name: 'Dwarf Infantry' });
+  assert.equal((await call('GET', '/api/art/dwarves/adix', { query: 'name=Dwarf%20Infantry' })).data.unit, 'dwarf-infantry');
+  assert.equal((await call('GET', '/api/art/dwarves/adix')).status, 404);
+  const duplicate = await call('POST', '/api/art', { input: { race: 'dwarves', unit: 'adix', name: 'Dwarf Infantry' } });
+  assert.equal(duplicate.status, 409);
+  assert.deepEqual(duplicate.data.existing, { race: 'dwarves', unit: 'dwarf-infantry' });
+  await addFile({ content, media }, { ...unit, stage: 'concept', slot: 'body', name: 'a.png', data: png });
+  assert.equal((await call('DELETE', '/api/art/dwarves/dwarf-infantry/concept/body/v001')).status, 200);
+  assert.equal((await call('DELETE', '/api/art/dwarves/dwarf-infantry/concept/body')).status, 404);
+  assert.equal((await call('DELETE', '/api/art/dwarves/dwarf-infantry')).status, 200);
+  assert.equal((await call('GET', '/api/art/dwarves/dwarf-infantry')).status, 404);
 });

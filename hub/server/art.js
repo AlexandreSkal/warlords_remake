@@ -3,9 +3,10 @@
 // them in content; videos, models and other large files go to the media root,
 // which stays outside git (owner, 2026-12-22). Versions are never overwritten:
 // approving moves a pointer and a request records a note for the next version.
+// Deleting (T131) moves the files to <media>/.trash, so nothing is erased.
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { link, lstat, mkdir, open, readdir, readFile, realpath, stat, unlink } from 'node:fs/promises';
+import { cp, link, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, stat, unlink } from 'node:fs/promises';
 import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { writeJson } from './files.js';
@@ -83,6 +84,7 @@ export function validateArt(art) {
   }
   for (const field of ['race', 'unit']) if (!idPattern.test(art[field] ?? '')) errors.push(field + ' is not a valid id');
   if (typeof art.name !== 'string' || !art.name) errors.push('name is required');
+  if (art.unitId !== undefined && !idPattern.test(art.unitId ?? '')) errors.push('unitId is not a valid id');
   if (!art.slots || typeof art.slots !== 'object' || Array.isArray(art.slots)) return [...errors, 'slots must be an object'];
   for (const [key, slot] of Object.entries(art.slots)) {
     const [stage, name, extra] = key.split('/');
@@ -165,15 +167,50 @@ function serialized(task) {
   return run;
 }
 
-export async function createArt(content, { race, unit, name }) {
+// Names match when they are equal ignoring case and spacing ("Dwarf Infantry").
+function sameName(a, b) {
+  const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+  return clean(a) !== '' && clean(a) === clean(b);
+}
+
+async function raceArt(content, race) {
+  const units = await realpath(content).then(root => readdir(join(root, 'art', race), { withFileTypes: true })).catch(error => {
+    if (['ENOENT', 'ENOTDIR'].includes(error.code)) return [];
+    throw error;
+  });
+  const found = [];
+  for (const entry of units.filter(item => item.isDirectory() && idPattern.test(item.name))) {
+    const art = await readArt(content, { race, unit: entry.name }).catch(() => null);
+    if (art) found.push(art);
+  }
+  return found;
+}
+
+// Unit pages use catalog ids (adix) while art may use readable ids
+// (dwarf-infantry): match the id, a linked unitId, or the same name.
+export async function findArt(content, { race, unit, name }) {
+  const direct = await readArt(content, { race, unit });
+  if (direct) return direct;
+  const candidates = await raceArt(content, race);
+  return candidates.find(art => art.unitId === unit) ?? candidates.find(art => sameName(art.name, name)) ?? null;
+}
+
+export async function createArt(content, { race, unit, name, unitId }) {
   checkId(race, 'race');
   checkId(unit, 'unit');
+  if (unitId !== undefined && unitId !== null && unitId !== '') checkId(unitId, 'unit id');
   const title = text(name, 'name', { required: true });
   if (title.length > 120) throw fail(400, 'Invalid name.');
   return serialized(async () => {
+    const existing = (await raceArt(content, race)).find(art =>
+      art.unit === unit || sameName(art.name, title) || (unitId && (art.unitId === unitId || art.unit === unitId)));
+    if (existing) {
+      throw Object.assign(fail(409, title + ' already has art at ' + existing.race + '/' + existing.unit + '.'),
+        { existing: { race: existing.race, unit: existing.unit } });
+    }
     const directory = await unitDirectory(content, race, unit, { create: true });
     if (await readManifest(directory)) throw fail(409, 'Art for this unit already exists.');
-    const art = { format: 'warlords-art', version: 1, race, unit, name: title, slots: {} };
+    const art = { format: 'warlords-art', version: 1, race, unit, name: title, ...(unitId ? { unitId } : {}), slots: {} };
     await writeJson(directory, manifestName, art);
     return art;
   });
@@ -285,6 +322,72 @@ export async function requestVersion(content, input) {
     const id = 'r' + String(slot.requests.length + 1).padStart(3, '0');
     slot.requests.push({ id, created: new Date().toISOString(), note, from, closedBy: null });
     slot.status = 'retake';
+  });
+}
+
+// Move a folder (if present) under <media>/.trash/<stamp>-<label>/<store>/.
+async function toTrash(source, trash, store) {
+  const info = await lstat(source).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (!info) return;
+  if (info.isSymbolicLink()) throw fail(400, 'Art folder is not a plain directory.');
+  const target = join(trash, store);
+  await mkdir(trash, { recursive: true });
+  await rename(source, target).catch(async error => {
+    if (error.code !== 'EXDEV') throw error;
+    await cp(source, target, { recursive: true });
+    await rm(source, { recursive: true });
+  });
+}
+
+// Delete a version, a slot (no version) or the whole unit art (no stage).
+// Returns the updated manifest, or null when the unit art itself is gone.
+export async function deleteArt({ content, media }, input) {
+  const { race, unit, stage, slot, version } = input;
+  checkId(race, 'race');
+  checkId(unit, 'unit');
+  if (stage !== undefined) checkSlot(input);
+  if (version !== undefined && !versionPattern.test(version)) throw fail(400, 'Invalid version.');
+  return serialized(async () => {
+    const directory = await unitDirectory(content, race, unit);
+    const art = directory && await readManifest(directory);
+    if (!art) throw fail(404, 'No art for this unit.');
+    const mediaDirectory = await unitDirectory(media, race, unit).catch(error => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    });
+    const label = [race, unit, stage, slot, version].filter(Boolean).join('-');
+    const trash = join(media, '.trash', new Date().toISOString().replace(/[:.]/g, '-') + '-' + randomUUID().slice(0, 8) + '-' + label);
+    const move = async parts => {
+      await toTrash(join(directory, ...parts), trash, 'content');
+      if (mediaDirectory) await toTrash(join(mediaDirectory, ...parts), trash, 'media');
+    };
+    if (stage === undefined) {
+      await move([]);
+      return null;
+    }
+    const key = stage + '/' + slot;
+    const target = art.slots[key];
+    if (!target) throw fail(404, 'Slot not found.');
+    if (version === undefined || (target.versions.length === 1 && target.versions[0].id === version)) {
+      if (version !== undefined && target.versions[0].id !== version) throw fail(404, 'Version not found.');
+      await move([stage, slot]);
+      delete art.slots[key];
+    } else {
+      const index = target.versions.findIndex(entry => entry.id === version);
+      if (index < 0) throw fail(404, 'Version not found.');
+      await move([stage, slot, version]);
+      target.versions.splice(index, 1);
+      if (target.approved === version) {
+        target.approved = null;
+        target.status = 'review';
+      }
+      for (const request of target.requests) if (request.closedBy === version) request.closedBy = null;
+    }
+    await writeJson(directory, manifestName, art);
+    return art;
   });
 }
 
@@ -406,8 +509,12 @@ export async function artRoute(request, response, pathname, searchParams, { body
     } else if (request.method === 'POST' && parts.length === 0) {
       const input = await body(request);
       json(response, 201, await createArt(content, input ?? {}));
+    } else if (request.method === 'DELETE' && [2, 4, 5].includes(parts.length)) {
+      const [race, unit, stage, slot, version] = parts;
+      const art = await deleteArt({ content, media }, { race, unit, stage, slot, version });
+      json(response, 200, art ?? { deleted: race + '/' + unit });
     } else if (request.method === 'GET' && parts.length === 2) {
-      const art = await readArt(content, { race: parts[0], unit: parts[1] });
+      const art = await findArt(content, { race: parts[0], unit: parts[1], name: searchParams.get('name') });
       if (art) json(response, 200, art);
       else json(response, 404, { error: 'No art for this unit.' });
     } else if (request.method === 'POST' && parts.length === 5) {
@@ -436,7 +543,7 @@ export async function artRoute(request, response, pathname, searchParams, { body
     }
   } catch (error) {
     if (!error.status) throw error;
-    json(response, error.status, { error: error.message });
+    json(response, error.status, { error: error.message, ...(error.existing ? { existing: error.existing } : {}) });
   }
   return true;
 }

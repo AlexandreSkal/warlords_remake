@@ -432,7 +432,7 @@
     },
     "animation/walk": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -459,6 +459,70 @@
           "verdict": {
             "result": "pass",
             "reason": "57 frames, clean arms and legs; has root motion"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T01:31:20.746Z",
+          "author": "claude",
+          "note": "Tripo walk with the gear parented to bones",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 201671,
+              "sha256": "bab96d1dd47efb607058aa2a634aff371e75b93c639c03ca0fdc62436ffcba0d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/render_clip.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "gear follows head, hand and forearm"
+          }
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T01:31:20.586Z",
+          "author": "claude",
+          "note": "Approved P2 rigged body with the helmet on head, axe in hand_r and shield on lowerarm_l (preview; T130 moves gear to sockets)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 351203,
+              "sha256": "c4dca5c9bc90d3195cb11a0e823697d2dd387d4b9f7691e8f96a6ba7a2c3c48f"
+            },
+            {
+              "name": "assembled.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9143600,
+              "sha256": "44643c779ec67ad030313f54fd09bec0bddf2a1e6accd4e4d74702ec67f86095"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/assemble_unit.py",
+            "config": "art/pipeline/assembly/dwarf-infantry.json"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "preview: open T-pose hands, shield back still mirrors the front"
           }
         }
       ]
