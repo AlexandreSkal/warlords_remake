@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T132-dwarf-axe-attack
 depends_on: [T130]
 area: [art]
-scope: [art/models/dwarves/**, art/pipeline/**, tasks/T132-dwarf-one-handed-attack.md, PROGRESS.md]
+scope: [art/models/dwarves/**, art/pipeline/**, .mcp.json, AGENTS.md, tasks/T132-dwarf-one-handed-attack.md, PROGRESS.md]
 validation: [unit, manual]
 critics: [critic-gameplay, game-critic]
 max_attempts: 2
