@@ -145,7 +145,7 @@ of its own; it rides on a socket.
 |---|---|---|---|
 | `head_helmet` | `head` | Crown: centre top, just under the outer surface | front −Y, up +Z |
 | `hand_r_weapon` | `hand_r` | Centre of the grip, where the palm closes | haft +Z (head end), blade edge +X |
-| `lowerarm_l_shield` | `lowerarm_l` | Centre of the back of the shield | face −Y, top +Z |
+| `lowerarm_l_shield` | `lowerarm_l` | Centre of the back of the shield | face −Y, top +Z (towards the elbow, so the emblem is upright with the arm down) |
 | `spine_03_back` *(reserved)* | `spine_03` | Centre of the carried item | — |
 | `body_armor` *(reserved)* | skinned, not a socket | Same skeleton as the body | — |
 
@@ -154,9 +154,14 @@ of its own; it rides on a socket.
   (`helmet_t2`), parented to the socket with an **identity** local
   transform. All pieces of a slot share pivot, axes and metres, so swapping
   a tier is only a visibility change.
-- The weapon socket is placed in the Idle pose (arm down): haft forward and
-  up, blade edge forward and down. Placing it in the T-pose turns the haft
-  sideways once the arm drops.
+- A bone lies in the middle of the limb, so a socket on the bone puts the
+  haft through the hand. Place weapon and shield on the posed mesh (T137,
+  `make_hold.py` of the Dwarf Infantry): haft against the palm at the
+  knuckles, fingers and thumb closed round it, the same hand pose keyed in
+  every action; shield back on the bracer, close to the wrist.
+- Slim the haft where the hand holds it if the fingers cannot close (dwarf:
+  4 cm across), and swing the arms out in Idle and Walk so gear clears the
+  body. `verify.py` checks grip, shield seat and gear against body.
 - Helmets: Tripo makes the back of a helmet shallow. Fit each helmet so the
   dome covers the cranium from every side (ray test, smallest scale and
   lift), and check from above and behind, not only from the front.

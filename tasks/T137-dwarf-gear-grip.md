@@ -1,7 +1,7 @@
 ---
 id: T137
 title: Fix the axe grip and the shield position on Dwarf Infantry
-status: todo
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T137-dwarf-gear-grip
@@ -11,10 +11,10 @@ scope: [art/models/dwarves/**, art/pipeline/README.md, content/art/dwarves/dwarf
 validation: [unit, manual]
 critics: [critic-gameplay, game-critic]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Approve the merge, then approve the new versions in the Hub.
 ---
 
 ## Goal
@@ -63,10 +63,36 @@ sits too high and must move further along the forearm.
 
 ## Acceptance checks
 
-- [ ] New checks fail before and pass after; all older checks pass.
-- [ ] Close-ups inspected at full size in Idle, wind-up, hit and recovery.
+- [x] New checks fail before and pass after; all older checks pass.
+- [x] Close-ups inspected at full size in Idle, wind-up, hit and recovery.
 - [ ] Owner approved the new versions in the Hub.
 
 ## Implementer report
 
+- `verify.py` first: 21 of the new checks failed on the old model (haft 17-20 mm
+  into the palm, open fingers, shield at 0.48 of the forearm, up to 56 mm of
+  shield and 30 mm of axe inside the body). Now 143 of 143 pass.
+- `make_hold.py` (new): haft against the palm at the knuckles, fingers and thumb
+  closed joint by joint, one constant hand pose in every action; shield back on
+  the bracer at 0.92 of elbow to wrist, emblem upright. `contact.py` (new) has
+  the measurements used by the build and the checks.
+- Changes beyond the sockets: the wrapped grip of both axes is slimmed to 4 cm
+  across (the fingers could not close on 5 cm); the arms swing out 12° and 10°
+  in Idle and Walk so gear clears the body; the attack wrist bends 29° less in
+  the strike keys, because the haft now starts lower.
+- Found on the way: a hidden cap inside each hand was weighted to the forearm
+  and pierced the hand when the wrist bent. Reweighted, with a check.
+- Inspected: Idle, Walk 15 and 43, Attack 5, 11, 14, 16, tier stills, attack
+  sheet, frames of the Attack and Walk clips.
+- Hub versions in review: `model/assembled` v003 (answers r001),
+  `assembled-t2` v002, `rig/body` v003, `attack` v003, `attack-t2` v003 and
+  `walk` v003 (not in the requirements; the arms moved there too).
+- Checks: Hub unit 183/183, `art-cli.js validate` clean.
+- Limits: the body check tests gear vertices and skips gear within 2 cm of the
+  holding arm. `AttackSlash` and `AttackTripo` are reference clips and are not
+  checked against the body. The left hand has no shield handle to hold.
+- T134 must export this model again after the merge.
+
 ## Review
+
+No independent reviewer ran.

@@ -25,24 +25,24 @@ Y = Vector((0, 1, 0))   # on upperarm_r, negative swings the raised arm out (-X)
 KEYS = {
     1: [],
     # Anticipation: weight shifts, axe lifts, shield comes up a little.
-    5: [('spine_03', Z, -4), ('upperarm_r', X, -45), ('upperarm_r', Y, -8), ('lowerarm_r', X, -45), ('hand_r', X, 10),
+    5: [('spine_03', Z, -4), ('upperarm_r', X, -45), ('upperarm_r', Y, -8), ('lowerarm_r', X, -45), ('hand_r', X, -19),
         ('upperarm_l', X, -5), ('lowerarm_l', X, -8)],
     # Top of the wind-up: elbow high and out from the helmet, axe head cocked
     # back above it.
     11: [('spine_03', Z, -12), ('spine_03', X, -5), ('upperarm_r', X, -150), ('upperarm_r', Y, -18), ('lowerarm_r', X, -30),
-         ('hand_r', X, 40), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
+         ('hand_r', X, 11), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
     # Strike starts: slight drop of the elbow before the snap.
     12: [('spine_03', Z, -10), ('spine_03', X, -3), ('upperarm_r', X, -140), ('upperarm_r', Y, -18), ('lowerarm_r', X, -38),
-         ('hand_r', X, 45), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
+         ('hand_r', X, 16), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
     # Hit: arm forward and down, wrist snapped so the haft extends the arm,
     # torso turned and leaning into the blow.
     14: [('spine_03', Z, 8), ('spine_03', X, 12), ('upperarm_r', X, -55), ('lowerarm_r', X, -5),
-         ('hand_r', X, 75), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
+         ('hand_r', X, 46), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
     # Follow-through: axe keeps going down, then settles.
     16: [('spine_03', Z, 9), ('spine_03', X, 14), ('upperarm_r', X, -35), ('lowerarm_r', X, -5),
-         ('hand_r', X, 80), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
+         ('hand_r', X, 51), ('upperarm_l', X, -6), ('lowerarm_l', X, -10)],
     22: [('spine_03', Z, 3), ('spine_03', X, 5), ('upperarm_r', X, -20), ('lowerarm_r', X, -15),
-         ('hand_r', X, 35), ('upperarm_l', X, -3), ('lowerarm_l', X, -5)],
+         ('hand_r', X, 14), ('upperarm_l', X, -3), ('lowerarm_l', X, -5)],
     29: [],
 }
 

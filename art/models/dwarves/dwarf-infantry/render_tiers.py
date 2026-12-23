@@ -10,6 +10,9 @@ clips:  <out>/<action>-tier<N>.mp4 (720p, 24 fps) for each action in the
 sheet:  <out>/<action>-sheet.png, tier 1: key frames from clips.json (or
         evenly spaced) in the 'side' and 'rts' views, one row each, frame
         number under each cell (ImageMagick montage).
+closeup: <out>/closeup-<action>.png: the right hand (row 1) and the left
+        forearm with the shield (row 2) from four sides, at the frame given
+        as <action>@<frame> (default: first frame). Tier 1.
 chain:  <out>/chain-tier1.mp4: Idle, Attack, Attack, Idle back to back, to
         judge the blend from and to Idle.
 Tier N sets every upgrade track to N. Uses EEVEE; needs ffmpeg for clips.
@@ -182,3 +185,37 @@ if MODE == 'chain':
                     '-crf', '28', '-movflags', '+faststart', target], check=True)
     shutil.rmtree(tmp)
     print('CHAIN', target)
+
+if MODE == 'closeup':
+    scene.render.resolution_x = scene.render.resolution_y = 480
+    set_tier(1)
+    floor.hide_render = True
+    # Light from every side, so the inside of the hand reads too.
+    world.node_tree.nodes['Background'].inputs[1].default_value = 1.6
+    sun.data.energy = 1.5
+    SIDES = {'front': (0, -1, 0.15), 'outer': (-1, 0, 0.15), 'back': (0, 1, 0.15), 'inner': (1, 0, 0.15)}
+    for item in CLIP_ACTIONS:
+        name, _, frame = item.partition('@')
+        use_action(name)
+        scene.frame_set(int(frame) if frame else scene.frame_start)
+        tmp = tempfile.mkdtemp()
+        cells = []
+        for part, bone, scale in (('hand', 'middle_01_r', 0.34), ('shield', 'lowerarm_l', 0.85)):
+            target = (rig.matrix_world @ rig.pose.bones[bone].matrix).translation
+            for side, d in SIDES.items():
+                if part == 'shield' and side in ('outer', 'inner'):  # the left arm mirrors
+                    d = (-d[0], d[1], d[2])
+                cam.location = target + Vector(d).normalized() * 3
+                cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
+                cam.data.ortho_scale = scale
+                # Cut away what stands between the camera and the hand.
+                near = 0.09 if side == 'inner' else 0.22
+                cam.data.clip_start = 3 - near if part == 'hand' else 0.1
+                scene.render.filepath = os.path.join(tmp, f'{part}-{side}.png')
+                bpy.ops.render.render(write_still=True)
+                cells += ['-label', f'{part} {side}', scene.render.filepath]
+        target = os.path.join(OUT, f'closeup-{item.lower().replace("@", "-")}.png')
+        subprocess.run(['montage', *cells, '-tile', '4x2', '-geometry', '+2+2',
+                        '-font', 'DejaVu-Sans', '-pointsize', '18', target], check=True)
+        shutil.rmtree(tmp)
+        print('CLOSEUP', target)
