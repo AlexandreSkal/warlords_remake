@@ -6,6 +6,7 @@ import { emptyPage } from '../components/empty-page.js';
 import { commentButton } from '../components/comments.js';
 import { entitySection, entityColumns, recordFields, appearsIn, changesPanel } from '../components/entity.js';
 import { modelPanel } from '../components/model-panel.js';
+import { artPanel } from '../components/art-panel.js';
 import { referencePanel } from '../components/reference-panel.js';
 import { buildingUrl, raceUrl } from '../urls.js';
 import { balanceSheetPanel } from '../components/balance-sheet.js';
@@ -46,7 +47,7 @@ export default async function render({ race, unit: id }) {
   const owner = data.races.find(record => record.id === race);
   if (entry && !unit) {
     heading(entry.name);
-    main.append(recordCard(catalog, 'units', entry), balanceSheetPanel(race, id));
+    main.append(recordCard(catalog, 'units', entry), artPanel(race, id, entry.name), balanceSheetPanel(race, id));
     return;
   }
   if (!unit) {
@@ -57,7 +58,7 @@ export default async function render({ race, unit: id }) {
       if (owner || catalog) main.append(link('Back to ' + (owner ?? catalog).name, raceUrl(owner ?? catalog)));
       heading(sheet.document.name, sheet.path);
       const card = catalog?.units.find(item => item.code === sheet.document.reference);
-      main.append(card ? recordCard(catalog, 'units', card) : '', balanceSheetPanel(race, id));
+      main.append(card ? recordCard(catalog, 'units', card) : '', artPanel(race, id, sheet.document.name), balanceSheetPanel(race, id));
       return;
     }
   }
@@ -66,7 +67,7 @@ export default async function render({ race, unit: id }) {
     path: 'content/races/' + race + '/units/' + id + '/unit.json', task: 'T018', reference: 'units' });
   heading(unit.name, unit.path, unit.draft);
   if (entry) main.append(recordCard(catalog, 'units', entry));
-  main.append(modelPanel(unit));
+  main.append(modelPanel(unit), artPanel(race, id, unit.name));
   if (owner) main.prepend(link('Back to ' + owner.name, raceUrl(owner)));
   const buildings = data.buildings.filter(record => record.race === race || owner?.sharedBuildings?.includes(record.id));
   const stats = statRows(unit, unit.stats ?? {});

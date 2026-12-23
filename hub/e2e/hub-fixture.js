@@ -60,6 +60,7 @@ export const test = base.extend({
           HUB_CONTENT_DIR: content,
           HUB_TASKS_DIR: tasks,
           HUB_REFERENCE_DIR: join(root, referenceFixture),
+          HUB_ART_MEDIA_DIR: join(root, 'art-media'),
         },
         stdio: ['ignore', 'pipe', 'pipe'],
       });

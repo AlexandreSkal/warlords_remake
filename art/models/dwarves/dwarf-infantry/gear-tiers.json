@@ -1,0 +1,21 @@
+{
+  "unit": "dwarf-infantry",
+  "sockets": {
+    "head_helmet": { "bone": "head" },
+    "hand_r_weapon": { "bone": "hand_r" },
+    "lowerarm_l_shield": { "bone": "lowerarm_l" }
+  },
+  "base": {
+    "lowerarm_l_shield": "shield_t1"
+  },
+  "tracks": {
+    "armor": {
+      "1": { "head_helmet": "helmet_t1" },
+      "2": { "head_helmet": "helmet_t2" }
+    },
+    "weapon": {
+      "1": { "hand_r_weapon": "axe_t1" },
+      "2": { "hand_r_weapon": "axe_t2" }
+    }
+  }
+}
