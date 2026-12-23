@@ -199,7 +199,7 @@ Blender data, a compare dialog (side by side, image wipe, synced
 video frame steps), uploads, approvals and requests, which act on the version
 shown. Unit pages link to it from the Art pipeline panel.
 
-- Sections (T155): Concept, Views, Model, Rig and Animation start closed and
+- Sections (T155): Concept, Views, Model, Rig, Animation and Art steps (T157) start closed and
   are built when opened; Go to the card in Full unit opens the right one. They
   stay as the owner left them until the page is left.
 - Art steps (T155): the checklist at the end of the page

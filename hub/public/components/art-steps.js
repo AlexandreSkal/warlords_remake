@@ -3,9 +3,16 @@ import { standardUrl } from './unit-standard.js';
 
 const labels = { done: 'Done', next: 'Next', redo: 'Redo', todo: 'To do' };
 
+// The title of a large section, which opens and closes it.
+export function sectionToggle(label, summary, { expanded, toggle, controls }) {
+  return el('h2', {}, button([el('span', { 'aria-hidden': 'true' }, expanded ? '▾ ' : '▸ '), label, ' ', el('small', {}, summary)],
+    toggle, { class: 'art-stage-toggle', 'aria-expanded': String(expanded), 'aria-controls': controls }));
+}
+
 // The ten art steps of a unit as a checklist (T155). Only the next step can be
 // marked, once what it needs exists, and only the last one done can be undone.
-export function stepChecklist(progress, setStep) {
+// Closed, only the title with the count shows (T157).
+export function stepChecklist(progress, { expanded, toggle, setStep }) {
   const errorBox = el('div');
   const last = progress.steps.filter(step => step.state === 'done').at(-1);
   const item = step => {
@@ -25,8 +32,9 @@ export function stepChecklist(progress, setStep) {
       ] : null,
       step === last ? button('Undo ' + step.name, () => setStep(step.id, false, errorBox), { class: 'quiet' }) : null);
   };
-  return el('section', { class: 'panel', id: 'art-steps', 'aria-label': 'Art steps', tabindex: '-1' },
-    el('h2', {}, 'Art steps · ' + progress.done + ' of ' + progress.total),
-    el('p', { class: 'muted' }, 'In this order. The rules are in the ', link('Art flow', standardUrl), '.'),
-    el('ol', { class: 'art-steps' }, progress.steps.map(item)), errorBox);
+  return el('section', { class: 'panel art-stage', id: 'art-steps', 'data-stage': 'steps', 'aria-label': 'Art steps', tabindex: '-1' },
+    sectionToggle('Art steps', progress.done + ' of ' + progress.total, { expanded, toggle, controls: 'art-steps-list' }),
+    el('div', { id: 'art-steps-list', ...(expanded ? {} : { hidden: '' }) }, expanded ? [
+      el('p', { class: 'muted' }, 'In this order. The rules are in the ', link('Art flow', standardUrl), '.'),
+      el('ol', { class: 'art-steps' }, progress.steps.map(item)), errorBox] : null));
 }

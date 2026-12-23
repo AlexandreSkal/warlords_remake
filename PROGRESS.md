@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T157 complete (2026-12-23). The Art steps checklist on the unit page starts closed like the other sections; See the steps opens it.
 - T155 complete (2026-12-23). **Art flow**: ten art steps every unit follows (`content/art/unit-standard.json`, `art/pipeline/README.md` section 0). The Hub shows "2 of 10" per unit, a checklist at the end of the unit page and closed sections; agents use `art-cli.js step`. Not reviewed by an independent critic.
 - **3D may start with the Dwarf Infantry**, following the art steps (owner, 2026-12-23). Other units wait for it. Team colour and terrain are still open.
 - T145 in review (2026-12-23): the owner chose the dwarf with the sheepskin hat. `concept/character` v005 (master front without gear, 2048 px) and `concept/option-e1` v002 (game views, axe and shield, battle) wait for approval in the Hub. The hold on 3D is over (T155). Always three options first; Claude may run `codex exec` for images only.

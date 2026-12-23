@@ -6,7 +6,7 @@ import {
   approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, loadArt, loadSteps, markStep, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
-import { stepChecklist } from '../components/art-steps.js';
+import { sectionToggle, stepChecklist } from '../components/art-steps.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
 const shown = new Map(); // card key -> id of the version picked in its dropdown
@@ -358,10 +358,8 @@ function stageSection([stage, label]) {
   const id = 'stage-' + stage;
   const made = keys.filter(key => cardFor(key).entries.length).length;
   return el('section', { class: 'panel art-stage', 'aria-label': label, 'data-stage': stage },
-    el('h2', {}, button([el('span', { 'aria-hidden': 'true' }, expanded ? '▾ ' : '▸ '), label, ' ',
-      el('small', {}, keys.length ? made + (made === 1 ? ' item' : ' items') + (made < keys.length ? ', ' + (keys.length - made) + ' missing' : '') : 'empty')],
-    () => { toggleSection(stage); page.querySelector('[data-stage="' + stage + '"] h2 button').focus(); },
-    { class: 'art-stage-toggle', 'aria-expanded': String(expanded), 'aria-controls': id })),
+    sectionToggle(label, keys.length ? made + (made === 1 ? ' item' : ' items') + (made < keys.length ? ', ' + (keys.length - made) + ' missing' : '') : 'empty',
+      { expanded, toggle: () => toggleFromTitle(stage), controls: id }),
     // Closed sections are not built, so their pictures and videos do not load.
     el('div', { id, ...(expanded ? {} : { hidden: '' }) }, expanded ? [
       keys.length ? el('div', { class: 'art-slots' }, keys.map(itemCard))
@@ -370,14 +368,24 @@ function stageSection([stage, label]) {
         el('summary', {}, 'Add a slot'), addSlotForm(stage, label))] : null));
 }
 
+const stepSection = () => stepChecklist(steps, { expanded: open.has('steps'), toggle: () => toggleFromTitle('steps'), setStep });
+
+// The section is redrawn, so the focus goes back to its title.
+function toggleFromTitle(stage) {
+  toggleSection(stage);
+  page.querySelector('[data-stage="' + stage + '"] h2 button').focus();
+}
+
 function toggleSection(stage, expand = !open.has(stage)) {
   if (expand === open.has(stage)) return;
   if (expand) open.add(stage);
   else open.delete(stage);
-  page.querySelector('[data-stage="' + stage + '"]').replaceWith(stageSection(stages.find(([id]) => id === stage)));
+  page.querySelector('[data-stage="' + stage + '"]')?.replaceWith(
+    stage === 'steps' ? stepSection() : stageSection(stages.find(([id]) => id === stage)));
 }
 
 function showChecklist(scroll) {
+  toggleSection('steps', true);
   const target = page.querySelector('#art-steps');
   target.focus({ preventScroll: true });
   if (scroll) target.scrollIntoView({ block: 'start' });
@@ -388,7 +396,7 @@ async function setStep(step, done, errorBox) {
   try {
     steps = await markStep(art, step, done);
     page.querySelector('.art-full').replaceWith(fullUnit());
-    page.querySelector('#art-steps').replaceWith(stepChecklist(steps, setStep));
+    page.querySelector('#art-steps').replaceWith(stepSection());
     showChecklist(false);
   } catch (error) {
     errorBox.replaceChildren(status(error.message));
@@ -397,11 +405,11 @@ async function setStep(step, done, errorBox) {
 
 function draw() {
   const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
-  const all = expand => () => stages.forEach(([stage]) => toggleSection(stage, expand));
+  const all = expand => () => [...stages.map(([stage]) => stage), 'steps'].forEach(stage => toggleSection(stage, expand));
   page.replaceChildren(fullUnit(),
     el('div', { class: 'actions art-stage-tools' }, button('Open all', all(true), { class: 'quiet' }), button('Close all', all(false), { class: 'quiet' })),
     ...stages.map(stageSection),
-    steps ? stepChecklist(steps, setStep) : '');
+    steps ? stepSection() : '');
   if (focused) page.querySelector('article[aria-label="' + focused + '"] button')?.focus();
 }
 

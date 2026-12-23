@@ -2,7 +2,7 @@ import { expect, test } from './hub-fixture.js';
 import { newArt, send } from './art-helpers.js';
 
 const unitPage = '/production/art/rangers/scout';
-const sections = ['Concept', 'Views', 'Model', 'Rig', 'Animation'];
+const sections = ['Concept', 'Views', 'Model', 'Rig', 'Animation', 'Art steps'];
 
 test('the large sections start closed and Go to the card opens the right one', async ({ page }) => {
   await page.goto(unitPage);
@@ -11,6 +11,8 @@ test('the large sections start closed and Go to the card opens the right one', a
     await expect(page.getByRole('region', { name, exact: true }).getByRole('button', { name })).toHaveAttribute('aria-expanded', 'false');
   }
   await expect(page.getByRole('article')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Art steps' })).toContainText('0 of 10');
+  await expect(page.getByRole('region', { name: 'Art steps' }).getByRole('listitem')).toHaveCount(0);
 
   const model = page.getByRole('region', { name: 'Model', exact: true });
   await model.getByRole('button', { name: 'Model' }).press('Enter');
@@ -55,6 +57,7 @@ test('the checklist closes the page, marks steps in order and undoes them; the o
   await expect(full).toContainText('0 of 10 art steps · Next: Three options');
   await full.getByRole('button', { name: 'See the steps' }).click();
   await expect(checklist).toBeFocused();
+  await expect(items).toHaveCount(10);
   await checklist.getByRole('button', { name: 'Mark Three options as done' }).click();
   await expect(checklist).toContainText('1 of 10');
   await expect(items.first()).toContainText('Done');
@@ -65,6 +68,7 @@ test('the checklist closes the page, marks steps in order and undoes them; the o
   await expect(page.getByRole('row', { name: /Steps B/ })).toContainText('Next: Concept');
 
   await page.goto('/production/art/rangers/steps-b');
+  await checklist.getByRole('button', { name: /^Art steps/ }).click();
   await checklist.getByRole('button', { name: 'Undo Three options' }).click();
   await expect(checklist).toContainText('0 of 10');
 });
@@ -82,6 +86,7 @@ test('an upload in a card updates what the next step needs', async ({ page }) =>
 test('a phone shows the checklist without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto(unitPage);
-  await expect(page.getByRole('region', { name: 'Art steps' })).toBeVisible();
+  await page.getByRole('button', { name: 'See the steps' }).click();
+  await expect(page.getByRole('region', { name: 'Art steps' }).getByRole('listitem')).toHaveCount(10);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
