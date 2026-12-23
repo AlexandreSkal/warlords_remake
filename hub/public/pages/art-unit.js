@@ -326,6 +326,9 @@ function fullUnit() {
     })) : null);
 }
 
+// Concepts of the whole unit (the character, or option-a to choose from) are not parts to model.
+const wholeUnit = /^concept\/(character|option-[a-z0-9]+)$/;
+
 const byItem = (a, b) => b.endsWith('/body') - a.endsWith('/body') || a.localeCompare(b);
 
 // The items of a stage, body first. Views and Model also list the concept
@@ -334,12 +337,12 @@ function stageItems(stage) {
   const slots = Object.keys(art.slots);
   const items = slots.filter(key => key.startsWith(stage + '/'));
   if (stage === 'views' || stage === 'model') {
-    items.push(...slots.filter(key => key.startsWith('concept/')).map(key => stage + '/' + key.split('/')[1]));
+    items.push(...slots.filter(key => key.startsWith('concept/') && !wholeUnit.test(key)).map(key => stage + '/' + key.split('/')[1]));
   }
   // A tier whose tier-1 item does not exist keeps its own card.
   const known = new Set(items);
   const owner = key => { const base = variantPattern.exec(key)?.[1]; return known.has(base) ? base : key; };
-  return [...new Set(items.map(owner))].filter(key => !unitItems.includes(key) && !key.endsWith('/character')).sort(byItem);
+  return [...new Set(items.map(owner))].filter(key => !unitItems.includes(key)).sort(byItem);
 }
 
 function draw() {

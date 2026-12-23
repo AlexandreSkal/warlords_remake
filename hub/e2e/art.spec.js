@@ -126,6 +126,7 @@ test('views show every picture, and items without views or model keep a place to
   await newArt(page, 'mason', 'Mason');
   await send(page, 'mason', 'concept/body');
   await send(page, 'mason', 'concept/shield');
+  await send(page, 'mason', 'concept/option-a');
   for (const name of ['front.png', 'back.png', 'left.png', 'right.png', 'top.png']) {
     await send(page, 'mason', 'views/body', { name, ...(name === 'front.png' ? {} : { version: 'v001' }) });
   }

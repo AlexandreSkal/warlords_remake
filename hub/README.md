@@ -198,7 +198,8 @@ shown. Unit pages link to it from the Art pipeline panel.
   `<item>-tripo` (Tripo take) join the card of `<item>`. Any other name, such
   as `attack-leap`, is an item with its own card.
 - Views cards show every picture. Views and Model list each concept item, with
-  "Not made yet." when it has nothing there.
+  "Not made yet." when it has nothing there. `concept/character` and
+  `concept/option-<x>` show the whole unit, so they get no such place.
 
 - Manifests: `content/art/<race>/<unit>/art.json` (`warlords-art` v1).
   Versions never overwrite older ones; approving moves a pointer.
