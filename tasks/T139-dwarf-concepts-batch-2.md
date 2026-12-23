@@ -1,7 +1,7 @@
 ---
 id: T139
 title: Dwarf Lord, Dwarven Smith and Dwarf Runner character concepts
-status: in-progress
+status: review
 implementer: codex
 reviewer: codex
 branch: claude/T139-dwarf-concepts-2
@@ -66,5 +66,11 @@ say which of the two is missing.
 
 Next, once a generator is available: Smith v002, Runner v001, then Titan,
 Griffon, Ballista and Battering Ram, each with its own flow.
+
+### Codex continuation (2026-12-23)
+
+- Before: missing Runner and 200 px Smith. Added character-front.png and art.json entries for Runner v001 and Smith v002 with attached references. No code changes.
+- Compared with Crossbow and Lord. Both resized to 2048 square with white margins and about 83% fill. Smith soft_fail preserves the preview’s extra blue sash. Both await owner review.
+- Art validation: 8 units, no problems. Hub: 183 unit and 151 browser tests passed. Content validation: no errors, unrecognised art file warnings.
 
 ## Review

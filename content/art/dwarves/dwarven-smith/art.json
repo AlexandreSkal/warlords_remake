@@ -41,6 +41,34 @@
             "result": "soft_fail",
             "reason": "design is good and on style, but the file is a 200 px preview; needs the full resolution version before any 3D work"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T03:27:01.947Z",
+          "author": "codex",
+          "note": "Generated with attached references, resized and padded to 2048 square.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2512950,
+              "sha256": "cef90d7aaca13aa35b175e844c49bf5c14f75e8f29bcd5321860543b684e31c7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen",
+            "references": [
+              "dwarven-smith character v001",
+              "dwarf-crossbow character v002"
+            ],
+            "prompt": "Restore reference 1 dwarf smith preview at high detail, preserve exact design pose and colors, brass goggles on cap, blue shoulder cape, leather tool apron, square sledgehammer. Match reference 2 material rendering only. Strict front full body, centered 80% height, 2048x2048 square pure white background, no shadow, text, runes or border."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the preview, including a second blue region at the waist beyond the shoulder cape."
+          }
         }
       ]
     }
