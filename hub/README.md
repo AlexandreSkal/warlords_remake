@@ -184,6 +184,10 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 
 ## Art pipeline
 
+`/production/unit-standard` (T153) shows the steps every unit follows and what
+each unit in Unreal misses (`content/art/unit-standard.json` against
+`unreal-units.json`); Home and the art pages repeat the warning.
+
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation). `/production/art/<race>/<unit>`
 shows one card per item (for example `concept/body`, `concept/helmet`,

@@ -4,6 +4,32 @@ Standard for every Warlords unit (T128, 2026-12-22). Research sources are at
 the end; items marked *(uncertain)* have no primary source and must be
 confirmed by our own pilots (see `pilot-dwarf-infantry.md`).
 
+## 0. The unit standard (rule)
+
+Owner, 2026-12-23: every unit that enters the game follows these steps, in
+order. The rule and its limits live in `content/art/unit-standard.json`
+(shown in the Hub at `/production/unit-standard`); where this file says
+something else, the standard wins.
+
+1. **Concept** approved by the owner in the Hub.
+2. **Tripo** in high detail: only the source of the detail, never in the game.
+3. **Light model**: a low poly version of the same shape.
+4. **Blender**: bake the detail into the texture; join body and gear into one
+   mesh with one material (one mesh per gear tier); shared skeleton without
+   fingers; walk clips in place. Name the armature object `Armature`: with any
+   other name Unreal adds it as an extra bone above `root`, the root lock
+   holds the wrong bone, and the unit walks ahead and jumps back (T146).
+5. **Unreal**: at least three versions by distance; reuse skeleton and clips.
+6. **Check**: `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
+   in the project that has the unit, then commit
+   `content/art/unreal-units.json` with the unit. Add the unit to `art` in the
+   standard, or the Hub reports it as unknown.
+
+The Hub warns on Home, on the art pages and on `/production/unit-standard`
+about each unit that skipped a step and says which one. Do not raise a limit
+to silence a warning; that is the owner's decision. Heroes may keep loose gear
+and more detail; their limits come with the first hero.
+
 ## 1. Stages and versions
 
 Each unit moves through fixed **stages**. Every stage holds numbered,

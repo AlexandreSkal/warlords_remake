@@ -1,0 +1,33 @@
+{
+  "format": "warlords-unreal-units",
+  "version": 1,
+  "audited": "2026-12-23T23:12:42Z",
+  "units": [
+    {
+      "blueprint": "/Game/Warlords/DwarfInfantry/BP_DwarfUnit",
+      "name": "BP_DwarfUnit",
+      "meshes": 4,
+      "materials": 4,
+      "bones": 88,
+      "topBone": "DwarfRig",
+      "triangles": 25227,
+      "vertices": 35656,
+      "farVertices": 35656,
+      "versions": 1,
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Skeleton2/BP_SkeletonUnit",
+      "name": "BP_SkeletonUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 87,
+      "topBone": "root",
+      "triangles": 79936,
+      "vertices": 72323,
+      "farVertices": 3134,
+      "versions": 4,
+      "movingClips": []
+    }
+  ]
+}

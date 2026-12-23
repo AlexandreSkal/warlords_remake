@@ -222,6 +222,8 @@ main figure { margin: 0; }
 .layout-region-card:focus { outline: 2px solid var(--accent); }
 .layout-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1rem; }
 .layout-shot { display: block; width: 100%; height: auto; }
+.standard-warning { border-color: #ffad9f; }
+
 /* Unit art pipeline (T129). */
 .art-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .8rem; }
 .art-slot { border: 1px solid var(--border); border-radius: .45rem; padding: .8rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; align-content: start; }

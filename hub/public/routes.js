@@ -68,6 +68,7 @@ export const routes = [
   ['art', /^\/production\/art\/?$/],
   ['art-unit', /^\/production\/art\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/?$/],
   ['art-tree', /^\/production\/art\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/tree\/?$/],
+  ['unit-standard', /^\/production\/unit-standard\/?$/],
   ['pending-changes', /^\/production\/changes\/?$/],
   ['edit-record', /^\/edit\/(?<folder>balance\/units|mechanics|attributes)\/(?<id>[a-z0-9]+(?:-[a-z0-9]+)*)\/?$/],
   ['guide', /^\/guide(?:\/(?<article>[a-z0-9-]+))?\/?$/],

@@ -46,6 +46,12 @@ never clash with unit stats (`combat`, `speed`).
    and commits them. Hub Update runs never commit.
 7. Never put secrets, tokens or passwords in content files.
 
+## Unit standard (`art/unit-standard.json`, `art/unreal-units.json`)
+
+The rule for every unit in the game, and what Unreal really has. The second
+file is written only by `art/pipeline/tools/ue_unit_audit.py`; never edit it by
+hand. Limits change only when the owner decides.
+
 ## Unit art (`art/<race>/<unit>/art.json`)
 
 The art pipeline manifests (`warlords-art`, version 1) are written only by

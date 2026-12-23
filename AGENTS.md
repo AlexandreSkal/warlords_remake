@@ -126,6 +126,12 @@ day/night, grid, elevation.
   Advance simulation during mouse clicks and verify the resulting
   structure, unit or level. Extend both paths for every new action.
 
+- Every unit in the game follows the unit standard (owner, 2026-12-23):
+  steps and limits in `content/art/unit-standard.json`, how-to in
+  `art/pipeline/README.md` section 0. After importing or changing a unit in
+  Unreal, run `art/pipeline/tools/ue_unit_audit.py` and commit
+  `content/art/unreal-units.json`; the Hub warns about units out of it.
+
 - Do not read or move `.env` or other secret files. Never store passwords or
   tokens in the repository or in files.
 - WBC2 is the working reference (owner, 2026-12-09): its names, art,
