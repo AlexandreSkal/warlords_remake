@@ -1252,6 +1252,165 @@
           }
         }
       ]
+    },
+    "views/axe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:00:49.091Z",
+          "author": "claude",
+          "note": "Rendered from the current tier-1 model axe-hd31 (T147); not used as input for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 39191,
+              "sha256": "77f62013662b8515b38512a2153ca107702bdaf81654ea536bd824bc2b3ea4bd"
+            },
+            {
+              "name": "left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 29392,
+              "sha256": "330aba9f7aee39910ad755f65725f5eb05a0062fe5373f7d099ef2df5da5a663"
+            },
+            {
+              "name": "back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 37924,
+              "sha256": "9476717f50956ce138618ad0c6c0a08d3592f1de13a4bf5950e200e6c58e45f8"
+            },
+            {
+              "name": "right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 30421,
+              "sha256": "c328cb8e0c40e6609a4690047d9322287256edf6504359bec0f34c2b194abc5b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/render_views.py",
+            "source": "axe-hd31.glb"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "four views of one mesh, inspected"
+          }
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:00:49.421Z",
+          "author": "claude",
+          "note": "Rendered from the current tier-1 model helmet-hd31 (T147); not used as input for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 58597,
+              "sha256": "1b7bc5ecbb6d0b200bf7a5b202c0da16c14cc37d89b4ca479ddbc9c2e85a1cbf"
+            },
+            {
+              "name": "left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 55236,
+              "sha256": "e52e2009691665bce2065bfa1bc56a8bd6522ba311d09e135a7aa1324fc3d5db"
+            },
+            {
+              "name": "back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 51835,
+              "sha256": "1b08aebc5a464685be391636b126559db9b87bd445a3cc67dcd6d6f60b1ad7ed"
+            },
+            {
+              "name": "right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 57194,
+              "sha256": "72f1d64d3dbd24747dd96e5fe66d1927a4344e3558f7a20b53551f462a798db7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/render_views.py",
+            "source": "helmet-hd31.glb"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "four views of one mesh, inspected"
+          }
+        }
+      ]
+    },
+    "views/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:00:49.766Z",
+          "author": "claude",
+          "note": "Rendered from the current tier-1 model shield-hd31 (T147); not used as input for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 122061,
+              "sha256": "ec6ddd5bd87d26f2e256e0c59c326b41aa2c0b31baca3c00fb1d1c423d86bd67"
+            },
+            {
+              "name": "left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 27975,
+              "sha256": "ee69623525cac5646990f672a312660114a070abab0449cc004e2c80181a0232"
+            },
+            {
+              "name": "back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 99037,
+              "sha256": "8b83a3ed16eadd576fbc9c7b809561819a49796b1e78336aaf886d37ace0f1ef"
+            },
+            {
+              "name": "right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 28423,
+              "sha256": "706526345f975a1180135252cf4d77519569b0f6c92059cc5f4756a9105ade2a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/render_views.py",
+            "source": "shield-hd31.glb"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "the back repeats the front with the emblem and has no grip or straps"
+          }
+        }
+      ]
     }
   }
 }

@@ -3,6 +3,25 @@ import { expect, test } from './hub-fixture.js';
 const png = color => Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 
+// Creates unit art and leaves the page open on it.
+async function newArt(page, unit, name) {
+  await page.goto('/production/art');
+  const form = page.getByRole('form', { name: 'New unit art' });
+  await form.getByLabel('Race').fill('rangers');
+  await form.getByLabel('Unit id').fill(unit);
+  await form.getByLabel('Name').fill(name);
+  await form.getByRole('button', { name: 'Create' }).click();
+  await expect(page).toHaveURL(new RegExp('/production/art/rangers/' + unit + '$'));
+}
+
+async function send(page, unit, key, query = {}) {
+  await page.evaluate(async ([path, data]) => {
+    const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+    const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes });
+    if (!response.ok) throw new Error(await response.text());
+  }, ['/api/art/rangers/' + unit + '/' + key + '/files?' + new URLSearchParams({ name: 'a.png', ...query }), png().toString('base64')]);
+}
+
 test('the overview lists unit art with progress and links to the unit page', async ({ page }) => {
   await page.goto('/production/art');
   await expect(page.getByRole('heading', { level: 1, name: 'Art pipeline' })).toBeVisible();
@@ -16,13 +35,14 @@ test('the overview lists unit art with progress and links to the unit page', asy
   await expect(page.getByRole('heading', { level: 1, name: 'Scout · Art' })).toBeVisible();
 });
 
-test('a slot shows its approved version, the newer one waiting and the history', async ({ page }) => {
+test('a card shows the latest version, says which is approved and keeps the history', async ({ page }) => {
   await page.goto('/production/art/rangers/scout');
   const slot = page.getByRole('article', { name: 'concept/body' });
   await expect(slot.getByText('Status: review')).toBeVisible();
-  await expect(slot.getByRole('img', { name: 'body v001' })).toBeVisible();
-  await expect(slot.getByText('v001 · Approved')).toBeVisible();
-  await expect(slot.getByText('v002 is waiting for review.')).toBeVisible();
+  await expect(slot.getByRole('img', { name: 'body v002' })).toBeVisible();
+  await expect(slot.getByRole('img')).toHaveCount(1);
+  await expect(slot.getByText('v002 is waiting for review. Approved: v001.')).toBeVisible();
+  await expect(slot.getByRole('button', { name: 'Approve v002' })).toBeVisible();
   await expect(slot.getByRole('form', { name: 'Request a new version of concept/body' })).toBeHidden();
   await expect(slot.getByRole('form', { name: 'Upload a new version of concept/body' })).toBeHidden();
   await slot.getByRole('button', { name: 'Request new version' }).click();
@@ -37,37 +57,96 @@ test('a slot shows its approved version, the newer one waiting and the history',
   await expect(history.getByRole('listitem').first()).toContainText('from v001');
   await expect(history.getByRole('listitem').last()).toContainText('v001 · Approved');
   await expect(slot.getByText('Wider shoulders · done in v002')).toBeVisible();
-  await history.getByRole('button', { name: 'Show v002' }).click();
-  await expect(slot.getByRole('img', { name: 'body v002' })).toBeVisible();
-  await expect(slot.getByRole('heading', { level: 4, name: 'v002 · Latest' })).toBeVisible();
+  await history.getByRole('button', { name: 'Show v001' }).click();
+  await expect(slot.getByRole('img', { name: 'body v001' })).toBeVisible();
+  await expect(slot.getByLabel('Version', { exact: true })).toHaveValue('v001');
 });
 
-test('a version waiting for review shows beside the approved one until it is approved', async ({ page }) => {
+test('the version dropdown changes the card, by keyboard too, and leaves the others alone', async ({ page }) => {
   await page.goto('/production/art/rangers/scout');
   const slot = page.getByRole('article', { name: 'concept/body' });
-  const approved = slot.getByRole('figure', { name: 'Approved v001' });
-  const waiting = slot.getByRole('figure', { name: 'Waiting for review v002' });
-  await expect(approved.getByRole('img', { name: 'body v001' })).toBeVisible();
-  await expect(waiting.getByRole('img', { name: 'body v002' })).toBeVisible();
-  await expect(waiting.getByText('soft_fail: hands slightly cut')).toBeVisible();
-  await expect(approved.getByRole('button', { name: /Approve/ })).toHaveCount(0);
-  const [left, right] = [await approved.boundingBox(), await waiting.boundingBox()];
-  expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
-  expect(Math.abs(right.y - left.y)).toBeLessThan(2);
+  const model = page.getByRole('article', { name: 'model/body' });
+  await model.getByRole('button', { name: 'Open 3D view' }).click();
+  await expect(model.getByLabel('Interactive 3D model')).toBeVisible();
+  const picker = slot.getByLabel('Version', { exact: true });
+  await expect(picker).toHaveValue('v002');
+  await expect(picker.locator('option')).toHaveText(['v002 · Latest', 'v001 · Approved']);
+  await picker.focus();
+  await picker.press('ArrowDown');
+  await expect(slot.getByRole('img', { name: 'body v001' })).toBeVisible();
+  await expect(slot.getByRole('img', { name: 'body v002' })).toHaveCount(0);
+  await expect(slot.getByRole('button', { name: /^Approve/ })).toHaveCount(0);
+  await expect(slot.getByLabel('Version', { exact: true })).toBeFocused();
+  await expect(model.getByLabel('Interactive 3D model')).toBeVisible();
+  // One version leaves nothing to pick.
+  await expect(model.getByLabel('Version', { exact: true })).toHaveCount(0);
+  await expect(model.getByText('v001 · Approved')).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 800 });
-  await expect.poll(async () => (await waiting.boundingBox()).y - (await approved.boundingBox()).y).toBeGreaterThan(100);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-
-  // History can still show one version alone, and bring the pair back.
-  await slot.getByRole('button', { name: 'History (2)' }).click();
-  await slot.getByRole('button', { name: 'Show v002' }).click();
-  await expect(slot.getByRole('figure')).toHaveCount(0);
-  await slot.getByRole('button', { name: 'Show v001' }).click();
-  await expect(waiting).toBeVisible();
 });
 
-test('a newer version that failed its own check is not put beside the approved one', async ({ page }) => {
+test('gear tiers share one card, its dropdown, history and compare; another attack keeps its own card', async ({ page }) => {
+  await newArt(page, 'smith', 'Smith');
+  for (const key of ['concept/axe', 'concept/axe', 'concept/axe-t2', 'concept/battle-axe', 'animation/attack', 'animation/attack-tripo', 'animation/attack-leap']) {
+    await send(page, 'smith', key);
+  }
+  await page.reload();
+  const concept = page.getByRole('region', { name: 'Concept', exact: true });
+  await expect(concept.getByRole('article')).toHaveCount(2);
+  const axe = page.getByRole('article', { name: 'concept/axe', exact: true });
+  await expect(axe.getByRole('img', { name: 'axe v002' })).toBeVisible();
+  const picker = axe.getByLabel('Version', { exact: true });
+  await expect(picker.locator('optgroup[label="Tier 1"] option')).toHaveCount(2);
+  await expect(picker.locator('optgroup[label="Tier 2"] option')).toHaveCount(1);
+  await axe.getByRole('button', { name: 'History (3)' }).click();
+  await expect(axe.getByRole('listitem').filter({ hasText: 'Tier 2 · v001' })).toHaveCount(1);
+
+  await axe.getByRole('button', { name: 'Compare' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Compare concept/axe' });
+  await dialog.getByLabel('Right').selectOption('t2-v001');
+  await expect(dialog.getByRole('img', { name: 'Right Tier 2 · v001' })).toHaveAttribute('src', '/art-media/rangers/smith/concept/axe-t2/v001/a.png');
+  await dialog.getByRole('button', { name: 'Close' }).click();
+
+  // Approving acts on the tier on screen.
+  await picker.selectOption('t2-v001');
+  await axe.getByRole('button', { name: 'Approve Tier 2 · v001' }).first().click();
+  await expect(axe.getByText('Status: approved')).toBeVisible();
+  await axe.getByLabel('Version', { exact: true }).selectOption('v002');
+  await expect(axe.getByText('Status: review')).toBeVisible();
+
+  const animation = page.getByRole('region', { name: 'Animation', exact: true });
+  await expect(animation.getByRole('article')).toHaveCount(2);
+  await expect(animation.getByRole('article', { name: 'animation/attack', exact: true })
+    .locator('optgroup[label="Tripo take"]')).toHaveCount(1);
+  await expect(animation.getByRole('article', { name: 'animation/attack-leap' })).toBeVisible();
+});
+
+test('views show every picture, and items without views or model keep a place to add them', async ({ page }) => {
+  await newArt(page, 'mason', 'Mason');
+  await send(page, 'mason', 'concept/body');
+  await send(page, 'mason', 'concept/shield');
+  for (const name of ['front.png', 'back.png', 'left.png', 'right.png', 'top.png']) {
+    await send(page, 'mason', 'views/body', { name, ...(name === 'front.png' ? {} : { version: 'v001' }) });
+  }
+  await page.reload();
+  const views = page.getByRole('region', { name: 'Views', exact: true });
+  await expect(views.getByRole('article')).toHaveCount(2);
+  const body = views.getByRole('article', { name: 'views/body' });
+  await expect(body.getByRole('img')).toHaveCount(5);
+  await expect(body.getByRole('img', { name: 'body v001 back' })).toBeVisible();
+  const shield = views.getByRole('article', { name: 'views/shield' });
+  await expect(shield.getByText('Not made yet.')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Model', exact: true }).getByRole('article', { name: 'model/shield' })).toBeVisible();
+  await shield.getByText('Upload the first version').click();
+  const upload = shield.getByRole('form', { name: 'Upload a new version of views/shield' });
+  await upload.getByLabel('File').setInputFiles({ name: 'front.png', mimeType: 'image/png', buffer: png() });
+  await upload.getByRole('button', { name: 'Upload' }).click();
+  await expect(shield.getByRole('img', { name: 'shield v001' })).toBeVisible();
+  await expect(shield.getByRole('button', { name: 'Approve v001' })).toBeVisible();
+});
+
+test('a newer version that failed its own check is not the one shown', async ({ page }) => {
   await page.route('**/api/art/rangers/scout', async route => {
     const response = await route.fetch();
     const art = await response.json();
@@ -77,43 +156,28 @@ test('a newer version that failed its own check is not put beside the approved o
   await page.goto('/production/art/rangers/scout');
   const slot = page.getByRole('article', { name: 'concept/body' });
   await expect(slot.getByRole('img', { name: 'body v001' })).toBeVisible();
-  await expect(slot.getByText('v002 failed its own check and is only in History.')).toBeVisible();
-  await expect(slot.getByRole('figure')).toHaveCount(0);
+  await slot.getByLabel('Version', { exact: true }).selectOption('v002');
+  await expect(slot.getByText('v002 failed its own check. Approved: v001.')).toBeVisible();
   await expect(slot.getByRole('button', { name: 'Approve v002' })).toHaveCount(0);
 });
 
-test('the full unit shows the assembled model waiting for review; approving it leaves one version', async ({ page }) => {
-  await page.goto('/production/art');
-  const create = page.getByRole('form', { name: 'New unit art' });
-  await create.getByLabel('Race').fill('rangers');
-  await create.getByLabel('Unit id').fill('warden');
-  await create.getByLabel('Name').fill('Warden');
-  await create.getByRole('button', { name: 'Create' }).click();
-  await expect(page).toHaveURL(/\/production\/art\/rangers\/warden$/);
-  const send = () => page.evaluate(async data => {
-    const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
-    const query = new URLSearchParams({ name: 'model.png' });
-    const response = await fetch('/api/art/rangers/warden/model/assembled/files?' + query, {
-      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes });
-    if (!response.ok) throw new Error(await response.text());
-  }, png().toString('base64'));
-  await send();
-  await page.reload();
-  const slot = page.getByRole('article', { name: 'model/assembled' });
-  await slot.getByRole('button', { name: 'Approve v001' }).click();
+test('the full unit holds the assembled model once, and approving works there', async ({ page }) => {
+  await newArt(page, 'warden', 'Warden');
   const full = page.getByRole('region', { name: 'Full unit' });
-  await expect(full.getByText('Assembled model · v001 · Approved')).toBeVisible();
-  await send();
+  await expect(full.getByText('No assembled model or character concept yet.')).toBeVisible();
+  await send(page, 'warden', 'model/assembled');
+  await send(page, 'warden', 'model/assembled');
+  await send(page, 'warden', 'model/assembled-t2');
+  await send(page, 'warden', 'concept/character');
   await page.reload();
-  await expect(full.getByText('Assembled model · v001 · Approved')).toBeVisible();
-  await expect(full.getByText('Assembled model · v002 · Waiting for review')).toBeVisible();
-  await expect(full.getByRole('img', { name: 'Assembled model waiting for review' }))
-    .toHaveAttribute('src', '/art-media/rangers/warden/model/assembled/v002/model.png');
+  await expect(full.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article', { name: 'model/assembled' })).toHaveCount(1);
+  const slot = full.getByRole('article', { name: 'model/assembled' });
+  await expect(slot.getByRole('img')).toHaveCount(1);
+  await expect(slot.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/warden/model/assembled/v002/a.png');
   await slot.getByRole('button', { name: 'Approve v002' }).click();
-  await expect(slot.getByText('v002 · Approved')).toBeVisible();
-  await expect(slot.getByRole('figure')).toHaveCount(0);
-  await expect(full.getByText('Assembled model · v002 · Approved')).toBeVisible();
-  await expect(full.getByText(/Waiting for review/)).toHaveCount(0);
+  await expect(slot.getByText('Status: approved')).toBeVisible();
+  await expect(slot.getByText(/waiting for review/)).toHaveCount(0);
 });
 
 test('two image versions compare side by side and with a wipe', async ({ page }) => {
@@ -183,8 +247,7 @@ test('the owner creates unit art, uploads, approves and requests a new version',
   await upload.getByLabel('File').setInputFiles({ name: 'helmet.png', mimeType: 'image/png', buffer: png() });
   await upload.getByRole('button', { name: 'Upload' }).click();
   await expect(slot.getByText('Add cheek guards · done in v002')).toBeVisible();
-  await expect(slot.getByText('v002 is waiting for review.')).toBeVisible();
-  await expect(slot.getByText('v001 · Approved')).toBeVisible();
+  await expect(slot.getByText('v002 is waiting for review. Approved: v001.')).toBeVisible();
 
   await page.goto('/production/art');
   await expect(page.getByRole('row', { name: /^Sentinel/ }).getByRole('cell', { name: 'concept 1/1' })).toBeVisible();
@@ -230,9 +293,11 @@ test('the full unit shows the assembled model and compares it with the WBC2 orig
   await page.goto('/production/art/rangers/moss-sentinel');
   const full = page.getByRole('region', { name: 'Full unit' });
   await expect(full.getByRole('img', { name: 'WBC2 original' })).toHaveAttribute('src', '/reference-assets/icons/units/sentinel.png');
-  await expect(full.getByRole('img', { name: 'Assembled model', exact: true })).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled/v001/assembled.png');
-  await expect(full.getByRole('img', { name: 'Assembled model · t2' })).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled-t2/v001/tier2.png');
-  await expect(full.getByText('Assembled model · t2 · v001')).toBeVisible();
+  const assembled = full.getByRole('article', { name: 'model/assembled' });
+  await expect(assembled.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled/v001/assembled.png');
+  await assembled.getByLabel('Version', { exact: true }).selectOption('t2-v001');
+  await expect(assembled.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled-t2/v001/tier2.png');
+  await assembled.getByLabel('Version', { exact: true }).selectOption('v001');
   await full.getByRole('button', { name: 'Open 3D view' }).click();
   await expect(full.getByLabel('Interactive 3D model')).toBeVisible();
   await full.getByRole('button', { name: 'Compare with WBC2' }).click();

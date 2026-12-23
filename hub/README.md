@@ -186,13 +186,19 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation). `/production/art/<race>/<unit>`
-shows one card per slot (for example `concept/body`, `concept/helmet`,
-`model/body`, `animation/walk`) with the approved version, its verdict,
-Tripo or Blender data, the history, a compare dialog (side by side, image
-wipe, synced video frame steps), uploads, approvals and requests. A newer
-version waiting for review shows beside the approved one, here and in Full
-unit, unless its verdict is `hard_fail`. Unit pages link to it from the Art
-pipeline panel.
+shows one card per item (for example `concept/body`, `concept/helmet`,
+`model/body`, `animation/walk`). A card shows one version, the latest whose
+verdict is not `hard_fail`, and says which one is approved; the Version
+dropdown reaches all the others (T147). It also has the verdict, Tripo or
+Blender data, the history, a compare dialog (side by side, image wipe, synced
+video frame steps), uploads, approvals and requests, which act on the version
+shown. Unit pages link to it from the Art pipeline panel.
+
+- Slot names decide the grouping: `<item>-t<N>` (gear tier) and
+  `<item>-tripo` (Tripo take) join the card of `<item>`. Any other name, such
+  as `attack-leap`, is an item with its own card.
+- Views cards show every picture. Views and Model list each concept item, with
+  "Not made yet." when it has nothing there.
 
 - Manifests: `content/art/<race>/<unit>/art.json` (`warlords-art` v1).
   Versions never overwrite older ones; approving moves a pointer.
@@ -211,8 +217,9 @@ pipeline panel.
 - Delete: `DELETE /api/art/<race>/<unit>[/<stage>/<slot>[/<vNNN>]]`, with a
   confirmation in the page. Files move to `<media>/.trash/`.
 - Full unit: the top of the unit art page shows the WBC2 portrait of the
-  matching catalog unit, the approved `concept/character` and
-  `model/assembled`; Compare offers the WBC2 portrait as a side.
+  matching catalog unit and the `concept/character` and `model/assembled`
+  cards, which are not repeated below; Compare offers the WBC2 portrait as a
+  side.
 
 ## Reference data
 
