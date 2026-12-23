@@ -147,7 +147,7 @@ no 3D until the owner closes the concept.
   a little shorter than humans, a skeleton as tall as a human, an orc taller
   than a human but not by much. Scenes so far assume dwarf 1.40 m and
   skeleton 1.70 m.
-- **On hold (owner, 2026-12-23):** no modelling until the owner confirms two
+- **On hold (owner, 2026-12-23; lifted by T155 the same day):** no modelling until the owner confirms two
   results from other chats: the Tripo and Blender rules for light models, and
   the Hub organisation. Read both before starting.
 - Proposal for the 3D: model body, hat, axe and shield apart, then join them
