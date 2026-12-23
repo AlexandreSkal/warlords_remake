@@ -189,8 +189,10 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 shows one card per slot (for example `concept/body`, `concept/helmet`,
 `model/body`, `animation/walk`) with the approved version, its verdict,
 Tripo or Blender data, the history, a compare dialog (side by side, image
-wipe, synced video frame steps), uploads, approvals and requests. Unit pages
-link to it from the Art pipeline panel.
+wipe, synced video frame steps), uploads, approvals and requests. A newer
+version waiting for review shows beside the approved one, here and in Full
+unit, unless its verdict is `hard_fail`. Unit pages link to it from the Art
+pipeline panel.
 
 - Manifests: `content/art/<race>/<unit>/art.json` (`warlords-art` v1).
   Versions never overwrite older ones; approving moves a pointer.

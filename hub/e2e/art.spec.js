@@ -42,6 +42,80 @@ test('a slot shows its approved version, the newer one waiting and the history',
   await expect(slot.getByRole('heading', { level: 4, name: 'v002 · Latest' })).toBeVisible();
 });
 
+test('a version waiting for review shows beside the approved one until it is approved', async ({ page }) => {
+  await page.goto('/production/art/rangers/scout');
+  const slot = page.getByRole('article', { name: 'concept/body' });
+  const approved = slot.getByRole('figure', { name: 'Approved v001' });
+  const waiting = slot.getByRole('figure', { name: 'Waiting for review v002' });
+  await expect(approved.getByRole('img', { name: 'body v001' })).toBeVisible();
+  await expect(waiting.getByRole('img', { name: 'body v002' })).toBeVisible();
+  await expect(waiting.getByText('soft_fail: hands slightly cut')).toBeVisible();
+  await expect(approved.getByRole('button', { name: /Approve/ })).toHaveCount(0);
+  const [left, right] = [await approved.boundingBox(), await waiting.boundingBox()];
+  expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
+  expect(Math.abs(right.y - left.y)).toBeLessThan(2);
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect.poll(async () => (await waiting.boundingBox()).y - (await approved.boundingBox()).y).toBeGreaterThan(100);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+  // History can still show one version alone, and bring the pair back.
+  await slot.getByRole('button', { name: 'History (2)' }).click();
+  await slot.getByRole('button', { name: 'Show v002' }).click();
+  await expect(slot.getByRole('figure')).toHaveCount(0);
+  await slot.getByRole('button', { name: 'Show v001' }).click();
+  await expect(waiting).toBeVisible();
+});
+
+test('a newer version that failed its own check is not put beside the approved one', async ({ page }) => {
+  await page.route('**/api/art/rangers/scout', async route => {
+    const response = await route.fetch();
+    const art = await response.json();
+    art.slots['concept/body'].versions.at(-1).verdict = { result: 'hard_fail', reason: 'extra arm' };
+    await route.fulfill({ response, json: art });
+  });
+  await page.goto('/production/art/rangers/scout');
+  const slot = page.getByRole('article', { name: 'concept/body' });
+  await expect(slot.getByRole('img', { name: 'body v001' })).toBeVisible();
+  await expect(slot.getByText('v002 failed its own check and is only in History.')).toBeVisible();
+  await expect(slot.getByRole('figure')).toHaveCount(0);
+  await expect(slot.getByRole('button', { name: 'Approve v002' })).toHaveCount(0);
+});
+
+test('the full unit shows the assembled model waiting for review; approving it leaves one version', async ({ page }) => {
+  await page.goto('/production/art');
+  const create = page.getByRole('form', { name: 'New unit art' });
+  await create.getByLabel('Race').fill('rangers');
+  await create.getByLabel('Unit id').fill('warden');
+  await create.getByLabel('Name').fill('Warden');
+  await create.getByRole('button', { name: 'Create' }).click();
+  await expect(page).toHaveURL(/\/production\/art\/rangers\/warden$/);
+  const send = () => page.evaluate(async data => {
+    const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+    const query = new URLSearchParams({ name: 'model.png' });
+    const response = await fetch('/api/art/rangers/warden/model/assembled/files?' + query, {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes });
+    if (!response.ok) throw new Error(await response.text());
+  }, png().toString('base64'));
+  await send();
+  await page.reload();
+  const slot = page.getByRole('article', { name: 'model/assembled' });
+  await slot.getByRole('button', { name: 'Approve v001' }).click();
+  const full = page.getByRole('region', { name: 'Full unit' });
+  await expect(full.getByText('Assembled model · v001 · Approved')).toBeVisible();
+  await send();
+  await page.reload();
+  await expect(full.getByText('Assembled model · v001 · Approved')).toBeVisible();
+  await expect(full.getByText('Assembled model · v002 · Waiting for review')).toBeVisible();
+  await expect(full.getByRole('img', { name: 'Assembled model waiting for review' }))
+    .toHaveAttribute('src', '/art-media/rangers/warden/model/assembled/v002/model.png');
+  await slot.getByRole('button', { name: 'Approve v002' }).click();
+  await expect(slot.getByText('v002 · Approved')).toBeVisible();
+  await expect(slot.getByRole('figure')).toHaveCount(0);
+  await expect(full.getByText('Assembled model · v002 · Approved')).toBeVisible();
+  await expect(full.getByText(/Waiting for review/)).toHaveCount(0);
+});
+
 test('two image versions compare side by side and with a wipe', async ({ page }) => {
   await page.goto('/production/art/rangers/scout');
   const slot = page.getByRole('article', { name: 'concept/body' });

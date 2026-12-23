@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - T139 in progress, handed to Codex (2026-12-22): Canva AI credits ran out. Dwarf Lord concept done; Dwarven Smith only as a 200 px preview; Dwarf Runner not generated. All in the Hub in review; next steps in the task file.
+- T140 complete (2026-12-22). The unit art page shows a version waiting for review beside the approved one, in each slot and in Full unit, with the approve button under it; a newer hard_fail version stays in History.
 - T137 complete (2026-12-22). Dwarf Infantry holds its gear: haft inside the closed right hand in every action, shield on the bracer near the wrist, no gear through the body in Idle, Walk and Attack (make_hold.py, contact.py; verify.py 143 checks). New Hub versions wait for the owner's approval: assembled v003, assembled-t2 v002, rig v003, attack v003, attack-t2 v003, walk v003. T134 must export the model again.
 - T135 complete (2026-12-22). WBC2 reference sheet per unit (144, outside git), sprite shadow decoding fixed, Dwarf style guide in art/pipeline/styles/dwarves.md, method in art/pipeline/README.md, first character concepts (Dwarf Crossbow, Runelord, Dwarf Berserker). Style approved by the owner; Crossbow and Runelord redone as v002 with our own rune set; the three concepts are in the Hub in review (owner: merge concepts unapproved and continue). Next: other Dwarves in batches of 3-4.
 - T132 complete (2026-12-22). Dwarf Infantry Attack is now a 1.2 s one-handed axe chop keyed by make_attack.py from the Idle frame-1 pose (hit on frame 14, feet planted, shield steady, chains with Idle); clips.json gives frames and the hit event (format in art/pipeline/README.md, "Clip data"). Tripo text_to_motion take rejected (kept as AttackTripo); slash kept as AttackSlash. verify.py 108 checks pass. Blender MCP configured in .mcp.json (blender-mcp 2.0.0); live link to a GUI Blender not yet tested. Owner approved the motion. Next: engine swap on upgrade and clip events in the game (after T126).
@@ -71,6 +72,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T140 | Hub art shows the version waiting for review beside the approved one. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |
