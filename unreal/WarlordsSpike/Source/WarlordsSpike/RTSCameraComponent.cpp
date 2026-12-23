@@ -11,6 +11,7 @@
 #include "InputCoreTypes.h"
 #include "LandscapeProxy.h"
 #include "RTSCameraMath.h"
+#include "RTSSelectionRings.h"
 #include "RTSUnitLight.h"
 #include "Widgets/Input/SComboBox.h"
 #include "Widgets/Layout/SBox.h"
@@ -48,6 +49,7 @@ void URTSCameraComponent::PrepareUnits()
 {
 	UnitLight = RTSUnitLight::Create(*GetOwner(), UnitLightIntensity);
 	UnitLight->RegisterComponent();
+	SelectionRings = Camera ? URTSSelectionRings::Create(*Camera) : nullptr;
 	const auto Prepare = [](AActor* Actor)
 	{
 		if (Actor && Actor->IsA<APawn>())
@@ -60,6 +62,24 @@ void URTSCameraComponent::PrepareUnits()
 		Prepare(*It);
 	}
 	SpawnHandle = GetWorld()->AddOnActorSpawnedHandler(FOnActorSpawned::FDelegate::CreateLambda(Prepare));
+}
+
+void URTSCameraComponent::ShowSelection(const APlayerController& Player, const FVector& Focus)
+{
+	// The Strategy sample's controller keeps the selection in a Blueprint array.
+	const FArrayProperty* Property = FindFProperty<FArrayProperty>(Player.GetClass(), TEXT("Controlled Units"));
+	const FObjectProperty* Item = Property ? CastField<FObjectProperty>(Property->Inner) : nullptr;
+	TArray<AActor*> Units;
+	if (Item)
+	{
+		FScriptArrayHelper Array(Property, Property->ContainerPtrToValuePtr<void>(&Player));
+		for (int32 Index = 0; Index < Array.Num(); ++Index)
+		{
+			Units.Add(Cast<AActor>(Item->GetObjectPropertyValue(Array.GetRawPtr(Index))));
+		}
+	}
+	// At 38 degrees the far corners of the view are just over one Width away.
+	SelectionRings->Show(Units, Focus, Width * 2.2f);
 }
 
 void URTSCameraComponent::EndPlay(const EEndPlayReason::Type Reason)
@@ -194,6 +214,10 @@ void URTSCameraComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	FocusZ = FMath::FInterpTo(FocusZ, GroundHeight(Focus), DeltaTime, Smoothing);
 	Focus.Z = FocusZ;
 
+	if (SelectionRings)
+	{
+		ShowSelection(*Player, Focus);
+	}
 	UnitLight->SetIntensity(UnitLightIntensity);
 	UnitLight->SetWorldRotation(RTSUnitLight::Direction(Yaw));
 

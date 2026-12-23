@@ -356,3 +356,20 @@ meadow, dirt trails and black dead soil, and grass that moves. Rebuild:
   grass for good; change the grass types before it grows.
 - Update rate optimization with blending costs nearly as much as posing.
 - Single Layer Water needs Opacity 0, or it renders black.
+
+## Selection rings (T156, 2026-12-23)
+
+After `setup_strategy_content.sh`, run `scripts/headless.sh
+scripts/ue/clean_selection.py`: it makes the ring material and takes the
+"selected" text and the counter out of the sample's HUD (that content is not
+in git). Without it there are no rings, only a warning in the log.
+
+- `RTSSelectionRings` stamps a distance field around the selected units each
+  frame; a post-process material draws its outline. The larger value wins, so
+  overlapping rings merge.
+- Drawn after tonemapping, because TSR breaks up a thin decal that moves over
+  still ground. There, world position still carries the TSR jitter: take the
+  line of sight from `GetViewportUV`, or the ring shimmers.
+- Checks: `LOOK_CHECK=check_selection.py scripts/capture_look.sh <dir>`, the
+  same with `LOOK_ARMY=260` for frame time, and with `LOOK_STILL=1` followed
+  by `python3 scripts/ring_shimmer.py <dir>`.

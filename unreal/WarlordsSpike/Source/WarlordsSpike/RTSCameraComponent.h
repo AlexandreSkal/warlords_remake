@@ -8,6 +8,7 @@ class APlayerController;
 class SWidget;
 class UCameraComponent;
 class UDirectionalLightComponent;
+class URTSSelectionRings;
 
 /** One way to look at the battlefield. */
 USTRUCT(BlueprintType)
@@ -68,11 +69,13 @@ private:
 	float GroundHeight(const FVector& At) const;
 	FText PresetLabel(int32 Index) const;
 	void AddPresetList();
-	/** Unit light and cheap animation, for units now and later. */
+	/** Unit light, for units now and later, and selection rings. */
 	void PrepareUnits();
+	void ShowSelection(const APlayerController& Player, const FVector& Focus);
 
 	UPROPERTY() TObjectPtr<UCameraComponent> Camera;
 	UPROPERTY() TObjectPtr<UDirectionalLightComponent> UnitLight;
+	UPROPERTY() TObjectPtr<URTSSelectionRings> SelectionRings;
 	FDelegateHandle SpawnHandle;
 	int32 Preset = 1;
 	float Yaw = 135.f;
