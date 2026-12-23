@@ -1,7 +1,7 @@
 ---
 id: T135
 title: WBC2 reference sheets, Dwarf style guide and first three concepts
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T135-concept-references
@@ -12,9 +12,9 @@ validation: [unit, manual]
 critics: [critic-data]
 max_attempts: 2
 attempts: 0
-needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the three character concepts in the Hub (style guide already approved)
+needs_owner_approval: false
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -85,3 +85,5 @@ Next: the other Dwarves in batches of 3-4.
 ## Review
 
 Self-reviewed by Claude (manual session). No independent reviewer ran.
+The owner asked (2026-12-22) to merge concepts still in review, so that
+they can be seen in the main Hub. Approval of each concept stays open there.

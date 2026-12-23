@@ -44,6 +44,11 @@ Folder `art/concepts/<race>/<unit-id>/vNNN/`.
 Order: race style guide → `character` → owner approval → body, gear, views.
 Generate nothing below `character` before the owner approves it.
 
+The owner reviews everything in the Hub on port 5173 (owner, 2026-12-22).
+Merge new concepts into `main` as **review** right away and go on with the
+next batch; do not wait for the approval and do not use a preview server on
+another port (the firewall only opens 5173). Never approve for the owner.
+
 1. Build the reference sheets (`build_reference_sheets.py`, see
    `reverse-engineering/README.md`). Look at `<race>/<id>.png`: the portrait
    gives clothes and gear, the 8 game frames give silhouette and
