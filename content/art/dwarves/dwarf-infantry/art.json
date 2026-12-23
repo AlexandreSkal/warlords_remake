@@ -1444,6 +1444,37 @@
           "sources": [
             "concept/option-e1@v001"
           ]
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-23T22:49:50.819Z",
+          "author": "codex",
+          "note": "Master front view without axe and shield, empty hands, rougher clothes (T145). Drawn at 1254 px, enlarged to 2048",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2261987,
+              "sha256": "78b93a396c6b1b8445a0b06da290f438e91176ace9448a1c879aa3c9776f1ab5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e1 v002 front view",
+              "option-e v001"
+            ],
+            "prompt": "Make ONE square image at the largest square size available and save it as character-front.png in the current directory. Master concept for a 3D model. Redraw the exact man of reference 1, WITHOUT the axe and WITHOUT the shield: both hands empty, relaxed, half open, natural size. Same proportions (about 5.2 heads tall, same width and leg length), face, hat, thin matted fur collar, torn faded blue cloth over both shoulders, cracked muddy leather coat hanging straight, belt, fine rusty mail sleeves, muddy leg wraps, worn boots; same dirt, wear, dull colours and hard film realism. Reference 2 shows how rough and real the materials must look. Do not clean him up, do not make cloth puffy or smooth, do not brighten the blue. STRICT FRONT VIEW, camera at chest height, orthographic look, standing straight, head level, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap. The coat and both hands fully visible. Figure fills 85 percent of the frame height, clear margin on all sides. Plain pure white background, no shadow, no text, one figure, soft neutral light with gentle form shading. | Make ONE square image at the largest square size available and save it as character-front.png in the current directory: the man of reference 1 in exactly the same pose, framing, proportions, clothes and empty hands, repainted as a real photographed costume like reference 2. The problem to fix: reference 1 has the same crackled, scaly, wiry pattern over everything. Remove that pattern completely. Each material must look different and natural: hat = soft matted curly sheepskin wool, no scales; beard and hair = natural wavy hair; shoulder cloth = heavy woven wool, faded blue (#3A5E94), dirty at the edges, ragged hem with a few tears, irregular folds; coat = one thick old brown leather hide with broad creases, darker wet hem, mud splashes and scuffs, large calm areas between them, no crackle; sleeves = small fine riveted mail rings, dark and slightly rusty; belt plain; leg wraps = rough wool bands with dried mud; boots = plain worn leather. Dirt and wear come from stains, scuffs and folds, not from a fine pattern. Strict front view, orthographic look, plain pure white background, no shadow, no text, soft neutral light, hard film realism, not clean, not plush, not a toy."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, natural materials, hands free for separate gear. The blue is darker than in the battle scene; the game sets the team colour"
+          },
+          "sources": [
+            "concept/option-e1@v002"
+          ]
         }
       ]
     },
@@ -2229,6 +2260,37 @@
           "verdict": {
             "result": "pass",
             "reason": "Reads as a dwarf from the game angle and the blue shows from behind. View angles approximate; the axe on the sheet is slightly larger than in the master front"
+          },
+          "sources": [
+            "concept/option-e@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T22:49:50.737Z",
+          "author": "codex",
+          "note": "Rougher and more realistic, between option E and v001; three views, axe and shield apart (front and back), battle scene (T145)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet-gear-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6305393,
+              "sha256": "00710408c722da127a92243c4c962476e22ea4962dc8cbf6b4b46020be7c17ca"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e1 v001",
+              "option-e v001"
+            ],
+            "prompt": "Make ONE image and save it as sheet.png in the current directory: a landscape concept sheet with three views of one dwarf (front at eye level; front from above, camera pitched 38 degrees down; back from above, same pitch), plain pure white background, no shadow, no text, same guard stance as both references. Reference 1 gives the BODY and DESIGN: keep its proportions, width, leg length, face, hat shape, the cloth covering both shoulders and upper back, coat cut, belt, scutum with full black anvil. Reference 2 gives the SURFACE and MOOD: this is the realism wanted, a filthy, wet, used war coat, matted wool, rusty mail, hard film realism. Result: about two thirds of the way from reference 1 towards reference 2 in wear and realism. Reference 1 looks too clean, soft and padded. So: cloth thinner, heavier and hanging, with uneven frayed hems and a few real tears; coat of cracked, creased, mud-stained leather that hangs straight and does not puff out like a bell; shoulder cloth faded, stained, greyed blue (#3A5E94 at its cleanest), with sharp irregular folds, not smooth rolls; fur collar thin, matted and dirty; mail as fine small dark rusty rings, not thick knitted loops; leg wraps uneven and muddy; shield paint chipped and scratched with the wood showing in places, rim dented; beard and hair unkempt. Avoid only thin loose threads and long dangling strips. Blue must still be easy to spot from above and behind. Axe: one-handed, blade edge about as long as his head, dark notched steel. Natural head, hands and feet. Not cute, not plush, not a toy. | Make ONE landscape image and save it as gear.png in the current directory: the weapons of the dwarf in the attached sheet as separate objects, no person, no hands, on a plain pure white background, no shadow, no text. Three objects side by side, not touching, same scale, each seen perfectly straight on, orthographic: 1) the axe standing upright, blade flat to the viewer, a one-handed axe with a wooden haft about four times as long as the iron socket, dark notched single blade, whole haft visible; 2) the scutum from the FRONT: tall rounded rectangle, faded chipped greyed-blue planks, full black anvil in the centre, dented riveted iron rim, no boss; 3) the same scutum from the BACK: bare curved wooden planks, two iron cross bars, one wide leather forearm strap near the middle and one leather hand grip beside it, placed so that a left forearm lies horizontally across the centre. Shield height about 1.6 times the axe length. Same worn, dirty film realism as the reference. | Make ONE landscape image and save it as battle.png in the current directory. Image 2 is the wanted picture: keep its camera, ground, light, layout, poses, scale and number of figures. Change only the dwarves' look so they match image 1: rougher and dirtier, torn faded greyed-blue shoulder cloth with ragged hem, cracked muddy leather coat hanging straight, thin matted fur collar, chipped scratched shields, dark rusty mail. Shields are always strapped to the left FOREARM, never held by the rim. Axe blades no bigger than a dwarf's head. The blue stays easy to spot. No interface, no text. Hard film realism, dwarves belong to the muddy ground. | Make ONE landscape image and save it as battle.png in the current directory: the attached game view (image 1) with everything unchanged except the team colour. The dwarves' shoulder and back cloth and the shield paint are now too grey. Make them a worn but clearly saturated medium blue (#2F5FA8), like the cloth in image 2, on every dwarf, front and back, so the team is spotted at a glance. Keep the ragged hem, dirt, coats, poses, ground, light and skeletons. No interface, no text."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Worn war gear, same body, blue easy to spot. The axe on the three views is larger than the separate one, which is the size to use"
           },
           "sources": [
             "concept/option-e@v001"

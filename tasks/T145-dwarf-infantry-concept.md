@@ -58,7 +58,9 @@ no 3D until the owner closes the concept.
       clearer team blue, fewer tears and strips.
 - [x] Full size version: 2048 px (enlarged from 1254), white background,
       83 % fill: `concept/character` v004.
-- [ ] Owner approves `concept/character` v004.
+- [x] Owner feedback on v004: front without axe and shield (they are
+      separate models, and the shield was held by its rim), rougher clothes.
+- [ ] Owner approves `concept/character` v005 and `concept/option-e1` v002.
 - [ ] Style guide row for the Dwarf Infantry updated to the approved design.
 
 ## Implementer report
@@ -138,3 +140,10 @@ no 3D until the owner closes the concept.
 - After approval: update `styles/dwarves.md` (proportions, palette, blue,
   Dwarf Infantry row), then body T-pose, axe, shield (front and back) and hat
   as separate pieces, then 3D at 3,000-6,000 triangles.
+- `character` v005 (no gear, empty hands) and `option-e1` v002 (three views,
+  axe, shield front and back, battle). The shield has a forearm strap and a
+  hand grip; use the separate axe, not the larger one on the three views.
+- Sizes (owner, 2026-12-23), to settle later when models are imported: dwarves
+  a little shorter than humans, a skeleton as tall as a human, an orc taller
+  than a human but not by much. Scenes so far assume dwarf 1.40 m and
+  skeleton 1.70 m.
