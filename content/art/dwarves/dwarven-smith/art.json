@@ -1,0 +1,48 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarven-smith",
+  "name": "Dwarven Smith",
+  "unitId": "adbx",
+  "slots": {
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T02:49:51.007Z",
+          "author": "claude",
+          "note": "LOW RESOLUTION PREVIEW (200 px), only to judge the design: Canva ran out of AI credits before the upscale (T139)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front-preview-200px.png",
+              "kind": "image",
+              "store": "content",
+              "size": 56312,
+              "sha256": "518b50a7c4ff878b914803a5e47e9f449f53c4653ca15a260762c64a7ddf3d9d"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgzGZzBTeuzn-Y5b_-5A",
+            "media": "MAHegorxddg",
+            "upscale": "pending",
+            "references": [
+              "WBC2 portrait ADBX",
+              "dwarf-crossbow character v002"
+            ],
+            "prompt": "dwarf smith; knee-length leather apron with iron corners and tools; wool shirt with rolled sleeves; blue neckerchief cape and waist band; brass goggles on a leather cap; square sledgehammer (summary)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "design is good and on style, but the file is a 200 px preview; needs the full resolution version before any 3D work"
+          }
+        }
+      ]
+    }
+  }
+}
