@@ -54,9 +54,15 @@ Versions are immutable: add a new version, approve an older one to go back.
 
 - `art-cli.js create <race> <unit> <name>` starts a unit.
 - `art-cli.js add <race> <unit> <stage> <slot> <file> --author <you> --note
-  <why> [--based-on vNNN] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
+  <why> [--based-on vNNN] [--from <stage/slot@vNNN>,...] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
   --reason <text>]` adds a version; `--version vNNN` appends another file to
   the latest unapproved version.
+- Always record the origin: `--based-on` for the earlier version in the same
+  slot, `--from` for what it was made from in other slots (`model/axe` from
+  `concept/axe@v001`; a refined concept from the chosen `concept/option-a@v001`;
+  an assembled model, rig or clip from the rig or parts it used). The Hub draws
+  the genealogy from it. `art-cli.js link <race> <unit> <stage> <slot> <vNNN>
+  <stage/slot@vNNN>...` corrects it. Record only what is known.
 - `art-cli.js request ... <note>` records a request; `approve ... vNNN` is
   the owner's call unless the task says otherwise.
 - `art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]` removes a

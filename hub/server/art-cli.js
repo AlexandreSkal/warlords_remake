@@ -3,7 +3,9 @@
 //   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>]
 //   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n]
 //        [--based-on vNNN] [--version vNNN] [--tool '{"provider":"tripo","task":"..."}']
+//        [--from stage/slot@vNNN,...]   (what it was made from in other slots)
 //        [--verdict pass|soft_fail|hard_fail] [--reason text]
+//   node hub/server/art-cli.js link <race> <unit> <stage> <slot> <vNNN> [stage/slot@vNNN ...]   (none clears it)
 //   node hub/server/art-cli.js approve <race> <unit> <stage> <slot> <vNNN>
 //   node hub/server/art-cli.js request <race> <unit> <stage> <slot> <note> [--from vNNN]
 //   node hub/server/art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]   (moves files to the trash)
@@ -12,7 +14,7 @@
 import { createReadStream } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addFile, approveVersion, createArt, deleteArt, listArt, requestVersion } from './art.js';
+import { addFile, approveVersion, createArt, deleteArt, linkVersion, listArt, requestVersion } from './art.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
@@ -40,12 +42,17 @@ try {
     const art = await addFile({ content, media }, {
       race, unit, stage, slot, name: options.name ?? basename(file), data: createReadStream(file),
       author: options.author, note: options.note, basedOn: options['based-on'], version: options.version,
+      sources: options.from?.split(','),
       tool: options.tool ? JSON.parse(options.tool) : null,
       verdict: options.verdict ? { result: options.verdict, reason: options.reason ?? '' } : null,
     });
     const target = art.slots[stage + '/' + slot];
     const version = options.version ?? target.versions.at(-1).id;
     console.log(stage + '/' + slot + ' ' + version + ' ' + basename(file));
+  } else if (command === 'link') {
+    const [race, unit, stage, slot, version, ...sources] = args;
+    await linkVersion(content, { race, unit, stage, slot, version, sources });
+    console.log(stage + '/' + slot + ' ' + version + ' from ' + (sources.join(', ') || 'nothing'));
   } else if (command === 'approve') {
     const [race, unit, stage, slot, version] = args;
     await approveVersion(content, { race, unit, stage, slot, version });
@@ -66,7 +73,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, add, approve, request, delete, validate.');
+    throw new Error('Commands: create, add, link, approve, request, delete, validate.');
   }
 } catch (error) {
   console.error(error.message);

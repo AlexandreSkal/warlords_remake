@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import test from 'node:test';
 import {
-  addFile, approveVersion, artRoute, createArt, deleteArt, findArt, listArt, readArt, requestVersion, validateArt,
+  addFile, approveVersion, artRoute, createArt, deleteArt, findArt, linkVersion, listArt, readArt, requestVersion, validateArt,
 } from '../server/art.js';
 import { readdir } from 'node:fs/promises';
 
@@ -303,4 +303,62 @@ test('the routes find linked art and delete', async t => {
   assert.equal((await call('DELETE', '/api/art/dwarves/dwarf-infantry/concept/body')).status, 404);
   assert.equal((await call('DELETE', '/api/art/dwarves/dwarf-infantry')).status, 200);
   assert.equal((await call('GET', '/api/art/dwarves/dwarf-infantry')).status, 404);
+});
+
+test('a version records what it was made from in other slots', async t => {
+  const store = await roots(t);
+  await createArt(store.content, { ...unit, name: 'Dwarf Infantry' });
+  const add = (stage, slot, more = {}) => addFile(store, { ...unit, stage, slot, name: 'a.png', data: png, ...more });
+  await add('concept', 'axe');
+  let art = await add('model', 'axe', { sources: ['concept/axe@v001'] });
+  assert.deepEqual(art.slots['model/axe'].versions[0].sources, ['concept/axe@v001']);
+  assert.equal('sources' in art.slots['concept/axe'].versions[0], false);
+  await assert.rejects(add('model', 'axe', { sources: ['concept/axe@v009'] }), { status: 400 });
+  await assert.rejects(add('model', 'axe', { sources: ['concept/axe'] }), { status: 400 });
+  art = await readArt(store.content, unit);
+  assert.equal(art.slots['model/axe'].versions.length, 1);
+
+  await add('views', 'axe');
+  art = await linkVersion(store.content, { ...unit, stage: 'views', slot: 'axe', version: 'v001', sources: ['model/axe@v001', 'model/axe@v001'] });
+  assert.deepEqual(art.slots['views/axe'].versions[0].sources, ['model/axe@v001']);
+  // No loops, not even through basedOn.
+  const link = (stage, slot, version, sources) => linkVersion(store.content, { ...unit, stage, slot, version, sources });
+  await assert.rejects(link('concept', 'axe', 'v001', ['views/axe@v001']), { status: 409 });
+  await assert.rejects(link('concept', 'axe', 'v001', ['concept/axe@v001']), { status: 409 });
+  await assert.rejects(link('concept', 'axe', 'v007', []), { status: 404 });
+  await add('concept', 'axe', { basedOn: 'v001' });
+  await assert.rejects(link('concept', 'axe', 'v001', ['concept/axe@v002']), { status: 409 });
+  // An empty list clears the record.
+  art = await link('views', 'axe', 'v001', []);
+  assert.equal('sources' in art.slots['views/axe'].versions[0], false);
+});
+
+test('deleting a version hands its origins to what was made from it', async t => {
+  const store = await roots(t);
+  await createArt(store.content, { ...unit, name: 'Dwarf Infantry' });
+  const add = (stage, slot, more = {}) => addFile(store, { ...unit, stage, slot, name: 'a.png', data: png, ...more });
+  await add('concept', 'body');
+  await add('views', 'body', { sources: ['concept/body@v001'] });
+  await add('model', 'body', { sources: ['views/body@v001'] });
+  await add('model', 'body', { basedOn: 'v001' });
+  await add('model', 'body', { basedOn: 'v002' });
+  await add('rig', 'body', { sources: ['model/body@v002'] });
+  let art = await deleteArt(store, { ...unit, stage: 'views', slot: 'body' });
+  assert.deepEqual(art.slots['model/body'].versions[0].sources, ['concept/body@v001']);
+  art = await deleteArt(store, { ...unit, stage: 'model', slot: 'body', version: 'v002' });
+  assert.equal(art.slots['model/body'].versions[1].basedOn, 'v001');
+  assert.deepEqual(art.slots['rig/body'].versions[0].sources, ['model/body@v001']);
+  art = await deleteArt(store, { ...unit, stage: 'model', slot: 'body', version: 'v001' });
+  assert.equal(art.slots['model/body'].versions[0].basedOn, null);
+  assert.deepEqual(art.slots['model/body'].versions[0].sources, ['concept/body@v001']);
+  assert.deepEqual(art.slots['rig/body'].versions[0].sources, ['concept/body@v001']);
+});
+
+test('the validator refuses malformed sources', () => {
+  const version = { id: 'v001', files: [], sources: ['concept/body'] };
+  const art = { format: 'warlords-art', version: 1, race: 'dwarves', unit: 'x', name: 'X',
+    slots: { 'model/body': { approved: null, status: 'review', requests: [], versions: [version] } } };
+  assert.match(validateArt(art).join(), /model\/body v001: invalid sources/);
+  version.sources = ['concept/body@v001'];
+  assert.deepEqual(validateArt(art), []);
 });
