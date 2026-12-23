@@ -522,8 +522,16 @@
     },
     "model/assembled": {
       "approved": "v002",
-      "status": "approved",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-23T01:49:37.924Z",
+          "note": "o machado nao ficou na mao corretamente, o machado deve ficar corretamente entre as maos do anao, devemos prevalecer a fisica, na imagem acima claramente o machado sai do meio da mao do  anao, e o escudo deve ser posicionado um pouco mais no antebraco do anao, esta muito acima.",
+          "from": "v002",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -805,8 +813,16 @@
     },
     "animation/attack-t2": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-23T01:51:07.549Z",
+          "note": "o movimento esta muito duro, o anao abaixa muito seu corpo na hora do ataque, deveria manter uma pose com a cabeca um pouco mais erqguida e na hora do ataque o machado e o escudo se chocam com o corpo dele, procure por modelos de animacoes onde nao temos colisao no proprio corpo",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
