@@ -54,6 +54,14 @@ export function catalogUnit(catalog, art) {
   return race?.units.find(entry => entry.id === art.unitId) ?? race?.units.find(entry => entry.id === art.unit)
     ?? race?.units.find(entry => clean(entry.name) === clean(art.name)) ?? null;
 }
+// How far the unit is in the ten art steps, or null when there is no standard (T155).
+const stepsPath = art => '/api/art-steps/' + art.race + '/' + art.unit;
+export async function loadSteps(art) {
+  const response = await fetch(stepsPath(art));
+  return response.ok ? response.json() : null;
+}
+export const markStep = (art, step, done) => post(stepsPath(art), { step, done });
+
 const slotPath = (art, key) => '/api/art/' + art.race + '/' + art.unit + '/' + key;
 export const approve = (art, key, version) => post(slotPath(art, key) + '/approve', { version });
 export const requestVersion = (art, key, note, from) => post(slotPath(art, key) + '/request', { note, from });

@@ -9,12 +9,14 @@
 //   node hub/server/art-cli.js approve <race> <unit> <stage> <slot> <vNNN>
 //   node hub/server/art-cli.js request <race> <unit> <stage> <slot> <note> [--from vNNN]
 //   node hub/server/art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]   (moves files to the trash)
+//   node hub/server/art-cli.js step <race> <unit> [<step> [done|undo]] [--author a]   (no step lists the ten art steps)
 //   node hub/server/art-cli.js validate
 // Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
 import { createReadStream } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addFile, approveVersion, createArt, deleteArt, linkVersion, listArt, requestVersion } from './art.js';
+import { addFile, approveVersion, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep } from './art.js';
+import { artSteps } from './art-steps.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
@@ -66,6 +68,19 @@ try {
     if (!unit || (stage && !slot)) throw new Error('Usage: delete <race> <unit> [<stage> <slot> [vNNN]]');
     await deleteArt({ content, media }, { race, unit, stage, slot, version });
     console.log('Deleted ' + (stage ? stage + '/' + slot + (version ? ' ' + version : '') : race + '/' + unit) + ' (moved to the trash)');
+  } else if (command === 'step') {
+    const [race, unit, step, action = 'done'] = args;
+    if (!['done', 'undo'].includes(action)) throw new Error('Usage: step <race> <unit> [<step> [done|undo]]');
+    if (step) await setStep(content, { race, unit, step, done: action === 'done', by: options.author ?? 'agent' });
+    const art = await readArt(content, { race, unit });
+    const progress = art && await artSteps(content, art);
+    if (!progress) throw new Error('No art steps for this unit.');
+    console.log(art.name + ': ' + progress.done + ' of ' + progress.total + ' art steps');
+    for (const entry of progress.steps) {
+      const open = entry.id === progress.next;
+      console.log((entry.state === 'done' ? '[x] ' : '[ ] ') + entry.id + ' - ' + entry.name +
+        (open ? ' <- ' + entry.state + (entry.missing.length ? ', missing: ' + entry.missing.join('; ') : ', ready to mark') : ''));
+    }
   } else if (command === 'validate') {
     const units = await listArt(content);
     const broken = units.filter(unit => unit.error);
@@ -73,7 +88,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, add, link, approve, request, delete, validate.');
+    throw new Error('Commands: create, add, link, approve, request, delete, step, validate.');
   }
 } catch (error) {
   console.error(error.message);

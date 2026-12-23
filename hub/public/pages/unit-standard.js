@@ -15,10 +15,10 @@ function unitCard(unit, steps) {
 }
 
 export default async function render() {
-  heading('Unit standard', 'content/art/unit-standard.json');
+  heading('Art flow', 'content/art/unit-standard.json');
   const report = await api('/api/unit-standard').catch(() => null);
   if (!report) {
-    main.append(empty('Could not load the unit standard.'));
+    main.append(empty('Could not load the art flow.'));
     return;
   }
   const failing = report.units.filter(unit => unit.problems.length).length;
@@ -31,7 +31,7 @@ export default async function render() {
           ' · checked in Unreal on ' + new Date(report.audited).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })),
         ...[...report.units].sort((a, b) => b.problems.length - a.problems.length).map(unit => unitCard(unit, report.steps)),
       ] : empty('No check was made in Unreal yet.')),
-    el('section', { class: 'panel', 'aria-label': 'Steps' }, el('h2', {}, 'Steps'),
+    el('section', { class: 'panel', 'aria-label': 'Art steps' }, el('h2', {}, 'Art steps'),
       el('ol', {}, report.steps.map(step => el('li', {}, el('strong', {}, step.name + ' (' + step.tool + '): '), step.rule)))),
     el('section', { class: 'panel', 'aria-label': 'Limits' }, el('h2', {}, 'Limits per unit'),
       el('ul', {}, [

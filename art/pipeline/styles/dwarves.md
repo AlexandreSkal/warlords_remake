@@ -14,12 +14,12 @@ emblems and ornament are ours.
 | Topic | Rule |
 |---|---|
 | Shape | Squares and wide trapezoids. Low centre of gravity, wide shoulders, short legs. |
-| Proportions | About 4.5 heads tall. Large hands, boots and weapon heads. |
+| Proportions | About 5.2 heads tall, natural and not squat (owner, 2026-12-23). A little shorter than a human. |
 | Beard | Always visible unless the helmet closes. Braided with metal rings; length shows rank. |
 | Edges | Chamfered metal plates, large hex or pyramid rivets. No thin filigree. |
 | Ornament | Angular runes and stepped geometric bands. No Celtic knots, no skulls. |
 | Emblem | The **anvil**, flat and simple. Replaces the WBC2 axe and rune badges. |
-| Realism | Realistic materials with simplified, chunky forms, like the Dwarf Infantry. |
+| Realism | A grown-up war game, never cartoonish: worn, dirty clothes and used metal, like Dwarf Infantry `concept/character` v005. |
 
 ## Runes
 
@@ -59,7 +59,7 @@ cloth or painted region per unit that is visible from above and behind
 
 | Unit | Keep from WBC2 | Warlords version |
 |---|---|---|
-| Dwarf Infantry | one-handed axe, large shield | done: round anvil shield, ridged helmet |
+| Dwarf Infantry | one-handed axe, large shield | dark sheepskin hat, worn leather coat, blue shoulder cloth, bearded axe, tall curved shield on the forearm |
 | Dwarf Crossbow | wide hat, crossbow held low, quiver | wide riveted iron brim hat, heavy arbalest, box quiver on the hip |
 | Dwarf Berserker | sealed spiked armour, blades on both arms, no visible face | walking furnace of forged plates, two broad forearm cleavers, one thick crest |
 | Runelord | tall staff with a winged head, sash, bare-faced elder | staff topped by a floating rune-stone in a square brass frame, long braided grey beard, stone tablet on the chest |
@@ -79,7 +79,7 @@ cloth or painted region per unit that is visible from above and behind
 > Strict front view, facing the camera, standing straight and symmetrical,
 > arms slightly away from the body, feet apart, whole figure and equipment
 > inside the frame with margin. Orthographic look, camera at chest height.
-> Realistic materials with simplified chunky shapes, thick readable parts.
+> Realistic worn materials, natural proportions, not cartoonish.
 > Flat even light, no cast shadows, no rim light. Plain pure white
 > background, no floor, no text, no frame, one figure only.
 > The first image gives only the role and silhouette: do not copy its

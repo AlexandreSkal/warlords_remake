@@ -57,5 +57,5 @@ test('loads the files, and says when no audit was made', async t => {
   const after = await loadUnitStandard(content);
   assert.equal(after.audited, '2026-12-23T00:00:00Z');
   assert.equal(after.units.length, 1);
-  assert.equal(after.steps.length, 6);
+  assert.equal(after.steps.length, 10);
 });

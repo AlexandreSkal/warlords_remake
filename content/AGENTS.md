@@ -50,7 +50,9 @@ never clash with unit stats (`combat`, `speed`).
 
 The rule for every unit in the game, and what Unreal really has. The second
 file is written only by `art/pipeline/tools/ue_unit_audit.py`; never edit it by
-hand. Limits change only when the owner decides.
+hand. Limits change only when the owner decides. `steps` are the ten art steps
+of the art flow (T155); the Hub reads `needs` to say what a unit is missing.
+Keep the step ids: the warnings and the marks in `art.json` use them.
 
 ## Unit art (`art/<race>/<unit>/art.json`)
 
@@ -67,6 +69,9 @@ Versions are immutable: add a new version, approve an older one to go back.
   ("Same Veteran, simpler shapes for the RTS camera"). Up to the first `;` or
   full stop it is the only text on the Hub card. Reviews go in `--reason`,
   settings and prompt in `--tool`, inspiration in its `references`.
+- `art-cli.js step <race> <unit>` lists the ten art steps; run it before you
+  work on a unit and do the next one. `step <race> <unit> <id> --author <you>`
+  marks it when it is really finished. Rules: `art/pipeline/README.md`, section 0.
 - Always record the origin: `--based-on` for the earlier version in the same
   slot, `--from` for what it was made from in other slots (`model/axe` from
   `concept/axe@v001`; a refined concept from the chosen `concept/option-a@v001`;

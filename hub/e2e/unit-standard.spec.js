@@ -3,11 +3,11 @@ import { newArt } from './art-helpers.js';
 
 test('the standard lists its steps and what each unit in the game misses', async ({ page }) => {
   await page.goto('/production/unit-standard');
-  await expect(page.getByRole('heading', { level: 1, name: 'Unit standard' })).toBeVisible();
-  await expect(page.getByRole('navigation').getByRole('link', { name: 'Unit standard' })).toHaveAttribute('aria-current', 'page');
-  const steps = page.getByRole('region', { name: 'Steps' }).getByRole('listitem');
-  await expect(steps).toHaveCount(6);
-  await expect(steps.nth(3)).toContainText('Bake, join and rig');
+  await expect(page.getByRole('heading', { level: 1, name: 'Art flow' })).toBeVisible();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Art flow' })).toHaveAttribute('aria-current', 'page');
+  const steps = page.getByRole('region', { name: 'Art steps' }).getByRole('listitem');
+  await expect(steps).toHaveCount(10);
+  await expect(steps.nth(6)).toContainText('Bake, join and rig');
   const units = page.getByRole('region', { name: 'Units in the game' });
   await expect(units).toContainText('2 of 2 units are out of the standard');
   const archer = units.getByRole('article', { name: 'BP_ArcherUnit' });

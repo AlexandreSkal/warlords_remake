@@ -3,12 +3,16 @@
   "version": 1,
   "summary": "Every unit follows these steps, in this order, before it stays in the game. Hundreds of units share the screen, so each one must be light.",
   "steps": [
-    { "id": "concept", "name": "Concept", "tool": "Hub", "rule": "The owner approves the concept in the Hub. No 3D before that." },
-    { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "Generate body and gear in high detail. This model is only the source of the detail; it never goes into the game." },
-    { "id": "light", "name": "Light model", "tool": "Tripo or Blender", "rule": "Make a low poly version of the same shape." },
-    { "id": "blender", "name": "Bake, join and rig", "tool": "Blender", "rule": "Bake the detail into the texture, join body and gear into one mesh with one material, use the shared skeleton without fingers, with root as the top bone, and keep walk clips in place. One mesh per gear tier." },
-    { "id": "unreal", "name": "Far versions", "tool": "Unreal", "rule": "Import, make the lighter versions for far away, and reuse the skeleton and clips of similar units." },
-    { "id": "audit", "name": "Check", "tool": "Unreal and Hub", "rule": "Run art/pipeline/tools/ue_unit_audit.py and commit the result. The Hub warns about anything out of the standard." }
+    { "id": "options", "name": "Three options", "tool": "Codex and Hub", "rule": "Three clearly different ideas of the WBC2 unit, realistic and not cartoonish. Each one: front, front and back from the game camera (38 degrees), and a battle scene in the game.", "needs": [{"slot": "concept/option-*", "count": 3}] },
+    { "id": "concept", "name": "Concept", "tool": "Hub", "rule": "The owner picks one, it is refined, and the owner approves it in the Hub as concept/character: strict front, empty hands, with its in-game picture. No 3D before that.", "needs": [{"slot": "concept/character", "approved": true}] },
+    { "id": "gear", "name": "Body and gear apart", "tool": "Codex", "rule": "From the approved concept: the body in T-pose without gear, and each piece (weapon, shield, headgear) as its own picture. A shield also needs its back.", "needs": [{"slot": "concept/body"}] },
+    { "id": "views", "name": "Views", "tool": "Tripo or Codex", "rule": "Front, left, back and right of the body, and of every piece that needs them. Check that they match before using them.", "needs": [{"slot": "views/body"}] },
+    { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "Generate body and gear in high detail. This model is only the source of the detail; it never goes into the game.", "needs": [{"slot": "model/body"}] },
+    { "id": "light", "name": "Light model", "tool": "Tripo or Blender", "rule": "Make a low poly version of the same shape.", "needs": [{"slot": "model/light"}] },
+    { "id": "blender", "name": "Bake, join and rig", "tool": "Blender", "rule": "Bake the detail into the texture, join body and gear into one mesh with one material, use the shared skeleton without fingers, with root as the top bone, and keep walk clips in place. One mesh per gear tier.", "needs": [{"slot": "rig/body"}, {"slot": "model/assembled"}] },
+    { "id": "animation", "name": "Animation", "tool": "Blender", "rule": "Idle, walk, attack and death, reused from units with the same skeleton when they fit. Feet do not slide and gear stays in the hands.", "needs": [{"slot": "animation/idle"}, {"slot": "animation/walk"}, {"slot": "animation/attack"}, {"slot": "animation/death"}] },
+    { "id": "unreal", "name": "Far versions", "tool": "Unreal", "rule": "Import, make the lighter versions for far away, and reuse the skeleton and clips of similar units.", "needs": [{"unreal": "imported"}] },
+    { "id": "audit", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "Run art/pipeline/tools/ue_unit_audit.py and commit the result: no warning left in the Hub. The owner sees the unit in the game camera and approves model/assembled.", "needs": [{"unreal": "clean"}, {"slot": "model/assembled", "approved": true}] }
   ],
   "limits": {
     "triangles": 6000,

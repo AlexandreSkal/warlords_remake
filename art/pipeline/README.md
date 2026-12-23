@@ -4,31 +4,50 @@ Standard for every Warlords unit (T128, 2026-12-22). Research sources are at
 the end; items marked *(uncertain)* have no primary source and must be
 confirmed by our own pilots (see `pilot-dwarf-infantry.md`).
 
-## 0. The unit standard (rule)
+## 0. Art flow: the ten art steps (rule)
 
-Owner, 2026-12-23: every unit that enters the game follows these steps, in
-order. The rule and its limits live in `content/art/unit-standard.json`
-(shown in the Hub at `/production/unit-standard`); where this file says
-something else, the standard wins.
+Owner, 2026-12-23: every unit follows these steps, in order. The steps, what
+each one needs and the limits live in `content/art/unit-standard.json` (shown
+in the Hub at `/production/unit-standard`); where this file says something
+else, the standard wins.
 
-1. **Concept** approved by the owner in the Hub.
-2. **Tripo** in high detail: only the source of the detail, never in the game.
-3. **Light model**: a low poly version of the same shape.
-4. **Blender**: bake the detail into the texture; join body and gear into one
-   mesh with one material (one mesh per gear tier); shared skeleton without
-   fingers; walk clips in place. Name the armature object `Armature`: with any
-   other name Unreal adds it as an extra bone above `root`, the root lock
-   holds the wrong bone, and the unit walks ahead and jumps back (T146).
-5. **Unreal**: at least three versions by distance; reuse skeleton and clips.
-6. **Check**: `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
-   in the project that has the unit, then commit
-   `content/art/unreal-units.json` with the unit. Add the unit to `art` in the
-   standard, or the Hub reports it as unknown.
+| # | Step (id) | What to do | Needs before it can be marked |
+|---|---|---|---|
+| 1 | Three options (`options`) | Three clearly different ideas of the WBC2 unit, realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*` |
+| 2 | Concept (`concept`) | The owner picks one; refine it; strict front, empty hands, plus its in-game picture | `concept/character` approved by the owner |
+| 3 | Body and gear apart (`gear`) | T-pose body without gear; each weapon, shield and headgear alone, a shield also from behind | `concept/body` |
+| 4 | Views (`views`) | Front, left, back and right of the body and of the pieces that need them | `views/body` |
+| 5 | High detail model (`tripo`) | Body and gear in Tripo: only the source of the detail, never in the game | `model/body` |
+| 6 | Light model (`light`) | A low poly version of the same shape | `model/light` |
+| 7 | Bake, join and rig (`blender`) | Bake the detail into the texture; one mesh with one material per gear tier; shared skeleton without fingers; walk clips in place | `rig/body` and `model/assembled` |
+| 8 | Animation (`animation`) | Idle, walk, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
+| 9 | Far versions (`unreal`) | Import; at least three versions by distance; reuse skeleton and clips | the unit in the Unreal audit, without a warning about this step |
+| 10 | Check in the game (`audit`) | Audit without warnings; the owner sees it in the game camera | a clean audit and `model/assembled` approved by the owner |
+
+Mark a step when it is really finished, looking at the result and not only at
+the files: `node hub/server/art-cli.js step <race> <unit> <id>`. Without an id
+it lists the steps and what the next one is missing. `undo` after the id takes
+back that step and the ones after it.
+
+- The Hub refuses a step out of order or with something missing.
+- From step 3 on, only versions newer than the approved concept count. When a
+  new concept is approved, steps 3 to 10 go back to redo. If an older version
+  still fits the new concept, link it to it (`art-cli.js link`) and mark again.
+- Size: natural proportions between races. A dwarf is a little shorter than a
+  human, a skeleton is as tall as a human, an orc a little taller.
+- Step 7: name the armature object `Armature`. With any other name Unreal adds
+  it as an extra bone above `root`, the root lock holds the wrong bone, and
+  the unit walks ahead and jumps back (T146).
+- Step 10: run `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
+  in the project that has the unit, then commit
+  `content/art/unreal-units.json` with the unit. Add the unit to `art` in the
+  standard, or the Hub reports it as unknown.
 
 The Hub warns on Home, on the art pages and on `/production/unit-standard`
-about each unit that skipped a step and says which one. Do not raise a limit
-to silence a warning; that is the owner's decision. Heroes may keep loose gear
-and more detail; their limits come with the first hero.
+about each unit in the game that is out of the standard and says which step to
+go back to. Do not raise a limit to silence a warning; that is the owner's
+decision. Heroes may keep loose gear and more detail; their limits come with
+the first hero.
 
 ## 1. Stages and versions
 

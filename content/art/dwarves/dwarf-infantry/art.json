@@ -2622,5 +2622,17 @@
         }
       ]
     }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-23T23:26:37.435Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "concept": {
+      "done": "2026-12-23T23:26:37.482Z",
+      "by": "claude",
+      "concept": "v005"
+    }
   }
 }

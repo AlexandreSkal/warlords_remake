@@ -3,13 +3,16 @@ import { heading, missing } from '../components/page.js';
 import { api } from '../api.js';
 import { standardWarning } from '../components/unit-standard.js';
 import {
-  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, loadArt, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, loadArt, loadSteps, markStep, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
+import { stepChecklist } from '../components/art-steps.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
 const shown = new Map(); // card key -> id of the version picked in its dropdown
+const open = new Set(); // the large sections start closed (T155)
 let art;
+let steps = null; // progress in the art steps
 let wbc2 = null; // { url, code, name } of the matching WBC2 unit portrait
 const page = el('div');
 
@@ -24,6 +27,7 @@ function status(message) {
 async function act(task, errorBox) {
   try {
     art = await task();
+    steps = await loadSteps(art);
     draw();
   } catch (error) {
     errorBox.replaceChildren(status(error.message));
@@ -304,6 +308,7 @@ function summaryColumn(key, name) {
       versionMedia(art, entry.key, entry.version, name + ' ' + entry.title),
       el('p', { class: 'art-approved' }, entryLabel(entry)),
       button('Go to the card', () => {
+        toggleSection(key.split('/')[0], true);
         const target = page.querySelector('article[aria-label="' + key + '"]');
         target.focus({ preventScroll: true });
         target.scrollIntoView({ block: 'start' });
@@ -315,6 +320,10 @@ function fullUnit() {
   const target = [modelKey, conceptKey, 'views/body'].find(key => cardFor(key).entries.length);
   return el('section', { class: 'panel art-full', 'aria-label': 'Full unit' },
     el('h2', {}, 'Full unit'),
+    steps ? el('div', { class: 'actions' },
+      el('span', {}, el('strong', {}, steps.done + ' of ' + steps.total + ' art steps'),
+        steps.next ? ' · Next: ' + steps.steps.find(step => step.id === steps.next).name : ' · All done'),
+      button('See the steps', () => showChecklist(true), { class: 'quiet' })) : null,
     el('div', { class: 'art-slots art-summary-row' },
       wbc2 ? el('figure', { class: 'art-slot art-full-item' }, el('h3', {}, 'WBC2 original'),
         el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
@@ -343,17 +352,56 @@ function stageItems(stage) {
   return [...new Set(items.map(owner))].sort(byItem);
 }
 
-function draw() {
-  const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
-  page.replaceChildren(fullUnit(), ...stages.map(([stage, label]) => {
-    const keys = stageItems(stage);
-    return el('section', { class: 'panel art-stage', 'aria-label': label },
-      el('h2', {}, label),
+function stageSection([stage, label]) {
+  const keys = stageItems(stage);
+  const expanded = open.has(stage);
+  const id = 'stage-' + stage;
+  const made = keys.filter(key => cardFor(key).entries.length).length;
+  return el('section', { class: 'panel art-stage', 'aria-label': label, 'data-stage': stage },
+    el('h2', {}, button([el('span', { 'aria-hidden': 'true' }, expanded ? '▾ ' : '▸ '), label, ' ',
+      el('small', {}, keys.length ? made + (made === 1 ? ' item' : ' items') + (made < keys.length ? ', ' + (keys.length - made) + ' missing' : '') : 'empty')],
+    () => { toggleSection(stage); page.querySelector('[data-stage="' + stage + '"] h2 button').focus(); },
+    { class: 'art-stage-toggle', 'aria-expanded': String(expanded), 'aria-controls': id })),
+    // Closed sections are not built, so their pictures and videos do not load.
+    el('div', { id, ...(expanded ? {} : { hidden: '' }) }, expanded ? [
       keys.length ? el('div', { class: 'art-slots' }, keys.map(itemCard))
         : empty('No ' + label.toLowerCase() + ' slots yet.'),
       el('details', { class: 'art-add-wrap', ...(keys.length ? {} : { open: '' }) },
-        el('summary', {}, 'Add a slot'), addSlotForm(stage, label)));
-  }));
+        el('summary', {}, 'Add a slot'), addSlotForm(stage, label))] : null));
+}
+
+function toggleSection(stage, expand = !open.has(stage)) {
+  if (expand === open.has(stage)) return;
+  if (expand) open.add(stage);
+  else open.delete(stage);
+  page.querySelector('[data-stage="' + stage + '"]').replaceWith(stageSection(stages.find(([id]) => id === stage)));
+}
+
+function showChecklist(scroll) {
+  const target = page.querySelector('#art-steps');
+  target.focus({ preventScroll: true });
+  if (scroll) target.scrollIntoView({ block: 'start' });
+}
+
+// Marks or undoes a step, then redraws only what shows the progress.
+async function setStep(step, done, errorBox) {
+  try {
+    steps = await markStep(art, step, done);
+    page.querySelector('.art-full').replaceWith(fullUnit());
+    page.querySelector('#art-steps').replaceWith(stepChecklist(steps, setStep));
+    showChecklist(false);
+  } catch (error) {
+    errorBox.replaceChildren(status(error.message));
+  }
+}
+
+function draw() {
+  const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
+  const all = expand => () => stages.forEach(([stage]) => toggleSection(stage, expand));
+  page.replaceChildren(fullUnit(),
+    el('div', { class: 'actions art-stage-tools' }, button('Open all', all(true), { class: 'quiet' }), button('Close all', all(false), { class: 'quiet' })),
+    ...stages.map(stageSection),
+    steps ? stepChecklist(steps, setStep) : '');
   if (focused) page.querySelector('article[aria-label="' + focused + '"] button')?.focus();
 }
 
@@ -368,6 +416,7 @@ export default async function render({ race, unit }) {
   const catalog = await api('/api/catalog').catch(() => null);
   const entry = catalogUnit(catalog, art);
   wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon, code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
+  steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
