@@ -3,8 +3,9 @@ import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { buildTree, layoutTree, lineage, refOf } from '../art-tree.js';
 import {
-  approve, artUrl, confirmTrash, deleteArt, loadArt, mediaUrl, requestForm, requestVersion, treeUrl, versionDetails, versionMedia,
+  approve, artUrl, confirmTrash, deleteArt, loadArt, mediaUrl, requestForm, requestVersion, treeUrl, versionMedia,
 } from '../art-data.js';
+import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
 const card = { width: 184, height: 196, gapX: 76, gapY: 26 };
 const zoomLimits = [0.12, 1.6];
@@ -211,14 +212,14 @@ function drawDetails() {
   ui.details.replaceChildren(el('div', {},
     el('div', { class: 'section-heading' }, el('h2', {}, key + ' ' + version.id),
       el('span', { class: 'status-badge tree-badge-' + state }, stateLabels[state])),
-    versionMedia(art, key, version, node.name + ' ' + version.id), versionDetails(version),
+    versionMedia(art, key, version, node.name + ' ' + version.id), versionSummary(version),
     relatives('Made from', tree.edges.filter(edge => edge.to === node.ref).map(edge => edge.from))
       ?? el('p', { class: 'tree-relatives' }, node.unknown ? 'Origin unknown: nothing was recorded.' : 'Starts here.'),
     relatives('Used in', tree.edges.filter(edge => edge.from === node.ref).map(edge => edge.to)),
-    slot.requests.length ? el('ul', { class: 'art-requests', 'aria-label': 'Requests for ' + key }, slot.requests.map(entry =>
-      el('li', {}, entry.note + ' · ' + (entry.closedBy ? 'done in ' + entry.closedBy : 'open')))) : null,
+    openRequests(key, slot),
     el('div', { class: 'actions' },
       canApprove ? button('Approve ' + version.id, () => act(() => approve(art, key, version.id), errorBox)) : null,
+      detailsButton(art, key, slot, version),
       button('Request new version', () => {
         request.hidden = !request.hidden;
         if (!request.hidden) request.querySelector('textarea').focus();

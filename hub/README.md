@@ -197,6 +197,17 @@ shown. Unit pages link to it from the Art pipeline panel.
 - Slot names decide the grouping: `<item>-t<N>` (gear tier) and
   `<item>-tripo` (Tripo take) join the card of `<item>`. Any other name, such
   as `attack-leap`, is an item with its own card.
+- Concept (T150): `concept/character` and every `concept/option-<x>` are
+  proposals for the same unit, so they share one card; it opens on the approved
+  one, else the newest character, else the newest option. `concept/body` (the T-pose) is what the views are made
+  from: it shows in the body card of Views, group T-pose.
+- In game (T150): `in-game.png|jpg|mp4` in a version is a picture of its own,
+  under the sheet or model. Only the concept and `model/assembled` have it and
+  say "not made yet" without it. A video wins over a still.
+- Text (T149): beside the picture only the version and state, one short line and
+  open requests. The line is the first statement of the note, without task
+  numbers (`public/art-text.js`). The Details button has the rest by subject;
+  the prompt and raw tool data are folded. Do not put more text on a card.
 - Genealogy (T148): `/production/art/<race>/<unit>/tree`, linked from the page
   and from each card (it replaced the History list). A canvas of version cards
   joined by what each was made from: drag, wheel or buttons to zoom, `?at=<slot>@<vNNN>`
@@ -227,10 +238,10 @@ shown. Unit pages link to it from the Art pipeline panel.
   A second art with the same name in a race is refused (409 with `existing`).
 - Delete: `DELETE /api/art/<race>/<unit>[/<stage>/<slot>[/<vNNN>]]`, with a
   confirmation in the page. Files move to `<media>/.trash/`.
-- Full unit: the top of the unit art page shows the WBC2 portrait of the
-  matching catalog unit and the `concept/character` and `model/assembled`
-  cards, which are not repeated below; Compare offers the WBC2 portrait as a
-  side.
+- Full unit: the top of the unit art page is a summary: the WBC2 portrait of
+  the matching catalog unit, the concept and the assembled 3D, each with its
+  in-game picture. The cards with dropdown and buttons are in Concept and
+  Model. Compare offers the WBC2 portrait as a side.
 
 ## Reference data
 

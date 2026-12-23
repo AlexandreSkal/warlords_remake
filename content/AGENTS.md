@@ -57,12 +57,23 @@ Versions are immutable: add a new version, approve an older one to go back.
   <why> [--based-on vNNN] [--from <stage/slot@vNNN>,...] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
   --reason <text>]` adds a version; `--version vNNN` appends another file to
   the latest unapproved version.
+- Start `--note` with a short plain statement of what the picture is and why
+  ("Same Veteran, simpler shapes for the RTS camera"). Up to the first `;` or
+  full stop it is the only text on the Hub card. Reviews go in `--reason`,
+  settings and prompt in `--tool`, inspiration in its `references`.
 - Always record the origin: `--based-on` for the earlier version in the same
   slot, `--from` for what it was made from in other slots (`model/axe` from
   `concept/axe@v001`; a refined concept from the chosen `concept/option-a@v001`;
   an assembled model, rig or clip from the rig or parts it used). The Hub draws
   the genealogy from it. `art-cli.js link <race> <unit> <stage> <slot> <vNNN>
   <stage/slot@vNNN>...` corrects it. Record only what is known.
+- A whole-unit concept (`concept/character`, `concept/option-<x>`) is always two
+  files in one version, never one merged image (owner, 2026-12-23): `sheet.png`
+  (front, front from 38 degrees, back from 38 degrees) and `in-game.png` (the
+  unit imagined in the game). Add the second with `--version vNNN`.
+- Every model version has a GLB, so it opens in the Hub; an FBX is an extra.
+- `model/assembled` also gets `in-game.jpg` or a short `in-game.mp4` from the
+  engine at 38 degrees (`art/pipeline/tools/ue_in_game_shot.py`).
 - `art-cli.js request ... <note>` records a request; `approve ... vNNN` is
   the owner's call unless the task says otherwise.
 - `art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]` removes a
