@@ -92,6 +92,42 @@
           ]
         }
       ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-22T12:00:00.000Z",
+          "author": "claude",
+          "note": "One-handed chop",
+          "basedOn": null,
+          "tool": {
+            "provider": "blender",
+            "fps": 24,
+            "hit": 14
+          },
+          "verdict": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 324,
+              "sha256": "df392ce327427e05022637552bdbbf744642541ce3b2967a0f0206ab1b8fe88c"
+            },
+            {
+              "name": "attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3245,
+              "sha256": "4841fc18f642f527a3d8074433239a0f723b4c1f2c5b03983119a75cdb4b5fcf"
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -67,9 +67,11 @@ export async function upload(art, key, file, { note = '', basedOn = '', version 
   return data;
 }
 
-const kindOrder = ['image', 'video', 'model', 'file'];
-export function primaryFile(version) {
-  return [...version.files].sort((a, b) => kindOrder.indexOf(a.kind) - kindOrder.indexOf(b.kind))[0] ?? null;
+// The file a card shows first: an image, except in animation slots, where the
+// video leads and contact sheets become links (T136).
+export function primaryFile(version, stage) {
+  const order = stage === 'animation' ? ['video', 'image', 'model', 'file'] : ['image', 'video', 'model', 'file'];
+  return [...version.files].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))[0] ?? null;
 }
 
 export function frameButtons(video, fps) {
@@ -99,7 +101,7 @@ function modelViewer(url) {
 }
 
 export function versionMedia(art, key, version, label) {
-  const file = primaryFile(version);
+  const file = primaryFile(version, key.split('/')[0]);
   if (!file) return el('p', { class: 'empty' }, 'No files.');
   const url = mediaUrl(art, key, version.id, file.name);
   const others = version.files.filter(entry => entry !== file)

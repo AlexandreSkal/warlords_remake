@@ -400,7 +400,7 @@
     },
     "rig/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -458,6 +458,38 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 85 checks pass"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T02:27:37.480Z",
+          "author": "claude",
+          "note": "T137 rig: weapon and shield sockets on the posed hand and forearm, right hand closed in every action",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "dwarf-infantry.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 7422552,
+              "sha256": "390f70645e63a94fd739b5ac4ee133de57aeeceeb3063e1fe93300d71b0df405"
+            },
+            {
+              "name": "gear-tiers.json",
+              "kind": "file",
+              "store": "media",
+              "size": 468,
+              "sha256": "5c7716053eb30b58e0f238a2c3fdbcdf2d58af17df2dd963089046cfa36f5a3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "version": "5.3.1",
+            "verify": "art/models/dwarves/dwarf-infantry/verify.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 143 checks; close-ups inspected"
           }
         }
       ]
@@ -517,13 +549,53 @@
             "result": "pass",
             "reason": "gear follows head, hand and forearm"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T02:27:37.832Z",
+          "author": "claude",
+          "note": "Walk with the T137 grip and shield; arms a little further out so gear clears the body",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 145271,
+              "sha256": "8a2d2c613ecef091efd9803e6c8b45fdd0b7c9dd3973c60a930288bd4a1abc22"
+            },
+            {
+              "name": "closeup-walk-15.png",
+              "kind": "image",
+              "store": "content",
+              "size": 529987,
+              "sha256": "7e279ae1bad839ad5e587fae14f1f36a51889ca7a4f02e3c9d5e0444b4ef400d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/render_tiers.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 143 checks; close-ups inspected"
+          }
         }
       ]
     },
     "model/assembled": {
       "approved": "v002",
-      "status": "approved",
-      "requests": [],
+      "status": "review",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-23T01:49:37.924Z",
+          "note": "o machado nao ficou na mao corretamente, o machado deve ficar corretamente entre as maos do anao, devemos prevalecer a fisica, na imagem acima claramente o machado sai do meio da mao do  anao, e o escudo deve ser posicionado um pouco mais no antebraco do anao, esta muito acima.",
+          "from": "v002",
+          "closedBy": "v003"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -596,12 +668,59 @@
             "result": "pass",
             "reason": "owner approved the T130 previews"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T02:27:37.130Z",
+          "author": "claude",
+          "note": "T137 tier 1: haft inside the closed hand, shield on the bracer near the wrist (answers r001)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "tier1-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 51733,
+              "sha256": "3b6819fcee2d0a6b4b4339200135aa14a74f88605a64c24477b010f6127f9e55"
+            },
+            {
+              "name": "tier1-rts.png",
+              "kind": "image",
+              "store": "content",
+              "size": 63971,
+              "sha256": "0201b4a8011af9b2f0559013874c25205e2ea7dc8a85552baeec189fb54df9ec"
+            },
+            {
+              "name": "closeup-idle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 531333,
+              "sha256": "37d74d144521e455e7063c7c028cebc2acd4c1f8765d1466cf6dad8cb70953ff"
+            },
+            {
+              "name": "tier1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3174888,
+              "sha256": "1ab1702324b1a7ce5d9ea11d46b4fc657b99184f8651aa0e137e761f2aa70491"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/export_tier_glb.py",
+            "source": "art/models/dwarves/dwarf-infantry/dwarf-infantry.blend",
+            "pose": "Idle frame 1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 143 checks; close-ups inspected"
+          }
         }
       ]
     },
     "model/assembled-t2": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -642,6 +761,46 @@
           "verdict": {
             "result": "pass",
             "reason": "owner approved the T130 previews"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:27:37.325Z",
+          "author": "claude",
+          "note": "T137 tier 2: same closed hand and shield seat",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "tier2-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 53309,
+              "sha256": "5f1ad873c0d8a144c47e4b12e707fc2cce72a36fd25997309298bef671558460"
+            },
+            {
+              "name": "tier2-rts.png",
+              "kind": "image",
+              "store": "content",
+              "size": 64892,
+              "sha256": "a4b5deccec52c089e2f07dfa6e060f655387cc18d75ca6881c77b0b017bc798a"
+            },
+            {
+              "name": "tier2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3273764,
+              "sha256": "eb35df00523cc5be546f7554bf42a604b1c3d6089dc80fa211d2e3747a8d774a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/export_tier_glb.py",
+            "source": "art/models/dwarves/dwarf-infantry/dwarf-infantry.blend",
+            "pose": "Idle frame 1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 143 checks; close-ups inspected"
           }
         }
       ]
@@ -800,13 +959,112 @@
             "result": "soft_fail",
             "reason": "6.6 s, both arms rise"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:01:50.565Z",
+          "author": "claude",
+          "note": "T132 one-handed chop, hand-keyed: wind-up 2-11, strike 12-15 (hit 14), recovery to the Idle guard by 29; shield stays in front",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "attack-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 62329,
+              "sha256": "bd1baa234fbba3563579a4043f9f489ef5c8f60096fbe53faf76e239d092f5d9"
+            },
+            {
+              "name": "chain-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 142723,
+              "sha256": "3b12f53c616e64dc74204c24293be926240b906c965c00f7b845557340eec787"
+            },
+            {
+              "name": "attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 920382,
+              "sha256": "dbc2cf32adad445fa7a31d0d1591513d9e3e8ca527eb41d8160bfcc6a8aa545c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 108 checks; owner approved the motion in T132"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T02:27:37.593Z",
+          "author": "claude",
+          "note": "Same chop with the T137 grip and shield; straighter wrist at the hit",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "attack-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 67745,
+              "sha256": "27bbace3d56b1c1879aaf7d9d0fe725e60100b5c0c322bdcafad8797ec1ff8e1"
+            },
+            {
+              "name": "chain-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 155909,
+              "sha256": "6d21060be6af9b5254abe1f88622786265407cd6e61c4ff3ae270999c3fd05e8"
+            },
+            {
+              "name": "attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 201422,
+              "sha256": "b72fac393fdf00c89b80223e524dc640b0af13320be243e5523dcd12a60236c4"
+            },
+            {
+              "name": "closeup-attack-14.png",
+              "kind": "image",
+              "store": "content",
+              "size": 494664,
+              "sha256": "1cd5ad1dea78459375e7d8713ff44142fbb774aa3bc2c4159ca0f6426af2d7ef"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 143 checks; close-ups inspected"
+          }
         }
       ]
     },
     "animation/attack-t2": {
       "approved": null,
       "status": "review",
-      "requests": [],
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-23T01:51:07.549Z",
+          "note": "o movimento esta muito duro, o anao abaixa muito seu corpo na hora do ataque, deveria manter uma pose com a cabeca um pouco mais erqguida e na hora do ataque o machado e o escudo se chocam com o corpo dele, procure por modelos de animacoes onde nao temos colisao no proprio corpo",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -832,6 +1090,95 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "6.6 s, both arms rise"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:01:50.722Z",
+          "author": "claude",
+          "note": "T132 one-handed chop with tier-2 gear: body upright, head up, shield in front (answers r001)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "attack-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 65637,
+              "sha256": "25c4b62b1a548f71e8a16f32f051ed1aeef7b0d1a694b781f479be7911b430ff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 108 checks; gear stays on its bones"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T02:27:37.788Z",
+          "author": "claude",
+          "note": "Same chop, tier-2 gear, with the T137 grip and shield",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "attack-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 72928,
+              "sha256": "dad6e32f9e2fd9509ec55a1f06d87ef38cfc0e2e9820ee8106e3fc41c861c3c6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 143 checks; close-ups inspected"
+          }
+        }
+      ]
+    },
+    "animation/attack-tripo": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T02:01:50.768Z",
+          "author": "claude",
+          "note": "T132 take b: Tripo text-to-motion, retargeted. Rejected: 2 s, wide stance, torso spins half a turn, two swings, does not start or end in Idle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attacktripo-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268421,
+              "sha256": "e5f35868a35de7bcda4ed5b52db13c79d5c76631612f9324ea5ad942614b5cc9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a081-2821-7507-9b36-1b2f7cfc2d9f",
+            "retarget": "01a2a083-30a4-7492-b85e-8389a2edadf1",
+            "credits": 30
+          },
+          "verdict": {
+            "result": "hard_fail",
+            "reason": "rejected in T132; kept as AttackTripo in the blend"
           }
         }
       ]

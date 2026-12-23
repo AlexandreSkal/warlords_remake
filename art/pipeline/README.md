@@ -39,6 +39,36 @@ Folder `art/concepts/<race>/<unit-id>/vNNN/`.
 | `gear-<piece>.png` | One gear piece alone, extracted from `character-front.png` (attached as reference), strict front, nothing else in frame. |
 | `callouts.png` *(optional)* | Materials, team-colour regions, scale next to a reference unit. |
 
+### From a WBC2 unit to our concept (T135)
+
+Order: race style guide → `character` → owner approval → body, gear, views.
+Generate nothing below `character` before the owner approves it.
+
+The owner reviews everything in the Hub on port 5173 (owner, 2026-12-22).
+Merge new concepts into `main` as **review** right away and go on with the
+next batch; do not wait for the approval and do not use a preview server on
+another port (the firewall only opens 5173). Never approve for the owner.
+
+1. Build the reference sheets (`build_reference_sheets.py`, see
+   `reverse-engineering/README.md`). Look at `<race>/<id>.png`: the portrait
+   gives clothes and gear, the 8 game frames give silhouette and
+   proportions, green marks the team-colour region (some units use blue).
+2. Write or read the race style guide in `art/pipeline/styles/<race>.md`:
+   identity, palette, body classes and, per unit, what stays and what
+   changes. Role and silhouette stay; clothes, emblem and ornament are ours.
+3. Generate `character-front` with **two references**: the WBC2 portrait
+   (`<id>-portrait.png`, role and silhouette only) and an approved unit of
+   the race (style, proportions, materials). Say in the prompt what each
+   image is for and what not to copy from it.
+4. Review against the image rules below and the style guide, record prompt,
+   provider and verdict with `art-cli.js`, and leave it in review.
+5. Work in batches of 3–4 units of one race, different from each other
+   first; adjust the guide from the owner's answer before the next batch.
+
+Riders and mounts, machines, ships and creatures do not use the T-pose
+body: riders and mounts are separate concepts, machines are split in
+moving parts, creatures use a neutral standing pose with limbs apart.
+
 ### Image rules (all inputs)
 
 1. Square, **2048 × 2048 PNG** (never below 1024; no JPEG artefacts).
@@ -145,7 +175,7 @@ of its own; it rides on a socket.
 |---|---|---|---|
 | `head_helmet` | `head` | Crown: centre top, just under the outer surface | front −Y, up +Z |
 | `hand_r_weapon` | `hand_r` | Centre of the grip, where the palm closes | haft +Z (head end), blade edge +X |
-| `lowerarm_l_shield` | `lowerarm_l` | Centre of the back of the shield | face −Y, top +Z |
+| `lowerarm_l_shield` | `lowerarm_l` | Centre of the back of the shield | face −Y, top +Z (towards the elbow, so the emblem is upright with the arm down) |
 | `spine_03_back` *(reserved)* | `spine_03` | Centre of the carried item | — |
 | `body_armor` *(reserved)* | skinned, not a socket | Same skeleton as the body | — |
 
@@ -154,9 +184,14 @@ of its own; it rides on a socket.
   (`helmet_t2`), parented to the socket with an **identity** local
   transform. All pieces of a slot share pivot, axes and metres, so swapping
   a tier is only a visibility change.
-- The weapon socket is placed in the Idle pose (arm down): haft forward and
-  up, blade edge forward and down. Placing it in the T-pose turns the haft
-  sideways once the arm drops.
+- A bone lies in the middle of the limb, so a socket on the bone puts the
+  haft through the hand. Place weapon and shield on the posed mesh (T137,
+  `make_hold.py` of the Dwarf Infantry): haft against the palm at the
+  knuckles, fingers and thumb closed round it, the same hand pose keyed in
+  every action; shield back on the bracer, close to the wrist.
+- Slim the haft where the hand holds it if the fingers cannot close (dwarf:
+  4 cm across), and swing the arms out in Idle and Walk so gear clears the
+  body. `verify.py` checks grip, shield seat and gear against body.
 - Helmets: Tripo makes the back of a helmet shallow. Fit each helmet so the
   dome covers the cranium from every side (ray test, smallest scale and
   lift), and check from above and behind, not only from the front.

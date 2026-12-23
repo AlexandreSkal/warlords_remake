@@ -1,0 +1,79 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "runelord",
+  "name": "RuneLord",
+  "unitId": "adox",
+  "slots": {
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T02:09:02.409Z",
+          "author": "claude",
+          "note": "Warlords design from the WBC2 silhouette and the Dwarf style guide (T135)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2323445,
+              "sha256": "77cbcd4c82ac45517d293fd1d1b88d126a97eb1cb9d73a125947b338077d7b99"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgplX569x3N3sy1amjBw",
+            "media": "MAHegsPwPUk",
+            "upscale": "canva 4x",
+            "references": [
+              "WBC2 portrait ADOX",
+              "dwarf-infantry body-tpose-front v001"
+            ],
+            "prompt": "elderly dwarf rune master; charcoal wool coat with stepped brass borders over mail; stone tablet with an ember rune; blue sash with front panel; blocky shin guards; staff with a rune stone in a square brass frame; long braided grey beard (summary; rules from art/pipeline/styles/dwarves.md)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "good front view, pose and team colour; both runes read as a letter S, replace them with a rune from our own set; thicken the staff"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:19:59.809Z",
+          "author": "claude",
+          "note": "Owner approved the redo: stone rune from our own set, thicker staff",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2402003,
+              "sha256": "124e6c95f74d850599ebfa60da6e3aeaf350ebd5d1bee260edcd2ac725208079"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgsPvG_OwfBC6_UPq1wQ",
+            "media": "MAHegmpUDno",
+            "upscale": "canva 4x",
+            "references": [
+              "runelord character v001",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "edit of v001: both symbols replaced by the stone rune; staff shaft twice as thick"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rune matches our set on staff and tablet, identity kept; the shaft is wide for the hand, so narrow the grip when the staff becomes its own piece"
+          }
+        }
+      ]
+    }
+  }
+}

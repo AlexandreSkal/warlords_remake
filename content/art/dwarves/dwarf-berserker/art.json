@@ -1,0 +1,48 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-berserker",
+  "name": "Dwarf Berserker",
+  "unitId": "adjx",
+  "slots": {
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T02:09:02.510Z",
+          "author": "claude",
+          "note": "Warlords design from the WBC2 silhouette and the Dwarf style guide (T135)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3266778,
+              "sha256": "233520a784357e89a9d5d3d1311564ff859a7d96bb95945d800ad907842ee563"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgpmnYc9ooacbogT_E5A",
+            "media": "MAHegtASyhE",
+            "upscale": "canva 4x",
+            "references": [
+              "WBC2 portrait ADJX",
+              "dwarf-infantry body-tpose-front v001"
+            ],
+            "prompt": "armoured dwarf juggernaut, a walking forge; layered dark iron plates, brass trim, pyramid rivets; closed helmet with slit and stepped crest; furnace grille; square shoulder plates painted blue; one broad blade per forearm; blue front panel with dark anvil (summary; rules from art/pipeline/styles/dwarves.md)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "strict front, symmetrical, strong silhouette, limbs clear of the body, team colour visible from above"
+          }
+        }
+      ]
+    }
+  }
+}

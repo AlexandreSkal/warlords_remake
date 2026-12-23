@@ -1,0 +1,48 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-lord",
+  "name": "Dwarf Lord",
+  "unitId": "adgx",
+  "slots": {
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T02:49:50.936Z",
+          "author": "claude",
+          "note": "Warlords design from the WBC2 silhouette and the Dwarf style guide (T139)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2533057,
+              "sha256": "af2705881139ed967c2759015a847a0460c64c3b735f7bbfc9fd05de7c1f8fd9"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgzFZtx7i2nGRcfU7yWg",
+            "media": "MAHegrzOVuI",
+            "upscale": "canva 4x",
+            "references": [
+              "WBC2 portrait ADGX",
+              "dwarf-crossbow character v002"
+            ],
+            "prompt": "noble dwarf lord; dark iron plate with stepped brass trim; tall stepped crown helmet; blocky layered shoulder plates; long braided beard with brass rings; blue shoulder mantle and front panel with anvil; tall poleaxe upright (summary)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "strict front, tall helm and poleaxe keep the silhouette, team colour strong on shoulders and front, poleaxe clear of the body"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -30,6 +30,13 @@ async function act(task, errorBox) {
   }
 }
 
+// The newest version when it still waits next to an approved one, or null.
+// A version its author already rejected is not put forward.
+function waitingVersion(slot) {
+  const latest = slot?.versions.at(-1);
+  return slot?.approved && latest && latest.id !== slot.approved && latest.verdict?.result !== 'hard_fail' ? latest : null;
+}
+
 function versionLabel(slot, version) {
   const tags = [];
   if (version.id === slot.approved) tags.push('Approved');
@@ -93,7 +100,7 @@ function requestForm(key, version, errorBox) {
 
 function historyList(key, slot, errorBox) {
   const items = [...slot.versions].reverse().map(version => {
-    const file = primaryFile(version);
+    const file = primaryFile(version, key.split('/')[0]);
     const thumb = file?.kind === 'image'
       ? el('img', { class: 'art-thumb', src: mediaUrl(art, key, version.id, file.name), alt: '', loading: 'lazy' }) : null;
     const canApprove = version.id !== slot.approved && version.verdict?.result !== 'hard_fail';
@@ -114,23 +121,31 @@ function slotCard(key, slot) {
   const version = slot.versions.find(entry => entry.id === shown.get(key)) ??
     slot.versions.find(entry => entry.id === slot.approved) ?? latest;
   const errorBox = el('div');
-  const waiting = slot.approved && latest && latest.id !== slot.approved && version.id === slot.approved
-    ? el('p', { class: 'art-waiting' }, latest.id + ' is waiting for review. ',
-      latest.verdict?.result === 'hard_fail' ? null
-        : button('Approve ' + latest.id, () => act(() => approve(art, key, latest.id), errorBox), { class: 'quiet' }))
-    : null;
+  // Both versions show until the owner decides; History can still show one alone.
+  const showsApproved = version && version.id === slot.approved;
+  const waiting = showsApproved ? waitingVersion(slot) : null;
+  const rejected = showsApproved && !waiting && latest.id !== slot.approved
+    ? el('p', { class: 'art-waiting' }, latest.id + ' failed its own check and is only in History.') : null;
+  // Requests and uploads are about the newest version on screen.
+  const current = waiting ?? version;
+  const figure = (entry, state) => el('figure', { 'aria-label': state + ' ' + entry.id },
+    el('h4', { class: 'art-version' }, versionLabel(slot, entry)),
+    versionMedia(art, key, entry, name + ' ' + entry.id), details(entry),
+    entry === waiting ? el('p', { class: 'art-waiting' }, entry.id + ' is waiting for review. ',
+      button('Approve ' + entry.id, () => act(() => approve(art, key, entry.id), errorBox))) : null);
   const approveShown = version && version.id !== slot.approved && version.verdict?.result !== 'hard_fail'
     ? button('Approve ' + version.id, () => act(() => approve(art, key, version.id), errorBox)) : null;
-  const request = requestForm(key, version, errorBox);
+  const request = requestForm(key, current, errorBox);
   const history = openHistory.has(key) ? historyList(key, slot, errorBox) : null;
   const requests = slot.requests.length ? el('ul', { class: 'art-requests', 'aria-label': 'Requests for ' + key },
     slot.requests.map(entry => el('li', {}, entry.note + ' · ' + (entry.closedBy ? 'done in ' + entry.closedBy : 'open')))) : null;
-  return el('article', { class: 'art-slot', 'aria-label': key },
+  return el('article', { class: waiting ? 'art-slot art-slot-review' : 'art-slot', 'aria-label': key },
     el('div', { class: 'section-heading' }, el('h3', {}, name),
       el('span', { class: 'status-badge art-status-' + slot.status }, 'Status: ' + slot.status)),
-    version ? [el('h4', { class: 'art-version' }, versionLabel(slot, version)),
+    waiting ? el('div', { class: 'art-review-pair' }, figure(version, 'Approved'), figure(waiting, 'Waiting for review'))
+      : version ? [el('h4', { class: 'art-version' }, versionLabel(slot, version)),
       versionMedia(art, key, version, name + ' ' + version.id), details(version)] : empty('No versions yet.'),
-    waiting, requests,
+    rejected, requests,
     el('div', { class: 'actions' },
       approveShown,
       button('History (' + slot.versions.length + ')', () => {
@@ -145,7 +160,7 @@ function slotCard(key, slot) {
       button('Delete slot', () => confirmDelete('Delete the slot ' + key + ' and its ' + slot.versions.length + ' version(s)?',
         () => deleteArt(art, key), errorBox), { class: 'quiet danger' })),
     request, history,
-    el('details', { class: 'art-upload-box' }, el('summary', {}, 'Upload a new version'), uploadForm(key, slot, version, errorBox)),
+    el('details', { class: 'art-upload-box' }, el('summary', {}, 'Upload a new version'), uploadForm(key, slot, current, errorBox)),
     errorBox);
 }
 
@@ -189,7 +204,7 @@ function compare(key, slot, start = {}) {
   const body = el('div', { class: 'compare-body' });
   const draw = () => {
     const versions = [left, right].map(id => choices.find(version => version.id === id));
-    const files = versions.map(primaryFile);
+    const files = versions.map(version => primaryFile(version, key.split('/')[0]));
     const urls = versions.map((version, index) => files[index] && urlFor(version, files[index]));
     const names = ['Left ' + left, 'Right ' + right];
     const kind = files[0]?.kind === files[1]?.kind ? files[0]?.kind : 'mixed';
@@ -248,9 +263,14 @@ function fullUnit() {
     .map(key => [key, 'Assembled model' + (key === 'model/assembled' ? '' : ' · ' + key.slice('model/assembled-'.length))]);
   for (const [key, label] of [['concept/character', 'Character concept'], ...assembled]) {
     const version = approvedOf(art.slots[key]);
-    if (version) {
-      figures.push(el('figure', { class: 'art-full-item' }, versionMedia(art, key, version, label),
-        el('figcaption', {}, label + ' · ' + version.id)));
+    if (!version) continue;
+    figures.push(el('figure', { class: 'art-full-item' }, versionMedia(art, key, version, label),
+      el('figcaption', {}, label + ' · ' + version.id + ' · Approved')));
+    const waiting = waitingVersion(art.slots[key]);
+    if (waiting) {
+      figures.push(el('figure', { class: 'art-full-item art-full-waiting' },
+        versionMedia(art, key, waiting, label + ' waiting for review'),
+        el('figcaption', {}, label + ' · ' + waiting.id + ' · Waiting for review')));
     }
   }
   const target = ['model/assembled', 'concept/character', 'concept/body'].find(key => approvedOf(art.slots[key]));
