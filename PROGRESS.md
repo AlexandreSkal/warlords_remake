@@ -12,6 +12,7 @@ a task or milestone finishes. Newest entries first.
 - T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation and three presets, plus a test scene. Waiting for the owner to pick a camera.
 - T153 in review (2026-12-23). Unit standard: the steps every unit follows (`content/art/unit-standard.json`), an audit of the units in Unreal and Hub warnings on Home, the art pages and /production/unit-standard. Both units in the game fail it today (Dwarf 25k triangles in 4 meshes, Skeleton 80k). Limits are proposals until T151 tests a light Dwarf. The new Dwarf 3D (T145) can follow it.
 - T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.
+- T154 in review (2026-12-23). Dwarf Infantry sheepskin hat (concept/helmet v002), T-pose (concept/body v002) and four-side views of body, hat, axe and shield are in Hub review. Next: owner approves, settles the shield curvature, then 3D once the other chat has finished. No 3D before that.
 - T152 complete (2026-12-23). The owner approved Dwarf Infantry concept/character v005. Its axe and shield are concept/axe v002, concept/shield v002 and views/shield v002 (front, back), in Hub review. Helmet, tier-2 gear and all 3D still follow the old look.
 - T150 complete (2026-12-23): Full unit is a summary (WBC2, concept, assembled 3D, each with its in-game picture), every whole-unit concept shares one card, the T-pose moved to Views, D/E/F/E1 split in sheet and in-game (character v004 and v005 show the E1 scene), body model has a GLB (v004), assembled v003 has a 38-degree shot and film from Unreal (art/pipeline/tools/ue_in_game_shot.py).
 - T149 complete (2026-12-23). Art cards show one short line; everything else recorded is behind Details.
@@ -90,6 +91,7 @@ a task or milestone finishes. Newest entries first.
 | T149 | One short line on Hub art cards, the rest behind Details. |
 | T150 | One concept card, a summary and in-game pictures on the Hub art page. |
 | T152 | New Dwarf Infantry axe and shield concepts from the approved character. |
+| T154 | Dwarf Infantry sheepskin hat, T-pose and four-side views. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |
