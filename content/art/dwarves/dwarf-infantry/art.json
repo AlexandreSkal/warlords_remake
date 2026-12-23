@@ -1658,6 +1658,109 @@
           }
         }
       ]
+    },
+    "concept/veteran-detailed": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:12:48.913Z",
+          "author": "codex",
+          "note": "Veteran (option A) with a smaller hat and a fuller beard, full detail (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2440168,
+              "sha256": "214f9f9f4f1fd46de0a6ae920bdf719577745e83ed75a9288ecf90399966db4a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001"
+            ],
+            "prompt": "Use your built-in image generation tool once to EDIT the attached concept sheet. Do not draw with code and do not use an API key. If image generation or the reference is unavailable, stop and say so. Retry once at most if a rule is badly broken. Save the final PNG as sheet.png in the current directory, do nothing else, and end with one line on what is wrong with it, if anything. Keep the same dwarf, same clothes, same axe, same curved scutum with the full black anvil, same three views (front at eye level; front from a camera pitched 38 degrees down; directly behind from the same height), same landscape layout, plain pure white background, flat light, no shadow, no text. Change only: 1. HAT: the round brown fur hat about 25 percent smaller in width and height, sitting further back on the head, so brow, eyes and nose are visible in the front view AND in the front view from above. 2. BEARD: much fuller and wider, a dense heavy auburn beard spreading over the chest down to just above the belt, two thick braids with iron rings inside the mass. 3. The raised camera must not be steeper than 38 degrees: legs and boots clearly visible. Everything visible in one view must match the others."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing the detail level only; elevated angles approximate"
+          }
+        }
+      ]
+    },
+    "concept/veteran-rts": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:12:48.973Z",
+          "author": "codex",
+          "note": "Same Veteran simplified for the RTS camera: big shapes, calm surfaces (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1615965,
+              "sha256": "1917892bb8fa077b06419e3300582202b0813f6b6f6ea748239a9dc76bde7e93"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "veteran-detailed v001",
+              "RTS screenshot for detail level"
+            ],
+            "prompt": "Use your built-in image generation tool once, with the attached images as references. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry once at most if a rule is badly broken. Save the final PNG as sheet.png in the current directory, do nothing else, and end with one line on what is wrong with it, if anything. Redraw the dwarf of image 1 as a unit for a real-time strategy game where hundreds are on screen and each is about 70 pixels tall. Same character, silhouette, pose, proportions, hat size, big beard, axe, scutum with the full black anvil, colours, and the same three views in the same landscape layout, plain pure white background, flat light, no shadow, no text. Only the LEVEL OF DETAIL changes. Still a serious, grounded warrior: not cute, not a toy, no big eyes, no bigger head. LEVEL: simplified realistic, like a finished in-game RTS model. Image 2 is a screenshot of an RTS that shows how little detail such units carry: use it only for that. Rules: every area is one calm, matte, slightly weathered colour with soft shading. Chainmail is a plain dark grey surface with only a faint texture, no drawn rings. Beard is 6 to 8 big sculpted locks plus the two braids, no single hairs. Hat is one smooth rounded fur mass with a slightly soft edge. Cowl has 3 or 4 broad folds, no weave. Each arm has 2 large plates, no small straps. Shield has a thick rim, 4 wide planks, 4 large rivets, no scratches. Face is brow, nose and eye shadow only, no wrinkles or pores. Belt has one large buckle. Clear light and dark separation: light steel arms and axe, dark mail, blue cowl, warm beard."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing the detail level only; beard and boots look a little like a toy up close"
+          }
+        }
+      ]
+    },
+    "concept/veteran-lowpoly": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:12:49.030Z",
+          "author": "codex",
+          "note": "Same Veteran as a flat, faceted low-poly model (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1078435,
+              "sha256": "fcc55b1c950e02a8cdf320f9a168995b95602c9333005f1d36ce1437716d5b43"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "veteran-detailed v001"
+            ],
+            "prompt": "Use your built-in image generation tool once, with the attached images as references. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry once at most if a rule is badly broken. Save the final PNG as sheet.png in the current directory, do nothing else, and end with one line on what is wrong with it, if anything. Redraw the dwarf of image 1 as a unit for a real-time strategy game where hundreds are on screen and each is about 70 pixels tall. Same character, silhouette, pose, proportions, hat size, big beard, axe, scutum with the full black anvil, colours, and the same three views in the same landscape layout, plain pure white background, flat light, no shadow, no text. Only the LEVEL OF DETAIL changes. Still a serious, grounded warrior: not cute, not a toy, no big eyes, no bigger head. LEVEL: flat low-poly game model, untextured. The whole figure is built from large visible flat facets with hard edges, about 1500 triangles in total, each part one solid matte colour with only facet shading: no texture, no scratches, no hair strands, no mail pattern, no fabric folds beyond a few big facets. Beard is one faceted wedge with two thick faceted braids. Hat is a faceted dome. Shield is a curved faceted board with a thick rim and the flat anvil. Face is a few planes: brow, nose, cheeks."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing the detail level only; braid rings missing, drifts to cartoon"
+          }
+        }
+      ]
     }
   }
 }

@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Choose option A, B or C in the Hub (or say what to mix).
+owner_action: Choose the detail level of the Veteran (detailed, rts, lowpoly or between).
 ---
 
 ## Goal
@@ -51,7 +51,8 @@ no 3D until the owner closes the concept.
       (v003; the 32 degree view was left out, it barely differs).
 - [x] Three clearly different, realistic options (A, B, C) made by Codex,
       each with the front and the two game views.
-- [ ] Owner chooses or refines one option.
+- [x] Owner chose option A, the Veteran, with a smaller hat and fuller beard.
+- [ ] Owner chooses the detail level.
 - [ ] Full size version: 2048 px, white background, 70-90 % fill.
 - [ ] Style guide row for the Dwarf Infantry updated to the approved design.
 
@@ -101,3 +102,13 @@ no 3D until the owner closes the concept.
   three parallel `codex exec` runs, about 12k tokens and one minute each.
   Prompts are in the manifest. They replace v001-v003 as the direction.
 - Next: the chosen option as a full-detail `character-front`, made by Codex.
+- Owner (2026-12-23): units must be designed for the RTS camera, not as a
+  perfect close-up model; the reference game shows shapes, not faces. Slots
+  `veteran-detailed`, `veteran-rts`, `veteran-lowpoly` are the same dwarf at
+  three detail levels.
+- Pasted at 70 px on the T143 ground, detailed and rts look almost the same;
+  lowpoly is the brightest and most cartoonish. So close-up detail is wasted
+  there. Proposal: the shapes of rts with slightly more worn materials.
+- The current model has 25,227 triangles with gear; the guide's target for
+  infantry is 3,000-6,000. Fewer triangles do not remove texture noise: the
+  concept and the texture must be simple too.
