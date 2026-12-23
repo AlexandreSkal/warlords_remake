@@ -69,7 +69,10 @@ of the first round was measured with a second editor open.
 - Animation: next step is animation baked for the GPU, or fewer bones.
 - Only idle units were measured; no fight or marching army.
 - Poses at a third of the frame rate still to be judged in motion.
-- Dwarves still need team colour. No nav mesh in this level.
+- Dwarves still need team colour.
+- Units walk in this level (nav mesh built headless, the lake is blocked).
+  `check_move.py` orders four units to swamp, desert, snow and dead soil:
+  all four walk there.
 
 ## Paid packs (Fab listings read 2026-12-23, BRL before tax)
 

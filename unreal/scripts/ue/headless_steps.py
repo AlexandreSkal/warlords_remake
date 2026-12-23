@@ -3,18 +3,28 @@ in between (landscape layers and collision update on ticks), then quit.
 Started by scripts/headless.sh; steps come from UE_STEPS, one per line."""
 import os
 import sys
+import time
 import traceback
 
 import unreal
 
 steps = [s.split() for s in os.environ["UE_STEPS"].splitlines() if s.strip()]
-state = {"wait": 60, "failed": False}
+state = {"wait": 60, "failed": False, "nav_since": 0}
 
 
 def tick(_):
     if state["wait"] > 0:
         state["wait"] -= 1
         return
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    # A level that has just loaded locks its navigation for about 2 s; a build
+    # asked for in that time is dropped. Give up after 3 minutes.
+    if world and unreal.NavigationSystemV1.is_navigation_being_built_or_locked(world):
+        state["nav_since"] = state["nav_since"] or time.time()
+        if time.time() - state["nav_since"] < 180:
+            return
+        print("HEADLESS navigation still busy after 3 minutes, going on")
+    state["nav_since"] = 0
     if not steps or state["failed"]:
         unreal.unregister_slate_post_tick_callback(handle)
         print("HEADLESS", "FAILED" if state["failed"] else "DONE")

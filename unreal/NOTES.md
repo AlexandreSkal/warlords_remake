@@ -327,8 +327,15 @@ meadow, dirt trails and black dead soil, and grass that moves. Rebuild:
 2. `python3 scripts/terrain/make_terrain_look.py WarlordsSpike/SourceArt/TerrainLook`
    and `blender -b --python scripts/blender/grass_tufts.py -- WarlordsSpike/SourceArt/TerrainLook/grass`.
 3. `scripts/headless.sh scripts/ue/import_nature.py scripts/ue/terrain_look_materials.py
-   scripts/ue/build_terrain_look.py "scripts/ue/build_terrain_look.py --scene"`.
-4. `scripts/capture_look.sh <out-dir>` for pictures and frame time.
+   scripts/ue/build_terrain_look.py "scripts/ue/build_terrain_look.py --scene"`,
+   then `B=scripts/ue/build_terrain_look.py; scripts/headless.sh "$B --nav"
+   "$B --nav-build" "$B --save"` for the nav mesh.
+4. `scripts/capture_look.sh <out-dir>` for pictures and frame time;
+   `LOOK_CHECK=check_move.py scripts/capture_look.sh <out-dir>` checks that
+   units walk.
+
+- A level that has just loaded locks its navigation for about 2 s and drops a
+  build asked for in that time; `headless_steps.py` waits for the lock.
 
 - `headless.sh` and `capture_look.sh` need no window and no MCP, so they run
   beside an editor open on another worktree.

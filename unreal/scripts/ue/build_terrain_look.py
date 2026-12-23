@@ -159,6 +159,21 @@ def scene():
         "default_game_mode", eal.load_blueprint_class("/Game/Variant_Strategy/Blueprints/BP_StrategyGameMode"))
 
 
+def navigation(data):
+    """Units walk everywhere but the lake. The build itself ("--nav-build")
+    must come some frames later, or the mesh stays empty; headless_steps.py
+    waits for it and "--save" stores it."""
+    for a in eas.get_all_level_actors():
+        if isinstance(a, (unreal.NavMeshBoundsVolume, unreal.NavModifierVolume)):
+            eas.destroy_actor(a)
+    half = (data["vertices"] - 1) * data["step_cm"] / 2
+    spawn(unreal.NavMeshBoundsVolume, label="NavBounds").set_actor_scale3d(unreal.Vector(half / 100, half / 100, 20))
+    (right, up), radius = data["zones"]["Lake"]
+    lake = spawn(unreal.NavModifierVolume, (*on_screen(right, up), -200), label="NavLake")
+    lake.set_actor_scale3d(unreal.Vector(radius * 0.62, radius * 0.62, 4))
+    lake.set_editor_property("area_class", unreal.NavArea_Null)
+
+
 def save():
     les.save_current_level()
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
@@ -171,6 +186,17 @@ if "--light" in __import__("sys").argv:
         if a.get_actor_label() in ("Sun", "SkyAtmosphere", "SkyLight", "Fog", "Grade"):
             eas.destroy_actor(a)
     light()
+    save()
+elif "--nav-build" in __import__("sys").argv:
+    unreal.SystemLibrary.execute_console_command(editor_world(), "RebuildNavigation")
+elif "--nav" in __import__("sys").argv:
+    les.load_level(LEVEL)
+    navigation(json.load(open(os.path.join(DATA, "scatter.json"))))
+elif "--save" in __import__("sys").argv:
+    nav = unreal.GameplayStatics.get_all_actors_of_class(editor_world(), unreal.RecastNavMesh)
+    half = nav[0].get_actor_bounds(False)[1] if nav else unreal.Vector()
+    if half.x < 10000:
+        raise RuntimeError(f"nav mesh does not cover the map: {half}")
     save()
 elif "--scene" in __import__("sys").argv:
     scene()
