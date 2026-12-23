@@ -58,6 +58,7 @@ python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engi
 python3 reverse-engineering/scripts/parse_heroes.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/extract_combat.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/build_icons.py reverse-engineering/extracted   # after the parsers
+python3 reverse-engineering/scripts/build_reference_sheets.py reverse-engineering/extracted content/balance/units   # about 30 s
 python3 reverse-engineering/scripts/build_sounds.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/test_combat.py
 rea decompile-all "game-files/wbc2/Battlecry II.exe" --output reverse-engineering/extracted/decompiled
@@ -82,7 +83,6 @@ Findings: `notes/xcr-format.md`, `notes/units.md`, `notes/buildings.md`,
    fields in code.
 2. Locate the in-game spell table in the executable.
 3. Resolve the open points in `notes/combat.md` and `notes/heroes.md`.
-4. Decode `.rle` sprites (visual reference only).
 
 ## Scripted play sessions
 

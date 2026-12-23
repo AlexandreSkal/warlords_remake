@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T135-concept-references
 depends_on: [T128, T129]
 area: [art, data]
-scope: [reverse-engineering/scripts/build_reference_sheets.py, reverse-engineering/scripts/test_reference_sheets.py, reverse-engineering/README.md, art/pipeline/**, art/concepts/dwarves/**, content/art/dwarves/dwarf-crossbow/**, content/art/dwarves/runelord/**, content/art/dwarves/dwarf-berserker/**, AGENTS.md, PROGRESS.md, tasks/T135-wbc2-concept-references.md]
+scope: [reverse-engineering/scripts/rle_sprite.py, reverse-engineering/notes/sprites.md, reverse-engineering/scripts/build_reference_sheets.py, reverse-engineering/scripts/test_reference_sheets.py, reverse-engineering/README.md, art/pipeline/**, art/concepts/dwarves/**, content/art/dwarves/dwarf-crossbow/**, content/art/dwarves/runelord/**, content/art/dwarves/dwarf-berserker/**, AGENTS.md, PROGRESS.md, tasks/T135-wbc2-concept-references.md]
 validation: [unit, manual]
 critics: [critic-data]
 max_attempts: 2

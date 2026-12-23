@@ -9,15 +9,28 @@ only and stay out of git.
 
 | Offset | Meaning |
 |---|---|
-| 0x0000 | `RL` (units) or `RS` (buildings) |
+| 0x0000 | `RL` (no shadow encoding) or `RS` (with shadow runs) |
 | 0x0002 | u32 pixel stream size |
 | 0x0006 | i16 width, i16 height |
 | 0x000a | 8 palettes × 256 RGB565 colours (team colours; palette 0 is neutral) |
 | 0x100a | 12 bytes, not decoded (table sizes / flags) |
 | 0x1016 | stream: u32 row offsets[height], a second u32 table[height], rows |
 
-Rows: `FF FF` ends the row, `FF n` skips n transparent pixels, any other byte
-is a palette index. Shadows/alpha are not handled yet.
+Each row runs from its offset to the next one:
+
+| Bytes | Meaning |
+|---|---|
+| `FF n` | skip n transparent pixels (a row holding only `FF FF` is blank) |
+| `FA n` | run of n shadow pixels, only in `RS` files |
+| `FB`–`FE` | one lighter shadow pixel each, only in `RS` files |
+| other | palette index |
+
+Checked in T135 on every ninth file: rows close exactly on the sheet width,
+except blank ones. The alpha per shadow level is our choice. The magic
+follows the shadow encoding, not units against buildings.
+
+Some files named `.bmp` are really `RL`/`RS` sprites (`AEIXi.bmp`,
+`AEBXi.bmp`), so check the magic, not the extension.
 
 ## File naming in `GamePicts.xcr`
 
@@ -51,3 +64,14 @@ sheets, likely attack/death/walk etc. (not mapped yet).
   - `GlobalPict/Powerups<Race>.bmp` (90x90 cells) are building improvement
     pictures, a candidate icon source for buildings' `improvements`.
   - Web search found no published WBC2 item icon set.
+
+## Reference sheets for concept art (T135)
+
+`scripts/build_reference_sheets.py` writes one sheet per balance unit to
+`extracted/reference-sheets/<race>/` (portrait, first walk frame in 8
+directions, facts) and `<id>-portrait.png`, the image to attach to a
+generator. Interface sheets keep the portrait above row 144 and the buttons
+below. Animation sheets hold 8 direction rows. Known limits: the Air, Fire
+and Water Elementals and Soul have no 8 directions, so their frames come out
+sliced; a few sheets (mages, Phoenix, Liche, Earth Elemental) show the shadow in magenta.
+Use the portrait for those.

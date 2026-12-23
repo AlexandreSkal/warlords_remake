@@ -10,8 +10,10 @@ Format (from FUN_00480cd0 / FUN_00481100 in Battlecry II.exe):
   0x000a u16[8][256] eight RGB565 palettes (team colours)
   0x100a 12 bytes   unknown (two u32 table sizes + flags)
   0x1016 stream:   u32 row_offset[height], u32 second_table[height], rows
-Row encoding (found by inspection): 0xFF 0xFF ends the row, 0xFF n skips n
-transparent pixels, any other byte is a palette index.
+Rows run from their offset to the next one. 0xFF n skips n transparent pixels
+(a row holding only FF FF is blank). In "RS" sprites 0xFA n is a run of n
+shadow pixels and 0xFB-0xFE are single, lighter shadow pixels at the edge.
+Any other byte is a palette index.
 """
 import struct
 import sys
@@ -20,6 +22,7 @@ from pathlib import Path
 from PIL import Image
 
 HEADER = 2 + 0x1014
+SHADOW_ALPHA = {0xFA: 120, 0xFB: 95, 0xFC: 70, 0xFD: 45, 0xFE: 20}  # our choice: core to edge
 
 
 def rgb565(value: int):
@@ -35,21 +38,23 @@ def decode(data: bytes, palette_index: int = 0) -> Image.Image:
     offsets = struct.unpack_from(f"<{height}I", stream, 0)
     image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     pixels = image.load()
+    shadows = SHADOW_ALPHA if data[:2] == b"RS" else {}
     for y, start in enumerate(offsets):
+        end = offsets[y + 1] if y + 1 < height else len(stream)
         x, i = 0, start
-        while i < len(stream):
+        while i < end and x < width:
             b = stream[i]
-            if b == 0xFF:
-                n = stream[i + 1]
-                i += 2
-                if n == 0xFF:
-                    break
+            i += 1
+            if b == 0xFF or (b == 0xFA and shadows):
+                n = stream[i] if i < end else 0
+                i += 1
+                if b == 0xFA:
+                    for sx in range(x, min(x + n, width)):
+                        pixels[sx, y] = (0, 0, 0, shadows[b])
                 x += n
                 continue
-            if x < width:
-                pixels[x, y] = (*palette[b], 255)
+            pixels[x, y] = (0, 0, 0, shadows[b]) if b in shadows else (*palette[b], 255)
             x += 1
-            i += 1
     return image
 
 
