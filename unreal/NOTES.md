@@ -74,8 +74,8 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
 - UE 5.9 ships a free top-down strategy sample as the Third Person
   template's Strategy variant (`Templates/TemplateResources/Standard/
   Variant_Strategy`). `scripts/setup_strategy_content.sh` copies it to
-  `/Game/Variant_Strategy`; its level `LVL_Strategy` is now the startup
-  map. It brings an RTS camera, click and box selection, right-click move
+  `/Game/Variant_Strategy`; its level `LVL_Strategy` was the startup
+  map until Dark Plains. It brings an RTS camera, click and box selection, right-click move
   orders that spread a group with an Environment Query, and 6 sample
   units (Manny/Quinn).
 - `scripts/ue/add_skeleton_units.py` makes `BP_SkeletonUnit` (child of
@@ -91,6 +91,49 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
 - `scripts/launch_editor.sh` opens the editor and waits for MCP: a
   relaunch right after closing fails to bind port 8000 unless it waits
   for the old sockets to clear.
+
+## Dark Plains RTS map (2026-12-23)
+
+`/Game/Warlords/Maps/L_DarkPlains` is now the startup map: a 504 m
+dark-fantasy plain with two flat base clearings (south and north), a
+muddy road between them, five lakes, low hills, spruce groves and a
+dense forest rim. Cold low sun, fixed exposure, desaturated grade, long
+hard shadows. Rebuild it in this order (editor open):
+
+1. `python3 scripts/terrain/make_dark_plains.py WarlordsSpike/SourceArt/Terrain`
+   (heightmap, layer weights, tree and rock positions; seed 7).
+2. `python3 scripts/terrain/make_dark_textures.py` (tileable grass, mud,
+   rock, macro and ripple textures from periodic noise).
+3. `scripts/run_py.sh scripts/ue/make_dark_materials.py` (imports them;
+   builds `M_DarkPlains_Landscape` and `M_DarkWater`).
+4. `scripts/run_py.sh scripts/ue/build_dark_plains.py` (level from scratch).
+5. `python3 scripts/ue/rebuild_nav.py`, then
+   `scripts/run_py.sh scripts/ue/add_skeleton_units.py`.
+6. Once per project: `python3 scripts/ue/tune_strategy_camera.py`.
+
+Findings:
+- The PCG Biome sample's landscape material is flat colour with no
+  textures, and its pine, broadleaf trees and saplings use leaf cards
+  that read as loose green squares from above. Only `PCG_Spruce_01` and
+  `PCG_Boulder_01` are used. The Water plugin is enabled but unused (the
+  lakes are one plane with `M_DarkWater`).
+- The Strategy camera is orthographic. Its zoom changes the ortho width,
+  clamped to 10-25 m, which is too close for a 504 m map;
+  `tune_strategy_camera.py` widens it to 15-90 m (default 30 m) and pans
+  faster. Judge screenshots by ortho width, not camera height.
+- A hard cut where the lake basin meets the plain left a 1.6 m step that
+  the slope test painted as a rock wall; the basin now blends over a
+  wide band.
+- The nav mesh does not follow an imported landscape. A
+  `RebuildNavigation` issued from the script that made the landscape
+  covered only 20 m; from a later call it covers the map, hence
+  `rebuild_nav.py` as its own step. Checked in Play: move orders succeed
+  at the south base and on the road.
+- `les.new_level()` can create the asset without opening it. The first
+  build then wrote the terrain into `LVL_Strategy`; that level was
+  restored with `setup_strategy_content.sh` (its 5 Skeleton units were
+  not re-added). `build_dark_plains.py` now refuses to run unless the
+  open world is `L_DarkPlains`.
 
 ## Still to measure
 

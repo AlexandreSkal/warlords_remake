@@ -8,7 +8,9 @@ project="$(cd "$(dirname "$0")/../WarlordsSpike" && pwd)/WarlordsSpike.uproject"
 log="${UE_EDITOR_LOG:-/tmp/claude-1000/ue_editor.log}"
 if pgrep -x UnrealEditor >/dev/null; then echo "editor already running"; exit 1; fi
 for _ in $(seq 1 60); do
-  ss -tan | grep -q ':8000 ' || break
+  # Count sockets on the port; grep -q would end the pipe early and, with
+  # pipefail, make the test fail as if the port were free.
+  [ "$(ss -Htan '( sport = :8000 )' | wc -l)" -eq 0 ] && break
   sleep 2
 done
 export DISPLAY="${DISPLAY:-:0}" WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
