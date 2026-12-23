@@ -1,0 +1,133 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "rangers",
+  "unit": "scout",
+  "name": "Scout",
+  "slots": {
+    "concept/body": {
+      "approved": "v001",
+      "status": "review",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-20T10:00:00.000Z",
+          "note": "Wider shoulders",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-19T10:00:00.000Z",
+          "author": "claude",
+          "note": "First T-pose body",
+          "basedOn": null,
+          "tool": {
+            "provider": "canva"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "strict front"
+          },
+          "files": [
+            {
+              "name": "body.png",
+              "kind": "image",
+              "store": "content",
+              "size": 324,
+              "sha256": "df392ce327427e05022637552bdbbf744642541ce3b2967a0f0206ab1b8fe88c"
+            }
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-21T10:00:00.000Z",
+          "author": "claude",
+          "note": "Wider shoulders",
+          "basedOn": "v001",
+          "tool": null,
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "hands slightly cut"
+          },
+          "files": [
+            {
+              "name": "body.png",
+              "kind": "image",
+              "store": "content",
+              "size": 325,
+              "sha256": "834289ae071dd5937b81ac2c74714bccd868fc591f96b878c82dfcbadbab9883"
+            }
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-21T12:00:00.000Z",
+          "author": "tripo",
+          "note": "Preset walk",
+          "basedOn": null,
+          "tool": {
+            "provider": "tripo",
+            "fps": 24
+          },
+          "verdict": null,
+          "files": [
+            {
+              "name": "walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3245,
+              "sha256": "4841fc18f642f527a3d8074433239a0f723b4c1f2c5b03983119a75cdb4b5fcf"
+            }
+          ]
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-21T11:00:00.000Z",
+          "author": "tripo",
+          "note": "Smart Mesh body, meshopt compressed like Tripo exports",
+          "basedOn": null,
+          "tool": {
+            "provider": "tripo"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "game mesh"
+          },
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 324,
+              "sha256": "df392ce327427e05022637552bdbbf744642541ce3b2967a0f0206ab1b8fe88c"
+            },
+            {
+              "name": "body.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 928,
+              "sha256": "653956c1f05b47a6389f2684fa82248cd4c8b6060fec40d138f35a8529447fff"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+import { el, empty, link, main } from '../dom.js';
+import { heading } from '../components/page.js';
+import { artUrl, createArt, stages } from '../art-data.js';
+
+function field(label, name, value = '', attrs = {}) {
+  const id = 'new-art-' + name;
+  return el('div', { class: 'edit-field' }, el('label', { for: id }, label),
+    el('input', { id, name, value, required: '', autocomplete: 'off', ...attrs }));
+}
+
+function createForm() {
+  const params = new URLSearchParams(location.search);
+  const error = el('p', { class: 'field-error', role: 'alert' });
+  const form = el('form', { 'aria-label': 'New unit art', class: 'panel edit-form' },
+    el('h2', {}, 'New unit art'),
+    el('p', { class: 'muted' }, 'Use the race and unit ids from the design (for example dwarves and dwarf-infantry).'),
+    field('Race', 'race', params.get('race') ?? '', { pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
+    field('Unit id', 'unit', params.get('unit') ?? '', { pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
+    field('Name', 'name', params.get('name') ?? ''),
+    el('button', { type: 'submit' }, 'Create'), error);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      await createArt(data);
+      location.assign(artUrl(data.race, data.unit));
+    } catch (failure) {
+      error.textContent = failure.message;
+    }
+  });
+  return form;
+}
+
+export default async function render() {
+  heading('Art pipeline');
+  main.append(el('p', { class: 'muted' },
+    'Concept, views, 3D model, rig and animation for every unit, with the approved version and the full history. ',
+    'The standard is art/pipeline/README.md.'));
+  const response = await fetch('/api/art');
+  const units = await response.json();
+  if (!response.ok) {
+    main.append(el('p', { role: 'alert' }, units?.error ?? 'Could not load art.'), createForm());
+    return;
+  }
+  if (!units.length) main.append(empty('No unit art yet.'));
+  else {
+    const header = el('tr', {}, el('th', { scope: 'col' }, 'Unit'), el('th', { scope: 'col' }, 'Cover'),
+      stages.map(([, label]) => el('th', { scope: 'col' }, label)), el('th', { scope: 'col' }, 'Requests'));
+    const rows = units.map(entry => el('tr', {},
+      el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit)), el('br'), el('small', {}, entry.race)),
+      el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
+      entry.error ? el('td', { colspan: String(stages.length), class: 'field-error' }, entry.error)
+        : stages.map(([id]) => el('td', {}, id + ' ' + entry.stages[id].approved + '/' + entry.stages[id].slots)),
+      el('td', {}, entry.openRequests ? entry.openRequests + ' open' : '—')));
+    main.append(el('div', { class: 'table-wrap' }, el('table', { 'aria-label': 'Unit art' },
+      el('thead', {}, header), el('tbody', {}, rows))));
+  }
+  main.append(createForm());
+}

@@ -182,6 +182,27 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 `content/` that differ from the last commit, with a diff. Comments in
 `content/feedback/` are left to the Feedback inbox.
 
+## Art pipeline
+
+`/production/art` lists every unit with art and its progress per stage
+(concept, views, model, rig, animation). `/production/art/<race>/<unit>`
+shows one card per slot (for example `concept/body`, `concept/helmet`,
+`model/body`, `animation/walk`) with the approved version, its verdict,
+Tripo or Blender data, the history, a compare dialog (side by side, image
+wipe, synced video frame steps), uploads, approvals and requests. Unit pages
+link to it from the Art pipeline panel.
+
+- Manifests: `content/art/<race>/<unit>/art.json` (`warlords-art` v1).
+  Versions never overwrite older ones; approving moves a pointer.
+- Images are stored next to the manifest, in git. Videos, GLB, FBX, blend
+  and other files go to `HUB_ART_MEDIA_DIR` (default `../../warlords-media`
+  from `hub/`, that is `~/Projects/warlords-media/art/...`), outside git.
+- Uploads are raw POST bodies limited by `HUB_ART_MAX_UPLOAD_MB` (default
+  1024). `/art-media/...` serves the files with Range support.
+- The 3D view decodes Tripo's meshopt GLBs; the page CSP allows
+  `wasm-unsafe-eval` for that decoder.
+- Agents use `node hub/server/art-cli.js` (see `content/AGENTS.md`).
+
 ## Reference data
 
 The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime.
