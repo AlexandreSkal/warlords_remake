@@ -41,6 +41,36 @@
             "result": "soft_fail",
             "reason": "good front view and identity; team blue came out faded, and the bow limb overlaps the right knee, so extract the crossbow as its own piece"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:19:59.751Z",
+          "author": "claude",
+          "note": "Owner approved the redo: stronger team blue, crossbow clear of the leg",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2250588,
+              "sha256": "a715b81832723d5a6b8715ef5eb48bfb1e6ac8e3c406053a6798e4b08261073d"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgsMooUhvLKyQDA_Nkxg",
+            "media": "MAHegjSnCWc",
+            "upscale": "canva 4x",
+            "references": [
+              "dwarf-crossbow character v001"
+            ],
+            "prompt": "edit of v001: blue cloth to flat royal blue 1F5FBF; right arm and crossbow moved out, clear of the leg"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "team colour flat and strong, crossbow fully separate from the body, identity kept; a faint blue halo at the belt edge is harmless"
+          }
         }
       ]
     }

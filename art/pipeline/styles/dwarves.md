@@ -3,7 +3,7 @@
 Read this before writing any prompt for a Dwarf unit. References: the WBC2
 sheets from `build_reference_sheets.py` for silhouette and role; the Dwarf
 Infantry (`art/concepts/dwarves/dwarf-infantry/`) for our look.
-Status: proposed, waiting for the owner.
+Status: approved by the owner (2026-12-22).
 
 ## Identity
 
@@ -20,6 +20,14 @@ emblems and ornament are ours.
 | Ornament | Angular runes and stepped geometric bands. No Celtic knots, no skulls. |
 | Emblem | The **anvil**, flat and simple. Replaces the WBC2 axe and rune badges. |
 | Realism | Realistic materials with simplified, chunky forms, like the Dwarf Infantry. |
+
+## Runes
+
+Our own set, in `dwarves-runes.svg`: `stone`, `forge`, `hammer`, `gate`,
+`deep`, `oath`. Straight thick strokes, readable at a few pixels. Use only
+these: image models invent runes that read as letters, so attach the rune
+as a reference image. Never use historical runes. The Runelord carries
+`stone` (a peak over two courses of masonry).
 
 ## Palette
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 8" fill="none" stroke="#222" stroke-width=".7" stroke-linejoin="miter">
+<g id="stone" transform="translate(0 0)">
+<polyline points="1,3 3,1 5,3"/>
+<polyline points="1,4 5,4"/>
+<polyline points="1,5.3 5,5.3"/>
+</g>
+<g id="forge" transform="translate(6 0)">
+<polygon points="3,0.8 4.8,2.6 3,4.4 1.2,2.6"/>
+<polyline points="1,5.3 5,5.3"/>
+</g>
+<g id="hammer" transform="translate(12 0)">
+<polygon points="1,1 5,1 5,2.6 1,2.6"/>
+<polyline points="3,3.6 3,5.4"/>
+</g>
+<g id="gate" transform="translate(18 0)">
+<polyline points="1,5.4 1,1 5,1 5,5.4"/>
+<polyline points="3,3 3,5.4"/>
+</g>
+<g id="deep" transform="translate(24 0)">
+<polyline points="1,1 5,1"/>
+<polyline points="1,2.4 3,4.4 5,2.4"/>
+<polyline points="2.2,5.4 3.8,5.4"/>
+</g>
+<g id="oath" transform="translate(30 0)">
+<polygon points="1,1 5,1 5,5 1,5"/>
+<polyline points="2.3,3 3.7,3"/>
+</g>
+</svg>

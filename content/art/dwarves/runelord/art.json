@@ -41,6 +41,37 @@
             "result": "soft_fail",
             "reason": "good front view, pose and team colour; both runes read as a letter S, replace them with a rune from our own set; thicken the staff"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:19:59.809Z",
+          "author": "claude",
+          "note": "Owner approved the redo: stone rune from our own set, thicker staff",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2402003,
+              "sha256": "124e6c95f74d850599ebfa60da6e3aeaf350ebd5d1bee260edcd2ac725208079"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgsPvG_OwfBC6_UPq1wQ",
+            "media": "MAHegmpUDno",
+            "upscale": "canva 4x",
+            "references": [
+              "runelord character v001",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "edit of v001: both symbols replaced by the stone rune; staff shaft twice as thick"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rune matches our set on staff and tablet, identity kept; the shaft is wide for the hand, so narrow the grip when the staff becomes its own piece"
+          }
         }
       ]
     }

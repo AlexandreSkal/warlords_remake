@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Review the Dwarf style guide and the three character concepts, then approve or request changes
+owner_action: Approve the three character concepts in the Hub (style guide already approved)
 ---
 
 ## Goal
@@ -73,8 +73,14 @@ proves the method on three Dwarves.
 - The Codex image comparison was not run: this profile does not let Claude
   start Codex.
 
-Next, after approval: fix the two soft fails, define a rune set, then the
-other Dwarves in batches of 3-4.
+Round 2 (owner approved the style and asked for the redo, 2026-12-22):
+
+- Rune set in `art/pipeline/styles/dwarves-runes.svg` (six runes).
+- Dwarf Crossbow v002: pass. Strong team blue, crossbow clear of the leg.
+- Runelord v002: pass. `stone` rune, thicker staff; narrow the grip when the
+  staff becomes its own piece.
+
+Next: the other Dwarves in batches of 3-4.
 
 ## Review
 
