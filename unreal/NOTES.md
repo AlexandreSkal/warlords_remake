@@ -279,14 +279,18 @@ Fixes after the owner's first Play test (2026-12-22,
   keeps the zoom as the camera's ortho width; the component reads it as the
   width of ground seen.
 - Keys: `[` `]` or numpad 4/6 turn 45 degrees, Alt + mouse turns freely,
-  Backspace faces home, 1/2/3 pick pitch 32/38/46, 0 is the old view.
+  Backspace faces home, 1 and 2 pick pitch 32 and 38 (default).
+- The list at the top right of the game picks the same two cameras, so the
+  owner can keep comparing them (Slate, in the component; no Blueprint).
 - The sample turned mouse drags by a fixed -45 degrees;
   `scripts/ue/rts_camera_drag.py` makes them follow the camera.
 - Scene: `scripts/assets/fetch_test_buildings.sh` (CC0),
   `scripts/blender/test_buildings.py`, `scripts/ue/setup_camera_test.py`.
   It also raises the exposure of Dark Plains by 1 stop.
 - Checks: `scripts/build_and_test.sh` (editor closed), then in the open
-  editor `scripts/check_camera_keys.py` and `scripts/capture_camera.py`.
+  editor `scripts/check_camera_keys.py`, `scripts/check_camera_list.py`
+  (real clicks on the list; a floating Content Browser window blocks them)
+  and `scripts/capture_camera.py`.
 - HighResShot shows an ortho view about 1.6 times wider than its width.
 - Not checked by an agent: Alt + mouse and right-button drag.
 - The project's Content was copied from the T126 worktree; open this one:

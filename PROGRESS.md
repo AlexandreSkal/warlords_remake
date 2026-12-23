@@ -8,7 +8,7 @@ a task or milestone finishes. Newest entries first.
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
 - **New 3D models are paused** (owner, 2026-12-23) until the RTS camera, proportions, team colour and terrain are settled. Concepts in Hub review stay there; do not turn any into 3D.
-- T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation and three presets, plus a test scene. Waiting for the owner to pick a camera.
+- T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38. Waiting for approval to merge.
 - T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.
 - T140 complete (2026-12-22). The unit art page shows a version waiting for review beside the approved one, in each slot and in Full unit, with the approve button under it; a newer hard_fail version stays in History.
 - T137 complete (2026-12-22). Dwarf Infantry holds its gear: haft inside the closed right hand in every action, shield on the bracer near the wrist, no gear through the body in Idle, Walk and Attack (make_hold.py, contact.py; verify.py 143 checks). New Hub versions wait for the owner's approval: assembled v003, assembled-t2 v002, rig v003, attack v003, attack-t2 v003, walk v003. T134 must export the model again.

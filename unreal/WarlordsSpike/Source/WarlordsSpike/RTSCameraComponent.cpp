@@ -1,22 +1,25 @@
 #include "RTSCameraComponent.h"
 
 #include "Camera/CameraComponent.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
+#include "Framework/Application/SlateApplication.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
 #include "LandscapeProxy.h"
 #include "RTSCameraMath.h"
+#include "Widgets/Input/SComboBox.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Text/STextBlock.h"
 
 URTSCameraComponent::URTSCameraComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.TickGroup = TG_PostUpdateWork; // after the pawn has moved
 	Presets = {
-		{TEXT("Low"), -32.f, 54.f, false},
-		{TEXT("Reference"), -38.f, 54.f, false},
-		{TEXT("High"), -46.f, 54.f, false},
-		{TEXT("Old orthographic"), -50.f, 90.f, true},
+		{TEXT("Low"), -32.f, 54.f},
+		{TEXT("Default"), -38.f, 54.f},
 	};
 }
 
@@ -29,10 +32,70 @@ void URTSCameraComponent::BeginPlay()
 	SetPreset(StartPreset);
 	if (Camera && Presets.IsValidIndex(Preset))
 	{
+		Camera->SetProjectionMode(ECameraProjectionMode::Perspective);
 		Width = Camera->OrthoWidth;
 		Pitch = Presets[Preset].Pitch;
 		Fov = Presets[Preset].Fov;
 	}
+	AddPresetList();
+}
+
+void URTSCameraComponent::EndPlay(const EEndPlayReason::Type Reason)
+{
+	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
+	if (Viewport && PresetList)
+	{
+		Viewport->RemoveViewportWidgetContent(PresetList.ToSharedRef());
+	}
+	PresetList.Reset();
+	Super::EndPlay(Reason);
+}
+
+FText URTSCameraComponent::PresetLabel(int32 Index) const
+{
+	return Presets.IsValidIndex(Index)
+		? FText::FromString(FString::Printf(TEXT("Camera %.0f\u00B0"), -Presets[Index].Pitch))
+		: FText::GetEmpty();
+}
+
+void URTSCameraComponent::AddPresetList()
+{
+	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
+	if (!Viewport)
+	{
+		return;
+	}
+	PresetItems.Reset();
+	for (int32 i = 0; i < Presets.Num(); ++i)
+	{
+		PresetItems.Add(MakeShared<int32>(i));
+	}
+	const TWeakObjectPtr<URTSCameraComponent> Self(this);
+	const auto Label = [Self](int32 Index) { return Self.IsValid() ? Self->PresetLabel(Index) : FText::GetEmpty(); };
+	PresetList = SNew(SBox)
+		.HAlign(HAlign_Right)
+		.VAlign(VAlign_Top)
+		.Padding(16.f)
+		.Visibility(EVisibility::SelfHitTestInvisible)
+		[
+			SNew(SComboBox<TSharedPtr<int32>>)
+			.OptionsSource(&PresetItems)
+			.IsFocusable(false) // the keyboard stays with the game
+			.OnGenerateWidget_Lambda([Label](TSharedPtr<int32> Item) { return SNew(STextBlock).Text(Label(*Item)).Margin(6.f); })
+			.OnSelectionChanged_Lambda([Self](TSharedPtr<int32> Item, ESelectInfo::Type)
+			{
+				if (Item && Self.IsValid())
+				{
+					Self->SetPreset(*Item);
+					FSlateApplication::Get().SetAllUserFocusToGameViewport();
+				}
+			})
+			[
+				// Follows the preset, so the keys 1 and 2 update it too.
+				SNew(STextBlock).Text_Lambda([Self, Label] { return Label(Self.IsValid() ? Self->GetPreset() : -1); })
+			]
+		];
+	Viewport->AddViewportWidgetContent(PresetList.ToSharedRef(), 10);
 }
 
 void URTSCameraComponent::SetPreset(int32 Index)
@@ -60,8 +123,6 @@ void URTSCameraComponent::ReadKeys(APlayerController& Player)
 	if (Player.WasInputKeyJustPressed(EKeys::BackSpace)) { ResetTurn(); }
 	if (Player.WasInputKeyJustPressed(EKeys::One)) { SetPreset(0); }
 	if (Player.WasInputKeyJustPressed(EKeys::Two)) { SetPreset(1); }
-	if (Player.WasInputKeyJustPressed(EKeys::Three)) { SetPreset(2); }
-	if (Player.WasInputKeyJustPressed(EKeys::Zero)) { SetPreset(3); }
 
 	FVector2D Mouse;
 	const bool bAlt = Player.IsInputKeyDown(EKeys::LeftAlt) && Player.GetMousePosition(Mouse.X, Mouse.Y);
@@ -110,9 +171,7 @@ void URTSCameraComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	FocusZ = FMath::FInterpTo(FocusZ, GroundHeight(Focus), DeltaTime, Smoothing);
 	Focus.Z = FocusZ;
 
-	// An ortho picture ignores the distance, but the LODs follow it.
-	const float Distance = View.bOrthographic ? Width * 4.f : RTSCamera::DistanceForWidth(Width, Fov);
-	Camera->SetProjectionMode(View.bOrthographic ? ECameraProjectionMode::Orthographic : ECameraProjectionMode::Perspective);
+	const float Distance = RTSCamera::DistanceForWidth(Width, Fov);
 	Camera->SetFieldOfView(Fov);
 	Camera->SetWorldLocationAndRotation(RTSCamera::LocationFor(Focus, Pitch, Yaw, Distance), FRotator(Pitch, Yaw, 0.f));
 

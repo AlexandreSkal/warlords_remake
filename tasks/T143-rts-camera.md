@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Play L_DarkPlains in warlords-T143 and pick a camera (keys 1, 2, 3).
+owner_action: Try the camera list in L_DarkPlains and approve the merge.
 ---
 
 ## Goal
@@ -30,7 +30,9 @@ proportions, terrain mood; no assets are taken from it).
 ## Decisions (owner, 2026-12-23)
 
 - Unreal, not Godot. Godot is not continued (T144).
-- Perspective camera from about 38 degrees; three variants to choose from.
+- Perspective camera, 38 degrees by default (chosen 2026-12-23). A list in
+  the game switches between 32 and 38 so the owner can keep comparing; the
+  46 degree and orthographic views are removed.
 - Rotation: yes if the modern RTS games have it. Age of Empires IV and
   Company of Heroes 3 do, so the camera turns; keys follow AoE IV.
 - Test scene from ready-made models, nothing generated in Tripo.
@@ -51,7 +53,7 @@ proportions, terrain mood; no assets are taken from it).
 
 1. The camera is perspective, turns around the ground point it looks at,
    and pans, drags and zooms correctly at any angle.
-2. Presets on keys 1 (32 degrees), 2 (38) and 3 (46); 0 is the old view.
+2. A list on screen and keys 1 and 2 pick 32 or 38 degrees; it starts at 38.
 3. A scene with a castle, houses, 20 dwarves and 20 skeletons.
 
 ## Acceptance checks
@@ -59,7 +61,9 @@ proportions, terrain mood; no assets are taken from it).
 - [x] `unreal/scripts/build_and_test.sh` fails with stubs, then passes.
 - [x] `unreal/scripts/check_camera_keys.py` passes in Play.
 - [x] `unreal/scripts/capture_camera.py` passes and writes the pictures.
-- [ ] Owner picks the camera.
+- [x] `unreal/scripts/check_camera_list.py` passes: real clicks on the list
+      change the camera, and the keys still work after a click.
+- [x] Owner picks the camera: 38 degrees.
 
 ## Next, after the choice
 

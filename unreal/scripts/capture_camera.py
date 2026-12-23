@@ -17,11 +17,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1])
 WIDTH = float(sys.argv[2]) if len(sys.argv) > 2 else 4000.0
-# HighResShot shows an ortho view about 1.6 times wider than its width, so the
-# old view is asked for a narrower one to compare at the same unit size.
 # file, preset index, turns of 45 degrees, zoom
-VIEWS = [("0-old-ortho", 3, 0, 1 / 1.6), ("1-low", 0, 0, 1), ("2-reference", 1, 0, 1), ("3-high", 2, 0, 1),
-         ("2-reference-turned", 1, 1, 1), ("2-reference-near", 1, 0, 0.5), ("2-reference-far", 1, 0, 1.75)]
+VIEWS = [("low", 0, 0, 1), ("default", 1, 0, 1), ("default-turned", 1, 1, 1),
+         ("default-near", 1, 0, 0.5), ("default-far", 1, 0, 1.75)]
 HEAD = '''
 import json, unreal
 w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
@@ -36,8 +34,14 @@ def run(code):
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
         f.write(HEAD + code)
     try:
-        return subprocess.run([os.path.join(HERE, "run_py.sh"), f.name], check=True,
-                              capture_output=True, text=True).stdout.strip()
+        for _ in range(20):
+            done = subprocess.run([os.path.join(HERE, "run_py.sh"), f.name], capture_output=True, text=True)
+            # A busy editor refuses the call before running any of it.
+            if "This call made no changes" not in done.stdout + done.stderr:
+                break
+            time.sleep(1)
+        done.check_returncode()
+        return done.stdout.strip()
     finally:
         os.unlink(f.name)
 
@@ -83,7 +87,7 @@ print(json.dumps({"pitch": r.pitch, "yaw": r.yaw, "fov": cam.field_of_view, "z":
         middle = (state["x"] + state["fx"] * t, state["y"] + state["fy"] * t)
         focus = focus or middle
         moved = math.dist(focus, middle)
-        ok = os.path.exists(shot) and state["ortho"] == (preset == 3) and moved < 60
+        ok = os.path.exists(shot) and not state["ortho"] and moved < 60
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {name}: pitch {state['pitch']:.1f} yaw {state['yaw']:.1f} "
               f"fov {state['fov']:.1f} ortho {state['ortho']}, centre moved {moved:.0f} cm")

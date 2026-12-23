@@ -5,6 +5,7 @@
 #include "RTSCameraComponent.generated.h"
 
 class APlayerController;
+class SWidget;
 class UCameraComponent;
 
 /** One way to look at the battlefield. */
@@ -18,7 +19,6 @@ struct FRTSCameraPreset
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Camera") float Pitch = -38.f;
 	/** Horizontal field of view. 54 is about 32 vertical on a 16:9 screen. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Camera") float Fov = 54.f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Camera") bool bOrthographic = false;
 };
 
 /**
@@ -29,8 +29,8 @@ struct FRTSCameraPreset
  * stays the source of the zoom: the width of ground seen at the centre.
  *
  * Keys follow Age of Empires IV: [ and ] turn 45 degrees (numpad 4 and 6
- * too), Alt + mouse turns freely, Backspace faces home. 1, 2, 3 pick a
- * preset and 0 shows the old orthographic view.
+ * too), Alt + mouse turns freely, Backspace faces home. The list at the top
+ * right picks a preset, and so do the keys 1 and 2.
  */
 UCLASS(ClassGroup = (Warlords), meta = (BlueprintSpawnableComponent))
 class WARLORDSSPIKE_API URTSCameraComponent : public UActorComponent
@@ -56,11 +56,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "RTS Camera") float GetYaw() const { return Yaw; }
 
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* TickFunction) override;
 
 private:
 	void ReadKeys(APlayerController& Player);
 	float GroundHeight(const FVector& At) const;
+	FText PresetLabel(int32 Index) const;
+	void AddPresetList();
 
 	UPROPERTY() TObjectPtr<UCameraComponent> Camera;
 	int32 Preset = 1;
@@ -72,4 +75,6 @@ private:
 	float FocusZ = 0.f;
 	FVector2D LastMouse = FVector2D::ZeroVector;
 	bool bTurning = false;
+	TArray<TSharedPtr<int32>> PresetItems;
+	TSharedPtr<SWidget> PresetList;
 };
