@@ -197,6 +197,10 @@ shown. Unit pages link to it from the Art pipeline panel.
 - Slot names decide the grouping: `<item>-t<N>` (gear tier) and
   `<item>-tripo` (Tripo take) join the card of `<item>`. Any other name, such
   as `attack-leap`, is an item with its own card.
+- Text (T149): beside the picture only the version and state, one short line and
+  open requests. The line is the first statement of the note, without task
+  numbers (`public/art-text.js`). The Details button has the rest by subject;
+  the prompt and raw tool data are folded. Do not put more text on a card.
 - Genealogy (T148): `/production/art/<race>/<unit>/tree`, linked from the page
   and from each card (it replaced the History list). A canvas of version cards
   joined by what each was made from: drag, wheel or buttons to zoom, `?at=<slot>@<vNNN>`

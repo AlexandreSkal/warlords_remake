@@ -3,8 +3,9 @@ import { heading, missing } from '../components/page.js';
 import { api } from '../api.js';
 import {
   approve, catalogUnit, confirmTrash, deleteArt, frameButtons, loadArt, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
-  upload, versionDetails, versionMedia,
+  upload, versionMedia,
 } from '../art-data.js';
+import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
 const shown = new Map(); // card key -> id of the version picked in its dropdown
 let art;
@@ -67,6 +68,7 @@ const isApproved = entry => entry.version.id === entry.slot.approved;
 function entryLabel(entry) {
   const tags = [];
   if (isApproved(entry)) tags.push('Approved');
+  else if (failed(entry.version)) tags.push('Failed its own check');
   else if (entry.version === entry.slot.versions.at(-1)) tags.push('Latest');
   else tags.push('Older');
   return entry.title + ' · ' + tags.join(' · ');
@@ -119,15 +121,6 @@ function versionPicker(card, current, show) {
   return el('div', { class: 'art-picker' }, el('label', { for: id }, 'Version'), select);
 }
 
-// One line on where the shown version stands, when it is not the approved one.
-function reviewLine(entry) {
-  if (isApproved(entry)) return null;
-  const { slot, version } = entry;
-  const state = failed(version) ? 'failed its own check.'
-    : version === slot.versions.at(-1) ? 'is waiting for review.' : 'is an older version.';
-  return el('p', { class: 'art-waiting' }, entry.title + ' ' + state + (slot.approved ? ' Approved: ' + slot.approved + '.' : ''));
-}
-
 function itemCard(cardKey) {
   const card = cardFor(cardKey);
   const name = cardKey.split('/')[1];
@@ -145,28 +138,28 @@ function itemCard(cardKey) {
     next.querySelector('.art-picker select')?.focus();
   };
   const request = requestForm(key, note => act(() => requestVersion(art, key, note, version?.id), errorBox));
-  const requests = slot.requests.length ? el('ul', { class: 'art-requests', 'aria-label': 'Requests for ' + key },
-    slot.requests.map(item => el('li', {}, item.note + ' · ' + (item.closedBy ? 'done in ' + item.closedBy : 'open')))) : null;
   node = el('article', { class: 'art-slot', 'aria-label': cardKey },
     el('div', { class: 'section-heading' }, el('h3', {}, name),
       el('span', { class: 'status-badge art-status-' + slot.status }, 'Status: ' + slot.status)),
     !entry ? empty('Not made yet.') : [
       card.entries.length > 1 ? versionPicker(card, entry, show) : el('h4', { class: 'art-version' }, entryLabel(entry)),
-      versionMedia(art, key, version, name + ' ' + entry.title), versionDetails(version), reviewLine(entry)],
-    requests,
+      versionMedia(art, key, version, name + ' ' + entry.title), versionSummary(version),
+      slot.approved && !isApproved(entry) ? el('p', { class: 'art-approved' }, 'Approved: ' + slot.approved) : null],
+    openRequests(key, slot),
     entry ? el('div', { class: 'actions' },
       approveButton(entry, errorBox),
+      detailsButton(art, key, slot, version),
       el('a', { class: 'art-link-button', href: treeUrl(art, key + '@' + version.id) }, 'Genealogy (' + card.entries.length + ')'),
       button('Compare', () => compare(card, entry), { class: 'quiet', ...(card.entries.length < 2 && !wbc2 ? { disabled: '' } : {}) }),
       button('Request new version', () => {
         request.hidden = !request.hidden;
         if (!request.hidden) request.querySelector('textarea').focus();
-      }, { class: 'quiet' }),
-      button('Delete slot', () => confirmDelete('Delete the slot ' + key + ' and its ' + slot.versions.length + ' version(s)?',
-        () => deleteArt(art, key), errorBox), { class: 'quiet danger' })) : null,
+      }, { class: 'quiet' })) : null,
     entry ? request : null,
-    el('details', { class: 'art-upload-box' }, el('summary', {}, entry ? 'Upload a new version' : 'Upload the first version'),
-      uploadForm(key, slot, version, errorBox)),
+    el('details', { class: 'art-upload-box' }, el('summary', {}, entry ? 'Upload or delete' : 'Upload the first version'),
+      uploadForm(key, slot, version, errorBox),
+      entry ? button('Delete slot', () => confirmDelete('Delete the slot ' + key + ' and its ' + slot.versions.length + ' version(s)?',
+        () => deleteArt(art, key), errorBox), { class: 'quiet danger' }) : null),
     errorBox);
   return node;
 }
@@ -240,7 +233,7 @@ function compare(card, current, withOriginal = false) {
       body.replaceChildren(el('div', { class: 'compare-pair' }, sides.map((side, index) => side.original
         ? el('figure', {}, el('img', { src: wbc2.url, alt: names[index], class: 'art-original' }),
           el('figcaption', {}, 'WBC2 original · ' + wbc2.name + ' (' + wbc2.code + ')'))
-        : el('figure', {}, versionMedia(art, side.key, side.version, names[index]), el('figcaption', {}, entryLabel(side)), versionDetails(side.version)))));
+        : el('figure', {}, versionMedia(art, side.key, side.version, names[index]), el('figcaption', {}, entryLabel(side)), versionSummary(side.version)))));
     }
   };
   dialog.append(

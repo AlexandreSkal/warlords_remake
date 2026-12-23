@@ -57,6 +57,10 @@ Versions are immutable: add a new version, approve an older one to go back.
   <why> [--based-on vNNN] [--from <stage/slot@vNNN>,...] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
   --reason <text>]` adds a version; `--version vNNN` appends another file to
   the latest unapproved version.
+- Start `--note` with a short plain statement of what the picture is and why
+  ("Same Veteran, simpler shapes for the RTS camera"). Up to the first `;` or
+  full stop it is the only text on the Hub card. Reviews go in `--reason`,
+  settings and prompt in `--tool`, inspiration in its `references`.
 - Always record the origin: `--based-on` for the earlier version in the same
   slot, `--from` for what it was made from in other slots (`model/axe` from
   `concept/axe@v001`; a refined concept from the chosen `concept/option-a@v001`;

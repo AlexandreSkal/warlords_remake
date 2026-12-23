@@ -224,7 +224,7 @@ main figure { margin: 0; }
 .layout-shot { display: block; width: 100%; height: auto; }
 /* Unit art pipeline (T129). */
 .art-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .8rem; }
-.art-slot { border: 1px solid var(--border); border-radius: .45rem; padding: .8rem; display: grid; gap: .5rem; align-content: start; }
+.art-slot { border: 1px solid var(--border); border-radius: .45rem; padding: .8rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; align-content: start; }
 .art-slot h3, .art-add h3 { margin: 0; }
 .art-media img, .art-media video, .compare-pair img, .compare-pair video, .wipe img {
   display: block; width: 100%; max-height: 24rem; object-fit: contain; background: #d8d8d8; border-radius: .35rem;
@@ -237,16 +237,22 @@ main figure { margin: 0; }
 .art-gallery figcaption { color: var(--muted); font-size: .85rem; text-align: center; }
 .art-media .viewer { height: 20rem; }
 .art-version { margin: 0; font-weight: 600; }
-.art-details p, .art-waiting { margin: .25rem 0; }
-.art-tool { display: block; color: var(--muted); }
-.verdict-pass { color: #9fe0a8; }
-.verdict-soft_fail { color: var(--accent); }
-.verdict-hard_fail { color: #ffad9f; }
+.art-summary-line, .art-approved { margin: 0; }
+.art-summary-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.art-approved { color: var(--muted); font-size: .9rem; }
+.art-details { width: min(44rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-wrap: anywhere; }
+.art-details h3 { margin: 1rem 0 .25rem; font-size: 1rem; }
+.art-details p, .art-details ul { margin: .25rem 0; }
+.art-details summary { cursor: pointer; color: var(--accent); padding: .25rem 0; }
+.art-details dt { color: var(--muted); }
+.art-details dd { margin: 0 0 .4rem; }
+.art-prompt { white-space: pre-wrap; }
 .art-status-approved { border-color: #9fe0a8; color: #9fe0a8; }
 .art-status-retake { border-color: #ffad9f; color: #ffad9f; }
 .art-requests { margin: 0; padding-left: 1.2rem; color: var(--muted); }
 .art-upload, .art-add, .art-request { display: grid; gap: .3rem; }
 .art-request[hidden] { display: none; }
+.art-upload-box > button { margin-top: .6rem; }
 .art-upload-box summary { cursor: pointer; color: var(--muted); }
 .art-upload .edit-field, .art-add .edit-field { margin-bottom: .2rem; }
 .art-check { display: flex; align-items: center; gap: .3rem; }
@@ -267,7 +273,7 @@ main figure { margin: 0; }
 button.danger { border-color: #b4483c; color: #f0a39a; }
 
 /* T148: genealogy canvas */
-.art-link-button { border: 1px solid var(--border); border-radius: .35rem; padding: .5rem .8rem; text-decoration: none; }
+.art-link-button { font-size: .85rem; border: 1px solid var(--border); border-radius: .35rem; padding: .5rem .8rem; text-decoration: none; }
 .tree-tools { align-items: center; margin-bottom: .6rem; }
 .tree-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; list-style: none; margin: 0; padding: 0; font-size: .85rem; }
 .tree-legend li::before { content: ''; display: inline-block; width: .7rem; height: .7rem; margin-inline-end: .35rem; border-radius: 50%; background: currentColor; }

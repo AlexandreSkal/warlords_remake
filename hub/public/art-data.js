@@ -109,9 +109,6 @@ export function versionMedia(art, key, version, label) {
   const url = mediaUrl(art, key, version.id, file.name);
   // Views are a set (front, left, back, right): all of them show (T147).
   const gallery = key.startsWith('views/') ? version.files.filter(entry => entry.kind === 'image') : [];
-  const others = version.files.filter(entry => entry !== file && !gallery.includes(entry))
-    .map(entry => link(entry.name, mediaUrl(art, key, version.id, entry.name)));
-  const extras = others.length ? el('p', { class: 'art-files' }, 'Files: ', others.flatMap((item, index) => index ? [', ', item] : [item])) : null;
   const model = version.files.find(entry => entry.kind === 'model');
   const viewer = model && model !== file ? modelViewer(mediaUrl(art, key, version.id, model.name)) : [];
   if (gallery.length > 1) {
@@ -119,37 +116,25 @@ export function versionMedia(art, key, version, label) {
       const view = entry.name.replace(/\.[^.]+$/, '');
       return el('figure', {}, el('img', { src: mediaUrl(art, key, version.id, entry.name), alt: label + ' ' + view, loading: 'lazy' }),
         el('figcaption', {}, view));
-    })), viewer, extras);
+    })), viewer);
   }
   if (file.kind === 'image') {
-    return el('div', { class: 'art-media' }, el('img', { src: url, alt: label, loading: 'lazy' }), viewer, extras);
+    return el('div', { class: 'art-media' }, el('img', { src: url, alt: label, loading: 'lazy' }), viewer);
   }
   if (file.kind === 'video') {
     const video = el('video', { src: url, controls: '', loop: '', muted: '', playsinline: '', preload: 'auto', 'aria-label': label });
     video.muted = true;
     return el('div', { class: 'art-media' }, video,
-      el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer, extras);
+      el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer);
   }
   if (file.kind === 'model') {
-    return el('div', { class: 'art-media' }, modelViewer(url), el('p', {}, link('Download ' + file.name, url)), extras);
+    return el('div', { class: 'art-media' }, modelViewer(url), el('p', {}, link('Download ' + file.name, url)));
   }
-  return el('div', { class: 'art-media' }, el('p', {}, link('Download ' + file.name, url)), extras);
+  return el('div', { class: 'art-media' }, el('p', {}, link('Download ' + file.name, url)));
 }
 
 // The server moves deleted files to its trash.
 export const confirmTrash = message => window.confirm(message + ' The files go to the trash folder.');
-
-export function versionDetails(version) {
-  const parts = [new Date(version.created).toLocaleString(), version.author];
-  if (version.basedOn) parts.push('from ' + version.basedOn);
-  return el('div', { class: 'art-details' },
-    el('small', {}, parts.filter(Boolean).join(' · ')),
-    version.note ? el('p', {}, version.note) : null,
-    version.verdict ? el('p', { class: 'verdict-' + version.verdict.result },
-      version.verdict.result + (version.verdict.reason ? ': ' + version.verdict.reason : '')) : null,
-    version.tool ? el('small', { class: 'art-tool' }, Object.entries(version.tool)
-      .map(([key, value]) => key + ': ' + (typeof value === 'object' ? JSON.stringify(value) : value)).join(' · ')) : null);
-}
 
 // A hidden form for what should change; `send` gets the note.
 export function requestForm(key, send) {

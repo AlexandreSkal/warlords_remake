@@ -87,7 +87,10 @@ test('the owner approves, sends back and deletes from the genealogy', async ({ p
   await chosen(page).getByRole('button', { name: 'Request new version' }).click();
   await chosen(page).getByLabel('What should change?').fill('Longer haft');
   await chosen(page).getByRole('button', { name: 'Send request' }).click();
-  await expect(chosen(page).getByText('Longer haft · open')).toBeVisible();
+  await expect(chosen(page).getByText('Requested: Longer haft')).toBeVisible();
+  await chosen(page).getByRole('button', { name: 'Details' }).click();
+  await expect(page.getByRole('dialog', { name: 'Details of concept/axe v001' }).getByText('Longer haft · open')).toBeVisible();
+  await page.keyboard.press('Escape');
 
   page.on('dialog', dialog => void dialog.accept());
   await chosen(page).getByRole('button', { name: 'Delete v001' }).click();
