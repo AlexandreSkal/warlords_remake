@@ -113,7 +113,7 @@ test('the owner creates unit art, uploads, approves and requests a new version',
   await expect(slot.getByText('v001 · Approved')).toBeVisible();
 
   await page.goto('/production/art');
-  await expect(page.getByRole('row', { name: /Sentinel/ }).getByRole('cell', { name: 'concept 1/1' })).toBeVisible();
+  await expect(page.getByRole('row', { name: /^Sentinel/ }).getByRole('cell', { name: 'concept 1/1' })).toBeVisible();
 });
 
 test('a model version with a preview image still opens its 3D model', async ({ page }) => {
@@ -131,4 +131,77 @@ test('the unit page links to its art pipeline', async ({ page }) => {
   const panel = page.getByRole('region', { name: 'Art pipeline' });
   await expect(panel.getByText('concept 1/1')).toBeVisible();
   await expect(panel.getByRole('link', { name: 'Open the art pipeline' })).toHaveAttribute('href', '/production/art/rangers/scout');
+});
+
+test('a unit page under a catalog id finds art made under another id with the same name', async ({ page }) => {
+  await page.goto('/races/rangers/units/ures');
+  const panel = page.getByRole('region', { name: 'Art pipeline' });
+  await expect(panel.getByText('concept 1/1')).toBeVisible();
+  await expect(panel.getByRole('link', { name: 'Open the art pipeline' })).toHaveAttribute('href', '/production/art/rangers/moss-sentinel');
+  await panel.getByRole('link', { name: 'Open the art pipeline' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Moss Sentinel · Art' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Unit page' })).toHaveAttribute('href', '/races/rangers/units/ures');
+});
+
+test('starting art for a unit that already has art points to the existing one', async ({ page }) => {
+  await page.goto('/production/art?race=rangers&unit=ures&name=Moss%20Sentinel&unitId=ures');
+  const form = page.getByRole('form', { name: 'New unit art' });
+  await form.getByRole('button', { name: 'Create' }).click();
+  await expect(form.getByRole('alert')).toContainText('Moss Sentinel already has art at rangers/moss-sentinel');
+  await form.getByRole('link', { name: 'Open it' }).click();
+  await expect(page).toHaveURL(/\/production\/art\/rangers\/moss-sentinel$/);
+});
+
+test('the full unit shows the assembled model and compares it with the WBC2 original', async ({ page }) => {
+  await page.goto('/production/art/rangers/moss-sentinel');
+  const full = page.getByRole('region', { name: 'Full unit' });
+  await expect(full.getByRole('img', { name: 'WBC2 original' })).toHaveAttribute('src', '/reference-assets/icons/units/sentinel.png');
+  await expect(full.getByRole('img', { name: 'Assembled model' })).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled/v001/assembled.png');
+  await full.getByRole('button', { name: 'Open 3D view' }).click();
+  await expect(full.getByLabel('Interactive 3D model')).toBeVisible();
+  await full.getByRole('button', { name: 'Compare with WBC2' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Compare model/assembled' });
+  await expect(dialog.getByLabel('Left')).toHaveValue('WBC2');
+  await expect(dialog.getByRole('img', { name: 'Left WBC2' })).toHaveAttribute('src', '/reference-assets/icons/units/sentinel.png');
+  await expect(dialog.getByText('WBC2 original · Moss Sentinel (URES)')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Wipe' }).click();
+  await expect(dialog.getByRole('img', { name: 'Right v001' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  const body = page.getByRole('article', { name: 'concept/body' });
+  await expect(body.getByRole('button', { name: 'Compare' })).toBeEnabled();
+});
+
+test('the owner deletes a version, a slot and the unit art after confirming', async ({ page }) => {
+  await page.goto('/production/art');
+  const form = page.getByRole('form', { name: 'New unit art' });
+  await form.getByLabel('Race').fill('rangers');
+  await form.getByLabel('Unit id').fill('mistake');
+  await form.getByLabel('Name').fill('Mistake');
+  await form.getByRole('button', { name: 'Create' }).click();
+  await expect(page).toHaveURL(/\/production\/art\/rangers\/mistake$/);
+  const add = page.getByRole('region', { name: 'Concept' }).getByRole('form', { name: 'Add a concept slot' });
+  await add.getByLabel('Slot name').fill('body');
+  await add.getByLabel('File').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: png() });
+  await add.getByRole('button', { name: 'Upload' }).click();
+  const slot = page.getByRole('article', { name: 'concept/body' });
+  await slot.getByText('Upload a new version').click();
+  const upload = slot.getByRole('form', { name: 'Upload a new version of concept/body' });
+  await upload.getByLabel('File').setInputFiles({ name: 'b.png', mimeType: 'image/png', buffer: png() });
+  await upload.getByRole('button', { name: 'Upload' }).click();
+  await expect(slot.getByRole('button', { name: 'History (2)' })).toBeVisible();
+
+  const dialogs = [];
+  page.on('dialog', dialog => { dialogs.push(dialog.message()); void (dialogs.length === 1 ? dialog.dismiss() : dialog.accept()); });
+  await slot.getByRole('button', { name: 'History (2)' }).click();
+  await slot.getByRole('button', { name: 'Delete v001' }).click();
+  await expect(slot.getByRole('button', { name: 'Delete v001' })).toBeVisible();
+  await slot.getByRole('button', { name: 'Delete v001' }).click();
+  await expect(slot.getByRole('button', { name: 'History (1)' })).toBeVisible();
+  expect(dialogs[0]).toContain('Delete concept/body v001?');
+
+  await slot.getByRole('button', { name: 'Delete slot' }).click();
+  await expect(page.getByRole('article', { name: 'concept/body' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Delete this unit art' }).click();
+  await expect(page).toHaveURL(/\/production\/art$/);
+  await expect(page.getByRole('row', { name: /Mistake/ })).toHaveCount(0);
 });

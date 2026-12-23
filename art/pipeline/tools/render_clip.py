@@ -1,17 +1,20 @@
 """Render every action of a rigged FBX to an MP4 preview (3/4 view, grey background).
 
-blender -b -P render_clip.py -- rigged.fbx out_dir
-Writes <out_dir>/<action>.mp4 (720p, scene fps). Used for the Hub animation slots.
+blender -b -P render_clip.py -- rigged.(fbx|blend) out_dir
+A .blend from assemble_unit.py renders the body with its gear. Writes <out_dir>/<action>.mp4 (720p, scene fps). Used for the Hub animation slots.
 """
 import bpy, sys, math, os, shutil, subprocess, tempfile
 from mathutils import Vector
 
 src, out = sys.argv[sys.argv.index('--') + 1:][:2]
-bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.fbx(filepath=src)
+if src.endswith('.blend'):
+    bpy.ops.wm.open_mainfile(filepath=src)
+else:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=src)
 scene = bpy.context.scene
 arm = next(o for o in scene.objects if o.type == 'ARMATURE')
-mesh = next(o for o in scene.objects if o.type == 'MESH')
+mesh = scene.objects.get('body') or next(o for o in scene.objects if o.type == 'MESH')
 height = mesh.dimensions.z
 scene.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items.keys() else 'BLENDER_EEVEE'
 scene.render.resolution_x, scene.render.resolution_y = 1280, 720
