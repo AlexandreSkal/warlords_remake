@@ -199,7 +199,7 @@ shown. Unit pages link to it from the Art pipeline panel.
   as `attack-leap`, is an item with its own card.
 - Concept (T150): `concept/character` and every `concept/option-<x>` are
   proposals for the same unit, so they share one card; it opens on the approved
-  one, else the newest. `concept/body` (the T-pose) is what the views are made
+  one, else the newest character, else the newest option. `concept/body` (the T-pose) is what the views are made
   from: it shows in the body card of Views, group T-pose.
 - In game (T150): `in-game.png|jpg|mp4` in a version is a picture of its own,
   under the sheet or model. Only the concept and `model/assembled` have it and

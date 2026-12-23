@@ -68,7 +68,8 @@ function memberSlots(key) {
 
 // { key, slot, entries } per item of a stage. Entries are its versions, tier 1
 // first and newest first inside a tier, each with the slot it lives in. The
-// concept has no tiers: its options are proposals, newest first.
+// concept has no tiers: the character, made from the chosen option, comes before
+// the options; newest first in both.
 function cardFor(key) {
   const members = memberSlots(key);
   const own = members.some(member => /^Tier/.test(member.group)) ? 'Tier 1' : members.some(member => member.group) ? 'Main' : '';
@@ -80,7 +81,7 @@ function cardFor(key) {
     }));
   });
   if (key === conceptKey) {
-    entries.sort((a, b) => b.version.created.localeCompare(a.version.created));
+    entries.sort((a, b) => (b.key === key) - (a.key === key) || b.version.created.localeCompare(a.version.created));
     entries.forEach((entry, index) => { entry.review = entry.latest && index > 0; });
   }
   return { key, slot: art.slots[key] ?? emptySlot, entries };

@@ -128,7 +128,7 @@ export function versionMedia(art, key, version, label) {
     picture = el('img', { src: url, alt: name, loading: 'lazy' });
   }
   return el('div', { class: 'art-pair' },
-    el('figure', {}, main, el('figcaption', {}, key.startsWith('concept/') ? 'Sheet' : 'Model')),
+    el('figure', {}, main, el('figcaption', {}, key.startsWith('concept/') ? 'Concept' : 'Model')),
     el('figure', { class: 'art-media' }, picture, el('figcaption', {}, 'In game')));
 }
 

@@ -1477,6 +1477,13 @@
               "store": "content",
               "size": 2595635,
               "sha256": "019e40f9cb6201d9a9725c8d34518245546b04c54dba8971b0584d1ce0748428"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2940633,
+              "sha256": "61827982e29fdffccbabdde96f3b914da06e577725d02bbf44315d7b8e42b21c"
             }
           ],
           "tool": {
@@ -2397,6 +2404,45 @@
               "War for Westeros Steam screenshot (camera and mood)"
             ],
             "prompt": "Make ONE image and save it as sheet.png in the current directory: an edit of the attached concept sheet. Keep the same dwarf: same face, beard, dark sheepskin hat, fur collar, leather coat, mail sleeves, wide belt, leg wraps, notched broad axe, battered scutum with the full black anvil, same guard stance, same three views (front at eye level; front from above, camera pitched 38 degrees down; back from above, same pitch), landscape, plain pure white background, no text. Keep it grim, realistic, like a war film: not cute, not round, not clean, natural head and hands. Change only: 1. BODY: clearly a dwarf from any angle. Legs about 15 percent shorter, shoulders, chest, neck and forearms about 15 percent wider and heavier; about 5 heads tall. Dense and powerful, not fat, not squashed. 2. TEAM BLUE: a clearer medium blue (#2F62B0), worn but easy to see from far away: the wool cloth covers BOTH shoulders and the whole upper back as one solid piece, and the shield paint is mostly intact, with chips only near the rim. No other blue. 3. SIMPLER SHAPES for a 3D model: remove the small tears, loose threads, fringes and dangling strips. Cloth and coat are thick, whole pieces with a plain worn hem and few big folds. Coat split in two large front panels and one back panel. Leg wraps are 4 or 5 wide bands. Hat is one compact mass of short dark wool. Beard has a clear solid outline. Keep dirt, scratches and stains as surface wear only. | Make ONE image and save it as sheet.png in the current directory: the attached concept sheet with everything unchanged except the AXE, in all three views: same worn single-bladed design, but the blade 50 percent larger (blade edge about as long as his forearm from elbow to wrist) with a slightly thicker haft, held in the same hand. Also remove any shadow on the white background. Same layout, same dwarf, same colours. | Make ONE landscape image and save it as battle.png in the current directory: an in-game view of a grim, realistic medieval-fantasy war RTS, camera pitched 38 degrees down like the second attached image (use it only for camera, scale and mood). No interface, no text, no health bars. Ten of the exact dwarf soldiers of the first attached image fight six skeleton warriors on muddy trampled ground. Exact scale: a dwarf standing is 1.40 m tall, a skeleton 1.70 m, so a skeleton is only about one head taller, with normal human proportions and hunched. Dwarves keep the body of the first image: about 5 heads tall, visible legs, heads natural, broad but NOT squashed, NOT crouching low, NOT round. The axe is a one-handed axe: the blade is the size of the dwarf's head, never bigger. Dark sheepskin hats, dull medium blue cloth on both shoulders and upper back, blue scutum with black anvil, long brown leather coats. Varied upright fighting poses: striking, blocking, advancing in step, one falling skeleton; several dwarves seen from behind and some from the front. Low hard sun, long shadows, light dust, dark dull ground, the blue still easy to spot. Each dwarf about one eighth of the image height. Film realism, not cartoonish."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Reads as a dwarf from the game angle and the blue shows from behind. View angles approximate; the axe on the sheet is slightly larger than in the master front"
+          },
+          "sources": [
+            "concept/option-e@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T22:48:02.647Z",
+          "author": "claude",
+          "note": "Option E with the owner's three changes: wider and shorter legs, clearer team blue, simpler shapes; the pictures of v001 split in two files, sheet and in game, nothing redrawn (T150)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1173411,
+              "sha256": "e6436c662384beb796dedccad442290fde700e46e6c50517761070a7d63cd7ec"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2940633,
+              "sha256": "61827982e29fdffccbabdde96f3b914da06e577725d02bbf44315d7b8e42b21c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e v001",
+              "War for Westeros Steam screenshot (camera and mood)"
+            ],
+            "prompt": "Make ONE image and save it as sheet.png in the current directory: an edit of the attached concept sheet. Keep the same dwarf: same face, beard, dark sheepskin hat, fur collar, leather coat, mail sleeves, wide belt, leg wraps, notched broad axe, battered scutum with the full black anvil, same guard stance, same three views (front at eye level; front from above, camera pitched 38 degrees down; back from above, same pitch), landscape, plain pure white background, no text. Keep it grim, realistic, like a war film: not cute, not round, not clean, natural head and hands. Change only: 1. BODY: clearly a dwarf from any angle. Legs about 15 percent shorter, shoulders, chest, neck and forearms about 15 percent wider and heavier; about 5 heads tall. Dense and powerful, not fat, not squashed. 2. TEAM BLUE: a clearer medium blue (#2F62B0), worn but easy to see from far away: the wool cloth covers BOTH shoulders and the whole upper back as one solid piece, and the shield paint is mostly intact, with chips only near the rim. No other blue. 3. SIMPLER SHAPES for a 3D model: remove the small tears, loose threads, fringes and dangling strips. Cloth and coat are thick, whole pieces with a plain worn hem and few big folds. Coat split in two large front panels and one back panel. Leg wraps are 4 or 5 wide bands. Hat is one compact mass of short dark wool. Beard has a clear solid outline. Keep dirt, scratches and stains as surface wear only. | Make ONE image and save it as sheet.png in the current directory: the attached concept sheet with everything unchanged except the AXE, in all three views: same worn single-bladed design, but the blade 50 percent larger (blade edge about as long as his forearm from elbow to wrist) with a slightly thicker haft, held in the same hand. Also remove any shadow on the white background. Same layout, same dwarf, same colours. | Make ONE landscape image and save it as battle.png in the current directory: an in-game view of a grim, realistic medieval-fantasy war RTS, camera pitched 38 degrees down like the second attached image (use it only for camera, scale and mood). No interface, no text, no health bars. Ten of the exact dwarf soldiers of the first attached image fight six skeleton warriors on muddy trampled ground. Exact scale: a dwarf standing is 1.40 m tall, a skeleton 1.70 m, so a skeleton is only about one head taller, with normal human proportions and hunched. Dwarves keep the body of the first image: about 5 heads tall, visible legs, heads natural, broad but NOT squashed, NOT crouching low, NOT round. The axe is a one-handed axe: the blade is the size of the dwarf's head, never bigger. Dark sheepskin hats, dull medium blue cloth on both shoulders and upper back, blue scutum with black anvil, long brown leather coats. Varied upright fighting poses: striking, blocking, advancing in step, one falling skeleton; several dwarves seen from behind and some from the front. Low hard sun, long shadows, light dust, dark dull ground, the blue still easy to spot. Each dwarf about one eighth of the image height. Film realism, not cartoonish.",
+            "split": "sheet-and-battle.png of v001"
           },
           "verdict": {
             "result": "pass",

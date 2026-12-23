@@ -33,7 +33,7 @@ the top of the page should sum the unit up.
 3. The T-pose body leaves Concept and lives in the body card of Views, with its
    versions, approval and genealogy intact.
 4. A concept is always two separate pictures: the sheet (front, front 38, back
-   38) and the in-game scene (`in-game.*`). Options D, E and F are split.
+   38) and the in-game scene (`in-game.*`). Options D, E, F and E1 are split; `concept/character` v004, made from E1, also shows its scene.
 5. `model/body` gets a GLB so it opens in the 3D view; the FBX stays recorded.
    From now on every model has a GLB.
 6. In-game pictures belong to the concept and to Assembled, not to the parts.
