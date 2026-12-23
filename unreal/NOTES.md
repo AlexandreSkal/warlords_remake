@@ -185,6 +185,28 @@ jog is fast for short legs (lower Max Walk Speed or a dwarf blend space);
 the map is dark at night for reading the units; Idle/Walk from Blender
 are imported but the unit uses the retargeted Manny locomotion.
 
+Fixes after the owner's first Play test (2026-12-22,
+`captures/t134-fixes-no-trails.jpg`):
+- Speed: `WALK_SPEED` 200 cm/s in `setup_dwarf_infantry.py` sets the
+  CDO's Max Walk Speed (Play: about 197 cm/s, was 600).
+- Black trails behind walking dwarves: stale Virtual Shadow Map cache
+  pages (gone with `r.Shadow.Virtual.Cache 0`). The dwarf body had no
+  Physics Asset, which VSM uses for the bounds of moving skinned meshes.
+  `setup_dwarf_infantry.py` now creates one
+  (`SkeletalMeshEditorSubsystem.create_physics_asset`); no trails in 6
+  captures over two moves.
+- Skeletons falling: their Response Animation was the sample's
+  `MF_Emote_FingerGuns` (Manny skeleton) played on the Skeleton2
+  skeleton, which dropped the head from 163 cm to below the floor. It
+  played on Interact, which a single-unit move always requests on
+  arrival. `scripts/ue/skeleton_response.py` retargets the dwarf Attack
+  to Skeleton2 (`/Game/Warlords/Skeleton2/Anims/FromDwarf/`) and sets it
+  as the Response Animation of `BP_SkeletonUnit`; heads stay at
+  163-170 cm through Interact.
+- Zoom from a script: `pc.call_method("Do Camera Modify Zoom Command",
+  (delta,))` on the player controller; setting the camera directly is
+  overwritten by the pawn.
+
 ## Still to measure
 
 - 400 animated units FPS.

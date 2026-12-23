@@ -7,14 +7,14 @@ reviewer: claude
 branch: claude/T134-dwarf-unreal
 depends_on: [T126, T132]
 area: [art, infra]
-scope: [.mcp.json, unreal/captures/**, unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/blender/check_dwarf_export.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
+scope: [.mcp.json, unreal/captures/**, unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/blender/check_dwarf_export.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/skeleton_response.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
 validation: [unit, manual]
 critics: [critic-architecture]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: open Play on Dark Plains, select the dwarves with the mouse, move them and send one onto a Skeleton; approve
+owner_action: In Play on Dark Plains, select dwarves and Skeletons with the mouse, move them (also a single Skeleton) and check speed, trails and the walk look; then approve.
 ---
 
 ## Goal
@@ -130,3 +130,28 @@ Part 2, 2026-12-22 (after the owner closed the T126 session).
 
 No independent reviewer ran (manual Claude session). Pending: owner check
 in Play and approval.
+
+## Added 2026-12-22 (owner, after the first Play test)
+
+1. Dwarves walk slower (they ran at the jog speed of Manny).
+2. Black trails appear behind the units while they walk; find the cause
+   and remove it.
+3. Skeletons sometimes fall over depending on the move, mostly when a
+   single Skeleton is moved; find the cause and fix it.
+
+Part 3, 2026-12-22 (the three items above; details in `unreal/NOTES.md`).
+
+1. `WALK_SPEED` 200 in `setup_dwarf_infantry.py`; Play: about 197 cm/s.
+2. Trails were stale Virtual Shadow Map cache pages: the dwarf body had
+   no Physics Asset. `setup_dwarf_infantry.py` now creates one. With
+   `r.Shadow.Virtual.Cache 0` the trails vanished (cause confirmed); with
+   the Physics Asset and the cache on, no trails in 6 captures.
+3. Skeletons fell because their Response Animation was a Manny emote
+   played on the Skeleton2 skeleton (head from 163 cm to below the
+   floor), triggered by Interact, which a single-unit move always
+   requests. New `skeleton_response.py` retargets the dwarf Attack to
+   Skeleton2 and sets it; through a real Interact both Skeletons stayed
+   up (heads 163-170 cm). A single-Skeleton mouse move was not driven by
+   the agent.
+Saved in the editor: `BP_SkeletonUnit`, `SK_DwarfInfantry` and its
+Physics Asset, `BP_DwarfUnit`, `/Game/Warlords/Skeleton2/Anims/FromDwarf/`.

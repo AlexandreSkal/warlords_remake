@@ -30,6 +30,9 @@ UNIT_PARENT = "/Game/Variant_Strategy/Blueprints/BP_StrategyUnit"
 # Tier 1 gear per component; ids match gear-tiers.json.
 GEAR = {"Helmet": "helmet_t1", "Weapon": "axe_t1", "Shield": "shield_t1"}
 ALL_GEAR = ("helmet_t1", "helmet_t2", "axe_t1", "axe_t2", "shield_t1")
+# The sample runs units at 600 cm/s (Manny's jog). A dwarf walks: at this
+# speed the retargeted blend space plays the walk, not the jog.
+WALK_SPEED = 200.0
 
 eal = unreal.EditorAssetLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -80,6 +83,14 @@ def import_all():
         body = first(ROOT, unreal.SkeletalMesh)
         if not body:
             raise RuntimeError("no skeletal mesh after the body import")
+    # A physics asset gives the body its animated bounds. Without one the
+    # virtual shadow map cache is not cleared where the dwarf walked and
+    # leaves black blocks behind it (T134).
+    if not body.get_editor_property("physics_asset"):
+        pa = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem).create_physics_asset(body, True, 0)
+        eal.save_loaded_asset(pa)
+        eal.save_loaded_asset(body)
+        log(f"physics asset {pa.get_path_name()}")
     skeleton = body.get_editor_property("skeleton")
     gear = {}
     for gid in ALL_GEAR:
@@ -180,6 +191,8 @@ def unit_blueprint(body, abp, gear, anims):
     mesh = cdo.get_editor_property("mesh")
     mesh.set_skeletal_mesh_asset(body)
     mesh.set_editor_property("anim_class", unreal.BlueprintEditorLibrary.generated_class(abp))
+    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", WALK_SPEED)
+    log(f"max walk speed {WALK_SPEED} cm/s")
     if "Attack" in anims:
         for prop in ("Response Animation", "ResponseAnimation", "response_animation"):
             try:
