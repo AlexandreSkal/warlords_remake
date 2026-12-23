@@ -1,0 +1,27 @@
+{
+  "format": "warlords-unit-standard",
+  "version": 1,
+  "summary": "Every unit follows these steps, in this order, before it stays in the game. Hundreds of units share the screen, so each one must be light.",
+  "steps": [
+    { "id": "concept", "name": "Concept", "tool": "Hub", "rule": "The owner approves the concept in the Hub. No 3D before that." },
+    { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "Generate body and gear in high detail. This model is only the source of the detail; it never goes into the game." },
+    { "id": "light", "name": "Light model", "tool": "Tripo or Blender", "rule": "Make a low poly version of the same shape." },
+    { "id": "blender", "name": "Bake, join and rig", "tool": "Blender", "rule": "Bake the detail into the texture, join body and gear into one mesh with one material, use the shared skeleton without fingers, with root as the top bone, and keep walk clips in place. One mesh per gear tier." },
+    { "id": "unreal", "name": "Far versions", "tool": "Unreal", "rule": "Import, make the lighter versions for far away, and reuse the skeleton and clips of similar units." },
+    { "id": "audit", "name": "Check", "tool": "Unreal and Hub", "rule": "Run art/pipeline/tools/ue_unit_audit.py and commit the result. The Hub warns about anything out of the standard." }
+  ],
+  "limits": {
+    "triangles": 6000,
+    "meshes": 1,
+    "materials": 1,
+    "bones": 35,
+    "versions": 3,
+    "farVertices": 600
+  },
+  "limitsNote": "Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
+  "heroes": "Heroes may keep loose gear and more detail. Their limits are set with the first hero.",
+  "art": {
+    "/Game/Warlords/DwarfInfantry/BP_DwarfUnit": "dwarves/dwarf-infantry",
+    "/Game/Warlords/Skeleton2/BP_SkeletonUnit": "undead/skeleton"
+  }
+}

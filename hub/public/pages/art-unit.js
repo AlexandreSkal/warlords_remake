@@ -1,6 +1,7 @@
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { api } from '../api.js';
+import { standardWarning } from '../components/unit-standard.js';
 import {
   approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, loadArt, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
@@ -368,6 +369,8 @@ export default async function render({ race, unit }) {
   const entry = catalogUnit(catalog, art);
   wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon, code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
   const errorBox = el('div');
+  const warning = await standardWarning(art.race + '/' + art.unit);
+  if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
     link('Genealogy of this unit', treeUrl(art)), ' ',
     entry ? link('Unit page', '/races/' + art.race + '/units/' + entry.id) : null, ' ',

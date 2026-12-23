@@ -1,5 +1,6 @@
 import { el, empty, link, main } from '../dom.js';
 import { heading } from '../components/page.js';
+import { standardWarning } from '../components/unit-standard.js';
 import { artUrl, createArt, stages } from '../art-data.js';
 
 function field(label, name, value = '', attrs = {}) {
@@ -38,6 +39,8 @@ export default async function render() {
   main.append(el('p', { class: 'muted' },
     'Concept, views, 3D model, rig and animation for every unit, with the approved version and the full history. ',
     'The standard is art/pipeline/README.md.'));
+  const warning = await standardWarning();
+  if (warning) main.append(warning);
   const response = await fetch('/api/art');
   const units = await response.json();
   if (!response.ok) {

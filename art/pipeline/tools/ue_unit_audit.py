@@ -1,0 +1,108 @@
+"""Record what every unit in the Unreal project is made of (T153).
+
+Run it after importing or changing a unit, in the project that has it:
+
+    unreal/scripts/headless.sh <repo>/art/pipeline/tools/ue_unit_audit.py
+
+Writes <repo>/content/art/unreal-units.json. The Hub compares it with
+content/art/unit-standard.json and warns about units that skipped a step
+(/production/unit-standard). A unit is any Character blueprint in
+/Game/Warlords whose name ends in "Unit", so new ones cannot be missed.
+Commit the file.
+"""
+import datetime
+import json
+import os
+import re
+import sys
+
+import unreal
+
+HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
+OUT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "content", "art", "unreal-units.json"))
+ROOT = "/Game/Warlords"
+registry = unreal.AssetRegistryHelpers.get_asset_registry()
+meshes_api = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+clips_api = unreal.AnimationLibrary
+
+
+def triangles(mesh):
+    """Triangles of the nearest version, as the editor's asset list shows them."""
+    tag = unreal.EditorAssetLibrary.get_tag_values(mesh.get_path_name()).get("Triangles")
+    return int(str(tag).replace(",", "")) if tag else None
+
+
+def travel(clip):
+    """How far (cm) the body still moves by itself in a clip, after the root
+    lock, which only holds the top bone."""
+    top = clip.get_editor_property("force_root_lock") or clip.get_editor_property("enable_root_motion")
+    end = clips_api.get_sequence_length(clip) * 0.99
+    far = 0.0
+    for bone in ("root", "pelvis"):
+        if bone == "root" and top and state["top"] == "root":
+            continue
+        a, b = (clips_api.get_bone_pose_for_time(clip, bone, t, False).translation for t in (0, end))
+        far = max(far, ((a.x - b.x) ** 2 + (a.y - b.y) ** 2) ** 0.5)
+    return round(far)
+
+
+def clips_of(anim_class):
+    """Walking and running clips the unit's Anim Blueprint uses."""
+    todo, seen, found = [anim_class.get_path_name().split(".")[0]], set(), []
+    options = unreal.AssetRegistryDependencyOptions()
+    while todo:
+        package = todo.pop()
+        if package in seen or not package.startswith("/Game/"):
+            continue
+        seen.add(package)
+        asset = unreal.load_asset(package)
+        if isinstance(asset, unreal.AnimSequence):
+            if re.search(r"walk|jog|run", asset.get_name(), re.I):
+                found.append(asset)
+        elif isinstance(asset, (unreal.AnimBlueprint, unreal.BlendSpace)):
+            todo += [str(d) for d in registry.get_dependencies(package, options) or []]
+    return found
+
+
+state = {"top": None}
+units = []
+for data in registry.get_assets_by_path(ROOT, recursive=True):
+    if str(data.asset_class_path.asset_name) != "Blueprint" or not str(data.asset_name).endswith("Unit"):
+        continue
+    actor = actors.spawn_actor_from_class(
+        unreal.EditorAssetLibrary.load_blueprint_class(str(data.package_name)), unreal.Vector(0, 0, 5000))
+    if not isinstance(actor, unreal.Character):
+        actor and actors.destroy_actor(actor)
+        continue
+    parts = []
+    for c in actor.get_components_by_class(unreal.SkeletalMeshComponent):
+        mesh = c.get_editor_property("skeletal_mesh_asset")
+        if mesh:
+            parts.append((c, mesh))
+    body = actor.get_editor_property("mesh")
+    state["top"] = str(body.get_bone_name(0))
+    lods = [meshes_api.get_lod_count(mesh) for _, mesh in parts]
+    clips = clips_of(body.get_editor_property("anim_class"))
+    units.append({
+        "blueprint": str(data.package_name),
+        "name": str(data.asset_name),
+        "meshes": len(parts),
+        "materials": sum(max(1, c.get_num_materials()) for c, _ in parts),
+        "bones": max(c.get_num_bones() for c, _ in parts),
+        "topBone": state["top"],
+        "triangles": sum(triangles(mesh) or 0 for _, mesh in parts),
+        "vertices": sum(meshes_api.get_num_verts(mesh, 0) for _, mesh in parts),
+        "farVertices": sum(meshes_api.get_num_verts(mesh, n - 1) for (_, mesh), n in zip(parts, lods)),
+        "versions": min(lods),
+        "movingClips": sorted(c.get_name() for c in clips if travel(c) > 5),
+    })
+    actors.destroy_actor(actor)
+
+units.sort(key=lambda u: u["blueprint"])
+with open(OUT, "w") as f:
+    json.dump({"format": "warlords-unreal-units", "version": 1,
+               "audited": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "units": units}, f, indent=2)
+    f.write("\n")
+print(f"AUDIT {len(units)} units -> {OUT}")

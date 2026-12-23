@@ -2,6 +2,7 @@ import { icon } from '../components/icon.js';
 import { api } from '../api.js';
 import { main, el, link, list, empty } from '../dom.js';
 import { heading } from '../components/page.js';
+import { standardWarning } from '../components/unit-standard.js';
 import { asyncPanel } from '../components/panel.js';
 
 function section(name, items, fallback) {
@@ -19,9 +20,10 @@ function tile(name, href, details, symbol) {
 
 export default async function renderHome() {
   heading('Warlords Hub', 'content/');
-  const [board, comments] = await Promise.all([
-    api('/api/home').catch(() => null), api('/api/feedback').catch(() => null),
+  const [board, comments, warning] = await Promise.all([
+    api('/api/home').catch(() => null), api('/api/feedback').catch(() => null), standardWarning(),
   ]);
+  if (warning) main.append(warning);
   const needs = board?.owner.map(task => [taskLink(task), task.owner_action && ' — ' + task.owner_action]) ?? [];
   const pending = comments?.filter(item => item.status === 'pending').length;
   if (pending) needs.push(link(pending + (pending === 1 ? ' pending comment' : ' pending comments'),
