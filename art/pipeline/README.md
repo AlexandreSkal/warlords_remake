@@ -161,6 +161,11 @@ notes. Put them in the version's notes.
    bones* on, smoothing *Face*. Check scale in Unreal (root bone ×100 is
    the common bug).
 
+Every item (body, weapon, helmet, shield) gets its own `views/<item>` slot in
+the Hub: front, left, back, right (T147). Review the back before the 3D run;
+the dwarf shield came out with its front copied on the back because it had no
+back view.
+
 ### Assembled preview (T131)
 
 `tools/assemble_unit.py` parents each gear GLB to a bone of the rigged body

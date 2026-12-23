@@ -223,17 +223,18 @@ main figure { margin: 0; }
 .layout-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1rem; }
 .layout-shot { display: block; width: 100%; height: auto; }
 /* Unit art pipeline (T129). */
-.art-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .8rem; }
+.art-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .8rem; }
 .art-slot { border: 1px solid var(--border); border-radius: .45rem; padding: .8rem; display: grid; gap: .5rem; align-content: start; }
 .art-slot h3, .art-add h3 { margin: 0; }
 .art-media img, .art-media video, .compare-pair img, .compare-pair video, .wipe img {
   display: block; width: 100%; max-height: 24rem; object-fit: contain; background: #d8d8d8; border-radius: .35rem;
 }
-/* T140: the approved version and the one waiting for review */
-.art-slot-review { grid-column: 1 / -1; }
-.art-review-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; align-items: start; }
-.art-review-pair figure { margin: 0; min-width: 0; display: grid; gap: .5rem; }
-.art-review-pair figure + figure, .art-full-waiting { outline: 2px solid var(--accent); outline-offset: .3rem; border-radius: .2rem; }
+/* T147: version dropdown and views */
+.art-picker { display: flex; align-items: center; gap: .5rem; }
+.art-picker select { flex: 1; min-width: 0; }
+.art-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.art-gallery figure { margin: 0; }
+.art-gallery figcaption { color: var(--muted); font-size: .85rem; text-align: center; }
 .art-media .viewer { height: 20rem; }
 .art-version { margin: 0; font-weight: 600; }
 .art-details p, .art-waiting { margin: .25rem 0; }
@@ -264,7 +265,6 @@ main figure { margin: 0; }
 .art-viewer:empty { display: none; }
 
 /* T131: full unit, WBC2 original, delete */
-.art-full-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
 .art-full-item { margin: 0; }
 .art-full-item img, .art-original { width: 100%; max-height: 28rem; object-fit: contain; image-rendering: auto; background: #0b0b0b; }
 button.danger { border-color: #b4483c; color: #f0a39a; }
