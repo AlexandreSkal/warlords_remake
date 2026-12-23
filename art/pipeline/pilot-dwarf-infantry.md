@@ -73,6 +73,10 @@ Previews in `art/concepts/dwarves/dwarf-infantry/v001/results/`.
 
 ## Next steps
 
+- Redo with the updated standard: approve a full `character-front.png`
+  first, then derive body and gear from it with the image attached (the
+  pilot generated gear independently, so its style only roughly matches).
+
 - Shield back view and a second shield run with multi-view.
 - P2 at 3–4k faces to find the lowest acceptable LOD0.
 - Blender: attach axe (hand_r), shield (lowerarm_l), helmet (head), scale to
