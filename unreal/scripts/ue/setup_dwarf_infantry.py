@@ -132,7 +132,7 @@ def retarget(manny, body):
         inputs.set_editor_property("target_path", ANIMS)
         inputs.set_editor_property("suffix", "_Dwarf")
         for r in unreal.IKRetargetBatchOperation.run_batch_retarget_with_results(inputs):
-            log(f"retarget {r.get_editor_property('source_asset')} -> {r.get_editor_property('status')}")
+            log(f"retarget {r.get_editor_property('source_asset').asset_name} -> {r.get_editor_property('status')}")
         eal.save_directory(ANIMS)
     for p in eal.list_assets(ANIMS, recursive=True):
         a = eal.load_asset(p)
@@ -173,7 +173,7 @@ def unit_blueprint(body, abp, gear, anims):
             handles[comp] = handle
         obj = lib.get_object(lib.get_data(handles[comp]))
         obj.set_skeletal_mesh_asset(gear[gid])
-        obj.set_editor_property("collision_enabled", unreal.CollisionEnabled.NO_COLLISION)
+        obj.set_collision_profile_name("NoCollision")
         log(f"component {comp} -> {gid}")
     cls = unreal.BlueprintEditorLibrary.generated_class(bp)
     cdo = unreal.get_default_object(cls)
