@@ -1,0 +1,45 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-runner",
+  "name": "Dwarf Runner",
+  "unitId": "adsx",
+  "slots": {
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:27:01.908Z",
+          "author": "codex",
+          "note": "Generated with attached references, resized and padded to 2048 square.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2287557,
+              "sha256": "eafd52fb9155a62a0e3057474455a393ae4fcedceb29f5818ff3b89f22451558"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen",
+            "references": [
+              "WBC2 portrait ADSX",
+              "dwarf-crossbow character v002"
+            ],
+            "prompt": "Create original stout adult dwarf messenger. Reference 1 silhouette only, reference 2 match realistic chunky 3D rendering and proportions precisely. Bald crown, short grey ringed braided beard, unarmoured, muscular bare forearms, wrapped fists, rolled sleeves of flat royal blue #1F5FBF shirt only blue region, brown trousers, belt tool and coiled climbing rope at hip, heavy leather boots. No weapons, hat or armor. Strict front full body, centered 80% height, 2048x2048 square pure white background, no shadow, text, runes or border."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Clear unarmoured messenger silhouette, matching materials and one blue shirt."
+          }
+        }
+      ]
+    }
+  }
+}

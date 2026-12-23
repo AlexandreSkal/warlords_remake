@@ -6,7 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
-- T139 in progress, handed to Codex (2026-12-22): Canva AI credits ran out. Dwarf Lord concept done; Dwarven Smith only as a 200 px preview; Dwarf Runner not generated. All in the Hub in review; next steps in the task file.
+- T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.
 - T140 complete (2026-12-22). The unit art page shows a version waiting for review beside the approved one, in each slot and in Full unit, with the approve button under it; a newer hard_fail version stays in History.
 - T137 complete (2026-12-22). Dwarf Infantry holds its gear: haft inside the closed right hand in every action, shield on the bracer near the wrist, no gear through the body in Idle, Walk and Attack (make_hold.py, contact.py; verify.py 143 checks). New Hub versions wait for the owner's approval: assembled v003, assembled-t2 v002, rig v003, attack v003, attack-t2 v003, walk v003. T134 must export the model again.
 - T135 complete (2026-12-22). WBC2 reference sheet per unit (144, outside git), sprite shadow decoding fixed, Dwarf style guide in art/pipeline/styles/dwarves.md, method in art/pipeline/README.md, first character concepts (Dwarf Crossbow, Runelord, Dwarf Berserker). Style approved by the owner; Crossbow and Runelord redone as v002 with our own rune set; the three concepts are in the Hub in review (owner: merge concepts unapproved and continue). Next: other Dwarves in batches of 3-4.
