@@ -4,9 +4,10 @@ Runs inside the editor (scripts/run_py.sh) after
 scripts/terrain/make_dark_plains.py wrote SourceArt/Terrain and
 ue/make_dark_materials.py built the ground and water materials. Recreates
 /Game/Warlords/Maps/L_DarkPlains from scratch:
-- 504 m landscape (heightmap and Land/Shore/Mountain weights);
+- 504 m landscape (heightmap and Land/Shore/Mountain/Forest weights);
 - one water plane at the water level that fills the lake basins;
-- forests as one instanced (Nanite) component per mesh;
+- forests, dead wood and rocks as one instanced (Nanite) component per
+  Poly Haven mesh (ue/import_nature.py);
 - dark, low-saturation lighting: low cold sun with long shadows, dim sky,
   fog, overcast clouds and a desaturating post-process volume;
 - nav mesh bounds, a player start at the south base and the Strategy
@@ -23,7 +24,7 @@ LEVEL = "/Game/Warlords/Maps/L_DarkPlains"
 LAYERS_DIR = "/Game/Warlords/Maps/DarkPlains_Layers"
 LANDSCAPE_MAT = "/Game/Warlords/Terrain/M_DarkPlains_Landscape"  # make_dark_materials.py
 WATER_MAT = "/Game/Warlords/Terrain/M_DarkWater"
-MESH_DIR = "/PCGBiomeSample/Meshes"
+MESH_DIR = "/Game/Warlords/Nature/Meshes"  # import_nature.py
 GAME_MODE = "/Game/Variant_Strategy/Blueprints/BP_StrategyGameMode"
 
 eal = unreal.EditorAssetLibrary
@@ -70,7 +71,7 @@ def landscape(data):
                                    unreal.Vector(100, 100, 100), unreal.IntPoint(comps, comps), 1, 63, mat)
     ls.set_actor_label("Landscape_DarkPlains")
     land_sub.import_heightmap_from_file(ls, "Layer", os.path.join(DATA, "heightmap.png"))
-    for name in ("Land", "Shore", "Mountain"):
+    for name in ("Land", "Shore", "Mountain", "Forest"):
         path = f"{LAYERS_DIR}/{name}_LayerInfo"
         info = eal.load_asset(path) if eal.does_asset_exist(path) else land_sub.create_target_layer_info(name, LAYERS_DIR)
         eal.save_loaded_asset(info)
@@ -107,7 +108,10 @@ def forests(data):
         sds.rename_subobject(handle, unreal.Text(mesh_name))
         comp = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(
             unreal.SubobjectDataBlueprintFunctionLibrary.get_data(handle))
-        comp.set_static_mesh(eal.load_asset(f"{MESH_DIR}/{mesh_name}"))
+        comp.set_static_mesh(eal.load_asset(f"{MESH_DIR}/SM_{mesh_name}"))
+        # Walk-through for now: the scanned meshes have no simple collision
+        # and their complex collision would carve the nav mesh unevenly.
+        comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
         xs = [unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0, 0, yaw), unreal.Vector(s, s, s))
               for x, y, z, yaw, s in items]
         comp.add_instances(xs, False, True)

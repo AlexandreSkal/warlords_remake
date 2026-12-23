@@ -1,168 +1,107 @@
 """Import the Dark Plains ground textures and build the terrain and water
 materials (T126 spike). Runs inside the editor (scripts/run_py.sh) after
-scripts/terrain/make_dark_textures.py.
+scripts/assets/fetch_polyhaven.py and scripts/terrain/make_dark_textures.py.
 
-M_DarkPlains_Landscape: three weight-blended layers (Land = grass,
-Shore = mud, Mountain = rock), each sampled at two scales against tiling,
-plus a large macro brightness variation.
+M_DarkPlains_Landscape: four weight-blended layers of scanned CC0
+Poly Haven ground (Land = sparse grass, Shore = mud with leaves,
+Mountain = mossy rock, Forest = pine needles), each sampled at two
+scales against tiling, plus a large procedural brightness variation.
 M_DarkWater: opaque, near-black, glossy water with two panning ripple
 normals, so lakes read as dark mirrors under Lumen reflections.
 """
+import importlib
 import os
+import sys
 
 import unreal
 
-PROJECT_DIR = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
-SRC = os.path.join(PROJECT_DIR, "SourceArt/Terrain/Textures")
+sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
+import matgraph  # noqa: E402
+importlib.reload(matgraph)
+from matgraph import Graph  # noqa: E402
+
+SRC = matgraph.source_dir()
 TEX_DIR = "/Game/Warlords/Terrain/Textures"
 MAT_DIR = "/Game/Warlords/Terrain"
-LAYERS = (("Land", "Grass", 0.92), ("Shore", "Mud", 0.55), ("Mountain", "Rock", 0.85))
-
-eal = unreal.EditorAssetLibrary
-mel = unreal.MaterialEditingLibrary
-tools = unreal.AssetToolsHelpers.get_asset_tools()
+# landscape layer, Poly Haven ground, roughness scale, brightness (the
+# needle floor is lighter than the grass and made forests read as clearings)
+LAYERS = (("Land", "sparse_grass", 1.0, 1.0), ("Shore", "brown_mud_leaves_01", 0.8, 0.85),
+          ("Mountain", "mossy_rock", 1.0, 0.9), ("Forest", "forest_leaves_04", 1.0, 0.5))
+NEAR_M, FAR_M, MACRO_M = 4.0, 17.0, 160.0  # metres per texture tile
 
 
 def log(msg):
     print(f"[dark-materials] {msg}")
 
 
-def import_textures():
-    tasks = []
-    for f in sorted(os.listdir(SRC)):
-        if f.endswith(".png"):
-            t = unreal.AssetImportTask()
-            t.set_editor_property("filename", os.path.join(SRC, f))
-            t.set_editor_property("destination_path", TEX_DIR)
-            t.set_editor_property("replace_existing", True)
-            t.set_editor_property("automated", True)
-            t.set_editor_property("save", False)
-            tasks.append(t)
-    tools.import_asset_tasks(tasks)
-    tex = {}
-    for t in tasks:
-        name = os.path.splitext(os.path.basename(t.filename))[0]
-        a = eal.load_asset(f"{TEX_DIR}/{name}")
-        if name.endswith("_N"):
-            a.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
-            a.set_editor_property("srgb", False)
-        elif name == "T_Macro":
-            a.set_editor_property("srgb", False)
-        eal.save_loaded_asset(a)
-        tex[name] = a
+def textures():
+    files = {
+        "T_Macro": (os.path.join(SRC, "Terrain/Textures/T_Macro.png"), "mask"),
+        "T_Ripple_N": (os.path.join(SRC, "Terrain/Textures/T_Ripple_N.png"), "normal"),
+    }
+    for _, ph, _, _ in LAYERS:
+        folder = os.path.join(SRC, "PolyHaven", ph)
+        for short, kind in (("diff", "color"), ("nor_dx", "normal"), ("arm", "mask")):
+            files[f"T_{ph}_{short}"] = (os.path.join(folder, f"{ph}_{short}_2k.jpg"), kind)
+    tex = matgraph.import_textures(files, TEX_DIR)
     log(f"imported {len(tex)} textures")
     return tex
 
 
-def material(name):
-    path = f"{MAT_DIR}/{name}"
-    if eal.does_asset_exist(path):
-        m = eal.load_asset(path)
-        mel.delete_all_material_expressions(m)
-    else:
-        m = tools.create_asset(name, MAT_DIR, unreal.Material, unreal.MaterialFactoryNew())
-    return m
-
-
-class Graph:
-    def __init__(self, m):
-        self.m = m
-        self.y = 0
-
-    def node(self, cls, x=-600, **props):
-        e = mel.create_material_expression(self.m, cls, x, self.y)
-        self.y += 140
-        for k, v in props.items():
-            e.set_editor_property(k, v)
-        return e
-
-    def link(self, a, out, b, inp):
-        if not mel.connect_material_expressions(a, out, b, inp):
-            raise RuntimeError(f"connect {a.get_name()}.{out} -> {b.get_name()}.{inp} failed")
-
-    def const(self, v):
-        return self.node(unreal.MaterialExpressionConstant, r=v)
-
-    def op(self, cls, a, b, a_out="", b_out=""):
-        e = self.node(cls)
-        self.link(a, a_out, e, "A")
-        self.link(b, b_out, e, "B")
-        return e
-
-    def tex(self, texture, uv, normal=False):
-        e = self.node(unreal.MaterialExpressionTextureSample, texture=texture)
-        if normal:
-            e.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-        self.link(uv, "", e, "UVs")
-        return e
-
-    def out(self, e, prop, out=""):
-        if not mel.connect_material_property(e, out, prop):
-            raise RuntimeError(f"connect to {prop} failed")
-
-
 def landscape_material(tex):
-    m = material("M_DarkPlains_Landscape")
+    m = matgraph.material(f"{MAT_DIR}/M_DarkPlains_Landscape")
     g = Graph(m)
-    near = g.node(unreal.MaterialExpressionLandscapeLayerCoords, mapping_scale=6.0)
-    far = g.node(unreal.MaterialExpressionLandscapeLayerCoords, mapping_scale=29.0)
-    macro_uv = g.node(unreal.MaterialExpressionLandscapeLayerCoords, mapping_scale=160.0)
-    macro = g.tex(tex["T_Macro"], macro_uv)
+    near = g.node(unreal.MaterialExpressionLandscapeLayerCoords, mapping_scale=NEAR_M)
+    far = g.node(unreal.MaterialExpressionLandscapeLayerCoords, mapping_scale=FAR_M, mapping_rotation=37.0)
+    macro = g.tex(tex["T_Macro"], g.node(unreal.MaterialExpressionLandscapeLayerCoords, mapping_scale=MACRO_M))
 
-    color = normal = rough = None
-    for layer, tname, roughness in LAYERS:
-        w = g.node(unreal.MaterialExpressionLandscapeLayerSample, parameter_name=layer, preview_weight=1.0 if layer == "Land" else 0.0)
-        a_near = g.tex(tex[f"T_{tname}_A"], near)
-        a_far = g.tex(tex[f"T_{tname}_A"], far)
-        blend = g.node(unreal.MaterialExpressionLinearInterpolate, const_alpha=0.5)
-        g.link(a_near, "RGB", blend, "A")
-        g.link(a_far, "RGB", blend, "B")
-        n = g.tex(tex[f"T_{tname}_N"], near, normal=True)
-        c_w = g.op(unreal.MaterialExpressionMultiply, blend, w)
-        n_w = g.op(unreal.MaterialExpressionMultiply, n, w, a_out="RGB")
-        r_w = g.op(unreal.MaterialExpressionMultiply, g.const(roughness), w)
-        color = c_w if color is None else g.op(unreal.MaterialExpressionAdd, color, c_w)
-        normal = n_w if normal is None else g.op(unreal.MaterialExpressionAdd, normal, n_w)
-        rough = r_w if rough is None else g.op(unreal.MaterialExpressionAdd, rough, r_w)
+    color = normal = rough = ao = None
 
-    shade = g.node(unreal.MaterialExpressionLinearInterpolate)
-    g.link(g.const(0.7), "", shade, "A")
-    g.link(g.const(1.15), "", shade, "B")
-    g.link(macro, "R", shade, "Alpha")
+    def acc(total, value, w, out=""):
+        part = g.op(unreal.MaterialExpressionMultiply, value, w, a_out=out)
+        return part if total is None else g.op(unreal.MaterialExpressionAdd, total, part)
+
+    for layer, ph, rscale, bright in LAYERS:
+        w = g.node(unreal.MaterialExpressionLandscapeLayerSample, parameter_name=layer,
+                   preview_weight=1.0 if layer == "Land" else 0.0)
+        diff = g.lerp(g.tex(tex[f"T_{ph}_diff"], near), g.tex(tex[f"T_{ph}_diff"], far), 0.4, "RGB", "RGB")
+        arm = g.tex(tex[f"T_{ph}_arm"], near)
+        color = acc(color, g.op(unreal.MaterialExpressionMultiply, diff, g.const(bright)), w)
+        normal = acc(normal, g.tex(tex[f"T_{ph}_nor_dx"], near), w, "RGB")
+        rough = acc(rough, g.op(unreal.MaterialExpressionMultiply, arm, g.const(rscale), a_out="G"), w)
+        ao = acc(ao, arm, w, "R")
+
+    shade = g.lerp(g.const(0.75), g.const(1.15), macro, alpha_out="R")
     g.out(g.op(unreal.MaterialExpressionMultiply, color, shade), unreal.MaterialProperty.MP_BASE_COLOR)
     g.out(normal, unreal.MaterialProperty.MP_NORMAL)
     g.out(rough, unreal.MaterialProperty.MP_ROUGHNESS)
-    mel.recompile_material(m)
-    eal.save_loaded_asset(m)
+    g.out(ao, unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
+    matgraph.finish(m)
     log("M_DarkPlains_Landscape built")
 
 
 def water_material(tex):
-    m = material("M_DarkWater")
+    m = matgraph.material(f"{MAT_DIR}/M_DarkWater")
     g = Graph(m)
     normals = []
     for tiling, sx, sy in ((90.0, 0.004, 0.002), (37.0, -0.002, 0.003)):
         uv = g.node(unreal.MaterialExpressionTextureCoordinate, u_tiling=tiling, v_tiling=tiling)
         pan = g.node(unreal.MaterialExpressionPanner, speed_x=sx, speed_y=sy)
         g.link(uv, "", pan, "Coordinate")
-        normals.append(g.tex(tex["T_Ripple_N"], pan, normal=True))
+        normals.append(g.tex(tex["T_Ripple_N"], pan))
     ripple = g.op(unreal.MaterialExpressionAdd, normals[0], normals[1], "RGB", "RGB")
     flat = g.node(unreal.MaterialExpressionConstant3Vector, constant=unreal.LinearColor(0, 0, 1, 0))
-    calm = g.node(unreal.MaterialExpressionLinearInterpolate, const_alpha=0.35)
-    g.link(flat, "", calm, "A")
-    g.link(ripple, "", calm, "B")
     g.out(g.node(unreal.MaterialExpressionConstant3Vector, constant=unreal.LinearColor(0.02, 0.026, 0.03, 1)),
           unreal.MaterialProperty.MP_BASE_COLOR)
-    g.out(calm, unreal.MaterialProperty.MP_NORMAL)
+    g.out(g.lerp(flat, ripple, 0.35), unreal.MaterialProperty.MP_NORMAL)
     g.out(g.const(0.03), unreal.MaterialProperty.MP_ROUGHNESS)
     g.out(g.const(0.6), unreal.MaterialProperty.MP_SPECULAR)
-    mel.recompile_material(m)
-    eal.save_loaded_asset(m)
+    matgraph.finish(m)
     log("M_DarkWater built")
 
 
 def main():
-    tex = import_textures()
+    tex = textures()
     landscape_material(tex)
     water_material(tex)
 

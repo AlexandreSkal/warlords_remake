@@ -7,12 +7,14 @@ centred on the origin):
   weight_Land.png      8-bit landscape layer weights (sum to 255 per vertex)
   weight_Shore.png
   weight_Mountain.png
+  weight_Forest.png    fir canopy coverage (needle floor under the trees)
   scatter.json         water level, start points and instance transforms
 Row 0 of each image is the landscape's min Y edge.
 
 Layout: two bases (south and north) on flat clearings, a muddy road
-between them, five lakes, low hills, forest groves across the plain and
-dense dark forest at the edges.
+between them, five lakes, low hills, fir groves across the plain and
+dense dark forest at the edges; meshes are the Poly Haven scans
+imported by ue/import_nature.py.
 Deterministic for a given --seed.
 """
 import argparse
@@ -150,31 +152,54 @@ def scatter(rng, X, Y, h, lake_mask, shore):
                 return False
         return True
 
-    # Spruce only: the sample's pine, broadleaf trees and saplings use leaf
-    # cards that read as loose green squares from an RTS camera.
-    inst = {"PCG_Spruce_01": [], "PCG_Boulder_01": []}
-    spacing = 5.5
+    firs = ["fir_tree_01_a", "fir_tree_01_b", "fir_tree_01_c"]
+    saplings = ["fir_sapling_medium_a", "fir_sapling_medium_b", "fir_sapling_medium_c"]
+    rocks = [f"rock_moss_set_01_rock0{k}" for k in range(1, 7)]
+    inst = {k: [] for k in firs + saplings + rocks + ["dead_tree_trunk_02", "tree_stump_01"]}
+    spacing = 4.5
     for gy in np.arange(-HALF + 4, HALF - 4, spacing):
         for gx in np.arange(-HALF + 4, HALF - 4, spacing):
-            x = gx + rng.uniform(-2.5, 2.5); y = gy + rng.uniform(-2.5, 2.5)
+            x = gx + rng.uniform(-spacing / 2, spacing / 2)
+            y = gy + rng.uniform(-spacing / 2, spacing / 2)
             i, j = sample(x, y)
             if not free(i, j, x, y, 62.0):
                 continue
             dval = density[i, j]
             roll = rng.random()
-            if dval > 0.12 and roll < 0.9:
-                kind = "PCG_Spruce_01"
-                scale = rng.uniform(0.7, 1.6)
-            elif dval > 0.05 and roll < 0.30:
-                kind = "PCG_Spruce_01"; scale = rng.uniform(0.4, 0.7)
-            elif roll < 0.02:
-                kind = "PCG_Boulder_01"; scale = rng.uniform(0.35, 0.9)
+            sink = 20.0
+            if dval > 0.12 and roll < 0.84:      # scanned firs are 14-19 m tall
+                kind = rng.choice(firs, p=[0.3, 0.35, 0.35]); scale = rng.uniform(0.5, 0.75)
+            elif dval > 0.12 and roll < 0.9:     # dead wood on the forest floor
+                kind = rng.choice(["dead_tree_trunk_02", "tree_stump_01"]); scale = rng.uniform(0.8, 1.2)
+                sink = 10.0
+            elif dval > -0.1 and roll < 0.3:     # young firs at the forest edge
+                kind = rng.choice(saplings); scale = rng.uniform(0.5, 0.8)
+            elif roll < 0.025:
+                kind = rng.choice(rocks); scale = rng.uniform(0.5, 1.2); sink = 0.0
+            elif roll < 0.03:
+                kind = "tree_stump_01"; scale = rng.uniform(0.8, 1.2); sink = 10.0
             else:
                 continue
-            z_cm = h[i, j] * 100.0 - (40.0 if kind != "PCG_Boulder_01" else 80.0)
+            z_cm = h[i, j] * 100.0 - sink
             inst[str(kind)].append([round(x * 100, 1), round(y * 100, 1), round(z_cm, 1),
                                     round(float(rng.uniform(0, 360)), 1), round(float(scale), 3)])
     return inst
+
+
+def canopy(inst):
+    """0..1 coverage of fir canopies per vertex, for the Forest layer."""
+    count = np.zeros((N, N))
+    for kind, items in inst.items():
+        if kind.startswith("fir_"):
+            for x, y, *_ in items:
+                i = int(round((y / 100 + HALF) / STEP_M)); j = int(round((x / 100 + HALF) / STEP_M))
+                if 0 <= i < N and 0 <= j < N:
+                    count[i, j] += 1
+    for _ in range(3):  # three 5x5 box blurs ~ gaussian, about 4 m
+        for axis in (0, 1):
+            c = np.cumsum(np.pad(count, [(3, 2) if a == axis else (0, 0) for a in (0, 1)]), axis=axis)
+            count = (np.take(c, range(5, N + 5), axis=axis) - np.take(c, range(0, N), axis=axis)) / 5.0
+    return np.clip(count * 40.0, 0.0, 1.0)
 
 
 def main():
@@ -186,14 +211,17 @@ def main():
     rng = np.random.default_rng(a.seed + 1)
     X, Y, h, weights, lake_mask, shore = build(a.seed)
 
+    inst = scatter(rng, X, Y, h, lake_mask, shore)
+    forest = canopy(inst) * weights["Land"]
+    weights["Land"] = weights["Land"] - forest
+    weights["Forest"] = forest
+
     hm = np.clip(np.round(32768 + h * 100.0 / Z_STEP_CM), 0, 65535).astype(np.uint16)
     Image.fromarray(hm).save(os.path.join(a.out_dir, "heightmap.png"))
     total = sum(weights.values())
     for name, w in weights.items():
         w8 = np.clip(np.round(w / np.maximum(total, 1e-6) * 255), 0, 255).astype(np.uint8)
         Image.fromarray(w8, mode="L").save(os.path.join(a.out_dir, f"weight_{name}.png"))
-
-    inst = scatter(rng, X, Y, h, lake_mask, shore)
     data = {
         "size_m": (N - 1) * STEP_M, "vertices": N, "water_level_cm": WATER_M * 100,
         "bases_cm": {k: [v[0] * 100, v[1] * 100, 100.0] for k, v in BASES.items()},

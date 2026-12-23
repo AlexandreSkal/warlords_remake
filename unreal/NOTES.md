@@ -96,16 +96,25 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
 
 `/Game/Warlords/Maps/L_DarkPlains` is now the startup map: a 504 m
 dark-fantasy plain with two flat base clearings (south and north), a
-muddy road between them, five lakes, low hills, spruce groves and a
-dense forest rim. Cold low sun, fixed exposure, desaturated grade, long
-hard shadows. Rebuild it in this order (editor open):
+muddy road between them, five lakes, low hills, fir groves and a dense
+forest rim. Cold low sun, fixed exposure, desaturated grade, long hard
+shadows. Ground, trees, dead wood and rocks are scanned CC0 assets from
+Poly Haven (list in `scripts/assets/fetch_polyhaven.py`; each download
+keeps a `source.json` with page and licence). Rebuild in this order
+(editor open, not in Play):
 
-1. `python3 scripts/terrain/make_dark_plains.py WarlordsSpike/SourceArt/Terrain`
-   (heightmap, layer weights, tree and rock positions; seed 7).
-2. `python3 scripts/terrain/make_dark_textures.py` (tileable grass, mud,
-   rock, macro and ripple textures from periodic noise).
-3. `scripts/run_py.sh scripts/ue/make_dark_materials.py` (imports them;
-   builds `M_DarkPlains_Landscape` and `M_DarkWater`).
+1. `python3 scripts/assets/fetch_polyhaven.py` (~420 MB to
+   `SourceArt/PolyHaven`), then per model
+   `blender -b --python scripts/blender/split_for_unreal.py -- <asset>.fbx <asset>/ue`
+   (one cm-scale FBX per mesh, LOD0 only, origin at the base).
+2. `python3 scripts/terrain/make_dark_plains.py WarlordsSpike/SourceArt/Terrain`
+   (heightmap, Land/Shore/Mountain/Forest weights, scatter; seed 7) and
+   `python3 scripts/terrain/make_dark_textures.py` (macro variation and
+   water ripples).
+3. `scripts/run_py.sh scripts/ue/import_nature.py` (textures, materials
+   `M_PH_Surface`/`M_PH_Foliage` with instances, `SM_*` meshes; the big
+   firs take ~4 min the first time) and
+   `scripts/run_py.sh scripts/ue/make_dark_materials.py`.
 4. `scripts/run_py.sh scripts/ue/build_dark_plains.py` (level from scratch).
 5. `python3 scripts/ue/rebuild_nav.py`, then
    `scripts/run_py.sh scripts/ue/add_skeleton_units.py`.
@@ -113,10 +122,10 @@ hard shadows. Rebuild it in this order (editor open):
 
 Findings:
 - The PCG Biome sample's landscape material is flat colour with no
-  textures, and its pine, broadleaf trees and saplings use leaf cards
-  that read as loose green squares from above. Only `PCG_Spruce_01` and
-  `PCG_Boulder_01` are used. The Water plugin is enabled but unused (the
-  lakes are one plane with `M_DarkWater`).
+  textures, and its trees use leaf cards that read as loose green
+  squares from above, so the map no longer uses it (the plugins stay
+  enabled). The Water plugin is enabled but unused (the lakes are one
+  plane with `M_DarkWater`).
 - The Strategy camera is orthographic. Its zoom changes the ortho width,
   clamped to 10-25 m, which is too close for a 504 m map;
   `tune_strategy_camera.py` widens it to 15-90 m (default 30 m) and pans
@@ -129,6 +138,32 @@ Findings:
   covered only 20 m; from a later call it covers the map, hence
   `rebuild_nav.py` as its own step. Checked in Play: move orders succeed
   at the south base and on the road.
+- Scanned firs need Nanite Foliage. Plain Nanite simplifies the
+  needles away at RTS distances (only trunks were left at 30 m view
+  width). `r.Nanite.Foliage=1` and `r.Nanite.AllowVoxels=1` in
+  DefaultEngine.ini (editor restart, shader recompile) plus
+  `shape_preservation = VOXELIZE` on the foliage meshes keep full
+  canopies at every zoom.
+- The fir's `twig_alpha` map does not match its needle atlas (the
+  needles are modelled geometry, ~2M triangles per tree); used as an
+  opacity mask it cut almost every needle. `M_PH_Foliage` has a
+  `UseOpacityMask` switch, off for the firs and on for the saplings.
+- Cost: ~5,800 Nanite instances (most of them 0.3-2M-triangle voxelized
+  firs) with Lumen and virtual shadow maps took 13.7 ms of GPU per frame
+  at the widest zoom (ProfileGPU, PIE viewport about 1280x750). Full
+  screen at 1440p still to measure.
+- When the editor window is not focused, PIE is throttled to exactly
+  3 fps (333 ms). That is the editor's "use less CPU in background"
+  setting, not rendering cost; it is not exposed to Python, so measure
+  GPU time with `ProfileGPU` or keep the window focused.
+- Interchange imports a material per FBX slot next to the mesh, and one
+  can take the mesh's name (the mesh then gets a `1` suffix).
+  `import_nature.py` imports through a scratch folder and keeps only
+  the renamed `SM_` mesh. Imports done while Play runs fail silently.
+- Trees have no collision yet: units walk through forests, and the nav
+  mesh ignores them.
+- `quit_editor()` over MCP saved, then crashed on shutdown (signal 11)
+  and the process hung; it had to be killed.
 - `les.new_level()` can create the asset without opening it. The first
   build then wrote the terrain into `LVL_Strategy`; that level was
   restored with `setup_strategy_content.sh` (its 5 Skeleton units were
