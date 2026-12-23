@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T135 in review (2026-12-22). WBC2 reference sheet per unit (144, outside git), sprite shadow decoding fixed, Dwarf style guide in art/pipeline/styles/dwarves.md, method in art/pipeline/README.md, first character concepts (Dwarf Crossbow, Runelord, Dwarf Berserker) on branch claude/T135-concept-references. Waiting for the owner. Next: other Dwarves in batches of 3-4.
 - T132 complete (2026-12-22). Dwarf Infantry Attack is now a 1.2 s one-handed axe chop keyed by make_attack.py from the Idle frame-1 pose (hit on frame 14, feet planted, shield steady, chains with Idle); clips.json gives frames and the hit event (format in art/pipeline/README.md, "Clip data"). Tripo text_to_motion take rejected (kept as AttackTripo); slash kept as AttackSlash. verify.py 108 checks pass. Blender MCP configured in .mcp.json (blender-mcp 2.0.0); live link to a GUI Blender not yet tested. Owner approved the motion. Next: engine swap on upgrade and clip events in the game (after T126).
 - T130 complete (2026-12-22). Dwarf Infantry in art/models/dwarves/dwarf-infantry/: one rigged body (Walk, Attack, Idle) with helmet, axe and shield on bone sockets; gear-tiers.json maps armor/weapon level to gear; apply_tier.py swaps tiers; verify.py (85 checks) passes. Tier-2 helmet and axe made in Tripo. Owner approved the previews. Next: one-handed attack clip, engine swap on upgrade (after T126).
 

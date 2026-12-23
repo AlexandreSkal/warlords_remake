@@ -1,0 +1,48 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-crossbow",
+  "name": "Dwarf Crossbow",
+  "unitId": "admx",
+  "slots": {
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T02:09:02.305Z",
+          "author": "claude",
+          "note": "Warlords design from the WBC2 silhouette and the Dwarf style guide (T135)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2562822,
+              "sha256": "200aa60f241a0542cb64f266dea897f27af4ca8767e753f4abe51edbbe6bdfd2"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKgpkB3Uthaa4VUy5kisQ",
+            "media": "MAHegkZEmIY",
+            "upscale": "canva 4x",
+            "references": [
+              "WBC2 portrait ADMX",
+              "dwarf-infantry body-tpose-front v001"
+            ],
+            "prompt": "stocky dwarf crossbowman; wide riveted iron brim hat with brass band; short mail over quilted leather; blue tabard with dark anvil and blue shoulder cloth; heavy arbalest low in the right hand; box quiver on the left hip; braided copper beard (summary; rules from art/pipeline/styles/dwarves.md)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "good front view and identity; team blue came out faded, and the bow limb overlaps the right knee, so extract the crossbow as its own piece"
+          }
+        }
+      ]
+    }
+  }
+}

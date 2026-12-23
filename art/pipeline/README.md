@@ -39,6 +39,31 @@ Folder `art/concepts/<race>/<unit-id>/vNNN/`.
 | `gear-<piece>.png` | One gear piece alone, extracted from `character-front.png` (attached as reference), strict front, nothing else in frame. |
 | `callouts.png` *(optional)* | Materials, team-colour regions, scale next to a reference unit. |
 
+### From a WBC2 unit to our concept (T135)
+
+Order: race style guide → `character` → owner approval → body, gear, views.
+Generate nothing below `character` before the owner approves it.
+
+1. Build the reference sheets (`build_reference_sheets.py`, see
+   `reverse-engineering/README.md`). Look at `<race>/<id>.png`: the portrait
+   gives clothes and gear, the 8 game frames give silhouette and
+   proportions, green marks the team-colour region (some units use blue).
+2. Write or read the race style guide in `art/pipeline/styles/<race>.md`:
+   identity, palette, body classes and, per unit, what stays and what
+   changes. Role and silhouette stay; clothes, emblem and ornament are ours.
+3. Generate `character-front` with **two references**: the WBC2 portrait
+   (`<id>-portrait.png`, role and silhouette only) and an approved unit of
+   the race (style, proportions, materials). Say in the prompt what each
+   image is for and what not to copy from it.
+4. Review against the image rules below and the style guide, record prompt,
+   provider and verdict with `art-cli.js`, and leave it in review.
+5. Work in batches of 3–4 units of one race, different from each other
+   first; adjust the guide from the owner's answer before the next batch.
+
+Riders and mounts, machines, ships and creatures do not use the T-pose
+body: riders and mounts are separate concepts, machines are split in
+moving parts, creatures use a neutral standing pose with limbs apart.
+
 ### Image rules (all inputs)
 
 1. Square, **2048 × 2048 PNG** (never below 1024; no JPEG artefacts).

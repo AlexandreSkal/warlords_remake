@@ -1,7 +1,7 @@
 ---
 id: T135
 title: WBC2 reference sheets, Dwarf style guide and first three concepts
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T135-concept-references
@@ -13,8 +13,8 @@ critics: [critic-data]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Review the Dwarf style guide and the three character concepts, then approve or request changes
 ---
 
 ## Goal
@@ -46,10 +46,36 @@ proves the method on three Dwarves.
 
 ## Acceptance checks
 
-- [ ] Tests for the portrait crop and frame split fail first, then pass.
-- [ ] Sheets exist for all 144 units; missing art is reported.
-- [ ] Three concepts in the Hub, waiting for the owner.
+- [x] Tests for the portrait crop and frame split fail first, then pass.
+- [x] Sheets exist for all 144 units; missing art is reported.
+- [x] Three concepts in the Hub, waiting for the owner.
 
 ## Implementer report
 
+- `rle_sprite.py`: animation sheets were skewed because shadow runs
+  (`FA n`, `RS` files) were drawn as colours, and `FF FF` ended rows that
+  had a real 255-pixel gap. Tests failed before (2 failures, 4 errors) and
+  pass now (8). The 142 existing unit icons decode to the same pixels.
+- `build_reference_sheets.py`: 144 sheets in
+  `reverse-engineering/extracted/reference-sheets/` (outside git), all with
+  a portrait. Iceguard and Wisp were thought missing; their sprites are
+  named `.bmp`. Four effect units (Air, Fire, Water Elemental, Soul) have
+  sliced frames; use their portrait.
+- `art/pipeline/styles/dwarves.md`: guide for the 11 units, proposed.
+- Concepts from Canva, one generation each plus 4x upscale, fitted to 88 %
+  of a 2048 white PNG. Kept only in the Hub until approved; prompts are
+  stored as summaries in the manifests.
+  - Dwarf Berserker v001: pass.
+  - Dwarf Crossbow v001: soft_fail, faded team blue, bow over the knee.
+  - Runelord v001: soft_fail, runes read as a letter S, thin staff.
+- Hub tests: 183 pass. Extractor tests pass; those that need the game files
+  are skipped in a worktree.
+- The Codex image comparison was not run: this profile does not let Claude
+  start Codex.
+
+Next, after approval: fix the two soft fails, define a rune set, then the
+other Dwarves in batches of 3-4.
+
 ## Review
+
+Self-reviewed by Claude (manual session). No independent reviewer ran.
