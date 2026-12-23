@@ -7,14 +7,14 @@ reviewer: claude
 branch: claude/T145-dwarf-infantry-concept
 depends_on: []
 area: [art]
-scope: [content/art/dwarves/dwarf-infantry/**, art/pipeline/styles/dwarves.md, tasks/T145-dwarf-infantry-concept.md, PROGRESS.md]
+scope: [content/art/dwarves/dwarf-infantry/**, art/concepts/dwarves/dwarf-infantry/game-view/**, art/pipeline/styles/dwarves.md, tasks/T145-dwarf-infantry-concept.md, PROGRESS.md]
 validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Judge the concept v001 preview in the Hub; provide Canva credits or another generator for the full size.
+owner_action: Judge the concept v002 preview in the Hub; choose the image generator for the game views and the full size.
 ---
 
 ## Goal
@@ -29,11 +29,18 @@ no 3D until the owner closes the concept.
    the face visible.
 2. A bigger, wider shield.
 3. The same kind of axe, a bit bigger.
-4. Our own emblem (anvil) and the Dwarf style guide.
+4. Owner feedback on v001: shorter legs; hat no bigger (from above only the
+   hat would show); axe size is right; replace the generic diamond shield
+   with a real shield-wall type, a tall rectangle with oval corners (scutum).
+5. Concept views from the game camera: from behind at 38 and 32 degrees,
+   and from the front at 38, so the owner can judge the set.
+6. Our own emblem (anvil) and the Dwarf style guide.
 
 ## Acceptance checks
 
 - [x] v001 in the Hub, status review, honest verdict.
+- [x] v002 in the Hub with the shorter legs and the scutum.
+- [ ] Views from behind at 38 and 32 degrees and from the front at 38.
 - [ ] Owner chooses the hat and the shield.
 - [ ] Full size version: 2048 px, white background, 70-90 % fill.
 - [ ] Style guide row for the Dwarf Infantry updated to the approved design.
@@ -47,3 +54,16 @@ no 3D until the owner closes the concept.
 - Option B (padded leather miner's hat with iron strips, upright square
   shield) was not generated: two requests returned no job, and the upscale of
   v001 reported "Not enough AI credits".
+- v002: requirement 4 done in the front view (Canva media `MAHelZipcbI`,
+  200 px preview stored). Open flaw: the boss covers the anvil.
+- Game views not generated: four Canva requests returned no job. To go on in
+  any generator, attach the v002 front image for the design and
+  `art/concepts/dwarves/dwarf-infantry/game-view/guide-*.png` for the camera
+  angle (the current model, rendered at that pitch). Prompt for the back:
+
+  > The dwarf of the first image seen from the camera of the second image:
+  > from behind and above, pitched 38 (or 32) degrees down. The second image
+  > gives only the angle and stance, not the design. Hat, blue cowl, short
+  > legs, axe in the right hand (right side of the picture), scutum on the
+  > left arm facing away from the camera, so its curved wooden inside, rim
+  > and a strip of blue edge show. White background, flat light, one figure.
