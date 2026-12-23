@@ -135,11 +135,10 @@ Findings:
   not re-added). `build_dark_plains.py` now refuses to run unless the
   open world is `L_DarkPlains`.
 
-## Dwarf Infantry units (T134, prepared 2026-12-22)
+## Dwarf Infantry units (T134, 2026-12-22)
 
 The Dwarf Infantry (T130 gear, T132 attack) joins the Skeletons as RTS
-units. Prepared while another session held the editor; the editor steps
-are not run yet.
+units. Steps 2-4 ran on 2026-12-22 once the T126 session closed.
 
 1. `blender -b --factory-startup --python-exit-code 1 -P
    scripts/blender/export_dwarf_infantry.py -- WarlordsSpike/SourceArt/DwarfInfantry`
@@ -154,23 +153,37 @@ are not run yet.
    and gear to `/Game/Warlords/DwarfInfantry`, retargets `ABP_Unarmed`
    from Manny, makes `BP_DwarfUnit` (child of `BP_StrategyUnit`) with
    gear components Helmet, Weapon, Shield and the dwarf Attack as
-   Response Animation. Not run yet.
+   Response Animation. Done: gear imported on the dwarf skeleton,
+   `ABP_Unarmed` and 21 clips retargeted (Fortnite Humanoid template on
+   both sides).
 3. Write `scripts/ue/dsl/BP_DwarfUnit.dsl` into `BP_DwarfUnit` through
    `BlueprintToolsets.BlueprintDslToolset.Write`: sets the dwarf mesh
    (the sample's script would swap it for Manny) and the leader pose of
-   the gear components. Not run yet.
+   the gear components. Done; the write warns that the parent's
+   BeginPlay/Overlap/Tick entries were kept (upsert), which is wanted.
 4. `scripts/run_py.sh scripts/ue/add_dwarf_units.py` places 5 dwarves
-   3 m in front of the Skeletons on the open level. Not run yet.
+   3 m in front of the Skeletons on the open level. Done, Dark Plains
+   saved.
 
 Gear: Unreal gets no sockets from Blender empties. Each piece is a
 skeletal mesh on the dwarf skeleton, skinned 1.0 to its socket's bone at
 its rest-pose place, following the body with Set Leader Pose. A tier swap
 is a change of the component's mesh (`gear-tiers.json`).
 
-To check in Play: facing (the source faces -Y in Blender; it should face
-+Y in the asset like Manny), size next to the Skeletons, gear in place,
-selection and move orders, locomotion speed for the shorter legs, Attack
-when sent onto another unit.
+Checked in Play (captures in `unreal/captures/t134-*.jpg`):
+- facing: toes 12.5 cm ahead of the foot along the actor's forward, as
+  the Skeletons (11.6 cm); head bone 116 cm above the feet (Skeleton 163);
+- gear: Helmet, Weapon and Shield present on all 5; each stays 0.00 cm
+  from its bone on the body while running and during Attack (leader pose);
+- move orders (`Move Unit To`, the interface the RTS controls call) send
+  them as a group at 600 cm/s with the retarget's jog;
+- sent onto a Skeleton with interact on arrival, the dwarf switches to
+  the single-node Attack and back to the Anim Blueprint after the clip.
+Not checked by an agent: mouse selection and right-click in the viewport
+(the same `Move Unit To` path); owner to try by hand. Open points: the
+jog is fast for short legs (lower Max Walk Speed or a dwarf blend space);
+the map is dark at night for reading the units; Idle/Walk from Blender
+are imported but the unit uses the retargeted Manny locomotion.
 
 ## Still to measure
 

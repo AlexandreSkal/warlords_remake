@@ -1,20 +1,20 @@
 ---
 id: T134
 title: Put controllable Dwarf Infantry units in the Unreal spike map
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T134-dwarf-unreal
 depends_on: [T126, T132]
 area: [art, infra]
-scope: [.mcp.json, unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/blender/check_dwarf_export.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
+scope: [.mcp.json, unreal/captures/**, unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/blender/check_dwarf_export.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
 validation: [unit, manual]
 critics: [critic-architecture]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: open Play on Dark Plains, select the dwarves with the mouse, move them and send one onto a Skeleton; approve
 ---
 
 ## Goal
@@ -84,7 +84,7 @@ notes. No change to `game/`, `simulation/`, `bridge/` or `content/`.
 ## Acceptance checks
 
 - [x] Export test fails before the export script exists and passes after.
-- [ ] In Play: the dwarves stand at the right size next to the Skeletons,
+- [x] In Play: the dwarves stand at the right size next to the Skeletons,
       with helmet, axe and shield in place, can be selected and moved,
       walk with the retargeted locomotion and play Attack when sent onto
       another unit. Capture from `CaptureGameViewport`.
@@ -110,7 +110,23 @@ Claude, 2026-12-22 (part 1, without the editor).
   Interchange (gear on the dwarf skeleton), adding components through
   `SubobjectDataSubsystem`, the Response Animation property name, facing.
 
+Part 2, 2026-12-22 (after the owner closed the T126 session).
+
+- Stopped two Play sessions left open (one started by the other session
+  at 01:52 UTC, one at 01:56) before editing; no dirty packages were left
+  by others. Own MCP output file (`UE_PY_OUT`) to avoid sharing
+  `/tmp/claude-1000/ue_py_out.txt`.
+- `setup_dwarf_infantry.py`: first run failed on `collision_enabled`
+  (not a property of the component template); fixed with
+  `set_collision_profile_name`. Second run: body, gear on the dwarf
+  skeleton, Idle/Walk/Attack, retarget, BP_DwarfUnit with Helmet, Weapon,
+  Shield and Response Animation = Attack.
+- DSL written (first try blocked by a slow task: PIE start), compiled
+  and saved; `add_dwarf_units.py` placed 5 dwarves and saved Dark Plains.
+- Play checks and captures: see `unreal/NOTES.md`, "Dwarf Infantry
+  units". Mouse selection not driven by the agent.
+
 ## Review
 
-(No independent reviewer runs in a manual Claude session unless the owner
-asks for one.)
+No independent reviewer ran (manual Claude session). Pending: owner check
+in Play and approval.
