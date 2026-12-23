@@ -243,7 +243,10 @@ function fullUnit() {
     figures.push(el('figure', { class: 'art-full-item' }, el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
       el('figcaption', {}, 'WBC2 original (' + wbc2.code + ')')));
   }
-  for (const [key, label] of [['concept/character', 'Character concept'], ['model/assembled', 'Assembled model']]) {
+  // Every assembled model slot (assembled, assembled-t2, ...) shows, one per gear tier.
+  const assembled = Object.keys(art.slots).filter(key => /^model\/assembled(-|$)/.test(key)).sort()
+    .map(key => [key, 'Assembled model' + (key === 'model/assembled' ? '' : ' · ' + key.slice('model/assembled-'.length))]);
+  for (const [key, label] of [['concept/character', 'Character concept'], ...assembled]) {
     const version = approvedOf(art.slots[key]);
     if (version) {
       figures.push(el('figure', { class: 'art-full-item' }, versionMedia(art, key, version, label),

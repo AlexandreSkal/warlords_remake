@@ -67,6 +67,31 @@
           ]
         }
       ]
+    },
+    "model/assembled-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-22T11:00:00.000Z",
+          "author": "claude",
+          "note": "Tier 2 gear",
+          "basedOn": null,
+          "tool": null,
+          "verdict": null,
+          "files": [
+            {
+              "name": "tier2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 324,
+              "sha256": "df392ce327427e05022637552bdbbf744642541ce3b2967a0f0206ab1b8fe88c"
+            }
+          ]
+        }
+      ]
     }
   }
 }
