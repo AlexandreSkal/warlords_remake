@@ -808,19 +808,61 @@
             "result": "soft_fail",
             "reason": "6.6 s, both arms rise"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:01:50.565Z",
+          "author": "claude",
+          "note": "T132 one-handed chop, hand-keyed: wind-up 2-11, strike 12-15 (hit 14), recovery to the Idle guard by 29; shield stays in front",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "attack-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 62329,
+              "sha256": "bd1baa234fbba3563579a4043f9f489ef5c8f60096fbe53faf76e239d092f5d9"
+            },
+            {
+              "name": "chain-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 142723,
+              "sha256": "3b12f53c616e64dc74204c24293be926240b906c965c00f7b845557340eec787"
+            },
+            {
+              "name": "attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 920382,
+              "sha256": "dbc2cf32adad445fa7a31d0d1591513d9e3e8ca527eb41d8160bfcc6a8aa545c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 108 checks; owner approved the motion in T132"
+          }
         }
       ]
     },
     "animation/attack-t2": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-23T01:51:07.549Z",
           "note": "o movimento esta muito duro, o anao abaixa muito seu corpo na hora do ataque, deveria manter uma pose com a cabeca um pouco mais erqguida e na hora do ataque o machado e o escudo se chocam com o corpo dele, procure por modelos de animacoes onde nao temos colisao no proprio corpo",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -848,6 +890,67 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "6.6 s, both arms rise"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T02:01:50.722Z",
+          "author": "claude",
+          "note": "T132 one-handed chop with tier-2 gear: body upright, head up, shield in front (answers r001)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "attack-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 65637,
+              "sha256": "25c4b62b1a548f71e8a16f32f051ed1aeef7b0d1a694b781f479be7911b430ff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 108 checks; gear stays on its bones"
+          }
+        }
+      ]
+    },
+    "animation/attack-tripo": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T02:01:50.768Z",
+          "author": "claude",
+          "note": "T132 take b: Tripo text-to-motion, retargeted. Rejected: 2 s, wide stance, torso spins half a turn, two swings, does not start or end in Idle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attacktripo-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268421,
+              "sha256": "e5f35868a35de7bcda4ed5b52db13c79d5c76631612f9324ea5ad942614b5cc9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a081-2821-7507-9b36-1b2f7cfc2d9f",
+            "retarget": "01a2a083-30a4-7492-b85e-8389a2edadf1",
+            "credits": 30
+          },
+          "verdict": {
+            "result": "hard_fail",
+            "reason": "rejected in T132; kept as AttackTripo in the blend"
           }
         }
       ]

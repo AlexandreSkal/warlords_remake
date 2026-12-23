@@ -13,6 +13,7 @@ a task or milestone finishes. Newest entries first.
 - T129 complete (2026-12-22). Hub art pipeline at /production/art: per-unit slots (concept, views, model, rig, animation) with immutable versions, approve pointer, verdicts, requests, history and compare; manifests in content/art/, heavy files in ~/Projects/warlords-media/art/; agents use hub/server/art-cli.js. Dwarf Infantry and Skeleton imported. Open: requests do not create feedback items yet; model compare has no shared camera. Next: T130 Dwarf Infantry gear on sockets.
 - T131 complete (2026-12-22). Art links to catalog units by id, unitId or same name (adix shows dwarf-infantry art); duplicates refused; delete version/slot/unit to warlords-media/.trash; Full unit section with the WBC2 portrait, assembled model (art/pipeline/tools/assemble_unit.py) and Compare with WBC2. Dwarf Infantry model/assembled v001 approved, walk v002 with gear in review. Next: T130 Dwarf Infantry gear on sockets.
 - T133 complete (2026-12-22). Hub art for Dwarf Infantry shows the T130 tiers: model/assembled v002 (tier 1) and assembled-t2 with 3D GLBs (art/pipeline/tools/export_tier_glb.py, files in warlords-media/dwarves/dwarf-infantry/tiers/), tier-2 helmet and axe, T130 rig blend, attacks per tier in review until T132.
+- T136 complete (2026-12-22). Hub art has the T132 one-handed attack (attack v002, attack-t2 v002, waiting for the owner's approval in the Hub); animation cards lead with the video. Open owner request on model/assembled: axe grip and shield height, planned as T137.
 
 - T127 complete. Forest Tower Tripo inputs and source guidance are in art/concepts/forest-tower/tripo/. Four matched views verified locally. Tripo generation remains untested.
 
@@ -67,6 +68,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |
 | T131 | Art linked to catalog units by name, delete to trash, Full unit with assembled Dwarf Infantry and WBC2 compare. |
 | T129 | Hub art pipeline per unit with versions, verdicts, requests, compare; art-cli; Dwarf Infantry and Skeleton imported. |

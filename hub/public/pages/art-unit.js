@@ -93,7 +93,7 @@ function requestForm(key, version, errorBox) {
 
 function historyList(key, slot, errorBox) {
   const items = [...slot.versions].reverse().map(version => {
-    const file = primaryFile(version);
+    const file = primaryFile(version, key.split('/')[0]);
     const thumb = file?.kind === 'image'
       ? el('img', { class: 'art-thumb', src: mediaUrl(art, key, version.id, file.name), alt: '', loading: 'lazy' }) : null;
     const canApprove = version.id !== slot.approved && version.verdict?.result !== 'hard_fail';
@@ -189,7 +189,7 @@ function compare(key, slot, start = {}) {
   const body = el('div', { class: 'compare-body' });
   const draw = () => {
     const versions = [left, right].map(id => choices.find(version => version.id === id));
-    const files = versions.map(primaryFile);
+    const files = versions.map(version => primaryFile(version, key.split('/')[0]));
     const urls = versions.map((version, index) => files[index] && urlFor(version, files[index]));
     const names = ['Left ' + left, 'Right ' + right];
     const kind = files[0]?.kind === files[1]?.kind ? files[0]?.kind : 'mixed';
