@@ -1219,6 +1219,37 @@
             "result": "soft_fail",
             "reason": "Matches the request, but the file is a 200 px preview; needs the full size before any 3D work"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T21:49:41.457Z",
+          "author": "claude",
+          "note": "LOW RESOLUTION PREVIEW (200 px): shorter legs and a curved scutum instead of the diamond shield; hat and axe unchanged (T145)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front-preview-200px.png",
+              "kind": "image",
+              "store": "content",
+              "size": 74394,
+              "sha256": "39c8c221699878d0caec03615120c7420d8e17539e382bf06650333d4b8e3bf4"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKk34vtPoAzvi3_jHdxbw",
+            "media": "MAHelZipcbI",
+            "upscale": "pending",
+            "references": [
+              "dwarf-infantry character v001",
+              "dwarf-crossbow character v002"
+            ],
+            "prompt": "v001 with two changes: shorter, thicker legs; tall curved scutum with rounded corners, iron rim and boss, blue face, black anvil (summary)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the request, but it is a 200 px preview and the boss covers the anvil, so the emblem no longer reads"
+          }
         }
       ]
     }
