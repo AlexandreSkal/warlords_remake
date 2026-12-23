@@ -497,7 +497,7 @@ export async function listArt(content) {
         openRequests += slot.requests.filter(request => !request.closedBy).length;
         const version = slot.versions.find(entry => entry.id === slot.approved);
         const image = version?.files.find(file => file.kind === 'image');
-        const rank = name === 'character' ? 0 : name === 'body' ? 1 : 2;
+        const rank = name === 'character' || name.startsWith('option-') ? 0 : name === 'body' ? 1 : 2;
         if (stage === 'concept' && image && (!cover || rank < cover.rank)) {
           cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name) };
         }

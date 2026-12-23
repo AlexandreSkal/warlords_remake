@@ -63,8 +63,10 @@ another port (the firewall only opens 5173). Never approve for the owner.
 4. Review against the image rules below and the style guide, record prompt,
    provider, verdict and origin (`--from`) with `art-cli.js`, and leave it in review.
    **First show three options** (owner, 2026-12-23): three clearly different
-   reimaginings of the same WBC2 unit, one sheet each, with the front at eye
-   level and the front and back from the game camera (38 degrees). The owner
+   reimaginings of the same WBC2 unit, each with two separate pictures:
+   `sheet.png`, with the front at eye level and the front and back from the
+   game camera (38 degrees), and `in-game.png`, the unit imagined in a battle
+   seen from that camera. Never merge them in one file. The owner
    picks or refines one; only then make the full-detail `character-front`,
    and 3D after that is approved. These sheets are for choosing, never an
    input for Tripo.

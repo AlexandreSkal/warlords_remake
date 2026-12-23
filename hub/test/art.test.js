@@ -151,6 +151,10 @@ test('the overview lists every unit with stage progress and open requests', asyn
   assert.deepEqual(list[0].stages.model, { slots: 0, approved: 0 });
   assert.equal(list[0].openRequests, 1);
   assert.equal(list[0].cover, '/art-media/dwarves/dwarf-infantry/concept/body/v001/a.png');
+  // An approved option is the concept, so it leads over the T-pose (T150).
+  await addFile({ content, media }, { ...unit, stage: 'concept', slot: 'option-f', name: 'sheet.png', data: png });
+  await approveVersion(content, { ...unit, stage: 'concept', slot: 'option-f', version: 'v001' });
+  assert.equal((await listArt(content))[0].cover, '/art-media/dwarves/dwarf-infantry/concept/option-f/v001/sheet.png');
 });
 
 test('the validator reports broken manifests written by hand', () => {

@@ -16,7 +16,7 @@ test('the overview lists unit art with progress and links to the unit page', asy
 
 test('a card shows the latest version, says which is approved and links to its genealogy', async ({ page }) => {
   await page.goto('/production/art/rangers/scout');
-  const slot = page.getByRole('article', { name: 'concept/body' });
+  const slot = page.getByRole('article', { name: 'views/body' });
   await expect(slot.getByText('Status: review')).toBeVisible();
   await expect(slot.getByRole('img', { name: 'body v002' })).toBeVisible();
   await expect(slot.getByRole('img')).toHaveCount(1);
@@ -44,7 +44,7 @@ test('a card keeps to one short line; Details holds the rest, sorted and in plai
     await route.fulfill({ response, json: art });
   });
   await page.goto('/production/art/rangers/scout');
-  const slot = page.getByRole('article', { name: 'concept/body' });
+  const slot = page.getByRole('article', { name: 'views/body' });
   await expect(slot.getByText('Hood down, wider shoulders', { exact: true })).toBeVisible();
   for (const hidden of [/OpenAI/, /soft_fail/, /hands slightly cut/, /T129/, /job-77/, /green hood/, /claude/]) {
     await expect(slot.getByText(hidden)).toHaveCount(0);
@@ -68,7 +68,7 @@ test('a card keeps to one short line; Details holds the rest, sorted and in plai
 
 test('the version dropdown changes the card, by keyboard too, and leaves the others alone', async ({ page }) => {
   await page.goto('/production/art/rangers/scout');
-  const slot = page.getByRole('article', { name: 'concept/body' });
+  const slot = page.getByRole('article', { name: 'views/body' });
   const model = page.getByRole('article', { name: 'model/body' });
   await model.getByRole('button', { name: 'Open 3D view' }).click();
   await expect(model.getByLabel('Interactive 3D model')).toBeVisible();
@@ -158,7 +158,7 @@ test('a newer version that failed its own check is not the one shown', async ({ 
     await route.fulfill({ response, json: art });
   });
   await page.goto('/production/art/rangers/scout');
-  const slot = page.getByRole('article', { name: 'concept/body' });
+  const slot = page.getByRole('article', { name: 'views/body' });
   await expect(slot.getByRole('img', { name: 'body v001' })).toBeVisible();
   await slot.getByLabel('Version', { exact: true }).selectOption('v002');
   await expect(slot.getByLabel('Version', { exact: true }).locator('option:checked')).toHaveText('v002 · Failed its own check');
@@ -167,29 +167,88 @@ test('a newer version that failed its own check is not the one shown', async ({ 
   await expect(slot.getByRole('button', { name: 'Approve v002' })).toHaveCount(0);
 });
 
-test('the full unit holds the assembled model once, and approving works there', async ({ page }) => {
+test('the full unit sums up the concept and the 3D, each with its in-game picture; the cards are below', async ({ page }) => {
   await newArt(page, 'warden', 'Warden');
   const full = page.getByRole('region', { name: 'Full unit' });
-  await expect(full.getByText('No assembled model or character concept yet.')).toBeVisible();
+  await expect(full.getByText('Not made yet.')).toHaveCount(2);
+  await send(page, 'warden', 'concept/character', { name: 'sheet.png' });
+  await send(page, 'warden', 'concept/character', { name: 'in-game.png', version: 'v001' });
   await send(page, 'warden', 'model/assembled');
   await send(page, 'warden', 'model/assembled');
   await send(page, 'warden', 'model/assembled-t2');
-  await send(page, 'warden', 'concept/character');
   await page.reload();
-  await expect(full.getByRole('article')).toHaveCount(2);
-  await expect(page.getByRole('article', { name: 'model/assembled' })).toHaveCount(1);
-  const slot = full.getByRole('article', { name: 'model/assembled' });
-  await expect(slot.getByRole('img')).toHaveCount(1);
-  await expect(slot.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/warden/model/assembled/v002/a.png');
+  await expect(full.getByRole('article')).toHaveCount(0);
+  const concept = full.getByRole('group', { name: 'Concept' });
+  await expect(concept.getByRole('img')).toHaveCount(2);
+  await expect(concept.getByRole('img', { name: 'Concept v001', exact: true })).toHaveAttribute('src', /concept\/character\/v001\/sheet\.png$/);
+  await expect(concept.getByRole('img', { name: 'Concept v001 in game' })).toHaveAttribute('src', /concept\/character\/v001\/in-game\.png$/);
+  const model = full.getByRole('group', { name: '3D' });
+  await expect(model.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/warden/model/assembled/v002/a.png');
+  await expect(model.getByText('In-game picture not made yet.')).toBeVisible();
+
+  await model.getByRole('button', { name: 'Go to the card' }).click();
+  const slot = page.getByRole('region', { name: 'Model', exact: true }).getByRole('article', { name: 'model/assembled' });
+  await expect(slot).toBeFocused();
+  await expect(slot).toBeInViewport();
   await slot.getByRole('button', { name: 'Approve v002' }).click();
   await expect(slot.getByText('Status: approved')).toBeVisible();
 });
 
+test('every whole-unit concept is in one card, the T-pose is in Views, and the approved concept leads', async ({ page }) => {
+  await newArt(page, 'herald', 'Herald');
+  await send(page, 'herald', 'concept/body');
+  await send(page, 'herald', 'concept/axe');
+  await send(page, 'herald', 'concept/character');
+  await send(page, 'herald', 'concept/option-a');
+  await send(page, 'herald', 'concept/option-a1');
+  await send(page, 'herald', 'concept/option-b');
+  await page.reload();
+  const section = page.getByRole('region', { name: 'Concept', exact: true });
+  await expect(section.getByRole('article')).toHaveCount(2);
+  await expect(section.getByRole('article').first()).toHaveAttribute('aria-label', 'concept/character');
+  const card = section.getByRole('article', { name: 'concept/character' });
+  const picker = card.getByLabel('Version', { exact: true });
+  await expect(picker.locator('option')).toHaveText(
+    ['Option B · v001 · Latest', 'Option A1 · v001 · In review', 'Option A · v001 · In review', 'v001 · In review']);
+  await expect(picker).toHaveValue('option-b-v001');
+  await picker.selectOption('option-a-v001');
+  await card.getByRole('button', { name: 'Approve Option A · v001' }).click();
+  await expect(card.getByText('Status: approved')).toBeVisible();
+  await page.reload();
+  await expect(picker).toHaveValue('option-a-v001');
+  await expect(card.getByText('Newer: Option B · v001')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Full unit' }).getByRole('img', { name: 'Concept Option A · v001' })).toBeVisible();
+
+  const body = page.getByRole('region', { name: 'Views', exact: true }).getByRole('article', { name: 'views/body' });
+  await expect(body.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/herald/concept/body/v001/a.png');
+  await send(page, 'herald', 'views/body', { name: 'front.png' });
+  await page.reload();
+  await expect(body.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/herald/views/body/v001/front.png');
+  await body.getByLabel('Version', { exact: true }).selectOption('pose-v001');
+  await body.getByRole('button', { name: 'Approve T-pose · v001' }).click();
+  await expect(body.getByText('Status: approved')).toBeVisible();
+});
+
+test('a card shows the sheet and the in-game picture apart, and only where one belongs', async ({ page }) => {
+  await newArt(page, 'piper', 'Piper');
+  await send(page, 'piper', 'concept/option-a', { name: 'in-game.png' });
+  await send(page, 'piper', 'concept/option-a', { name: 'sheet.png', version: 'v001' });
+  await send(page, 'piper', 'model/assembled');
+  await send(page, 'piper', 'model/axe');
+  await page.reload();
+  const card = page.getByRole('article', { name: 'concept/character' });
+  await expect(card.locator('figure')).toHaveCount(2);
+  await expect(card.locator('figcaption')).toHaveText(['Sheet', 'In game']);
+  await expect(card.locator('figure').first().getByRole('img')).toHaveAttribute('src', /sheet\.png$/);
+  await expect(page.getByRole('article', { name: 'model/assembled' }).getByText('In-game picture not made yet.')).toBeVisible();
+  await expect(page.getByRole('article', { name: 'model/axe' }).getByText('In-game picture not made yet.')).toHaveCount(0);
+});
+
 test('two image versions compare side by side and with a wipe', async ({ page }) => {
   await page.goto('/production/art/rangers/scout');
-  const slot = page.getByRole('article', { name: 'concept/body' });
+  const slot = page.getByRole('article', { name: 'views/body' });
   await slot.getByRole('button', { name: 'Compare' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Compare concept/body' });
+  const dialog = page.getByRole('dialog', { name: 'Compare views/body' });
   await expect(dialog.getByLabel('Left')).toHaveValue('v001');
   await expect(dialog.getByLabel('Right')).toHaveValue('v002');
   await expect(dialog.getByRole('img', { name: 'Left v001' })).toBeVisible();
@@ -299,7 +358,7 @@ test('the full unit shows the assembled model and compares it with the WBC2 orig
   await page.goto('/production/art/rangers/moss-sentinel');
   const full = page.getByRole('region', { name: 'Full unit' });
   await expect(full.getByRole('img', { name: 'WBC2 original' })).toHaveAttribute('src', '/reference-assets/icons/units/sentinel.png');
-  const assembled = full.getByRole('article', { name: 'model/assembled' });
+  const assembled = page.getByRole('article', { name: 'model/assembled' });
   await expect(assembled.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled/v001/assembled.png');
   await assembled.getByLabel('Version', { exact: true }).selectOption('t2-v001');
   await expect(assembled.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled-t2/v001/tier2.png');
@@ -314,7 +373,7 @@ test('the full unit shows the assembled model and compares it with the WBC2 orig
   await dialog.getByRole('button', { name: 'Wipe' }).click();
   await expect(dialog.getByRole('img', { name: 'Right v001' })).toBeVisible();
   await dialog.getByRole('button', { name: 'Close' }).click();
-  const body = page.getByRole('article', { name: 'concept/body' });
+  const body = page.getByRole('article', { name: 'views/body' });
   await expect(body.getByRole('button', { name: 'Compare' })).toBeEnabled();
 });
 
@@ -330,7 +389,7 @@ test('the owner deletes a slot and the unit art after confirming', async ({ page
   await add.getByLabel('Slot name').fill('body');
   await add.getByLabel('File').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: png() });
   await add.getByRole('button', { name: 'Upload' }).click();
-  const slot = page.getByRole('article', { name: 'concept/body' });
+  const slot = page.getByRole('article', { name: 'views/body' });
   await slot.getByText('Upload or delete').click();
   const upload = slot.getByRole('form', { name: 'Upload a new version of concept/body' });
   await upload.getByLabel('File').setInputFiles({ name: 'b.png', mimeType: 'image/png', buffer: png() });
@@ -345,7 +404,7 @@ test('the owner deletes a slot and the unit art after confirming', async ({ page
   await expect(slot).toBeVisible();
   expect(dialogs[0]).toContain('Delete the slot concept/body and its 2 version(s)?');
   await slot.getByRole('button', { name: 'Delete slot' }).click();
-  await expect(page.getByRole('article', { name: 'concept/body' })).toHaveCount(0);
+  await expect(page.getByRole('article', { name: 'views/body' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Delete this unit art' }).click();
   await expect(page).toHaveURL(/\/production\/art$/);
   await expect(page.getByRole('row', { name: /Mistake/ })).toHaveCount(0);

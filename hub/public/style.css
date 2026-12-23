@@ -272,6 +272,16 @@ main figure { margin: 0; }
 .art-full-item img, .art-original { width: 100%; max-height: 28rem; object-fit: contain; image-rendering: auto; background: #0b0b0b; }
 button.danger { border-color: #b4483c; color: #f0a39a; }
 
+/* T150: summary row, sheet and in-game pictures */
+.art-summary-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.art-summary-row:has(.art-full-item) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr); }
+.art-slot-wide { grid-column: span 2; }
+.art-slot:focus { outline: 2px solid var(--accent); }
+.art-pair { display: grid; gap: .6rem; }
+.art-pair figure { margin: 0; }
+.art-pair figcaption { color: var(--muted); font-size: .85rem; text-align: center; }
+@media (max-width: 800px) { .art-slots.art-summary-row { grid-template-columns: minmax(0, 1fr); } .art-slot-wide { grid-column: auto; } }
+
 /* T148: genealogy canvas */
 .art-link-button { font-size: .85rem; border: 1px solid var(--border); border-radius: .35rem; padding: .5rem .8rem; text-decoration: none; }
 .tree-tools { align-items: center; margin-bottom: .6rem; }
