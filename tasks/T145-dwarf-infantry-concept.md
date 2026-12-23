@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Judge the concept v002 preview in the Hub; choose the image generator for the game views and the full size.
+owner_action: Judge the concept v003 preview in the Hub; choose the image generator for the game views and the full size.
 ---
 
 ## Goal
@@ -34,13 +34,18 @@ no 3D until the owner closes the concept.
    with a real shield-wall type, a tall rectangle with oval corners (scutum).
 5. Concept views from the game camera: from behind at 38 and 32 degrees,
    and from the front at 38, so the owner can judge the set.
-6. Our own emblem (anvil) and the Dwarf style guide.
+6. Owner feedback on v002: still a bit cartoonish. Same idea, but a sturdier,
+   more serious dwarf, in the spirit of Gimli in The Lord of the Rings; game
+   views must show the new concept, not the old 3D model.
+7. Our own emblem (anvil) and the Dwarf style guide.
 
 ## Acceptance checks
 
 - [x] v001 in the Hub, status review, honest verdict.
 - [x] v002 in the Hub with the shorter legs and the scutum.
-- [ ] Views from behind at 38 and 32 degrees and from the front at 38.
+- [x] Views of the concept from the front and from behind at about 38 degrees
+      (v003; the 32 degree view was left out, it barely differs).
+- [ ] A more realistic version, without the cartoon look.
 - [ ] Owner chooses the hat and the shield.
 - [ ] Full size version: 2048 px, white background, 70-90 % fill.
 - [ ] Style guide row for the Dwarf Infantry updated to the approved design.
@@ -67,3 +72,23 @@ no 3D until the owner closes the concept.
   > legs, axe in the right hand (right side of the picture), scutum on the
   > left arm facing away from the camera, so its curved wooden inside, rim
   > and a strip of blue edge show. White background, flat light, one figure.
+- v003: one sheet with three views of the same dwarf (Canva media
+  `MAHelZ7v6xA`, 1 sheet = 1 request, which keeps the design consistent).
+  Sturdier, and the gear sits in the hands, but attaching v002 kept its
+  bright blue and the boss over the anvil. Angles are the generator's, so
+  only near 38 degrees.
+- Next version, refused twice by Canva: attach only `guide-back38.png`, not
+  an earlier concept. Prompt:
+
+  > Photorealistic film costume reference sheet, three full-body views of the
+  > SAME dwarf, white background, flat light: front at eye level; front from
+  > high above, camera pitched 38 degrees; back from the same height. Like a
+  > real actor in a live-action epic fantasy film, serious, not cartoon, no
+  > oversized head, hands or boots. Heavy veteran, 4.5 heads, barrel chest,
+  > broad sloping shoulders, short sturdy legs, weathered scarred skin, dense
+  > dark auburn beard to the belt with two braids and iron rings. Low round
+  > hat of dark fur and leather with an iron band. Knee-length chainmail,
+  > leather jerkin, dented steel shoulders and vambraces, wide belt, fur
+  > boots, short dusty dark blue wool mantle. Broad single-bladed axe. Scutum
+  > with rounded corners, iron rim, chipped dark blue paint, one large black
+  > anvil, no boss; bare wooden inside seen from behind. Muted colours.

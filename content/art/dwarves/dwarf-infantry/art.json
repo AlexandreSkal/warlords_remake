@@ -1250,6 +1250,37 @@
             "result": "soft_fail",
             "reason": "Matches the request, but it is a 200 px preview and the boss covers the anvil, so the emblem no longer reads"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T21:55:47.564Z",
+          "author": "claude",
+          "note": "LOW RESOLUTION PREVIEW (200 px wide sheet): front, front from 38 degrees and back from 38 degrees, sturdier body (T145)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-sheet-preview-200px.png",
+              "kind": "image",
+              "store": "content",
+              "size": 38107,
+              "sha256": "d413d0ed3819382fd3a013a68a679910e3eaa989502f98a3e9bf9377eee29d04"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKk5kdc3_bU2OSoWMKmiw",
+            "media": "MAHelZ7v6xA",
+            "upscale": "pending",
+            "references": [
+              "dwarf-infantry character v002",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "three views of one dwarf, serious live-action fantasy realism, 4.5 heads, barrel chest, layered worn armour, round hat, blue wool cloak, axe, scutum with anvil and no boss (summary)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Game views work and gear sits in the hands, but still close to v002: blue too bright, boss still covers the anvil, 200 px preview"
+          }
         }
       ]
     }
