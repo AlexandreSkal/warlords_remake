@@ -66,8 +66,8 @@
       ]
     },
     "concept/axe": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -122,8 +122,8 @@
       ]
     },
     "concept/helmet": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -182,8 +182,8 @@
       ]
     },
     "concept/shield": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -238,8 +238,8 @@
       ]
     },
     "views/body": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2066,8 +2066,8 @@
       ]
     },
     "views/axe": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2171,8 +2171,8 @@
       ]
     },
     "views/helmet": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2279,8 +2279,8 @@
       ]
     },
     "views/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2953,6 +2953,11 @@
     "concept": {
       "done": "2026-12-23T23:26:37.482Z",
       "by": "claude",
+      "concept": "v005"
+    },
+    "gear": {
+      "done": "2026-12-23T23:55:04.849Z",
+      "by": "owner",
       "concept": "v005"
     }
   }
