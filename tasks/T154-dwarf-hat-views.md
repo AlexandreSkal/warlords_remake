@@ -35,8 +35,10 @@ after another chat finishes.
 - Codex ImageGen drew hat, body and shield side. It refused the axe
   ("violence"); Tripo multiview gave three-quarter sides, not used. The axe
   edges are composed from the approved front.
-- Open: shield curvature (bends across the width only, or a dome). Tier-2
-  axe and helmet still have the old look.
+- Shield (owner, 2026-12-23): bends across the width only, like a roof tile.
+  `views/shield` v004 replaces the domed sides of v003. Depth is 12 % of the
+  height; build the 3D to it.
+- Open: tier-2 axe and helmet still have the old look.
 
 ## Review
 
