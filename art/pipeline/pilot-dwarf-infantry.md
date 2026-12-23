@@ -62,7 +62,7 @@ Previews in `art/concepts/dwarves/dwarf-infantry/v001/results/`.
    decoder. Use **FBX** for Blender (opens directly) or decode GLB with
    `npx @gltf-transform/cli copy in.glb out.glb`.
 6. **Orientation and scale:** GLB faces +X after Blender's glTF import; FBX
-   rigs face −Y. Tripo normalises the longest side to 1 (body 0.94 m tall).
+   rigs also face +X (toes along +X; corrected in T130, which turns them to −Y). Tripo normalises the longest side to 1 (body 0.94 m tall).
    Scale every unit to its game height in Blender before export.
 7. **Rig preset `unreal`** gives UE5 Mannequin bone names, so UE5 IK
    Retargeter and Mannequin animations should map directly (to verify in
@@ -80,5 +80,6 @@ Previews in `art/concepts/dwarves/dwarf-infantry/v001/results/`.
 - Shield back view and a second shield run with multi-view.
 - P2 at 3–4k faces to find the lowest acceptable LOD0.
 - Blender: attach axe (hand_r), shield (lowerarm_l), helmet (head), scale to
-  game height, export FBX, import in UE5 (T126).
+  game height — done in T130 (`art/models/dwarves/dwarf-infantry/`); export
+  FBX and import in UE5 (T126) remain.
 - Attack (`preset:biped:slash`) and idle clips for the Hub animation slots.

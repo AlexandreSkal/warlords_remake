@@ -105,7 +105,9 @@ notes. Put them in the version's notes.
 
 1. Import FBX. Tripo normalises the longest side to 1 (pilot body 0.94):
    scale to the unit's game height, apply scale/rotation; 1 unit = 1 m;
-   character faces −Y (Tripo FBX rigs already do).
+   character faces −Y. Tripo FBX rigs face **+X** (toes along +X): rotate
+   −90° about Z. After applying the scale, multiply pose-bone location keys
+   by the same factor (T130).
 2. Clean: *Merge by distance*, delete loose parts and hidden inner
    geometry, fill holes, recalculate normals, check thin parts in edit mode.
 3. Topology for RTS: LOD0 **3–6k triangles** for infantry *(uncertain,
@@ -114,12 +116,46 @@ notes. Put them in the version's notes.
 5. Rig on the shared body skeleton of the race (one skeleton per body type
    so animations are shared). Gear as separate objects parented to bones.
 6. Animations as actions: `Idle`, `Walk`, `Attack`, `Death`, ...
-   In place (no root motion) for RTS units; Tripo presets move the root.
+   In place (no root motion) for RTS units; Tripo presets move the root
+   (`pelvis` and the `ik_*` bones travel). Tripo clips also stand 1.5–2 cm
+   below the rest pose: lift each clip by the median of its lowest point.
    Preview video per clip with `tools/render_clip.py` (3/4 RTS view, MP4).
    Model turnaround stills with `tools/render_views.py`.
 7. Export FBX: *Apply transform* on, *Add leaf bones* off, *Only deform
    bones* on, smoothing *Face*. Check scale in Unreal (root bone ×100 is
    the common bug).
+
+### Sockets and gear tiers (T130)
+
+One body and one set of actions serve every gear tier. Gear never has keys
+of its own; it rides on a socket.
+
+| Socket | Parent bone | Gear pivot (local origin) | Gear axes |
+|---|---|---|---|
+| `head_helmet` | `head` | Crown: centre top, just under the outer surface | front −Y, up +Z |
+| `hand_r_weapon` | `hand_r` | Centre of the grip, where the palm closes | haft +Z (head end), blade edge +X |
+| `lowerarm_l_shield` | `lowerarm_l` | Centre of the back of the shield | face −Y, top +Z |
+| `spine_03_back` *(reserved)* | `spine_03` | Centre of the carried item | — |
+| `body_armor` *(reserved)* | skinned, not a socket | Same skeleton as the body | — |
+
+- In Blender a socket is an empty named `socket_<name>`, parented to its
+  bone. Each gear piece is one object, in a collection of the same name
+  (`helmet_t2`), parented to the socket with an **identity** local
+  transform. All pieces of a slot share pivot, axes and metres, so swapping
+  a tier is only a visibility change.
+- The weapon socket is placed in the Idle pose (arm down): haft forward and
+  up, blade edge forward and down. Placing it in the T-pose turns the haft
+  sideways once the arm drops.
+- Helmets: Tripo makes the back of a helmet shallow. Fit each helmet so the
+  dome covers the cranium from every side (ray test, smallest scale and
+  lift), and check from above and behind, not only from the front.
+- Tripo gear imports with back-face culling and alpha hashing: turn both
+  off, or the inside of thin shells disappears.
+- The map from upgrade level to gear lives in a `gear-tiers.json` next to
+  the model: `sockets` (name → bone), `base` (gear always worn) and
+  `tracks` (`armor`, `weapon`, ... → level → socket → gear id). Mesh ids
+  only, no engine paths. The engine reads the same file to swap meshes
+  when an upgrade completes. Example: `art/models/dwarves/dwarf-infantry/`.
 
 ## 5. Unreal Engine 5
 

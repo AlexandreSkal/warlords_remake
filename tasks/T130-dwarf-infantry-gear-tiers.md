@@ -1,7 +1,7 @@
 ---
 id: T130
 title: Assemble Dwarf Infantry with swappable gear on sockets and switch gear by upgrade tier
-status: todo
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T130-dwarf-gear-tiers
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Approve the Tripo credit budget for the tier-2 helmet and axe (about 60 reference credits) and review the tier-2 concept images before the 3D runs.
+owner_action: Review the final previews in art/models/dwarves/dwarf-infantry/previews/ and approve or ask for changes.
 ---
 
 ## Goal
@@ -118,15 +118,15 @@ concepts), `art/pipeline/` (socket and pivot conventions), this file,
 
 ## Acceptance checks
 
-- [ ] `verify.py` fails before the assembly exists and passes after it
+- [x] `verify.py` fails before the assembly exists and passes after it
       (output in the report).
-- [ ] `apply_tier.py --armor 2 --weapon 2` then `--armor 1 --weapon 1`
+- [x] `apply_tier.py --armor 2 --weapon 2` then `--armor 1 --weapon 1`
       shows the right gear, and `verify.py` still passes.
-- [ ] Tier previews and Attack clips render; the axe stays in the hand and
+- [x] Tier previews and Attack clips render; the axe stays in the hand and
       the helmet on the head in every frame (inspected at full size).
-- [ ] Socket and pivot conventions documented in `art/pipeline/README.md`.
-- [ ] Owner approved the tier-2 concepts before the 3D runs, and the final
-      previews.
+- [x] Socket and pivot conventions documented in `art/pipeline/README.md`.
+- [ ] Owner approved the tier-2 concepts before the 3D runs (done,
+      2026-12-22), and the final previews (pending).
 
 ## Follow-ups (not in this task)
 
@@ -142,10 +142,63 @@ concepts), `art/pipeline/` (socket and pivot conventions), this file,
 
 ## Implementer report
 
-(Changed files, failing and passing `verify.py` output, Tripo runs and
-credits, previews, blockers.)
+Claude, manual session, 2026-12-22.
+
+Files:
+- `art/models/dwarves/dwarf-infantry/`: `dwarf-infantry.blend` (7.6 MB,
+  textures packed at 1K JPEG), `gear-tiers.json`, `apply_tier.py`,
+  `verify.py`, `build_assembly.py` (rebuilds the blend from the Tripo files
+  outside git), `render_tiers.py`, `previews/` (tier stills, Attack per
+  tier), `README.md`.
+- `art/concepts/dwarves/dwarf-infantry/v001/tier2/gear-{helmet,axe}-t2.png`.
+- `art/pipeline/README.md`: socket table, pivots, gear-tiers.json format,
+  rig facing (+X, corrected), walk travel and floor offset of Tripo clips,
+  helmet fit, culling. `pilot-dwarf-infantry.md`: facing note corrected.
+
+Failing first (empty scene, before the assembly existed):
+```
+FAIL armature DwarfRig exists
+1 failure(s)        exit=1
+```
+Passing after: 85 checks, `0 failure(s)`, exit 0. Excerpt:
+```
+PASS body height 1.350 m is 1.35 ± 0.02
+PASS tier swaps 1 -> 2 -> 1 leave rig, actions, sockets and gear transforms unchanged
+PASS Attack: axe_t2 stays on its bone (drift 0.00 mm)
+PASS Walk stays in place (pelvis moves 0.029 m forward/back; sway 0.206 m)
+PASS Idle: lowest point touches the floor (-0.005)
+```
+CLI round trip on a copy: `--armor 2 --weapon 2 --save` →
+`{"hand_r_weapon": "axe_t2", "head_helmet": "helmet_t2", ...}`, then
+`--armor 1 --weapon 1 --save`, then `verify.py`: 0 failures.
+
+Found and fixed while inspecting renders (tests alone passed):
+1. Weapon socket set in the T-pose turned the haft sideways in Idle; now
+   set in the Idle pose.
+2. Helmet t2 sized by width came out small (horns). Then the cranium showed
+   through both helmets from above and behind (Tripo makes the back
+   shallow). Now each helmet is fitted by a ray test: t1 ×1.10 and 6 cm
+   lift, t2 ×1.15 and 7 cm, cranium covered 98 % / 97 %.
+3. Tripo clips stood 1.4–1.9 cm below the floor; the root keys are baked on
+   every frame, so the lift is added to all of them.
+4. Hidden gear is not re-evaluated by Blender, so `verify.py` shows every
+   piece while sampling actions.
+
+Tripo: helmet t2 `01a2a063-dfb7-…`, axe t2 `01a2a064-12fe-…` (HD v3.1, PBR
+2K, delight), retargets slash `01a2a05d-da64-…` and idle
+`01a2a061-66c5-…`; about 80 reference credits. Canva: tier-2 concepts
+from the tier-1 pieces; the upscale returned a black glowing background, so
+the background was removed locally (rembg) and replaced with white.
+
+Not done / limits: Attack is Tripo's two-arm slash (6.6 s); right hand
+keeps Tripo's finger pose; no LODs; dwarf height 1.35 m is provisional.
+Engine swap is a follow-up.
 
 ## Review
 
-(No independent reviewer runs in a manual Claude session unless the owner
-asks for one.)
+No independent reviewer ran (manual Claude session; subagents only on the
+owner's request). Self-check against `critic-architecture` and
+`game-critic`: nothing in `simulation/`, `bridge/`, `game/` or `content/`
+changed; the tier map holds mesh ids only, so the simulation keeps knowing
+upgrade levels only; heavy sources stay outside git; the blend rebuilds
+from a script. Open: owner approval of the final previews.
