@@ -170,6 +170,35 @@ Findings:
   not re-added). `build_dark_plains.py` now refuses to run unless the
   open world is `L_DarkPlains`.
 
+- `build_dark_plains.py` destroys every actor in the level, including
+  the 5 Dwarf Infantry units T134 adds. Run T134's `add_dwarf_units.py`
+  again after a rebuild.
+
+## Closer camera and Skeleton LODs (2026-12-23)
+
+- `tune_strategy_camera.py`:
+  - zoom (ortho width) now runs 6–90 m instead of 10–25 m, default 30 m;
+  - each wheel step changes the zoom by 15% of its current value.
+- Unreal picks skeletal LODs by camera distance even with an ortho
+  camera, so zooming alone never changed the LOD. The pawn's
+  zoom event now also moves the camera back by 4× the view width along
+  its view direction (pitch -50, yaw 135: offset
+  `(1.816, -1.816, 3.064) × width`). Screen size is then about
+  200 / width (cm).
+- `skeleton_lods.py` generates and calibrates the Skeleton LODs:
+
+  | LOD | Triangles | Screen size | Used at zoom width |
+  |-----|-----------|-------------|--------------------|
+  | 0   | 79,936    | 1.0         | up to ~11 m        |
+  | 1   | 19,982    | 0.18        | 11–22 m            |
+  | 2   | 6,394     | 0.09        | 22–44 m            |
+  | 3   | 1,998     | 0.045       | over 44 m          |
+
+  Read in Play: widths 6 and 10 m gave LOD0, 15 and 20 m LOD1, 30 and
+  40 m LOD2, 50 and 90 m LOD3. Forced LOD3 still reads well at 10 m.
+- To compare later: Nanite skinned meshes (`r.Nanite.AllowSkinnedMeshes`)
+  instead of hand LODs.
+
 ## Still to measure
 
 - 400 animated units FPS.
