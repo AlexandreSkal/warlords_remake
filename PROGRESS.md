@@ -11,6 +11,7 @@ a task or milestone finishes. Newest entries first.
 - T145 in progress (2026-12-23): the owner chose the Veteran for the Dwarf Infantry (smaller hat, fuller beard) and wants units designed for the RTS camera. The same dwarf at three detail levels (detailed, rts, lowpoly) is in Hub review; next the owner picks the level, then the full-detail concept, then 3D. New rule: always three options first; Claude may run `codex exec` for images only.
 - T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation and three presets, plus a test scene. Waiting for the owner to pick a camera.
 - T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.
+- T147 complete (2026-12-23). The unit art page has one card per item: gear tiers (`-t2`) and Tripo takes join it, the latest version shows and a Version dropdown reaches the rest (replaces the T140 pair). Full unit holds the character and assembled model once; Views show every picture. Dwarf axe, helmet and shield views (Blender renders) are in review; the shield back is wrong. The overview still counts slots, not cards.
 - T141 complete (2026-12-23). Dwarf Infantry has four more attacks (AttackDiagonal, AttackBackhand, AttackLeap, AttackShieldBash; make_attack_variants.py), interchangeable with Attack: 29 frames, hit on 14, Idle start and end. clips.json lists them with weights in sets.melee; no engine draws from it yet. verify.py 265 checks. Hub versions wait for the owner's approval. The Unreal export (T134) needs the new actions.
 - T140 complete (2026-12-22). The unit art page shows a version waiting for review beside the approved one, in each slot and in Full unit, with the approve button under it; a newer hard_fail version stays in History.
 - T137 complete (2026-12-22). Dwarf Infantry holds its gear: haft inside the closed right hand in every action, shield on the bracer near the wrist, no gear through the body in Idle, Walk and Attack (make_hold.py, contact.py; verify.py 143 checks). New Hub versions wait for the owner's approval: assembled v003, assembled-t2 v002, rig v003, attack v003, attack-t2 v003, walk v003. T134 must export the model again.
@@ -79,6 +80,7 @@ a task or milestone finishes. Newest entries first.
 |---|---|
 | T140 | Hub art shows the version waiting for review beside the approved one. |
 | T141 | Four more Dwarf Infantry attacks to mix in a fight. |
+| T147 | One card per item on the Hub art page, with a version dropdown. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |

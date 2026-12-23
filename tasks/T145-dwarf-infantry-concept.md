@@ -104,7 +104,7 @@ no 3D until the owner closes the concept.
 - Next: the chosen option as a full-detail `character-front`, made by Codex.
 - Owner (2026-12-23): units must be designed for the RTS camera, not as a
   perfect close-up model; the reference game shows shapes, not faces. Slots
-  `veteran-detailed`, `veteran-rts`, `veteran-lowpoly` are the same dwarf at
+  `option-a1` (detailed), `option-a2` (rts), `option-a3` (lowpoly) are the same dwarf at
   three detail levels.
 - Pasted at 70 px on the T143 ground, detailed and rts look almost the same;
   lowpoly is the brightest and most cartoonish. So close-up detail is wasted

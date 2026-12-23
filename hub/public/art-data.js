@@ -104,11 +104,20 @@ export function versionMedia(art, key, version, label) {
   const file = primaryFile(version, key.split('/')[0]);
   if (!file) return el('p', { class: 'empty' }, 'No files.');
   const url = mediaUrl(art, key, version.id, file.name);
-  const others = version.files.filter(entry => entry !== file)
+  // Views are a set (front, left, back, right): all of them show (T147).
+  const gallery = key.startsWith('views/') ? version.files.filter(entry => entry.kind === 'image') : [];
+  const others = version.files.filter(entry => entry !== file && !gallery.includes(entry))
     .map(entry => link(entry.name, mediaUrl(art, key, version.id, entry.name)));
   const extras = others.length ? el('p', { class: 'art-files' }, 'Files: ', others.flatMap((item, index) => index ? [', ', item] : [item])) : null;
   const model = version.files.find(entry => entry.kind === 'model');
   const viewer = model && model !== file ? modelViewer(mediaUrl(art, key, version.id, model.name)) : [];
+  if (gallery.length > 1) {
+    return el('div', { class: 'art-media' }, el('div', { class: 'art-gallery' }, gallery.map(entry => {
+      const view = entry.name.replace(/\.[^.]+$/, '');
+      return el('figure', {}, el('img', { src: mediaUrl(art, key, version.id, entry.name), alt: label + ' ' + view, loading: 'lazy' }),
+        el('figcaption', {}, view));
+    })), viewer, extras);
+  }
   if (file.kind === 'image') {
     return el('div', { class: 'art-media' }, el('img', { src: url, alt: label, loading: 'lazy' }), viewer, extras);
   }
