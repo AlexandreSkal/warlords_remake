@@ -6,6 +6,16 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T132 complete (2026-12-22). Dwarf Infantry Attack is now a 1.2 s one-handed axe chop keyed by make_attack.py from the Idle frame-1 pose (hit on frame 14, feet planted, shield steady, chains with Idle); clips.json gives frames and the hit event (format in art/pipeline/README.md, "Clip data"). Tripo text_to_motion take rejected (kept as AttackTripo); slash kept as AttackSlash. verify.py 108 checks pass. Blender MCP configured in .mcp.json (blender-mcp 2.0.0); live link to a GUI Blender not yet tested. Owner approved the motion. Next: engine swap on upgrade and clip events in the game (after T126).
+- T130 complete (2026-12-22). Dwarf Infantry in art/models/dwarves/dwarf-infantry/: one rigged body (Walk, Attack, Idle) with helmet, axe and shield on bone sockets; gear-tiers.json maps armor/weapon level to gear; apply_tier.py swaps tiers; verify.py (85 checks) passes. Tier-2 helmet and axe made in Tripo. Owner approved the previews. Next: one-handed attack clip, engine swap on upgrade (after T126).
+
+- T128 complete (2026-12-22). Unit art standard concept → Tripo → Blender → Unreal in art/pipeline/README.md; Dwarf Infantry pilot (T-pose body, separate axe, helmet, shield; Smart Mesh P2 quads; UE5-named rig; walk clip) in art/pipeline/pilot-dwarf-infantry.md. Heavy Tripo files stay outside git in ~/Projects/warlords-media/ (owner: not versioned). Next: T129 Hub art versions.
+- T129 complete (2026-12-22). Hub art pipeline at /production/art: per-unit slots (concept, views, model, rig, animation) with immutable versions, approve pointer, verdicts, requests, history and compare; manifests in content/art/, heavy files in ~/Projects/warlords-media/art/; agents use hub/server/art-cli.js. Dwarf Infantry and Skeleton imported. Open: requests do not create feedback items yet; model compare has no shared camera. Next: T130 Dwarf Infantry gear on sockets.
+- T131 complete (2026-12-22). Art links to catalog units by id, unitId or same name (adix shows dwarf-infantry art); duplicates refused; delete version/slot/unit to warlords-media/.trash; Full unit section with the WBC2 portrait, assembled model (art/pipeline/tools/assemble_unit.py) and Compare with WBC2. Dwarf Infantry model/assembled v001 approved, walk v002 with gear in review. Next: T130 Dwarf Infantry gear on sockets.
+- T133 complete (2026-12-22). Hub art for Dwarf Infantry shows the T130 tiers: model/assembled v002 (tier 1) and assembled-t2 with 3D GLBs (art/pipeline/tools/export_tier_glb.py, files in warlords-media/dwarves/dwarf-infantry/tiers/), tier-2 helmet and axe, T130 rig blend, attacks per tier in review until T132.
+
+- T127 complete. Forest Tower Tripo inputs and source guidance are in art/concepts/forest-tower/tripo/. Four matched views verified locally. Tripo generation remains untested.
+
 - T125 complete. Skeleton proportions corrected, 20-bone rig and Walk, Attack and Death saved in art/models/undead/skeleton/skeleton.blend. See README.md for playback and verify.py for checks. Next, verify scale and export requirements before Godot integration.
 
 - T124 complete. Editable Skeleton V3 and four Cycles renders are in art/models/undead/skeleton/. Provisional height 1.80 m. Next, validate the in-game projection before retopology and rigging.
@@ -57,6 +67,10 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |
+| T131 | Art linked to catalog units by name, delete to trash, Full unit with assembled Dwarf Infantry and WBC2 compare. |
+| T129 | Hub art pipeline per unit with versions, verdicts, requests, compare; art-cli; Dwarf Infantry and Skeleton imported. |
+| T128 | Unit art standard for Tripo/Blender/UE5 with sources; Dwarf Infantry pilot in Tripo (9 runs), Blender preview tools. |
 | T096 | Mage mana (40, regained 1/s), Ring of Fire, Resist Fire, Hand of Ice, Drain Mana on Q and Z; Black Mage kill mana; Sirian death blast. Cure left out. |
 | T094 | Common temples: four neutral temples converted like mines, Archon, Dragon, Daemon and four Elementals for any race, ruins return after 240 s, red converts and trains there. |
 | T093 | 216x216 map shifted east, red base mirrored about 120 units away, 96 mines, four temple sites, red troops muster by camp. |

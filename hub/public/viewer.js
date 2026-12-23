@@ -1,10 +1,11 @@
 import * as THREE from '/vendor/build/three.module.js';
 import { GLTFLoader } from '/vendor/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from '/vendor/addons/controls/OrbitControls.js';
+import { MeshoptDecoder } from '/vendor/addons/libs/meshopt_decoder.module.js';
 
-export async function loadModel(model) {
-  const prefix = '/model-assets/';
-  const url = new URL(prefix + model.split('/').map(encodeURIComponent).join('/'), location.origin);
+// Art pipeline models (T129) are served from /art-media/ and Tripo GLBs use meshopt compression.
+export async function loadModel(model, { prefix = '/model-assets/' } = {}) {
+  const url = new URL(model.startsWith(prefix) ? model : prefix + model.split('/').map(encodeURIComponent).join('/'), location.origin);
   if (!/\.(gltf|glb)$/i.test(url.pathname) || !url.pathname.startsWith(prefix)) {
     throw new Error('Expected a .gltf or .glb file under content/models.');
   }
@@ -19,7 +20,7 @@ export async function loadModel(model) {
     return asset.href;
   });
 
-  return new GLTFLoader(manager).loadAsync(url.href);
+  return new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).loadAsync(url.href);
 }
 
 export function modelDetails(loaded) {

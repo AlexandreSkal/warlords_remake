@@ -199,6 +199,78 @@ Findings:
 - To compare later: Nanite skinned meshes (`r.Nanite.AllowSkinnedMeshes`)
   instead of hand LODs.
 
+## Dwarf Infantry units (T134, 2026-12-22)
+
+The Dwarf Infantry (T130 gear, T132 attack) joins the Skeletons as RTS
+units. Steps 2-4 ran on 2026-12-22 once the T126 session closed.
+
+1. `blender -b --factory-startup --python-exit-code 1 -P
+   scripts/blender/export_dwarf_infantry.py -- WarlordsSpike/SourceArt/DwarfInfantry`
+   writes `SK_DwarfInfantry.fbx` (rig, body, Idle 1-369, Walk 1-57,
+   Attack 1-29) and one `SK_DwarfInfantry_<gear>.fbx` per gear piece, in
+   centimetres with bone scale 1. `scripts/test_export_dwarf.sh` checks
+   the files by re-importing them (55 checks: size, scale, actions, the
+   hand and pelvis match the source blend at the hit frame, each gear
+   piece weighted 1.0 to its bone and following it rigidly). Done; the
+   files are in place.
+2. `scripts/run_py.sh scripts/ue/setup_dwarf_infantry.py`: imports body
+   and gear to `/Game/Warlords/DwarfInfantry`, retargets `ABP_Unarmed`
+   from Manny, makes `BP_DwarfUnit` (child of `BP_StrategyUnit`) with
+   gear components Helmet, Weapon, Shield and the dwarf Attack as
+   Response Animation. Done: gear imported on the dwarf skeleton,
+   `ABP_Unarmed` and 21 clips retargeted (Fortnite Humanoid template on
+   both sides).
+3. Write `scripts/ue/dsl/BP_DwarfUnit.dsl` into `BP_DwarfUnit` through
+   `BlueprintToolsets.BlueprintDslToolset.Write`: sets the dwarf mesh
+   (the sample's script would swap it for Manny) and the leader pose of
+   the gear components. Done; the write warns that the parent's
+   BeginPlay/Overlap/Tick entries were kept (upsert), which is wanted.
+4. `scripts/run_py.sh scripts/ue/add_dwarf_units.py` places 5 dwarves
+   3 m in front of the Skeletons on the open level. Done, Dark Plains
+   saved.
+
+Gear: Unreal gets no sockets from Blender empties. Each piece is a
+skeletal mesh on the dwarf skeleton, skinned 1.0 to its socket's bone at
+its rest-pose place, following the body with Set Leader Pose. A tier swap
+is a change of the component's mesh (`gear-tiers.json`).
+
+Checked in Play (captures in `unreal/captures/t134-*.jpg`):
+- facing: toes 12.5 cm ahead of the foot along the actor's forward, as
+  the Skeletons (11.6 cm); head bone 116 cm above the feet (Skeleton 163);
+- gear: Helmet, Weapon and Shield present on all 5; each stays 0.00 cm
+  from its bone on the body while running and during Attack (leader pose);
+- move orders (`Move Unit To`, the interface the RTS controls call) send
+  them as a group at 600 cm/s with the retarget's jog;
+- sent onto a Skeleton with interact on arrival, the dwarf switches to
+  the single-node Attack and back to the Anim Blueprint after the clip.
+Not checked by an agent: mouse selection and right-click in the viewport
+(the same `Move Unit To` path); owner to try by hand. Open points: the
+jog is fast for short legs (lower Max Walk Speed or a dwarf blend space);
+the map is dark at night for reading the units; Idle/Walk from Blender
+are imported but the unit uses the retargeted Manny locomotion.
+
+Fixes after the owner's first Play test (2026-12-22,
+`captures/t134-fixes-no-trails.jpg`):
+- Speed: `WALK_SPEED` 200 cm/s in `setup_dwarf_infantry.py` sets the
+  CDO's Max Walk Speed (Play: about 197 cm/s, was 600).
+- Black trails behind walking dwarves: stale Virtual Shadow Map cache
+  pages (gone with `r.Shadow.Virtual.Cache 0`). The dwarf body had no
+  Physics Asset, which VSM uses for the bounds of moving skinned meshes.
+  `setup_dwarf_infantry.py` now creates one
+  (`SkeletalMeshEditorSubsystem.create_physics_asset`); no trails in 6
+  captures over two moves.
+- Skeletons falling: their Response Animation was the sample's
+  `MF_Emote_FingerGuns` (Manny skeleton) played on the Skeleton2
+  skeleton, which dropped the head from 163 cm to below the floor. It
+  played on Interact, which a single-unit move always requests on
+  arrival. `scripts/ue/skeleton_response.py` retargets the dwarf Attack
+  to Skeleton2 (`/Game/Warlords/Skeleton2/Anims/FromDwarf/`) and sets it
+  as the Response Animation of `BP_SkeletonUnit`; heads stay at
+  163-170 cm through Interact.
+- Zoom from a script: `pc.call_method("Do Camera Modify Zoom Command",
+  (delta,))` on the player controller; setting the camera directly is
+  overwritten by the pawn.
+
 ## Still to measure
 
 - 400 animated units FPS.

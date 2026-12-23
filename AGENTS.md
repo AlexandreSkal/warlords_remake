@@ -62,14 +62,17 @@ day/night, grid, elevation.
   sprites — done (open points in the notes)
 - Hub v1 with reference data and file-based feedback — done
 - Hub Update button → Codex headless (T001, T075) — done
-- Blender MCP — not started
+- Blender MCP (T132): configured in `.mcp.json`, used with a Blender the owner opens; scripts stay the source of truth — done
 - Godot 4 selected for the prototype. Phase 1 foundation verified in T050–T055. Phase 2 starts with RTS controls (T056). Keep C++ simulation independent of Godot.
 
 ## Structure
 
 - `PROGRESS.md`: handoff log (read first).
-- `art/concepts/<race>/`: original modeling reference sheets named by unit ID.
+- `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools.
+- `art/concepts/<race>/`: original modeling reference sheets named by unit ID; new units use `<race>/<unit-id>/vNNN/` (see `art/pipeline/`).
+- `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
+- `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
 - `reverse-engineering/`: study of the reference game Warlords Battlecry 2
   (WBC2). `README.md` (toolchain, rebuild commands), `notes/` (findings),
   `scripts/` (extractors + tests), `transcribed/` (hand transcriptions,
@@ -109,6 +112,9 @@ day/night, grid, elevation.
 - Critics (read-only subagents) in `.claude/agents/`: `game-critic`
   (general) and per-area `critic-architecture`, `critic-gameplay`,
   `critic-ui`, `critic-data`, `critic-security`.
+- Blender 5.3 runs headless by script (`blender -b`). Blender MCP server
+  `blender` in `.mcp.json` for a GUI Blender the owner opens; start steps
+  and allowed tools in `art/pipeline/README.md`, "Blender MCP".
 - Codex CLI also installed on this machine (`~/.local/bin/codex`), authenticated
   and verified (T009).
 
