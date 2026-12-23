@@ -1463,6 +1463,36 @@
             "result": "soft_fail",
             "reason": "Game views work and gear sits in the hands, but still close to v002: blue too bright, boss still covers the anvil, 200 px preview"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-23T22:41:51.047Z",
+          "author": "codex",
+          "note": "Master front view of the chosen dwarf, sheepskin hat (T145). Drawn at 1254 px, enlarged to 2048",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2595635,
+              "sha256": "019e40f9cb6201d9a9725c8d34518245546b04c54dba8971b0584d1ce0748428"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e1 v001 front view"
+            ],
+            "prompt": "Make ONE square image at the largest square size available and save it as character-front.png in the current directory. It is the master concept from which a 3D model will be built. Redraw the exact man of the attached picture: SAME proportions (total height about 5.2 heads, head no larger than in the reference, same leg length, same width), same face, beard, hat, collar, coat, mail, leg wraps, same dull worn medium blue as in the reference, not brighter. Differences: STRICT FRONT VIEW, camera at chest height, orthographic look. Standing straight, feet shoulder width apart and level, both boots fully visible, arms slightly away from the body. Axe in his right hand (left side of the picture) hanging straight down along the leg, blade flat to the viewer; blade edge as long as the distance from his chin to the top of his hat, no longer. Shield on his left forearm (right side), upright, face flat to the viewer, held out to the side; its height is from his shoulder to just below his knee; torso, belt and beard stay visible; no fingers over the front of the rim. Figure and gear fill 80 percent of the frame, clear margin on all sides. Plain pure white background, no shadow, no text, one figure. Soft neutral light with gentle form shading, matte dirty materials, film realism like the reference, hard tired face. Not a toy, not cute, not cartoonish."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, white background, natural proportions. The hand holds the shield by its rim: in 3D it goes on the forearm"
+          },
+          "sources": [
+            "concept/option-e1@v001"
+          ]
         }
       ]
     },
@@ -2336,6 +2366,44 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-e1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:41:50.986Z",
+          "author": "codex",
+          "note": "Option E with the owner's three changes: wider and shorter legs, clearer team blue, simpler shapes; larger axe; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4134392,
+              "sha256": "7124d288c6a25e2a0744bd2a2c6d8e46527890bb01a7d0ad5000f824848e56ae"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e v001",
+              "War for Westeros Steam screenshot (camera and mood)"
+            ],
+            "prompt": "Make ONE image and save it as sheet.png in the current directory: an edit of the attached concept sheet. Keep the same dwarf: same face, beard, dark sheepskin hat, fur collar, leather coat, mail sleeves, wide belt, leg wraps, notched broad axe, battered scutum with the full black anvil, same guard stance, same three views (front at eye level; front from above, camera pitched 38 degrees down; back from above, same pitch), landscape, plain pure white background, no text. Keep it grim, realistic, like a war film: not cute, not round, not clean, natural head and hands. Change only: 1. BODY: clearly a dwarf from any angle. Legs about 15 percent shorter, shoulders, chest, neck and forearms about 15 percent wider and heavier; about 5 heads tall. Dense and powerful, not fat, not squashed. 2. TEAM BLUE: a clearer medium blue (#2F62B0), worn but easy to see from far away: the wool cloth covers BOTH shoulders and the whole upper back as one solid piece, and the shield paint is mostly intact, with chips only near the rim. No other blue. 3. SIMPLER SHAPES for a 3D model: remove the small tears, loose threads, fringes and dangling strips. Cloth and coat are thick, whole pieces with a plain worn hem and few big folds. Coat split in two large front panels and one back panel. Leg wraps are 4 or 5 wide bands. Hat is one compact mass of short dark wool. Beard has a clear solid outline. Keep dirt, scratches and stains as surface wear only. | Make ONE image and save it as sheet.png in the current directory: the attached concept sheet with everything unchanged except the AXE, in all three views: same worn single-bladed design, but the blade 50 percent larger (blade edge about as long as his forearm from elbow to wrist) with a slightly thicker haft, held in the same hand. Also remove any shadow on the white background. Same layout, same dwarf, same colours. | Make ONE landscape image and save it as battle.png in the current directory: an in-game view of a grim, realistic medieval-fantasy war RTS, camera pitched 38 degrees down like the second attached image (use it only for camera, scale and mood). No interface, no text, no health bars. Ten of the exact dwarf soldiers of the first attached image fight six skeleton warriors on muddy trampled ground. Exact scale: a dwarf standing is 1.40 m tall, a skeleton 1.70 m, so a skeleton is only about one head taller, with normal human proportions and hunched. Dwarves keep the body of the first image: about 5 heads tall, visible legs, heads natural, broad but NOT squashed, NOT crouching low, NOT round. The axe is a one-handed axe: the blade is the size of the dwarf's head, never bigger. Dark sheepskin hats, dull medium blue cloth on both shoulders and upper back, blue scutum with black anvil, long brown leather coats. Varied upright fighting poses: striking, blocking, advancing in step, one falling skeleton; several dwarves seen from behind and some from the front. Low hard sun, long shadows, light dust, dark dull ground, the blue still easy to spot. Each dwarf about one eighth of the image height. Film realism, not cartoonish."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Reads as a dwarf from the game angle and the blue shows from behind. View angles approximate; the axe on the sheet is slightly larger than in the master front"
+          },
+          "sources": [
+            "concept/option-e@v001"
           ]
         }
       ]

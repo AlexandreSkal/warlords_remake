@@ -1,7 +1,7 @@
 ---
 id: T145
 title: New Dwarf Infantry concept that reads in the RTS camera
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T145-dwarf-infantry-concept
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Choose option D, E or F in the Hub.
+owner_action: Approve concept/character (latest version) in the Hub.
 ---
 
 ## Goal
@@ -54,8 +54,11 @@ no 3D until the owner closes the concept.
 - [x] Owner chose option A, the Veteran, with a smaller hat and fuller beard.
 - [x] Options D, E and F: natural proportions, worn gear, dark palette, each
       with a battle scene at the game angle.
-- [ ] Owner chooses D, E or F.
-- [ ] Full size version: 2048 px, white background, 70-90 % fill.
+- [x] Owner chose option E with three changes: wider with shorter legs, a
+      clearer team blue, fewer tears and strips.
+- [x] Full size version: 2048 px (enlarged from 1254), white background,
+      83 % fill: `concept/character` v004.
+- [ ] Owner approves `concept/character` v004.
 - [ ] Style guide row for the Dwarf Infantry updated to the approved design.
 
 ## Implementer report
@@ -128,3 +131,10 @@ no 3D until the owner closes the concept.
   outline. In all three the team blue is too weak for an RTS.
 - Proposal: E, slightly wider with shorter legs, and a clearer blue shoulder
   cloth. Then update the style guide (proportions, palette, team colour).
+- Final: `option-e1` (three views and battle) and `character` v004 (master
+  front). A first front and battle were rejected: axe and blue too strong,
+  dwarves squashed again. What fixed it was giving sizes in the prompt: 5.2
+  heads, dwarf 1.40 m beside a 1.70 m skeleton, axe blade as big as the head.
+- After approval: update `styles/dwarves.md` (proportions, palette, blue,
+  Dwarf Infantry row), then body T-pose, axe, shield (front and back) and hat
+  as separate pieces, then 3D at 3,000-6,000 triangles.
