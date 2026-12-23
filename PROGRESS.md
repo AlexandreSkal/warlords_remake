@@ -11,6 +11,7 @@ a task or milestone finishes. Newest entries first.
 - T145 in progress (2026-12-23): three realistic Dwarf Infantry options (A veteran, B forge guard, C clansman), each with game-camera views, are in Hub review. The owner picks one; then the full-detail concept, then 3D. New rule: always three options first; Claude may run `codex exec` for images only.
 - T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation and three presets, plus a test scene. Waiting for the owner to pick a camera.
 - T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.
+- T141 complete (2026-12-23). Dwarf Infantry has four more attacks (AttackDiagonal, AttackBackhand, AttackLeap, AttackShieldBash; make_attack_variants.py), interchangeable with Attack: 29 frames, hit on 14, Idle start and end. clips.json lists them with weights in sets.melee; no engine draws from it yet. verify.py 265 checks. Hub versions wait for the owner's approval. The Unreal export (T134) needs the new actions.
 - T140 complete (2026-12-22). The unit art page shows a version waiting for review beside the approved one, in each slot and in Full unit, with the approve button under it; a newer hard_fail version stays in History.
 - T137 complete (2026-12-22). Dwarf Infantry holds its gear: haft inside the closed right hand in every action, shield on the bracer near the wrist, no gear through the body in Idle, Walk and Attack (make_hold.py, contact.py; verify.py 143 checks). New Hub versions wait for the owner's approval: assembled v003, assembled-t2 v002, rig v003, attack v003, attack-t2 v003, walk v003. T134 must export the model again.
 - T135 complete (2026-12-22). WBC2 reference sheet per unit (144, outside git), sprite shadow decoding fixed, Dwarf style guide in art/pipeline/styles/dwarves.md, method in art/pipeline/README.md, first character concepts (Dwarf Crossbow, Runelord, Dwarf Berserker). Style approved by the owner; Crossbow and Runelord redone as v002 with our own rune set; the three concepts are in the Hub in review (owner: merge concepts unapproved and continue). Next: other Dwarves in batches of 3-4.
@@ -77,6 +78,7 @@ a task or milestone finishes. Newest entries first.
 | Commit | What |
 |---|---|
 | T140 | Hub art shows the version waiting for review beside the approved one. |
+| T141 | Four more Dwarf Infantry attacks to mix in a fight. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |

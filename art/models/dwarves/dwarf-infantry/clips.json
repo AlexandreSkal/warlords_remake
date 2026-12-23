@@ -1,4 +1,21 @@
 {
   "Attack": {"frames": [1, 29], "fps": 24, "loop": false, "events": {"hit": 14},
-             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]}
+             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]},
+  "AttackDiagonal": {"frames": [1, 29], "fps": 24, "loop": false, "events": {"hit": 14},
+             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]},
+  "AttackBackhand": {"frames": [1, 29], "fps": 24, "loop": false, "events": {"hit": 14},
+             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]},
+  "AttackLeap": {"frames": [1, 29], "fps": 24, "loop": false, "events": {"hit": 14},
+             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]},
+  "AttackShieldBash": {"frames": [1, 29], "fps": 24, "loop": false, "events": {"hit": 14}, "striker": "shield",
+             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]},
+  "sets": {
+    "melee": [
+      {"clip": "Attack", "weight": 3},
+      {"clip": "AttackDiagonal", "weight": 3},
+      {"clip": "AttackBackhand", "weight": 2},
+      {"clip": "AttackLeap", "weight": 1},
+      {"clip": "AttackShieldBash", "weight": 1}
+    ]
+  }
 }

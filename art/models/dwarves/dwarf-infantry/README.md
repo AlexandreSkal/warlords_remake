@@ -13,7 +13,8 @@ Game camera view: [previews/tiers-rts.png](previews/tiers-rts.png).
 Attack per tier: [attack-tier1.mp4](previews/attack-tier1.mp4),
 [attack-tier2.mp4](previews/attack-tier2.mp4); key frames
 [attack-sheet.png](previews/attack-sheet.png); Idle → Attack → Attack → Idle
-[chain-tier1.mp4](previews/chain-tier1.mp4).
+[chain-tier1.mp4](previews/chain-tier1.mp4). All five attacks in a row:
+[mix-tier1.mp4](previews/mix-tier1.mp4).
 
 ## Contents
 
@@ -30,6 +31,7 @@ Actions (24 fps, in place, feet on the floor):
 |---|---|---|
 | `Walk` | 1–57 | Tripo preset `walk`, travel removed. The preset sways about 20 cm side to side. |
 | `Attack` | 1–29 | One-handed axe chop keyed by `make_attack.py` (T132), hit on frame 14. Timing and events in `clips.json`. |
+| `AttackDiagonal`, `AttackBackhand`, `AttackLeap`, `AttackShieldBash` | 1–29 | Attack variants keyed by `make_attack_variants.py` (T141), hit on frame 14. |
 | `Idle` | 1–369 | Tripo preset `idle`, with a weight shift in the middle. |
 | `AttackSlash` | 1–159 | Tripo preset `slash` (the T130 Attack), kept as reference. 6.6 s, both arms rise. |
 | `AttackTripo` | 1–48 | T132 take b, Tripo `text_to_motion`. Rejected (see below); kept for comparison. |
@@ -121,13 +123,51 @@ Takes compared:
   turn and the axe swings twice; it does not start or end in the Idle
   pose. Sheet: [attacktripo-sheet.png](previews/attacktripo-sheet.png).
 
+## Attack variants (T141)
+
+Four more attacks to mix with `Attack` so a long fight does not repeat one
+chop. All five have the same length (29 frames) and hit frame (14) and start
+and end on Idle frame 1, so any order plays without a pop and the choice
+never changes combat timing.
+
+| Clip | Body | Weapon | Weight |
+|---|---|---|---|
+| `Attack` | feet planted, slight twist | overhead chop | 3 |
+| `AttackDiagonal` | step forward, shoulders turn right to left | high right to low left | 3 |
+| `AttackBackhand` | coils to the left, uncoils to the right | sweep out to the right | 2 |
+| `AttackLeap` | crouch, hop forward, land low | axe raised in the air, slam on landing | 1 |
+| `AttackShieldBash` | step in behind the shield | shield punch, axe held back | 1 |
+
+`clips.json` lists them in `sets.melee` with these weights. The game does not
+draw from the set yet.
+
+`make_attack_variants.py` keys every frame. `CLIPS` holds the key poses
+(pelvis, hips, chest, each hand from its shoulder, haft and blade direction,
+elbow side) and `STEPS` the footsteps; two-bone IK solves arms and legs. To
+change a motion edit those tables and run:
+
+```sh
+blender -b dwarf-infantry.blend --python-exit-code 1 -P make_attack_variants.py -- --save
+blender -b dwarf-infantry.blend --python-exit-code 1 -P verify.py
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews sheet AttackLeap
+```
+
+If the elbow flips when the hand passes near the shoulder, move the hand
+further out and give `pole_r` on the keys before and after.
+
+Contact sheets: [diagonal](previews/attackdiagonal-sheet.png),
+[backhand](previews/attackbackhand-sheet.png),
+[leap](previews/attackleap-sheet.png),
+[shield bash](previews/attackshieldbash-sheet.png). One video per clip and tier in
+`previews/`.
+
 ## Checks
 
 ```sh
 blender -b dwarf-infantry.blend --python-exit-code 1 -P verify.py
 ```
 
-143 checks: rig and body present, skinned, 1.35 m, facing −Y, on the floor;
+265 checks: rig and body present, skinned, 1.35 m, facing −Y, on the floor;
 each socket on its bone; each gear piece on its socket with an identity
 transform, no keys, pivot inside the piece, at most 4000 triangles; every
 tier combination shows exactly one piece per socket; swapping 1 → 2 → 1
@@ -142,7 +182,11 @@ lies against the palm, each finger and the thumb close around it, the hand
 pose is the same in every action, the shield centre is near the wrist and its
 back on the bracer, and axe and shield stay out of the body and of each other
 in Idle, Walk and Attack (sampled frames, gear vertices; the holding arm is
-left out of that check).
+left out of that check). The variants (T141): same frames and hit as Attack,
+fastest near the hit, reach at the hit, the blade leads the cut, the wrist bends
+at most 65°, planted feet do not slide, first and last frames equal Idle
+frame 1, no joint turns more than 32° per frame outside the strike (75° in it),
+and any two attacks follow paths at least 15 cm apart.
 
 ## Rebuild
 
@@ -155,6 +199,10 @@ blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews stills Idle
 blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews clips Attack
 blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews sheet Attack,AttackTripo
 blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews chain
+V=AttackDiagonal,AttackBackhand,AttackLeap,AttackShieldBash
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews clips $V
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews sheet $V
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews chain Attack,$V   # mix-tier1.mp4
 ```
 
 Give `render_tiers.py` an absolute output folder.
@@ -162,7 +210,7 @@ Give `render_tiers.py` an absolute output folder.
 `build_assembly.py` turns the rig to −Y, scales it, removes walk travel,
 lifts each clip to the floor, orients and decimates the gear, closes the
 right hand on the axe and seats the shield (`make_hold.py`), keys Attack
-(`make_attack.py`), fits each helmet over the cranium (ray test), makes gear materials
+(`make_attack.py`) and its variants (`make_attack_variants.py`), fits each helmet over the cranium (ray test), makes gear materials
 double-sided and opaque, shrinks textures to 1K JPEG and packs them.
 Socket and pivot rules: `art/pipeline/README.md`, "Sockets and gear tiers".
 
@@ -194,8 +242,7 @@ approved both before the 3D runs.
 
 ## Known limits and next steps
 
-- Attack is a single vertical chop. Variations (a diagonal or a
-  backhand) would break repetition in long fights.
+- The engine must draw the clip from `sets.melee`; nothing does yet.
 - The left hand hangs open beside the shield: there is no strap or handle to
   hold on the shield model.
 - `AttackSlash` and `AttackTripo` are kept for reference only; they have the

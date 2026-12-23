@@ -231,6 +231,13 @@ action. Engine-neutral, frames counted as in Blender:
 - Melee attacks start and end on the Idle frame 1 pose, so Idle → Attack →
   Attack → Idle has no pop. RTS timing: 1.0–1.4 s, wind-up about 40 %,
   strike 3 frames, hit near the middle.
+- `sets` (reserved name, not an action; T141): named lists of
+  `{"clip", "weight"}` that the engine draws from by weight. Every clip of a
+  set has the same frames and `hit`, and starts and ends on Idle frame 1, so
+  the draw is visual only and never changes combat timing. Avoid playing
+  the same clip twice in a row.
+- `striker` (optional): `shield` when the shield lands the hit instead of the
+  weapon, for the impact sound and effect.
 - Generated motion (Tripo `text_to_motion`) is a starting take only: in
   T132 it spun the body and widened the stance. Hand-keying from the Idle
   pose by script was faster to get right.
