@@ -1920,6 +1920,114 @@
           }
         }
       ]
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:27:10.414Z",
+          "author": "codex",
+          "note": "Option D, bare head: hair knot, mail, one iron shoulder; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4677506,
+              "sha256": "f65f5b0767c64fe990e85766ee924b3119320d19a102dcd400ba57664f6907b7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Bare head\". No hat, no helmet: greying brown hair pulled back in a short knot, temples shaved. Rust-stained mail shirt to mid-thigh over a padded jacket, leather belt, one simple iron shoulder plate on the axe side, leather bracers, wrapped lower legs, worn boots. About 5.5 heads tall."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. From above it reads as a human, not a dwarf; team blue almost gone"
+          }
+        }
+      ]
+    },
+    "concept/option-e": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:27:10.973Z",
+          "author": "codex",
+          "note": "Option E, sheepskin hat of C: leather coat, mail sleeves; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4258202,
+              "sha256": "7201ff46469a14f57d0fa596167c8d951e290b8efbf307e182e1af264defc625"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Sheepskin hat\". The round dark sheepskin hat of image 2, small, matted, pulled low over the brow, face still visible. Short fur collar, long hard leather coat split for walking, mail only on the arms, wide belt, wool leg wraps. No plate armour. About 5.5 heads tall."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Best dwarf silhouette; team blue still weak in battle; torn edges need simplifying for 3D"
+          }
+        }
+      ]
+    },
+    "concept/option-f": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:27:11.590Z",
+          "author": "codex",
+          "note": "Option F, old soldier: bald, leather breastplate, torn blue scarf; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4863237,
+              "sha256": "bcdb197943394412f69adabeb7dfff71f6ae1ec4320de3173cb71e8d63dcb83d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Old soldier\". Bald, bare head, scarred scalp, thick dark grey-brown beard. The leanest and tallest: about 6 heads tall, long arms, ropey muscle. Dark boiled leather breastplate over mail, dented iron forearm guards, blue cloth wound around neck and one shoulder like a scarf with a torn tail down the back."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Close to 6 heads, reads as a human from above; team blue weak"
+          }
+        }
+      ]
     }
   }
 }

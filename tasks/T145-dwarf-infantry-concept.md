@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Choose the detail level of the Veteran (detailed, rts, lowpoly or between).
+owner_action: Choose option D, E or F in the Hub.
 ---
 
 ## Goal
@@ -52,7 +52,9 @@ no 3D until the owner closes the concept.
 - [x] Three clearly different, realistic options (A, B, C) made by Codex,
       each with the front and the two game views.
 - [x] Owner chose option A, the Veteran, with a smaller hat and fuller beard.
-- [ ] Owner chooses the detail level.
+- [x] Options D, E and F: natural proportions, worn gear, dark palette, each
+      with a battle scene at the game angle.
+- [ ] Owner chooses D, E or F.
 - [ ] Full size version: 2048 px, white background, 70-90 % fill.
 - [ ] Style guide row for the Dwarf Infantry updated to the approved design.
 
@@ -112,3 +114,17 @@ no 3D until the owner closes the concept.
 - The current model has 25,227 triangles with gear; the guide's target for
   infantry is 3,000-6,000. Fewer triangles do not remove texture noise: the
   concept and the texture must be simple too.
+- Owner (2026-12-23) on `option-a1` to `a3`: still cartoonish and too squat,
+  the beard is too big. Use the beard of option C, and its hat or no hat,
+  since this is a starting unit. Look for a grown-up war RTS feel, as in
+  War for Westeros and Battle for Middle-earth II.
+- What makes it look like a toy: 4.5 heads or fewer, round even volumes,
+  clean bright steel and blue, stiff front pose, flat light on white. The
+  film Gimli was a tall actor shot at a smaller scale: a strong man's body
+  made shorter, not squashed. Battle for Middle-earth II portraits: brown,
+  dark iron, leather, hard faces, almost no bright colour.
+- Options D (bare head), E (sheepskin hat) and F (bald, 6 heads): the toy
+  look is gone. At game size D and F read as humans; E keeps the dwarf
+  outline. In all three the team blue is too weak for an RTS.
+- Proposal: E, slightly wider with shorter legs, and a clearer blue shoulder
+  cloth. Then update the style guide (proportions, palette, team colour).
