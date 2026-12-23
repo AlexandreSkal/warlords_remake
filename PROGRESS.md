@@ -11,6 +11,7 @@ a task or milestone finishes. Newest entries first.
 - T145 in review (2026-12-23): the owner chose the dwarf with the sheepskin hat. `concept/character` v005 (master front without gear, 2048 px) and `concept/option-e1` v002 (game views, axe and shield, battle) wait for approval in the Hub. On hold: no 3D until the owner confirms the light-model rules (Tripo and Blender) and the Hub organisation from two other chats. Then: Dwarf style guide update, separate pieces, 3D. Always three options first; Claude may run `codex exec` for images only.
 - T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation and three presets, plus a test scene. Waiting for the owner to pick a camera.
 - T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.
+- T152 complete (2026-12-23). The owner approved Dwarf Infantry concept/character v005. Its axe and shield are concept/axe v002, concept/shield v002 and views/shield v002 (front, back), in Hub review. Helmet, tier-2 gear and all 3D still follow the old look.
 - T150 complete (2026-12-23): Full unit is a summary (WBC2, concept, assembled 3D, each with its in-game picture), every whole-unit concept shares one card, the T-pose moved to Views, D/E/F/E1 split in sheet and in-game (character v004 and v005 show the E1 scene), body model has a GLB (v004), assembled v003 has a 38-degree shot and film from Unreal (art/pipeline/tools/ue_in_game_shot.py).
 - T149 complete (2026-12-23). Art cards show one short line; everything else recorded is behind Details.
 - T148 complete (2026-12-23). Genealogy canvas at /production/art/<race>/<unit>/tree: version cards joined by what each was made from, with approve, request and delete; replaces the History list. Versions record `sources` (`art-cli.js add --from`, `link`; rule in content/AGENTS.md); Dwarf Infantry and Skeleton are filled in. Next, when the owner asks: step 2 branch from a card with a request, step 3 combine parts of different branches.
@@ -87,6 +88,7 @@ a task or milestone finishes. Newest entries first.
 | T148 | Genealogy canvas for unit art in the Hub. |
 | T149 | One short line on Hub art cards, the rest behind Details. |
 | T150 | One concept card, a summary and in-game pictures on the Hub art page. |
+| T152 | New Dwarf Infantry axe and shield concepts from the approved character. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |

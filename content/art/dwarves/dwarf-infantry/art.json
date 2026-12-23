@@ -35,7 +35,7 @@
     },
     "concept/axe": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -58,6 +58,34 @@
             "result": "pass",
             "reason": "isolated piece on plain background"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:06:28.665Z",
+          "author": "claude",
+          "note": "Broad bearded axe of the approved concept, worn iron and plain wood (T152)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-axe.png",
+              "kind": "image",
+              "store": "content",
+              "size": 606716,
+              "sha256": "e242109be5337a3eb2b6c6159324381ec84b7299a0f5cbb706c13e107ff0ca82"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "gear.png of concept/option-e1 v003",
+            "settings": "cut out and enlarged 2.3x to 2048 px, nothing redrawn"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the concept; enlarged, so fine detail is soft. Only the front exists"
+          },
+          "sources": [
+            "concept/option-e1@v003"
+          ]
         }
       ]
     },
@@ -91,7 +119,7 @@
     },
     "concept/shield": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -114,6 +142,34 @@
             "result": "pass",
             "reason": "isolated piece on plain background"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:06:28.710Z",
+          "author": "claude",
+          "note": "Tall blue shield of the approved concept, black anvil and chipped paint (T152)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2525348,
+              "sha256": "b301cc5195b699a1987b72f12ee25beb5848475d9f9b8f4721719f1e4e2df710"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "gear.png of concept/option-e1 v003",
+            "settings": "cut out and enlarged 1.7x to 2048 px, nothing redrawn"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches the concept, anvil fully visible; enlarged from a smaller picture"
+          },
+          "sources": [
+            "concept/option-e1@v003"
+          ]
         }
       ]
     },
@@ -1363,8 +1419,8 @@
       ]
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2056,6 +2112,42 @@
           },
           "sources": [
             "model/shield@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:06:28.757Z",
+          "author": "claude",
+          "note": "New shield, front and back with forearm strap and grip; sides not drawn yet (T152)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2525348,
+              "sha256": "b301cc5195b699a1987b72f12ee25beb5848475d9f9b8f4721719f1e4e2df710"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2354983,
+              "sha256": "d29976ba5a41df5eb5a908aac42357596d936af0c5d3d667e380626e26307cc8"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "gear.png of concept/option-e1 v003",
+            "settings": "cut out and enlarged 1.7x to 2048 px, nothing redrawn"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Left and right are missing; needed before any 3D"
+          },
+          "sources": [
+            "concept/shield@v002",
+            "concept/option-e1@v003"
           ]
         }
       ]
