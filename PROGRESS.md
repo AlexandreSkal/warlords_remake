@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - T128 complete (2026-12-22). Unit art standard concept → Tripo → Blender → Unreal in art/pipeline/README.md; Dwarf Infantry pilot (T-pose body, separate axe, helmet, shield; Smart Mesh P2 quads; UE5-named rig; walk clip) in art/pipeline/pilot-dwarf-infantry.md. Heavy Tripo files stay outside git in ~/Projects/warlords-media/ (owner: not versioned). Next: T129 Hub art versions.
+- T129 complete (2026-12-22). Hub art pipeline at /production/art: per-unit slots (concept, views, model, rig, animation) with immutable versions, approve pointer, verdicts, requests, history and compare; manifests in content/art/, heavy files in ~/Projects/warlords-media/art/; agents use hub/server/art-cli.js. Dwarf Infantry and Skeleton imported. Open: requests do not create feedback items yet; model compare has no shared camera. Next: T130 Dwarf Infantry gear on sockets.
 
 - T127 complete. Forest Tower Tripo inputs and source guidance are in art/concepts/forest-tower/tripo/. Four matched views verified locally. Tripo generation remains untested.
 
@@ -61,6 +62,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T129 | Hub art pipeline per unit with versions, verdicts, requests, compare; art-cli; Dwarf Infantry and Skeleton imported. |
 | T128 | Unit art standard for Tripo/Blender/UE5 with sources; Dwarf Infantry pilot in Tripo (9 runs), Blender preview tools. |
 | T096 | Mage mana (40, regained 1/s), Ring of Fire, Resist Fire, Hand of Ice, Drain Mana on Q and Z; Black Mage kill mana; Sirian death blast. Cure left out. |
 | T094 | Common temples: four neutral temples converted like mines, Archon, Dragon, Daemon and four Elementals for any race, ruins return after 240 s, red converts and trains there. |

@@ -1,0 +1,442 @@
+// Unit art pipeline: versioned concept, views, model, rig and animation slots (T129).
+// Manifests live in content/art/<race>/<unit>/art.json. Images are stored next to
+// them in content; videos, models and other large files go to the media root,
+// which stays outside git (owner, 2026-12-22). Versions are never overwritten:
+// approving moves a pointer and a request records a note for the next version.
+import { createHash, randomUUID } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { link, lstat, mkdir, open, readdir, readFile, realpath, stat, unlink } from 'node:fs/promises';
+import { extname, join, sep } from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { writeJson } from './files.js';
+
+export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
+export const statuses = ['wip', 'review', 'approved', 'retake'];
+export const verdicts = ['pass', 'soft_fail', 'hard_fail'];
+const kinds = {
+  image: ['png', 'jpg', 'jpeg', 'webp'],
+  video: ['mp4', 'webm'],
+  model: ['glb'],
+  file: ['fbx', 'blend', 'obj', 'zip', 'pdf', 'json', 'txt', 'md'],
+};
+const types = {
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp',
+  mp4: 'video/mp4', webm: 'video/webm', glb: 'model/gltf-binary',
+};
+const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const versionPattern = /^v\d{3,}$/;
+const filePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/;
+const manifestName = 'art.json';
+const textLimit = 4000;
+
+const fail = (status, message) => Object.assign(new Error(message), { status });
+
+function extension(name) {
+  return extname(name).slice(1).toLowerCase();
+}
+
+export function fileKind(name) {
+  const ext = extension(name);
+  return Object.keys(kinds).find(kind => kinds[kind].includes(ext)) ?? null;
+}
+
+function checkId(value, label) {
+  if (typeof value !== 'string' || !idPattern.test(value) || value.length > 80) throw fail(400, 'Invalid ' + label + '.');
+}
+
+function checkSlot({ race, unit, stage, slot }) {
+  checkId(race, 'race');
+  checkId(unit, 'unit');
+  if (!stages.includes(stage)) throw fail(400, 'Unknown stage. Use ' + stages.join(', ') + '.');
+  checkId(slot, 'slot');
+}
+
+function text(value, label, { required = false } = {}) {
+  if (value === undefined || value === null || value === '') {
+    if (required) throw fail(400, 'Provide a ' + label + '.');
+    return '';
+  }
+  if (typeof value !== 'string' || value.length > textLimit) throw fail(400, 'Invalid ' + label + '.');
+  return value.trim();
+}
+
+function checkVerdict(verdict) {
+  if (verdict === undefined || verdict === null) return null;
+  if (typeof verdict !== 'object' || !verdicts.includes(verdict.result)) {
+    throw fail(400, 'Verdict must be one of ' + verdicts.join(', ') + '.');
+  }
+  return { result: verdict.result, reason: text(verdict.reason, 'verdict reason') };
+}
+
+function checkTool(tool) {
+  if (tool === undefined || tool === null) return null;
+  if (typeof tool !== 'object' || Array.isArray(tool) || JSON.stringify(tool).length > textLimit) {
+    throw fail(400, 'Invalid tool data.');
+  }
+  return tool;
+}
+
+export function validateArt(art) {
+  const errors = [];
+  if (!art || typeof art !== 'object' || art.format !== 'warlords-art' || art.version !== 1) {
+    return ['format must be warlords-art version 1'];
+  }
+  for (const field of ['race', 'unit']) if (!idPattern.test(art[field] ?? '')) errors.push(field + ' is not a valid id');
+  if (typeof art.name !== 'string' || !art.name) errors.push('name is required');
+  if (!art.slots || typeof art.slots !== 'object' || Array.isArray(art.slots)) return [...errors, 'slots must be an object'];
+  for (const [key, slot] of Object.entries(art.slots)) {
+    const [stage, name, extra] = key.split('/');
+    if (!stages.includes(stage) || !idPattern.test(name ?? '') || extra !== undefined) errors.push(key + ': unknown stage or slot name');
+    if (!slot || typeof slot !== 'object') {
+      errors.push(key + ': slot must be an object');
+      continue;
+    }
+    if (!statuses.includes(slot.status)) errors.push(key + ': status must be one of ' + statuses.join(', '));
+    if (!Array.isArray(slot.versions) || !Array.isArray(slot.requests)) {
+      errors.push(key + ': versions and requests must be arrays');
+      continue;
+    }
+    const ids = slot.versions.map(version => version?.id);
+    if (ids.some(id => !versionPattern.test(id ?? '')) || new Set(ids).size !== ids.length) errors.push(key + ': version ids must be unique vNNN');
+    if (slot.approved !== null && !ids.includes(slot.approved)) errors.push(key + ': approved version ' + slot.approved + ' does not exist');
+    for (const version of slot.versions) {
+      if (!Array.isArray(version?.files) || version.files.some(file => !filePattern.test(file?.name ?? '') || !fileKind(file.name))) {
+        errors.push(key + ' ' + version?.id + ': invalid files');
+      }
+      if (version?.verdict && !verdicts.includes(version.verdict.result)) errors.push(key + ' ' + version.id + ': invalid verdict');
+    }
+  }
+  return errors;
+}
+
+// Resolve <root>/art/<race>/<unit> and refuse any symlink on the way.
+async function unitDirectory(root, race, unit, { create = false } = {}) {
+  const base = await realpath(root).catch(error => {
+    if (error.code === 'ENOENT' && create) return mkdir(root, { recursive: true }).then(() => realpath(root));
+    throw error;
+  });
+  let current = base;
+  for (const part of ['art', race, unit]) {
+    current = join(current, part);
+    const info = await lstat(current).catch(error => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    });
+    if (info?.isSymbolicLink() || (info && !info.isDirectory())) throw fail(400, 'Art folder is not a plain directory.');
+    if (!info) {
+      if (!create) return null;
+      await mkdir(current);
+    }
+  }
+  return current;
+}
+
+async function readManifest(directory) {
+  let source;
+  try {
+    source = await readFile(join(directory, manifestName), 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+  let art;
+  try {
+    art = JSON.parse(source);
+  } catch {
+    throw fail(500, 'Art manifest is not valid JSON.');
+  }
+  const errors = validateArt(art);
+  if (errors.length) throw fail(500, 'Invalid art manifest: ' + errors.join('; '));
+  return art;
+}
+
+export async function readArt(content, { race, unit }) {
+  checkId(race, 'race');
+  checkId(unit, 'unit');
+  const directory = await unitDirectory(content, race, unit);
+  return directory && readManifest(directory);
+}
+
+// One write at a time per process keeps version numbers unique.
+let queue = Promise.resolve();
+function serialized(task) {
+  const run = queue.then(task);
+  queue = run.catch(() => {});
+  return run;
+}
+
+export async function createArt(content, { race, unit, name }) {
+  checkId(race, 'race');
+  checkId(unit, 'unit');
+  const title = text(name, 'name', { required: true });
+  if (title.length > 120) throw fail(400, 'Invalid name.');
+  return serialized(async () => {
+    const directory = await unitDirectory(content, race, unit, { create: true });
+    if (await readManifest(directory)) throw fail(409, 'Art for this unit already exists.');
+    const art = { format: 'warlords-art', version: 1, race, unit, name: title, slots: {} };
+    await writeJson(directory, manifestName, art);
+    return art;
+  });
+}
+
+async function updateSlot(content, input, change) {
+  checkSlot(input);
+  return await serialized(async () => {
+    const directory = await unitDirectory(content, input.race, input.unit);
+    const art = directory && await readManifest(directory);
+    if (!art) throw fail(404, 'No art for this unit. Create it first.');
+    const key = input.stage + '/' + input.slot;
+    const slot = art.slots[key] ?? { approved: null, status: 'wip', requests: [], versions: [] };
+    await change(slot, { directory });
+    art.slots[key] = slot;
+    await writeJson(directory, manifestName, art);
+    return art;
+  });
+}
+
+async function writeExclusive(directory, name, data) {
+  await mkdir(directory, { recursive: true });
+  const target = join(directory, name);
+  const temporary = join(directory, '.upload-' + randomUUID());
+  const hash = createHash('sha256');
+  let size = 0;
+  const handle = await open(temporary, 'wx');
+  try {
+    const source = Buffer.isBuffer(data) ? [data] : data;
+    await pipeline(source, async function* (chunks) {
+      for await (const chunk of chunks) {
+        size += chunk.length;
+        hash.update(chunk);
+        yield chunk;
+      }
+    }, handle.createWriteStream());
+    // link() fails when the target exists, so a file is never replaced.
+    await link(temporary, target).catch(error => {
+      if (error.code === 'EEXIST') throw fail(409, 'A file with this name already exists in this version.');
+      throw error;
+    });
+  } finally {
+    await handle.close().catch(() => {});
+    await unlink(temporary).catch(() => {});
+  }
+  return { size, sha256: hash.digest('hex') };
+}
+
+export async function addFile({ content, media }, input) {
+  const { name, data, version } = input;
+  if (typeof name !== 'string' || !filePattern.test(name) || !fileKind(name)) {
+    throw fail(400, 'Invalid file name or type. Allowed: ' + Object.values(kinds).flat().join(', ') + '.');
+  }
+  if (version !== undefined && version !== null && version !== '' && !versionPattern.test(version)) throw fail(400, 'Invalid version.');
+  const note = text(input.note, 'note');
+  const author = text(input.author, 'author') || 'owner';
+  const basedOn = input.basedOn ? input.basedOn : null;
+  if (basedOn !== null && !versionPattern.test(basedOn)) throw fail(400, 'Invalid base version.');
+  const verdict = checkVerdict(input.verdict);
+  const tool = checkTool(input.tool);
+  const kind = fileKind(name);
+  const store = kind === 'image' ? 'content' : 'media';
+  return updateSlot(content, input, async slot => {
+    let target;
+    if (version) {
+      target = slot.versions.find(entry => entry.id === version);
+      if (!target) throw fail(404, 'Version not found.');
+      if (target !== slot.versions.at(-1) || slot.approved === version) {
+        throw fail(409, 'Only the latest unapproved version can receive files.');
+      }
+      if (target.files.some(file => file.name === name)) throw fail(409, 'A file with this name already exists in this version.');
+    } else {
+      const next = Math.max(0, ...slot.versions.map(entry => Number(entry.id.slice(1)))) + 1;
+      target = {
+        id: 'v' + String(next).padStart(3, '0'), created: new Date().toISOString(), author, note,
+        basedOn, files: [], tool, verdict,
+      };
+    }
+    const root = store === 'content' ? content : media;
+    const directory = await unitDirectory(root, input.race, input.unit, { create: true });
+    const folder = join(directory, input.stage, input.slot, target.id);
+    const { size, sha256 } = await writeExclusive(folder, name, data);
+    target.files.push({ name, kind, store, size, sha256 });
+    if (!version) {
+      slot.versions.push(target);
+      slot.status = 'review';
+      for (const request of slot.requests) if (!request.closedBy) request.closedBy = target.id;
+    }
+  });
+}
+
+export async function approveVersion(content, input) {
+  if (!versionPattern.test(input.version ?? '')) throw fail(400, 'Invalid version.');
+  return updateSlot(content, input, async slot => {
+    const target = slot.versions.find(entry => entry.id === input.version);
+    if (!target) throw fail(404, 'Version not found.');
+    if (target.verdict?.result === 'hard_fail') throw fail(409, 'A version with a hard failure cannot be approved.');
+    slot.approved = target.id;
+    slot.status = 'approved';
+  });
+}
+
+export async function requestVersion(content, input) {
+  const note = text(input.note, 'note', { required: true });
+  const from = input.from || null;
+  if (from !== null && !versionPattern.test(from)) throw fail(400, 'Invalid base version.');
+  return updateSlot(content, input, async slot => {
+    if (from && !slot.versions.some(entry => entry.id === from)) throw fail(404, 'Version not found.');
+    const id = 'r' + String(slot.requests.length + 1).padStart(3, '0');
+    slot.requests.push({ id, created: new Date().toISOString(), note, from, closedBy: null });
+    slot.status = 'retake';
+  });
+}
+
+export function mediaUrl(art, stage, slot, version, file) {
+  return '/art-media/' + [art.race, art.unit, stage, slot, version, file].map(encodeURIComponent).join('/');
+}
+
+export async function listArt(content) {
+  const base = join(await realpath(content), 'art');
+  const races = await readdir(base, { withFileTypes: true }).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  const entries = [];
+  for (const race of races.filter(entry => entry.isDirectory() && idPattern.test(entry.name))) {
+    const units = await readdir(join(base, race.name), { withFileTypes: true });
+    for (const unit of units.filter(entry => entry.isDirectory() && idPattern.test(entry.name))) {
+      let art;
+      try {
+        art = await readArt(content, { race: race.name, unit: unit.name });
+      } catch (error) {
+        entries.push({ race: race.name, unit: unit.name, name: unit.name, error: error.message });
+        continue;
+      }
+      if (!art) continue;
+      const summary = Object.fromEntries(stages.map(stage => [stage, { slots: 0, approved: 0 }]));
+      let openRequests = 0;
+      let cover = null;
+      for (const [key, slot] of Object.entries(art.slots)) {
+        const [stage, name] = key.split('/');
+        summary[stage].slots += 1;
+        if (slot.approved) summary[stage].approved += 1;
+        openRequests += slot.requests.filter(request => !request.closedBy).length;
+        const version = slot.versions.find(entry => entry.id === slot.approved);
+        const image = version?.files.find(file => file.kind === 'image');
+        const rank = name === 'character' ? 0 : name === 'body' ? 1 : 2;
+        if (stage === 'concept' && image && (!cover || rank < cover.rank)) {
+          cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name) };
+        }
+      }
+      entries.push({ race: art.race, unit: art.unit, name: art.name, stages: summary, openRequests, cover: cover?.url ?? null });
+    }
+  }
+  return entries.sort((a, b) => a.race.localeCompare(b.race) || a.unit.localeCompare(b.unit));
+}
+
+async function serveMedia(request, response, pathname, { content, media, json }) {
+  const parts = pathname.slice('/art-media/'.length).split('/').map(part => {
+    try { return decodeURIComponent(part); } catch { return ''; }
+  });
+  const notFound = () => json(response, 404, { error: 'Art file not found' });
+  if (parts.length !== 6) return notFound();
+  const [race, unit, stage, slot, version, name] = parts;
+  if (!idPattern.test(race) || !idPattern.test(unit) || !stages.includes(stage) || !idPattern.test(slot) ||
+      !versionPattern.test(version) || !filePattern.test(name) || !fileKind(name)) return notFound();
+  const root = fileKind(name) === 'image' ? content : media;
+  let file;
+  try {
+    const directory = await unitDirectory(root, race, unit);
+    if (!directory) return notFound();
+    const expected = join(directory, stage, slot, version, name);
+    file = await realpath(expected);
+    if (file !== expected || !file.startsWith(directory + sep)) return notFound();
+  } catch (error) {
+    if (['ENOENT', 'ENOTDIR'].includes(error.code) || error.status === 400) return notFound();
+    throw error;
+  }
+  const { size } = await stat(file);
+  const ext = extension(name);
+  const headers = {
+    'Content-Type': types[ext] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff',
+    'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache',
+  };
+  if (!types[ext]) headers['Content-Disposition'] = 'attachment; filename="' + name + '"';
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers?.range ?? '');
+  let start = 0;
+  let end = size - 1;
+  let status = 200;
+  if (range && (range[1] || range[2])) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start > end || start >= size) {
+      response.writeHead(416, { 'Content-Range': 'bytes */' + size });
+      return response.end();
+    }
+    status = 206;
+    headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size;
+  }
+  headers['Content-Length'] = String(end - start + 1);
+  response.writeHead(status, headers);
+  if (request.method === 'HEAD' || size === 0) return response.end();
+  for await (const chunk of createReadStream(file, { start, end })) response.write(chunk);
+  response.end();
+}
+
+function limited(request, maxUpload) {
+  const declared = Number(request.headers?.['content-length']);
+  if (Number.isFinite(declared) && declared > maxUpload) throw fail(413, 'File is too large.');
+  let size = 0;
+  return (async function* () {
+    for await (const chunk of request) {
+      size += chunk.length;
+      if (size > maxUpload) throw fail(413, 'File is too large.');
+      yield chunk;
+    }
+  })();
+}
+
+export async function artRoute(request, response, pathname, searchParams, { body, json, content, media, maxUpload }) {
+  if (pathname.startsWith('/art-media/') && ['GET', 'HEAD'].includes(request.method)) {
+    await serveMedia(request, response, pathname, { content, media, json });
+    return true;
+  }
+  if (pathname !== '/api/art' && !pathname.startsWith('/api/art/')) return false;
+  const parts = pathname === '/api/art' ? [] : pathname.slice('/api/art/'.length).split('/');
+  try {
+    if (request.method === 'GET' && parts.length === 0) {
+      json(response, 200, await listArt(content));
+    } else if (request.method === 'POST' && parts.length === 0) {
+      const input = await body(request);
+      json(response, 201, await createArt(content, input ?? {}));
+    } else if (request.method === 'GET' && parts.length === 2) {
+      const art = await readArt(content, { race: parts[0], unit: parts[1] });
+      if (art) json(response, 200, art);
+      else json(response, 404, { error: 'No art for this unit.' });
+    } else if (request.method === 'POST' && parts.length === 5) {
+      const [race, unit, stage, slot, action] = parts;
+      const target = { race, unit, stage, slot };
+      if (action === 'files') {
+        const verdict = searchParams.get('verdict');
+        const art = await addFile({ content, media }, {
+          ...target, name: searchParams.get('name'), version: searchParams.get('version'),
+          note: searchParams.get('note') ?? '', author: searchParams.get('author') ?? 'owner',
+          basedOn: searchParams.get('basedOn'),
+          verdict: verdict ? { result: verdict, reason: searchParams.get('reason') ?? '' } : null,
+          data: limited(request, maxUpload),
+        });
+        json(response, 201, art);
+      } else if (action === 'approve') {
+        json(response, 200, await approveVersion(content, { ...target, version: (await body(request))?.version }));
+      } else if (action === 'request') {
+        const input = await body(request) ?? {};
+        json(response, 200, await requestVersion(content, { ...target, note: input.note, from: input.from }));
+      } else {
+        json(response, 404, { error: 'Not found' });
+      }
+    } else {
+      json(response, 404, { error: 'Not found' });
+    }
+  } catch (error) {
+    if (!error.status) throw error;
+    json(response, error.status, { error: error.message });
+  }
+  return true;
+}

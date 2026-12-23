@@ -29,6 +29,7 @@ import { editablePath } from '../public/editable.js';
 import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
+import { artRoute } from './art.js';
 import { aoe2Sections, loadAoe2, loadAoe2Overview, loadAoe2Ui, serveAoe2Asset } from './aoe2.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
@@ -43,6 +44,9 @@ const modelRoot = join(content, 'models');
 const uiNotes = join(hub, '../reverse-engineering/notes/wbc2-ui.json');
 const aoe2UiNotes = join(hub, '../reverse-engineering/notes/aoe2-ui.json');
 const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
+// Art videos and models stay outside git (owner, 2026-12-22).
+const artMedia = resolve(process.env.HUB_ART_MEDIA_DIR || join(hub, '../../warlords-media'));
+const artMaxUpload = Number(process.env.HUB_ART_MAX_UPLOAD_MB || 1024) * 1024 * 1024;
 const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
@@ -175,7 +179,7 @@ const iconPaths = new Set((await readdir(join(publicRoot, 'icons'), { withFileTy
 const assets = new Map([
   ['/style.css', 'public/style.css'],
   ...['three.module.js', 'three.core.js'].map(name => ['/vendor/build/' + name, 'node_modules/three/build/' + name]),
-  ...['loaders/GLTFLoader.js', 'controls/OrbitControls.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js']
+  ...['loaders/GLTFLoader.js', 'controls/OrbitControls.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js', 'libs/meshopt_decoder.module.js']
     .map(name => ['/vendor/addons/' + name, 'node_modules/three/examples/jsm/' + name]),
 ]);
 
@@ -463,6 +467,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
   try {
     if (rejectUnlistedHost(request, response, json)) return;
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
+    if (await artRoute(request, response, pathname, searchParams, { body, json, content, media: artMedia, maxUpload: artMaxUpload })) return;
     if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;

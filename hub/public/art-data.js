@@ -1,0 +1,99 @@
+// Client helpers for the unit art pipeline (T129).
+import { button, el, link } from './dom.js';
+
+export const stages = [
+  ['concept', 'Concept'], ['views', 'Views'], ['model', 'Model'], ['rig', 'Rig'], ['animation', 'Animation'],
+];
+
+export const artUrl = (race, unit) => '/production/art/' + race + '/' + unit;
+
+export function mediaUrl(art, key, version, file) {
+  return '/art-media/' + [art.race, art.unit, ...key.split('/'), version, file].map(encodeURIComponent).join('/');
+}
+
+export async function loadArt(race, unit) {
+  const response = await fetch('/api/art/' + race + '/' + unit);
+  if (response.status === 404) return null;
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error || 'Could not load art.');
+  return data;
+}
+
+async function post(path, input) {
+  const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error || 'Request failed.');
+  return data;
+}
+
+export const createArt = input => post('/api/art', input);
+const slotPath = (art, key) => '/api/art/' + art.race + '/' + art.unit + '/' + key;
+export const approve = (art, key, version) => post(slotPath(art, key) + '/approve', { version });
+export const requestVersion = (art, key, note, from) => post(slotPath(art, key) + '/request', { note, from });
+
+export async function upload(art, key, file, { note = '', basedOn = '', version = '' } = {}) {
+  const query = new URLSearchParams({ name: file.name, note, author: 'owner' });
+  if (basedOn) query.set('basedOn', basedOn);
+  if (version) query.set('version', version);
+  const response = await fetch(slotPath(art, key) + '/files?' + query, {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file,
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error || 'Upload failed.');
+  return data;
+}
+
+const kindOrder = ['image', 'video', 'model', 'file'];
+export function primaryFile(version) {
+  return [...version.files].sort((a, b) => kindOrder.indexOf(a.kind) - kindOrder.indexOf(b.kind))[0] ?? null;
+}
+
+export function frameButtons(video, fps) {
+  const step = direction => {
+    video.pause();
+    const frame = Math.max(0, Math.round(video.currentTime * fps) + direction);
+    video.currentTime = frame / fps;
+  };
+  return [button('Previous frame', () => step(-1), { class: 'quiet' }), button('Next frame', () => step(1), { class: 'quiet' })];
+}
+
+// Renders the main file of a version: image, video, 3D model on demand, or download links.
+// A lazy three.js view: the model loads only when the owner asks for it.
+function modelViewer(url) {
+  const stage = el('div', { class: 'viewer art-viewer' });
+  const open = button('Open 3D view', async () => {
+    open.disabled = true;
+    try {
+      const { loadModel, mountModel } = await import('./viewer.js');
+      if (!mountModel(stage, await loadModel(url, { prefix: '/art-media/' }))) throw new Error('WebGL unavailable.');
+      open.remove();
+    } catch (error) {
+      stage.replaceChildren(el('p', { role: 'alert' }, error.message));
+    }
+  });
+  return [stage, open];
+}
+
+export function versionMedia(art, key, version, label) {
+  const file = primaryFile(version);
+  if (!file) return el('p', { class: 'empty' }, 'No files.');
+  const url = mediaUrl(art, key, version.id, file.name);
+  const others = version.files.filter(entry => entry !== file)
+    .map(entry => link(entry.name, mediaUrl(art, key, version.id, entry.name)));
+  const extras = others.length ? el('p', { class: 'art-files' }, 'Files: ', others.flatMap((item, index) => index ? [', ', item] : [item])) : null;
+  const model = version.files.find(entry => entry.kind === 'model');
+  const viewer = model && model !== file ? modelViewer(mediaUrl(art, key, version.id, model.name)) : [];
+  if (file.kind === 'image') {
+    return el('div', { class: 'art-media' }, el('img', { src: url, alt: label, loading: 'lazy' }), viewer, extras);
+  }
+  if (file.kind === 'video') {
+    const video = el('video', { src: url, controls: '', loop: '', muted: '', playsinline: '', preload: 'auto', 'aria-label': label });
+    video.muted = true;
+    return el('div', { class: 'art-media' }, video,
+      el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer, extras);
+  }
+  if (file.kind === 'model') {
+    return el('div', { class: 'art-media' }, modelViewer(url), el('p', {}, link('Download ' + file.name, url)), extras);
+  }
+  return el('div', { class: 'art-media' }, el('p', {}, link('Download ' + file.name, url)), extras);
+}

@@ -45,3 +45,23 @@ never clash with unit stats (`combat`, `speed`).
    reviews them uses the **Pending changes** page (`/production/changes`)
    and commits them. Hub Update runs never commit.
 7. Never put secrets, tokens or passwords in content files.
+
+## Unit art (`art/<race>/<unit>/art.json`)
+
+The art pipeline manifests (`warlords-art`, version 1) are written only by
+the Hub or by `node hub/server/art-cli.js`; never edit `art.json` by hand.
+Versions are immutable: add a new version, approve an older one to go back.
+
+- `art-cli.js create <race> <unit> <name>` starts a unit.
+- `art-cli.js add <race> <unit> <stage> <slot> <file> --author <you> --note
+  <why> [--based-on vNNN] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
+  --reason <text>]` adds a version; `--version vNNN` appends another file to
+  the latest unapproved version.
+- `art-cli.js request ... <note>` records a request; `approve ... vNNN` is
+  the owner's call unless the task says otherwise.
+- `art-cli.js validate` checks every manifest.
+
+Images stay in `content/art/`; videos, GLB, FBX and blend files go to the
+media folder outside git (`HUB_ART_MEDIA_DIR`, default
+`~/Projects/warlords-media/art/`). The standard for stages, slots and
+verdicts is `art/pipeline/README.md`.

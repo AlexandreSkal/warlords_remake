@@ -222,3 +222,38 @@ main figure { margin: 0; }
 .layout-region-card:focus { outline: 2px solid var(--accent); }
 .layout-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1rem; }
 .layout-shot { display: block; width: 100%; height: auto; }
+/* Unit art pipeline (T129). */
+.art-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .8rem; }
+.art-slot { border: 1px solid var(--border); border-radius: .45rem; padding: .8rem; display: grid; gap: .5rem; align-content: start; }
+.art-slot h3, .art-add h3 { margin: 0; }
+.art-media img, .art-media video, .compare-pair img, .compare-pair video, .wipe img {
+  display: block; width: 100%; max-height: 24rem; object-fit: contain; background: #d8d8d8; border-radius: .35rem;
+}
+.art-media .viewer { height: 20rem; }
+.art-version { margin: 0; font-weight: 600; }
+.art-details p, .art-waiting { margin: .25rem 0; }
+.art-tool { display: block; color: var(--muted); }
+.verdict-pass { color: #9fe0a8; }
+.verdict-soft_fail { color: var(--accent); }
+.verdict-hard_fail { color: #ffad9f; }
+.art-status-approved { border-color: #9fe0a8; color: #9fe0a8; }
+.art-status-retake { border-color: #ffad9f; color: #ffad9f; }
+.art-history { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.art-history li { display: flex; gap: .6rem; border-top: 1px solid var(--border); padding-top: .5rem; }
+.art-thumb { width: 4rem; height: 4rem; object-fit: contain; background: #d8d8d8; border-radius: .25rem; flex: none; }
+.art-requests { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.art-upload, .art-add, .art-request { display: grid; gap: .3rem; }
+.art-request[hidden] { display: none; }
+.art-upload-box summary { cursor: pointer; color: var(--muted); }
+.art-upload .edit-field, .art-add .edit-field { margin-bottom: .2rem; }
+.art-check { display: flex; align-items: center; gap: .3rem; }
+.art-cover { width: 4.5rem; height: 4.5rem; object-fit: contain; background: #d8d8d8; border-radius: .3rem; }
+.art-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.art-compare { width: min(90rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); }
+.compare-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .8rem; }
+.compare-pair figure { margin: 0; }
+.wipe { position: relative; }
+.wipe .wipe-top { position: absolute; inset: 0; height: 100%; }
+.compare-body input[type="range"] { width: 100%; }
+.art-version { margin: 0; font-size: 1rem; }
+.art-viewer:empty { display: none; }

@@ -1,17 +1,17 @@
 ---
 id: T129
 title: Hub art pipeline per unit with concept, gear, 3D and animation versions
-status: todo
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T129-hub-art-versions
 depends_on: [T128]
 area: [hub]
-scope: [hub/**, content/races/**/art/**, content/AGENTS.md, tasks/T129-hub-art-versions.md, PROGRESS.md, AGENTS.md]
+scope: [hub/**, content/art/**, content/AGENTS.md, tasks/T129-hub-art-versions.md, PROGRESS.md, AGENTS.md]
 validation: [unit, e2e]
 critics: [critic-ui, critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
 waiting_on:
 owner_action:
@@ -80,10 +80,47 @@ Proposed design (from T128 research; owner confirms open points):
 
 ## Acceptance checks
 
-- [ ] Tests first for the manifest validation and the routes.
-- [ ] e2e: view approved version, open history, compare two versions,
+- [x] Tests first for the manifest validation and the routes.
+- [x] e2e: view approved version, open history, compare two versions,
       upload a new version, approve it, request a new one.
 
 ## Implementer report
 
+Claude, 2026-12-22, manual session. Branch `claude/T129-hub-art-versions`.
+
+Changes from the proposed design:
+- Manifests live in `content/art/<race>/<unit>/art.json`, not under
+  `content/races/`, because dwarves and undead units are not in content
+  yet. One manifest per unit holds every slot and version (no separate
+  `version.json`); versions are append only and approving moves a pointer.
+- Owner decision (2026-12-22): heavy files outside git. Images stay in
+  `content/art/`; video, GLB, FBX and blend go to `~/Projects/warlords-media/art/`
+  (`HUB_ART_MEDIA_DIR`), referenced by name, size and sha256.
+- Verdicts from mr-mak-workspace: each version can carry
+  `pass | soft_fail | hard_fail` with a reason; hard_fail cannot be approved.
+- Requests are stored in `art.json` and counted on the overview; they do
+  not create a feedback item yet (requirement 7 partly done).
+- Model compare shows two viewers on demand, without a shared camera.
+- Upload is a file field, not drag and drop.
+
+Added: `hub/server/art.js` (API, storage, Range media route, symlink
+refusal, serialized writes, exclusive file creation), `hub/server/art-cli.js`,
+pages `/production/art` and `/production/art/<race>/<unit>`, the Art pipeline
+panel on unit pages, meshopt decoding in the viewer (CSP gains
+`wasm-unsafe-eval` for its WebAssembly).
+
+Pilot data imported with the CLI: Dwarf Infantry (4 concept slots, views,
+3 model versions of the body, gear models, rig, walk; shield model is
+soft_fail with an open request for a back view) and Skeleton (concept,
+views, Blender model, walk/attack/death).
+
+Checks: `npm test` 179/179, `npx playwright test` 146/146 (7 in
+`e2e/art.spec.js`), `art-cli.js validate` 2 units no problems, real data
+checked in a browser on a private port (pages, video, 3D view of the Tripo
+axe GLB, no console errors).
+
+No independent reviewer ran; the critics listed were not run.
+
 ## Review
+
+Owner approved the merge on 2026-12-22. No independent reviewer ran.

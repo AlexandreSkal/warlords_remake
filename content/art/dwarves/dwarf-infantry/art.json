@@ -1,0 +1,467 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-infantry",
+  "name": "Dwarf Infantry",
+  "slots": {
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:03.458Z",
+          "author": "claude",
+          "note": "T-pose body without gear (T128 pilot)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1907649,
+              "sha256": "910b1c91553ed0000b861a3c8f4460ff0cce2de4262cbe3f0e79645cff4da071"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "clean silhouette, open hands"
+          }
+        }
+      ]
+    },
+    "concept/axe": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:03.512Z",
+          "author": "claude",
+          "note": "Gear piece, strict front (T128 pilot)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-axe.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1155522,
+              "sha256": "bdfe4a9b00cc52458c7f648b2da63339192a1224fb7669a4c624ce5d8f66c276"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "isolated piece on plain background"
+          }
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:03.566Z",
+          "author": "claude",
+          "note": "Gear piece, strict front (T128 pilot)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2526484,
+              "sha256": "9755c355448a71da8e867fb8618431aed81761c739af34ae8ae492ec7fd915ff"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "isolated piece on plain background"
+          }
+        }
+      ]
+    },
+    "concept/shield": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:03.619Z",
+          "author": "claude",
+          "note": "Gear piece, strict front (T128 pilot)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4727263,
+              "sha256": "1b28b2b34ed84130965e79002b2b06673dd5064086e8260b4780b7c2cb976220"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "isolated piece on plain background"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:03.728Z",
+          "author": "claude",
+          "note": "Tripo multiview images from the body concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 143259,
+              "sha256": "657eb25131fe16a81bcf2be8e34819fde6401ea47c707eb1ddf1dd188f400f80"
+            },
+            {
+              "name": "left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 109250,
+              "sha256": "3c3e0a3654d3f54641682708e5b42132e4a6c2015b24a8c7352efdddce28b7c8"
+            },
+            {
+              "name": "back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 138374,
+              "sha256": "a035d98bc1cffe22b4212fa547ade5e38019268fb860fe079682091ab4d18bc3"
+            },
+            {
+              "name": "right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 108387,
+              "sha256": "31683f91a5e0510c0609d6bfcda2ca4efd291be9d8997b5876ab83ba8454f1c5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04b-2398-7a78-9566-d957a27e86a3",
+            "settings": "multiview, default"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "4 consistent views"
+          }
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:03.924Z",
+          "author": "claude",
+          "note": "Single image to model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-single-hd31-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415712,
+              "sha256": "ff888591b4a377764239b20494c6741ba9fcd7e52da98aac70f59deef287e575"
+            },
+            {
+              "name": "body-single-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14243880,
+              "sha256": "d4144a9fb40d1bd978313dfaaef229abab0cbc9d8d6bb06c2f1bd8be22c79473"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04b-3176-7e6c-a765-c1be5f694ffa",
+            "settings": "HD v3.1, PBR 2K, delight"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "plain back, ~996k tris"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T00:53:04.047Z",
+          "author": "claude",
+          "note": "Multiview to model",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-multiview-hd31-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 404143,
+              "sha256": "ecde9636465882e392f0be8ff703d9ba082b187b2d2163743d992d8915bed55a"
+            },
+            {
+              "name": "body-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12790856,
+              "sha256": "58745b6e4fa8f53d46dab1c5220e563224df21fd8028e263455e26df1e139dd6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04c-f40f-7506-ac43-1ee99f0cad4b",
+            "settings": "HD v3.1, PBR 2K, delight"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "back detail fixed, but ~973k tris is not a game mesh"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T00:53:04.169Z",
+          "author": "claude",
+          "note": "Smart Mesh game mesh candidate",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-multiview-p2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 371518,
+              "sha256": "afbacb8d52cf4ec2bb30d6dbaf310424b8c3e92f0c68297439b9c77c9f115e28"
+            },
+            {
+              "name": "body-multiview-p2.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 1017532,
+              "sha256": "5e7fdce052a055499c4461e5d5d5edfdf5d32722e308b6046c5b9e62b15adf10"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04d-0018-7943-a2aa-3fbc74ff584c",
+            "settings": "Nexus v2 (P2), quads, 8k limit, symmetry"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "7,380 quads / 16.5k tris, textured"
+          }
+        }
+      ]
+    },
+    "model/axe": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:04.311Z",
+          "author": "claude",
+          "note": "Gear piece to model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "axe-hd31-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 258203,
+              "sha256": "2c491ca41866365e9e4e3c3b25faf573f5fe14395246ead69fe44244c7aee8bd"
+            },
+            {
+              "name": "axe-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12593376,
+              "sha256": "650f7bc247927e0502669cb910447aa9e01fab8d742c5b0b57ed17a09cfcb576"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04b-3df3-73fd-b099-512d39d14d12",
+            "settings": "HD v3.1, PBR 2K"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "clean, both sides consistent"
+          }
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:04.482Z",
+          "author": "claude",
+          "note": "Gear piece to model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd31-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 496622,
+              "sha256": "40804618f5273bfbe838e78134bcf528ba801be7d735030ffc6399115b4a0410"
+            },
+            {
+              "name": "helmet-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11073420,
+              "sha256": "e6adc0224ac8cf48a3dab6d874ddb1fe439059d3ade9dac8c78262e46506f2f3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04b-4c3f-73e6-94e0-61efa946b63e",
+            "settings": "HD v3.1, PBR 2K"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "clean, hollow inside"
+          }
+        }
+      ]
+    },
+    "model/shield": {
+      "approved": null,
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-23T00:53:04.760Z",
+          "note": "Add a back view with the grip and straps before the next model run",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:04.643Z",
+          "author": "claude",
+          "note": "Gear piece to model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "shield-hd31-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558667,
+              "sha256": "5e83953a35fdba09f32f24971f72ff23fb1c4d6bcbd3656a866ab45895d7ca47"
+            },
+            {
+              "name": "shield-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13392120,
+              "sha256": "bef5dcd311eca7d710c9aa2881bf81d7dd95a39eb6f8cf91574b49e296c2b169"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04b-5aa4-781b-a9fd-82651ad5c7a4",
+            "settings": "HD v3.1, PBR 2K"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "back is a mirror of the front (no grip or straps)"
+          }
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:04.809Z",
+          "author": "claude",
+          "note": "Rig on the P2 body; 87 bones with UE5 Mannequin names",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "body-p2-rig-walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 1817916,
+              "sha256": "7ac3b92a65d39c3993ee73236ef3fd66c93b9d94dc368e067e238b26b4b71fd9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a04f-ff2e-726d-ac48-5a2c09f80b1e",
+            "settings": "biped, spec unreal"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "UE5 names, ik bones present"
+          }
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T00:53:04.911Z",
+          "author": "claude",
+          "note": "Tripo walk preset on the rigged P2 body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 150221,
+              "sha256": "74594d95e5978e3f6541ff421cdc52cfe3df8bb35a8137a64463989f9ae86eea"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a051-00e9-7afe-84c3-f0385ea22bc9",
+            "settings": "preset:biped:walk",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "57 frames, clean arms and legs; has root motion"
+          }
+        }
+      ]
+    }
+  }
+}

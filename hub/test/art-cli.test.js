@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+
+const run = promisify(execFile);
+const cli = fileURLToPath(new URL('../server/art-cli.js', import.meta.url));
+
+test('the art CLI creates, adds files with tool data and approves', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'warlords-art-cli-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const env = { ...process.env, HUB_CONTENT_DIR: join(directory, 'content'), HUB_ART_MEDIA_DIR: join(directory, 'media') };
+  const call = (...args) => run(process.execPath, [cli, ...args], { env });
+  await writeFile(join(directory, 'walk.mp4'), 'video');
+  await writeFile(join(directory, 'body.png'), 'png');
+  await call('create', 'dwarves', 'dwarf-infantry', 'Dwarf Infantry');
+  await call('add', 'dwarves', 'dwarf-infantry', 'concept', 'body', join(directory, 'body.png'),
+    '--author', 'claude', '--note', 'T-pose', '--tool', '{"provider":"canva"}', '--verdict', 'pass', '--reason', 'strict front');
+  const { stdout } = await call('add', 'dwarves', 'dwarf-infantry', 'animation', 'walk', join(directory, 'walk.mp4'), '--author', 'tripo');
+  assert.match(stdout, /animation\/walk v001/);
+  await call('approve', 'dwarves', 'dwarf-infantry', 'concept', 'body', 'v001');
+  const art = JSON.parse(await readFile(join(directory, 'content/art/dwarves/dwarf-infantry/art.json'), 'utf8'));
+  assert.equal(art.slots['concept/body'].approved, 'v001');
+  assert.deepEqual(art.slots['concept/body'].versions[0].tool, { provider: 'canva' });
+  assert.deepEqual(art.slots['concept/body'].versions[0].verdict, { result: 'pass', reason: 'strict front' });
+  assert.equal(await readFile(join(directory, 'media/art/dwarves/dwarf-infantry/animation/walk/v001/walk.mp4'), 'utf8'), 'video');
+  await assert.rejects(call('add', 'dwarves', 'dwarf-infantry', 'sketch', 'x', join(directory, 'body.png')), /Unknown stage/);
+  const { stdout: report } = await call('validate');
+  assert.match(report, /1 unit, no problems/);
+});

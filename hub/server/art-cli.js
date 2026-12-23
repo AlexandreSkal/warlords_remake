@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// Command line for the unit art pipeline (T129), used by agents and import scripts.
+//   node hub/server/art-cli.js create <race> <unit> <name>
+//   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n]
+//        [--based-on vNNN] [--version vNNN] [--tool '{"provider":"tripo","task":"..."}']
+//        [--verdict pass|soft_fail|hard_fail] [--reason text]
+//   node hub/server/art-cli.js approve <race> <unit> <stage> <slot> <vNNN>
+//   node hub/server/art-cli.js request <race> <unit> <stage> <slot> <note> [--from vNNN]
+//   node hub/server/art-cli.js validate
+// Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
+import { createReadStream } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { addFile, approveVersion, createArt, listArt, requestVersion } from './art.js';
+
+const hub = fileURLToPath(new URL('../', import.meta.url));
+const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
+const media = resolve(process.env.HUB_ART_MEDIA_DIR || join(hub, '../../warlords-media'));
+
+function parse(argv) {
+  const positional = [];
+  const options = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    if (argv[index].startsWith('--')) options[argv[index].slice(2)] = argv[++index];
+    else positional.push(argv[index]);
+  }
+  return { positional, options };
+}
+
+const { positional: [command, ...args], options } = parse(process.argv.slice(2));
+try {
+  if (command === 'create') {
+    const [race, unit, name] = args;
+    await createArt(content, { race, unit, name });
+    console.log('Created art for ' + race + '/' + unit);
+  } else if (command === 'add') {
+    const [race, unit, stage, slot, file] = args;
+    if (!file) throw new Error('Usage: add <race> <unit> <stage> <slot> <file>');
+    const art = await addFile({ content, media }, {
+      race, unit, stage, slot, name: options.name ?? basename(file), data: createReadStream(file),
+      author: options.author, note: options.note, basedOn: options['based-on'], version: options.version,
+      tool: options.tool ? JSON.parse(options.tool) : null,
+      verdict: options.verdict ? { result: options.verdict, reason: options.reason ?? '' } : null,
+    });
+    const target = art.slots[stage + '/' + slot];
+    const version = options.version ?? target.versions.at(-1).id;
+    console.log(stage + '/' + slot + ' ' + version + ' ' + basename(file));
+  } else if (command === 'approve') {
+    const [race, unit, stage, slot, version] = args;
+    await approveVersion(content, { race, unit, stage, slot, version });
+    console.log('Approved ' + stage + '/' + slot + ' ' + version);
+  } else if (command === 'request') {
+    const [race, unit, stage, slot, note] = args;
+    await requestVersion(content, { race, unit, stage, slot, note, from: options.from });
+    console.log('Requested a new version of ' + stage + '/' + slot);
+  } else if (command === 'validate') {
+    const units = await listArt(content);
+    const broken = units.filter(unit => unit.error);
+    for (const unit of broken) console.log(unit.race + '/' + unit.unit + ': ' + unit.error);
+    console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
+    if (broken.length) process.exitCode = 1;
+  } else {
+    throw new Error('Commands: create, add, approve, request, validate.');
+  }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
