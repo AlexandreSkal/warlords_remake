@@ -10,12 +10,12 @@ pc-gamer (outside git). It must hold:
   <gear>.plain.glb               one decoded GLB per gear id in GEAR below
 
 Steps: import, face -Y, scale to BODY_HEIGHT, apply transforms, rename the
-actions Walk/AttackSlash/AttackTripo/Idle, key Attack (make_attack.py), take
-root motion out of Walk, add bone-parented
+actions Walk/AttackSlash/AttackTripo/Idle, take root motion out of Walk, add bone-parented
 socket empties, import each gear piece, orient it to the pivot convention in
 art/pipeline/README.md, decimate it to the gear budget, parent it to its
 socket with an identity local transform, shrink textures to 1K JPEG and pack
-everything. Ends with tier 1 shown (apply_tier.py).
+everything. Then close the hand on the axe, seat the shield (make_hold.py)
+and key Attack (make_attack.py). Ends with tier 1 shown (apply_tier.py).
 """
 import math
 import os
@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import apply_tier  # noqa: E402
 import make_attack  # noqa: E402
+import make_hold  # noqa: E402
 
 args = sys.argv[sys.argv.index('--') + 1:]
 MEDIA = os.path.expanduser(args[0])
@@ -189,32 +190,10 @@ head_band = [v for v in verts if head_top - 0.10 < v.z < head_top - 0.04]
 head_d = max(v.y for v in head_band) - min(v.y for v in head_band)
 # Helmet: crown of the skull; front -Y, up +Z.
 sock_helmet = make_socket('head_helmet', 'head', basis(Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)), cap_c))
-# Shield: centre on the outside (+Z in T-pose) of the left forearm; face
-# (-Y local) up, top (+Z local) towards the hand.
-fore_l = (bone_world('lowerarm_l') + bone_world('hand_l')) / 2 + Vector((0, 0, 0.05))
-sock_shield = make_socket('lowerarm_l_shield', 'lowerarm_l',
-                          basis(Vector((0, -1, 0)), Vector((0, 0, -1)), Vector((1, 0, 0)), fore_l))
-# Weapon: set in the Idle pose (arm down), where the hold must read well.
-# Grip in the right palm; haft (+Z local) forward and up; blade edge (+X
-# local) forward and down, at right angles to the haft.
-idle = bpy.data.actions['Idle']
-rig.animation_data.action = idle
-rig.animation_data.action_slot = idle.slots[0]
-scene.frame_set(int(idle.frame_range[0]))
-
-
-def posed(name):
-    return rig.matrix_world @ rig.pose.bones[name].head
-
-
-palm_r = (posed('hand_r') * 0.4 + posed('middle_01_r') * 0.6)
-haft = Vector((0, -0.8, 0.6)).normalized()
-edge = Vector((0, -0.6, -0.8)).normalized()
-sock_weapon = make_socket('hand_r_weapon', 'hand_r', basis(edge, haft.cross(edge), haft, palm_r))
-rig.animation_data.action = None
-for pb in rig.pose.bones:
-    pb.matrix_basis.identity()
-bpy.context.view_layer.update()
+# Weapon and shield sockets are placed on the posed hand and forearm once the
+# gear is in (make_hold.py); until then they only hold the pieces.
+sock_shield = make_socket('lowerarm_l_shield', 'lowerarm_l', Matrix.Translation(bone_world('hand_l')))
+sock_weapon = make_socket('hand_r_weapon', 'hand_r', Matrix.Translation(bone_world('hand_r')))
 sockets = {'head_helmet': sock_helmet, 'hand_r_weapon': sock_weapon, 'lowerarm_l_shield': sock_shield}
 
 
@@ -331,6 +310,7 @@ for gid, (fname, kind, length) in GEAR.items():
         cx = (min(v.x for v in low) + max(v.x for v in low)) / 2
         cy = (min(v.y for v in low) + max(v.y for v in low)) / 2
         set_origin(obj, Vector((cx, cy, lo.z + 0.24 * (hi.z - lo.z))))
+        make_hold.waist_grip(obj)
     elif kind == 'helmet':
         obj.data.transform(Matrix.Scale(head_d * 1.3 / size.y, 4))
         lo, hi = bbox(obj)
@@ -412,6 +392,13 @@ for name in ('Walk', 'AttackSlash', 'AttackTripo', 'Idle'):
             k.handle_right[1] += delta[i]
         fc.update()
     print(f'FLOOR {name}: lifted {lift * 100:.1f} cm')
+
+# ---------------------------------------------------------------- hold
+make_hold.fix_hand_weights(rig, body)
+make_hold.carry_arms(rig, scene)
+sock_weapon.matrix_world, hand = make_hold.fit_grip(rig, body, scene, make_hold.GRIP_RADIUS)
+sock_shield.matrix_world = make_hold.fit_shield(rig, body, scene)
+make_hold.freeze_hand(rig, scene, hand)
 
 # ---------------------------------------------------------------- attack
 # Keyed from Idle frame 1 after the floor lift, so it stands like Idle.

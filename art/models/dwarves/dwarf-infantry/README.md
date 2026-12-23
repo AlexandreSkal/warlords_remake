@@ -60,6 +60,23 @@ the swap: when an upgrade completes, put the listed mesh on the socket.
 To play an action: select `DwarfRig`, open the Action Editor, pick
 `Walk`, `Attack` or `Idle`, set the frame range above and press Space.
 
+## Hold (T137)
+
+`make_hold.py` works on the posed mesh, not on bone positions:
+
+- The wrapped part of both axes is slimmed to 4 cm across so the short
+  fingers close around it; the rest of the axe is unchanged.
+- The haft lies against the palm at the knuckles. Fingers and thumb bend joint
+  by joint until they ride on it. That pose is one constant key per action.
+- The shield back sits on the left bracer, 0.92 of the way from elbow to
+  wrist, emblem upright.
+- Idle and Walk swing the arms out by a constant 12° (right) and 10° (left).
+- A hidden cap inside each hand followed the forearm and pierced the hand
+  when the wrist bent; it now follows the hand.
+
+`render_tiers.py ... closeup Idle,Walk@15,Attack@14` renders hand and shield
+from four sides (`previews/closeup-*.png`).
+
 ## One-handed attack (T132)
 
 Motion design (24 fps, 29 frames = 1.21 s). The game reads the frame range
@@ -72,12 +89,12 @@ and the `hit` event from `clips.json` (format: `art/pipeline/README.md`,
 | 2–5 | Anticipation | Axe lifts in front, torso starts to turn the right shoulder back, shield comes up a little. |
 | 6–11 | Wind-up | Elbow high and out from the helmet, axe head cocked back over the right shoulder, torso turned 12° and leaning back 5°. |
 | 12–14 | Strike | Elbow drops (12), then the axe snaps over the top and down; torso turns forward and leans 12° into the blow. |
-| **14** | **Hit** | Arm forward, wrist snapped so the haft extends the arm; axe head 0.75 m in front at 0.9 m height. |
+| **14** | **Hit** | Arm forward, wrist snapped so the haft extends the arm; axe head 0.7 m in front at 0.9 m height. |
 | 15–16 | Follow-through | Axe keeps going down to about 0.6 m. |
 | 17–29 | Recovery | Back to the Idle guard; frame 29 equals frame 1. |
 
 Measured (verify.py): highest axe point on frame 13, fastest between frames
-13 and 14, shield hand moves 13 cm and stays in front of the chest, feet
+13 and 14, shield hand moves 14 cm and stays in front of the chest, feet
 move 0.0 cm, first and last frames equal Idle frame 1.
 
 `make_attack.py` keys every bone at the key frames above, starting from
@@ -110,7 +127,7 @@ Takes compared:
 blender -b dwarf-infantry.blend --python-exit-code 1 -P verify.py
 ```
 
-108 checks: rig and body present, skinned, 1.35 m, facing −Y, on the floor;
+143 checks: rig and body present, skinned, 1.35 m, facing −Y, on the floor;
 each socket on its bone; each gear piece on its socket with an identity
 transform, no keys, pivot inside the piece, at most 4000 triangles; every
 tier combination shows exactly one piece per socket; swapping 1 → 2 → 1
@@ -120,7 +137,12 @@ feet touch the floor and Walk stays in place; Attack matches `clips.json`,
 lasts 1.0–1.4 s, the axe head peaks before the hit and above the head and
 is fastest within 2 frames of the hit, the shield hand stays in front of
 the chest and moves under 15 cm, the feet move under 2 cm, and the first
-and last frames match Idle frame 1 (3°, 1 cm).
+and last frames match Idle frame 1 (3°, 1 cm). The hold (T137): the haft
+lies against the palm, each finger and the thumb close around it, the hand
+pose is the same in every action, the shield centre is near the wrist and its
+back on the bracer, and axe and shield stay out of the body and of each other
+in Idle, Walk and Attack (sampled frames, gear vertices; the holding arm is
+left out of that check).
 
 ## Rebuild
 
@@ -138,8 +160,9 @@ blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews chain
 Give `render_tiers.py` an absolute output folder.
 
 `build_assembly.py` turns the rig to −Y, scales it, removes walk travel,
-lifts each clip to the floor, keys Attack (`make_attack.py`), places the sockets, orients and decimates the
-gear, fits each helmet over the cranium (ray test), makes gear materials
+lifts each clip to the floor, orients and decimates the gear, closes the
+right hand on the axe and seats the shield (`make_hold.py`), keys Attack
+(`make_attack.py`), fits each helmet over the cranium (ray test), makes gear materials
 double-sided and opaque, shrinks textures to 1K JPEG and packs them.
 Socket and pivot rules: `art/pipeline/README.md`, "Sockets and gear tiers".
 
@@ -173,10 +196,10 @@ approved both before the 3D runs.
 
 - Attack is a single vertical chop. Variations (a diagonal or a
   backhand) would break repetition in long fights.
-- At the hit the wrist bends far so the haft extends the arm; it reads at
-  RTS zoom but would need a softer grip in a close-up.
-- The right hand keeps Tripo's finger pose; it reads as closed in Idle but
-  is not a modelled fist.
+- The left hand hangs open beside the shield: there is no strap or handle to
+  hold on the shield model.
+- `AttackSlash` and `AttackTripo` are kept for reference only; they have the
+  closed hand but the gear may touch the body there.
 - No LODs yet; gear is about 2.9k triangles per piece, the body 16.5k.
 - Engine integration (Unreal after T126, or Godot `BoneAttachment3D`):
   read `gear-tiers.json`, put the meshes on sockets and swap them when an

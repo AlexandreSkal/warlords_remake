@@ -18,6 +18,7 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import apply_tier  # noqa: E402
+import contact  # noqa: E402
 
 RIG = 'DwarfRig'
 BODY = 'DwarfBody'
@@ -35,6 +36,18 @@ AXE_HEAD_Z = 0.45           # axe head along the axe's local +Z (haft)
 LOOP_BONES = ('pelvis', 'spine_03', 'spine_05', 'head', 'upperarm_l', 'lowerarm_l', 'hand_l',
               'upperarm_r', 'lowerarm_r', 'hand_r', 'thigh_l', 'calf_l', 'foot_l',
               'thigh_r', 'calf_r', 'foot_r')
+
+# Hold (T137): the haft lies in the closed hand, the shield on the forearm.
+PALM_DEPTH = 0.004          # haft may press this far into the palm mesh
+PALM_GAP = 0.004            # and must come at least this close to it
+FINGER_DEPTH = 0.006        # low-poly fingers around a round haft
+FINGER_REACH = 0.022        # fingertip centre to haft surface
+FINGER_WRAP = 120           # degrees around the haft from the palm to a fingertip
+THUMB_WRAP = 90             # degrees from the palm to the thumb tip
+SHIELD_ALONG = (0.70, 1.05)  # shield centre between elbow (0) and wrist (1)
+SHIELD_GAP = (-0.012, 0.012)  # forearm surface to the back of the shield
+BODY_DEPTH = 0.010          # gear inside the body, away from the holding arm
+HOLD_ACTIONS = ('Idle', 'Walk', 'Attack')   # AttackSlash is kept only for reference
 
 failures = []
 
@@ -177,6 +190,85 @@ def check_attack(rig, scene):
               f'Attack {label} frame matches Idle frame 1 ({ang:.1f} deg, {dist * 100:.1f} cm)')
 
 
+def finger_pose(rig):
+    inv = rig.pose.bones['hand_r'].matrix.inverted()
+    return {b: inv @ rig.pose.bones[b].matrix for b in contact.HAND_R if b != 'hand_r'}
+
+
+def check_hold(rig, body, scene, weapons, shield):
+    """The axe is held in the hand, the shield on the forearm, nothing cuts the body."""
+    groups = contact.dominant(body)
+    set_action(rig, 'Idle')
+    scene.frame_set(int(round(bpy.data.actions['Idle'].frame_range[0])))
+    verts, _ = contact.posed(body)
+    palm = [v for v, g in zip(verts, groups) if g in contact.PALM]
+    for gid in weapons:
+        axe = bpy.data.objects[gid]
+        origin, axis = contact.axis_of(axe)
+        r = contact.haft_radius(axe)
+        near = [contact.radial(p, origin, axis) for p in palm if abs((p - origin).dot(axis)) < 0.05]
+        gap = min(v.length for v in near) - r
+        check(-PALM_DEPTH <= gap <= PALM_GAP, f'{gid}: haft lies against the palm, not through it ({gap * 1000:.1f} mm)')
+        to_palm = sum(near, Vector()) / len(near)
+        for finger in contact.FINGERS:
+            tip_v = [contact.radial(v, origin, axis) for v, g in zip(verts, groups) if g == f'{finger}_03_r']
+            allv = [contact.radial(v, origin, axis) for v, g in zip(verts, groups) if g.startswith(finger + '_0')]
+            tip = sum(tip_v, Vector()) / len(tip_v)
+            wrap = math.degrees(tip.angle(to_palm))
+            deep = r - min(v.length for v in allv)
+            check(wrap >= FINGER_WRAP and tip.length - r <= FINGER_REACH and deep <= FINGER_DEPTH,
+                  f'{gid}: {finger} finger closes around the haft ({wrap:.0f} deg, tip {1000 * (tip.length - r):.0f} mm '
+                  f'from it, {deep * 1000:.1f} mm deep)')
+        tip = [contact.radial(v, origin, axis) for v, g in zip(verts, groups) if g == 'thumb_03_r']
+        near_tip = min(v.length for v in tip) - r
+        side = math.degrees((sum(tip, Vector()) / len(tip)).angle(to_palm))
+        check(-FINGER_DEPTH <= near_tip <= PALM_GAP and side >= THUMB_WRAP,
+              f'{gid}: thumb closes over the haft ({side:.0f} deg from the palm, {near_tip * 1000:.1f} mm from it)')
+    rest = finger_pose(rig)
+    for side in 'rl':
+        n = len(contact.stray_hand_verts(rig, body, side))
+        check(n == 0, f'hand_{side}: nothing inside the hand follows the forearm ({n} vertices)')
+
+    elbow = rig.pose.bones['lowerarm_l'].head
+    wrist = rig.pose.bones['hand_l'].head
+    m = shield.matrix_world
+    along = (m.translation - elbow).dot(wrist - elbow) / (wrist - elbow).length_squared
+    check(SHIELD_ALONG[0] <= along <= SHIELD_ALONG[1], f'shield centre sits near the wrist ({along:.2f} of elbow to wrist)')
+    back = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+    fore = [v for v, g in zip(verts, groups) if g in contact.FOREARM_L]
+    gap = min((v - m.translation).dot(back) for v in fore)
+    check(SHIELD_GAP[0] <= gap <= SHIELD_GAP[1], f'shield back rests on the forearm ({gap * 1000:.0f} mm)')
+
+    act = set_action(rig, 'AttackSlash')
+    f0, f1 = (int(round(x)) for x in act.frame_range)
+    slip = 0.0
+    for f in range(f0, f1 + 1, 10):
+        scene.frame_set(f)
+        now = finger_pose(rig)
+        slip = max(slip, max((now[b].translation - rest[b].translation).length for b in rest))
+    check(slip <= 0.002, f'AttackSlash: the right hand keeps its grip (finger joints move {slip * 1000:.1f} mm)')
+    for name in HOLD_ACTIONS:
+        act = set_action(rig, name)
+        f0, f1 = (int(round(x)) for x in act.frame_range)
+        worst = {}
+        slip = 0.0
+        for f in sorted(set(range(f0, f1 + 1, max(1, (f1 - f0) // 28))) | {f1}):
+            scene.frame_set(f)
+            now = finger_pose(rig)
+            slip = max(slip, max((now[b].translation - rest[b].translation).length for b in rest))
+            verts, polys = contact.posed(body)
+            sv, sp = contact.posed(shield)
+            for gid in weapons:
+                av, _ap = contact.posed(bpy.data.objects[gid])
+                worst.setdefault((gid, 'body'), []).append((contact.gear_in_body(av, verts, polys, groups, contact.ARM_R)[0], f))
+                worst.setdefault((gid, 'shield'), []).append((contact.depth_inside(av, sv, sp)[0], f))
+            worst.setdefault((shield.name, 'body'), []).append((contact.gear_in_body(sv, verts, polys, groups, contact.ARM_L)[0], f))
+        check(slip <= 0.002, f'{name}: the right hand keeps its grip (finger joints move {slip * 1000:.1f} mm)')
+        for (gid, other), values in worst.items():
+            d, f = max(values)
+            check(d <= BODY_DEPTH, f'{name}: {gid} does not cut the {other} ({d * 1000:.0f} mm at frame {f})')
+
+
 def main():
     tiers = apply_tier.load_tiers()
     scene = bpy.context.scene
@@ -301,6 +393,8 @@ def main():
             check(fwd <= 0.08, f'Walk stays in place (pelvis moves {fwd:.3f} m forward/back; sway {sway:.3f} m)')
             check(max(lows) <= 0.04, f'Walk keeps a foot on the floor in every sampled frame ({max(lows):.3f})')
     check_attack(rig, scene)
+    weapons = sorted(g for g, sock in slot_of.items() if sock == 'hand_r_weapon')
+    check_hold(rig, body, scene, weapons, bpy.data.objects['shield_t1'])
     apply_tier.apply({t: 1 for t in tracks}, tiers)
 
 
