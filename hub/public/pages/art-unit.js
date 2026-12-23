@@ -2,19 +2,17 @@ import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { api } from '../api.js';
 import {
-  approve, catalogUnit, deleteArt, frameButtons, loadArt, mediaUrl, primaryFile, requestVersion, stages, upload, versionMedia,
+  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, loadArt, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  upload, versionDetails, versionMedia,
 } from '../art-data.js';
 
 const shown = new Map(); // card key -> id of the version picked in its dropdown
-const openHistory = new Set();
 let art;
 let wbc2 = null; // { url, code, name } of the matching WBC2 unit portrait
 const page = el('div');
 
-// Ask before deleting; the server moves the files to its trash.
 function confirmDelete(message, task, errorBox) {
-  if (!window.confirm(message + ' The files go to the trash folder.')) return;
-  void act(task, errorBox);
+  if (confirmTrash(message)) void act(task, errorBox);
 }
 
 function status(message) {
@@ -74,18 +72,6 @@ function entryLabel(entry) {
   return entry.title + ' · ' + tags.join(' · ');
 }
 
-function details(version) {
-  const parts = [new Date(version.created).toLocaleString(), version.author];
-  if (version.basedOn) parts.push('from ' + version.basedOn);
-  return el('div', { class: 'art-details' },
-    el('small', {}, parts.filter(Boolean).join(' · ')),
-    version.note ? el('p', {}, version.note) : null,
-    version.verdict ? el('p', { class: 'verdict-' + version.verdict.result },
-      version.verdict.result + (version.verdict.reason ? ': ' + version.verdict.reason : '')) : null,
-    version.tool ? el('small', { class: 'art-tool' }, Object.entries(version.tool)
-      .map(([key, value]) => key + ': ' + (typeof value === 'object' ? JSON.stringify(value) : value)).join(' · ')) : null);
-}
-
 function fileField(id) {
   return el('div', { class: 'edit-field' }, el('label', { for: id }, 'File'),
     el('input', { id, type: 'file', required: '', accept: '.png,.jpg,.jpeg,.webp,.mp4,.webm,.glb,.fbx,.blend,.obj,.zip,.pdf,.json,.txt,.md' }));
@@ -115,38 +101,9 @@ function uploadForm(key, slot, version, errorBox) {
   return form;
 }
 
-function requestForm(key, version, errorBox) {
-  const id = 'request-' + key.replace('/', '-');
-  const form = el('form', { 'aria-label': 'Request a new version of ' + key, class: 'art-request', hidden: '' },
-    el('label', { for: id }, 'What should change?'), el('textarea', { id, required: '', rows: '3' }),
-    el('button', { type: 'submit' }, 'Send request'));
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    void act(() => requestVersion(art, key, form.querySelector('textarea').value, version?.id), errorBox);
-  });
-  return form;
-}
-
 function approveButton(entry, errorBox, options) {
   return isApproved(entry) || failed(entry.version) ? null
     : button('Approve ' + entry.title, () => act(() => approve(art, entry.key, entry.version.id), errorBox), options);
-}
-
-function historyList(card, show, errorBox) {
-  const items = card.entries.map(entry => {
-    const { key, version } = entry;
-    const file = primaryFile(version, key.split('/')[0]);
-    const thumb = file?.kind === 'image'
-      ? el('img', { class: 'art-thumb', src: mediaUrl(art, key, version.id, file.name), alt: '', loading: 'lazy' }) : null;
-    return el('li', {}, thumb, el('div', {},
-      el('strong', {}, entryLabel(entry)), details(version),
-      el('div', { class: 'actions' },
-        button('Show ' + entry.title, () => show(entry.id), { class: 'quiet' }),
-        approveButton(entry, errorBox, { class: 'quiet' }),
-        button('Delete ' + entry.title, () => confirmDelete('Delete ' + key + ' ' + version.id + '?',
-          () => deleteArt(art, key, version.id), errorBox), { class: 'quiet danger' }))));
-  });
-  return el('ul', { class: 'art-history', 'aria-label': 'Versions of ' + card.key }, items);
 }
 
 // Lists every version of the card; tiers become groups.
@@ -181,14 +138,13 @@ function itemCard(cardKey) {
   const errorBox = el('div');
   let node;
   // Redraws this card only, so videos and 3D views in other cards keep running.
-  const redraw = focus => {
+  const show = id => {
+    shown.set(cardKey, id);
     const next = itemCard(cardKey);
     node.replaceWith(next);
-    next.querySelector(focus)?.focus();
+    next.querySelector('.art-picker select')?.focus();
   };
-  const show = id => { shown.set(cardKey, id); redraw('.art-picker select'); };
-  const request = requestForm(key, version, errorBox);
-  const isOpen = openHistory.has(cardKey);
+  const request = requestForm(key, note => act(() => requestVersion(art, key, note, version?.id), errorBox));
   const requests = slot.requests.length ? el('ul', { class: 'art-requests', 'aria-label': 'Requests for ' + key },
     slot.requests.map(item => el('li', {}, item.note + ' · ' + (item.closedBy ? 'done in ' + item.closedBy : 'open')))) : null;
   node = el('article', { class: 'art-slot', 'aria-label': cardKey },
@@ -196,14 +152,11 @@ function itemCard(cardKey) {
       el('span', { class: 'status-badge art-status-' + slot.status }, 'Status: ' + slot.status)),
     !entry ? empty('Not made yet.') : [
       card.entries.length > 1 ? versionPicker(card, entry, show) : el('h4', { class: 'art-version' }, entryLabel(entry)),
-      versionMedia(art, key, version, name + ' ' + entry.title), details(version), reviewLine(entry)],
+      versionMedia(art, key, version, name + ' ' + entry.title), versionDetails(version), reviewLine(entry)],
     requests,
     entry ? el('div', { class: 'actions' },
       approveButton(entry, errorBox),
-      button('History (' + card.entries.length + ')', () => {
-        if (isOpen) openHistory.delete(cardKey); else openHistory.add(cardKey);
-        redraw('.art-history-toggle');
-      }, { class: 'quiet art-history-toggle', 'aria-expanded': String(isOpen) }),
+      el('a', { class: 'art-link-button', href: treeUrl(art, key + '@' + version.id) }, 'Genealogy (' + card.entries.length + ')'),
       button('Compare', () => compare(card, entry), { class: 'quiet', ...(card.entries.length < 2 && !wbc2 ? { disabled: '' } : {}) }),
       button('Request new version', () => {
         request.hidden = !request.hidden;
@@ -211,7 +164,7 @@ function itemCard(cardKey) {
       }, { class: 'quiet' }),
       button('Delete slot', () => confirmDelete('Delete the slot ' + key + ' and its ' + slot.versions.length + ' version(s)?',
         () => deleteArt(art, key), errorBox), { class: 'quiet danger' })) : null,
-    entry ? request : null, isOpen && entry ? historyList(card, show, errorBox) : null,
+    entry ? request : null,
     el('details', { class: 'art-upload-box' }, el('summary', {}, entry ? 'Upload a new version' : 'Upload the first version'),
       uploadForm(key, slot, version, errorBox)),
     errorBox);
@@ -287,7 +240,7 @@ function compare(card, current, withOriginal = false) {
       body.replaceChildren(el('div', { class: 'compare-pair' }, sides.map((side, index) => side.original
         ? el('figure', {}, el('img', { src: wbc2.url, alt: names[index], class: 'art-original' }),
           el('figcaption', {}, 'WBC2 original · ' + wbc2.name + ' (' + wbc2.code + ')'))
-        : el('figure', {}, versionMedia(art, side.key, side.version, names[index]), el('figcaption', {}, entryLabel(side)), details(side.version)))));
+        : el('figure', {}, versionMedia(art, side.key, side.version, names[index]), el('figcaption', {}, entryLabel(side)), versionDetails(side.version)))));
     }
   };
   dialog.append(
@@ -373,6 +326,7 @@ export default async function render({ race, unit }) {
   wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon, code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
   const errorBox = el('div');
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
+    link('Genealogy of this unit', treeUrl(art)), ' ',
     entry ? link('Unit page', '/races/' + art.race + '/units/' + entry.id) : null, ' ',
     button('Delete this unit art', () => {
       if (!window.confirm('Delete all art of ' + art.name + '? The files go to the trash folder.')) return;

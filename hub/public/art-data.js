@@ -7,6 +7,9 @@ export const stages = [
 
 export const artUrl = (race, unit) => '/production/art/' + race + '/' + unit;
 
+// The genealogy canvas; `ref` ('concept/axe@v001') opens it on that version.
+export const treeUrl = (art, ref) => artUrl(art.race, art.unit) + '/tree' + (ref ? '?at=' + ref : '');
+
 export function mediaUrl(art, key, version, file) {
   return '/art-media/' + [art.race, art.unit, ...key.split('/'), version, file].map(encodeURIComponent).join('/');
 }
@@ -131,4 +134,32 @@ export function versionMedia(art, key, version, label) {
     return el('div', { class: 'art-media' }, modelViewer(url), el('p', {}, link('Download ' + file.name, url)), extras);
   }
   return el('div', { class: 'art-media' }, el('p', {}, link('Download ' + file.name, url)), extras);
+}
+
+// The server moves deleted files to its trash.
+export const confirmTrash = message => window.confirm(message + ' The files go to the trash folder.');
+
+export function versionDetails(version) {
+  const parts = [new Date(version.created).toLocaleString(), version.author];
+  if (version.basedOn) parts.push('from ' + version.basedOn);
+  return el('div', { class: 'art-details' },
+    el('small', {}, parts.filter(Boolean).join(' · ')),
+    version.note ? el('p', {}, version.note) : null,
+    version.verdict ? el('p', { class: 'verdict-' + version.verdict.result },
+      version.verdict.result + (version.verdict.reason ? ': ' + version.verdict.reason : '')) : null,
+    version.tool ? el('small', { class: 'art-tool' }, Object.entries(version.tool)
+      .map(([key, value]) => key + ': ' + (typeof value === 'object' ? JSON.stringify(value) : value)).join(' · ')) : null);
+}
+
+// A hidden form for what should change; `send` gets the note.
+export function requestForm(key, send) {
+  const id = 'request-' + key.replace('/', '-');
+  const form = el('form', { 'aria-label': 'Request a new version of ' + key, class: 'art-request', hidden: '' },
+    el('label', { for: id }, 'What should change?'), el('textarea', { id, required: '', rows: '3' }),
+    el('button', { type: 'submit' }, 'Send request'));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    void send(form.querySelector('textarea').value);
+  });
+  return form;
 }

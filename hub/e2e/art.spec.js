@@ -1,26 +1,5 @@
 import { expect, test } from './hub-fixture.js';
-
-const png = color => Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-
-// Creates unit art and leaves the page open on it.
-async function newArt(page, unit, name) {
-  await page.goto('/production/art');
-  const form = page.getByRole('form', { name: 'New unit art' });
-  await form.getByLabel('Race').fill('rangers');
-  await form.getByLabel('Unit id').fill(unit);
-  await form.getByLabel('Name').fill(name);
-  await form.getByRole('button', { name: 'Create' }).click();
-  await expect(page).toHaveURL(new RegExp('/production/art/rangers/' + unit + '$'));
-}
-
-async function send(page, unit, key, query = {}) {
-  await page.evaluate(async ([path, data]) => {
-    const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
-    const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes });
-    if (!response.ok) throw new Error(await response.text());
-  }, ['/api/art/rangers/' + unit + '/' + key + '/files?' + new URLSearchParams({ name: 'a.png', ...query }), png().toString('base64')]);
-}
+import { newArt, png, send } from './art-helpers.js';
 
 test('the overview lists unit art with progress and links to the unit page', async ({ page }) => {
   await page.goto('/production/art');
@@ -35,7 +14,7 @@ test('the overview lists unit art with progress and links to the unit page', asy
   await expect(page.getByRole('heading', { level: 1, name: 'Scout · Art' })).toBeVisible();
 });
 
-test('a card shows the latest version, says which is approved and keeps the history', async ({ page }) => {
+test('a card shows the latest version, says which is approved and links to its genealogy', async ({ page }) => {
   await page.goto('/production/art/rangers/scout');
   const slot = page.getByRole('article', { name: 'concept/body' });
   await expect(slot.getByText('Status: review')).toBeVisible();
@@ -49,17 +28,10 @@ test('a card shows the latest version, says which is approved and keeps the hist
   await expect(slot.getByRole('form', { name: 'Request a new version of concept/body' })).toBeVisible();
   await slot.getByText('Upload a new version').click();
   await expect(slot.getByRole('form', { name: 'Upload a new version of concept/body' })).toBeVisible();
-  await slot.getByRole('button', { name: 'History (2)' }).click();
-  const history = slot.getByRole('list', { name: 'Versions of concept/body' });
-  await expect(history.getByRole('listitem')).toHaveCount(2);
-  await expect(history.getByRole('listitem').first()).toContainText('v002 · Latest');
-  await expect(history.getByRole('listitem').first()).toContainText('soft_fail: hands slightly cut');
-  await expect(history.getByRole('listitem').first()).toContainText('from v001');
-  await expect(history.getByRole('listitem').last()).toContainText('v001 · Approved');
   await expect(slot.getByText('Wider shoulders · done in v002')).toBeVisible();
-  await history.getByRole('button', { name: 'Show v001' }).click();
-  await expect(slot.getByRole('img', { name: 'body v001' })).toBeVisible();
-  await expect(slot.getByLabel('Version', { exact: true })).toHaveValue('v001');
+  await expect(slot.getByRole('button', { name: /History/ })).toHaveCount(0);
+  await slot.getByRole('link', { name: 'Genealogy (2)' }).click();
+  await expect(page).toHaveURL(/\/rangers\/scout\/tree\?at=concept\/body@v002$/);
 });
 
 test('the version dropdown changes the card, by keyboard too, and leaves the others alone', async ({ page }) => {
@@ -86,7 +58,7 @@ test('the version dropdown changes the card, by keyboard too, and leaves the oth
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test('gear tiers share one card, its dropdown, history and compare; another attack keeps its own card', async ({ page }) => {
+test('gear tiers share one card, its dropdown and compare; another attack keeps its own card', async ({ page }) => {
   await newArt(page, 'smith', 'Smith');
   for (const key of ['concept/axe', 'concept/axe', 'concept/axe-t2', 'concept/battle-axe', 'animation/attack', 'animation/attack-tripo', 'animation/attack-leap']) {
     await send(page, 'smith', key);
@@ -99,8 +71,7 @@ test('gear tiers share one card, its dropdown, history and compare; another atta
   const picker = axe.getByLabel('Version', { exact: true });
   await expect(picker.locator('optgroup[label="Tier 1"] option')).toHaveCount(2);
   await expect(picker.locator('optgroup[label="Tier 2"] option')).toHaveCount(1);
-  await axe.getByRole('button', { name: 'History (3)' }).click();
-  await expect(axe.getByRole('listitem').filter({ hasText: 'Tier 2 · v001' })).toHaveCount(1);
+  await expect(axe.getByRole('link', { name: 'Genealogy (3)' })).toBeVisible();
 
   await axe.getByRole('button', { name: 'Compare' }).click();
   const dialog = page.getByRole('dialog', { name: 'Compare concept/axe' });
@@ -110,7 +81,7 @@ test('gear tiers share one card, its dropdown, history and compare; another atta
 
   // Approving acts on the tier on screen.
   await picker.selectOption('t2-v001');
-  await axe.getByRole('button', { name: 'Approve Tier 2 · v001' }).first().click();
+  await axe.getByRole('button', { name: 'Approve Tier 2 · v001' }).click();
   await expect(axe.getByText('Status: approved')).toBeVisible();
   await axe.getByLabel('Version', { exact: true }).selectOption('v002');
   await expect(axe.getByText('Status: review')).toBeVisible();
@@ -313,7 +284,7 @@ test('the full unit shows the assembled model and compares it with the WBC2 orig
   await expect(body.getByRole('button', { name: 'Compare' })).toBeEnabled();
 });
 
-test('the owner deletes a version, a slot and the unit art after confirming', async ({ page }) => {
+test('the owner deletes a slot and the unit art after confirming', async ({ page }) => {
   await page.goto('/production/art');
   const form = page.getByRole('form', { name: 'New unit art' });
   await form.getByLabel('Race').fill('rangers');
@@ -330,17 +301,13 @@ test('the owner deletes a version, a slot and the unit art after confirming', as
   const upload = slot.getByRole('form', { name: 'Upload a new version of concept/body' });
   await upload.getByLabel('File').setInputFiles({ name: 'b.png', mimeType: 'image/png', buffer: png() });
   await upload.getByRole('button', { name: 'Upload' }).click();
-  await expect(slot.getByRole('button', { name: 'History (2)' })).toBeVisible();
+  await expect(slot.getByRole('link', { name: 'Genealogy (2)' })).toBeVisible();
 
   const dialogs = [];
   page.on('dialog', dialog => { dialogs.push(dialog.message()); void (dialogs.length === 1 ? dialog.dismiss() : dialog.accept()); });
-  await slot.getByRole('button', { name: 'History (2)' }).click();
-  await slot.getByRole('button', { name: 'Delete v001' }).click();
-  await expect(slot.getByRole('button', { name: 'Delete v001' })).toBeVisible();
-  await slot.getByRole('button', { name: 'Delete v001' }).click();
-  await expect(slot.getByRole('button', { name: 'History (1)' })).toBeVisible();
-  expect(dialogs[0]).toContain('Delete concept/body v001?');
-
+  await slot.getByRole('button', { name: 'Delete slot' }).click();
+  await expect(slot).toBeVisible();
+  expect(dialogs[0]).toContain('Delete the slot concept/body and its 2 version(s)?');
   await slot.getByRole('button', { name: 'Delete slot' }).click();
   await expect(page.getByRole('article', { name: 'concept/body' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Delete this unit art' }).click();
