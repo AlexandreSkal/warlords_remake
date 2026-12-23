@@ -62,7 +62,7 @@ day/night, grid, elevation.
   sprites — done (open points in the notes)
 - Hub v1 with reference data and file-based feedback — done
 - Hub Update button → Codex headless (T001, T075) — done
-- Blender MCP — not started
+- Blender MCP (T132): configured in `.mcp.json`, used with a Blender the owner opens; scripts stay the source of truth — done
 - Godot 4 selected for the prototype. Phase 1 foundation verified in T050–T055. Phase 2 starts with RTS controls (T056). Keep C++ simulation independent of Godot.
 
 ## Structure
@@ -112,6 +112,9 @@ day/night, grid, elevation.
 - Critics (read-only subagents) in `.claude/agents/`: `game-critic`
   (general) and per-area `critic-architecture`, `critic-gameplay`,
   `critic-ui`, `critic-data`, `critic-security`.
+- Blender 5.3 runs headless by script (`blender -b`). Blender MCP server
+  `blender` in `.mcp.json` for a GUI Blender the owner opens; start steps
+  and allowed tools in `art/pipeline/README.md`, "Blender MCP".
 - Codex CLI also installed on this machine (`~/.local/bin/codex`), authenticated
   and verified (T009).
 

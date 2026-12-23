@@ -1,20 +1,20 @@
 ---
-id: T131
+id: T132
 title: Animate a one-handed axe attack for Dwarf Infantry
-status: todo
+status: review
 implementer: claude
 reviewer: claude
-branch: claude/T131-dwarf-axe-attack
+branch: claude/T132-dwarf-axe-attack
 depends_on: [T130]
 area: [art]
-scope: [art/models/dwarves/**, art/pipeline/**, tasks/T131-dwarf-one-handed-attack.md, PROGRESS.md]
+scope: [art/models/dwarves/**, art/pipeline/**, tasks/T132-dwarf-one-handed-attack.md, PROGRESS.md]
 validation: [unit, manual]
 critics: [critic-gameplay, game-critic]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Approve up to ~30 Tripo reference credits for an optional text-to-motion take, and review the motion previews before the task closes.
+owner_action: watch previews/attack-tier1.mp4, attack-sheet.png and chain-tier1.mp4 and approve the motion
 ---
 
 ## Goal
@@ -89,7 +89,7 @@ convention). No engine or `content/` changes.
 
 ## Acceptance checks
 
-- [ ] New `verify.py` checks fail on the current blend and pass after:
+- [x] New `verify.py` checks fail on the current blend and pass after:
       - `Attack` lasts 1.0–1.4 s and `clips.json` has a `hit` event inside it;
       - the axe head (tip of `axe_t1`/`axe_t2`) reaches its highest point
         before `hit` and its highest speed within ±2 frames of `hit`;
@@ -100,16 +100,52 @@ convention). No engine or `content/` changes.
       - first and last frames match the Idle first frame (bone rotations
         within 3°, pelvis within 1 cm);
       - existing checks still pass (gear on bone, floor, tier swaps).
-- [ ] Previews inspected at full size: the strike reads at RTS zoom, the
+- [x] Previews inspected at full size: the strike reads at RTS zoom, the
       axe does not cut through the head, helmet or shield.
 - [ ] Owner approved the motion.
 
+## Added 2026-12-22 (owner)
+
+- Owner approved the Tripo credits for take b.
+- Configure the Blender MCP for this project (`.mcp.json`) so an agent can
+  drive a Blender the owner has open; scripts remain the source of truth.
+  Document the start steps and update the Blender MCP milestone in
+  `AGENTS.md`.
+
 ## Implementer report
 
-(Design table, takes compared, failing and passing `verify.py` output,
-previews, credits, blockers.)
+Claude, 2026-12-22.
+
+- Motion design table and both takes: `art/models/dwarves/dwarf-infantry/README.md`,
+  "One-handed attack". 29 frames (1.21 s), hit on frame 14.
+- Take b (Tripo `text_to_motion` 01a2a081-2821-7507-9b36-1b2f7cfc2d9f,
+  retarget 01a2a083-30a4-7492-b85e-8389a2edadf1, about 30 reference
+  credits): rejected. 2 s, wide stance, torso spins almost half a turn,
+  two swings, does not start or end in Idle. Kept as `AttackTripo`.
+- Take a (`make_attack.py`): chosen. Keys from the Idle frame-1 pose with
+  world-space rotations about bone heads; built by `build_assembly.py`.
+- `clips.json` added and its format documented (`art/pipeline/README.md`,
+  "Clip data"). Slash kept as `AttackSlash`.
+- verify.py: on the T130 blend the new checks failed (`action AttackSlash
+  exists`, `clips.json exists`); after: 108 PASS, 0 failures. First tuning
+  passes failed on the shield hand (25.9 cm, then 17.1 cm) and placed the
+  hit above the head; fixed in `KEYS`.
+- Inspection: first sheet showed the right forearm crossing the front of
+  the helmet at the top of the wind-up; added 18° of abduction. Chain clip
+  checked around the Idle → Attack join: no pop.
+- Previews: `previews/attack-tier1.mp4`, `attack-tier2.mp4`,
+  `attack-sheet.png`, `attacktripo-sheet.png`, `chain-tier1.mp4`.
+  `render_tiers.py` got `sheet` and `chain` modes and a `side` view.
+- Blender MCP: `.mcp.json` (blender-mcp 2.0.0 via `uvx`, telemetry off).
+  The Blender add-on was updated from v2.9 (protocol 22) to the v2.11 add-on
+  bundled with server 2.0.0 (protocol 23); old file backed up. Server
+  smoke-tested over stdio (14 tools). The live link to a GUI Blender is not
+  tested: it needs the owner to open Blender and a new session. Steps in
+  `art/pipeline/README.md`, "Blender MCP"; milestone updated in AGENTS.md.
+- Not run: `bridge/build.sh` and `game/verify.sh` (no simulation, bridge,
+  game or content changes).
 
 ## Review
 
-(No independent reviewer runs in a manual Claude session unless the owner
-asks for one.)
+No independent reviewer ran (manual Claude session; the owner did not ask
+for critics). Pending: owner approval of the motion.

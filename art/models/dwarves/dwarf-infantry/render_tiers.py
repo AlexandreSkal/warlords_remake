@@ -7,8 +7,14 @@ stills: <out>/tier<N>-<view>.png at the first frame of the first action
         and 'front'.
 clips:  <out>/<action>-tier<N>.mp4 (720p, 24 fps) for each action in the
         comma-separated list (default Attack).
+sheet:  <out>/<action>-sheet.png, tier 1: key frames from clips.json (or
+        evenly spaced) in the 'side' and 'rts' views, one row each, frame
+        number under each cell (ImageMagick montage).
+chain:  <out>/chain-tier1.mp4: Idle, Attack, Attack, Idle back to back, to
+        judge the blend from and to Idle.
 Tier N sets every upgrade track to N. Uses EEVEE; needs ffmpeg for clips.
 """
+import json
 import math
 import os
 import shutil
@@ -63,6 +69,8 @@ VIEWS = {
     # Game camera: 3/4 from the front-left, about 45 degrees down.
     'rts': (Vector((-H * 2.2, -H * 3, H * 3.2)), H * 1.6),
     'front': (Vector((0, -H * 4, H * 0.55)), H * 1.25),
+    # From the dwarf's right (the axe side).
+    'side': (Vector((-H * 4, 0, H * 0.55)), H * 1.6),
 }
 
 
@@ -115,3 +123,62 @@ if MODE in ('clips', 'all'):
                             target], check=True)
             shutil.rmtree(frames)
             print('CLIP', target)
+
+
+def sheet_frames(name, act):
+    path = os.path.join(HERE, 'clips.json')
+    spec = json.load(open(path)).get(name, {}) if os.path.exists(path) else {}
+    f0, f1 = (int(round(x)) for x in act.frame_range)
+    if 'keys' in spec:
+        return spec['keys']
+    step = max(1, (f1 - f0) // 9)
+    return list(range(f0, f1 + 1, step))
+
+
+if MODE == 'sheet':
+    scene.render.resolution_x = scene.render.resolution_y = 360
+    set_tier(1)
+    for name in CLIP_ACTIONS:
+        act = use_action(name)
+        frames = sheet_frames(name, act)
+        tmp = tempfile.mkdtemp()
+        cells = []
+        for view in ('side', 'rts'):
+            aim(view)
+            for f in frames:
+                scene.frame_set(f)
+                scene.render.filepath = os.path.join(tmp, f'{view}-{f:04d}.png')
+                bpy.ops.render.render(write_still=True)
+                cells.append(scene.render.filepath)
+        target = os.path.join(OUT, f'{name.lower()}-sheet.png')
+        labels = []
+        for c in cells:
+            labels += ['-label', os.path.basename(c)[:-4], c]
+        subprocess.run(['montage', *labels, '-tile', f'{len(frames)}x2', '-geometry', '+2+2',
+                        '-font', 'DejaVu-Sans', '-pointsize', '18', target], check=True)
+        shutil.rmtree(tmp)
+        print('SHEET', target)
+
+if MODE == 'chain':
+    scene.render.resolution_x, scene.render.resolution_y = 1280, 720
+    aim('rts')
+    cam.data.ortho_scale = H * 1.9
+    set_tier(1)
+    tmp = tempfile.mkdtemp()
+    n = 0
+    for name in ('Idle', 'Attack', 'Attack', 'Idle'):
+        act = use_action(name)
+        f0, f1 = scene.frame_start, scene.frame_end
+        if name == 'Idle':
+            f1 = min(f1, f0 + 23)
+        for f in range(f0, f1 + 1):
+            scene.frame_set(f)
+            n += 1
+            scene.render.filepath = os.path.join(tmp, f'f{n:04d}.png')
+            bpy.ops.render.render(write_still=True)
+    target = os.path.join(OUT, 'chain-tier1.mp4')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-framerate', str(scene.render.fps),
+                    '-i', os.path.join(tmp, 'f%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
+                    '-crf', '28', '-movflags', '+faststart', target], check=True)
+    shutil.rmtree(tmp)
+    print('CHAIN', target)

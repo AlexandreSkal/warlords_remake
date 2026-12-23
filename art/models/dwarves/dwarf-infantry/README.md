@@ -1,6 +1,6 @@
 # Dwarf Infantry: one body, swappable gear by upgrade tier
 
-`dwarf-infantry.blend` (Blender 5.3.1) holds one rigged body with three
+`dwarf-infantry.blend` (Blender 5.3.1) holds one rigged body with its
 actions and five gear pieces on sockets. An armor or weapon upgrade swaps
 the helmet or the axe on the same socket; the rig and the animations never
 change. Built by T130 from the T128 pilot (`art/pipeline/pilot-dwarf-infantry.md`).
@@ -11,7 +11,9 @@ change. Built by T130 from the T128 pilot (`art/pipeline/pilot-dwarf-infantry.md
 
 Game camera view: [previews/tiers-rts.png](previews/tiers-rts.png).
 Attack per tier: [attack-tier1.mp4](previews/attack-tier1.mp4),
-[attack-tier2.mp4](previews/attack-tier2.mp4).
+[attack-tier2.mp4](previews/attack-tier2.mp4); key frames
+[attack-sheet.png](previews/attack-sheet.png); Idle → Attack → Attack → Idle
+[chain-tier1.mp4](previews/chain-tier1.mp4).
 
 ## Contents
 
@@ -27,8 +29,10 @@ Actions (24 fps, in place, feet on the floor):
 | Action | Frames | Source |
 |---|---|---|
 | `Walk` | 1–57 | Tripo preset `walk`, travel removed. The preset sways about 20 cm side to side. |
-| `Attack` | 1–159 | Tripo preset `slash`. The strike is around frames 40–60; the clip is long and lifts both arms. |
+| `Attack` | 1–29 | One-handed axe chop keyed by `make_attack.py` (T132), hit on frame 14. Timing and events in `clips.json`. |
 | `Idle` | 1–369 | Tripo preset `idle`, with a weight shift in the middle. |
+| `AttackSlash` | 1–159 | Tripo preset `slash` (the T130 Attack), kept as reference. 6.6 s, both arms rise. |
+| `AttackTripo` | 1–48 | T132 take b, Tripo `text_to_motion`. Rejected (see below); kept for comparison. |
 
 Height: **1.35 m** without helmet. Provisional: three quarters of the
 Skeleton's 1.80 m working height (T124); confirm with a scale test against
@@ -56,19 +60,67 @@ the swap: when an upgrade completes, put the listed mesh on the socket.
 To play an action: select `DwarfRig`, open the Action Editor, pick
 `Walk`, `Attack` or `Idle`, set the frame range above and press Space.
 
+## One-handed attack (T132)
+
+Motion design (24 fps, 29 frames = 1.21 s). The game reads the frame range
+and the `hit` event from `clips.json` (format: `art/pipeline/README.md`,
+"Clip data").
+
+| Frames | Phase | Pose |
+|---|---|---|
+| 1 | Ready | Idle frame 1 (guard). |
+| 2–5 | Anticipation | Axe lifts in front, torso starts to turn the right shoulder back, shield comes up a little. |
+| 6–11 | Wind-up | Elbow high and out from the helmet, axe head cocked back over the right shoulder, torso turned 12° and leaning back 5°. |
+| 12–14 | Strike | Elbow drops (12), then the axe snaps over the top and down; torso turns forward and leans 12° into the blow. |
+| **14** | **Hit** | Arm forward, wrist snapped so the haft extends the arm; axe head 0.75 m in front at 0.9 m height. |
+| 15–16 | Follow-through | Axe keeps going down to about 0.6 m. |
+| 17–29 | Recovery | Back to the Idle guard; frame 29 equals frame 1. |
+
+Measured (verify.py): highest axe point on frame 13, fastest between frames
+13 and 14, shield hand moves 13 cm and stays in front of the chest, feet
+move 0.0 cm, first and last frames equal Idle frame 1.
+
+`make_attack.py` keys every bone at the key frames above, starting from
+the pose of Idle frame 1 and adding world-space rotations about each bone's
+head (spine twist and lean, right arm flex and abduction, left arm small
+raise). The legs and pelvis are never touched, so the feet stay planted
+and the clip stands on the floor like Idle. To change the motion, edit
+`KEYS` and run:
+
+```sh
+blender -b dwarf-infantry.blend --python-exit-code 1 -P make_attack.py -- --save
+blender -b dwarf-infantry.blend --python-exit-code 1 -P verify.py
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews sheet Attack
+```
+
+Takes compared:
+
+- **a. Hand-keyed (`make_attack.py`) — chosen.** Passes every check; reads
+  at RTS zoom as raise, overhead chop, recover.
+- **b. Tripo `text_to_motion` → retarget (`AttackTripo`) — rejected.**
+  Prompt: guard stance, right arm raises the axe over the right shoulder,
+  diagonal chop, shield in front, feet planted. Result: 2 s, a wide stance
+  (feet 0.6 m apart against 0.2 m in Idle), the torso spins almost half a
+  turn and the axe swings twice; it does not start or end in the Idle
+  pose. Sheet: [attacktripo-sheet.png](previews/attacktripo-sheet.png).
+
 ## Checks
 
 ```sh
 blender -b dwarf-infantry.blend --python-exit-code 1 -P verify.py
 ```
 
-85 checks: rig and body present, skinned, 1.35 m, facing −Y, on the floor;
+108 checks: rig and body present, skinned, 1.35 m, facing −Y, on the floor;
 each socket on its bone; each gear piece on its socket with an identity
 transform, no keys, pivot inside the piece, at most 4000 triangles; every
 tier combination shows exactly one piece per socket; swapping 1 → 2 → 1
 changes nothing in the rig, actions, sockets or gear transforms; in Walk,
-Attack and Idle every piece stays on its bone (under 1 mm), feet touch the
-floor and Walk stays in place.
+Attack, AttackSlash and Idle every piece stays on its bone (under 1 mm),
+feet touch the floor and Walk stays in place; Attack matches `clips.json`,
+lasts 1.0–1.4 s, the axe head peaks before the hit and above the head and
+is fastest within 2 frames of the hit, the shield hand stays in front of
+the chest and moves under 15 cm, the feet move under 2 cm, and the first
+and last frames match Idle frame 1 (3°, 1 cm).
 
 ## Rebuild
 
@@ -77,12 +129,16 @@ The sources are outside git on pc-gamer in
 
 ```sh
 blender -b --python-exit-code 1 -P build_assembly.py -- ~/Projects/warlords-media/dwarves/dwarf-infantry/tripo
-blender -b dwarf-infantry.blend -P render_tiers.py -- previews stills Idle
-blender -b dwarf-infantry.blend -P render_tiers.py -- previews clips Attack
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews stills Idle
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews clips Attack
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews sheet Attack,AttackTripo
+blender -b dwarf-infantry.blend -P render_tiers.py -- $PWD/previews chain
 ```
 
+Give `render_tiers.py` an absolute output folder.
+
 `build_assembly.py` turns the rig to −Y, scales it, removes walk travel,
-lifts each clip to the floor, places the sockets, orients and decimates the
+lifts each clip to the floor, keys Attack (`make_attack.py`), places the sockets, orients and decimates the
 gear, fits each helmet over the cranium (ray test), makes gear materials
 double-sided and opaque, shrinks textures to 1K JPEG and packs them.
 Socket and pivot rules: `art/pipeline/README.md`, "Sockets and gear tiers".
@@ -92,7 +148,8 @@ Socket and pivot rules: `art/pipeline/README.md`, "Sockets and gear tiers".
 | Piece | Concept | Tripo task | Settings |
 |---|---|---|---|
 | Body, rig, Walk | `art/concepts/dwarves/dwarf-infantry/v001/` | see the pilot notes | P2 quads, biped rig spec `unreal` |
-| Attack | — | `01a2a05d-da64-7bb2-932e-0fca374647d2` | retarget `preset:biped:slash` |
+| AttackSlash | — | `01a2a05d-da64-7bb2-932e-0fca374647d2` | retarget `preset:biped:slash` |
+| AttackTripo | — | motion `01a2a081-2821-7507-9b36-1b2f7cfc2d9f`, retarget `01a2a083-30a4-7492-b85e-8389a2edadf1` | `text_to_motion` 2 s, retarget `user_generated`; file `clips/chop-ttm.fbx` |
 | Idle | — | `01a2a061-66c5-7268-9d00-5fc15b1a1f98` | retarget `preset:biped:idle` |
 | `helmet_t1`, `axe_t1`, `shield_t1` | `v001/gear-*.png` | see the pilot notes | HD v3.1, PBR 2K, delight |
 | `helmet_t2` | `v001/tier2/gear-helmet-t2.png` | `01a2a063-dfb7-7dd5-9bc2-7a4647847c49` | HD v3.1, PBR 2K, delight |
@@ -114,8 +171,10 @@ approved both before the 3D runs.
 
 ## Known limits and next steps
 
-- Attack is Tripo's generic slash: 6.6 s and both arms rise, shield arm
-  included. A one-handed axe strike of about 1.2 s is the next motion task.
+- Attack is a single vertical chop. Variations (a diagonal or a
+  backhand) would break repetition in long fights.
+- At the hit the wrist bends far so the haft extends the arm; it reads at
+  RTS zoom but would need a softer grip in a close-up.
 - The right hand keeps Tripo's finger pose; it reads as closed in Idle but
   is not a modelled fist.
 - No LODs yet; gear is about 2.9k triangles per piece, the body 16.5k.

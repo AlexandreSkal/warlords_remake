@@ -157,6 +157,53 @@ of its own; it rides on a socket.
   only, no engine paths. The engine reads the same file to swap meshes
   when an upgrade completes. Example: `art/models/dwarves/dwarf-infantry/`.
 
+### Clip data (T132)
+
+A `clips.json` next to the model gives what the engine needs from each
+action. Engine-neutral, frames counted as in Blender:
+
+```json
+{
+  "Attack": {"frames": [1, 29], "fps": 24, "loop": false,
+             "events": {"hit": 14},
+             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]}
+}
+```
+
+- `frames`: first and last frame of the action; `fps`; `loop`: whether
+  the game plays it in a loop.
+- `events`: frame of each gameplay moment. `hit` is when damage applies
+  and the impact sound plays. More names may follow (`release` for
+  ranged units, `footstep`).
+- `keys` (optional): frames shown in the contact sheet.
+- Melee attacks start and end on the Idle frame 1 pose, so Idle → Attack →
+  Attack → Idle has no pop. RTS timing: 1.0–1.4 s, wind-up about 40 %,
+  strike 3 frames, hit near the middle.
+- Generated motion (Tripo `text_to_motion`) is a starting take only: in
+  T132 it spun the body and widened the stance. Hand-keying from the Idle
+  pose by script was faster to get right.
+
+### Blender MCP (T132)
+
+The repository's `.mcp.json` declares the `blender` MCP server
+([blender-mcp](https://pypi.org/project/blender-mcp/) 2.0.0, run by `uvx`,
+telemetry off by environment). It lets an agent look at and run Python in
+a Blender the owner has open; build scripts stay the source of truth.
+
+1. Open Blender 5.3 with the GUI (not `-b`). The add-on
+   `blender_mcp.py` (v2.11, in `~/.config/blender/5.3/scripts/addons/`)
+   starts its server on `localhost:9876` by itself. The previous v2.9
+   add-on is saved as `~/.config/blender/5.3/blender_mcp.py.v2.9.bak`.
+2. Start a new Claude session in the project and approve the project MCP
+   server `blender` when asked.
+3. Check the link with the `get_addon_status` tool.
+
+Use `get_scene_info`, `look` and `execute_blender_code` only. Do not use
+the paid or cloud tools (`generate_3d`, `rig_model`, `generate_image`,
+`generate_video`, `generate_gaussian_world`, `render_cloud`,
+`search_assets`, `import_asset`). Anything worth keeping goes back into a
+script in the repository.
+
 ## 5. Unreal Engine 5
 
 - Body: skeletal mesh, one skeleton asset per body type; IK Rig + IK

@@ -7,6 +7,8 @@ gear-tiers.json; conventions are in art/pipeline/README.md (section 4).
 """
 import hashlib
 import itertools
+import json
+import math
 import os
 import sys
 
@@ -19,13 +21,20 @@ import apply_tier  # noqa: E402
 
 RIG = 'DwarfRig'
 BODY = 'DwarfBody'
-ACTIONS = ('Walk', 'Attack', 'Idle')
+ACTIONS = ('Walk', 'Attack', 'AttackSlash', 'Idle')
 BODY_HEIGHT = 1.35          # metres, without helmet (README: provisional)
 HEIGHT_TOL = 0.02
 FOLLOW_TOL = 0.001          # gear-to-bone drift allowed during actions (m)
 FLOOR_TOL = 0.02
 BODY_MAX_TRIS = 20000
 GEAR_MAX_TRIS = 4000
+ATTACK_SECONDS = (1.0, 1.4)
+AXE = 'axe_t1'
+AXE_HEAD_Z = 0.45           # axe head along the axe's local +Z (haft)
+# Bones compared with Idle frame 1 at the start and end of Attack.
+LOOP_BONES = ('pelvis', 'spine_03', 'spine_05', 'head', 'upperarm_l', 'lowerarm_l', 'hand_l',
+              'upperarm_r', 'lowerarm_r', 'hand_r', 'thigh_l', 'calf_l', 'foot_l',
+              'thigh_r', 'calf_r', 'foot_r')
 
 failures = []
 
@@ -102,6 +111,70 @@ def set_action(rig, name):
     if hasattr(rig.animation_data, 'action_slot') and act.slots:
         rig.animation_data.action_slot = act.slots[0]
     return act
+
+
+def pose_of(rig, scene, action, frame):
+    set_action(rig, action)
+    scene.frame_set(frame)
+    return {b: (rig.matrix_world @ rig.pose.bones[b].matrix).copy() for b in LOOP_BONES}
+
+
+def check_attack(rig, scene):
+    """One-handed attack: timing, arc, shield arm, planted feet, loop to Idle."""
+    path = os.path.join(HERE, 'clips.json')
+    if not check(os.path.exists(path), 'clips.json exists'):
+        return
+    clips = json.load(open(path))
+    spec = clips.get('Attack', {})
+    act = bpy.data.actions.get('Attack')
+    if not check(act is not None and 'frames' in spec and 'hit' in spec.get('events', {}),
+                 'clips.json gives Attack frames and a hit event'):
+        return
+    f0, f1 = spec['frames']
+    fps = spec.get('fps', 24)
+    hit = spec['events']['hit']
+    a0, a1 = (int(round(x)) for x in act.frame_range)
+    check((a0, a1) == (f0, f1), f'Attack action frames {a0}-{a1} match clips.json {f0}-{f1}')
+    secs = (f1 - f0 + 1) / fps
+    check(ATTACK_SECONDS[0] <= secs <= ATTACK_SECONDS[1],
+          f'Attack lasts {secs:.2f} s ({ATTACK_SECONDS[0]}-{ATTACK_SECONDS[1]})')
+    check(f0 < hit < f1, f'hit frame {hit} lies inside {f0}-{f1}')
+    axe = bpy.data.objects.get(AXE)
+    if not check(axe is not None, f'gear {AXE} exists for the arc checks'):
+        return
+    set_action(rig, 'Attack')
+    heads, hand_l, balls, head_bone = [], [], {'ball_l': [], 'ball_r': []}, []
+    chest_y = []
+    for f in range(f0, f1 + 1):
+        scene.frame_set(f)
+        heads.append((axe.matrix_world @ Vector((0, 0, AXE_HEAD_Z))).copy())
+        hand_l.append((rig.matrix_world @ rig.pose.bones['hand_l'].head).copy())
+        chest_y.append((rig.matrix_world @ rig.pose.bones['spine_05'].head).y)
+        head_bone.append((rig.matrix_world @ rig.pose.bones['head'].head).z)
+        for b in balls:
+            balls[b].append((rig.matrix_world @ rig.pose.bones[b].head).copy())
+    i_hit = hit - f0
+    top = max(range(len(heads)), key=lambda i: heads[i].z)
+    check(top < i_hit, f'axe head is highest before the hit (frame {f0 + top}, hit {hit})')
+    check(heads[top].z > head_bone[top], f'axe head rises above the head at the top of the wind-up '
+          f'({heads[top].z:.2f} m vs {head_bone[top]:.2f} m)')
+    speed = [(heads[i + 1] - heads[i]).length for i in range(len(heads) - 1)]
+    fast = max(range(len(speed)), key=lambda i: speed[i])
+    check(abs(fast - i_hit) <= 2, f'axe head moves fastest near the hit (frame {f0 + fast}->{f0 + fast + 1}, hit {hit})')
+    check(all(h.y < c for h, c in zip(hand_l, chest_y)), 'shield hand stays in front of the chest')
+    move = max((h - hand_l[0]).length for h in hand_l)
+    check(move < 0.15, f'shield hand moves less than 15 cm ({move * 100:.1f} cm)')
+    for b, pts in balls.items():
+        m = max((p - pts[0]).length for p in pts)
+        check(m < 0.02, f'{b} stays planted ({m * 100:.1f} cm)')
+    idle = pose_of(rig, scene, 'Idle', int(round(bpy.data.actions['Idle'].frame_range[0])))
+    for label, f in (('first', f0), ('last', f1)):
+        pose = pose_of(rig, scene, 'Attack', f)
+        ang = max(math.degrees(pose[b].to_quaternion().rotation_difference(idle[b].to_quaternion()).angle)
+                  for b in LOOP_BONES)
+        dist = max((pose[b].translation - idle[b].translation).length for b in LOOP_BONES)
+        check(ang <= 3 and dist <= 0.01,
+              f'Attack {label} frame matches Idle frame 1 ({ang:.1f} deg, {dist * 100:.1f} cm)')
 
 
 def main():
@@ -227,6 +300,7 @@ def main():
             sway = max(p.x for p in xy) - min(p.x for p in xy)
             check(fwd <= 0.08, f'Walk stays in place (pelvis moves {fwd:.3f} m forward/back; sway {sway:.3f} m)')
             check(max(lows) <= 0.04, f'Walk keeps a foot on the floor in every sampled frame ({max(lows):.3f})')
+    check_attack(rig, scene)
     apply_tier.apply({t: 1 for t in tracks}, tiers)
 
 
