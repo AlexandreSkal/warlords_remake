@@ -1182,6 +1182,45 @@
           }
         }
       ]
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T21:43:23.531Z",
+          "author": "claude",
+          "note": "LOW RESOLUTION PREVIEW (200 px), to judge the design: larger round hat, face visible, bigger axe and shield (T145). Canva ran out of AI credits before the upscale",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front-preview-200px.png",
+              "kind": "image",
+              "store": "content",
+              "size": 54439,
+              "sha256": "f9fdb64137b1221162f515b8fd1e22c1cf9dbfb4916a83b8caf38f62afb370fc"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKk2EDNg1kvRIl_j9d6yw",
+            "media": "MAHelaJrjWg",
+            "upscale": "pending",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "dwarf-crossbow character v002",
+              "dwarf-infantry body v001"
+            ],
+            "prompt": "stocky dwarf about 3.5 heads tall; very wide round hat pushed back, whole face visible; flat blue cowl; plate arms; 30% bigger axe; huge square shield as a diamond, round blue centre, black anvil (summary)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the request, but the file is a 200 px preview; needs the full size before any 3D work"
+          }
+        }
+      ]
     }
   }
 }
