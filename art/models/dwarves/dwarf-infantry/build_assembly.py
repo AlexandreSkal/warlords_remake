@@ -5,11 +5,13 @@ blender -b --python-exit-code 1 -P build_assembly.py -- <media_dir> [out.blend]
 <media_dir> is ~/Projects/warlords-media/dwarves/dwarf-infantry/tripo on
 pc-gamer (outside git). It must hold:
   body-p2-rig-walk.fbx           P2 body, Tripo biped rig (spec unreal), walk
-  clips/slash.fbx, clips/idle.fbx  skeleton-only clips retargeted to that rig
+  clips/slash.fbx, clips/idle.fbx, clips/chop-ttm.fbx
+                                 skeleton-only clips retargeted to that rig
   <gear>.plain.glb               one decoded GLB per gear id in GEAR below
 
 Steps: import, face -Y, scale to BODY_HEIGHT, apply transforms, rename the
-actions Walk/Attack/Idle, take root motion out of Walk, add bone-parented
+actions Walk/AttackSlash/AttackTripo/Idle, key Attack (make_attack.py), take
+root motion out of Walk, add bone-parented
 socket empties, import each gear piece, orient it to the pivot convention in
 art/pipeline/README.md, decimate it to the gear budget, parent it to its
 socket with an identity local transform, shrink textures to 1K JPEG and pack
@@ -27,6 +29,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import apply_tier  # noqa: E402
+import make_attack  # noqa: E402
 
 args = sys.argv[sys.argv.index('--') + 1:]
 MEDIA = os.path.expanduser(args[0])
@@ -43,7 +46,9 @@ GEAR = {
     'axe_t2': ('axe-t2-hd31.plain.glb', 'weapon', 0.62),
     'shield_t1': ('shield-hd31.plain.glb', 'shield', 0.52),
 }
-CLIPS = {'Attack': 'clips/slash.fbx', 'Idle': 'clips/idle.fbx'}
+# Skeleton-only clips. AttackTripo is take b of the one-handed attack
+# (T132, text_to_motion); Attack itself is keyed by make_attack.py.
+CLIPS = {'AttackSlash': 'clips/slash.fbx', 'Idle': 'clips/idle.fbx', 'AttackTripo': 'clips/chop-ttm.fbx'}
 # Pose-bone location channels that carry travel in Tripo's walk preset.
 ROOT_MOTION_BONES = ('pelvis', 'ik_foot_l', 'ik_foot_r', 'ik_hand_gun')
 
@@ -379,7 +384,7 @@ for img in list(bpy.data.images):
 # the median of its per-frame lowest point with a constant root-bone key.
 root = rig.pose.bones['root']
 up_local = rig.data.bones['root'].matrix_local.to_3x3().inverted()
-for name in ('Walk', 'Attack', 'Idle'):
+for name in ('Walk', 'AttackSlash', 'AttackTripo', 'Idle'):
     act = bpy.data.actions[name]
     rig.animation_data.action = act
     rig.animation_data.action_slot = act.slots[0]
@@ -407,6 +412,10 @@ for name in ('Walk', 'Attack', 'Idle'):
             k.handle_right[1] += delta[i]
         fc.update()
     print(f'FLOOR {name}: lifted {lift * 100:.1f} cm')
+
+# ---------------------------------------------------------------- attack
+# Keyed from Idle frame 1 after the floor lift, so it stands like Idle.
+make_attack.build(rig, scene)
 
 # ---------------------------------------------------------------- finish
 rig.animation_data.action = saved_action

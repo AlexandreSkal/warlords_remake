@@ -1,0 +1,4 @@
+{
+  "Attack": {"frames": [1, 29], "fps": 24, "loop": false, "events": {"hit": 14},
+             "keys": [1, 5, 8, 11, 12, 13, 14, 16, 22, 29]}
+}
