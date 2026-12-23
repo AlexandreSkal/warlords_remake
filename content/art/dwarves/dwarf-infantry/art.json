@@ -7,7 +7,7 @@
   "slots": {
     "concept/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -30,6 +30,38 @@
             "result": "pass",
             "reason": "clean silhouette, open hands"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:20.641Z",
+          "author": "claude",
+          "note": "T-pose of the approved dwarf without hat or gear (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1731835,
+              "sha256": "5713136081226a70009078603db1dcd0721aa5023cb0917f6616c74d31bd32b9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v005",
+              "body v001 (pose only)"
+            ],
+            "prompt": "Use your built-in image generation tool. Do not draw with code and do not use an API key. If image generation is unavailable, stop and say so. Retry once at most if a rule is badly broken. Make ONE square image at the largest square size available, save it as body-tpose-front.png in the current directory, do nothing else, and end with one line on what is wrong, if anything.\nBody for a 3D model. The exact man of reference 1, in the T-POSE of reference 2 (reference 2 gives ONLY the pose, not the clothes, body or face). Same face, beard, proportions (about 5.2 heads tall, same width and short legs), thin matted fur collar, torn faded blue wool cloth over both shoulders (#3A5E94), brown leather coat hanging straight, belt with buckle, dark mail sleeves, muddy leg wraps, worn boots, same materials and wear. ONE change: NO HAT. The hat is a separate model. Head bare: thick brown hair, flat and close to the skull on top, falling to the shoulders, so a hat fits over it.\nArms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The blue cloth lies over the shoulders and upper arms and hangs clear of the forearms. Clear gap between arms and torso and between the legs, feet shoulder width apart, both boots fully visible.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. The whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. Plain pure white background, no shadow, no text, one figure, soft neutral even light, hard film realism, natural materials without any crackle pattern, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same face, clothes and proportions as the character; a faint crackle stays on the coat"
+          },
+          "sources": [
+            "concept/character@v005"
+          ]
         }
       ]
     },
@@ -91,7 +123,7 @@
     },
     "concept/helmet": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -114,6 +146,38 @@
             "result": "pass",
             "reason": "isolated piece on plain background"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:20.595Z",
+          "author": "claude",
+          "note": "Sheepskin hat of the approved dwarf, in place of the iron helmet (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-hat.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373904,
+              "sha256": "e6ea20dad1672a4a59d1f4dff5261b17b8223bd58ff3d0985dd17318bb48c6b5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v005 hat",
+              "two rejected tries (yarn loops, smooth plush)"
+            ],
+            "prompt": "Use your built-in image generation tool. Do not draw with code and do not use an API key. If image generation is unavailable, stop and say so. Make ONE square image at the largest square size available, save it as gear-hat.png in the current directory, do nothing else, and end with one line on what is wrong, if anything.  The hat of reference 1. Shape: low round dome with a thick rolled fleece brim, as in reference 3 but irregular, slightly squashed and lopsided, the brim uneven and blending softly into the dome. Fleece: natural matted sheepskin locks, curls about as big as a thumbnail, clumped and dirty, lighter brown on the worn tips, rough outline; finer than the thick yarn loops of reference 2 and much rougher than the smooth plush of reference 3. Alone, empty, no head, face, hair or beard. FRONT VIEW, camera at hat height, orthographic look, 78 percent of the frame width. Plain pure white background, no shadow, no text, soft neutral even light, photographed film costume, worn by a poor mountain soldier.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Reads as a hat, matches the character; browns slightly lighter than on the character"
+          },
+          "sources": [
+            "concept/character@v005"
+          ]
         }
       ]
     },
@@ -175,7 +239,7 @@
     },
     "views/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -225,6 +289,59 @@
           },
           "sources": [
             "concept/body@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:37.338Z",
+          "author": "claude",
+          "note": "Approved dwarf from four sides, no hat or gear (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1731835,
+              "sha256": "5713136081226a70009078603db1dcd0721aa5023cb0917f6616c74d31bd32b9"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1070474,
+              "sha256": "f70313da2ebb91b0b13fd6def1639d75a1a0706fe53f9d753165413d48a87bbd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1631314,
+              "sha256": "3f5d93f85193c63724036987ae17678069900c67df407411a8de9cee5fda2111"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1047415,
+              "sha256": "fd541db6dc361757160bea92fd69363aeb18a2415b90b77f3e5d1d4307be13ff"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "body v002 front",
+              "old views for the camera side"
+            ],
+            "prompt": "Save left.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, hair without hat, beard, fur collar, torn blue shoulder cloth, coat, belt, mail sleeves, leg wraps, boots, same colours and light. Reference 2 shows ONLY the camera direction and pose, not the design. View from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder; the other arm is hidden. Beard and nose in profile, belly slightly forward, coat hanging straight, the blue cloth covers shoulder and upper back. | View from directly BEHIND, exact back view, camera at chest height, both arms straight out horizontally, no face visible. Reference 3 shows the back of his clothes (ignore its hat, axe, shield, camera height and pose): the blue cloth covers the whole upper back with a torn lower hem, fur collar behind the neck, plain coat with a centre back slit, belt. Hair falls to the shoulders. | View from HIS RIGHT side: he faces the RIGHT edge of the image in exact profile, his right arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder; the other arm is hidden. Beard and nose in profile, belly slightly forward, coat hanging straight, the blue cloth covers shoulder and upper back.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; every prompt also asks for orthographic look, white background, even light"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same design and height in all four; the torn hem of the cloth differs a little between views"
+          },
+          "sources": [
+            "concept/body@v002"
           ]
         }
       ]
@@ -2001,6 +2118,55 @@
           "sources": [
             "model/axe@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:37.674Z",
+          "author": "claude",
+          "note": "New axe from four sides (T154); back mirrored, edges composed from the front",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 606716,
+              "sha256": "e242109be5337a3eb2b6c6159324381ec84b7299a0f5cbb706c13e107ff0ca82"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 377569,
+              "sha256": "c69009b5fa277e5edbb0caf2c2faa68f95a4479742709fc9f5878029ff792048"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 605601,
+              "sha256": "89d534dd6e10f658cc5fe42b6f9554a1ca1e14c01800a5c2335be353424872e4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 367034,
+              "sha256": "e58dd043e86b8f230d2aa30fb63bc67566ac0caa008a2b473affd5400b539c8c"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "axe v002 front",
+            "settings": "back is the front mirrored; edge views built from haft, socket and blade edge. The image generator refused the axe and Tripo multiview gave three-quarter sides"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict edge-on views, one height; blade thickness is our guess"
+          },
+          "sources": [
+            "concept/axe@v002"
+          ]
         }
       ]
     },
@@ -2056,6 +2222,58 @@
           },
           "sources": [
             "model/helmet@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:37.508Z",
+          "author": "claude",
+          "note": "Sheepskin hat from four sides; the right side is the left one mirrored (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373904,
+              "sha256": "e6ea20dad1672a4a59d1f4dff5261b17b8223bd58ff3d0985dd17318bb48c6b5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2457497,
+              "sha256": "4e55c5eb13d94eec4ca9b6bba1e78e308d20dd8d1a76919794963c38e5080b6f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2320118,
+              "sha256": "50ae561720af47d53b83f81c9b26e62367dfcf422f4986856c1aa46fd48cba9d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2463774,
+              "sha256": "461492858ab2deb67822f8eb26e318c92c5b91ff06a59c873da93b1322166917"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "helmet v002"
+            ],
+            "prompt": "Save left.png. The hat of reference 1 (its front) seen exactly from its LEFT SIDE; the front of the hat points to the LEFT edge of the image. The brim runs all around, dips slightly over the ear in the middle, and the dome is a little longer front to back than it is wide. Same fleece, colours, brim thickness, light and height in the frame as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text. | Save back.png. The hat of reference 1 (its front) seen exactly from BEHIND. Same width and outline; the brim is a little lower at the nape, fleece slightly flatter and more matted, underside not visible. Same fleece, colours, brim thickness, light and height in the frame as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; every prompt also asks for orthographic look, white background, even light"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same fleece, brim and height; the brim dips a little over the ears"
+          },
+          "sources": [
+            "concept/helmet@v002"
           ]
         }
       ]
@@ -2144,6 +2362,59 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "Left and right are missing; needed before any 3D"
+          },
+          "sources": [
+            "concept/shield@v002",
+            "concept/option-e1@v003"
+          ]
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T23:20:37.834Z",
+          "author": "claude",
+          "note": "New shield from four sides; the right side is the left one mirrored (T154)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2525348,
+              "sha256": "b301cc5195b699a1987b72f12ee25beb5848475d9f9b8f4721719f1e4e2df710"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 723082,
+              "sha256": "90e090c334a994114aaccb5ef93a189b1a722a78ef50153b07b259aac33958cf"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2354983,
+              "sha256": "d29976ba5a41df5eb5a908aac42357596d936af0c5d3d667e380626e26307cc8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 723983,
+              "sha256": "3e6366153fbe1a3b57681a0f8b33d448202ca8b286c7c27f04f3bf79014121c1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "shield views v002 front and back"
+            ],
+            "prompt": "Save left.png. The shield of reference 1 (front) and reference 2 (back) seen exactly from the SIDE, edge-on, standing upright, same height in the frame. It is a curved shield like a shallow roman scutum: a tall narrow shape, thin iron rim with rivets, the painted blue front bulging gently toward the LEFT edge of the image, the wooden inside toward the RIGHT, where the leather forearm strap and hand grip stick out a little. Total depth about one fifth of the height.",
+            "settings": "sides drawn at 1254 px, enlarged to 2048 and set to one height; every prompt also asks for orthographic look, white background, even light"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Side shows the front bulging from top to bottom too; a scutum bends only across its width. Settle before 3D"
           },
           "sources": [
             "concept/shield@v002",
