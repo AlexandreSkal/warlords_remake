@@ -207,3 +207,10 @@ test('the owner deletes a version, a slot and the unit art after confirming', as
   await expect(page).toHaveURL(/\/production\/art$/);
   await expect(page.getByRole('row', { name: /Mistake/ })).toHaveCount(0);
 });
+
+test('an animation version with a contact sheet plays the video as its main file', async ({ page }) => {
+  await page.goto('/production/art/rangers/moss-sentinel');
+  const slot = page.getByRole('article', { name: 'animation/attack' });
+  await expect(slot.locator('video')).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/animation/attack/v001/attack.mp4');
+  await expect(slot.getByRole('link', { name: 'sheet.png' })).toHaveAttribute('href', '/art-media/rangers/moss-sentinel/animation/attack/v001/sheet.png');
+});
