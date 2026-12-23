@@ -1,7 +1,7 @@
 ---
 id: T132
 title: Animate a one-handed axe attack for Dwarf Infantry
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T132-dwarf-axe-attack
@@ -13,8 +13,8 @@ critics: [critic-gameplay, game-critic]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: watch previews/attack-tier1.mp4, attack-sheet.png and chain-tier1.mp4 and approve the motion
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -102,7 +102,7 @@ convention). No engine or `content/` changes.
       - existing checks still pass (gear on bone, floor, tier swaps).
 - [x] Previews inspected at full size: the strike reads at RTS zoom, the
       axe does not cut through the head, helmet or shield.
-- [ ] Owner approved the motion.
+- [x] Owner approved the motion.
 
 ## Added 2026-12-22 (owner)
 
@@ -148,4 +148,4 @@ Claude, 2026-12-22.
 ## Review
 
 No independent reviewer ran (manual Claude session; the owner did not ask
-for critics). Pending: owner approval of the motion.
+for critics). Owner approved the motion on 2026-12-22.
