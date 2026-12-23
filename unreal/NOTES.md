@@ -334,9 +334,13 @@ meadow, dirt trails and black dead soil, and grass that moves. Rebuild:
    `LOOK_CHECK=check_move.py scripts/capture_look.sh <out-dir>` checks that
    units walk.
 
+- After `setup_dwarf_infantry.py`, run `scripts/headless.sh
+  scripts/ue/lock_dwarf_root.py`: the dwarf export has an extra top bone, and
+  its walk travels and snaps back without this.
+- `LOOK_CHECK=check_smooth.py scripts/capture_look.sh <dir> "" 1` measures how
+  smoothly units walk; `shadow_flicker.py <dir>` how much shadows blink.
 - A level that has just loaded locks its navigation for about 2 s and drops a
   build asked for in that time; `headless_steps.py` waits for the lock.
-
 - `headless.sh` and `capture_look.sh` need no window and no MCP, so they run
   beside an editor open on another worktree.
 - Blending, grass colour and wind are HLSL text (`ue/terrain_look_*.ush`).

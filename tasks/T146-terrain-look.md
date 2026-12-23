@@ -46,7 +46,7 @@ Lower grass, more kinds of ground, units lit from the front, better fps.
 - `RTSUnitLight`: a shadowless light on lighting channel 1, only units take
   it, and it turns with the camera. `UnitLightIntensity` on the camera
   component will need a lower value at night.
-- `RTSUnitAnimation`: units take a new pose every third frame.
+- Units took a new pose every third frame; removed in the third round.
 - Frame time at 1920x1080 (RX 9060 XT, no other editor open):
 
 | Scene | ms |
@@ -56,19 +56,32 @@ Lower grass, more kinds of ground, units lit from the front, better fps.
 | - no grass at all | 8.4 |
 | - all grass still / mix / all moving | 10.0-10.4 / 10.1 / 10.2 |
 | 300 idle units, pose every frame | 30.3 |
-| 300 idle units, every 3rd frame (now) | 20.3 |
+| 300 idle units, every 3rd frame (removed) | 20.3 |
 | 300 idle units, no animation at all | 12.1 |
 
 The wind is not the cost; the units' bone animation is (CPU). The 22 ms
 of the first round was measured with a second editor open.
 
+### Third round (owner's Play test, 2026-12-23)
+
+"As unidades ficam piscando, avançam e voltam." Two defects, both fixed:
+
+- Forward and back: the dwarf's armature object became an extra top bone, so
+  Unreal's root lock held the wrong bone and the walk clip carried the body
+  2 m ahead and snapped it back. `lock_dwarf_root.py` removes the root track;
+  `check_smooth.py`: worst body step was -6123 cm/s, now +156, never back.
+- Blinking: `r.Shadow.RadiusThreshold` dropped the shadow of whole rows as
+  their size on screen changed with each step. Zero in
+  `DefaultScalability.ini`; `shadow_flicker.py`: largest jump 0.70 points,
+  now 0.10.
+- Every unit poses every frame again: 40 units 10.2 ms, 300 units 32.1 ms.
+
 ## Open
 
 - Megascans not tested: the Fab download needs the owner's Epic login, and
   this engine has no Fab plugin.
-- Animation: next step is animation baked for the GPU, or fewer bones.
+- Animation on the GPU: T151.
 - Only idle units were measured; no fight or marching army.
-- Poses at a third of the frame rate still to be judged in motion.
 - Dwarves still need team colour.
 - Units walk in this level (nav mesh built headless, the lake is blocked).
   `check_move.py` orders four units to swamp, desert, snow and dead soil:

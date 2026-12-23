@@ -11,7 +11,6 @@
 #include "InputCoreTypes.h"
 #include "LandscapeProxy.h"
 #include "RTSCameraMath.h"
-#include "RTSUnitAnimation.h"
 #include "RTSUnitLight.h"
 #include "Widgets/Input/SComboBox.h"
 #include "Widgets/Layout/SBox.h"
@@ -54,7 +53,6 @@ void URTSCameraComponent::PrepareUnits()
 		if (Actor && Actor->IsA<APawn>())
 		{
 			RTSUnitLight::AddReceiver(*Actor);
-			RTSUnitAnimation::MakeCheap(*Actor);
 		}
 	};
 	for (TActorIterator<APawn> It(GetWorld()); It; ++It)
