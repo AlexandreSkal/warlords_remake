@@ -39,8 +39,44 @@ Hub server and pages, per-unit art manifests under content.
 
 ## Requirements
 
-To be detailed after T128 (stages, slots, statuses, upload, request,
-compare, storage of large files).
+Proposed design (from T128 research; owner confirms open points):
+
+1. **Data model, files only.** Per unit
+   `content/races/<race>/units/<unit>/art/art.json` plus
+   `art/<stage>/<slot>/vNNN/version.json` and the files of that version.
+   - Stages and slots as in `art/pipeline/README.md`: concept (`body`,
+     one slot per gear piece), views, model, rig, animation (`walk`,
+     `attack`, `death`, `idle`, ...).
+   - `art.json` keeps, per slot: `approved` (version id or null),
+     `status` (`wip | review | approved | retake`), `requests[]` (note,
+     from version, date).
+   - `version.json`: id, created, author (owner, claude, codex, tripo),
+     reason, based_on, files, tool data (Tripo task id, model version,
+     settings, credits), status.
+   - Versions are immutable; approving moves the pointer; a new version
+     never overwrites an old one; "go back to vN" approves vN again.
+2. **Large files.** Images and MP4 previews under ~5 MB in git; GLB, FBX
+   and blend files in `~/Projects/warlords-media/` (outside git) or Git
+   LFS, referenced by path and sha256. Owner decides LFS or outside git.
+3. **Unit page "Art" panel** (replaces or sits next to the Model panel):
+   one row per stage, one card per slot showing the approved version
+   (image, video player or 3D viewer), its status, version count, and
+   buttons: History, Compare, Upload new version, Request new version,
+   Approve (on a non-approved version).
+4. **History**: timeline of versions per slot, newest first, thumbnails,
+   badges Approved / Latest / Retake, notes.
+5. **Compare**: two versions side by side; for images an A/B wipe slider;
+   for videos synchronised playback with frame step (1/fps); for models
+   two viewers with a shared camera.
+6. **Upload**: drag and drop into a slot creates vNNN+1 with a note; the
+   server validates type and size, writes atomically, never overwrites.
+7. **Request new version**: note plus base version; writes the request to
+   `art.json` and a feedback item, so the next agent run (or the owner)
+   produces it. Agents add versions through the same API or files.
+8. **Overview page** `/production/art`: every unit with its stage progress
+   (concept → views → model → rig → animation) and pending requests.
+9. Pilot data: import the Dwarf Infantry v001 files from T128 and the
+   Skeleton files from T121-T125 as the first versions.
 
 ## Acceptance checks
 
