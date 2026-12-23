@@ -1,7 +1,7 @@
 ---
 id: T128
 title: Define the concept art standard for Tripo, Blender and Unreal, and pilot it on a Dwarf unit
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T128-concept-pipeline
@@ -54,10 +54,29 @@ unless small.
 
 ## Acceptance checks
 
-- [ ] Standard cites sources for every rule.
-- [ ] Pilot inputs and the Tripo result are inspected and the findings
+- [x] Standard cites sources for every rule.
+- [x] Pilot inputs and the Tripo result are inspected and the findings
       written down.
 
 ## Implementer report
 
+- Research by three agents (Tripo inputs, RTS concept-to-UE5 pipeline,
+  version review tools); sources in `art/pipeline/README.md`.
+- `art/pipeline/README.md`: stages and versions, concept package, image
+  rules, pose, gear, Tripo settings, Blender, UE5, checklist.
+- `art/pipeline/pilot-dwarf-infantry.md`: 9 Tripo runs (~310 reference
+  credits), task IDs, findings. Inputs and small previews in
+  `art/concepts/dwarves/dwarf-infantry/v001/`; GLB/FBX outside git in
+  `~/Projects/warlords-media/`.
+- `art/pipeline/tools/render_views.py` and `render_clip.py`: Blender
+  turnaround stills and MP4 clip previews; both ran on the pilot models.
+- Main results: T-pose body without gear and separate gear work; shield
+  needs a back view; Smart Mesh P2 quads is the game candidate (16.5k
+  tris); Tripo rig `unreal` gives UE5 Mannequin bones; Tripo GLB needs
+  meshopt decoding for Blender, FBX opens directly.
+- Validation: manual, every model rendered from five angles and inspected.
+  No independent reviewer ran (Claude manual session).
+
 ## Review
+
+Owner approved the merge on 2026-12-22. Heavy files (GLB, FBX, blend, long videos) stay outside git (owner).

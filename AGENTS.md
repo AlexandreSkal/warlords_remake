@@ -68,7 +68,8 @@ day/night, grid, elevation.
 ## Structure
 
 - `PROGRESS.md`: handoff log (read first).
-- `art/concepts/<race>/`: original modeling reference sheets named by unit ID.
+- `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools.
+- `art/concepts/<race>/`: original modeling reference sheets named by unit ID; new units use `<race>/<unit-id>/vNNN/` (see `art/pipeline/`).
 - `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
 - `reverse-engineering/`: study of the reference game Warlords Battlecry 2

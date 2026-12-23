@@ -6,6 +6,8 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T128 complete (2026-12-22). Unit art standard concept → Tripo → Blender → Unreal in art/pipeline/README.md; Dwarf Infantry pilot (T-pose body, separate axe, helmet, shield; Smart Mesh P2 quads; UE5-named rig; walk clip) in art/pipeline/pilot-dwarf-infantry.md. Heavy Tripo files stay outside git in ~/Projects/warlords-media/ (owner: not versioned). Next: T129 Hub art versions.
+
 - T127 complete. Forest Tower Tripo inputs and source guidance are in art/concepts/forest-tower/tripo/. Four matched views verified locally. Tripo generation remains untested.
 
 - T125 complete. Skeleton proportions corrected, 20-bone rig and Walk, Attack and Death saved in art/models/undead/skeleton/skeleton.blend. See README.md for playback and verify.py for checks. Next, verify scale and export requirements before Godot integration.
@@ -59,6 +61,7 @@ a task or milestone finishes. Newest entries first.
 
 | Commit | What |
 |---|---|
+| T128 | Unit art standard for Tripo/Blender/UE5 with sources; Dwarf Infantry pilot in Tripo (9 runs), Blender preview tools. |
 | T096 | Mage mana (40, regained 1/s), Ring of Fire, Resist Fire, Hand of Ice, Drain Mana on Q and Z; Black Mage kill mana; Sirian death blast. Cure left out. |
 | T094 | Common temples: four neutral temples converted like mines, Archon, Dragon, Daemon and four Elementals for any race, ruins return after 240 s, red converts and trains there. |
 | T093 | 216x216 map shifted east, red base mirrored about 120 units away, 96 mines, four temple sites, red troops muster by camp. |
