@@ -7,7 +7,8 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
-- T176 complete (2026-12-23). **Flow** at /production/flow: Hub buttons open Claude chats through Orca, one per stage from three concepts to animation, for any unit of any race. Devices are paired with `node hub/server/pair.js`. Rules for these runs: "Runs from the Hub" in agents/profiles/claude-manual.md. No real art stage was started from it yet. Not reviewed by an independent critic.
+- T184 complete (2026-12-23). Hub Flow buttons need no pairing code on the home network (`HUB_PAIRING=off` in the service; owner is the only user). Do not expose the Hub to the internet.
+- T176 complete (2026-12-23). **Flow** at /production/flow: Hub buttons open Claude chats through Orca, one per stage from three concepts to animation, for any unit of any race. Rules for these runs: "Runs from the Hub" in agents/profiles/claude-manual.md. No real art stage was started from it yet. Not reviewed by an independent critic.
 - T175 complete (2026-12-23). Hub designed for the phone first: short header, bottom bar, cards, 44 px targets; `hub/e2e/mobile.spec.js` keeps it.
 - T174 complete (2026-12-23). Hub sends light copies of pictures and models (made once in `hub/cache/`) and lets the browser keep them: an opened unit page went from 42.8 MB to 1.3 MB, near zero the second time. "Original quality" in the 3D view loads the full model. Run `npm ci` in hub/ after pulling.
 - T181 in progress (2026-12-23). Citadel level 1 in 3D: Tripo high model, light model, construction stages cut from it, real construction animation.
