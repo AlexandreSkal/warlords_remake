@@ -1390,8 +1390,16 @@
     },
     "voice/select-1": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.147Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1427,8 +1435,16 @@
     },
     "voice/select-2": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.204Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1464,8 +1480,16 @@
     },
     "voice/select-3": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.261Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1501,8 +1525,16 @@
     },
     "voice/select-4": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.318Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1538,8 +1570,16 @@
     },
     "voice/order-1": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.374Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1575,8 +1615,16 @@
     },
     "voice/order-2": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.432Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1612,8 +1660,16 @@
     },
     "voice/order-3": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.488Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1649,8 +1705,16 @@
     },
     "voice/order-4": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.550Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1686,8 +1750,16 @@
     },
     "voice/ready-1": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.610Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1723,8 +1795,16 @@
     },
     "voice/deathblow-1": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.662Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1760,8 +1840,16 @@
     },
     "voice/conversion-1": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T20:49:25.721Z",
+          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1794,6 +1882,135 @@
         }
       ],
       "title": "It's all yours now, laddie!"
+    },
+    "voice/test-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T20:49:24.563Z",
+          "author": "claude",
+          "note": "Clears his throat, gruff and proud (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "1-aye-lad.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37854,
+              "sha256": "79e2b3ca1f8d6c9b25d1f296ccc43a0892e8ac4c3be71d39b3d312d89cdb7990"
+            },
+            {
+              "name": "2-we-are-off-then.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 44710,
+              "sha256": "7fed0d817c6673cc633b7052b98c7b5745f53543fc2ea111a708a44ecdeab77a"
+            },
+            {
+              "name": "3-you-got-room-for-an-old-dwarf.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 145080,
+              "sha256": "cdec9f4e49775bd67e09e651e6b6ca456dd37e52d46f25a68074cac2b57a9b72"
+            }
+          ],
+          "tool": {
+            "provider": "Qwen3-TTS 1.7B, one fixed voice of our own",
+            "anchor": "b2.wav"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice A · Gruff veteran"
+    },
+    "voice/test-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T20:49:24.766Z",
+          "author": "claude",
+          "note": "Hoarse and worn, slower (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "1-aye-lad.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 41552,
+              "sha256": "389c9d5be5a05b69f48dab5d4ea57052748967b6e7c9c45ecf2ba84479227e94"
+            },
+            {
+              "name": "2-we-are-off-then.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 54336,
+              "sha256": "322055868b8e937b4c98f64d46719c4b857eb15e7b67369a01852cd5f877f66b"
+            },
+            {
+              "name": "3-you-got-room-for-an-old-dwarf.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 147750,
+              "sha256": "bdadae979f048c8697c19bd39522e5b58d488e53e8598a2039487e22c22d9e52"
+            }
+          ],
+          "tool": {
+            "provider": "Qwen3-TTS 1.7B, one fixed voice of our own",
+            "anchor": "c1.wav"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice B · Hoarse old lord"
+    },
+    "voice/test-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T20:49:24.960Z",
+          "author": "claude",
+          "note": "The deepest and darkest (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "1-aye-lad.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 44348,
+              "sha256": "1fbf0a74213c39170bc7399455bf9040f635255f9275dbefbcab1b7238b92b63"
+            },
+            {
+              "name": "2-we-are-off-then.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 54840,
+              "sha256": "60e88f75c3a9d1f98cdfa6c4b8a011161bfdeb560184a10ff54d63f8c831c692"
+            },
+            {
+              "name": "3-you-got-room-for-an-old-dwarf.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 116796,
+              "sha256": "7960133d9056a5870f4c900403f7141cabe04be067cdb7f3e4c55851d1c20182"
+            }
+          ],
+          "tool": {
+            "provider": "Qwen3-TTS 1.7B, one fixed voice of our own",
+            "anchor": "c2.wav"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice C · Deepest"
     }
   },
   "steps": {
