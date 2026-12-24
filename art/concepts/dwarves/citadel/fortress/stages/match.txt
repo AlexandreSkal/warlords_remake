@@ -1,0 +1,7 @@
+Use your built-in image generation tool to EDIT image 1 into ONE picture, landscape 16:9, in the highest resolution it offers. Look at the attached pictures first. Save the result as out.png in the current folder. Look at it; if it breaks a rule, generate it once more. Do not draw with code, do not collage, do not edit it afterwards, and answer only with the size of out.png.
+
+IMAGE 1 is an in-game picture of a building site of dwarves, inside a flat grey frame. IMAGE 2 is the same building FINISHED, already approved, in the same game. Change only this in image 1:
+1. STONE: every wall gets exactly the stone of image 2: thick, IRREGULAR, weathered granite blocks of different lengths and heights, warm grey-brown with olive moss, soft worn edges, dark joints, a foot of rough boulders. Not blue-grey, not small regular bricks, not freshly cut. The cut blocks in stock and on the wall tops are a little paler, of the same warm stone.
+2. LIGHT and GRASS as in image 2: soft overcast daylight, a little brighter than now.
+3. Extend the landscape over the whole grey frame: the same grass and muddy tracks. No grey left, no seam.
+Everything else stays exactly as it is, at the same place and the same size: do NOT zoom in, move or enlarge the building; every wall keeps its height and width, and the crane, scaffolding, ladders, stock and dwarves stay. No text, no border.

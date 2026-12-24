@@ -364,8 +364,8 @@
       "title": "Voice"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -410,6 +410,312 @@
           "code": "VA05"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:09:43.986Z",
+          "author": "claude",
+          "note": "T-pose without wings and whip; gold mask, belt and cloth stay on the body. with-wings.png only shows the parts together, it is no source for 3D",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1365812,
+              "sha256": "648b28fca4427e763852785bce6c15c911462e7457cea1e7ad7cfd428bf90654"
+            },
+            {
+              "name": "with-wings.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2139133,
+              "sha256": "9a38c63ceba2d7c97cbc6ddf5219f513c742817d315727644bca96a828db20ff"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/daemons/daemon/body-front-prompt.txt, finish-views.py",
+            "references": [
+              "concept/character v001",
+              "humans/peasant views/body v001 (pose and camera only)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same creature as VA05: head, mask, cloth and claws match; enlarged from 1254 to 2048 px"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body"
+    },
+    "concept/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:09:44.429Z",
+          "author": "claude",
+          "note": "The left wing alone; the right one is its mirror. A separate piece because in T-pose the arms would cover the wings",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wing.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2434104,
+              "sha256": "3882549ff8296eac226f2825405d6266d0d5905b4f7ae89127dc8a3c088f00bc"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/daemons/daemon/wing-front-prompt.txt, finish-views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, bones, claws and paint of VA05; the root, hidden there, is ours"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing"
+    },
+    "concept/whip": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:09:44.621Z",
+          "author": "claude",
+          "note": "Straight, so that it can bend and coil by bones later",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-whip.png",
+              "kind": "image",
+              "store": "content",
+              "size": 173121,
+              "sha256": "6ab3ad596ffcf7673bb2126b2d42f85c5b051b5773a6be70930f7a87d100a9dc"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/daemons/daemon/whip-front-prompt.txt, finish-views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Braided dark brown leather as in the battle picture of VA05; thin (1:28), to watch in 3D"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Whip"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:09:44.799Z",
+          "author": "claude",
+          "note": "All the same height. Right side: the left one mirrored, without the spur, which is only on the left wrist",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1365812,
+              "sha256": "648b28fca4427e763852785bce6c15c911462e7457cea1e7ad7cfd428bf90654"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 867765,
+              "sha256": "40335065dfda604e652ca2abc47748dd04695455a308f1392598a9ba6204f7ce"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1231595,
+              "sha256": "3ff034de7aeb944b489391c91717cacf4f0608228ffa949c53c4fe9f955420ae"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 849226,
+              "sha256": "88eb268d30ccb9f8334036ac8c7bde81fa4bfde1e256f62afc248f7e7824849d"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/daemons/daemon/body-back-prompt.txt, body-left-prompt.txt, body-left-head-prompt.txt, body-right-without-spur-prompt.txt, finish-views.py",
+            "references": [
+              "concept/character v001",
+              "humans/peasant views/body v001 (pose and camera only)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Skull, belt, cloth and soles at the same heights; the belt has studs at the sides and none at the back"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body, four sides"
+    },
+    "views/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:09:45.486Z",
+          "author": "claude",
+          "note": "Back: the front mirrored, so the team colour is seen from the game camera. Right (inner edge): computed from the front, the image generator refused it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2434104,
+              "sha256": "3882549ff8296eac226f2825405d6266d0d5905b4f7ae89127dc8a3c088f00bc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 370438,
+              "sha256": "6d7352a0f291a07dc683fdf1b3deb70b6d4ad9843f085a2f04ae9688c53ec57a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2447903,
+              "sha256": "22126dd08335fe7d788d2b17a2f0abfa4109c05c5fbc52522235d849d385eef8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 294191,
+              "sha256": "65cb2ca8e0da62171612e4cb6c628baaefa4eeedb4cec99624f6ab76669c517d"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen (front, left); computed with Python (back, right)",
+            "prompt": "art/concepts/daemons/daemon/wing-front-prompt.txt, wing-left-prompt.txt, wing-right.py, finish-views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Front, left and back match; the right side has the right outline but coarse detail"
+          },
+          "sources": [
+            "concept/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing, four sides"
+    },
+    "views/whip": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:09:46.107Z",
+          "author": "claude",
+          "note": "The whip is round: the four sides are the same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 173121,
+              "sha256": "6ab3ad596ffcf7673bb2126b2d42f85c5b051b5773a6be70930f7a87d100a9dc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 173121,
+              "sha256": "6ab3ad596ffcf7673bb2126b2d42f85c5b051b5773a6be70930f7a87d100a9dc"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 173121,
+              "sha256": "6ab3ad596ffcf7673bb2126b2d42f85c5b051b5773a6be70930f7a87d100a9dc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 173121,
+              "sha256": "6ab3ad596ffcf7673bb2126b2d42f85c5b051b5773a6be70930f7a87d100a9dc"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/daemons/daemon/whip-front-prompt.txt, finish-views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Straight, same height"
+          },
+          "sources": [
+            "concept/whip@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Whip, four sides"
     }
   },
   "steps": {
@@ -417,6 +723,11 @@
       "done": "2026-12-24T16:53:57.898Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T22:56:55.356Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

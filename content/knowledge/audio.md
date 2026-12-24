@@ -60,6 +60,12 @@ line (8 in 100) is what keeps the set fresh.
    never sent through the match rules or the network. In Unreal: one Sound
    Concurrency group with a limit of 1, and music lowered under the voice.
 
+In Unreal since T282 (values: `content/mechanics/unit-voice.json`): rules 3, 4, 5
+and 9, except the lowered music, as there is none yet. "Ready" is said when a unit
+is trained or summoned; the hero comments what he converts; a last blow is told
+only after 8 seconds without a voice. Not yet: attack lines (rule 2), spell and
+mana lines, the smith's "build" and "can't build", rules 7 and 8.
+
 ### Making voices
 
 Every unit gets its WBC2 lines with a slightly lower and bigger timbre, the

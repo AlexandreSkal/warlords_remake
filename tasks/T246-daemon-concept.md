@@ -1,7 +1,7 @@
 ---
 id: T246
 title: Daemon final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T246-daemon-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character (VA05) in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ into `concept/character`, strict front in full detail, with its in-game picture.
       picture only.
 - [x] All daemons of the battle are in the air (owner, T244).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept` and write
+- [x] Owner approved `concept/character` (2026-12-24, by starting the views); T298 did the rest: mark step `concept` and write
       `content/art/daemons/style.json` from it.
 
 ## Implementer report
