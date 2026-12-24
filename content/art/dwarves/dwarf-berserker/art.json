@@ -776,6 +776,125 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:46:23.518Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,844 triangles: helmet on, a blade on each forearm (T228)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1119609,
+              "sha256": "a67409af5f0510983414fdd2313312204e7ef16fb92352471517bee7f780b047"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2174551,
+              "sha256": "008e98a4486df095aed5e84ea7db9a9c53a50bbd3ad56104e39f393380060297"
+            },
+            {
+              "name": "berserker-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11763788,
+              "sha256": "29b566e55354a2c7a2085125d23a400eb46de917712310f436dd68793181f438"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:46:23.685Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested standing, blades raised, slashing, crouched and in a long stride (T228)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2235859,
+              "sha256": "c1bd8b4c334c0e870b33566f3ed3682e401bf0ddff3bc701a4d150c40b1460c6"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 613130,
+              "sha256": "bc4db8f9d709af0a6e12b71676715a2e776479ab1d45002060459bc368f98ce1"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 35264,
+              "sha256": "cdb3c016e6fe43978abdf64a2903face2aeae02aeb2a4774fe5c2f4e9e0065c6"
+            },
+            {
+              "name": "dwarf-berserker.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11916132,
+              "sha256": "403671e49edfd096743a07d8d8d90c5d1abba1e6e33675eb02e9ac9ef054f65e"
+            },
+            {
+              "name": "SK_DwarfBerserker.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9973756,
+              "sha256": "698feb9a6663f7e9c644e217cdf714be3b58cc19828514841e059c2c5b658761"
+            },
+            {
+              "name": "dwarf-berserker.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11355180,
+              "sha256": "0a5eac2e4e8d40b642baa7caeec8c94c4bb30e8229d38ea1023f4b09a24ad2c2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation; with both blades high the shoulder plates turn to the back"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
