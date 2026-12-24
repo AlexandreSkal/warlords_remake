@@ -1065,12 +1065,7 @@ void UWarBuildings::CountArmy(AWarSide& Side) const
 		const UWarUnit* Unit = Cast<UWarUnit>(Body);
 		if (Unit && Unit->Has(TEXT("hero")))
 		{
-			Command = Catalog.Number(Limits, TEXT("hero-command"));
-			const TSharedPtr<FJsonObject>* Stats = nullptr;
-			if (Unit->UnitType().Raw && Unit->UnitType().Raw->TryGetObjectField(TEXT("stats"), Stats))
-			{
-				(*Stats)->TryGetNumberField(TEXT("command"), Command);
-			}
+			Command = Unit->UnitType().Skill(EWarSkill::Command);
 		}
 	}
 	const double Bend = Catalog.Number(Limits, TEXT("command-bend"));

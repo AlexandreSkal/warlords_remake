@@ -30,7 +30,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Fights with his sheet and leads his army; level 1 fixed. He converts (UWarEconomy)."
+        "note": "Skills, hits, Combat, damage and Speed come from his attributes (T266). Level 1 fixed."
       }
     },
     {
@@ -44,14 +44,14 @@
         "source": "0x434e10; 300 hits at Health 10 seen in play",
         "certainty": "confirmed"
       },
-      "values": "attributes/health-skill",
+      "values": "mechanics/hero-skills",
       "links": [
         "attributes/health-skill"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "From his Health (T266)."
       }
     },
     {
@@ -65,14 +65,14 @@
         "source": "0x434e10; 23 and 20 seen in play, both with an unexplained +1",
         "certainty": "confirmed"
       },
-      "values": "attributes/combat-skill",
+      "values": "mechanics/hero-skills",
       "links": [
         "combat/damage-and-armor"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "From his Strength and Combat (T266); no abilities yet."
       }
     },
     {
@@ -113,7 +113,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Health 10 fixed; only four rows of the table are known."
+        "note": "By the Health of the hero; only four rows of the table are known."
       }
     },
     {
@@ -156,7 +156,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Morale 9 and Command 10, in mechanics/morale-aura."
+        "note": "By the Morale and Command of the hero."
       }
     },
     {

@@ -14,6 +14,19 @@ const TCHAR* War::Name(EWarDamage Kind)
 	return Names[int32(Kind)];
 }
 
+const TCHAR* War::Name(EWarAttribute Kind)
+{
+	static const TCHAR* Names[] = {TEXT("str"), TEXT("dex"), TEXT("int"), TEXT("cha")};
+	return Names[int32(Kind)];
+}
+
+const TCHAR* War::Name(EWarSkill Kind)
+{
+	static const TCHAR* Names[] = {TEXT("combat"), TEXT("health"), TEXT("speed"), TEXT("resistance"), TEXT("magery"),
+		TEXT("command"), TEXT("morale"), TEXT("conversion"), TEXT("training"), TEXT("merchant")};
+	return Names[int32(Kind)];
+}
+
 int32& FWarCost::operator[](EWarResource Kind)
 {
 	switch (Kind)

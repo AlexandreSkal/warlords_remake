@@ -56,12 +56,6 @@
       "default": 19
     },
     {
-      "id": "base-conversion",
-      "type": "integer",
-      "description": "Conversion skill of the starting hero, a level 1 Dwarf, until heroes have skills of their own.",
-      "default": 11
-    },
-    {
       "id": "longest-time",
       "type": "number",
       "description": "Seconds a hero needs at most: the time of every Conversion skill up to 6.",
@@ -234,5 +228,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Conversion.txt; above 30: -1 sec per 10 points. The rows of 48 to 80 s for skills 1 to 5 are printed there but never used by WBC2: up to skill 6 the time is 45 s (program 0x51a250, table 0x619a40). Simulation today: converters (Palace, mages) convert buildings and mines in reach (world.hpp convert, convert_mines); the radius is fixed and the Command and Conversion skills are not modelled. The simulation reads radius, radius-per-command, base-command, palace-radius, time and palace-time from this file (T101); times are reference seconds at 8 ticks per 3. It does not use the time table yet: a Hero takes the time default. Unreal (T258) follows the WBC2 program instead: Command, most-command, longest-time and the general-, citadel- and most-buildings values; radius, radius-per-command, time and palace-radius are the prototype's only. WBC2 reaches 8 s at skill 99; the rows between 30 and 99 are missing."
+  "notes": "Source: WBC2 manual appendix, Conversion.txt; above 30: -1 sec per 10 points. The rows of 48 to 80 s for skills 1 to 5 are printed there but never used by WBC2: up to skill 6 the time is 45 s (program 0x51a250, table 0x619a40). Simulation today: converters (Palace, mages) convert buildings and mines in reach (world.hpp convert, convert_mines); the radius is fixed and the Command and Conversion skills are not modelled. The simulation reads radius, radius-per-command, base-command, palace-radius, time and palace-time from this file (T101); times are reference seconds at 8 ticks per 3. It does not use the time table yet: a Hero takes the time default. Unreal (T258) follows the WBC2 program instead, with the skills of the hero (hero-skills, T266): Command, most-command, longest-time and the general-, citadel- and most-buildings values; radius, radius-per-command, time and palace-radius are the prototype's only. WBC2 reaches 8 s at skill 99; the rows between 30 and 99 are missing."
 }
