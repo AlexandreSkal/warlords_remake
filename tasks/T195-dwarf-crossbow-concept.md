@@ -1,7 +1,7 @@
 ---
 id: T195
 title: Dwarf Crossbow final concept from option B
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T195-dwarf-crossbow-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Approve concept/character v003 of the Dwarf Crossbow in the Hub, or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ picture.
       front, empty hands) and `in-game.png`, linked to `concept/option-b@v001`.
 - [x] Same height in the picture as the approved Infantry, Runner and Smith.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character` v003; then mark step `concept`.
+- [x] Owner approves `concept/character` v003; then mark step `concept`.
 
 ## Implementer report
 
