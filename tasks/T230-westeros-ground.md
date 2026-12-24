@@ -1,7 +1,7 @@
 ---
 id: T230
 title: Ground, light and team colour after War for Westeros, and all finished dwarfs on the map
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T230-westeros-ground
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Play L_TerrainLook in the T230 worktree and say if ground, shadows, blue and the six dwarf groups are right
 ---
 
 ## Goal
