@@ -307,8 +307,8 @@
       "title": "Voice"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -351,6 +351,392 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:46:46.005Z",
+          "author": "claude",
+          "note": "T-pose with empty open hands; the sheathed knife stays on the belt",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1293237,
+              "sha256": "5e2de1c577ff7b2b737eaa2f096d899bb4cd8709cc6f8be05d62c02d7412c317"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v001",
+              "dwarven-smith views/body v001 (pose only)"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/body-front-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man, clothes and colours as the concept, clear gaps at armpits and legs"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/hammer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:46:46.292Z",
+          "author": "claude",
+          "note": "Pick hammer of option A alone: flat face left, pick right",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hammer.png",
+              "kind": "image",
+              "store": "content",
+              "size": 807281,
+              "sha256": "6703797fb64b00300cf8be5a919ab7155d77cf44af8f31ec73a4175b19156beb"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/option-a v001 sheet",
+              "crop of its hammer"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/hammer-front-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same design as option A, flat side view, thick enough to model"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Pick hammer"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:47:04.684Z",
+          "author": "claude",
+          "note": "The Peasant from four sides; the right side is the left one mirrored with the knife painted out",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1293237,
+              "sha256": "5e2de1c577ff7b2b737eaa2f096d899bb4cd8709cc6f8be05d62c02d7412c317"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 693745,
+              "sha256": "23c3bb91f58dbfcc49dd2e91a6ac96504c2940e34f1b90bd1c0694008fac3933"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1219113,
+              "sha256": "7b55ff129f9aa4c88f05fde54e92b1cff68d701502c60ca1a2b53bc37d764288"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 690939,
+              "sha256": "118e1e19c51f824518f9f0c3b72c8510db9cc420e1853f6b3cf428d223180cf6"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarven-smith views/body v001 (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/body-{left,back,right-without-knife}-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Belt, hems, patches and soles at the same heights (guide lines). Knife only at his left. Faint fine texture on leather and trousers in the side views"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/hammer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:47:04.883Z",
+          "author": "claude",
+          "note": "Pick hammer from four sides: left shows the pick, right the flat face; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 807281,
+              "sha256": "6703797fb64b00300cf8be5a919ab7155d77cf44af8f31ec73a4175b19156beb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 560779,
+              "sha256": "210e3883906d68e2f122bc096fad0539b9ead9873c5e534cd19176c1f6ba1c14"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 806117,
+              "sha256": "97b2545ce4338832b9573901954136354a8a89eec02db66e6f441f0c358f4d31"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578738,
+              "sha256": "d6aacda87e86d0cbdf3b03a686061bec02c1e4f0fe6c8e2873ddbc253da5fc6e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/hammer v001"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/hammer-{left,right}-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Head and handle at the same heights; handle set to one width in every view"
+          },
+          "sources": [
+            "concept/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Pick hammer"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:03:08.311Z",
+          "author": "claude",
+          "note": "Peasant in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 915727,
+              "sha256": "08d66b784ab211b19ceedc2714f00d44072fdb86b27afe5805bf079a616a7689"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10682551,
+              "sha256": "70266728a24bd3ff49f32bd460dea97da6068479e15a199adb7dee6b029408e5"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31771212,
+              "sha256": "933b4746472392fc7902c32275fb08180581822295d0e938ad20df274bccbfdf"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2aa46-439e-75bf-b2d6-c9ccaea4267d",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "993k triangles; matches the four views: face, hair, toggles, knife, open sleeves, frayed skirt, patches, boots. Blue brighter than the views, corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:03:10.089Z",
+          "author": "claude",
+          "note": "Pick hammer in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hammer-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 508139,
+              "sha256": "e70b396b3fb0a0479f0fd64d81db9b30a890d2ccf695d7dbbb0b81616ea2f499"
+            },
+            {
+              "name": "hammer-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 584106,
+              "sha256": "dd7a3b9ab20dd22ea4a13fbbb1349cd469451ac5bcc6ee8a1ffccdb3b0ae5334"
+            },
+            {
+              "name": "hammer-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18289952,
+              "sha256": "4cb58b87a3590306f51f744dda727ddc79bd17e5269648ed6cd16ebe432a9bf2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2aa46-4ec5-751a-883b-944807800543",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "485k triangles; outline, edges and wood right from all four sides"
+          },
+          "sources": [
+            "views/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Pick hammer"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:14:15.841Z",
+          "author": "claude",
+          "note": "Light Peasant with pick hammer, 5,996 triangles (T297); pieces still apart, the hammer only stands beside him",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 784005,
+              "sha256": "747148b6b58cba5b4f538d0bfb75b41619bfb1bc1f7256f156dd5c36706e32ec"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2224998,
+              "sha256": "721d2130e0ea40daac20e78b8c7e0c94c9077aa22ccfaee915951b95e52a2eb4"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 92217,
+              "sha256": "c0cc0b268e1d34999415f46599213327ec58630bd28b8370fc920e5501265032"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20814200,
+              "sha256": "b7c810fda49a1863e53864170e12a099e13e69f8d757a490330a7e2bf46c8639"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16281364,
+              "sha256": "c0a30246564df6c08ba19e574eef588080c36e1b66f81b83149072884a283d00"
+            },
+            {
+              "name": "hammer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4532980,
+              "sha256": "dcc67d7becffc6934883f25a9c1d3693d24cf5d3eef6d6cfb6ffd6ee1e17a9d1"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 15678817,
+              "sha256": "5d01cd471f3de27722f8f739d70c4b525d8e34464bef6b4ccc7f2c81f7af44cc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/light: make_light_body.py, make_light_hammer.py, make_set.py; body 2048 px, hammer 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -358,6 +744,21 @@
       "done": "2026-12-24T12:26:41.036Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T22:40:43.228Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-24T22:56:25.200Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-24T22:56:25.309Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

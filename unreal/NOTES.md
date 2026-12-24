@@ -584,7 +584,7 @@ with its three versions by distance. Rebuild:
 - The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
   read by `DYE` in `import_building.py`, which finds the banner by its place in
   the picture. After a change: `scripts/headless.sh "scripts/ue/import_building.py --look"`.
-  The iron ring of the roof is still blue for every side.
+  The iron ring of the roof takes it too (T292).
 - Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.
@@ -621,7 +621,7 @@ Also:
   but unused. No houses and no cherry trees; the Cherry assets stay unused.
 - `light_unit_color.ush` finds the blue cloth of the pictures and dyes it, so
   textures keep the strong blue. The colour is that of the side (T278):
-  `AWarSide::Cloth`, set in `WarGameMode.cpp`, reaches the material as custom data
+  `AWarSide::Cloth`, given by `UWarMatch::AddSide` (T292), reaches the material as custom data
   0-2 of the instance, or as primitive data when a unit draws itself. `TEAM` in
   `import_light_unit.py` is for units outside a match; keep it as the first cloth.
   After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py
@@ -656,6 +656,45 @@ one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
   Citadel closes its ground after 3 frames. The floor inside a hollow
   building stays walkable but cut off: test the way, not the point.
 - An `AInfo` placed on a map has no place of its own; give it a root component.
+
+## A map after War for Westeros (T269, 2026-12-24)
+
+`/Game/Warlords/Maps/L_Westeros`, beside L_TerrainLook and L_Match, which it does
+not change: north, snow, dry south, sand and coast on 252 m, and since T285 a
+match on it: side 1 in the north, side 2 in the south, 17 mines, three ways.
+Play it with `MATCH_MAP=L_Westeros scripts/play_match.sh`. Assets in `/Game/Warlords/Westeros`. From `unreal/`, with
+`A=WarlordsSpike/SourceArt` and a Python that has scipy:
+
+1. `scripts/assets/fetch_polyhaven.py` (CC0 scans), then
+   `python scripts/assets/make_leaf_sprays.py $A/PolyHaven $A/Westeros`.
+2. For each name in `PLANTS`, and Agave: `blender -b --python
+   scripts/blender/westeros_plants.py -- $A/PolyHaven $A/Westeros <name>`.
+3. `python scripts/terrain/make_westeros.py $A/Westeros/map`.
+4. `B=scripts/ue/build_westeros.py; scripts/headless.sh scripts/ue/westeros_look.py
+   "$B" "$B --scene" "$B --nav-build" "$B --save"`. It needs the C++ built and the
+   content of L_TerrainLook.
+5. `MATCH_MAP=L_Westeros` before `scripts/play_match.sh --check <dir>`, `--hands`
+   and `--watch`, or `scripts/play_matches.sh`. Pictures only:
+   `LOOK_MAP=/Game/Warlords/Maps/L_Westeros scripts/capture_look.sh <dir>`.
+
+- Plants are cards with whole sprays, put where the scan had its leaves; normals
+  and shade belong to the crown. Single leaves of a scan, thinned out, look bare.
+- The firs' FBX has no uvs; their bark is laid round the trunk by the script.
+- One post-process material grades each place by its environment (`biome.png`), so
+  one map shows three kinds of weather.
+- The flat top of a nav-cutting post is nav mesh too: test the way, not the point.
+- Mean colour of a view, ours against a Steam picture: north 36 44 44 and 36 43 43,
+  south 97 89 61 and 99 87 65, snow 103 114 130 and 76 92 110 (ours is lighter).
+- Start view at 1080p: 8.4 to 10.1 ms a frame, with other work on the machine.
+  Blinking of the leaves (`film_rest.py`, `film_pan.py`) is not measured yet.
+- Starts, ways and mines mirror each other left and right (`make_westeros.py`);
+  ground and plants do not. 34 m around a start are flat and free of trunks.
+- The mud was so dark and wet that the darker dwarves vanished on it at the
+  start of the north; it is now dry and grey brown. Look at units on each ground.
+- The dwarves were too light beside this ground: cloth like washed denim, white
+  beards and skin the brightest things in view. `light_unit_color.ush` now darkens
+  them, shades folds and what faces down, and `TEAM` is a dark steel blue. All
+  units share that material, so they change on every map. No new Blender work.
 
 ## Steady trees and frame times (T235, 2026-12-24)
 
@@ -781,3 +820,17 @@ mode; setting only an acceleration on a sleeping unit does too.
   multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
   box, such as the hand of a body.
 - The cost in a large battle is not measured yet.
+
+## Unit voices (T282, 2026-12-24)
+
+- `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_voices.py` brings the
+  lines of the Hub (`voice/lines`: the approved version, else the newest) into
+  `/Game/Warlords/Voices`. `Content/` is not in git: run it once in each
+  checkout, and again after a voice changes; only what changed is imported.
+- `scripts/check_voices.sh <dir>` plays with true clicks, records the sound of
+  the game and looks for each line in it (about a minute). It proves that the
+  right wave comes out, not that it sounds good.
+- On Linux the game opens the default output by its name: `PULSE_SINK` does
+  nothing. The check moves the stream to an output of its own.
+- A game without focus is silent (`UnfocusedVolumeMultiplier=0`), so also one
+  played with `-RenderOffscreen`.

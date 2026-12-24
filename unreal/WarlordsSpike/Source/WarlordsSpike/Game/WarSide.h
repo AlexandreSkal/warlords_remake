@@ -21,7 +21,7 @@ public:
 	UPROPERTY(Replicated) FName Race = TEXT("dwarves");
 	UPROPERTY(Replicated) FLinearColor Colour = FLinearColor(0.05f, 0.15f, 0.8f);
 	/** What its units wear: the same hue, washed, so that an army fits the ground it stands on. */
-	UPROPERTY(Replicated) FLinearColor Cloth = FLinearColor(0.056f, 0.079f, 0.108f);
+	UPROPERTY(Replicated) FLinearColor Cloth = FLinearColor(0.017f, 0.030f, 0.054f);
 	UPROPERTY(Replicated) bool bComputer = false;
 	UPROPERTY(Replicated) bool bLost = false;
 
@@ -37,6 +37,8 @@ public:
 	UPROPERTY(Replicated) int32 ArmyUsed = 0;
 	UPROPERTY(Replicated) int32 ArmyLimit = 0;
 
+	/** Takes the colour and the cloth of its Number; UWarMatch::AddSide does it, so no match forgets it. */
+	void Dress();
 	bool Affords(const FWarCost& Price) const;
 	/** Takes the price from the stock, or nothing and returns false. */
 	bool Pay(const FWarCost& Price);

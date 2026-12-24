@@ -53,3 +53,8 @@ Conversion: `~/.local/opt/warlords/voice-convert/.venv`, Python 3.11,
 
 **Processor only** for the models. On the RX 9060 XT (ROCm 7.2) one hung the card
 on 2026-12-24, and the reset reaches Unreal and the desktop.
+
+## Into the game
+
+The Hub does not touch Unreal. After voices are made or approved, run
+`unreal/scripts/ue/import_voices.py` (see `unreal/NOTES.md`, "Unit voices").

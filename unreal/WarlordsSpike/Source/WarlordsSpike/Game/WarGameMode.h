@@ -51,8 +51,6 @@ public:
 	AWarGameMode();
 	virtual void StartPlay() override;
 
-	/** The colours of a side by its number: eight, then again from the first. */
-	static void Dress(AWarSide& Side);
 	/** Puts a side on the map with what it begins with. The players come first: a computer without a Hero gets one made after theirs. */
 	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer, const FWarHero* Hero = nullptr);
 	/** Gives the side its finished towers, at random places around At where they fit. */

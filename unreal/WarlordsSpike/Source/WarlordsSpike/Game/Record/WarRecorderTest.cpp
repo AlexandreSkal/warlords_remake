@@ -74,6 +74,7 @@ bool FWarRecorderMatchTest::RunTest(const FString&)
 	Test.Match->Side(1)->Stock = {900, 10, 20, 30};
 	Test.Match->Side(1)->Receive(EWarResource::Gold, 300); // 100 fit
 	Test.Run(16.f);
+	const float TheirHits = Theirs->MaxHits; // the dead are gone from memory before the end of the test
 	Theirs->Hurt(5.f, Mine);
 	Theirs->Hurt(10000.f, Mine);
 	FWarCommand Raze;
@@ -102,7 +103,7 @@ bool FWarRecorderMatchTest::RunTest(const FString&)
 	TestEqual(TEXT("units on the map at the start count as made"), Tally(*Now, 2, TEXT("units"), TEXT("dwarf-runner"), TEXT("made")), 1.0);
 	TestEqual(TEXT("losses are counted"), Tally(*Now, 2, TEXT("units"), TEXT("dwarf-runner"), TEXT("lost")), 1.0);
 	TestEqual(TEXT("for who killed too"), Tally(*Now, 1, TEXT("units"), TEXT("dwarf-infantry"), TEXT("killed")), 1.0);
-	TestTrue(TEXT("a blow counts for no more than the hits there were"), Tally(*Now, 1, TEXT("units"), TEXT("dwarf-infantry"), TEXT("dealt")) <= Theirs->MaxHits + 0.1);
+	TestTrue(TEXT("a blow counts for no more than the hits there were"), Tally(*Now, 1, TEXT("units"), TEXT("dwarf-infantry"), TEXT("dealt")) <= TheirHits + 0.1);
 	TestTrue(TEXT("a finished building is an event"), Find(*Now, TEXT("events"), TEXT("built"), TEXT("armory")).IsValid());
 	TestTrue(TEXT("and what a player orders"), Find(*Now, TEXT("events"), TEXT("order"), TEXT("Move")).IsValid());
 	const FRow Refused = Find(*Now, TEXT("problems"), TEXT("refused"), TEXT("no-such-thing"));
