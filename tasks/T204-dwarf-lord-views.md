@@ -1,7 +1,7 @@
 ---
 id: T204
 title: Dwarf Lord T-pose, helm, poleaxe and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T204-dwarf-lord-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Look at body, helm and poleaxe of the Dwarf Lord in the Hub and go on to the 3D model, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ each. Steps `gear` and `views`.
       strict front.
 - [x] Four sides of each in `views/`, one height per item.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark steps `gear` and `views`.
+- [x] Owner accepts them; then mark steps `gear` and `views`.
 
 ## Implementer report
 
