@@ -1665,7 +1665,7 @@
     },
     "concept/levels": {
       "approved": null,
-      "status": "review",
+      "status": "retake",
       "requests": [
         {
           "id": "r001",
@@ -1673,6 +1673,13 @@
           "note": "No 1 e 2 esta ok o 3 e 4 ja ficaram muito parecidos e o 5 ta ok. Mas dependendo da mudanca no 3 e 4 5 tbm deve mudar",
           "from": "v001",
           "closedBy": "v002"
+        },
+        {
+          "id": "r002",
+          "created": "2026-12-24T22:06:09.140Z",
+          "note": "Refaca as views com base no nosso Novo concept",
+          "from": "v002",
+          "closedBy": null
         }
       ],
       "versions": [
