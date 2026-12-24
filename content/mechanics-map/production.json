@@ -204,15 +204,15 @@
       "name": "Where the builder comes from",
       "group": "New units",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "Most races train the builder in the Keep. The Dwarves do not: the Dwarven Smith comes only from the Foundry, a level 1 building of 100 gold and 100 stone. The Dwarf Citadel at level 1 trains nothing and only offers its level 2 and the Runner research.",
         "source": "Building.cfg [PRODUCTION]; Help.cfg; observed: Citadel panel \"Build: Nothing\"",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "The first match has only the Citadel and the Armory (T248, 15) and one starting Smith. Workers in a mine are spent, so a side could never get another Smith. Where do Smiths come from?",
-        "recommendation": "Add the Foundry to the first match, as a plain block if it has no art (T248, 3). It also opens Dwarf Infantry."
+      "ours": {
+        "rule": "The Foundry is in the first match and trains the Smith.",
+        "decided": "owner, 2026-12-24 (T248, 35)"
       },
       "values": "balance/buildings/dwarves",
       "links": [

@@ -83,6 +83,10 @@
       "unreal": {
         "state": "partial",
         "note": "50 cm/s a point (unit-standard.json), not the WBC2 table: question for the owner in T255."
+      },
+      "ours": {
+        "rule": "The WBC2 table with 2 m a cell: Speed 4 walks 3.3 m/s, 10 walks 4.7 and 20 walks 6.9.",
+        "decided": "owner, 2026-12-24 (T248, 34)"
       }
     },
     {
@@ -260,15 +264,15 @@
       "name": "Attack-move",
       "group": "Orders",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
         "rule": "There is no order to advance and fight on the way: it is not in the key list, the manual or the orders of the program. Players use a plain move and let the attitude act at the end, or set units to Rampant.",
         "source": "Hot_Keys.txt; manual pp. 19 to 23; 0x41b4e0",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "WBC2 has no attack-move. Do we add it?",
-        "recommendation": "Yes, on A and a click on the ground, as in Age of Empires II: walk there, and fight any enemy met on the way with the normal choice of target."
+      "ours": {
+        "rule": "On A and a click on the ground: walk there and fight any enemy met on the way.",
+        "decided": "owner, 2026-12-24 (T248, 33)"
       },
       "links": [
         "control/move-order",

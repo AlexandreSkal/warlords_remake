@@ -10,19 +10,15 @@
       "name": "Sight distance of units",
       "group": "Sight",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "A unit sees a full circle. Its View number gives the radius in cells: 0 or 1 gives 4, 2 to 4 gives 7 (Short), 5 to 8 gives 10 (Average), 9 to 12 gives 13 (Long), 13 to 15 gives 16 (Very Long), 16 to 18 gives 19 (Extreme). Dwarf Infantry, Berserker and Smith see 7; the Dwarf Runner sees 13.",
         "source": "0x4060c0; .arm field 0x26, which separates all manual classes of 119 units",
         "certainty": "confirmed"
       },
       "ours": {
-        "rule": "The prototype uses 8, 9, 10, 12, 14 and 16 cells for the same six classes.",
-        "decided": "T073 prototype"
-      },
-      "question": {
-        "text": "WBC2 spreads sight much wider (4 to 19 cells) than the prototype (8 to 16). Which one do we use?",
-        "recommendation": "WBC2's 4, 7, 10, 13, 16 and 19. The gaps make scouts worth training, and short-sighted Dwarf infantry needs them. Check the feel on our larger cells."
+        "rule": "As in WBC2.",
+        "decided": "owner, 2026-12-24 (T248, 30)"
       },
       "values": "mechanics/sight",
       "links": [
@@ -41,19 +37,15 @@
       "name": "Sight distance of buildings",
       "group": "Sight",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "Buildings use the same table. Level 1 keeps, mines, temples and short walls see 10 cells; most buildings and keeps of level 2 and 3 see 13; towers and level 4 keeps 16; level 5 keeps and scouting towers 19; the Tome and the Orb of Wonder 7.",
         "source": ".bui field 0x2c read by 0x4060c0; inferred from sensible values on all buildings",
         "certainty": "confirmed"
       },
       "ours": {
-        "rule": "The prototype gives every building 12 cells.",
-        "decided": "T073 prototype"
-      },
-      "question": {
-        "text": "Should sight differ by building and grow with the Citadel, as in WBC2, instead of 12 for all?",
-        "recommendation": "Yes: 10 for mines and the level 1 Citadel, 13 for most, 16 for towers and level 4, 19 for level 5."
+        "rule": "As in WBC2.",
+        "decided": "owner, 2026-12-24 (T248, 31)"
       },
       "values": "mechanics/sight",
       "links": [

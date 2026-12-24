@@ -463,15 +463,15 @@
       "name": "Hero experience and levels",
       "group": "Creating and growing",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
         "rule": "The hero gains nothing during a battle; experience comes at the end, at most 100 before the Training bonus. Level 2 needs 10 points; levels stop at 50. From level 4 each level gives 5 to 15 ability points.",
         "source": "0x4502f0, tables 0x619178, 0x619110; next level at 10 seen in play",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "Should our Hero keep his level from one match to the next as in WBC2, start every match at level 1 and grow inside it, or both by game mode?",
-        "recommendation": "First playable: a fixed level 1 Hero who does not level. Later: keep WBC2's persistent hero for campaign and skirmish, and equal heroes for online matches."
+      "ours": {
+        "rule": "First playable: a fixed level 1 Hero. Later: a lasting hero in campaign and skirmish, equal heroes online.",
+        "decided": "owner, 2026-12-24 (T248, 38)"
       },
       "links": [
         "match/experience-reward",
