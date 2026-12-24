@@ -38,16 +38,17 @@
         ["foundry", 1, 0],
         ["citadel", 2, 5],
         ["workshop", 1, 5],
+        ["armory", 1, 5],
         ["citadel", 3, 10],
-        ["brewery", 1, 12],
-        ["armory", 1, 12],
-        ["citadel", 4, 18],
-        ["college", 1, 18],
-        ["armory", 1, 18],
-        ["foundry", 1, 18],
-        ["citadel", 5, 24],
+        ["armory", 1, 6],
+        ["brewery", 1, 10],
+        ["armory", 1, 8],
+        ["trading-post", 1, 14],
+        ["citadel", 4, 16],
+        ["college", 1, 12],
+        ["foundry", 1, 16],
+        ["citadel", 5, 20],
         ["armory", 1, 24],
-        ["trading-post", 1, 24],
         ["armory", 1, 30],
         ["eyrie", 1, 30],
         ["eyrie", 2, 30],
@@ -59,8 +60,10 @@
       "name": "What it researches, the first it can",
       "columns": ["Research", "Soldiers it wants first"],
       "rows": [
+        ["income-1", 14],
         ["weaponsmith-1", 10],
         ["armorer-1", 10],
+        ["income-2", 18],
         ["fletcher", 14],
         ["weaponsmith-2", 16],
         ["armorer-2", 16],
@@ -71,8 +74,7 @@
         ["morale-1", 24],
         ["morale-2", 30],
         ["morale-3", 30],
-        ["income-1", 30],
-        ["income-2", 30]
+        ["income-3", 24]
       ]
     },
     {
@@ -84,7 +86,7 @@
         ["dwarf-infantry", 4],
         ["dwarf-crossbow", 3],
         ["dwarf-berserker", 1],
-        ["runelord", 1],
+        ["runelord", 3],
         ["ballista", 0.5],
         ["battering-ram", 0.5],
         ["catapult", 0.5],
@@ -94,5 +96,5 @@
       ]
     }
   ],
-  "notes": "T257, after mechanics-map match/ai-behaviour: 15 s between plans, repairs under two thirds every 20 s. The build order, the army and the size of the attacks are our first guesses. The levels and personalities of WBC2 come later (T248, 15)."
+  "notes": "T257, after mechanics-map match/ai-behaviour: 15 s between plans, repairs under two thirds every 20 s. The build order, the army and the size of the attacks are our first guesses; T274 set them by matches of two computers with the same -WarSeed. The levels and personalities of WBC2 come later (T248, 15)."
 }

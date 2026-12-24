@@ -140,9 +140,14 @@ void UWarComputer::Step()
 		{
 			Mind.TellAt += 60.0;
 			const FWarCost& Stock = Side->Stock;
-			UE_LOG(LogWar, Display, TEXT("Computer %d at %.0f s: gold %d, metal %d, crystal %d, stone %d; army %d of %d, %d soldiers, %d builders, %d buildings, %d mines"),
+			int32 Workers = 0;
+			for (const UWarMine* Mine : Now.Mines)
+			{
+				Workers += Mine->GetSide() == Side->Number ? Mine->Workers : 0;
+			}
+			UE_LOG(LogWar, Display, TEXT("Computer %d at %.0f s: gold %d, metal %d, crystal %d, stone %d; army %d of %d, %d soldiers, %d builders, %d buildings, %d mines with %d places worked"),
 				Side->Number, Match->Seconds(), Stock.Gold, Stock.Metal, Stock.Crystal, Stock.Stone, Side->ArmyUsed, Side->ArmyLimit, Now.Soldiers.Num(), Now.Builders.Num(), Now.Buildings.Num(),
-				Now.Mines.FilterByPredicate([&](const UWarMine* Mine) { return Mine->GetSide() == Side->Number; }).Num());
+				Now.Mines.FilterByPredicate([&](const UWarMine* Mine) { return Mine->GetSide() == Side->Number; }).Num(), Workers);
 		}
 		const FVector Rally = RallyFor(Mind, Now);
 		if (Rally != Mind.Rally)
