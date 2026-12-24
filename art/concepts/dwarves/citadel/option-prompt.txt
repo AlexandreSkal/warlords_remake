@@ -1,0 +1,20 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Look at each result; if it breaks a rule below, regenerate it once. Do nothing else.
+
+SUBJECT: the CITADEL OF THE DWARVES, LEVEL 1, the main base building of a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (guide-level-1.png): plain blocks seen by the real game camera. It is the exact LAYOUT and SCALE: size of the building on the screen, its size against the dwarves, camera angle. Keep them. Its surfaces mean nothing.
+Image 2 (guide-level-1-back.png): the same blocks from behind.
+Image 3 (wbc2-citadel-1.png): the old game building. The new building is clearly inspired by it and must be recognised at once: broad squat round tapering body with a flat round roof, a ring in the team colour round the roof edge (green there, BLUE here), low round stepped dais with a small iron dome in the middle of the roof, two smaller round side towers with iron domes, one slim gate tower in front with an iron dome and a tall pointed arch door, dark narrow windows, two low banner stands and short posts lining the path.
+Image 4 (wbc2-citadel-levels.png): its levels 1 to 5, for information: later levels add towers and bigger domes round the same body. Draw ONLY level 1, simple and still humble, with room around it to grow.
+Image 5 (infantry-front.png): approved dwarf. The building is made by the same people: same worn, dirty, realistic materials and dull colours.
+Image 6 (infantry-in-game.png): approved in-game picture: its light, mood, ground and realism.
+
+SCALE: a dwarf is 1.40 m. The building is about 14 m wide (ten dwarves) and 6.5 m high to the roof ring (four and a half dwarves). The door is 2.4 m high, a dwarf walks through it easily. Stones, windows, rivets and steps are sized for people of 1.40 m, so the building looks big and heavy.
+
+RACE RULES: mountain masons and smiths, poor and hardened by war; everything looks quarried, forged or riveted and used for years. Dark iron #4A4C50, worn iron edges #8C8F94, small accents of aged brass #A8823A, browns and soot. Team colour one worn medium blue #2F5FA8: the roof ring and the banners, easy to see from above, front and back; nothing else is blue. Emblem: a flat black anvil silhouette, only on banners or over the door. Few big clear shapes that read from high above. No cartoon, no shiny metal, no gold palace, no filigree, no Celtic knots, no skulls, no letters, no runes, no text, no glowing magic.
+
+sheet.png: three views of the same building side by side, same scale, not touching, everything in frame with margin, plain pure white background, no ground, flat even light, no text: (1) strict front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.
+in-game.png: the game seen by the camera of image 1, same framing: the building takes about one third of the screen width and does not fill the screen; open muddy grass around it, trodden path to the door. About eight Dwarf Infantry exactly like images 5 and 6, at the size shown in image 1, walk and stand near the door. No interface, no text, no health bars.
+
+THIS OPTION:

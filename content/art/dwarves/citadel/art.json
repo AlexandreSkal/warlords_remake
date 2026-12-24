@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "citadel",
+  "name": "Citadel",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:54:52.269Z",
+          "author": "claude",
+          "note": "Option A, Clay and Iron: the closest to the WBC2 Citadel; ochre clay walls, dark red brick footing, pale stone frames, riveted iron domes, blue iron ring on the roof",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2354275,
+              "sha256": "7031add3c503929a328d99415f37f42b1d0b5d51742c4f90249060941c7d2c47"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2860944,
+              "sha256": "4983b44f0d0bc42ece41b881dda2cb4f5578f2d252ddcb93e5a0948903f31d9e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "scale guide, art/concepts/dwarves/citadel/scale",
+              "WBC2 Citadel 1 sprite (BKD0)",
+              "WBC2 Citadel 1 to 5 (BKD0 to BKD4)",
+              "dwarf-infantry character v005 front and in-game"
+            ],
+            "prompt": "Shared prompt: art/concepts/dwarves/citadel/option-prompt.txt | THIS OPTION: \"Clay and Iron\", the closest to the old building. Smooth-tapering thick walls of rammed ochre-brown earth and clay plaster, cracked, patched, rain-streaked, on a low footing of dark red fired brick. Round domes of hammered dark iron plates with big rivets and rust. Pale worn sandstone frames round the pointed door and the two tall windows. The roof ring is a thick iron-shod parapet painted blue, chipped and faded."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Outline and materials are right and it reads best from above. Fix if chosen: the generator's crackle on clay and iron, the windows are too large, and the dwarves in the game picture came out about a fifth too big, so the building looks smaller than its 14 m."
+          }
+        }
+      ]
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:54:52.354Z",
+          "author": "claude",
+          "note": "Option B, The Quarry: the same outline in cut mountain stone; twelve-sided stepped walls, ribbed iron domes, worn blue cloth clamped round the roof edge",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2152777,
+              "sha256": "d204ee227d5248678fb5b81adfc667b5e8db14e3fdd25010795ecf3abb801833"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2384222,
+              "sha256": "164ace1bda7c739cd7e651198e76bbc8e5cd0ea5d0ef0facb576643868962c2b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "scale guide, art/concepts/dwarves/citadel/scale",
+              "WBC2 Citadel 1 sprite (BKD0)",
+              "WBC2 Citadel 1 to 5 (BKD0 to BKD4)",
+              "dwarf-infantry character v005 front and in-game"
+            ],
+            "prompt": "Shared prompt: art/concepts/dwarves/citadel/option-prompt.txt | THIS OPTION: \"The Quarry\". The same silhouette built from huge cut blocks of grey-brown mountain granite: the round bodies become twelve-sided with chamfered corners and two or three thick stepped courses, so it looks carved and immovable. Domes are faceted, made of thick iron plates with riveted ribs. The door is an iron-bound oak gate in a massive chamfered stone frame that still ends in a point. The roof ring is a heavy stone parapet with long worn blue cloths hanging a short way over its edge all round, held by iron clamps."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Scale against the dwarves matches the guide (about ten dwarves wide, 28 % of the screen width). The blue cloth matches the clothes of the units. The ground in the game picture is darker than in the game."
+          }
+        }
+      ]
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:54:52.438Z",
+          "author": "claude",
+          "note": "Option C, The Old Furnace: the same outline as a smelting furnace turned fortress; dark brick, iron hoops, stone buttresses, smoking kilns",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2089086,
+              "sha256": "85d30da47b7561b0a9fe1805678ae7482e8388643f31b5d71a58d1c8efa9ec1c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2903556,
+              "sha256": "b30833597d22a4c5869ea381ba51b0917e0e0d3e57554b2c0b030932cdf10f63"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "scale guide, art/concepts/dwarves/citadel/scale",
+              "WBC2 Citadel 1 sprite (BKD0)",
+              "WBC2 Citadel 1 to 5 (BKD0 to BKD4)",
+              "dwarf-infantry character v005 front and in-game"
+            ],
+            "prompt": "Shared prompt: art/concepts/dwarves/citadel/option-prompt.txt | THIS OPTION: \"The Old Furnace\". The same silhouette, but the citadel is a giant old smelting furnace turned into a fortress: tapering body of soot-blackened dark brick bound by three broad riveted iron hoops, four thick sloping stone buttresses; the two side towers are domed kilns with short stubby vents and a little thin grey smoke; the iron dome in the middle of the stepped roof is the lid of the furnace. Slag stones and mud at the foot. The roof ring is a broad iron hoop with worn blue enamel, chipped to bare metal."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Scale matches the guide (about 30 % of the screen width). Two hoops instead of the three asked for. The dark walls stand out least from dark ground, and the smoke would be an effect in the engine."
+          }
+        }
+      ]
+    }
+  }
+}
