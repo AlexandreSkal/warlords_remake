@@ -24,7 +24,7 @@ faces = [tuple(p.vertices) for p in mesh.data.polygons]; group = lambda keep: [f
 trunk, staff = group(skin & ~arm), group(wood)
 edges = np.array([e.vertices[:] for e in mesh.data.edges]); edges = edges[skin[edges].all(1)]; length = lambda p: np.linalg.norm(p[edges[:, 0]] - p[edges[:, 1]], axis=1)
 co0 = np.array([v.co for v in mesh.data.vertices]); rest = length(co0)
-bind = {b.name: np.array(b.matrix_local)[:3, :3] for b in rig.data.bones}
+hold0 = np.array(rig.data.bones['weapon_r'].head_local - rig.data.bones['hand_r'].head_local); bind = {b.name: np.array(b.matrix_local)[:3, :3] for b in rig.data.bones}
 
 
 def inside(tree, pts):
@@ -61,8 +61,8 @@ for c, (B, V, cuts) in data.items():
     n = cuts[:, 2]; check(n.max() < .11, f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
     n = cuts[:, 3]; check(n.max() < 80, f'{c}: wrists bend {n.max():.0f} degrees at most (frame {top(n)})')
     for p, most in ((True, .30), (False, .20)):
-        ns = [n for n in B[0] if n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
-    worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a)
+        ns = [n for n in B[0] if n != 'weapon_r' and n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
+    worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a if n != 'weapon_r')
     check(worst[0] < 50, f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
 for c in (*GAITS, 'Idle'):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
@@ -83,8 +83,9 @@ for c in GAITS:
     for s in 'lr':
         on, slip = contact(V, np.isin(main, [f'foot_{s}', f'ball_{s}']), speed, n); check(on >= (.25 if c == 'Jog' else .4) * n and slip < .02, f'{c}: foot_{s} moves with the ground, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ bind['head'].T @ [0, 0, 1] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
-B, V, _ = data['Walk']; n = info['Walk']['frames'][1] - 1; on, slip = contact(V, wood, info['Walk']['strideMetres'] / n, n); check(on >= .4 * n and slip < .02, f'Walk: the staff stands on the ground while it moves, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
-z = data['Idle'][1][:, wood]; check(np.abs(z[:, :, 2].min(1)).max() < .005 and np.ptp(z, axis=0).max() < .003, 'Idle: the staff stands still on the ground')
+for c in info:                                                                   # the staff leaves the hand only when he dies
+    B = data[c][0]; far = np.array([np.linalg.norm(b['hand_r'][:3, :3] @ bind['hand_r'].T @ hold0 + b['hand_r'][:3, 3] - b['weapon_r'][:3, 3]) for b in B])
+    check(far.max() < .002 if c != 'Death' else far[:11].max() < .002 and far[-1] > .15, f'{c}: the staff is {far.max() * 100:.0f} cm from the hand at most')
 move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/runelord.json')['stats']['speed'] * move['cmPerSpeed']
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
 check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s: ' + ', '.join(f'{c} {v:.0f} cm/s' for c, v in own.items()))
@@ -93,11 +94,11 @@ grip = np.array(rig.data.bones['hand_r'].head_local); far = np.linalg.norm(co0 -
 axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))
 B, V, cuts = data['Attack']; hit = info['Attack']['events']['release'] - 1; d = axis(V[hit]); check(-d[1] > .88, f'Attack: the staff points ahead when the spell leaves, frame {hit + 1} ({np.degrees(np.arccos(-d[1])):.0f} degrees off)')
 reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - .02, f'Attack: the head of the staff is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
-check(cuts[12:28, 4].max() < .015, f'Attack: the left hand stays on the staff, frames 13-28 ({cuts[12:28, 4].max() * 100:.1f} cm)')
-for s in 'lr': p = V[12:28][:, np.isin(main, [f'ball_{s}'])]; slide = np.ptp(p[:, :, :2], axis=0).max(); check(slide < .03, f'Attack: foot_{s} stays while he casts ({slide * 100:.1f} cm)')
-B, V, _ = data['IdleRune']; z = V[19:51][:, head, 2].min(1); check(np.abs(z).max() < .01, f'IdleRune: the head of the staff scratches the ground, frames 20-51 ({z.min() * 100:.1f} to {z.max() * 100:.1f} cm)')
+check(cuts[12:31, 4].max() < .015, f'Attack: the left hand stays on the staff, frames 13-31 ({cuts[12:31, 4].max() * 100:.1f} cm)')
+for s in 'lr': p = V[12:31][:, np.isin(main, [f'ball_{s}'])]; slide = np.ptp(p[:, :, :2], axis=0).max(); check(slide < .03, f'Attack: foot_{s} stays while he casts ({slide * 100:.1f} cm)')
+B, V, _ = data['IdleRune']; z = V[17:55][:, head, 2].min(1); check(np.abs(z).max() < .01, f'IdleRune: the head of the staff sweeps the ground, frames 18-55 ({z.min() * 100:.1f} to {z.max() * 100:.1f} cm)')
 B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < .35 and high < .50, f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
-ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(max(ends) < .03 and np.abs(V[-1] - V[-5]).max() < .005, f'Death: both ends of the staff lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
+top_ = V[:, wood][:, :, 2].max(1); check(top_[-1] < .20, f'Death: the staff lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(max(ends) < .03 and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the staff lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
 bones = {b.name for b in rig.data.bones}
 for path in fbx:
     c = os.path.basename(path)[:-4].split('_')[-1]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path)

@@ -18,5 +18,5 @@ c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objec
 frames = [int(x) for x in pick[0][7:].split(',')] if pick else range(1, info['frames'][1] + (0 if info['loop'] else 1))
 for v in views:
     az, el = (math.radians(float(x)) for x in v.split(',')); d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
-    c.location = Vector((0, 0, .82) if clip != 'Death' else (0, .55, .45)) + d * 8; c.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); to = os.path.join(os.path.abspath(out), f"{clip}_{v.replace(',', '_')}"); os.makedirs(to, exist_ok=True)
+    c.location = Vector((0, 0, .72) if clip != 'Death' else (0, .55, .45)) + d * 8; c.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); to = os.path.join(os.path.abspath(out), f"{clip}_{v.replace(',', '_')}"); os.makedirs(to, exist_ok=True)
     for f in frames: s.frame_set(f); s.render.filepath = f'{to}/{f:03d}.png'; bpy.ops.render.render(write_still=True)

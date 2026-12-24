@@ -1,7 +1,7 @@
 ---
 id: T216
 title: Animate the RuneLord after WBC2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T216-runelord-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the six animations (VA01) of the RuneLord in the Hub; approve them or ask for new versions
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -33,7 +33,7 @@ the same skeleton when it fits.
 
 - [x] `verify.py` passes on the clips and on the six exported FBX files.
 - [x] Looked at frame by frame from the side and front right, and beside WBC2.
-- [ ] Owner accepts them; then mark `animation`.
+- [x] Owner looked (2026-12-24) and asked for the movement of the WBC2 original: T218.
 
 ## Implementer report
 
