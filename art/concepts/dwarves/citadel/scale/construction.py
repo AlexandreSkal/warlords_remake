@@ -9,7 +9,9 @@ stages  stage 1 (foundation) and stage 2 (half built) from the game camera,
 film    PNG frames of the whole construction, 24 fps, for ffmpeg
 
 `progress` goes from 0 (empty ground) to 1 (finished). Stage 1 is what stands
-at 0.30 and stage 2 at 0.62: every wall keeps its footprint and only grows.
+at 0.30 and stage 2 at 0.56 (walls at two thirds): every wall keeps its
+footprint and only grows. A treadwheel crane stands at the right of the site
+in both stages, stock lies in straight rows and the way to the door is free.
 Same metres and camera as blockout.py.
 """
 import math
@@ -21,12 +23,12 @@ from mathutils import Vector
 
 MODE, DWARF, OUT = sys.argv[-3:]
 S = 1.2  # as SCALE in blockout.py
-STAGES = {"stage-1": 0.30, "stage-2": 0.62}
+STAGES = {"stage-1": 0.30, "stage-2": 0.56}
 SECONDS, FPS = 10, 24
 # x, y, radius at the ground, radius at the top, height, dome
 BODY = (0, 0, 4.0, 2.8, 5.2, False)
 TOWERS = [(-3.9, 0.3, 2.1, 1.15, 3.3, True), (3.9, 0.3, 2.1, 1.15, 3.3, True), (0, -3.5, 1.0, 0.75, 3.9, True)]
-WORKERS = [(-6.6, -4.6, 2.4), (6.4, -4.4, 3.9), (-1.9, -7.2, 3.0), (2.4, -7.0, 3.5), (8.2, -1.2, 4.6), (-8.4, -0.8, 1.6)]
+WORKERS = [(-6.6, -4.6, 2.4), (6.4, -4.4, 3.9), (-1.9, -7.2, 3.0), (2.4, -7.0, 3.5), (9.6, -3.6, 4.6), (-8.4, -0.8, 1.6)]
 
 
 def ramp(p, a, b):
@@ -92,6 +94,29 @@ def scaffold(x, y, r1, r2, height, wall, top, arc):
                 beam(at(a, z), at(b, z), 0.16)
 
 
+def crane(p):
+    """Medieval crane: braced mast, jib with rope and load, and a treadwheel."""
+    up = ramp(p, .08, .18) * (1 - ramp(p, .92, .98))
+    if up < .05:
+        return
+    x, y, h = 8.0, 0.2, 7.0 * up
+    for dx, dy in ((-1.1, -1.1), (1.1, -1.1), (1.1, 1.1), (-1.1, 1.1)):
+        beam((x + dx, y + dy, .12), (x, y, .45 * h), .2)
+    beam((x - 1.3, y, .12), (x + 1.3, y, .12), .26)
+    beam((x, y - 1.3, .12), (x, y + 1.3, .12), .26)
+    beam((x, y, 0), (x, y, h), .34)
+    tip = (x - 3.4 * up, y - .9 * up, h + 1.2 * up)
+    beam((x + 1.5 * up, y + .4 * up, h - .55 * up), tip, .26)
+    beam((x, y, .6 * h), (x - 1.7 * up, y - .45 * up, h + .55 * up), .18)
+    load = max(1.0, 5.2 * ramp(p, .16, .82) + 1.0) * up
+    beam(tip, (tip[0], tip[1], load), .06, "dirt")
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(tip[0] * S, tip[1] * S, load * S))
+    keep("brick").scale = (.9 * S * up, .6 * S * up, .45 * S * up)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.15 * S * up, minor_radius=.16 * S * up,
+                                     location=((x + .9) * S, y * S, 1.35 * S * up), rotation=(math.pi / 2, 0, 0))
+    keep("wood")
+
+
 def build(p, stock=True):
     while parts:
         o = parts.pop()
@@ -133,15 +158,21 @@ def build(p, stock=True):
         if p > .84:
             bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -4.45 * S, S))
             keep("door").scale = (1.15 * S, .2 * S, 2 * S)
-    # stock beside the work: clay, bricks and timber, used up as it grows
-    left = (1 - ramp(p, .3, .9)) * dug
+    if stock:
+        crane(p)
+    # stock in straight rows beside the work, used up as it grows; the way to the door stays free
+    left = (1 - ramp(p, .3, .95)) * dug
     if stock and left > .05:
-        cone("clay", -7.2, -3, 1.2 * left, .1, 0, .9 * left, 12)
-        for i in range(5):
-            beam((6.6 + i * .16, -3.6, .1), (6.6 + i * .16, -3.6 + 2.6 * left, .1), .14)
         for i in range(3):
-            bpy.ops.mesh.primitive_cube_add(size=1, location=((-4.6 + i * .7) * S, -5.4 * S, .25 * left * S))
-            keep("brick").scale = (.6 * S, .5 * S, .5 * left * S)
+            for j in range(2):
+                bpy.ops.mesh.primitive_cube_add(size=1, location=((-8.2 + i * 1.15) * S, (-5.6 + j * 1.0) * S, .45 * left * S))
+                keep("brick").scale = (.9 * S, .7 * S, .9 * left * S)
+        for x in (-5.0, -4.0):  # mortar troughs
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(x * S, -6.0 * S, .18 * S))
+            keep("wood").scale = (.7 * S, 1.3 * S, .36 * S)
+        for i in range(5):  # timber rack, all one way
+            for j in range(max(1, round(3 * left))):
+                beam((4.6, -5.0 - i * .24, .15 + j * .22), (7.4, -5.0 - i * .24, .15 + j * .22), .2)
     up = ramp(p, .94, 1)
     if up > 0:
         for side in (-1, 1):
