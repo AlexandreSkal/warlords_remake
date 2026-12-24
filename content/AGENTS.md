@@ -54,6 +54,15 @@ hand. Limits change only when the owner decides. `steps` are the ten art steps
 of the art flow (T155); the Hub reads `needs` to say what a unit is missing.
 Keep the step ids: the warnings and the marks in `art.json` use them.
 
+## Race style (`art/<race>/style.json`)
+
+How every unit of the race looks (`warlords-race-style`, version 1): `summary`,
+`basis`, `body` (name, value), `palette` (name, hex, use), `rules` (name, text).
+The race page of the Hub shows it. The units with an approved
+`concept/character` join it as references by themselves; do not list them.
+Change it when the owner approves a unit that changes the look.
+`node hub/server/art-cli.js style <race>` checks and prints it.
+
 ## Unit art (`art/<race>/<unit>/art.json`)
 
 The art pipeline manifests (`warlords-art`, version 1) are written only by

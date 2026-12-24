@@ -5,6 +5,7 @@ import { heading, missing } from '../components/page.js';
 import { entitySection, entityColumns, appearsIn, changesPanel } from '../components/entity.js';
 import { commentButton } from '../components/comments.js';
 import { buildingUrl, raceUrl, unitUrl } from '../urls.js';
+import { raceStyleLink, raceStylePanel } from '../components/race-style.js';
 import { referencePanel } from '../components/reference-panel.js';
 
 export default async function render({ race: id, category }) {
@@ -18,9 +19,13 @@ export default async function render({ race: id, category }) {
     const catalog = await getRace(id);
     if (!catalog) main.append(regenerate());
     else main.append(category ? catalogGrid(catalog, category) : destinations(record));
+    const style = await raceStylePanel(id);
+    if (style && category === 'units') main.querySelector('h1').after(el('p', {}, raceStyleLink(id)));
+    else if (style && !category) main.append(style);
     return;
   }
   heading(race.name, race.path, race.draft);
+  const style = await raceStylePanel(id);
   const hero = data.raceHeroes.find(record => record.race === id);
   const tiers = new Map();
   for (const unit of data.units.filter(record => record.race === id)) {
@@ -42,6 +47,7 @@ export default async function render({ race: id, category }) {
         list(race.heroClasses.map(hero => link(hero, '/heroes/classes/' + hero)))) : null,
       race.schools?.length ? el('div', {}, el('h3', {}, 'Magic schools'),
         list(race.schools.map(school => link(school, '/magic/' + school)))) : null)),
+    style,
     entitySection(race, 'Economy', 'resources', race.resources ? display(race.resources) : null),
     entitySection(race, 'Roster', 'units', roster.length ? el('div', {}, roster) : null),
     entitySection(race, 'Buildings', null, buildingsList.length ? list(buildingsList) : null),

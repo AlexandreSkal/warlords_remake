@@ -11,6 +11,7 @@ import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { artSteps, stepProgress } from './art-steps.js';
 import { writeJson } from './files.js';
+import { loadRaceStyle } from './race-style.js';
 import { loadUnitStandard } from './unit-standard.js';
 
 export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
@@ -183,7 +184,7 @@ function sameName(a, b) {
   return clean(a) !== '' && clean(a) === clean(b);
 }
 
-async function raceArt(content, race) {
+export async function raceArt(content, race) {
   const units = await realpath(content).then(root => readdir(join(root, 'art', race), { withFileTypes: true })).catch(error => {
     if (['ENOENT', 'ENOTDIR'].includes(error.code)) return [];
     throw error;
@@ -625,6 +626,18 @@ export async function artRoute(request, response, pathname, searchParams, { body
         const progress = art && await artSteps(content, art);
         json(response, progress ? 200 : 404, progress ?? { error: 'No art steps for this unit.' });
       }
+    } catch (error) {
+      if (!error.status) throw error;
+      json(response, error.status, { error: error.message });
+    }
+    return true;
+  }
+  const stylePath = /^\/api\/art-style\/([^/]+)$/.exec(pathname);
+  if (stylePath && request.method === 'GET') {
+    try {
+      checkId(stylePath[1], 'race');
+      const result = await loadRaceStyle(content, stylePath[1]);
+      json(response, result ? 200 : 404, result ?? { error: 'No art style for this race.' });
     } catch (error) {
       if (!error.status) throw error;
       json(response, error.status, { error: error.message });

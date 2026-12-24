@@ -1,6 +1,7 @@
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { api } from '../api.js';
+import { raceStyleLink } from '../components/race-style.js';
 import { standardWarning } from '../components/unit-standard.js';
 import {
   approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, loadArt, loadSteps, markStep, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
@@ -429,7 +430,7 @@ export default async function render({ race, unit }) {
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
-    link('Genealogy of this unit', treeUrl(art)), ' ',
+    link('Genealogy of this unit', treeUrl(art)), ' ', raceStyleLink(art.race), ' ',
     entry ? link('Unit page', '/races/' + art.race + '/units/' + entry.id) : null, ' ',
     button('Delete this unit art', () => {
       if (!window.confirm('Delete all art of ' + art.name + '? The files go to the trash folder.')) return;
