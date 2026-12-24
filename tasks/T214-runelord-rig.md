@@ -1,7 +1,7 @@
 ---
 id: T214
 title: Join the RuneLord and give him the shared skeleton
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T214-runelord-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled and rig/body (VA01) of the RuneLord in the Hub; start the animation or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -34,7 +34,7 @@ mesh with one texture set, on the shared humanoid skeleton.
 - [x] `verify.py` passes on the blend and on the exported FBX.
 - [x] Bent in six poses and looked at from the game camera.
 - [x] `model/assembled` and `rig/body` in the Hub as review.
-- [ ] Owner accepts them; then mark `blender`.
+- [x] Owner accepts them; then mark `blender`.
 
 ## Implementer report
 
