@@ -1,7 +1,7 @@
 ---
 id: T187
 title: Dwarven Smith final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T187-dwarven-smith-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Approve concept/character v003 of the Dwarven Smith in the Hub, or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ into `concept/character`, strict front in full detail, with its in-game picture.
       front, empty hands) and `in-game.png`, linked to `concept/option-a@v001`.
 - [x] Same height in the picture as the approved Infantry and Runner.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character` v003; then mark step `concept`.
+- [x] Owner approved `concept/character` v003 (VA02), 2026-12-24.
 
 ## Implementer report
 

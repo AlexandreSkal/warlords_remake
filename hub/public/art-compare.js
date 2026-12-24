@@ -23,6 +23,9 @@ export function slotName(key, slot) {
   return (name.startsWith('option-') ? name.slice(7).toUpperCase() + ' · ' : '') + slot.title;
 }
 
+// The id people read: VA02 when it comes from an option (T194), else vNNN.
+export const versionName = version => version.code ?? version.id;
+
 export function racesOf(catalog, arts) {
   const races = new Map((catalog?.races ?? []).map(({ id, name }) => [id, name]));
   for (const { race } of arts) if (!races.has(race)) races.set(race, race);
@@ -86,7 +89,7 @@ export function choicesFor(entry, art, show) {
       || versions.find(({ version }) => !failed(version)) || versions[0];
     const choices = versions.flatMap(({ version, files }) => files.map(file => ({
       ref: [key, version.id, file.name].join('/'), key, version, file, group, type: file.kind,
-      label: [version.id, version.id === slot.approved ? 'Approved' : failed(version) ? 'Failed its own check' : '',
+      label: [versionName(version), version.id === slot.approved ? 'Approved' : failed(version) ? 'Failed its own check' : '',
         files.length > 1 ? file.name.replace(/\.[^.]+$/, '') : ''].filter(Boolean).join(' · '),
     })));
     return { key, choices, lead: choices.find(choice => choice.version === lead?.version) };

@@ -61,7 +61,8 @@
           },
           "sources": [
             "concept/character@v005"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -117,7 +118,8 @@
           },
           "sources": [
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -177,7 +179,8 @@
           },
           "sources": [
             "concept/character@v005"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -233,7 +236,8 @@
           },
           "sources": [
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -342,7 +346,8 @@
           },
           "sources": [
             "concept/body@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -532,7 +537,8 @@
           },
           "sources": [
             "views/body@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -617,7 +623,8 @@
           },
           "sources": [
             "views/axe@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -702,7 +709,8 @@
           },
           "sources": [
             "views/helmet@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -795,7 +803,8 @@
           },
           "sources": [
             "views/shield@v004"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -971,7 +980,8 @@
           "verdict": null,
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v006",
@@ -1002,7 +1012,8 @@
           "verdict": null,
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VE02"
         }
       ]
     },
@@ -1193,7 +1204,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v005"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v005",
@@ -1224,7 +1236,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE02"
         },
         {
           "id": "v006",
@@ -1262,7 +1275,8 @@
           "verdict": null,
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VE03"
         }
       ]
     },
@@ -1421,7 +1435,8 @@
           "sources": [
             "concept/helmet@v002",
             "concept/character@v005"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -1483,7 +1498,8 @@
           "sources": [
             "concept/axe@v002",
             "concept/helmet-t2@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -1694,7 +1710,8 @@
           },
           "sources": [
             "concept/option-e1@v001"
-          ]
+          ],
+          "code": "VE03"
         },
         {
           "id": "v005",
@@ -1732,7 +1749,8 @@
           },
           "sources": [
             "concept/option-e1@v002"
-          ]
+          ],
+          "code": "VE06"
         }
       ]
     },
@@ -1767,7 +1785,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Hat hides most of the face from the game camera; elevated views may be steeper than 38 degrees; blue is darker than the guide"
-          }
+          },
+          "code": "VA01"
         }
       ]
     },
@@ -1802,7 +1821,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Faint ground shadows; the shield ridge splits the anvil; front plate darker, reads less from afar"
-          }
+          },
+          "code": "VB01"
         }
       ]
     },
@@ -1837,7 +1857,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Faint ground shadows; hat narrower than WBC2; fur and small belt items are hard to model"
-          }
+          },
+          "code": "VC01"
         }
       ]
     },
@@ -1942,7 +1963,8 @@
           },
           "sources": [
             "concept/axe@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -2050,7 +2072,8 @@
           },
           "sources": [
             "concept/helmet@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -2142,7 +2165,8 @@
           "sources": [
             "concept/shield@v002",
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v003",
@@ -2195,7 +2219,8 @@
           "sources": [
             "concept/shield@v002",
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE02"
         },
         {
           "id": "v004",
@@ -2245,7 +2270,8 @@
           "sources": [
             "concept/shield@v002",
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE03"
         }
       ]
     },
@@ -2282,7 +2308,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -2320,7 +2347,8 @@
           },
           "sources": [
             "concept/option-a1@v001"
-          ]
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -2357,7 +2385,8 @@
           },
           "sources": [
             "concept/option-a1@v001"
-          ]
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -2397,7 +2426,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VD01"
         },
         {
           "id": "v002",
@@ -2438,7 +2468,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VD02"
         }
       ]
     },
@@ -2478,7 +2509,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -2519,7 +2551,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VE04"
         }
       ]
     },
@@ -2559,7 +2592,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VF01"
         },
         {
           "id": "v002",
@@ -2600,7 +2634,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VF02"
         }
       ]
     },
@@ -2638,7 +2673,8 @@
           },
           "sources": [
             "concept/option-e@v001"
-          ]
+          ],
+          "code": "VE02"
         },
         {
           "id": "v002",
@@ -2669,7 +2705,8 @@
           },
           "sources": [
             "concept/option-e@v001"
-          ]
+          ],
+          "code": "VE05"
         },
         {
           "id": "v003",
@@ -2715,7 +2752,8 @@
           },
           "sources": [
             "concept/option-e@v001"
-          ]
+          ],
+          "code": "VE07"
         }
       ]
     },
@@ -2775,7 +2813,8 @@
           },
           "sources": [
             "concept/helmet-t2@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -2831,7 +2870,8 @@
           },
           "sources": [
             "concept/axe-t2@v002"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -2880,7 +2920,8 @@
           },
           "sources": [
             "concept/axe-t2@v002"
-          ]
+          ],
+          "code": "VE02"
         }
       ]
     },
@@ -2968,7 +3009,8 @@
             "model/helmet@v002",
             "model/axe@v002",
             "model/shield@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -3027,7 +3069,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -3072,7 +3115,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE02"
         }
       ]
     },
@@ -3124,7 +3168,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -3183,7 +3228,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -3228,7 +3274,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE02"
         }
       ]
     },
@@ -3287,7 +3334,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -3346,7 +3394,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -3391,7 +3440,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE02"
         }
       ]
     },
@@ -3443,7 +3493,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -3495,7 +3546,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     }

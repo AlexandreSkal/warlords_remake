@@ -87,6 +87,17 @@ immutable **versions** (`v001`, `v002`, ...). One version per slot is
 **approved**; approving moves a pointer, it never copies or deletes files.
 A request for a new version records a note and the version it starts from.
 
+**Version codes** (owner, 2026-12-24): people read an id that says where a
+version comes from: `V`, the letter of the option, a number. `VA01` is the first
+version of option A, `VB01` of option B. The final concept goes on with the
+count of its option (`VA02`), so a code is unique among the concepts. Every
+other item (body, hammer, views, model, clips) counts for itself and keeps the
+letter: the first body of option A is `VA01`, and a body made later from option
+B is `VB01`. The Hub writes the code once, from `--from` and `--based-on`, and it
+never changes: always give `--from`. Folders and references stay `vNNN`.
+`node hub/server/art-cli.js codes <race> <unit>` lists both. Use the codes when
+talking to the owner. A version that comes from no option has no code.
+
 | Stage | Slots | Files |
 |---|---|---|
 | concept | `character` (full design with gear, approved first), `body` (T-pose, no gear), one slot per gear piece (`helmet`, `shield`, `weapon`, ...) | PNG |
