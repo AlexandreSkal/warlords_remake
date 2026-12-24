@@ -70,7 +70,6 @@ int32 WarBigBattle::SetUp(UWarMatch& Match, int32 Count, int32 Armies, const FVe
 	for (int32 Number = 1; Number <= Armies; ++Number)
 	{
 		AWarSide* Side = Match.AddSide(Number);
-		AWarGameMode::Dress(*Side);
 		const FVector Away = FVector(-1.f, 0.f, 0.f).RotateAngleAxis(360.f * (Number - 1) / Armies, FVector::UpVector);
 		const FVector Along(-Away.Y, Away.X, 0.f);
 		for (int32 Index = 0; Index < Count; ++Index)

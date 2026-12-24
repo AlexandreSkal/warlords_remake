@@ -294,6 +294,53 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:45:02.378Z",
+          "author": "claude",
+          "note": "Chain and Wool refined: strict front, empty hands, heavy working body with less muscle, calm surfaces without the orange cracks; the flail becomes its own piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2278888,
+              "sha256": "6e584aa3bf2f965553a27f433bce3f47e075738af4cc8803768d7d9997ae3f28"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2772241,
+              "sha256": "3bf66dc86adba163ee36cbd21c76e89d196954fbc3a554dea8414ca40ead871e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "dwarf-lord character v002 front",
+              "dwarf-infantry character v006 front"
+            ],
+            "prompt": "[Shortened; full prompts in art/concepts/minotaurs/minotaur/character-*-prompt.txt]\nUse the built-in image generation tool with the three attached images as references. Make ONE square picture, save it here as front.png, and stop. Do not draw it with code. If the tool refuses because of a usage limit, say so with the exact reset time and stop.\n\nMaster concept for a 3D game model of a grown-up, realistic war game.\nImage 1 is the approved Minotaur \"Chain and Wool\" in three views: redraw exactly this one, from the strict front (its left figure): the same calm heavy bull's head, two thick horns set wide that curve up, ears below them, shaggy dark brown mane over head, neck and upper back; dark brown short coarse coat; open sleeveless blue felt coat from shoulders to hips with a broad band of raw sheep's wool round collar, armholes, front edges and hem; bare hairy chest; wide raw-hide belt with a plain horn buckle; ragged knee-length hide breeches; shaggy lower legs; big cloven hooves; hemp rope wound round the LEFT wrist (right side of the picture).\nImage 2 (Dwarf Lord) is only the standard for stance, framing and calm surfaces. Image 3 (Dwarf Infantry) is only the standard for photographed film-costume realism of cloth, wool and leather. Do not copy their bodies, faces, clothes or gear.\n\nCHANGES from image 1:\n- NO FLAIL, no chain, no weapon. Both hands are EMPTY, r"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, empty hands, every detail of option A kept; the rope now goes round the wrist only. Drawn at 1254 px and enlarged to 2048. In the game picture all four hold the flail, but they have rope on both wrists and a more muscular chest; the front rules"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
@@ -301,6 +348,11 @@
       "done": "2026-12-24T12:26:05.632Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T22:55:58.632Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

@@ -584,7 +584,7 @@ with its three versions by distance. Rebuild:
 - The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
   read by `DYE` in `import_building.py`, which finds the banner by its place in
   the picture. After a change: `scripts/headless.sh "scripts/ue/import_building.py --look"`.
-  The iron ring of the roof is still blue for every side.
+  The iron ring of the roof takes it too (T292).
 - Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.
@@ -621,7 +621,7 @@ Also:
   but unused. No houses and no cherry trees; the Cherry assets stay unused.
 - `light_unit_color.ush` finds the blue cloth of the pictures and dyes it, so
   textures keep the strong blue. The colour is that of the side (T278):
-  `AWarSide::Cloth`, set in `WarGameMode.cpp`, reaches the material as custom data
+  `AWarSide::Cloth`, given by `UWarMatch::AddSide` (T292), reaches the material as custom data
   0-2 of the instance, or as primitive data when a unit draws itself. `TEAM` in
   `import_light_unit.py` is for units outside a match; keep it as the first cloth.
   After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py

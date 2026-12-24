@@ -76,4 +76,4 @@ the ground? If so, merge to `main`; if not, work on them, in Unreal or Blender.
 Owner (2026-12-24): "Pode subir para o main e transformar em partida de verdade".
 The match is T285, on the same branch. T278 had noted the lighter blue as the
 owner's; the darker one here is newer and was shown before this answer. All eight
-sides of T279 are darkened as much (`AWarGameMode::Dress`).
+sides of T279 are darkened as much (`WarSide.cpp`).

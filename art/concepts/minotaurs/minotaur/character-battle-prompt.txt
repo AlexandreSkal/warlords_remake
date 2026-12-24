@@ -1,0 +1,9 @@
+Use the built-in image generation tool to EDIT image 1. Make one picture, save it here as in-game.png, and stop. If the tool refuses because of a usage limit, say so with the exact reset time and stop.
+
+Image 1 is the battle to edit. Image 2 is the final Minotaur: the standard for his body, face, coat, breeches, hooves and colours. Image 3 (three views) shows his back and his FLAIL.
+
+Keep the camera, ground, light, the two Dwarf Infantry, the skeletons and every position and pose. Change only the four Minotaurs:
+- Redraw each one as the Minotaur of image 2, same size as now, back as in image 3.
+- Every one holds the same FLAIL of image 3 in the RIGHT hand: short thick wooden grip, five big chain links, dark bronze ball as big as his muzzle with short blunt studs.
+- The one hitting a skeleton now holds a straight club: replace it with the flail, chain taut, ball striking the skeleton's ribs.
+- The left hand is empty, with rope round the wrist. No other weapons, no floating pieces.
