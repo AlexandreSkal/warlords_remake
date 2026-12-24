@@ -639,3 +639,23 @@ game thread is the limit, mostly the Character Movement Component; the GPU
 stays near 12 ms. Spawning costs 0.3 to 0.6 ms a unit. The full reading, the
 faults found and the order of work are in
 `content/knowledge/unreal-engine-dossier.md`.
+
+T264 added to it:
+
+- A column for each of our systems. `WAR_TIME(Name)` (`Game/WarTiming.h`) at
+  the top of a function adds `War/Name` to the CSV; the table prints them as
+  "ours in the fight". `Step` holds the phases that follow it.
+- A last part, `still`: the script switches off every engine tick of every
+  unit. What is left is the floor for a movement of our own: a third of the
+  game thread.
+- The marks say how many units walk: one in eight in these battles. A march
+  of everybody is not timed yet.
+- Do not run it while other sessions run several editors: on 2026-12-24 five
+  at once made the graphics driver reset twice, which ends every editor. And
+  with a busy processor only ratios mean something (compare a column with
+  `CharacterMovement` of the same run).
+- `-WarSeed=N` on the command line gives the dice of a match that seed; the
+  log names the seed of every match.
+- The combat step alone, without a graphics card:
+  `Automation RunTests Warlords.Game.Combat.Crowd` logs "400 units in battle:
+  x ms a step".
