@@ -537,6 +537,245 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.246Z",
+          "author": "claude",
+          "note": "Dwarf Berserker in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 916793,
+              "sha256": "386a1344e933ed174fb2f7ec914d71a4ce49d7ed4417f69611fe35bae102dc47"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1616093,
+              "sha256": "5ffc1cd93c5167e5e017d90a02252afd25ef7f7573d466f66bf262939f1bcde1"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32173768,
+              "sha256": "2bd0e06a5ebc6dabf04db25c0bd4d6b5bc06e6600121d697224e313056a90872"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a807-37a6-79a2-ae97-476cbda8d4f2",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "994k triangles; matches the four views: fists, spikes, plates, buckles, torn cloth. Cloth and iron a little bluer than the views, corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.442Z",
+          "author": "claude",
+          "note": "Closed helmet with three spikes in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1232421,
+              "sha256": "a8ede9b3919536b9ae4046560a37d422c30e684c173a9865c82c94620053dea5"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1468780,
+              "sha256": "8208f40c84a3c25436ed71b8ce5105d608dd3f2e9c81e7c5fbfbc9340d31da6c"
+            },
+            {
+              "name": "helmet-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18423764,
+              "sha256": "84c4c7e045b406a775664e53a6487d14317a6232e5ea60bfcc9bb691d7f6a011"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a807-411e-77ff-b6f7-0d4a6059582e",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; slit, straps, rivets and spikes right"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/blade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.611Z",
+          "author": "claude",
+          "note": "Forearm blade in high detail; mirrored for the right arm",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "blade-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 553047,
+              "sha256": "31d06101cd77a55d1e5368c370118f9eea051b630d0dc1a3b8b758fbbaf74fc9"
+            },
+            {
+              "name": "blade-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 588298,
+              "sha256": "e34ecf058da02accb054a0362692f127d37fdf83742043b6607e46985f1643d9"
+            },
+            {
+              "name": "blade-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18014856,
+              "sha256": "7b515da5ac67a786780fbe2e14037d93b1eeca407bd081167ac57519416e036a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a807-4cd6-7c21-9c6d-87480030e5ce",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; outline, spikes, rivets and the hollow for the forearm right. Iron bluer than the picture, corrected in the light model"
+          },
+          "sources": [
+            "views/blade@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.777Z",
+          "author": "claude",
+          "note": "Light Dwarf Berserker with helmet and two blades, 5,938 triangles (T227); pieces still apart, no head inside the helmet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1498988,
+              "sha256": "da9f64d87a5291265dd40da0dc608f093d02079049641ab51c708410d9f28566"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2028333,
+              "sha256": "73f1dbd7670f8c4598ff7f9d3636710671ad5a0373c38ace20ea40721aff87b7"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 110391,
+              "sha256": "0ff72f407cbaffc385c727bf7de34996c93e142f89b005740ee51f796484b58a"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 25989960,
+              "sha256": "ef252db22e6baf5e259aa498da235c5a09bb7923fefc3bb390f2d8aae93fadbf"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18312644,
+              "sha256": "fd94ba4b19f59324a138d9a02c937a6e9c8fd4073813cbd8452d0683a34099bb"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4112548,
+              "sha256": "b7e957ce0ed889aa1fd0ebbf2f59e883015339de87e54089aa41ad8c1479bd98"
+            },
+            {
+              "name": "blade-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3544912,
+              "sha256": "0f768ed3ce9e6cdc09b64443c3411f3a86e66cea49502c25c52e81da03c84d4f"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 17730372,
+              "sha256": "8f929443b5ec3e1ea4f60b2c1f6c13736a7b897359fce647fb2afe3ecac9ddd7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/light: make_light_body.py, make_light_gear.py, make_set.py; body 2048 px, gear 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; blade 1.45 times thicker than its views so that the forearm fits; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/blade@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

@@ -1,7 +1,7 @@
 ---
 id: T222
 title: Dwarf Berserker T-pose, helmet, forearm blade and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T222-dwarf-berserker-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Look at body, helmet and blade of the Dwarf Berserker in the Hub and go on to the 3D model, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ each. Steps `gear` and `views`.
 - [x] Four sides of each in `views/`, one height per item, heights compared
       with guide lines.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark steps `gear` and `views`.
+- [x] Owner accepted them (2026-12-24); marked `gear` and `views`.
 
 ## Implementer report
 
