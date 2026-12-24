@@ -1,7 +1,7 @@
 ---
 id: T203
 title: Dwarf Crossbow in 3D, high detail and light models
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T203-dwarf-crossbow-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/light and the four high detail models (VB01) in the Hub; start the next stage or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
