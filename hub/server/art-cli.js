@@ -13,12 +13,13 @@
 //   node hub/server/art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]   (moves files to the trash)
 //   node hub/server/art-cli.js step <race> <unit> [<step> [done|undo]] [--author a]   (no step lists the ten art steps)
 //   node hub/server/art-cli.js style <race>   (how the race looks and the approved pictures to attach)
+//   node hub/server/art-cli.js codes <race> <unit>   (the VA01 ids people use, with their slot@vNNN; fills the missing ones)
 //   node hub/server/art-cli.js validate
 // Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
 import { createReadStream } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addFile, approveVersion, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep, titleSlot, updateArt } from './art.js';
+import { addFile, approveVersion, codeVersions, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep, titleSlot, updateArt } from './art.js';
 import { artSteps } from './art-steps.js';
 import { loadRaceStyle } from './race-style.js';
 
@@ -62,7 +63,8 @@ try {
     });
     const target = art.slots[stage + '/' + slot];
     const version = options.version ?? target.versions.at(-1).id;
-    console.log(stage + '/' + slot + ' ' + version + ' ' + basename(file));
+    const { code } = target.versions.find(entry => entry.id === version);
+    console.log(stage + '/' + slot + ' ' + version + (code ? ' (' + code + ')' : '') + ' ' + basename(file));
   } else if (command === 'link') {
     const [race, unit, stage, slot, version, ...sources] = args;
     await linkVersion(content, { race, unit, stage, slot, version, sources });
@@ -104,6 +106,15 @@ try {
       '', 'Rules', ...style.rules.map(entry => '- ' + entry.name + ': ' + entry.text),
       '', 'Approved units, attach as style references',
       ...references.flatMap(unit => unit.images.map(image => '- ' + unit.name + ' ' + unit.version + ': ' + join(content, image.path)))].join('\n'));
+  } else if (command === 'codes') {
+    const [race, unit] = args;
+    const { art, given } = await codeVersions(content, { race, unit });
+    for (const [key, slot] of Object.entries(art.slots)) {
+      for (const version of slot.versions) {
+        console.log((version.code ?? '-').padEnd(6) + key + '@' + version.id + (version.id === slot.approved ? ' approved' : ''));
+      }
+    }
+    console.log(given + ' new');
   } else if (command === 'validate') {
     const units = await listArt(content);
     const broken = units.filter(unit => unit.error);
@@ -111,7 +122,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, set, title, add, link, approve, request, delete, step, style, validate.');
+    throw new Error('Commands: create, set, title, add, link, approve, request, delete, step, style, codes, validate.');
   }
 } catch (error) {
   console.error(error.message);

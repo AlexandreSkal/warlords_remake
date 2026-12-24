@@ -11,8 +11,8 @@ import math, os, sys
 import bpy
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import shape
-from shape import RECT
+import tripo_fit as shape
+from tripo_fit import RECT
 
 high_path, roof_png, timber_png, out, *rest = sys.argv[sys.argv.index("--") + 1:]
 SIZE = int(rest[0]) if rest else 4096

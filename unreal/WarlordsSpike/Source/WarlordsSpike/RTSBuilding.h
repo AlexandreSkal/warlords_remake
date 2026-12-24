@@ -1,0 +1,90 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "RTSBuilding.generated.h"
+
+class UPointLightComponent;
+class UStaticMesh;
+class UStaticMeshComponent;
+
+/** A warm light of a building: a torch, a window. */
+USTRUCT(BlueprintType)
+struct FRTSBuildingLight
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	FVector Place = FVector::ZeroVector;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	float Candelas = 20.f;
+
+	/** The share of the work after which it burns. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	float LitFrom = 1.f;
+};
+
+/**
+ * A building that goes up piece by piece (T199). One number drives it: Progress,
+ * 0 is empty ground and 1 the finished house. While it grows it shows the
+ * mesh of the building site, whose material reads the number; finished, it
+ * shows the light mesh with its far versions.
+ * In Play, key 3 builds every building again, and stops or goes on with it.
+ */
+UCLASS()
+class WARLORDSSPIKE_API ARTSBuilding : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	ARTSBuilding();
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	TObjectPtr<UStaticMesh> Finished;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	TObjectPtr<UStaticMesh> Site;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	TObjectPtr<UStaticMesh> SmokePuffs;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	TArray<FRTSBuildingLight> Lights;
+
+	/** Seconds from empty ground to the finished house. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building", meta = (ClampMin = "1"))
+	float BuildSeconds = 30.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Building", meta = (ClampMin = "0", ClampMax = "1"))
+	float Progress = 1.f;
+
+	/** Somebody is working on it. */
+	UPROPERTY(BlueprintReadWrite, Category = "Building")
+	bool bBuilding = false;
+
+	UFUNCTION(BlueprintCallable, Category = "Building")
+	void SetProgress(float NewProgress);
+
+	/** Finished: starts again from empty ground. Unfinished: stops the work, or goes on. */
+	UFUNCTION(BlueprintCallable, Category = "Building")
+	void ToggleBuilding();
+
+	/** Moves the work on; Tick calls it. */
+	void Work(float DeltaTime);
+
+	virtual void OnConstruction(const FTransform& Transform) override;
+	virtual void Tick(float DeltaTime) override;
+
+private:
+	void Show();
+
+	UPROPERTY(VisibleAnywhere, Category = "Building")
+	TObjectPtr<UStaticMeshComponent> Body;
+
+	UPROPERTY(VisibleAnywhere, Category = "Building")
+	TObjectPtr<UStaticMeshComponent> Smoke;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UPointLightComponent>> Lamps;
+};

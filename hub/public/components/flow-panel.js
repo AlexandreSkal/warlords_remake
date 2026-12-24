@@ -1,7 +1,7 @@
 // The next decision about a unit, with everything needed to take it on a phone:
 // the pictures, one button to go on and one to ask for something else (T176).
 import { el, empty } from '../dom.js';
-import { versionMedia } from '../art-data.js';
+import { idName, versionMedia } from '../art-data.js';
 import { isOpen, loadFlow, loadRuns, redoForm, runButton, runDetails, stateBadge, whileVisible } from './runs.js';
 
 export function stageTrack(stages) {
@@ -21,7 +21,7 @@ function decision(art, { action, stages }, done) {
           runButton('Choose ' + option.title, { ...base, option: option.key }, done)))) : empty('No options yet.'));
   } else if (action.type === 'approve') {
     parts.push(el('p', {}, 'Is this the final concept? Everything after it is made from it.'),
-      versionMedia(art, action.key, versionOf(action.key, action.version), 'Concept ' + action.version),
+      versionMedia(art, action.key, versionOf(action.key, action.version), 'Concept ' + idName(art, action.key, action.version)),
       runButton(action.label, { ...base, version: action.version }, done));
   } else if (action.type === 'launch') {
     const last = stages.findLast(stage => stage.state === 'done');

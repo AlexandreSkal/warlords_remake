@@ -76,7 +76,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -124,7 +125,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -169,7 +171,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "Clear outline and the rope reads from above, but the arms are too muscular for the race style and the blue is the darkest of the three"
-          }
+          },
+          "code": "VB01"
         }
       ]
     },
@@ -214,7 +217,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Strong clear blue and closest to the Infantry materials; from behind the shoulder cloth is also the closest to the Infantry, so the two are easier to mix up"
-          }
+          },
+          "code": "VC01"
         }
       ]
     },
@@ -254,7 +258,8 @@
           "sources": [
             "concept/character@v002",
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -292,7 +297,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -330,7 +336,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -391,7 +398,8 @@
           },
           "sources": [
             "concept/body@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -450,7 +458,8 @@
           },
           "sources": [
             "concept/satchel@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -509,7 +518,8 @@
           },
           "sources": [
             "concept/rope@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -559,7 +569,8 @@
           },
           "sources": [
             "views/body@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -609,7 +620,8 @@
           },
           "sources": [
             "views/satchel@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -659,7 +671,8 @@
           },
           "sources": [
             "views/rope@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -746,13 +759,14 @@
             "model/body@v001",
             "model/satchel@v001",
             "model/rope@v001"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -794,7 +808,8 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -835,7 +850,8 @@
           },
           "sources": [
             "rig/body@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -904,7 +920,8 @@
           },
           "sources": [
             "model/assembled@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -952,13 +969,14 @@
           },
           "sources": [
             "rig/body@v001"
-          ]
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/walk": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1012,6 +1030,102 @@
             "result": "pass",
             "reason": "animation/verify.py passes; compared with the WBC2 frames by the author only"
           },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:01:28.469Z",
+          "author": "claude",
+          "note": "The slower of his two runs, from motion capture; for when he is slowed, about 240 cm/s",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 229845,
+              "sha256": "84ff8ba6134455863e64ea658dd1371e2c6172f8ea0b0a0129d2a5686153f011"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 471297,
+              "sha256": "8874c64917a3f2264191423bafb4315e6ea63c098120e769c9fa73bfebe1ab66"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1238900,
+              "sha256": "8da210626129dd95212ceedf540e5f97708d163fbde9e93358487ba0be0d4957"
+            },
+            {
+              "name": "A_DwarfRunner_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 183196,
+              "sha256": "3b2af0f76685d8c8440418dda0105ff93b01fc596e5252286eb8767e2e37284a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:13:47.250Z",
+          "author": "claude",
+          "note": "Calm captured walk: head up, half the steps per second, hand clear of the satchel (T196). 80 cm/s",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 243464,
+              "sha256": "f514c8cc5a2973b6d9dc0d6c488f3712f3828d67c8d61affb3ac120c137b93d0"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 352784,
+              "sha256": "d6c8a6057450e3800795be3a0b422403e79cfb84a67dfb7b8b4c997cb647b6b2"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1244216,
+              "sha256": "16d39d67d3962429bc46511a5fdb5a79a6f0544fc61c5399f578b32e9448b336"
+            },
+            {
+              "name": "A_DwarfRunner_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 214300,
+              "sha256": "68d88e0c2578d02089c77ae8d98b3925fff8d4cebd4f95870db9796a86dcd3c8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script, motion capture",
+            "references": [
+              "100STYLE Proud_FW",
+              "100STYLE SwingShoulders_FW"
+            ]
+          },
+          "verdict": null,
+          "code": "VA03",
           "sources": [
             "rig/body@v002"
           ]
@@ -1076,7 +1190,8 @@
           },
           "sources": [
             "rig/body@v002"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -1131,7 +1246,8 @@
           },
           "sources": [
             "rig/body@v002"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -1193,7 +1309,8 @@
           },
           "sources": [
             "rig/body@v002"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -1255,13 +1372,14 @@
           },
           "sources": [
             "rig/body@v002"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
     "animation/get-up": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1310,7 +1428,61 @@
           },
           "sources": [
             "rig/body@v002"
-          ]
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/sprint": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:01:28.808Z",
+          "author": "claude",
+          "note": "His fast run, from a free animation: 400 cm/s, his balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Sprint-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 261569,
+              "sha256": "11c264a848df8b0eec056661c21afe65fbaaa437f3560876df87ea00573cb2c9"
+            },
+            {
+              "name": "Sprint.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 546607,
+              "sha256": "73ee8a8296bc5af5595f8e5312cc500200b696a19966399bd152905781162ba1"
+            },
+            {
+              "name": "Sprint.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1240044,
+              "sha256": "d6cc8c2fc9aa6f6116b2c0aa2e6876d26521c88d5959f497d4ceb3f70c68425e"
+            },
+            {
+              "name": "A_DwarfRunner_Sprint.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195724,
+              "sha256": "2344894fffbf78e00d1f8aef16ba296d82e70b90c2b9f4b43699de67c9c635f0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
         }
       ]
     }
@@ -1359,6 +1531,11 @@
     "unreal": {
       "done": "2026-12-24T01:18:33.593Z",
       "by": "claude",
+      "concept": "v002"
+    },
+    "audit": {
+      "done": "2026-12-24T02:21:17.066Z",
+      "by": "owner",
       "concept": "v002"
     }
   }

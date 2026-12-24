@@ -1,0 +1,17 @@
+{
+  "name": "DwarfInfantry",
+  "folder": "/Game/Warlords/DwarfInfantry",
+  "blend": "dwarves/dwarf-infantry",
+  "clips": ["Walk", "Jog", "Idle", "Attack", "IdleShield", "Death", "GetUp"],
+  "idle": "Idle",
+  "move": "Walk",
+  "move_fast": "Jog",
+  "attack": "Attack",
+  "idle_extra": "IdleShield",
+  "death": "Death",
+  "get_up": "GetUp",
+  "speed": 200,
+  "speedNote": "Balance speed 4, 50 cm/s a point. Jog covers 200 cm/s and Walk 77, for when he is slowed.",
+  "textures": {"color": 2048, "normal": 1024, "orm": 1024},
+  "lods": [[1.0, 1.0], [0.20, 0.45], [0.10, 0.18], [0.05, 0.055]]
+}

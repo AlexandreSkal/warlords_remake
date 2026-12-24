@@ -7,7 +7,7 @@ Hub as `model/light`; nothing heavy is in git. Axes: front +X, up +Z.
 | Piece | Triangles | How |
 |---|---|---|
 | Body | 4,830 | Tripo Smart Low Poly P2, 2,000 quads asked, baked; `prepare_body.py` |
-| Hat | 482 | `make_light_gear.py`: rings measured on the high model, open inside |
+| Hat (out of the game since T197) | 482 | `make_light_gear.py`: rings measured on the high model, open inside |
 | Shield | 348 | same: curved slab, strap and grip hollow |
 | Axe | 280 | same: eight-sided haft, blade patch between its outlines |
 | **Total** | **5,940** | limit 6,000 |
@@ -30,8 +30,8 @@ blender -b -P verify.py -- <out dir>
 
 # Joined model and skeleton (T168)
 
-Art step 7, tier 1: one mesh, one material, one 2048 px texture set, 5,784
-triangles, 23 bones. In the Hub as `model/assembled` and `rig/body`.
+Art step 7, tier 1: one mesh, one material, one 2048 px texture set, 5,444
+triangles, 23 bones, no hat (owner, T197). In the Hub as `model/assembled` and `rig/body`.
 
 ```
 blender -b -P repair_body.py -- <body-light.blend> <high body.glb> <out dir>
@@ -45,10 +45,11 @@ blender -b dwarf-infantry-t1.blend --python-exit-code 1 -P verify_rig.py
   every unit that uses it.
 - `repair_body.py` closes the holes Tripo leaves in a light mesh. Look for them
   (`verify_rig.py` counts open rims) before showing a light model.
-- The hat sits 12 degrees back; the head is cut just inside its brim and nothing
+- With `hat`: it sits 12 degrees back; the head is cut just inside its brim and nothing
   below moves, so the eyes keep their shape.
+- `assemble.py ... hat` brings the old sheepskin hat back (5,784 triangles).
 - No finger bones: `assemble.py` closes both hands in the mesh.
-- Gear is rigid: hat on `head`, axe on `hand_r`, shield on `lowerarm_l`.
+- Gear is rigid: axe on `hand_r`, shield on `lowerarm_l`.
 - The shield lies across the left forearm: it is upright only while that
   forearm is horizontal. Old clips need new left arm keys.
 - `poses.py` has the ready stance and the poses the check bends the model into.

@@ -47,7 +47,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "Outline and materials are right and it reads best from above. Fix if chosen: the generator's crackle on clay and iron, the windows are too large, and the dwarves in the game picture came out about a fifth too big, so the building looks smaller than its 14 m."
-          }
+          },
+          "code": "VA01"
         }
       ],
       "title": "Barro e Ferro"
@@ -92,7 +93,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Scale against the dwarves matches the guide (about ten dwarves wide, 28 % of the screen width). The blue cloth matches the clothes of the units. The ground in the game picture is darker than in the game."
-          }
+          },
+          "code": "VB01"
         }
       ],
       "title": "Pedreira"
@@ -137,7 +139,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Scale matches the guide (about 30 % of the screen width). Two hoops instead of the three asked for. The dark walls stand out least from dark ground, and the smoke would be an effect in the engine."
-          }
+          },
+          "code": "VC01"
         }
       ],
       "title": "Fornalha Antiga"
@@ -186,7 +189,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA02"
         },
         {
           "id": "v002",
@@ -224,7 +228,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Barro e Ferro"
@@ -284,7 +289,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -336,7 +342,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Pronta"
@@ -382,7 +389,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -420,7 +428,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Fundação"
@@ -466,7 +475,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -504,7 +514,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Meia obra"
@@ -564,7 +575,8 @@
           },
           "sources": [
             "concept/stage-1@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -616,7 +628,8 @@
           },
           "sources": [
             "concept/stage-1@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Fundação"
@@ -676,7 +689,8 @@
           },
           "sources": [
             "concept/stage-2@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -728,14 +742,15 @@
           },
           "sources": [
             "concept/stage-2@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v006",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -764,7 +779,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -792,7 +808,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         },
         {
           "id": "v003",
@@ -827,7 +844,116 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-24T02:40:48.011Z",
+          "author": "claude",
+          "note": "Construction with the new house, 14 s: at the end the windows light up, then torches, fires, stores and banners arrive.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1941569,
+              "sha256": "5c23101edba8bf570d509d784e47a440ce76452e93fbca00f5923373aaed61f7"
+            },
+            {
+              "name": "citadel-build.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15656324,
+              "sha256": "43e04448a3a2f58ca1344a957c1955413108b91abae7275e9cf1d801831ec8cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Still to improve: the domes travel through the air without the crane, the dwarves have no work clips, the fire does not move. Rendered in Blender, not in the game."
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-24T02:48:47.670Z",
+          "author": "claude",
+          "note": "Same construction, 14 s, ending without the fires on the roof and in front.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1922811,
+              "sha256": "84699570030eb28ac6149103773f51d8225cfe1e72a04895b766103aba28de6e"
+            },
+            {
+              "name": "citadel-build.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15450140,
+              "sha256": "3581331a9983d5b2aa9324afe3259a6b672fdaa19b9e0042c1c1313d9531a194"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Still to improve: the domes travel through the air without the crane and the dwarves have no work clips. Rendered in Blender, not in the game."
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA05"
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-24T03:11:30.848Z",
+          "author": "claude",
+          "note": "Dwarven Smiths build the Citadel: they dress stone, hammer timber, stir mortar and tread the crane wheel. 14 s.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1905275,
+              "sha256": "39a51c2156e92d5c8745243a98b90e7c24fed1ff0b65b4e9bbad0aa22feaf6fb"
+            },
+            {
+              "name": "citadel-build.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15456956,
+              "sha256": "db7f1793b658f9e248b28327f241519b04db4bda8455afd5885a4620de41d66e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Cap and goggles, red beard, apron and short hammer of the approved Smith concept, with clips of building work. Still a stand-in on the Runner's body until the Smith has his model. The domes still travel without the crane."
+          },
+          "sources": [
+            "animation/construction@v005"
+          ],
+          "code": "VA06"
         }
       ],
       "title": "Construção"
@@ -878,13 +1004,14 @@
           },
           "sources": [
             "views/body@v002"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -919,14 +1046,85 @@
           },
           "sources": [
             "model/body@v001"
-          ]
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:40:47.646Z",
+          "author": "claude",
+          "note": "After the owner's review: open base, scanned bricks without seams, torches, lit windows, roof in use, banners and barrels. 13,084 triangles, one 4096 px picture set, 14 m wide. Day and dusk.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6993455,
+              "sha256": "6da07ff581752cb196d374c985c94d094586555949b01fc599b7177f401d76bf"
+            },
+            {
+              "name": "citadel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12673552,
+              "sha256": "83473338d19c20844661726e4aa29c48c9fbd0df9a1989ab7923664e08ae60f4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The body is a cone again, like the WBC2 Citadel. Every course closes its circle, so the two textures above the windows are gone. Flames are still shapes: movement and smoke come in Unreal."
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T02:48:47.520Z",
+          "author": "claude",
+          "note": "Fewer fires, as the owner asked: only the two torches at the back stay; the roof keeps the chimney, the trapdoor and two barrels. 11,632 triangles. Day and dusk.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6761591,
+              "sha256": "5f7e4d16de54199af7770bfe564852c95fb016844013893f9b0f5b746bbe433d"
+            },
+            {
+              "name": "citadel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12490600,
+              "sha256": "4083e726904fde2a7777f5ec0105aab0bae48e29b87fbcab07841349c58f6d1a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All seven marked fires are gone, and the two crates on the roof. At dusk the front is lit by the windows alone."
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Pronta"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -962,14 +1160,87 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:40:47.761Z",
+          "author": "claude",
+          "note": "Foundation with the new bricks and the open base: 4,368 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12326953,
+              "sha256": "0ea9ff054730ac017279ed324af185c8213626944d148d166d3d154ed247d9d1"
+            },
+            {
+              "name": "citadel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11575344,
+              "sha256": "247e6228429c0b4d59c640574f3376f24fa7377b8fed762bc615ecbed7ccc31b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.30"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Waist high, same bricks as the finished house, one crane, site in rows."
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:11:30.555Z",
+          "author": "claude",
+          "note": "The builders are Dwarven Smiths, as the owner asked, and two of them dress stone on oak blocks. 4,416 triangles.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12330684,
+              "sha256": "77b5c97c3158f18300485584636ec7da9a9b31d75c060e0d756c7c10a98e6660"
+            },
+            {
+              "name": "citadel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11581392,
+              "sha256": "356b721d7d4515e43bd329912ad0c6016c682186030861576062eb1270249d77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.30"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same walls and site as v002. The Smiths are a stand-in made from the approved concept, on the Runner's body, until the unit has its own model."
+          },
+          "sources": [
+            "model/stage-1@v002"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1005,10 +1276,140 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:40:47.890Z",
+          "author": "claude",
+          "note": "Half built with the new bricks; the scaffolding steps back with the wall: 13,262 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12523184,
+              "sha256": "7098dbc89877608ff3a4e25f7bccca98e328e1f62ff6456e09ae07d9cbb86ff9"
+            },
+            {
+              "name": "citadel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12695996,
+              "sha256": "b21f9ae8ebe2bff1eca9ad2bee7823be8e330207003efc0eeaeefcf9150b0aeb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.56"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Walls end in bricks and line up with the finished house. Dwarves in the pictures use clips of the Runner."
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:11:30.705Z",
+          "author": "claude",
+          "note": "The builders are Dwarven Smiths. 13,310 triangles.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12526543,
+              "sha256": "814eeb1afa319e212c12f98d6284749c8b52ffae830aeb6d8dc03b81866b2a6b"
+            },
+            {
+              "name": "citadel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12702044,
+              "sha256": "0e383c7dc8f950d5a8ff7d9172c80d9e1efac06248c14fa2783e28bca497868d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.56"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same walls and site as v002; the Smiths are a stand-in until the unit has its own model."
+          },
+          "sources": [
+            "model/stage-2@v002"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Meia obra"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:41:59.282Z",
+          "author": "claude",
+          "note": "The Citadel in the game camera beside Runners and Infantry: 11,285 / 8,775 / 3,319 triangles by distance, one material; flickering windows, moving fire, chimney smoke. No builders yet: the Smith has no light model.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4704048,
+              "sha256": "84b736ca7758ea68f0cb937a5110c95544f26e16b0b6dd86025169b89fa27226"
+            },
+            {
+              "name": "in-game-far.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4443702,
+              "sha256": "3cfb8008bfdc4cd4ec8ccc15a3be1178d00f36b2049dadfb873008ae8c6b5b74"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11451295,
+              "sha256": "f6db8bcf24cba4fd5c57a5bdef3d7ceac87280dd95f287b7c044f5ce89e25c16"
+            },
+            {
+              "name": "citadel-in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 12308718,
+              "sha256": "3440b5ba3d603928927724ce2ef17f89a29880d7771b4b1884371ac802fdd515"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches the approved light model; units walk round it."
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
@@ -1039,6 +1440,11 @@
     },
     "light": {
       "done": "2026-12-24T01:55:58.632Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "animation": {
+      "done": "2026-12-24T03:11:31.181Z",
       "by": "claude",
       "concept": "v002"
     }

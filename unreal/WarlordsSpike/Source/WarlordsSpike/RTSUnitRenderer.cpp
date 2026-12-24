@@ -23,12 +23,14 @@ namespace
 {
 	// Two limits, or a unit pushed around at a low speed would flicker between clips.
 	constexpr float StartMoving = 30.f, StopMoving = 10.f; // cm/s
+	constexpr float KeepGait = 1.1f; // how far past the middle a unit keeps its walk or its run
 	constexpr float BlendTime = 0.2f;
 	constexpr float LeastStand = 5.f, MostStand = 15.f; // seconds from one IdleExtra to the next
 }
 
-RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, float Speed, bool bWasMoving, UAnimSequence* Action)
+RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, float Speed, const UAnimSequence* Was, UAnimSequence* Action)
 {
+	const bool bWasFast = Was && Was == Clips.MoveFast, bWasMoving = bWasFast || (Was && Was == Clips.Move);
 	if (Clips.Action)
 	{
 		return {Clips.Action, 1.f, Clips.bActionLoops};
@@ -39,7 +41,10 @@ RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, flo
 	}
 	if (Clips.Move && Speed > (bWasMoving ? StopMoving : StartMoving))
 	{
-		return {Clips.Move, FMath::Clamp(Speed / FMath::Max(Clips.MoveSpeed, 1.f), 0.5f, 2.f), true};
+		// The clip whose own speed is nearest: as many times faster than one as slower than the other.
+		const float Middle = FMath::Sqrt(Clips.MoveSpeed * Clips.MoveFastSpeed) * (bWasFast ? 1.f / KeepGait : bWasMoving ? KeepGait : 1.f);
+		const bool bFast = Clips.MoveFast && Speed > Middle;
+		return {bFast ? Clips.MoveFast : Clips.Move, FMath::Clamp(Speed / FMath::Max(bFast ? Clips.MoveFastSpeed : Clips.MoveSpeed, 1.f), 0.5f, 2.f), true};
 	}
 	return {Clips.Idle, 1.f, true};
 }
@@ -177,7 +182,7 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 {
 	const URTSUnitClips& Clips = *Unit.Clips;
 	RTSUnitAnimation::FPlay Play = RTSUnitAnimation::Choose(Clips, Clips.GetOwner()->GetVelocity().Size2D(),
-		Unit.Clip.IsValid() && Unit.Clip == Clips.Move, ActionOf(*Unit.Pieces[0].Own));
+		Unit.Clip.Get(), ActionOf(*Unit.Pieces[0].Own));
 	if (Play.Clip != Clips.Idle || !Clips.IdleExtra || Unit.ToExtra < -Clips.IdleExtra->GetPlayLength())
 	{
 		Unit.ToExtra = FMath::FRandRange(LeastStand, MostStand);
@@ -192,7 +197,7 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 		return;
 	}
 	// Standing and moving start anywhere, or an army would step as one.
-	const float Start = Play.Clip == Clips.Idle || Play.Clip == Clips.Move ? FMath::FRand() * Play.Clip->GetPlayLength() : 0.f;
+	const float Start = Play.Clip == Clips.Idle || Play.Clip == Clips.Move || Play.Clip == Clips.MoveFast ? FMath::FRand() * Play.Clip->GetPlayLength() : 0.f;
 	for (const FPiece& Piece : Unit.Pieces)
 	{
 		FRTSUnitBatch& Batch = Batches[Piece.Mesh.ResolveObjectPtr()];

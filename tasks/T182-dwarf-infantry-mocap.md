@@ -1,7 +1,7 @@
 ---
 id: T182
 title: Dwarf Infantry walk and death from motion capture
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T182-dwarf-infantry-mocap
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch animation/walk v002 and animation/death v002 of the Dwarf Infantry in the Hub and approve or comment.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -46,4 +46,5 @@ separate parts.
 
 ## Review
 
+The owner let it go on to Unreal on 2026-12-23 and asked for a new attack (T185).
 Checked by the implementer only; no independent reviewer ran.

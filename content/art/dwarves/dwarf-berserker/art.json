@@ -7,9 +7,17 @@
   "unitId": "adjx",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
+      "approved": "v002",
+      "status": "approved",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T11:34:23.651Z",
+          "note": "Set by Claude (T220): v001 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -41,8 +49,884 @@
             "result": "pass",
             "reason": "strict front, symmetrical, strong silhouette, limbs clear of the body, team colour visible from above"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:47:17.514Z",
+          "author": "claude",
+          "note": "Option A (Espinho de Ferro) from the front, fists empty: smaller riveted helmet, thicker spikes, dark dull iron without the cracked pattern, strapped greaves, faded blue wool",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1930808,
+              "sha256": "6977254c1e5822e5b4f31f486abbfecbad5b1e3d59c2d1fca8843e93963edb36"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2740356,
+              "sha256": "418af526510ac19d3dbd33c27ffd18ce6259ef9046ba789ad415947e8a8b7481"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005",
+              "dwarf-lord character v002 front and in-game"
+            ],
+            "prompt": "[Shortened for the record]\nFRONT, first pass:\nMaster concept for a 3D game model. Image 1 is the approved Dwarf Berserker \"Iron Thorn\" in three views: redraw exactly this man from the strict front: sealed rounded iron helmet with only a narrow straight eye slit, one tall upright spike on top and one short spike on each side; thick rolled ring-mail collar; rounded iron shoulder plates with one spike each; brown leather sleeves on the upper arms; very wide long torn blue tabard from the collar to just below the knees, belted with a brown leather belt with an aged brass buckle; iron breastplate and overlapping iron thigh plates seen at both sides of the tabard; leather knee pads; iron shin plates; heavy boots with iron toes; on EACH forearm a big CURVED blade like an iron tusk, bolted along the outside of an iron bracer, curving down past the fist, with three short cone spikes on the outer side. No face, no beard, no skin.\nImage 2 (Dwarf Lord) is the standard for IRON, MAIL, stance and framing. Image 3 (Dwarf Infantry) is the standard for BODY PROPORTIONS, cloth, leather and photographed film-costume realism. Do not copy their heads, clothes or beards.\n\nCHANGES from image 1:\n- Iron: dull, dark, sooty forged plate (#4A4C50) as in image 2, large calm areas, a few big dents, dull brown rust only in the seams, rubbed grey only on edges and spike tips. REMOVE COMPLETELY the network of cracks, veins and orange lines that image 1 has over iron, leather and cloth. No shine.\n- Every spike is a THICK, short, solid forged cone, wide at the base, with a blunt tip. The top spike is about half a head tall and twice as thick as in image 1. Easy to model.\n- Blades: thick solid iron with a heavy back and one ground edge, broad, same size and shape left and right, mirrored. They reach about 25 cm past the fist, no further than the knee. They stay clear of the legs and body with a white gap, and the fists are seen clearly.\n- Hands are EMPTY closed fists in plain leather gloves with a simple iron plate on the back, natural size. Nothing is held.\n- Tabard: thick heavy worn wool like the shoulder cloth of image 3, greyed medium blue (#2F5FA8, a little faded), as broad as the chest, hanging in a few heavy folds, frayed hem, three or four real tears, a soft brown mud stain near the hem. No speckles. No emblem, no runes.\n- Build: broad, heavy, strong dwarf, about 5.2 heads tall without the top spike, same leg length as image 3; not fat, not a bodybuilder, not squat, not a tall human. The helmet is only a little bigger than a head.\n\nStrict front view, orthographic, symmetrical, arms 30 degrees out, plain white background.\n\nFRONT, second pass (edit): helmet 12 percent smaller, with a riveted seam and lower band; pointed cone spikes, thick at the base; old dark sooty iron with dents and scratches; heavier, greyer blue wool with an irregular frayed hem; scuffed leather.\n\nFRONT, third pass (edit): keep everything, remove the fine scaly pattern over iron, cloth and leather; calm plates with a few dents and long scratches, plain woven wool, plain leather.\n\nIN-GAME (three edits of the option-a in-game): the three Berserkers redrawn as this man; the Infantry without fur hats; a sword for the unarmed skeleton; blades 30 percent shorter and darker, points past the fists.",
+            "settings": "front drawn at 1254 px, background cleaned to white, enlarged to 2048; from the dome of the helmet to the soles it is as tall as the Dwarf Lord from helm to soles; the spike rises above"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, blades equal and clear of the legs, spikes thick enough for 3D. Seen from the front the blue is the tabard only. In the game picture the iron is a little lighter than in the front and the blade lengths differ a little between the three Berserkers"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:34:23.364Z",
+          "author": "claude",
+          "note": "Option A, Iron Thorn: closest to WBC2; sealed spiked helmet, full dark iron, curved tusk blades on the forearms, long blue tabard front and back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1903262,
+              "sha256": "9a3b323b4ebe5c8ca4a82d3311def3305bbefdba00592b4f539887b7ce2fcdc0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2719321,
+              "sha256": "87781aa8b8cc2dca0d15044d79e9cb423614e3645dcd161b233d61b6bda34c3b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-lord option-a v001 sheet",
+              "dwarf-runner character v002 front",
+              "WBC2 reference sheet ADJX",
+              "dwarf-lord character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the DWARF BERSERKER, the army's shock fighter: slow, very strong, very hard to kill, walks into the enemy and cuts with both arms. NO shield, NO axe, NO hand-held weapon: a heavy blade is strapped to EACH forearm, runs along the outside of the forearm and reaches past the fist; the hands are closed fists. He must be told apart from the Infantry and the Lord at a glance from above.\nTHIS OPTION: \n\"Iron Thorn\". Closest to the old unit. Fully closed in battered dark iron: a sealed rounded helmet with only a narrow eye slit, one thick tall straight iron spike on top and one short thick spike on each side; no plume, no face, no beard seen. A thick rolled ring collar of iron mail around the neck. Rounded iron shoulders with one short stout spike each, breastplate of a few big riveted plates, brown leather on the upper arms and between plates, iron thigh and shin plates, leather knee pads, heavy boots with iron toes. Each forearm carries one broad CURVED blade like a great iron tusk, as long as forearm and hand together plus 25 cm, with three short thick cone spikes along the outer side of the bracer. Blue: one very wide long cloth, a tabard as broad as the torso, hanging from the collar over the breast to the knees in front, and the same size behind from the shoulders to the calves, belted with leather.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and blades in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, blades pointing down, clear of the legs. Blades equal on both arms. Clothes and gear are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact Berserkers stand apart from each other at the front, ahead of the others: one cuts across with his right arm blade and breaks a skeleton, one has both arms raised to strike down, one stomps forward seen partly from behind. Behind them two Dwarf Infantry (image 1, axe and tall curved shield) and one Dwarf Lord (image 2, poleaxe, blue plume) follow. Seven skeleton warriors with swords, one broken on the ground. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. No blood. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Faithful to the old unit; the curved blades and the spikes read from afar and the closed iron fits his high armour. Iron like the Lord, so the blue tabard must stay wide; the thin spikes need to be thicker; cracked pattern on the metal; the Infantry in the battle still wears the old fur hat"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Espinho de Ferro"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:34:23.458Z",
+          "author": "claude",
+          "note": "Option B, Muzzled Fury: bare scarred torso, iron muzzle, red crest of hair, straight cleavers on the forearms, big blue kilt thrown over one shoulder",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2539037,
+              "sha256": "115c7f09f563ff3f0dee87396502c146efa0c0d1ef987fa771d752e0cba00345"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2995365,
+              "sha256": "8ff1768eb15610a6e72b4cfe3bfbc9894fdb1db2dc68b03afaa63f612ba6fba0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-lord option-a v001 sheet",
+              "dwarf-runner character v002 front",
+              "WBC2 reference sheet ADJX",
+              "dwarf-lord character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the DWARF BERSERKER, the army's shock fighter: slow, very strong, very hard to kill, walks into the enemy and cuts with both arms. NO shield, NO axe, NO hand-held weapon: a heavy blade is strapped to EACH forearm, runs along the outside of the forearm and reaches past the fist; the hands are closed fists. He must be told apart from the Infantry and the Lord at a glance from above.\nTHIS OPTION: \n\"Muzzled Fury\". The true madman, no body armour. About 35, bare torso and bare arms of a heavy labourer, thick waist, dirty weathered skin full of old scars and burn marks. Shaved sides and one thick ridge of rust-red hair from the forehead down to the shoulder blades, readable from above. The lower face is locked in a crude dark iron muzzle mask riveted from three plates, held by leather straps; a dense rust-red beard comes out below it, no wider than the neck; wild eyes. One heavy iron chain goes crosswise over chest and back with an iron ring in the middle. Each forearm sits in a long thick iron and leather gauntlet with a broad straight CLEAVER blade, rectangular like a butcher's, thick back edge, chipped cutting edge, reaching 30 cm past the fist. Blue: one very big heavy wool cloth, wound as a wide thick kilt from the ribs to below the knees, all around the body, its end thrown over the LEFT shoulder and hanging broad down the back to the hips. Wide leather belt over it. Wool leg wraps and heavy boots.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and blades in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, blades pointing down, clear of the legs. Blades equal on both arms. Clothes and gear are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact Berserkers stand apart from each other at the front, ahead of the others: one cuts across with his right arm blade and breaks a skeleton, one has both arms raised to strike down, one stomps forward seen partly from behind. Behind them two Dwarf Infantry (image 1, axe and tall curved shield) and one Dwarf Lord (image 2, poleaxe, blue plume) follow. Seven skeleton warriors with swords, one broken on the ground. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. No blood. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The easiest to tell apart: skin, red hair and the largest blue. Bare chest does not fit his high armour in the balance; a little too muscular; the cloth over the shoulder and the chain are hard to animate; the Infantry in the battle still wears the old fur hat"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Fúria Amordaçada"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:34:23.555Z",
+          "author": "claude",
+          "note": "Option C, Tunnel Breaker: hunched miner under a domed iron back shell covered by a blue cloth, helmet with bars, wedge blades on the forearms",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2544419,
+              "sha256": "8f3d475a3cda2a5a5c85f19cffd6f53cec98c6c72b0d4e1b5ffe61ed4adeea82"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2647546,
+              "sha256": "21413f1f516e0128faeaa222cfff4ee59b8cc4c74fb554ecbd1fe37e8e04ea08"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-lord option-a v001 sheet",
+              "dwarf-runner character v002 front",
+              "WBC2 reference sheet ADJX",
+              "dwarf-lord character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the DWARF BERSERKER, the army's shock fighter: slow, very strong, very hard to kill, walks into the enemy and cuts with both arms. NO shield, NO axe, NO hand-held weapon: a heavy blade is strapped to EACH forearm, runs along the outside of the forearm and reaches past the fist; the hands are closed fists. He must be told apart from the Infantry and the Lord at a glance from above.\nTHIS OPTION: \n\"Tunnel Breaker\". A miner's armour made to walk under falling rock, turned into a weapon. His outline is a heavy dome on two legs: a great rounded iron back shell of four broad overlapping bands, like an armadillo, from over the head to the hips, wider than the shoulders. The head sits low in front of it in a squat flat-topped iron helmet with a face grille of four thick vertical bars, and a dark brown beard in one thick braid comes out below. Under it a long thick quilted leather coat to the knees, with a broad iron apron plate at the belly, big square iron knee plates and wide iron-shod boots. Each forearm carries a massive short WEDGE blade like a broad mining pick or plough share, thick at the elbow, pointed 30 cm past the fist, bolted to a square iron bracer. Blue: one huge worn canvas cloth stretched over the top bands of the back shell and over both shoulders like a cover, tied with leather cords through iron rings, its torn edge hanging free to the back of the knees and at the front over the upper chest; the lower iron bands show at the sides. From above and behind he is a big blue hump with two blades.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and blades in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, blades pointing down, clear of the legs. Blades equal on both arms. Clothes and gear are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact Berserkers stand apart from each other at the front, ahead of the others: one cuts across with his right arm blade and breaks a skeleton, one has both arms raised to strike down, one stomps forward seen partly from behind. Behind them two Dwarf Infantry (image 1, axe and tall curved shield) and one Dwarf Lord (image 2, poleaxe, blue plume) follow. Seven skeleton warriors with swords, one broken on the ground. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. No blood. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Unique hunched outline, blue seen best from above and behind. The cloth hides the iron shell, which reads as a cape or a hump; looks squatter than the race and bigger than the others in the battle; the dome hides the head from behind; the loose bars of the helmet are thin"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Quebra-Túnel"
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:11.618Z",
+          "author": "claude",
+          "note": "T-pose without helmet and blades: leather hood and short beard under the helmet, slim banded bracers, closed fists; the spiked shoulder plates stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2026566,
+              "sha256": "8a7610a8033c12b44be9fca5e9bcdd593758baf98e1b4919de8ce13e7918ff63"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "dwarf-lord views/body v001 (pose, framing, iron)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE and framing of image 2 (image 2 gives ONLY pose, framing and how iron looks, not the clothes, body or face). Everything he wears in image 1 stays the same in shape, size and colour: thick rolled collar of iron ring mail round the neck; wide long torn faded blue wool tabard (#2F5FA8, greyed) from under the collar to below the knees with muddy frayed hem, no emblem; wide brown leather belt with aged brass buckle; plain iron breastplate seen at both sides of the tabard; three overlapping riveted iron thigh plates on each side, like a skirt; round brown leather knee pads; one curved iron greave with straps on each shin; heavy boots.\nCHANGE 1: NO HELMET and no helmet spikes: it is a separate model. The head is bare of iron: a plain close-fitting brown leather arming hood, tight to the skull, covers hair, ears and neck and goes down into the mail collar; it leaves only the face free: hard, weathered, scarred, about 40, broken nose, short cropped dark brown beard close to the jaw. The head is of natural size, smaller than the helmet of image 1, and must fit inside it.\nCHANGE 2: NO BLADES and no spikes on the forearms: they are separate models. The forearm is seen whole: brown leather sleeve to the elbow, then a plain close-fitting bracer of dark leather with three narrow iron bands, up to the glove. Smooth and slim, nothing sticks out.\nCHANGE 3: T-pose. Arms straight out horizontally to both sides at shoulder height. The hands are EMPTY CLOSED FISTS in plain brown leather gloves, natural size, backs of the hands UP, fingers curled below, thumb to the front. The one big rounded iron shoulder plate of image 1 stays on each side, now lying on TOP of the raised arm like a cap: it covers the top, front and back of the shoulder and upper arm, ends well before the elbow and leaves the underside and the armpit free. On top of it stands the one short thick cone spike of image 1, pointing up and slightly outwards. No blue scraps under the shoulder plates.\nClear gap between arms and torso; legs apart with a clear gap of white between them on both sides of the tabard's lower end, feet shoulder width apart, both boots fully visible.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both fists inside the frame, arm span fills 88 percent of the frame width. One figure. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), clearly metal, not shiny, not plastic. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man and clothes as the concept, arms level, gaps clear. The head is ours: the concept never shows it. Fists instead of open hands because he never holds anything"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:11.668Z",
+          "author": "claude",
+          "note": "Closed helmet with eye slit and three spikes, in one piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2586156,
+              "sha256": "87d575299a9eac10f7fdb041f94f8b75c8787ca0a662961a09f16f14171dabd0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "crop of its helmet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the closed iron helmet of the man in image 1 (image 2 is an enlarged piece of image 1), alone and empty: no head, neck, mail collar or shoulders. Copy it exactly: a rounded dome that goes straight down into a cylinder, closed all round; one narrow straight horizontal eye slit, black inside; a vertical riveted iron strap down the middle of the front, cut by the slit; a riveted band round the lower rim; one tall thick cone spike upright on the top, on a round collar; one short thick cone spike at each side at the height just above the slit, on round collars, pointing straight outwards and very slightly up. Same proportions as in image 2. The spikes are solid forged cones with slightly blunt tips.\nThe camera is exactly level with the eye slit: the lower rim is seen nearly as a straight level line, there is no look up into the helmet. Symmetrical. The whole piece with the top spike fills 88 percent of the frame height, margin on all sides. Alone in the frame, STRICT FRONT VIEW, orthographic look, not three-quarter. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), clearly metal, not shiny, not plastic. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, level, same straps and spikes as the concept"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/blade": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:11.719Z",
+          "author": "claude",
+          "note": "Forearm blade with three spikes, one piece for the left arm; mirror it for the right arm",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-blade.png",
+              "kind": "image",
+              "store": "content",
+              "size": 971662,
+              "sha256": "f589df0ced8ade978915e321aa53f70b4ef8f55e050b7986192f897fb544dcf1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "crop of its blade"
+            ],
+            "prompt": "One gear piece for a strategy game character: ONE forearm blade of the man in image 1, alone, no arm, no hand, no body: the one at the RIGHT side of the picture, enlarged in image 2. Copy its outline exactly: at the top it is a broad iron arm guard with a slightly slanted upper rim and two rivets, as wide as a forearm; its outer edge (right side of the picture) is a thick rounded back in one long curve, with three short thick cone spikes on round collars, pointing right; the inner edge (left side) curves in, and from the middle down becomes a ground cutting edge; the whole narrows into one big curved tusk whose tip ends at the bottom, pointing down and to the left. One thick solid forged piece, about as long as from his elbow to his knee.\nThe parts hidden by the arm in image 1 are not drawn: no straps, no leather, no glove. Position and angle as in image 2: upper rim at the top, tip at the bottom left. The whole piece fills 88 percent of the frame height, margin on all sides, nothing cut. Alone in the frame, flat view, orthographic look, no perspective. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), clearly metal, not shiny, not plastic. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline, rivets and spikes as the concept, thick enough to model"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:18.157Z",
+          "author": "claude",
+          "note": "The Berserker from four sides without gear; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2026566,
+              "sha256": "8a7610a8033c12b44be9fca5e9bcdd593758baf98e1b4919de8ce13e7918ff63"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1050874,
+              "sha256": "c0179913efe4e633ba51fff99b970984b250dbdf1d29d17e00d1207e560c911b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1861728,
+              "sha256": "0d6c3f93863876e31140d1fa35f2b010fd3da65678c800ff968c83b51f0b1884"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1052825,
+              "sha256": "fa3e42ba400bc9fa924b8f4b5e3e7dd49b7060157160095802f81ba22de74def"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-lord views/body v001 (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (top of the hood, belt, hems and boot soles at the same heights as in image 1), same proportions, brown leather arming hood, rolled ring-mail collar, faded blue torn wool tabard with muddy frayed hem, wide brown leather belt, dark forged iron plates with rust along the rims, brown leather sleeves, dark leather bracers with narrow iron bands, brown leather gloves closed to EMPTY FISTS, leather knee pads, greaves, heavy boots; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No helmet, no blades, no weapon. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. Calm plain iron, leather and cloth: no crackle, vein or wormy pattern.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile. His left arm points straight at the camera, so it is seen end-on in front of the shoulder: the gloved closed fist (knuckles towards the camera, back of the hand up, thumb to the left), round it the iron-banded bracer and leather sleeve as rings, and over them the rounded iron shoulder plate as an arc over the TOP, front and back of the arm, open below, with its one thick cone spike standing upright on top. The other arm is hidden. Face in profile inside the leather hood, broken nose, short beard; the mail collar goes level all round the neck. The blue tabard is TWO flat cloths, one hanging in front and an equal one behind, both from the collar to below the knees, held by the belt; between them at his side are seen the plain iron breastplate, meeting an iron back plate at the ribs with one leather strap, and below the belt the overlapping riveted iron thigh plates, curved round the hip. The cloths are thin seen from the side. The belt runs level around; the buckle is only seen edge-on at the front. Legs together in profile, both boots pointing left; knee pad at the front of the knee; the iron greave covers the front and side of the shin, two leather straps with buckles go round the calf.\n| back: (same first paragraph) View from exactly BEHIND: the back of the head completely covered by the leather hood with one middle seam, no face, no beard. The rolled mail collar round the neck, a little deeper in the back. Arms straight out to both sides, fists seen from behind, backs of the hands up, thumbs hidden. The rounded iron shoulder plate with its one upright cone spike on each side, same outline as in front. The BACK blue wool tabard, equal in width, length, colour, muddy frayed hem to the front one, hangs from under the mail collar over the back plate to below the knees, with two or three real tears at other places than in front. The wide leather belt goes over it, plain behind, no buckle, no holes. Plain iron back plate at both sides of the tabard, below the belt the overlapping riveted iron thigh plates, same outline and heights as in image 1. No knee pads and no greave plates from behind: brown leather trousers at the hollow of the knee, and the calves in dark leather with two straps each and the iron rims of the greaves at the sides. Boot heels seen from behind. Image 3, right figure, shows the back of his clothes, for the design only (he has no helmet and no blades here, and image 1 gives the colours).",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side view moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Hood, spikes, fists, belt, thigh plates, hem and soles at the same heights in all views. Side straps, back plate and calf straps are ours"
+          },
+          "sources": [
+            "concept/body@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:18.333Z",
+          "author": "claude",
+          "note": "Helmet from four sides; closed back with a riveted strap; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2586156,
+              "sha256": "87d575299a9eac10f7fdb041f94f8b75c8787ca0a662961a09f16f14171dabd0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2524526,
+              "sha256": "b601ac54158dfebd83f7db0c8880bee52975a4d9ff48da3a00b4cff1c2cace4f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2754666,
+              "sha256": "27ba6f5babc77461b3e94bfe213f1e41d70466d159b0baa47ed7b0c1e7c39e8a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2523968,
+              "sha256": "99686d4fecb97790b658fdb406373550e49898aaa281b2f718bd0c72c6750c00"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/helmet v001"
+            ],
+            "prompt": "The closed iron helmet of image 1 (its front) seen exactly from its LEFT SIDE, exact profile: the front with the eye slit points to the LEFT edge of the image. A rounded dome going straight down into a closed wall, only a little longer front to back than wide (about 1.1 times). The tall thick cone spike upright on its round collar in the middle of the top. The near side spike points straight at the camera: seen end-on as a round riveted collar with the cone as concentric shading, its tip in the centre, no length to be seen, in the middle of the side at the same height as in image 1. The eye slit goes round the front only a short way: just its end is seen as a short dark notch at the left edge, at the same height as in image 1. The vertical riveted strap of the front is seen edge-on with its rivet heads as a thin line along the left outline; a same strap runs over the back outline at the right. The riveted lower band runs level around. Spike tip, collar, slit, side spike and band at the same heights as in image 1. Empty, no head. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.\n| back: The closed iron helmet of image 1 (its front) seen exactly from BEHIND: same width, outline and heights, same top spike on its collar, same two side spikes pointing straight out to left and right. The back is closed plain iron: NO eye slit, no opening. One vertical riveted iron strap runs down the middle without a break from the collar of the top spike to the riveted band at the lower rim. A few dents and scratches at other places than in front. Lower rim level, no look into the helmet. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Spikes, slit and band at the same heights. From the side the dome is a little squarer than from the front"
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/blade": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:18.519Z",
+          "author": "claude",
+          "note": "Blade from four sides: left shows the spikes, right the hollow where the forearm lies and the cutting edge; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 971662,
+              "sha256": "f589df0ced8ade978915e321aa53f70b4ef8f55e050b7986192f897fb544dcf1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 451672,
+              "sha256": "a768194b0e98fd51371bd2267f7771413e2275d1ea8f00f8ded0d33fc70f404d"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 977108,
+              "sha256": "e900c7ad7dbc32edd5d70fd6d5dd9f7525d9ab54e6d8be6ddeb1aa4a14e6d1c4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 463664,
+              "sha256": "f3980b0d3c9f3aa5753787f032b365783d07930e4deef8766e9c0a2125af8b18"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/blade v001"
+            ],
+            "prompt": "front: see concept/blade v001. The generator refused the spike side, so left and right are renders of a plain solid with the outline and iron of the front.",
+            "settings": "left and right rendered in Blender",
+            "script": "art/models/dwarves/dwarf-berserker/blade_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, spikes and rivets match by construction; the iron of the two side views is plainer than in the front. The hollow guard is ours"
+          },
+          "sources": [
+            "concept/blade@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.246Z",
+          "author": "claude",
+          "note": "Dwarf Berserker in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 916793,
+              "sha256": "386a1344e933ed174fb2f7ec914d71a4ce49d7ed4417f69611fe35bae102dc47"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1616093,
+              "sha256": "5ffc1cd93c5167e5e017d90a02252afd25ef7f7573d466f66bf262939f1bcde1"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32173768,
+              "sha256": "2bd0e06a5ebc6dabf04db25c0bd4d6b5bc06e6600121d697224e313056a90872"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a807-37a6-79a2-ae97-476cbda8d4f2",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "994k triangles; matches the four views: fists, spikes, plates, buckles, torn cloth. Cloth and iron a little bluer than the views, corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.442Z",
+          "author": "claude",
+          "note": "Closed helmet with three spikes in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1232421,
+              "sha256": "a8ede9b3919536b9ae4046560a37d422c30e684c173a9865c82c94620053dea5"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1468780,
+              "sha256": "8208f40c84a3c25436ed71b8ce5105d608dd3f2e9c81e7c5fbfbc9340d31da6c"
+            },
+            {
+              "name": "helmet-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18423764,
+              "sha256": "84c4c7e045b406a775664e53a6487d14317a6232e5ea60bfcc9bb691d7f6a011"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a807-411e-77ff-b6f7-0d4a6059582e",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; slit, straps, rivets and spikes right"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/blade": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.611Z",
+          "author": "claude",
+          "note": "Forearm blade in high detail; mirrored for the right arm",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "blade-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 553047,
+              "sha256": "31d06101cd77a55d1e5368c370118f9eea051b630d0dc1a3b8b758fbbaf74fc9"
+            },
+            {
+              "name": "blade-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 588298,
+              "sha256": "e34ecf058da02accb054a0362692f127d37fdf83742043b6607e46985f1643d9"
+            },
+            {
+              "name": "blade-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18014856,
+              "sha256": "7b515da5ac67a786780fbe2e14037d93b1eeca407bd081167ac57519416e036a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a807-4cd6-7c21-9c6d-87480030e5ce",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; outline, spikes, rivets and the hollow for the forearm right. Iron bluer than the picture, corrected in the light model"
+          },
+          "sources": [
+            "views/blade@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:39:18.777Z",
+          "author": "claude",
+          "note": "Light Dwarf Berserker with helmet and two blades, 5,938 triangles (T227); pieces still apart, no head inside the helmet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1498988,
+              "sha256": "da9f64d87a5291265dd40da0dc608f093d02079049641ab51c708410d9f28566"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2028333,
+              "sha256": "73f1dbd7670f8c4598ff7f9d3636710671ad5a0373c38ace20ea40721aff87b7"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 110391,
+              "sha256": "0ff72f407cbaffc385c727bf7de34996c93e142f89b005740ee51f796484b58a"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 25989960,
+              "sha256": "ef252db22e6baf5e259aa498da235c5a09bb7923fefc3bb390f2d8aae93fadbf"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18312644,
+              "sha256": "fd94ba4b19f59324a138d9a02c937a6e9c8fd4073813cbd8452d0683a34099bb"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4112548,
+              "sha256": "b7e957ce0ed889aa1fd0ebbf2f59e883015339de87e54089aa41ad8c1479bd98"
+            },
+            {
+              "name": "blade-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3544912,
+              "sha256": "0f768ed3ce9e6cdc09b64443c3411f3a86e66cea49502c25c52e81da03c84d4f"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 17730372,
+              "sha256": "8f929443b5ec3e1ea4f60b2c1f6c13736a7b897359fce647fb2afe3ecac9ddd7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/light: make_light_body.py, make_light_gear.py, make_set.py; body 2048 px, gear 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; blade 1.45 times thicker than its views so that the forearm fits; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/blade@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:46:23.518Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,844 triangles: helmet on, a blade on each forearm (T228)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1119609,
+              "sha256": "a67409af5f0510983414fdd2313312204e7ef16fb92352471517bee7f780b047"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2174551,
+              "sha256": "008e98a4486df095aed5e84ea7db9a9c53a50bbd3ad56104e39f393380060297"
+            },
+            {
+              "name": "berserker-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11763788,
+              "sha256": "29b566e55354a2c7a2085125d23a400eb46de917712310f436dd68793181f438"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:46:23.685Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested standing, blades raised, slashing, crouched and in a long stride (T228)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2235859,
+              "sha256": "c1bd8b4c334c0e870b33566f3ed3682e401bf0ddff3bc701a4d150c40b1460c6"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 613130,
+              "sha256": "bc4db8f9d709af0a6e12b71676715a2e776479ab1d45002060459bc368f98ce1"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 35264,
+              "sha256": "cdb3c016e6fe43978abdf64a2903face2aeae02aeb2a4774fe5c2f4e9e0065c6"
+            },
+            {
+              "name": "dwarf-berserker.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11916132,
+              "sha256": "403671e49edfd096743a07d8d8d90c5d1abba1e6e33675eb02e9ac9ef054f65e"
+            },
+            {
+              "name": "SK_DwarfBerserker.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9973756,
+              "sha256": "698feb9a6663f7e9c644e217cdf714be3b58cc19828514841e059c2c5b658761"
+            },
+            {
+              "name": "dwarf-berserker.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11355180,
+              "sha256": "0a5eac2e4e8d40b642baa7caeec8c94c4bb30e8229d38ea1023f4b09a24ad2c2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation; with both blades high the shoulder plates turn to the back"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T11:38:25.975Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T12:02:53.998Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "gear": {
+      "done": "2026-12-24T12:27:52.272Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-24T12:27:52.315Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-24T12:42:26.393Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-24T12:42:26.433Z",
+      "by": "owner",
+      "concept": "v002"
     }
   }
 }

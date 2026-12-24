@@ -7,9 +7,17 @@
   "unitId": "adox",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
+      "approved": "v003",
+      "status": "approved",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T03:23:26.466Z",
+          "note": "Set by Claude (T201): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v002",
+          "closedBy": "v003"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -72,8 +80,1487 @@
             "result": "pass",
             "reason": "rune matches our set on staff and tablet, identity kept; the shaft is wide for the hand, so narrow the grip when the staff becomes its own piece"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:52:39.097Z",
+          "author": "claude",
+          "note": "Option A (Ancião das Runas) from the front, hands empty: build of the Infantry, real ring mail, clear greaves, broader blue sash; the wings of the staff now rise, so it does not read as a hammer (staff.png)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2758509,
+              "sha256": "cc721f8c19744daf9b673812f6dfd7df8fe9bb8a2f8d28eba99c052bfcc36cb9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2557143,
+              "sha256": "6136d2c3e344393038d20af5d475d306cfe7652e8f106ca40a37ae30f8d2bcad"
+            },
+            {
+              "name": "staff.png",
+              "kind": "image",
+              "store": "content",
+              "size": 932934,
+              "sha256": "d48e05f263708f6dc77c176aa8d9aed602f34b1f7ea399161a31a5bc9d8377b8"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005",
+              "dwarf-lord character v002"
+            ],
+            "prompt": "[Shortened for the record]\nFRONT, first pass: redraw the man of option A from the strict front, hands empty, no staff; ring mail and greaves as the Dwarf Lord, proportions as the Infantry, broader sash, tablet with the exact stone rune. It came out as tall and slim as a human.\n\nFRONT, second pass (edit):\nImage 1 is the RuneLord, an old dwarf. Keep the man, face, hair, brow band, three braids, tablet with its exact rune (one open chevron over TWO bars), mail coat, blue sash, greaves, boots, pose, framing and white background. Change only this:\n\n1. BODY PROPORTIONS. He looks like a tall human. Make him a dwarf with exactly the build of image 2 (Dwarf Lord, under his armour) and image 3 (Dwarf Infantry): about 5.2 heads tall. The head stays natural but is larger against the body, the trunk is broad and deep with wide heavy shoulders, thick strong arms and a thick neck, the legs are shorter and sturdier with the feet wider apart, as in image 2. Shoulders across the mail are about 42 percent of his height. Strong old man, not fat, no round belly. Hands natural, reaching the upper thigh.\n2. SURFACE. Remove the network of fine cracks from the greaves, boots, tablet and cloth. Greaves: plain dull dark sooty iron like image 2, calm, a few dents. Boots: plain worn muddy leather like image 2. Tablet: plain rough grey stone with chipped edges.\n3. MAIL: smaller, finer, even interlocked rings in regular rows exactly like the mail skirt of image 2, hanging in heavy vertical folds.\n4. SASH: worn greyed blue (#2F5FA8, a little faded), thick wool like the shoulder cloth of image 3. Mud only as a soft brown stain near the lower hem, no speckles or flakes. A frayed hem with a few real tears.\n\nStrict front, orthographic, symmetrical, hands empty, whole figure with clear margin, 84 percent of the frame height, pure white background, no floor, no shadow, no text. Photographed film-costume realism, not cartoonish.\n\nSTAFF: keep the oak shaft and the stone block with the rune of option A; the two iron wings sweep up like an open V, each of three stepped riveted plates; 1.70 m long, head 50 cm wide; no hammer, no anvil.\n\nIN-GAME: edit of the option-a in-game; only the three RuneLords redrawn as this man with this staff.",
+            "settings": "front drawn at 1254 px, background cleaned to white, enlarged to 2048 and set to the body height of the Infantry; in-game: everything right of x=745 is the option-a picture"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, same body height as the Infantry, rune matches our set. The staff head differs from option A on purpose. The tablet covers the middle braid: care in 3D. In the game picture the staff of the middle RuneLord has a bigger head than the others"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:23:22.819Z",
+          "author": "claude",
+          "note": "Option A, the Rune Elder: closest to WBC2; grey braids, dark mail, blue sash with ends front and back, tall staff with an anvil-shaped iron head and the rune",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1511250,
+              "sha256": "7bf9e8c18053e57bd29dc56d383aa9c904e517ac0b9c7d6cbc1c16fcf2980c0e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2901086,
+              "sha256": "bd6adee162489e043a9b63fff759b6f5f80504785b5a676c1ef1075c407fa899"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-crossbow option-b v001 sheet",
+              "WBC2 reference sheet ADOX",
+              "dwarf-crossbow character v003 in-game",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the RUNELORD, the army's only spellcaster, an elder who cuts runes in stone and wakes the fire in them. He fights from behind the line, throwing burning stones and calling rocks from the ground. No shield, axe or sword. He must be told apart from the Infantry and the Crossbow at a glance from above.\n\nTHIS OPTION: \n\"Rune Elder\". Closest to the old unit. About 70, bare head, long iron-grey hair combed back under a plain dark iron band, long grey beard in three braids with iron rings reaching the belly. Knee-length coat of heavy dark iron mail over charcoal wool, long sleeves. One big blue cloth: a very wide wool sash wound round the waist, with a broad end hanging to the shins in front and an equally broad one behind. A palm-sized grey stone tablet with the glowing rune hangs on a chain on the chest. Thick riveted dark iron shin guards over the boots. His clear mark is the STAFF: as tall as himself plus a head, thick dark oak, with a big head of dark iron shaped as two broad straight wings spread to the sides like the horns of a double anvil, about 55 cm wide, and between them a rough grey stone block with the glowing rune on front and back.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and staff in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, staff upright in his right hand, held away from the body, its foot on the ground, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact RuneLords stand apart from each other behind the line. One raises his staff and a burning rock flies from it to the right; one strikes the ground with the foot of his staff and jagged grey rocks break out of the earth under two skeletons; one walks forward. In front three Dwarf Infantry (image 1, axe and tall curved blue shield) hold back six skeleton warriors, and two Dwarf Crossbowmen (image 3, blue felt hat) shoot. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The magic is small and earthy: stone, dust, embers; it never hides a unit. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Faithful to the old unit and the staff is seen from afar. The two wings became an anvil, so the staff reads like a big hammer, close to the Smith; the least blue of the three; the shin guards look like boots; one staff in the battle is too big"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Ancião das Runas"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:23:24.023Z",
+          "author": "claude",
+          "note": "Option B, the Tombstone Bearer: shaved head, pale robe, blue stole, a granite slab on the back with one big burning rune, short staff with a rough stone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1923337,
+              "sha256": "f7805c2ee3c07af189a52c37445dfffd1d378efa39361819e28a7a8eaa421507"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2539822,
+              "sha256": "d31b9860ab2583162a8eda75b19a620d1ba975ae74069d93de81e0cea35aedb3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-crossbow option-b v001 sheet",
+              "WBC2 reference sheet ADOX",
+              "dwarf-crossbow character v003 in-game",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the RUNELORD, the army's only spellcaster, an elder who cuts runes in stone and wakes the fire in them. He fights from behind the line, throwing burning stones and calling rocks from the ground. No shield, axe or sword. He must be told apart from the Infantry and the Crossbow at a glance from above.\n\nTHIS OPTION: \n\"Tombstone Bearer\". A mason-priest who carries his altar with him. About 55, strong, shaved head with an old burn scar, thick dark brown beard with grey streaks in one heavy braid with one iron ring. His clear mark: on his BACK, on a harness of wide leather straps and iron hooks, a thick upright slab of rough grey granite, from the top of the head to the hips, as wide as his back, chipped edges, with ONE huge glowing ember rune cut deep in its outer face: from above and behind a burning stone on legs. Body: pale undyed heavy wool robe to the knees, dirty with stone dust, long sleeves, wide leather belt with a mason's chisel and a mallet. One big blue cloth: a very wide long wool stole hanging from both shoulders down the front to the shins, broad as the chest, and coming out under the slab behind as a broad skirt to the calves. Staff: plain, thick, shoulder-high oak pole with a heavy unshaped grey stone lashed in its split top with iron bands, no wings, no frame.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and staff in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, staff upright in his right hand, held away from the body, its foot on the ground, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact RuneLords stand apart from each other behind the line. One raises his staff and a burning rock flies from it to the right; one strikes the ground with the foot of his staff and jagged grey rocks break out of the earth under two skeletons; one walks forward. In front three Dwarf Infantry (image 1, axe and tall curved blue shield) hold back six skeleton warriors, and two Dwarf Crossbowmen (image 3, blue felt hat) shoot. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The magic is small and earthy: stone, dust, embers; it never hides a unit. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The burning slab says what he is from above and behind, unlike any other dwarf. From the front the rune is not seen, and at game distance the slab can look like a backpack: make it thicker and rougher. The slab adds weight to the triangle budget"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Portador da Lápide"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:23:25.054Z",
+          "author": "claude",
+          "note": "Option C, the Ember Seer: old half-blind hermit, huge blue mantle to the ankles, collar of seven rune stones, crooked staff with a burning stone in an iron cage",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2023879,
+              "sha256": "d11fc3aedde69455b8283236a282ef9d37eefd5078add875bfdcf3c4594b1b2c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2890995,
+              "sha256": "44bc5b6380d4d9af166c276e85574d05784bc4a178905e50d7848ddd22e9265b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-crossbow option-b v001 sheet",
+              "WBC2 reference sheet ADOX",
+              "dwarf-crossbow character v003 in-game",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the RUNELORD, the army's only spellcaster, an elder who cuts runes in stone and wakes the fire in them. He fights from behind the line, throwing burning stones and calling rocks from the ground. No shield, axe or sword. He must be told apart from the Infantry and the Crossbow at a glance from above.\n\nTHIS OPTION: \n\"Ember Seer\". A half-blind hermit from the deep forges. About 80 but upright, lean hard face grey with ash, milky eyes, bald on top, long loose ash-white beard to the belt, no braids. His clear mark is the outline: one HUGE heavy blue wool mantle over both shoulders, open in front, falling to the ankles and spreading wide at the back, frayed and scorched along the hem; from above a big blue bell shape unlike any other dwarf. Round his neck, over the mantle, a heavy collar of seven fist-sized flat grey river stones on a thick iron chain, each stone with the small glowing rune. Under the mantle a long charcoal wool robe to the shins and a plain rope belt. Staff: a tall crooked iron-shod staff of black fire-hardened wood whose top is a big round open cage of three thick dark iron bars, like a miner's fire basket, holding one round stone that glows from cracks like a live coal; a thin trail of smoke.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and staff in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, staff upright in his right hand, held away from the body, its foot on the ground, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact RuneLords stand apart from each other behind the line. One raises his staff and a burning rock flies from it to the right; one strikes the ground with the foot of his staff and jagged grey rocks break out of the earth under two skeletons; one walks forward. In front three Dwarf Infantry (image 1, axe and tall curved blue shield) hold back six skeleton warriors, and two Dwarf Crossbowmen (image 3, blue felt hat) shoot. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The magic is small and earthy: stone, dust, embers; it never hides a unit. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Most blue and a bell outline no other dwarf has. Closest to a common wizard, the runes of the collar are too small for the game, about 4.5 heads tall (a little squat), and the long mantle needs care when he walks"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Vidente da Brasa"
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:43.721Z",
+          "author": "claude",
+          "note": "T-pose of the RuneLord without the staff; brow band, stone tablet and blue sash stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1931929,
+              "sha256": "707d578fc11f18922d42448b0b5063958f958006afbae4bdfc0ad41554fcc9e0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003",
+              "dwarf-lord body v001 (pose only)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE of image 2 (image 2 gives ONLY the pose, framing and size in the frame, not the clothes, armour, hair or face). Same old man of about 70: same stern lined face, long iron-grey hair combed back under a plain dark iron brow band with one rivet, hair falling loose behind the shoulders; long grey beard in THREE thick braids, each closed by one iron ring with a short tuft below, reaching just to the sash; a palm-sized grey stone tablet on an iron chain lies on the chest in front of the middle braid, with the exact glowing orange rune of image 1: one open chevron over TWO horizontal bars; same proportions, same broad heavy build. Fine even interlocked dark iron ring mail coat with long sleeves over charcoal wool, a short charcoal cuff at each wrist, hanging as a skirt to the knee with an uneven muddy hem; very wide worn greyed blue wool sash (#2F5FA8, a little faded) wound round the waist, one broad end hanging in front to the shins with a frayed muddy hem; charcoal trousers; one plain curved dark iron greave on each shin with small strap buckles; plain worn muddy leather boots without laces.\nCHANGE: T-pose. Arms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The mail sleeves are close to the arm, not wide hanging sleeves, and are drawn with the arm. The hair lies close to the neck and falls BEHIND the shoulders, so shoulders and upper arms are free of hair. Clear gap between arms and torso, clear gap between the boots, feet shoulder width apart, both boots fully visible. The front sash end hangs straight in the middle, narrower than the gap of the legs is wide open to see both greaves.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. One figure, no staff. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and folds, NO crackle, vein, scale or wormy pattern on iron, leather, stone or cloth. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man and build, hands empty, clear gaps, correct rune. Faint fine pattern left on sash and greaves"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/staff": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:43.787Z",
+          "author": "claude",
+          "note": "Staff with rising wings and rune stone; same design as staff.png of the concept, smoother oak and iron",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-staff.png",
+              "kind": "image",
+              "store": "content",
+              "size": 428895,
+              "sha256": "5fbb895ccb82594621ebb0cc4a2c0d6cf57e489ea275470e1effa95c51d19833"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003 staff.png"
+            ],
+            "prompt": "Image 1 is the approved wizard's staff of a dwarf, a prop for a 3D model. Keep its design, outline, proportions, rune and colours EXACTLY: straight thick wooden shaft, leather grip wrap in the middle, small riveted iron cap at the foot, riveted iron collar at the head, upright rough grey stone block with the glowing orange rune (one open chevron over TWO horizontal bars) and two iron wings that sweep up like an open V, each of three stepped overlapping plates with one rivet each.\nCHANGE only the surface: remove the network of fine crack lines and the wormy bark. Shaft: old dark oak, smooth from use, straight long grain, a few scratches. Wings and collar: thick plates of dull dark forged iron (#4A4C50) with soft hammer marks, soot, a little rust in the seams, edges rubbed grey. Stone: plain rough grey stone with chipped edges, large calm areas; the rune is cut in with clean straight strokes.\nExactly vertical, STRICT FRONT VIEW, symmetrical, orthographic look. The whole staff fills 90 percent of the frame height, margin above and below, nothing cut. Alone, no person. Plain pure white background, no floor, no shadow, no text, soft neutral even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline and rune as the approved staff, strict front"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:48.919Z",
+          "author": "claude",
+          "note": "The RuneLord from four sides without the staff; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1931929,
+              "sha256": "707d578fc11f18922d42448b0b5063958f958006afbae4bdfc0ad41554fcc9e0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1290898,
+              "sha256": "dbd5d9d976d9f79951a67c2250e2f678b1e653563105cbd7088ac029d77c2b28"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1939411,
+              "sha256": "5acc6f003d7a22785d6c22628eff3b598c20244e59adfdd2152d04e88e20a2ca"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1292691,
+              "sha256": "539ac3d617e8e29fdc1c88165e78088615aaca34d60fe045a21b1ee0b5c4160c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-lord views/body v001 (camera only)",
+              "option-a v001 sheet (hair and sash behind)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact old man of image 1, same T-pose, same size in the frame (head top, brow band, shoulders, sash, mail hem and boot soles at the same heights as in image 1), same broad build, long iron-grey hair, plain dark iron brow band, dark ring mail coat with close long sleeves and charcoal wool cuffs, worn greyed blue wool sash, charcoal trousers, dark iron greaves, plain worn boots without laces; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No staff, no weapon. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the round charcoal cuff and the round ring mail sleeve behind it; the other arm is hidden. Nose, moustache and beard in profile; the near thick braid with its iron ring hangs down the front of the chest and its tuft ends just above the sash, as in image 1; the grey stone tablet is seen edge-on as a thin slab in front of the chest, its rune not visible. The iron band runs level round the head; the ear is half covered by hair; the long wavy grey hair falls down the back to between the shoulder blades, close to the back. The blue sash is wound level round the waist in the same thick folds. Its FRONT end hangs in front of the mail skirt and is seen edge-on as a narrow strip at the left, down to the shins at the same height as in image 1; an equal BACK end hangs edge-on behind the skirt at the right, to the same height. The mail skirt hangs to the knee between them. Legs together in profile, both boots pointing left; the iron greave covers only the front and side of the shin, two leather straps with small buckles go round the calf over the trousers.\n| back (same first paragraph): View from exactly BEHIND: long wavy grey hair combed back, the iron band runs level round the head over it, and below it the hair hangs down the back in one mass to between the shoulder blades, narrower than the shoulders, as in the right figure of image 3; no face, no beard, no braids, no tablet. Arms straight out to both sides, palms down, backs of the hands up, fingers together, thumbs hidden on the far side. Plain ring mail on back and sleeves, same outline as image 1. The blue sash is wound round the waist in the same thick folds at the same height, and from its middle one broad end hangs down BEHIND over the mail skirt to the shins, as wide and long as the front end in image 1, with a frayed muddy hem, as in the right figure of image 3 (image 3 is for the design of hair and sash only: not its camera from above, pose or staff). The mail skirt hangs to the knee, same outline and hem height as image 1. The greaves do not cover the calves: charcoal trousers with two leather straps with a small buckle each, and the iron rims at the sides. Boot heels seen from behind.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Nose, hands, tablet, braids, sash, hem and soles at matching heights. The brow band sits a little lower at the back and has extra rivets at the side"
+          },
+          "sources": [
+            "concept/body@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/staff": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:49.194Z",
+          "author": "claude",
+          "note": "Staff from four sides: a wing points at the camera at left and right; rune on front and back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 428895,
+              "sha256": "5fbb895ccb82594621ebb0cc4a2c0d6cf57e489ea275470e1effa95c51d19833"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 270166,
+              "sha256": "bbba5ce33f43cd7eccad6cd689b66fcefb559c3dd53f37dd51bf0ac0d4afce07"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 429531,
+              "sha256": "c71e1d2d69d398e4f71848ff0c4bf11e2978ef0ff60b812939e4e6f719c56b2e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 270368,
+              "sha256": "f144d056214582e486e2d2cc33b9c0db1fa4a542531831afbd1d5105a061d43a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/staff v001"
+            ],
+            "prompt": "The staff of image 1 turned exactly 90 degrees round its shaft: seen from its SIDE, so that one iron wing points straight at the camera. The wing is seen end-on: a slim upright stack of its three stepped iron plates, together only about as wide as a third of the stone block, each plate tip overlapping the next, centred in front of the stone block; the wing tips rise above the top of the stone block to the same height as in image 1. Behind it the rough grey stone block, a little less deep than it is wide in image 1, plain at this side: NO rune, no orange face; at most the thin edge of nothing. Below it the riveted iron collar, the same straight dark oak shaft with smooth straight grain, the same leather grip wrap and the small iron cap at the foot, all at exactly the same heights and thickness as in image 1. The other wing is hidden behind. Exactly vertical and symmetrical. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Wing tips, stone, collar, grip and foot at the same heights. The back is the front mirrored, the right side the left one mirrored"
+          },
+          "sources": [
+            "concept/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:56.580Z",
+          "author": "claude",
+          "note": "RuneLord in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1710123,
+              "sha256": "f142f2efcc6d4d2d3accbac96cbfae20f0ae6c57707c212029bd41f6ad790646"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4776334,
+              "sha256": "f6dc0a387efced5ef967f25225e72e5d0d9c2c56f3651264a3ef50235bf927f8"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33686148,
+              "sha256": "6ca559ceac9ac64f0d802dc406ce07afec2a853c141efcdccadb5b8fb5488384"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-1a84-74de-ac79-12e30c19e841",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches the four views; braids, tablet, brow band and free sash ends right. The sash came out bluer and the mail blacker than the views, a black spot on the left thumb: corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/staff": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:56.772Z",
+          "author": "claude",
+          "note": "Winged staff in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "staff-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 471457,
+              "sha256": "4a914477db5e1c0d233ee966aa08c55d18eb1a65fb87e6d4457787531166bdf7"
+            },
+            {
+              "name": "staff-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 966744,
+              "sha256": "cf49b6259a1d0cea71d23652d8a7e4369f9a25229d9f6733c0c9ab1d3c0e0ba0"
+            },
+            {
+              "name": "staff-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18601744,
+              "sha256": "f8a1dfb67b05f26d437bd0477e4157f59d3b9e673243cb73296b27cdf917589d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-2628-7315-a139-188aefbc1282",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "494k triangles; three plates per wing, rune cut in on both faces, collar, grip and foot right"
+          },
+          "sources": [
+            "views/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:56.942Z",
+          "author": "claude",
+          "note": "Light RuneLord with his staff, 5,874 triangles (T211); staff still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1907491,
+              "sha256": "ab3a4b3a2cd627577601371eacc700453ff8049d15481474b8de5e7be7317bdf"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4272610,
+              "sha256": "8a987154cc051f7a48f666b607d697620a59862c7254a57b2df7a4886f1f6bcd"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148452,
+              "sha256": "57533a853675a33490784db1706f98e00c8e2200cf0c15f3184af814b21a8741"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 24133568,
+              "sha256": "c3f6dbde1607d87d1d39c0e10c842560da1010a7ffa433bb22b49fc9683c4c42"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19069540,
+              "sha256": "2b5645a608d40b9b46fc9c43a3c5ef6665c0c539977d4b76fab53a1106ab904c"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5064008,
+              "sha256": "259ea8a28fd897ad257959587abfa6ec02016ceafa66acb9716235cfa6cf0cd9"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 18466112,
+              "sha256": "c9ecf5a613639a75ede92be6cd96de6cca16d294f86f7c3bc267b9545a286ca3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/light: make_light_body.py, make_light_staff.py, make_set.py; body 2048 px, staff 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size, colours pulled to the approved views; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:13:10.917Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,954 triangles: staff in the closed right hand (T214)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2280183,
+              "sha256": "f6a95e1271180c9b08991bb14d5b48d213795021daf4463703968dc74e625aac"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3355448,
+              "sha256": "b5d72370f6b6aae171df680c953ebd38cb539c33ce8bfa1d49f54f970699c7cd"
+            },
+            {
+              "name": "runelord-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12652384,
+              "sha256": "22eef820b7a075bb729b916f4d9f7f65f81058de677cffedcca5a28e68785f43"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The shaft is slimmer so that the hand closes round it (8 to 7 cm, 5.4 cm at the leather wrap)"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:13:11.081Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested standing, in a long stride, casting with both hands, raising the staff, striking the ground and with a knee up (T214)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2886871,
+              "sha256": "d32eb164fd8181e2729c40aca621c5fa04dfde041a7e82d3166c95108a737eaf"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 55628,
+              "sha256": "58625b4659617de7daf4ee30d58d812d7cca9f8c3c46a812027e657081917efc"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 435546,
+              "sha256": "e1a6703205ae1836d1dba83b42f436cb34bbfd8a51f654f98849c735c623140e"
+            },
+            {
+              "name": "runelord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12686768,
+              "sha256": "d4b80a0fca4060f4e1286239a71e1ad7677ad40f850fb0a14386d64e0f24ac35"
+            },
+            {
+              "name": "SK_RuneLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10915212,
+              "sha256": "f68239217231622dd26ac8fb8fe49716d700f72216665bd8bbe36ed24cd90624"
+            },
+            {
+              "name": "runelord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12198605,
+              "sha256": "65a970342c9511d7a5e19ec6f790431cd7d196f748e09b08bbff4c7de732cf89"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 696,
+              "sha256": "41f99683a8bdfccc433d555ac6ec3e0398fde96a5013d1d698815a558cf8978d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes on blend and FBX. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:02.849Z",
+          "author": "claude",
+          "note": "The staff has a bone of its own (weapon_r, 24 bones), so that it flies off when he dies, as in WBC2; body, weights and textures as in v001 (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "runelord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12687076,
+              "sha256": "ace1328bf79900ac84b88e815ccad3dd2fdb33d923d0b8eebceafa01f700058d"
+            },
+            {
+              "name": "SK_RuneLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10916764,
+              "sha256": "f37469b5320dd6e6148ed025678250f4c68bdd30f4b9d77eff9e1ab292f44d85"
+            },
+            {
+              "name": "runelord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12198956,
+              "sha256": "b6afd696b7d7f1749461e29c1a62379f65bf1f6c1d576df69b813f3007568ad9"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 696,
+              "sha256": "41f99683a8bdfccc433d555ac6ec3e0398fde96a5013d1d698815a558cf8978d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/rig/free_staff.py on rig/body v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes on blend and FBX; not tested in Unreal"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:24:54.845Z",
+          "author": "claude",
+          "note": "Standing and breathing, the staff on the ground, 64-frame loop (T216)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 371551,
+              "sha256": "0f10ee7ac93feb7d365bcd6a1e3071c4f429311a6218ce7b85d10ac4a88eef81"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 157084,
+              "sha256": "6692179417068f8ed48cdc11f1688a72dca466c18d6a151f1002eb8f0a78f0a0"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1317820,
+              "sha256": "dee6d4d841e19273c13edef25a01c4fe647e9bfa0890b7856ec22af05cf8870b"
+            },
+            {
+              "name": "A_RuneLord_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 270412,
+              "sha256": "21e6b2366727c5eb55ab646085ba0fe6f70f382f9b17192369cf510928cc2d14"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.079Z",
+          "author": "claude",
+          "note": "As WBC2: the staff low at his side, its head ahead; breathing, 64-frame loop (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 464714,
+              "sha256": "b8bf4b5852920f852317c7ca2e64ceb5aa3bbf65fa98207c05e6576d69bd7f26"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 210059,
+              "sha256": "f05d4388ee9eda65b51f7d9ed425b066ce5d7c182232963b1de4d67bf67f5136"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1318712,
+              "sha256": "b671b83a63e4a63f6817c69db745575b0647c1d3543e0195b7d3a72fbec5f847"
+            },
+            {
+              "name": "A_RuneLord_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 280876,
+              "sha256": "f75a7bdb1c8ff7de1de717f1493d0bac1ceec435c81c8fa552fca7fc6251ec7d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:24:55.030Z",
+          "author": "claude",
+          "note": "Calm walk with the staff as a walking stick, 83 cm/s, for when he is slowed (T216)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 521340,
+              "sha256": "b1f081a907862252b6585f52bf4d68bf4c819a9f8702ac8dc0d3bfef144ecc2c"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 516417,
+              "sha256": "9754c49f6043d987d12292fdf28ea154393f1dd9c751a516b6a3e897d825ac72"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1308256,
+              "sha256": "078bdcb894aea48546d08cecfec83fd7c2055e11a3eeb4ac1c193807a42228ab"
+            },
+            {
+              "name": "A_RuneLord_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 209980,
+              "sha256": "0449aaa5bf0774b6caa182696e558c2e13afa6ef14df3a209fb9950a26468d98"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.264Z",
+          "author": "claude",
+          "note": "As WBC2: calm walk, the staff low at his side, 83 cm/s (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 554973,
+              "sha256": "748b2d2a54596dde36f9b0f89c5e61afb0e6c43c473d8ff896866a76553d71a9"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 476641,
+              "sha256": "300de73a71d538d3e85a772eddcad78db1a468151c59baa13a053bdeb00d425a"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1038604,
+              "sha256": "bd583fc0fe9d6875a12decc3dd0ddd0f6a70ab3ad5577e2e159f468b50aa1c49"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1309284,
+              "sha256": "2ece4ae7199876b86d3fa08ba96f9744afd5c4afa765ba3213bbef818242ac2b"
+            },
+            {
+              "name": "A_RuneLord_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 218188,
+              "sha256": "eeffb82bd36ad9b4949a499f6bd4f6d53d2beea3b63705da5445c58011a8f584"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:24:55.222Z",
+          "author": "claude",
+          "note": "Heavy trot at his balance speed, 152 cm/s, the staff low at his side as in WBC2 (T216)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 567719,
+              "sha256": "92e4b338d08be9c72481aca8c17d0ac4fd4e012363a659c0d7fd1b9c7cf57cd1"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 593082,
+              "sha256": "6fb25cf1c06ee5e3ef6d9ee5d18d778e89596c05473b42f29353c0f00f9f6b86"
+            },
+            {
+              "name": "Jog-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1355793,
+              "sha256": "dde71c875c5d7ed61db1fd5f6be28c458cae2820ca7461d3b6075fb9b9497f61"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1304600,
+              "sha256": "18fec5258d4448cd8feafd21b00cf4b3987c662ef4dfed7c6de32b7d9222c794"
+            },
+            {
+              "name": "A_RuneLord_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 186220,
+              "sha256": "0e46dd2abea1a5fa35c467af14110ecb1f1fc52a5ad9f3e07d1712b8ca426495"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.499Z",
+          "author": "claude",
+          "note": "The trot of v001 on the rig with the free staff, 152 cm/s; WBC2 has only the walk (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 571738,
+              "sha256": "46f89bba9c84cb30c789a7623de53116d938b4b5d40473c0efebdaf480640d5d"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 586660,
+              "sha256": "2aa1905413b506271a13b1b3b6901977f40ead1d792e1adc2f2ee6eee691328b"
+            },
+            {
+              "name": "Jog-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1354707,
+              "sha256": "de340533855c9015ad8b844f64372319b62aa7329776b85cce989cdb158cb5a5"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1305632,
+              "sha256": "aa7c8963301a2f681f78efa69838771dbd4ffec15577c5900cba4d28eb774a2d"
+            },
+            {
+              "name": "A_RuneLord_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193436,
+              "sha256": "02484b0586e75d800d0c55c2fbf25aed29951feb7cfae6f700590ab0750faa28"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:24:55.470Z",
+          "author": "claude",
+          "note": "Casts as in WBC2: sinks, points the staff with both hands, pushes, holds, stands up; the spell leaves on frame 19 of 42 (T216)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 553429,
+              "sha256": "5144de82355911431638119c2d691b0d1dbe3b5fb6c50952c4961cf504d75303"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 631528,
+              "sha256": "c0ad786dc9f5ce46ace4708727e6375551056368de22d4b47358a80b57a0391e"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1121947,
+              "sha256": "ad331f315fea04132921fd56dcb4f905a8318e5f0d36df3dc629337db655940b"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1313364,
+              "sha256": "a29fa27fc187a41d33368322f3aa533d5ea8be52db26f728939434d0c45ee2f8"
+            },
+            {
+              "name": "A_RuneLord_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 231452,
+              "sha256": "8e8ff5bdf12ba6c84d82f54e2d7113ca811887eeac8c5ac3041db3c0a49895ae"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.758Z",
+          "author": "claude",
+          "note": "As WBC2: sinks on both feet, bends over the staff, pushes it with both hands and holds; the spell leaves on frame 19 of 42 (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 546534,
+              "sha256": "872f3622186c70847dce5228322c7259c115ca225a852c3daf218c923c1ca20c"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 560866,
+              "sha256": "1f2335611bdd1317aa03a86130c31bcac78b5653a1b0610b407b4955148a3049"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1063321,
+              "sha256": "d85194714ddf02fc4a9a429f099e6d1e6f3c85db320fc17ee22805580a713759"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1312964,
+              "sha256": "3c16c29c5d2343aee6def4372384cffe40f1bf0b64a35d2f38b4323b2dc9418c"
+            },
+            {
+              "name": "A_RuneLord_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 239932,
+              "sha256": "e22b968e770542607748955a473bbfae5a5e32159b9a027b71bdbee302b4c512"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/idle-rune": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:24:55.708Z",
+          "author": "claude",
+          "note": "Now and then he scratches a rune in the ground with the staff, as in WBC2, 74 frames (T216)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleRune-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 545588,
+              "sha256": "ce1c89718c580b723fed89242e7d1e7f6bb06a9c5cf5a5e0f95b32861442cc8d"
+            },
+            {
+              "name": "IdleRune.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 697472,
+              "sha256": "9c1934e5950f5fa3474bad0cb536ca8c9a7d5a9dc8eb3e50b4de79200dfcbbc3"
+            },
+            {
+              "name": "IdleRune-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1104680,
+              "sha256": "6c679fcfb223eb5cbef9ed09572f4a6331d90f13b8193d2a096adc1f6458cd9d"
+            },
+            {
+              "name": "IdleRune.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1320556,
+              "sha256": "0e3ee98648444649cd1ab6cca9cc5409fbf47f4723fcff801aaa0fdf358d5227"
+            },
+            {
+              "name": "A_RuneLord_IdleRune.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 285980,
+              "sha256": "4212e7d27f9851d190d6a2a359af6cf45bb85fda0479f72984709f8b3c89ee32"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:04.002Z",
+          "author": "claude",
+          "note": "As WBC2: sets the head of the staff on the ground and sweeps it to his right, following it with his eyes, 74 frames (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "IdleRune-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 554215,
+              "sha256": "62a5480fb76f0b1c49a80874494873404eb75f56a4134a5e7df2aab5b6ac1a66"
+            },
+            {
+              "name": "IdleRune.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 655622,
+              "sha256": "6083ea018b030634ed7958987c078d1628c4268038c3bb2a9347ef0f54667069"
+            },
+            {
+              "name": "IdleRune-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1043097,
+              "sha256": "48a9b5362ff15305ed1f113f268e6dca2f43369246c5c07d441f1bb6f6533db3"
+            },
+            {
+              "name": "IdleRune.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1321448,
+              "sha256": "0e5f8c5a57f85123cb2e09bb814363fd71eabe0b024c07139c9c802d8a3ea52b"
+            },
+            {
+              "name": "A_RuneLord_IdleRune.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 302812,
+              "sha256": "839ab3c1850a2e92797e290bd4d9b7ef110681538a48188fc22da74c65f2c98a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:24:55.957Z",
+          "author": "claude",
+          "note": "Thrown on his back as in WBC2, the staff falls beside him in his hand; hold the last frame (T216)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 419920,
+              "sha256": "7b57e0d8dc5c91f8e2de195efcd0fb46321fc1a8bccde5cab949bfdd4881649d"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 750933,
+              "sha256": "ee3d48ad2dfaace541e40e92fb3a66d633663626053e4315ffa47d3025a7f91c"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1223718,
+              "sha256": "1f65f2e27c2f3ab4e605bb0d1546d98e990f610aa35426a0c551094d4f488239"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1316348,
+              "sha256": "11b1390379bcb4aa7e8b3bc34dd0e00bd6c30d3d198b57649e8cf719d4896491"
+            },
+            {
+              "name": "A_RuneLord_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250924,
+              "sha256": "79813418666f22d5e6d79f200d3ef64465d80eb337c6cf92ce0d494b140e97c9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:04.241Z",
+          "author": "claude",
+          "note": "As WBC2: doubled over, thrown up and back, legs in the air, ends on his back; the staff flies off and lands at his right (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 390021,
+              "sha256": "fcef8a73bdf928be499311addfa4682eda6f5b9dcde4fa0371e2b06001eb0076"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 705364,
+              "sha256": "0b4956fd74875c98577227b76db8dd05af7da54f62874a3e1b99fd1ad53bef91"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1196073,
+              "sha256": "02bb8e44b3a10ad95fd3b25b3b1782257592104527aab362e4d5867049c7efd7"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1313872,
+              "sha256": "ef37bff9ec4fe579b5fc0b6f575cb4c7a14fd7e9a9518ec948ff4f037b31c029"
+            },
+            {
+              "name": "A_RuneLord_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 242220,
+              "sha256": "895001ceabec8e8100af0a51fd0565b5d6c28f1774655b054fc0f783d245fea8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T03:47:55.720Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T04:06:10.654Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "gear": {
+      "done": "2026-12-24T04:12:39.633Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "views": {
+      "done": "2026-12-24T04:12:39.689Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "tripo": {
+      "done": "2026-12-24T11:04:10.045Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "light": {
+      "done": "2026-12-24T11:04:10.097Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "blender": {
+      "done": "2026-12-24T11:17:07.396Z",
+      "by": "owner",
+      "concept": "v003"
     }
   }
 }

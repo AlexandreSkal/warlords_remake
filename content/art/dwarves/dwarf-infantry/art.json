@@ -61,7 +61,8 @@
           },
           "sources": [
             "concept/character@v005"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -117,7 +118,8 @@
           },
           "sources": [
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -177,7 +179,8 @@
           },
           "sources": [
             "concept/character@v005"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -233,7 +236,8 @@
           },
           "sources": [
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -342,7 +346,8 @@
           },
           "sources": [
             "concept/body@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -532,7 +537,8 @@
           },
           "sources": [
             "views/body@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -617,7 +623,8 @@
           },
           "sources": [
             "views/axe@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -702,7 +709,8 @@
           },
           "sources": [
             "views/helmet@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -795,12 +803,13 @@
           },
           "sources": [
             "views/shield@v004"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
     "rig/body": {
-      "approved": "v006",
+      "approved": "v007",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -971,7 +980,8 @@
           "verdict": null,
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v006",
@@ -1002,12 +1012,45 @@
           "verdict": null,
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VE02"
+        },
+        {
+          "id": "v007",
+          "created": "2026-12-24T03:14:56.596Z",
+          "author": "claude",
+          "note": "Without the hat, same skeleton and weights; 5,444 triangles (T197)",
+          "basedOn": "v006",
+          "files": [
+            {
+              "name": "no-hat-views.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1003901,
+              "sha256": "7d4149873c883744566040d9c108abba235bb2496540a6c7a57e3ec529394b7e"
+            },
+            {
+              "name": "dwarf-infantry-t1.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16458082,
+              "sha256": "133c8b65bf7437557834db932792bc2f83c082d0662854735ee7b1473713ab72"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/light/assemble.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VE03"
         }
       ]
     },
     "model/assembled": {
-      "approved": "v005",
+      "approved": "v006",
       "status": "approved",
       "requests": [
         {
@@ -1193,7 +1236,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v005"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v005",
@@ -1224,7 +1268,47 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE02"
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-24T03:01:28.052Z",
+          "author": "claude",
+          "note": "Test without the hat: his own hair, the whole head; 5,444 triangles. The game still has the hat",
+          "basedOn": "v005",
+          "files": [
+            {
+              "name": "no-hat-views.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1003901,
+              "sha256": "7d4149873c883744566040d9c108abba235bb2496540a6c7a57e3ec529394b7e"
+            },
+            {
+              "name": "assembled-t1-no-hat.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16882116,
+              "sha256": "731e43105dd32e51705240f248fba98d52245e647b40f2cf8435bfb816ad0d16"
+            },
+            {
+              "name": "in-game.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 458122,
+              "sha256": "8a57ffd81d790aaf979d44bb1138735a41a83f8c6c9687833d60d5e7335484ff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "assemble.py bare"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VE03"
         }
       ]
     },
@@ -1383,7 +1467,8 @@
           "sources": [
             "concept/helmet@v002",
             "concept/character@v005"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -1445,7 +1530,8 @@
           "sources": [
             "concept/axe@v002",
             "concept/helmet-t2@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -1521,7 +1607,7 @@
     },
     "concept/character": {
       "approved": "v005",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1656,7 +1742,8 @@
           },
           "sources": [
             "concept/option-e1@v001"
-          ]
+          ],
+          "code": "VE03"
         },
         {
           "id": "v005",
@@ -1694,7 +1781,45 @@
           },
           "sources": [
             "concept/option-e1@v002"
-          ]
+          ],
+          "code": "VE06"
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-24T03:14:56.083Z",
+          "author": "claude",
+          "note": "The same dwarf without the hat: long brown hair, as on the approved body (T197). Drawn at 1254 px, enlarged to 2048",
+          "basedOn": "v005",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2965216,
+              "sha256": "53dd076c0962fb66ead9401b082cca65df49031e931cf6afb4b4c12bcb29b854"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2649515,
+              "sha256": "bda2e13517e073d53793e860fbe61a451bbbea19c0b04ea6bab0285d69aabbbf"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v005",
+              "concept/body v002",
+              "views/body v002 back"
+            ],
+            "prompt": "Use your built-in image generation tool. Do not draw with code and do not use an API key. If image generation is unavailable, stop and say so. Retry once at most.\nMake ONE square image at the largest square size available and save it as character-front.png in the current directory.\nEdit reference 1: the same man in exactly the same pose, framing, size and clothes, but WITHOUT THE HAT. Remove the sheepskin hat completely. His bare head is the one of reference 2 (the same man): a natural full head of long, thick, dirty brown hair, parted at the middle, falling over the ears to the shoulders, with a natural skull and hairline and a visible forehead. Not bald, no headband, no hood, no helmet. The top of the head is lower than the hat was; do not enlarge the head to fill the gap.\nKeep everything else as it is: face, beard, fur collar, torn faded blue shoulder cloth, brown leather coat, belt with brass buckle, mail sleeves, empty relaxed hands, leg wraps, boots, dirt, wear, dull colours, hard film realism. Strict front view, orthographic look, plain pure white background, no shadow, no text, one figure. | Use your built-in image generation tool. Do not draw with code and do not use an API key. If image generation is unavailable, stop and say so. Retry once at most.\nMake ONE wide 16:9 image at the largest size available and save it as in-game.png in the current directory.\nEdit reference 1, a battle seen from the game camera. Keep the camera, ground, light, every figure, its place, pose, size, clothes, axe and shield exactly as they are. Change ONE thing: every dwarf (the stocky men with blue shoulder cloths) loses the dark woolly hat. Their heads are bare, with the long brown hair of the man in reference 2 (front) and reference 3 (back): parted in the middle, falling to the shoulders, slightly lighter brown than the hat was so that the head reads as hair from above. Not bald, no hood, no helmet. The skeletons keep their iron helmets. No text, no interface."
+          },
+          "verdict": null,
+          "sources": [
+            "concept/option-e1@v002"
+          ],
+          "code": "VE08"
         }
       ]
     },
@@ -1729,7 +1854,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Hat hides most of the face from the game camera; elevated views may be steeper than 38 degrees; blue is darker than the guide"
-          }
+          },
+          "code": "VA01"
         }
       ]
     },
@@ -1764,7 +1890,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Faint ground shadows; the shield ridge splits the anvil; front plate darker, reads less from afar"
-          }
+          },
+          "code": "VB01"
         }
       ]
     },
@@ -1799,7 +1926,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "For choosing only. Faint ground shadows; hat narrower than WBC2; fur and small belt items are hard to model"
-          }
+          },
+          "code": "VC01"
         }
       ]
     },
@@ -1904,7 +2032,8 @@
           },
           "sources": [
             "concept/axe@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -2012,7 +2141,8 @@
           },
           "sources": [
             "concept/helmet@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -2104,7 +2234,8 @@
           "sources": [
             "concept/shield@v002",
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v003",
@@ -2157,7 +2288,8 @@
           "sources": [
             "concept/shield@v002",
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE02"
         },
         {
           "id": "v004",
@@ -2207,7 +2339,8 @@
           "sources": [
             "concept/shield@v002",
             "concept/option-e1@v003"
-          ]
+          ],
+          "code": "VE03"
         }
       ]
     },
@@ -2244,7 +2377,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -2282,7 +2416,8 @@
           },
           "sources": [
             "concept/option-a1@v001"
-          ]
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -2319,7 +2454,8 @@
           },
           "sources": [
             "concept/option-a1@v001"
-          ]
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -2359,7 +2495,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VD01"
         },
         {
           "id": "v002",
@@ -2400,7 +2537,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VD02"
         }
       ]
     },
@@ -2440,7 +2578,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -2481,7 +2620,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VE04"
         }
       ]
     },
@@ -2521,7 +2661,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VF01"
         },
         {
           "id": "v002",
@@ -2562,7 +2703,8 @@
           "sources": [
             "concept/option-a1@v001",
             "concept/option-c@v001"
-          ]
+          ],
+          "code": "VF02"
         }
       ]
     },
@@ -2600,7 +2742,8 @@
           },
           "sources": [
             "concept/option-e@v001"
-          ]
+          ],
+          "code": "VE02"
         },
         {
           "id": "v002",
@@ -2631,7 +2774,8 @@
           },
           "sources": [
             "concept/option-e@v001"
-          ]
+          ],
+          "code": "VE05"
         },
         {
           "id": "v003",
@@ -2677,7 +2821,8 @@
           },
           "sources": [
             "concept/option-e@v001"
-          ]
+          ],
+          "code": "VE07"
         }
       ]
     },
@@ -2737,7 +2882,8 @@
           },
           "sources": [
             "concept/helmet-t2@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -2793,7 +2939,8 @@
           },
           "sources": [
             "concept/axe-t2@v002"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -2842,7 +2989,8 @@
           },
           "sources": [
             "concept/axe-t2@v002"
-          ]
+          ],
+          "code": "VE02"
         }
       ]
     },
@@ -2930,13 +3078,14 @@
             "model/helmet@v002",
             "model/axe@v002",
             "model/shield@v002"
-          ]
+          ],
+          "code": "VE01"
         }
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2989,7 +3138,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -3034,13 +3184,60 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:14:57.479Z",
+          "author": "claude",
+          "note": "The same movement as v002, on the dwarf without the hat (T197)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 600453,
+              "sha256": "fe85610fa3013ea5754cada23887c983677b7910e77f9f5ce122d382cd8d76c8"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 582076,
+              "sha256": "4dedcdc8b95cb14bd594bc6bb8b08dcea8f0831cfef22b855e00ef43424e7d7c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1906688,
+              "sha256": "8aea43a5d946683a4336f7940d328348b30af3cfaaf221ff0812a40da1483538"
+            },
+            {
+              "name": "A_DwarfInfantry_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205244,
+              "sha256": "cb1811165436d4e8ee144620d9998e97c023f185fa07acd801d39d675e0e4786"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v007"
+          ],
+          "code": "VE03"
         }
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3086,13 +3283,60 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:14:59.159Z",
+          "author": "claude",
+          "note": "The same movement as v001, on the dwarf without the hat (T197)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 246944,
+              "sha256": "da25027509e59379d453f65ff519bc4e4418eb6f67878175f9b2ce28f1590b39"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 237043,
+              "sha256": "a548eb602eb68caf7271919a72006fad61df49f127e1e202ca728bed8c1125b7"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1914760,
+              "sha256": "03e4f35eaae0e05790c57b1279933a0bd90a958411b4ba950071fc490174296e"
+            },
+            {
+              "name": "A_DwarfInfantry_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 254748,
+              "sha256": "608f9019db0db64d8f8725312c1235a940a7f2ba51778732b3b4fb45c8636cc9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v007"
+          ],
+          "code": "VE02"
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3145,13 +3389,106 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:21:00.593Z",
+          "author": "claude",
+          "note": "Whole body in the blow, from a free throwing animation: he turns, steps in and bends over the axe; hit on frame 19 of 38",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 493029,
+              "sha256": "4313336387272215b740628a98ca4aad7fb8328effe741be74f7aada1a5ed440"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 607269,
+              "sha256": "c3407da4100f17f7eedb65e6b656fecdb4e08c5ca257fa8e7de532a415e73675"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1967296,
+              "sha256": "00ba1ed1b980525a739d925d58a04f1f0076653d135f9a5bea37d5acd4d52c8c"
+            },
+            {
+              "name": "A_DwarfInfantry_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 225180,
+              "sha256": "29efc87103b694963f3977a87117039be7f68fe94a65fc113f2dcf3d6d5425a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ],
+          "code": "VE02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:14:59.619Z",
+          "author": "claude",
+          "note": "The same movement as v002, on the dwarf without the hat (T197)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 486834,
+              "sha256": "d9a614e6b6652c6e3ee5eb90b3ae6f2267f5bf2220d83f68b2efb35ff6b758b9"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 594326,
+              "sha256": "ede3e48b47199e7b8920e0e1255a46b97b7931c61a82abb75f7c5024b55e2994"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1911192,
+              "sha256": "a299f2886016cf7ef46670311ded3ef7c28ce7db04546b091ba359c81ece064c"
+            },
+            {
+              "name": "A_DwarfInfantry_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 225180,
+              "sha256": "5add57607ed6c5d1d0bf582c36dc445901011471619efc37656f7f48f2618fc8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v007"
+          ],
+          "code": "VE03"
         }
       ]
     },
     "animation/idle-shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3204,13 +3541,60 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:15:00.111Z",
+          "author": "claude",
+          "note": "The same movement as v001, on the dwarf without the hat (T197)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "IdleShield-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 511051,
+              "sha256": "6607ee992b6834dc7ac2479467dc7078f4c6b73a154145b186eb9146dd5d7838"
+            },
+            {
+              "name": "IdleShield.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 402211,
+              "sha256": "ed4d7fc16ea326be52dc367ebc1df611050c691e9952b8ce0512ac71f2d8ec52"
+            },
+            {
+              "name": "IdleShield.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1912504,
+              "sha256": "803902d71c8902d5777899cf0bf2e147229aba6022f081b66ca08a31647bf01a"
+            },
+            {
+              "name": "A_DwarfInfantry_IdleShield.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 233756,
+              "sha256": "c6fb3f9588fbf551f19195b1781b580fd8e1971ca4a09e862095923acafe7594"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v007"
+          ],
+          "code": "VE02"
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3263,7 +3647,8 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE01"
         },
         {
           "id": "v002",
@@ -3308,7 +3693,252 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
-          ]
+          ],
+          "code": "VE02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:15:00.552Z",
+          "author": "claude",
+          "note": "The same movement as v002, on the dwarf without the hat (T197)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 495069,
+              "sha256": "725601e222e5f21d3ecba7cbf31ae3c82befbcd2689bed6890280c990a95c39d"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 803123,
+              "sha256": "47dc83d259598eb18d8dee954da730ebf3b7150f4cbc716049ffc0f1393693a6"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1912280,
+              "sha256": "567fac4a337610bd5e2d119efa93cbbfc8e670baea357fb8448afbaa7276db65"
+            },
+            {
+              "name": "A_DwarfInfantry_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 231948,
+              "sha256": "3ec2d449aefc0161d0b9f88b65ec4c108ec02aa67e15c9b72ef9c25cdbe3b72b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v007"
+          ],
+          "code": "VE03"
+        }
+      ]
+    },
+    "animation/get-up": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:21:00.832Z",
+          "author": "claude",
+          "note": "From where Death ends back to his feet, for the test key 2 in Unreal; 46 frames",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "GetUp-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 238654,
+              "sha256": "5896cf6586743036a57ea3f557cf883b7d1649188b9d4246ded8f0d44543053b"
+            },
+            {
+              "name": "GetUp.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 793241,
+              "sha256": "6e9c1a38292cf5cab2513a408cd30393b6d7441a69fb700f6e299aacf0afc64e"
+            },
+            {
+              "name": "GetUp.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1968848,
+              "sha256": "01c0ae16a6771cf75820360d2c4b87827e2511f7bfc04995b068cbc207865f9a"
+            },
+            {
+              "name": "A_DwarfInfantry_GetUp.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 240220,
+              "sha256": "857712133b006bf19d80f0c630fb8a7828ef8b8ab73e5135ca0d09b883cdca16"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ],
+          "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:15:01.018Z",
+          "author": "claude",
+          "note": "The same movement as v001, on the dwarf without the hat (T197)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "GetUp-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 235055,
+              "sha256": "ba07536dbc151fcde92374e65d86124f2ae12a95eabbebf6553b039f88d7759d"
+            },
+            {
+              "name": "GetUp.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 769706,
+              "sha256": "8223a3075e476c1ec10969d0b7f67dc3633af2187b38c7e4e430ec3b0568486a"
+            },
+            {
+              "name": "GetUp.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1912744,
+              "sha256": "9317e14a5e3e5ec83f5d01c9dcac1814efb0b3677675de2ccb668612f1ac4f2e"
+            },
+            {
+              "name": "A_DwarfInfantry_GetUp.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 240220,
+              "sha256": "5bf9a0251b7c883ecbb6c7ad0bb2e5a30b8b4073c718bf88be9f3bc418ac2b15"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v007"
+          ],
+          "code": "VE02"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:44:46.289Z",
+          "author": "claude",
+          "note": "Second way to move: a captured heavy run, covers 200 cm/s, his balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 302290,
+              "sha256": "c22a43356922f7794e438aac93b31aeb4269772145ca72632d827bfa1f4887cc"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 621176,
+              "sha256": "d5d1f33617272fddcd0446e85455a15ad009b72fb6914e73342b95821f67ee04"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1959492,
+              "sha256": "bdf96c4222f6cedfa89f3f939c9385c9709bf9742339815352a0edfde46a44d9"
+            },
+            {
+              "name": "A_DwarfInfantry_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "ee1256db75bfac6c7c7e394e81ac73e1ac9bc3cbde0718ac77d59826b8a3fc76"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ],
+          "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:14:58.509Z",
+          "author": "claude",
+          "note": "The same movement as v001, on the dwarf without the hat (T197)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 300232,
+              "sha256": "428350cf6ad52842c66db760267ed88615453895bb277a78cfe942e380510261"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 610970,
+              "sha256": "a5ed7383859adbb30ae9b9279898fba2975e1eabe59c77fa940a888be60ca5e6"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1903388,
+              "sha256": "dde23e94917be29a5ca1b00bd8254b6d66ef62c2e160d8691d90a13917b0b42d"
+            },
+            {
+              "name": "A_DwarfInfantry_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185804,
+              "sha256": "a55a7d11df275cdb78742e0a3355b53622d6cd38aaf566bf0f80af2cf1ec8ddb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v007"
+          ],
+          "code": "VE02"
         }
       ]
     }
@@ -3346,6 +3976,16 @@
     },
     "blender": {
       "done": "2026-12-24T01:27:47.254Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "animation": {
+      "done": "2026-12-24T02:21:01.270Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "unreal": {
+      "done": "2026-12-24T02:24:34.740Z",
       "by": "claude",
       "concept": "v005"
     }

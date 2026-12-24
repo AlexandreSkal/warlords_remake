@@ -1,7 +1,9 @@
 """Turn free motion capture into small source files for the shared skeleton (T182).
 
 python3 mocap.py bvh <file.bvh> <first> <last> <out.json> "<credit>"      one averaged walk cycle (100STYLE files)
+python3 mocap.py run <file.bvh> <first> <last> <out.json> "<credit>"      the same for a run captured in curves
 blender -b -P mocap.py -- glb <file.glb> <action> <out.json> "<credit>"   one clip as it is (Quaternius files)
+blender -b -P mocap.py -- glb-loop <file.glb> <action> <out.json> "<credit>"   a walk or run in place that closes (Quaternius)
 
 Output, one row per frame: `turns` = world turn of every bone from its T-pose
 (quaternion wxyz), which fits any unit of humanoid.json because they all rest in
@@ -18,6 +20,7 @@ GLB = {'pelvis': 'DEF-hips', 'spine_01': 'DEF-spine.001', 'spine_02': 'DEF-spine
 for s, a, b in SIDES:
     BVH.update({f'clavicle_{s}': a + 'Collar', f'upperarm_{s}': a + 'Shoulder', f'lowerarm_{s}': a + 'Elbow', f'hand_{s}': a + 'Wrist', f'thigh_{s}': a + 'Hip', f'calf_{s}': a + 'Knee', f'foot_{s}': a + 'Ankle', f'ball_{s}': a + 'Toe'})
     GLB.update({f'clavicle_{s}': f'DEF-shoulder.{b}', f'upperarm_{s}': f'DEF-upper_arm.{b}', f'lowerarm_{s}': f'DEF-forearm.{b}', f'hand_{s}': f'DEF-hand.{b}', f'thigh_{s}': f'DEF-thigh.{b}', f'calf_{s}': f'DEF-shin.{b}', f'foot_{s}': f'DEF-foot.{b}', f'ball_{s}': f'DEF-toe.{b}'})
+UE = {n: {'head': 'Head'}.get(n, n) for n in GLB}                                       # the second Quaternius library has Unreal's names
 YUP = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)                         # Y up facing +Z to Z up facing -Y
 
 
@@ -74,6 +77,36 @@ def close(v):
     k = np.linspace(-.5, .5, len(v)).reshape(-1, *[1] * (v.ndim - 1)); return (v - k * (v[-1] - v[0]))[:-1]
 
 
+def ground(m):
+    """What the standing foot covers in a cycle, in leg lengths: this must match the ground; the way of the hips comes out shorter."""
+    go = (np.roll(m, -1, 0) - m)[:, 1:, 1] * len(m); return float(np.median(go[m[:, 1:, 2] < m[:, 1:, 2].min(0) + .012]))
+
+
+def run_cycle(path, first, last, steps=48, turn=70, least=.85):
+    """One averaged cycle of a run captured in curves: each cycle is straightened along its own arc, and left and right turns are weighed the same, so that he does not lean into one."""
+    R, P, rest, dt = read_bvh(path, first, last); hips = R['Hips']
+    leg = np.linalg.norm(rest['LeftHip'] - rest['LeftKnee']) + np.linalg.norm(rest['LeftKnee'] - rest['LeftAnkle'])
+    yaw = np.unwrap(np.arctan2(-hips[:, 0, 1], hips[:, 1, 1])); ahead = np.stack([np.sin(yaw), -np.cos(yaw)], 1)
+    gap = ((P['LeftAnkle'] - P['RightAnkle'])[:, :2] * ahead).sum(1); start = np.where((gap[:-1] < 0) & (gap[1:] >= 0))[0]
+    found = []; floor = np.percentile(np.minimum(P['LeftAnkle'][:, 2], P['RightAnkle'][:, 2]), 5); middle = np.median(np.diff(start))
+    for a, b in zip(start, start[1:]):
+        if abs(b - a - middle) > .15 * middle: continue
+        x = np.linspace(a, b, steps + 1); i = np.minimum(x.astype(int), len(yaw) - 2); w = x - i; mix = lambda v: v[i] + (v[i + 1] - v[i]) * w.reshape(-1, *[1] * (v.ndim - 1))
+        go = (P['Hips'][b] - P['Hips'][a])[:2]; bend = yaw[b] - yaw[a]; face = np.arctan2(go[0], -go[1]) + bend * np.linspace(-.5, .5, steps + 1)          # heading along the arc
+        face0 = ((face.mean() - yaw[a:b].mean()) + np.pi) % (2 * np.pi) - np.pi
+        if abs(np.degrees(bend)) > turn or abs(face0) > .35: continue
+        length = np.linalg.norm(go) * (bend / 2 / np.sin(bend / 2) if abs(bend) > 1e-3 else 1); way = np.stack([np.sin(face), -np.cos(face), 0 * face], 1)
+        path_ = np.vstack([np.zeros(3), np.cumsum((way[1:] + way[:-1]) / 2, 0)]) * length / steps; back = about('Z', -np.degrees(face))
+        home = np.mean(mix(P['Hips']) - path_, 0) * [1, 1, 0]; row = [np.einsum('nij,nj->ni', back, mix(P[j]) - home - path_) for j in ('Hips', 'LeftAnkle', 'RightAnkle')]
+        row[0][:, 2] -= floor + rest['Hips'][2] - rest['LeftAnkle'][2]; row[1][:, 2] -= floor; row[2][:, 2] -= floor; row[1][:, 0] -= rest['LeftAnkle'][0]; row[2][:, 0] -= rest['RightAnkle'][0]
+        found.append((bend, length / leg, (b - a) * dt, np.stack([quat(back @ R[BVH[n]][np.round(x).astype(int)]) for n in BVH], 1), np.stack(row, 1) / leg))
+    fast = np.percentile([f[1] / f[2] for f in found], 75); found = [f for f in found if f[1] / f[2] > least * fast]                    # speeding up and slowing down left out
+    left = np.array([f[0] > 0 for f in found]); weight = np.where(left, .5 / max(left.sum(), 1), .5 / max((~left).sum(), 1)); weight /= weight.sum(); mean = lambda k: sum(w * f[k] for w, f in zip(weight, found))
+    ref = smooth(found[0][3]); q = close(sum(w * f[3] * np.where((f[3] * ref).sum(-1, keepdims=True) < 0, -1, 1) for w, f in zip(weight, found))); q /= np.linalg.norm(q, axis=-1, keepdims=True)
+    m = close(mean(4)); stride = ground(m); print(f'{len(found)} cycles ({left.sum()} to the left), {mean(2):.2f} s, stride {stride:.2f} legs, hips {mean(1):.2f}')
+    return dict(loop=True, seconds=round(float(mean(2)), 3), stride=round(stride, 4), cycles=len(found)), q, m
+
+
 def walk_cycle(path, first, last, steps=48):
     R, P, rest, dt = read_bvh(path, first, last); hips = R['Hips']
     leg = np.linalg.norm(rest['LeftHip'] - rest['LeftKnee']) + np.linalg.norm(rest['LeftKnee'] - rest['LeftAnkle'])
@@ -101,19 +134,21 @@ def glb_clip(path, action):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=path); rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); sc = bpy.context.scene
     act = bpy.data.actions[action]; rig.animation_data_create(); rig.animation_data.action = act
     if act.slots: rig.animation_data.action_slot = act.slots[0]
+    names = GLB if 'DEF-hips' in rig.data.bones else UE
     unit = lambda m: np.array((rig.matrix_world @ m).to_quaternion().to_matrix()); spot = lambda m: np.array((rig.matrix_world @ m).translation)
-    rest = {n: rig.data.bones[b].matrix_local for n, b in GLB.items()}; h = {n: spot(m) for n, m in rest.items()}; leg = np.linalg.norm(h['thigh_l'] - h['calf_l']) + np.linalg.norm(h['calf_l'] - h['foot_l']); q, m = [], []
+    rest = {n: rig.data.bones[b].matrix_local for n, b in names.items()}; h = {n: spot(m) for n, m in rest.items()}; leg = np.linalg.norm(h['thigh_l'] - h['calf_l']) + np.linalg.norm(h['calf_l'] - h['foot_l']); q, m = [], []
     f0, f1 = (round(x) for x in act.frame_range)
     for f in range(f0, f1 + 1):
-        sc.frame_set(f); now = {n: rig.pose.bones[b].matrix.copy() for n, b in GLB.items()}
+        sc.frame_set(f); now = {n: rig.pose.bones[b].matrix.copy() for n, b in names.items()}
         q.append(quat(np.stack([unit(now[n]) @ unit(rest[n]).T for n in GLB]))); m.append([(spot(now[n]) - h[n]) / leg for n in ('pelvis', 'foot_l', 'foot_r')])
     return dict(loop=False, seconds=round((f1 - f0) / sc.render.fps, 3)), smooth(np.array(q)), np.array(m)
 
 
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
-    if args[0] == 'bvh': info, q, m = walk_cycle(args[1], int(args[2]), int(args[3])); out, credit = args[4:6]
+    if args[0] in ('bvh', 'run'): info, q, m = {'bvh': walk_cycle, 'run': run_cycle}[args[0]](args[1], int(args[2]), int(args[3])); out, credit = args[4:6]
     else: info, q, m = glb_clip(*args[1:3]); out, credit = args[3:5]
+    if args[0] == 'glb-loop': q, m = close(q), close(m); q /= np.linalg.norm(q, axis=-1, keepdims=True); info.update(loop=True, stride=round(ground(m), 4)); print('LOOP', info)
     row = lambda a: [round(float(x), 5) for x in np.ravel(a)]
     with open(out, 'w') as f:
         json.dump(dict(format='warlords-mocap', version=1, credit=credit, **info, bones=list(BVH)), f, indent=1); f.seek(f.tell() - 2)

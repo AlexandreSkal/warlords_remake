@@ -25,6 +25,7 @@ registry = unreal.AssetRegistryHelpers.get_asset_registry()
 meshes_api = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
 actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 clips_api = unreal.AnimationLibrary
+mel = unreal.MaterialEditingLibrary
 
 
 def triangles(mesh):
@@ -51,7 +52,7 @@ def clips_of(actor, anim_class):
     """Walking and running clips the unit plays: on the GPU (RTSUnitClips) and
     in its Anim Blueprint, which a light unit does not have."""
     gpu = actor.get_component_by_class(unreal.RTSUnitClips)
-    found = [gpu.get_editor_property("move")] if gpu and gpu.get_editor_property("move") else []
+    found = [c for c in (gpu.get_editor_property(p) for p in ("move", "move_fast")) if c] if gpu else []
     todo, seen = [anim_class.get_path_name().split(".")[0]] if anim_class else [], set()
     options = unreal.AssetRegistryDependencyOptions()
     while todo:
@@ -68,6 +69,14 @@ def clips_of(actor, anim_class):
     return found
 
 
+def gaits(actor):
+    """The ways the unit moves and the ground speed (cm/s) of each, as
+    gpu_units.py measured it from the feet (T189)."""
+    gpu = actor.get_component_by_class(unreal.RTSUnitClips)
+    found = [(gpu.get_editor_property(p), gpu.get_editor_property(p + "_speed")) for p in ("move", "move_fast")] if gpu else []
+    return [{"clip": clip.get_name().rsplit("_", 1)[-1], "speed": round(speed)} for clip, speed in found if clip]
+
+
 def instanced(actor, parts):
     """Whether RTSUnitRenderer can draw the unit with its army: clips on the
     Blueprint, and every version of every mesh and material ready for it."""
@@ -76,8 +85,25 @@ def instanced(actor, parts):
     usage = unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH
     return all(meshes_api.get_lod_build_settings(mesh, i).get_editor_property("optimize_for_instancing")
                for _, mesh in parts for i in range(meshes_api.get_lod_count(mesh))) and all(
-        unreal.MaterialEditingLibrary.has_material_usage(c.get_material(i), usage)
+        mel.has_material_usage(c.get_material(i), usage)
         for c, _ in parts for i in range(c.get_num_materials()))
+
+
+def texture_sizes(parts):
+    """Largest side in the game of the colour textures and of the others."""
+    sizes = {"colorTexture": 0, "otherTexture": 0}
+    for c, _ in parts:
+        for i in range(c.get_num_materials()):
+            m = c.get_material(i)
+            for t in mel.get_used_textures(m) if isinstance(m, unreal.Material) else [
+                    mel.get_material_instance_texture_parameter_value(m, name) for name in mel.get_texture_parameter_names(m)]:
+                if isinstance(t, unreal.Texture2D):
+                    # Not the size of the loaded texture: until it is ready that is a small stand-in.
+                    size = unreal.EditorAssetLibrary.get_tag_values(t.get_path_name()).get("Dimensions")
+                    side = max(int(n) for n in str(size).split("x")[:2])
+                    kind = "colorTexture" if t.get_editor_property("srgb") else "otherTexture"
+                    sizes[kind] = max(sizes[kind], min(side, t.get_editor_property("max_texture_size") or side))
+    return sizes
 
 
 state = {"top": None}
@@ -110,7 +136,10 @@ for data in registry.get_assets_by_path(ROOT, recursive=True):
         "vertices": sum(meshes_api.get_num_verts(mesh, 0) for _, mesh in parts),
         "farVertices": sum(meshes_api.get_num_verts(mesh, n - 1) for (_, mesh), n in zip(parts, lods)),
         "versions": min(lods),
+        **texture_sizes(parts),
         "instanced": instanced(actor, parts),
+        "walkSpeed": round(actor.get_editor_property("character_movement").get_editor_property("max_walk_speed")),
+        "gaits": gaits(actor),
         "movingClips": sorted(c.get_name() for c in clips if travel(c) > 5),
     })
     actors.destroy_actor(actor)

@@ -7,9 +7,17 @@
   "unitId": "adgx",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
+      "approved": "v002",
+      "status": "approved",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T03:19:42.513Z",
+          "note": "Set by Claude (T199): v001 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -41,8 +49,1381 @@
             "result": "pass",
             "reason": "strict front, tall helm and poleaxe keep the silhouette, team colour strong on shoulders and front, poleaxe clear of the body"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:31:47.334Z",
+          "author": "claude",
+          "note": "Approved option A (Senhor da Crista) from the front, hands empty: duller iron, real ring mail, clear greaves, slimmer trunk; the poleaxe is seen in the game picture",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1894954,
+              "sha256": "51a6d895b8913ada1e367ff8feee80dd3a2a31f7a63a4fff33a507c7835e5f07"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2450991,
+              "sha256": "1103c6de3a6e160d10c796a99ee7956aa91c887bf3259b4631449e8090b87490"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005"
+            ],
+            "prompt": "Master concept for a 3D game model. Image 1 is the approved Dwarf Lord \"Crested Thane\" in three views: redraw exactly this man: hard weathered face, about 45, broken nose, scars, dark brown full beard with two thick short braids closed by iron rings; close iron helm open at the face, with nose guard, brow band and cheek plates; on top a TALL thick upright crest of coarse horsehair in the team blue running from front to back, which goes on as a heavy mane behind the neck, seen at both sides of the neck; two very big rounded shoulder plates, each of three thick overlapping dark iron plates with large rivets; plain battered iron breastplate; mail shirt with long sleeves that hangs as a skirt to the knee; wide leather belt with aged brass buckle; iron bracers on both forearms; charcoal trousers.\nImage 2 is the approved Dwarf Infantry of the same people and is the standard for BODY PROPORTIONS, stance, framing and SURFACE of the materials: about 5.2 heads tall without the crest, same leg length, natural arms and hands. Match its photographed film-costume realism. Do not copy its hat, cloak, coat or face.\n\nCHANGES from image 1:\n- NO POLEAXE. Both hands are EMPTY, relaxed, half open, natural size.\n- Slimmer trunk: a broad strong man, not a barrel; the breastplate tapers a little to the belt. The head is no bigger than in image 2. The shoulder plates stay clearly the widest thing on him, but lie on the shoulders and leave the arms free to lift.\n- Duller, darker iron (#4A4C50): dark forged plate with a few big dents, soot, dull brown rust in the seams and rubbed grey only on the edges. Large calm areas. Remove completely the fine crackle and the network of little orange cracks that image 1 has over iron, leather and boots. No shine.\n- The mail is real riveted ring mail: small even interlocked rings in regular rows, hanging in heavy folds, a slightly uneven muddy hem. Not a wormy or cellular pattern.\n- Clear GREAVES: one plain curved dark iron plate on each shin from below the knee to the ankle, held by two leather straps, clearly separate from the boots. Charcoal wool trousers show between the mail hem and the greaves. Boots are the plain worn muddy leather boots of image 2, no laces.\n- The crest is dense stiff horsehair in thick clumps, worn greyed medium blue (#2F5FA8), a little faded and dusty at the tips, a simple solid shape easy to model, not fluffy, not a feather. It rises about two thirds of a head above the helm.\n- Only the crest and mane are blue. No emblem, no runes, no letters, no gold, no cape.\n\nSTRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and symmetrical, head level, looking at the camera, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap between arms and body. Figure with crest fills 88 percent of the frame height, clear margin on all sides, nothing cut. Plain pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Grown-up and serious, not cartoonish, not clean, not a toy.\n\nSECOND PASS (edit, from a too narrow and a too wide version): shoulder plates about 15 percent wider across, domed and thick, three overlapping plates each; chest and arms slightly broader; head, hands, legs, greaves and boots unchanged; iron dull, dark and sooty, no shine, no crackle.\n\nIN-GAME (two edits of the option-a in-game): same scene; the three Lords redrawn as this man, dark iron, both hands on the option-a poleaxe; a floating sword removed.",
+            "settings": "front drawn at 1254 px, enlarged to 2048 and set to the body height of the Infantry; the crest rises above it, so the feet stand 59 px lower in the picture"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, same body height as the Infantry, widest shoulders of the dwarves. Seen from the front the blue is only the crest and a little mane. In the game picture one skeleton has no sword and the Lords' iron is lighter than in the front"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:19:41.268Z",
+          "author": "claude",
+          "note": "Option A, the Crested Thane: closest to WBC2; iron helm with a tall blue horsehair crest and mane, very big layered shoulder plates, breastplate over mail, one-bladed poleaxe",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2063887,
+              "sha256": "22ae4c9e354e6713524cacd4d5005ce1d3b486c6cafb61a51cfa76c5c00e297b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2716623,
+              "sha256": "01dd04513a9f65e7a747d93010ab126e99f1c6b8c56bbdc2659f410aec5e835d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "WBC2 reference sheet ADGX",
+              "dwarf-runner character v002 in-game",
+              "dwarf-crossbow character v003 in-game"
+            ],
+            "prompt": "[Shortened for the record: image roles and race rules as in style.json]\nThe Dwarf LORD: the strongest and most expensive dwarf on foot, a general who leads the attack, breaks walls and takes buildings. Same body as the others, same height without the headgear, but plainly the one who commands. One weapon only: a long two-handed poleaxe, thick dark wooden haft, about as long as he is tall (1.45 m), with one big simple head of dark iron, correctly built and fixed. No shield, no second weapon.\n\nTHIS OPTION: \"Crested Thane\". Closest to the old unit. About 45, dark brown beard in two thick short braids with iron rings. A close iron helm open at the face with a nose guard and cheek plates, and on top a TALL thick upright crest of coarse horsehair running from front to back, dyed team blue, about a head high, that goes on behind as a heavy mane down to between the shoulder blades: his clear mark from above, front and behind, and the only blue on him. Two very big rounded shoulder plates, each of two or three thick overlapping dark iron plates with large rivets, clearly wider than any other dwarf. Plain battered iron breastplate over a mail shirt that hangs as a skirt to the knee, wide leather belt with aged brass buckle, iron bracers, plain iron greaves over charcoal trousers, plain worn leather boots. Poleaxe head: one broad curved blade with a short spike behind it.\n\nPICTURE 1, sheet.png: wide landscape, three full-body views of the same man side by side, same scale, not touching, everything (also the headgear and the whole poleaxe) in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart. He holds the poleaxe upright beside him in his RIGHT hand, butt near the ground, blade up and pointing outwards, haft clear of the body; the left arm hangs free, hand empty. In both front views his right hand and the poleaxe are on the LEFT side of the picture; in the back view they are on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with exactly the camera, distance, unit scale, muddy ground, low sun and long shadows of image 4; units stay as small as there; no interface, no text, no health bars. A battle, dwarves come from the left, skeletons from the right: THREE of these exact Lords lead the attack, holding the poleaxe with both hands, one swinging it down on a skeleton, one with it raised, one walking with it held across the body; behind them three Dwarf Infantry (image 1: fur hat, axe, blue anvil shield) and two Dwarf Crossbows (image 5) shooting; seven bare skeleton warriors with swords, some falling. All dwarves have the same body height, skeletons are as tall as a human, 1.70 m. The Lords are told apart at a glance from the Infantry and the Crossbows.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Easy to tell apart by the shoulders and the blue crest, nobody else is mostly iron. Blue is small from the front. The final concept needs duller iron, clearer greaves and a slightly slimmer trunk; one skeleton in the battle has no sword"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Senhor da Crista"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:19:41.753Z",
+          "author": "claude",
+          "note": "Option B, the Old King of the Mountain: no helmet, iron band, grey braided beard, dark bear pelt over a full-length blue cloak, mail shirt, old bearded poleaxe",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2135378,
+              "sha256": "6eec859230df59ad0dbc8765eaacf7d1d889dbd203859c351d52eb4cddb01719"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2607976,
+              "sha256": "a017973a9f9a45b0e6741de6132e94e66fa3f9523b1a46243e401f414cb1e393"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "WBC2 reference sheet ADGX",
+              "dwarf-runner character v002 in-game",
+              "dwarf-crossbow character v003 in-game",
+              "in-game.png: one edit of the generated battle to give the Infantry its blue cape back"
+            ],
+            "prompt": "[Shortened for the record: image roles and race rules as in style.json]\nThe Dwarf LORD: the strongest and most expensive dwarf on foot, a general who leads the attack, breaks walls and takes buildings. Same body as the others, same height without the headgear, but plainly the one who commands. One weapon only: a long two-handed poleaxe, thick dark wooden haft, about as long as he is tall (1.45 m), with one big simple head of dark iron, correctly built and fixed. No shield, no second weapon.\n\nTHIS OPTION: \"Old King of the Mountain\". No helmet and hardly any plate: authority by age and cloth. About 65, long iron-grey hair combed back, a plain dark iron band round the brow, long full grey beard down to the belt, tied in one thick braid with three iron rings, one blind white eye. A HEAVY FULL-LENGTH CLOAK of thick team blue wool from the shoulders to the calves, hanging open in front and wide behind, frayed and muddy hem, a few real tears: from above and behind a big blue bell shape, his clear mark, and the only blue on him; no other dwarf has a long cloak. Over the cloak's shoulders lies a whole dark brown bear pelt, thick and wide, held by a big plain iron clasp. Below: long mail shirt to the knee, over it a broad stiff leather belly belt with iron plates and an aged brass buckle, charcoal wool sleeves, leather bracers, wool leg wraps, plain worn leather boots. Poleaxe: an old heirloom, long narrow bearded blade, dark haft mended with iron bands.\n\nPICTURE 1, sheet.png: wide landscape, three full-body views of the same man side by side, same scale, not touching, everything (also the headgear and the whole poleaxe) in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart. He holds the poleaxe upright beside him in his RIGHT hand, butt near the ground, blade up and pointing outwards, haft clear of the body; the left arm hangs free, hand empty. In both front views his right hand and the poleaxe are on the LEFT side of the picture; in the back view they are on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with exactly the camera, distance, unit scale, muddy ground, low sun and long shadows of image 4; units stay as small as there; no interface, no text, no health bars. A battle, dwarves come from the left, skeletons from the right: THREE of these exact Lords lead the attack, holding the poleaxe with both hands, one swinging it down on a skeleton, one with it raised, one walking with it held across the body; behind them three Dwarf Infantry (image 1: fur hat, axe, blue anvil shield) and two Dwarf Crossbows (image 5) shooting; seven bare skeleton warriors with swords, some falling. All dwarves have the same body height, skeletons are as tall as a human, 1.70 m. The Lords are told apart at a glance from the Infantry and the Crossbows.\n\n\nIN-GAME, second pass (edit): only the three Infantry get back their short ragged blue shoulder cape with fur collar; everything else unchanged."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strongest character and the most blue from behind and above; from the front little blue shows and he has no helm or shoulder plates of the old unit. Both eyes came out pale, only one should. The long cloak needs its own movement in the animation step, and the Runelord is also a grey-bearded elder"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Velho Rei da Montanha"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:19:42.185Z",
+          "author": "claude",
+          "note": "Option C, the Conqueror with the Banner: tall blue banner with the black anvil on his back, flat iron helm with mail curtain, coat of riveted iron plates, axe and hammer poleaxe that breaks walls",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1865069,
+              "sha256": "c801adf5dc1e4afba970a0763d19e2d0032f70895c98e2bafa2ec13f5c68e2bd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2647154,
+              "sha256": "43a7da5d293894510803d41a662fd972a0a83d1aa4e4704466f70426370e9f5a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "WBC2 reference sheet ADGX",
+              "dwarf-runner character v002 in-game",
+              "dwarf-crossbow character v003 in-game"
+            ],
+            "prompt": "[Shortened for the record: image roles and race rules as in style.json]\nThe Dwarf LORD: the strongest and most expensive dwarf on foot, a general who leads the attack, breaks walls and takes buildings. Same body as the others, same height without the headgear, but plainly the one who commands. One weapon only: a long two-handed poleaxe, thick dark wooden haft, about as long as he is tall (1.45 m), with one big simple head of dark iron, correctly built and fixed. No shield, no second weapon.\n\nTHIS OPTION: \"Conqueror with the Banner\". The siege general who plants his colours on the walls he takes. About 50, bald under the helm, black beard with grey streaks cropped square to a hand's length, burn scar on one cheek. On his back, fixed to a leather and iron harness, stands a short thick wooden pole with a crossbar that carries a TALL NARROW BANNER of team blue wool, worn and frayed, with a large flat black anvil on both faces; it rises about 60 cm above his head and reaches down to his waist, about as wide as his head and a half: from any side his clear mark, and the only blue on him. A low flat-topped iron helm like a forged pot with a wide brow band, the face open, a mail curtain over neck and ears. A stiff heavy coat of large rectangular dark iron plates riveted in rows on thick leather, down to the knees, square iron shoulder slabs like quarried blocks, not very big. Wide belt with aged brass buckle, a rolled rope at the hip, iron-plated gloves without spikes, charcoal trousers, leather knee pads, plain worn leather boots. Poleaxe made to break walls: a square blunt axe blade on one side and a heavy block hammer on the other.\n\nPICTURE 1, sheet.png: wide landscape, three full-body views of the same man side by side, same scale, not touching, everything (also the headgear and the whole poleaxe) in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart. He holds the poleaxe upright beside him in his RIGHT hand, butt near the ground, blade up and pointing outwards, haft clear of the body; the left arm hangs free, hand empty. In both front views his right hand and the poleaxe are on the LEFT side of the picture; in the back view they are on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with exactly the camera, distance, unit scale, muddy ground, low sun and long shadows of image 4; units stay as small as there; no interface, no text, no health bars. A battle, dwarves come from the left, skeletons from the right: THREE of these exact Lords lead the attack, holding the poleaxe with both hands, one swinging it down on a skeleton, one with it raised, one walking with it held across the body; behind them three Dwarf Infantry (image 1: fur hat, axe, blue anvil shield) and two Dwarf Crossbows (image 5) shooting; seven bare skeleton warriors with swords, some falling. All dwarves have the same body height, skeletons are as tall as a human, 1.70 m. The Lords are told apart at a glance from the Infantry and the Crossbows.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Seen from any side and any distance, and tells what the unit does: takes buildings and breaks walls. Risks: a group of Lords is a forest of banners, the anvil repeats the Infantry shield, the banner adds height over the selection and life bar and needs its own movement"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Conquistador"
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:25.969Z",
+          "author": "claude",
+          "note": "T-pose of the Lord without helm and poleaxe; the shoulder plates stay on the body and lie on the raised arms",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1888735,
+              "sha256": "566bee1d81a0ee17e1e8c2e45e88ac73e11801b7a08e41c06c277d8540c9774a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "dwarf-runner body v001 (pose only)",
+              "concept/helmet (iron only)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE of image 2 (image 2 gives ONLY the pose and framing, not the clothes, body or face). Same hard weathered scarred face, about 45, broken nose, dark brown full beard with two thick short braids closed by iron rings; same proportions; plain battered iron breastplate with a slight middle ridge; wide leather belt with aged brass buckle; real riveted ring mail shirt, long sleeves to the bracers and hanging as a skirt to the knee with an uneven muddy hem; iron bracers on both forearms; charcoal wool trousers; one plain curved iron greave on each shin held by two leather straps; plain worn muddy leather boots without laces.\nCHANGE 1: NO HELM, NO CREST, NO BLUE MANE: they are a separate model. Head bare: short dark brown hair, flat and close to the skull so a tight helm fits over it, a little grey at the temples, both ears visible. Nothing blue anywhere. The bare neck and beard meet a plain leather collar at the top of the breastplate.\nCHANGE 2: T-pose. Arms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The big shoulder armour of image 1 stays: on each side three thick overlapping iron plates with large rivets, now lying on TOP of the raised arm: the largest domed plate caps the shoulder, the two smaller ones step outwards along the upper arm and end well before the elbow. They cover the top, front and back of the upper arm and leave the underside and the armpit free, so the mail sleeve is seen below them. Clear gap between arms and torso and between the legs, feet shoulder width apart, both boots fully visible.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. One figure. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.\n| pass 2: Image 1 is the T-pose front of a body for a 3D model: keep its pose, outline, proportions, face, hair, beard, armour shapes, rivets, mail, belt, clothes, boots and framing EXACTLY.\nChange only the material of the ARMOUR PLATES (breastplate, shoulder plates, bracers, greaves). In image 1 they look like painted plastic. Make them the SAME METAL as the iron skull, brow band and cheek plates of image 2: mid-grey worn forged iron, clearly METAL and not leather, with a soft dull metallic sheen, faint hammer marks, cloudy grey patina, soot in the corners, brown rust along the rims and round the rivets, bare grey rubbed edges, a few long scratches. The same lightness as in image 2, not black. The rims are iron, not leather piping. REMOVE the two small round dents on the chest; instead one wide shallow irregular dent low on the belly at the left of the picture and one on the top of one shoulder plate. No crackle or vein pattern. Nothing blue.\nSTRICT FRONT VIEW, orthographic look, whole figure with both hands in the frame with a margin, plain pure white background, no shadow, no text, soft even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man, empty hands, clear gaps, armpits free. Hair and ears under the helm are ours; iron a little lighter than in the concept"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.056Z",
+          "author": "claude",
+          "note": "Iron helm with the blue horsehair crest and mane in one piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1809507,
+              "sha256": "fddfbb65fe05f0adfa0eded4e2dcc988308b9efc7ee306f3b75c4f0fc5acaeb3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "option-a v001 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the helm of the man in image 1, alone and empty: no head, face, hair, beard, neck or shoulders. A close iron helm open at the face: rounded skull, riveted brow band, short straight nose guard, two long plain cheek plates hanging down at the sides, exactly as in image 1. On top the TALL thick upright crest of coarse stiff horsehair in worn greyed medium blue (#2F5FA8), running from front to back, about as high as the iron skull of the helm, a simple solid shape of thick clumps, not fluffy. Behind it goes on as a heavy mane of the same blue horsehair that hangs down behind the helm to the shoulder blades; image 2, right figure, shows it from behind. From the front the mane is seen behind and between the cheek plates and a little at both sides below them, its end lower than the cheek plates.\nThe camera is exactly level with the brow band, so the lower edges are level and there is no look up into the helm; through the open face only the plain dark leather lining and the blue mane behind are seen. Symmetrical. The whole piece fills 88 percent of the frame height, margin on all sides. Alone in the frame, STRICT FRONT VIEW, orthographic look, not three-quarter. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, level. Cheek plates a little longer than in the concept"
+          },
+          "sources": [
+            "concept/character@v002",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/poleaxe": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.129Z",
+          "author": "claude",
+          "note": "One-bladed poleaxe with back spike, thick haft, about as long as he is tall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-poleaxe.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375368,
+              "sha256": "a1ec114683030f0b6ca07e8b827a8d461e05bdc68fb5e7588029a10aba0d5e8b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet"
+            ],
+            "prompt": "Prop for a fantasy strategy game 3D model: only the long poleaxe that the dwarf in the reference holds, alone, no person, no hand. Same design: a thick straight dark brown worn wooden haft, a big simple head of dark forged iron fixed by a long riveted iron socket: one broad curved crescent blade on the LEFT side of the picture, one short strong straight spike on the RIGHT side, and above the socket the end of the haft shows as a short blunt wooden point. A plain iron cap closes the butt.\nVIEW: flat side view, the blade in the plane of the picture, the haft exactly VERTICAL, head at the top, butt at the bottom. The whole weapon is about 1.45 m long; the blade is about 32 cm high, the head from blade edge to spike tip about 38 cm wide; the haft about 4.5 cm thick, drawn THICK and even over the whole length. The blade is one thick plain plate, a little brighter along the edge, with a few nicks. Few big shapes, no engraving.\nThe weapon fills 90 percent of the frame height, with margin above and below, nothing cut. Orthographic look, no perspective. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.\n| pass 2: Image 1 is a poleaxe prop for a 3D model: keep its shape, proportions, position, framing and colours EXACTLY. Repaint only the surface of the blade: remove the network of fine crack lines; it is one thick old plate of dark forged iron with soft hammer marks, soot, a few long scratches, dull rust near the socket and a brighter worn edge with a few nicks. Large calm areas, no shine. Exactly vertical, flat side view, plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same weapon as option A, thick enough to model"
+          },
+          "sources": [
+            "concept/character@v002",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.202Z",
+          "author": "claude",
+          "note": "The Lord from four sides without gear; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1888735,
+              "sha256": "566bee1d81a0ee17e1e8c2e45e88ac73e11801b7a08e41c06c277d8540c9774a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1156867,
+              "sha256": "e9fcba24453be4f58967da96f943ce34f5b5dd46be604333bd00200022df5087"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1818938,
+              "sha256": "761d06251c986e4cf2992814c38af9692136ba9eb8f6d9466342050f2a193fb9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1157968,
+              "sha256": "a4c65586c25bd8fd4787e64d23e2e238eda5b0ca9e9afa386eddc0be6a2b14e2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-runner views/body v001 (camera only)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in image 1), same proportions, short flat dark brown hair, dark brown beard, worn grey forged iron plates with brown rust along the rims, riveted ring mail with long sleeves hanging as a skirt to the knee with muddy hem, wide leather belt, iron bracers, charcoal trousers, plain worn boots without laces; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No helm, no crest, no weapon, nothing blue. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the round iron bracer, the mail sleeve and the three overlapping shoulder plates as nested arcs over the TOP, front and back of the arm around it (open below, the mail shows there); the other arm is hidden. Beard, one braid with iron ring and nose in profile, ear visible. The breastplate covers chest and belly, slightly forward, and meets a plain iron back plate at the side of the ribs, closed by one leather strap. The belt runs level around; the buckle is only seen edge-on at the front. The mail skirt hangs all around to the knee. Legs together in profile, both boots pointing left; the iron greave covers only the front and side of the shin, two leather straps go round the calf over the trousers.\n| back: Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in image 1), same proportions, short flat dark brown hair, dark brown beard, worn grey forged iron plates with brown rust along the rims, riveted ring mail with long sleeves hanging as a skirt to the knee with muddy hem, wide leather belt, iron bracers, charcoal trousers, plain worn boots without laces; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No helm, no crest, no weapon, nothing blue. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern.\nView from exactly BEHIND: the back of the head with short dark brown hair down to the nape, both ears, only a little beard showing at the sides of the neck, no face. Arms straight out to both sides, backs of the hands up, fingers together, thumbs hidden on the far side. A plain curved iron BACK PLATE with a plain rim covers the back from the neck to the belt; the three overlapping riveted plates of the shoulder armour on each side as in the front, same outline. The wide leather belt is plain behind, no buckle, no holes. The mail skirt hangs to the knee, same outline and hem height as in image 1. The greaves do not cover the calves: the charcoal trousers are seen with the two leather straps with a small iron buckle each, and the iron rims at the sides. Boot heels seen from behind.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Head, shoulders, belt, hem and soles at the same heights in all views. Back plate and greave straps are ours"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.530Z",
+          "author": "claude",
+          "note": "Helm from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1809507,
+              "sha256": "fddfbb65fe05f0adfa0eded4e2dcc988308b9efc7ee306f3b75c4f0fc5acaeb3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2263212,
+              "sha256": "0b6765295a9283c72744cd7160786466c2a24975e479a4fdf9fa8ff7a3fc81ae"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1863398,
+              "sha256": "a7c206374b82bcbdb8d2bf0776ef469ac6d4721e2d3179b2ce6acdb4c157affa"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2268067,
+              "sha256": "f67d387deec1905526f3c1f6460c3131710df69aa4e4543e38a2bc7e13020b78"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/helmet v001",
+              "option-a v001 sheet"
+            ],
+            "prompt": "The iron helm with blue horsehair crest of image 1 (its front) seen exactly from its LEFT SIDE, exact profile: the face opening and the nose guard point to the LEFT edge of the image. The rounded iron skull is a little longer front to back than wide; the riveted brow band runs level around it; the near long cheek plate hangs down at the front half, same length as in image 1; behind it the ear and neck are open. From the side the TALL crest is a big upright fan of coarse stiff blue horsehair that follows the middle of the skull from just above the brow over the top to the back, about as high as the iron skull all along, and goes on without a break as the heavy mane that hangs down behind the helm, close to the neck, ending at the same height as in image 1, its lower end hanging straight and slightly backwards. Image 2 shows the same helm on the man, for the design only. Simple solid shape, thick clumps, not fluffy. Top of the crest, brow band, cheek plate ends and mane end at the same heights as in image 1. Empty, no head. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.\n| back: The iron helm with blue horsehair crest of image 1 (its front) seen exactly from BEHIND: same width, outline and heights. The crest runs over the middle of the rounded iron skull and goes on without a break down the back as the heavy blue mane, which gets wider below the skull, covers the neck and ends at the same height and width as in image 1. The iron skull and the riveted brow band are seen at the left and right of the crest; at most the outer edges of the cheek plates show beside the mane. No face opening, no nose guard, no lining visible. Image 2, right figure, shows the same helm from behind, for the design only. Thick clumps of coarse stiff horsehair, not fluffy. Empty, no head. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Crest, band, cheek plates and mane end match; the nose guard is a little lower at the side"
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/poleaxe": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T04:07:12.321Z",
+          "note": "Faca a lamina do Machado um pouco maior e faca com que Tenga uma lamina dupla os dois lados com essa lamina maior",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.821Z",
+          "author": "claude",
+          "note": "Poleaxe from four sides: left shows the spike, right the edge of the blade; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375368,
+              "sha256": "a1ec114683030f0b6ca07e8b827a8d461e05bdc68fb5e7588029a10aba0d5e8b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263423,
+              "sha256": "e7a136cad1cf30069ca5757d9a542ddb743d6ee33ff7a033f2e8be1c628ee2a2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 376277,
+              "sha256": "da7d1a6148e95d52345fa2bb6f2874cffa8daddc28dbf9998f74e73530ff9a7d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263616,
+              "sha256": "0f1b65bea1df7cbc176cf50bc1f0df330595511bccc4b7b58b44eee6224ded9a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/poleaxe v001"
+            ],
+            "prompt": "The poleaxe prop of image 1 turned exactly 90 degrees round its haft, so that the EDGE of the curved blade points straight at the camera: the head is seen edge-on. The blade is now only a slim upright iron wedge, about 3 cm thick at the socket and thin at the edge, in front of the haft, centred, with the same top and bottom heights as the blade in image 1. Behind it the riveted iron socket, a little wider than the haft, with its rivet heads standing out slightly at the left and right. The spike is hidden behind. Above it the blunt wooden point, below it the same straight thick dark wooden haft and the iron cap at the butt, all at the same heights as in image 1. Exactly vertical and symmetrical. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.\n| spike side: Image 1 is a poleaxe seen with the edge of its blade towards the camera. Image 2 is the same poleaxe from the side. Draw it from the OPPOSITE side of image 1: now the short iron SPIKE points straight at the camera and the blade is hidden behind the haft. Keep the haft, its blunt wooden point, the riveted iron socket, the iron butt cap, all positions, sizes, colours and the framing of image 1 EXACTLY. CHANGE: remove the long slim blade wedge completely: haft, socket and wooden point are seen whole, with continuous wood grain. In its place, on the middle of the socket at the height of the spike in image 2, the spike is seen end-on: a small round iron collar, a little narrower than the socket, with the cone of the spike coming to a point in its centre. Nothing else sticks out. Exactly vertical and symmetrical, orthographic look, plain pure white background, no shadow, no text, soft even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Head, socket and butt at the same heights; blade on one side only"
+          },
+          "sources": [
+            "concept/poleaxe@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T04:08:53.735Z",
+          "author": "claude",
+          "note": "Double blade, 22 percent larger, the same on both sides; no spike",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 561398,
+              "sha256": "79fe3548c223ad174a93394ee07a2efb4de18b2268875b9b3ec0936d7f87cafe"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263534,
+              "sha256": "2c75953163cf7fb008e8b03e66d20b8ac0f6a841dde659727657bd4880ae45ad"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 560516,
+              "sha256": "711eb711247459cf792df09f68d6452b95768008fdd36b4b7bb152dc15ff75c9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263386,
+              "sha256": "eb6dc0b9abef76e0c788bdd6e9d92a38211b5badd4e0ad89bc461772d329368c"
+            }
+          ],
+          "tool": {
+            "provider": "script",
+            "script": "art/models/dwarves/dwarf-lord/poleaxe_views.py",
+            "settings": "blade of v001 enlarged 1.22 times and mirrored in place of the spike; haft, socket and butt unchanged"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Blade heights match in the four views; the rest of the weapon is as in v001"
+          },
+          "sources": [
+            "concept/poleaxe@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.408Z",
+          "author": "claude",
+          "note": "Dwarf Lord in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 740834,
+              "sha256": "d59be74cd0811486a12b79bcc4808e2de96bf1840354c341565a99d9e9150926"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1245619,
+              "sha256": "ba11e6cb4b8176b1ce4b57a427bcc5faf6cc0f129067bcd1ab211eecde40edc8"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33249344,
+              "sha256": "165bff5fe70d7f6aede728622a9ac36f58166bfa02aff26cccb668988c4a905a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a640-f7ca-7b00-8c9b-8b3873726dff",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "980k triangles; matches the four views, hands, plates, buckle and braids right. Blue stains on the mail skirt and a wet face, both corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.587Z",
+          "author": "claude",
+          "note": "Helm with crest and mane in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 866431,
+              "sha256": "057ae885f77691846c10cb216ddb0ee775ccc9eab07a277d99d8ac3d43a34296"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1183607,
+              "sha256": "d103fd2a3735d21320b20203b129546b96d42a0117cfd6c038b7714f72ed32ce"
+            },
+            {
+              "name": "helmet-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20132716,
+              "sha256": "61cfa70fa6ee5de69ed053830666760053dc43a916690b13ed6514d1726ee2fd"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-02d8-7766-87ac-9ad34951ba16",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "497k triangles; hollow inside, nose guard, cheek plates and crest right. More dents than the picture and a stronger blue; the blue is corrected in the light model"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/poleaxe": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.744Z",
+          "author": "claude",
+          "note": "Poleaxe with the double blade in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "poleaxe-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 337370,
+              "sha256": "b762472d775ed579cf4adf3b88c4847a81bb7b637cba6a94a1828a16303e6933"
+            },
+            {
+              "name": "poleaxe-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 891780,
+              "sha256": "2f93f8cf5a9842b2e8be0e1184f0894430c9f1f497e6d0c3b70698959fce87a6"
+            },
+            {
+              "name": "poleaxe-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17338840,
+              "sha256": "eb4a633ac86f935efad41d2d60d585f37b060f23afa3935b55f81811ffb155ef"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-0e41-7ce0-adb8-3689a8f64ce4",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "495k triangles; both blades alike, socket and rivets right"
+          },
+          "sources": [
+            "views/poleaxe@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.897Z",
+          "author": "claude",
+          "note": "Light Dwarf Lord with helm and poleaxe, 5,916 triangles (T210); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1696588,
+              "sha256": "813541f7e48b93ad585d66a0166aa29dc95b0af6dd174d259295afdd8619db71"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3106703,
+              "sha256": "954b428c33732a3637f4ceb83c292638413bedbd48e132379bd2866048c9b20c"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 112426,
+              "sha256": "ba5de19fc670f77850e15f991a122e343e6b108669f0f1a329d8c147a37ef7fa"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 28656088,
+              "sha256": "dfa848082eb066d08342affe875ca0f764f4dd24367824c9c6d426f104ff12ad"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21723036,
+              "sha256": "3c96e201519b41d1a7802c4a03c1617b409e77ddf96ba99305b6b5575779260e"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4097696,
+              "sha256": "cc33a7bb6a430d5eadde775707ab7e66d74d00ed5ee0b17358ea110d896594ea"
+            },
+            {
+              "name": "poleaxe-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2835568,
+              "sha256": "e1b43cb8d31fa6d36b8b1505b6ffd973af24f422ee898c6aedfea06d08b8e856"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 21126089,
+              "sha256": "19bd1fb5ed0f8a9896a72353b793afdb2b6618edec43505742c7da228b378139"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/light: make_light_body.py, make_light_gear.py, make_set.py; body 2048 px, gear 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; not joined or rigged yet, gear only placed near its final spot"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/poleaxe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:09:59.787Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,991 triangles: helm on, both hands closed, poleaxe in the right one (T212)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2478754,
+              "sha256": "433b7bdb56f06132c3a5bc1b5f7c4182ba90668fc52a06ccc33d56d738767792"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5265210,
+              "sha256": "815e1b3f7f3e942a77106ec4559550a0a9181c3d6ebeb35195ba5af89e0ea4d0"
+            },
+            {
+              "name": "lord-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13085984,
+              "sha256": "3d0c3c406a615f56ffc96e919d823e12eb59597ee38326018be20f4ff8a119ed"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The haft is 5.3 cm across instead of 7, so that the fingers close round it"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:10:00.183Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested on guard, carrying, raised, striking and in a long stride (T212)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 609289,
+              "sha256": "6a06979360510c0546fc47f71f38ed8267e8588a6d94e2c3d554e6ef45e44507"
+            },
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3535699,
+              "sha256": "8212c621f486511dae920e911d85e33545ed3587e98afd61146a3dd268de87d4"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 103354,
+              "sha256": "99d40386aed6a9e81782a7150a2be3089e1e243a8686ee8dd526f4579f8b9756"
+            },
+            {
+              "name": "dwarf-lord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13222712,
+              "sha256": "51447af98658c68dd81eeb0859838d1e3cce0dae463e6c3539726a820c775557"
+            },
+            {
+              "name": "SK_DwarfLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11265196,
+              "sha256": "9b7d6add1db1494d026007a465707a1a49beef9d8e0d2a6f2a340ba03055a5e1"
+            },
+            {
+              "name": "dwarf-lord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12723365,
+              "sha256": "f3d015a832f1ad251e071f240e37fa961b8261adcb55cfea3d5259f8b30c1e3a"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 803,
+              "sha256": "7d8f75afc455f9297f7b009b8744e74187f8826acaf2e9e8ca44e7c0486bcd10"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:38:05.529Z",
+          "author": "claude",
+          "note": "Same body and 23 shared bones, plus one bone for the poleaxe, so that it slides in the hands and falls from them as in WBC2 (T219)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "axe-free.png",
+              "kind": "image",
+              "store": "content",
+              "size": 444972,
+              "sha256": "e82d289213d74d970c34654d9a8c88ec081e2f43226f81aa705b58a99be4efbc"
+            },
+            {
+              "name": "dwarf-lord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13223020,
+              "sha256": "de435dbdc92a60a267165d6612908de800bc2d7e0e1b0e87ce0c45f79e86ae9f"
+            },
+            {
+              "name": "SK_DwarfLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11267164,
+              "sha256": "f9932ec60263fb1bdef45ea05fa053b6d8dfc34a26e47b8492e626371abafa1d"
+            },
+            {
+              "name": "dwarf-lord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12723447,
+              "sha256": "38f3b4b341e3712c417205435ec321211c11b33fb9b7f6c3f498bf4eda9b17cf"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 803,
+              "sha256": "7d8f75afc455f9297f7b009b8744e74187f8826acaf2e9e8ca44e7c0486bcd10"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/rig/free_axe.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes on the blend and the FBX; not tested in Unreal"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:05.797Z",
+          "author": "claude",
+          "note": "Standing and breathing, the poleaxe across the belly in both hands as in WBC2, 60-frame loop (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 452866,
+              "sha256": "81d8e0043537d3a8a76a52e8e2d78081463de4a15f0b369e7b16957cd663e6fb"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 179614,
+              "sha256": "2fe13cf82c1e59d705c2b0482e97f855373bf22baeb02525da90a574ef2b66e6"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1357644,
+              "sha256": "cd8a1a22ecd9c3b0364c94cb1632036c6e0ce79cfdc8f7c50a8484b1c3748957"
+            },
+            {
+              "name": "A_DwarfLord_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 273756,
+              "sha256": "5f0f17375f96fdea89d70dff68e569710c2bac48e15ba2c0533b4fecb68d697b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:05.977Z",
+          "author": "claude",
+          "note": "Heavy walk as in WBC2, the shoulders swing the poleaxe from side to side, 75 cm/s, for when he is slowed (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 569854,
+              "sha256": "5627959353fd61958c93ebc03f5f1bd989e415da6356e62f08c3908d33505ff4"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 629627,
+              "sha256": "a910b155b57df5c519a95dd9543038c54792c5a36bb07321aa5bf155cd5d1cc6"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1225097,
+              "sha256": "825affb2b860b46c9a67834bc39891c3cbd2216267803a65a80445665d6b15d2"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1346908,
+              "sha256": "a2da58178c6c153cf2ec276aa5a84e283e08f65263b7874723f8ec50cc861025"
+            },
+            {
+              "name": "A_DwarfLord_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 213276,
+              "sha256": "2cccb2d57ce4bd6467b75152e450e286b3a1ed6001f970dd6ceb1c6c4dd28bae"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.199Z",
+          "author": "claude",
+          "note": "Heavy run at his balance speed, 201 cm/s, the poleaxe in both hands (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 518025,
+              "sha256": "c513bb3bb8bb1508a912b40689c6df88fa3b831ac20705e78e55b82d9a38b7fb"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 557754,
+              "sha256": "a0fc36a161bd8f80eec0b035330b709c2670e8de454189333f1286bc369f9f2d"
+            },
+            {
+              "name": "Jog-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1314472,
+              "sha256": "4cd45ba1e06653ecf466d02ff8c00ba5b5e32ab62b15950f4d9a597df7262c39"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1343744,
+              "sha256": "8007b39fddf590202af3befb686d4ef9571a5078bf42ce2b23bc9d3bad6b2630"
+            },
+            {
+              "name": "A_DwarfLord_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193020,
+              "sha256": "b174904799799a56aa5d00f945a7e54f93fc609e75da29ea7da075abe1778383"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.417Z",
+          "author": "claude",
+          "note": "Overhead blow as in WBC2: back past the left shoulder, over the head, down in front with a bent back; hits on frame 24 of 45 (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391829,
+              "sha256": "af6e1c8f9c6bc61e123fb7619e1be6f07dc21474e1401ba6559c3d7a1ff1761c"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 483767,
+              "sha256": "931642ca0cd0cea737ddfe3235f2860a4694c2b137966950089677baabfb9dba"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 896444,
+              "sha256": "e30126ba4f1855dc639ec9c83d7d151caa07c8fffb6bf62e3af65ea49b8cd6b4"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1355096,
+              "sha256": "da5d89aa664416e2483962a815aaa89404739336385f926f265c8c1f7b12b3bc"
+            },
+            {
+              "name": "A_DwarfLord_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 248716,
+              "sha256": "1aa34e53d131609a35bca6e223b58d2ecdb7daa5a05a49e3f9fcbd14dc303c71"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-lean": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.635Z",
+          "author": "claude",
+          "note": "Now and then he stands the poleaxe on the ground, leans on it and looks around, as in WBC2, 76 frames (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleLean-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 457410,
+              "sha256": "561f443fd2a899880c975d6c7ffa3175c433c63e32e7e4188a5e1ff9dc9f0fee"
+            },
+            {
+              "name": "IdleLean.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 478179,
+              "sha256": "5f088463da034d7e9f35984367722712a28f78702bdb1e5ea4aa43b3d166549f"
+            },
+            {
+              "name": "IdleLean-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 818486,
+              "sha256": "13591f7fb326bb69633f2e9dab2500232bc65e566a00d7836a84b65f50ecdda9"
+            },
+            {
+              "name": "IdleLean.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1365736,
+              "sha256": "bc68258789003d329b0f4082cb3a8c5fd472274df67435e2f4f18c5a799cd156"
+            },
+            {
+              "name": "A_DwarfLord_IdleLean.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 305324,
+              "sha256": "1327f1e6fe9d391ceace97f896a738e09a1bf5f1c518c62117765886437b2e94"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.860Z",
+          "author": "claude",
+          "note": "As in WBC2: the arms fly up, the poleaxe leaves them, he drops on his knees and falls on his face; hold the last frame (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 326948,
+              "sha256": "a1d799854664af5e45c8fef107075f96e02a844b48309ed348a6a08d4ecc7fd8"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 536122,
+              "sha256": "6d39d81b91f572c9d6339de8072af5493ba29d9ac23c7a3e54eb831ca2c9c9d2"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 979865,
+              "sha256": "6808c7eb1448c14a68b74aa3a990dfc1e74c3532b05aea59650052a0b4605c4f"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1356896,
+              "sha256": "9024b18051432af104d4a357a7889424c5e07459789708ab0835067717341683"
+            },
+            {
+              "name": "A_DwarfLord_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 243004,
+              "sha256": "96d1e1d355fea7846e3427addaa1f195dfae1939123fa1b96539fabb65971152"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T03:24:02.818Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T03:46:28.604Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "gear": {
+      "done": "2026-12-24T04:07:29.174Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-24T04:12:20.773Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-24T11:03:41.963Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-24T11:03:42.005Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "blender": {
+      "done": "2026-12-24T11:27:55.853Z",
+      "by": "owner",
+      "concept": "v002"
     }
   }
 }

@@ -18,10 +18,11 @@ check(len(rigs) == 1 and rig.name == 'Armature', 'the skeleton object is named A
 check([(b.name, b.parent and b.parent.name) for b in sorted(rig.data.bones, key=lambda b: [x['name'] for x in BONES].index(b.name))] == [(b['name'], b['parent']) for b in BONES], f'{len(BONES)} bones, names and parents of the shared skeleton, limit {lim["bones"]}')
 check(max((rig.data.bones[b['name']].matrix_local.to_3x3().col[i] - Matrix(b['axes']).col[i]).length for b in BONES for i in range(3)) < 1e-3, 'rest axes of the shared skeleton')
 check(all(abs(s - 1) < 1e-6 for o in (rig, meshes[0]) for s in o.scale) and rig.location.length < 1e-6, 'scale 1, at the origin')
-co = np.array([v.co for v in me.vertices]); check(abs(co[:, 2].min()) < .002 and 1.45 < co[:, 2].max() < 1.52, f'feet on the floor, {co[:, 2].max():.2f} m with the hat')
+co = np.array([v.co for v in me.vertices]); part = [d.value for d in me.attributes['part'].data]; tall = (1.45, 1.52) if 1 in part else (1.37, 1.41)
+check(abs(co[:, 2].min()) < .002 and tall[0] < co[:, 2].max() < tall[1], f'feet on the floor, {co[:, 2].max():.2f} m tall')
 ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]
 check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
-names = {g.index: g.name for g in meshes[0].vertex_groups}; part = [d.value for d in me.attributes['part'].data]
+names = {g.index: g.name for g in meshes[0].vertex_groups}
 for k, n in ((1, 'head'), (2, 'hand_r'), (3, 'lowerarm_l')):
     check(all([names[g.group] for g in v.groups if g.weight > 0] == [n] for v in me.vertices if part[v.index] == k), f'gear part {k} fixed to {n}')
 images = {i.name: tuple(i.size) for i in bpy.data.images if i.name.startswith('T_')}
@@ -29,7 +30,7 @@ check(set(images.values()) == {(2048, 2048)} and any(i.endswith('_BC') for i in 
 uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= 0 and uv.max() <= 1, 'one UV set inside the picture')
 ed = np.array([e.vertices for e in me.edges]); body = np.array(part) == 0; ed = ed[body[ed].all(1)]; rest = np.linalg.norm(co[ed[:, 0]] - co[ed[:, 1]], axis=1)
 import bmesh
-bm = bmesh.new(); bm.from_mesh(me); hat_low = co[np.array(part) == 1][:, 2].min()
+bm = bmesh.new(); bm.from_mesh(me); hat_low = co[np.array(part) == 1][:, 2].min() if 1 in part else 9     # without the hat the whole head counts
 left = {e for e in bm.edges if len(e.link_faces) == 1 and part[e.verts[0].index] == 0 and max(v.co.z for v in e.verts) < hat_low}; rims = []
 while left:                                                        # one or two open edges are the tip of a rag; three or more go round a hole
     todo = [left.pop()]; n = 1

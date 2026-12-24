@@ -92,7 +92,8 @@ day/night, grid, elevation.
 - `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
   captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
   in git: the scripts rebuild them. `unreal/units/*.json`: one light unit each,
-  imported by `scripts/ue/import_light_unit.py` (T177). Tests: `unreal/scripts/build_and_test.sh`.
+  imported by `scripts/ue/import_light_unit.py` (T177); buildings by
+  `scripts/ue/import_building.py` (T199). Tests: `unreal/scripts/build_and_test.sh`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.
@@ -136,6 +137,10 @@ day/night, grid, elevation.
 
 - Only units inside `content/art/unit-standard.json` enter the game (owner,
   2026-12-23). `import_light_unit.py` refuses the others.
+- Every unit has at least two ways to move, and one fits its balance speed
+  (owner, 2026-12-23): `movement` in `content/art/unit-standard.json`. The Hub
+  warns and has a "Check animations" button on `/production/unit-standard`;
+  tell the owner when a clip does not fit and propose one that does (T189).
 - Every unit follows the art flow, ten art steps in order (owner, 2026-12-23):
   steps and limits in `content/art/unit-standard.json`, how-to in
   `art/pipeline/README.md` section 0. Before art work on a unit run

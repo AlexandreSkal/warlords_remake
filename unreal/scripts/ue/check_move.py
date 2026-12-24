@@ -56,14 +56,14 @@ def tick(_):
                 result = u.get_controller().move_to_location(goal)
                 s["units"][name] = (u, goal, flat(u.get_actor_location(), goal))
                 print("LOOK order", name, result)
-        elif s["n"] == 1100:  # 30 s of game time
+        elif s["n"] == 2000:  # 60 s of game time: the infantry walks at 2 m/s
             for name, (u, goal, was) in s["units"].items():
                 now = flat(u.get_actor_location(), goal)
                 print(f"LOOK {'ok  ' if now < was - 20 else 'FAIL'} {name}: {was:.0f} m away, now {now:.0f} m")
             left = [flat(u.get_actor_location(), spot(*WOOD)) for u in s["walkers"]]
-            still = all(u.get_velocity().length() < 1 for u in s["walkers"])
-            print(f"LOOK {'ok  ' if still and left and all(8 < x < 60 for x in left) else 'FAIL'} wood: {len(left)} units sent to its middle "
-                  f"stand {min(left, default=0):.0f} to {max(left, default=0):.0f} m from it")
+            moving = sum(u.get_velocity().length() >= 1 for u in s["walkers"])
+            print(f"LOOK {'ok  ' if not moving and left and all(8 < x < 60 for x in left) else 'FAIL'} wood: {len(left)} units sent to its middle "
+                  f"stand {min(left, default=0):.0f} to {max(left, default=0):.0f} m from it, {moving} still walking")
             print("LOOK DONE")
             unreal.SystemLibrary.execute_console_command(None, "quit")
     except Exception as err:

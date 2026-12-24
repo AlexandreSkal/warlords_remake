@@ -1,7 +1,7 @@
 ---
 id: T179
 title: Animate the Dwarf Infantry after WBC2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T179-dwarf-infantry-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch the five clips of the Dwarf Infantry in the Hub (animation/*) and approve or comment.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -45,4 +45,5 @@ from the Hub and keep a small set: idle, walk, attack.
 
 ## Review
 
+The owner let it go on to Unreal on 2026-12-23 and asked for a new attack (T185).
 Checked by the implementer only; no independent reviewer ran.

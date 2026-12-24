@@ -22,8 +22,8 @@ namespace RTSUnitAnimation
 		bool bLoop = true;
 	};
 
-	/** Clips.Action first; then Action, a clip the unit's Blueprint plays once, such as an attack. */
-	WARLORDSSPIKE_API FPlay Choose(const URTSUnitClips& Clips, float Speed, bool bWasMoving, UAnimSequence* Action);
+	/** Clips.Action first; then Action, a clip the unit's Blueprint plays once, such as an attack. Was: what it plays now. */
+	WARLORDSSPIKE_API FPlay Choose(const URTSUnitClips& Clips, float Speed, const UAnimSequence* Was, UAnimSequence* Action);
 }
 
 /** All copies of one mesh (a body, a helmet, an axe), drawn as one. */

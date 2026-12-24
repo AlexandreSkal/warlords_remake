@@ -19,6 +19,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../../../pipeline/tools'))
+from captured import Mocap, curve, plant
 from humanoid_rig import BONES
 
 FPS, FOOT_OUT, FIST = 24, 9, .055                                               # FIST: lowest wrist, the hand on the ground
@@ -26,45 +27,23 @@ REST = dict(pelvis=(0, 0, -.022), hips=(0, 0, 0), chest=(0, 3, 0), head=(0, 3), 
             hand_l=(.07, .13, -.405), hand_r=(.07, .13, -.405), pole_l=(-1, .35, 0), pole_r=(-1, .35, 0))
 
 
-def curve(xs, ys, x):
-    """Cubic through the keys without overshoot (Fritsch-Carlson)."""
-    xs, ys = np.asarray(xs, float), np.asarray(ys, float); h = np.diff(xs); d = np.diff(ys) / h; m = np.zeros(len(xs))
-    for i in range(1, len(xs) - 1):
-        if d[i - 1] * d[i] > 0: w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]; m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
-    i = int(np.clip(np.searchsorted(xs, x) - 1, 0, len(xs) - 2)); t = np.clip((x - xs[i]) / h[i], 0, 1)
-    return float((1 + 2 * t) * (1 - t) ** 2 * ys[i] + t * (1 - t) ** 2 * h[i] * m[i] + t * t * (3 - 2 * t) * ys[i + 1] + t * t * (t - 1) * h[i] * m[i + 1])
-
-
 def heel(forward, left, pitch):
     """Ankle of a planted foot whose heel lifts: the ball of the foot stays where it is."""
     a = math.radians(pitch); return forward + .125 - (.125 * math.cos(a) - .09 * math.sin(a)), left, .035 + .125 * math.sin(a) + .09 * math.cos(a), pitch
 
 
-def run():
-    """WBC2 sheet w: eight frames are one stride; right foot stands in 0-2, both feet are off the ground in 3."""
-    # ankle through one stride: (time, forward, up, pitch); 0 = the foot is under the body
-    foot = [(-.9, .31, .165, -14), (-.6, .27, .130, -12), (0, .15, .125, 0), (1, -.05, .125, 2), (1.5, -.131, .150, 14), (2, -.185, .178, 32), (2.5, -.30, .235, 50), (3, -.41, .32, 66),
-            (4, -.36, .43, 78), (5, -.10, .39, 50), (6, .17, .33, 14), (6.7, .33, .25, -12), (7.1, .31, .165, -14), (7.4, .27, .130, -12), (8, .15, .125, 0)]
-    t_, f_, u_, p_ = map(np.array, zip(*foot))
-    def leg(t):
-        t = (t + .6) % 8 - .6; return [curve(t_, y, t) for y in (f_, u_, p_)]
-    keys = {}
-    for i in range(16):
-        t = i / 2; sw = math.cos(2 * math.pi * (t - 7.3) / 8)              # +1: left arm and right leg in front
-        b = math.cos(4 * math.pi * (t - 3.1) / 8)                         # +1 in the air
-        arm = lambda k: dict(hand=(.14 + .22 * k, .075 - .055 * k, -.215 + .165 * k), pole=(-1 + .35 * k, .45, -.35 - .5 * max(k, 0)))
-        L, R = arm(sw), arm(-sw); fl, ul, pl = leg(t - 4); fr, ur, pr = leg(t)
-        keys[i + 1] = dict(pelvis=(.02, .012 * math.cos(2 * math.pi * (t - 5) / 8), -.060 + .026 * b), hips=(9 * sw, 9, 0), chest=(-26 * sw, 15, 0), head=(0, 9),
-                           foot_l=(fl, .095, ul, pl), foot_r=(fr, -.095, ur, pr), hand_l=L['hand'], hand_r=R['hand'], pole_l=L['pole'], pole_r=R['pole'])
-    keys[17] = keys[1]
-    return keys
+LEG = .514                                                                       # hip to ankle of this body, straight
+# Captured: a calm walk, head up, for when he is slowed (T196); and 400 cm/s, his balance speed (T191).
+WALK = Mocap(LEG, 'proud-walk', 'swing-shoulders-walk', mix=.3, frames=28, reach=1.12, lift=1.3, head=3, open=14)
+SPRINT = Mocap(LEG, 'long-run', frames=20, reach=.946, roll=1.18, bob=.7, start=3)
 
 
 S16 = lambda k, step: 1 + round((k - 1) * step)
 GUARD = dict(hand_l=(.27, -.02, -.03), pole_l=(-.3, .7, -.9), hand_r=(.17, -.03, -.13), pole_r=(-.5, .8, -.7))
 CLIPS = {
-    # WBC2 sheet w. The unit always runs, so this is its only way of moving.
-    'Run': dict(loop=True, source='w', keys=run(), wbc2={i: 1 + 2 * i for i in range(8)}),
+    # A walk and a run, both captured; the walk took the place of the run keyed after WBC2 sheet w.
+    'Walk': dict(loop=True, source='own', mocap=WALK, keys={1: {}, WALK.frames + 1: {}}, wbc2={}),
+    'Sprint': dict(loop=True, source='own', mocap=SPRINT, keys={1: {}, SPRINT.frames + 1: {}}, wbc2={}),
     # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='base', keys={
         1: {}, 25: dict(pelvis=(0, .004, -.028), chest=(0, 5, 0), head=(0, 2), hand_l=(.075, .14, -.398), hand_r=(.075, .14, -.398)), 49: {}}, wbc2={0: 1}),
@@ -151,12 +130,15 @@ def main():
                 if not part[j]: part[j] = i + 1; todo.append(j)
     body = part == np.bincount(part).argmax()
     trunk = np.array([body[v.index] and sum(g.weight for g in v.groups if g.group in arm_) < .4 for v in mesh.data.vertices])
+    names = {g.index: g.name for g in mesh.vertex_groups}; sole = {s: np.array([any(names[g.group] in ('foot' + s, 'ball' + s) and g.weight > .5 for g in v.groups) for v in mesh.data.vertices]) for s in ('_l', '_r')}
     for name, clip in CLIPS.items():
         step = clip.get('step'); keys = {(1 + (k - 1) * step if step else k): {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = round(xs[-1])
         xs[-1] = last; keys = dict(zip(xs, [keys[x] for x in sorted(keys)]))
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act; acts[name] = act; prev = {}; lifts = {}
         for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
+        source, soles = clip.get('mocap'), {}
         def solve(f, lift=0):
+            if source: return captured(f)
             at = last + 1 - f if clip.get('reverse') else f
             g = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}
             R, P = {}, {}
@@ -194,6 +176,8 @@ def main():
                     R[b + s] = frame(d, hinge) @ rest_frame(H[c + s] - H[b + s], W(-1, 0, 0)).transposed()
                 d = (e - k).normalized(); flat = d.copy(); flat.z = max(d.z, (.035 - e.z) / .10)    # the hand bends rather than enter the ground
                 R['hand' + s] = d.rotation_difference(flat).to_matrix() @ R['lowerarm' + s]; P['lowerarm' + s], P['hand' + s] = k, e
+            key(R, P, at)
+        def key(R, P, at):
             for b in BONES:
                 n, pa = b['name'], b['parent']; world = R[n] @ rest[n]; p = rig.pose.bones[n]
                 local = rest[n] if not pa else rest[pa].inverted() @ rest[n]
@@ -201,6 +185,20 @@ def main():
                 if n in prev and q.dot(prev[n]) < 0: q.negate()
                 prev[n] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=at)
             p = rig.pose.bones['pelvis']; p.location = rest['pelvis'].inverted() @ (P['pelvis'] - H['pelvis']); p.keyframe_insert('location', frame=at)
+        def captured(f):
+            """Body and arms as captured; the legs reach for the captured feet, set on the ground."""
+            m, move = source(f); R = {'root': Matrix.Identity(3), **{b: q.to_matrix() for b, q in m.items()}}; P = {'pelvis': H['pelvis'] + move['pelvis']}
+            for s in ('_l', '_r'):
+                hip = P['pelvis'] + R['pelvis'] @ (H['thigh' + s] - H['pelvis']); ank = H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0)))
+                k, e, hinge = limb(hip, ank, len_('thigh' + s, 'calf' + s), len_('calf' + s, 'foot' + s), R['thigh' + s] @ W(1, 0, 0))
+                for b, c, d in (('thigh', 'calf', k - hip), ('calf', 'foot', e - k)): R[b + s] = frame(d, hinge) @ rest_frame(H[c + s] - H[b + s], W(1, 0, 0)).transposed()
+            key(R, P, f)
+        if source:
+            low, feet = {}, {}
+            for f in range(1, last + 1):
+                solve(f); sc.frame_set(f); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
+                for s in ('_l', '_r'): feet[f, s] = co[sole[s]]; low[f, s] = co[sole[s], 2].min()
+            soles.update(plant(low, feet, last, True, source.stride, clip.get('grip', .25)))
         for f in range(1, last + 1):
             solve(f)
             if 'settle' not in clip: continue
@@ -210,8 +208,8 @@ def main():
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1); solve(f, lifts[f])
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'])
         if 'hit' in clip: info[name]['events'] = {'hit': clip['hit']}
-        if name == 'Run': info[name]['strideMetres'] = 1.6
-        n = 8 if name == 'Run' else 16
+        if source: info[name].update(strideMetres=round(source.stride, 3), motion=[d['credit'] for d in source.d], wbc2Frames=[]); continue
+        n = 16
         info[name]['wbc2Frames'] = [clip['wbc2'][i] for i in sorted(clip['wbc2'])] if clip['wbc2'] else [min(last, S16(k, step)) for k in range(1, n + 1)]
     rig.animation_data.action = acts['Idle']; sc.frame_start, sc.frame_end = 1, 48; sc.frame_set(1)
     json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1)

@@ -20,7 +20,7 @@ else, the standard wins.
 | 5 | High detail model (`tripo`) | Body and gear in Tripo: only the source of the detail, never in the game | `model/body` |
 | 6 | Light model (`light`) | A low poly version of the same shape | `model/light` |
 | 7 | Bake, join and rig (`blender`) | Bake the detail into the texture; one mesh with one material per gear tier; shared skeleton without fingers; walk clips in place | `rig/body` and `model/assembled` |
-| 8 | Animation (`animation`) | Idle, walk, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
+| 8 | Animation (`animation`) | Idle, two ways to move, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
 | 9 | Far versions (`unreal`) | Import; at least three versions by distance; reuse skeleton and clips | the unit in the Unreal audit, without a warning about this step |
 | 10 | Check in the game (`audit`) | Audit without warnings; the owner sees it in the game camera | a clean audit and `model/assembled` approved by the owner |
 
@@ -38,6 +38,14 @@ back that step and the ones after it.
 - Step 7: name the armature object `Armature`. With any other name Unreal adds
   it as an extra bone above `root`, the root lock holds the wrong bone, and
   the unit walks ahead and jumps back (T146).
+- Step 8, speed (rule, owner, 2026-12-23): look up `stats.speed` in
+  `content/balance/units/<unit>.json` first. One point is 50 cm/s in Unreal.
+  Every unit has at least two clips that move it (walk and run), because
+  bonuses and slopes change its speed in the game, and one of them must play
+  at 0.75 to 1.5 times its own speed at the balance speed. When none fits,
+  tell the owner and make a clip near that speed. The numbers are `movement`
+  in the standard; "Check animations" on `/production/unit-standard` checks
+  every unit in the game against the present balance (T189).
 - Step 9: write `unreal/units/<unit>.json` and follow "Light units" in
   `unreal/NOTES.md` (T177).
 - Step 10: run `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
@@ -78,6 +86,17 @@ Each unit moves through fixed **stages**. Every stage holds numbered,
 immutable **versions** (`v001`, `v002`, ...). One version per slot is
 **approved**; approving moves a pointer, it never copies or deletes files.
 A request for a new version records a note and the version it starts from.
+
+**Version codes** (owner, 2026-12-24): people read an id that says where a
+version comes from: `V`, the letter of the option, a number. `VA01` is the first
+version of option A, `VB01` of option B. The final concept goes on with the
+count of its option (`VA02`), so a code is unique among the concepts. Every
+other item (body, hammer, views, model, clips) counts for itself and keeps the
+letter: the first body of option A is `VA01`, and a body made later from option
+B is `VB01`. The Hub writes the code once, from `--from` and `--based-on`, and it
+never changes: always give `--from`. Folders and references stay `vNNN`.
+`node hub/server/art-cli.js codes <race> <unit>` lists both. Use the codes when
+talking to the owner. A version that comes from no option has no code.
 
 | Stage | Slots | Files |
 |---|---|---|
@@ -186,7 +205,10 @@ moving parts, creatures use a neutral standing pose with limbs apart.
 - Shields: face flat to the camera **plus a back view** (`gear-shield-back.png`)
   and use multi-view; from one image Tripo mirrors the front onto the back
   (pilot). Same for cloaks and anything with an inside.
-- Weapons: flat side view, straight, whole object visible.
+- Weapons: flat side view, straight, whole object visible. The image generator
+  often refuses the other sides of a weapon: render them in Blender from a plain
+  solid with the outline and materials of the front (T198,
+  `art/models/dwarves/dwarf-crossbow/crossbow_views.py`).
 
 ### RTS readability
 
@@ -223,9 +245,18 @@ notes. Put them in the version's notes.
 3. Topology for RTS: LOD0 **3–6k triangles** for infantry *(uncertain,
    tune after a scale test)*, 2–3 LODs, one 1–2K texture set.
 4. Bake the high-detail Tripo texture onto the cleaned mesh.
+   When Tripo's light body has holes or slipped textures, reduce the high model
+   instead (T203, `art/models/dwarves/dwarf-crossbow/light/make_light_body.py`).
+   Grey patches between fingers come from the normal picture: limit its slope
+   (T211, end of `art/models/dwarves/runelord/light/make_light_body.py`).
+   Joining body and gear, closing the hands and baking one texture set:
+   `tools/join_unit.py` (T212; example `art/models/dwarves/dwarf-lord/rig/`).
 5. Rig on the shared body skeleton (one skeleton per body type so
    animations are shared). Humanoids: `skeletons/humanoid.json`, built by
    `tools/humanoid_rig.py`, which also copies old clips to it (T168). Gear as separate objects parented to bones.
+   A weapon that slides in the hands or flies off gets one extra bone, `weapon_r` under `hand_r`,
+   origin at the grip, +Y to its head (T218, T219; example `art/models/dwarves/dwarf-lord/rig/free_axe.py`).
+   Not tested in Unreal yet.
 6. Animations as actions: `Idle`, `Walk`, `Attack`, `Death`, ...
    In place (no root motion) for RTS units; Tripo presets move the root
    (`pelvis` and the `ik_*` bones travel). Tripo clips also stand 1.5–2 cm

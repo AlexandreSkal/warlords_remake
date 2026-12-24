@@ -29,22 +29,36 @@ bool FRTSUnitChoiceTest::RunTest(const FString&)
 	Clips->MoveSpeed = 200.f;
 	UAnimSequence* Attack = NewObject<UAnimSequence>();
 
-	TestTrue(TEXT("stands"), Choose(*Clips, 0.f, false, nullptr).Clip == Clips->Idle);
-	const FPlay Walk = Choose(*Clips, 200.f, false, nullptr);
+	TestTrue(TEXT("stands"), Choose(*Clips, 0.f, nullptr, nullptr).Clip == Clips->Idle);
+	const FPlay Walk = Choose(*Clips, 200.f, nullptr, nullptr);
 	TestTrue(TEXT("walks"), Walk.Clip == Clips->Move && Walk.bLoop);
 	TestEqual(TEXT("at the clip's own speed"), Walk.Rate, 1.f);
-	TestEqual(TEXT("faster steps when faster"), Choose(*Clips, 300.f, true, nullptr).Rate, 1.5f);
-	TestTrue(TEXT("never in slow motion"), Choose(*Clips, 25.f, true, nullptr).Rate >= 0.5f);
-	TestTrue(TEXT("a nudge does not start a walk"), Choose(*Clips, 20.f, false, nullptr).Clip == Clips->Idle);
-	TestTrue(TEXT("slowing down does not end it yet"), Choose(*Clips, 20.f, true, nullptr).Clip == Clips->Move);
-	const FPlay Hit = Choose(*Clips, 200.f, true, Attack);
+	TestEqual(TEXT("faster steps when faster"), Choose(*Clips, 300.f, Clips->Move, nullptr).Rate, 1.5f);
+	TestTrue(TEXT("never in slow motion"), Choose(*Clips, 25.f, Clips->Move, nullptr).Rate >= 0.5f);
+	TestTrue(TEXT("a nudge does not start a walk"), Choose(*Clips, 20.f, nullptr, nullptr).Clip == Clips->Idle);
+	TestTrue(TEXT("slowing down does not end it yet"), Choose(*Clips, 20.f, Clips->Move, nullptr).Clip == Clips->Move);
+	// Two ways to move (T189): 100 and 400 meet at 200.
+	Clips->MoveSpeed = 100.f;
+	Clips->MoveFast = NewObject<UAnimSequence>();
+	Clips->MoveFastSpeed = 400.f;
+	TestTrue(TEXT("walks when slow"), Choose(*Clips, 150.f, nullptr, nullptr).Clip == Clips->Move);
+	const FPlay Run = Choose(*Clips, 300.f, nullptr, nullptr);
+	TestTrue(TEXT("runs when fast"), Run.Clip == Clips->MoveFast && Run.bLoop);
+	TestEqual(TEXT("at the speed of the run"), Run.Rate, 0.75f);
+	TestTrue(TEXT("a little faster does not end the walk"), Choose(*Clips, 210.f, Clips->Move, nullptr).Clip == Clips->Move);
+	TestTrue(TEXT("a little slower does not end the run"), Choose(*Clips, 190.f, Clips->MoveFast, nullptr).Clip == Clips->MoveFast);
+	TestTrue(TEXT("a slow run becomes a walk"), Choose(*Clips, 120.f, Clips->MoveFast, nullptr).Clip == Clips->Move);
+	TestTrue(TEXT("a runner that stops does not flicker"), Choose(*Clips, 20.f, Clips->MoveFast, nullptr).Clip == Clips->Move);
+	Clips->MoveFast = nullptr;
+	Clips->MoveSpeed = 200.f;
+	const FPlay Hit = Choose(*Clips, 200.f, Clips->Move, Attack);
 	TestTrue(TEXT("an attack comes first, once"), Hit.Clip == Attack && !Hit.bLoop);
 	TestEqual(TEXT("an attack keeps its speed"), Hit.Rate, 1.f);
 	Clips->Action = NewObject<UAnimSequence>();
-	TestTrue(TEXT("an order comes before all"), Choose(*Clips, 200.f, true, Attack).Clip == Clips->Action);
-	TestFalse(TEXT("once"), Choose(*Clips, 0.f, false, nullptr).bLoop);
+	TestTrue(TEXT("an order comes before all"), Choose(*Clips, 200.f, Clips->Move, Attack).Clip == Clips->Action);
+	TestFalse(TEXT("once"), Choose(*Clips, 0.f, nullptr, nullptr).bLoop);
 	Clips->bActionLoops = true;
-	TestTrue(TEXT("or on and on"), Choose(*Clips, 0.f, false, nullptr).bLoop);
+	TestTrue(TEXT("or on and on"), Choose(*Clips, 0.f, nullptr, nullptr).bLoop);
 	return true;
 }
 
@@ -60,7 +74,7 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 {
 	USkeletalMesh* Body = LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Warlords/DwarfRunner/SK_DwarfRunner.SK_DwarfRunner"));
 	UAnimSequence* Idle = Clip(TEXT("Idle"));
-	UAnimSequence* Walk = Clip(TEXT("Run"));
+	UAnimSequence* Walk = Clip(TEXT("Walk"));
 	UAnimSequence* Attack = Clip(TEXT("Attack"));
 	UAnimSequence* Stretch = Clip(TEXT("IdleStretch"));
 	if (!TestTrue(TEXT("Runner content"), Body && Idle && Walk && Attack && Stretch))

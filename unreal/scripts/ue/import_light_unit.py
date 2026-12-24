@@ -156,6 +156,8 @@ def inside_standard(mesh):
     over = [f"{key} {n}, the limit is {LIMITS[key]}" for key, n in has.items() if n > LIMITS[key]]
     if len(lods) < LIMITS["versions"]:
         over.append(f"{len(lods)} versions, it needs {LIMITS['versions']}")
+    over += [f"{kind} texture {size}, the limit is {limit}" for kind, size in SPEC["textures"].items()
+             if size > (limit := LIMITS["colorTexture" if kind == "color" else "otherTexture"])]
     if over:
         raise RuntimeError(f"{NAME} stays out of the game: {'; '.join(over)}")
     print(f"inside the standard: {has}")

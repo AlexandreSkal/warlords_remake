@@ -8,7 +8,8 @@ import os
 import unreal
 
 OUT = os.environ["LOOK_OUT"]
-CLASS = unreal.load_class(None, "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit.BP_DwarfRunnerUnit_C")
+NAME = os.environ.get("LOOK_UNITS", "DwarfRunner/BP_DwarfRunnerUnit")
+CLASS = unreal.load_class(None, f"/Game/Warlords/{NAME}.{NAME.split('/')[1]}_C")
 s = {"n": 0, "seen": set()}
 
 
@@ -106,8 +107,13 @@ def rig():
 
 
 def tick(_):
+    global plan
     s["n"] += 1
     try:
+        if s["n"] == 90:  # the times above are the Runner's; longer clips move what comes after them
+            clips = units()[0].get_component_by_class(unreal.RTSUnitClips)
+            die, rise = (max(round(30 * (clips.get_editor_property(c).get_play_length() - was)), 0) for c, was in (("death", 1.1), ("get_up", 1.7)))
+            plan = {n + (die if n >= 400 else 0) + (rise if n >= 411 else 0): do for n, do in plan.items()}
         if s["n"] in plan:
             plan[s["n"]]()
         elif s["n"] == max(plan) + 20:

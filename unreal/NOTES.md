@@ -457,6 +457,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - All light units share one material, `Units/M_LightUnit`.
 - `idle_extra`, `attack`, `death` and `get_up` in the unit's file name its
   other clips (T180); a unit without one simply does not play it.
+- `move` and `move_fast` name the walk and the run (T189). The game plays the
+  one whose own speed is nearest to the unit's, and keeps it up to 10% past
+  the middle so that it does not flicker. `gpu_units.py` measures both speeds;
+  the audit records them for the speed rule of the Hub.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
@@ -481,7 +485,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `Action` on `RTSUnitClips`, which any game code may do.
 - A standing unit plays `idle_extra` once every 5 to 15 seconds.
 - The camera presets moved from the keys 1 and 2 to 9 and 0.
-- Check: `LOOK_CHECK=check_test_keys.py scripts/capture_look.sh <dir>`.
+- Check: `LOOK_CHECK=check_test_keys.py scripts/capture_look.sh <dir>`;
+  `LOOK_UNITS=DwarfInfantry/BP_DwarfInfantryUnit` picks another unit (T185).
 - Only units inside `content/art/unit-standard.json` enter the game (owner):
   `import_light_unit.py` refuses the others and a Hub test reads the audit.
 - `scripts/ue/retire_units.py` takes a unit out of the maps and the project.
@@ -526,3 +531,55 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   - Distance fields are off for them: one tree took over 5 minutes.
 - `LOOK_CHECK=look_trees.py` with `LOOK_TREES="Name:scale ..."` stands up to six
   trees in a row for a picture.
+- `Content/` is not in git: after a merge the other checkout also needs
+  `Content/Warlords/Trees` and the rebuilt map, or it shows the old woods.
+
+## A richer model up close (test, T186, 2026-12-23)
+
+Owner (2026-12-23): common units keep only the light model; the high detail
+model up close is for heroes. Not in the game yet.
+
+- Captures: `captures/t186-close-light-vs-high.jpg` (light left, high right),
+  at the closest zoom the player has (6 m of ground across the screen).
+- How: the high detail Tripo model, reduced from 2 million to 80,000
+  triangles, takes the skeleton weights of the light one, so it plays the same
+  clips. It becomes the nearest version (LOD0) of the mesh and the light model
+  the next one (`import_lod`), so Unreal switches by distance, also for units
+  drawn on the GPU.
+- What changes to the eye: ears, beard and hair edges, round sleeves and boots.
+  The textures are 2048 in both.
+- Frame time with 20 units: no difference larger than the noise of a shared
+  machine (both between 7 and 14 ms). About 45 MB more on disk per unit.
+- For real use: allow it in the unit standard (80,000 triangles is over the
+  limit of 6,000), one material instead of three, and clean the blue paint on
+  the neck, which the light model already had fixed.
+- `set_forced_lod` does nothing on units drawn on the GPU.
+- Scripts, blend and film: `~/Projects/warlords-media/tests/t186-close-up/`.
+
+## Buildings: the Dwarf Citadel (T199, 2026-12-24)
+
+`BP_Citadel` is a thin Blueprint of `ARTSBuilding` (C++, `RTSBuilding.h`). One
+number, `Progress`, drives it: 0 is empty ground, 1 the finished house, and it
+can stop anywhere. While it grows it shows the mesh of the building site, whose
+material moves every piece by that number; finished, it shows the light mesh
+with its three versions by distance. Rebuild:
+
+1. `blender -b --python-exit-code 1 --python scripts/blender/export_citadel.py --
+   <folder with citadel_{color,normal,orm,glow}.png> WarlordsSpike/SourceArt/Citadel`.
+   The pictures come from `art/models/dwarves/citadel/paint.py`.
+2. `B=scripts/ue/build_terrain_look.py; scripts/headless.sh
+   scripts/ue/import_building.py "$B --citadel" "$B --nav" "$B --nav-build" "$B --save"`.
+   It refuses a building over the limits of `content/art/building-standard.json`
+   or without simple shapes for units to walk round.
+3. `LOOK_CHECK=check_building.py LOOK_PART=walk|stages|film
+   scripts/capture_look.sh <out-dir> "" <frames>`.
+
+- In Play, key **3** builds it again; pressed during the work it stops or goes on.
+- The path of a piece travels in its vertices: UV1 start and end, UV2 and UV3
+  where it comes from and for how long, colour alpha its kind (dome, crane wheel,
+  load, rope). The rules are those of `art/models/dwarves/citadel/works.py`.
+- Fire, the flicker of the windows and the chimney smoke are in the materials.
+- Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
+- Never copy `Intermediate/Build` from another checkout: its paths point there,
+  so the build updates the other checkout and leaves yours old.
+- No builders yet: they come with the light model of the Dwarven Smith.

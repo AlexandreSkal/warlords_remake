@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Play L_TerrainLook from the T178 worktree and say if the woods and shadows are right
+owner_action: Play L_TerrainLook in the primary checkout and say if the woods and shadows are right
 ---
 
 ## Goal
@@ -46,6 +46,12 @@ the camera goes from the bottom to the top of the map.
   downloaded (pine, beech saplings, cherry), 204 placed. The woods themselves did not
   change. `check_move.py` passes again. Frame time with another editor open:
   14.2 ms at the start view, 13.3 ms at the lake, 14.7 ms wide.
+
+- 2026-12-24: the owner missed the woods in the game: this branch had never
+  been merged and the Citadel (T199) went to main on the old map. Merged with
+  main and the map rebuilt with both. 10 of 10 tests; `check_move.py` (now 60 s,
+  the infantry is slower), `check_test_keys.py` and `check_building.py` pass;
+  the nearest tree is 16 m from the middle of the Citadel.
 
 ## Review
 

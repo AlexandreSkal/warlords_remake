@@ -227,6 +227,8 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 `/production/unit-standard`, **Art flow** in the menu (T153, T155), shows the
 ten art steps every unit follows and what each unit in Unreal misses (`content/art/unit-standard.json` against
 `unreal-units.json`); Home and the art pages repeat the warning.
+"Check animations" on it compares the clips that move each unit with its present
+balance speed (T189; `movement` in the standard).
 
 Art marked as a building (`art-cli.js set <race> <id> --kind building`, T173) follows
 the eight steps of `content/art/building-standard.json` and has no Rig section. A slot can
@@ -291,6 +293,11 @@ shown. Unit pages link to it from the Art pipeline panel.
   made from in other slots; `basedOn` is the earlier version in its own. The
   server refuses missing sources and loops, and a deleted version hands its
   origins to what was made from it. Uploads take `from=` (repeatable).
+- Version codes (T194): `code` on a version (`VA02`) is the id people read; pages
+  show it instead of `vNNN` when there is one. `server/version-codes.js` gives it
+  on every write of a slot, `art-cli.js codes <race> <unit>` fills old manifests.
+  Addresses, folders and the API keep `vNNN`. The rule is in
+  `art/pipeline/README.md`, section 1.
 - Views cards show every picture. Views and Model list each concept item, with
   "Not made yet." when it has nothing there. `concept/character` and
   `concept/option-<x>` show the whole unit, so they get no such place.

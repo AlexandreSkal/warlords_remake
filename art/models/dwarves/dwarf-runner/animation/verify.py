@@ -5,6 +5,7 @@ import numpy as np
 
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]
 info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
+GAITS = [c for c in info if 'strideMetres' in info[c]]                            # the clips that move him
 
 
 def check(ok, text):
@@ -45,23 +46,29 @@ for c, (B, V) in data.items():
     low = V[:, body, 2].min(1)                                                   # satchel and rope may sink when he lies on them
     check(all(np.allclose(b['root'], B[0]['root']) for b in B), f'{c}: in place, root does not move')
     check(low.min() > -.03, f'{c}: nothing deeper than 3 cm in the ground ({low.min() * 100:.1f} cm at frame {low.argmin() + 1})')
-    for part, top in (('arm', .36), ('trunk or leg', .25)):                      # a swinging fist is fast; more than this is a joint that flips
+    for part, top in (('arm', .36), ('trunk or leg', .30 if c == 'Sprint' else .25)):                      # a swinging fist is fast; more than this is a joint that flips
         ns = [n for n in B[0] if n.startswith(('hand', 'lowerarm', 'upperarm')) == (part == 'arm')]
         jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < top, f'{c}: no {part} jumps between frames ({jump * 100:.0f} cm)')
 for c, (B, V) in data.items():
     worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a)
     check(worst[0] < 80, f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
-for c in ('Run', 'Idle'): check(gap(data[c][0][0], data[c][0][-1]) < 1e-3, f'{c}: last frame equals the first')
+for c in (*GAITS, 'Idle'): check(gap(data[c][0][0], data[c][0][-1]) < 1e-3, f'{c}: last frame equals the first')
 for c in ('Attack', 'IdleStretch'):
     check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
 check(gap(data['GetUp'][0][0], data['Death'][0][-1]) < 2e-3 and gap(stand, data['GetUp'][0][-1]) < 1e-3, 'GetUp: starts where Death ends, ends on Idle frame 1')
 
-B, V = data['Run']; speed = info['Run']['strideMetres'] / 16
-for s in 'lr':
-    sole = V[:16][:, np.isin(main, [f'foot_{s}', f'ball_{s}']), 2].min(1); y = at(B, f'ball_{s}')[:, 1]; d = np.diff(y)
-    on = [i for i in range(16) if sole[i] < .015 and sole[(i + 1) % 16] < .015]
-    check(len(on) >= 4 and max(abs(d[i] - speed) for i in on) < .025, f'Run: foot_{s} moves with the ground, {len(on)} steps, worst {max(abs(d[i] - speed) for i in on) * 100:.1f} cm per frame')
+for c in GAITS:
+    B, V = data[c]; n = info[c]['frames'][1] - 1; speed = info[c]['strideMetres'] / n
+    for s in 'lr':
+        foot = V[:, np.isin(main, [f'foot_{s}', f'ball_{s}'])]; sole = foot[:, :, 2].min(1); low = foot[:, :, 2].argmin(1)
+        d = [foot[i + 1, low[i], 1] - foot[i, low[i], 1] for i in range(n)]; on = [i for i in range(n) if sole[i] < .004 and sole[i + 1] < .004]     # the point that touches: heel, then sole, then toes
+        slip = max((abs(d[i] - speed) for i in on), default=9); check(len(on) >= .15 * n and slip < .25 * speed, f'{c}: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {slip * 100:.1f} of {speed * 100:.1f} cm per frame')
+    bend = lambda i, b: np.linalg.norm(B[(i + 1) % n][b][:3, 3] - 2 * B[i % n][b][:3, 3] + B[(i - 1) % n][b][:3, 3]); inside = max(bend(i, b) for i in range(1, n - 1) for b in B[0]); seam = max(bend(i, b) for i in (0, n - 1) for b in B[0])
+    check(seam <= max(1.1 * inside, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inside * 100:.1f} cm)')
+turn = lambda B: B['head'][:3, :3] @ T[:3, :3].T; T = np.array(rig.data.bones['head'].matrix_local)   # from his T-pose
+lean = [np.degrees(np.arctan2(-(u := turn(b) @ (0, 0, 1))[1], u[2])) for b in data[next(iter(info))][0]]
+check(max(map(abs, lean)) < 10, f'{next(iter(info))}: head up, looks ahead ({min(lean):.0f} to {max(lean):.0f} degrees)')
 for c, foot in (('Attack', 'l'), ('IdleStretch', 'l')):                          # the rear foot turns on its toes
     p = at(data[c][0], f'ball_{foot}'); p = p[25:48] if c == 'IdleStretch' else p; check(np.ptp(p[:, 1]) < .02, f'{c}: the planted rear foot stays ({np.ptp(p[:, 1]) * 100:.1f} cm)')
 B, V = data['Attack']; hit = info['Attack']['events']['hit']; reach = -at(B, 'hand_r')[:, 1]

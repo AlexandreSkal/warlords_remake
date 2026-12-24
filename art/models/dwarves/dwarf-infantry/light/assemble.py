@@ -1,9 +1,11 @@
-"""Join the light body, hat, axe and shield in one mesh with one texture and the shared skeleton (T168).
+"""Join the light body, axe and shield in one mesh with one texture and the shared skeleton (T168).
 
-blender -b -P assemble.py -- <dir with body-closed.blend, *-light.glb> <out dir>
+blender -b -P assemble.py -- <dir with body-closed.blend, *-light.glb> <out dir> [hat]
 
-Dwarf in metres, facing -Y, T-pose. The gear is fixed in the mesh: hat on
-head, axe on hand_r, shield on lowerarm_l. There are no finger bones, so both
+He wears no hat (owner, T197); with `hat` the old sheepskin hat comes back.
+
+Dwarf in metres, facing -Y, T-pose. The gear is fixed in the mesh: axe on
+hand_r, shield on lowerarm_l. There are no finger bones, so both
 hands are closed here. Writes dwarf-infantry-t1.blend.
 """
 import json, math, os, sys
@@ -20,6 +22,7 @@ from humanoid_rig import build_armature, BONES
 
 HEIGHT = 1.40                      # without the hat; provisional (T145)
 AXE, SHIELD, HAT = .50, .62, .244  # parts of the height
+BARE = 'hat' not in sys.argv[sys.argv.index('--') + 3:]
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'body-closed.blend'))
 body = next(o for o in bpy.data.objects if o.type == 'MESH')
 P = np.array([body.matrix_world @ v.co for v in body.data.vertices]); K = HEIGHT / np.ptp(P[:, 2]); Z0 = P[:, 2].min()
@@ -122,30 +125,41 @@ put(shield, [Vector((shift_x - b * s, -(c - mid) * s + .006 * K, need + a * s)) 
 
 # --- hat: over the brows; what it hides of the head goes away ------------------------------------------------------
 # It sits tilted back, so that the forehead and the eyes stay free. Work happens in the hat's own frame.
-TILT, WIDE, TALL = 12, .87, .90
-hat, p = load('hat'); s = HAT * HEIGHT * .98; c = (p.min(0) + p.max(0)) / 2
-seat = Vector((0, -.015 * K, .922 * HEIGHT)); R = Matrix.Rotation(math.radians(-TILT), 3, 'X'); Ri = R.transposed()
-own = [Vector((b * s * WIDE, -a * s * WIDE, d * s * TALL)) for a, b, d in zip(p[:, 0] - c[0], p[:, 1] - c[1], p[:, 2] - p[:, 2].min())]
-tree = BVHTree.FromPolygons(own, [tuple(f.vertices) for f in hat.data.polygons]); put(hat, [R @ v + seat for v in own])
-bm = bmesh.new(); bm.from_mesh(body.data); n = sum(len(f.verts) - 2 for f in bm.faces); CUT = .010
-near = [v for v in bm.verts if v.co.z > .8 * HEIGHT and math.hypot(v.co.x, v.co.y) < .3]; near = list({g for v in near for g in [v, *v.link_edges, *v.link_faces]})
-bmesh.ops.bisect_plane(bm, geom=near, plane_co=R @ Vector((0, 0, CUT)) + seat, plane_no=R @ Vector((0, 0, 1)), dist=1e-5, clear_outer=True)
-tucked = 0
-for v in bm.verts:                                                      # a clean edge just inside the brim; the face below it keeps its shape
-    d = Ri @ (v.co - seat)
-    if d.z < CUT - .001 or math.hypot(d.x, d.y) > .3: continue
-    flat = Vector((d.x, d.y, 0)); h = tree.ray_cast(Vector((0, 0, d.z)) + flat.normalized() * .6, -flat.normalized())
-    lim = math.hypot(h[0].x, h[0].y) - .006 if h[0] else 9
-    if flat.length > lim: v.co = R @ (flat.normalized() * lim + Vector((0, 0, d.z))) + seat; tucked += 1
-hidden = n - sum(len(f.verts) - 2 for f in bm.faces); bm.to_mesh(body.data); bm.free()
-print('tucked under the hat', tucked, 'hidden triangles removed', hidden)
+hat = None
+if BARE:                                                                 # strands that stand up from the crown lie down among their neighbours
+    bm = bmesh.new(); bm.from_mesh(body.data); bm.normal_update(); laid = 0
+    for _ in range(3):
+        for v in bm.verts:
+            if v.co.z < .90 * HEIGHT or not v.link_edges: continue
+            mid = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges)
+            if v.co.z - mid.z > .012: v.co = mid; laid += 1
+    bm.to_mesh(body.data); bm.free(); body.data.update(); print('strands laid down', laid)
+else:
+    TILT, WIDE, TALL = 12, .87, .90
+    hat, p = load('hat'); s = HAT * HEIGHT * .98; c = (p.min(0) + p.max(0)) / 2
+    seat = Vector((0, -.015 * K, .922 * HEIGHT)); R = Matrix.Rotation(math.radians(-TILT), 3, 'X'); Ri = R.transposed()
+    own = [Vector((b * s * WIDE, -a * s * WIDE, d * s * TALL)) for a, b, d in zip(p[:, 0] - c[0], p[:, 1] - c[1], p[:, 2] - p[:, 2].min())]
+    tree = BVHTree.FromPolygons(own, [tuple(f.vertices) for f in hat.data.polygons]); put(hat, [R @ v + seat for v in own])
+    bm = bmesh.new(); bm.from_mesh(body.data); n = sum(len(f.verts) - 2 for f in bm.faces); CUT = .010
+    near = [v for v in bm.verts if v.co.z > .8 * HEIGHT and math.hypot(v.co.x, v.co.y) < .3]; near = list({g for v in near for g in [v, *v.link_edges, *v.link_faces]})
+    bmesh.ops.bisect_plane(bm, geom=near, plane_co=R @ Vector((0, 0, CUT)) + seat, plane_no=R @ Vector((0, 0, 1)), dist=1e-5, clear_outer=True)
+    tucked = 0
+    for v in bm.verts:                                                      # a clean edge just inside the brim; the face below it keeps its shape
+        d = Ri @ (v.co - seat)
+        if d.z < CUT - .001 or math.hypot(d.x, d.y) > .3: continue
+        flat = Vector((d.x, d.y, 0)); h = tree.ray_cast(Vector((0, 0, d.z)) + flat.normalized() * .6, -flat.normalized())
+        lim = math.hypot(h[0].x, h[0].y) - .006 if h[0] else 9
+        if flat.length > lim: v.co = R @ (flat.normalized() * lim + Vector((0, 0, d.z))) + seat; tucked += 1
+    hidden = n - sum(len(f.verts) - 2 for f in bm.faces); bm.to_mesh(body.data); bm.free()
+    print('tucked under the hat', tucked, 'hidden triangles removed', hidden)
 
 # --- one mesh, one UV layout, one material --------------------------------------------------------------------------
 for o, bone in ((body, None), (hat, 'head'), (axe, 'hand_r'), (shield, 'lowerarm_l')):
+    if not o: continue
     o.data.uv_layers[0].name = 'source'; part = o.data.attributes.new('part', 'INT', 'POINT')
     for d in part.data: d.value = {None: 0, 'head': 1, 'hand_r': 2, 'lowerarm_l': 3}[bone]
 bpy.ops.object.select_all(action='DESELECT')
-for o in (hat, axe, shield, body): o.select_set(True)
+for o in filter(None, (hat, axe, shield, body)): o.select_set(True)
 bpy.context.view_layer.objects.active = body; bpy.ops.object.join(); me = body.data; body.name = me.name = 'SK_DwarfInfantry_T1'
 atlas = me.uv_layers.new(name='atlas'); me.uv_layers.active = atlas; atlas.active_render = True
 face = [p.index for p in me.polygons if me.attributes['part'].data[p.vertices[0]].value == 0 and p.center.z > .76 * HEIGHT and p.center.y < -.055 and abs(p.center.x) < .10]

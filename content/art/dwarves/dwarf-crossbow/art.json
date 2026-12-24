@@ -7,9 +7,17 @@
   "unitId": "admx",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
+      "approved": "v003",
+      "status": "approved",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T02:36:39.607Z",
+          "note": "Set by Claude (T188): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v002",
+          "closedBy": "v003"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -71,8 +79,1415 @@
             "result": "pass",
             "reason": "team colour flat and strong, crossbow fully separate from the body, identity kept; a faint blue halo at the belt edge is harmless"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:08:22.298Z",
+          "author": "claude",
+          "note": "Approved option B (Caçador da Montanha) from the front, hands empty, natural proportions, plain boots of the Infantry, rough sheepskin; the crossbow is seen in the game picture",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1885109,
+              "sha256": "2baa9ccf2062c636a1aac9703dc37abcf4b0910b6a158fdd09ee17b31edfa855"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2639567,
+              "sha256": "5c1ad2ddc0942cbbcc671f245029d55b2336ecc9c6fb4499661fb809b2af806e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-b v001 sheet and in-game",
+              "dwarf-infantry character v005"
+            ],
+            "prompt": "[Second passes and game picture shortened]\nMaster concept for a 3D game model. Image 1 is the approved dwarf crossbowman \"Mountain Hunter\" in three views: redraw exactly this man: lean, hard, weathered face, about 55, scars, long iron-grey beard tied once near its end with a cord, long grey hair, wide-brimmed soft floppy battered felt hat in the team blue, thick sleeveless coat of pale undyed sheepskin with the wool outside, open at the front, to mid thigh, charcoal wool shirt with long sleeves, wide leather belt with aged brass buckle, sheathed hunting knife on the belt at the RIGHT side of the picture, one broad leather strap running from the shoulder at the right side of the picture down to the hip at the left side, big round leather quiver on his back whose rim and thick pale-feathered bolts show above the shoulder at the RIGHT side of the picture, dark brown leather trousers, undyed wool leg wraps.\nImage 2 is the approved Dwarf Infantry of the same people and is the standard for BODY PROPORTIONS, stance, framing and SURFACE of the materials: about 5.2 heads tall, same shoulder width, same leg length, natural arms and hands. Match its photographed film-costume realism. Do not copy its hat, cloak, coat, mail or face.\n\nCHANGES from image 1:\n- NO CROSSBOW. Both hands are EMPTY, relaxed, half open, natural size.\n- Less squat: head and hat crown no bigger, legs as long as in image 2.\n- Boots become the plain worn muddy leather boots of image 2, NO laces.\n- The hat brim is wide but lifted enough in front that both eyes and the brow are clearly visible. The hat is one thick old felt, worn greyed medium blue (#2F5FA8), faded on top, sweat stained, a few real tears at the edge; no mottled brown pattern all over.\n- The sheepskin is matted heavy wool in big clumps, dirty at the hem, with leather visible at the cut edges, not neat repeated curls. The leather is thick old hide with broad creases and scuffs, no fine crackle pattern. The shirt is plain heavy woven wool with irregular folds.\n- The bolts are few (about eight), thick, with short broad feathers, easy to model.\n- Only the hat is blue. No emblem, no runes, no letters, no metal armour.\n\nSTRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and symmetrical, head level, looking at the camera, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap between arms and coat. Figure fills 85 percent of the frame height, clear margin on all sides. Plain pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Grown-up and serious, not cartoonish, not clean, not a toy.\n\nSECOND PASS (edit): coat as a real old matted sheepskin, greyer #8B7D66, muddy hem, no braids or repeated curls; hat level and symmetrical, plain worn felt, no brown blotches.\n\nIN-GAME (two edits of the option-b in-game): same scene; the six crossbowmen redrawn as this man with the option-b crossbow, coat as in the front; bolts short and thin, feathers at the rear.",
+            "settings": "front drawn at 1254 px, enlarged to 2048 and set to the height of the Infantry"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option B, same height as the Infantry. The hat hides the top of the head, and a little fine texture is left on the shirt. In the game picture he is still a little squat and the beard is hardly seen"
+          },
+          "sources": [
+            "concept/option-b@v001"
+          ],
+          "code": "VB02"
         }
       ]
+    },
+    "concept/option-b": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:35:20.701Z",
+          "author": "claude",
+          "note": "Option B, the Mountain Hunter: wide blue felt hat, pale sheepskin coat, big quiver on the back, no metal armour",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2033184,
+              "sha256": "f035fb54816bb6f7c30130df084a8f3f4cd7e057ee10274ff1d993c4e47ae34e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2790404,
+              "sha256": "bdaabe9bc1186632462cd09b463ce0dcb16121e13a70c90c04695f4ff7e8918a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADMX",
+              "dwarf-runner character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarf CROSSBOWMAN, the ranged soldier: stands behind the infantry and shoots heavy bolts. He carries ONE heavy crossbow with a thick wooden stock and a thick dark iron bow, a thick string, correctly built, about 70 cm long, and a clearly visible quiver of thick bolts. No shield on the arm, no axe, no sword. He must be told apart from the infantry and the runner at a glance from above.\n\nTHIS OPTION: \"Mountain Hunter\". A poacher turned soldier, no metal armour at all. About 55, lean weathered face, long iron-grey beard tied once with a cord. A wide-brimmed soft felt hat, floppy and battered, entirely in the worn team blue: from above a big blue disc, his clear mark and the only blue on him. A thick sleeveless coat of pale undyed sheepskin, wool outside, to mid thigh, open over a charcoal wool shirt with long sleeves; wide leather belt with a hunting knife. A large round leather quiver slung across the back, thick bolts with pale feathers sticking out over his left shoulder. Leather trousers, high wool leg wraps, plain boots.\n\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and crossbow in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, crossbow held low in his right hand, pointing down and outwards, clear of the legs, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle: about seven of these exact crossbowmen in a loose line on the left, some aiming with the stock at the shoulder and shooting to the right, one spanning his crossbow with a foot on the ground, a few bolts in the air. In front of them two Dwarf Infantry (image 1, axe and shield) hold back five skeleton warriors coming from the right, some hit by bolts; one Dwarf Runner (image 3) runs behind the line. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Easiest to spot from above: blue disc on a pale body, unlike the Infantry and the Runner. The hat is the only blue, so it is small from the side. Boots are laced; the approved units have plain ones"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Caçador da Montanha"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:35:20.818Z",
+          "author": "claude",
+          "note": "Option C, the Siege Arbalester: iron skullcap, quilted coat, blue scarf, tall blue pavise on the back, crossbow with a winding crank",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2123410,
+              "sha256": "caf23801a67e21ea6acae390d6346d2fe4af07479dd033a64699785020471b2d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3118377,
+              "sha256": "fd0b9deb4006f66cb4c61c4888b9ee699ff3f2afd8f5105757f50a603ded5354"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADMX",
+              "dwarf-runner character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarf CROSSBOWMAN, the ranged soldier: stands behind the infantry and shoots heavy bolts. He carries ONE heavy crossbow with a thick wooden stock and a thick dark iron bow, a thick string, correctly built, about 70 cm long, and a clearly visible quiver of thick bolts. No shield on the arm, no axe, no sword. He must be told apart from the infantry and the runner at a glance from above.\n\nTHIS OPTION: \"Siege Arbalester\". The heavy veteran who shoots from behind his own wall. About 45, black beard cropped to a hand's length, scar over one eye. A close round iron skullcap with a mail curtain over the neck and ears. Long thick quilted coat of dirty charcoal cloth to the knees with one dark iron plate on the chest and leather straps crossing it. On his back he carries a tall narrow rectangular pavise of thick planks with an iron rim, from the top of the head to the knees, painted in chipped team blue with a large black anvil: from above and behind a blue wall on legs, his clear mark. In front the team blue is a broad thick wool scarf wrapped round the neck and falling over the chest to the belt. The crossbow is the biggest of the army: very thick iron bow and an iron winding crank at the butt. Wide leather bolt case on the right side of the belt. Heavy boots, leather knee pads. In PICTURE 2 two of them have planted the pavise on the ground and shoot from behind it.\n\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and crossbow in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, crossbow held low in his right hand, pointing down and outwards, clear of the legs, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle: about seven of these exact crossbowmen in a loose line on the left, some aiming with the stock at the shoulder and shooting to the right, one spanning his crossbow with a foot on the ground, a few bolts in the air. In front of them two Dwarf Infantry (image 1, axe and shield) hold back five skeleton warriors coming from the right, some hit by bolts; one Dwarf Runner (image 3) runs behind the line. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Strong and different idea, but in the battle the blue shield with the anvil makes him easy to mix up with the Infantry. Heaviest gear for the triangle limit"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Besteiro de Cerco"
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:36:39.491Z",
+          "author": "claude",
+          "note": "Option A, the Iron Hat: closest to WBC2; wide riveted iron hat, copper beard, blue tabard with the anvil over mail, box quiver on the hip",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2209805,
+              "sha256": "8ebd57bd2673aa2355d7927e14aba922253a26bde68baa721d3680e182f63d4b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2649388,
+              "sha256": "ce129272acdff1d44f0bdab587aa930728a442b7b72f48abc2f9ee5cdf98fa7f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADMX",
+              "dwarf-runner character v002 in-game",
+              "in-game.png: edit of the option-b v001 in-game with the option-a sheet"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarf CROSSBOWMAN, the ranged soldier: stands behind the infantry and shoots heavy bolts. He carries ONE heavy crossbow with a thick wooden stock and a thick dark iron bow, a thick string, correctly built, about 70 cm long, and a clearly visible quiver of thick bolts. No shield on the arm, no axe, no sword. He must be told apart from the infantry and the runner at a glance from above.\n\nTHIS OPTION: \"Iron Hat\". Closest to the old unit. About 40, thick copper-red beard in two short braids with iron rings. A very wide round iron kettle hat with a sloping brim, dark rusty riveted plates: from above a big dark iron disc, his clear mark. Short mail shirt to mid thigh, sleeves to the elbow, over charcoal wool. The team colour is one big heavy wool tabard, as wide as the chest, front and back, hanging from the shoulders to the knees with frayed hem, belted, black anvil on the chest. Wooden, iron-bound box quiver with thick bolts on the left hip. Leather bracers, charcoal trousers, wool leg wraps, plain boots.\n\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and crossbow in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, crossbow held low in his right hand, pointing down and outwards, clear of the legs, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle: about seven of these exact crossbowmen in a loose line on the left, some aiming with the stock at the shoulder and shooting to the right, one spanning his crossbow with a foot on the ground, a few bolts in the air. In front of them two Dwarf Infantry (image 1, axe and shield) hold back five skeleton warriors coming from the right, some hit by bolts; one Dwarf Runner (image 3) runs behind the line. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Closest to the old unit and the most blue. From the game camera the iron hat reads like a straw cone: make it flatter and darker in the final concept. A little squat, about 4.5 heads"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Chapéu de Ferro"
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:25.625Z",
+          "author": "claude",
+          "note": "T-pose without hat, quiver or crossbow; the quiver strap and the knife stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1597501,
+              "sha256": "ceef71041d6d4da8707964c2c5c9e353af188243048babab9783e80f9093935f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v003",
+              "dwarf-runner concept/body v001 (pose only)"
+            ],
+            "prompt": "Save body-tpose-front.png. Body for a 3D model. The exact man of reference 1, in the T-POSE of reference 2 (reference 2 gives ONLY the pose, framing and surface realism, not the clothes, body or face). Same lean weathered scarred face, long iron-grey beard tied once near its end with a cord, long grey hair, same proportions (about 5.2 heads tall), thick sleeveless coat of matted greyish sheepskin with the wool outside, open at the front, to mid thigh with muddy hem, charcoal wool shirt with long sleeves to the wrist, wide leather belt with aged brass buckle, sheathed hunting knife on the belt at the RIGHT side of the picture, dark brown leather trousers, undyed wool leg wraps, plain worn muddy boots without laces. KEEP the one broad leather strap that runs over the coat from the shoulder at the RIGHT side of the picture down to the hip at the LEFT side. CHANGES: NO HAT: it is a separate model. Head bare: long grey hair, thin and flat, close to the skull on top with a high weathered forehead, falling behind the shoulders, so a hat fits over it; both ears partly covered by hair. NO QUIVER and NO BOLTS: separate model, nothing shows behind the shoulder. No crossbow. The shirt is plain heavy charcoal wool with broad irregular folds, the trousers and strap plain old leather: no crackle, no wormy fine pattern, no scales. Arms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The coat ends at the shoulders and leaves the sleeves free. Clear gap between arms and torso and between the legs, feet shoulder width apart, both boots fully visible. STRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. Plain pure white background, no shadow, no text, one figure, soft neutral even light, hard film realism, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man, empty hands, clear gaps at armpits and legs. Head without the hat is ours: thin grey hair, high forehead. A little fine texture on boots and leg wraps"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:25.774Z",
+          "author": "claude",
+          "note": "Blue felt hat, alone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hat.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1136111,
+              "sha256": "a36df4da938662ec9328f43c1e2fc8874e2313d8e65317f8fd211226d2d83f56"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v003",
+              "option-b v001 sheet"
+            ],
+            "prompt": "Save gear-hat.png. Object for a 3D model: only the hat of the man in reference 1, alone, empty, no head, face, hair or beard. A wide-brimmed soft battered hat of one thick old felt, worn greyed medium blue (#2F5FA8), faded on top, sweat stained, soft rounded crown with one or two big dents, very wide brim that droops a little at both sides and is lifted slightly in front, one small tear at the brim edge at the left side of the picture. Same shape, colour and proportions of crown and brim as in reference 1; reference 2 shows the same hat from above and behind (ignore its brown blotches). The brim is drawn thick, like 1.5 cm felt. Few big shapes, no fine crackle or wormy pattern, no brown pattern, no band, no buckle, no feather. STRICT FRONT VIEW, camera at the height of the brim, orthographic look, level, not three-quarter, so the brim is seen nearly edge-on and only a little of the dark blue underside shows. The hat fills 85 percent of the frame width. Plain pure white background, no shadow, no text, soft even light, realistic film costume prop.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, thick brim, no brown blotches. Blue a little lighter than on the character"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-b@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "concept/quiver": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:25.896Z",
+          "author": "claude",
+          "note": "Round leather quiver with eight bolts, alone, without the strap",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-quiver.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1439770,
+              "sha256": "31ab44576ebb850ba20a310d25478b4f8a14c310d14e941c5c2f7d59c14f8c00"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v003",
+              "option-b v001 sheet"
+            ],
+            "prompt": "Save gear-quiver.png. Object for a 3D model: only the big round leather quiver with its crossbow bolts that the man in the references wears on his back (reference 2, right figure, shows its outer side), alone, no person, no strap. Standing exactly VERTICAL. A plain thick cylinder of old dark brown leather, slightly narrower at the bottom, about 2.6 times as tall as wide, a thick folded leather rim band at the top, a thick band at the bottom, one simple seam of big stitches down the middle of the front. Eight thick short bolts stand in it close together with their feathered ends up, showing about one quarter of the total height; broad short pale feathers touching each other, so they form one compact bunch with no thin gaps; all bolts about the same height and nearly vertical. Few big shapes, thick parts, broad creases and scuffs, no fine crackle pattern. STRICT FRONT VIEW, seen perfectly straight on, orthographic, upright, the opening of the quiver not visible from above. The object fills 86 percent of the frame height. Plain pure white background, no shadow, no text, soft even light, realistic worn material.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compact bunch without thin gaps; tidier than on the character"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-b@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "concept/crossbow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:26.003Z",
+          "author": "claude",
+          "note": "Crossbow of option B seen from above: the top of the stock is the front",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-crossbow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1062260,
+              "sha256": "bf652b7294ac50e7feaa8767a4a1a403651da89d9c8f990533d3bda5e578c049"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-b v001 sheet"
+            ],
+            "prompt": "Save gear-crossbow.png. Prop for a fantasy strategy game 3D model: only the crossbow that the dwarf in the reference holds, alone, no person, no hand, no bolt. Same design: a heavy plain dark wooden stock, a thick dark iron bow, a riveted iron plate where the bow meets the stock, an iron foot stirrup at the front end, a thick hemp string. VIEW: seen exactly from ABOVE, flat like a plan drawing: the top face of the stock faces the camera. The stock is exactly VERTICAL in the picture, the shoulder butt at the bottom, the bow and the stirrup at the TOP. The bow is a wide shallow arc, exactly symmetrical left and right, its two tips bending down towards the butt; the string is at rest, a straight horizontal thick rope from tip to tip, crossing over the stock. On the stock: a straight groove for the bolt and one simple round iron nut behind the string. Stock about 1.25 times as long as the bow is wide; the butt a little wider than the middle. All parts drawn thick and simple: string as thick as a finger, stirrup as a thick bar. Few big shapes, worn wood with a few broad scratches, dull dark iron, no fine crackle pattern, no engraving. Orthographic look, no perspective, whole object in the frame, height fills 88 percent of the frame. Plain pure white background, no shadow, no text, soft even light, realistic.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Correctly built and symmetrical, thick string and stirrup"
+          },
+          "sources": [
+            "concept/option-b@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:26.111Z",
+          "author": "claude",
+          "note": "Crossbowman from four sides, no hat or loose gear; left and right are both drawn because knife and strap differ",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1597501,
+              "sha256": "ceef71041d6d4da8707964c2c5c9e353af188243048babab9783e80f9093935f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1068169,
+              "sha256": "36ffbb75ea1087d891e8c762df10ee8e96cf1ac10219b4185df8e5ed25ba8de2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1608802,
+              "sha256": "494579500829dfecad7984cfc5b2b175e0996db8137237fdb1b8566f843bfd57"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1041135,
+              "sha256": "176d2c76858d195a060b291f59359f406b2fbec0ff115653551a5a423eaa69bb"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-runner views/body v001 (camera only)",
+              "option-b v001 sheet (back)"
+            ],
+            "prompt": "Save left.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bare head with long flat grey hair, long grey beard tied near its end with a cord, thick sleeveless matted greyish sheepskin coat to mid thigh with muddy hem, charcoal wool shirt with long sleeves, brown leather trousers, undyed wool leg wraps, plain muddy boots without laces; same colours, materials and light. Reference 2 shows ONLY the camera direction and pose, not the design. No hat, no quiver, no bolts, no weapon in the hands. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle or wormy pattern on cloth or leather. View from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the charcoal sleeve around it; the other arm is hidden. Beard and nose in profile, belly slightly forward, legs together in profile, both boots pointing left. On this side the SHEATHED HUNTING KNIFE of reference 1 hangs over the coat at belt height, near the front edge of the coat (left part of the body in the picture), handle up. The broad leather strap goes over the top of this shoulder, close to the neck, and is only seen there, short, partly hidden by hair and arm; no strap at the hip on this side. The belt is under the coat and not visible at the side. | Save right.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bare head with long flat grey hair, long grey beard tied near its end with a cord, thick sleeveless matted greyish sheepskin coat to mid thigh with muddy hem, charcoal wool shirt with long sleeves, brown leather trousers, undyed wool leg wraps, plain muddy boots without laces; same colours, materials and light. Reference 2 shows ONLY the camera direction and pose, not the design. No hat, no quiver, no bolts, no weapon in the hands. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle or wormy pattern on cloth or leather. View from HIS RIGHT side: he faces the RIGHT edge of the image in exact profile, his right arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the charcoal sleeve around it; the other arm is hidden. Beard and nose in profile, belly slightly forward, legs together in profile, both boots pointing right. NO KNIFE on this side. The broad leather strap comes down from the chest at the right of the picture, wraps around this hip over the coat a little above belt height, and rises again towards the back at the left of the picture: a shallow U under the arm. No strap on the top of this shoulder. The belt is under the coat and not visible at the side. | Save back.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bare head with long flat grey hair, long grey ",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale; hands of the back view from a second drawing, without thumbs"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same height, coat hem, belt height and strap line in all four; knife only on his left. Back coat is a little cleaner at the hem"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:26.613Z",
+          "author": "claude",
+          "note": "Hat from four sides; the tear is on his right side",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1136111,
+              "sha256": "a36df4da938662ec9328f43c1e2fc8874e2313d8e65317f8fd211226d2d83f56"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1317422,
+              "sha256": "9bf3dd08b0d6203625e10d64689ccfb70cf6ee0d2e1b89c21de0dae4dd1c86cd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1371745,
+              "sha256": "ac028dd18f1117078a405556c553677856fe9d7eeb3d91d39e2342abe101c283"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1331775,
+              "sha256": "09669a86d450e0e5cc6a3a8f180d692a15e1b9cc63bb4db1c1dcbf28cc77a0d9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/helmet v001"
+            ],
+            "prompt": "Save left.png. The empty blue felt hat of reference 1 (its front) seen exactly from its LEFT SIDE, strict profile, not three-quarter: the front of the hat points to the LEFT edge of the image. The brim runs all around, equally wide in front and behind; at the left it is lifted slightly, at the middle, over the ear, it dips lowest towards the camera, at the right (the nape) it droops a little. Same crown height, soft dents, brim thickness and total height in the frame as reference 1; the crown is a little longer front to back. No tear on this side. The brim is seen nearly edge-on. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | Save back.png. The empty blue felt hat of reference 1 (its front) seen exactly from BEHIND, strict back view. Same outline, width, crown height and brim thickness as reference 1, mirrored; the brim droops a little lower at the nape so the underside is not visible. The one small tear at the brim edge is now at the RIGHT side of the picture. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | Save right.png. Edit of reference 1, a blue felt hat seen from its right side, its front pointing to the RIGHT edge of the image: keep it exactly as it is, same outline, size, position, folds, colours and light. ONLY ONE change: add the one small tear of reference 2 at the brim edge, here in the lower middle of the brim, a little to the right of the centre, seen from the side: a short ragged notch about as tall as the brim is thick times two, with a few pale loose threads. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale; right is the left one mirrored, tear added"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same crown, brim width and blue; the brim falls a little lower at the nape"
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "views/quiver": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:27.117Z",
+          "author": "claude",
+          "note": "Quiver from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1439770,
+              "sha256": "31ab44576ebb850ba20a310d25478b4f8a14c310d14e941c5c2f7d59c14f8c00"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1440953,
+              "sha256": "6effda3b6e7a426bdc53971b3f8ab1f9da6ebc36363b60919af8a34f22c55f05"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1469990,
+              "sha256": "2c60bb21548d0a6323566070710e4cfaaf630ee4d037b3ed17200bb2819ffbb6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519987,
+              "sha256": "c49fb51d78419bcdf0505d158f66c40deef31268664d66fe2d62e214417e92c9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/quiver v001"
+            ],
+            "prompt": "Save left.png. The ROUND, cylindrical leather quiver of reference 1 (its front) seen exactly from its LEFT SIDE. It is a true cylinder, so it has the same width, height, rim band and bottom band as in reference 1, rounded shading towards both edges. The stitched seam of the front is now seen edge-on at the far LEFT outline as a few small bumps; the visible leather is plain. At the far RIGHT outline two short thick leather loops, one under the rim and one low, stick out slightly: they carry the quiver on the back. The eight bolts with pale broad feathers stand in the same round compact bunch, same height. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | Save back.png. The ROUND, cylindrical leather quiver of reference 1 (its front) seen exactly from BEHIND, the side that lies on the man's back. Same outline, width, height, rim band, bottom band and the same compact bunch of eight bolts with pale broad feathers. No stitched seam: plain old leather, with two short wide thick leather loops riveted flat on the centre, one under the rim and one low. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline from every side, as a round quiver must be; two loops at the back for the strap"
+          },
+          "sources": [
+            "concept/quiver@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "views/crossbow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:27.590Z",
+          "author": "claude",
+          "note": "Crossbow from four sides: front is the top, back is the underside with the trigger; right mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1062260,
+              "sha256": "bf652b7294ac50e7feaa8767a4a1a403651da89d9c8f990533d3bda5e578c049"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 593363,
+              "sha256": "23b441d831702db2e7ebd7d966aef6a7c26074151976a050511d93158c60e6fd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 815869,
+              "sha256": "0d771cacbca3c52cb5be4be61b1240c1088df7e0bd9565191b8bdc75a41eb22b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 594891,
+              "sha256": "f857122b5c404753c13395fd94cc681058dd42907bff49dc5a0d8214ee4e5297"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-crossbow/crossbow_views.py",
+            "source": "outline, wood and iron of concept/crossbow v001",
+            "settings": "The image generator refused these sides, as it did for the axe. Plain solid, orthographic; drawing template only, not a game model"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline and heights as the front. Stock depth, butt and trigger are our guess; the surface is plainer and greyer than the front, so take the texture from the front"
+          },
+          "sources": [
+            "concept/crossbow@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:20.739Z",
+          "author": "claude",
+          "note": "Crossbowman in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2012279,
+              "sha256": "22b8f896ece1cd7b9f52604c554b874076d322a330a022ded3b83b8253428ed2"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1363921,
+              "sha256": "ca0d8d5f53dbdeaaf916d0dda1c8f15206cba9810d66e3bdf171cedcdcd50d0b"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33269916,
+              "sha256": "8c0edc97c1960529901b8c6553494a4834baa11445fdc9d21d2559979036e75e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-56b4-7c2c-bebc-75d48e8c145c",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "998k triangles; matches the four views, fingers apart, knife, strap and beard right. The wool came out darker than the views and the forehead has shiny spots; both corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:20.980Z",
+          "author": "claude",
+          "note": "Felt hat in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1748674,
+              "sha256": "95ef12e113a57157b2b0c2209290842aaee60540381685d5ea94899776a8b9d8"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 487560,
+              "sha256": "0155e0556dd9c4b2d7119eb2b64d5c403487109e817eb234cca8bf8f475babfb"
+            },
+            {
+              "name": "helmet-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19864644,
+              "sha256": "65a7a4ee5275dd5786e61bc51ea4cf83c13a7b361e8ae9f426cf620b8e844b8c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-6dff-774e-9d6e-dd4336a24713",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "500k triangles; hollow inside, brim and tear right. A second small tear at the side, and much bluer than the approved picture; the colour is corrected in the light model"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/quiver": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:21.195Z",
+          "author": "claude",
+          "note": "Quiver with bolts in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "quiver-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2042025,
+              "sha256": "7b765b897fdb48c30a97432686125dece9685bfe6fa122d04d3bc26aefd9e13f"
+            },
+            {
+              "name": "quiver-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 521431,
+              "sha256": "e0c139fced61c10c899fa2f373918bb230ca1e8010cb66a625315492bdba6b9f"
+            },
+            {
+              "name": "quiver-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17851444,
+              "sha256": "ab14a07929ff29b6c151f0697fe4124bf6d9e90b53c6d754619104310af94f8f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-7aca-744a-9434-c77211c8ce05",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; stitching, bands and strap loops right. The bolts stand in a ring with an empty middle; filled in the light model"
+          },
+          "sources": [
+            "views/quiver@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/crossbow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:21.413Z",
+          "author": "claude",
+          "note": "Crossbow in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "crossbow-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1668524,
+              "sha256": "24747f6168697ab628d18133f51d9c65d6a8f4d1697d91f657024dc01cffde5d"
+            },
+            {
+              "name": "crossbow-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 702642,
+              "sha256": "71a7bb24d13b680f2f3f269e0b25d7e70f32bba12f8e1f4c5d7bdec49b65f8c2"
+            },
+            {
+              "name": "crossbow-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17706544,
+              "sha256": "fd5714f352b27a9abd4244dcd93f0039410412b6183bbc7da1be6d54b6f07428"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-85dc-77d2-a311-21ce21cb83c8",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "481k triangles; bow, string, stirrup, nut and trigger all right and apart"
+          },
+          "sources": [
+            "views/crossbow@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:21.636Z",
+          "author": "claude",
+          "note": "Light crossbowman with hat, quiver and crossbow, 5,855 triangles (T203); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2022273,
+              "sha256": "102079d3e7b5933f6bc43d301a53e6870d8fce7427750edcd36b71d8127e212c"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2848234,
+              "sha256": "2c0977f178b1a8edbb2f69b550e2fd771a85b869320e8cd991f34fc85e44241d"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 120344,
+              "sha256": "16e38b6dcd94db8351e95f301dc8f74f3ee018b829e2ea7621e6d808ef897ce5"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30442640,
+              "sha256": "8586178d4e9ee158af107a3b71c18e086cb79d2c31a62efd78af5207146d1e7d"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18593928,
+              "sha256": "32fd3ef2b83a8aa8ca700030e31c78e442f42fd395bde18481e11a8b7328f462"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3517336,
+              "sha256": "0bae407db5ae968253ebd60e67f3e6cfd2139ebdf7cb8808ec3a008589370925"
+            },
+            {
+              "name": "quiver-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4231044,
+              "sha256": "6de84412c8664b5025fa7b99e2eaabf2ccd6490071f31cf605ca904855bcf270"
+            },
+            {
+              "name": "crossbow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4100452,
+              "sha256": "903590b7607595641f99345c78108153a6b552f38a96596b366e4fd4506a1a85"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 17973520,
+              "sha256": "cdef136833c5eac6e2ac4c80aaf0b042e281e328d88f539c3750c383437d9157"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/light: make_light_body.py, make_light_gear.py, make_set.py; body 2048 px, gear 1024 px. Tripo Smart Low Poly P2 (01a2a62c-4747-7661-80e3-62cac11021b4) tried for the body and rejected: holes and slipped textures"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; not joined or rigged yet, gear only placed near its final spot"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/quiver@v001",
+            "model/crossbow@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:15:38.404Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,978 triangles: hat on, quiver against the back, crossbow in the right hand (T207)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4407853,
+              "sha256": "60277e490521266a8a4d870407963d7dd2140497e24fc07d7a2075456db3d0c7"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7484835,
+              "sha256": "54c23c184686a9d52ac23d2c71de08f187fc588e7cc5a5bcfe467a3c0784bd57"
+            },
+            {
+              "name": "crossbow-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12584024,
+              "sha256": "5d124abaa9fd7fc9a79d359b4a5a7c12e2be665a93a19e04e63a7032da1f58b4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The stock is slimmer where the hand closes round it (7.6 to 4.8 cm)"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:15:38.579Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested carrying, ready, aiming, reloading and in a long stride (T207)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1167207,
+              "sha256": "5eaa3a961b64a94568ec905c6c4f91a1ee03e29aef679e1d388b44b2af932a9c"
+            },
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2910787,
+              "sha256": "1498d816a8782e81ba59615005623dfbffb6ae4d0e7a2072609786102f1f91d3"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 47383,
+              "sha256": "222cd02fe6ce1b8ce7a48240c65e6aa5dad436a0068f6248b9b81e3153ee0cba"
+            },
+            {
+              "name": "dwarf-crossbow.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12740140,
+              "sha256": "a310954bf1e00e11b1552c3197f3365171550675e26bc8f305304ff64cb22b9a"
+            },
+            {
+              "name": "SK_DwarfCrossbow.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11056684,
+              "sha256": "6b632dae6b5bf8b1b53608ae361e0d85011d6c256acf267f299695e3b0321449"
+            },
+            {
+              "name": "dwarf-crossbow.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12231841,
+              "sha256": "aad98406ff0af5177af88a4b6f31c6f4229c71300aaf09e1a71e4b611b9f6f7c"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 733,
+              "sha256": "1224c2008ab27d69abb4f55fb6a8a99b523190ee18e8c88d88a7759fa793ad52"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation; the wrists bend a lot when reloading"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:17:59.615Z",
+          "author": "claude",
+          "note": "Walk after WBC2: crossbow at the hip in one hand, left arm swings. 77 cm/s, for when he is slowed (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 589413,
+              "sha256": "96e1fa6084211853e3c726714f1aa0f07287a3f88b5790d7d7726b258a26766a"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 507092,
+              "sha256": "5e2f505141453cf7fe1dc4acccd5e8606e8e9332c5d55a26605eb7f1cae4ff12"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1241812,
+              "sha256": "ca6258e990536c4d792d1d8fa82c66598c73b6ad48170fce4032ad5175b3c0fd"
+            },
+            {
+              "name": "A_DwarfCrossbow_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205228,
+              "sha256": "f37e4557cc7382ad1f4753fed2658f11eba6d207c02bdeed39fda4e7daa68cf9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script, motion capture",
+            "references": [
+              "100STYLE Heavyset_FW",
+              "100STYLE SwingShoulders_FW"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:17:59.818Z",
+          "author": "claude",
+          "note": "Run at his balance speed, 200 cm/s, crossbow at the hip. Same captured motion as the Dwarf Infantry, head level (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558411,
+              "sha256": "5052367f9280bb59140600a2668cce6480e1db68b2242dedc046cf6b600b3079"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 535741,
+              "sha256": "891d38d90ca195ab516a62ea9b2ebf5c19c85ca35f705f394b099348ff045c4f"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1238636,
+              "sha256": "ad9073967c4dec32f895ccd2eb8c7ebd9567dd79eb951d2d618fb3b5c6a94539"
+            },
+            {
+              "name": "A_DwarfCrossbow_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "3451516bd6d6911d8edf58cc7e6caf5aa512f587ea9ad64dabfbc99176407663"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script, motion capture",
+            "references": [
+              "100STYLE Angry_FR",
+              "100STYLE SwingShoulders_FR"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.017Z",
+          "author": "claude",
+          "note": "Standing and breathing, crossbow hanging in the right hand as in WBC2; 56-frame loop (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 481225,
+              "sha256": "8766a98e983ecdfabaea1cbbf90719b87785c6b36ba59afaabc8e94820f1253a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 198221,
+              "sha256": "a6ae9c823a1acd28cfe83f1475e96836462a0300388940466d4a85b51d018d90"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1249200,
+              "sha256": "8ccec870e6f2084d55ca2c54618073455099d345a7affca740b216aa0c1d5f83"
+            },
+            {
+              "name": "A_DwarfCrossbow_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 255084,
+              "sha256": "2c7bada635039ed43523badeb6f9efdc246c9e0146950bcc997a3e6c6dfd62a6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.240Z",
+          "author": "claude",
+          "note": "Swings the crossbow up, aims with both hands, shoots on frame 17 of 42, kick, lowers it with a loading gesture (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 535032,
+              "sha256": "7e5cc855bf7dbcb7028b1a0c9b7b564e7db9c14e4d469663b5afba4a159982b2"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 573805,
+              "sha256": "a444b6f23a94abe5def49814d63ce842161c2c46f412f902f77c460b8bf29574"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1187791,
+              "sha256": "119d8d272b0cc983c5d622882b49feeae8810e2c9af88c0a13c79bf62f231d43"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1246572,
+              "sha256": "59e9e2b982a0d60bdecb5ee0246e337dffced045aa069b6b0233c142faf3ac78"
+            },
+            {
+              "name": "A_DwarfCrossbow_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 229036,
+              "sha256": "5a067313f6e0059e08e89de18dd38c976bcf82608e410baa85279b0cfdd02671"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/idle-inspect": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.514Z",
+          "author": "claude",
+          "note": "Now and then he sights into the air and looks the crossbow over, after WBC2 sheet a (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleInspect-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 497344,
+              "sha256": "04542cb23723e8f2ae10ac95a16a97e854acd639f675c6e4d4e2e0e7d06bf6c6"
+            },
+            {
+              "name": "IdleInspect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 483125,
+              "sha256": "a1345f3b25f1f836c0c044fd52f339f76794794d9ed88fbd7ed48fe49cbb458d"
+            },
+            {
+              "name": "IdleInspect-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 959293,
+              "sha256": "4e68560eebc3a85f39a77c58eb31fae371a50d554b6e2393a73a18fc9b5f4a11"
+            },
+            {
+              "name": "IdleInspect.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1254376,
+              "sha256": "236e351f30cb50d51550e096c8044842d863bcc8077b522ab01fc1531cc7d4c1"
+            },
+            {
+              "name": "A_DwarfCrossbow_IdleInspect.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272188,
+              "sha256": "53bf082bb6e5f1fa0456a38025335b989bd6398c00d8daab772b6efc76924a5b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.763Z",
+          "author": "claude",
+          "note": "Struck, arms fly up, knees, falls on his face; the crossbow stays in his hand (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 352136,
+              "sha256": "bd3b8d912aca648d65d5f4b7cc77c39f8734345c61097fbd33bfa2067065b65b"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 606347,
+              "sha256": "5dba43d29124195eaac7a28ea544e7c2472fd9f3f2b02dfb62f8833407f65b81"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1013392,
+              "sha256": "e45c96c2daec8bcbd3f349f77d1031e244ee3955a02f97a8979303bda1ca2e72"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1246992,
+              "sha256": "68519c01097b125f918b008596b10a0338f0f330932dfd4096062db1c56cc7e2"
+            },
+            {
+              "name": "A_DwarfCrossbow_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 222604,
+              "sha256": "fc26deb18e9a0cb2698531e91e72dbc2f17aa876ed90b28340be8cbb01eae63d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T03:03:15.617Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T03:10:32.136Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "gear": {
+      "done": "2026-12-24T03:46:12.275Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "views": {
+      "done": "2026-12-24T03:46:12.328Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "tripo": {
+      "done": "2026-12-24T04:05:45.249Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "light": {
+      "done": "2026-12-24T04:05:45.304Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "blender": {
+      "done": "2026-12-24T11:11:14.751Z",
+      "by": "owner",
+      "concept": "v003"
     }
   }
 }

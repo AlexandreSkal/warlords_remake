@@ -1,7 +1,7 @@
 ---
 id: T183
 title: Dwarf Citadel level 1 in 3D, with its construction stages and animation
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T183-citadel-3d
@@ -11,10 +11,10 @@ scope: [art/models/dwarves/citadel/**, art/concepts/dwarves/citadel/**, content/
 validation: [manual]
 critics: []
 max_attempts: 2
-attempts: 0
+attempts: 2
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the light model, the two stages and the construction film in the Hub; approve or say what to change.
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -33,11 +33,54 @@ refazer os lados dos estágios e começar o 3D".
 
 - [x] `art/models/dwarves/citadel/verify.py` passes.
 - [x] Models, stages and film are in the Hub with honest verdicts.
-- [ ] Owner approves.
+- [x] Owner approves.
 
-Not in this task: Unreal (step 8), banners and barrels, work clips for dwarves.
+Not in this task: Unreal (step 8), work clips for dwarves.
 
-## Implementer report
+## Owner review 3 (2026-12-24): approved, with one correction
+
+"quem faz a construção são os Smith ... altera a imagem desse anão que está
+ajudando. E aí sim está aprovado, pode ir para Unreal."
+
+Done: Dwarven Smiths in `animation/construction` v006 and in the pictures of the
+stages v003, with clips of building work (`smiths.py`). Recorded as approved with
+the correction, as the owner said. The Smiths are a stand-in made from the
+approved concept until the unit has its own model. Unreal goes on in T199.
+
+## Owner review 2 (2026-12-23): much better, fewer torches
+
+Take out the three fires on the roof and leave only the chimney, the barrels and
+the trapdoor; take out the two torches by the door and the two on the towers.
+Only the two at the back stay.
+
+Done: `model/light` v003 and `animation/construction` v005, in review. The two
+crates on the roof went too. 11,632 triangles, building mesh 31,162. Stages 1 and
+2 never had torches, so v002 stays.
+
+## Owner review 1 (2026-12-23): changes
+
+The central tower looks flattened, like a cylinder: open it at the base. Two
+kinds of texture show above the windows. Bricks look superficial: use a more
+realistic texture, War for Westeros as the reference. More care and detail:
+torches, something that makes sense on the roof, light from the windows; make it
+more alive and more connected to its surroundings.
+
+## Implementer report 2
+
+- `model/light`, `model/stage-1`, `model/stage-2` v002 and
+  `animation/construction` v004, in review.
+- Body is a cone (5.4 m to 3.4 m radius), still 14 m wide. Walls rebuilt brick
+  by brick from a CC0 scan; each course closes its own circle, so no seam.
+- New: six wall torches, lit windows and slits, roof with three braziers, forge
+  chimney, trapdoor, crates and barrels; beam ends, steps, banners, barrels,
+  stones and grass at the foot.
+- `verify.py`: 15 checks pass, with new ones for the cone, closed courses and
+  the tones. No independent reviewer ran.
+- Known flaws: flames do not move and the chimney has no smoke (particles, in
+  Unreal); domes still fly without the crane; no work clips for the dwarves;
+  the building mesh has 32,614 triangles.
+
+## Implementer report 1
 
 - `model/body`, `model/light`, `model/stage-1`, `model/stage-2` v001 and
   `animation/construction` v003, all in review. How it is made and the counts:

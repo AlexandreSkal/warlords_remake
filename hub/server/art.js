@@ -15,6 +15,7 @@ import { preview } from './previews.js';
 import { loadRaceStyle } from './race-style.js';
 import { forever, notModified, revalidate, statTag } from './send.js';
 import { loadStandards } from './unit-standard.js';
+import { assignCodes, codeGroup, codePattern } from './version-codes.js';
 
 export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
@@ -109,6 +110,7 @@ export function validateArt(art) {
       Object.entries(art.steps).some(([id, mark]) => !idPattern.test(id) || typeof mark?.done !== 'string' || typeof mark.by !== 'string' ||
         (mark.concept !== null && !versionPattern.test(mark.concept ?? ''))))) errors.push('steps must hold done, by and concept');
   if (!art.slots || typeof art.slots !== 'object' || Array.isArray(art.slots)) return [...errors, 'slots must be an object'];
+  const codes = new Set();
   for (const [key, slot] of Object.entries(art.slots)) {
     const [stage, name, extra] = key.split('/');
     if (!stages.includes(stage) || !idPattern.test(name ?? '') || extra !== undefined) errors.push(key + ': unknown stage or slot name');
@@ -132,6 +134,12 @@ export function validateArt(art) {
       if (version?.sources !== undefined && (!Array.isArray(version.sources) ||
           version.sources.some(source => !stages.includes(sourcePattern.exec(source)?.[1])))) {
         errors.push(key + ' ' + version.id + ': invalid sources');
+      }
+      if (version?.code !== undefined) {
+        const code = codeGroup(key) + ' ' + version.code;
+        if (!codePattern.test(version.code)) errors.push(key + ' ' + version.id + ': invalid code');
+        else if (codes.has(code)) errors.push(key + ' ' + version.id + ': code ' + version.code + ' is used twice');
+        codes.add(code);
       }
       if (version?.verdict && !verdicts.includes(version.verdict.result)) errors.push(key + ' ' + version.id + ': invalid verdict');
     }
@@ -323,6 +331,7 @@ async function updateSlot(content, input, change) {
     const slot = art.slots[key] ?? { approved: null, status: 'wip', requests: [], versions: [] };
     await change(slot, { directory, art });
     art.slots[key] = slot;
+    assignCodes(art);
     await writeJson(directory, manifestName, art);
     return art;
   });
@@ -401,6 +410,17 @@ export async function addFile({ content, media }, input) {
       slot.status = 'review';
       for (const request of slot.requests) if (!request.closedBy) request.closedBy = target.id;
     }
+  });
+}
+
+// Gives the codes that are missing in a manifest written before T194.
+export async function codeVersions(content, { race, unit }) {
+  return serialized(async () => {
+    const art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    const given = assignCodes(art);
+    if (given) await writeJson(await unitDirectory(content, race, unit), manifestName, art);
+    return { art, given };
   });
 }
 

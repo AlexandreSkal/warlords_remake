@@ -107,8 +107,11 @@ test('the Unreal steps read the audit', async t => {
   assert.deepEqual(await missing(), ['Not in the Unreal audit', 'Not in the Unreal audit']);
   const light = {
     blueprint, name: 'BP_DwarfInfantryUnit', meshes: 4, materials: 1, bones: 30,
-    topBone: 'root', triangles: 5000, farVertices: 300, instanced: true, versions: 3, movingClips: [],
+    topBone: 'root', triangles: 5000, farVertices: 300, instanced: true, colorTexture: 2048, otherTexture: 1024, versions: 3, movingClips: [],
+    walkSpeed: 200, gaits: [{ clip: 'Walk', speed: 77 }, { clip: 'Jog', speed: 193 }],
   };
+  await mkdir(join(content, 'balance/units'), { recursive: true });
+  await writeFile(join(content, 'balance/units/dwarf-infantry.json'), JSON.stringify({ stats: { speed: 4 } }));
   const audit = data => writeFile(join(content, 'art/unreal-units.json'), JSON.stringify({ audited: '2026-12-23T00:00:00Z', units: [data] }));
   await audit(light);
   assert.deepEqual(await missing(), [undefined, 'The Unreal audit still has 1 warning']);

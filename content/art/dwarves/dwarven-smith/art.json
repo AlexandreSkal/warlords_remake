@@ -7,15 +7,15 @@
   "unitId": "adbx",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "retake",
+      "approved": "v003",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T01:41:04.420Z",
           "note": "Set by Claude (T181): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
           "from": "v002",
-          "closedBy": null
+          "closedBy": "v003"
         }
       ],
       "versions": [
@@ -77,13 +77,62 @@
             "result": "soft_fail",
             "reason": "Matches the preview, including a second blue region at the waist beyond the shoulder cape."
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T02:34:35.080Z",
+          "author": "claude",
+          "note": "Approved option A (Mestre da Forja) from the front, hands empty, natural arms, plain boots of the Infantry, no crackle on the leather; in the game picture the hammer has a shorter haft",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1743209,
+              "sha256": "3c607a3314d580089b8f9f4ec8bfaa35bcfa99ad61a234cfacbbea4b1343da23"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2849241,
+              "sha256": "620a0db91d546fa682a09171d5689182d021c10c4cd359b55d63248933435626"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005",
+              "dwarf-runner character v002 (in-game picture)"
+            ],
+            "prompt": "[Game picture prompt shortened]\nMaster concept for a 3D game model. Image 1 is the approved dwarf smith in three views: redraw exactly this man: same hard weathered face, about 45, copper-red full beard with two short braids closed by plain iron rings, close-fitting soot-black leather cap with old round brass goggles pushed up on the brow, blue heavy wool shirt with sleeves rolled above the elbow, long dark brown leather apron from chest to knee with wide shoulder straps riveted with iron, two iron corner plates at the hem, wide belt with aged brass buckle, short leather bracers, charcoal trousers, undyed wool leg wraps.\nImage 2 is the approved Dwarf Infantry of the same people and is the standard for the BODY PROPORTIONS, stance, framing and SURFACE of the materials: about 5.2 heads tall, same shoulder width, same leg length, natural arms. Match its photographed film-costume realism. Do not copy its hat, cloak, coat, mail or face.\n\nCHANGES from image 1:\n- NO HAMMER. Both hands are EMPTY, relaxed, half open, natural size. No tongs visible.\n- Natural strong forearms of a real working man, not a bodybuilder.\n- Boots become the plain worn muddy leather boots of image 2, no laces.\n- Image 1 has a fine wormy crackle over the leather and cloth: remove it completely. The apron is one thick old hide with broad creases, soot and scorch marks, large calm areas, scuffed edge; the cap is plain black leather in a few sewn panels; the shirt is real heavy woven wool with irregular folds, sweat, soot and fading, a few real tears, frayed cuffs, in a worn greyed medium blue (#2F5FA8), faded on the shoulders. Trousers are plain dull charcoal wool. Dirt and wear come from stains, scuffs, mud and folds, never from a pattern.\n- Nothing else is blue. No emblem, no runes, no letters.\n\nSTRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and symmetrical, head level, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap between arms and apron. Figure fills 85 percent of the frame height, clear margin on all sides. Plain pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Grown-up and serious, not cartoonish, not clean, not a toy.\n\nIN-GAME: In-game view of a real-time strategy game. Image 1 is the previous version of this scene: keep its camera (pitched 38 degrees down), unit scale, muddy ground, low sun, long shadows, the half-built round brick house with tidy timber scaffold, the brick and timber stock, and the placing of the figures. One SHORT one-handed sledgehammer each, haft about 45 cm; X straps and tongs seen from behind; same height and proportions as Infantry and Runner.",
+            "settings": "front drawn at 1254 px, enlarged to 2048 and set to the height of the Infantry"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, same height and proportions as the Infantry. A little fine texture is left on the blue shirt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "concept/option-a": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
-      "requests": [],
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T02:36:24.236Z",
+          "note": "mude o martelo na mao dele, coloque dois como e no modelo original do wbc2, e de cabo menor",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -122,7 +171,44 @@
           "verdict": {
             "result": "pass",
             "reason": "Right clan and role. From above the blue shirt is near the Runner and the brown apron near the Infantry coat; cap and hammer tell him apart. Hammer haft longer than asked, fine crackle on the leather"
-          }
+          },
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:42:06.504Z",
+          "author": "claude",
+          "note": "Two short hammers, one in each hand, with the block head and peg of the WBC2 hammer; haft much shorter. Everything else as v001",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1929509,
+              "sha256": "a5862c85860717dee8531ce114a34f0e25a080be84232e7d7a102399c558cb97"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2438599,
+              "sha256": "470f466770f234e74299318d0907949ea29908a1b205ee616f754e2e2de3c8c2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "WBC2 portrait ADBX and close-up of its hammer"
+            ],
+            "prompt": "[Shortened] SHEET, pass 1: \n- Remove the long sledgehammer everywhere, also the haft that ran up along his forearm.\n- He now holds TWO identical short one-handed hammers, one in EACH hand, in all three views (six hammers in total). Head: the plain rectangular iron block of image 3, redrawn realistically: dark worn iron, lightly chamfered edges, brighter rubbed edges, small round rust-brown peg end in the middle of the side. About as big as his fist and a half, heavy and easy to read from above.\n- Haft: dark brown worn wood, VERY SHORT: the whole hammer is about 35 cm long, on a man of 1.40 m, about the length from his elbow to his knuckles. The hand grips the lower half; only a small stub of the haft shows behind the fist. Nothing reaches the elbow.\n- Arms hang as before, both fists closed around the hafts, hammer heads forward and down beside the thighs, clear of the apron and of the legs, never touching the ground. Natural fists with the right number of fingers.\n\n\nSHEET, pass 2 (heads crosswise): The iron block is now mounted lengthwise on the handle, which is a drawing mistake. Draw ordinary blacksmith's hammers: a clear T shape, the long side of the rectangular iron block set CROSSWISE at 90 degrees to the wooden handle, the handle fitted through the middle of the block, with its small rust-brown wooden end visible. Same dark worn iron and same block size. The handle stays dark and very short: about a hand's width between fist and block, a small stub behind the fist, about 35 cm in total. In the two front views the block is seen from its long side, so the T shape is clear at a glance. The tools hang clear of the apron and legs. One in each hand, in all three views.\n\nIN-GAME: of the six smiths (leather cap with goggles, blue shirt, brown apron): each long sledgehammer becomes TWO short one-handed hammers, plain rectangular dark iron head set CROSSWISE on the haft (a clear T shape, haft through the middle of the head), very short dark wooden haft, about 35 cm in total on a man of 1.40 m.\n- The three smiths building the wall and the two fighting the skeletons hold one hammer in EACH hand: one raised or striking, the other low and ready, both clearly visible.\n- The smith carrying the timber beam keeps the beam; his two hammers hang from his belt, one on each hip, no hammer in his hands.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Six clear T-shaped hammers, same man and cameras as v001. The fine crackle on shirt and leather is a little stronger than in v001; the final concept removes it"
+          },
+          "code": "VA03"
         }
       ],
       "title": "Mestre da Forja"
@@ -169,7 +255,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Easiest of the three to spot in the game: only unit with a blue head and a pale apron. Blue brighter and cleaner than the race colour and crackle on the cloth, to fix in the final concept"
-          }
+          },
+          "code": "VB01"
         }
       ],
       "title": "Pedreiro"
@@ -216,10 +303,1198 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "Strong outline from behind, but the arms are too muscular for the race style, the blue is low and partly hidden, and the pack turns into a soft bag in the battle picture and costs triangles"
-          }
+          },
+          "code": "VC01"
         }
       ],
       "title": "Construtor de Campo"
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.334Z",
+          "author": "claude",
+          "note": "T-pose of the Smith without cap, hammers and tongs; the blue shirt lost the fine texture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1466006,
+              "sha256": "6ce033af32201d15273aa6620ab73b56cf9f655189f20f9affa73d065a576a0d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003",
+              "dwarf-runner body v001 (pose only)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE of image 2 (image 2 gives ONLY the pose and framing, not the clothes, body or face). Same face, copper-red beard with two braids and plain iron rings, same body proportions, worn blue wool shirt (#2F5FA8, greyed) with sleeves rolled above the elbow and the same tears, long dark brown leather apron from chest to knee with wide riveted shoulder straps and two iron corner plates at the hem, wide belt with aged brass buckle, short leather bracers, charcoal trousers, wool leg wraps, plain worn boots.\nONE change: NO CAP and NO GOGGLES, they are a separate model. Head bare: short copper-red hair, flat and close to the skull on top so a tight cap fits over it, a little longer over the ears as in image 1.\nArms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty, no hammer, no tongs. Natural strong arms. The rolled sleeves end above the elbow. Clear gap between arms and torso; the apron hangs straight; feet shoulder width apart, both boots fully visible.\nMaterials: the shirt is real heavy woven wool with irregular folds, soot and fading; image 1 still has a fine wormy texture on the blue: remove it completely. The apron is one thick old hide with broad creases and scorch marks. NO crackle, vein or scale pattern anywhere. Hard film realism, not smooth like a cartoon, not a toy.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. Plain pure white background, no shadow, no text, one figure, soft neutral even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man, clear gaps, empty hands, clean materials"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/hammer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.405Z",
+          "author": "claude",
+          "note": "The short hammer of the two-hammer version, one model for both hands",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hammer.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1114977,
+              "sha256": "da9b88471bcc1a9be9a358b19a3893def33c160a641b933dd9de12a1a4c72fdf"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v002 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the short one-handed blacksmith's hammer that the dwarf of image 1 holds in each hand (both are the same; draw only ONE). About 35 cm long in all. Head: a plain heavy rectangular block of dark worn iron, set crosswise on the haft as a clear T, lightly chamfered edges, rubbed brighter at the edges and on both striking faces, small dents; the end of the wooden haft shows as a round rust-brown peg in the middle of the long side facing the camera, as in image 1. The block is about 18 cm long and 8 cm high. Haft: very short, thick (about 4 cm), dark brown worn wood, slightly oval, polished by the hand, going straight down from the middle of the block.\nThe hammer stands upright: block horizontal on top, haft vertical below, symmetrical, seen from its long side, camera at the middle of the hammer. It fills 80 percent of the frame height. No hand, no strap, no runes. Alone in the frame, strict front view, orthographic look, not three-quarter. Plain pure white background, no shadow, no text, soft neutral even light. Photographed film costume prop with real worn materials: wear comes from stains, scuffs and dents, NO crackle, scale or vein pattern. Not ornate, not shiny, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Clear T shape, thick short haft, peg as in WBC2"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-a@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/cap": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.466Z",
+          "author": "claude",
+          "note": "Leather cap with the goggles, a separate piece like the hat of the Infantry",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-cap.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2537365,
+              "sha256": "6d1126fef01b1cfb77f373d341062aa5f890d9356ae2cc49b5860ac2eb551fb8"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003",
+              "option-a v001 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the headgear of the dwarf of image 1, alone and empty: no head, face, hair or beard. A close-fitting soot-black leather cap of a few sewn panels with one plain seam over the middle, low on the brow, small ear edges, a leather strap around it, and old round goggles pushed up on the brow: aged brass rims, dark dusty glass, thick and simple. Image 2 shows the same cap from above and from behind: a small iron buckle at the back closes the strap. The opening at the bottom is level.\nCamera at cap height, symmetrical, the cap fills 78 percent of the frame width. Alone in the frame, strict front view, orthographic look, not three-quarter. Plain pure white background, no shadow, no text, soft neutral even light. Photographed film costume prop with real worn materials: wear comes from stains, scuffs and dents, NO crackle, scale or vein pattern. Not ornate, not shiny, not a toy.\n| pass 2: Image 1 is the front of a leather cap with goggles for a 3D model. Keep its design, seams, strap, goggles, materials, wear, width and framing exactly. ONE change: the camera is exactly level with the cap, so the lower edge is one nearly straight horizontal line and the INSIDE of the cap is NOT visible, no dark opening, as in image 2, the back of the same cap. The outline and height match image 2. Alone, empty, no head. Orthographic look, strict front, plain pure white background, no shadow, no text, soft even light. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Level edge, matches its back view"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/tongs": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.530Z",
+          "author": "claude",
+          "note": "Tongs that hang from the back of the belt, thick enough to model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-tongs.png",
+              "kind": "image",
+              "store": "content",
+              "size": 737737,
+              "sha256": "334c8ea4061bc798ca4eb3619f98dcb050e205f79897204b95b287338f3a1c6c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the blacksmith's tongs that hang from the back of the belt of the dwarf of image 1 (right view, from behind). Dark hand-forged iron, about 40 cm long, closed, standing upright: a closed round ring of the handle ends on top where the belt goes through, one big rivet at the joint, two long arms with a gentle curve and flat jaws at the bottom, as in image 1. The arms are THICK and simple (about 2.5 cm) so they can be modelled, with a small clear gap between them.\nSymmetrical, camera at the middle of the tool, it fills 85 percent of the frame height. No belt, no hand. Alone in the frame, strict front view, orthographic look, not three-quarter. Plain pure white background, no shadow, no text, soft neutral even light. Photographed film costume prop with real worn materials: wear comes from stains, scuffs and dents, NO crackle, scale or vein pattern. Not ornate, not shiny, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Simple and thick; hangs by the ring"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.595Z",
+          "author": "claude",
+          "note": "The Smith from four sides without gear; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1466006,
+              "sha256": "6ce033af32201d15273aa6620ab73b56cf9f655189f20f9affa73d065a576a0d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 999461,
+              "sha256": "0b41eb542c4a0324a67a856ea5847c005eece475fc9324dd4bbd7d9ddd9130e6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1553977,
+              "sha256": "bbf6fb132819a5d43f96d95c20a0f5ef7c213b3d257c79131b062d341a50795d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1000142,
+              "sha256": "fdf1ca48165bfd913e7a270ccd7a1f394ce5a9030bf83002c1c13f74fed2aeea"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-runner views/body v001 (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in image 1), same proportions, short copper-red hair, red beard with two braids and iron rings, worn greyed blue wool shirt with rolled sleeves, long brown leather apron with riveted straps, wide belt, leather bracers, charcoal trousers, wool leg wraps, plain boots; same colours, materials and light. Image 2 shows ONLY the camera direction and pose, not the design. No cap, no hammer, no tongs. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern on any material.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder with the bracer and the rolled blue sleeve around it; the other arm is hidden. Beard and nose in profile, belly slightly forward, legs together in profile, both boots pointing left. The apron covers the front and wraps around the hip; its back edge ends behind the hip and the charcoal trousers show behind it; the strap goes over the shoulder to the back.\n| pass 2: Image 1 is a side view for a 3D model: keep its pose, exact left profile, outline, proportions, hair, braids, clothes and framing exactly.\nRepaint the SURFACES so they are as worn and dirty as image 2, the front of the same man, which is the standard for every material: apron and straps a thick old dark brown hide with soot, scorch marks, rubbed reddish patches and scuffed edges; shirt coarse heavy wool, greyed blue, faded, sooty; trousers dull charcoal wool with dirt; leg wraps dirty grey-brown wool; boots scuffed and muddy; skin weathered with body hair. Image 1 is far too clean and new. No crackle, vein or wormy pattern. Hard film realism, not a toy. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light, whole figure inside the frame.\n| back: Image 1 is a back view for a 3D model: keep its pose, outline, proportions, crossed straps with rivet, belt, open apron edges and framing exactly. ONE change of shape: the hair. No shaved or faded nape: thick shaggy copper-red hair covers the whole back of the head and the nape down to the shirt collar and partly over the ears, as in image 3, the side of the same man; the ends of the beard show a little at both sides of the neck.\nRepaint the SURFACES so they are as worn and dirty as image 2, the front of the same man, which is the standard for every material: apron and straps a thick old dark brown hide with soot, scorch marks, rubbed reddish patches and scuffed edges; shirt coarse heavy wool, greyed blue, faded, sooty; trousers dull charcoal wool with dirt; leg wraps dirty grey-brown wool; boots scuffed and muddy; skin weathered with body hair. Image 1 is far too clean and new. No crackle, vein or wormy pattern. Hard ",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same height, pose and clothes in all views. The blue is a little greyer at the side and back: even it at the bake"
+          },
+          "sources": [
+            "concept/body@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/hammer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.834Z",
+          "author": "claude",
+          "note": "Hammer from four sides; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1114977,
+              "sha256": "da9b88471bcc1a9be9a358b19a3893def33c160a641b933dd9de12a1a4c72fdf"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 757393,
+              "sha256": "0e2a1283e496d8f09f6a622b3cb0e95b8df452a56eb68657496770a378b73012"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1117493,
+              "sha256": "1f2dd5f56679d2349ce5df6d50968bc84fb8451eba755ad04ba58c9c6959a5c9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 757837,
+              "sha256": "5fdb2cab7931cdc8f333d416a64fa518b07dc65ec144996af9e34d9a99f7378f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/hammer v001"
+            ],
+            "prompt": "The blacksmith's hammer of image 1 (its front) turned exactly 90 degrees, seen from its LEFT SIDE: we look straight at one striking face of the iron block, so the head is seen end-on as a nearly square face (as high as the block in image 1 and just as wide), with chamfered edges and bright rubbed wear and small dents on the striking face. The round wooden peg stands out slightly in profile at the middle of the LEFT and RIGHT edges. The same thick dark wooden haft goes straight down from the middle of the head, same length and thickness as in image 1. Upright, symmetrical. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Heights match, square striking face"
+          },
+          "sources": [
+            "concept/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/cap": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:37.067Z",
+          "author": "claude",
+          "note": "Cap from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2537365,
+              "sha256": "6d1126fef01b1cfb77f373d341062aa5f890d9356ae2cc49b5860ac2eb551fb8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2488424,
+              "sha256": "2c43e1c80fc4f35654b5da7051ab54c624d6da2bd8fb382eb3c902734013b81a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2229439,
+              "sha256": "c9d78b21424d3705fcfa9e043ff77af20b29ab4ca5dcf55e2e51492d10d4538a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2499918,
+              "sha256": "a2c9cc1116f7a218e409031c6898a68190d5eca9f13584006bb92f3ed46671b0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/cap v001",
+              "option-a v001 sheet (buckle)"
+            ],
+            "prompt": "The leather cap with goggles of image 1 (its front) seen exactly from its LEFT SIDE, exact profile: the front with the goggles points to the LEFT edge of the image; only the nearer goggle is seen, edge-on, standing out from the brow. The strap runs level around the cap to the back. The dome is a little longer front to back than wide, the lower edge dips slightly over the ear. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern. Empty, no head.\n| back: The leather cap of image 1 (its front) seen exactly from BEHIND: same width and outline, the same seam over the middle and sewn panels, the leather strap all around closed at the middle by one small plain iron buckle, a little lower at the nape. No goggles visible. The lower edge is level and the inside is not visible. Image 2 shows the cap from behind on its right side, for the buckle only. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern. Empty, no head.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strap, seams and height match; the edge dips a little over the ear"
+          },
+          "sources": [
+            "concept/cap@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/tongs": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:37.309Z",
+          "author": "claude",
+          "note": "Tongs from four sides; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 737737,
+              "sha256": "334c8ea4061bc798ca4eb3619f98dcb050e205f79897204b95b287338f3a1c6c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 309440,
+              "sha256": "62a66dc2c7491c9f0a9efca233423ac1f842540c2acf491566f9a6b85a336223"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 738191,
+              "sha256": "838a05433a45aa39a96c43cea11ed7b7589bc15be35a0b114955510b8c06765b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 309078,
+              "sha256": "eb5e30a7375e7334d9a85c4b511d6b50bf3b58c39bcb78167c5ab23e1fc99d27"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/tongs v001"
+            ],
+            "prompt": "The iron blacksmith's tongs of image 1 (their front) turned exactly 90 degrees, seen from the SIDE, edge-on: one slim upright iron bar, about 3 cm thick on a tool 40 cm long; at the top the ring is seen edge-on as a plain bar, at the joint the two halves overlap and the rivet head stands out a little on both sides, below it the near arm straight down to the flat jaw. Same heights of ring, rivet and jaw as in image 1. No hole visible. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Heights of ring, rivet and jaw match"
+          },
+          "sources": [
+            "concept/tongs@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:39.908Z",
+          "author": "claude",
+          "note": "Smith in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1184775,
+              "sha256": "296144f814acd806041e06778d45a639372a41daec779da7fac43a404330b035"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3942605,
+              "sha256": "ef48ff0b0d0f1c166312884949019aa70c6a4d6be2b901f055c18790d3d39e2c"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31730980,
+              "sha256": "e4b849127f17bf56726ed8edebbf59b97cd88ace75a4e132aa415decbfd25399"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-60a8-7a1d-91ca-af312eb16745",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "996k triangles; matches the four views, fingers apart, gaps clear. For the bake: shirt blue differs front and back, a grey stain on the back"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/cap": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.155Z",
+          "author": "claude",
+          "note": "Leather cap with goggles in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "cap-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1908442,
+              "sha256": "57c383f1a5155eb9abb3671b2c9660a43e8df03fbc6c4ee868ff6a4986a8ed87"
+            },
+            {
+              "name": "cap-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3498562,
+              "sha256": "82d2eca7d575836ccf49e36f46d3b299c98d4c69aa486862a97b65a45a196868"
+            },
+            {
+              "name": "cap-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19168468,
+              "sha256": "88566f2e1a27a1910c714b28ecc0ddf5349f99cd094532ab3b0dffd97a7cf7a6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-6ca5-79b6-9ba4-7298375b5e2d",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "487k triangles; goggles, strap and buckle right. Solid underneath: the light cap is opened for the head"
+          },
+          "sources": [
+            "views/cap@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/hammer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.379Z",
+          "author": "claude",
+          "note": "Short hammer in high detail, one model for both hands",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hammer-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1023643,
+              "sha256": "e252f4219caf5b99af97e0d1b574e3dd3c37ae7b27071385cfb296168a29d1db"
+            },
+            {
+              "name": "hammer-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1556814,
+              "sha256": "d2a2f8912bc3e8cb01ea969c3eb84550df940c0ef58506c6c25e97c4e85c9604"
+            },
+            {
+              "name": "hammer-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18770708,
+              "sha256": "184459d33e2ed1056fee3a833c0be57f75be089d9d145293f663caf5cd44e424"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-79f1-7c79-b6e4-5aaf219837ad",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; clear T shape, clean from all sides"
+          },
+          "sources": [
+            "views/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/tongs": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.601Z",
+          "author": "claude",
+          "note": "Tongs in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "tongs-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 778385,
+              "sha256": "a8cb1eebafeef62440d5fd4e4007011f371d6044de2f0ece302519732c877b47"
+            },
+            {
+              "name": "tongs-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1351884,
+              "sha256": "caad68968c13c9ed6ece65ab23e32bc1c28e01126b7fb3adfd29de287a943947"
+            },
+            {
+              "name": "tongs-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18240204,
+              "sha256": "95f54b57648846171e87821cbf24b0568934a69e108192511bf64b01fafc5f0d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-8481-7538-b468-4eee28b57614",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "498k triangles; ring open, arms apart"
+          },
+          "sources": [
+            "views/tongs@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.811Z",
+          "author": "claude",
+          "note": "Light Smith with cap, two hammers and tongs, 5,834 triangles (T206); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1655682,
+              "sha256": "d170c67d342a9d215e2c83d045a4c1b26d0ca95df46dc8cf43c707112cca6579"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2522553,
+              "sha256": "e77db959c0efbcd48e328df72f0518305f39377f796fdb35be36d5a90bd7d5f4"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 197982,
+              "sha256": "8bb6cea1b97a9e60edf90a58196d946f31f9b9c731a57d3627dabb8446dcea37"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21854320,
+              "sha256": "ecf3d35d8bf969c8be71eb1f6f803c14148a5f855d9e2b4aff243d1213f38d58"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5490112,
+              "sha256": "d7abd1f4bb9e445e356d2e9f519c19c4f514f68c8504d8d5d35d092d395bc0d7"
+            },
+            {
+              "name": "cap-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3222356,
+              "sha256": "83900715ae421816a2cce96003d40372d71ce01ac22fa3b5358eaba3eb67d70c"
+            },
+            {
+              "name": "hammer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4389876,
+              "sha256": "51a218320d8e9a4a61a1dc76af1ab5454eb24575f6190d8e12215a077ff5df66"
+            },
+            {
+              "name": "tongs-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4361812,
+              "sha256": "b46219d3af63b4404c1fd7168b77e9cb34e52db0423d29c29d2bd7e75bb84145"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10250670,
+              "sha256": "3f95b62267bbe055e6d38ab91d154319c3db436a417ab61e8a6f6e1d165f6b16"
+            }
+          ],
+          "tool": {
+            "provider": "tripo + blender",
+            "task": "01a2a632-eb0a-7bc4-a41d-dbc60cff41f9",
+            "model": "Smart Low Poly P2 (P-v4.0-20261209)",
+            "settings": "body: quads, face limit 2000, baked, holes closed and shirt evened by fix_body.py; cap, hammer, tongs: art/models/dwarves/dwarven-smith/light/make_light_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, same look at game size, no hole in sight; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/cap@v001",
+            "model/hammer@v001",
+            "model/tongs@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:12:59.593Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,973 triangles: cap on, tongs on the back of the belt, a hammer in each closed hand (T213)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1210179,
+              "sha256": "d3ae4ea3c999bafc07b64ccad78cbcf2274da3ff0ad5f75b761b029ea742be18"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2137265,
+              "sha256": "43937dd6b4d82c2b7f8029905fe1fe914f06951f8e3469e7ca96a83724e1401e"
+            },
+            {
+              "name": "smith-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9940408,
+              "sha256": "87672d74cff2951983878f4c66e3f85f4d7da13afbba1fc2068f4d824b4b22ec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The extra sixth finger of each hand is gone"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:12:59.800Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested standing, hammer raised, striking, working on one knee and in a long stride (T213)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2280280,
+              "sha256": "ea311ed1ca0d5f9b37ba027351e3634b1ae6638733d1df1a0fef650d44250f4f"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1041871,
+              "sha256": "38e717f00a17059982b4f7fa6ea9a5b639425e593fa20877c2d687d174735587"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 38250,
+              "sha256": "c8dd63b667524a78d1aeecccd94be705faa1c28cd51873827c7162a78d385d27"
+            },
+            {
+              "name": "dwarven-smith.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10049496,
+              "sha256": "a1a57ffe725658b5d72019beb2b11d606fe04ea725cefa13478018ce3d8f305a"
+            },
+            {
+              "name": "SK_DwarvenSmith.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8592044,
+              "sha256": "f7e4ecbf5985619fdb19c6771d2efe97d5301031d4791a4a1ab8c0ab56a60132"
+            },
+            {
+              "name": "dwarven-smith.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9700503,
+              "sha256": "1472b2e70248d2a3ed87dda942eda4fb176cf0cef0d9ca7fe41c64844e1938c7"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 585,
+              "sha256": "67485b3be76da2929668a5b166402fed746fdb911a1629de3569ceb5628a4df8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation; the tongs are rigid and stand a little off when he bends"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:23.825Z",
+          "author": "claude",
+          "note": "Heavy walk after WBC2, both hammers swing. 77 cm/s, for when he is slowed (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 563618,
+              "sha256": "f4121b3683ff451358c16d19276de55d2e9434a531442b931f18cdc205676cf2"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 464373,
+              "sha256": "836feb3621b03b87ee90c00eb33e6f78426a3bd0b30cc8a09f4f6ea450b7a30c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 897140,
+              "sha256": "c1539b8f64284c02738ee71056a725e62d5e2d6597a3b0b0bf72d5be9c27d3b5"
+            },
+            {
+              "name": "A_DwarvenSmith_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205228,
+              "sha256": "2ffb94928209eaee5a146e5e34f39ba5e1fc3c17b5e7a191f81dafdcf3d1b523"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.023Z",
+          "author": "claude",
+          "note": "Run at his balance speed, 200 cm/s, hammers held ahead. Same captured motion as the Dwarf Infantry, head level (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 532625,
+              "sha256": "ec7abc9d7448bf6a5dae30cbbf7e359ffac1569ed26f8d8ef3cb4f745d1f90e7"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 472669,
+              "sha256": "48aa973bb3aac78b53964cbc4f42152577d538e38e27d357e7fae7b5b83c2d80"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 893964,
+              "sha256": "b40fc2faefeb827673d3b2106893f7f8e7efe443d2f8f1ac7ac2a866ffc41a86"
+            },
+            {
+              "name": "A_DwarvenSmith_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "dca759345e0ac515b85b89e0b057a3983437f27923ca6da4aca4a5726cdda412"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.203Z",
+          "author": "claude",
+          "note": "Standing and breathing, a hammer hanging in each hand; 56-frame loop (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 445671,
+              "sha256": "aefca10eed1be896c8b895c1eec2c3a54f19d6a930b7832f2afe342279b76505"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 193937,
+              "sha256": "2928e0033f632e2e55aa91b72f7732412c8d8884dda5a351cdefd7d002a05f8c"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 905964,
+              "sha256": "28d24ca503681bff8d055a298a8b2373b515bbb4ca86d3d30c82b0bfd9decc5a"
+            },
+            {
+              "name": "A_DwarvenSmith_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 255196,
+              "sha256": "df30f1da8f177f7246b4d59ac26f13100267854c731deebe3d194fe867db72a0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.376Z",
+          "author": "claude",
+          "note": "Hammer up over the head, step in, blow down in front of him, hit on frame 16 of 36; the left hammer is the counterweight (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 565203,
+              "sha256": "4bc08f6b2f4583a3ca27c684372a5b62c22d514cd73f046129af82964558e314"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 568426,
+              "sha256": "35cd7303d7c8888e09981fb1e1f0eead22e5de92a83469a098b1d9dadf3ecaa4"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1119740,
+              "sha256": "e6b1be88a21c031b51dc92f30e332fd5a1a2861b7e187dd67296c62c96b53a81"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 900336,
+              "sha256": "60cfa7807b07a6949c4f7ee2d471d86f68f191b76be341ac1d40378fe9e9cd1c"
+            },
+            {
+              "name": "A_DwarvenSmith_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 221212,
+              "sha256": "24c17e9defd7437dc5a06222492fa6d99c098088deb16e4e78e33e8afee4210d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-inspect": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.598Z",
+          "author": "claude",
+          "note": "Now and then he lifts the right hammer to his face and looks it over; in WBC2 he reads a plan (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleInspect-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391467,
+              "sha256": "7f49811a484d02bcc6beb03c9aa3272bc3a049c2aa3cee9260bdb5cf375540b5"
+            },
+            {
+              "name": "IdleInspect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 307260,
+              "sha256": "939dcc10aec68f5cac90530be21fcb113e7c8fec1db10e3840f67760b7bf93ca"
+            },
+            {
+              "name": "IdleInspect-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 619708,
+              "sha256": "5e46b78aa87fde019244b97ed697c5d5e3b766ed052566086bd7fd37d844e258"
+            },
+            {
+              "name": "IdleInspect.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 899688,
+              "sha256": "1eb3279db8f889a0fed0bbaa694f53303ec471fb335477cf114f910d15c748b9"
+            },
+            {
+              "name": "A_DwarvenSmith_IdleInspect.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250300,
+              "sha256": "2142f1687badad5c92d4af54cc8817ecba0c35daac147718c947ddd0c181223e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.847Z",
+          "author": "claude",
+          "note": "Struck, arms fly up, knees, falls on his face; both hammers stay in his hands (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 347925,
+              "sha256": "db58e43e1ca6016407ce481c9d26951bfd573c25de1d07693362d81397912b92"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 543299,
+              "sha256": "592549d900ec5418f54da3e9489cdade42b2c0cac09eb2082793864f8aa08ca3"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 922612,
+              "sha256": "b04d323625f08219d9eaee85266386abd033ce3bc58166006b498a0c08697764"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 904404,
+              "sha256": "64def818ea5569cc687f3d42401a2bbd97561fe3a7915f04fab8289c5c98efbf"
+            },
+            {
+              "name": "A_DwarvenSmith_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 230572,
+              "sha256": "9a70d94edcf36f64457b1734afe0e0f6310ce9023f3ef5e22ec14393f2100e5e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -227,6 +1502,36 @@
       "done": "2026-12-24T01:40:57.421Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T03:01:52.284Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "gear": {
+      "done": "2026-12-24T03:53:59.747Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "views": {
+      "done": "2026-12-24T03:53:59.802Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "tripo": {
+      "done": "2026-12-24T11:03:58.593Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "light": {
+      "done": "2026-12-24T11:03:58.638Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "blender": {
+      "done": "2026-12-24T11:17:38.520Z",
+      "by": "owner",
+      "concept": "v003"
     }
   }
 }

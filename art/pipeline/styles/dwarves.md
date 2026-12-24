@@ -30,9 +30,9 @@ as a reference image. Never use historical runes. The Runelord carries
 
 | Unit | Keep from WBC2 | Warlords version |
 |---|---|---|
-| Dwarf Infantry | one-handed axe, large shield | dark sheepskin hat, worn leather coat, blue shoulder cloth, bearded axe, tall curved shield on the forearm |
-| Dwarf Crossbow | wide hat, crossbow held low, quiver | wide riveted iron brim hat, heavy arbalest, box quiver on the hip |
-| Dwarf Berserker | sealed spiked armour, blades on both arms, no visible face | walking furnace of forged plates, two broad forearm cleavers, one thick crest |
+| Dwarf Infantry | one-handed axe, large shield | bare head with long brown hair (no hat: owner, T197), worn leather coat, blue shoulder cloth, bearded axe, tall curved shield on the forearm |
+| Dwarf Crossbow | wide hat, crossbow held low, quiver | wide soft blue felt hat, pale sheepskin coat, no metal armour, heavy crossbow, round quiver on the back |
+| Dwarf Berserker | sealed spiked armour, blades on both arms, no visible face | sealed round helmet with three thick spikes, dark plates under a long blue tabard, one curved spiked blade on each forearm |
 | Runelord | tall staff with a winged head, sash, bare-faced elder | staff topped by a floating rune-stone in a square brass frame, long braided grey beard, stone tablet on the chest |
 | Dwarf Lord | long two-handed poleaxe, tall plumed helm, big pauldrons | gilded iron, stepped crown helm, cape piece in team colour |
 | Dwarf Runner | bare arms, no armour, belt tool | stout messenger, wrapped fists, rolled sleeves, climbing rope |
