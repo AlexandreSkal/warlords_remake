@@ -546,3 +546,7 @@ main:has(.map-wrap) h1 { font-size: 1.8rem; }
   .map-tools .muted { font-size: .85rem; }
   .map-tools button { min-width: 2.75rem; padding-inline: .6rem; }
 }
+
+/* Voice lines of a unit (T267). */
+.art-voice figure { margin: 0 0 .5rem; }
+.art-voice audio { display: block; width: 100%; }
