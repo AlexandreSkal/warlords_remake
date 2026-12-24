@@ -53,3 +53,17 @@ test('the new art form makes a building', async ({ page, request }) => {
   await expect(page.getByRole('region', { name: 'Flow' }).getByRole('button', { name: 'Create three concepts' })).toBeVisible();
   expect((await (await request.get('/api/art/minotaurs/arena')).json()).kind).toBe('building');
 });
+
+test('a mine is in Common and starts from its page (T231)', async ({ page, request }) => {
+  const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+  await page.request.post('/api/devices/pair', { data: { code } });
+  await page.goto('/races/common/buildings');
+  const mines = page.locator('section', { has: page.getByRole('heading', { name: 'Mines', exact: true }) });
+  await expect(mines.getByText('Level 3')).toBeVisible();
+  await expect(mines).toContainText('Gives gold.');
+  await expect(mines).not.toContainText('Cost unavailable');
+  await mines.getByRole('link', { name: 'Gold Mine' }).tap();
+  await page.getByRole('button', { name: 'Create three concepts' }).tap();
+  await expect(page).toHaveURL(/\/production\/art\/common\/gold-mine$/);
+  expect(await (await request.get('/api/art/common/gold-mine')).json()).toMatchObject({ kind: 'building', unitId: 'brg0' });
+});

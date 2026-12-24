@@ -13,7 +13,7 @@ else, the standard wins.
 
 | # | Step (id) | What to do | Needs before it can be marked |
 |---|---|---|---|
-| 1 | Three options (`options`) | Three clearly different ideas of the WBC2 unit, realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*` |
+| 1 | Three options (`options`) | Faithful, our style and modern versions of the WBC2 unit ("The three options" below), realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*` |
 | 2 | Concept (`concept`) | The owner picks one; refine it; strict front, empty hands, plus its in-game picture | `concept/character` approved by the owner |
 | 3 | Body and gear apart (`gear`) | T-pose body without gear; each weapon, shield and headgear alone, a shield also from behind | `concept/body` |
 | 4 | Views (`views`) | Front, left, back and right of the body and of the pieces that need them | `views/body` |
@@ -59,6 +59,28 @@ go back to. Do not raise a limit to silence a warning; that is the owner's
 decision. Heroes may keep loose gear and more detail; their limits come with
 the first hero.
 
+### The three options (T233)
+
+Owner, 2026-12-24: the options used to be three different ideas, and details of
+the original, such as shoulder pads, got lost. Now all three are the same
+original, for units and buildings, always in the same slots:
+
+| Slot | Role | What it is |
+|---|---|---|
+| `option-a` | **Fiel** | As close to WBC2 as possible: every detail, shape, colour and weapon. The original wins over the race style. Only realism and the team blue are ours |
+| `option-b` | **Nosso estilo** | The agent's best replica for Warlords: same design and identifying details, with the body, materials and palette of the race |
+| `option-c` | **Moderna** | The agent's proposal: faithful but modern. Role, outline, type of weapon and identifying details stay; the rest may be new |
+
+1. Before any prompt, look at the original enlarged and list every visible part
+   in `art/concepts/<race>/<unit>/wbc2-details.md`; mark the 3 to 6 that
+   identify it. The pictures are small: what is not clear is marked as a guess.
+2. Each prompt repeats the list and says keep, adapt or replace for each part.
+   Save the prompts beside the list. Never write that WBC2 gives only the role.
+3. Check each picture against the list. A lost detail is a `soft_fail`.
+4. Titles start with the role: `Fiel: Corrente e Lã`.
+
+The orders the Hub sends are `optionRoles` in `hub/server/art-flow.js`.
+
 ### Buildings (T173)
 
 Buildings have their own eight steps in `content/art/building-standard.json`:
@@ -84,6 +106,12 @@ The Citadel gives the method, not the look: shape and materials come from the
 WBC2 building and the style of its race. Copy the scripts to the folder of the
 new building and change them there. Draw level 1 only; give the size of the
 building in metres, compared with the units of its race.
+
+Temples and mines (T231) are in the race `common`: neutral, without the style
+of a race, with one clear spot for the colour of the owner. A mine is never
+built, only converted, and a razed one comes back by itself: its stage 1 is the
+ruin, stage 2 half restored, and `animation/construction` is that return,
+without builders or crane. The four mines are one family.
 
 Owner's rules for buildings (2026-12-23): the wall detail of the chosen option
 stays in the concept, the views and every stage; never smooth it away.
@@ -158,19 +186,20 @@ another port (the firewall only opens 5173). Never approve for the owner.
    proportions, green marks the team-colour region (some units use blue).
 2. Run `node hub/server/art-cli.js style <race>` (T159): the look of the race
    from `content/art/<race>/style.json`, also on the race page of the Hub, and
-   the approved units to attach. Approved units set the style, WBC2 only the
-   role. A race without one gets it from its first approved unit.
+   the approved units to attach. Approved units set the style, WBC2 the
+   design (T233). A race without one gets it from its first approved unit.
    Then write or read the guide in `art/pipeline/styles/<race>.md`:
    identity, palette, body classes and, per unit, what stays and what
-   changes. Role and silhouette stay; clothes, emblem and ornament are ours.
+   changes. Role, silhouette and identifying details stay; how much of the rest
+   changes depends on the option ("The three options" in section 0).
 3. Generate `character-front` with **two references**: the WBC2 portrait
-   (`<id>-portrait.png`, role and silhouette only) and an approved unit of
+   (`<id>-portrait.png`, the design to follow) and an approved unit of
    the race (style, proportions, materials). Say in the prompt what each
    image is for and what not to copy from it.
 4. Review against the image rules below and the style guide, record prompt,
    provider, verdict and origin (`--from`) with `art-cli.js`, and leave it in review.
-   **First show three options** (owner, 2026-12-23): three clearly different
-   reimaginings of the same WBC2 unit, each with two separate pictures:
+   **First show three options** (owner, 2026-12-23): Fiel, Nosso estilo
+   and Moderna (section 0, T233), each with two separate pictures:
    `sheet.png`, with the front at eye level and the front and back from the
    game camera (38 degrees), and `in-game.png`, the unit imagined in a battle
    seen from that camera. Never merge them in one file. The owner

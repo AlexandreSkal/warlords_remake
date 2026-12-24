@@ -35,6 +35,7 @@ export async function getRace(id) {
 
 export function recordCard(race, kind, record) {
   const building = kind === 'buildings';
+  const mine = building && record.tier === 'M';
   const other = building ? 'units' : 'buildings';
   const relations = building ? record.trains : record.trainedAt;
   const path = '/races/' + race.id + '/';
@@ -44,12 +45,12 @@ export function recordCard(race, kind, record) {
   return el('article', { class: 'card catalog-record' },
     icon(record), el('h3', {}, link(record.name, path + kind + '/' + record.id)),
     record.notes && el('p', {}, record.notes),
-    building ? el('div', {}, record.tier === 'C' ? 'Common' : 'Tier ' + record.tier, record.levels.map(level => {
+    building ? el('div', {}, record.tier === 'C' ? 'Common' : mine ? 'Mine' : 'Tier ' + record.tier, record.levels.map(level => {
       const cost = Object.entries(level.cost).filter(([,v]) => v != null).map(([k,v]) => v + ' ' + k);
-      return el('p', {}, 'Level ' + level.level + ' · ' + (cost.join(', ') || 'Cost unavailable'), ' ', reference(level.code));
+      return el('p', {}, 'Level ' + level.level + (mine ? '' : ' · ' + (cost.join(', ') || 'Cost unavailable')), ' ', reference(level.code));
     })) : el('div', {}, el('p', {}, stats.map(k => k + ' ' + record[k]).join(' · ')), reference(record.code)),
-    el('strong', {}, building ? 'Trains' : 'Trained at'),
-    relations.length ? relations.map(id => {
+    mine ? null : el('strong', {}, building ? 'Trains' : 'Trained at'),
+    mine ? null : relations.length ? relations.map(id => {
       const target = race[other].find(item => item.id === id);
       return el('a', { class: 'catalog-relation', href: path + other + '/' + id }, icon(target), target.name);
     }) : empty('None recorded.'));
@@ -61,7 +62,7 @@ export function catalogGrid(race, kind) {
   if (kind === 'units') return grid(race.units);
   const tiers = [...new Set(race.buildings.map(b => String(b.tier)))].sort();
   return el('div', {}, tiers.map(tier => el('section', {},
-    el('h2', {}, ({ T: 'Towers', W: 'Walls', C: 'Common buildings' })[tier] ?? 'Tier ' + tier),
+    el('h2', {}, ({ T: 'Towers', W: 'Walls', C: 'Common buildings', M: 'Mines' })[tier] ?? 'Tier ' + tier),
     grid(race.buildings.filter(b => String(b.tier) === tier)))));
 }
 

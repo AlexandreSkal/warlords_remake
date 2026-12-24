@@ -94,7 +94,7 @@ makes it start at boot.
 
 `/production/flow` (first tab on a phone) shows what is running, what needs a
 decision and what comes next for every unit with art, and starts any other unit
-of any race. One button per stage: three concepts, choose one, approve it and
+of any race. One button per stage: three concepts (Fiel, Nosso estilo, Moderna; T233), choose one, approve it and
 make the views, 3D, rig, animation. "Not good?" sends a note and asks for new
 versions; "Request new version" on a card does the same for one item. Pressing
 a button that goes on approves what is waiting in the stage before it. The
@@ -236,7 +236,7 @@ have a title (`art-cli.js title`): named options read "A · Barro e Ferro" in th
 lists, the comparisons and the genealogy. Art compare also takes our own buildings.
 The page of a building has the Art pipeline panel (T229): "Create three concepts" makes the
 art as a building, without the WBC2 level in its name, and starts the first run. The Flow then has the same
-buttons as for a unit; the orders of each stage are `buildingGoals` in `server/art-flow.js`.
+buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) are in Common beside the temples (T231). The orders of each stage are `buildingGoals` in `server/art-flow.js`.
 
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation), plus the art steps done and the next

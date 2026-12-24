@@ -6,9 +6,12 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
-- **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it, but only after its mechanics are in Unreal and the owner says so (2026-12-24). `simulation/` and `content/` stay.
+- T232 blocked (2026-12-24): three Daemon options (AADE), no picture yet; the Codex image limit opens again at 19:02. Prompts are in `art/concepts/daemons/daemon/`, ideas, proposed look and next steps in `tasks/T232-daemon-options.md`.
+- T233 complete (2026-12-24): the three concepts of a unit or building have fixed roles: A Fiel, B Nosso estilo, C Moderna, all checked against a list of the details of the WBC2 original ("The three options" in `art/pipeline/README.md`). No picture made with it yet. The Daemon prompts of T232 are still in the old rule: rewrite them before generating. Not reviewed by an independent critic.
+- T231 complete (2026-12-24): the four mines (Gold Mine, Quarry, Ore Mine, Crystal Mine) are in Common and start the art flow like any building. For a mine the construction stages show a razed mine coming back ("Buildings" in `art/pipeline/README.md`). None was started yet. Not reviewed by an independent critic.
 - T229 complete (2026-12-24): buildings have the same Hub flow as units. Every building page has "Create three concepts", the art form asks unit or building, and the runs follow the Dwarf Citadel ("Buildings" in `art/pipeline/README.md`). No building was started from it yet. Not reviewed by an independent critic.
-- T178 in review, merged into main with the Citadel on the same map (2026-12-24), waits for the owner's test: closed woods and open groves in L_TerrainLook with new trees (also pines, cherries and beeches from Quixel Megaplants), units stop at the edge of a wood, tree shadows stay whole while the camera moves, and the key that selects all units on screen works again (broken since T151).
+- T178 complete (2026-12-24), tested and accepted by the owner, on the same map as the Citadel: closed woods and open groves in L_TerrainLook with new trees (also pines, cherries and beeches from Quixel Megaplants), units stop at the edge of a wood, tree shadows stay whole while the camera moves, and the key that selects all units on screen works again (broken since T151).
 - T226 blocked (2026-12-24): Human Peasant final concept from option A. No image generator: Codex is at its limit until 19:02 (tried again at 09:38) and Canva has no credits to export the front and battle it drew. Nothing new in the Hub. Prompts and next steps are in `tasks/T226-peasant-concept.md`; after the owner approves the concept, write `content/art/humans/style.json`.
 - T223 complete (2026-12-24): three Human Peasant options; the owner picked A, Mão da Aldeia (VA01). The proposed look of the race is in the task.
 - T225 blocked (2026-12-24): Minotaur final concept from option A, no picture yet; the Codex image limit opens again at 19:02. Prompts and next steps are in `tasks/T225-minotaur-concept.md`. Next: draw the front and the battle, put them in the Hub as review.
@@ -99,9 +102,9 @@ a task or milestone finishes. Newest entries first.
 
 - T127 complete. Forest Tower Tripo inputs and source guidance are in art/concepts/forest-tower/tripo/. Four matched views verified locally. Tripo generation remains untested.
 
-- T125 complete. Skeleton proportions corrected, 20-bone rig and Walk, Attack and Death saved in art/models/undead/skeleton/skeleton.blend. See README.md for playback and verify.py for checks. Next, verify scale and export requirements before Godot integration.
+- T125 complete. Skeleton proportions corrected, 20-bone rig and Walk, Attack and Death saved in art/models/undead/skeleton/skeleton.blend. See README.md for playback and verify.py for checks. Next, verify scale and export requirements before Godot integration. Files removed on 2026-12-24 at the owner's request (last in git at 13a6511); the balance stays.
 
-- T124 complete. Editable Skeleton V3 and four Cycles renders are in art/models/undead/skeleton/. Provisional height 1.80 m. Next, validate the in-game projection before retopology and rigging.
+- T124 complete. Editable Skeleton V3 and four Cycles renders are in art/models/undead/skeleton/. Provisional height 1.80 m. Next, validate the in-game projection before retopology and rigging. Files removed on 2026-12-24 at the owner's request (last in git at 13a6511); the balance stays.
 
 - T123 complete. Skeleton now wears a weathered kettle helmet and carries a Swiss shield and worn sword. Local comparison updated. Keep the original 46 px projection as a blockout reference.
 

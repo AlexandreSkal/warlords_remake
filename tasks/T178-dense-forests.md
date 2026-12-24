@@ -1,7 +1,7 @@
 ---
 id: T178
 title: Closed woods, better trees and steady tree shadows
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T178-dense-forests
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Play L_TerrainLook in the primary checkout and say if the woods and shadows are right
 ---
 
 ## Goal

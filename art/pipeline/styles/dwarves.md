@@ -5,7 +5,7 @@ The look of the race (body, proportions, colours, rules) is in
 (T159). Before any prompt run `node hub/server/art-cli.js style dwarves`: it
 prints the style and the approved pictures to attach. This file keeps what is
 only for making the art: runes, body classes, units and the prompt.
-The approved units set the style; WBC2 gives only role and silhouette.
+The approved units set the style; WBC2 gives the design and its details (T233).
 
 ## Runes
 
@@ -53,7 +53,11 @@ as a reference image. Never use historical runes. The Runelord carries
 > Realistic worn materials, natural proportions, not cartoonish.
 > Flat even light, no cast shadows, no rim light. Plain pure white
 > background, no floor, no text, no frame, one figure only.
-> The first image gives only the role and silhouette: do not copy its
-> clothes. The second image is an approved unit of the race and gives the
-> art style, body proportions, face and materials: match them closely, but
-> do not copy its hat, coat, gear or pose.
+> The first image is the original DESIGN: keep these parts, at these places:
+> [numbered list from `wbc2-details.md`, each one keep, adapt or replace].
+> The second image is an approved unit of the race and gives realism, body
+> proportions, face and materials: match them closely, but do not copy its
+> hat, coat, gear or pose.
+
+This is for option B, C and the final concept. In option A (Fiel) every part
+is "keep", and the second image gives only realism and light.

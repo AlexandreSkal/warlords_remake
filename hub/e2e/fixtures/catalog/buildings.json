@@ -1,1 +1,1 @@
-[{"code":"BAE0","name":"Eyrie","produces":["Firebat","Missing"],"cost_gold":100}]
+[{"code":"BAE0","name":"Eyrie","produces":["Firebat","Missing"],"cost_gold":100},{"code":"BRG0","name":"Gold Mine","level":0,"cost_gold":100},{"code":"BRG1","name":"Gold Mine","level":1,"cost_gold":100},{"code":"BRG2","name":"Gold Mine","level":2,"cost_gold":100}]
