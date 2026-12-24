@@ -57,3 +57,13 @@ That session also noted that a look test must run with the match screen.
   `Warlords.Game` tests pass; `check_westeros.py` passes 14 of 14, three times.
 - No Berserker: he is not in Unreal yet. The Citadel is the old light model.
 - Not measured: blinking of the leaves. No independent reviewer ran.
+
+## Second round
+
+Owner (2026-12-24): likes the look. Are the colours of the units coherent with
+the ground? If so, merge to `main`; if not, work on them, in Unreal or Blender.
+
+- They were not quite: too light and washed. Fixed in the shared unit material in
+  Unreal (`light_unit_color.ush`, `TEAM`); textures and models are untouched.
+- Main merged into the branch. Waits for the owner's look at the units before
+  it goes to `main`, as every map gets the new unit colours.

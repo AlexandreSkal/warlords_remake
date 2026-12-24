@@ -615,7 +615,7 @@ Also:
 
 - No grass moves any more (owner). `M_GrassBlade` and the wind shader are kept
   but unused. No houses and no cherry trees; the Cherry assets stay unused.
-- Team colour is `TEAM` in `import_light_unit.py`: `light_unit_color.ush` finds the
+- Team colour (changed in T269) is `TEAM` in `import_light_unit.py`: `light_unit_color.ush` finds the
   blue cloth of the pictures and dyes it, so textures keep the strong blue.
   After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py
   units/dwarf-runner.json --look"`. The flags of the Citadel are not dyed yet.
@@ -681,6 +681,10 @@ and one of each dwarf, under `WarGameMode` with its screen and nobody to beat
   Blinking of the leaves (`film_rest.py`, `film_pan.py`) is not measured yet.
 - The way to the wood trail was missing in one run of five, cause unknown; the
   check now says why when it happens.
+- The dwarves were too light beside this ground: cloth like washed denim, white
+  beards and skin the brightest things in view. `light_unit_color.ush` now darkens
+  them, shades folds and what faces down, and `TEAM` is a dark steel blue. All
+  units share that material, so they change on every map. No new Blender work.
 
 ## Steady trees and frame times (T235, 2026-12-24)
 
@@ -778,3 +782,18 @@ T264 added to it:
 - The combat step alone, without a graphics card:
   `Automation RunTests Warlords.Game.Combat.Crowd` logs "400 units in battle:
   x ms a step".
+
+## Sleeping units (T271)
+
+`URTSUnitMovement` puts a unit to sleep after half a second at rest: no tick
+for the unit, its movement component, its controller and its path follower.
+It wakes in the next frame when its controller has a way to follow, a
+neighbour pushes it, its place or its way of moving changed from outside, or
+it has a speed. `warlords.SleepingUnits 0` keeps all awake, to compare.
+`time_battle.sh` prints "asleep n of m" for each part. A unit of a player's
+own pawn never sleeps. With 1,600 units fighting, 1,486 slept and the frame
+took 14.7 ms (2026-12-24, one run with a nearly free processor).
+
+Anything new that moves a unit without its controller (a spell that throws,
+a lift) wakes it only if it changes the place, the speed or the movement
+mode; setting only an acceleration on a sleeping unit does too.

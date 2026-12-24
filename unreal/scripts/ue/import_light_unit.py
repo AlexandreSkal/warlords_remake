@@ -27,7 +27,7 @@ LIMITS = json.load(open(os.path.join(UNREAL, "..", "content", "art", "unit-stand
 NAME, ROOT = SPEC["name"], SPEC["folder"]
 SRC = os.path.join(UNREAL, "WarlordsSpike", "SourceArt", NAME)
 MASTER = "/Game/Warlords/Units/M_LightUnit"
-TEAM = (0.056, 0.079, 0.108)  # linear; a washed slate blue, about #43505C
+TEAM = (0.017, 0.030, 0.054)  # linear; a dark steel blue, about #243142
 PARENT = "/Game/Variant_Strategy/Blueprints/BP_StrategyUnit"
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -43,7 +43,8 @@ def master():
     g, P = matgraph.Graph(m), unreal.MaterialProperty
     color, normal, orm = (g.tex(eal.load_asset(f"{ROOT}/T_{NAME}_{k}"), param=k) for k in ("color", "normal", "orm"))
     cloth = g.hlsl(open(os.path.join(HERE, "light_unit_color.ush")).read(),
-                   {"Paint": (color, "RGB"), "Team": (g.vector("TeamColor", TEAM), "")}, {"return": 3})
+                   {"Paint": (color, "RGB"), "Team": (g.vector("TeamColor", TEAM), ""), "Bump": (normal, "RGB"),
+                    "Facing": (g.node(unreal.MaterialExpressionVertexNormalWS), "")}, {"return": 3})
     g.out(cloth, P.MP_BASE_COLOR)
     g.out(normal, P.MP_NORMAL, "RGB")
     for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):

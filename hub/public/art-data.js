@@ -206,8 +206,10 @@ function mainMedia(art, key, version, label) {
       el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer);
   }
   if (file.kind === 'audio') {
-    return el('div', { class: 'art-media art-voice' }, voiceFiles(version).map(entry => {
-      const name = isOriginal(entry) ? 'WBC2 original' : 'Warlords';
+    const lines = voiceFiles(version);
+    const several = lines.filter(entry => !isOriginal(entry)).length > 1; // a voice to try
+    return el('div', { class: 'art-media art-voice' }, lines.map(entry => {
+      const name = isOriginal(entry) ? 'WBC2 original' : several ? entry.name.replace(/\.[^.]+$/, '').replaceAll('-', ' ') : 'Warlords';
       return el('figure', {}, el('figcaption', {}, name),
         el('audio', { src: mediaUrl(art, key, version.id, entry.name), controls: '', preload: 'none', 'aria-label': label + ' ' + name }));
     }));

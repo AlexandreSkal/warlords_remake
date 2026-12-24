@@ -325,8 +325,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "partial",
-        "note": "New units start with its experience: 3 points under the level 1 Dwarf (T268). The hero's own experience and ability points wait for his levels."
+        "state": "done",
+        "note": "New units start with its experience (T268); it changes the hero's own and adds ability points (T273)."
       }
     },
     {

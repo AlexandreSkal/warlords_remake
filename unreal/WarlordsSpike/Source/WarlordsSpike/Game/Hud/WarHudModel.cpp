@@ -8,6 +8,7 @@
 #include "Game/Combat/WarExperience.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -147,7 +148,12 @@ namespace
 		{
 			Panel.Lines.Add({TEXT("Range"), FString::FromInt(Type.Range)});
 		}
-		if (UWarExperience::Learns(Unit))
+		if (Panel.bHero)
+		{
+			const FWarHero& Hero = Unit.Learned();
+			Panel.Lines.Add({TEXT("Level"), Hero.Next() ? FString::Printf(TEXT("%d (%d / %d)"), Hero.Level, Hero.Experience, Hero.Next()) : FString::FromInt(Hero.Level)});
+		}
+		else if (UWarExperience::Learns(Unit))
 		{
 			const int32 Next = UWarExperience::Next(Unit);
 			Panel.Lines.Add({TEXT("Level"), Next ? FString::Printf(TEXT("%d (%d / %d)"), Unit.Level, Unit.Experience, Next) : FString::FromInt(Unit.Level)});
@@ -788,6 +794,90 @@ WarHud::EEnd WarHud::End(const UWarMatch& Match, int32 Side)
 	}
 	const bool bRival = Match.Sides().ContainsByPredicate([&](const AWarSide* Each) { return Each != Mine && !Each->bLost; });
 	return bRival || Match.Sides().Num() < 2 ? EEnd::None : EEnd::Victory;
+}
+
+namespace
+{
+	const TCHAR* AttributeNames[War::Attributes] = {TEXT("Strength"), TEXT("Dexterity"), TEXT("Intelligence"), TEXT("Charisma")};
+	const FKey GrowthKeys[WarHud::GrowthButtons] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four};
+
+	FString Capital(FName Id)
+	{
+		FString Text = Id.ToString();
+		Text[0] = FChar::ToUpper(Text[0]);
+		return Text;
+	}
+
+	/** What a choice changes, such as "+1 Strength". */
+	FString Difference(const FWarUnitType& Was, const FWarUnitType& Is)
+	{
+		TArray<FString> Parts;
+		for (int32 Index = 0; Index < War::Attributes; ++Index)
+		{
+			if (const int32 More = Is.Attributes[Index] - Was.Attributes[Index])
+			{
+				Parts.Add(FString::Printf(TEXT("%+d %s"), More, AttributeNames[Index]));
+			}
+		}
+		if (FMemory::Memcmp(Was.Armor, Is.Armor, sizeof(Is.Armor)) != 0)
+		{
+			Parts.Add(TEXT("armor ") + FString::JoinBy(TConstArrayView<int32>(Is.Armor), TEXT("/"), [](int32 Each) { return FString::FromInt(Each); }));
+		}
+		return FString::Join(Parts, TEXT(", "));
+	}
+}
+
+WarHud::FGrowth WarHud::Growth(const UWarHeroes& Heroes)
+{
+	FGrowth Made;
+	const FWarReward* Reward = Heroes.Reward();
+	const FWarHero* Hero = Heroes.Own();
+	if (!Reward || !Hero)
+	{
+		return Made;
+	}
+	Made.Lines.Add(FString::Printf(TEXT("Your hero earned %d experience%s"), Reward->Experience, Reward->bFell ? TEXT(", less because he fell") : TEXT("")));
+	const FString Calling = !Hero->Class.IsNone() ? Capital(Hero->Class) + TEXT(", ") : !Hero->Profession.IsNone() ? Capital(Hero->Profession) + TEXT(", ") : FString();
+	Made.Lines.Add(Calling + (Calling.IsEmpty() ? TEXT("Level ") : TEXT("level ")) + FString::FromInt(Hero->Level)
+		+ (Hero->Next() ? FString::Printf(TEXT(" (%d / %d)"), Hero->Experience, Hero->Next()) : FString())
+		+ (Hero->Level > Reward->LevelBefore ? FString::Printf(TEXT(", up from %d"), Reward->LevelBefore) : FString()));
+
+	const FWarUnitType Now = Hero->Grown(Heroes.Base());
+	const TArray<FName> Choices = Hero->Choices(Heroes.Race());
+	const auto Add = [&](FName Id, const FString& Name, const FString& Text, const FString& Why)
+	{
+		if (Made.Buttons.Num() < GrowthButtons)
+		{
+			FWarButton& Button = Made.Buttons.AddDefaulted_GetRef();
+			Button.Key = GrowthKeys[Made.Buttons.Num() - 1];
+			Button.Id = Id;
+			Button.Name = Name;
+			Button.Text = Text;
+			Button.Why = Why;
+		}
+	};
+	for (const FName Choice : Choices)
+	{
+		FWarHero After = *Hero;
+		After.Choose(Heroes.Race(), Choice);
+		Add(Choice, Capital(Choice), Difference(Now, After.Grown(Heroes.Base())), FString());
+	}
+	if (!Choices.IsEmpty())
+	{
+		Made.Lines.Add(Hero->Profession.IsNone() ? TEXT("Choose his profession") : TEXT("Choose his class"));
+	}
+	else if (Hero->Points > 0 && !Hero->Class.IsNone())
+	{
+		Made.Lines.Add(FString::Printf(TEXT("Ability points: %d"), Hero->Points));
+		for (int32 Index = 0; Index < War::Attributes; ++Index)
+		{
+			const int32 Price = Hero->Price(Heroes.Base(), EWarAttribute(Index));
+			Add(War::Name(EWarAttribute(Index)), FString::Printf(TEXT("%s %d"), AttributeNames[Index], Now.Attributes[Index]),
+				Price ? FString::Printf(TEXT("+1 for %d points"), Price) : TEXT("at its most"),
+				!Price ? TEXT("At its most") : Price > Hero->Points ? TEXT("Not enough ability points") : TEXT(""));
+		}
+	}
+	return Made;
 }
 
 FVector2D FWarMapView::ToMap(const FVector& World) const

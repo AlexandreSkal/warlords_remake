@@ -1,0 +1,114 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "hero-experience",
+  "name": "Hero experience",
+  "status": "implemented",
+  "category": "progression",
+  "summary": "A hero learns nothing during a match. At its end he earns experience for the result, the size of the map, the kills and the enemies beaten.",
+  "parameters": [
+    {
+      "id": "win",
+      "type": "number",
+      "default": 8,
+      "description": "Points for a victory. WBC2 gives 6 to a side that has allies."
+    },
+    {
+      "id": "loss",
+      "type": "number",
+      "default": 4,
+      "description": "Points for a defeat."
+    },
+    {
+      "id": "kills-a-step",
+      "type": "number",
+      "default": 50,
+      "description": "Units the hero himself must kill for the next step of points."
+    },
+    {
+      "id": "points-a-step",
+      "type": "number",
+      "default": 2,
+      "description": "Points for each of these steps."
+    },
+    {
+      "id": "most-of-hero-kills",
+      "type": "number",
+      "default": 10,
+      "description": "The most he earns with his own kills."
+    },
+    {
+      "id": "enemy-hero",
+      "type": "number",
+      "default": 1,
+      "description": "Points for an enemy hero killed by his side."
+    },
+    {
+      "id": "side-beaten",
+      "type": "number",
+      "default": 1,
+      "description": "Points for each side that has lost; the winner has them for every enemy."
+    },
+    {
+      "id": "player-beaten",
+      "type": "number",
+      "default": 3,
+      "description": "More for the winner, for each enemy that was a player."
+    },
+    {
+      "id": "computer-beaten",
+      "type": "number",
+      "default": 1,
+      "description": "More for the winner, for each enemy that was the computer. WBC2 gives 1 to 5 by its level; ours has one level."
+    },
+    {
+      "id": "least",
+      "type": "number",
+      "default": 1,
+      "description": "The least a match gives, before Training."
+    },
+    {
+      "id": "most",
+      "type": "number",
+      "default": 100,
+      "description": "The most a match gives, before Training."
+    },
+    {
+      "id": "fallen",
+      "type": "number",
+      "default": 75,
+      "description": "Percent of it all that is left when he fell in the match."
+    }
+  ],
+  "tables": [
+    {
+      "id": "map-size",
+      "name": "Points for the size of the map",
+      "columns": ["From cells across", "Points"],
+      "rows": [
+        [0, 0],
+        [96, 1],
+        [160, 2],
+        [224, 3]
+      ]
+    },
+    {
+      "id": "kills",
+      "name": "Points for the units killed by his whole side",
+      "columns": ["Units", "Points"],
+      "rows": [
+        [0, 0],
+        [50, 1],
+        [100, 2],
+        [150, 3],
+        [200, 4],
+        [250, 5],
+        [350, 6],
+        [500, 7],
+        [700, 8],
+        [950, 9]
+      ]
+    }
+  ],
+  "notes": "WBC2 program (0x4502f0, table 0x61d5c0). The Training skill changes the points by the percent in mechanics/training. WBC2 maps are 64, 128, 192 or 256 cells across; ours count as the nearest. Not in ours: quests done (2 each, up to 5), the bonus of 30 for a campaign, the Ironman modes, and the loss for a match with a low limit on the Keep level. A match that is left before its end gives nothing. Read by Unreal (T273); not in the simulation."
+}

@@ -7,6 +7,7 @@
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -15,6 +16,11 @@
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
 #include "Kismet/GameplayStatics.h"
+
+namespace
+{
+	const FName StartingHero(TEXT("dwarf-hero"));
+}
 
 // An AInfo has no place of its own, so these get one.
 AWarStart::AWarStart()
@@ -48,11 +54,11 @@ static AWarSide* NewSide(UWarMatch& Match, int32 Number)
 	return Side;
 }
 
-void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer)
+void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero)
 {
 	NewSide(Match, Number)->bComputer = bComputer;
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
-	Match.SpawnUnit(TEXT("dwarf-hero"), Number, At, Yaw);
+	Match.SpawnUnit(StartingHero, Number, At, Yaw, Hero);
 	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
 }
 
@@ -110,9 +116,17 @@ void AWarGameMode::StartPlay()
 	}
 	// The computer plays all sides but the first; from this one on with L_Match?Computers=1.
 	const int32 FirstComputer = UGameplayStatics::GetIntOption(OptionsString, TEXT("Computers"), 2);
+	// The player's hero is kept in Saved/SaveGames; ?Hero=none plays with a new one and saves nothing.
+	UWarHeroes& Heroes = *GetWorld()->GetSubsystem<UWarHeroes>();
+	Heroes.Across = 2.f * GetDefault<AWarCameraPawn>()->Bounds / War::Cell;
+	if (FirstComputer > 1)
+	{
+		const FString Slot = UGameplayStatics::HasOption(OptionsString, TEXT("Hero")) ? UGameplayStatics::ParseOption(OptionsString, TEXT("Hero")) : TEXT("WarlordsHeroes");
+		Heroes.Open(1, StartingHero, Slot == TEXT("none") ? FString() : Slot);
+	}
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
 	{
-		Found(*Match, It->Side, It->GetActorLocation(), It->Side >= FirstComputer);
+		Found(*Match, It->Side, It->GetActorLocation(), It->Side >= FirstComputer, It->Side == 1 ? Heroes.Own() : nullptr);
 		if (It->bTowers)
 		{
 			PlaceTowers(*Match, It->Side, It->GetActorLocation());

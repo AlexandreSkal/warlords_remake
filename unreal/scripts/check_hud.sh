@@ -10,7 +10,7 @@ mkdir -p "$1"
 HUD_OUT="$(realpath "$1")"
 export HUD_OUT
 timeout "${HUD_TIMEOUT:-400}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$here/../WarlordsSpike/WarlordsSpike.uproject" \
-  "/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode" -game -vulkan -RenderOffscreen -unattended -nosplash -nosound \
+  "/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none" -game -vulkan -RenderOffscreen -unattended -nosplash -nosound \
   -ResX="${2:-1920}" -ResY="${3:-1080}" -ForceRes -benchmark -fps=30 -ExecCmds="py $here/ue/check_hud.py" > "$log" 2>&1 || true
 grep -aE 'LogWar: .*HUD|LogPython: (HUD|Error|Trace)|Traceback|LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | cut -c1-260
 grep -aq 'HUD DONE' "$log" && ! grep -aq 'HUD FAIL' "$log"

@@ -9,6 +9,7 @@
 class AWarSide;
 class UWarBody;
 class UWarMatch;
+struct FWarHero;
 
 /** Where a side begins, put on the map. */
 UCLASS()
@@ -69,7 +70,7 @@ public:
 	virtual void StartPlay() override;
 
 	/** Puts a side on the map with what it begins with. */
-	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer);
+	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer, const FWarHero* Hero = nullptr);
 	/** Puts one unit or finished building there; the side comes with the first. */
 	static UWarBody* Place(UWarMatch& Match, FName Type, int32 Side, const FVector& At, float Yaw);
 	/** Gives the side its finished towers, at random places around At where they fit. */

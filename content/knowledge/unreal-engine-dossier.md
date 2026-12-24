@@ -238,18 +238,22 @@ and the `still` floor are measured; the others are estimates from them.
 |---|---|---|---|---|
 | Today | | 27 | 27 or more, not measured | measured |
 | 1. Cheaper rules | done | 25 | 25 | done in T264 |
-| 2. Standing units sleep | 1 to 2 days | 12 to 14 | 25 | next |
+| 2. Standing units sleep | done | 14, measured | 25 | done in T271 |
 | 3. Our own walking | 4 to 6 days | 10 to 11 | 11 to 13 | after 2 |
 | 4. Draw, push and screen only for what changed | 2 days | 8 to 9 | 10 to 11 | after 3 |
 | 5. Rules spread over the frames | 2 days | same mean, no spikes | | after 3 |
 | 6. Units as plain data, no actor | weeks | 4 to 6 | 5 to 7 | only for 3,000 or more |
 
-**Step 2, standing units sleep.** When a unit has stood for a moment, switch
-off its ticks (unit, movement, controller, path follower) and switch them on
-when it gets an order to walk or is pushed. The `still` experiment is exactly
-this for all units, and in a fight seven of eight stand. To take care of: a
-sleeping unit pushed by its neighbours must stay on the ground and on the nav
-mesh. It does nothing for an army on the march.
+**Step 2, standing units sleep (done in T271).** A unit that has stood for
+half a second gets no engine tick (unit, movement, controller, path follower).
+It wakes when it is asked to walk, pushed by a neighbour, moved from outside
+or changes its way of moving. `warlords.SleepingUnits 0` switches it off.
+Measured with 1,600 units fighting, 1,486 of them asleep: **14.7 ms a frame,
+68 frames a second**, game thread 14.2 ms, in the one run with a nearly free
+processor. Against the same run with the switch off, the engine's cost for
+units fell 4.2 to 4.5 times and the game thread by half. The first four
+seconds after two armies of 800 appear still take 33 to 40 ms a frame. It
+does nothing for an army on the march: that is step 3.
 
 **Step 3, our own walking.** `URTSUnitMovement` already pushes units apart in
 one loop. It takes the rest: it asks the nav mesh for the path (as today),
@@ -262,6 +266,19 @@ it every frame (it already draws from its own list), and the actor is put
 there only a few times a second, for clicks and for the engine. This is the
 design of the reference games inside Unreal, and it is also what makes the
 rules repeatable (F3) and cheap to send over a network (F2).
+
+**Formations come with step 3** (owner, 2026-12-24). The rule is already
+decided on the Mechanics map (`control/formations`, same as WBC2): eight
+shapes, Block by default, shooters at the back and the strongest fighters in
+front, the shape turns to face the way of a long move. Today a group only
+forms a plain block (`WarFormation::Spread`) and every unit asks for a path of
+its own. With our own walking a group asks for **one** path and each unit
+keeps its place in the shape, which is both the mechanic and a saving (F8).
+The rows need no new data: `tags` in `content/balance/units` already say
+infantry, cavalry, archer, missile, spellcaster, siege, flier, and the sheet
+has range and combat. Front: fighters by hand, strongest first. Behind:
+archers and missile units. Last: spellcasters and siege. Cavalry on the
+flanks. Fliers above, in a block of their own.
 
 **Step 4.** The drawing compares the transform of every unit every frame and
 marks all of them as seen; the pushing sorts all of them; health bars project
@@ -600,7 +617,7 @@ of F3) and a timing column for each of our systems.
 Next, in this order (the section "Reaching 1,600 units at 60 frames a second"
 has the reasons and the expected numbers):
 
-1. Standing units sleep: no engine tick for a unit that stands. 1 to 2 days.
+1. Done in T271: standing units sleep.
 2. A march in `time_battle.sh`: 1,600 units all walking, which no number of
    this page covers yet, and one run on a quiet machine. Half a day.
 3. Our own walking: places in our arrays, the engine's movement component and

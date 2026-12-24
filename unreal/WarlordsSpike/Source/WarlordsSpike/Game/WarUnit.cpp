@@ -25,6 +25,7 @@ void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(UWarUnit, In);
+	DOREPLIFETIME(UWarUnit, Hero);
 	DOREPLIFETIME(UWarUnit, Experience);
 	DOREPLIFETIME(UWarUnit, Level);
 	DOREPLIFETIME(UWarUnit, MoreCombat);
@@ -37,6 +38,12 @@ void UWarUnit::Setup(const FWarSheet& From, int32 InSide)
 	Super::Setup(From, InSide);
 }
 
+void UWarUnit::SetLearned(const FWarHero& From)
+{
+	Hero = From;
+	OwnSheet = nullptr;
+}
+
 const FWarUnitType* UWarUnit::Found() const
 {
 	// Asked many times in every step; the catalog lives as long as the game.
@@ -44,6 +51,11 @@ const FWarUnitType* UWarUnit::Found() const
 	{
 		OwnSheet = FWarCatalog::Get().Unit(Type);
 		SheetOf = Type;
+		if (OwnSheet && Hero.Level > 1)
+		{
+			Grown = MakeShared<FWarUnitType>(Hero.Grown(*OwnSheet));
+			OwnSheet = Grown.Get();
+		}
 	}
 	return OwnSheet;
 }
