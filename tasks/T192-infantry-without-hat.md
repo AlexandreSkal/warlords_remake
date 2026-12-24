@@ -1,7 +1,7 @@
 ---
 id: T192
 title: Dwarf Infantry without the hat, a test
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T192-infantry-without-hat
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Compare model/assembled v006 (no hat) with v005 in the Hub and choose.
 ---
 
 ## Goal

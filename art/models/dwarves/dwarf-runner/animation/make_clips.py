@@ -33,16 +33,16 @@ def heel(forward, left, pitch):
 
 
 LEG = .514                                                                       # hip to ankle of this body, straight
-# Captured (T191): covers 230 cm/s, for when he is slowed; and 400 cm/s, his balance speed.
-RUN = Mocap(LEG, 'angry-run', 'swing-shoulders-run', mix=.35, frames=14, reach=1.2, lift=1.1)
+# Captured: a calm walk, head up, for when he is slowed (T196); and 400 cm/s, his balance speed (T191).
+WALK = Mocap(LEG, 'proud-walk', 'swing-shoulders-walk', mix=.3, frames=28, reach=1.12, lift=1.3, head=3, open=14)
 SPRINT = Mocap(LEG, 'long-run', frames=20, reach=.946, roll=1.18, bob=.7, start=3)
 
 
 S16 = lambda k, step: 1 + round((k - 1) * step)
 GUARD = dict(hand_l=(.27, -.02, -.03), pole_l=(-.3, .7, -.9), hand_r=(.17, -.03, -.13), pole_r=(-.5, .8, -.7))
 CLIPS = {
-    # Two ways of running, both captured; the first took the place of the run keyed after WBC2 sheet w.
-    'Run': dict(loop=True, source='own', mocap=RUN, keys={1: {}, RUN.frames + 1: {}}, wbc2={}),
+    # A walk and a run, both captured; the walk took the place of the run keyed after WBC2 sheet w.
+    'Walk': dict(loop=True, source='own', mocap=WALK, keys={1: {}, WALK.frames + 1: {}}, wbc2={}),
     'Sprint': dict(loop=True, source='own', mocap=SPRINT, keys={1: {}, SPRINT.frames + 1: {}}, wbc2={}),
     # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='base', keys={

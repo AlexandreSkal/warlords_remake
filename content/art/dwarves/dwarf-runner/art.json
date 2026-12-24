@@ -1080,6 +1080,55 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:13:47.250Z",
+          "author": "claude",
+          "note": "Calm captured walk: head up, half the steps per second, hand clear of the satchel (T196). 80 cm/s",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 243464,
+              "sha256": "f514c8cc5a2973b6d9dc0d6c488f3712f3828d67c8d61affb3ac120c137b93d0"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 352784,
+              "sha256": "d6c8a6057450e3800795be3a0b422403e79cfb84a67dfb7b8b4c997cb647b6b2"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1244216,
+              "sha256": "16d39d67d3962429bc46511a5fdb5a79a6f0544fc61c5399f578b32e9448b336"
+            },
+            {
+              "name": "A_DwarfRunner_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 214300,
+              "sha256": "68d88e0c2578d02089c77ae8d98b3925fff8d4cebd4f95870db9796a86dcd3c8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script, motion capture",
+            "references": [
+              "100STYLE Proud_FW",
+              "100STYLE SwingShoulders_FW"
+            ]
+          },
+          "verdict": null,
+          "code": "VA03",
+          "sources": [
+            "rig/body@v002"
+          ]
         }
       ]
     },

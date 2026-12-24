@@ -30,7 +30,7 @@ as a reference image. Never use historical runes. The Runelord carries
 
 | Unit | Keep from WBC2 | Warlords version |
 |---|---|---|
-| Dwarf Infantry | one-handed axe, large shield | dark sheepskin hat, worn leather coat, blue shoulder cloth, bearded axe, tall curved shield on the forearm |
+| Dwarf Infantry | one-handed axe, large shield | bare head with long brown hair (no hat: owner, T197), worn leather coat, blue shoulder cloth, bearded axe, tall curved shield on the forearm |
 | Dwarf Crossbow | wide hat, crossbow held low, quiver | wide riveted iron brim hat, heavy arbalest, box quiver on the hip |
 | Dwarf Berserker | sealed spiked armour, blades on both arms, no visible face | walking furnace of forged plates, two broad forearm cleavers, one thick crest |
 | Runelord | tall staff with a winged head, sash, bare-faced elder | staff topped by a floating rune-stone in a square brass frame, long braided grey beard, stone tablet on the chest |
