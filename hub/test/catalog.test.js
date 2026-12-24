@@ -55,3 +55,28 @@ test('units every race shares move to a Common race with their temples', async (
   assert.deepEqual(common.units.map(unit => [unit.name, unit.trainedAt]).sort(),
     [['Archon', ['btce']], ['Daemon', ['btin']], ['Dragon', []], ['Quasit', ['btin']]]);
 });
+
+test('guardians are in Common and the spider eggs with the Dark Elves (T237)', async () => {
+  const { catalog } = await import('../server/catalog.js');
+  const trees = ['Dark Elves', 'Dark Dwarves'].map(race => ({ race, buildings: [] }));
+  const buildings = [
+    { name: 'Iron Golem', code: 'BWGI', level: 0, cost_metal: 250 },
+    { name: 'Stone Golem', code: 'BWGS', level: 0, cost_stone: 200 },
+    { name: 'Clay Golem', code: 'BWGC', level: 0, cost_stone: 100 },
+    { name: 'Spider Eggs', code: 'BMEG', level: 0, cost_stone: 50 },
+    { name: 'Shrine', code: 'BMSH', level: 0 },
+  ];
+  const { races, warnings } = catalog(trees, buildings, [{ name: 'Stone Golem', code: 'AAIX', races: ['Dark Dwarves'] }]);
+  const byId = Object.fromEntries(races.map(race => [race.id, race]));
+  assert.deepEqual(warnings, []);
+  // WBC2 calls them golems in its data and guardians in its manual; the golems are units.
+  assert.deepEqual(byId.common.buildings.map(b => [b.id, b.name, b.tier]), [['bmsh', 'Shrine', 'Q'],
+    ['bwgc', 'Clay Guardian', 'G'], ['bwgs', 'Stone Guardian', 'G'], ['bwgi', 'Iron Guardian', 'G']]);
+  assert.match(byId.common.buildings[1].notes, /[Ss]ummoned.*not built/);
+  assert.deepEqual(byId.common.buildings[1].levels[0].cost, {});
+  assert.deepEqual(byId['dark-elves'].buildings.map(b => [b.id, b.name, b.tier]), [['bmeg', 'Spider Eggs', 'E']]);
+  assert.match(byId['dark-elves'].buildings[0].notes, /Queen Spider/);
+  assert.deepEqual(byId['dark-elves'].buildings[0].levels[0].cost, {});
+  assert.deepEqual(byId['dark-dwarves'].buildings, []);
+  assert.deepEqual(byId['dark-dwarves'].units.map(unit => unit.name), ['Stone Golem']);
+});

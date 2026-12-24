@@ -115,6 +115,10 @@ without builders or crane. The four mines are one family.
 The Shrine and the Mausoleum (T234), where heroes receive quests, are never built
 either and have no owner, so no team colour; their stages are the same: ruin,
 half restored, finished.
+The Clay, Stone and Iron Guardian (T237, in Common) are statues that shoot, summoned
+by magic: pedestal, half formed, finished. WBC2's data calls them golems; the golems
+of the Dark Dwarves are units, not these. The Spider Eggs (in Dark Elves) are laid by
+the Queen Spider: just laid, half grown, finished.
 
 Owner's rules for buildings (2026-12-23): the wall detail of the chosen option
 stays in the concept, the views and every stage; never smooth it away.
