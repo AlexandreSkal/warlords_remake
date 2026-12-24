@@ -237,12 +237,14 @@ float UWarUnit::Speed() const
 	return Result;
 }
 
-void UWarUnit::Act(UAnimSequence* Clip, bool bLoop)
+void UWarUnit::Act(UAnimSequence* Clip, bool bLoop, float Rate)
 {
 	if (URTSUnitClips* Mine = Clips())
 	{
 		Mine->Action = Clip;
 		Mine->bActionLoops = bLoop;
+		Mine->ActionRate = Rate;
+		++Mine->ActionTimes;
 	}
 }
 

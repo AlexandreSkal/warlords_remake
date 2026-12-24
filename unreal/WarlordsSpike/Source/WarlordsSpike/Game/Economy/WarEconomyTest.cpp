@@ -293,7 +293,7 @@ bool FWarConvertBuildingsTest::RunTest(const FString&)
 	FEconomyWorld Test;
 	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
 	UWarBuilding* Armory = Test.Building(TEXT("armory"), 2, 800.f, 0.f);
-	UWarBuilding* Tower = Test.Building(TEXT("tower"), 2, 0.f, 800.f);
+	UWarBuilding* Tower = Test.Building(TEXT("tower"), War::Neutral, 0.f, 800.f); // an enemy one would shoot him, which ends it
 	UWarBuilding* Wall = Test.Building(TEXT("wall"), 2, 0.f, -800.f);
 	UWarBuilding* Site = Test.Building(TEXT("foundry"), 2, -800.f, 0.f);
 	Site->Built = 0.9f;
@@ -306,7 +306,7 @@ bool FWarConvertBuildingsTest::RunTest(const FString&)
 	Test.Tell(EWarOrder::Convert, Hero);
 	Test.Run(32.5f);
 	TestEqual(TEXT("a building that works changes hands"), Armory->GetSide(), 1);
-	TestTrue(TEXT("towers, walls and sites do not"), Tower->GetSide() == 2 && Wall->GetSide() == 2 && Site->GetSide() == 2);
+	TestTrue(TEXT("towers, walls and sites do not"), Tower->GetSide() == War::Neutral && Wall->GetSide() == 2 && Site->GetSide() == 2);
 	TestTrue(TEXT("its work stops and is paid back to the new owner"), Armory->Queue.IsEmpty() && Test.Stock(1) == FWarCost{60, 40, 0, 0} && Test.Stock(2) == FWarCost());
 	return true;
 }
@@ -316,7 +316,7 @@ bool FWarConvertCitadelTest::RunTest(const FString&)
 {
 	FEconomyWorld Test;
 	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 0.f, 0.f);
-	UWarUnit* Raider = Test.Unit(TEXT("dwarf-infantry"), 2, 0.f, 3000.f);
+	UWarUnit* Raider = Test.Unit(TEXT("dwarf-infantry"), 2, 0.f, 9000.f); // too far to come and fight
 	TestTrue(TEXT("150 s, 28 cells"), Test.Economy->ConvertSeconds(*Citadel) == 150.f && Test.Economy->Reach(*Citadel) == 5600.f);
 	TestEqual(TEXT("nothing in reach"), Test.Ask(1, TEXT("convert"), Citadel), FString(TEXT("There is nothing here to convert")));
 	UWarMine* Mine = Test.Mine(EWarResource::Gold, 1, War::Neutral, 5000.f, 0.f);

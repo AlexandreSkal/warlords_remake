@@ -258,8 +258,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The RuneLord only."
       }
     },
     {
@@ -321,8 +321,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "His missile leaves on frame 19 of 42 of our clip."
       }
     },
     {
@@ -344,8 +344,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Doomstones and Stonecall as orders; no research levels."
       }
     },
     {

@@ -371,7 +371,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Prices, order, 50 at most, once a side. Speed, hits, building time and repair price work; the rest is recorded and read by UWarBuildings::Learned."
+        "note": "Prices, order, 50 at most, once a side. Speed, damage, range, armor, Morale, hits, building time and repair price work; the rest is recorded and read by UWarBuildings::Learned."
       }
     },
     {
@@ -413,7 +413,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Recorded; combat applies it (Learned \"armor\", most 8)."
+        "note": "Works in a fight, most 8. Only the researches of the Dwarves."
       }
     },
     {
@@ -434,7 +434,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Recorded; combat applies it (Learned \"damage\")."
+        "note": "Works in a fight. Only the researches of the Dwarves."
       }
     },
     {
@@ -455,7 +455,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Recorded; combat applies it (Learned \"damage\" and \"range\")."
+        "note": "Damage and range work in a fight. Only the researches of the Dwarves."
       }
     },
     {
@@ -498,7 +498,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Recorded (Learned \"morale\"); the Hero has no Morale yet."
+        "note": "Raises the Morale of the Hero (9 at his fixed level 1) and with it the Combat and Speed of units near him."
       }
     },
     {

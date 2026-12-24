@@ -24,7 +24,114 @@
       "type": "number",
       "default": 2,
       "description": "Speed lost while fleeing."
+    },
+    {
+      "id": "power",
+      "type": "number",
+      "default": 10,
+      "description": "Strength of the source against Resistance. The values of WBC2 were not found: a guess."
+    },
+    {
+      "id": "radius",
+      "type": "number",
+      "default": 8,
+      "description": "Reach of the source in cells, 19 at most. A guess, as power."
+    },
+    {
+      "id": "chance-per-point",
+      "type": "number",
+      "default": 5,
+      "description": "Percent for each point of power - Resistance + 10; at least 1%."
+    },
+    {
+      "id": "resist-seconds",
+      "type": "number",
+      "default": 30,
+      "description": "Who resists is safe for this long."
+    },
+    {
+      "id": "resistance",
+      "type": "number",
+      "default": 10,
+      "description": "Resistance of units without a row in the table."
     }
   ],
-  "notes": "Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled; their WBC2 effects are not yet documented in notes/. Since T101 units with effect terror cause it and the duration default is read; speed-penalty is not."
+  "notes": "Unreal (T255) reads the tables: Terror makes a unit flee, Awe stops shooting, Chaos takes armor to 0 and all bonuses away. Heroes, titans, machines and Undead are immune. Resistance: word 5 of the unit records (T255), the hero from heroes.json. Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled there. Since T101 units with effect terror cause it and the duration default is read; speed-penalty is not.",
+  "tables": [
+    {
+      "id": "effects",
+      "name": "What each effect does",
+      "columns": [
+        "Effect",
+        "Seconds",
+        "Speed lost",
+        "Speed factor",
+        "Damage factor"
+      ],
+      "rows": [
+        [
+          "terror",
+          15,
+          2,
+          1,
+          1
+        ],
+        [
+          "fear",
+          45,
+          4,
+          1,
+          0.5
+        ],
+        [
+          "awe",
+          30,
+          0,
+          0.5,
+          1
+        ],
+        [
+          "chaos",
+          30,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "resistance",
+      "name": "Resistance",
+      "columns": [
+        "Unit",
+        "Resistance"
+      ],
+      "rows": [
+        [
+          "dwarf-hero",
+          9
+        ],
+        [
+          "dwarf-infantry",
+          15
+        ],
+        [
+          "dwarf-crossbow",
+          15
+        ],
+        [
+          "dwarf-berserker",
+          20
+        ],
+        [
+          "dwarf-lord",
+          20
+        ],
+        [
+          "dwarf-runner",
+          14
+        ]
+      ]
+    }
+  ]
 }
