@@ -30,7 +30,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Skills, hits, Combat, damage and Speed come from his attributes (T266). Level 1 fixed."
+        "note": "Skills, hits, Combat, damage and Speed come from his attributes (T266). The player's grows from match to match (T273)."
       }
     },
     {
@@ -92,8 +92,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "1 against everything, then that of the class (T273). Dwarven Armor waits for the abilities."
       }
     },
     {
@@ -261,8 +261,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T273: chosen on the end screen, with its attribute. Only those that have a class for a Dwarf. No spells for the Priest."
       }
     },
     {
@@ -283,8 +283,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T273: Fighter, Merchant and Runemaster of the Dwarves, with attribute, armor and limits. No abilities and no Rune casting; other races later."
       }
     },
     {
@@ -302,14 +302,15 @@
         "rule": "First playable: a fixed level 1 Hero. Later: a lasting hero in campaign and skirmish, equal heroes online.",
         "decided": "owner, 2026-12-24 (T248, 38)"
       },
+      "values": "mechanics/hero-levels",
       "links": [
         "match/experience-reward",
         "heroes/ability-points"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "T273: the player's hero is saved after each match and stands in the next; 50 levels, shown on the end screen and on his panel. The computer's hero stays at level 1."
       }
     },
     {
@@ -329,8 +330,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T273: they buy attributes on the end screen, at the prices and limits of the class, and are kept until spent. Not yet single skills, abilities or spells."
       }
     },
     {

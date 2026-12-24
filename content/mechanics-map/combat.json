@@ -886,7 +886,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "Points, eight levels and their gains, shown on the unit's panel (T268). A hero is always worth 5, because he stays at level 1."
+        "note": "Points, eight levels and their gains, shown on the unit's panel (T268). A hero above level 4 is worth his level and 1 (T273)."
       }
     }
   ]

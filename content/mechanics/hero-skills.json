@@ -133,5 +133,5 @@
       ]
     }
   ],
-  "notes": "WBC2 program (0x543aa0, 0x434e10, T250) and reference card. Read by Unreal (T266) from the attributes on the sheet of the hero. The hero stays at level 1: points, abilities, professions and items do not add yet. Training, Merchant and Resistance work since T268; nothing uses Magery yet."
+  "notes": "WBC2 program (0x543aa0, 0x434e10, T250) and reference card. Read by Unreal (T266) from the attributes on the sheet of the hero. His profession, class and bought points add to the attributes (mechanics/hero-levels, T273); abilities and items do not add yet. Training, Merchant and Resistance work since T268; nothing uses Magery yet."
 }

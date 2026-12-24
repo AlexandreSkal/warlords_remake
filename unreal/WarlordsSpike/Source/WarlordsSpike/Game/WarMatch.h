@@ -8,6 +8,7 @@
 class AWarSide;
 class UWarBody;
 class UWarUnit;
+struct FWarHero;
 
 /** What an order says after each step. */
 enum class EWarStep : uint8 { Going, Done };
@@ -48,7 +49,8 @@ public:
 	/** The living hero of a side; null without one. */
 	const UWarUnit* Hero(int32 Side) const;
 	/** The unit's own model, or a plain stand-in when it has none yet. */
-	UWarUnit* SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw = 0.f);
+	/** Hero: what a hero has learned; without it he is at level 1. */
+	UWarUnit* SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw = 0.f, const FWarHero* Hero = nullptr);
 	void Add(UWarBody& Body);
 	void Remove(UWarBody& Body);
 	/** All that is on the map, the dead included until they vanish. */

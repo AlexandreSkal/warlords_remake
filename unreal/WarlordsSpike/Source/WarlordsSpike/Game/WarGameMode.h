@@ -7,6 +7,7 @@
 #include "WarGameMode.generated.h"
 
 class UWarMatch;
+struct FWarHero;
 
 /** Where a side begins, put on the map. */
 UCLASS()
@@ -50,7 +51,7 @@ public:
 	virtual void StartPlay() override;
 
 	/** Puts a side on the map with what it begins with. */
-	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer);
+	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer, const FWarHero* Hero = nullptr);
 	/** Gives the side its finished towers, at random places around At where they fit. */
 	static void PlaceTowers(UWarMatch& Match, int32 Side, const FVector& At);
 };

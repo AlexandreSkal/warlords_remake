@@ -1,0 +1,41 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/WarTypes.h"
+#include "WarHero.generated.h"
+
+struct FWarUnitType;
+
+/** What a hero has learned in all his matches (content/mechanics/hero-levels.json). Base is his sheet at level 1. */
+USTRUCT()
+struct WARLORDSSPIKE_API FWarHero
+{
+	GENERATED_BODY()
+
+	UPROPERTY() int32 Experience = 0;
+	UPROPERTY() int32 Level = 1;
+	/** Ability points not spent yet. */
+	UPROPERTY() int32 Points = 0;
+	UPROPERTY() FName Profession;
+	UPROPERTY() FName Class;
+	/** Points of each EWarAttribute he bought. */
+	UPROPERTY() int32 Bought[4] = {};
+
+	/** Experience at which the level after his begins; 0 at the last. */
+	int32 Next() const;
+	/** Adds experience and the levels it reaches. */
+	void Learn(const FWarUnitType& Base, int32 More);
+
+	/** The professions or classes he may choose between now. */
+	TArray<FName> Choices(FName Race) const;
+	/** False when What is none of them. */
+	bool Choose(FName Race, FName What);
+
+	/** Ability points for one more of an attribute; 0 when he cannot have more, or has no class yet. */
+	int32 Price(const FWarUnitType& Base, EWarAttribute What) const;
+	/** False when he cannot have it or pay for it. */
+	bool Buy(const FWarUnitType& Base, EWarAttribute What);
+
+	/** His sheet now. */
+	FWarUnitType Grown(const FWarUnitType& Base) const;
+};

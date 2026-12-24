@@ -1,6 +1,8 @@
 #include "Game/Hud/WarScreen.h"
 
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarVictory.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/WarCameraPawn.h"
@@ -307,6 +309,47 @@ bool FWarScreenMenuTest::RunTest(const FString&)
 	Test.Run(1.f);
 	TestTrue(TEXT("a defeat is seen"), Screen.End() == WarHud::EEnd::Defeat);
 	TestFalse(TEXT("and the keys of the match rest"), Screen.PressKey(EKeys::B));
+	return true;
+}
+
+WAR_TEST(FWarScreenHeroTest, "Hud.Screen.Hero")
+bool FWarScreenHeroTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		const auto Pick = [&](const FKey& Key, FName Id) { bKeys ? (void)Screen.PressKey(Key) : Screen.Raise(Id); };
+		const auto Names = [&] { return FString::JoinBy(Screen.Growth().Buttons, TEXT(" "), [](const FWarButton& Each) { return Each.Id.ToString(); }); };
+		Heroes.Open(1, TEXT("dwarf-hero"), FString());
+		Heroes.Learn(75);
+		UWarUnit* Hero = Test.Match->SpawnUnit(TEXT("dwarf-hero"), 1, FVector::ZeroVector, 0.f, Heroes.Own());
+		UWarBody* Chosen[] = {Hero};
+		TestTrue(TEXT("his panel shows his level"), WarHud::Panel(*Test.Match, 1, Chosen).Lines.ContainsByPredicate([](const auto& Each) { return Each.Value == TEXT("4 (75 / 80)"); }));
+		Test.Run(1.f);
+		TestTrue(TEXT("nothing before the end"), Screen.Growth().Lines.IsEmpty());
+		Screen.Raise(TEXT("warrior"));
+		TestTrue(TEXT("nor a choice"), Heroes.Own()->Profession.IsNone());
+
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		TestTrue(TEXT("5 experience, 4 and 1 for Training: level 5"), Screen.Growth().Lines[0] == TEXT("Your hero earned 5 experience") && Screen.Growth().Lines[1] == TEXT("Level 5 (80 / 120), up from 4"));
+		TestEqual(TEXT("three professions"), Names(), TEXT("warrior rogue priest"));
+		TestEqual(TEXT("with what they give"), Screen.Growth().Buttons[0].Text, TEXT("+1 Strength"));
+		Pick(EKeys::One, TEXT("warrior"));
+		TestEqual(TEXT("then the class"), Names(), TEXT("fighter"));
+		TestEqual(TEXT("with its armor"), Screen.Growth().Buttons[0].Text, TEXT("+1 Dexterity, armor 3/3/3/2/0"));
+		Pick(EKeys::One, TEXT("fighter"));
+		TestEqual(TEXT("then the attributes"), Names(), TEXT("str dex int cha"));
+		TestTrue(TEXT("for 11 points"), Screen.Growth().Lines[2] == TEXT("Ability points: 11") && Screen.Growth().Buttons[0].Name == TEXT("Strength 7") && Screen.Growth().Buttons[0].Text == TEXT("+1 for 5 points"));
+		Pick(EKeys::One, TEXT("str"));
+		Pick(EKeys::Four, TEXT("cha"));
+		TestTrue(TEXT("bought twice, 1 left"), Heroes.Own()->Bought[0] == 1 && Heroes.Own()->Bought[3] == 1 && Heroes.Own()->Points == 1);
+		TestFalse(TEXT("too little for another"), Screen.Growth().Buttons[0].Why.IsEmpty());
+		Pick(EKeys::One, TEXT("str"));
+		TestEqual(TEXT("so nothing happens"), Heroes.Own()->Points, 1);
+	}
 	return true;
 }
 
