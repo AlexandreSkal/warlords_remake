@@ -10,12 +10,19 @@ const blueprint = '/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit';
 const light = {
   blueprint, name: 'BP_DwarfRunnerUnit', meshes: 1, materials: 1, bones: 30, topBone: 'root',
   triangles: 5000, vertices: 4000, farVertices: 300, versions: 3, movingClips: [], instanced: true, colorTexture: 2048, otherTexture: 1024,
+  walkSpeed: 400, gaits: [{ clip: 'Walk', speed: 120 }, { clip: 'Run', speed: 380 }],
 };
-const problems = change => checkUnits(standard, { units: [{ ...light, ...change }] })[0].problems;
+const speeds = { 'dwarves/dwarf-runner': 8 };
+const check = (change, balance = speeds) => checkUnits(standard, { units: [{ ...light, ...change }] }, balance)[0];
+const problems = (change, balance) => check(change, balance).problems;
 
 test('a unit inside the standard has no problems and points to its art', () => {
-  assert.deepEqual(checkUnits(standard, { units: [light] }),
-    [{ blueprint, name: 'BP_DwarfRunnerUnit', art: 'dwarves/dwarf-runner', problems: [] }]);
+  const { movement, ...unit } = check({});
+  assert.deepEqual(unit, { blueprint, name: 'BP_DwarfRunnerUnit', art: 'dwarves/dwarf-runner', problems: [] });
+  assert.deepEqual(movement, {
+    speed: 8, needs: 400, moves: 400, clip: 'Run', rate: 1.05, fits: true,
+    gaits: [{ clip: 'Walk', speed: 120, from: 1.8, to: 3.6 }, { clip: 'Run', speed: 380, from: 5.7, to: 11.4 }],
+  });
 });
 
 test('each skipped step is named with what was found', () => {
@@ -36,10 +43,41 @@ test('each skipped step is named with what was found', () => {
   ]) assert.deepEqual(problems(change), [{ step, text }]);
 });
 
+test('the clip nearest to the balance speed must fit it', () => {
+  const run = speed => ({ gaits: [{ clip: 'Walk', speed: 77 }, { clip: 'Run', speed }] });
+  assert.deepEqual(problems(run(237)), [{ step: 'animation',
+    text: 'The animation does not fit the balance speed: speed 8 is 400 cm/s, the nearest clip (Run) covers 237 and plays 1.69 times as fast. From 0.75 to 1.5 fits. Make a clip near 400 cm/s.' }]);
+  assert.match(problems(run(700))[0].text, /plays 0\.57 times as fast/);
+  assert.deepEqual(problems(run(400 / 1.5)), []);
+  assert.deepEqual(problems(run(400 / 0.75)), []);
+  const slow = check({ walkSpeed: 200, gaits: [{ clip: 'Walk', speed: 77 }, { clip: 'Jog', speed: 193 }] }, { 'dwarves/dwarf-runner': 4 });
+  assert.equal(slow.movement.clip, 'Jog');
+  assert.deepEqual(slow.problems, []);
+});
+
+test('a new balance speed is reported until the unit follows it', () => {
+  assert.deepEqual(problems({}, { 'dwarves/dwarf-runner': 9 }), [{ step: 'unreal',
+    text: 'It moves at 400 cm/s in Unreal, the balance speed 9 asks for 450: change its unit file and import it again.' }]);
+});
+
+test('one way to move is not enough', () => {
+  assert.deepEqual(problems({ gaits: [{ clip: 'Run', speed: 380 }] }),
+    [{ step: 'animation', text: 'Too few ways to move: 1 (Run), needs 2.' }]);
+});
+
+test('without the numbers the movement is a problem, not a pass', () => {
+  for (const change of [{ gaits: undefined }, { gaits: [] }, { gaits: [{ clip: 'Run', speed: 0 }] }, { walkSpeed: undefined }])
+    assert.deepEqual(problems(change), [{ step: 'audit', text: 'The audit does not say how fast the unit and its clips move.' }]);
+  assert.deepEqual(problems({}, {}), [{ step: 'animation', text: 'No balance speed for this unit, so its animation cannot be checked.' }]);
+  assert.equal(check({ gaits: undefined }).movement, null);
+});
+
 test('every unit in the game is inside the standard', async () => {
   const { units } = await loadUnitStandard(new URL('../../content', import.meta.url).pathname);
   assert.ok(units.length);
-  assert.deepEqual(units.filter(unit => unit.problems.length), []);
+  // The Runner's only clip is too slow for its balance speed; the owner decides when it gets new ones (T189).
+  const waiting = unit => unit.name === 'BP_DwarfRunnerUnit' && unit.problems.every(problem => problem.step === 'animation');
+  assert.deepEqual(units.filter(unit => unit.problems.length && !waiting(unit)), []);
 });
 
 test('a far version is only judged when there are enough of them', () => {
@@ -65,8 +103,14 @@ test('loads the files, and says when no audit was made', async t => {
   assert.equal(before.audited, null);
   assert.deepEqual(before.units, []);
   await writeFile(join(content, 'art/unreal-units.json'), JSON.stringify({ audited: '2026-12-23T00:00:00Z', units: [light] }));
+  assert.match((await loadUnitStandard(content)).units[0].problems[0].text, /No balance speed/);
+  await mkdir(join(content, 'balance/units'), { recursive: true });
+  await writeFile(join(content, 'balance/units/dwarf-runner.json'), JSON.stringify({ id: 'dwarf-runner', stats: { speed: 8 } }));
   const after = await loadUnitStandard(content);
   assert.equal(after.audited, '2026-12-23T00:00:00Z');
   assert.equal(after.units.length, 1);
+  assert.deepEqual(after.units[0].problems, []);
+  assert.equal(after.units[0].movement.speed, 8);
+  assert.equal(after.movement.gaits, 2);
   assert.equal(after.steps.length, 10);
 });

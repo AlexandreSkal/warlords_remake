@@ -20,7 +20,7 @@ else, the standard wins.
 | 5 | High detail model (`tripo`) | Body and gear in Tripo: only the source of the detail, never in the game | `model/body` |
 | 6 | Light model (`light`) | A low poly version of the same shape | `model/light` |
 | 7 | Bake, join and rig (`blender`) | Bake the detail into the texture; one mesh with one material per gear tier; shared skeleton without fingers; walk clips in place | `rig/body` and `model/assembled` |
-| 8 | Animation (`animation`) | Idle, walk, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
+| 8 | Animation (`animation`) | Idle, two ways to move, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
 | 9 | Far versions (`unreal`) | Import; at least three versions by distance; reuse skeleton and clips | the unit in the Unreal audit, without a warning about this step |
 | 10 | Check in the game (`audit`) | Audit without warnings; the owner sees it in the game camera | a clean audit and `model/assembled` approved by the owner |
 
@@ -38,6 +38,14 @@ back that step and the ones after it.
 - Step 7: name the armature object `Armature`. With any other name Unreal adds
   it as an extra bone above `root`, the root lock holds the wrong bone, and
   the unit walks ahead and jumps back (T146).
+- Step 8, speed (rule, owner, 2026-12-23): look up `stats.speed` in
+  `content/balance/units/<unit>.json` first. One point is 50 cm/s in Unreal.
+  Every unit has at least two clips that move it (walk and run), because
+  bonuses and slopes change its speed in the game, and one of them must play
+  at 0.75 to 1.5 times its own speed at the balance speed. When none fits,
+  tell the owner and make a clip near that speed. The numbers are `movement`
+  in the standard; "Check animations" on `/production/unit-standard` checks
+  every unit in the game against the present balance (T189).
 - Step 9: write `unreal/units/<unit>.json` and follow "Light units" in
   `unreal/NOTES.md` (T177).
 - Step 10: run `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`

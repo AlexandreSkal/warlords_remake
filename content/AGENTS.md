@@ -52,6 +52,9 @@ The rule for every unit in the game, and what Unreal really has. The second
 file is written only by `art/pipeline/tools/ue_unit_audit.py`; never edit it by
 hand. Limits change only when the owner decides. `steps` are the ten art steps
 of the art flow (T155); the Hub reads `needs` to say what a unit is missing.
+`movement` is the speed rule (T189): after changing `stats.speed` of a unit
+that is in the game, look at "Check animations" on `/production/unit-standard`
+and tell the owner when its clips no longer fit.
 Keep the step ids: the warnings and the marks in `art.json` use them.
 
 ## Race style (`art/<race>/style.json`)

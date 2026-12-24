@@ -10,7 +10,7 @@
     { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "Generate body and gear in high detail. This model is only the source of the detail; it never goes into the game.", "needs": [{"slot": "model/body"}] },
     { "id": "light", "name": "Light model", "tool": "Tripo or Blender", "rule": "Make a low poly version of the same shape.", "needs": [{"slot": "model/light"}] },
     { "id": "blender", "name": "Bake, join and rig", "tool": "Blender", "rule": "Bake the detail into the texture, join body and gear into one mesh with one material, use the shared skeleton without fingers, with root as the top bone, and keep walk clips in place. One mesh per gear tier.", "needs": [{"slot": "rig/body"}, {"slot": "model/assembled"}] },
-    { "id": "animation", "name": "Animation", "tool": "Blender", "rule": "Idle, walk, attack and death, reused from units with the same skeleton when they fit. Feet do not slide and gear stays in the hands.", "needs": [{"slot": "animation/idle"}, {"slot": "animation/walk"}, {"slot": "animation/attack"}, {"slot": "animation/death"}] },
+    { "id": "animation", "name": "Animation", "tool": "Blender", "rule": "Idle, two ways to move (walk and run), attack and death, reused from units with the same skeleton when they fit. One of the two must fit the balance speed. Feet do not slide and gear stays in the hands.", "needs": [{"slot": "animation/idle"}, {"slot": "animation/walk"}, {"slot": "animation/attack"}, {"slot": "animation/death"}] },
     { "id": "unreal", "name": "Far versions", "tool": "Unreal", "rule": "Import, make the lighter versions for far away, draw the unit with its army on the GPU (gpu_units.py), and reuse the skeleton and clips of similar units.", "needs": [{"unreal": "imported"}] },
     { "id": "audit", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "Run art/pipeline/tools/ue_unit_audit.py and commit the result: no warning left in the Hub. The owner sees the unit in the game camera and approves model/assembled.", "needs": [{"unreal": "clean"}, {"slot": "model/assembled", "approved": true}] }
   ],
@@ -23,6 +23,13 @@
     "bones": 35,
     "versions": 3,
     "farVertices": 600
+  },
+  "movement": {
+    "cmPerSpeed": 50,
+    "gaits": 2,
+    "slowest": 0.75,
+    "fastest": 1.5,
+    "note": "Owner, 2026-12-23: every unit has two ways to move, and one fits its balance speed; more later. One point of balance speed is 50 cm/s in Unreal. A clip fits when it plays at 0.75 to 1.5 times its own speed."
   },
   "limitsNote": "Textures: approved by the owner (2026-12-23), in pixels per side; other means normal and ORM. Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
   "heroes": "Common units use only the light model, also up close. Heroes may keep loose gear and more detail, with the high detail model as their nearest version (owner, 2026-12-23). Their limits are set with the first hero.",

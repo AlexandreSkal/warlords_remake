@@ -3,7 +3,7 @@ unit whose Blueprint carries an RTSUnitClips component.
 
 For each unit below: builds its meshes for instancing, lets their materials be
 used that way, and adds RTSUnitClips with its clips. The speed
-of the moving clip is measured from its feet, so they do not slide. Run
+of the clips that move it is measured from its feet, so they do not slide. Run
 through headless.sh; safe to run again, also after a model was replaced.
 The units are those of unreal/units/*.json, made by import_light_unit.py."""
 import glob
@@ -22,6 +22,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "meshes": [f"{u['folder']}/SK_{u['name']}"],
             "idle": f"{u['folder']}/A_{u['name']}_{u['idle']}",
             "move": f"{u['folder']}/A_{u['name']}_{u['move']}",
+            "fast": f"{u['folder']}/A_{u['name']}_{u['move_fast']}" if "move_fast" in u else None,
             "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "death", "get_up") if k in u},
         }
 materials = unreal.MaterialEditingLibrary
@@ -80,18 +81,26 @@ def add_clips(path, spec):
         if not lib.is_handle_valid(handle):
             raise RuntimeError(f"could not add RTSUnitClips to {path}: {why}")
         clips = lib.get_associated_object(lib.get_data(handle))
-    move = eal.load_asset(spec["move"])
-    speed = ground_speed(move, eal.load_asset(spec["meshes"][0]))
-    if not 50 < speed < 800:
-        raise RuntimeError(f"{move.get_name()}: ground speed {speed:.0f} cm/s makes no sense")
+    mesh, speeds = eal.load_asset(spec["meshes"][0]), {}
+    for slot in ("move", "fast"):
+        clip = eal.load_asset(spec[slot]) if spec[slot] else None
+        speeds[slot] = ground_speed(clip, mesh) if clip else 0
+        if clip and not 50 < speeds[slot] < 800:
+            raise RuntimeError(f"{clip.get_name()}: ground speed {speeds[slot]:.0f} cm/s makes no sense")
+        if clip:
+            print(f"{bp.get_name()}: {clip.get_name()} covers {speeds[slot]:.0f} cm/s")
+    if spec["fast"] and speeds["fast"] <= speeds["move"]:
+        raise RuntimeError(f"{path}: move_fast is not faster than move")
     clips.set_editor_property("idle", eal.load_asset(spec["idle"]))
-    clips.set_editor_property("move", move)
-    clips.set_editor_property("move_speed", speed)
+    clips.set_editor_property("move", eal.load_asset(spec["move"]))
+    clips.set_editor_property("move_speed", speeds["move"])
+    clips.set_editor_property("move_fast", eal.load_asset(spec["fast"]) if spec["fast"] else None)
+    if spec["fast"]:
+        clips.set_editor_property("move_fast_speed", speeds["fast"])
     for name, clip in spec["others"].items():
         clips.set_editor_property(name, eal.load_asset(clip))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
-    print(f"{bp.get_name()}: {move.get_name()} covers {speed:.0f} cm/s")
 
 
 for blueprint, unit in UNITS.items():

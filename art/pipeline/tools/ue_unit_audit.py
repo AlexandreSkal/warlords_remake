@@ -52,7 +52,7 @@ def clips_of(actor, anim_class):
     """Walking and running clips the unit plays: on the GPU (RTSUnitClips) and
     in its Anim Blueprint, which a light unit does not have."""
     gpu = actor.get_component_by_class(unreal.RTSUnitClips)
-    found = [gpu.get_editor_property("move")] if gpu and gpu.get_editor_property("move") else []
+    found = [c for c in (gpu.get_editor_property(p) for p in ("move", "move_fast")) if c] if gpu else []
     todo, seen = [anim_class.get_path_name().split(".")[0]] if anim_class else [], set()
     options = unreal.AssetRegistryDependencyOptions()
     while todo:
@@ -67,6 +67,14 @@ def clips_of(actor, anim_class):
         elif isinstance(asset, (unreal.AnimBlueprint, unreal.BlendSpace)):
             todo += [str(d) for d in registry.get_dependencies(package, options) or []]
     return found
+
+
+def gaits(actor):
+    """The ways the unit moves and the ground speed (cm/s) of each, as
+    gpu_units.py measured it from the feet (T189)."""
+    gpu = actor.get_component_by_class(unreal.RTSUnitClips)
+    found = [(gpu.get_editor_property(p), gpu.get_editor_property(p + "_speed")) for p in ("move", "move_fast")] if gpu else []
+    return [{"clip": clip.get_name().rsplit("_", 1)[-1], "speed": round(speed)} for clip, speed in found if clip]
 
 
 def instanced(actor, parts):
@@ -130,6 +138,8 @@ for data in registry.get_assets_by_path(ROOT, recursive=True):
         "versions": min(lods),
         **texture_sizes(parts),
         "instanced": instanced(actor, parts),
+        "walkSpeed": round(actor.get_editor_property("character_movement").get_editor_property("max_walk_speed")),
+        "gaits": gaits(actor),
         "movingClips": sorted(c.get_name() for c in clips if travel(c) > 5),
     })
     actors.destroy_actor(actor)

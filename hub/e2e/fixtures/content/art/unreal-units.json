@@ -14,7 +14,18 @@
       "vertices": 4000,
       "farVertices": 300,
       "versions": 1,
-      "movingClips": []
+      "movingClips": [],
+      "walkSpeed": 300,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 120
+        },
+        {
+          "clip": "Run",
+          "speed": 180
+        }
+      ]
     },
     {
       "blueprint": "/Game/Warlords/Scout/BP_ScoutUnit",

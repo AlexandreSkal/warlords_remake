@@ -3091,8 +3091,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3396,6 +3396,58 @@
               "store": "media",
               "size": 240220,
               "sha256": "857712133b006bf19d80f0c630fb8a7828ef8b8ab73e5135ca0d09b883cdca16"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:44:46.289Z",
+          "author": "claude",
+          "note": "Second way to move: a captured heavy run, covers 200 cm/s, his balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 302290,
+              "sha256": "c22a43356922f7794e438aac93b31aeb4269772145ca72632d827bfa1f4887cc"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 621176,
+              "sha256": "d5d1f33617272fddcd0446e85455a15ad009b72fb6914e73342b95821f67ee04"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1959492,
+              "sha256": "bdf96c4222f6cedfa89f3f939c9385c9709bf9742339815352a0edfde46a44d9"
+            },
+            {
+              "name": "A_DwarfInfantry_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "ee1256db75bfac6c7c7e394e81ac73e1ac9bc3cbde0718ac77d59826b8a3fc76"
             }
           ],
           "tool": {
