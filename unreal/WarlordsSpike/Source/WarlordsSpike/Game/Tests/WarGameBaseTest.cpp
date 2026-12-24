@@ -8,6 +8,7 @@
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "RTSUnitClips.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -257,6 +258,20 @@ bool FWarStartTest::RunTest(const FString&)
 	TestTrue(TEXT("a placed building is finished"), Cast<UWarBuilding>(Citadel) && Cast<UWarBuilding>(Citadel)->IsFinished());
 	TestTrue(TEXT("and their side has come with them, once"), Test.Match->Side(3) && Test.Match->Side(3)->Stock.Gold == 300 && Citadel->GetSide() == 3 && Test.Match->Sides().Num() == 3);
 	TestTrue(TEXT("the second is the computer"), Test.Match->Side(2)->bComputer && !Test.Match->Side(1)->bComputer);
+
+	TestFalse(TEXT("two sides, two cloths"), Test.Match->Side(1)->Cloth.Equals(Test.Match->Side(2)->Cloth, 0.02f));
+	TestTrue(TEXT("the second wears red"), Test.Match->Side(2)->Cloth.R > 2.f * Test.Match->Side(2)->Cloth.B);
+	int32 Dressed = 0;
+	for (const UWarBody* Body : Test.Match->Bodies())
+	{
+		const UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr)
+		{
+			++Dressed;
+			TestTrue(TEXT("a unit wears the cloth of its side"), Clips->GetCloth().Equals(Test.Match->Side(Unit->GetSide())->Cloth));
+		}
+	}
+	TestEqual(TEXT("heroes and builders have cloth to dye"), Dressed, 4);
 
 	AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
 	TArray<UWarBody*> All(Test.Match->Bodies());

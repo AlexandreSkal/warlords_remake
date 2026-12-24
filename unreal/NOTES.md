@@ -615,8 +615,11 @@ Also:
 
 - No grass moves any more (owner). `M_GrassBlade` and the wind shader are kept
   but unused. No houses and no cherry trees; the Cherry assets stay unused.
-- Team colour (changed in T269) is `TEAM` in `import_light_unit.py`: `light_unit_color.ush` finds the
-  blue cloth of the pictures and dyes it, so textures keep the strong blue.
+- `light_unit_color.ush` finds the blue cloth of the pictures and dyes it, so
+  textures keep the strong blue. The colour is that of the side (T278):
+  `AWarSide::Cloth`, set in `WarGameMode.cpp`, reaches the material as custom data
+  0-2 of the instance, or as primitive data when a unit draws itself. `TEAM` in
+  `import_light_unit.py` is for units outside a match; keep it as the first cloth.
   After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py
   units/dwarf-runner.json --look"`. The flags of the Citadel are not dyed yet.
 - A new unit needs a line in `ARMIES` of `build_terrain_look.py` and one in `art` of

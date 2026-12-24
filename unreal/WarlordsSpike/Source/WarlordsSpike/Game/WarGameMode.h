@@ -69,7 +69,7 @@ public:
 	AWarGameMode();
 	virtual void StartPlay() override;
 
-	/** Puts a side on the map with what it begins with. */
+	/** Puts a side on the map with what it begins with. The players come first: a computer without a Hero gets one made after theirs. */
 	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer, const FWarHero* Hero = nullptr);
 	/** Puts one unit or finished building there; the side comes with the first. */
 	static UWarBody* Place(UWarMatch& Match, FName Type, int32 Side, const FVector& At, float Yaw);

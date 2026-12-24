@@ -77,7 +77,7 @@ day/night, grid, elevation.
 - `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
-- `content/voice/<race>/<unit>.json`: lines of a unit, how each is said and how often (T267); how to make them in `art/pipeline/voice/README.md`. The audio is in the Hub art page, stage `voice`.
+- `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.
 - `content/art/building-standard.json`: the eight art steps of buildings (T173); see "Buildings" in `art/pipeline/README.md`.
 - `reverse-engineering/`: study of the reference game Warlords Battlecry 2
   (WBC2). `README.md` (toolchain, rebuild commands), `notes/` (findings),

@@ -27,7 +27,7 @@ LIMITS = json.load(open(os.path.join(UNREAL, "..", "content", "art", "unit-stand
 NAME, ROOT = SPEC["name"], SPEC["folder"]
 SRC = os.path.join(UNREAL, "WarlordsSpike", "SourceArt", NAME)
 MASTER = "/Game/Warlords/Units/M_LightUnit"
-TEAM = (0.017, 0.030, 0.054)  # linear; a dark steel blue, about #243142
+TEAM = (0.017, 0.030, 0.054)  # linear; a dark steel blue, about #243142; the first cloth of WarGameMode.cpp
 PARENT = "/Game/Variant_Strategy/Blueprints/BP_StrategyUnit"
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -36,14 +36,20 @@ editor = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
 
 def master():
     """One material for all light units: colour, normal, and ORM. The blue cloth
-    of the pictures becomes the team colour (T230), one setting for all units."""
+    of the pictures takes the colour of the side (T278): from the instance on
+    the GPU, from the mesh's primitive data when a unit draws itself, else TEAM."""
     if eal.does_asset_exist(MASTER) and "--look" not in sys.argv:
         return eal.load_asset(MASTER)
     m = matgraph.material(MASTER)
     g, P = matgraph.Graph(m), unreal.MaterialProperty
     color, normal, orm = (g.tex(eal.load_asset(f"{ROOT}/T_{NAME}_{k}"), param=k) for k in ("color", "normal", "orm"))
+    team = g.node(unreal.MaterialExpressionPerInstanceCustomData3Vector, data_index=0)
+    own = g.vector("TeamColor", TEAM)
+    own.set_editor_property("use_custom_primitive_data", True)
+    own.set_editor_property("primitive_data_index", 0)
+    g.link(own, "", team, "DefaultValue")
     cloth = g.hlsl(open(os.path.join(HERE, "light_unit_color.ush")).read(),
-                   {"Paint": (color, "RGB"), "Team": (g.vector("TeamColor", TEAM), ""), "Bump": (normal, "RGB"),
+                   {"Paint": (color, "RGB"), "Team": (team, ""), "Bump": (normal, "RGB"),
                     "Facing": (g.node(unreal.MaterialExpressionVertexNormalWS), "")}, {"return": 3})
     g.out(cloth, P.MP_BASE_COLOR)
     g.out(normal, P.MP_NORMAL, "RGB")

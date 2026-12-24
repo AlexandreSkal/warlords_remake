@@ -161,6 +161,7 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
     '',
     'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage] + extra),
     specialNotes(art),
+    slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
     option ? 'The owner picked `' + option + '`.' : '',
     redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
