@@ -1,7 +1,7 @@
 ---
 id: T220
 title: Three Dwarf Berserker options in the race style
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T220-dwarf-berserker-options
@@ -22,11 +22,32 @@ the Dwarf Berserker (WBC2 ADJX) in the race style, for the owner to pick one.
 
 ## Acceptance checks
 
-- [ ] `concept/option-a`, `-b`, `-c`, each with `sheet.png` and `in-game.png`
+- [x] `concept/option-a`, `-b`, `-c`, each with `sheet.png` and `in-game.png`
       and a title, in the main Hub, in review.
-- [ ] Each battle picture shows the Infantry and the Lord to compare.
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] Each battle picture shows the Infantry and the Lord to compare.
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 
 ## Implementer report
 
+- Options by `codex exec`, one run each, with the Infantry, the Lord, the
+  Runner, the WBC2 sheet and an approved battle as references.
+- A, Espinho de Ferro (VA01): closest to WBC2, sealed spiked iron and curved
+  blades. B, Fúria Amordaçada (VB01): bare chest, iron muzzle, red crest,
+  straight cleavers, blue kilt. C, Quebra-Túnel (VC01): hunched miner under a
+  shell covered in blue, wedge blades.
+- Opinion: A. The outline is his own and fits the high armour in the balance.
+- The "walking furnace" of `styles/dwarves.md` was left out: ember is for magic
+  only in `style.json`.
+- `concept/character` v001 is in the old look; it now asks for a new version,
+  so the Flow shows the options (as in T201).
+- For the final concept: A thicker spikes and plain worn iron, not a cracked
+  pattern; B less muscle and a simpler cloth over the shoulder; C 5.2 heads
+  tall, with the iron bands of the shell in sight and thicker helmet bars.
+- In the battles of A and B the Infantry wears the fur hat the owner dropped
+  (T197); it comes from the reference picture and changes nothing here.
+- The `options` step is not marked: the owner accepts it by going on.
+- Next, after the choice: `concept/character` v002, strict front, empty hands.
+
 ## Review
+
+Self-review by Claude; no independent reviewer ran.

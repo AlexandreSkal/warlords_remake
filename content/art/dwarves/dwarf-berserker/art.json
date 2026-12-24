@@ -8,8 +8,16 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T11:34:23.651Z",
+          "note": "Set by Claude (T220): v001 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -43,6 +51,147 @@
           }
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:34:23.364Z",
+          "author": "claude",
+          "note": "Option A, Iron Thorn: closest to WBC2; sealed spiked helmet, full dark iron, curved tusk blades on the forearms, long blue tabard front and back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1903262,
+              "sha256": "9a3b323b4ebe5c8ca4a82d3311def3305bbefdba00592b4f539887b7ce2fcdc0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2719321,
+              "sha256": "87781aa8b8cc2dca0d15044d79e9cb423614e3645dcd161b233d61b6bda34c3b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-lord option-a v001 sheet",
+              "dwarf-runner character v002 front",
+              "WBC2 reference sheet ADJX",
+              "dwarf-lord character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the DWARF BERSERKER, the army's shock fighter: slow, very strong, very hard to kill, walks into the enemy and cuts with both arms. NO shield, NO axe, NO hand-held weapon: a heavy blade is strapped to EACH forearm, runs along the outside of the forearm and reaches past the fist; the hands are closed fists. He must be told apart from the Infantry and the Lord at a glance from above.\nTHIS OPTION: \n\"Iron Thorn\". Closest to the old unit. Fully closed in battered dark iron: a sealed rounded helmet with only a narrow eye slit, one thick tall straight iron spike on top and one short thick spike on each side; no plume, no face, no beard seen. A thick rolled ring collar of iron mail around the neck. Rounded iron shoulders with one short stout spike each, breastplate of a few big riveted plates, brown leather on the upper arms and between plates, iron thigh and shin plates, leather knee pads, heavy boots with iron toes. Each forearm carries one broad CURVED blade like a great iron tusk, as long as forearm and hand together plus 25 cm, with three short thick cone spikes along the outer side of the bracer. Blue: one very wide long cloth, a tabard as broad as the torso, hanging from the collar over the breast to the knees in front, and the same size behind from the shoulders to the calves, belted with leather.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and blades in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, blades pointing down, clear of the legs. Blades equal on both arms. Clothes and gear are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact Berserkers stand apart from each other at the front, ahead of the others: one cuts across with his right arm blade and breaks a skeleton, one has both arms raised to strike down, one stomps forward seen partly from behind. Behind them two Dwarf Infantry (image 1, axe and tall curved shield) and one Dwarf Lord (image 2, poleaxe, blue plume) follow. Seven skeleton warriors with swords, one broken on the ground. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. No blood. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Faithful to the old unit; the curved blades and the spikes read from afar and the closed iron fits his high armour. Iron like the Lord, so the blue tabard must stay wide; the thin spikes need to be thicker; cracked pattern on the metal; the Infantry in the battle still wears the old fur hat"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Espinho de Ferro"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:34:23.458Z",
+          "author": "claude",
+          "note": "Option B, Muzzled Fury: bare scarred torso, iron muzzle, red crest of hair, straight cleavers on the forearms, big blue kilt thrown over one shoulder",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2539037,
+              "sha256": "115c7f09f563ff3f0dee87396502c146efa0c0d1ef987fa771d752e0cba00345"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2995365,
+              "sha256": "8ff1768eb15610a6e72b4cfe3bfbc9894fdb1db2dc68b03afaa63f612ba6fba0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-lord option-a v001 sheet",
+              "dwarf-runner character v002 front",
+              "WBC2 reference sheet ADJX",
+              "dwarf-lord character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the DWARF BERSERKER, the army's shock fighter: slow, very strong, very hard to kill, walks into the enemy and cuts with both arms. NO shield, NO axe, NO hand-held weapon: a heavy blade is strapped to EACH forearm, runs along the outside of the forearm and reaches past the fist; the hands are closed fists. He must be told apart from the Infantry and the Lord at a glance from above.\nTHIS OPTION: \n\"Muzzled Fury\". The true madman, no body armour. About 35, bare torso and bare arms of a heavy labourer, thick waist, dirty weathered skin full of old scars and burn marks. Shaved sides and one thick ridge of rust-red hair from the forehead down to the shoulder blades, readable from above. The lower face is locked in a crude dark iron muzzle mask riveted from three plates, held by leather straps; a dense rust-red beard comes out below it, no wider than the neck; wild eyes. One heavy iron chain goes crosswise over chest and back with an iron ring in the middle. Each forearm sits in a long thick iron and leather gauntlet with a broad straight CLEAVER blade, rectangular like a butcher's, thick back edge, chipped cutting edge, reaching 30 cm past the fist. Blue: one very big heavy wool cloth, wound as a wide thick kilt from the ribs to below the knees, all around the body, its end thrown over the LEFT shoulder and hanging broad down the back to the hips. Wide leather belt over it. Wool leg wraps and heavy boots.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and blades in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, blades pointing down, clear of the legs. Blades equal on both arms. Clothes and gear are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact Berserkers stand apart from each other at the front, ahead of the others: one cuts across with his right arm blade and breaks a skeleton, one has both arms raised to strike down, one stomps forward seen partly from behind. Behind them two Dwarf Infantry (image 1, axe and tall curved shield) and one Dwarf Lord (image 2, poleaxe, blue plume) follow. Seven skeleton warriors with swords, one broken on the ground. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. No blood. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The easiest to tell apart: skin, red hair and the largest blue. Bare chest does not fit his high armour in the balance; a little too muscular; the cloth over the shoulder and the chain are hard to animate; the Infantry in the battle still wears the old fur hat"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Fúria Amordaçada"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:34:23.555Z",
+          "author": "claude",
+          "note": "Option C, Tunnel Breaker: hunched miner under a domed iron back shell covered by a blue cloth, helmet with bars, wedge blades on the forearms",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2544419,
+              "sha256": "8f3d475a3cda2a5a5c85f19cffd6f53cec98c6c72b0d4e1b5ffe61ed4adeea82"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2647546,
+              "sha256": "21413f1f516e0128faeaa222cfff4ee59b8cc4c74fb554ecbd1fe37e8e04ea08"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-lord option-a v001 sheet",
+              "dwarf-runner character v002 front",
+              "WBC2 reference sheet ADJX",
+              "dwarf-lord character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the DWARF BERSERKER, the army's shock fighter: slow, very strong, very hard to kill, walks into the enemy and cuts with both arms. NO shield, NO axe, NO hand-held weapon: a heavy blade is strapped to EACH forearm, runs along the outside of the forearm and reaches past the fist; the hands are closed fists. He must be told apart from the Infantry and the Lord at a glance from above.\nTHIS OPTION: \n\"Tunnel Breaker\". A miner's armour made to walk under falling rock, turned into a weapon. His outline is a heavy dome on two legs: a great rounded iron back shell of four broad overlapping bands, like an armadillo, from over the head to the hips, wider than the shoulders. The head sits low in front of it in a squat flat-topped iron helmet with a face grille of four thick vertical bars, and a dark brown beard in one thick braid comes out below. Under it a long thick quilted leather coat to the knees, with a broad iron apron plate at the belly, big square iron knee plates and wide iron-shod boots. Each forearm carries a massive short WEDGE blade like a broad mining pick or plough share, thick at the elbow, pointed 30 cm past the fist, bolted to a square iron bracer. Blue: one huge worn canvas cloth stretched over the top bands of the back shell and over both shoulders like a cover, tied with leather cords through iron rings, its torn edge hanging free to the back of the knees and at the front over the upper chest; the lower iron bands show at the sides. From above and behind he is a big blue hump with two blades.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and blades in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, blades pointing down, clear of the legs. Blades equal on both arms. Clothes and gear are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact Berserkers stand apart from each other at the front, ahead of the others: one cuts across with his right arm blade and breaks a skeleton, one has both arms raised to strike down, one stomps forward seen partly from behind. Behind them two Dwarf Infantry (image 1, axe and tall curved shield) and one Dwarf Lord (image 2, poleaxe, blue plume) follow. Seven skeleton warriors with swords, one broken on the ground. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. No blood. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Unique hunched outline, blue seen best from above and behind. The cloth hides the iron shell, which reads as a cape or a hump; looks squatter than the race and bigger than the others in the battle; the dome hides the head from behind; the loose bars of the helmet are thin"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Quebra-Túnel"
     }
   }
 }
