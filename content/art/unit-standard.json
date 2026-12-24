@@ -35,6 +35,10 @@
   "heroes": "Common units use only the light model, also up close. Heroes may keep loose gear and more detail, with the high detail model as their nearest version (owner, 2026-12-23). Their limits are set with the first hero.",
   "art": {
     "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner",
-    "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit": "dwarves/dwarf-infantry"
+    "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit": "dwarves/dwarf-infantry",
+    "/Game/Warlords/DwarfCrossbow/BP_DwarfCrossbowUnit": "dwarves/dwarf-crossbow",
+    "/Game/Warlords/DwarvenSmith/BP_DwarvenSmithUnit": "dwarves/dwarven-smith",
+    "/Game/Warlords/RuneLord/BP_RuneLordUnit": "dwarves/runelord",
+    "/Game/Warlords/DwarfLord/BP_DwarfLordUnit": "dwarves/dwarf-lord"
   }
 }

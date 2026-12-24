@@ -583,3 +583,41 @@ with its three versions by distance. Rebuild:
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
+
+## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
+
+Measured on the middle of the official Steam screenshots (not kept in git) and
+on ours, 0 to 1, same script:
+
+| | saturation | darkest 5% | contrast of wide patches |
+|---|---|---|---|
+| Westeros, north | 0.14-0.24 | 0.04-0.09 | 0.06-0.09 |
+| Westeros, south | 0.37 | 0.08 | 0.16 |
+| ours before, start view | 0.37 | 0.03 | 0.12 |
+| ours now, start view | 0.20 | 0.06 | 0.10 |
+
+What makes their ground, and what we do:
+
+- Grass is painted on the ground as blades lying down; few tufts stand up.
+  `blender -b --factory-startup --python-exit-code 1 --python
+  scripts/blender/laid_grass.py -- WarlordsSpike/SourceArt/TerrainLook/laid_grass`
+  bakes ours (30 s, 8 m tile). The shader shows it in two sizes and angles.
+- Neighbouring grounds are equally bright and differ in hue: olive, moss,
+  straw, brown-grey mud. No black soil, so units never stand before a hole.
+- Borders are wide and pass through worn grass. Trails are broad.
+- A strong cool sky fills soft shadows (`light()` in `build_terrain_look.py`).
+- PlaySide dresses its maps with procedural placement and little by hand
+  (80.lv interview, 2026-09-04), as `make_terrain_look.py` does.
+
+Also:
+
+- No grass moves any more (owner). `M_GrassBlade` and the wind shader are kept
+  but unused. No houses and no cherry trees; the Cherry assets stay unused.
+- Team colour is `TEAM` in `import_light_unit.py`: `light_unit_color.ush` finds the
+  blue cloth of the pictures and dyes it, so textures keep the strong blue.
+  After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py
+  units/dwarf-runner.json --look"`. The flags of the Citadel are not dyed yet.
+- A new unit needs a line in `ARMIES` of `build_terrain_look.py` and one in `art` of
+  `content/art/unit-standard.json`. Its far version may need fewer triangles
+  than the Infantry's: many texture seams make many vertices.
+- Key 2 also works for units without `get_up`: they lie and then just stand.

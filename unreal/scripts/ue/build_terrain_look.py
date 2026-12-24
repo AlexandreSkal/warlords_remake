@@ -1,5 +1,5 @@
 """Build /Game/Warlords/Maps/L_TerrainLook (T146): the T143 camera scene
-(castle, houses, two armies) on the new ground. Runs inside the editor after
+(Dwarf Citadel and a group of each unit) on the new ground. Runs inside the editor after
 terrain_look_materials.py; recreates the level from scratch.
 """
 import json
@@ -15,12 +15,12 @@ NATURE = "/Game/Warlords/Nature/Meshes"
 TREES = "/Game/Warlords/Trees"
 BLOCK_RADIUS = 1.7  # metres around a trunk of a closed wood; joins up with its neighbours
 HOME = 135.0
-BUILDINGS = [("House1", (-21.5, 11.5), 25, 0.7), ("House3", (23.5, 12.5), -35, 0.7),
-             ("House2", (-17.5, -6.5), 70, 0.7), ("House4", (20, -4), -60, 0.7)]
 CITADEL = "/Game/Warlords/Citadel/BP_Citadel", (1, 21.5)  # made by import_building.py (T199)
 # Only units inside content/art/unit-standard.json (owner, 2026-12-23).
-ARMIES = [("/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit", (0, -4.5), 90),
-          ("/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit", (8.5, -4.5), 90)]
+# One group of 20 for each, middle of the group (right, up) and heading.
+ARMIES = [(f"/Game/Warlords/{name}/BP_{name}Unit", spot, 90) for name, spot in (
+    ("DwarfRunner", (-9, -1)), ("DwarfInfantry", (0, -1)), ("DwarfCrossbow", (9, -1)),
+    ("DwarvenSmith", (-9, -11)), ("RuneLord", (0, -11)), ("DwarfLord", (9, -11)))]
 
 eal = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -137,18 +137,19 @@ def closed_woods(data):
 
 def light():
     # Low sun from the left, a little behind the castle: units keep a lit
-    # side, shadows fall across the screen and wet mud still glints.
+    # side, shadows fall across the screen and wet mud still glints. A strong
+    # cool sky fills the shadows, which stay soft and never turn black (T230).
     sun = spawn(unreal.DirectionalLight, (0, 0, 5000), -40, HOME + 112, "Sun").light_component
     sun.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
-    sun.set_intensity(7.5)
-    sun.set_light_color(unreal.LinearColor(1.0, 0.94, 0.86, 1))
+    sun.set_intensity(6.0)
+    sun.set_light_color(unreal.LinearColor(1.0, 0.93, 0.83, 1))
     sun.set_editor_property("atmosphere_sun_light", True)
-    sun.set_editor_property("light_source_angle", 1.2)
+    sun.set_editor_property("light_source_angle", 2.2)
     spawn(unreal.SkyAtmosphere, label="SkyAtmosphere")
     sky = spawn(unreal.SkyLight, (0, 0, 1000), label="SkyLight").light_component
     sky.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
     sky.set_editor_property("real_time_capture", True)
-    sky.set_intensity(2.2)
+    sky.set_intensity(3.6)
     fog = spawn(unreal.ExponentialHeightFog, (0, 0, -300), label="Fog").component
     fog.set_editor_property("fog_density", 0.02)
     fog.set_editor_property("fog_height_falloff", 0.2)
@@ -157,10 +158,10 @@ def light():
     pp.set_editor_property("unbound", True)
     s = pp.get_editor_property("settings")
     for name, value in {
-            "color_saturation": unreal.Vector4(0.82, 0.82, 0.86, 1), "color_contrast": unreal.Vector4(1.12, 1.12, 1.12, 1),
-            "color_gain_shadows": unreal.Vector4(0.90, 0.97, 1.10, 1), "vignette_intensity": 0.35,
+            "color_saturation": unreal.Vector4(0.80, 0.80, 0.80, 1), "color_contrast": unreal.Vector4(1.0, 1.0, 1.0, 1),
+            "color_gain_shadows": unreal.Vector4(0.97, 0.99, 1.05, 1), "vignette_intensity": 0.4,
             "bloom_intensity": 0.3, "auto_exposure_min_brightness": 0.0, "auto_exposure_max_brightness": 0.0,
-            "auto_exposure_bias": 0.7}.items():
+            "auto_exposure_bias": 0.5}.items():
         s.set_editor_property("override_" + name, True)
         s.set_editor_property(name, value)
     pp.set_editor_property("settings", s)
@@ -227,11 +228,6 @@ def armies_again():
 
 def scene():
     """Second step: needs the landscape's collision, ready a few frames later."""
-    for name, spot, yaw, scale in BUILDINGS:
-        x, y = on_screen(*spot)
-        a = eas.spawn_actor_from_object(eal.load_asset(f"/Game/Warlords/TestBuildings/SM_{name}"),
-                                        unreal.Vector(x, y, ground(x, y) - 5), unreal.Rotator(roll=0, pitch=0, yaw=HOME - 90 + yaw))
-        a.set_actor_scale3d(unreal.Vector(scale, scale, scale))
     citadel()
     armies()
     spawn(unreal.PlayerStart, (0, 0, ground(0, 0) + 120), 0, 90, "PlayerStart")

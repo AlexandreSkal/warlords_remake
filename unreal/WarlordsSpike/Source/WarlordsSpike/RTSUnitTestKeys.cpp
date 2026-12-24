@@ -59,7 +59,7 @@ void URTSUnitTestKeys::Attack(URTSUnitClips& Unit)
 void URTSUnitTestKeys::Die(URTSUnitClips& Unit)
 {
 	const FUnit* Busy = Units.FindByPredicate([&](const FUnit& Each) { return Each.Clips == &Unit; });
-	if (Unit.Death && Unit.GetUp && CharacterOf(Unit) && (!Busy || Busy->Step == EStep::Attacking))
+	if (Unit.Death && CharacterOf(Unit) && (!Busy || Busy->Step == EStep::Attacking))
 	{
 		Start(Unit, EStep::Dying);
 		CharacterOf(Unit)->GetCharacterMovement()->DisableMovement();
@@ -85,7 +85,7 @@ bool URTSUnitTestKeys::Advance(FUnit& Unit, float DeltaTime)
 		Unit.Step = EStep::Rising;
 		Unit.Time = 0.f;
 	}
-	else if (Unit.Step == EStep::Rising && Unit.Time >= Clips->GetUp->GetPlayLength())
+	else if (Unit.Step == EStep::Rising && (!Clips->GetUp || Unit.Time >= Clips->GetUp->GetPlayLength()))
 	{
 		Clips->Action = nullptr;
 		Halt(*Character); // orders given to the dead are lost

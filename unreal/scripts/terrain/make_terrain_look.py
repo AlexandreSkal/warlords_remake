@@ -33,27 +33,21 @@ ZONES = {"Swamp": ((-64, -4), 25), "Lake": ((-46, -62), 25), "Desert": ((54, -66
 
 # trail points (right, up) in metres, and half width
 TRAILS = [
-    ([(1, 17), (0, 10), (-2, 4), (1, -3), (6, -10), (9, -20), (4, -34), (-6, -55), (-4, -120)], 1.7),
-    ([(-2, 4), (-10, 2), (-20, -1), (-32, 3), (-48, 2), (-75, 10), (-122, 2)], 1.2),
-    ([(-10, 2), (-15, 7), (-20, 9)], 0.8),
-    ([(1, -3), (10, -3), (17, 1), (30, 2), (48, 10), (80, 8), (122, 20)], 1.3),
-    ([(17, 1), (21, 7), (23, 10)], 0.8),
-    ([(6, -10), (-6, -13), (-14, -11)], 0.7),
-    ([(4, -34), (20, -44), (38, -58), (56, -66), (80, -90)], 1.2),       # to the desert
-    ([(30, 2), (38, 22), (44, 42), (56, 62), (62, 100)], 1.2),          # to the snow
-    ([(-20, 9), (-32, 24), (-42, 44), (-52, 62), (-50, 105)], 1.2),     # to the forest
-    ([(4, -34), (-10, -46), (-22, -56)], 1.0),                          # to the lake
+    ([(1, 17), (0, 10), (-2, 4), (1, -3), (6, -10), (9, -20), (4, -34), (-6, -55), (-4, -120)], 2.3),
+    ([(-2, 4), (-10, 2), (-20, -1), (-32, 3), (-48, 2), (-75, 10), (-122, 2)], 1.7),
+    ([(1, -3), (10, -3), (17, 1), (30, 2), (48, 10), (80, 8), (122, 20)], 1.8),
+    ([(4, -34), (20, -44), (38, -58), (56, -66), (80, -90)], 1.7),       # to the desert
+    ([(30, 2), (38, 22), (44, 42), (56, 62), (62, 100)], 1.7),          # to the snow
+    ([(-10, 2), (-20, 9), (-32, 24), (-42, 44), (-52, 62), (-50, 105)], 1.7),     # to the forest
+    ([(4, -34), (-10, -46), (-22, -56)], 1.4),                          # to the lake
 ]
 # dead ground: centre (right, up), radius
-DEAD = [((27, -11), 17), ((46, -2), 20), ((62, -22), 15), ((-30, -26), 5), ((-11, -5), 2.2),
-        ((5, 4), 2.0), ((-25, 14), 4), ((12, -24), 5)]
+DEAD = [((27, -11), 17), ((46, -2), 20), ((62, -22), 15), ((-30, -26), 5), ((12, -24), 5)]
 YARD = ((1, 13), 7.0)
 # closed woods besides the Forest zone and the rim of the map: centre, radius
 WOODS = [((-37, 21), 10), ((-15, 40), 11), ((17, 42), 12), ((-38, -13), 8), ((-11, -30), 7), ((40, 20), 8),
          ((-82, 26), 15), ((82, 34), 14), ((84, -28), 14), ((-90, -28), 16), ((8, 78), 17), ((4, -86), 13),
          ((22, -62), 8), ((-20, -84), 11)]
-# blossom beside the houses and the castle; more of it stands on the lake shore
-CHERRIES = [(-14.5, 13), (15.5, 14), (-24.5, -3), (26.5, -8), (-14, 27), (16, 26)]
 RIM = 102
 # no wood here: the armies' field and the castle
 OPEN_GROUND = [((0, 3), 23), ((1, 24), 20)]
@@ -156,11 +150,8 @@ def build(seed):
 def guests(rng, cell, put, room, h, w, wood):
     """A few trees of the Quixel Megaplants (import_megaplants.py) between the
     others, by a dice of their own so the woods stay as they are. The pines keep
-    off the dead ground and away from the houses."""
-    for r, u in CHERRIES:
-        put("Cherry_B", r, u, rng.uniform(0.8, 0.95), 8)
-    left = {"Cherry": 14, "Pine": 26, "Beech": 160}
-    (lake_r, lake_u), lake = ZONES["Lake"]
+    off the dead ground and away from the base."""
+    left = {"Pine": 26, "Beech": 160}
     for r, u in rng.uniform(-118, 118, (40000, 2)):
         at = cell(r, u)
         if not at or max(abs(at[0]), abs(at[1])) > HALF - 3:
@@ -170,11 +161,7 @@ def guests(rng, cell, put, room, h, w, wood):
                 math.hypot(r - a, u - b) < rad - 2 for (a, b), rad in OPEN_GROUND):
             continue
         deep, dry = wood[i, j], w["Desert"][i, j]
-        if left["Cherry"] and math.hypot(r - lake_r, u - lake_u) < lake + 9 and w["Grass"][i, j] > 0.4 and deep < 0.5:
-            if room(r, u, 6):
-                put(str(rng.choice(("Cherry_B", "Cherry_C"))), r, u, rng.uniform(0.8, 1.0), 8)
-                left["Cherry"] -= 1
-        elif left["Pine"] and deep < 0.6 and w["Dead"][i, j] < 0.2 and math.hypot(r, u) > 38 and (0.1 < dry < 0.75 or rng.random() < 0.01):
+        if left["Pine"] and deep < 0.6 and w["Dead"][i, j] < 0.2 and math.hypot(r, u) > 38 and (0.1 < dry < 0.75 or rng.random() < 0.01):
             if room(r, u, 7):
                 put(str(rng.choice(("Pine_C", "Pine_D"))), r, u, rng.uniform(0.75, 0.95), 8)
                 left["Pine"] -= 1

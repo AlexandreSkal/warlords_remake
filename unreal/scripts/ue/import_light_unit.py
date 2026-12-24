@@ -8,7 +8,8 @@ plays its clips on the GPU. It has no physics asset either; its capsule is
 what orders and selection find. Safe to run again, also with a new model.
 
 A unit over the limits of content/art/unit-standard.json gets no Blueprint, so
-it cannot be placed in the game (owner, 2026-12-23)."""
+it cannot be placed in the game (owner, 2026-12-23). `--look` after the file
+only remakes the material all units share."""
 import json
 import os
 import sys
@@ -26,6 +27,7 @@ LIMITS = json.load(open(os.path.join(UNREAL, "..", "content", "art", "unit-stand
 NAME, ROOT = SPEC["name"], SPEC["folder"]
 SRC = os.path.join(UNREAL, "WarlordsSpike", "SourceArt", NAME)
 MASTER = "/Game/Warlords/Units/M_LightUnit"
+TEAM = (0.056, 0.079, 0.108)  # linear; a washed slate blue, about #43505C
 PARENT = "/Game/Variant_Strategy/Blueprints/BP_StrategyUnit"
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -33,27 +35,22 @@ editor = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
 
 
 def master():
-    """One material for all light units: colour, normal, and ORM."""
-    if eal.does_asset_exist(MASTER):
+    """One material for all light units: colour, normal, and ORM. The blue cloth
+    of the pictures becomes the team colour (T230), one setting for all units."""
+    if eal.does_asset_exist(MASTER) and "--look" not in sys.argv:
         return eal.load_asset(MASTER)
-    folder, name = MASTER.rsplit("/", 1)
-    m = tools.create_asset(name, folder, unreal.Material, unreal.MaterialFactoryNew())
-    P = unreal.MaterialProperty
-    out = {}
-    for i, kind in enumerate(("color", "normal", "orm")):
-        e = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -500, 300 * i)
-        e.set_editor_property("parameter_name", kind)
-        e.set_editor_property("texture", eal.load_asset(f"{ROOT}/T_{NAME}_{kind}"))
-        e.set_editor_property("sampler_type", matgraph.KINDS["mask" if kind == "orm" else kind][3])
-        out[kind] = e
-    for kind, pin, prop in (("color", "RGB", P.MP_BASE_COLOR), ("normal", "RGB", P.MP_NORMAL), ("orm", "R", P.MP_AMBIENT_OCCLUSION),
-                            ("orm", "G", P.MP_ROUGHNESS), ("orm", "B", P.MP_METALLIC)):
-        if not mel.connect_material_property(out[kind], pin, prop):
-            raise RuntimeError(f"could not connect {kind}.{pin}")
+    m = matgraph.material(MASTER)
+    g, P = matgraph.Graph(m), unreal.MaterialProperty
+    color, normal, orm = (g.tex(eal.load_asset(f"{ROOT}/T_{NAME}_{k}"), param=k) for k in ("color", "normal", "orm"))
+    cloth = g.hlsl(open(os.path.join(HERE, "light_unit_color.ush")).read(),
+                   {"Paint": (color, "RGB"), "Team": (g.vector("TeamColor", TEAM), "")}, {"return": 3})
+    g.out(cloth, P.MP_BASE_COLOR)
+    g.out(normal, P.MP_NORMAL, "RGB")
+    for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):
+        g.out(orm, prop, pin)
     for usage in (unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH, unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH):
         mel.set_base_material_usage(m, usage)
-    mel.recompile_material(m)
-    eal.save_loaded_asset(m)
+    matgraph.finish(m)
     return m
 
 
@@ -197,4 +194,7 @@ def build():
     print(f"{NAME} ready: {mesh.get_bounds().box_extent.z * 2:.0f} cm tall")
 
 
-later = build()
+if "--look" in sys.argv:  # only the shared material, with the unit already in
+    master()
+else:
+    later = build()
