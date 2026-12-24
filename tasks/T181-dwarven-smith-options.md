@@ -1,7 +1,7 @@
 ---
 id: T181
 title: Three Dwarven Smith options in the race style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T181-dwarven-smith-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Pick one of the three Dwarven Smith options in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal

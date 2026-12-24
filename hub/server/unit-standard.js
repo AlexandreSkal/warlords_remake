@@ -22,6 +22,8 @@ export function checkUnits({ limits, art }, { units }) {
     over('triangles', 'light', (has, limit) => `No low poly model: ${has} triangles, the limit is ${limit}.`);
     over('meshes', 'blender', (has, limit) => `Body and gear are not joined: ${has} meshes, the limit is ${limit}.`);
     over('materials', 'blender', (has, limit) => `Too many materials: ${has}, the limit is ${limit}.`);
+    over('colorTexture', 'blender', (has, limit) => `The colour texture is too large: ${has} pixels, the limit is ${limit}.`);
+    over('otherTexture', 'blender', (has, limit) => `The normal or ORM texture is too large: ${has} pixels, the limit is ${limit}.`);
     over('bones', 'blender', (has, limit) => `Too many bones: ${has}, the limit is ${limit}.`);
     if (unit.topBone !== 'root') report('blender', `The top bone is ${unit.topBone}, not root: walk clips jump forward and back.`);
     if (unit.movingClips?.length) report('blender', 'Clips that move the body by themselves: ' + unit.movingClips.join(', ') + '.');

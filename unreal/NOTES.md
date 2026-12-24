@@ -488,3 +488,25 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   The old Dwarf Infantry and the Skeletons left this way.
 - A second import of an FBX mesh does not update its clips; the importer now
   reads the clips apart.
+
+## A richer model up close (test, T186, 2026-12-23)
+
+Owner (2026-12-23): common units keep only the light model; the high detail
+model up close is for heroes. Not in the game yet.
+
+- Captures: `captures/t186-close-light-vs-high.jpg` (light left, high right),
+  at the closest zoom the player has (6 m of ground across the screen).
+- How: the high detail Tripo model, reduced from 2 million to 80,000
+  triangles, takes the skeleton weights of the light one, so it plays the same
+  clips. It becomes the nearest version (LOD0) of the mesh and the light model
+  the next one (`import_lod`), so Unreal switches by distance, also for units
+  drawn on the GPU.
+- What changes to the eye: ears, beard and hair edges, round sleeves and boots.
+  The textures are 2048 in both.
+- Frame time with 20 units: no difference larger than the noise of a shared
+  machine (both between 7 and 14 ms). About 45 MB more on disk per unit.
+- For real use: allow it in the unit standard (80,000 triangles is over the
+  limit of 6,000), one material instead of three, and clean the blue paint on
+  the neck, which the light model already had fixed.
+- `set_forced_lod` does nothing on units drawn on the GPU.
+- Scripts, blend and film: `~/Projects/warlords-media/tests/t186-close-up/`.

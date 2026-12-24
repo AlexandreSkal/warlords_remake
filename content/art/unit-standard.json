@@ -18,12 +18,14 @@
     "triangles": 6000,
     "meshes": 1,
     "materials": 1,
+    "colorTexture": 2048,
+    "otherTexture": 1024,
     "bones": 35,
     "versions": 3,
     "farVertices": 600
   },
-  "limitsNote": "Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
-  "heroes": "Heroes may keep loose gear and more detail. Their limits are set with the first hero.",
+  "limitsNote": "Textures: approved by the owner (2026-12-23), in pixels per side; other means normal and ORM. Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
+  "heroes": "Common units use only the light model, also up close. Heroes may keep loose gear and more detail, with the high detail model as their nearest version (owner, 2026-12-23). Their limits are set with the first hero.",
   "art": {
     "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner",
     "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit": "dwarves/dwarf-infantry"

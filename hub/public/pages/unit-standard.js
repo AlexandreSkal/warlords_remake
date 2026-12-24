@@ -40,6 +40,7 @@ export default async function render() {
       el('ul', {}, [
         'Up to ' + limits.triangles.toLocaleString('en-US') + ' triangles up close',
         limits.meshes + ' mesh and ' + limits.materials + ' material',
+        'Textures up to ' + limits.colorTexture + ' pixels for colour and ' + limits.otherTexture + ' for normal and ORM',
         'Up to ' + limits.bones + ' bones, with root on top',
         'At least ' + limits.versions + ' versions by distance, the farthest with up to ' + limits.farVertices + ' vertices',
       ].map(text => el('li', {}, text))),

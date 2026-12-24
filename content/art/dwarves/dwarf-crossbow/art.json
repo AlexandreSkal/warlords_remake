@@ -8,8 +8,16 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T02:36:39.607Z",
+          "note": "Set by Claude (T188): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v002",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -73,6 +81,145 @@
           }
         }
       ]
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:35:20.701Z",
+          "author": "claude",
+          "note": "Option B, the Mountain Hunter: wide blue felt hat, pale sheepskin coat, big quiver on the back, no metal armour",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2033184,
+              "sha256": "f035fb54816bb6f7c30130df084a8f3f4cd7e057ee10274ff1d993c4e47ae34e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2790404,
+              "sha256": "bdaabe9bc1186632462cd09b463ce0dcb16121e13a70c90c04695f4ff7e8918a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADMX",
+              "dwarf-runner character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarf CROSSBOWMAN, the ranged soldier: stands behind the infantry and shoots heavy bolts. He carries ONE heavy crossbow with a thick wooden stock and a thick dark iron bow, a thick string, correctly built, about 70 cm long, and a clearly visible quiver of thick bolts. No shield on the arm, no axe, no sword. He must be told apart from the infantry and the runner at a glance from above.\n\nTHIS OPTION: \"Mountain Hunter\". A poacher turned soldier, no metal armour at all. About 55, lean weathered face, long iron-grey beard tied once with a cord. A wide-brimmed soft felt hat, floppy and battered, entirely in the worn team blue: from above a big blue disc, his clear mark and the only blue on him. A thick sleeveless coat of pale undyed sheepskin, wool outside, to mid thigh, open over a charcoal wool shirt with long sleeves; wide leather belt with a hunting knife. A large round leather quiver slung across the back, thick bolts with pale feathers sticking out over his left shoulder. Leather trousers, high wool leg wraps, plain boots.\n\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and crossbow in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, crossbow held low in his right hand, pointing down and outwards, clear of the legs, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle: about seven of these exact crossbowmen in a loose line on the left, some aiming with the stock at the shoulder and shooting to the right, one spanning his crossbow with a foot on the ground, a few bolts in the air. In front of them two Dwarf Infantry (image 1, axe and shield) hold back five skeleton warriors coming from the right, some hit by bolts; one Dwarf Runner (image 3) runs behind the line. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Easiest to spot from above: blue disc on a pale body, unlike the Infantry and the Runner. The hat is the only blue, so it is small from the side. Boots are laced; the approved units have plain ones"
+          }
+        }
+      ],
+      "title": "Caçador da Montanha"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:35:20.818Z",
+          "author": "claude",
+          "note": "Option C, the Siege Arbalester: iron skullcap, quilted coat, blue scarf, tall blue pavise on the back, crossbow with a winding crank",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2123410,
+              "sha256": "caf23801a67e21ea6acae390d6346d2fe4af07479dd033a64699785020471b2d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3118377,
+              "sha256": "fd0b9deb4006f66cb4c61c4888b9ee699ff3f2afd8f5105757f50a603ded5354"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADMX",
+              "dwarf-runner character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarf CROSSBOWMAN, the ranged soldier: stands behind the infantry and shoots heavy bolts. He carries ONE heavy crossbow with a thick wooden stock and a thick dark iron bow, a thick string, correctly built, about 70 cm long, and a clearly visible quiver of thick bolts. No shield on the arm, no axe, no sword. He must be told apart from the infantry and the runner at a glance from above.\n\nTHIS OPTION: \"Siege Arbalester\". The heavy veteran who shoots from behind his own wall. About 45, black beard cropped to a hand's length, scar over one eye. A close round iron skullcap with a mail curtain over the neck and ears. Long thick quilted coat of dirty charcoal cloth to the knees with one dark iron plate on the chest and leather straps crossing it. On his back he carries a tall narrow rectangular pavise of thick planks with an iron rim, from the top of the head to the knees, painted in chipped team blue with a large black anvil: from above and behind a blue wall on legs, his clear mark. In front the team blue is a broad thick wool scarf wrapped round the neck and falling over the chest to the belt. The crossbow is the biggest of the army: very thick iron bow and an iron winding crank at the butt. Wide leather bolt case on the right side of the belt. Heavy boots, leather knee pads. In PICTURE 2 two of them have planted the pavise on the ground and shoot from behind it.\n\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and crossbow in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, crossbow held low in his right hand, pointing down and outwards, clear of the legs, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle: about seven of these exact crossbowmen in a loose line on the left, some aiming with the stock at the shoulder and shooting to the right, one spanning his crossbow with a foot on the ground, a few bolts in the air. In front of them two Dwarf Infantry (image 1, axe and shield) hold back five skeleton warriors coming from the right, some hit by bolts; one Dwarf Runner (image 3) runs behind the line. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Strong and different idea, but in the battle the blue shield with the anvil makes him easy to mix up with the Infantry. Heaviest gear for the triangle limit"
+          }
+        }
+      ],
+      "title": "Besteiro de Cerco"
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:36:39.491Z",
+          "author": "claude",
+          "note": "Option A, the Iron Hat: closest to WBC2; wide riveted iron hat, copper beard, blue tabard with the anvil over mail, box quiver on the hip",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2209805,
+              "sha256": "8ebd57bd2673aa2355d7927e14aba922253a26bde68baa721d3680e182f63d4b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2649388,
+              "sha256": "ce129272acdff1d44f0bdab587aa930728a442b7b72f48abc2f9ee5cdf98fa7f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADMX",
+              "dwarf-runner character v002 in-game",
+              "in-game.png: edit of the option-b v001 in-game with the option-a sheet"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarf CROSSBOWMAN, the ranged soldier: stands behind the infantry and shoots heavy bolts. He carries ONE heavy crossbow with a thick wooden stock and a thick dark iron bow, a thick string, correctly built, about 70 cm long, and a clearly visible quiver of thick bolts. No shield on the arm, no axe, no sword. He must be told apart from the infantry and the runner at a glance from above.\n\nTHIS OPTION: \"Iron Hat\". Closest to the old unit. About 40, thick copper-red beard in two short braids with iron rings. A very wide round iron kettle hat with a sloping brim, dark rusty riveted plates: from above a big dark iron disc, his clear mark. Short mail shirt to mid thigh, sleeves to the elbow, over charcoal wool. The team colour is one big heavy wool tabard, as wide as the chest, front and back, hanging from the shoulders to the knees with frayed hem, belted, black anvil on the chest. Wooden, iron-bound box quiver with thick bolts on the left hip. Leather bracers, charcoal trousers, wool leg wraps, plain boots.\n\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and crossbow in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, crossbow held low in his right hand, pointing down and outwards, clear of the legs, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle: about seven of these exact crossbowmen in a loose line on the left, some aiming with the stock at the shoulder and shooting to the right, one spanning his crossbow with a foot on the ground, a few bolts in the air. In front of them two Dwarf Infantry (image 1, axe and shield) hold back five skeleton warriors coming from the right, some hit by bolts; one Dwarf Runner (image 3) runs behind the line. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Closest to the old unit and the most blue. From the game camera the iron hat reads like a straw cone: make it flatter and darker in the final concept. A little squat, about 4.5 heads"
+          }
+        }
+      ],
+      "title": "Chapéu de Ferro"
     }
   }
 }

@@ -25,6 +25,7 @@ registry = unreal.AssetRegistryHelpers.get_asset_registry()
 meshes_api = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
 actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 clips_api = unreal.AnimationLibrary
+mel = unreal.MaterialEditingLibrary
 
 
 def triangles(mesh):
@@ -76,8 +77,25 @@ def instanced(actor, parts):
     usage = unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH
     return all(meshes_api.get_lod_build_settings(mesh, i).get_editor_property("optimize_for_instancing")
                for _, mesh in parts for i in range(meshes_api.get_lod_count(mesh))) and all(
-        unreal.MaterialEditingLibrary.has_material_usage(c.get_material(i), usage)
+        mel.has_material_usage(c.get_material(i), usage)
         for c, _ in parts for i in range(c.get_num_materials()))
+
+
+def texture_sizes(parts):
+    """Largest side in the game of the colour textures and of the others."""
+    sizes = {"colorTexture": 0, "otherTexture": 0}
+    for c, _ in parts:
+        for i in range(c.get_num_materials()):
+            m = c.get_material(i)
+            for t in mel.get_used_textures(m) if isinstance(m, unreal.Material) else [
+                    mel.get_material_instance_texture_parameter_value(m, name) for name in mel.get_texture_parameter_names(m)]:
+                if isinstance(t, unreal.Texture2D):
+                    # Not the size of the loaded texture: until it is ready that is a small stand-in.
+                    size = unreal.EditorAssetLibrary.get_tag_values(t.get_path_name()).get("Dimensions")
+                    side = max(int(n) for n in str(size).split("x")[:2])
+                    kind = "colorTexture" if t.get_editor_property("srgb") else "otherTexture"
+                    sizes[kind] = max(sizes[kind], min(side, t.get_editor_property("max_texture_size") or side))
+    return sizes
 
 
 state = {"top": None}
@@ -110,6 +128,7 @@ for data in registry.get_assets_by_path(ROOT, recursive=True):
         "vertices": sum(meshes_api.get_num_verts(mesh, 0) for _, mesh in parts),
         "farVertices": sum(meshes_api.get_num_verts(mesh, n - 1) for (_, mesh), n in zip(parts, lods)),
         "versions": min(lods),
+        **texture_sizes(parts),
         "instanced": instanced(actor, parts),
         "movingClips": sorted(c.get_name() for c in clips if travel(c) > 5),
     })
