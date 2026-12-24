@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: play and say whether the ranges feel right, and whether Siegecraft may let a Ballista outrange the Tower
+owner_action: play (../warlords-play) and say whether the ranges feel right, and whether Siegecraft may let a Ballista outrange the Tower
 ---
 
 ## Goal
@@ -55,11 +55,23 @@ outranges the Tower again.
 The computer player (T257) now takes sight and the reach of a tower from the
 same functions; its own `mine-sight` is gone.
 
-`Computer.Match` (two computers must end a match within 5400 s) fails. It is
-the weakness T274 works on, not the ranges. With this code and other dice,
-three seeds each: values from before (cell 200, Ballista 14, old sight) ended
-0 of 3 matches, the new values 1 of 3 (after 3242 s). `main` without this code
-was not measured.
+`Computer.Match` (two computers must end a match within 5400 s) fails here and
+passes on `main`; its dice are fixed (seed 7). With other seeds it is luck on
+both sides:
+
+| Seed | `main` a42adb9 | T272 |
+|---|---|---|
+| 7 | ended | no end |
+| 1 | 2810 s | no end |
+| 2 | 2722 s | 3244 s |
+| 3 | no end | no end |
+| 4 | 2025 s | 1801 s |
+| 5 | not run | 3033 s |
+
+Too few to say whether the shorter range makes such matches longer. The old
+values with the new code ended none of three (seeds 7, 1, 2). T274 works on
+matches without an end. Not merged into `main` while this test fails; the owner
+plays it from the play copy.
 
 ## Review
 
