@@ -67,10 +67,13 @@ return Move + float3(O.x, -O.y, O.z) * 100;"""
 BANNER = [n / 4096 for n in (3440, 0, 3440 + 256, 512)]
 # Its blue cloth takes the colour of the side (T284) and keeps folds and anvil; the pale hem stays.
 # 0.10 makes the bright blue of side 1 the blue that was painted. The washed blue of the clothes turns brown by the torch.
+RING = 3914 / 4096  # below it only the ring and the rim of the roof, in the same picture
 DYE = f"""
+float light = dot(Paint, float3(0.3, 0.59, 0.11)), blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
+if (UV.y > {RING:.6f})  // painted iron, bleached: 1.8 lets the brightest scratches stay, rivets and rust are not blue
+  return lerp(Paint, (Team * 0.125 + 0.02) * min(light / 0.047, 1.8), smoothstep(0.05, 0.25, blue));
 if (any(UV < float2({BANNER[0]:.6f}, {BANNER[1]:.6f})) || any(UV > float2({BANNER[2]:.6f}, {BANNER[3]:.6f}))) return Paint;
-float blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
-float worn = dot(Paint, float3(0.3, 0.59, 0.11)) / 0.0172;  // 1 is the usual brightness of that cloth
+float worn = light / 0.0172;  // 1 is the usual brightness of that cloth
 return lerp(Paint, Team * 0.10 * min(worn, 1.6), smoothstep(0.10, 0.36, blue));"""
 
 
