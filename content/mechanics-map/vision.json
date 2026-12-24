@@ -233,8 +233,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "A picture of the ground, dots for units, squares for buildings and mines, the frame of the view; clicks look, order and aim. The whole map and all bodies show, as there is no fog yet."
       }
     }
   ]

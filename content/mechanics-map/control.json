@@ -18,8 +18,8 @@
       },
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Click, box, double click for a kind, Shift, enemies one at a time; . idle builder, H hero, Tab producer; a click on a type in the panel keeps it, Shift drops it. Missing: Alt or Ctrl with the box, Ctrl+T, all combat units."
       }
     },
     {
@@ -43,7 +43,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "none",
-        "note": ""
+        "note": "No limit is built."
       }
     },
     {
@@ -59,8 +59,8 @@
       },
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "AWarScreen: Ctrl saves, Shift adds, twice goes there."
       }
     },
     {
@@ -293,8 +293,8 @@
       },
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Command stop. On X, as Esc closes and opens the menu in our approved layout."
       }
     },
     {
@@ -310,8 +310,8 @@
       },
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Shift adds, also for buildings to place; the panel counts what waits. Missing: Alt in front, Shift+Esc."
       }
     },
     {
@@ -711,8 +711,8 @@
       },
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Letters of content/ui/layout.json, each with a button. Our own: Z hold, X stop, J all attitudes, Delete the last queued, Ctrl+Delete all of them. No file to change them."
       }
     }
   ]

@@ -13,12 +13,15 @@ The rules of a match. The server decides; clients see what is replicated.
   each other's public functions; they do not reach inside.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
+  `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
+  keys and buttons into orders, `SWarScreen` draws. Look at it with
+  `unreal/scripts/check_hud.sh <folder>`: true clicks and keys, and pictures.
 
 Commands (`FWarCommand`): Subject is the building unless said otherwise.
 
 | Verb | Fields | Does |
 |---|---|---|
-| `place` | Units (builders), What, Place, Number (quarter turns) | sends the nearest builder; on arrival he pays, places the site and works in it |
+| `place` | Units (builders), What, Place, Number (quarter turns), bQueue | sends the nearest builder; on arrival he pays, places the site and works in it |
 | `train` | Subject, What, Number (1: turn repeating on or off) | queues a unit |
 | `research` | Subject, What | queues a research |
 | `upgrade` | Subject | queues the next level |
@@ -26,6 +29,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `repair` | Subject, Number (1: fast) | pays for the missing hits, which come back in time |
 | `leave` | Subject (a site) | puts the builder out; the site waits |
 | `rally` | Subject, Place | where new units go |
+| `stop` | Units | forget their orders and stand |
 | `raze` | Subject | destroys an own building or mine |
 | `resign` | none | the side gives up and has lost |
 | `stance` | Subject, Units, What (a name of `EWarStance`) | sets the attitude |

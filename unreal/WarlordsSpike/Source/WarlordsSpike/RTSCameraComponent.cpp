@@ -7,6 +7,7 @@
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Game/WarBody.h"
+#include "Game/WarCameraPawn.h"
 #include "Game/WarPlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -127,7 +128,7 @@ FText URTSCameraComponent::PresetLabel(int32 Index) const
 void URTSCameraComponent::AddPresetList()
 {
 	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
-	if (!Viewport)
+	if (!Viewport || GetOwner()->IsA<AWarCameraPawn>()) // the game has it in its menu
 	{
 		return;
 	}

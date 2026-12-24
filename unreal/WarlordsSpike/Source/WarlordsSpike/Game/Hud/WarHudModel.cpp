@@ -1,0 +1,909 @@
+#include "Game/Hud/WarHudModel.h"
+
+#include "Engine/World.h"
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Combat/WarCombat.h"
+#include "Game/Economy/WarEconomy.h"
+#include "Game/Economy/WarMine.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "Game/WarSide.h"
+#include "Game/WarUnit.h"
+
+namespace
+{
+	constexpr double AlarmAgain = 10.0;    // seconds until the same fight is news again
+	constexpr float AlarmNear = 2500.f;    // cm; farther away it is another fight
+
+	const FName HudBuilderTag(TEXT("builder"));
+	const FName HudHeroTag(TEXT("hero"));
+
+	const UWarBuildings& Works(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarBuildings>(); }
+	const UWarCombat& Combat(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarCombat>(); }
+	const UWarEconomy& Economy(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarEconomy>(); }
+
+	FString RequiresText(int32 Base, const TArray<FName>& Needs)
+	{
+		TArray<FString> Parts;
+		if (Base > 0)
+		{
+			Parts.Add(FString::Printf(TEXT("Citadel level %d"), Base));
+		}
+		for (const FName Need : Needs)
+		{
+			Parts.Add(WarHud::NameOf(Need));
+		}
+		return FString::Join(Parts, TEXT(", "));
+	}
+
+	/** What each attitude does, in the order of EWarStance. */
+	const TCHAR* const StanceTexts[] = {
+		TEXT("Attacks enemies near, follows them, and walks back"),
+		TEXT("Attacks enemies near, follows them, and stays where the fight ends"),
+		TEXT("Attacks enemies near, but does not go far from its post"),
+		TEXT("Attacks only what it can reach, and never walks"),
+		TEXT("Runs from enemies, and walks back when it is quiet"),
+		TEXT("Wanders over the map looking for enemies"),
+		TEXT("Wanders over the map and never fights"),
+		TEXT("Like Standard, and casts by itself when it is of use"),
+	};
+
+	FString StanceName(EWarStance Stance)
+	{
+		return FName::NameToDisplayString(StaticEnum<EWarStance>()->GetNameStringByValue(int64(Stance)), false);
+	}
+
+	/** The rows of the spells of units: Unit, Spell, Mana, Damage, Radius. */
+	void EachSpell(FName Unit, TFunctionRef<void(const TArray<FString>&)> Do)
+	{
+		if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-spells")))
+		{
+			for (const TArray<FString>& Row : Table->Rows)
+			{
+				if (FName(*Row[0]) == Unit)
+				{
+					Do(Row);
+				}
+			}
+		}
+	}
+
+	bool IsCaster(const UWarBody& Body)
+	{
+		bool bKnows = false;
+		EachSpell(Body.Type, [&](const TArray<FString>&) { bKnows = true; });
+		return bKnows;
+	}
+
+	FString Whole(double Value)
+	{
+		return FString::FromInt(FMath::CeilToInt32(Value));
+	}
+
+	FString HitsText(const UWarBody& Body)
+	{
+		return Whole(Body.Hits) + TEXT(" / ") + Whole(Body.MaxHits);
+	}
+
+	void GiveKeys(TArray<FWarButton>& Cards)
+	{
+		TArray<FString> Names;
+		for (const FWarButton& Card : Cards)
+		{
+			Names.Add(Card.Name);
+		}
+		const TArray<TCHAR> Keys = WarHud::Letters(Names);
+		for (int32 Index = 0; Index < Cards.Num(); ++Index)
+		{
+			Cards[Index].Key = FKey(FName(1, &Keys[Index]));
+		}
+	}
+
+	FString DoingText(const UWarUnit& Unit)
+	{
+		const FWarOrder* Now = Unit.Now();
+		if (!Now)
+		{
+			return TEXT("Idle");
+		}
+		const FString Target = IsValid(Now->Target) ? TEXT(" ") + WarHud::NameOf(*Now->Target) : FString();
+		FString Text;
+		switch (Now->Kind)
+		{
+		case EWarOrder::Move: Text = TEXT("Moving"); break;
+		case EWarOrder::Attack: Text = TEXT("Attacking") + Target; break;
+		case EWarOrder::AttackMove: Text = TEXT("Advancing"); break;
+		case EWarOrder::Hold: Text = TEXT("Holding its ground"); break;
+		case EWarOrder::Patrol: Text = TEXT("On patrol"); break;
+		case EWarOrder::Guard: Text = TEXT("Guarding") + Target; break;
+		case EWarOrder::Convert: Text = TEXT("Converting") + Target; break;
+		case EWarOrder::Work: Text = TEXT("Going to work"); break;
+		case EWarOrder::Build: Text = TEXT("Building") + Target; break;
+		case EWarOrder::Repair: Text = TEXT("Repairing") + Target; break;
+		case EWarOrder::Garrison: Text = TEXT("Going into") + Target; break;
+		case EWarOrder::Cast: Text = TEXT("Casting"); break;
+		}
+		const int32 More = Unit.Queue().Num() - 1;
+		return More > 0 ? FString::Printf(TEXT("%s, then %d more"), *Text, More) : Text;
+	}
+
+	void DescribeUnit(const UWarMatch& Match, const UWarUnit& Unit, FWarPanel& Panel)
+	{
+		const FWarUnitType& Type = Unit.UnitType();
+		Panel.Kind = FWarPanel::EKind::Unit;
+		Panel.bHero = Unit.Has(HudHeroTag);
+		Panel.Lines = {
+			{TEXT("Combat"), FString::FromInt(Type.Combat)},
+			{TEXT("Hits"), HitsText(Unit)},
+			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.Speed() / War::SpeedPoint))},
+			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},
+		};
+		if (Type.Range)
+		{
+			Panel.Lines.Add({TEXT("Range"), FString::FromInt(Type.Range)});
+		}
+		if (Panel.bOwn)
+		{
+			Panel.Lines.Add({TEXT("Attitude"), StanceName(Unit.Stance)});
+			const FWarTable* Mana = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-mana"));
+			if (const TArray<FString>* Row = Mana ? Mana->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Unit.Type; }) : nullptr)
+			{
+				Panel.Lines.Add({TEXT("Mana"), FString::Printf(TEXT("%d / %s"), FMath::FloorToInt32(Combat(Match).Mana(Unit)), *(*Row)[1])});
+			}
+			const FName Dread = Combat(Match).Dread(Unit);
+			const UWarBody* Victim = Unit.Now() ? nullptr : Combat(Match).Victim(Unit);
+			Panel.Doing = !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
+			Panel.Part = Unit.Converting;
+		}
+	}
+
+	void DescribeGroup(const TArray<UWarUnit*>& Units, FWarPanel& Panel)
+	{
+		Panel.Kind = FWarPanel::EKind::Group;
+		Panel.Type = NAME_None;
+		Panel.Title = FString::Printf(TEXT("%d units"), Units.Num());
+		Panel.Hits = Panel.MaxHits = 0.f;
+		for (const UWarUnit* Unit : Units)
+		{
+			FWarTile* Tile = Panel.Tiles.FindByPredicate([&](const FWarTile& Each) { return Each.Type == Unit->Type; });
+			if (!Tile)
+			{
+				Tile = &Panel.Tiles.AddDefaulted_GetRef();
+				Tile->Type = Unit->Type;
+				Tile->Name = WarHud::NameOf(*Unit);
+			}
+			++Tile->Count;
+			Tile->Hits += Unit->Hits;
+			Tile->MaxHits += Unit->MaxHits;
+			Panel.Hits += Unit->Hits;
+			Panel.MaxHits += Unit->MaxHits;
+		}
+		Panel.Tiles.StableSort([](const FWarTile& A, const FWarTile& B) { return A.Count > B.Count; });
+	}
+
+	void DescribeBuilding(const UWarMatch& Match, const UWarBuilding& Building, FWarPanel& Panel)
+	{
+		Panel.Kind = FWarPanel::EKind::Building;
+		Panel.Lines.Add({TEXT("Hits"), HitsText(Building)});
+		const int32 Levels = Building.Plan().Levels.Num();
+		if (Levels > 1)
+		{
+			Panel.Lines.Add({TEXT("Level"), FString::Printf(TEXT("%d of %d"), Building.Level, Levels)});
+		}
+		if (!Building.IsFinished())
+		{
+			Panel.Part = Building.Built;
+			Panel.Doing = FString::Printf(TEXT("%s, %d%%"), Building.Builder || !Panel.bOwn ? TEXT("Being built") : TEXT("Waits for a builder"), FMath::RoundToInt32(Building.Built * 100.f));
+		}
+		if (!Panel.bOwn)
+		{
+			return;
+		}
+		Panel.bCanDestroy = true;
+		for (const FWarWork& Work : Building.Queue)
+		{
+			const bool bLevel = Work.What == Building.Type;
+			Panel.Queue.Add({Work.What, bLevel ? FString::Printf(TEXT("Level %d"), Building.Level + 1) : WarHud::NameOf(Work.What), Work.Seconds > 0.f ? Work.Done / Work.Seconds : 0.f});
+		}
+		if (!Building.Repeats.IsEmpty())
+		{
+			Panel.Lines.Add({TEXT("Repeats"), FString::JoinBy(Building.Repeats, TEXT(", "), [](FName Each) { return WarHud::NameOf(Each); })});
+		}
+		if (Building.IsFinished() && !Building.Queue.IsEmpty())
+		{
+			const FWarWork& Work = Building.Queue[0];
+			Panel.Part = Panel.Queue[0].Part;
+			Panel.Doing = Panel.Queue[0].Name + TEXT(", ") + WarHud::Clock(FMath::CeilToDouble(Work.Seconds - Work.Done));
+		}
+		else if (Building.IsConverting())
+		{
+			Panel.Part = Building.Converting;
+			Panel.Doing = TEXT("Converting");
+		}
+		else if (Building.RepairLeft > 0.f)
+		{
+			Panel.Doing = TEXT("In repair");
+		}
+	}
+
+	void DescribeMine(const UWarMatch& Match, const UWarMine& Mine, FWarPanel& Panel)
+	{
+		Panel.Kind = FWarPanel::EKind::Mine;
+		Panel.Lines = {
+			{TEXT("Owner"), Panel.bOwn ? TEXT("You") : Panel.bEnemy ? TEXT("The enemy") : TEXT("Nobody")},
+			{TEXT("Level"), FString::FromInt(Mine.Level)},
+			{TEXT("Hits"), HitsText(Mine)},
+			{TEXT("Left"), Mine.Stock > 0 ? FString::Printf(TEXT("%d %s"), Mine.Stock, War::Name(Mine.Kind)) : TEXT("Run dry")},
+			{TEXT("Workers"), FString::Printf(TEXT("%d of %d"), Mine.Workers, Economy(Match).Places())},
+			{Panel.bOwn ? TEXT("Pays") : TEXT("Would pay"), FString::Printf(TEXT("%.2f a second"), Economy(Match).IncomePerSecond(Mine))},
+		};
+		if (Mine.Ruined > 0.f)
+		{
+			Panel.Doing = TEXT("In ruins, back in ") + WarHud::Clock(FMath::CeilToDouble(Mine.Ruined));
+		}
+		Panel.bCanDestroy = Panel.bOwn && Mine.Ruined <= 0.f;
+	}
+}
+
+FString FWarButton::KeyText() const
+{
+	return (bCtrl ? TEXT("^") : TEXT("")) + Key.ToString();
+}
+
+FString FWarButton::PriceText(const TCHAR* Between) const
+{
+	return Price == FWarCost() ? OtherPrice : WarHud::PriceText(Price, Between);
+}
+
+TArray<UWarUnit*> WarHud::Units(int32 Side, FBodies Selection)
+{
+	TArray<UWarUnit*> Found;
+	for (UWarBody* Body : Selection)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (Unit && Unit->IsAlive() && Unit->GetSide() == Side)
+		{
+			Found.Add(Unit);
+		}
+	}
+	return Found;
+}
+
+UWarBuilding* WarHud::Building(int32 Side, FBodies Selection)
+{
+	if (!Units(Side, Selection).IsEmpty())
+	{
+		return nullptr;
+	}
+	for (UWarBody* Body : Selection)
+	{
+		UWarBuilding* Found = Cast<UWarBuilding>(Body);
+		if (Found && Found->IsAlive() && Found->GetSide() == Side)
+		{
+			return Found;
+		}
+	}
+	return nullptr;
+}
+
+FWarPanel WarHud::Panel(const UWarMatch& Match, int32 Side, FBodies Selection)
+{
+	FWarPanel Panel;
+	const TArray<UWarUnit*> Own = Units(Side, Selection);
+	const UWarBody* Body = !Own.IsEmpty() ? Own[0] : Selection.IsEmpty() ? nullptr : Selection[0];
+	if (!IsValid(Body))
+	{
+		return Panel;
+	}
+	Panel.Type = Body->Type;
+	Panel.Title = NameOf(*Body);
+	Panel.bOwn = Body->GetSide() == Side;
+	Panel.bEnemy = !Panel.bOwn && Body->GetSide() != War::Neutral;
+	Panel.Hits = Body->Hits;
+	Panel.MaxHits = Body->MaxHits;
+	for (const UWarBody* Each : WithStance(Side, Selection))
+	{
+		Panel.Stance = !Panel.bHasStance || Panel.Stance == Each->Stance ? TOptional<EWarStance>(Each->Stance) : TOptional<EWarStance>();
+		Panel.bHasStance = true;
+	}
+	if (Own.Num() > 1)
+	{
+		DescribeGroup(Own, Panel);
+	}
+	else if (const UWarUnit* Unit = Cast<UWarUnit>(Body))
+	{
+		DescribeUnit(Match, *Unit, Panel);
+	}
+	else if (const UWarBuilding* AsBuilding = Cast<UWarBuilding>(Body))
+	{
+		DescribeBuilding(Match, *AsBuilding, Panel);
+	}
+	else if (const UWarMine* Mine = Cast<UWarMine>(Body))
+	{
+		DescribeMine(Match, *Mine, Panel);
+	}
+	return Panel;
+}
+
+TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Selection)
+{
+	TArray<FWarButton> Buttons;
+	const auto Add = [&](const TCHAR* Id, const TCHAR* Name, FKey Key, const TCHAR* Icon, const TCHAR* Text) -> FWarButton&
+	{
+		FWarButton& Made = Buttons.AddDefaulted_GetRef();
+		Made.Id = Id;
+		Made.Name = Name;
+		Made.Key = Key;
+		Made.Icon = Icon;
+		Made.Text = Text;
+		return Made;
+	};
+	const auto AddConvert = [&](const UWarBody& By, const TCHAR* More) -> FWarButton&
+	{
+		const UWarEconomy& Rules = Economy(Match);
+		FWarButton& Made = Add(TEXT("convert"), TEXT("Convert"), EKeys::C, TEXT("convert"), TEXT(""));
+		Made.bCtrl = true;
+		Made.Text = FString::Printf(TEXT("Take the mines and buildings within %d m, in %s%s"), FMath::RoundToInt32(Rules.Reach(By) / 100.f), *Clock(Rules.ConvertSeconds(By)), More);
+		Made.Why = Rules.InReach(By).IsEmpty() ? TEXT("There is nothing here to convert") : TEXT("");
+		return Made;
+	};
+	const TArray<UWarUnit*> Own = Units(Side, Selection);
+	if (!Own.IsEmpty())
+	{
+		const auto Any = [&](FName Tag) { return Own.ContainsByPredicate([&](const UWarUnit* Unit) { return Unit->Has(Tag); }); };
+		Add(TEXT("attack"), TEXT("Attack"), EKeys::A, TEXT("attack"), TEXT("Click an enemy, or the ground to advance and fight on the way"));
+		Add(TEXT("guard"), TEXT("Guard"), EKeys::G, TEXT("guard"), TEXT("Click an own unit or building to protect it"));
+		Add(TEXT("patrol"), TEXT("Patrol"), EKeys::P, TEXT("patrol"), TEXT("Click where to walk to and back"));
+		Add(TEXT("hold"), TEXT("Hold"), EKeys::Z, TEXT("lock"), TEXT("Stand here and fight only what comes in reach"));
+		Add(TEXT("stop"), TEXT("Stop"), EKeys::X, TEXT("cancel"), TEXT("Forget every order"));
+		if (Any(HudBuilderTag))
+		{
+			Add(TEXT("build"), TEXT("Build"), EKeys::B, TEXT("build"), TEXT("Choose a building"));
+			Add(TEXT("walls"), TEXT("Walls and towers"), EKeys::W, TEXT("walls"), TEXT("Choose a wall, a tower or a mortar"));
+			Add(TEXT("repair"), TEXT("Repair"), EKeys::E, TEXT("repair"), TEXT("Click a damaged building or an unfinished site"));
+		}
+		if (UWarUnit* const* Converter = Own.FindByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); }))
+		{
+			AddConvert(**Converter, TEXT(""));
+		}
+		if (Own.ContainsByPredicate([](const UWarUnit* Unit) { return IsCaster(*Unit); }))
+		{
+			Add(TEXT("spells"), TEXT("Spells"), EKeys::S, TEXT("crystal"), TEXT("Choose a spell"));
+		}
+	}
+	else if (const UWarBuilding* Own1 = Building(Side, Selection); Own1 && !Own1->IsFinished())
+	{
+		if (Own1->Builder)
+		{
+			Add(TEXT("leave"), TEXT("Send the builder out"), EKeys::X, TEXT("cancel"), TEXT("The site waits for another"));
+		}
+	}
+	else if (Own1)
+	{
+		const FWarBuildingPlan& Plan = Own1->Plan();
+		if (IsProducer(*Own1))
+		{
+			Add(TEXT("produce"), TEXT("Produce"), EKeys::K, TEXT("produce"), TEXT("Units and researches"));
+		}
+		if (Own1->Level < Plan.Levels.Num())
+		{
+			FWarButton& Upgrade = Add(TEXT("upgrade"), TEXT("Upgrade"), EKeys::U, TEXT("upgrade"), TEXT(""));
+			Upgrade.Name = FString::Printf(TEXT("Upgrade to level %d"), Own1->Level + 1);
+			Upgrade.Price = Plan.At(Own1->Level + 1).Cost;
+			Upgrade.Why = Works(Match).WhyNotUpgrade(*Own1);
+		}
+		if (!Plan.Trains.IsEmpty())
+		{
+			Add(TEXT("rally"), TEXT("Rally point"), EKeys::X, TEXT("guard"), TEXT("Click where new units go; a right click does the same"));
+		}
+		if (Own1->Hits < Own1->MaxHits)
+		{
+			for (const bool bFast : {false, true})
+			{
+				FWarButton& Repair = Add(bFast ? TEXT("repair-fast") : TEXT("repair-building"), bFast ? TEXT("Repair fast") : TEXT("Repair"), EKeys::E, TEXT("repair"), bFast ? TEXT("Dearer, and done sooner") : TEXT("Its hits come back in time"));
+				Repair.bCtrl = bFast;
+				Repair.Price = Works(Match).RepairPrice(*Own1, bFast);
+				Repair.Why = Works(Match).WhyNotRepair(*Own1, bFast);
+			}
+		}
+		if (Own1->IsConverting())
+		{
+			Add(TEXT("stop-converting"), TEXT("Stop converting"), EKeys::C, TEXT("cancel"), TEXT("What it had done is lost")).bCtrl = true;
+		}
+		else if (Economy(Match).CanConvert(*Own1))
+		{
+			FWarButton& Convert = AddConvert(*Own1, TEXT(". It makes nothing meanwhile"));
+			Convert.Why = Own1->Queue.IsEmpty() ? Convert.Why : TEXT("It is busy");
+		}
+	}
+	return Buttons;
+}
+
+TArray<FWarButton> WarHud::Buildings(const UWarMatch& Match, int32 Side, bool bWalls)
+{
+	TArray<FWarButton> Cards;
+	const AWarSide* Owner = Match.Side(Side);
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		const FWarBuildingType& Type = Each.Value;
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type.Id);
+		const bool bWorks = !Plan.Trains.IsEmpty() || !Plan.Researches.IsEmpty() || Plan.Levels.Num() > 1;
+		if (!Owner || Type.Race != Owner->Race || bWorks == bWalls)
+		{
+			continue;
+		}
+		FWarButton& Card = Cards.AddDefaulted_GetRef();
+		Card.Id = Type.Id;
+		Card.Name = Type.Name;
+		Card.Price = Type.Cost;
+		TArray<FString> Makes;
+		for (const FWarOffer& Offer : Plan.Trains)
+		{
+			Makes.Add(Offer.Name);
+		}
+		const int32 Researches = Plan.Researches.Num();
+		if (Researches)
+		{
+			Makes.Add(FString::Printf(TEXT("%d researches"), Researches));
+		}
+		Card.Text = FString::Printf(TEXT("%d hits, %s to build"), Type.Hits, *Clock(Type.BuildSeconds)) + (Makes.IsEmpty() ? FString() : TEXT(". Makes: ") + FString::Join(Makes, TEXT(", ")));
+		Card.Requires = RequiresText(Type.BaseLevel, Type.Requires);
+		Card.Why = Works(Match).WhyNotBuild(Side, Type.Id);
+	}
+	GiveKeys(Cards);
+	return Cards;
+}
+
+TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& Building)
+{
+	TArray<FWarButton> Cards;
+	const AWarSide* Owner = Match.Side(Building.GetSide());
+	const auto Add = [&](const FWarOffer& Offer) -> FWarButton&
+	{
+		FWarButton& Card = Cards.AddDefaulted_GetRef();
+		Card.Id = Offer.Id;
+		Card.Name = Offer.Name;
+		Card.Price = Offer.Cost;
+		Card.Requires = RequiresText(Offer.BaseLevel, Offer.Requires);
+		if (Offer.Level > 1)
+		{
+			Card.Requires += FString::Printf(TEXT("%slevel %d here"), Card.Requires.IsEmpty() ? TEXT("") : TEXT(", "), Offer.Level);
+		}
+		Card.Count = Building.Queue.FilterByPredicate([&](const FWarWork& Work) { return Work.What == Offer.Id; }).Num();
+		Card.bRepeats = Building.Repeats.Contains(Offer.Id);
+		return Card;
+	};
+	for (const FWarOffer& Offer : Building.Plan().Trains)
+	{
+		FWarButton& Card = Add(Offer);
+		if (const FWarUnitType* Unit = FWarCatalog::Get().Unit(Offer.Id))
+		{
+			Card.Text = FString::Printf(TEXT("Combat %d, hits %d, speed %d, damage %d%s. Takes %s, army %g"), Unit->Combat, Unit->Hits, Unit->Speed, Unit->Damage,
+				*(Unit->Range ? FString::Printf(TEXT(", range %d"), Unit->Range) : FString()), *Clock(Offer.Seconds), UWarBuildings::ArmyPoints(Offer.Id));
+		}
+		Card.Why = Works(Match).WhyNotTrain(Building, Offer.Id);
+	}
+	for (const FWarOffer& Offer : Building.Plan().Researches)
+	{
+		// A step of a row of researches shows when the one before it is known.
+		const bool bLater = Offer.Requires.ContainsByPredicate([&](FName Need) { return !FWarCatalog::Get().Building(Need) && (!Owner || !Owner->Known.Contains(Need)); });
+		if (bLater || (Owner && Owner->Known.Contains(Offer.Id)))
+		{
+			continue;
+		}
+		FWarButton& Card = Add(Offer);
+		Card.Text = Offer.Effect + TEXT(" Takes ") + Clock(Offer.Seconds);
+		Card.Why = Works(Match).WhyNotResearch(Building, Offer.Id);
+	}
+	GiveKeys(Cards);
+	return Cards;
+}
+
+TArray<UWarBody*> WarHud::WithStance(int32 Side, FBodies Selection)
+{
+	TArray<UWarBody*> Found(Units(Side, Selection));
+	if (UWarBuilding* Own = Building(Side, Selection); Own && Own->IsFinished())
+	{
+		Found.Add(Own);
+	}
+	return Found;
+}
+
+TArray<FWarButton> WarHud::Stances(FBodies Selection)
+{
+	TArray<FWarButton> Cards;
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(StanceTexts); ++Index)
+	{
+		const EWarStance Stance = EWarStance(Index);
+		FWarButton& Card = Cards.AddDefaulted_GetRef();
+		Card.Id = FName(StaticEnum<EWarStance>()->GetNameStringByValue(Index));
+		Card.Name = StanceName(Stance);
+		Card.Text = StanceTexts[Index];
+		Card.OtherPrice.Reset();
+		Card.bOn = !Selection.IsEmpty() && !Selection.ContainsByPredicate([&](const UWarBody* Each) { return Each->Stance != Stance; });
+	}
+	GiveKeys(Cards);
+	return Cards;
+}
+
+UWarUnit* WarHud::Caster(const UWarMatch& Match, FBodies Selection, FName Spell)
+{
+	UWarUnit* Best = nullptr;
+	for (UWarBody* Body : Selection)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		bool bKnows = false;
+		EachSpell(Body->Type, [&](const TArray<FString>& Row) { bKnows |= FName(*Row[1]) == Spell; });
+		if (Unit && bKnows && (!Best || Combat(Match).Mana(*Unit) > Combat(Match).Mana(*Best)))
+		{
+			Best = Unit;
+		}
+	}
+	return Best;
+}
+
+TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
+{
+	TArray<FWarButton> Cards;
+	for (const UWarBody* Body : Selection)
+	{
+		EachSpell(Body->Type, [&](const TArray<FString>& Row)
+		{
+			const FName Spell(*Row[1]);
+			if (Cards.ContainsByPredicate([&](const FWarButton& Each) { return Each.Id == Spell; }))
+			{
+				return;
+			}
+			const int32 Damage = FCString::Atoi(*Row[3]);
+			FWarButton& Card = Cards.AddDefaulted_GetRef();
+			Card.Id = Spell;
+			Card.Name = FName::NameToDisplayString(Row[1], false);
+			Card.OtherPrice = Row[2] + TEXT(" mana");
+			Card.Text = Damage ? FString::Printf(TEXT("%d damage to every enemy within %.0f m"), Damage, FCString::Atof(*Row[4]) * War::Cell / 100.f) : FString(TEXT("Calls a creature to fight at his side. It takes room in the army"));
+			const UWarUnit* By = Caster(Match, Selection, Spell);
+			const int32 Lacks = FMath::CeilToInt32(FCString::Atof(*Row[2]) - (By ? Combat(Match).Mana(*By) : 0.f));
+			Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : FString();
+		});
+	}
+	GiveKeys(Cards);
+	return Cards;
+}
+
+TArray<TCHAR> WarHud::Letters(const TArray<FString>& Names)
+{
+	TArray<TCHAR> Taken;
+	for (const FString& Name : Names)
+	{
+		const FString Upper = Name.ToUpper();
+		TArray<FString> Words;
+		Upper.ParseIntoArrayWS(Words);
+		FString Wanted;
+		for (int32 Index = Words.Num() - 1; Index >= 0; --Index)
+		{
+			if (Words[Index].Len() > 2)
+			{
+				Wanted += Words[Index].Left(1);
+			}
+		}
+		Wanted += Upper + TEXT("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+		for (const TCHAR Letter : Wanted)
+		{
+			if (Letter >= 'A' && Letter <= 'Z' && !Taken.Contains(Letter))
+			{
+				Taken.Add(Letter);
+				break;
+			}
+		}
+	}
+	return Taken;
+}
+
+FString WarHud::Initials(const FString& Name)
+{
+	TArray<FString> Words;
+	Name.ParseIntoArrayWS(Words);
+	if (Words.Num() < 2)
+	{
+		return Name.Left(2);
+	}
+	FString Result;
+	for (const FString& Word : Words)
+	{
+		const int32 At = Word.StartsWith(TEXT("(")) ? 1 : 0;
+		Result += Word.Mid(At, At ? 3 : 1).Replace(TEXT(")"), TEXT("")).ToUpper(); // "(II)" keeps its number
+	}
+	return Result.Left(4);
+}
+
+FString WarHud::PriceText(const FWarCost& Price, const TCHAR* Between)
+{
+	TArray<FString> Parts;
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		if (const int32 Amount = Price[EWarResource(Index)])
+		{
+			Parts.Add(FString::Printf(TEXT("%d %s"), Amount, War::Name(EWarResource(Index))));
+		}
+	}
+	return Parts.IsEmpty() ? TEXT("Free") : FString::Join(Parts, Between);
+}
+
+FString WarHud::Clock(double Seconds)
+{
+	const int32 All = FMath::Max(0, FMath::FloorToInt32(Seconds + UE_KINDA_SMALL_NUMBER));
+	return All >= 3600 ? FString::Printf(TEXT("%d:%02d:%02d"), All / 3600, All / 60 % 60, All % 60) : FString::Printf(TEXT("%d:%02d"), All / 60, All % 60);
+}
+
+FString WarHud::NameOf(FName What)
+{
+	const FWarCatalog& Catalog = FWarCatalog::Get();
+	if (const FWarUnitType* Unit = Catalog.Unit(What))
+	{
+		return Unit->Name;
+	}
+	if (const FWarBuildingType* Building = Catalog.Building(What))
+	{
+		return Building->Name;
+	}
+	for (const TPair<FName, FWarBuildingType>& Each : Catalog.Buildings)
+	{
+		if (const FWarOffer* Offer = FWarBuildingPlan::Of(Each.Key).Research(What))
+		{
+			return Offer->Name;
+		}
+	}
+	return What.ToString();
+}
+
+FString WarHud::NameOf(const UWarBody& Body)
+{
+	if (const UWarMine* Mine = Cast<UWarMine>(&Body))
+	{
+		static const TCHAR* Names[] = {TEXT("Gold Mine"), TEXT("Ore Mine"), TEXT("Crystal Mine"), TEXT("Quarry")};
+		return Names[int32(Mine->Kind)];
+	}
+	return Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
+}
+
+TArray<FVector2D> WarHud::Cells(FName Type, int32 Turns)
+{
+	TArray<FVector2D> Found = FWarBuildingPlan::Of(Type).Cells;
+	for (FVector2D& At : Found)
+	{
+		for (int32 Turn = 0; Turn < (Turns & 3); ++Turn)
+		{
+			At = FVector2D(-At.Y, At.X); // as a yaw of 90 degrees
+		}
+	}
+	return Found;
+}
+
+UWarBody* WarHud::Next(const UWarMatch& Match, int32 Side, const UWarBody* After, TFunctionRef<bool(const UWarBody&)> Fits)
+{
+	UWarBody* First = nullptr;
+	bool bPassed = false;
+	for (UWarBody* Body : Match.Bodies())
+	{
+		if (IsValid(Body) && Body->IsAlive() && Body->GetSide() == Side && Fits(*Body))
+		{
+			if (bPassed)
+			{
+				return Body;
+			}
+			First = First ? First : Body;
+		}
+		bPassed |= Body == After;
+	}
+	return First;
+}
+
+bool WarHud::IsIdleBuilder(const UWarBody& Body)
+{
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	return Unit && Unit->Has(HudBuilderTag) && !Unit->Now();
+}
+
+bool WarHud::IsProducer(const UWarBody& Body)
+{
+	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+	return Building && Building->IsFinished() && (!Building->Plan().Trains.IsEmpty() || !Building->Plan().Researches.IsEmpty());
+}
+
+bool WarHud::IsHero(const UWarBody& Body)
+{
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	return Unit && Unit->Has(HudHeroTag);
+}
+
+WarHud::EEnd WarHud::End(const UWarMatch& Match, int32 Side)
+{
+	const AWarSide* Mine = Match.Side(Side);
+	if (!Mine || Mine->bLost)
+	{
+		return Mine ? EEnd::Defeat : EEnd::None;
+	}
+	const bool bRival = Match.Sides().ContainsByPredicate([&](const AWarSide* Each) { return Each != Mine && !Each->bLost; });
+	return bRival || Match.Sides().Num() < 2 ? EEnd::None : EEnd::Victory;
+}
+
+FVector2D FWarMapView::ToMap(const FVector& World) const
+{
+	return FVector2D(Half - World.Y, World.X + Half) / (2.0 * Half);
+}
+
+FVector FWarMapView::ToWorld(const FVector2D& Map) const
+{
+	return FVector(Map.Y * 2.0 * Half - Half, Half - Map.X * 2.0 * Half, 0.0);
+}
+
+void FWarGroups::Save(int32 Slot, WarHud::FBodies Bodies, bool bAdd)
+{
+	if (Slot < 1 || Slot > Slots || Bodies.IsEmpty())
+	{
+		return;
+	}
+	if (!bAdd)
+	{
+		Members[Slot].Reset();
+	}
+	for (UWarBody* Body : Bodies)
+	{
+		for (TArray<TWeakObjectPtr<UWarBody>>& Group : Members)
+		{
+			Group.Remove(Body);
+		}
+		Members[Slot].Add(Body);
+	}
+}
+
+TArray<UWarBody*> FWarGroups::Living(int32 Slot) const
+{
+	TArray<UWarBody*> Found;
+	if (Slot >= 1 && Slot <= Slots)
+	{
+		for (const TWeakObjectPtr<UWarBody>& Each : Members[Slot])
+		{
+			if (Each.IsValid() && Each->IsAlive())
+			{
+				Found.Add(Each.Get());
+			}
+		}
+	}
+	return Found;
+}
+
+void FWarMessages::Post(const FEntry& Entry)
+{
+	Entries.Add(Entry);
+	if (Entries.Num() > Kept)
+	{
+		Entries.RemoveAt(0);
+	}
+	Cursor = INDEX_NONE;
+}
+
+const FWarMessages::FEntry* FWarMessages::Cycle()
+{
+	if (Entries.IsEmpty())
+	{
+		return nullptr;
+	}
+	Cursor = Cursor > 0 ? Cursor - 1 : Entries.Num() - 1;
+	return &Entries[Cursor];
+}
+
+const FWarMessages::FEntry* FWarMessages::Shown() const
+{
+	return Entries.IsEmpty() ? nullptr : &Entries[Cursor == INDEX_NONE ? Entries.Num() - 1 : Cursor];
+}
+
+TArray<FWarMessages::FEntry> FWarWatch::Look(const UWarMatch& Match, int32 Side)
+{
+	TArray<FWarMessages::FEntry> News;
+	const auto Tell = [&](const FString& Text, const FVector& Place, bool bAlarm = false)
+	{
+		if (bLooked)
+		{
+			News.Add({Text, Place, bAlarm});
+		}
+	};
+	for (UWarBody* Body : Match.Bodies())
+	{
+		if (!IsValid(Body) || !Body->IsAlive())
+		{
+			continue; // told below
+		}
+		const UWarBuilding* Building = Cast<UWarBuilding>(Body);
+		FSeen Now;
+		Now.Hits = Body->Hits;
+		Now.Side = Body->GetSide();
+		Now.Level = Building ? Building->Level : 0;
+		Now.bFinished = !Building || Building->IsFinished();
+		Now.Place = Body->Place();
+		const bool bOwn = Now.Side == Side;
+		FSeen* Was = Seen.Find(Body);
+		Now.Name = Was ? Was->Name : WarHud::NameOf(*Body);
+		Now.bTell = bOwn && (Building || WarHud::IsHero(*Body));
+		if (!Was)
+		{
+			if (bOwn && Body->IsA<UWarUnit>())
+			{
+				Tell(Now.Name + TEXT(" ready"), Now.Place);
+			}
+			Seen.Add(Body, MoveTemp(Now));
+			continue;
+		}
+		if (Was->Side != Now.Side)
+		{
+			if (bOwn)
+			{
+				Tell(Now.Name + TEXT(" is yours"), Now.Place);
+			}
+			else if (Was->Side == Side)
+			{
+				Tell(Now.Name + TEXT(" lost"), Now.Place, true);
+			}
+		}
+		else if (bOwn)
+		{
+			if (!Was->bFinished && Now.bFinished)
+			{
+				Tell(Now.Name + TEXT(" finished"), Now.Place);
+			}
+			if (Now.Level > Was->Level && Was->Level > 0)
+			{
+				Tell(FString::Printf(TEXT("%s is now level %d"), *Now.Name, Now.Level), Now.Place);
+			}
+			// A site nobody works in wears away by itself.
+			const bool bEmpty = Building && !Now.bFinished && !Building->Builder;
+			const double Wear = bEmpty ? FWarCatalog::Get().Number(TEXT("construction"), TEXT("empty-loss")) * (Match.Seconds() - LookedAt) + 0.5 : 0.0;
+			if (Was->Hits - Now.Hits > Wear && (Match.Seconds() - AlarmAt >= AlarmAgain || FVector::Dist2D(AlarmPlace, Now.Place) > AlarmNear))
+			{
+				AlarmAt = Match.Seconds();
+				AlarmPlace = Now.Place;
+				Tell(Now.Name + TEXT(" is under attack"), Now.Place, true);
+			}
+		}
+		*Was = MoveTemp(Now);
+	}
+	for (auto It = Seen.CreateIterator(); It; ++It)
+	{
+		if (!It.Key().IsValid() || !It.Key()->IsAlive())
+		{
+			if (It.Value().bTell)
+			{
+				Tell(It.Value().Name + (It.Value().Level ? TEXT(" destroyed") : TEXT(" has fallen")), It.Value().Place, true);
+			}
+			It.RemoveCurrent();
+		}
+	}
+	if (const AWarSide* Mine = Match.Side(Side))
+	{
+		for (const FName Research : Mine->Known)
+		{
+			bool bAlready = false;
+			Known.Add(Research, &bAlready);
+			if (!bAlready)
+			{
+				Tell(WarHud::NameOf(Research) + TEXT(" learned"), FVector::ZeroVector);
+			}
+		}
+	}
+	for (const AWarSide* Each : Match.Sides())
+	{
+		bool bAlready = !Each->bLost;
+		if (Each->bLost)
+		{
+			Lost.Add(Each->Number, &bAlready);
+		}
+		if (!bAlready)
+		{
+			Tell(Each->Number == Side ? FString(TEXT("You have been defeated!")) : FString::Printf(TEXT("Side %d has been defeated!"), Each->Number), FVector::ZeroVector);
+		}
+	}
+	LookedAt = Match.Seconds();
+	bLooked = true;
+	return News;
+}

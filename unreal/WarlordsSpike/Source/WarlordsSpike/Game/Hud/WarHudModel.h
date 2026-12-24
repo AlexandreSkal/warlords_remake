@@ -1,0 +1,209 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/WarTypes.h"
+#include "InputCoreTypes.h"
+
+class UWarBody;
+class UWarBuilding;
+class UWarMatch;
+class UWarUnit;
+
+/** A button or a card: what it is, its key, and why it cannot be used now. */
+struct FWarButton
+{
+	FName Id;
+	FString Name;
+	FKey Key;
+	bool bCtrl = false;
+	/** Picture of content/ui/art; none for cards, which show the initials. */
+	FName Icon;
+	FString Text;
+	FString Requires;
+	FWarCost Price;
+	/** Empty when it can be used. */
+	FString Why;
+	/** How many wait in the queue. */
+	int32 Count = 0;
+	/** Made over and over. */
+	bool bRepeats = false;
+	/** The present choice. */
+	bool bOn = false;
+	/** Said in place of a price of nothing. */
+	FString OtherPrice = TEXT("Free");
+
+	FString KeyText() const;
+	FString PriceText(const TCHAR* Between = TEXT(" + ")) const;
+};
+
+/** Units of one type in a selected group. */
+struct FWarTile
+{
+	FName Type;
+	FString Name;
+	int32 Count = 0;
+	float Hits = 0.f;    // of all of them
+	float MaxHits = 0.f;
+};
+
+/** Something in the queue of a building. */
+struct FWarSlot
+{
+	FName What;
+	FString Name;
+	float Part = 0.f;
+};
+
+/** What the selection panel says. */
+struct FWarPanel
+{
+	enum class EKind : uint8 { None, Unit, Group, Building, Mine };
+
+	EKind Kind = EKind::None;
+	FName Type;
+	FString Title;
+	/** The owner's place toward the player: own, enemy or nobody's. */
+	bool bOwn = false;
+	bool bEnemy = false;
+	bool bHero = false;
+	float Hits = 0.f;
+	float MaxHits = 0.f;
+	TArray<TPair<FString, FString>> Lines;
+	/** What it is doing. */
+	FString Doing;
+	/** 0 to 1 while something goes on; below 0 otherwise. */
+	float Part = -1.f;
+	TArray<FWarTile> Tiles;
+	TArray<FWarSlot> Queue;
+	bool bCanDestroy = false;
+	/** Whether its attitude can be set, and which it is when all selected have the same. */
+	bool bHasStance = false;
+	TOptional<EWarStance> Stance;
+};
+
+/** What the screen shows, worked out from the match without any widget. */
+namespace WarHud
+{
+	constexpr int32 GridButtons = 9;
+
+	using FBodies = TConstArrayView<UWarBody*>;
+
+	/** The own living units among them. */
+	TArray<UWarUnit*> Units(int32 Side, FBodies Selection);
+	/** The own building that is selected; null when units are. */
+	UWarBuilding* Building(int32 Side, FBodies Selection);
+
+	FWarPanel Panel(const UWarMatch& Match, int32 Side, FBodies Selection);
+	/** The round buttons for the selection, at most GridButtons. */
+	TArray<FWarButton> Grid(const UWarMatch& Match, int32 Side, FBodies Selection);
+	/** Cards of what a builder can build: the working buildings, or walls and towers. */
+	TArray<FWarButton> Buildings(const UWarMatch& Match, int32 Side, bool bWalls);
+	/** Cards of all attitudes. */
+	TArray<FWarButton> Stances(FBodies Selection);
+	/** Cards of what the casters among them know, by the one with the most mana. */
+	TArray<FWarButton> Spells(const UWarMatch& Match, FBodies Selection);
+	/** The one with the most mana who knows the spell; null without one. */
+	UWarUnit* Caster(const UWarMatch& Match, FBodies Selection, FName Spell);
+	/** Those whose attitude the player sets: his units, else his building. */
+	TArray<UWarBody*> WithStance(int32 Side, FBodies Selection);
+	/** Cards of the units and researches of a building. */
+	TArray<FWarButton> Products(const UWarMatch& Match, const UWarBuilding& Building);
+
+	/** A letter for each name: the start of its last word, of another word, else any of its letters; none twice. */
+	TArray<TCHAR> Letters(const TArray<FString>& Names);
+	FString Initials(const FString& Name);
+	/** "100 gold + 50 stone"; "Free" for nothing. */
+	FString PriceText(const FWarCost& Price, const TCHAR* Between = TEXT(" + "));
+	FString Clock(double Seconds);
+	/** The name of a unit, building, mine or research. */
+	FString NameOf(FName What);
+	FString NameOf(const UWarBody& Body);
+
+	/** The cells of a building turned by quarter Turns, from its middle, in cm. */
+	TArray<FVector2D> Cells(FName Type, int32 Turns);
+
+	/** The next of the side's bodies that Fits after the one given; null when none does. */
+	UWarBody* Next(const UWarMatch& Match, int32 Side, const UWarBody* After, TFunctionRef<bool(const UWarBody&)> Fits);
+	bool IsIdleBuilder(const UWarBody& Body);
+	bool IsProducer(const UWarBody& Body);
+	bool IsHero(const UWarBody& Body);
+
+	enum class EEnd : uint8 { None, Victory, Defeat };
+	EEnd End(const UWarMatch& Match, int32 Side);
+}
+
+/** The square of the map, seen from above with -X up: positions 0 to 1 from its top left. */
+struct FWarMapView
+{
+	float Half = 12000.f; // cm from its middle to an edge
+
+	FVector2D ToMap(const FVector& World) const;
+	FVector ToWorld(const FVector2D& Map) const;
+};
+
+/** Selections saved under the digits 1 to 9. A unit belongs to one group. */
+class FWarGroups
+{
+public:
+	static constexpr int32 Slots = 9;
+
+	void Save(int32 Slot, WarHud::FBodies Bodies, bool bAdd = false);
+	/** Its living bodies. */
+	TArray<UWarBody*> Living(int32 Slot) const;
+
+private:
+	TArray<TWeakObjectPtr<UWarBody>> Members[Slots + 1];
+};
+
+/** The news of the match, each with its place. */
+class FWarMessages
+{
+public:
+	struct FEntry
+	{
+		FString Text;
+		FVector Place = FVector::ZeroVector;
+		bool bAlarm = false;
+	};
+	static constexpr int32 Kept = 30;
+
+	void Post(const FEntry& Entry);
+	/** The newest first, then older ones, then the newest again; null when there is none. */
+	const FEntry* Cycle();
+	/** The one Cycle went to, else the newest. */
+	const FEntry* Shown() const;
+	/** Its number from the oldest, 1 to Num. */
+	int32 Number() const { return Cursor == INDEX_NONE ? Entries.Num() : Cursor + 1; }
+	int32 Num() const { return Entries.Num(); }
+
+private:
+	TArray<FEntry> Entries; // oldest first
+	int32 Cursor = INDEX_NONE;
+};
+
+/** Notices what happens to a side by comparing what it sees with what it saw. */
+class FWarWatch
+{
+public:
+	/** The news since the last look; the first look has none. */
+	TArray<FWarMessages::FEntry> Look(const UWarMatch& Match, int32 Side);
+
+private:
+	struct FSeen
+	{
+		float Hits = 0.f;
+		int32 Side = 0;
+		int32 Level = 0;
+		bool bFinished = true;
+		FVector Place = FVector::ZeroVector;
+		FString Name;
+		bool bTell = false; // its end is news
+	};
+	TMap<TWeakObjectPtr<UWarBody>, FSeen> Seen;
+	TSet<FName> Known;
+	TSet<int32> Lost;
+	bool bLooked = false;
+	double LookedAt = 0.0;
+	double AlarmAt = -1000.0;
+	FVector AlarmPlace = FVector::ZeroVector;
+};
