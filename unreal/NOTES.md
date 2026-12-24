@@ -491,7 +491,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 
 ## A richer model up close (test, T186, 2026-12-23)
 
-Not in the game; the owner only asked if it can be done. It can.
+Owner (2026-12-23): common units keep only the light model; the high detail
+model up close is for heroes. Not in the game yet.
 
 - Captures: `captures/t186-close-light-vs-high.jpg` (light left, high right),
   at the closest zoom the player has (6 m of ground across the screen).
