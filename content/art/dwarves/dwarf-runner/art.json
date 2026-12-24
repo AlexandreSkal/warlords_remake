@@ -662,6 +662,93 @@
           ]
         }
       ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:37:50.104Z",
+          "author": "claude",
+          "note": "Light Runner with satchel and rope, 5,477 triangles (T166); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1635674,
+              "sha256": "6f6525eca0f7f789b13cec67ae883a4ac0b5e2e16b8925af656cbd34e7fc4ba2"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3165960,
+              "sha256": "afac0102bf79b4e7d529283e77ebc93c89032c4e267b0dbdaef8b6bc847b1b54"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 123034,
+              "sha256": "e95df60fa942e2a2e2c37ff1846983d2da241d2e690bfa452bd732896c48f7f1"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15623012,
+              "sha256": "bc95a13c842eb6715886936bb2166e960ec8e56ab7dca9821e241cc9a136b4f6"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4866808,
+              "sha256": "519dd6a14eda572495b41efca8a6dfbb91a10eab43715e1cd5e3ee5cd48252a6"
+            },
+            {
+              "name": "satchel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5224224,
+              "sha256": "e2e1751b29c8683ae011e85dc6e9eab46321ce5847874789be648f661a99f43c"
+            },
+            {
+              "name": "rope-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5530988,
+              "sha256": "dbf45e4680da11c86d43b5d538491559d6fddd2aa7a57c32e5039619cbbf9e83"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9657088,
+              "sha256": "b9ec0fe0136d9846ee77982e9c39a0114cb9c392fbe3d1fd1dc812f56fbca211"
+            }
+          ],
+          "tool": {
+            "provider": "tripo + blender",
+            "task": "01a2a577-701f-73f7-b1fa-07e423779efd",
+            "model": "Smart Low Poly P2 (P-v4.0-20261209)",
+            "settings": "body: quads, face limit 2000, baked, colours corrected by fix_body.py; satchel, rope: art/models/dwarves/dwarf-runner/light/make_light_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, same look at game size; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/satchel@v001",
+            "model/rope@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

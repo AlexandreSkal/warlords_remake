@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: none
-owner_action: ""
+waiting_on:
+owner_action:
 ---
 
 ## Goal
