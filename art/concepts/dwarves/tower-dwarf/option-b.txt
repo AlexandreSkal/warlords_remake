@@ -1,0 +1,17 @@
+CITADEL: This tower was built by the same masons in the same years: take its grey-brown coursed granite, its domes of riveted iron plates, its dirt and its light. Do not copy its roofs or its shape.
+PARTS:
+1. Dome - ADAPT: same plain ball shape and size, dark, without spike; made of large hammered dark iron plates with flat riveted seams like the domes of image 4, dull, with rust streaks.
+2. Dark joint under the dome - ADAPT: a narrow iron rim that throws a shadow.
+3. Upper drum - ADAPT: same shape; courses of irregular grey-brown mountain granite with recessed mortar, warm brown rather than cold grey, as in image 4.
+4. Upper windows - ADAPT: same ring of 8, same tall pointed almond shape and place; thick raised frame of aged copper, dull orange-brown, still the warmest and brightest spots on the wall; deep black slot.
+5. Upper bracket ring - ADAPT: same crown leaning outwards, open between the posts; 16 thicker posts of dark weathered oak with an iron shoe at the foot, so that they read from high above.
+6. Caps - ADAPT: one pale dressed stone block on each post, clearly paler than the wood.
+7. Upper team band - ADAPT: same place, all around; a broad hoop of riveted iron painted worn blue, chipped at the edges, a little wider than in image 1.
+8. Middle drum - ADAPT: as 3, with bare wall between the band and the windows.
+9. Lower windows - ADAPT: as 4, a little larger, straight under the upper ones.
+10. Lower bracket ring - ADAPT: as 5, the widest part of the tower.
+11. Caps of the lower brackets - ADAPT: as 6.
+12. Lower team band - ADAPT: as 7.
+13. Foot - ADAPT: same plain round wall and height, of larger, rougher boulders, damp and mossy near the ground. No plinth, no steps.
+OPTION:
+THIS OPTION is "Our style": the same tower, part by part, built by the dwarves of our game. Add nothing that is not in the list: NO door, NO banner, NO emblem, NO ladder, NO battlement on top.
