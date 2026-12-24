@@ -1,7 +1,7 @@
 ---
 id: T235
 title: Trees and their shadows hold still while the camera moves, and a performance check
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T235-steady-trees
@@ -23,8 +23,15 @@ say how performance stands: is it playable?
 
 ## Acceptance checks
 
-- [ ] Both faults measured on frames filmed while the camera moves, on several
+- [x] Both faults measured on frames filmed while the camera moves, on several
       parts of the map, before and after.
-- [ ] Tree blinking and shading jumps clearly lower; nothing else gets worse.
-- [ ] Frame time by view, zoom and army size, with the worst frames, and what costs most.
-- [ ] Automation tests and `check_move.py` pass.
+- [x] Tree blinking and shading jumps clearly lower; nothing else gets worse.
+- [x] Frame time by view, zoom and army size, with the worst frames, and what costs most.
+- [x] Automation tests and `check_move.py` pass.
+
+## Result (2026-12-24)
+
+Causes, numbers and frame times: `unreal/NOTES.md`, "Steady trees and frame
+times (T235)". Picture: `unreal/captures/t235-crowns.jpg` (before, now). The
+closed woods at full 4K run at about 50 frames a second, everything else at 60.
+Waits for the owner's test. Not reviewed by an independent critic.

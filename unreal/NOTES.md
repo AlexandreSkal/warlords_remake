@@ -508,6 +508,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   each trunk that only cuts the nav mesh.
 - After building the C++, `scripts/headless.sh scripts/ue/orders_to_edge.py`
   once per checkout: a click into a wood or the lake sends the units to its edge.
+- See also T235 below: async work and the size of the shadow store were behind
+  the shadows that still flashed.
 - `r.Shadow.Virtual.Cache=0`: with the cache, tree shadows were stored with
   square pieces missing once the camera moved, and stayed so when it stopped (13% of
   the picture wrong). HZB, receiver mask, static separation, depth range,
@@ -621,3 +623,54 @@ Also:
   `content/art/unit-standard.json`. Its far version may need fewer triangles
   than the Infantry's: many texture seams make many vertices.
 - Key 2 also works for units without `get_up`: they lie and then just stand.
+
+## Steady trees and frame times (T235, 2026-12-24)
+
+Three causes, all in `Config/DefaultEngine.ini` or the leaf material:
+
+- Shadows flashed because the graphics card worked on them while the tree data
+  was still being written: `r.RDG.AsyncCompute=0`.
+- They also flashed when the shadow store ran full and the engine changed the
+  detail of all shadows: `r.Shadow.Virtual.MaxPhysicalPages=8192` (512 MB).
+  16384 is slow and flashes again. A coarser `ResolutionLodBiasDirectional` is
+  up to 3 ms cheaper, but a line runs over the ground where the detail changes.
+- Leaves blinked because the engine draws lots, every frame, for the direction
+  of each leaf of a far (voxel) tree (`NaniteVertexFactory.ush`,
+  `SGGX_DvisSample`). Our leaves take the direction from the shape of the crown
+  (`crown_light.ush`, `tree_leaves.py`) and have no shine; TSR averages 32 frames.
+  New trees need the same: `make_trees.py --tint`, `import_megaplants.py --look`.
+
+Flashing patches a frame, camera moving (`scripts/shadow_pops.py`), 1080p:
+
+| | before | now |
+|---|---|---|
+| woods | 7 to 9 | 0.2 |
+| meadow | 9.3 | 0.5 |
+| desert | 51 | 2.0 (2.8 with no shadows at all: tall trees passing) |
+
+Leaves with the camera at rest, change from frame to frame: 0.58 to 0.27.
+
+Frame time in ms, 3840x2160 (drawn at 1080p and enlarged, the engine's
+default), RX 9060 XT, 120 units, some load from other programs:
+
+| | before | now |
+|---|---|---|
+| start view | 14.4 | 11 |
+| whole base (70 m) | 15.7 | 12 |
+| closed woods | 24.3 | 19.5 |
+| 500 units walking | not measured | 11 to 13 |
+
+- At 2560x1440 everything is under 14.5. Drawing at full 4K
+  (`r.ScreenPercentage 100`) is not playable: 32 in the base, 59 in the woods.
+- What pays for it: TSR history at 100% (Epic averages at 8K, 3 ms) and the
+  bounced light of the High level. No difference to the eye.
+- `bSmoothFrameRate`: at most 60 a second, evenly spaced.
+- What costs most in the woods now: leaf material 3.4 (still the engine's
+  sample; a small one of our own is the next step), shadow drawing 3.5, trees
+  2.6, sun shadow lookup 1.6, TSR 2.4, bounced light 1.9.
+- `LOOK_RES=3840x2160 LOOK_CHECK=time_views.py scripts/capture_look.sh <dir>`
+  times all places. Blender renders of other chats double the times of a
+  walking army: look at `uptime` first.
+- Never put `sg.*` in `LOOK_CVARS`: the engine saves it for every later run.
+- Tried without gain: larger Nanite buffers, HZB off, receiver mask off,
+  `MaxPixelsPerEdge` 1.5 (yellow dots in the leaves).
