@@ -1,7 +1,7 @@
 ---
 id: T271
 title: Units that stand still cost the engine nothing
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T271-sleeping-units
@@ -13,8 +13,8 @@ critics: [critic-architecture]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: false
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Watch a battle in the game and say whether units behave as before; then say whether to start our own walking with formations.
 ---
 
 ## Goal
@@ -50,6 +50,34 @@ Our own walking, formations, anything in `Game/`.
 - `time_battle.sh` with the switch on and off, in the same session.
 
 ## Implementer report
+
+Changed: `RTSUnitMovement.h/.cpp` (sleep and wake, the switch, two CSV
+numbers), `RTSUnitMovementTest.cpp` (new test `Warlords.RTSUnits.Sleep`),
+`time_battle_table.py` (asleep n of m), the dossier (step 2 done, formations
+noted under step 3), `unreal/NOTES.md`, `PROGRESS.md`.
+
+Checks:
+
+- `unreal/scripts/build_and_test.sh`: tests passed. The new test covers:
+  falls asleep after standing, no part ticks then, wakes when asked to walk,
+  when moved from outside, when pushed, when it dies; the switch; leaving the
+  army gives its ticks back.
+- `time_battle.sh` with 1,600 units, three runs in a row, one other editor
+  open, the processor getting busier from run to run (load 27 to 39):
+
+  | Run | Game thread, fight | Engine for units (movement, ticks, queue) | Combat (ours, unchanged) |
+  |---|---|---|---|
+  | on | 14.2 ms | 4.7 | 1.77 |
+  | off | 100.2 | 63.0 | 5.62 |
+  | on again | 54.6 | 15.1 | 6.11 |
+
+  Combat is the same code in all three, so it shows how slow the machine was.
+  Engine cost for units divided by combat: 11.2 off, 2.7 and 2.5 on. Frame in
+  the first run: 14.7 ms mean, 20.2 for the worst 5%. 1,486 of 1,702 slept.
+- The fights ended alike: 1,555, 1,550 and 1,553 units left of 1,600.
+- Not checked: nobody watched a battle on a screen. No run on a free machine.
+- The first four seconds after the armies appear took 33 to 40 ms a frame in
+  the first run; not looked into.
 
 ## Review
 
