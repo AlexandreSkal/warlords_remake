@@ -348,3 +348,13 @@ main:has(.tree-wrap) { max-width: none; }
   .tree-view { height: 60dvh; min-height: 20rem; }
   .tree-details { max-height: none; min-height: 0; }
 }
+.race-style dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .2rem .8rem; margin: .35rem 0; }
+.race-style dt { color: var(--muted); }
+.race-style dd { margin: 0; }
+.race-style-references { display: grid; gap: 1rem; }
+.race-style-images { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .4rem; }
+.race-style-images img { height: 16rem; max-width: 100%; object-fit: contain; border-radius: .3rem; }
+.race-style-palette { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .7rem; }
+.race-style-palette li { display: flex; gap: .6rem; align-items: flex-start; }
+.race-style-swatch { flex: none; width: 2.4rem; height: 2.4rem; border: 1px solid var(--border); border-radius: .3rem; }
+@media (max-width: 600px) { .race-style dl > div { grid-template-columns: minmax(0, 1fr); } }

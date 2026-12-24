@@ -40,6 +40,151 @@
           }
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:09:36.117Z",
+          "author": "claude",
+          "note": "Option A, the Messenger: the current concept in the style of the Infantry; bald, grey ringed beard, whole shirt in the team blue, satchel and rope",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1891266,
+              "sha256": "13d214e92a50d147c8697db1487fe0b01ec785aab35dae5aa01acddc51b4c971"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2576348,
+              "sha256": "a27fa1ac6cbe92a66540a6c8cc7ed5794c0f351de147202bc6aae148cbfc262f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner character v001",
+              "WBC2 portrait ADSX",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "REFERENCES\nImages 1 and 2: the approved Dwarf Infantry. They set the STYLE OF THE RACE and must be matched closely: body proportions, face type, realism, how worn and dirty materials are, dull colours, light. The new unit must look like a man of the same clan, photographed on the same day for the same film. Do NOT copy his hat, coat, shield, axe or fur collar.\nImage 3: the current Dwarf Runner concept. The owner likes this DESIGN; its surface is too clean, too bright and too smooth, and its muscles too inflated.\nImage 4: the old game unit. ROLE ONLY: an unarmed, unarmoured, bare-armed fast dwarf who fights with his fists. Do not copy its look.\nImage 5: the approved in-game picture. It sets camera, scale, ground and light of the second image.\n\nRACE RULES (measured on the approved infantry)\nAbout 5.2 heads tall, 1.40 m; the same height, head size, hand size and leg length as the man in image 2. Broad and heavy but natural, a real strong man made shorter, not squashed, not a bodybuilder, no cartoon. Hard tired weathered face, broken nose, scars, dirt. Always a full natural beard. Worn cracked leather, rough matted wool, dark iron, a little aged brass; stains, scuffs, mud, frayed hems with a few real tears. Each material looks different; no crackle or scaly pattern over everything. Dull browns, soot and undyed wool. Team colour: one worn but clearly saturated medium blue (#2F5FA8) on ONE large cloth, easy to spot from above and from behind; nothing else is blue. Few big clear shapes. No runes, no letters, no filigree, no skulls.\nThis is the Dwarf RUNNER: a scout and messenger, the fastest dwarf. No weapon, no shield, no armour, no mail, no helmet. Forearms bare, fists wrapped in dirty linen. He must be told apart from the infantry at a glance in the game: bare arms, no hat, no long coat, legs visible.\n\nTHIS OPTION: \"The Messenger\". The design of image 3 kept, moved into the race style: bald crown, grey hair at the sides, grey beard in short braids with plain dark iron rings; loose heavy wool shirt with a square neck and rolled sleeves, the whole shirt in the worn team blue, faded and sweat-stained, frayed at the neck; wide old belt with an iron buckle; one battered leather satchel on one hip and one coil of climbing rope on the other; brown wool trousers tied below the knee, muddy linen leg wraps, worn low boots like those of image 2, not modern laced work boots.\n\nIMAGE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Alert, light on his feet: weight forward on one leg, knees bent, wrapped fists half raised.\n\nIMAGE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. About seven of these exact runners: four sprinting across the field in long strides, three punching and tackling skeleton warriors. Two Dwarf Infantry exactly as in image 5 stand among them, the same height as the runners, so the two units are seen together. Skeletons are as tall as a human, 1.70 m. The blue cloth is easy to spot on every dwarf.\n| Fix of in-game.png: one runner wore the hat of the Infantry, and the shield bearers were too large."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same clan as the Infantry, told apart from above by the bald head and blue shirt. Boots are still laced and a little modern"
+          },
+          "sources": [
+            "concept/character@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:09:36.200Z",
+          "author": "claude",
+          "note": "Option B, the Tunnel Runner: young, copper hair, headband, torn sleeveless blue tunic, rope across the body, wrapped feet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1854757,
+              "sha256": "74b36b127b071c7d2f62a3001216e1099220354714013545151b734944688f07"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2646872,
+              "sha256": "e5d02396ae5737fed100cef2bb7619be94eb575314c5c054937520c9104ea92f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner character v001",
+              "WBC2 portrait ADSX",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "REFERENCES\nImages 1 and 2: the approved Dwarf Infantry. They set the STYLE OF THE RACE and must be matched closely: body proportions, face type, realism, how worn and dirty materials are, dull colours, light. The new unit must look like a man of the same clan, photographed on the same day for the same film. Do NOT copy his hat, coat, shield, axe or fur collar.\nImage 3: the current Dwarf Runner concept. The owner likes this DESIGN; its surface is too clean, too bright and too smooth, and its muscles too inflated.\nImage 4: the old game unit. ROLE ONLY: an unarmed, unarmoured, bare-armed fast dwarf who fights with his fists. Do not copy its look.\nImage 5: the approved in-game picture. It sets camera, scale, ground and light of the second image.\n\nRACE RULES (measured on the approved infantry)\nAbout 5.2 heads tall, 1.40 m; the same height, head size, hand size and leg length as the man in image 2. Broad and heavy but natural, a real strong man made shorter, not squashed, not a bodybuilder, no cartoon. Hard tired weathered face, broken nose, scars, dirt. Always a full natural beard. Worn cracked leather, rough matted wool, dark iron, a little aged brass; stains, scuffs, mud, frayed hems with a few real tears. Each material looks different; no crackle or scaly pattern over everything. Dull browns, soot and undyed wool. Team colour: one worn but clearly saturated medium blue (#2F5FA8) on ONE large cloth, easy to spot from above and from behind; nothing else is blue. Few big clear shapes. No runes, no letters, no filigree, no skulls.\nThis is the Dwarf RUNNER: a scout and messenger, the fastest dwarf. No weapon, no shield, no armour, no mail, no helmet. Forearms bare, fists wrapped in dirty linen. He must be told apart from the infantry at a glance in the game: bare arms, no hat, no long coat, legs visible.\n\nTHIS OPTION: \"The Tunnel Runner\". Younger, about 30: short rough copper-brown hair held by a plain dark leather headband, thick copper beard tied once under the chin with an iron ring. Sleeveless tunic of coarse wool in the worn team blue, reaching mid thigh, split at the sides, bare shoulders and arms with scars. A thick climbing rope worn diagonally across chest and back is his clear mark, seen from above. Wide leather belt with one small pouch and an unlit tin lantern. Short dark wool trousers to the knee, bare shins with mud, feet wrapped in leather and cloth instead of boots.\n\nIMAGE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Alert, light on his feet: weight forward on one leg, knees bent, wrapped fists half raised.\n\nIMAGE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. About seven of these exact runners: four sprinting across the field in long strides, three punching and tackling skeleton warriors. Two Dwarf Infantry exactly as in image 5 stand among them, the same height as the runners, so the two units are seen together. Skeletons are as tall as a human, 1.70 m. The blue cloth is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Clear outline and the rope reads from above, but the arms are too muscular for the race style and the blue is the darkest of the three"
+          }
+        }
+      ]
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:09:36.279Z",
+          "author": "claude",
+          "note": "Option C, the Mountain Courier: hair knot, one long braid, blue blanket over one shoulder, message case on the back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1880789,
+              "sha256": "bc065f62c7aeab06281ee7d501b71bd021b634eab465ec7466184000e7ef9df4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2750196,
+              "sha256": "e88a2c3eb8fc729a31d242bee996c6e5f0d49851194c2975f206d0015f1fcd81"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner character v001",
+              "WBC2 portrait ADSX",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "REFERENCES\nImages 1 and 2: the approved Dwarf Infantry. They set the STYLE OF THE RACE and must be matched closely: body proportions, face type, realism, how worn and dirty materials are, dull colours, light. The new unit must look like a man of the same clan, photographed on the same day for the same film. Do NOT copy his hat, coat, shield, axe or fur collar.\nImage 3: the current Dwarf Runner concept. The owner likes this DESIGN; its surface is too clean, too bright and too smooth, and its muscles too inflated.\nImage 4: the old game unit. ROLE ONLY: an unarmed, unarmoured, bare-armed fast dwarf who fights with his fists. Do not copy its look.\nImage 5: the approved in-game picture. It sets camera, scale, ground and light of the second image.\n\nRACE RULES (measured on the approved infantry)\nAbout 5.2 heads tall, 1.40 m; the same height, head size, hand size and leg length as the man in image 2. Broad and heavy but natural, a real strong man made shorter, not squashed, not a bodybuilder, no cartoon. Hard tired weathered face, broken nose, scars, dirt. Always a full natural beard. Worn cracked leather, rough matted wool, dark iron, a little aged brass; stains, scuffs, mud, frayed hems with a few real tears. Each material looks different; no crackle or scaly pattern over everything. Dull browns, soot and undyed wool. Team colour: one worn but clearly saturated medium blue (#2F5FA8) on ONE large cloth, easy to spot from above and from behind; nothing else is blue. Few big clear shapes. No runes, no letters, no filigree, no skulls.\nThis is the Dwarf RUNNER: a scout and messenger, the fastest dwarf. No weapon, no shield, no armour, no mail, no helmet. Forearms bare, fists wrapped in dirty linen. He must be told apart from the infantry at a glance in the game: bare arms, no hat, no long coat, legs visible.\n\nTHIS OPTION: \"The Mountain Courier\". About 45: long dark brown hair pulled back in a tight knot with shaved temples, long dark beard in one thick braid with two iron rings. Rough undyed grey-brown wool shirt with torn-off sleeves under a short open leather jerkin. The team colour is a big heavy blanket cloth in the worn blue wrapped diagonally over one shoulder, covering most of the upper back and tied at the opposite hip. A flat leather message case strapped low across the back. Leather bracers over the linen on the forearms. Dark patched wool trousers, high fur-topped leg wraps bound with straps, worn boots.\n\nIMAGE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Alert, light on his feet: weight forward on one leg, knees bent, wrapped fists half raised.\n\nIMAGE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. About seven of these exact runners: four sprinting across the field in long strides, three punching and tackling skeleton warriors. Two Dwarf Infantry exactly as in image 5 stand among them, the same height as the runners, so the two units are seen together. Skeletons are as tall as a human, 1.70 m. The blue cloth is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strong clear blue and closest to the Infantry materials; from behind the shoulder cloth is also the closest to the Infantry, so the two are easier to mix up"
+          }
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T00:09:36.387Z",
+      "by": "claude",
+      "concept": null
     }
   }
 }

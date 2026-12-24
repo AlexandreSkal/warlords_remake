@@ -98,7 +98,11 @@ another port (the firewall only opens 5173). Never approve for the owner.
    `reverse-engineering/README.md`). Look at `<race>/<id>.png`: the portrait
    gives clothes and gear, the 8 game frames give silhouette and
    proportions, green marks the team-colour region (some units use blue).
-2. Write or read the race style guide in `art/pipeline/styles/<race>.md`:
+2. Run `node hub/server/art-cli.js style <race>` (T159): the look of the race
+   from `content/art/<race>/style.json`, also on the race page of the Hub, and
+   the approved units to attach. Approved units set the style, WBC2 only the
+   role. A race without one gets it from its first approved unit.
+   Then write or read the guide in `art/pipeline/styles/<race>.md`:
    identity, palette, body classes and, per unit, what stays and what
    changes. Role and silhouette stay; clothes, emblem and ornament are ours.
 3. Generate `character-front` with **two references**: the WBC2 portrait

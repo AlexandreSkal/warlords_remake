@@ -1,0 +1,36 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "dwarves",
+  "name": "Dwarves",
+  "summary": "Mountain masons and smiths, poor and hardened by war. Everything they wear looks quarried, forged or riveted, and has been used for years. A grown-up war game, never cartoonish.",
+  "basis": "Taken from the approved Dwarf Infantry (concept/character v005). WBC2 gives only the role and the outline of a unit; the look comes from here.",
+  "body": [
+    { "name": "Height", "value": "1.40 m, a little shorter than a human (1.70 m)" },
+    { "name": "Proportions", "value": "About 5.2 heads tall, natural and not squat" },
+    { "name": "Shoulders", "value": "Wide: with clothes, about half of the height" },
+    { "name": "Belt", "value": "A little above the middle of the body" },
+    { "name": "Arms", "value": "Fingertips reach the upper thigh; hands of natural size" },
+    { "name": "Build", "value": "Broad, heavy and strong like a real man made shorter; not a bodybuilder" },
+    { "name": "Face", "value": "Hard, tired and weathered; broken nose, scars, dirt" },
+    { "name": "Beard", "value": "Always full and natural, no wider than the neck; braids and iron rings are allowed and show rank" }
+  ],
+  "palette": [
+    { "name": "Team colour", "hex": "#2F5FA8", "use": "One large worn cloth, easy to spot from above and behind; nothing else is blue" },
+    { "name": "Leather", "hex": "#5A3A26", "use": "Coats, belts, boots" },
+    { "name": "Undyed wool", "hex": "#8B7D66", "use": "Shirts, leg wraps, fur" },
+    { "name": "Charcoal cloth", "hex": "#2E3033", "use": "Trousers, dark cloth" },
+    { "name": "Dark iron", "hex": "#4A4C50", "use": "Mail, blades, fittings" },
+    { "name": "Worn iron edge", "hex": "#8C8F94", "use": "Only where metal is rubbed" },
+    { "name": "Aged brass", "hex": "#A8823A", "use": "Small accents such as a buckle" },
+    { "name": "Ember", "hex": "#FF7A1A", "use": "Magic only: casters and the titan" }
+  ],
+  "rules": [
+    { "name": "Materials", "text": "Cracked leather, rough matted wool, dark rusty iron. Each one looks different; wear comes from stains, scuffs, mud and folds, not from a pattern over everything." },
+    { "name": "Clothes", "text": "Heavy and hanging, frayed hems, a few real tears. Never clean, puffy or smooth." },
+    { "name": "Shapes", "text": "Few big clear shapes that read from the game camera (38 degrees). Chamfered plates and large rivets." },
+    { "name": "Emblem", "text": "A flat black anvil. Only our own runes (art/pipeline/styles/dwarves-runes.svg)." },
+    { "name": "Told apart", "text": "Same body and materials in every unit; the outline and the place of the blue cloth say which unit it is." },
+    { "name": "Avoid", "text": "Cartoon looks, big heads or hands, inflated muscles, shiny metal, bright clean cloth, filigree, Celtic knots, skulls." }
+  ]
+}

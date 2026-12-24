@@ -1,25 +1,11 @@
 # Dwarves: race style guide (T135)
 
-Read this before writing any prompt for a Dwarf unit. References: the WBC2
-sheets from `build_reference_sheets.py` for silhouette and role; the Dwarf
-Infantry (`art/concepts/dwarves/dwarf-infantry/`) for our look.
-Status: approved by the owner (2026-12-22).
-
-## Identity
-
-**Mountain masons and smiths.** Everything a dwarf wears looks quarried,
-forged or riveted. WBC2 gives each unit its role and outline; the clothes,
-emblems and ornament are ours.
-
-| Topic | Rule |
-|---|---|
-| Shape | Squares and wide trapezoids. Low centre of gravity, wide shoulders, short legs. |
-| Proportions | About 5.2 heads tall, natural and not squat (owner, 2026-12-23). A little shorter than a human. |
-| Beard | Always visible unless the helmet closes. Braided with metal rings; length shows rank. |
-| Edges | Chamfered metal plates, large hex or pyramid rivets. No thin filigree. |
-| Ornament | Angular runes and stepped geometric bands. No Celtic knots, no skulls. |
-| Emblem | The **anvil**, flat and simple. Replaces the WBC2 axe and rune badges. |
-| Realism | A grown-up war game, never cartoonish: worn, dirty clothes and used metal, like Dwarf Infantry `concept/character` v005. |
+The look of the race (body, proportions, colours, rules) is in
+`content/art/dwarves/style.json` and shows in the Hub at `/races/dwarves`
+(T159). Before any prompt run `node hub/server/art-cli.js style dwarves`: it
+prints the style and the approved pictures to attach. This file keeps what is
+only for making the art: runes, body classes, units and the prompt.
+The approved units set the style; WBC2 gives only role and silhouette.
 
 ## Runes
 
@@ -28,21 +14,6 @@ Our own set, in `dwarves-runes.svg`: `stone`, `forge`, `hammer`, `gate`,
 these: image models invent runes that read as letters, so attach the rune
 as a reference image. Never use historical runes. The Runelord carries
 `stone` (a peak over two courses of masonry).
-
-## Palette
-
-| Use | Colour |
-|---|---|
-| Main metal | dark iron `#4A4C50`, worn edges `#8C8F94` |
-| Accent metal | aged brass `#A8823A` |
-| Leather | brown `#5A3A26` |
-| Cloth | charcoal `#2E3033`, undyed wool `#8B7D66` |
-| Magic | ember orange `#FF7A1A`, only on casters and the titan |
-| Beards | copper, brown, grey |
-
-**Team colour** is painted flat blue `#1F5FBF` in concepts, on one large
-cloth or painted region per unit that is visible from above and behind
-(tabard, sash, shoulder cloth). Nothing else on the unit is blue.
 
 ## Body classes
 
@@ -75,7 +46,7 @@ cloth or painted region per unit that is visible from above and behind
 
 > Full-body character design for a fantasy strategy game: [unit in one
 > sentence]. [Silhouette kept from the reference]. [Clothes, materials,
-> emblem from this guide]. Team colour: one flat blue [region].
+> emblem from this guide]. Team colour: one worn medium blue (#2F5FA8) [region].
 > Strict front view, facing the camera, standing straight and symmetrical,
 > arms slightly away from the body, feet apart, whole figure and equipment
 > inside the frame with margin. Orthographic look, camera at chest height.
@@ -83,5 +54,6 @@ cloth or painted region per unit that is visible from above and behind
 > Flat even light, no cast shadows, no rim light. Plain pure white
 > background, no floor, no text, no frame, one figure only.
 > The first image gives only the role and silhouette: do not copy its
-> clothes. The second image gives the art style, face and materials: do
-> not copy its pose.
+> clothes. The second image is an approved unit of the race and gives the
+> art style, body proportions, face and materials: match them closely, but
+> do not copy its hat, coat, gear or pose.
