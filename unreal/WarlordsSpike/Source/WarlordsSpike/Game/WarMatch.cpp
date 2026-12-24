@@ -166,6 +166,7 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 	{
 		return;
 	}
+	OnGiven.Broadcast(Number, Group, Order);
 	Middle /= Group.Num();
 	const bool bPlace = !Order.Target && Group.Num() > 1;
 	TArray<FVector> Places = bPlace ? WarFormation::Spread(Group.Num(), Middle, Order.Place, Spacing) : TArray<FVector>();
@@ -239,9 +240,13 @@ FString UWarMatch::Command(int32 Number, const FWarCommand& Wanted)
 	const FDoCommand* Do = Some ? &Some->Do : Commands.Find(Wanted.Verb);
 	if (!Asking || Asking->bLost || !Do)
 	{
-		return Do ? TEXT("This side takes no part") : FString::Printf(TEXT("Nobody knows how to %s"), *Wanted.Verb.ToString());
+		const FString Why = Do ? TEXT("This side takes no part") : FString::Printf(TEXT("Nobody knows how to %s"), *Wanted.Verb.ToString());
+		OnCommand.Broadcast(Number, Wanted, Why);
+		return Why;
 	}
-	return (*Do)(*Asking, Wanted);
+	const FString Why = (*Do)(*Asking, Wanted);
+	OnCommand.Broadcast(Number, Wanted, Why);
+	return Why;
 }
 
 void UWarMatch::Tick(float DeltaTime)
@@ -288,6 +293,7 @@ void UWarMatch::Step()
 			*Unit->Now() = Current;
 			if (Result == EWarStep::Done)
 			{
+				OnOrderDone.Broadcast(*Unit, Current);
 				Unit->Finish();
 			}
 		}
