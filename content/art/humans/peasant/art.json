@@ -141,5 +141,12 @@
       ],
       "title": "Carregador"
     }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T12:26:41.036Z",
+      "by": "owner",
+      "concept": null
+    }
   }
 }
