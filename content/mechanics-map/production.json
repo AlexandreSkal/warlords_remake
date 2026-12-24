@@ -27,8 +27,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "99 items, paid when queued. What is no longer allowed is dropped and paid back when its turn comes."
       }
     },
     {
@@ -51,8 +51,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Command train with Number 1; UWarBuilding::Repeats."
       }
     },
     {
@@ -71,8 +71,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Command cancel; -1 empties the queue and the repeats."
       }
     },
     {
@@ -93,8 +93,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Seconds of the sheet. No Hero abilities, no AI levels."
       }
     },
     {
@@ -114,8 +114,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Price of the sheet, no Merchant skill."
       }
     },
     {
@@ -134,8 +134,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "What does not fit is refused when queued; one that no longer fits waits inside."
       }
     },
     {
@@ -154,8 +154,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The rule is done; the dotted line and the right click are the HUD."
       }
     },
     {
@@ -221,8 +221,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "As recommended: the Foundry trains the Smith."
       }
     },
     {
@@ -242,7 +242,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -263,8 +263,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Citadel trains the Dwarf Lord at level 5. Converting is the economy."
       }
     },
     {
@@ -286,8 +286,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "One a match, from a level 5 Citadel. Titan powers are not built."
       }
     },
     {
@@ -327,8 +327,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Three levels, one flier each. Flying is not built."
       }
     },
     {
@@ -363,15 +363,15 @@
         "source": "program 0x4334e0, 0x431700; Building.cfg",
         "certainty": "confirmed"
       },
-      "values": "balance/buildings/dwarves",
+      "values": "mechanics/research",
       "links": [
         "production/queue",
         "economy/conversion-targets"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Prices, order, 50 at most, once a side. Speed, hits, building time and repair price work; the rest is recorded and read by UWarBuildings::Learned."
       }
     },
     {
@@ -391,8 +391,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Prices and times of the sheet, no Hero abilities."
       }
     },
     {
@@ -413,7 +413,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The effect on fighting is in mechanics/combat-research; buying it is T254."
+        "note": "Recorded; combat applies it (Learned \"armor\", most 8)."
       }
     },
     {
@@ -434,7 +434,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The effect on fighting is in mechanics/combat-research; buying it is T254."
+        "note": "Recorded; combat applies it (Learned \"damage\")."
       }
     },
     {
@@ -455,7 +455,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The effect on fighting is in mechanics/combat-research; buying it is T254."
+        "note": "Recorded; combat applies it (Learned \"damage\" and \"range\")."
       }
     },
     {
@@ -476,7 +476,7 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -497,8 +497,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Recorded (Learned \"morale\"); the Hero has no Morale yet."
       }
     },
     {
@@ -518,8 +518,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Can be researched; the drink is not built."
       }
     },
     {
@@ -538,8 +538,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Runner of the Dwarves."
       }
     },
     {
@@ -559,8 +559,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Trade can be researched and does nothing yet."
       }
     },
     {

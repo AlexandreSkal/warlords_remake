@@ -1,11 +1,22 @@
 #include "Game/WarSide.h"
 
+#include "Engine/World.h"
+#include "Game/WarMatch.h"
 #include "Net/UnrealNetwork.h"
 
 AWarSide::AWarSide()
 {
 	bReplicates = true;
 	bAlwaysRelevant = true;
+}
+
+void AWarSide::BeginPlay()
+{
+	Super::BeginPlay();
+	if (UWarMatch* Match = GetWorld()->GetSubsystem<UWarMatch>())
+	{
+		Match->Join(*this);
+	}
 }
 
 void AWarSide::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const

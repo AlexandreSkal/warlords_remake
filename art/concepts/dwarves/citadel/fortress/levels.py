@@ -109,8 +109,8 @@ hoop(0, KY, 7.05, 4.85, 0.17)
 hoop(0, KY, 8.2, 3.1, 0.2)
 cone("stone", 0, KY, 7.9, 3.0, 3.0, 0.3)
 if LEVEL <= 3:
-    cone("stone", 0, KY, 8.2, 1.7, 1.6, 0.35)
-    dome(0, KY, 8.55, 1.35, 0.7)
+    cone("stone", 0, KY, 7.9, 2.35, 2.3, 0.9)  # The large dome of the owner's concept (character v005).
+    dome(0, KY, 8.8, 2.4, 0.72, 12)
 tower(0, -2.7, 1.55, 5.0)
 box("dark", 0, -4.15, 0, 1.3, 0.5, 2.3)
 for s in (-1, 1):
@@ -274,7 +274,7 @@ if SIDE:
     for o in list(bpy.data.objects):  # Ground, path and dwarves: everything added after the building.
         if o.name not in BUILDING and o not in (so, co):
             bpy.data.objects.remove(o)
-    top = {1: 9.6, 2: 9.6, 3: 10.8, 4: 12.4, 5: 19.8}[LEVEL]
+    top = {1: 10.6, 2: 10.6, 3: 10.8, 4: 12.4, 5: 19.8}[LEVEL]
     a, p = math.radians({"front": 0, "left": 90, "back": 180, "right": 270}[SIDE]), math.radians(30)
     target = Vector((0, 0, top / 2 - 0.6))
     co.location = target + 60 * Vector((math.sin(a) * math.cos(p), -math.cos(a) * math.cos(p), math.sin(p)))

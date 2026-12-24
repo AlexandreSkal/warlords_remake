@@ -230,7 +230,11 @@ void URTSUnitRenderer::Move(FUnit& Unit)
 {
 	for (FPiece& Piece : Unit.Pieces)
 	{
-		const FTransform& Now = Piece.Own->GetComponentTransform();
+		FTransform Now = Piece.Own->GetComponentTransform();
+		if (Piece.Own->GetOwner()->IsHidden())
+		{
+			Now.SetScale3D(FVector::ZeroVector); // inside a building
+		}
 		const bool bMoved = !Now.Equals(Piece.At, 0.001);
 		// Once more after the last step, so its previous place catches up.
 		if (bMoved || Piece.bMoved)

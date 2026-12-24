@@ -62,6 +62,8 @@ struct FWarOrder
 	UPROPERTY() FName What;
 	/** A group walks at the speed of its slowest, in cm/s; 0: at its own. UWarMatch::Order sets it. */
 	UPROPERTY() float MostSpeed = 0.f;
+	/** Quarter turns of a building to place. */
+	UPROPERTY() int32 Number = 0;
 	/** Set once the unit has begun it. */
 	float Seconds = 0.f;
 };

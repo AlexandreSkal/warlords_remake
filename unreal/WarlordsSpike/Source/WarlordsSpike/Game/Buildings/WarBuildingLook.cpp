@@ -1,0 +1,166 @@
+#include "Game/Buildings/WarBuildingLook.h"
+
+#include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/CollisionProfile.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarStandIn.h"
+#include "NavAreas/NavArea_Null.h"
+
+namespace
+{
+	constexpr float BlockHeight = 400.f;
+	const FLinearColor Stone(0.22f, 0.21f, 0.20f);
+	const FLinearColor Dark(0.07f, 0.065f, 0.06f);
+	const FLinearColor Wood(0.16f, 0.09f, 0.045f);
+
+	/** Places and widths are shares of the footprint, heights cm. */
+	struct FShape
+	{
+		const TCHAR* Mesh;
+		FVector Foot;
+		FVector Size;
+		FLinearColor Colour;
+		bool bSide = false; // in the colour of its side
+	};
+
+	const TArray<FShape>& Shapes(FName Type)
+	{
+		static const TCHAR* Cube = TEXT("Cube");
+		static const TCHAR* Drum = TEXT("Cylinder");
+		static const TCHAR* Cone = TEXT("Cone");
+		static const TCHAR* Ball = TEXT("Sphere");
+		static const FLinearColor None = FLinearColor::White;
+		static const TMap<FName, TArray<FShape>> All = {
+			// A keep between four towers.
+			{TEXT("citadel"), {{Cube, {-0.05, 0, 0}, {0.6, 0.6, 700}, Stone}, {Drum, {-0.3, -0.35, 0}, {0.2, 0.2, 900}, Stone}, {Drum, {-0.3, 0.35, 0}, {0.2, 0.2, 900}, Stone},
+				{Drum, {0.25, -0.35, 0}, {0.2, 0.2, 900}, Stone}, {Drum, {0.25, 0.35, 0}, {0.2, 0.2, 900}, Stone}, {Cone, {-0.05, 0, 700}, {0.5, 0.5, 400}, None, true}}},
+			// A long hall with a round gatehouse.
+			{TEXT("armory"), {{Cube, {-0.05, 0, 0}, {0.45, 0.85, 350}, Stone}, {Cube, {-0.05, 0, 350}, {0.25, 0.85, 130}, Wood}, {Drum, {0.28, 0, 0}, {0.3, 0.3, 550}, Stone}, {Cone, {0.28, 0, 550}, {0.34, 0.34, 200}, None, true}}},
+			// Low and wide, with a high chimney.
+			{TEXT("foundry"), {{Cube, {0, 0, 0}, {0.6, 0.75, 260}, Dark}, {Drum, {-0.15, 0.25, 0}, {0.18, 0.16, 950}, Stone}, {Cube, {0.1, -0.1, 260}, {0.3, 0.4, 90}, None, true}}},
+			// An open shed: a roof on posts beside a house.
+			{TEXT("workshop"), {{Cube, {0, -0.25, 0}, {0.7, 0.4, 330}, Wood}, {Cube, {0, 0.25, 230}, {0.75, 0.45, 30}, None, true}, {Drum, {0.3, 0.42, 0}, {0.06, 0.06, 230}, Wood}, {Drum, {-0.3, 0.42, 0}, {0.06, 0.06, 230}, Wood}}},
+			// Two great tents.
+			{TEXT("trading-post"), {{Drum, {-0.05, -0.18, 0}, {0.5, 0.42, 160}, Wood}, {Cone, {-0.05, -0.18, 160}, {0.6, 0.5, 380}, None, true}, {Cone, {0.1, 0.27, 0}, {0.35, 0.3, 300}, Wood}}},
+			// A squat drum with a ball on it.
+			{TEXT("mortar"), {{Drum, {0, 0, 0}, {0.8, 0.65, 200}, Stone}, {Ball, {0, 0, 130}, {0.45, 0.36, 180}, Dark}, {Drum, {0, 0, 0}, {0.9, 0.72, 50}, None, true}}},
+			// Three round vats beside a house.
+			{TEXT("brewery"), {{Cube, {-0.1, 0.2, 0}, {0.6, 0.45, 380}, Stone}, {Ball, {-0.2, -0.3, 0}, {0.32, 0.23, 300}, Wood}, {Ball, {0.15, -0.3, 0}, {0.32, 0.23, 300}, Wood}, {Cube, {-0.1, 0.2, 380}, {0.4, 0.45, 100}, None, true}}},
+			// A nest on a high mast.
+			{TEXT("eyrie"), {{Drum, {0, 0, 0}, {0.35, 0.21, 1000}, Stone}, {Drum, {0, 0, 1000}, {0.9, 0.55, 60}, Wood}, {Cone, {0, 0, 1060}, {0.35, 0.21, 200}, None, true}}},
+			// A dome.
+			{TEXT("college"), {{Cube, {0, 0, 0}, {0.75, 0.75, 350}, Stone}, {Ball, {0, 0, 150}, {0.65, 0.65, 520}, None, true}}},
+			{TEXT("tower"), {{Drum, {0, 0, 0}, {0.6, 0.6, 750}, Stone}, {Cube, {0, 0, 750}, {0.65, 0.65, 120}, None, true}}},
+			{TEXT("wall"), {{Cube, {0, 0, 0}, {1, 1, 330}, Stone}, {Cube, {0, 0, 330}, {0.4, 0.4, 60}, None, true}}},
+			{TEXT("rampart"), {{Cube, {0, 0, 0}, {1, 1, 130}, Wood}, {Cube, {0, 0, 130}, {0.25, 0.25, 40}, None, true}}}};
+		static const TArray<FShape> Other = {{Cube, {0, 0, 0}, {0.8, 0.8, 350}, Stone}, {Cube, {0, 0, 350}, {0.3, 0.3, 80}, None, true}};
+		const TArray<FShape>* Found = All.Find(Type);
+		return Found ? *Found : Other;
+	}
+}
+
+AWarPlainBuilding::AWarPlainBuilding()
+{
+	bReplicates = true;
+	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Foot")));
+	Rising = CreateDefaultSubobject<USceneComponent>(TEXT("Rising"));
+	Rising->SetupAttachment(GetRootComponent());
+}
+
+void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built)
+{
+	const FVector Share(1.f, 1.f, FMath::Clamp(Built, 0.04f, 1.f));
+	if (!Rising->GetRelativeScale3D().Equals(Share))
+	{
+		Rising->SetRelativeScale3D(Share);
+	}
+	if (!bMade)
+	{
+		bMade = true;
+		const FVector Room(Plan.Size.X * War::Cell, Plan.Size.Y * War::Cell, 1.f);
+		for (const FShape& Each : Shapes(Type))
+		{
+			UStaticMeshComponent* Made = WarBuildingLook::Part(*this, *Rising, Each.Mesh, Each.Foot * Room, Each.Size * Room, Each.bSide ? Colour : Each.Colour);
+			if (Each.bSide)
+			{
+				Coloured.Add(Made);
+			}
+		}
+		return;
+	}
+	for (UStaticMeshComponent* Each : Coloured)
+	{
+		WarStandIn::Paint(*Each, Colour);
+	}
+}
+
+UClass* WarBuildingLook::ClassOf(FName Type)
+{
+	static TMap<FName, TWeakObjectPtr<UClass>> Known; // looking for one that is not there is slow
+	if (const TWeakObjectPtr<UClass>* Found = Known.Find(Type); Found && Found->IsValid())
+	{
+		return Found->Get();
+	}
+	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
+	const FString Name = Sheet ? Sheet->Name.Replace(TEXT(" "), TEXT("")) : FString();
+	UClass* Class = LoadClass<AActor>(nullptr, *FString::Printf(TEXT("/Game/Warlords/%s/BP_%s.BP_%s_C"), *Name, *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	return Known.Add(Type, Class ? Class : AWarPlainBuilding::StaticClass()).Get();
+}
+
+UStaticMeshComponent* WarBuildingLook::Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour)
+{
+	UStaticMeshComponent* Made = NewObject<UStaticMeshComponent>(&Actor);
+	Made->SetMobility(EComponentMobility::Movable);
+	Made->SetStaticMesh(WarStandIn::Shape(Shape));
+	Made->SetCanEverAffectNavigation(false);
+	Made->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+	Made->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	Made->SetCollisionObjectType(ECC_WorldDynamic);
+	Made->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+	Made->SetupAttachment(&On);
+	Made->SetRelativeLocation(Foot + FVector(0.f, 0.f, Size.Z * 0.5f));
+	Made->SetRelativeScale3D(Size / 100.f);
+	Made->RegisterComponent();
+	WarStandIn::Paint(*Made, Colour);
+	return Made;
+}
+
+void WarBuildingLook::Block(AActor& Actor, const FWarBuildingPlan& Plan)
+{
+	if (UStaticMeshComponent* Model = Cast<UStaticMeshComponent>(Actor.GetRootComponent()))
+	{
+		// The rules know the cells only, so the shape of the model must not stand in anybody's way.
+		Model->SetCanEverAffectNavigation(false);
+		Model->SetCollisionObjectType(ECC_WorldDynamic);
+		Model->SetCollisionResponseToAllChannels(ECR_Ignore);
+		Model->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+	}
+	for (const FBox2D& Each : Plan.Blocks)
+	{
+		UBoxComponent* Wall = NewObject<UBoxComponent>(&Actor);
+		Wall->SetBoxExtent(FVector(Each.GetExtent(), BlockHeight * 0.5f));
+		Wall->SetCollisionProfileName(UCollisionProfile::BlockAllDynamic_ProfileName); // not WorldStatic: that is the ground
+		Wall->bDynamicObstacle = true;
+		Wall->SetAreaClassOverride(UNavArea_Null::StaticClass());
+		Wall->SetCanEverAffectNavigation(true);
+		Wall->SetupAttachment(Actor.GetRootComponent());
+		Wall->SetRelativeLocation(FVector(Each.GetCenter(), BlockHeight * 0.5f - 50.f)); // from below the ground, which may slope
+		Wall->RegisterComponent();
+	}
+}
+
+void WarBuildingLook::Fall(AActor& Actor, const FWarBuildingPlan& Plan)
+{
+	Actor.ForEachComponent<UPrimitiveComponent>(false, [](UPrimitiveComponent* Each)
+	{
+		Each->SetCanEverAffectNavigation(false);
+		Each->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Each->SetVisibility(false);
+	});
+	for (const FBox2D& Each : Plan.Blocks)
+	{
+		Part(Actor, *Actor.GetRootComponent(), TEXT("Cube"), FVector(Each.GetCenter(), 0.f), FVector(Each.GetSize() * 0.85f, 35.f), Dark)->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
+}

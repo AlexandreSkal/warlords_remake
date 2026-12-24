@@ -14,7 +14,7 @@ Two references are attached:
 - LAYOUT (the grey blocks): the exact camera, framing, position, size and shape of every volume, and the size of the dwarves. Follow it strictly. Its flat grey surfaces mean nothing: replace them with real construction. Add no building and no tower that is not there.
 
 MATERIALS: grey-brown mountain granite in tight, thick, slightly irregular blocks of 20 to 50 cm (a dwarf is 1.40 m), with a foot of rough boulders, damp and moss near the ground. Domes and wall top of dull forged dark iron: overlapping hammered plates, thick ribs, rows of rivets, rust streaks; not polished, no mirror shine. Broad iron hoops round the towers. The wide skirt roof of the central keep is thick dark grey slate with iron ribs and an iron rim.
-PARTS: round central keep; slim gate tower in front of it with a pointed oak door; two round side towers behind; on the left in the yard a round forge under an iron shell, with a fat iron chimney, thin smoke and dull embers in its mouth; on the right the round quarters under a low iron shell; one low, very thick, round ring wall capped with iron plates; a squat gate of two short round bastions with an iron hood and a portcullis between them.
+PARTS: round central keep with a large riveted iron dome on a short stone ring; slim gate tower in front of it with a pointed oak door; two round side towers behind; on the left in the yard a round forge under an iron shell, with a fat iron chimney, thin smoke and dull embers in its mouth; on the right the round quarters under a low iron shell; one low, very thick, round ring wall capped with iron plates; a squat gate of two short round bastions with an iron hood and a portcullis between them.
 Few narrow windows, a faint warm light in two or three. Yard: anvil, small crane, coal, ingots, cut stone, trodden mud.
 Blue (worn grey-blue #4F6B94) only on the cloths of the gate and of the keep, with a flat black anvil.
 Overcast daylight, soft clear shadows, short grass, muddy path into the gate. No mountains or rocks behind or in front of the building.
@@ -28,7 +28,7 @@ LEVEL 2. The attached grey blocks are the new LAYOUT. Take the finished level 1 
 ```
 
 ```text
-LEVEL 3. The attached grey blocks are the new LAYOUT. Upgrade the SAME building from level 2 to level 3: same camera, framing, ground, light and materials. NEW: the two side towers beside the keep become very WIDE and stay LOWER than the keep's roof, under broad flat iron domes; one round domed tower stands behind the keep; on the keep's roof stands a crown of eight thick iron posts with iron balls on top, joined by an iron ring, round the small dome. The keep has NO big dome yet. The covered ways stay open below. Follow the shapes and sizes of the blocks strictly. One single 16:9 picture, highest resolution, no text, no labels.
+LEVEL 3. The attached grey blocks are the new LAYOUT. Upgrade the SAME building from level 2 to level 3: same camera, framing, ground, light and materials. NEW: the two side towers beside the keep become very WIDE and stay LOWER than the keep's roof, under broad flat iron domes; one round domed tower stands behind the keep; on the keep's roof stands a crown of eight thick iron posts with iron balls on top, joined by an iron ring, round the dome. The dome of the keep keeps the size it had in level 2. The covered ways stay open below. Follow the shapes and sizes of the blocks strictly. One single 16:9 picture, highest resolution, no text, no labels.
 ```
 
 ```text
@@ -51,7 +51,7 @@ Flat, even light: no cast shadows, no strong highlights. No text, no labels, no 
 Then, in the same chat, one message each, attaching the guide of that side:
 
 ```text
-Now the LEFT side of the SAME building, with the attached guide of this side. Same rules, same size, same materials, same light. The gate points to the left of the picture and the round quarters are in front. Do not draw the front again.
+Now the LEFT side of the SAME building, with the attached guide of this side. Same rules, same size, same materials, same light. This is an exact side view, turned a full 90 degrees, never a diagonal or three-quarter view: the gate is at the far left edge, halfway up the picture, seen from its side. Draw only the towers that are in the guide, no more: count them. The gate points to the left of the picture and the round quarters are in front. Do not draw the front again.
 ```
 
 ```text
@@ -59,5 +59,5 @@ Now the BACK of the SAME building, with the attached guide of this side. Same ru
 ```
 
 ```text
-Now the RIGHT side of the SAME building, with the attached guide of this side. Same rules, same size, same materials, same light. The gate points to the right of the picture and the round forge with its chimney is in front. Do not draw the front again.
+Now the RIGHT side of the SAME building, with the attached guide of this side. Same rules, same size, same materials, same light. This is an exact side view, turned a full 90 degrees, never a diagonal or three-quarter view: the gate is at the far right edge, halfway up the picture, seen from its side. Draw only the towers that are in the guide, no more: count them. The gate points to the right of the picture and the round forge with its chimney is in front. Do not draw the front again.
 ```

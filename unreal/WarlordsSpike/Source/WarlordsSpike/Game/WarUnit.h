@@ -41,6 +41,14 @@ public:
 	void Halt();
 	void Face(const FVector& At);
 
+	/** Off the map, into a building; it keeps its orders and is safe there. */
+	void Enter(UWarBody& Building);
+	/** Back on the map, on the ground at At. */
+	void Leave(const FVector& At);
+	/** The building it is in, or null. */
+	UWarBody* Inside() const { return In; }
+	virtual bool IsOnMap() const override { return !In; }
+
 	/** Multiplies its speed until taken away with 1; systems use their own Reason. */
 	void SetPace(FName Reason, float Factor);
 	float Speed() const;
@@ -61,6 +69,7 @@ private:
 	void Finish();
 
 	UPROPERTY(Transient) TArray<FWarOrder> Orders;
+	UPROPERTY(Replicated) TObjectPtr<UWarBody> In;
 	TMap<FName, float> Paces;
 	FVector Goal = FVector::ZeroVector;
 	double AskedAt = -1.0;
