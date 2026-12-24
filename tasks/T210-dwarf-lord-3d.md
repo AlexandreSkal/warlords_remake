@@ -1,7 +1,7 @@
 ---
 id: T210
 title: Dwarf Lord in 3D, high detail and light models
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T210-dwarf-lord-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the light model of the Dwarf Lord in the Hub (model/light) and go on to the rig, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ unit standard (art step 6).
 - [x] Light set of the same shape, at most 6,000 triangles together.
 - [x] `verify.py` passes; the light set looks the same at game size.
 - [x] Everything in the Hub as review.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepts them; then mark `tripo` and `light`.
 
 ## Implementer report
 

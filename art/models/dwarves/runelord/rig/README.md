@@ -11,9 +11,9 @@ blender -b <out dir>/runelord.blend -P film.py -- <out dir>/grip.json <picture d
 ```
 
 - `join.py` closes the right hand round the staff, half closes the left one,
-  removes the ceiling of the hollow under the mail (141 triangles no ray from
-  outside reaches) and bakes one texture set: colour 2048 px, normal and ORM
-  1024 px. 5,953 triangles, limit 6,000. `--shape` stops before the bake.
+  removes the ceiling of the hollow under the mail (no ray from outside gets
+  there) and bakes one texture set with `art/pipeline/tools/join_unit.py`: colour 2048 px, normal and ORM
+  1024 px. 5,954 triangles, limit 6,000. `--shape` stops before the bake.
 - The staff is slimmer than in `model/light`: shaft 7 cm across instead of 8,
   5.4 cm at the leather wrap. The wrap is 29 cm long: both hands fit on it.
 - `rig.py` builds the shared skeleton (`art/pipeline/skeletons/humanoid.json`)

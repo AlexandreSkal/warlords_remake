@@ -834,6 +834,132 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:09:59.787Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,991 triangles: helm on, both hands closed, poleaxe in the right one (T212)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2478754,
+              "sha256": "433b7bdb56f06132c3a5bc1b5f7c4182ba90668fc52a06ccc33d56d738767792"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5265210,
+              "sha256": "815e1b3f7f3e942a77106ec4559550a0a9181c3d6ebeb35195ba5af89e0ea4d0"
+            },
+            {
+              "name": "lord-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13085984,
+              "sha256": "3d0c3c406a615f56ffc96e919d823e12eb59597ee38326018be20f4ff8a119ed"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The haft is 5.3 cm across instead of 7, so that the fingers close round it"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:10:00.183Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested on guard, carrying, raised, striking and in a long stride (T212)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 609289,
+              "sha256": "6a06979360510c0546fc47f71f38ed8267e8588a6d94e2c3d554e6ef45e44507"
+            },
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3535699,
+              "sha256": "8212c621f486511dae920e911d85e33545ed3587e98afd61146a3dd268de87d4"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 103354,
+              "sha256": "99d40386aed6a9e81782a7150a2be3089e1e243a8686ee8dd526f4579f8b9756"
+            },
+            {
+              "name": "dwarf-lord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13222712,
+              "sha256": "51447af98658c68dd81eeb0859838d1e3cce0dae463e6c3539726a820c775557"
+            },
+            {
+              "name": "SK_DwarfLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11265196,
+              "sha256": "9b7d6add1db1494d026007a465707a1a49beef9d8e0d2a6f2a340ba03055a5e1"
+            },
+            {
+              "name": "dwarf-lord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12723365,
+              "sha256": "f3d015a832f1ad251e071f240e37fa961b8261adcb55cfea3d5259f8b30c1e3a"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 803,
+              "sha256": "7d8f75afc455f9297f7b009b8744e74187f8826acaf2e9e8ca44e7c0486bcd10"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

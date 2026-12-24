@@ -38,7 +38,7 @@ mesh with one texture set, on the shared humanoid skeleton.
 
 ## Implementer report
 
-- 5,953 triangles, 23 bones, one material, colour 2048 px, normal and ORM 1024 px.
+- 5,954 triangles, 23 bones, one material, colour 2048 px, normal and ORM 1024 px.
   No Tripo credits.
 - `verify.py` checks limits, bones, axes, weights, rigid staff, holes, and in six
   poses (stand, walk, point, raise, strike, knee) the stretch of the skin, staff
