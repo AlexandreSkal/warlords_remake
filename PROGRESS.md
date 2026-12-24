@@ -14,6 +14,7 @@ a task or milestone finishes. Newest entries first.
 - T159 in review (2026-12-23). **Race art style**: `content/art/dwarves/style.json` (from the approved Dwarf Infantry) shows on `/races/dwarves` with the approved units; `art-cli.js style <race>` prints it for prompts. Dwarf Runner has three options (concept/option-a, b, c) in the Hub; next: the owner picks one, then concept/character v002.
 - T157 complete (2026-12-23). The Art steps checklist on the unit page starts closed like the other sections; See the steps opens it.
 - T155 complete (2026-12-23). **Art flow**: ten art steps every unit follows (`content/art/unit-standard.json`, `art/pipeline/README.md` section 0). The Hub shows "2 of 10" per unit, a checklist at the end of the unit page and closed sections; agents use `art-cli.js step`. Not reviewed by an independent critic.
+- T162 in review (2026-12-23). High detail models of the new Dwarf Infantry (Tripo multiview): model/body v005, model/helmet v002 (inside must be hollowed), model/axe v002, model/shield v002. views/axe-t2 v002 fixes swapped sides. Next: owner approves, then the light model (step 6).
 - **3D may start with the Dwarf Infantry**, following the art steps (owner, 2026-12-23). Other units wait for it. Team colour and terrain are still open.
 - T145 in review (2026-12-23): the owner chose the dwarf with the sheepskin hat. `concept/character` v005 (master front without gear, 2048 px) and `concept/option-e1` v002 (game views, axe and shield, battle) wait for approval in the Hub. The hold on 3D is over (T155). Always three options first; Claude may run `codex exec` for images only.
 - T153 in review (2026-12-23). Unit standard: the steps every unit follows (`content/art/unit-standard.json`), an audit of the units in Unreal and Hub warnings on Home, the art pages and /production/unit-standard. Both units in the game fail it today (Dwarf 25k triangles in 4 meshes, Skeleton 80k). Limits are proposals until T151 tests a light Dwarf. The new Dwarf 3D (T145) can follow it.
@@ -102,6 +103,7 @@ a task or milestone finishes. Newest entries first.
 | T154 | Dwarf Infantry sheepskin hat, T-pose and four-side views. |
 | T158 | Dwarf Infantry tier-2 axe and helmet concepts in the new look. |
 | T160 | Dwarf Infantry tier-2 axe and helmet four-side views. |
+| T162 | Dwarf Infantry high detail models: body, hat, axe, shield. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |
