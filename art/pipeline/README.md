@@ -38,6 +38,8 @@ back that step and the ones after it.
 - Step 7: name the armature object `Armature`. With any other name Unreal adds
   it as an extra bone above `root`, the root lock holds the wrong bone, and
   the unit walks ahead and jumps back (T146).
+- Step 9: write `unreal/units/<unit>.json` and follow "Light units" in
+  `unreal/NOTES.md` (T177).
 - Step 10: run `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
   in the project that has the unit, then commit
   `content/art/unreal-units.json` with the unit. Add the unit to `art` in the
