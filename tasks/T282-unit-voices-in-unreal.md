@@ -49,8 +49,12 @@ The player's own units speak their lines (T267) in the Unreal match (owner,
 - `Voice.Answer`, `Voice.Draw`, `Voice.News` failed with the empty class (no line
   was said) and pass now; all of `Warlords.Game` and `Warlords.RTS` pass.
 - `import_voices.py`: 92 lines of ten units; the second run changed nothing.
-- `check_voices.sh`: 6 lines said, 6 found in the recording, fits 0.85 to 0.998
-  (0.85 is the selection that an order cut after 0.4 s).
+- `check_voices.sh`: three matches recorded, 20 lines said, 20 found; it fails on
+  silence and on the recording of another match. On a busy computer the sound
+  stuttered once, by 43 ms.
+- After the merge `Record.Match` (T279) failed once in four full runs: the test
+  read a unit that memory clean-up had taken. Also on `main` with
+  `gc.TimeBetweenPurgingPendingKillGarbage 3`; the test is corrected here.
 - Open: how it sounds is for the owner. The meaning of `build` and `cant-build`
   in WBC2 was not read from its code, so they are not played.
 
