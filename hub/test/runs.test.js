@@ -7,6 +7,7 @@ import { createInterface } from 'node:readline';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { addFile, approveVersion, createArt, readArt } from '../server/art.js';
+import { buildPrompt } from '../server/art-flow.js';
 import { isHome } from '../server/devices.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
@@ -162,6 +163,24 @@ test('a building goes through the same flow with its own stages and orders (T229
   assert.match(await press({ stage: 'animation' }), /`animation\/construction`/);
   await add('animation/construction', 'a.mp4');
   assert.equal((await flow()).action.type, 'end');
+});
+
+test('the three concepts are faithful, our style and modern, from one list of details (T233)', async t => {
+  const { content } = await setup(t);
+  const unit = await readArt(content, archer);
+  for (const art of [unit, { ...unit, kind: 'building' }]) {
+    const first = buildPrompt(art, { stage: 'options' });
+    assert.match(first, /`concept\/option-a`, "Fiel"/);
+    assert.match(first, /`concept\/option-b`, "Nosso estilo"/);
+    assert.match(first, /`concept\/option-c`, "Moderna"/);
+    assert.match(first, /art\/concepts\/wood-elves\/archer\/wbc2-details\.md/);
+    assert.doesNotMatch(first, /clearly different/);
+    const again = buildPrompt(art, { stage: 'options', redo: true, note: 'Shoulder pads are missing' });
+    assert.match(again, /same three roles/);
+    assert.doesNotMatch(again, /do not repeat the same idea/);
+    assert.match(buildPrompt(art, { stage: 'concept', option: 'concept/option-a@v001' }), /wbc2-details\.md/, 'the details survive the refinement');
+    assert.match(buildPrompt(art, { stage: 'views', redo: true, note: 'x' }), /do not repeat the same idea/);
+  }
 });
 
 test('a mine of Common gets orders of its own (T231)', async t => {
