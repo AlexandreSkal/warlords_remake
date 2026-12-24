@@ -8,14 +8,14 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T11:34:23.651Z",
           "note": "Set by Claude (T220): v001 is in the old look, before the race style. Replace it with the option the owner picks.",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -49,6 +49,47 @@
             "result": "pass",
             "reason": "strict front, symmetrical, strong silhouette, limbs clear of the body, team colour visible from above"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:47:17.514Z",
+          "author": "claude",
+          "note": "Option A (Espinho de Ferro) from the front, fists empty: smaller riveted helmet, thicker spikes, dark dull iron without the cracked pattern, strapped greaves, faded blue wool",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1930808,
+              "sha256": "6977254c1e5822e5b4f31f486abbfecbad5b1e3d59c2d1fca8843e93963edb36"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2740356,
+              "sha256": "418af526510ac19d3dbd33c27ffd18ce6259ef9046ba789ad415947e8a8b7481"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005",
+              "dwarf-lord character v002 front and in-game"
+            ],
+            "prompt": "[Shortened for the record]\nFRONT, first pass:\nMaster concept for a 3D game model. Image 1 is the approved Dwarf Berserker \"Iron Thorn\" in three views: redraw exactly this man from the strict front: sealed rounded iron helmet with only a narrow straight eye slit, one tall upright spike on top and one short spike on each side; thick rolled ring-mail collar; rounded iron shoulder plates with one spike each; brown leather sleeves on the upper arms; very wide long torn blue tabard from the collar to just below the knees, belted with a brown leather belt with an aged brass buckle; iron breastplate and overlapping iron thigh plates seen at both sides of the tabard; leather knee pads; iron shin plates; heavy boots with iron toes; on EACH forearm a big CURVED blade like an iron tusk, bolted along the outside of an iron bracer, curving down past the fist, with three short cone spikes on the outer side. No face, no beard, no skin.\nImage 2 (Dwarf Lord) is the standard for IRON, MAIL, stance and framing. Image 3 (Dwarf Infantry) is the standard for BODY PROPORTIONS, cloth, leather and photographed film-costume realism. Do not copy their heads, clothes or beards.\n\nCHANGES from image 1:\n- Iron: dull, dark, sooty forged plate (#4A4C50) as in image 2, large calm areas, a few big dents, dull brown rust only in the seams, rubbed grey only on edges and spike tips. REMOVE COMPLETELY the network of cracks, veins and orange lines that image 1 has over iron, leather and cloth. No shine.\n- Every spike is a THICK, short, solid forged cone, wide at the base, with a blunt tip. The top spike is about half a head tall and twice as thick as in image 1. Easy to model.\n- Blades: thick solid iron with a heavy back and one ground edge, broad, same size and shape left and right, mirrored. They reach about 25 cm past the fist, no further than the knee. They stay clear of the legs and body with a white gap, and the fists are seen clearly.\n- Hands are EMPTY closed fists in plain leather gloves with a simple iron plate on the back, natural size. Nothing is held.\n- Tabard: thick heavy worn wool like the shoulder cloth of image 3, greyed medium blue (#2F5FA8, a little faded), as broad as the chest, hanging in a few heavy folds, frayed hem, three or four real tears, a soft brown mud stain near the hem. No speckles. No emblem, no runes.\n- Build: broad, heavy, strong dwarf, about 5.2 heads tall without the top spike, same leg length as image 3; not fat, not a bodybuilder, not squat, not a tall human. The helmet is only a little bigger than a head.\n\nStrict front view, orthographic, symmetrical, arms 30 degrees out, plain white background.\n\nFRONT, second pass (edit): helmet 12 percent smaller, with a riveted seam and lower band; pointed cone spikes, thick at the base; old dark sooty iron with dents and scratches; heavier, greyer blue wool with an irregular frayed hem; scuffed leather.\n\nFRONT, third pass (edit): keep everything, remove the fine scaly pattern over iron, cloth and leather; calm plates with a few dents and long scratches, plain woven wool, plain leather.\n\nIN-GAME (three edits of the option-a in-game): the three Berserkers redrawn as this man; the Infantry without fur hats; a sword for the unarmed skeleton; blades 30 percent shorter and darker, points past the fists.",
+            "settings": "front drawn at 1254 px, background cleaned to white, enlarged to 2048; from the dome of the helmet to the soles it is as tall as the Dwarf Lord from helm to soles; the spike rises above"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, blades equal and clear of the legs, spikes thick enough for 3D. Seen from the front the blue is the tabard only. In the game picture the iron is a little lighter than in the front and the blade lengths differ a little between the three Berserkers"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
