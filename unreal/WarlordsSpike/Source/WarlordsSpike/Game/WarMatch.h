@@ -67,6 +67,8 @@ public:
 	/** To units of one side; those of others and the dead are left out. A place is spread over the group. */
 	void Order(int32 Side, TConstArrayView<UWarUnit*> Units, const FWarOrder& Order, bool bQueue);
 	/** The order each unit reads in a right click. */
+	/** What Unit would do on a right click there; false when nothing. */
+	bool Reads(const UWarUnit& Unit, UWarBody* Target, const FVector& Place, FWarOrder& Out) const;
 	void Click(int32 Side, TConstArrayView<UWarUnit*> Units, UWarBody* Target, const FVector& Place, bool bQueue);
 
 	// Commands

@@ -5,6 +5,7 @@
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Economy/WarEconomy.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -613,7 +614,8 @@ float UWarCombat::NearCells(const FWarFighter& Mine) const
 
 bool UWarCombat::Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
 {
-	return IsOut(Target) && Body.IsEnemyOf(Target) && !IsWall(Target) && WarRules::CanStrike(Mine, Fighter(Target));
+	return IsOut(Target) && Body.IsEnemyOf(Target) && !IsWall(Target) && WarRules::CanStrike(Mine, Fighter(Target))
+		&& !GetWorld()->GetSubsystem<UWarEconomy>()->IsBeingTaken(Target, Body.GetSide());
 }
 
 int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
