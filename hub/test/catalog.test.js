@@ -65,6 +65,9 @@ test('guardians are in Common and the spider eggs with the Dark Elves (T237)', a
     { name: 'Clay Golem', code: 'BWGC', level: 0, cost_stone: 100 },
     { name: 'Spider Eggs', code: 'BMEG', level: 0, cost_stone: 50 },
     { name: 'Wall of Ice', code: 'BWIC', level: 0, cost_crystal: 20 }, // T238
+    { name: 'Circle of Power', code: 'BMCP', level: 0, cost_crystal: 100 }, // T240
+    { name: 'Black Portal', code: 'BMBP', level: 0 },
+    { name: 'Wall of Thorns', code: 'BWBR', level: 0 },
     { name: 'Shrine', code: 'BMSH', level: 0 },
   ];
   const { races, warnings } = catalog(trees, buildings, [{ name: 'Stone Golem', code: 'AAIX', races: ['Dark Dwarves'] }]);
@@ -72,9 +75,12 @@ test('guardians are in Common and the spider eggs with the Dark Elves (T237)', a
   assert.deepEqual(warnings, []);
   // WBC2 calls them golems in its data and guardians in its manual; the golems are units.
   assert.deepEqual(byId.common.buildings.map(b => [b.id, b.name, b.tier]), [['bmsh', 'Shrine', 'Q'],
-    ['bwgc', 'Clay Guardian', 'G'], ['bwgs', 'Stone Guardian', 'G'], ['bwgi', 'Iron Guardian', 'G'], ['bwic', 'Wall of Ice', 'S']]);
-  assert.match(byId.common.buildings.at(-1).notes, /[Ss]ummoned.*not built/);
-  assert.deepEqual(byId.common.buildings.at(-1).levels[0].cost, {});
+    ['bwgc', 'Clay Guardian', 'G'], ['bwgs', 'Stone Guardian', 'G'], ['bwgi', 'Iron Guardian', 'G'], ['bwic', 'Wall of Ice', 'S'],
+    ['bwbr', 'Wall of Thorns', 'S'], ['bmbp', 'Black Portal', 'S'], ['bmcp', 'Circle of Power', 'S']]);
+  for (const summoned of byId.common.buildings.slice(-4)) {
+    assert.match(summoned.notes, /[Ss]ummoned by .* magic.*not built/);
+    assert.deepEqual(summoned.levels[0].cost, {});
+  }
   assert.match(byId.common.buildings[1].notes, /[Ss]ummoned.*not built/);
   assert.deepEqual(byId.common.buildings[1].levels[0].cost, {});
   assert.deepEqual(byId['dark-elves'].buildings.map(b => [b.id, b.name, b.tier]), [['bmeg', 'Spider Eggs', 'E']]);

@@ -1,12 +1,16 @@
 # Building data (WBC2)
 
-`scripts/parse_buildings.py` → `extracted/buildings.json` (188 records) and
+`scripts/parse_buildings.py` → `extracted/buildings.json` (191 records) and
 `extracted/tech-tree.json` (12 races, what each race builds per tier).
 
 ## Sources
 
 - `GameData.xcr/*.bui`: 200-byte stat records (9 more are 1700-byte legacy
-  records, loaded by `FUN_00417270` into the table at `DAT_0065621c`; skipped).
+  records, loaded by `FUN_00417270` into the table at `DAT_0065621c`, with the
+  fields we read at the same offsets). Of these the parser takes the three that
+  spells summon (T240): `BMBP` Black Portal, `BMCP` Circle of Power, `BWBR` Wall of
+  Thorns. Skipped: `BZPY` Pyramid (Ruin), under Quests in `Building.cfg`, `BWRA`
+  Rampart, `BMFL` Flag, `BAGR` Gravestone, `BAHU` Huts, `BASH` Shipyard.
 - `System.xcr/Building.cfg`: race availability, tiers (`[CONSTRUCTION]`),
   what each building produces and requires (`[PRODUCTION]`), unit
   dependencies (`[DEPENDENCIES]`), cost overrides (`[RULES]`).

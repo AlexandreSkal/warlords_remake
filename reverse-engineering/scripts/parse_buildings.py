@@ -10,6 +10,10 @@ The .bui record (200 bytes) uses the unit (.arm) layout shifted by +6 bytes.
 Offsets were inferred by comparing buildings with known relationships
 (upgrade chains, race resources, walls/towers) and the unit layout; they are
 not confirmed in code yet. All u16 little-endian.
+
+Nine buildings have an older 1700-byte record. The loader (FUN_00417270) copies
+the fields read here from the same offsets. Only the three that spells summon are
+taken; see notes/buildings.md for the others.
 """
 import json
 import re
@@ -19,6 +23,8 @@ from collections import Counter
 from pathlib import Path
 
 RECORD_SIZE = 200
+OLD_RECORD_SIZE = 1700
+OLD_RECORDS = {"BMBP", "BMCP", "BWBR"}  # Black Portal, Circle of Power, Wall of Thorns
 FIELDS = {
     "build_time": 0x1A,
     "cost_gold": 0x1C, "cost_metal": 0x1E, "cost_crystal": 0x20, "cost_stone": 0x22,
@@ -69,8 +75,11 @@ def main() -> None:
 
     buildings = {}
     for path in sorted((root / "xcr" / "GameData").iterdir()):
-        if path.suffix.lower() == ".bui" and path.stat().st_size == RECORD_SIZE:
-            rec = parse_record(path.read_bytes())
+        if path.suffix.lower() != ".bui":
+            continue
+        size = path.stat().st_size
+        if size == RECORD_SIZE or (size == OLD_RECORD_SIZE and path.stem.upper() in OLD_RECORDS):
+            rec = parse_record(path.read_bytes()[:RECORD_SIZE])
             rec["description"] = help_text.get(rec["code"], {}).get("desc", "")
             buildings[rec["code"]] = rec
 

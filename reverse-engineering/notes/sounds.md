@@ -19,7 +19,7 @@ git) with the index `extracted/sounds.json` (T028, 2026-12-09).
   `ASW?`).
 - Five voiced codes have no merged unit: the generic hero records `AAHX`,
   `AFHX`, `AMHX`, `AVHX`, and `AOUX`.
-- 176 of 188 buildings have a sound. The 12 without: walls (`BWE0..2`,
+- 178 of 191 buildings have a sound. The 13 without: `BWBR`, walls (`BWE0..2`,
   `BWG0..2`, `BWN0..2`), Wall of Ice `BWIC`, Spider Eggs `BMEG`, White
   Tree `BPWT`.
 - Effects named like buildings but unused: `BASH`, `BMBP`, `BMCP`,

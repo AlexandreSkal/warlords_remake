@@ -217,12 +217,16 @@ test('guardians and spider eggs get orders of their own, at every stage (T237)',
   assert.doesNotMatch(buildPrompt({ ...eggs, unit: 'dark-spire', unitId: 'bke0' }, { stage: 'options' }), /Queen Spider/);
 });
 
-test('the Wall of Ice gets orders of its own, at every stage (T238)', () => {
-  const wall = { race: 'common', unit: 'wall-of-ice', name: 'Wall of Ice', kind: 'building', unitId: 'bwic' };
-  for (const stage of ['options', 'views', 'model', 'animation']) {
-    const orders = buildPrompt(wall, { stage });
-    assert.match(orders, /belongs to no race.*player who summoned it.*section of wall.*without builders, scaffolding or crane/);
-    assert.doesNotMatch(orders, /ruin|guardian|It is a mine/);
+test('what magic summons gets orders of its own, at every stage (T238, T240)', () => {
+  for (const [unitId, name, own] of [['bwic', 'Wall of Ice', /section of wall.* ice/], ['bwbr', 'Wall of Thorns', /bramble/],
+    ['bmbp', 'Black Portal', /Undead/], ['bmcp', 'Circle of Power', /Summoning magic/]]) {
+    const art = { race: 'common', unit: name.toLowerCase().replaceAll(' ', '-'), name, kind: 'building', unitId };
+    for (const stage of ['options', 'views', 'model', 'animation']) {
+      const orders = buildPrompt(art, { stage });
+      assert.match(orders, /belongs to no race.*player who summoned it.*never built.*without builders, scaffolding or crane/);
+      assert.match(orders, own);
+      assert.doesNotMatch(orders, /ruin|guardian|It is a mine|undefined/);
+    }
   }
 });
 
