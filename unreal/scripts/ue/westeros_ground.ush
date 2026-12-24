@@ -1,0 +1,168 @@
+// Ground of L_Westeros (T269) after War for Westeros: dark moss and purple-grey
+// mud in the north, blue-white snow, straw and pale sandstone in the south.
+// Inputs: P world position (cm), Biome (r south, g snow, b shore), W* landscape
+// weights, Noise* 0..1, and per ground texture C colour, N normal, A
+// occlusion/roughness/metal. Only grounds that show at a pixel are sampled.
+#define SOFT 1.35
+#define TAP(X, CM, CC, NN, AA) \
+    CC = X##C.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM).rgb; \
+    NN = UnpackNormalMap(X##N.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM)).xyz; \
+    AA = X##A.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM).rg;
+#define TAP_TURNED(X, CM, CC, NN, AA) { \
+    const float2x2 turn = float2x2(0.7986, -0.6018, 0.6018, 0.7986); \
+    float2 uv = mul(turn, P.xy) / CM, ux = mul(turn, dx) / CM, uy = mul(turn, dy) / CM; \
+    CC = X##C.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rgb; \
+    NN = UnpackNormalMap(X##N.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy)).xyz; \
+    NN.xy = mul(NN.xy, turn); \
+    AA = X##A.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rg; }
+#define EDGE(W, AMOUNT, HARD) (saturate((W - 0.45 + rag * AMOUNT) * HARD + 0.5) * step(0.02, W))
+
+const float3 Luma = float3(0.3, 0.59, 0.11);
+float2 dx = ddx(P.xy) * SOFT, dy = ddy(P.xy) * SOFT;
+float nb = saturate((NoiseBig - 0.5) * 1.8 + 0.5);
+float nm = saturate((NoiseMid - 0.5) * 1.8 + 0.5);
+float nf = saturate((NoiseFine - 0.5) * 1.8 + 0.5);
+float rag = (nm - 0.5) * 0.5 + (nf - 0.5) * 0.7;
+float south = Biome.r, cold = Biome.g;
+
+float road = EDGE(WRoad, 0.75, 1.5);
+float rock = EDGE(WRock, 0.55, 2.0) * (1 - road);
+float snow = EDGE(WSnow, 0.90, 2.4) * (1 - road * 0.72) * (1 - rock * 0.7);
+float left = 1 - max(road, rock);
+float sand = EDGE(WSand, 0.70, 1.5) * left * (1 - snow);
+float straw = EDGE(WStraw, 0.70, 1.5) * left * (1 - snow) * (1 - sand);
+float forest = EDGE(WForest, 0.70, 1.5) * left * (1 - snow) * (1 - sand) * (1 - straw);
+float grass = saturate(left * (1 - snow) - sand - straw - forest);
+// Bare earth shows through the grass in patches, more by the trails.
+float worn = saturate(WRoad * 2.6 + (nf - 0.5) * 0.9) * step(0.01, WRoad);
+float bare = saturate((nf * 0.55 + nm * 0.62 - 0.74) * 4.0 + worn * 0.75);
+
+float3 col = 0, nor = float3(0, 0, 1), c, n, c2, n2;
+float rgh = 0.9, ao = 1;
+float2 o, o2;
+float3 mudC = 0.1, mudN = float3(0, 0, 1);
+float2 mudA = float2(1, 0.8);
+float total = 0.0001;
+#define ADD(A) { float a = A; total += a; col = lerp(col, c, a / total); nor = lerp(nor, n, a / total); rgh = lerp(rgh, o.g, a / total); ao = lerp(ao, o.r, a / total); }
+
+[branch] if ((1 - south) * (road + (grass + forest) * bare) > 0.004) { TAP(Mud, 480, mudC, mudN, mudA) }
+
+[branch] if (grass > 0.004)
+{
+    // Laid blades: dark moss green to blue green, a little olive in wide patches.
+    TAP(Turf, 700, c, n, o)
+    TAP_TURNED(Turf, 1010, c2, n2, o2)
+    float other = saturate((nm - 0.35) * 3.0);
+    c = lerp(c, c2, other); n = lerp(n, n2, other); o = lerp(o, o2, other);
+    float3 hue = lerp(float3(0.030, 0.046, 0.026), float3(0.046, 0.055, 0.026), saturate(nb * 1.4 - 0.25));
+    hue = lerp(hue, float3(0.040, 0.040, 0.030), saturate((nf - 0.55) * 2.0) * 0.6);
+    c = hue * (0.22 + 5.6 * dot(c, Luma));
+    n = normalize(n * float3(1.8, 1.8, 1));
+    float3 m = dot(mudC, Luma) * float3(0.40, 0.355, 0.37);
+    c = lerp(c, m, bare * 0.85); n = lerp(n, mudN, bare * 0.8); o = lerp(o, mudA, bare);
+    ADD(grass)
+}
+[branch] if (forest > 0.004)
+{
+    TAP(Leaf, 430, c, n, o)
+    c = lerp(dot(c, Luma).xxx, c, 0.30) * lerp(float3(0.17, 0.18, 0.13), float3(0.24, 0.21, 0.17), nm);
+    ADD(forest)
+}
+[branch] if (straw > 0.004)
+{
+    // Golden grass over pale trodden earth.
+    TAP(Turf, 760, c, n, o)
+    TAP_TURNED(Turf, 1130, c2, n2, o2)
+    float other = saturate((nm - 0.35) * 3.0);
+    c = lerp(c, c2, other); n = lerp(n, n2, other); o = lerp(o, o2, other);
+    float3 hue = lerp(float3(0.100, 0.082, 0.032), float3(0.078, 0.078, 0.028), saturate((0.62 - nb) * 2.2));
+    c = hue * (0.28 + 5.0 * dot(c, Luma));
+    n = normalize(n * float3(1.6, 1.6, 1));
+    TAP(Dry, 420, c2, n2, o2)
+    c2 = dot(c2, Luma) * float3(0.72, 0.60, 0.385);
+    c = lerp(c, c2, saturate(bare * 1.25)); n = lerp(n, n2, bare); o = lerp(o, o2, bare);
+    ADD(straw)
+}
+[branch] if (sand > 0.004)
+{
+    // Wind-rippled sand and gravel in the hollows; wet and darker at the water.
+    TAP(Sand, 760, c, n, o)
+    c = dot(c, Luma) * float3(0.80, 0.655, 0.43);
+    n = normalize(n * float3(1.8, 1.8, 1));
+    float stony = saturate((nm * 0.7 + nf * 0.5 - 0.68) * 4.0);
+    TAP(Gravel, 380, c2, n2, o2)
+    c2 = dot(c2, Luma) * float3(0.74, 0.60, 0.42);
+    c = lerp(c, c2, stony); n = lerp(n, n2, stony); o = lerp(o, o2, stony);
+    ADD(sand)
+}
+[branch] if (snow > 0.004)
+{
+    // Soft drifts, blue where hollow; earth and stones show in places.
+    TAP(Snow, 780, c, n, o)
+    TAP_TURNED(Snow, 1900, c2, n2, o2)
+    n = normalize(n * float3(1.0, 1.0, 1) + n2 * float3(1.3, 1.3, 0));
+    float hollow = saturate((0.55 - nb) * 1.6 + (0.5 - nm) * 0.8);
+    c = lerp(0.62, 1.0, dot(c, Luma)) * lerp(float3(0.62, 0.65, 0.68), float3(0.49, 0.54, 0.60), hollow);
+    o.g = 0.55;
+    float thin = saturate((nf * 0.7 + nm * 0.5 - 0.86) * 5.0 + WRoad * 0.9 * nf);
+    TAP(Stony, 330, c2, n2, o2)
+    c = lerp(c, dot(c2, Luma) * float3(0.40, 0.39, 0.40), thin * 0.8); n = lerp(n, n2, thin); o = lerp(o, o2, thin);
+    ADD(snow)
+}
+[branch] if (rock > 0.004)
+{
+    {   // on the coast, which all faces one way, the height moves the picture along, or it would be drawn out
+        float2 uv = (P.xy + P.z * float2(0.35, 1.2) * south) / 620, ux = ddx(uv) * SOFT, uy = ddy(uv) * SOFT;
+        c = CliffC.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rgb;
+        n = UnpackNormalMap(CliffN.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy)).xyz;
+        o = CliffA.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rg;
+    }
+    float l = dot(c, Luma);
+    c = lerp(l * float3(0.42, 0.43, 0.46), l * float3(1.05, 0.80, 0.50), south);
+    n = normalize(n * float3(1.8, 1.8, 1));
+    ADD(rock)
+}
+[branch] if (road > 0.004)
+{
+    // North: churned mud, purple grey. South: pale packed earth.
+    float stony = saturate((nf - 0.62) * 3.0) * 0.45;
+    TAP(Stony, 330, c, n, o)
+    c = lerp(dot(mudC, Luma) * float3(0.44, 0.385, 0.40), dot(c, Luma) * float3(0.40, 0.37, 0.385), stony);
+    n = normalize(lerp(mudN, n, stony) * float3(1.25, 1.25, 1));
+    o = lerp(mudA, o, stony);
+    [branch] if (south > 0.01)
+    {
+        TAP(Dry, 480, c2, n2, o2)
+        c2 = dot(c2, Luma) * float3(0.98, 0.80, 0.53);
+        c = lerp(c, c2, south); n = lerp(n, n2, south); o = lerp(o, o2, south);
+    }
+    c = lerp(c, c * 1.35 + float3(0.05, 0.055, 0.065), cold);
+    ADD(road)
+}
+
+// Puddles on the northern trails; wet sand by the sea.
+float soaked = road * (1 - south) * (1 - cold);
+float damp = saturate((nm - 0.25) * 2.2) * soaked;
+float pool = saturate((nm * 0.75 + (1 - nf) * 0.38 - 0.76) * 5.0) * soaked;
+float wet = saturate((Biome.b - 0.55) * 4.0) * south * (1 - rock * 0.5) * saturate(1 - (P.z + 120) / 90);
+col *= lerp(1.0, 0.72, damp);
+rgh = lerp(rgh, 0.46, damp * 0.8);
+rgh = lerp(rgh, 0.10, pool);
+col = lerp(col, float3(0.020, 0.021, 0.025), pool * 0.75);
+nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.85));
+col *= lerp(1.0, 0.55, wet);
+rgh = lerp(rgh, 0.35, wet);
+
+col *= lerp(float3(0.78, 0.80, 0.86), float3(1.16, 1.13, 1.05), nb);
+OutNormal = normalize(nor);
+OutRough = rgh;
+OutAO = lerp(1, ao, 0.8);
+OutMoss = saturate(grass * 1.2 - 0.2) * saturate(1.1 - bare * 1.6) + forest * 0.20 * step(0.55, nf);
+OutStraw = saturate(straw * 1.3 - 0.2) * saturate(1.1 - bare * 1.5) * saturate(0.45 + (nm - 0.30) * 2.2);
+OutStones = saturate(road * 0.45 + sand * 0.6 + snow * 0.18 + straw * bare * 0.4 + rock * 0.8) * saturate((nf - 0.45) * 4.0);
+return col;
+#undef TAP
+#undef TAP_TURNED
+#undef EDGE
+#undef ADD
+#undef SOFT
