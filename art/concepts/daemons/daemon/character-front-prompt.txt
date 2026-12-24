@@ -1,0 +1,22 @@
+Use the built-in image generation tool with the attached images as references. Make ONE square picture, save it in the current folder as front.png, and stop. Do not draw it with code. One picture only, no second version. If the tool refuses because of a usage limit, say so with the exact reset time and stop.
+
+Master concept for a 3D game model of a grown-up, realistic war game.
+Image 1 (three views) is the approved DAEMON: redraw exactly this creature from the strict front (its left figure), in full detail. Image 2 is the same daemon in the old game he comes from: it decides the HEAD. Image 3 (Dwarf Infantry) is only the standard for photographed film-costume realism, worn materials and even light; do not copy his body, face, clothes or gear.
+
+KEEP EVERY PART of image 1:
+- Hide: bare, strong saturated red, darker red in the folds, thick skin of a real animal.
+- Body: very broad shoulders and chest, narrower waist, thick arms and thighs, 2.60 m tall, about 7.5 heads.
+- Two HUGE bat wings, spread open and symmetrical, together 1.8 times as wide as he is tall, rising far above the head; scalloped lower edge with long points; olive-black bones; one claw at each top joint; the wing roots are seen behind the shoulders.
+- Wing paint: faded medium blue (#2F5FA8), a broad band along the upper edge and down the inner part, curving round a rust red field that has one smaller blue patch in it.
+- Plain pale gold belt, and in its middle a BIG GOLD FACE MASK from the lower belly to the hips: stern bearded man's face, the beard ending in points.
+- Short plain blue cloth round the hips to the middle of the thigh, worn hem.
+- One short dark spur at the LEFT wrist only (right side of the picture).
+- Lower legs widen to the ground; big feet, each with long dark claws at the toes and more claws rising up the shin.
+
+CHANGES from image 1:
+- NO WHIP and no other weapon. Both hands are EMPTY, relaxed, half open, five fingers with short dark claws.
+- Head as in image 2: small, bald, NO EARS, no horns, hardly any neck; a short broad reptile muzzle that sticks out, two nostril slits, no human nose; dark deep-set eyes; wide mouth with a row of big pale teeth.
+- Wings: the main arm bone, one STRONG rib across the middle and only two thinner ribs; bones thick and easy to model; skin as sharp and detailed as the body.
+- Large calm muscle shapes with real folds, a few old scars. No network of thin veins or cracks.
+
+STRICT FRONT VIEW, camera at chest height, orthographic look. He stands straight and symmetrical, a neutral pose for modelling: head level, looking at the camera, feet shoulder width apart, level and fully visible, arms about 35 degrees away from the body, a clear white gap between arms and body and between the legs. No tail. The wings fill 92 percent of the frame width, clear margin on every side, nothing cut. Pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Not a cartoon, not a toy, no flames, no glowing eyes, no runes, no gore.

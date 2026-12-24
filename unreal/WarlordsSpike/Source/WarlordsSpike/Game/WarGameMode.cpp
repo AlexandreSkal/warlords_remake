@@ -1,0 +1,54 @@
+#include "Game/WarGameMode.h"
+
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Game/Hud/WarScreen.h"
+#include "Game/WarCameraPawn.h"
+#include "Game/WarMatch.h"
+#include "Game/WarPlayerController.h"
+#include "Game/WarSide.h"
+
+AWarGameMode::AWarGameMode()
+{
+	DefaultPawnClass = AWarCameraPawn::StaticClass();
+	PlayerControllerClass = AWarPlayerController::StaticClass();
+	HUDClass = AWarScreen::StaticClass();
+}
+
+void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer)
+{
+	static const FLinearColor Colours[] = {FLinearColor(0.05f, 0.15f, 0.8f), FLinearColor(0.7f, 0.04f, 0.03f), FLinearColor(0.05f, 0.5f, 0.1f), FLinearColor(0.8f, 0.6f, 0.05f)};
+	AWarSide* Side = Match.AddSide(Number);
+	Side->bComputer = bComputer;
+	Side->Colour = Colours[(Number - 1) % UE_ARRAY_COUNT(Colours)];
+	Side->Stock = {300, 300, 300, 300};
+	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
+	Match.SpawnUnit(TEXT("dwarf-hero"), Number, At, Yaw);
+	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
+}
+
+void AWarGameMode::StartPlay()
+{
+	Super::StartPlay();
+	UWarMatch* Match = GetWorld()->GetSubsystem<UWarMatch>();
+	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
+	{
+		Found(*Match, It->Side, It->GetActorLocation(), It->Side != 1);
+		if (It->Side == 1)
+		{
+			for (FConstPlayerControllerIterator Player = GetWorld()->GetPlayerControllerIterator(); Player; ++Player)
+			{
+				if (AWarCameraPawn* Eye = Cast<AWarCameraPawn>((*Player)->GetPawn()))
+				{
+					Eye->GoTo(It->GetActorLocation());
+				}
+			}
+		}
+	}
+	if (Match->Sides().IsEmpty())
+	{
+		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
+		return;
+	}
+	Match->Begin();
+}

@@ -1,0 +1,648 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "production",
+  "name": "Production",
+  "summary": "How buildings make units, research and upgrades: queue, price, time, needs and limits.",
+  "mechanics": [
+    {
+      "id": "queue",
+      "name": "Production queue",
+      "group": "Queue",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "Each building has one queue for units, research and its own upgrade; one thing is made at a time. The panel shows six and a counter. The front item is paid when it starts, the rest are unpaid. If the resources are missing it waits and tries again by itself; if it is no longer allowed it is dropped.",
+        "source": "program 0x5237c0, 0x521890; manual p. 23; observed",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "Up to 99 items. A normal item is paid when it is queued and paid back when removed; a repeating one is paid when it starts.",
+        "decided": "T113"
+      },
+      "links": [
+        "production/continuous",
+        "production/cancel",
+        "construction/site-orders"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "99 items, paid when queued. What is no longer allowed is dropped and paid back when its turn comes."
+      }
+    },
+    {
+      "id": "continuous",
+      "name": "Continuous production",
+      "group": "Queue",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "One box per building: while it is on, each finished unit goes back to the end of the queue if it is still allowed. Titans never repeat.",
+        "source": "program 0x521890; manual p. 23",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The repeat mark is per unit type, set with Ctrl and the click or key, not per building.",
+        "decided": "T113"
+      },
+      "links": [
+        "production/queue"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Command train with Number 1; UWarBuilding::Repeats."
+      }
+    },
+    {
+      "id": "cancel",
+      "name": "Cancel and stop",
+      "group": "Queue",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A click on a queue item removes it. Removing the one in work, or Stop, pays its full price back whatever its progress; Stop also empties the queue.",
+        "source": "program 0x522e90, 0x522dd0; manual p. 23; Game.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/refunds"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Command cancel; -1 empties the queue and the repeats."
+      }
+    },
+    {
+      "id": "unit-time",
+      "name": "Production time",
+      "group": "Queue",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Each unit and research has its own seconds, the same for player and lower AI levels; the three highest AI levels research in 90, 80 and 70% of the time. Some races and Hero abilities shorten it: Bloodlust (Barbarians) all units 25%, Summoning I Daemons 25%, Spare Parts golems and siege weapons 25%. Several buildings of one kind work in parallel.",
+        "source": "program 0x407740, 0x5237c0; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/units",
+      "links": [
+        "construction/build-time",
+        "match/game-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Seconds of the sheet. No Hero abilities, no AI levels."
+      }
+    },
+    {
+      "id": "unit-price",
+      "name": "Unit price",
+      "group": "Queue",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Price times the Merchant percentage, at least 1 of each resource used. Some Hero abilities make unit groups cost three quarters or half.",
+        "source": "program 0x407740",
+        "certainty": "confirmed"
+      },
+      "values": "balance/units",
+      "links": [
+        "economy/merchant-skill"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Price of the sheet, no Merchant skill."
+      }
+    },
+    {
+      "id": "full-army",
+      "name": "No room in the army",
+      "group": "Queue",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit that reaches 100% while the army is full waits inside and holds the whole queue. It comes out by itself when there is room. The message \"You have no room for new units\" comes once.",
+        "source": "program 0x521890",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/army-limit"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "What does not fit is refused when queued; one that no longer fits waits inside."
+      }
+    },
+    {
+      "id": "rally-point",
+      "name": "Rally point",
+      "group": "New units",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "With a building selected, a right click on the map (or X and a click) sets where new units go. One point per building, moved by setting a new one, shown with a dotted line while Shift or Alt is held. Without one the unit stays beside the building.",
+        "source": "manual p. 24; Game.txt; program 0x521890",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/unit-attitude"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "A right click, or X and a click, on the ground or the minimap. A plain line and a flag show while the building is selected, not only with Shift or Alt."
+      }
+    },
+    {
+      "id": "unit-attitude",
+      "name": "Orders new units are born with",
+      "group": "New units",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A building has an attitude and may guard a unit. Its new units start with that attitude and that guard order.",
+        "source": "program 0x521890; manual; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/rally-point"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "starting-experience",
+      "name": "Starting experience",
+      "group": "New units",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "New units can start with experience, from the Hero's Training skill, the Training research (+10) and Lore I to IX (+5, 10, 20, 30, 40, 50, 60, 80, 100). Units that already exist gain nothing.",
+        "source": "program 0x521890; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/training",
+      "links": [
+        "production/race-research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "builder-training",
+      "name": "Where the builder comes from",
+      "group": "New units",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Most races train the builder in the Keep. The Dwarves do not: the Dwarven Smith comes only from the Foundry, a level 1 building of 100 gold and 100 stone. The Dwarf Citadel at level 1 trains nothing and only offers its level 2 and the Runner research.",
+        "source": "Building.cfg [PRODUCTION]; Help.cfg; observed: Citadel panel \"Build: Nothing\"",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The Foundry is in the first match and trains the Smith.",
+        "decided": "owner, 2026-12-24 (T248, 35)"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/builders",
+        "economy/mine-workers"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "As recommended: the Foundry trains the Smith."
+      }
+    },
+    {
+      "id": "unit-prerequisites",
+      "name": "Unit needs",
+      "group": "Needs and limits",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit may need up to four other finished buildings, Keep levels or research, anywhere on the side. Dwarves: Runner none, Infantry a Foundry, Crossbow a Workshop, Berserker a Brewery, Catapult and Ram a College. If one is lost, units waiting in the queue are dropped.",
+        "source": "Building.cfg [DEPENDENCIES]; program 0x5237c0",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/building-tiers"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "generals",
+      "name": "Generals",
+      "group": "Needs and limits",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each race has a general, trained like any unit, usually with a level 4 or 5 Keep. The Dwarf Lord comes from a level 5 Citadel. Generals convert buildings and are ordinary units otherwise; there is no limit but the army limit.",
+        "source": "Building.cfg; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "economy/general-conversion"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "The Citadel trains the Dwarf Lord at level 5. Converting is the economy."
+      }
+    },
+    {
+      "id": "titans",
+      "name": "Titans",
+      "group": "Needs and limits",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each race has one titan, which needs a level 5 Keep and costs 1200 of each resource and 600 s. The Dwarf one comes from the Citadel, others from a late building of the race. It uses 4 army points. A side gets one per match, even if it dies. The match option No Titans removes them.",
+        "source": "Building.cfg; .arm; program 0x408730, 0x510c66 (the mark is cleared only when a match is set up)",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/base-levels",
+        "match/battle-of-titans",
+        "combat/titans"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "One a match, from a level 5 Citadel. Titan powers are not built."
+      }
+    },
+    {
+      "id": "disabled-items",
+      "name": "Items switched off by options",
+      "group": "Needs and limits",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The match options No Dragons, No Eyries, No Titans, No Towers, No Walls and the Keep level limit remove these from the menus.",
+        "source": "program 0x408730; manual p. 11",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/special-rules"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "eyrie",
+      "name": "Eyrie: shared fliers",
+      "group": "Needs and limits",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Every race may build the Eyrie and raise it twice. It trains one flier of the race, then a better one, then a dragon of the race's kind.",
+        "source": "Building.cfg [PRODUCTION]; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/race-buildings"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Three levels, one flier each. Flying is not built."
+      }
+    },
+    {
+      "id": "setup-points",
+      "name": "Set-up points",
+      "group": "Needs and limits",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "0 to 50 points per side buy units before the match: basic units of the race and the Hero's retinue. Each unit has its own point price.",
+        "source": "manual pp. 10-11, 32",
+        "certainty": "manual"
+      },
+      "values": "balance/units",
+      "links": [
+        "match/starting-army"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "research",
+      "name": "Research",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Research is bought once per side in its building and works at once for all present and future units of the side; losing the building does not undo it. Levels are bought in order. A side holds at most 50. A captured building sells its own race's research.",
+        "source": "program 0x4334e0, 0x431700; Building.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/research",
+      "links": [
+        "production/queue",
+        "economy/conversion-targets"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Prices, order, 50 at most, once a side. Speed, damage, range, armor, Morale, hits, building time and repair price work; the rest is recorded and read by UWarBuildings::Learned."
+      }
+    },
+    {
+      "id": "research-price",
+      "name": "Research price and time",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Each research has a fixed price and time, kept in a table in the program: Dwarves from 120 gold and 60 s (Palace Messenger) to 500 gold, 1000 metal, 2000 crystal and 180 s (Mithril). The Hero's Merchant and Research abilities lower the price, by a quarter or a half for some.",
+        "source": "program 0x4334e0, 0x407740",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "economy/merchant-skill"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Prices and times of the sheet, no Hero abilities."
+      }
+    },
+    {
+      "id": "armor-research",
+      "name": "Armorer",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Armorer I gives all units +1 on all five armors, II +2 in all, Mithril +3 in all. No armor rises above 8 by research. Humans and Dwarves share it; other races have versions for some of their units.",
+        "source": "program 0x51ca20; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "combat/damage-and-armor"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Works in a fight, most 8. Only the researches of the Dwarves."
+      }
+    },
+    {
+      "id": "melee-research",
+      "name": "Weaponsmith",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Weaponsmith I gives +5 damage and II +10 in all to every unit without a missile attack; Mithril takes it to +15. Undead have the same two and Dark Mithril (+2 armor, +15 damage).",
+        "source": "program 0x431700; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "production/research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Works in a fight. Only the researches of the Dwarves."
+      }
+    },
+    {
+      "id": "missile-research",
+      "name": "Fletcher and Bowyer",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Fletcher +5 damage and Bowyer +2 range for archers (Dwarf Crossbow). Siegecraft +4 range for siege weapons. Humans add Flaming Arrows: fire damage that can set enemies on fire. Wood Elf Bowmaster: +10 damage and +4 range.",
+        "source": "program 0x431700; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "production/research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Damage and range work in a fight. Only the researches of the Dwarves."
+      }
+    },
+    {
+      "id": "builders-research",
+      "name": "Engineering and Masonry",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Engineering: new buildings go up 25% faster and all own buildings, old ones too, get 25% more hits, not mines or temples. Masonry halves repair prices. Dwarves buy both in the College for 150 gold and 150 stone.",
+        "source": "program 0x431700, 0x433240, 0x435b70, 0x561bc0",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/build-time",
+        "construction/repair"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "morale-research",
+      "name": "Morale",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Morale I, II and III raise the Hero's Morale skill by 2, 4 and 6 in all. Dwarves buy it in the Brewery.",
+        "source": "program table 0x620d6c; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "production/research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Raises the Morale of the Hero (9 at his fixed level 1) and with it the Combat and Speed of units near him."
+      }
+    },
+    {
+      "id": "dwarven-brew",
+      "name": "Dwarven Brew",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "After the research a new button lets selected Dwarf units drink, for 20 gold each: combat and speed +4 for 120 s. The unit's panel shows it. It can be repeated.",
+        "source": "program 0x4cbca0, 0x4c8b60, 0x51e2e0; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "production/research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Can be researched; the drink is not built."
+      }
+    },
+    {
+      "id": "unit-research",
+      "name": "Research for one unit",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Most research makes one unit type better: Palace Guard +4 and Royal Guard +9 combat for Pikemen, Palace and Royal Messenger +3 and +6 speed for Runners, Tombguard +3 combat for Wights, Horsemaster +3 speed for Riders. Some add a damage multiplier: Paladin makes Knights do double damage.",
+        "source": "Help.cfg; program 0x431700",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "The Runner of the Dwarves."
+      }
+    },
+    {
+      "id": "unlock-research",
+      "name": "Research that opens something",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Some research opens a unit, a building or an action: Ogrelord and Giantlord (Orc units), Rage of Sartek (Minotaur siege), Spirit of Sartek (Minotaur King), Burial (Gravestones), Ancestral Spirit (Wraiths and Shadows), Trade, Dark Citadel and Rites of Dawn (change night and day), Farseeing (whole map seen).",
+        "source": "Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/unit-prerequisites",
+        "weather/day-night"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Trade can be researched and does nothing yet."
+      }
+    },
+    {
+      "id": "hero-research",
+      "name": "Research for the Hero",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Spell Research and Arcane Research teach the Hero a random spell for this match (level 1 or 2, then 3 or 4) and need a living Hero. Meditation adds 2, 4 or 6 casting, Dark Lord 8 Command, Summon Mana speeds mana to 150, 200 and 300%.",
+        "source": "Help.cfg; program 0x408730",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "race-research",
+      "name": "Research by race",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each race has its own set; names and effects of all are in the game's help file. Marks of each: Barbarians Horde I to IX (+5 to +50 army limit) and Bloodlust, Orcs Healing and Wolfpack, Minotaurs the Sartek line, High Elves Dragon Knights, Wood Elves Treants, Dark Elves Assassins and Sorcerors, Fey Lore, Panoply and Zephyr, Dark Dwarves golems, Daemons Hard Labor and Summoning, Undead Torture and Slavehorde.",
+        "source": "Help.cfg; Building.cfg [PRODUCTION]",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/starting-experience",
+        "match/army-limit"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "transformation",
+      "name": "Units turned into units",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Undead, Wood, High and Dark Elf units can be turned into better ones for a price instead of being trained: Wight 80 metal, Wraith 75, Shadow 160, Slayer 150, Liche 220, Vampire and Doom Knight 250. Four Wisps merge into an Ancient Wisp for 100.",
+        "source": "program 0x407740; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/unit-price"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "instant-summons",
+      "name": "Instant units",
+      "group": "Research",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Three researches bring units at once from a building: Slavehorde up to 10 Thralls, Brood up to 8 Quasits for a little gold, Sacrifice spends basic units for a chance of a Daemon.",
+        "source": "Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/transformation"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

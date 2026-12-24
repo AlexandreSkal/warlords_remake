@@ -13,7 +13,7 @@ else, the standard wins.
 
 | # | Step (id) | What to do | Needs before it can be marked |
 |---|---|---|---|
-| 1 | Three options (`options`) | Faithful, our style and modern versions of the WBC2 unit ("The three options" below), realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*` |
+| 1 | Three options (`options`) | Faithful, our style and modern versions of the WBC2 unit ("The three options" below), realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*`, or one the owner approved (T241) |
 | 2 | Concept (`concept`) | The owner picks one; refine it; strict front, empty hands, plus its in-game picture | `concept/character` approved by the owner |
 | 3 | Body and gear apart (`gear`) | T-pose body without gear; each weapon, shield and headgear alone, a shield also from behind | `concept/body` |
 | 4 | Views (`views`) | Front, left, back and right of the body and of the pieces that need them | `views/body` |
@@ -112,6 +112,16 @@ of a race, with one clear spot for the colour of the owner. A mine is never
 built, only converted, and a razed one comes back by itself: its stage 1 is the
 ruin, stage 2 half restored, and `animation/construction` is that return,
 without builders or crane. The four mines are one family.
+The Shrine and the Mausoleum (T234), where heroes receive quests, are never built
+either and have no owner, so no team colour; their stages are the same: ruin,
+half restored, finished. So for the Pyramid (T253), which gives no quest in WBC2.
+The Clay, Stone and Iron Guardian (T237, in Common) are statues that shoot, summoned
+by magic: pedestal, half formed, finished. WBC2's data calls them golems; the golems
+of the Dark Dwarves are units, not these. The Spider Eggs (in Dark Elves) are laid by
+the Queen Spider: just laid, half grown, finished.
+The Wall of Ice (T238), the Wall of Thorns, the Black Portal and the Circle of Power
+(T240), in Common, are summoned by magic for some minutes: they grow or are drawn out
+of the ground, and the animation runs backwards when the magic ends.
 
 Owner's rules for buildings (2026-12-23): the wall detail of the chosen option
 stays in the concept, the views and every stage; never smooth it away.
@@ -226,6 +236,25 @@ moving parts, creatures use a neutral standing pose with limbs apart.
 6. One subject per image. Never a multi-view sheet in one image: split it.
 7. **Thin parts drawn thicker** than real (blades, fingers, straps, bones).
    Anything a few pixels wide may not reconstruct.
+
+### Images with Antigravity (T236)
+
+`agy` (Antigravity CLI, the owner's Google account) draws with Nano Banana when
+Codex is at its image limit. Each candidate in its own scratch folder:
+
+`agy --add-dir "$D" --mode accept-edits --print-timeout 4m -p "$(cat prompt.txt)" </dev/null`
+
+- At most 3 reference images, named in the prompt by absolute path.
+- Tell it to run no terminal command: headless mode refuses them. Never pass
+  `--dangerously-skip-permissions`. It answers with the path of the picture,
+  under `~/.gemini/antigravity-cli/brain/`; copy it from there.
+- It gives 1344 x 756 JPEG, below the 2048 of the rules: for choosing a design,
+  not for Tripo without upscaling.
+- The owner's plan gives very few pictures: after two, the image model answered
+  429 for a week (until 2026-12-31), with 68 % of the general quota left.
+  `agy usage` shows only the general quota, not the one of pictures.
+- Plain blocks from the game camera as the first reference hold layout and scale
+  very well (`art/concepts/dwarves/citadel/fortress/`).
 
 ### Body pose
 

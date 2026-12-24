@@ -1,0 +1,55 @@
+# The game in C++
+
+The rules of a match. The server decides; clients see what is replicated.
+
+- `WarCatalog`: values from `content/`. No numbers of the game in code when a
+  file can hold them; add a missing one to the fitting file there.
+- `WarSide`: stock, researches, army. `WarBody`: anything with a side and
+  hits; `UWarUnit`, `Buildings/UWarBuilding` and `Economy/UWarMine` are bodies.
+- `WarMatch`: the clock (steps of 0.05 s), orders, clicks, commands, news.
+- Each mechanic is a `UWorldSubsystem` in its folder: `Economy/`, `Buildings/`,
+  `Combat/`, `Computer/` (the AI). It registers in `Initialize` and works on
+  `On(EWarPhase)`. Systems meet through `UWarMatch` and the bodies, and call
+  each other's public functions; they do not reach inside.
+- `Hud/` reads the state and sends orders and commands through
+  `AWarPlayerController`. No rules there.
+  `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
+  keys and buttons into orders, `SWarScreen` draws. Look at it with
+  `unreal/scripts/check_hud.sh <folder>`: true clicks and keys, and pictures.
+
+Commands (`FWarCommand`): Subject is the building unless said otherwise.
+
+| Verb | Fields | Does |
+|---|---|---|
+| `place` | Units (builders), What, Place, Number (quarter turns), bQueue | sends the nearest builder; on arrival he pays, places the site and works in it |
+| `train` | Subject, What, Number (1: turn repeating on or off) | queues a unit |
+| `research` | Subject, What | queues a research |
+| `upgrade` | Subject | queues the next level |
+| `cancel` | Subject, Number (place in the queue; -1: all) | takes it out, pays back |
+| `repair` | Subject, Number (1: fast) | pays for the missing hits, which come back in time |
+| `leave` | Subject (a site) | puts the builder out; the site waits |
+| `rally` | Subject, Place | where new units go |
+| `stop` | Units | forget their orders and stand |
+| `raze` | Subject | destroys an own building or mine |
+| `stance` | Subject, Units, What (a name of `EWarStance`) | sets the attitude |
+| `convert` | Subject | an own Citadel begins to convert what is around it |
+| `stop-converting` | Subject | and ends it |
+
+A system may take over a verb for some subjects only (`TeachCommand` with
+`Takes`): Economy does `raze` for mines, and refuses `train`, `research` and
+`upgrade` for a building that converts.
+
+Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
+`Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
+Combat. Priorities of a right click: attack an enemy 100, work in an own mine
+90, help build or repair 80, convert 70, move 0.
+
+`Cast` takes the spell in What: `doomstones`, `stonecall`. `Combat/`: `UWarCombat`
+answers who fights whom, fear, mana and expected damage; `WarRules` has the
+numbers without a world; `UWarMissiles` flies the shots. `warlords.Battle 30`
+in the console puts two armies on the map.
+
+Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
+`unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.
+
+A match: a map with two `WarStart` actors and the game mode `WarGameMode`.

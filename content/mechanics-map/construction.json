@@ -1,0 +1,635 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "construction",
+  "name": "Construction",
+  "summary": "Who builds, where, for how long and at what price, and what happens to a building until it falls.",
+  "mechanics": [
+    {
+      "id": "builders",
+      "name": "Builders",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The Hero and the race's builder unit (Dwarven Smith) can build. The Hero builds everything except towers. Every race has its own list of buildings, opened with B: buildings that cannot be built yet are shown grey with what they need.",
+        "source": "Tips.txt; observed (menu); Building.cfg [CONSTRUCTION]",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/base-levels",
+        "construction/towers",
+        "production/builder-training"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Table builder-skill in mechanics/construction says who builds. The grey menu is the HUD (WhyNotBuild gives the text)."
+      }
+    },
+    {
+      "id": "placement",
+      "name": "Placing a building",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The chosen building follows the pointer as a ghost on a cell grid, faint where it cannot stand. Every solid cell of the footprint must be at one same height, not water, marsh or oasis, passable, and free of units and buildings; the builder itself is ignored. The footprint stays one cell inside the map edge. No distance to other own buildings is asked.",
+        "source": "program 0x430d90; observed",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/building-grid",
+      "links": [
+        "terrain/building-ground",
+        "construction/footprints"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "UWarBuildings::WhyNotPlace and Snap. Our ground has no steps, so up to 100 cm between cells counts as level (a first value)."
+      }
+    },
+    {
+      "id": "build-order",
+      "name": "Order and arrival",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The builder walks to the spot first. On arrival the game checks again: the building must still be allowed, the spot free and the price available. If a check fails nothing is built and nothing is paid, and the player hears why. An order on a bad spot is accepted, the builder walks there and stops.",
+        "source": "program 0x51abc0, 0x49c2c0; observed",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/placement",
+        "construction/building-cost"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Checked again and paid on arrival, as in WBC2. Unlike WBC2 a bad spot is refused at once, before the builder walks."
+      }
+    },
+    {
+      "id": "footprints",
+      "name": "Footprints",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A footprint is a box of cells with some cells left open to walk: Citadel 8x8 with a broken front row, Armory 6x6, Foundry 7x6, tower 3x3, wall section 2x2. The size and shape are stored in each building's file.",
+        "source": "GameData/*.bui 0x3e, 0x3f, 0x40; program 0x430d90; observed (Citadel grid)",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The WBC2 shapes, 2 m a cell for now.",
+        "decided": "owner, 2026-12-24 (T248, 36)"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "terrain/map-grid",
+        "construction/placement"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "WBC2 shapes, 2 m a cell: the Citadel is 16 m wide. Only the solid cells block."
+      }
+    },
+    {
+      "id": "inside-builder",
+      "name": "Builder inside the site",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "When work starts the builder leaves the map and stays inside the site, safe from attack. At 100% it steps out. If the site is destroyed it steps out alive, on the spot. \"Select Builder\" leaves it working and lets the player queue its next orders.",
+        "source": "program 0x49c2c0, 0x521640, 0x520b10; observed; manual p. 23",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/interrupted-site"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "UWarUnit::Enter and Leave; the command leave takes him out early."
+      }
+    },
+    {
+      "id": "one-builder",
+      "name": "One builder per site",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Only one builder works on a site; a second one cannot join or make it faster.",
+        "source": "program 0x51b150 (refuses a site that has a builder)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/build-time"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "interrupted-site",
+      "name": "Interrupted building",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Stop (Esc on the site) puts the builder out and freezes the percentage; nothing is paid back. An empty site then loses about 1 hit per second until it falls. Any own builder or Hero sent to it takes over at no cost and continues from the same percentage, needing the rest of the original time.",
+        "source": "observed (216 to 211 hits in 5 s, 43% kept, no refund); program 0x521890, 0x51b150, 0x49c6e0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/one-builder",
+        "economy/refunds"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "site-strength",
+      "name": "Strength while building",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A site starts at 1 hit and gains its full hits evenly with the percentage: a 500 hit Citadel had 131 at 26% and 451 at 90%. Damage taken is not given back, so an attacked site ends damaged. The picture changes at 34%, 67% and 100%. A site cannot shoot, train, hold a garrison or be converted.",
+        "source": "program 0x521890, 0x523080; observed",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/repair",
+        "economy/conversion-targets"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Hits follow the work. The model of the Citadel grows piece by piece; stand-ins rise."
+      }
+    },
+    {
+      "id": "site-orders",
+      "name": "Orders given to a site",
+      "group": "Building work",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Units and research can already be queued in a site. Nothing is paid and nothing advances until the building is finished; then the queue starts by itself.",
+        "source": "manual p. 23; program 0x521890, 0x521640",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/queue"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "A site takes orders and starts them when finished, but they are paid when queued (T113)."
+      }
+    },
+    {
+      "id": "build-time",
+      "name": "Building time",
+      "group": "Price and time",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Each building has its own seconds: Citadel 60, Armory 30, tower 90, wall 15. Each point of the builder's Building skill above 10 cuts 10%, each point below adds 10%: a Dwarven Smith has 13, so 30% faster. Engineering cuts another 25%. The Hero has 10 plus his abilities.",
+        "source": "program 0x407740; .bui 0x1a; observed: Hero, Citadel, 10% to 90% in 48 s",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/construction",
+      "links": [
+        "production/builders-research",
+        "match/game-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Building skill and Engineering. The Hero has 10 until his abilities exist."
+      }
+    },
+    {
+      "id": "building-cost",
+      "name": "Building price",
+      "group": "Price and time",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The price has up to four resources and is taken whole when work starts, not when the order is given. The Hero's Merchant skill changes it. A few races pay other prices for shared buildings.",
+        "source": "program 0x49c2c0, 0x407740; Building.cfg [RULES]; observed",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "economy/merchant-skill",
+        "construction/build-order"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "No Merchant skill."
+      }
+    },
+    {
+      "id": "base-levels",
+      "name": "Citadel levels",
+      "group": "Base",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A Keep (Citadel) has 5 levels, bought in its own production queue; so it trains nothing while it goes up. Dwarves pay 300 gold 100 stone, 500 and 100, 1000 and 200, then 1000 gold with 500 of each other, in 60, 60, 60 and 120 s. Each level gives more hits, a larger army limit and a higher resource cap. A match option limits the highest level.",
+        "source": "Building.cfg; .bui; Help.cfg; manual p. 11; observed (menu)",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "match/army-limit",
+        "economy/resource-cap",
+        "construction/building-tiers",
+        "production/queue"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Levels, hits and army limit. The resource cap is the economy; no option for the highest level."
+      }
+    },
+    {
+      "id": "building-tiers",
+      "name": "What each level unlocks",
+      "group": "Base",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Level 1 allows the first buildings (Dwarves: Armory, Foundry), level 2 the next (Workshop, Trading Post), level 3 more (Mortar, Brewery, Eyrie) and level 4 the last (College). Towers and walls have no level. Level 5 allows the titan.",
+        "source": "Building.cfg [CONSTRUCTION]; observed: \"Requires: Level 2 Citadel\" on the Trading Post",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/base-levels",
+        "production/unit-prerequisites",
+        "production/titans"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "several-bases",
+      "name": "More than one Citadel",
+      "group": "Base",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Any number of Keeps may be built, each starting at level 1 and upgraded alone. Only the highest one counts for the army limit and the resource cap; each other finished one adds 2 to the limit.",
+        "source": "Help.cfg; program 0x528f80",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/army-limit"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Levels and army limit; the resource cap is the economy (BaseLevel gives the highest)."
+      }
+    },
+    {
+      "id": "no-supply",
+      "name": "Buildings that raise the limit",
+      "group": "Base",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Most finished buildings add 2 to the army limit. The Orc Hovel and the Dark Dwarf Supply Depot add 3 and are cheap buildings made for that. Mines and walls add 0. No supply or repair crew units were found in WBC2.",
+        "source": "Building.cfg [BUILDINGS]; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/army-limit"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "What each building adds comes from its sheet; only the Dwarves have one."
+      }
+    },
+    {
+      "id": "repair",
+      "name": "Repair",
+      "group": "Damage and loss",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Repair is ordered on the building itself (E) and needs no unit. The price is the building's price times the share of hits missing, halved, at least 5 of each resource it uses; the fast repair costs double. All missing hits come back evenly in 90 s, or 45 s for the fast one, however small the damage. Masonry halves both prices. New damage is not covered and needs another repair. Orcs cannot repair.",
+        "source": "program 0x561bc0, 0x523eb0, 0x523f60; manual p. 24; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "As in WBC2.",
+        "decided": "owner, 2026-12-24 (T248, 37)"
+      },
+      "values": "mechanics/repair",
+      "links": [
+        "production/builders-research",
+        "construction/site-strength"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "As recommended: paid, slow or fast, ordered on the building. A right click of a builder also orders the slow one on arrival."
+      }
+    },
+    {
+      "id": "building-armor",
+      "name": "Damage by type",
+      "group": "Damage and loss",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A building has the same five armors as a unit (piercing, crushing, slashing, fire, magic), 0 to 10. The Citadel has 4, 3, 4, 3, 3 and the Workshop only 0 against fire. Any unit may attack a building. Some do more: the Battering Ram four times, the Dwarf Lord twice.",
+        "source": ".bui 0x2e-0x36; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/armor",
+      "links": [
+        "combat/damage-and-armor",
+        "combat/damage-to-buildings"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "destruction",
+      "name": "Destroyed building",
+      "group": "Damage and loss",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "At 0 hits the building disappears and leaves rubble. Its queue is lost, units inside come out with 30 hits less each, the builder comes out unhurt. A common building is gone for good; a razed mine or temple turns neutral and rebuilds.",
+        "source": "program 0x520b10; observed (rubble)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-rebuild",
+        "economy/raze-reward",
+        "construction/garrison"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Queue lost, builder unhurt, rubble blocks nothing. No garrison yet."
+      }
+    },
+    {
+      "id": "self-destruction",
+      "name": "Destroying your own building",
+      "group": "Damage and loss",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Ctrl+D destroys the selected own building or unit at once, without asking, also a site. Nothing is paid back. It does not work on the Hero.",
+        "source": "observed (200 gold and stone stayed 200); manual",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/refunds"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "The command raze, for buildings; units not yet."
+      }
+    },
+    {
+      "id": "building-conversion",
+      "name": "Taking enemy buildings",
+      "group": "Damage and loss",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Keeps, unit, research and other production buildings can be converted, neutral or enemy; towers, walls, unfinished buildings and buildings with units inside cannot. The new owner gets the building with its units and research of the old race. Prices, times and range are in the economy part.",
+        "source": "program 0x523080; manual",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/conversion",
+      "links": [
+        "economy/conversion-targets",
+        "economy/hero-conversion",
+        "economy/keep-conversion"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "A taken building stops its work and the price goes to the new owner. The conversion itself is the economy."
+      }
+    },
+    {
+      "id": "towers",
+      "name": "Towers",
+      "group": "Defence",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each race has one tower: the Dwarf Tower costs 300 gold and 300 stone, takes 90 s, covers 3x3 cells and shoots ground and air. Only builder units build it. There is no limit on towers except the match option No Towers. It adds 2 to the army limit.",
+        "source": "Bwtd.bui; Building.cfg; Tips.txt; manual p. 11",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/garrison",
+        "match/starting-towers"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Can be built, by builders only. It does not shoot."
+      }
+    },
+    {
+      "id": "starting-tower-growth",
+      "name": "Starting towers grow with the Hero",
+      "group": "Defence",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The free towers of a random map gain 20 hits per Hero level and half a point of damage per level, with some combat. With Tough Towers they have 750 hits, speed 3, double combat and damage and +1 range.",
+        "source": "program 0x414800",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/starting-towers"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "garrison",
+      "name": "Garrison",
+      "group": "Defence",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A finished tower holds up to 4 small or medium land units, sent in with a right click and let out with Unload. They cannot be hurt inside and take 30 damage each if it falls. No other building holds fighting units.",
+        "source": "Building.cfg (G); program 0x520b10; manual",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/garrison-bonus",
+        "construction/destruction"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "garrison-bonus",
+      "name": "What a garrison adds",
+      "group": "Defence",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each unit inside adds to the tower. Basic infantry: speed 1, combat 3. Advanced infantry: speed 2, combat 6. Basic missile: damage 10, range 1. Advanced missile or spellcaster: damage 20, range 1. Hero: speed 2, combat 6, damage 20, range 2. The type of attack follows the units inside.",
+        "source": "manual; the combat numbers also in program 0x520520",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/garrison"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "splash-tower",
+      "name": "Mortar and special defences",
+      "group": "Defence",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Dwarves and Dark Dwarves build a Mortar (level 3, 125 gold and 125 stone, 60 s) that hits an area and only ground units. Orcs build Totems against fliers only, after the Shaman research; Daemons build Lightning Spires. None of these takes a garrison (seen in the texts for the Totem only).",
+        "source": "Building.cfg; Help.cfg; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/towers"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "The Mortar can be built. It does not shoot."
+      }
+    },
+    {
+      "id": "walls",
+      "name": "Walls",
+      "group": "Defence",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Walls are drawn by click and drag, in posts and sections of 2x2 cells, each 20 gold, 40 stone, 15 s and 600 hits; every section is its own building job. There are three looks, one for good, one for neutral and one for evil races, with the same numbers. Nobody passes, not even the owner.",
+        "source": "Bwg*.bui, Bwn*.bui, Bwe*.bui; manual",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/gates",
+        "construction/ramparts"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Single pieces of 2x2 cells; no click and drag, no sections."
+      }
+    },
+    {
+      "id": "ramparts",
+      "name": "Ramparts",
+      "group": "Defence",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A cheap low wall of every race: 20 gold, 10 s, 300 hits, 2x2 cells, piercing armor 4, crushing 4, slashing 3, fire 1, magic 2.",
+        "source": "Bwra.bui; Building.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/buildings/dwarves",
+      "links": [
+        "construction/walls"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Single pieces of 2x2 cells."
+      }
+    },
+    {
+      "id": "gates",
+      "name": "Gates",
+      "group": "Defence",
+      "origin": "aoe2",
+      "decision": "own",
+      "ours": {
+        "rule": "A gate 4 cells long and 1 deep, 80 gold, 160 stone, 50 s, built alone or over a straight wall. It opens to its own side, is a wall to others, and the owner can lock it. WBC2 has no gate: its walls are left with gaps. Not needed in the first match.",
+        "decided": "T114, T118"
+      },
+      "values": "mechanics/gate",
+      "links": [
+        "construction/walls"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "race-buildings",
+      "name": "Buildings of the other races",
+      "group": "Races",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Every race has a Keep of 5 levels, 7 or 8 other buildings over levels 1 to 4, a tower and walls; the Eyrie and the walls are shared. Some build more by research: Undead Gravestones (Burial), Minotaur Totems (Shaman). Wood Elves, Fey and others need other buildings for the same tasks.",
+        "source": "Building.cfg [CONSTRUCTION]; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "construction/building-tiers",
+        "production/race-research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

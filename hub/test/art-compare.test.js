@@ -133,3 +133,14 @@ test('named options show their name, and our buildings can be compared (T173)', 
     [['hall', true, 'BAAR'], ['gate', true, null]]);
   assert.deepEqual(entriesOf(catalog, ours, 'dwarves', 'units').map(entry => entry.id), ['dwarf-runner', 'aeag', 'mole']);
 });
+
+test('the WBC2 reference of a building that grows offers every level (T243)', () => {
+  const citadel = { id: 'citadel', name: 'Citadel 1', code: 'BKD0', icon: 'icons/buildings/BKD0.png',
+    levels: [1, 2, 3].map(level => ({ level, code: 'BKD' + (level - 1), icon: 'icons/buildings/BKD' + (level - 1) + '.png' })) };
+  const { choices, lead } = choicesFor(citadel, null, 'wbc2');
+  assert.deepEqual(choices.map(choice => [choice.ref, choice.label, choice.url]), [
+    ['level-1', 'Level 1', '/reference-assets/icons/buildings/BKD0.png'],
+    ['level-2', 'Level 2', '/reference-assets/icons/buildings/BKD1.png'],
+    ['level-3', 'Level 3', '/reference-assets/icons/buildings/BKD2.png']]);
+  assert.equal(lead.ref, 'level-1');
+});

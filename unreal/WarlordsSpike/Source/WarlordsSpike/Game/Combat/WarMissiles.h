@@ -1,0 +1,65 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/Combat/WarRules.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "WarMissiles.generated.h"
+
+class UInstancedStaticMeshComponent;
+class UWarBody;
+class UWarCombat;
+class UWarMatch;
+
+/** One missile in the air. */
+struct FWarShot
+{
+	FWarFighter By;                    // as he was when it left
+	TWeakObjectPtr<UWarBody> Shooter;
+	TWeakObjectPtr<UWarBody> Meant;    // may be hit although it is nobody's enemy, such as a neutral mine
+	int32 Side = War::Neutral;
+	FVector From = FVector::ZeroVector;
+	FVector To = FVector::ZeroVector;
+	const FWarMissileKind* Kind = nullptr;
+	bool bHarmless = false;            // only to be seen
+	float Wait = 0.f;                  // seconds before it leaves
+	float Seconds = 0.f;               // of the whole way
+	float Flown = 0.f;
+	float Seen = 0.f;                  // of Flown, where it is drawn
+	TSet<TWeakObjectPtr<UWarBody>> Struck;
+
+	FVector At(float Time) const;
+};
+
+/** The missiles in the air: where they fly, whom they meet, how they look. */
+UCLASS()
+class WARLORDSSPIKE_API UWarMissiles : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	/** Sends it off; Seconds is worked out here. */
+	void Launch(FWarShot Shot);
+	const TArray<FWarShot>& InTheAir() const { return Shots; }
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+private:
+	void Step(float Seconds);
+	/** Along one piece of its way; true when it ends there. */
+	bool Fly(FWarShot& Shot, const FVector& Start, const FVector& End);
+	void Land(FWarShot& Shot);
+	void Strike(FWarShot& Shot, UWarBody& Body, float Share = 1.f);
+	void Burst(FWarShot& Shot, const FVector& At);
+	bool MayHit(const FWarShot& Shot, const UWarBody& Body) const;
+	UInstancedStaticMeshComponent* Look(FName Kind);
+
+	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
+	UPROPERTY(Transient) TObjectPtr<UWarCombat> Combat;
+	UPROPERTY(Transient) TObjectPtr<AActor> Host;
+	UPROPERTY(Transient) TMap<FName, TObjectPtr<UInstancedStaticMeshComponent>> Looks;
+	TArray<FWarShot> Shots;
+	float StrayLanding = 0.f, Near = 0.f, Far = 0.f, NearShare = 0.f, FarShare = 0.f;
+};

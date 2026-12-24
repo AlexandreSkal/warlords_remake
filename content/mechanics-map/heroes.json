@@ -1,0 +1,422 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "heroes",
+  "name": "Heroes",
+  "summary": "What a hero is made of, what his skills give the army and how he grows.",
+  "mechanics": [
+    {
+      "id": "dwarf-hero",
+      "name": "Dwarf hero at level 1",
+      "group": "The hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Strength 6, Dexterity 4, Intelligence 5, Charisma 5. Skills: Combat 12, Health 10, Speed 8, Resistance 9, Magery 10, Command 10, Morale 9, Conversion 11, Training 11, Merchant 10. In battle: 300 hits, 23 crushing damage (the panel shows 23 +1), armor 1 against everything, sight 10, 1 hit recovered every 10 s. He converts in 32 s within 10 cells, adds 5 to the army limit and gives units near him +2 Combat and +1 Speed. He knows no spell.",
+        "source": "0x434e10, 0x543aa0; skill tables of the program; panel seen in play 2026-12-24 (combat 12, 300 hits, speed 8, damage 23 +1, view 10)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "attributes/str",
+        "attributes/dex",
+        "attributes/int",
+        "attributes/cha",
+        "heroes/hero-hits",
+        "heroes/hero-damage",
+        "heroes/morale-aura",
+        "economy/hero-conversion",
+        "match/start-position"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Fights with his sheet and leads his army; level 1 fixed. He converts (UWarEconomy)."
+      }
+    },
+    {
+      "id": "hero-hits",
+      "name": "Hero hits",
+      "group": "The hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "100 plus 20 for each point of Health up to 30, then 10 a point up to 50 and 5 a point up to 100. Health 10 gives 300 hits, 30 gives 700. The hits written in the hero's unit record are not used.",
+        "source": "0x434e10; 300 hits at Health 10 seen in play",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/health-skill",
+      "links": [
+        "attributes/health-skill"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-damage",
+      "name": "Hero damage",
+      "group": "The hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "5 + Strength + Combat skill, plus 10 or 15 from some abilities. Without extra Combat that is 3 x Strength + 5: 23 for a level 1 Dwarf, 20 for a Human. Dwarf and Dark Dwarf heroes crush, Wood Elf, Dark Elf and Fey pierce, all others slash.",
+        "source": "0x434e10; 23 and 20 seen in play, both with an unexplained +1",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/combat-skill",
+      "links": [
+        "combat/damage-and-armor"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-armor",
+      "name": "Hero armor",
+      "group": "The hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "1 against every damage type until the hero picks a class at level 3. Then the class sets it: a Fighter has 3 against weapons, 2 fire, 0 magic; a Runemaster 2 against everything; most mages 0 against weapons and 3 or 4 magic. Dwarven Armor adds 1 to all.",
+        "source": "0x434e10, table 0x61b198",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/classes",
+        "combat/damage-and-armor"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-regeneration",
+      "name": "Health and army recovery",
+      "group": "The hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The Health skill of a side's hero sets how fast he and all his units recover: 1 hit every 20 s at 0, 10 s at 10, 5 s at 15, 3.1 s at 20. A side without a hero recovers 1 hit every 18 s.",
+        "source": "0x512360, table 0x6198b0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/regeneration"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Health 10 fixed; only four rows of the table are known."
+      }
+    },
+    {
+      "id": "hero-return",
+      "name": "Hero death and return",
+      "group": "The hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A dead hero is out for the rest of the match: no building trains or revives him. He is whole again for the next battle. Only an Ironman hero is lost for good. He earns 75% of the experience of a battle he died in.",
+        "source": "manual; 0x4502f0; no revival found in the program",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/hero-death",
+        "heroes/hero-modes"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "T248, 23 agrees."
+      }
+    },
+    {
+      "id": "morale-aura",
+      "name": "Morale aura",
+      "group": "Leading the army",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Once a second, units inside the hero's command radius get Combat and Speed from his Morale skill: +2 and +1 at 9, +3 and +1 at 12, +5 and +4 at 20. From 13 up the units outside get a smaller Combat bonus, from 17 Speed too. Allies get it, the hero himself does not. With several leaders the best counts.",
+        "source": "0x527d60, tables 0x6165a0 to 0x6166cc",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/morale-aura",
+      "links": [
+        "attributes/command-skill",
+        "production/morale-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Morale 9 and Command 10, in mechanics/morale-aura."
+      }
+    },
+    {
+      "id": "hero-race-bonus",
+      "name": "Race of the hero",
+      "group": "Leading the army",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Units gain or lose 1 Combat by the race of the hero who leads them. A Dwarf hero gives Dwarf units +1 anywhere on the map while he lives.",
+        "source": "0x512a20, table 0x620bd8; Race_Bonuses.txt",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/race-bonus",
+      "links": [
+        "combat/race-bonus"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "generals",
+      "name": "Generals and the hero",
+      "group": "Leading the army",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Generals such as the Dwarf Lord convert for the hero and stay when he dies, but they do not take over his skills. Their conversion bonus, the morale, the lower prices and the army limit bonus go away with him. They cannot carry items, take quests or learn spells; Human mages are generals who cast unit spells.",
+        "source": "0x51a250, 0x51d190, 0x51d3b0; manual p. 25",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/general-conversion",
+        "production/generals",
+        "match/hero-death"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "retinue",
+      "name": "Retinue",
+      "group": "Leading the army",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Units of third level or higher, generals and allies that survive a battle can be kept for the next ones. Command sets how many: 4 at 10. They are bought with set-up points before a match.",
+        "source": "manual p. 31; Command table",
+        "certainty": "manual"
+      },
+      "links": [
+        "production/setup-points",
+        "match/starting-army"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-races",
+      "name": "Hero races",
+      "group": "Creating and growing",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Twelve races, each with 20 points in Strength, Dexterity, Intelligence, Charisma: Human 5 5 5 5, Dwarf 6 4 5 5, Undead 4 5 7 4, Barbarian 6 6 4 4, Minotaur 7 5 4 4, Orc 6 5 4 5, High Elf 3 6 6 5, Wood Elf 4 6 5 5, Dark Elf 4 5 6 5, Fey 2 6 6 6, Dark Dwarf 6 5 5 4, Daemon 7 4 5 4. The race also sets three abilities and the classes allowed. A hero may lead an army of another race.",
+        "source": "reference card (transcribed/heroes-card.json); Human and Dwarf agree with play",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/dwarf-hero",
+        "heroes/hero-race-bonus"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "professions",
+      "name": "Professions",
+      "group": "Creating and growing",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "At level 2 the hero becomes a Warrior (+1 Strength), Rogue (+1 Dexterity), Priest (+1 Charisma) or Wizard (+1 Intelligence). Priests and Wizards learn the three common spells.",
+        "source": "reference card; manual p. 29",
+        "certainty": "manual"
+      },
+      "links": [
+        "heroes/classes",
+        "magic/sphere-common"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "classes",
+      "name": "Classes",
+      "group": "Creating and growing",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "At level 3 he picks one of 20 classes of his profession and race. It gives an attribute bonus, armor, the limit of each attribute, four abilities and, for casters, a sphere of magic with its first spell. Dwarves can be Fighter, Merchant or Runemaster (+1 Strength, +10 Rune casting).",
+        "source": "reference card; Skills.cfg; table 0x61b198",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/hero-armor",
+        "heroes/abilities",
+        "magic/learning-spells"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-experience",
+      "name": "Hero experience and levels",
+      "group": "Creating and growing",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "The hero gains nothing during a battle; experience comes at the end, at most 100 before the Training bonus. Level 2 needs 10 points; levels stop at 50. From level 4 each level gives 5 to 15 ability points.",
+        "source": "0x4502f0, tables 0x619178, 0x619110; next level at 10 seen in play",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "First playable: a fixed level 1 Hero. Later: a lasting hero in campaign and skirmish, equal heroes online.",
+        "decided": "owner, 2026-12-24 (T248, 38)"
+      },
+      "links": [
+        "match/experience-reward",
+        "heroes/ability-points"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "ability-points",
+      "name": "Ability points",
+      "group": "Creating and growing",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "They buy attributes, single skills, abilities and spells. The first point of an attribute costs 5 if it is primary or secondary for the class and 6 if not; each further one costs 1, 2 or 3 more. An attribute raises its skills as well.",
+        "source": "tables 0x621ad0, 0x621b70; reference card",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/abilities",
+        "magic/learning-spells"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "abilities",
+      "name": "Hero abilities",
+      "group": "Creating and growing",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "116 entries, three per race and four per class, for 3 to 20 ability points; a hero holds up to 8. They add to skills, damage or armor, make a unit type cheaper, give income or open a sphere of magic. Dwarf: Rune Lore (+5 Rune casting and Stoneskin, 5 points), Dwarven Armor (+1 armor, 4), Dwarven Hammer (+10 damage, 5).",
+        "source": "table 0x616960; Skills.cfg. Two texts differ from the program: Backstab costs 10, not 9; Faery Wings gives +4 Speed, not +5",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/hero-income",
+        "heroes/ability-points"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-modes",
+      "name": "Ironman and other modes",
+      "group": "Creating and growing",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Chosen when the hero is created. Normal is the base. Harder modes multiply experience: Tinman 1.25, Bronzeman 1.5, Ironman 2, and an Ironman who dies is deleted.",
+        "source": "0x4502f0; manual",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/hero-return"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "items",
+      "name": "Items and inventory",
+      "group": "Items",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Seven worn slots and a backpack of four. An ordinary item adds up to three skill bonuses and works only while worn. Only heroes carry items. When he dies worn items stay his and the backpack drops in a chest.",
+        "source": "0x408380; manual p. 30",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/treasure-items",
+        "heroes/artifacts",
+        "magic/magic-items"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "artifacts",
+      "name": "Artifact sets",
+      "group": "Items",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "24 artifacts in eight sets of three; each gives +6 to one skill. The whole set adds a power: Sirian doubles experience, Snake gives 10% assassination, Elvenkind makes mana return in a third of the time, Vampiric gives life drain, Dwarven triples what the hero adds to a building he stands in, Elcor speeds the hero's recovery to a third of the time and stops poison and disease. The powers of the Flame and Ice sets were not settled.",
+        "source": "Item.cfg; 0x4082f0 and its callers 0x511fc0, 0x512360, 0x5130b0, 0x51d610, 0x51d730, 0x520520",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/items",
+        "combat/assassination",
+        "combat/life-drain"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

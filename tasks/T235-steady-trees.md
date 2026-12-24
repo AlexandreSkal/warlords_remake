@@ -1,7 +1,7 @@
 ---
 id: T235
 title: Trees and their shadows hold still while the camera moves, and a performance check
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T235-steady-trees
@@ -42,3 +42,5 @@ The owner still saw shadows blink, also with the camera at rest. Reproduced
 with `film_rest.py`; the first fix was luck. Switching features off one by one
 left virtual shadow maps as the cause: off, no blink in 8 runs at rest. Trees
 kept. Numbers in `unreal/NOTES.md`.
+
+Owner (2026-12-24): ground good, trees still bad; merge, and T263 looks for other trees.

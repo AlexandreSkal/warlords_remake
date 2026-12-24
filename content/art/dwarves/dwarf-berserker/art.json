@@ -827,8 +827,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -895,6 +895,363 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T16:00:17.165Z",
+          "author": "claude",
+          "note": "Bent low, long steps, one blade after the other comes ahead, as in WBC2. 100 cm/s, his balance speed (T242)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 552517,
+              "sha256": "ff73dd8e4ed199bbc18a757f675e767b079be6287a3a42dcfcd1de6af3790ed7"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 586726,
+              "sha256": "ad1cd02f3b3e4323cc82effddf893390ebffdd8d29311f103ab768bad50ad531"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1141984,
+              "sha256": "0fae432c7d2ff6045f86ead947f63206f8d23f43f55cc84764454b5bef34544b"
+            },
+            {
+              "name": "A_DwarfBerserker_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 197884,
+              "sha256": "1bed3a7590798c536f2f8a89094a453c683070f4f079b84a4023b24ce7a89baf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T16:00:17.341Z",
+          "author": "claude",
+          "note": "The charge, 200 cm/s, for bonuses and slopes; WBC2 has only the walk (T242)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 524273,
+              "sha256": "7d4551f630026b7788e2057842d9372a258098b42d87105a579de4e282dd7488"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 548581,
+              "sha256": "f78d22a180274b618e06077fa396da878f919632d03be39f9d8dc70ca9499bf7"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1140296,
+              "sha256": "ef2463aad1c9448e2c67e269f7d55cdd4a48090f9e020caf334fa6c95af7454c"
+            },
+            {
+              "name": "A_DwarfBerserker_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "6b6b86b372c9eec3038125a2d16b1605f6ed18e2edf2cd4b0a391bbdd073b7ce"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T16:00:17.506Z",
+          "author": "claude",
+          "note": "Hunched, right foot ahead, blades low in front, as WBC2 stands; the breathing is ours (T242)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 454339,
+              "sha256": "c7bb17a1098dc05ee8739148509b3aacc824943b4c9ea63a7e7bbfc879c85365"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 167344,
+              "sha256": "c72442f18ca5864d4c4c124b76c74dfeb8018588345d6f203825d124e42dd15e"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1151272,
+              "sha256": "1dbdacf50fcdd3a691296b492b33aa1d6e8ad86694713b04ead5cfbea2f4eac6"
+            },
+            {
+              "name": "A_DwarfBerserker_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 248940,
+              "sha256": "473549221b176e51d0af6520546dd7c3ee50dbcec0a4431069f996903cdf4788"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T16:00:17.675Z",
+          "author": "claude",
+          "note": "Three cuts as in WBC2: left backhand, right backhand (the hit, frame 22) and the right blade back across (T242)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 526958,
+              "sha256": "263b3e3e5e69d4a973ccfe1174e25fc93feb56de62d422c0cb44cb466ef92c7c"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 640594,
+              "sha256": "0486c61cbda8782a1d20961105748af1b97dc1e85ad1980bf02f5b4c6ca4000e"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1341811,
+              "sha256": "f7c322a953fe5e4343538a8b65733c501ed4d015316a33d5f679b4dafcb2a45b"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1149212,
+              "sha256": "c9308a3bf94e4734c428a61de9fcc553661557cd17cfd812e263c2a1ccdf9dd6"
+            },
+            {
+              "name": "A_DwarfBerserker_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 235996,
+              "sha256": "de5e28428b85ecf725875e09c81e83ee073e313df6ff9d1cf4e259fbdb989f76"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-clash": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T16:00:17.881Z",
+          "author": "claude",
+          "note": "Now and then he rises, strikes the blades together and sinks back, as in WBC2 (T242)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleClash-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 472447,
+              "sha256": "2e8c0b24dcc2cf543aaf87269f4c80d91cead3a9f849bc63d8b134acd6ff20bf"
+            },
+            {
+              "name": "IdleClash.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 451219,
+              "sha256": "6dc63a23b516aa7dd0ef197942e3f2b824c19e9fe6a10c73dd7478ef5edd3104"
+            },
+            {
+              "name": "IdleClash-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 963227,
+              "sha256": "4d3271599f7e4ed4b007cc714a21b523b88fd5463aa97f26cee472a1c0ebaf2d"
+            },
+            {
+              "name": "IdleClash.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1155212,
+              "sha256": "b8bb42b4e679caa24ddb34bbb5f21089b07c4b3a8feabf290dceb1db5cc4ea59"
+            },
+            {
+              "name": "A_DwarfBerserker_IdleClash.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 271868,
+              "sha256": "c82ec8b52dcc9c527e76a6a68dedc8d5f9c056dc371be926e55bda6dfdc88838"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T16:00:18.083Z",
+          "author": "claude",
+          "note": "Thrown on his back, the arms over his head, the knees come up once more, as in WBC2 (T242)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 267600,
+              "sha256": "7629751f30ed500b25e759c0c5712c2160e77eba29adda2f20dc6bf98d85843e"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 386517,
+              "sha256": "76ce872ade6a83f792510cdf1cf6ebf25508f5cab9c4545e2ede5dc56a651c13"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 815708,
+              "sha256": "3d4b87eb93a9291a37dc9b55742e4306ebc2ff49b399501d3e9ed446b7755948"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1149228,
+              "sha256": "93b26c26094e6565ae7a4a37b7748a80845624b3ab8d81bb14676b8a5d7a7441"
+            },
+            {
+              "name": "A_DwarfBerserker_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 228364,
+              "sha256": "f389356f04a59ce8a703a3aacc97f00f013042a49a7322ab404c73c1234a9c91"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-berserker/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -925,6 +1282,11 @@
     },
     "light": {
       "done": "2026-12-24T12:42:26.433Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "blender": {
+      "done": "2026-12-24T15:52:30.960Z",
       "by": "owner",
       "concept": "v002"
     }

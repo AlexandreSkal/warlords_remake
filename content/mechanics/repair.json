@@ -12,7 +12,37 @@
       "type": "number",
       "default": 0.75,
       "description": "Reference seconds (8 ticks per 3) each repairer needs per hit point. 0.75 is 2 ticks, 10 hit points per real second."
+    },
+    {
+      "id": "seconds",
+      "type": "number",
+      "default": 90,
+      "description": "Seconds of a slow repair, however small the damage."
+    },
+    {
+      "id": "seconds-fast",
+      "type": "number",
+      "default": 45,
+      "description": "Seconds of a fast repair."
+    },
+    {
+      "id": "price-share",
+      "type": "number",
+      "default": 0.5,
+      "description": "Price of a slow repair: the building's price times the share of hits missing, times this."
+    },
+    {
+      "id": "fast-price",
+      "type": "number",
+      "default": 2,
+      "description": "A fast repair costs this many times the slow one."
+    },
+    {
+      "id": "least-price",
+      "type": "integer",
+      "default": 5,
+      "description": "Least of each resource the building's price uses."
     }
   ],
-  "notes": "T104: rate and price are guesses; WBC2 values unknown. The simulation reads seconds-per-hit (T101)."
+  "notes": "T104: seconds-per-hit is a guess of the prototype and only the simulation reads it (T101). Unreal uses the WBC2 repair instead: paid, ordered on the building, slow or fast (mechanics-map construction/repair; program 0x561bc0, 0x523eb0, 0x523f60; T254)."
 }

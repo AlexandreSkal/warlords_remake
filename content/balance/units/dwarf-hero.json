@@ -9,20 +9,20 @@
     "hero"
   ],
   "stats": {
-    "hits": 20,
-    "combat": 2,
-    "damage": 10,
-    "speed": 6,
+    "hits": 300,
+    "combat": 12,
+    "damage": 23,
+    "speed": 8,
     "range": 0,
     "setupPoints": 1
   },
-  "damageType": "piercing",
+  "damageType": "crushing",
   "armor": {
-    "piercing": 2,
-    "crushing": 2,
-    "slashing": 2,
-    "fire": 2,
-    "magic": 2
+    "piercing": 1,
+    "crushing": 1,
+    "slashing": 1,
+    "fire": 1,
+    "magic": 1
   },
   "cost": {
     "gold": 0,
@@ -30,5 +30,5 @@
     "crystal": 0,
     "stone": 0
   },
-  "notes": "WBC2 baseline from ADHX (game record; manual for view, build time and army points). No WBC2 manual row."
+  "notes": "A level 1 Dwarf hero as the WBC2 panel shows him (T250, content/mechanics-map/heroes.json): the panel adds 1 to his damage and shows view 10. Replaces the placeholder of the game record."
 }

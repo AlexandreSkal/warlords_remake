@@ -26,8 +26,30 @@
   special abilities (3 per race + 4 per class) and spells.
 - Training skill gives bonus APs (13+ → +1 … 99+ → +7).
 
+## Confirmed in the program (T250)
+
+- Skill formulas (`0x543aa0`): the reference card is right. Command = 2 CHA,
+  Merchant = INT + CHA; the PDF manual is wrong for both.
+- Hits (`0x434e10`) = 100 + 20 a point of Health up to 30, +10 to 50, +5 to 100.
+  Damage = 5 + STR + Combat skill. The hero `.arm` records are placeholders.
+- Class armor: table `0x61b198`; without a class 1 in all.
+- Seen in play, level 1 Dwarf: combat 12, 300 hits, speed 8, damage 23 +1,
+  view 10. This matches card stars 6/4/5/5 as the starting attributes. The +1
+  and the view (the program sets 8) are unexplained.
+- Skill tables: conversion `0x619a40` (`0x406d70` uses the skill 6 row, 45 s,
+  below 6), recovery `0x6198b0`, mana `0x619594`, mana time `0x619720`, casting
+  bonus `0x619400`, merchant `0x619f78`, unit start XP `0x619268`, hero XP %
+  `0x619de8`, ability points `0x619c58`, XP a level `0x619178`.
+- Command radius `0x51d070`, army limit bonus `0x51d190`, morale aura
+  `0x527d60`, generals and conversion `0x51a250`, hero XP `0x4502f0`.
+- The recovery of the whole army follows the hero's Health skill (`0x512360`
+  passes the hero to `0x51d280`).
+- Artifact sets (`0x4082f0`, id / 3): 0 Sirian XP x2, 3 Snake assassination
+  +10, 4 Dwarven garrison bonus x3, 5 Elvenkind mana +3 levels, 6 Vampiric life
+  drain, 7 Elcor recovery +3 levels and no poison or disease.
+- Rules in words: `content/mechanics-map/heroes.json`.
+
 ## Open
 
-- Card vs PDF manual disagree on two skill formulas: Command (CHA+CHA vs
-  INT+CHA) and Merchant (INT+CHA vs CHA+CHA). Confirm in code.
-- Exact starting stat values behind the card stars.
+- Powers of the Flame (1) and Ice (2) sets.
+- The +1 beside a new hero's damage.

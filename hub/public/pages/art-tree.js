@@ -6,10 +6,10 @@ import { buildTree, layoutTree, lineage, refOf } from '../art-tree.js';
 import {
   approve, artUrl, confirmTrash, deleteArt, loadArt, pictureAttrs, refName, requestForm, requestVersion, treeUrl, versionMedia, videoAttrs,
 } from '../art-data.js';
+import { createCanvas, svg } from '../components/canvas.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
 const card = { width: 184, height: 196, gapX: 76, gapY: 26 };
-const zoomLimits = [0.12, 1.6];
 const stateLabels = {
   approved: 'Approved', used: 'Used', review: 'In review', failed: 'Failed its own check', old: 'Replaced',
 };
@@ -19,7 +19,6 @@ let tree;
 let all = false;
 let open;
 let selected; // ref of the chosen version, or null
-let camera; // { x, y, scale } of the board inside the view
 let size; // board size in pixels at scale 1
 let ui;
 
@@ -53,12 +52,6 @@ function treeCard(node, place) {
   return el('div', { class: 'tree-card tree-' + node.state + ' tree-stage-' + node.stage, 'data-card': node.ref,
     style: 'left:' + place.x + 'px;top:' + place.y + 'px' }, choose, toggle);
 }
-
-const svg = (tag, attrs) => {
-  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
-  return node;
-};
 
 function drawBoard() {
   tree = buildTree(art, { open, all });
@@ -116,71 +109,16 @@ function toggleSlot(key) {
   drawDetails();
   const node = [...ui.board.querySelectorAll('.tree-card')].findLast(entry => entry.dataset.card.startsWith(key + '@'));
   const after = node.getBoundingClientRect();
-  moveTo({ ...camera, x: camera.x + before.x - after.x, y: camera.y + before.y - after.y });
+  const { camera } = ui.canvas;
+  ui.canvas.moveTo({ ...camera, x: camera.x + before.x - after.x, y: camera.y + before.y - after.y });
   (node.querySelector('.tree-more') ?? node.querySelector('.tree-choose')).focus({ preventScroll: true });
 }
 
-function moveTo(next) {
-  camera = next;
-  ui.board.style.transform = `translate(${camera.x}px, ${camera.y}px) scale(${camera.scale})`;
-}
+const fit = () => ui.canvas.fit(size);
 
-const clampScale = scale => Math.min(zoomLimits[1], Math.max(zoomLimits[0], scale));
-
-function zoom(factor, point = { x: ui.view.clientWidth / 2, y: ui.view.clientHeight / 2 }) {
-  const scale = clampScale(camera.scale * factor);
-  const ratio = scale / camera.scale;
-  moveTo({ scale, x: point.x - (point.x - camera.x) * ratio, y: point.y - (point.y - camera.y) * ratio });
-}
-
-function fit() {
-  const { clientWidth, clientHeight } = ui.view;
-  const scale = clampScale(Math.min(1, (clientWidth - 32) / size.width, (clientHeight - 32) / size.height));
-  moveTo({ scale, x: (clientWidth - size.width * scale) / 2, y: (clientHeight - size.height * scale) / 2 });
-}
-
-function centre(ref, scale = camera.scale) {
+function centre(ref, scale) {
   const node = cardNode(ref);
-  if (!node) return;
-  moveTo({ scale, x: ui.view.clientWidth / 2 - (node.offsetLeft + card.width / 2) * scale,
-    y: ui.view.clientHeight / 2 - (node.offsetTop + card.height / 2) * scale });
-}
-
-function listenToView() {
-  const { view } = ui;
-  let drag = null;
-  let moved = false;
-  view.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    moved = false;
-    drag = { id: event.pointerId, x: event.clientX - camera.x, y: event.clientY - camera.y, fromX: event.clientX, fromY: event.clientY };
-  });
-  view.addEventListener('pointermove', event => {
-    if (event.pointerId !== drag?.id) return;
-    if (!moved && Math.hypot(event.clientX - drag.fromX, event.clientY - drag.fromY) < 5) return;
-    if (!moved) view.setPointerCapture(event.pointerId);
-    moved = true;
-    moveTo({ ...camera, x: event.clientX - drag.x, y: event.clientY - drag.y });
-  });
-  for (const name of ['pointerup', 'pointercancel']) view.addEventListener(name, () => { drag = null; });
-  // The end of a drag is not a choice.
-  view.addEventListener('click', event => {
-    if (moved) { event.stopPropagation(); event.preventDefault(); }
-    moved = false;
-  }, true);
-  view.addEventListener('wheel', event => {
-    event.preventDefault();
-    const box = view.getBoundingClientRect();
-    zoom(Math.exp(-event.deltaY * (event.deltaMode ? 0.05 : 0.0015)), { x: event.clientX - box.x, y: event.clientY - box.y });
-  }, { passive: false });
-  // Tab reaches cards outside the view: bring them in instead of scrolling the frame.
-  view.addEventListener('focusin', event => {
-    view.scrollTo(0, 0);
-    const node = event.target.closest('.tree-card');
-    if (!node || !event.target.matches(':focus-visible')) return;
-    const [box, frame] = [node.getBoundingClientRect(), view.getBoundingClientRect()];
-    if (box.left < frame.left || box.right > frame.right || box.top < frame.top || box.bottom > frame.bottom) centre(node.dataset.card);
-  });
+  if (node) ui.canvas.centre(node, scale);
 }
 
 async function act(task, errorBox) {
@@ -249,27 +187,26 @@ export default async function render({ race, unit }) {
     drawDetails();
     fit();
   } });
+  const canvas = createCanvas('Genealogy');
   ui = {
-    board: el('div', { class: 'tree-board' }),
+    canvas, board: canvas.board, view: canvas.view,
     details: el('aside', { class: 'panel tree-details', 'aria-label': 'Chosen version' }),
   };
-  ui.view = el('div', { class: 'tree-view', role: 'group', 'aria-label': 'Genealogy' }, ui.board);
   const empties = !Object.values(art.slots).some(slot => slot.versions.length);
   main.append(
     el('p', { class: 'actions' }, link('Back to ' + art.name + ' art', artUrl(art.race, art.unit))),
     ...(empties ? [empty('No art yet.')] : [
       el('div', { class: 'actions tree-tools' },
-        button('Fit', fit, { class: 'quiet' }), button('−', () => zoom(1 / 1.25), { class: 'quiet', 'aria-label': 'Zoom out' }),
-        button('+', () => zoom(1.25), { class: 'quiet', 'aria-label': 'Zoom in' }),
+        button('Fit', fit, { class: 'quiet' }), button('−', () => canvas.zoom(1 / 1.25), { class: 'quiet', 'aria-label': 'Zoom out' }),
+        button('+', () => canvas.zoom(1.25), { class: 'quiet', 'aria-label': 'Zoom in' }),
         el('span', { class: 'art-check' }, everything, el('label', { for: 'tree-all' }, 'Show all versions')),
         el('ul', { class: 'tree-legend', 'aria-label': 'Card colours' }, Object.entries(stateLabels)
           .map(([state, label]) => el('li', { class: 'tree-badge-' + state }, label)))),
       el('div', { class: 'tree-wrap' }, ui.view, ui.details)]));
   if (empties) return undefined;
-  listenToView();
   drawBoard();
   drawDetails();
   fit();
-  if (selected) centre(selected, Math.max(camera.scale, 0.8));
+  if (selected) centre(selected, Math.max(canvas.camera.scale, 0.8));
   return undefined;
 }

@@ -1,0 +1,279 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "neutral",
+  "name": "Neutral world",
+  "summary": "What belongs to no side: temples, quest buildings, treasure, animals, guardians and monsters.",
+  "mechanics": [
+    {
+      "id": "temples",
+      "name": "Temples",
+      "group": "Temples",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A random map has 0 to 4 temples, each of a random kind: Celestial, Infernal, Elemental or Dragon. They start neutral and are converted like any building. Any race may use one, and each adds 2 to the army limit.",
+        "source": "0x414ba0; manual p. 8 and 27; Building.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/temple-creatures",
+        "neutral/temple-razing",
+        "terrain/random-map"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "temple-creatures",
+      "name": "Temple creatures",
+      "group": "Temples",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Archon (Celestial): 600 gold, 600 crystal, 120 s, 2 army points; causes Awe, double damage to evil. Daemon (Infernal): 200 gold, 200 metal, 90 s, 4 points; causes Chaos, double damage to good, summons Imps. Elementals: Air 300 crystal, 80 s; Earth 300 stone, 80 s, x4 against buildings; Fire 100 metal and 250 crystal, 80 s; Water 200 crystal, 60 s; all cause Fear. The Dragon Temple gives Dragons. Daemon players get many more units from the Infernal Temple.",
+        "source": "Building.cfg; .arm data; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/temples"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "temple-razing",
+      "name": "A razed temple comes back",
+      "group": "Temples",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A temple cannot be destroyed for good. At 0 hits it turns neutral and lies in ruins for 120 seconds, with two rebuilding stages in the last 80 and 40, then stands again with full hits for anyone to convert.",
+        "source": "0x520b10, 0x5222bb; manual: temples may never be permanently destroyed",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/temples"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "quest-buildings",
+      "name": "Shrine and Mausoleum",
+      "group": "Quests",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The Shrine and the Mausoleum give quests to heroes and cannot be converted. A random map has as many as a stored count (probably the number of sides) give or take 1, at least 1, taking turns between the two kinds. Each holds one quest at a time. After it ends or is lost the building gives none for a time set by the quest, usually 300 seconds.",
+        "source": "0x414cd0, 0x524ad0, 0x524b60; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/quests"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "quests",
+      "name": "Quests",
+      "group": "Quests",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A hero right-clicks the building, reads the quest and accepts or declines. It must reach the goal in time and come back to the same building. Shrine quests allow 120 to 600 seconds, Mausoleum quests 200 to 1200, most 300, plus 20 seconds of grace. If another hero finishes it first it is lost. A game option turns quests off.",
+        "source": "Quest.xcr Bmsh.dat and Bzma.dat; 0x524150, 0x524ad0; manual",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/quest-goals",
+        "neutral/quest-rewards",
+        "neutral/quest-buildings"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "quest-goals",
+      "name": "Quest goals",
+      "group": "Quests",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "There are 60 Shrine and 46 Mausoleum quests. Goals: pay resources, kill a number of units, raze or convert a number of buildings, answer a riddle, kill a hero, kill a unit type, raze a building type, build something, or build or convert something. The side's race sets the chance of each quest, and quests that the match cannot fulfil, such as killing units nobody has, are not offered.",
+        "source": "Quest.xcr; 0x524150, 0x437940; Quest.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/quests",
+        "neutral/quest-rewards"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "quest-rewards",
+      "name": "Quest rewards",
+      "group": "Quests",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A quest pays resources (300 to 2000 of one kind), a group of 4 to 14 units, a strong unit such as an Archon, a Daemon, an Elemental or a Knight Lord, some with experience, an item, or a hero skill such as Regeneration, Morale or Sacrifice.",
+        "source": "Quest.xcr records",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/quests",
+        "neutral/treasure-items"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "resource-carts",
+      "name": "Resource carts",
+      "group": "Treasure",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A random map has 0 or 1 treasure on a 64 map, 0 to 2 on 128, 0 to 4 on 192 and 0 to 6 on 256, on level dry ground. Three in four are carts with 101 to 400 of one resource. A hero who walks up to one adds it to the stock.",
+        "source": "0x574760; manual for the pickup",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/treasure-items",
+        "terrain/random-map"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "treasure-items",
+      "name": "Chests and items on the ground",
+      "group": "Treasure",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "One treasure in four is a chest with 1 or 2 items; each has a 10% chance of coming from a special list, probably the better items. A hero next to it opens the inventory to take them. When a hero dies the worn items stay with it and the backpack falls to the ground in a chest.",
+        "source": "0x574760; manual for pickup and death",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "neutral/resource-carts"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "animals",
+      "name": "Animals",
+      "group": "Creatures",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Sheep, cows, camels, penguins and geese wander as harmless neutrals. The chosen number varies by 2 either way and grows with the map: x1 on 64, x1.5 on 128, x2 on 192, x2.5 on 256. Sheep are the most common; the others depend on the land. Catapults use cows as ammunition, Trolls throw sheep and Minotaurs eat animals to heal.",
+        "source": "0x574760; manual for the uses",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "terrain/random-map"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "guardians",
+      "name": "Guardians",
+      "group": "Creatures",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Clay, Stone and Iron Guardians are standing statues that shoot at ground and air. Alchemists and Runemasters summon them for 24 mana, for 10, 12 and 15 minutes; a map maker can also place them for good.",
+        "source": "manual, spell tables and editor",
+        "certainty": "manual"
+      },
+      "links": [
+        "neutral/summoned-buildings",
+        "neutral/wandering-monsters"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "wandering-monsters",
+      "name": "Wandering monsters and lairs",
+      "group": "Creatures",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Only made maps have hostile neutrals: units placed by the map maker with orders to stand or to roam in search of enemies, and hidden events that make 1 to 5 enemies appear. The random map makes none. No lair that keeps producing monsters was found, which does not prove there is none.",
+        "source": "map editor texts; RoamingGuardian.uai; 0x574760",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "terrain/map-events",
+        "neutral/guardians"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "summoned-buildings",
+      "name": "Summoned buildings",
+      "group": "Magic structures",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Some spells place a building for a time. Wall of Thorns and Wall of Ice: 4 mana, 10, 20 or 30 minutes by mastery. Black Portal: 5 mana, 1 to 3 minutes, gives raised undead more experience. Circle of Power: 4 mana, 1 to 3 minutes, makes summons more numerous and stronger.",
+        "source": "manual, spell tables",
+        "certainty": "manual"
+      },
+      "links": [
+        "neutral/guardians",
+        "vision/eye-of-oros"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

@@ -12,7 +12,25 @@
       "type": "number",
       "default": 1.5,
       "description": "Radius around the target in unit widths."
+    },
+    {
+      "id": "near-share",
+      "type": "number",
+      "default": 0.75,
+      "description": "Part of the damage within radius of the place where a stone lands."
+    },
+    {
+      "id": "far-radius",
+      "type": "number",
+      "default": 2.5,
+      "description": "Outer radius in cells."
+    },
+    {
+      "id": "far-share",
+      "type": "number",
+      "default": 0.56,
+      "description": "Part of the damage between the two radii."
     }
   ],
-  "notes": "Simulation: splashes() and splash = 150 hundredths in world.hpp (Catapult, Sirian, Dragon). Since T101 the units with this rule splash, and the radius default is read (one radius for all units)."
+  "notes": "Unreal (T255): radius and far-radius are cells from the landing place to the edge of a body; 1.5 and 2.5 stand for the 8 cells around and the 12 beyond of WBC2. What the stone hits takes full damage. A melee unit with this rule hurts everything within radius in full. Simulation: splashes() and splash = 150 hundredths in world.hpp (Catapult, Sirian, Dragon). Since T101 the units with this rule splash, and the radius default is read (one radius for all units)."
 }

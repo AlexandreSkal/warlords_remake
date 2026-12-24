@@ -1,0 +1,320 @@
+#include "Game/Combat/WarRules.h"
+
+#include "Dom/JsonObject.h"
+#include "Game/WarCatalog.h"
+
+namespace
+{
+	/** The tables of content/mechanics, read once into plain arrays. */
+	struct FTables
+	{
+		int32 Melee[41][4] = {}; // by Combat difference -20 to 20: death, critical, good, marginal
+		int32 Shot[26] = {};
+		int32 Armor[10] = {};
+		float Seconds[31] = {};
+		TArray<FWarMissileKind> Kinds;
+		float Above, Below, RangeCells, Level;
+		float Resist, BuildingShare;
+		float MeleeReach, Contact;
+
+		static const FTables& Get()
+		{
+			static const FTables Tables;
+			return Tables;
+		}
+
+		const FWarMissileKind* Kind(FName Id) const
+		{
+			return Kinds.FindByPredicate([&](const FWarMissileKind& Each) { return Each.Id == Id; });
+		}
+
+		FTables()
+		{
+			const FWarCatalog& Values = FWarCatalog::Get();
+			for (int32 Row = 0; Row <= 40; ++Row)
+			{
+				for (int32 Column = 0; Column < 4; ++Column)
+				{
+					Melee[Row][Column] = Read(TEXT("melee-hit-table"), TEXT("hit-chance"), Row - 20, Column + 1);
+				}
+			}
+			for (int32 Row = 0; Row <= 25; ++Row) { Shot[Row] = Read(TEXT("missile-hit-table"), TEXT("hit-chance"), Row); }
+			for (int32 Row = 0; Row <= 9; ++Row) { Armor[Row] = Read(TEXT("armor"), TEXT("damage-taken"), Row); }
+			for (int32 Row = 0; Row <= 30; ++Row) { Seconds[Row] = Read(TEXT("attack-rate"), TEXT("blow-seconds"), Row); }
+			if (const FWarTable* Table = Values.Table(TEXT("missile-flight"), TEXT("kinds")))
+			{
+				for (const TArray<FString>& Row : Table->Rows)
+				{
+					const auto Cell = [&](int32 Column) { return FCString::Atof(*Row[Column]); };
+					Kinds.Add({FName(*Row[0]), Cell(1) * War::Cell, Cell(2), Cell(3) > 0.f, Cell(4) > 0.f, Cell(5) > 0.f, Cell(6) > 0.f, Cell(7) > 0.f});
+				}
+			}
+			Above = Values.Number(TEXT("high-ground"), TEXT("multiplier"));
+			Below = Values.Number(TEXT("high-ground"), TEXT("multiplier-below"));
+			RangeCells = Values.Number(TEXT("high-ground"), TEXT("range-cells"));
+			Level = Values.Number(TEXT("high-ground"), TEXT("level-cm"));
+			Resist = Values.Number(TEXT("missile-resistance"), TEXT("share"));
+			BuildingShare = Values.Number(TEXT("missile-flight"), TEXT("building-share"));
+			MeleeReach = Values.Number(TEXT("attack-rate"), TEXT("melee-reach"));
+			Contact = Values.Number(TEXT("attack-rate"), TEXT("contact"));
+		}
+
+		static double Read(const TCHAR* Mechanic, const TCHAR* Table, double Key, int32 Column = 1)
+		{
+			const FWarTable* Found = FWarCatalog::Get().Table(Mechanic, Table);
+			if (!Found)
+			{
+				UE_LOG(LogWar, Error, TEXT("content/mechanics/%s.json has no table %s"), Mechanic, Table);
+			}
+			return Found ? Found->At(Key, Column) : 0.0;
+		}
+	};
+
+	/** The word beside Key; empty when it is not there. */
+	FString Word(const TCHAR* Mechanic, const TCHAR* Table, const FString& Key)
+	{
+		if (const FWarTable* Found = FWarCatalog::Get().Table(Mechanic, Table))
+		{
+			for (const TArray<FString>& Row : Found->Rows)
+			{
+				if (Row[0] == Key) { return Row[1]; }
+			}
+		}
+		return FString();
+	}
+
+	FWarArms Read(const FWarSheet& Sheet)
+	{
+		const FTables& Tables = FTables::Get();
+		const FString Id = Sheet.Id.ToString();
+		const FWarUnitType* Unit = FWarCatalog::Get().Unit(Sheet.Id);
+		FWarArms Arms;
+		Arms.Contact = Tables.Contact;
+		Arms.bFlies = Unit && Unit->Tags.Contains(TEXT("flier"));
+		Arms.bDwarfOnFoot = Unit && Unit->Race == TEXT("dwarves") && !Arms.bFlies && !Unit->Tags.Contains(TEXT("siege"));
+		if (Sheet.Range > 0)
+		{
+			const FString Named = Word(TEXT("missile-flight"), TEXT("shooters"), Id);
+			const TCHAR* Usual = Sheet.DamageType == EWarDamage::Fire ? TEXT("fire") : Sheet.DamageType == EWarDamage::Magic ? TEXT("magic") : TEXT("arrow");
+			Arms.Missile = Tables.Kind(Named.IsEmpty() ? FName(Usual) : FName(*Named));
+			Arms.bLeastRange = !Word(TEXT("missile-flight"), TEXT("least-range-units"), Id).IsEmpty();
+		}
+		Arms.bAir = Arms.bFlies || (Arms.Missile && !Arms.Missile->bBursts);
+		Arms.Delay = FCString::Atof(*Word(TEXT("attack-rate"), TEXT("reload-delay"), Id));
+		if (const FWarTable* Contact = FWarCatalog::Get().Table(TEXT("attack-rate"), TEXT("contact")))
+		{
+			if (const double Frames = Contact->At(Id, 2); Frames > 1.0)
+			{
+				Arms.Contact = (Contact->At(Id, 1) - 1.0) / (Frames - 1.0);
+			}
+		}
+		const TArray<TSharedPtr<FJsonValue>>* Rules = nullptr;
+		if (!Sheet.Raw || !Sheet.Raw->TryGetArrayField(TEXT("rules"), Rules))
+		{
+			return Arms;
+		}
+		for (const TSharedPtr<FJsonValue>& Value : *Rules)
+		{
+			const TSharedPtr<FJsonObject> Rule = Value->AsObject();
+			const FString Mechanic = Rule->GetStringField(TEXT("mechanic"));
+			const TSharedPtr<FJsonObject>* Given = nullptr;
+			const TSharedPtr<FJsonObject> Params = Rule->TryGetObjectField(TEXT("params"), Given) ? *Given : MakeShared<FJsonObject>();
+			if (Mechanic == TEXT("damage-multiplier"))
+			{
+				FString Against;
+				double Times = FWarCatalog::Get().Number(TEXT("damage-multiplier"), TEXT("multiplier"));
+				Params->TryGetNumberField(TEXT("multiplier"), Times);
+				if (Params->TryGetStringField(TEXT("vs-tag"), Against) || Params->TryGetStringField(TEXT("vs-race"), Against))
+				{
+					Arms.Bonuses.Emplace(FName(*Against), float(Times));
+				}
+			}
+			else if (Mechanic == TEXT("allowed-targets"))
+			{
+				Params->TryGetBoolField(TEXT("ground"), Arms.bGround);
+				Params->TryGetBoolField(TEXT("air"), Arms.bAir);
+				Params->TryGetBoolField(TEXT("buildings"), Arms.bBuildings);
+			}
+			else if (Mechanic == TEXT("fear-effect"))
+			{
+				FString Effect = TEXT("terror");
+				Params->TryGetStringField(TEXT("effect"), Effect);
+				Arms.Dread = FName(*Effect);
+			}
+			Arms.bIgnoresArmor |= Mechanic == TEXT("ignore-armor");
+			Arms.bResistsMissiles |= Mechanic == TEXT("missile-resistance");
+			Arms.bSplashes |= Mechanic == TEXT("splash-damage");
+		}
+		return Arms;
+	}
+
+	/** The damage before the armor: the type's bonus against this target, and fear. */
+	int32 Raised(const FWarFighter& By, const FWarFighter& Against)
+	{
+		float Times = By.DamageShare;
+		const FWarUnitType* Unit = Against.Sheet && !Against.bBuilding ? static_cast<const FWarUnitType*>(Against.Sheet) : nullptr;
+		for (const TPair<FName, float>& Bonus : By.Arms->Bonuses)
+		{
+			if (Unit ? Unit->Tags.Contains(Bonus.Key) || Unit->Race == Bonus.Key : Bonus.Key == TEXT("building"))
+			{
+				Times *= Bonus.Value;
+				break;
+			}
+		}
+		return FMath::FloorToInt32(By.Damage * Times + UE_KINDA_SMALL_NUMBER);
+	}
+
+	EWarDamage DamageOf(const FWarFighter& By) { return By.Sheet ? By.Sheet->DamageType : EWarDamage::Crushing; }
+}
+
+const FWarArms& FWarArms::Of(const FWarSheet& Sheet)
+{
+	static TMap<FName, TUniquePtr<FWarArms>> Known;
+	TUniquePtr<FWarArms>& Arms = Known.FindOrAdd(Sheet.Id);
+	if (!Arms)
+	{
+		Arms = MakeUnique<FWarArms>(Read(Sheet));
+	}
+	return *Arms;
+}
+
+FWarFighter WarRules::OnPaper(const FWarSheet& Sheet, bool bBuilding)
+{
+	FWarFighter Made;
+	Made.Arms = &FWarArms::Of(Sheet);
+	Made.Sheet = &Sheet;
+	Made.Combat = Sheet.Combat;
+	Made.Damage = Sheet.Damage;
+	Made.Range = Sheet.Range;
+	Made.bBuilding = bBuilding;
+	FMemory::Memcpy(Made.Armor, Sheet.Armor);
+	const TSharedPtr<FJsonObject>* Stats = nullptr;
+	if (!bBuilding)
+	{
+		Made.Speed = static_cast<const FWarUnitType&>(Sheet).Speed;
+	}
+	else if (Sheet.Raw && Sheet.Raw->TryGetObjectField(TEXT("stats"), Stats))
+	{
+		(*Stats)->TryGetNumberField(TEXT("speed"), Made.Speed);
+	}
+	return Made;
+}
+
+int32 WarRules::Through(int32 Damage, int32 Armor)
+{
+	const int32 Percent = FTables::Get().Armor[FMath::Clamp(Armor, 0, 9)];
+	return Percent > 0 ? FMath::Max(Damage * Percent / 100, 1) : 0;
+}
+
+int32 WarRules::MeleeCombat(int32 Combat, bool bShooter)
+{
+	Combat = bShooter ? Combat / 4 : Combat;
+	return Combat > 40 ? 35 + (Combat - 40) / 4 : Combat > 30 ? 30 + (Combat - 30) / 2 : Combat;
+}
+
+EWarBlow WarRules::Blow(const FWarFighter& By, const FWarFighter& Against, int32 Roll)
+{
+	if (By.Arms->bIgnoresArmor)
+	{
+		return EWarBlow::Good;
+	}
+	const int32 Better = MeleeCombat(By.Combat, By.Range > 0) - MeleeCombat(Against.Combat, Against.Range > 0 && !Against.bBuilding);
+	const int32* Odds = FTables::Get().Melee[FMath::Clamp(Better, -20, 20) + 20];
+	return Roll <= Odds[0] ? EWarBlow::Death : Roll <= Odds[1] ? EWarBlow::Critical : Roll <= Odds[2] ? EWarBlow::Good : Roll <= Odds[3] ? EWarBlow::Marginal : EWarBlow::Miss;
+}
+
+int32 WarRules::BlowDamage(const FWarFighter& By, const FWarFighter& Against, EWarBlow How)
+{
+	const int32 Damage = How == EWarBlow::Miss ? 1 : Raised(By, Against) * int32(How) / 2;
+	return By.Arms->bIgnoresArmor ? Damage : Through(Damage, Against.Armor[int32(DamageOf(By))]);
+}
+
+int32 WarRules::ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo)
+{
+	const int32 Combat = (bNextTo ? By.Combat / 2 : By.Combat) - FMath::FloorToInt32(Against.Speed) / 6;
+	return FMath::Clamp(FTables::Get().Shot[FMath::Clamp(Combat, 0, 25)] - FMath::RoundToInt32(By.HitLoss), 1, 99);
+}
+
+int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
+{
+	const FTables& Tables = FTables::Get();
+	const FWarMissileKind& Kind = *By.Arms->Missile;
+	int32 Damage = Raised(By, Against);
+	if (Kind.bHeightDamage)
+	{
+		const int32 High = Above(By, Against);
+		Damage = FMath::FloorToInt32(Damage * (High > 0 ? Tables.Above : High < 0 ? Tables.Below : 1.f) + UE_KINDA_SMALL_NUMBER);
+	}
+	if (By.Arms->bIgnoresArmor)
+	{
+		return Damage;
+	}
+	Damage = Through(Damage, Against.Armor[int32(DamageOf(By))]);
+	const bool bWeapon = DamageOf(By) != EWarDamage::Fire && DamageOf(By) != EWarDamage::Magic;
+	const float Share = Against.bBuilding ? (Kind.bWeakOnBuildings ? Tables.BuildingShare : 1.f) : (bWeapon && Against.Arms && Against.Arms->bResistsMissiles ? Tables.Resist : 1.f);
+	return Damage > 0 ? FMath::Max(FMath::FloorToInt32(Damage * Share), 1) : 0;
+}
+
+int32 WarRules::Above(const FWarFighter& By, const FWarFighter& Against)
+{
+	// Buildings that shoot and fliers do so from one level higher.
+	const int32 Levels = FMath::TruncToInt32((By.Height - Against.Height) / FTables::Get().Level) + (By.bBuilding || (By.Arms && By.Arms->bFlies));
+	return FMath::Sign(Levels);
+}
+
+float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
+{
+	if (By.Range <= 0)
+	{
+		return FTables::Get().MeleeReach;
+	}
+	// The higher place of a tower is in its range already.
+	const int32 High = By.Arms->Missile->bHeightRange && !By.bBuilding && !By.Arms->bFlies ? Above(By, Against) : 0;
+	return FMath::Max(By.Range + 1 + High * FTables::Get().RangeCells, 1.f) * War::Cell;
+}
+
+float WarRules::LeastReach(const FWarFighter& By)
+{
+	const FWarTable* Table = By.Arms->bLeastRange ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
+	return Table ? Table->At(By.Range) * War::Cell : 0.f;
+}
+
+bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)
+{
+	if (By.Damage <= 0 || !By.Arms || By.bCannotShoot || (By.bBuilding && By.Range <= 0))
+	{
+		return false;
+	}
+	return Against.bBuilding ? By.Arms->bBuildings : Against.Arms && Against.Arms->bFlies ? By.Arms->bAir : By.Arms->bGround;
+}
+
+float WarRules::ClipSeconds(float Speed)
+{
+	return FTables::Get().Seconds[FMath::Clamp(FMath::FloorToInt32(Speed + 0.01f), 0, 30)];
+}
+
+float WarRules::BlowSeconds(const FWarFighter& By)
+{
+	return ClipSeconds(By.Speed) + (By.Arms ? By.Arms->Delay : 0.f);
+}
+
+float WarRules::DamagePerSecond(const FWarFighter& By, const FWarFighter& Against)
+{
+	if (!CanStrike(By, Against))
+	{
+		return 0.f;
+	}
+	float Each = 0.f;
+	if (By.Range > 0)
+	{
+		Each = ShotChance(By, Against, false) * 0.01f * ShotDamage(By, Against);
+	}
+	else
+	{
+		for (int32 Roll = 1; Roll <= 100; ++Roll)
+		{
+			Each += BlowDamage(By, Against, Blow(By, Against, Roll)) * 0.01f;
+		}
+	}
+	return Each / BlowSeconds(By);
+}

@@ -9,7 +9,7 @@ SCRIPTS = Path(__file__).resolve().parent
 
 
 class BuildingTests(unittest.TestCase):
-    def run_parser(self, records, production=""):
+    def run_parser(self, records, production="", old_records=()):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / "xcr" / "GameData"
@@ -28,6 +28,8 @@ class BuildingTests(unittest.TestCase):
             for code, name in records.items():
                 record = (code.encode() + b"\0" + name.encode()).ljust(200, b"\0")
                 (data / f"{code}.bui").write_bytes(record)
+            for name, record in dict(old_records).items():
+                (data / name).write_bytes(record)
             result = subprocess.run(
                 [sys.executable, str(SCRIPTS / "parse_buildings.py"), str(root), str(root)],
                 check=True, capture_output=True, text=True,
@@ -64,6 +66,24 @@ class BuildingTests(unittest.TestCase):
         })
         self.assertEqual({code for code, row in buildings.items() if row.get("show_level")},
                          {"BKP0", "BKP2", "BRG0", "BRG1", "BRG2"})
+
+    def test_buildings_in_use_are_read_from_the_old_record_format(self):
+        # The game copies the fields of a 1700-byte record from the same offsets (T240).
+        def old(code, name):
+            record = bytearray((code.encode() + b"\1" + name.encode()).ljust(1700, b"\0"))
+            record[0x2A:0x2C] = (500).to_bytes(2, "little")
+            record[0x3E:0x40] = bytes((2, 2))
+            record[200:] = b"\x64" * 1500
+            return bytes(record)
+        buildings, _ = self.run_parser({"BMSH": "Shrine"}, old_records={
+            "Bwbr.bui": old("BWBR", "Wall of Thorns"), "BMBP.BUI": old("BMBP", "Black Portal"),
+            "Bmcp.bui": old("BMCP", "Circle of Power"), "BZPY.BUI": old("BZPY", "Pyramid (Ruin)"),  # T253
+            "Bash.bui": old("BASH", "Shipyard")})
+        self.assertEqual(set(buildings), {"BMSH", "BWBR", "BMBP", "BMCP", "BZPY"})
+        thorns = buildings["BWBR"]
+        self.assertEqual((thorns["name"], thorns["hits"], thorns["footprint"], len(thorns["raw"])),
+                         ("Wall of Thorns", 500, "2x2", 400))
+        self.assertNotIn("races", thorns)
 
     def test_second_upgrade_parent_is_reported_and_first_is_kept(self):
         buildings, output = self.run_parser(

@@ -1,7 +1,7 @@
 ---
 id: T228
 title: Join the Dwarf Berserker and give him the shared skeleton
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T228-dwarf-berserker-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the joined and rigged Dwarf Berserker (model/assembled and rig/body, both VA01) in the Hub and go on to animation, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -34,7 +34,7 @@ forearm blades in one mesh with one texture set, on the shared humanoid skeleton
 - [x] Bent in five poses (stand, blades raised, slash, crouch, stride) and looked
       at from the front, the side and the game camera.
 - [x] `model/assembled` and `rig/body` in the Hub as review.
-- [ ] Owner accepts them; then mark `blender`.
+- [x] Owner accepts them; then mark `blender`.
 
 ## Implementer report
 

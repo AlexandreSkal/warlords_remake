@@ -1,0 +1,231 @@
+"""In a window-less -game run: drive the screen of the match with real clicks
+and keys through the console command War.Hud, and take pictures of it (T256).
+Started by check_hud.sh. Each step is a word of War.Hud; a number waits frames."""
+import os
+import time
+
+import unreal
+
+OUT = os.environ["HUD_OUT"]
+# The pointer goes to the middle first: at an edge it scrolls the view.
+STEPS = f"""
+move 960 500
+scene 990 -7210
+150
+shot {OUT}/01-start.png
+10
+press 500 250
+move 1000 500
+move 1700 740
+3
+shot {OUT}/02-box.png
+5
+release 1700 740
+15
+key LeftControl+One
+shot {OUT}/03-group.png
+10
+click 260 880
+10
+expect selected 3
+click 40 720
+10
+expect 6 units
+expect ^C
+on dwarven-smith
+10
+expect selected 1 'Dwarven Smith'
+key B
+15
+expect dialog 1
+click 117 425
+10
+expect placing citadel
+click 1400 700 right
+5
+expect placing None
+key B
+5
+key C
+5
+move 1250 420
+10
+shot {OUT}/05-ghost.png
+10
+key R
+move 860 220
+10
+shot {OUT}/06-ghost-bad.png
+10
+click 1250 420 right
+key W
+5
+key T
+5
+spot
+10
+shot {OUT}/06b-tower.png
+10
+expect Tower: click
+click here
+10
+expect Building
+250
+shot {OUT}/06c-site.png
+10
+key Tab
+key Tab
+20
+expect selected 1 'Armory'
+click 771 847
+15
+expect dialog 3
+move 295 510
+5
+shot {OUT}/07-produce.png
+10
+click 295 510
+15
+key LeftControl+I
+10
+shot {OUT}/07b-repeat.png
+10
+key Escape
+5
+click 1250 420 right
+5
+expect status ''
+look runelord
+40
+on runelord
+10
+key S
+10
+expect dialog 4
+shot {OUT}/07c-spells.png
+10
+key Escape
+key J
+10
+expect dialog 5
+shot {OUT}/07d-attitudes.png
+10
+key Escape
+key V
+10
+look mine
+40
+on mine
+15
+expect Gold Mine
+shot {OUT}/08-mine.png
+10
+key Escape
+15
+expect menu 1
+shot {OUT}/09-menu.png
+10
+click 1157 527
+click 960 445
+10
+expect menu 0
+key One
+5
+click 1700 900
+30
+shot {OUT}/10-map-click.png
+10
+click 1760 940 right
+15
+key H
+expect Moving
+key A
+10
+expect Attack:
+shot {OUT}/11-aim.png
+5
+click 960 300
+5
+expect status ''
+lose 2
+30
+shot {OUT}/12-victory.png
+10
+key Enter
+300
+expect selected 0
+key H
+10
+shot {OUT}/13-again.png
+10
+"""
+if os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
+    STEPS = f"""
+move 960 500
+scene 990 -7210
+5
+army {os.environ["HUD_ARMY"]}
+150
+look dwarf-hero
+60
+press 200 60
+move 1900 760
+release 1900 760
+30
+shot {OUT}/army.png
+30
+measure with the screen
+measure with the screen again
+hide
+30
+measure without it
+measure without it again
+"""
+s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+
+
+def world():
+    return next((p.get_world() for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()), None)
+
+
+def tick(_):
+    s["n"] += 1
+    if s["n"] < s["next"]:
+        return
+    if not s["steps"]:
+        print("HUD DONE")
+        unreal.unregister_slate_post_tick_callback(handle)
+        unreal.SystemLibrary.execute_console_command(world(), "quit")
+        return
+    if world() is None:
+        s["next"] = s["n"] + 30
+        return
+    step = s["steps"].pop(0)
+    if step.isdigit():
+        s["next"] = s["n"] + int(step)
+        return
+    if step.startswith("measure "):
+        s["clock"], s["what"], s["next"] = time.perf_counter(), step[8:], s["n"] + 150
+        s["steps"].insert(0, "measured")
+        return
+    if step == "measured":
+        print(f"HUD {(time.perf_counter() - s['clock']) / 150 * 1000:.2f} ms a frame {s['what']}")
+        return
+    if step.startswith("key "):  # a key, or one that is held for another
+        keys = step[4:].split("+")
+        s["steps"][:0] = [f"keydown {k}" for k in keys] + ["2"] + [f"keyup {k}" for k in reversed(keys)] + ["3"]
+        return
+    unreal.SystemLibrary.execute_console_command(world(), "War.Hud " + step)
+    s["next"] = s["n"] + 1
+
+
+def safe_tick(dt):
+    try:
+        tick(dt)
+    except Exception as err:
+        print("HUD FAIL", repr(err))
+        unreal.unregister_slate_post_tick_callback(handle)
+        unreal.SystemLibrary.execute_console_command(None, "quit")
+
+
+handle = unreal.register_slate_post_tick_callback(safe_tick)

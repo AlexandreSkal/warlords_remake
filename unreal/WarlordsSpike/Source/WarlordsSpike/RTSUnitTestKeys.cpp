@@ -4,6 +4,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Game/WarPlayerController.h"
 #include "GameFramework/PlayerController.h"
 #include "RTSCameraComponent.h"
 #include "RTSUnitClips.h"
@@ -104,6 +105,10 @@ bool URTSUnitTestKeys::Advance(FUnit& Unit, float DeltaTime)
 void URTSUnitTestKeys::ReadKeys()
 {
 	const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	if (Player && Player->IsA<AWarPlayerController>())
+	{
+		Player = nullptr; // a match has no test keys
+	}
 	const bool bAttack = Player && Player->WasInputKeyJustPressed(EKeys::One);
 	const bool bDie = Player && Player->WasInputKeyJustPressed(EKeys::Two);
 	if (!bAttack && !bDie)

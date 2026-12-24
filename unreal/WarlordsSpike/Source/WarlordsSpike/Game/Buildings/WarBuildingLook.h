@@ -1,0 +1,37 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "WarBuildingLook.generated.h"
+
+class UStaticMeshComponent;
+struct FWarBuildingPlan;
+
+/** A building without a model yet: a few plain shapes, another outline for each type. It rises with the work. */
+UCLASS()
+class WARLORDSSPIKE_API AWarPlainBuilding : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AWarPlainBuilding();
+	void Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built);
+
+private:
+	/** Its height is the share that stands. */
+	UPROPERTY() TObjectPtr<USceneComponent> Rising;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Coloured;
+	bool bMade = false;
+};
+
+namespace WarBuildingLook
+{
+	/** /Game/Warlords/<Name>/BP_<Name>, as import_building.py makes it, or AWarPlainBuilding. */
+	WARLORDSSPIKE_API UClass* ClassOf(FName Type);
+	/** A plain shape on an actor: only the mouse finds it. Its origin is the middle of its foot. */
+	WARLORDSSPIKE_API UStaticMeshComponent* Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour);
+	/** Invisible walls over the solid cells; units and their paths go round them. */
+	WARLORDSSPIKE_API void Block(AActor& Actor, const FWarBuildingPlan& Plan);
+	/** Takes the walls and the building away and leaves its rubble, which blocks nothing. */
+	WARLORDSSPIKE_API void Fall(AActor& Actor, const FWarBuildingPlan& Plan);
+}

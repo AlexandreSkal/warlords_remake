@@ -1,0 +1,167 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "weather",
+  "name": "Weather",
+  "summary": "Day, night, rain and storms: how they come, what they do to each race and who controls them.",
+  "mechanics": [
+    {
+      "id": "day-night",
+      "name": "Day and night",
+      "group": "Time",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "A match starts by day in fine weather and has no clock: day turns to night only by a spell, a building, a map event or the random weather roll. Night does nothing by itself except through the race effects.",
+        "source": "notes/gameplay.md; 0x4964d0",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "Day and night run in a cycle, 6 minutes each, set per map.",
+        "decided": "T248, 11"
+      },
+      "values": "mechanics/weather-modifier",
+      "links": [
+        "weather/race-effects",
+        "weather/random-weather",
+        "weather/undead-night"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "The stored values still say 8 and 4 minutes. For Dwarves, build the light change and the race table together."
+      }
+    },
+    {
+      "id": "race-effects",
+      "name": "Effect on each race",
+      "group": "Effects",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Units gain or lose Combat by race, once for day or night and once for fine or rain; Combat never falls below 1. Shadows get 5 more at night. A thunderstorm counts as rain. No effect on speed or sight was found.",
+        "source": "0x512a20; notes/gameplay.md",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/weather-modifier",
+      "links": [
+        "weather/day-night",
+        "weather/rain"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "rain",
+      "name": "Rain and storms",
+      "group": "Weather",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Weather is fine, rain or thunderstorm, by day or by night. Rain is drawn light, medium or heavy, but the strength changes nothing in the rules. Whether storm lightning can hurt units was not checked.",
+        "source": "0x496490; 0x512a20",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "Rain falls by day or night and only touches races with a rule for it.",
+        "decided": "T248, 11: after the first playable version"
+      },
+      "values": "mechanics/weather-modifier",
+      "links": [
+        "weather/race-effects",
+        "weather/random-weather"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "random-weather",
+      "name": "Weather that changes by itself",
+      "group": "Weather",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Every 100 seconds without a change the game rolls. With the Random Weather option off, fine day stays; any other weather clears by itself 39% of the time and gets worse 14%. With the option on, it clears 32% and gets worse 18%, and a fine day can turn to rain or to night. So the weather of a spell has no fixed length, although the manual says it lasts a certain time.",
+        "source": "0x4964d0, checked in the machine code",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "weather/rain",
+        "weather/day-night",
+        "weather/weather-spells"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "weather-spells",
+      "name": "Weather spells",
+      "group": "Control",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Sunshine (Healing, 10 mana) stops rain, brings day and heals the caster 50, 75 or 100. Darkstorm (Necromancy, 18) brings night and rain; Change Weather (Nature, 25) lets the caster choose. Light/Darkness (Illusion, 5) swaps day and night. Storm (Ice, 8) brings a thunderstorm. All change the weather for the whole map.",
+        "source": "manual, spell tables; notes/gameplay.md",
+        "certainty": "manual"
+      },
+      "links": [
+        "weather/day-night",
+        "weather/rain"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "weather-buildings",
+      "name": "Buildings that change the weather",
+      "group": "Control",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The Human Cathedral and the High Elf Tower of the Moon research Rites of Dawn, which turns night into day. The level 4 and 5 Undead keeps research Dark Citadel, which turns day into night. The Daemon Lightning Spire controls the weather.",
+        "source": "Building.cfg (PROD, PDKC, BWL0); Help.cfg; Game.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "weather/day-night"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "undead-night",
+      "name": "Undead heal only at night",
+      "group": "Effects",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Undead units, heroes too, do not recover hits by day. The game looks again every 5 seconds. Vampirism still heals them.",
+        "source": "0x512360; Tips.txt for heroes and Vampirism",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "weather/day-night"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

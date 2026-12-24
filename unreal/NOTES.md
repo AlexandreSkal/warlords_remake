@@ -311,7 +311,7 @@ Fixes after the owner's first Play test (2026-12-22,
 ## Still to measure
 
 - 400 animated units FPS.
-- `simulation/` as a UE module.
+- Network traffic of hundreds of units.
 
 ## Tripo Studio MCP (2026-12-22)
 
@@ -682,3 +682,21 @@ default), RX 9060 XT, 120 units, some load from other programs:
 - Never put `sg.*` in `LOOK_CVARS`: the engine saves it for every later run.
 - Tried without gain: larger Nanite buffers, HZB off, receiver mask off,
   `MaxPixelsPerEdge` 1.5 (yellow dots in the leaves).
+
+## Battle timing (T260)
+
+`scripts/time_battle.sh <out-dir> [units a side ...]` (default 50 100 200 400)
+plays the real match without a window on `L_TerrainLook`: two armies of
+`warlords.Battle` meet and fight, with the match screen, while the engine's CSV
+profiler records every frame. It prints mean and 95th-percentile milliseconds
+for frame, game thread, render thread and GPU, and the heaviest game-thread
+parts. `LOOK_WIDTH` is the ground seen in cm (6000), `LOOK_CVARS` adds console
+variables, `LOOK_PLACE` moves the battle. Close other editors first: a second
+one changes the numbers by 3 ms.
+
+On 2026-12-24 (Ryzen 9 5900XT, RX 9060 XT, 1080p, machine shared): 400 units
+11 to 15 ms a frame while walking, 800 units 18 ms, 1,600 units 32 ms. The
+game thread is the limit, mostly the Character Movement Component; the GPU
+stays near 12 ms. Spawning costs 0.3 to 0.6 ms a unit. The full reading, the
+faults found and the order of work are in
+`content/knowledge/unreal-engine-dossier.md`.

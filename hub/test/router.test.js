@@ -58,16 +58,17 @@ const paths = {
   '/world/neutral/objects/mine': 'neutral',
   '/systems': 'legacy-systems',
   '/systems/combat': 'legacy-systems',
-  '/mechanics': 'mechanics',
-  '/mechanics/economy': 'mechanic',
-  '/mechanics/combat': 'mechanic',
-  '/mechanics/progression': 'mechanic',
+  '/game/mechanics': 'mechanics-map',
+  '/mechanics': 'legacy-systems',
+  '/mechanics/economy': 'legacy-systems',
+  '/mechanics/combat': 'legacy-systems',
+  '/mechanics/progression': 'legacy-systems',
   '/mechanics/morale-aura': 'mechanic-entry',
   '/mechanics/ai/extra': 'missing',
   '/attributes/command-skill': 'attribute',
   '/attributes/Bad': 'missing',
   '/balance': 'balance',
-  '/attributes': 'attributes',
+  '/attributes': 'legacy-attributes',
   '/production': 'production',
   '/production/tasks': 'tasks',
   '/production/tasks/T101': 'tasks',
@@ -106,7 +107,7 @@ test('route parameters preserve IDs and the reference index', () => {
 
 test('every page route has a default renderer and legacy redirects declare their destination', async () => {
   const legacy = new Set(['design', 'legacy-races', 'legacy-race', 'legacy-unit', 'levels',
-    'models', 'knowledge', 'legacy-tasks', 'production', 'legacy-systems']);
+    'models', 'knowledge', 'legacy-tasks', 'production', 'legacy-systems', 'legacy-attributes']);
   for (const [id, , redirect] of routes) {
     assert.equal(typeof redirect === 'function', legacy.has(id), id);
     if (redirect) continue;

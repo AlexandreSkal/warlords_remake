@@ -32,5 +32,11 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "missile-resistance",
+      "note": "WBC2 program (T250)."
+    }
+  ],
   "notes": "WBC2 baseline from AUCX (game record; manual for view, build time and army points). Manual: Resistant to missiles."
 }

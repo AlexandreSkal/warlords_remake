@@ -32,24 +32,27 @@ one. Daemons have no style yet, so the options also propose their look.
 
 ## Implementer report
 
-- **No picture exists yet.** Option A was asked once on 2026-12-24 at 10:53;
-  Codex refused it (429, image limit), open again at 19:02:40 the same day.
-  B and C were not sent: the limit is of the account. Canva has no credits
-  (T226); the Blender image tool costs money and Blender was closed.
-- Done: the prompts, in `art/concepts/daemons/daemon/`. `option-prompt.txt`
-  holds the rules of all three; `@OPTION@` is replaced by `option-<x>.txt`.
+- Prompts rewritten for the fixed roles of T233: `wbc2-details.md` (parts of the
+  original), `sheet-prompt.txt`, `in-game-prompt.txt` and `option-<x>.txt` in
+  `art/concepts/daemons/daemon/`. The ideas of the old rule were dropped.
+- The owner asked for Nano Banana (2026-12-24): drawn with Antigravity.
 
-| Slot | Title for the Hub | Idea |
+| Slot | Title | State |
 |---|---|---|
-| `option-a` | Asa Pintada | Closest to WBC2: oxblood hide, no horns, bat wings with a broad blue band of war paint, blue kilt, brass mask on the belt, whip with a hooked blade |
-| `option-b` | Ceifador Pálido | Lean, ash grey, long horns swept back, black vulture wings, long blue mantle, war scythe |
-| `option-c` | Grilhão Partido | Heaviest: charcoal hide, ram's horns, short thick wings, iron collar and broken chains, blue sash and kilt, cleaver sword |
+| `option-a` | Fiel: Asa Pintada (VA01) | `sheet.png` in the Hub, `soft_fail`; no battle |
+| `option-b` | Nosso estilo | nothing yet |
+| `option-c` | Moderna: Corrente Negra (VC01) | `sheet.png` in the Hub, `soft_fail`; no battle |
+
+- **Blocked again**: Antigravity answered 429 at about 12:45, "quota will reset
+  after 166h", so 2026-12-31. Its image quota is separate from the one
+  `agy usage` shows (48 % left). It redraws by itself: two requests made four
+  pictures. The prompts now ask for one only. Codex is back at 19:02.
 
 ### Look proposed for the race (no `style.json` yet)
 
 - An old people of the deep hot places, seen as living animals, not spirits.
   Scorched leather, black hammered iron, dull brass, bone, smoke-stained cloth.
-- The Daemon is 2.60 m to the top of the skull, about 7.5 heads tall: rhinoceros
+- (A keeps the bright red of WBC2; this look is for B.) The Daemon is 2.60 m to the top of the skull, about 7.5 heads tall: rhinoceros
   hide, back muscles that could carry wings, legs with the knees forward.
 - Team blue #2F5FA8 in big areas seen from above; leather #4A3226, iron
   #2E2C2B, brass #7A6233, bone #CDBF9F, soot #1F1B19.
@@ -63,18 +66,19 @@ one. Daemons have no style yet, so the options also propose their look.
 
 ### Next
 
-0. **First rewrite the prompts** (T233, owner, 2026-12-24): they follow the old
-   rule, three different ideas and WBC2 only as role and outline. Make
-   `art/concepts/daemons/aade/wbc2-details.md` and the options Fiel, Nosso estilo
-   and Moderna ("The three options" in `art/pipeline/README.md`). The ideas and
-   titles of B and C above no longer apply.
-1. For each option, in its own scratch folder: `infantry.png` (Dwarf Infantry
-   `concept/character` v006 front), `lord.png` (Dwarf Lord v002 front),
-   `wbc2.png` (reference sheet `common/daemon.png`), `battle.png` (Dwarf
-   Berserker v002 `in-game.png`) and `prompt.txt`, then
-   `codex exec --skip-git-repo-check -s workspace-write -i infantry.png -i lord.png -i wbc2.png -i battle.png -- - < prompt.txt`
-2. Review each picture, add it with prompt, provider and verdict, title the
-   slots, merge as review and stop.
+1. With Codex after 19:02. In a scratch folder: `portrait.png` and `frames.png`
+   (left and right part of the reference sheet `common/daemon.png`, enlarged),
+   `infantry.png` (Dwarf Infantry v006 front), `battle.png` (Minotaur
+   `option-b` v001 `in-game.png`). Fill `@D@`, `@OPTION@` and `@WEAPON@`, and
+   leave out the sentence about the image-generator subagent.
+2. Sheet of B, then the battle of A, B and C, each with its own sheet.
+   `add --version v001` puts the battle beside the sheet. If the limit allows,
+   redo the sheets of A and C as v002 with the faults in their verdicts fixed.
+3. Check against `wbc2-details.md`, merge as review and stop.
+
+Since T239 the design of A to follow is VA02 (`option-a` v002, bigger wings, approved; VA03 is the same with a battle montage): use its
+sheet for the battle of A, and redo A from it, not from v001. In `sheet-prompt.txt`
+leave out "narrow enough for three views to fit" for A: the wings need a wide picture.
 
 ## Review
 

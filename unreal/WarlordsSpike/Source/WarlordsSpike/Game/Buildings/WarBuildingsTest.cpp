@@ -1,0 +1,628 @@
+#include "Game/Buildings/WarBuildingsTest.h"
+
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingLook.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Tests/WarTestWorld.h"
+#include "Game/WarCatalog.h"
+#include "NavMesh/RecastNavMesh.h"
+#include "RTSBuilding.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+namespace
+{
+	/** A test world where both sides can pay for what they want. */
+	struct FTown : FWarTestWorld
+	{
+		UWarBuildings* Buildings = World->GetSubsystem<UWarBuildings>();
+		TArray<FString> Told;
+
+		FTown()
+		{
+			Match->Side(1)->Stock = Match->Side(2)->Stock = {1000, 1000, 1000, 1000};
+			Buildings->OnTold.AddLambda([this](int32, const FString& Text) { Told.Add(Text); });
+		}
+
+		UWarBuilding* Building(FName Type, float X, float Y, int32 Side = 1, bool bFinished = true)
+		{
+			return Buildings->SpawnBuilding(Type, Side, FVector(X, Y, 0.f), 0, bFinished);
+		}
+
+		FString Do(FName Verb, UWarBody* Subject, FName What = NAME_None, int32 Number = 0, const FVector& Place = FVector::ZeroVector, int32 Side = 1)
+		{
+			FWarCommand Command;
+			Command.Verb = Verb;
+			Command.Subject = Subject;
+			Command.What = What;
+			Command.Number = Number;
+			Command.Place = Place;
+			return Match->Command(Side, Command);
+		}
+
+		FString Place(FName Type, const TArray<UWarUnit*>& Units, float X, float Y)
+		{
+			FWarCommand Command;
+			Command.Verb = TEXT("place");
+			Command.What = Type;
+			Command.Units = TArray<TObjectPtr<UWarBody>>(Units);
+			Command.Place = FVector(X, Y, 0.f);
+			return Match->Command(1, Command);
+		}
+
+		UWarBuilding* Find(FName Type, int32 Side = 1) const
+		{
+			for (UWarBody* Body : Match->Bodies())
+			{
+				if (Body->Type == Type && Body->GetSide() == Side && Body->IsAlive() && Body->IsA<UWarBuilding>())
+				{
+					return Cast<UWarBuilding>(Body);
+				}
+			}
+			return nullptr;
+		}
+
+		TArray<UWarUnit*> Units(FName Type, int32 Side = 1) const
+		{
+			TArray<UWarUnit*> Found;
+			for (UWarBody* Body : Match->Bodies())
+			{
+				if (Body->Type == Type && Body->GetSide() == Side && Body->IsAlive() && Body->IsA<UWarUnit>())
+				{
+					Found.Add(Cast<UWarUnit>(Body));
+				}
+			}
+			return Found;
+		}
+
+		FWarCost& Stock(int32 Side = 1) { return Match->Side(Side)->Stock; }
+	};
+
+	void Block(UWorld& World, const FVector& Middle, const FVector& Size)
+	{
+		AStaticMeshActor* Made = World.SpawnActor<AStaticMeshActor>(Middle, FRotator::ZeroRotator);
+		Made->SetMobility(EComponentMobility::Movable);
+		Made->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
+		Made->SetActorScale3D(Size / 100.f);
+	}
+}
+
+WAR_TEST(FWarPlanTest, "Buildings.Plan")
+bool FWarPlanTest::RunTest(const FString&)
+{
+	const FWarBuildingPlan& Citadel = FWarBuildingPlan::Of(TEXT("citadel"));
+	if (!TestEqual(TEXT("the Citadel has five levels"), Citadel.Levels.Num(), 5))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the fifth: 1000 gold and 500 of each other in 120 s, 900 hits"), Citadel.At(5).Cost == FWarCost{1000, 500, 500, 500} && Citadel.At(5).Seconds == 120.f && Citadel.At(5).Hits == 900);
+	TestTrue(TEXT("it is a base, 8 x 8 cells of which 60 are solid"), Citadel.bBase && Citadel.Size == FIntPoint(8, 8) && Citadel.Cells.Num() == 60);
+	double Area = 0.0;
+	for (const FBox2D& Each : Citadel.Blocks)
+	{
+		Area += Each.GetArea();
+	}
+	TestEqual(TEXT("its blocks cover the solid cells"), Area, 60 * 200.0 * 200.0);
+	const FWarBuildingPlan& Armory = FWarBuildingPlan::Of(TEXT("armory"));
+	TestTrue(TEXT("one level, 600 hits"), Armory.Levels.Num() == 1 && Armory.At(1).Hits == 600 && Armory.At(1).BaseLevel == 1 && !Armory.bBase);
+	const FWarOffer* Infantry = Armory.Training(TEXT("dwarf-infantry"));
+	TestTrue(TEXT("Infantry from the Armory: 50 gold 50 metal, 30 s, a Foundry"), Infantry && Infantry->Cost == FWarCost{50, 50, 0, 0} && Infantry->Seconds == 30.f && Infantry->Requires == TArray<FName>{TEXT("foundry")});
+	TestTrue(TEXT("the Hero builds no tower"), !FWarBuildingPlan::Of(TEXT("tower")).bHeroBuilds && Armory.bHeroBuilds);
+	TestTrue(TEXT("one titan a match"), Citadel.Training(TEXT("titan-dwarf")) && Citadel.Training(TEXT("titan-dwarf"))->Most == 1);
+	return true;
+}
+
+WAR_TEST(FWarPlaceTest, "Buildings.Place")
+bool FWarPlaceTest::RunTest(const FString&)
+{
+	FTown Town;
+	const UWarBuildings& Rules = *Town.Buildings;
+	TestTrue(TEXT("an even side snaps to a corner of the cells"), Rules.Snap(TEXT("citadel"), FVector(90.f, 1130.f, 0.f), 0).Equals(FVector(0.f, 1200.f, 0.f), 1.f));
+	TestTrue(TEXT("an odd one to the middle of a cell; turning swaps them"), Rules.Snap(TEXT("foundry"), FVector(90.f, 90.f, 0.f), 0).Equals(FVector(0.f, 100.f, 0.f), 1.f)
+		&& Rules.Snap(TEXT("foundry"), FVector(90.f, 90.f, 0.f), 1).Equals(FVector(100.f, 0.f, 0.f), 1.f));
+
+	const auto Why = [&](FName Type, float X, float Y) { return Rules.WhyNotPlace(1, Type, FVector(X, Y, 0.f), 0); };
+	TestEqual(TEXT("a Citadel on open ground"), Why(TEXT("citadel"), 0.f, 0.f), FString());
+	TestTrue(TEXT("an Armory needs a Citadel"), Why(TEXT("armory"), 0.f, 0.f).Contains(TEXT("Citadel")));
+	Town.Stock().Stone = 60;
+	TestTrue(TEXT("says what is missing"), Why(TEXT("citadel"), 0.f, 0.f).Contains(TEXT("40 stone")));
+	Town.Stock().Stone = 1000;
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	TestEqual(TEXT("with one it may"), Why(TEXT("armory"), 2000.f, 0.f), FString());
+	TestTrue(TEXT("the Workshop needs level 2"), Why(TEXT("workshop"), 2000.f, 0.f).Contains(TEXT("level 2 Citadel")));
+	TestTrue(TEXT("not on another building"), Why(TEXT("armory"), 1200.f, 0.f).Contains(TEXT("way")));
+	TestEqual(TEXT("wall to wall, no margin"), Why(TEXT("armory"), 1400.f, 0.f), FString());
+	Citadel->Built = 0.5f;
+	TestFalse(TEXT("an unfinished Citadel opens nothing"), Rules.WhyNotBuild(1, TEXT("armory")).IsEmpty());
+	Citadel->Built = 1.f;
+
+	Town.Unit(TEXT("griffon"), 2, 3000.f, 0.f);
+	TestFalse(TEXT("not on a unit"), Why(TEXT("armory"), 3000.f, 0.f).IsEmpty());
+	Town.Unit(TEXT("dwarven-smith"), 1, 0.f, 3000.f);
+	TestEqual(TEXT("its own builder steps aside"), Why(TEXT("armory"), 0.f, 3000.f), FString());
+	Block(*Town.World, FVector(-3000.f, 300.f, 0.f), FVector(400.f, 400.f, 400.f));
+	TestTrue(TEXT("not on a step in the ground"), Why(TEXT("armory"), -3000.f, 0.f).Contains(TEXT("level")));
+	TestTrue(TEXT("one cell from the edge of the map"), Why(TEXT("armory"), 19400.f, 5000.f).Contains(TEXT("map")) && Why(TEXT("armory"), 19200.f, 5000.f).IsEmpty());
+	TestFalse(TEXT("nobody knows it"), Why(TEXT("pyramid"), 5000.f, 5000.f).IsEmpty());
+	return true;
+}
+
+WAR_TEST(FWarBuildTest, "Buildings.Build")
+bool FWarBuildTest::RunTest(const FString&)
+{
+	FTown Town;
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+	UWarUnit* Soldier = Town.Unit(TEXT("dwarf-infantry"), 1, 0.f, 500.f);
+	TestFalse(TEXT("a soldier builds nothing"), Town.Place(TEXT("citadel"), {Soldier}, 3000.f, 0.f).IsEmpty());
+	TestEqual(TEXT("the Smith goes"), Town.Place(TEXT("citadel"), {Soldier, Smith}, 3000.f, 0.f), FString());
+	Town.Run(1.f);
+	TestTrue(TEXT("nothing is paid or built on the way"), Town.Stock().Gold == 1000 && !Town.Find(TEXT("citadel")));
+	UWarBuilding* Site = nullptr;
+	TestTrue(TEXT("he arrives"), Town.Until([&] { Site = Town.Find(TEXT("citadel")); return Site != nullptr; }, 20.f) > 0.f);
+	if (!Site)
+	{
+		return false;
+	}
+	TestTrue(TEXT("and pays 100 gold and 100 stone"), Town.Stock() == FWarCost{900, 1000, 1000, 900});
+	TestTrue(TEXT("he works inside, out of reach"), Smith->Inside() == Site && !Smith->IsOnMap() && Site->Builder == Smith && Smith->GetOwner()->IsHidden());
+	Smith->Hurt(1000.f, nullptr);
+	TestTrue(TEXT("safe there"), Smith->IsAlive());
+	TestTrue(TEXT("a site begins with 1 hit"), Site->Hits < 5.f);
+	UWarUnit* Second = Town.Unit(TEXT("dwarven-smith"), 1, 2000.f, 0.f);
+	Town.Match->Click(1, {Second}, Site, Site->Place(), false);
+	TestFalse(TEXT("one builder a site"), Second->Doing(EWarOrder::Build));
+
+	// 60 s of the sheet; Building 13 saves 30%.
+	Town.Until([&] { return Site->Built >= 0.26f; }, 20.f);
+	TestTrue(FString::Printf(TEXT("131 hits at 26%%: %.1f"), Site->Hits), FMath::Abs(Site->Hits - 131.f) < 2.f);
+	const float Rest = Town.Until([&] { return Site->IsFinished(); }, 60.f);
+	TestTrue(FString::Printf(TEXT("the other 74%% of 42 s: %.2f"), Rest), FMath::Abs(Rest - 31.08f) < 0.3f);
+	Town.Run(0.1f);
+	TestEqual(TEXT("whole"), Site->Hits, 500.f);
+	TestTrue(TEXT("he steps out beside it"), Smith->IsOnMap() && !Smith->GetOwner()->IsHidden() && !Smith->Now() && Site->DistanceTo(Smith->Place()) > 20.f && Site->DistanceTo(Smith->Place()) < 400.f);
+	Town.Run(1.f);
+	TestTrue(TEXT("on the ground"), Smith->Place().Z > 0.f && Smith->Place().Z < 200.f);
+
+	UWarUnit* Hero = Town.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	TestTrue(TEXT("the Hero builds, but no tower"), Town.Buildings->CanBuild(*Hero, TEXT("citadel")) && !Town.Buildings->CanBuild(*Hero, TEXT("tower")) && Town.Buildings->CanBuild(*Smith, TEXT("tower")));
+	TestEqual(TEXT("in the time of the sheet"), Town.Buildings->BuildSeconds(*Hero, TEXT("citadel")), 60.f);
+	return true;
+}
+
+WAR_TEST(FWarArrivalTest, "Buildings.Arrival")
+bool FWarArrivalTest::RunTest(const FString&)
+{
+	FTown Town;
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+	TestEqual(TEXT("sent"), Town.Place(TEXT("citadel"), {Smith}, 3000.f, 0.f), FString());
+	Town.Run(0.5f);
+	Town.Building(TEXT("citadel"), 3000.f, 400.f, 2);
+	Town.Until([&] { return !Smith->Now(); }, 30.f);
+	TestTrue(TEXT("the spot was taken: nothing built, nothing paid, the player hears why"), !Town.Find(TEXT("citadel")) && Town.Stock().Gold == 1000 && Town.Told.Num() == 1);
+
+	Town.Place(TEXT("citadel"), {Smith}, 0.f, 4000.f);
+	Town.Stock().Gold = 0;
+	Town.Until([&] { return !Smith->Now(); }, 30.f);
+	TestTrue(TEXT("nor without the price"), !Town.Find(TEXT("citadel")) && Town.Told.Num() == 2 && Town.Told.Last().Contains(TEXT("gold")));
+	return true;
+}
+
+WAR_TEST(FWarSiteTest, "Buildings.Site")
+bool FWarSiteTest::RunTest(const FString&)
+{
+	FTown Town;
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+	UWarBuilding* Site = Town.Building(TEXT("citadel"), 1500.f, 0.f, 1, false);
+	Town.Run(3.f);
+	TestTrue(TEXT("a site nobody began waits"), Site->IsAlive());
+	Town.Match->Click(1, {Smith}, Site, Site->Place(), false);
+	TestTrue(TEXT("a right click sends a builder to it"), Smith->Doing(EWarOrder::Build));
+	Town.Until([&] { return Site->Built >= 0.5f; }, 60.f);
+	TestEqual(TEXT("at no cost"), Town.Stock().Gold, 1000);
+	TestEqual(TEXT("put out"), Town.Do(TEXT("leave"), Site), FString());
+	const float Hits = Site->Hits;
+	Town.Run(5.f);
+	TestTrue(TEXT("he is out"), Smith->IsOnMap() && !Site->Builder);
+	TestTrue(FString::Printf(TEXT("the empty site loses 1 hit a second and keeps its share: %.1f"), Hits - Site->Hits), FMath::Abs(Hits - Site->Hits - 5.f) < 0.3f && FMath::Abs(Site->Built - 0.5f) < 0.01f);
+
+	UWarUnit* Hero = Town.Unit(TEXT("dwarf-hero"), 1, 500.f, 500.f);
+	Town.Match->Click(1, {Hero}, Site, Site->Place(), false);
+	Town.Until([&] { return Site->Builder == Hero; }, 20.f);
+	const float Rest = Town.Until([&] { return Site->IsFinished(); }, 60.f);
+	TestTrue(FString::Printf(TEXT("the Hero does the other half in 30 s: %.2f"), Rest), FMath::Abs(Rest - 30.f) < 0.5f);
+	TestTrue(FString::Printf(TEXT("the lost hits stay lost: %.1f"), Site->Hits), Site->Hits < 498.f && Site->Hits > 480.f);
+
+	// Another order takes the builder out early.
+	UWarBuilding* Next = Town.Building(TEXT("armory"), 1500.f, 3000.f, 1, false);
+	Town.Match->Click(1, {Smith}, Next, Next->Place(), false);
+	Town.Until([&] { return Next->Built > 0.1f; }, 60.f);
+	FWarOrder Move;
+	Move.Place = FVector(0.f, 3000.f, 0.f);
+	Town.Match->Order(1, {Smith}, Move, false);
+	Town.Run(2.f);
+	TestTrue(TEXT("he walks away"), Smith->IsOnMap() && !Next->Builder && Next->DistanceTo(Smith->Place()) > 100.f);
+
+	// The site falls: he comes out alive.
+	Town.Match->Click(1, {Smith}, Next, Next->Place(), false);
+	Town.Until([&] { return Next->Builder == Smith; }, 60.f);
+	Next->Hurt(10000.f, nullptr);
+	Town.Run(0.2f);
+	TestTrue(TEXT("alive when the site falls"), Smith->IsAlive() && Smith->IsOnMap() && Smith->Hits == 50.f);
+	return true;
+}
+
+WAR_TEST(FWarTrainTest, "Buildings.Train")
+bool FWarTrainTest::RunTest(const FString&)
+{
+	FTown Town;
+	Town.Building(TEXT("citadel"), 0.f, 0.f);
+	UWarBuilding* Armory = Town.Building(TEXT("armory"), 3000.f, 0.f);
+	Town.Run(0.1f);
+	const UWarBuildings& Rules = *Town.Buildings;
+	TestTrue(TEXT("Infantry needs a Foundry"), Rules.WhyNotTrain(*Armory, TEXT("dwarf-infantry")).Contains(TEXT("Foundry")));
+	TestTrue(TEXT("the Crossbow a Workshop"), Rules.WhyNotTrain(*Armory, TEXT("dwarf-crossbow")).Contains(TEXT("Workshop")));
+	TestFalse(TEXT("no Smith here"), Rules.WhyNotTrain(*Armory, TEXT("dwarven-smith")).IsEmpty());
+	TestFalse(TEXT("the enemy commands it not"), Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"), 0, FVector::ZeroVector, 2).IsEmpty());
+
+	TestEqual(TEXT("a Runner"), Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner")), FString());
+	TestEqual(TEXT("paid when queued"), Town.Stock().Gold, 960);
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"));
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"));
+	const float First = Town.Until([&] { return Town.Units(TEXT("dwarf-runner")).Num() == 1; }, 40.f);
+	TestTrue(FString::Printf(TEXT("in 25 s: %.2f"), First), FMath::Abs(First - 25.f) < 0.2f);
+	if (First < 0.f)
+	{
+		return false;
+	}
+	UWarUnit* Runner = Town.Units(TEXT("dwarf-runner"))[0];
+	TestTrue(TEXT("beside the building"), Armory->DistanceTo(Runner->Place()) > 20.f && Armory->DistanceTo(Runner->Place()) < 400.f);
+	TestTrue(TEXT("one is in work, one waits"), Armory->Queue.Num() == 2);
+
+	Town.Run(10.f);
+	TestEqual(TEXT("the one in work can be taken out"), Town.Do(TEXT("cancel"), Armory, NAME_None, 0), FString());
+	TestEqual(TEXT("its whole price comes back"), Town.Stock().Gold, 920);
+	TestEqual(TEXT("where new ones go"), Town.Do(TEXT("rally"), Armory, NAME_None, 0, FVector(5000.f, 1000.f, 0.f)), FString());
+	const float Second = Town.Until([&] { return Town.Units(TEXT("dwarf-runner")).Num() == 2; }, 40.f);
+	TestTrue(FString::Printf(TEXT("the next starts from nothing: %.2f"), Second), FMath::Abs(Second - 25.f) < 0.2f);
+	Town.Run(8.f);
+	TestTrue(TEXT("and walks to the flag"), FVector::Dist2D(Town.Units(TEXT("dwarf-runner")).Last()->Place(), FVector(5000.f, 1000.f, 0.f)) < 100.f);
+
+	UWarBuilding* Foundry = Town.Building(TEXT("foundry"), 0.f, 3000.f);
+	TestEqual(TEXT("now Infantry"), Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner")) + Town.Do(TEXT("train"), Armory, TEXT("dwarf-infantry")) + Town.Do(TEXT("train"), Foundry, TEXT("dwarven-smith")), FString());
+	Town.Run(0.1f);
+	const int32 Metal = Town.Stock().Metal;
+	Foundry->Hurt(10000.f, nullptr);
+	Town.Until([&] { return Armory->Queue.IsEmpty(); }, 40.f);
+	TestTrue(TEXT("a lost Foundry drops the Infantry that waited, and pays it back"), Town.Units(TEXT("dwarf-infantry")).IsEmpty() && Town.Stock().Metal == Metal + 50);
+	TestTrue(TEXT("the queue of the lost building is lost"), Foundry->Queue.IsEmpty() && Town.Units(TEXT("dwarven-smith")).IsEmpty());
+
+	UWarBuilding* Site = Town.Building(TEXT("armory"), 3000.f, 3000.f, 1, false);
+	TestEqual(TEXT("a site takes orders"), Town.Do(TEXT("train"), Site, TEXT("dwarf-runner")), FString());
+	Town.Run(30.f);
+	TestTrue(TEXT("but does not work"), Site->Queue.Num() == 1 && Site->Queue[0].Done == 0.f);
+	Town.Stock().Gold = 39;
+	TestTrue(TEXT("a Runner costs 40"), Rules.WhyNotTrain(*Armory, TEXT("dwarf-runner")).Contains(TEXT("1 gold")));
+	return true;
+}
+
+WAR_TEST(FWarRepeatTest, "Buildings.Repeat")
+bool FWarRepeatTest::RunTest(const FString&)
+{
+	FTown Town;
+	Town.Building(TEXT("citadel"), 0.f, 0.f);
+	Town.Building(TEXT("foundry"), 0.f, 3000.f);
+	UWarBuilding* Armory = Town.Building(TEXT("armory"), 3000.f, 0.f);
+	TArray<FName> Came;
+	Town.Match->OnAdded.AddLambda([&](UWarBody& Body) { Came.Add(Body.Type); });
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"), 1);
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-infantry"), 1);
+	TestTrue(TEXT("a mark costs nothing"), Town.Stock().Gold == 1000 && Armory->Repeats.Num() == 2);
+	Town.Run(0.1f);
+	TestEqual(TEXT("the one that starts is paid"), Town.Stock().Gold, 960);
+	Town.Until([&] { return Came.Num() == 4; }, 130.f);
+	TestTrue(TEXT("in turn"), Came == TArray<FName>{TEXT("dwarf-runner"), TEXT("dwarf-infantry"), TEXT("dwarf-runner"), TEXT("dwarf-infantry")});
+	Town.Run(0.1f); // the fifth begins
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-infantry"), 1);
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"), 1);
+	Town.Run(60.f);
+	TestTrue(TEXT("marks taken off: the one in work comes, no more"), Came.Num() == 5 && Armory->Queue.IsEmpty());
+	Town.Stock().Gold = 10;
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"), 1);
+	Town.Run(1.f);
+	TestTrue(TEXT("waits for the price"), Armory->Queue.IsEmpty());
+	Town.Stock().Gold = 40;
+	Town.Run(0.1f);
+	TestTrue(TEXT("and goes on by itself"), Armory->Queue.Num() == 1 && Town.Stock().Gold == 0);
+	return true;
+}
+
+WAR_TEST(FWarLevelsTest, "Buildings.Levels")
+bool FWarLevelsTest::RunTest(const FString&)
+{
+	FTown Town;
+	UWarBuildings& Rules = *Town.Buildings;
+	TestEqual(TEXT("no base"), Rules.BaseLevel(1), 0);
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	TestEqual(TEXT("level 1"), Rules.BaseLevel(1), 1);
+	TestEqual(TEXT("the next"), Town.Do(TEXT("upgrade"), Citadel), FString());
+	TestTrue(TEXT("300 gold and 100 stone"), Town.Stock() == FWarCost{700, 1000, 1000, 900});
+	TestFalse(TEXT("one level at a time"), Rules.WhyNotUpgrade(*Citadel).IsEmpty());
+	const float Time = Town.Until([&] { return Citadel->Level == 2; }, 70.f);
+	TestTrue(FString::Printf(TEXT("in 60 s: %.2f"), Time), FMath::Abs(Time - 60.f) < 0.2f);
+	TestTrue(TEXT("600 hits"), Citadel->Hits == 600.f && Citadel->MaxHits == 600.f && Rules.BaseLevel(1) == 2);
+	TestEqual(TEXT("opens the Workshop"), Rules.WhyNotBuild(1, TEXT("workshop")), FString());
+	UWarBuilding* Armory = Town.Building(TEXT("armory"), 3000.f, 0.f);
+	TestFalse(TEXT("an Armory has one level"), Rules.WhyNotUpgrade(*Armory).IsEmpty());
+	Town.Building(TEXT("workshop"), 3000.f, 3000.f);
+	TestEqual(TEXT("and with it the Crossbow"), Rules.WhyNotTrain(*Armory, TEXT("dwarf-crossbow")), FString());
+	Citadel->Level = 5;
+	TestTrue(TEXT("nothing above 5"), !Rules.WhyNotUpgrade(*Citadel).IsEmpty());
+
+	Town.Stock() = {5000, 5000, 5000, 5000};
+	Town.Run(0.1f);
+	TestEqual(TEXT("a titan"), Rules.WhyNotTrain(*Citadel, TEXT("titan-dwarf")), FString());
+	Town.Do(TEXT("train"), Citadel, TEXT("titan-dwarf"));
+	TestFalse(TEXT("only one"), Rules.WhyNotTrain(*Citadel, TEXT("titan-dwarf")).IsEmpty());
+	return true;
+}
+
+WAR_TEST(FWarResearchTest, "Buildings.Research")
+bool FWarResearchTest::RunTest(const FString&)
+{
+	FTown Town;
+	UWarBuildings& Rules = *Town.Buildings;
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	UWarUnit* Runner = Town.Unit(TEXT("dwarf-runner"), 1, 2000.f, 0.f);
+	TestTrue(TEXT("the second needs the first"), Rules.WhyNotResearch(*Citadel, TEXT("royal-messenger")).Contains(TEXT("Palace Messenger")));
+	TestEqual(TEXT("the first"), Town.Do(TEXT("research"), Citadel, TEXT("palace-messenger")), FString());
+	TestEqual(TEXT("120 gold"), Town.Stock().Gold, 880);
+	UWarBuilding* Other = Town.Building(TEXT("citadel"), 0.f, 4000.f);
+	TestFalse(TEXT("once a side"), Rules.WhyNotResearch(*Other, TEXT("palace-messenger")).IsEmpty());
+	Town.Run(59.f);
+	TestTrue(TEXT("60 s"), Town.Match->Side(1)->Known.IsEmpty());
+	Town.Run(1.2f);
+	TestTrue(TEXT("known"), Town.Match->Side(1)->Known.Contains(TEXT("palace-messenger")));
+	TestEqual(TEXT("speed 8 and 3"), Runner->Speed(), WarPace(11.f));
+	TestEqual(TEXT("and those that come later"), Town.Unit(TEXT("dwarf-runner"), 1, 2000.f, 500.f)->Speed(), WarPace(11.f));
+	TestEqual(TEXT("not the enemy"), Town.Unit(TEXT("dwarf-runner"), 2, 2000.f, 900.f)->Speed(), WarPace(8.f));
+	TestTrue(TEXT("Royal Messenger needs level 3"), Rules.WhyNotResearch(*Citadel, TEXT("royal-messenger")).Contains(TEXT("level 3 Citadel")));
+
+	UWarUnit* Infantry = Town.Unit(TEXT("dwarf-infantry"), 1, 3000.f, 0.f);
+	UWarUnit* Crossbow = Town.Unit(TEXT("dwarf-crossbow"), 1, 3000.f, 500.f);
+	Town.Match->Side(1)->Known.Append({TEXT("weaponsmith-1"), TEXT("weaponsmith-2"), TEXT("armorer-1"), TEXT("bowyer"), TEXT("income-1"), TEXT("income-2"), TEXT("income-3")});
+	TestTrue(TEXT("Weaponsmith II: 10 in all, not for missiles"), Rules.Learned(1, TEXT("damage"), Infantry) == 10.0 && Rules.Learned(1, TEXT("damage"), Crossbow) == 0.0);
+	TestTrue(TEXT("Armorer for all, Bowyer for one"), Rules.Learned(1, TEXT("armor"), Crossbow) == 1.0 && Rules.Learned(1, TEXT("range"), Crossbow) == 2.0 && Rules.Learned(1, TEXT("range"), Infantry) == 0.0);
+	TestEqual(TEXT("Income III: 4 in all"), Rules.Learned(1, TEXT("income"), nullptr, TEXT("mines")), 4.0);
+
+	// Engineering: 25% more hits, 25% less time.
+	Citadel->Level = 4;
+	UWarBuilding* College = Town.Building(TEXT("college"), 4000.f, 4000.f);
+	Citadel->Hurt(250.f, nullptr);
+	Town.Do(TEXT("research"), College, TEXT("engineering"));
+	Town.Run(60.2f);
+	TestTrue(FString::Printf(TEXT("the College has 937.5 hits: %.1f"), College->MaxHits), College->Hits == 937.5f && College->MaxHits == 937.5f);
+	TestTrue(TEXT("the wounded keep their share"), FMath::IsNearlyEqual(Citadel->Hits / Citadel->MaxHits, 0.5f, 0.001f));
+	TestEqual(TEXT("new ones too"), Town.Building(TEXT("armory"), 8000.f, 0.f)->MaxHits, 750.f);
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 0.f, 8000.f);
+	TestTrue(TEXT("a Smith: 60 x 0.7 x 0.75 s"), FMath::IsNearlyEqual(Town.Buildings->BuildSeconds(*Smith, TEXT("citadel")), 31.5f, 0.01f));
+	return true;
+}
+
+WAR_TEST(FWarArmyTest, "Buildings.Army")
+bool FWarArmyTest::RunTest(const FString&)
+{
+	FTown Town;
+	AWarSide& Side = *Town.Match->Side(1);
+	UWarUnit* Hero = Town.Unit(TEXT("dwarf-hero"), 1, -2000.f, 0.f);
+	Town.Run(0.1f);
+	TestTrue(TEXT("a hero of Command 10 gives 10 and takes none"), Side.ArmyLimit == 10 && Side.ArmyUsed == 0);
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	UWarBuilding* Armory = Town.Building(TEXT("armory"), 3000.f, 0.f);
+	Town.Building(TEXT("wall"), 3000.f, 3000.f);
+	Town.Building(TEXT("foundry"), 0.f, 3000.f, 1, false);
+	Town.Run(0.1f);
+	TestEqual(TEXT("Citadel 10, Armory 4, a wall and a site nothing"), Side.ArmyLimit, 24);
+	UWarBuilding* Second = Town.Building(TEXT("citadel"), 0.f, 6000.f);
+	Citadel->Level = 5;
+	Town.Run(0.1f);
+	TestEqual(TEXT("level 5 gives 60, another Citadel 4"), Side.ArmyLimit, 78);
+	Second->Hurt(10000.f, nullptr);
+	Citadel->Level = 1;
+	Hero->Hurt(1000.f, nullptr);
+	Town.Run(0.1f);
+	TestEqual(TEXT("without him 14"), Side.ArmyLimit, 14);
+
+	for (int32 Index = 0; Index < 12; ++Index)
+	{
+		Town.Unit(TEXT("dwarf-infantry"), 1, -3000.f, Index * 150.f);
+	}
+	Town.Run(0.1f);
+	TestEqual(TEXT("two fit"), Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner")) + Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner")), FString());
+	TestEqual(TEXT("those in the queue count at once"), Side.ArmyUsed, 14);
+	TestTrue(TEXT("no third"), Town.Buildings->WhyNotTrain(*Armory, TEXT("dwarf-runner")).Contains(TEXT("army")));
+	Town.Run(1.f); // one is in work now; what waits for a lost Citadel is dropped only when its turn comes
+	Citadel->Hurt(10000.f, nullptr);
+	Town.Run(40.f);
+	TestTrue(TEXT("a finished one waits inside while there is no room"), Town.Units(TEXT("dwarf-runner")).IsEmpty() && Armory->Queue.Num() == 2 && Town.Told.Num() == 1);
+	Town.Building(TEXT("citadel"), 0.f, 0.f);
+	Town.Run(0.2f);
+	TestTrue(TEXT("and comes out when there is"), Town.Units(TEXT("dwarf-runner")).Num() == 1);
+	return true;
+}
+
+WAR_TEST(FWarRepairTest, "Buildings.Repair")
+bool FWarRepairTest::RunTest(const FString&)
+{
+	FTown Town;
+	UWarBuildings& Rules = *Town.Buildings;
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	TestFalse(TEXT("nothing to mend"), Rules.WhyNotRepair(*Citadel, false).IsEmpty());
+	Citadel->Hurt(10.f, nullptr);
+	TestTrue(TEXT("at least 5 of what it is made of"), Rules.RepairPrice(*Citadel, false) == FWarCost{5, 0, 0, 5});
+	Citadel->Hurt(240.f, nullptr);
+	TestTrue(TEXT("half missing: a quarter of the price"), Rules.RepairPrice(*Citadel, false) == FWarCost{25, 0, 0, 25});
+	TestTrue(TEXT("fast costs double"), Rules.RepairPrice(*Citadel, true) == FWarCost{50, 0, 0, 50});
+	TestEqual(TEXT("begins"), Town.Do(TEXT("repair"), Citadel), FString());
+	TestEqual(TEXT("paid"), Town.Stock().Gold, 975);
+	Town.Run(45.f);
+	TestTrue(FString::Printf(TEXT("half of it after 45 s: %.1f"), Citadel->Hits), FMath::Abs(Citadel->Hits - 375.f) < 1.f);
+	TestFalse(TEXT("one repair at a time"), Rules.WhyNotRepair(*Citadel, true).IsEmpty());
+	Citadel->Hurt(100.f, nullptr);
+	Town.Run(46.f);
+	TestTrue(FString::Printf(TEXT("new damage is not covered: %.1f"), Citadel->Hits), FMath::Abs(Citadel->Hits - 400.f) < 1.f);
+	Town.Do(TEXT("repair"), Citadel, NAME_None, 1);
+	Town.Run(45.2f);
+	TestTrue(TEXT("the fast one takes 45 s"), FMath::Abs(Citadel->Hits - 500.f) < 0.1f);
+
+	Citadel->Hurt(250.f, nullptr);
+	Town.Match->Side(1)->Known.Add(TEXT("masonry"));
+	TestTrue(TEXT("Masonry halves it"), Rules.RepairPrice(*Citadel, false) == FWarCost{13, 0, 0, 13});
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 2000.f, 0.f);
+	Town.Match->Click(1, {Smith}, Citadel, Citadel->Place(), false);
+	TestTrue(TEXT("a right click of a builder orders it too"), Smith->Doing(EWarOrder::Repair));
+	Town.Until([&] { return !Smith->Now(); }, 20.f);
+	TestTrue(TEXT("on arrival"), Citadel->RepairLeft > 0.f);
+	return true;
+}
+
+WAR_TEST(FWarFallTest, "Buildings.Fall")
+bool FWarFallTest::RunTest(const FString&)
+{
+	FTown Town;
+	Town.Building(TEXT("citadel"), 0.f, 0.f);
+	UWarBuilding* Armory = Town.Building(TEXT("armory"), 3000.f, 0.f);
+	Town.Run(0.1f);
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"));
+	Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"));
+	Armory->SetSide(2);
+	TestTrue(TEXT("taken: the work stops and its price goes to the new owner"), Armory->Queue.IsEmpty() && Town.Stock(2).Gold == 1080 && Town.Stock().Gold == 920);
+	TestFalse(TEXT("nobody razes what is not his"), Town.Do(TEXT("raze"), Armory).IsEmpty());
+	Armory->SetSide(1);
+	TestEqual(TEXT("his own he may"), Town.Do(TEXT("raze"), Armory), FString());
+	TestTrue(TEXT("nothing is paid back"), !Armory->IsAlive() && Town.Stock().Gold == 920);
+	TestEqual(TEXT("the rubble is in nobody's way"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(3000.f, 0.f, 0.f), 0), FString());
+	Town.Run(21.f);
+	TestEqual(TEXT("then it is gone"), Town.Match->Bodies().Num(), 1);
+	return true;
+}
+
+WAR_TEST(FWarOpeningTest, "Buildings.Opening")
+bool FWarOpeningTest::RunTest(const FString&)
+{
+	// The first minutes of a match: 300 of each, a Hero and a Smith (T248, 16).
+	FTown Town;
+	Town.Stock() = {300, 300, 300, 300};
+	UWarUnit* Hero = Town.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 250.f, 0.f);
+	TestEqual(TEXT("a Citadel"), Town.Place(TEXT("citadel"), {Hero, Smith}, 2000.f, 0.f), FString());
+	TestTrue(TEXT("the nearest goes"), Smith->Doing(EWarOrder::Build) && !Hero->Now());
+	Town.Until([&] { return Town.Buildings->BaseLevel(1) == 1; }, 70.f);
+	TestEqual(TEXT("an Armory and a Foundry"), Town.Place(TEXT("armory"), {Hero}, 2000.f, 3000.f) + Town.Place(TEXT("foundry"), {Smith}, 4000.f, 0.f), FString());
+	Town.Until([&] { return Town.Buildings->HasFinished(1, TEXT("armory")) && Town.Buildings->HasFinished(1, TEXT("foundry")); }, 90.f);
+	TestTrue(TEXT("nothing left"), Town.Stock() == FWarCost{0, 300, 300, 0});
+	Town.Stock() = {200, 200, 200, 200};
+	TestEqual(TEXT("Infantry, a Smith and a Ballista"), Town.Do(TEXT("train"), Town.Find(TEXT("armory")), TEXT("dwarf-infantry")) + Town.Do(TEXT("train"), Town.Find(TEXT("foundry")), TEXT("dwarven-smith"))
+		+ Town.Do(TEXT("train"), Town.Find(TEXT("foundry")), TEXT("ballista")), FString());
+	Town.Run(36.f);
+	TestTrue(TEXT("both came"), Town.Units(TEXT("dwarf-infantry")).Num() == 1 && Town.Units(TEXT("dwarven-smith")).Num() == 2);
+	return true;
+}
+
+WAR_TEST(FWarLookTest, "Buildings.Look")
+bool FWarLookTest::RunTest(const FString&)
+{
+	FTown Town;
+	TSet<FString> Outlines;
+	int32 Index = 0;
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
+		UWarBuilding* Building = Town.Building(Each.Key, -15000.f + 2400.f * Index++, 0.f);
+		AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Building->GetOwner());
+		if (!Plain)
+		{
+			continue; // it has a model
+		}
+		const FBox Box = Plain->GetComponentsBoundingBox(true);
+		TestTrue(Each.Key.ToString() + TEXT(" fills its footprint and no more"), Box.GetSize().X <= Plan.Size.X * 200.f + 10.f && Box.GetSize().Y <= Plan.Size.Y * 200.f + 10.f && Box.GetSize().Y >= Plan.Size.Y * 100.f);
+		FBox Shown(ForceInit);
+		FString Outline;
+		Plain->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Part)
+		{
+			Shown += Part->Bounds.GetBox();
+			Outline += Part->GetStaticMesh()->GetName() + Part->GetRelativeScale3D().ToCompactString();
+		});
+		Outlines.Add(Outline);
+		Building->Built = 0.5f;
+		Building->Show();
+		FBox Half(ForceInit);
+		Plain->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Part) { Half += Part->Bounds.GetBox(); });
+		TestTrue(Each.Key.ToString() + TEXT(" stands half as high at half"), FMath::IsNearlyEqual(Half.Max.Z, Shown.Max.Z * 0.5, 5.0));
+	}
+	TestTrue(TEXT("no two look the same"), Outlines.Num() >= 11);
+
+	UWarBuilding* Citadel = Town.Find(TEXT("citadel"));
+	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Citadel->GetOwner()))
+	{
+		Citadel->Built = 0.4f;
+		Citadel->Show();
+		TestEqual(TEXT("the model of the Citadel follows the work"), Model->Progress, 0.4f);
+		TestFalse(TEXT("and does not run by itself"), Model->bBuilding);
+	}
+	else
+	{
+		AddWarning(TEXT("no BP_Citadel in Content: its look is not tested"));
+	}
+	return true;
+}
+
+WAR_TEST(FWarBuildingWayTest, "Buildings.Way")
+bool FWarBuildingWayTest::RunTest(const FString&)
+{
+	FTown Town;
+	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Town.World);
+	AWarTestNavBounds* Land = Town.World->SpawnActor<AWarTestNavBounds>();
+	Nav->OnNavigationBoundsUpdated(Land);
+	const auto Settle = [&]
+	{
+		Town.Run(0.1f);
+		Town.Until([&] { return !Nav->IsNavigationBuildInProgress(); }, 60.f);
+	};
+	Settle();
+	const ARecastNavMesh* Mesh = Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance());
+	if (!TestTrue(TEXT("the world has a nav mesh that can change in play"), Mesh && Mesh->GetNavMeshBounds().IsValid && Mesh->GetRuntimeGenerationMode() == ERuntimeGenerationType::Dynamic))
+	{
+		return false;
+	}
+	const auto OnMesh = [&](float X, float Y)
+	{
+		FNavLocation Near;
+		return Nav->ProjectPointToNavigation(FVector(X, Y, 0.f), Near, FVector(40.f, 40.f, 200.f));
+	};
+	TestTrue(TEXT("open ground"), OnMesh(0.f, 0.f));
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	Settle();
+	TestFalse(TEXT("a building takes its ground out of the mesh"), OnMesh(0.f, 0.f));
+	TestEqual(TEXT("wall to wall it may be built, mesh or not"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(1400.f, 0.f, 0.f), 0), FString());
+
+	UWarUnit* Runner = Town.Unit(TEXT("dwarf-runner"), 1, -2000.f, 0.f);
+	FWarOrder Move;
+	Move.Place = FVector(2000.f, 0.f, 0.f);
+	Town.Match->Order(1, {Runner}, Move, false);
+	bool bTouched = false;
+	const float Time = Town.Until([&] { bTouched |= Citadel->DistanceTo(Runner->Place()) < 20.f; return !Runner->Now(); }, 30.f);
+	TestTrue(FString::Printf(TEXT("a unit goes round it: %.1f s"), Time), Time > 0.f && FVector::Dist2D(Runner->Place(), Move.Place) < 60.f && !bTouched);
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 2000.f, 2000.f);
+	Citadel->Hurt(100.f, nullptr);
+	Town.Match->Click(1, {Smith}, Citadel, Citadel->Place(), false);
+	Town.Until([&] { return !Smith->Now(); }, 30.f);
+	TestTrue(TEXT("a builder reaches its wall from a corner"), Citadel->RepairLeft > 0.f);
+
+	Citadel->Hurt(10000.f, nullptr);
+	Settle();
+	TestTrue(TEXT("fallen, its ground is free again"), OnMesh(0.f, 0.f));
+	return true;
+}
+
+#endif

@@ -19,8 +19,8 @@ const panel = (name, ...children) => el('section', { class: 'panel', 'aria-label
 export default async function render({ mechanic: id }) {
   const data = await loadBalance();
   const mechanic = data.mechanicsById.get(id);
-  if (!mechanic) return missing('Mechanics', '/mechanics');
-  main.append(link('Back to Mechanics', '/mechanics'));
+  if (!mechanic) return missing('Mechanics map', '/game/mechanics');
+  main.append(link('Back to the Mechanics map', '/game/mechanics'));
   heading(mechanic.name, 'mechanics/' + id + '.json');
   const attributes = [...data.attributesById.values()].filter(attribute => attribute.mechanics?.includes(id));
   const units = data.units.map(entry => entry.document).filter(unit => unit.rules?.some(rule => rule.mechanic === id))

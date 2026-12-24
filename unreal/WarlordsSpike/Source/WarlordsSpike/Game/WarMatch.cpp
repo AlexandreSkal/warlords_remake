@@ -1,0 +1,274 @@
+#include "Game/WarMatch.h"
+
+#include "Engine/World.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarSide.h"
+#include "Game/WarStandIn.h"
+#include "Game/WarUnit.h"
+#include "RTSUnitOrders.h"
+
+namespace
+{
+	constexpr int32 MostSteps = 5;       // in one frame; after a long stall the match goes on from there
+	constexpr float Spacing = 130.f;     // cm between units sent to one place
+}
+
+void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	Dice.GenerateNewSeed();
+	Teach(EWarOrder::Move, [](UWarUnit& Unit, FWarOrder& Order, float)
+	{
+		return Unit.Walk(Order.Place) == EWarWalk::Walking ? EWarStep::Going : EWarStep::Done;
+	});
+	TeachClick(0, [](const UWarUnit&, UWarBody*, const FVector& Place, FWarOrder& Out)
+	{
+		Out.Kind = EWarOrder::Move;
+		Out.Place = Place;
+		return true;
+	});
+	TeachCommand(TEXT("stop"), [](AWarSide& Asking, const FWarCommand& Wanted)
+	{
+		for (UWarBody* Body : Wanted.Units)
+		{
+			UWarUnit* Unit = Cast<UWarUnit>(Body);
+			if (IsValid(Unit) && Unit->IsAlive() && Unit->GetSide() == Asking.Number)
+			{
+				Unit->Stop();
+			}
+		}
+		return FString();
+	});
+}
+
+bool UWarMatch::DoesSupportWorldType(const EWorldType::Type Type) const
+{
+	return Type == EWorldType::Game || Type == EWorldType::PIE;
+}
+
+TStatId UWarMatch::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(UWarMatch, STATGROUP_Tickables);
+}
+
+AWarSide* UWarMatch::AddSide(int32 Number)
+{
+	if (AWarSide* Already = Side(Number))
+	{
+		return Already;
+	}
+	AWarSide* Made = GetWorld()->SpawnActor<AWarSide>();
+	Made->Number = Number;
+	Join(*Made);
+	return Made;
+}
+
+void UWarMatch::Join(AWarSide& Side)
+{
+	AllSides.AddUnique(&Side);
+}
+
+AWarSide* UWarMatch::Side(int32 Number) const
+{
+	const TObjectPtr<AWarSide>* Found = AllSides.FindByPredicate([&](const AWarSide* Each) { return Each->Number == Number; });
+	return Found ? Found->Get() : nullptr;
+}
+
+UWarUnit* UWarMatch::SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw)
+{
+	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(Type);
+	if (!Sheet)
+	{
+		UE_LOG(LogWar, Error, TEXT("No unit %s in content/balance/units"), *Type.ToString());
+		return nullptr;
+	}
+	FActorSpawnParameters How;
+	How.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	UClass* Class = WarStandIn::UnitClass(Type);
+	const float Half = Class->GetDefaultObject<AActor>()->GetSimpleCollisionHalfHeight();
+	AActor* Actor = GetWorld()->SpawnActor<AActor>(Class, FTransform(FRotator(0.f, Yaw, 0.f), At + FVector(0.f, 0.f, Half)), How);
+	if (AWarStandInUnit* Plain = Cast<AWarStandInUnit>(Actor))
+	{
+		const AWarSide* Owner = this->Side(Side);
+		Plain->Dress(*Sheet, Owner ? Owner->Colour : FLinearColor::Gray);
+	}
+	UWarUnit* Unit = NewObject<UWarUnit>(Actor);
+	Unit->Setup(*Sheet, Side);
+	Unit->RegisterComponent();
+	return Unit;
+}
+
+void UWarMatch::Add(UWarBody& Body)
+{
+	AllBodies.AddUnique(&Body);
+	OnAdded.Broadcast(Body);
+}
+
+void UWarMatch::Remove(UWarBody& Body)
+{
+	if (AllBodies.Remove(&Body))
+	{
+		OnRemoved.Broadcast(Body);
+	}
+}
+
+void UWarMatch::TeachClick(int32 Priority, FChooseOrder Choose)
+{
+	Clicks.Emplace(Priority, MoveTemp(Choose));
+	Clicks.StableSort([](const auto& A, const auto& B) { return A.Key > B.Key; });
+}
+
+void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWarOrder& Order, bool bQueue)
+{
+	TArray<UWarUnit*> Group;
+	FVector Middle = FVector::ZeroVector;
+	float Slowest = MAX_flt;
+	for (UWarUnit* Unit : Units)
+	{
+		if (IsValid(Unit) && Unit->IsAlive() && Unit->GetSide() == Number)
+		{
+			Group.AddUnique(Unit);
+			Middle += Unit->Place();
+			Slowest = FMath::Min(Slowest, WarPace(Unit->SpeedPoints()));
+		}
+	}
+	if (Group.IsEmpty())
+	{
+		return;
+	}
+	Middle /= Group.Num();
+	const bool bPlace = !Order.Target && Group.Num() > 1;
+	TArray<FVector> Places = bPlace ? WarFormation::Spread(Group.Num(), Middle, Order.Place, Spacing) : TArray<FVector>();
+	for (UWarUnit* Unit : Group)
+	{
+		FWarOrder Own = Order;
+		if (bPlace)
+		{
+			// Each takes the place nearest to it that is left, so that few ways cross.
+			int32 Best = 0;
+			for (int32 Index = 1; Index < Places.Num(); ++Index)
+			{
+				if (FVector::DistSquared2D(Places[Index] - Order.Place, Unit->Place() - Middle) < FVector::DistSquared2D(Places[Best] - Order.Place, Unit->Place() - Middle))
+				{
+					Best = Index;
+				}
+			}
+			Own.Place = Places[Best];
+			Own.MostSpeed = Slowest;
+			Places.RemoveAtSwap(Best);
+		}
+		if (!Own.Target)
+		{
+			Own.Place = URTSUnitOrders::WalkableGoal(Unit->GetOwner(), Own.Place);
+		}
+		Unit->Give(Own, bQueue);
+	}
+}
+
+void UWarMatch::Click(int32 Number, TConstArrayView<UWarUnit*> Units, UWarBody* Target, const FVector& Place, bool bQueue)
+{
+	// Units that read the same order go as one group.
+	TArray<TPair<FWarOrder, TArray<UWarUnit*>>> Groups;
+	for (UWarUnit* Unit : Units)
+	{
+		if (!IsValid(Unit) || !Unit->IsAlive() || Unit->GetSide() != Number)
+		{
+			continue;
+		}
+		for (const TPair<int32, FChooseOrder>& Each : Clicks)
+		{
+			FWarOrder Meant;
+			if (Each.Value(*Unit, Target, Place, Meant))
+			{
+				auto* Same = Groups.FindByPredicate([&](const auto& Group) { return Group.Key.Kind == Meant.Kind && Group.Key.Target == Meant.Target; });
+				(Same ? *Same : Groups.Emplace_GetRef(Meant, TArray<UWarUnit*>())).Value.Add(Unit);
+				break;
+			}
+		}
+	}
+	for (const auto& Group : Groups)
+	{
+		Order(Number, Group.Value, Group.Key, bQueue);
+	}
+}
+
+FString UWarMatch::Command(int32 Number, const FWarCommand& Wanted)
+{
+	AWarSide* Asking = Side(Number);
+	const FSomeCommand* Some = SomeCommands.FindByPredicate([&](const FSomeCommand& Each) { return Each.Verb == Wanted.Verb && Each.Takes(Wanted); });
+	const FDoCommand* Do = Some ? &Some->Do : Commands.Find(Wanted.Verb);
+	if (!Asking || Asking->bLost || !Do)
+	{
+		return Do ? TEXT("This side takes no part") : FString::Printf(TEXT("Nobody knows how to %s"), *Wanted.Verb.ToString());
+	}
+	return (*Do)(*Asking, Wanted);
+}
+
+void UWarMatch::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	if (!bRunning || GetWorld()->GetNetMode() == NM_Client)
+	{
+		return;
+	}
+	Left = FMath::Min(Left + DeltaTime, War::StepSeconds * MostSteps);
+	while (bRunning && Left >= War::StepSeconds - UE_KINDA_SMALL_NUMBER)
+	{
+		Left -= War::StepSeconds;
+		Step();
+	}
+}
+
+void UWarMatch::Step()
+{
+	Played += War::StepSeconds;
+	const TArray<TObjectPtr<UWarBody>> Now = AllBodies; // orders may add and remove bodies
+	for (UWarBody* Body : Now)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (!IsValid(Unit) || !Unit->IsAlive() || !Unit->Now())
+		{
+			continue;
+		}
+		const FOrderStep* Do = Steps.Find(Unit->Now()->Kind);
+		if (!Do)
+		{
+			UE_LOG(LogWar, Warning, TEXT("Nobody carries out order %s"), *UEnum::GetValueAsString(Unit->Now()->Kind));
+			Unit->Finish();
+			continue;
+		}
+		// The order works on a copy: what it does may change the queue.
+		FWarOrder Current = *Unit->Now();
+		Current.Seconds += War::StepSeconds;
+		const int32 Queued = Unit->Orders.Num();
+		const EWarStep Result = (*Do)(*Unit, Current, War::StepSeconds);
+		if (Unit->IsAlive() && Unit->Orders.Num() == Queued && Unit->Doing(Current.Kind))
+		{
+			*Unit->Now() = Current;
+			if (Result == EWarStep::Done)
+			{
+				Unit->Finish();
+			}
+		}
+	}
+	for (FWarOnStep& Phase : Phases)
+	{
+		Phase.Broadcast(War::StepSeconds);
+	}
+}
+
+TArray<FVector> WarFormation::Spread(int32 Count, const FVector& From, const FVector& Centre, float Gap)
+{
+	const FVector Ahead = FVector::DistSquared2D(From, Centre) > 1.0 ? (Centre - From).GetSafeNormal2D() : FVector::ForwardVector;
+	const FVector Right(-Ahead.Y, Ahead.X, 0.0);
+	const int32 Wide = FMath::Max(1, FMath::CeilToInt32(FMath::Sqrt(Count * 2.f))); // twice as wide as deep
+	const int32 Deep = FMath::DivideAndRoundUp(Count, Wide);
+	TArray<FVector> Places;
+	for (int32 Index = 0; Index < Count; ++Index)
+	{
+		const int32 Row = Index / Wide;
+		const int32 InRow = FMath::Min(Wide, Count - Row * Wide);
+		Places.Add(Centre + Ahead * (((Deep - 1) * 0.5f - Row) * Gap) + Right * ((Index % Wide - (InRow - 1) * 0.5f) * Gap));
+	}
+	return Places;
+}

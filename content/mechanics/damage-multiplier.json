@@ -10,7 +10,7 @@
     {
       "id": "vs-tag",
       "type": "id",
-      "description": "Target tag that takes the extra damage (cavalry, evil, good, ...)."
+      "description": "Target tag that takes the extra damage (cavalry, evil, good, ...), or building."
     },
     {
       "id": "vs-race",
