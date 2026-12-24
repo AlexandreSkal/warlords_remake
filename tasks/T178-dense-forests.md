@@ -42,7 +42,10 @@ the camera goes from the bottom to the top of the map.
 - Also fixed: "select all on screen" picked nobody since the units are drawn on
   the GPU (T151); `URTSUnitRenderer::MarkSeen`. No automation test of its own;
   `check_move.py` depends on it.
-- Not done: Quixel Megaplants (free on Fab) need the owner's Epic login.
+- Second round: six trees of the three Quixel Megaplants packs the owner
+  downloaded (pine, beech saplings, cherry), 204 placed. The woods themselves did not
+  change. `check_move.py` passes again. Frame time with another editor open:
+  14.2 ms at the start view, 13.3 ms at the lake, 14.7 ms wide.
 
 ## Review
 

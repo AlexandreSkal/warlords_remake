@@ -511,3 +511,18 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   with another editor open. A shadow LOD bias of 0.5 brings holes back.
 - `LOOK_CHECK=film_pan.py scripts/capture_look.sh <dir>` films a camera move;
   `LOOK_CHECK=check_move.py` checks woods, orders and the four far zones.
+- Guests from Quixel Megaplants (downloaded from Fab by the owner, USD, no
+  pictures; kept outside git in `~/Projects/warlords-media/megaplants/`):
+  umbrella pines by the desert, cherries at the lake and the houses, young
+  beeches at the edge of the woods. `LD_PRELOAD=/usr/lib/libjemalloc.so.2
+  python3 scripts/assets/prepare_megaplants.py <packs> <packs>/light` makes them
+  static and lighter; then `UE_ARGS=-EnablePlugins=InterchangeOpenUSD
+  scripts/headless.sh "scripts/ue/import_megaplants.py <packs>/light"` (8
+  minutes, once). `guests()` in `make_terrain_look.py` places them.
+  - The tree is a Nanite assembly that points at its twigs in
+    `Trees/Sources/Megaplants`: do not delete those.
+  - Materials need "used with voxels" and "used with Nanite assemblies", or the
+    game draws the trees black.
+  - Distance fields are off for them: one tree took over 5 minutes.
+- `LOOK_CHECK=look_trees.py` with `LOOK_TREES="Name:scale ..."` stands up to six
+  trees in a row for a picture.

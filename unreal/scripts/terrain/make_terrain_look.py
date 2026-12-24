@@ -52,6 +52,8 @@ YARD = ((1, 13), 7.0)
 WOODS = [((-37, 21), 10), ((-15, 40), 11), ((17, 42), 12), ((-38, -13), 8), ((-11, -30), 7), ((40, 20), 8),
          ((-82, 26), 15), ((82, 34), 14), ((84, -28), 14), ((-90, -28), 16), ((8, 78), 17), ((4, -86), 13),
          ((22, -62), 8), ((-20, -84), 11)]
+# blossom beside the houses and the castle; more of it stands on the lake shore
+CHERRIES = [(-14.5, 13), (15.5, 14), (-24.5, -3), (26.5, -8), (-14, 27), (16, 26)]
 RIM = 102
 # no wood here: the armies' field and the castle
 OPEN_GROUND = [((0, 3), 23), ((1, 24), 20)]
@@ -151,6 +153,36 @@ def build(seed):
     return R, U, h, w, wood, big
 
 
+def guests(rng, cell, put, room, h, w, wood):
+    """A few trees of the Quixel Megaplants (import_megaplants.py) between the
+    others, by a dice of their own so the woods stay as they are. The pines keep
+    off the dead ground and away from the houses."""
+    for r, u in CHERRIES:
+        put("Cherry_B", r, u, rng.uniform(0.8, 0.95), 8)
+    left = {"Cherry": 14, "Pine": 26, "Beech": 160}
+    (lake_r, lake_u), lake = ZONES["Lake"]
+    for r, u in rng.uniform(-118, 118, (40000, 2)):
+        at = cell(r, u)
+        if not at or max(abs(at[0]), abs(at[1])) > HALF - 3:
+            continue
+        i, j = at[2], at[3]
+        if w["Road"][i, j] > 0.1 or h[i, j] < WATER + 0.2 or w["Snow"][i, j] > 0.2 or any(
+                math.hypot(r - a, u - b) < rad - 2 for (a, b), rad in OPEN_GROUND):
+            continue
+        deep, dry = wood[i, j], w["Desert"][i, j]
+        if left["Cherry"] and math.hypot(r - lake_r, u - lake_u) < lake + 9 and w["Grass"][i, j] > 0.4 and deep < 0.5:
+            if room(r, u, 6):
+                put(str(rng.choice(("Cherry_B", "Cherry_C"))), r, u, rng.uniform(0.8, 1.0), 8)
+                left["Cherry"] -= 1
+        elif left["Pine"] and deep < 0.6 and w["Dead"][i, j] < 0.2 and math.hypot(r, u) > 38 and (0.1 < dry < 0.75 or rng.random() < 0.01):
+            if room(r, u, 7):
+                put(str(rng.choice(("Pine_C", "Pine_D"))), r, u, rng.uniform(0.75, 0.95), 8)
+                left["Pine"] -= 1
+        elif left["Beech"] and 0.45 < deep < 1 and room(r, u, 2):
+            put(str(rng.choice(("Beech_A", "Beech_B"))), r, u, rng.uniform(0.9, 1.4), 8)
+            left["Beech"] -= 1
+
+
 def scatter(rng, R, U, h, w, wood, big):
     inst, blocked = {}, []
 
@@ -233,6 +265,7 @@ def scatter(rng, R, U, h, w, wood, big):
                 put(str(rng.choice(SPRUCE if spruce else LEAF)), r, u, rng.uniform(0.75, 1.0) * (0.36 if spruce else 0.6), 12)
         elif (snow or w["Grass"][i, j] > 0.8) and rng.random() < (0.02 if snow else 0.006) and room(r, u, OPEN * 1.5):
             put(str(rng.choice(SPRUCE if snow else LEAF)), r, u, rng.uniform(0.8, 1.1) * (0.36 if snow else 0.62), 12)
+    guests(np.random.default_rng(71), cell, put, room, h, w, wood)
     return inst, blocked
 
 
