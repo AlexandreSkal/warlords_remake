@@ -656,6 +656,132 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:11:46.276Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,953 triangles: staff in the closed right hand (T214)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2280453,
+              "sha256": "fb09fd6eb844080b8f3c42fa7233e122a5c0c32065d34e90a112df7410751fa6"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3354701,
+              "sha256": "b6d0b8689f75f52a78c989b0c3799eca742457dc2f8161f138e2f0b0e9cafb0e"
+            },
+            {
+              "name": "runelord-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12461956,
+              "sha256": "c7278c469c7b50c6d81f60d6a55ded27528f7bcd02ca5d500066ee781501a5a3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The shaft is slimmer so that the hand closes round it (8 to 7 cm, 5.4 cm at the leather wrap)"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:11:46.456Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested standing, in a long stride, casting with both hands, raising the staff, striking the ground and with a knee up (T214)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2885323,
+              "sha256": "b24f5e61987d6beaaebbc06dcf72d46ce7accc3309bfb3ad5528f07755088d93"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 55639,
+              "sha256": "97ac96e535676dfcb2e97c0b191bb6f86dc11b692a33202c4e832e131859f1a5"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 435379,
+              "sha256": "af3a7c950ec74e55a8544839725d95dc30648b26e35c944d9a83e9e580d5dff9"
+            },
+            {
+              "name": "runelord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12615252,
+              "sha256": "a2fb21cba68d084833a1997af23c1fa07f6761236bb9c66fd9ab37406d79edc0"
+            },
+            {
+              "name": "SK_RuneLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10850732,
+              "sha256": "74ef3250235e305a03657c6f497eb6e359f040292b4f0e2d98f738cba0ae044f"
+            },
+            {
+              "name": "runelord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12128374,
+              "sha256": "4256ef8ff309a9706dba1840099623e2160058319ebbc47b9aa79baf292a384d"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 696,
+              "sha256": "41f99683a8bdfccc433d555ac6ec3e0398fde96a5013d1d698815a558cf8978d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes on blend and FBX. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
