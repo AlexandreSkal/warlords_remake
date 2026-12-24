@@ -4,7 +4,7 @@ import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { buildTree, layoutTree, lineage, refOf } from '../art-tree.js';
 import {
-  approve, artUrl, confirmTrash, deleteArt, loadArt, mediaUrl, requestForm, requestVersion, treeUrl, versionMedia,
+  approve, artUrl, confirmTrash, deleteArt, loadArt, pictureAttrs, requestForm, requestVersion, treeUrl, versionMedia, videoAttrs,
 } from '../art-data.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
@@ -25,16 +25,15 @@ let ui;
 
 function thumbnail({ key, stage, version }) {
   const file = kind => version.files.find(entry => entry.kind === kind);
-  const url = entry => mediaUrl(art, key, version.id, entry.name);
   const image = file('image');
   const video = file('video');
   if (video && (stage === 'animation' || !image)) {
     // The first frame is enough here; the details play it.
-    const node = el('video', { src: url(video), preload: 'metadata', playsinline: '', tabindex: '-1', 'aria-hidden': 'true' });
+    const node = el('video', { ...videoAttrs(art, key, version.id, video.name), playsinline: '', tabindex: '-1', 'aria-hidden': 'true' });
     node.muted = true;
     return node;
   }
-  return image ? el('img', { src: url(image), alt: '', loading: 'lazy', draggable: 'false' })
+  return image ? el('img', { ...pictureAttrs(art, key, version.id, image.name, '160px'), alt: '', draggable: 'false' })
     : el('span', { class: 'tree-file' }, file('model') ? '3D model' : version.files.map(entry => entry.name.split('.').pop()).join(', ') || 'No files');
 }
 

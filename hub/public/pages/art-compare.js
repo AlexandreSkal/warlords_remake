@@ -1,6 +1,6 @@
 import { api } from '../api.js';
 import { button, el, main } from '../dom.js';
-import { loadArt, mediaUrl } from '../art-data.js';
+import { loadArt, mediaUrl, modelUrls } from '../art-data.js';
 import { choicesFor, comparisonUrl, entriesOf, kinds, maxItems, nextPick, picksFrom, racesOf, shows } from '../art-compare.js';
 import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
 import { heading } from '../components/page.js';
@@ -89,7 +89,7 @@ function column(pick, group, { changed, remove }) {
       choices.length > 1 ? select(id + '-ref', 'Version', versionOptions(choices), choice.ref, update('ref')) : '');
     if (focus) document.getElementById(focus)?.focus();
     const media = !choice ? { text: problem || 'No ' + showName(pick.show) + ' of ' + name + ' yet.' }
-      : { type: choice.type, url: choice.url ?? mediaUrl(art, choice.key, choice.version.id, choice.file.name) };
+      : { type: choice.type, url: choice.url ?? (choice.type === 'model' ? modelUrls : mediaUrl)(art, choice.key, choice.version.id, choice.file.name) };
     stage.replaceChildren(mediaPane(media, name + ' ' + showName(pick.show), group));
     group.refresh();
   }

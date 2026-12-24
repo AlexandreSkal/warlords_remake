@@ -1,0 +1,159 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createInterface } from 'node:readline';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { addFile, approveVersion, createArt, readArt } from '../server/art.js';
+
+const hub = fileURLToPath(new URL('../', import.meta.url));
+
+async function setup(t, env = {}) {
+  const root = await mkdtemp(join(tmpdir(), 'hub-runs-'));
+  const content = join(root, 'content');
+  const media = join(root, 'media');
+  await mkdir(join(content, 'art'), { recursive: true });
+  for (const kind of ['unit', 'building']) await cp(join(hub, '../content/art', kind + '-standard.json'), join(content, 'art', kind + '-standard.json'));
+  await cp(join(hub, 'test/fake-orca.cjs'), join(root, 'orca.cjs'));
+  const setState = state => writeFile(join(root, 'state.json'), JSON.stringify(state));
+  await setState({ agents: [] });
+  await createArt(content, { race: 'wood-elves', unit: 'archer', name: 'Archer' });
+  const server = spawn(process.execPath, ['server/index.js'], { cwd: hub, stdio: ['ignore', 'pipe', 'ignore'],
+    env: { ...process.env, HUB_HOST: '127.0.0.1', HUB_PORT: '0', HUB_CONTENT_DIR: content, HUB_ART_MEDIA_DIR: media, HUB_TASKS_DIR: join(root, 'tasks'),
+      HUB_STATE_DIR: join(root, 'hub-state'), HUB_PREVIEW_WARM: '0', ORCA_BIN: join(root, 'orca.cjs'), ...env } });
+  t.after(async () => { server.kill(); await rm(root, { recursive: true, force: true }); });
+  let origin;
+  for await (const line of createInterface({ input: server.stdout })) {
+    const port = /:(\d+)$/.exec(line)?.[1];
+    if (port) { origin = 'http://127.0.0.1:' + port; break; }
+  }
+  let cookie = '';
+  const call = async (path, input, headers = {}) => {
+    const response = await fetch(origin + path, { headers: { 'Content-Type': 'application/json', cookie, ...headers },
+      ...(input ? { method: 'POST', body: JSON.stringify(input) } : {}) });
+    return { status: response.status, data: await response.json(), cookie: response.headers.get('set-cookie') };
+  };
+  const pair = async () => {
+    const { data } = await call('/api/devices/code', {});
+    cookie = (await call('/api/devices/pair', { code: data.code })).cookie.split(';')[0];
+  };
+  const add = (key, name = 'sheet.png') => addFile({ content, media }, { race: 'wood-elves', unit: 'archer',
+    stage: key.split('/')[0], slot: key.split('/')[1], name, data: Buffer.from(key) });
+  const calls = async verb => (await readFile(join(root, 'calls.jsonl'), 'utf8').catch(() => '')).split('\n').filter(Boolean).map(line => JSON.parse(line)).filter(args => args[1] === verb);
+  const finish = async () => {
+    const { agents } = JSON.parse(await readFile(join(root, 'state.json'), 'utf8'));
+    await setState({ agents: agents.map(agent => ({ ...agent, state: 'done' })) });
+  };
+  return { root, content, call, pair, add, calls, setState, finish, art: () => readArt(content, { race: 'wood-elves', unit: 'archer' }) };
+}
+const archer = { race: 'wood-elves', unit: 'archer' };
+const promptOf = args => args[args.indexOf('--prompt') + 1];
+
+test('only a paired device starts a run', async t => {
+  const { call, pair, calls, root } = await setup(t);
+  assert.equal((await call('/api/runs', { ...archer, stage: 'options' })).status, 401);
+  assert.equal((await call('/api/devices/code', {}, { 'x-forwarded-for': '192.168.0.9' })).status, 403);
+  assert.equal((await call('/api/devices/pair', { code: '12345678' })).status, 409);
+  await call('/api/devices/code', {});
+  for (let index = 0; index < 10; index += 1) assert.equal((await call('/api/devices/pair', { code: 'x' })).status, 403);
+  assert.equal((await call('/api/devices/pair', { code: 'x' })).status, 409, 'the code dies after ten wrong tries');
+  assert.equal((await calls('launch')).length, 0);
+  await pair();
+  assert.equal((await call('/api/runs', { ...archer, stage: 'options' })).status, 201);
+  const stored = await readFile(join(root, 'hub-state/devices.json'), 'utf8');
+  assert.match(stored, /"hash": "[0-9a-f]{64}"/);
+  assert.equal((await call('/api/runs', { ...archer, stage: 'options' }, { cookie: 'hub_device=' + 'a'.repeat(43) })).status, 401);
+});
+
+test('the flow goes from three concepts to the animation, one press at a time', async t => {
+  const { call, pair, add, calls, finish, art, content } = await setup(t);
+  await pair();
+  const flow = async () => (await call('/api/flow/wood-elves/archer')).data;
+  const press = async input => {
+    const answer = await call('/api/runs', { ...archer, ...input });
+    assert.equal(answer.status, 201, answer.data.error);
+    await finish();
+    await new Promise(resolve => setTimeout(resolve, 5));
+    return promptOf((await calls('launch')).at(-1));
+  };
+  assert.deepEqual((await flow()).action, { type: 'launch', stage: 'options', label: 'Create three concepts' });
+  const first = await press({ stage: 'options' });
+  assert.match(first, /^Archer \(wood-elves\): create three concepts/);
+  assert.match(first, /content\/art\/wood-elves\/archer/);
+
+  for (const letter of 'abc') await add('concept/option-' + letter);
+  let now = await flow();
+  assert.equal(now.action.type, 'pick');
+  assert.deepEqual(now.action.options.map(option => option.title), ['Option A', 'Option B', 'Option C']);
+  assert.equal(now.action.redo.stage, 'options');
+  assert.equal((await call('/api/runs', { ...archer, stage: 'concept', option: 'concept/option-z' })).status, 400);
+  assert.equal((await call('/api/runs', { ...archer, stage: 'views' })).status, 409, 'no stage is skipped');
+  assert.equal((await call('/api/runs', { ...archer, stage: 'options', redo: true })).status, 400, 'a redo says why');
+  assert.match(await press({ stage: 'options', redo: true, note: 'Too clean, more forest' }), /Too clean, more forest/);
+  assert.match(await press({ stage: 'concept', option: 'concept/option-b' }), /picked `concept\/option-b@v001`/);
+  assert.equal((await art()).slots['concept/option-b'].approved, 'v001');
+
+  await add('concept/character');
+  now = await flow();
+  assert.equal(now.action.type, 'approve');
+  assert.equal(now.action.label, 'Approve and make the views');
+  assert.equal((await call('/api/runs', { ...archer, stage: 'views', version: 'v009' })).status, 409, 'only what is on the screen is approved');
+  await press({ stage: 'views', version: 'v001' });
+  assert.equal((await art()).slots['concept/character'].approved, 'v001');
+
+  await add('concept/body');
+  await add('views/body');
+  assert.equal((await flow()).action.label, 'Approve and make the 3D model');
+  await press({ stage: 'model' });
+  assert.equal((await art()).slots['views/body'].approved, 'v001', 'going on accepts what was shown');
+  await add('model/body', 'a.glb');
+  await add('model/light', 'a.glb');
+  await press({ stage: 'rig' });
+  await add('rig/body', 'a.glb');
+  await add('model/assembled', 'a.glb');
+  await press({ stage: 'animation' });
+  assert.equal((await art()).slots['model/assembled'].approved, null, 'that one is approved in the game');
+  for (const clip of ['idle', 'walk', 'attack', 'death']) await add('animation/' + clip, 'a.mp4');
+  now = await flow();
+  assert.equal(now.action.type, 'end');
+  assert.equal(now.action.redo.stage, 'animation');
+  await approveVersion(content, { ...archer, stage: 'animation', slot: 'walk', version: 'v001' });
+});
+
+test('one run per unit, a limit in total, and what each one says', async t => {
+  const { call, pair, add, content, setState } = await setup(t, { HUB_MAX_RUNS: '2' });
+  await pair();
+  await createArt(content, { race: 'wood-elves', unit: 'druid', name: 'Druid' });
+  await createArt(content, { race: 'wood-elves', unit: 'ent', name: 'Ent' });
+  const run = (await call('/api/runs', { ...archer, stage: 'options' })).data;
+  assert.match((await call('/api/runs', { ...archer, stage: 'options' })).data.error, /already working on Archer/);
+  assert.equal((await call('/api/runs', { ...archer, unit: 'druid', stage: 'options' })).status, 201);
+  assert.match((await call('/api/runs', { ...archer, unit: 'ent', stage: 'options' })).data.error, /2 runs are open/);
+  assert.equal((await call('/api/runs/' + run.id)).data.messages[0], 'All of it');
+  const { data } = await call('/api/runs');
+  assert.deepEqual([data.paired, data.runs[1].name, data.runs[1].state, data.runs[1].message], [true, 'Archer', 'working', 'Working on it']);
+  const stranger = await call('/api/runs', undefined, { cookie: '' });
+  assert.deepEqual([stranger.data.paired, stranger.data.runs[1].message], [false, '']);
+  await setState({ agents: [{ orcaSessionId: 'chat-1', state: 'waiting' }] });
+  await add('concept/option-a');
+  await new Promise(resolve => setTimeout(resolve, 3100));
+  assert.equal((await call('/api/runs')).data.runs[1].state, 'needs-you');
+});
+
+test('a card asks for a new version, and nothing is written when Orca is closed', async t => {
+  const { call, pair, add, calls, setState, art } = await setup(t);
+  await pair();
+  await add('concept/axe');
+  const input = { ...archer, slot: 'concept/axe', version: 'v001', note: 'Longer handle """ now' };
+  await setState({ agents: [], down: true });
+  assert.equal((await call('/api/runs', input)).status, 503);
+  assert.equal((await call('/api/runs')).data.runs.length, 0);
+  assert.equal((await art()).slots['concept/axe'].requests.length, 1, 'the request itself stays');
+  await setState({ agents: [] });
+  assert.equal((await call('/api/runs', input)).status, 201);
+  const prompt = promptOf((await calls('launch')).at(-1));
+  assert.match(prompt, /new version of `concept\/axe`, starting from v001/);
+  assert.equal(prompt.split('"""').length, 3);
+});

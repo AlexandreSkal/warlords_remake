@@ -143,8 +143,8 @@
       "title": "Fornalha Antiga"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -187,13 +187,51 @@
           "sources": [
             "concept/option-a@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:29:06.360Z",
+          "author": "claude",
+          "note": "Option A again, with its worked wall kept as real clay brick courses. v001 had smoothed the wall and made the windows narrower; both are undone.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2364715,
+              "sha256": "8888e0c02332890dd0ac6d01d744626bbfb2dd4d871adf014903d013c8f4af90"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2252988,
+              "sha256": "8111308ae8141cf0b06c8f2b81cb2d896737aefb8d0237e5d326bd82d4d06ee6"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "character v001 in-game (scale only)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/concept-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same design as the chosen option, bricks on every wall, dwarves in scale."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ]
         }
       ],
       "title": "Barro e Ferro"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -247,13 +285,65 @@
           "sources": [
             "concept/character@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:29:06.447Z",
+          "author": "claude",
+          "note": "Four sides with the brick courses of the concept, one scale and one ground line. Right is the mirrored left.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2818547,
+              "sha256": "7a35fbe8546b1972c1718eded19d4d98f578f0e91e3d2665c80684593fba60bf"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2302675,
+              "sha256": "11d47816ea873ad49729f6d3e473068b5fede950bce1233da1f73cd3f164e2ad"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2819833,
+              "sha256": "e0c4f0bf10c392f76fe12256f9dc6ce215a2e58a031fb32f2f01d707335b44e4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2305768,
+              "sha256": "d04042c968dab764c260c0ac26caae9e0970b34abd723ab039d2c2573def6d4b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v002",
+              "scale/sides-finished-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/views-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same height in all sides, bricks up to the edges. The back view leaves out the small slits of the side towers."
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ],
       "title": "Pronta"
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -293,13 +383,51 @@
           "sources": [
             "concept/character@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:29:06.615Z",
+          "author": "claude",
+          "note": "Orderly building site: brick courses with a stepped brick edge, one treadwheel crane, stacked bricks, mortar troughs, one timber pile, string lines, low trestles; every dwarf has a job",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1891637,
+              "sha256": "ec6c7c48d6fe5b4a520ea145d4f76898b770b7c980dee3adf60f784970b0f83f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2225416,
+              "sha256": "389d616cb2a65427a8d1c0452b347580c933e68374c5cb639e2ff09029eb72b2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v002",
+              "scale/construction.py guide"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-1-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the owner's notes. The side towers are open to the body; in 3D each keeps its own round wall."
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ],
       "title": "Fundação"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -338,6 +466,44 @@
           },
           "sources": [
             "concept/character@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:29:06.695Z",
+          "author": "claude",
+          "note": "Walls end in brick courses, no mud edge; ordered scaffolding with walkways and ladders, one treadwheel crane, domes on cradles, ring segments on trestles, stock in rows; every dwarf has a job",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2217615,
+              "sha256": "0c7c2f88ff080d2cfc96477c2d56b210a055eb846db7105954bea32b7956ee71"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2598576,
+              "sha256": "23e07d1ee9cfa25dd3a62b33876c3a3d6bc1a9bab5fa123a365c729fc0c1d1af"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v002",
+              "scale/construction.py guide"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-2-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The design follows the owner's notes. In the in-game picture the building is drawn too large (about 37 % of the width, the finished one has 29 %), and the bricks are a little redder than in the finished building. The 3D is cut from the finished model, so size and colour will match."
+          },
+          "sources": [
+            "concept/character@v002"
           ]
         }
       ],
@@ -399,6 +565,58 @@
           "sources": [
             "concept/stage-1@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:38:56.463Z",
+          "author": "claude",
+          "note": "Four sides of the foundation in brick courses. Right is the mirrored left. Crane and stock are separate models.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 725285,
+              "sha256": "8e0fed3cadd2d5089942ab5ed7ebde56a03996e978f8967c38ad01306420a620"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578227,
+              "sha256": "5592c5c4c3e4816b62c491cc7dd2c4ebcbbd859955eb07b5724c983a0bf84ff9"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 732511,
+              "sha256": "d812a6ec47d2537f8e0676182108aa43e7a4df63fbda4f550fad97677b3c0afc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578021,
+              "sha256": "ee22e47923ced1044e2a42d3cd1c3bae19065d05be2534a372000e6a65eeb327"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-1 v002",
+              "scale/sides-stage-1-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-1-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same scale and ground line; bricks up to the edge."
+          },
+          "sources": [
+            "concept/stage-1@v002"
+          ]
         }
       ],
       "title": "Fundação"
@@ -459,6 +677,58 @@
           "sources": [
             "concept/stage-2@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:38:56.521Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage: walls end in brick steps, scaffolding on all sides. Right is the mirrored left. Crane and stock are separate models.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2261042,
+              "sha256": "8f3874785e6ab8f334545eddd42cf0dd668d5c0eee72705377666c4737e7c3a1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1887989,
+              "sha256": "a133cacb763da894c25a6fa1601aa9a64b3662c3987d33093d54e10caa2a1e90"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2163279,
+              "sha256": "edad00d1e5717449d79af3f2644da9615d252e283029e1f50643e4b89fd78eb6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1889347,
+              "sha256": "1754acfd3a770adacf342decfa453373edc36fd888a662bd3a3eac2110115fc3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-2 v002",
+              "scale/sides-stage-2-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-2-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Good for the look, not for measures: the tops rise like small pyramids and the side view has more scaffolding levels than the front. In 3D the stage is cut from the finished model."
+          },
+          "sources": [
+            "concept/stage-2@v002"
+          ]
         }
       ],
       "title": "Meia obra"
@@ -495,6 +765,34 @@
           "sources": [
             "concept/character@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:29:06.778Z",
+          "author": "claude",
+          "note": "Draft in plain blocks, 11 s, now with the crane going up first and leaving last, its load rising with the walls, and stock in rows that is used up. Shows order and timing only.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 853633,
+              "sha256": "4d917c342700855cf1e7004c8aa8b9b1ea1ddda8e23e5999528002868b2b1bf6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/concepts/dwarves/citadel/scale/construction.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Draft on purpose: no real model yet, and the dwarves stand still."
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ],
       "title": "Rascunho em blocos"
@@ -505,6 +803,21 @@
       "done": "2026-12-24T01:08:40.678Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T01:34:23.435Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-24T01:34:23.548Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "construction": {
+      "done": "2026-12-24T01:38:56.929Z",
+      "by": "claude",
+      "concept": "v002"
     }
   }
 }

@@ -1,7 +1,7 @@
 ---
 id: T173
 title: Named options, building steps, and the Citadel concept, views and construction stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T173-citadel-concept-and-stages
@@ -11,10 +11,10 @@ scope: [hub/**, content/art/building-standard.json, content/art/dwarves/citadel/
 validation: [unit, e2e, manual]
 critics: []
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character of the Citadel in the Hub and say if the construction stages are right; then the 3D starts.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -38,7 +38,7 @@ animation, filling Views, Model and Animation of the pipeline.
 
 - [x] Tests failed before the change and pass after it.
 - [x] The pictures are in the main Hub, in review, with honest verdicts.
-- [ ] Owner approves the concept.
+- [x] Owner approves the concept.
 
 ## Implementer report
 
@@ -54,3 +54,27 @@ animation, filling Views, Model and Animation of the pipeline.
   building plus one shared scaffolding, so the walls line up; the animation
   follows the build progress.
 - No independent reviewer ran. No 3D before the owner approves the concept.
+
+## Owner review 1 (2026-12-23): stages refused
+
+The base concept is good, but the views of the finished base and the stages
+lost the brick detail; keep it. The half-built walls ended in a clay texture:
+must be bricks. Foundation and half-built need a more organised site, not
+chaotic: scaffolding, always one medieval crane, realistic work going on.
+
+Cause: `concept/character` v001 had smoothed the worked wall of option A, and
+everything made from it inherited that.
+
+Answer, all v002 and in review: `concept/character` (option A with real brick
+courses), `views/body`, `concept/stage-1`, `concept/stage-2` and the draft
+`animation/construction`. `construction.py` got the crane, straight stock rows
+and walls at two thirds in stage 2. `views/stage-1` and `views/stage-2` are
+still the refused v001: they are redrawn once the stage concepts are approved.
+
+## Owner review 2 (2026-12-23): approved
+
+"aprovei tudo, pode refazer os lados dos estágios e começar o 3D". The Hub had
+no record of the clicks, so `concept/character`, `views/body`,
+`concept/stage-1` and `concept/stage-2` v002 were marked approved from these
+words. `views/stage-1` and `views/stage-2` v002 are redrawn in brick. The 3D is
+T181.

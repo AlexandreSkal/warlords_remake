@@ -282,7 +282,8 @@ test('animation slots play the approved video with frame controls', async ({ pag
   const video = slot.locator('video');
   await expect(video).toHaveAttribute('src', '/art-media/rangers/scout/animation/walk/v001/walk.mp4');
   await expect(slot.getByRole('button', { name: 'Compare' })).toBeDisabled();
-  await expect.poll(() => video.evaluate(node => node.readyState)).toBeGreaterThan(0);
+  // Nothing of the film is loaded before someone wants it (T174).
+  expect(await video.evaluate(node => node.readyState)).toBe(0);
   await slot.getByRole('button', { name: 'Next frame' }).click();
   await expect.poll(() => video.evaluate(node => Math.round(node.currentTime * 24))).toBe(1);
   await slot.getByRole('button', { name: 'Previous frame' }).click();

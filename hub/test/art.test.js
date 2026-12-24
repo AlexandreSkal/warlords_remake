@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Readable } from 'node:stream';
+import { once } from 'node:events';
+import { Readable, Writable } from 'node:stream';
 import test from 'node:test';
 import {
   addFile, approveVersion, artRoute, createArt, deleteArt, findArt, linkVersion, listArt, readArt, requestVersion, validateArt,
@@ -173,18 +174,19 @@ async function callRoute(roots, method, path, { query = '', input, data, headers
   const request = Readable.from(data ? [data] : []);
   Object.assign(request, { method, headers: { 'content-type': 'application/octet-stream', ...headers } });
   const chunks = [];
-  const response = {
+  const response = Object.assign(new Writable({
+    write(chunk, _, done) { chunks.push(chunk); done(); },
+    final(done) { result = { status: this.statusCode, headers: this.headers, body: Buffer.concat(chunks) }; done(); },
+  }), {
     headers: {}, statusCode: 200,
     writeHead(status, headers) { this.statusCode = status; Object.assign(this.headers, headers); },
-    end(chunk) { if (chunk) chunks.push(Buffer.from(chunk)); result = { status: this.statusCode, headers: this.headers, body: Buffer.concat(chunks) }; },
-    write(chunk) { chunks.push(Buffer.from(chunk)); return true; },
-    on() {}, once() {}, emit() {},
-  };
+  });
   const handled = await artRoute(request, response, path, new URLSearchParams(query), {
     ...roots, maxUpload: 64,
     body: async () => input,
     json: (_, status, value) => { result = { status, data: value }; },
   });
+  if (response.writableEnded && !response.writableFinished) await once(response, 'finish');
   return handled ? result : null;
 }
 

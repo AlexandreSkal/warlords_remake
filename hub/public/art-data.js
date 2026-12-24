@@ -17,6 +17,32 @@ export function mediaUrl(art, key, version, file) {
   return '/art-media/' + [art.race, art.unit, ...key.split('/'), version, file].map(encodeURIComponent).join('/');
 }
 
+// Light copies (T174). `srcset` lets the browser take a small WebP while `src`
+// stays the original; the hash in the address lets it keep the copy for good.
+const copyUrl = (url, sha, variant) => url + '?w=' + variant + (sha ? '&v=' + sha.slice(0, 8) : '');
+export const lightPicture = (url, sha, sizes = '(max-width: 800px) 90vw, 30rem') =>
+  ({ srcset: [480, 960].map(width => copyUrl(url, sha, width) + ' ' + width + 'w').join(', '), sizes });
+
+const hashOf = (art, key, version, name) => art.slots[key]?.versions.find(entry => entry.id === version)
+  ?.files.find(file => file.name === name)?.sha256;
+
+// Attributes of a picture of a version, light first and only when it comes near the screen.
+export function pictureAttrs(art, key, version, name, sizes) {
+  const url = mediaUrl(art, key, version, name);
+  return { src: url, ...lightPicture(url, hashOf(art, key, version, name), sizes), loading: 'lazy', decoding: 'async' };
+}
+// A film shows its first frame and loads when it is played.
+export function videoAttrs(art, key, version, name) {
+  const url = mediaUrl(art, key, version, name);
+  return { src: url, poster: copyUrl(url, hashOf(art, key, version, name), 960), preload: 'none' };
+}
+// { light, full } addresses of a GLB.
+export function modelUrls(art, key, version, name) {
+  const url = mediaUrl(art, key, version, name);
+  const sha = hashOf(art, key, version, name);
+  return { light: copyUrl(url, sha, 'light'), full: url + (sha ? '?v=' + sha.slice(0, 8) : '') };
+}
+
 // Finds art by unit id, linked unitId or the same name in the race (T131).
 export async function loadArt(race, unit, name) {
   const query = name ? '?' + new URLSearchParams({ name }) : '';
@@ -93,6 +119,13 @@ export function primaryFile(version, stage) {
 export function frameButtons(video, fps) {
   const step = direction => {
     video.pause();
+    // The film is not loaded until someone wants it (T174).
+    if (!video.readyState) {
+      video.addEventListener('loadeddata', () => step(direction), { once: true });
+      video.preload = 'auto';
+      video.load();
+      return;
+    }
     const frame = Math.max(0, Math.round(video.currentTime * fps) + direction);
     video.currentTime = frame / fps;
   };
@@ -103,9 +136,12 @@ export const modelFiles = version => version.files.filter(file => file.kind === 
 
 // The 3D opens large, over the page, and loads only when the owner asks for it (T167).
 function modelButton(art, key, version, label) {
-  const files = modelFiles(version).map(file => [file.name, mediaUrl(art, key, version.id, file.name)]);
+  const files = modelFiles(version).map(file => [file.name, modelUrls(art, key, version.id, file.name)]);
   return files.length ? button('Open 3D view', () => openModels(label, files)) : [];
 }
+
+// Tapping a picture opens the original, where the phone can zoom in.
+const zoomable = (url, picture) => el('a', { href: url, target: '_blank', class: 'art-zoom', 'aria-label': 'Open the original: ' + picture.alt }, picture);
 
 // The sheet or model picture, and under it the unit in game where one belongs.
 export function versionMedia(art, key, version, label) {
@@ -117,10 +153,10 @@ export function versionMedia(art, key, version, label) {
   let picture = el('p', { class: 'empty' }, 'In-game picture not made yet.');
   if (file === primaryFile(version, key.split('/')[0])) return main;
   if (file?.kind === 'video') {
-    picture = el('video', { src: url, controls: '', loop: '', muted: '', playsinline: '', preload: 'metadata', 'aria-label': name });
+    picture = el('video', { ...videoAttrs(art, key, version.id, file.name), controls: '', loop: '', muted: '', playsinline: '', 'aria-label': name });
     picture.muted = true;
   } else if (file) {
-    picture = el('img', { src: url, alt: name, loading: 'lazy' });
+    picture = zoomable(url, el('img', { ...pictureAttrs(art, key, version.id, file.name), alt: name }));
   }
   return el('div', { class: 'art-pair' },
     el('figure', {}, main, el('figcaption', {}, key.startsWith('concept/') ? 'Concept' : 'Model')),
@@ -138,15 +174,16 @@ function mainMedia(art, key, version, label) {
   if (gallery.length > 1) {
     return el('div', { class: 'art-media' }, el('div', { class: 'art-gallery' }, gallery.map(entry => {
       const view = entry.name.replace(/\.[^.]+$/, '');
-      return el('figure', {}, el('img', { src: mediaUrl(art, key, version.id, entry.name), alt: label + ' ' + view, loading: 'lazy' }),
+      return el('figure', {}, zoomable(mediaUrl(art, key, version.id, entry.name),
+        el('img', { ...pictureAttrs(art, key, version.id, entry.name, '(max-width: 800px) 45vw, 15rem'), alt: label + ' ' + view })),
         el('figcaption', {}, view));
     })), viewer);
   }
   if (file.kind === 'image') {
-    return el('div', { class: 'art-media' }, el('img', { src: url, alt: label, loading: 'lazy' }), viewer);
+    return el('div', { class: 'art-media' }, zoomable(url, el('img', { ...pictureAttrs(art, key, version.id, file.name), alt: label })), viewer);
   }
   if (file.kind === 'video') {
-    const video = el('video', { src: url, controls: '', loop: '', muted: '', playsinline: '', preload: 'auto', 'aria-label': label });
+    const video = el('video', { ...videoAttrs(art, key, version.id, file.name), controls: '', loop: '', muted: '', playsinline: '', 'aria-label': label });
     video.muted = true;
     return el('div', { class: 'art-media' }, video,
       el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer);
@@ -161,11 +198,11 @@ function mainMedia(art, key, version, label) {
 export const confirmTrash = message => window.confirm(message + ' The files go to the trash folder.');
 
 // A hidden form for what should change; `send` gets the note.
-export function requestForm(key, send) {
+export function requestForm(key, send, label = 'Send request') {
   const id = 'request-' + key.replace('/', '-');
   const form = el('form', { 'aria-label': 'Request a new version of ' + key, class: 'art-request', hidden: '' },
     el('label', { for: id }, 'What should change?'), el('textarea', { id, required: '', rows: '3' }),
-    el('button', { type: 'submit' }, 'Send request'));
+    el('button', { type: 'submit' }, label));
   form.addEventListener('submit', event => {
     event.preventDefault();
     void send(form.querySelector('textarea').value);

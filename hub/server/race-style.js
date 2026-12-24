@@ -40,7 +40,7 @@ export async function loadRaceStyle(content, race) {
     if (!version) return [];
     return [{ unit: art.unit, name: art.name, version: version.id,
       images: version.files.filter(file => file.kind === 'image').map(file => ({ name: file.name,
-        url: mediaUrl(art, 'concept', 'character', version.id, file.name),
+        url: mediaUrl(art, 'concept', 'character', version.id, file.name), hash: file.sha256,
         path: ['art', race, art.unit, 'concept/character', version.id, file.name].join('/') })) }];
   });
   return { style, references };

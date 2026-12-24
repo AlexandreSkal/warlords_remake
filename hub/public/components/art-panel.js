@@ -1,6 +1,6 @@
 import { el, link } from '../dom.js';
 import { asyncPanel } from './panel.js';
-import { artUrl, loadArt, mediaUrl, stages } from '../art-data.js';
+import { artUrl, loadArt, pictureAttrs, stages } from '../art-data.js';
 
 // Unit page summary of the art pipeline (T129).
 export function artPanel(race, unit, name = unit) {
@@ -17,7 +17,7 @@ export function artPanel(race, unit, name = unit) {
     const coverVersion = cover && cover[1].versions.find(version => version.id === cover[1].approved);
     const coverFile = coverVersion?.files.find(file => file.kind === 'image');
     return el('div', { class: 'art-summary' },
-      coverFile ? el('img', { class: 'art-cover', src: mediaUrl(art, cover[0], coverVersion.id, coverFile.name), alt: art.name + ' approved concept' }) : null,
+      coverFile ? el('img', { class: 'art-cover', ...pictureAttrs(art, cover[0], coverVersion.id, coverFile.name, '5rem'), alt: art.name + ' approved concept' }) : null,
       el('ul', {}, stages.map(([id]) => {
         const group = slots.filter(([key]) => key.startsWith(id + '/'));
         return el('li', {}, id + ' ' + group.filter(([, slot]) => slot.approved).length + '/' + group.length);

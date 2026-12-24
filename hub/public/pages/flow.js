@@ -1,0 +1,101 @@
+// The owner's desk on the phone: what is running, what waits for a decision and
+// a way to start any unit of any race (T176).
+import { el, empty, link, main } from '../dom.js';
+import { api } from '../api.js';
+import { heading } from '../components/page.js';
+import { artUrl, createArt, lightPicture } from '../art-data.js';
+import { entriesOf, kinds, racesOf } from '../art-compare.js';
+import { stageTrack } from '../components/flow-panel.js';
+import { isOpen, loadRuns, runButton, runDetails, stateBadge, whileVisible } from '../components/runs.js';
+
+const slug = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', end: 'Ready for Unreal' };
+
+function unitCard(unit, run, paired) {
+  const open = run && isOpen(run);
+  return el('article', { class: 'flow-card', 'aria-label': unit.name },
+    unit.cover ? el('img', { class: 'flow-cover', src: unit.cover, ...lightPicture(unit.cover, unit.coverHash, '6rem'), alt: '', loading: 'lazy' })
+      : el('span', { class: 'flow-cover', 'aria-hidden': 'true' }),
+    el('div', {}, el('h3', {}, link(unit.name, artUrl(unit.race, unit.unit))),
+      el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ')), ' ',
+      open ? stateBadge(run) : el('p', {}, el('strong', {}, decisions[unit.action.type] ?? unit.action.label))),
+    stageTrack(unit.stages),
+    open ? el('div', { class: 'flow-wide' }, run.message ? el('p', { class: 'muted' }, run.message) : null, runDetails(run, paired)) : null);
+}
+
+function startForm(catalog, units, done) {
+  const pick = { race: racesOf(catalog, units)[0]?.id, kind: 'units', id: null };
+  const box = el('div');
+  const picture = el('img', { class: 'flow-original', alt: 'WBC2 original' });
+  let free = [];
+  const chosen = () => free.find(entry => entry.id === pick.id);
+  const select = (id, label, options, value, change) => {
+    const control = el('select', { id }, options.map(([key, text]) => el('option', { value: key }, text)));
+    control.value = value;
+    control.addEventListener('change', () => change(control.value));
+    return el('div', { class: 'edit-field' }, el('label', { for: id }, label), control);
+  };
+  const show = () => {
+    const entry = chosen();
+    const path = entry?.portrait ?? entry?.icon;
+    picture.hidden = !path;
+    if (path) picture.src = '/reference-assets/' + path;
+  };
+  // Makes the art folder, then the server starts the run in it.
+  async function create() {
+    const entry = chosen();
+    const unit = slug(entry.name);
+    const found = await createArt({ race: pick.race, unit, name: entry.name, unitId: entry.id, ...(pick.kind === 'buildings' ? { kind: 'building' } : {}) })
+      .catch(failure => { if (failure.existing) return failure.existing; throw failure; });
+    return { race: found.race, unit: found.unit, stage: 'options' };
+  }
+  function draw() {
+    // Art that exists already is under the other headings.
+    free = entriesOf(catalog, units, pick.race, pick.kind).filter(entry => !entry.art);
+    pick.id = free[0]?.id ?? null;
+    box.replaceChildren(
+      select('start-race', 'Race', racesOf(catalog, units).map(entry => [entry.id, entry.name]), pick.race, value => { pick.race = value; draw(); }),
+      select('start-kind', 'Type', kinds, pick.kind, value => { pick.kind = value; draw(); }),
+      ...(free.length ? [select('start-unit', 'Name', free.map(entry => [entry.id, entry.name]), pick.id, value => { pick.id = value; show(); }), picture,
+        runButton('Create three concepts', create, done)] : [empty('All of them have art already.')]));
+    show();
+  }
+  draw();
+  return el('section', { class: 'panel', id: 'start', 'aria-label': 'Start a unit' }, el('h2', {}, 'Start a unit'), box);
+}
+
+export default async function render() {
+  heading('Flow');
+  main.append(el('p', { class: 'muted' }, 'From the concept to the animation. Each button starts Claude on the PC; it stops when there is something for you to decide.'));
+  const board = el('div');
+  const starter = el('div');
+  main.append(el('p', {}, link('Start a unit', '#start')), board, starter);
+  let shown = '';
+  async function draw(first = false) {
+    const [units, { paired, runs }] = await Promise.all([api('/api/flow'), loadRuns()]);
+    const now = JSON.stringify([units, runs, paired]);
+    // An open message or answer is not closed by the clock.
+    if (now === shown || (first !== true && board.querySelector('.run-details[open]'))) return;
+    shown = now;
+    const last = unit => runs.find(run => run.race === unit.race && run.unit === unit.unit);
+    const place = unit => {
+      const run = last(unit);
+      if (run && isOpen(run)) return run.state === 'needs-you' ? 'Needs you' : 'Claude is working';
+      return { pick: 'Needs you', approve: 'Needs you', end: 'Ready for Unreal' }[unit.action.type] ?? 'Next step';
+    };
+    board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Ready for Unreal'].flatMap(name => {
+      const group = units.filter(unit => place(unit) === name);
+      return group.length ? [el('section', { 'aria-label': name }, el('h2', {}, name + ' (' + group.length + ')'),
+        el('div', { class: 'flow-cards' }, group.map(unit => unitCard(unit, last(unit), paired))))] : [];
+    }));
+    return units;
+  }
+  const units = await draw(true);
+  const catalog = await api('/api/catalog').catch(() => null);
+  const refresh = async () => {
+    starter.replaceChildren(startForm(catalog, await draw(true) ?? await api('/api/flow'), refresh));
+    window.scrollTo({ top: 0 });
+  };
+  starter.replaceChildren(startForm(catalog, units, refresh));
+  whileVisible(() => draw().catch(() => {}));
+}
