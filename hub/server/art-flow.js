@@ -86,6 +86,13 @@ const buildingGoals = {
   animation: 'Make `animation/construction`: from empty ground to the finished building through the stages, in the game camera, driven by one progress number, so it can stop at any moment and run backwards. Start from the scripts in `art/models/dwarves/citadel/`.',
 };
 
+// Temples and mines belong to no race (T231).
+function neutralNotes(art) {
+  if (!isBuilding(art) || art.race !== 'common') return '';
+  return 'It belongs to no race: a neutral place any race can take. No emblem, people or building style of a race; leave one clear spot for the colour of its owner. Take the scale from an approved unit of any race.'
+    + (/^br[gsmc]\d$/.test(art.unitId ?? '') ? ' It is a mine: found on the map and converted, never built. When it is razed it comes back by itself, so for a mine stage 1 is the ruin, stage 2 is half restored, and the construction animation is that return, without builders, scaffolding or crane. The four mines (`gold-mine`, `quarry`, `ore-mine`, `crystal-mine`) are one family that must be told apart from above at once by what they give: look at the ones already in `content/art/common/` first.' : '');
+}
+
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
 export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
   const name = stagesOf(art).find(entry => entry.id === stage)?.launch ?? slot;
@@ -97,6 +104,7 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
     'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : '') + '. This is an owner request.',
     '',
     'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage]),
+    neutralNotes(art),
     option ? 'The owner picked `' + option + '`.' : '',
     redo ? 'The owner did not accept what is there. Make new versions; do not repeat the same idea.' : '',
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
