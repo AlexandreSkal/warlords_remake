@@ -1,0 +1,37 @@
+"""Check the joined Dwarf Infantry: blender -b dwarf-infantry-t1.blend --python-exit-code 1 -P verify_rig.py (T168)"""
+import json, os, sys
+import bpy
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '../../../../..')); sys.path[:0] = [HERE, os.path.join(ROOT, 'art/pipeline/tools')]
+import poses
+from humanoid_rig import BONES
+from mathutils import Matrix
+lim = json.load(open(os.path.join(ROOT, 'content/art/unit-standard.json')))['limits']; bad = []
+def check(ok, text):
+    print(('ok   ' if ok else 'FAIL ') + text)
+    if not ok: bad.append(text)
+meshes = [o for o in bpy.data.objects if o.type == 'MESH']; rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE']; me = meshes[0].data; rig = rigs[0]
+me.calc_loop_triangles(); tris = len(me.loop_triangles)
+check(len(meshes) == lim['meshes'] and len(me.materials) == lim['materials'], 'one mesh, one material')
+check(tris <= lim['triangles'], f'{tris} triangles, limit {lim["triangles"]}')
+check(len(rigs) == 1 and rig.name == 'Armature', 'the skeleton object is named Armature')
+check([(b.name, b.parent and b.parent.name) for b in sorted(rig.data.bones, key=lambda b: [x['name'] for x in BONES].index(b.name))] == [(b['name'], b['parent']) for b in BONES], f'{len(BONES)} bones, names and parents of the shared skeleton, limit {lim["bones"]}')
+check(max((rig.data.bones[b['name']].matrix_local.to_3x3().col[i] - Matrix(b['axes']).col[i]).length for b in BONES for i in range(3)) < 1e-3, 'rest axes of the shared skeleton')
+check(all(abs(s - 1) < 1e-6 for o in (rig, meshes[0]) for s in o.scale) and rig.location.length < 1e-6, 'scale 1, at the origin')
+co = np.array([v.co for v in me.vertices]); check(abs(co[:, 2].min()) < .002 and 1.45 < co[:, 2].max() < 1.52, f'feet on the floor, {co[:, 2].max():.2f} m with the hat')
+ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]
+check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
+names = {g.index: g.name for g in meshes[0].vertex_groups}; part = [d.value for d in me.attributes['part'].data]
+for k, n in ((1, 'head'), (2, 'hand_r'), (3, 'lowerarm_l')):
+    check(all([names[g.group] for g in v.groups if g.weight > 0] == [n] for v in me.vertices if part[v.index] == k), f'gear part {k} fixed to {n}')
+images = {i.name: tuple(i.size) for i in bpy.data.images if i.name.startswith('T_')}
+check(set(images.values()) == {(2048, 2048)} and any(i.endswith('_BC') for i in images), f'one texture set of 2048 px ({len(images)} pictures)')
+uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= 0 and uv.max() <= 1, 'one UV set inside the picture')
+ed = np.array([e.vertices for e in me.edges]); body = np.array(part) == 0; ed = ed[body[ed].all(1)]; rest = np.linalg.norm(co[ed[:, 0]] - co[ed[:, 1]], axis=1)
+if rig.animation_data: rig.animation_data.action = None
+for name in ('READY', 'STEP', 'RAISED', 'STRIKE'):
+    poses.apply(rig, getattr(poses, name), BONES); e = meshes[0].evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); p = np.array([v.co for v in e.vertices])
+    grow = np.linalg.norm(p[ed[:, 0]] - p[ed[:, 1]], axis=1) - rest
+    check(np.percentile(grow, 99) < .05 and grow.max() < .10, f'{name}: skin stretches at most {grow.max() * 100:.0f} cm on one edge, 99% under {np.percentile(grow, 99) * 100:.1f} cm')
+    check(abs(p[:, 2].min()) < .035, f'{name}: stands on the floor ({p[:, 2].min() * 100:.1f} cm)')
+print('RESULT', 'FAILED' if bad else 'passed'); sys.exit(bool(bad))

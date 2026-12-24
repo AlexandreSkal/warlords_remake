@@ -200,8 +200,9 @@ notes. Put them in the version's notes.
 3. Topology for RTS: LOD0 **3–6k triangles** for infantry *(uncertain,
    tune after a scale test)*, 2–3 LODs, one 1–2K texture set.
 4. Bake the high-detail Tripo texture onto the cleaned mesh.
-5. Rig on the shared body skeleton of the race (one skeleton per body type
-   so animations are shared). Gear as separate objects parented to bones.
+5. Rig on the shared body skeleton (one skeleton per body type so
+   animations are shared). Humanoids: `skeletons/humanoid.json`, built by
+   `tools/humanoid_rig.py`, which also copies old clips to it (T168). Gear as separate objects parented to bones.
 6. Animations as actions: `Idle`, `Walk`, `Attack`, `Death`, ...
    In place (no root motion) for RTS units; Tripo presets move the root
    (`pelvis` and the `ik_*` bones travel). Tripo clips also stand 1.5–2 cm

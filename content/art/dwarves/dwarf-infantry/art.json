@@ -941,6 +941,37 @@
             "result": "pass",
             "reason": "verify.py 265 checks; sheets and videos inspected"
           }
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-24T00:51:30.283Z",
+          "author": "claude",
+          "note": "Tier 1 on the shared skeleton: 23 bones, no fingers. Rest pose, step, axe raised, strike.",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "rig-poses.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1367299,
+              "sha256": "3315ee94938f4bb2f90f99d6fc84bbb00af5b6ca991a7ac191b8a4b3dc18bac5"
+            },
+            {
+              "name": "dwarf-infantry-t1.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16602896,
+              "sha256": "67a624b890c744eaa792bf6ca294842ddadb55d3b1272ae25c4c9ccde3efb293"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/light/assemble.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v001"
+          ]
         }
       ]
     },
@@ -1199,6 +1230,37 @@
           },
           "sources": [
             "rig/body@v003"
+          ]
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-24T00:51:30.409Z",
+          "author": "claude",
+          "note": "Tier 1 joined: one mesh, one texture, 5,810 triangles. 1.40 m without the hat.",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "assembled-views.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1193644,
+              "sha256": "19c7129871b2396e5a3c43f8611f9537219a77ea9ed6fb37e52ea698ca8a4253"
+            },
+            {
+              "name": "assembled-t1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17045268,
+              "sha256": "98907488739cd504025c2cd1c0d54768497ec8c5558fafbf39277721cfdef49d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/light/assemble.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v005"
           ]
         }
       ]
