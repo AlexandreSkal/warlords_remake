@@ -13,7 +13,7 @@ else, the standard wins.
 
 | # | Step (id) | What to do | Needs before it can be marked |
 |---|---|---|---|
-| 1 | Three options (`options`) | Faithful, our style and modern versions of the WBC2 unit ("The three options" below), realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*` |
+| 1 | Three options (`options`) | Faithful, our style and modern versions of the WBC2 unit ("The three options" below), realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*`, or one the owner approved (T241) |
 | 2 | Concept (`concept`) | The owner picks one; refine it; strict front, empty hands, plus its in-game picture | `concept/character` approved by the owner |
 | 3 | Body and gear apart (`gear`) | T-pose body without gear; each weapon, shield and headgear alone, a shield also from behind | `concept/body` |
 | 4 | Views (`views`) | Front, left, back and right of the body and of the pieces that need them | `views/body` |

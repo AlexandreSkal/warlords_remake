@@ -41,6 +41,18 @@ test('a new unit is at 0 of 10 and is told what the first step needs', async t =
   assert.equal(states(result), 'next todo todo todo todo todo todo todo todo todo');
 });
 
+test('an option the owner approved is enough, the others need not be drawn', async t => {
+  const { add, approve, mark, progress } = await setup(t);
+  await add('concept/option-a');
+  await add('concept/option-c');
+  await assert.rejects(mark('options'), { status: 409, message: 'Missing: concept/option-*: 2 of 3.' });
+  await approve('option-a', 'v001');
+  assert.deepEqual((await progress()).steps[0].missing, []);
+  await add('concept/option-a');
+  assert.deepEqual((await progress()).steps[0].missing, [], 'a newer version does not undo the choice');
+  await mark('options');
+});
+
 test('steps are done in order and only with what they need', async t => {
   const { add, approve, mark, progress } = await setup(t);
   await assert.rejects(mark('options'), { status: 409, message: 'Missing: concept/option-*: 0 of 3.' });

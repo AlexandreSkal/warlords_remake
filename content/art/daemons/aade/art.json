@@ -8,7 +8,7 @@
   "slots": {
     "concept/option-a": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -77,6 +77,42 @@
             "reason": "Wing size fits WBC2; body, mask, cloth and whip are those of VA01. Still open from VA01: face too human with small ears, several wing ribs instead of one, back view hardly from above. All three views use the same wing picture, slightly soft when enlarged; in-game.png missing (image quota)"
           },
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T15:53:35.271Z",
+          "author": "claude",
+          "note": "The sheet of VA02, unchanged, with the battle picture: three daemons with the big wings beside dwarves and skeletons, at their real size",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2806563,
+              "sha256": "5dc6fa183511e9dd0a3f4e52f56f0075dd632e06ec33e49103f96b53bd12e33f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2818811,
+              "sha256": "d8df6adb281ed709c719d89847e359a22b2c734bc8a164af6de00c6a4b128ca2"
+            }
+          ],
+          "tool": {
+            "provider": "Montage with Pillow, no image generator",
+            "prompt": "art/concepts/daemons/daemon/battle-scene.py",
+            "references": [
+              "concept/option-a v002 sheet",
+              "minotaur concept/option-b v001 in-game (scene)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Battle picture is a montage for size and colour in the game camera: standing poses of the sheet, one hovering, no whip strike or level flight, slight blur in the ground where the minotaurs were. Open faults of the sheet as in VA02"
+          },
+          "code": "VA03"
         }
       ],
       "title": "Fiel: Asa Pintada"
