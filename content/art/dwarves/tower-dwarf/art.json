@@ -6,5 +6,144 @@
   "name": "Tower (Dwarf)",
   "kind": "building",
   "unitId": "bwtd",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:48:37.034Z",
+          "author": "claude",
+          "note": "The WBC2 tower itself in real materials: ochre clay wall, smooth iron ball dome, two crowns of dark wooden brackets with pale caps, bright copper almond windows, two blue bands. No door, as in the original",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2190951,
+              "sha256": "1cb86a46579408930f78601e4fcfde673d03d8c960fbf58efe5e872c82d19460"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2931123,
+              "sha256": "47b60588927f48f405ba96851f20cad593024bc05f7c6edf4fd1fcfeda845f22"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 Dwarven Tower sprite (BWTD), enlarged",
+              "scale guide, art/concepts/dwarves/tower-dwarf/scale",
+              "citadel character v005 in-game",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/tower-dwarf/option-prompt.txt + option-a.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 13 parts of wbc2-details.md are there, with the same shape, place and colour; nothing added. Size as in the scale guide. The back is a guess: like the front."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Barro e Cobre"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:48:37.960Z",
+          "author": "claude",
+          "note": "The same outline designed today: dome like a ribbed war helmet over an open shooting slit, crowns that carry a real walkway with battlements, riveted blue plates, spreading stone foot with a low door under an iron anvil",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2582751,
+              "sha256": "b98905d7c7ccea713ec06311f1511ee5ed085d0d421ea80104f6f8faf42155c6"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2988268,
+              "sha256": "5b0ee7f14c0bf24b87d116b7758b7f1afb6013cbefe4820e2a2b4126402016d9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 Dwarven Tower sprite (BWTD), enlarged",
+              "scale guide, art/concepts/dwarves/tower-dwarf/scale",
+              "citadel character v005 in-game",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/tower-dwarf/option-prompt.txt + option-c.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. Differences from the prompt: the wall came out round instead of cut in 16 faces, and the foot is a little wider than in the scale guide (check that it stays inside 6 m)."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Elmo de Guerra"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:50:05.403Z",
+          "author": "claude",
+          "note": "The same tower built by the masons of our Citadel: coursed grey-brown granite, riveted iron dome, oak brackets with iron shoes and pale stone caps, aged copper windows, riveted blue iron bands",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2280614,
+              "sha256": "158b8c29a9fa4c3da93f3d44cb02b7c16c43bda1ce193b2d63876b4eb4c40c99"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2887276,
+              "sha256": "733aeb73079ee2129792969020c8fe4d7521d8afc72b8ca28d73b72b9f8ff171"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 Dwarven Tower sprite (BWTD), enlarged",
+              "scale guide, art/concepts/dwarves/tower-dwarf/scale",
+              "citadel character v005 in-game",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/tower-dwarf/option-prompt.txt + option-b.txt, then option-b-fix.txt for sheet.png"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. The first sheet had too few brackets and was corrected (20 around each crown); the game picture still shows fewer and thicker ones, to settle in the final concept."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Granito e Ferro"
+    }
+  }
 }
