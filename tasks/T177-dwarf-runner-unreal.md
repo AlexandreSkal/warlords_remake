@@ -1,7 +1,7 @@
 ---
 id: T177
 title: Bring the Dwarf Runner into Unreal, light
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T177-dwarf-runner-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: See the Dwarf Runner in L_TerrainLook (or model/assembled v002 in the Hub) and approve model/assembled v002.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

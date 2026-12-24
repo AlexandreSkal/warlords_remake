@@ -1,7 +1,7 @@
 ---
 id: T180
 title: Test keys for the Runner, old units out of Unreal
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T180-runner-test-keys
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Play L_TerrainLook in Unreal, press 1 and 2, move the Runners, and approve animation/get-up v001.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
