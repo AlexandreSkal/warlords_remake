@@ -1125,8 +1125,8 @@
       ]
     },
     "concept/helmet-t2": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1191,8 +1191,8 @@
       ]
     },
     "concept/axe-t2": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
