@@ -2,11 +2,13 @@
 
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarVictory.h"
+#include "Game/Effects/WarEffects.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarPlayerController.h"
+#include "Misc/ConfigCacheIni.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -295,6 +297,18 @@ bool FWarScreenMenuTest::RunTest(const FString&)
 	TestTrue(TEXT("five speeds, normal at first"), Screen.Speeds().Num() == 5 && Screen.Speeds()[Screen.Speed()].Factor == 1.f);
 	Screen.SetSpeed(4);
 	TestEqual(TEXT("very fast is twice"), Test.World->GetWorldSettings()->TimeDilation, 2.f);
+
+	const int32 Blood = UWarEffects::Blood();
+	UWarEffects::SetBlood(1);
+	TestEqual(TEXT("some blood"), Screen.BloodName(), FString(TEXT("some")));
+	Screen.NextBlood();
+	TestEqual(TEXT("then much"), Screen.BloodName(), FString(TEXT("much")));
+	Screen.NextBlood();
+	TestEqual(TEXT("then none"), Screen.BloodName(), FString(TEXT("none")));
+	int32 Kept = -1;
+	GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Kept, GGameUserSettingsIni);
+	TestEqual(TEXT("which the next match remembers"), Kept, 0);
+	UWarEffects::SetBlood(Blood);
 
 	Test.Run(1.f);
 	Smith->Hurt(5.f, nullptr);

@@ -13,6 +13,7 @@ class UWarMatch;
 /** One missile in the air. */
 struct FWarShot
 {
+	uint32 Id = 0;                     // given by Launch
 	FWarFighter By;                    // as he was when it left
 	TWeakObjectPtr<UWarBody> Shooter;
 	TWeakObjectPtr<UWarBody> Meant;    // may be hit although it is nobody's enemy, such as a neutral mine
@@ -65,5 +66,6 @@ private:
 	UPROPERTY(Transient) TObjectPtr<AActor> Host;
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UInstancedStaticMeshComponent>> Looks;
 	TArray<FWarShot> Shots;
+	uint32 LastId = 0;
 	float StrayLanding = 0.f, Near = 0.f, Far = 0.f, NearShare = 0.f, FarShare = 0.f;
 };

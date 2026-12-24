@@ -28,16 +28,22 @@ function effect([id, { name, state, tells, ours, clips, games: theirs }], games)
       [el('dt', {}, games[game]?.name ?? game), el('dd', {}, text)])));
 }
 
+// Nothing at all when there is no such point.
+const points = (title, found) => found.length ? [el('h2', {}, title),
+  el('div', { class: 'effect-questions' }, found.map(([id, { ask, now, recommend, decided }]) =>
+    region('ask-' + id, ask, 'questions.' + id,
+      decided ? el('p', {}, el('strong', {}, 'Decided: '), decided) : el('p', {}, el('strong', {}, 'Now: '), now),
+      decided ? null : el('p', {}, el('strong', {}, 'Suggestion: '), recommend))))] : [];
+
 export default async function render() {
   const { summary, questions, effects, games } = await api('/api/effects');
   heading('Effects', path);
+  const asked = Object.entries(questions);
   main.append(el('p', {}, summary),
-    el('h2', {}, 'To decide'),
-    el('div', { class: 'effect-questions' }, Object.entries(questions).map(([id, { ask, now, recommend }]) =>
-      region('ask-' + id, ask, 'questions.' + id,
-        el('p', {}, el('strong', {}, 'Now: '), now), el('p', {}, el('strong', {}, 'Suggestion: '), recommend)))),
+    ...points('To decide', asked.filter(([, { decided }]) => !decided)),
     el('h2', {}, 'Effects of our game'),
     ...Object.entries(effects).map(entry => effect(entry, games)),
+    ...points('Decided', asked.filter(([, { decided }]) => decided)),
     el('h2', {}, 'What the other games do'),
     ...Object.entries(games).map(([id, { name, summary: text, sources }]) => region('game-' + id, name, null,
       el('p', {}, text), sources.length ? list(sources.map(({ label, url }) => link(label, url))) : null)));

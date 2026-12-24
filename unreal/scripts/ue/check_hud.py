@@ -125,8 +125,8 @@ key Escape
 expect menu 1
 shot {OUT}/09-menu.png
 10
-click 1157 527
-click 960 445
+click 1157 499
+click 960 417
 10
 expect menu 0
 key One

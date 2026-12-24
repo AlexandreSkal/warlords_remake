@@ -2,7 +2,7 @@
 // through it at what the camera sees there, so the mark lies on every bump
 // and blade of grass. The result multiplies the picture: the light stays that
 // of the ground. Form: kind + strength (0 blood, 1 scorch, 2 dent, 3 light of a
-// fire), seed.
+// fire), colour of the blood (0 red, 1 black, 2 green) + seed.
 struct FFx
 {
 	float Hash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
@@ -25,10 +25,10 @@ if (kind == 3)
 {
 	// Light multiplies by more than 1, on legs and faces too.
 	float lit = saturate(1.0 - length(q)) * saturate(1.0 - abs(d.z) / 160.0);
-	return 1.0 + float3(2.6, 1.05, 0.25) * lit * lit * frac(Form.x) * saturate((Life.x - age) / max(Life.y, 0.01)) * (0.85 + 0.15 * sin(Time * 31.0 + Form.y * 40.0));
+	return 1.0 + float3(2.6, 1.05, 0.25) * lit * lit * frac(Form.x) * saturate((Life.x - age) / max(Life.y, 0.01)) * (0.85 + 0.15 * sin(Time * 31.0 + frac(Form.y) * 40.0));
 }
 float strength = frac(Form.x) / 0.9;
-float2 at = q * 2.2 + Form.y * 97.0;
+float2 at = q * 2.2 + frac(Form.y) * 97.0;
 float cloud = fx.Cloud(at), fine = fx.Cloud(at * 3.7 + 11.0);
 float spread = Life.z > 0.0 ? lerp(0.35, 1.0, 1.0 - pow(saturate(1.0 - age / Life.z), 2.0)) : 1.0;
 float edge = spread - length(q);
@@ -41,7 +41,9 @@ if (kind == 0)
 	// Splashes around the pool.
 	mask = max(mask, saturate((fine - 0.66) * 14.0) * saturate(edge * 3.0) * 0.8);
 	// It dries: wine red at first, brown after some seconds.
-	tint = lerp(Fresh, Dry, saturate(age / 25.0)) * lerp(1.25, 0.7, saturate(mask * edge * 2.0));
+	float3 fresh = Form.y >= 2.0 ? float3(0.34, 1.0, 0.03) : Form.y >= 1.0 ? float3(0.10, 0.08, 0.12) : Fresh;
+	float3 dry = Form.y >= 2.0 ? float3(0.24, 0.55, 0.05) : Form.y >= 1.0 ? float3(0.16, 0.13, 0.15) : Dry;
+	tint = lerp(fresh, dry, saturate(age / 25.0)) * lerp(1.25, 0.7, saturate(mask * edge * 2.0));
 }
 else if (kind == 1)
 {

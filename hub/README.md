@@ -269,7 +269,8 @@ what WBC2 does, what Warlords does and how far Unreal is. The files are read on 
 to decide, our films and what the reference games do. All of it is
 `../content/effects/library.json`, read on each load. A clip `blood` is `blood.mp4` in
 `effects/` of the media folder and `blood.jpg` in `../content/effects/stills/`, both served
-at `/effects-media/`. Comments point at `effects.<id>` or `questions.<id>` of that file.
+at `/effects-media/`. A question with `decided` moves from "To decide" to "Decided".
+Comments point at `effects.<id>` or `questions.<id>` of that file.
 
 ## Art pipeline
 

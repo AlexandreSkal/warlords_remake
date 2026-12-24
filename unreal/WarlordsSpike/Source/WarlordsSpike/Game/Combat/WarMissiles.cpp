@@ -48,6 +48,7 @@ TStatId UWarMissiles::GetStatId() const
 void UWarMissiles::Launch(FWarShot Shot)
 {
 	Shot.Seconds = FVector::Dist2D(Shot.From, Shot.To) / FMath::Max(Shot.Kind->Speed, 1.f);
+	Shot.Id = ++LastId;
 	Shots.Add(MoveTemp(Shot));
 }
 
