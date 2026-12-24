@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { heading } from '../components/page.js';
 import { artUrl, firstRun, lightPicture } from '../art-data.js';
 import { artName, entriesOf, kinds, racesOf } from '../art-compare.js';
+import { levelPictures } from '../components/building-levels.js';
 import { stageTrack } from '../components/flow-panel.js';
 import { isOpen, loadRuns, runButton, runDetails, stateBadge, whileVisible } from '../components/runs.js';
 
@@ -26,6 +27,7 @@ function startForm(catalog, units, done) {
   const pick = { race: racesOf(catalog, units)[0]?.id, kind: 'units', id: null };
   const box = el('div');
   const picture = el('img', { class: 'flow-original', alt: 'WBC2 original' });
+  const levels = el('div');
   let free = [];
   const chosen = () => free.find(entry => entry.id === pick.id);
   const select = (id, label, options, value, change) => {
@@ -37,7 +39,9 @@ function startForm(catalog, units, done) {
   const show = () => {
     const entry = chosen();
     const path = entry?.portrait ?? entry?.icon;
-    picture.hidden = !path;
+    const grown = levelPictures(entry);
+    levels.replaceChildren(grown ?? '');
+    picture.hidden = !path || Boolean(grown);
     if (path) picture.src = '/reference-assets/' + path;
   };
   function draw() {
@@ -47,7 +51,7 @@ function startForm(catalog, units, done) {
     box.replaceChildren(
       select('start-race', 'Race', racesOf(catalog, units).map(entry => [entry.id, entry.name]), pick.race, value => { pick.race = value; draw(); }),
       select('start-kind', 'Type', kinds, pick.kind, value => { pick.kind = value; draw(); }),
-      ...(free.length ? [select('start-unit', 'Name', free.map(entry => [entry.id, artName(entry)]), pick.id, value => { pick.id = value; show(); }), picture,
+      ...(free.length ? [select('start-unit', 'Name', free.map(entry => [entry.id, artName(entry)]), pick.id, value => { pick.id = value; show(); }), picture, levels,
         runButton('Create three concepts', () => firstRun(pick.race, pick.kind, chosen()), done)] : [empty('All of them have art already.')]));
     show();
   }

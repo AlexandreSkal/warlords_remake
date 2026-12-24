@@ -106,3 +106,34 @@ test('an open page shows versions that came without a run it saw (T234)', async 
     { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
   await expect(flow.getByRole('button', { name: 'Choose Option C' })).toBeVisible({ timeout: 25_000 }); // the page asks every ten seconds
 });
+
+test('a building that grows shows every level, on its card, in the Flow and in its art (T243)', async ({ page, request }) => {
+  const pictures = place => place.getByRole('img', { name: /^Ziggurat · Level \d$/ });
+  const sources = [0, 1, 2].map(level => new RegExp('/icons/buildings/BKH' + level + '\\.png$'));
+  const expectAll = async place => {
+    await expect(pictures(place)).toHaveCount(3);
+    for (const [index, source] of sources.entries()) await expect(pictures(place).nth(index)).toHaveAttribute('src', source);
+  };
+  await page.goto('/races/minotaurs/buildings');
+  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Ziggurat', exact: true }) });
+  await expectAll(card);
+  await expect(card.getByRole('link', { name: 'WBC2 reference →' }).nth(2)).toHaveAttribute('href', '/reference/buildings/BKH2');
+
+  await page.goto('/production/flow');
+  const start = page.getByRole('region', { name: 'Start a unit or building' });
+  await start.getByLabel('Race').selectOption({ label: 'Minotaurs' });
+  await start.getByLabel('Type').selectOption({ label: 'Buildings' });
+  await start.getByLabel('Name').selectOption({ label: 'Ziggurat' });
+  await expectAll(start);
+
+  await request.post('/api/art', { data: { race: 'minotaurs', unit: 'ziggurat', name: 'Ziggurat', unitId: 'bkh0', kind: 'building' } });
+  await request.post('/api/art/minotaurs/ziggurat/concept/character/files?name=sheet.png',
+    { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
+  await page.goto('/production/art/minotaurs/ziggurat');
+  const full = page.getByRole('region', { name: /^Full/ });
+  await expectAll(full);
+  await full.getByRole('button', { name: 'Compare with WBC2' }).tap();
+  const dialog = page.getByRole('dialog', { name: 'Compare concept/character' });
+  await dialog.getByLabel('Left').selectOption({ label: 'WBC2 original · Level 3' });
+  await expect(dialog.getByRole('img', { name: 'Left WBC2 Level 3' })).toHaveAttribute('src', sources[2]);
+});

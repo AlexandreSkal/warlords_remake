@@ -12,6 +12,8 @@ export const kindOf = art => (art.kind === 'building' ? 'buildings' : 'units');
 // The name and folder of new art. WBC2 puts the first level in the name of a
 // building that grows ("Citadel 1", "Orchold - Level 1"); its art is of the building (T229).
 export const artName = ({ name, levels }) => (levels?.length > 1 ? name.replace(/(\s*-)?(\s+level)?\s*(\b1|\(1\))?\s*$/i, '') || name : name);
+// The levels of a building that grows, or none (T243).
+export const grownLevels = record => (record?.levels?.length > 1 ? record.levels : []);
 export const artSlug = name => name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // The catalog unit or building (WBC2 reference) that matches this art, or null.
@@ -71,6 +73,10 @@ function rank(key, show) {
 const failed = version => version.verdict?.result === 'hard_fail';
 
 function wbc2Choices(entry) {
+  const levels = grownLevels(entry).filter(level => level.icon);
+  if (levels.length) {
+    return levels.map(level => ({ ref: 'level-' + level.level, label: 'Level ' + level.level, type: 'image', group: '', url: '/reference-assets/' + level.icon }));
+  }
   const pictures = entry.portrait || entry.sheet
     ? [['portrait', 'Portrait', entry.portrait], ['sheet', 'Sheet with the game sprites', entry.sheet]] : [['icon', 'Portrait', entry.icon]];
   return pictures.filter(([, , path]) => path)

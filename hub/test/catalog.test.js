@@ -89,3 +89,12 @@ test('guardians are in Common and the spider eggs with the Dark Elves (T237)', a
   assert.deepEqual(byId['dark-dwarves'].buildings, []);
   assert.deepEqual(byId['dark-dwarves'].units.map(unit => unit.name), ['Stone Golem']);
 });
+
+test('every level of a building keeps its own code, picture and hits (T243)', async () => {
+  const { catalog } = await import('../server/catalog.js');
+  const buildings = [0, 1].map(level => ({ name: 'Citadel ' + (level + 1), code: 'BKD' + level, level, upgrade_chain: true,
+    races: ['Dwarves'], icon: 'icons/buildings/BKD' + level + '.png', hits: 500 + level * 100 }));
+  const { races } = catalog([{ race: 'Dwarves', buildings: [] }], buildings, []);
+  assert.deepEqual(races[0].buildings[0].levels.map(({ code, level, icon, hits }) => [code, level, icon, hits]),
+    [['BKD0', 1, 'icons/buildings/BKD0.png', 500], ['BKD1', 2, 'icons/buildings/BKD1.png', 600]]);
+});

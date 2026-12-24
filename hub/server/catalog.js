@@ -60,7 +60,7 @@ export function catalog(trees, buildings, units, designs = {}) {
       }
       const building = groups.get(key);
       const { cost_gold, cost_metal, cost_stone, cost_crystal } = row;
-      building.levels.push({ code: row.code, level: (row.level ?? 0) + 1,
+      building.levels.push({ code: row.code, level: (row.level ?? 0) + 1, icon: row.icon, hits: row.hits,
         cost: place ? {} : { gold: cost_gold, metal: cost_metal, stone: cost_stone, crystal: cost_crystal } });
       for (const recruit of row.produces ?? []) {
         const matches = units.filter(unit => valid(unit) && unit.name.toLowerCase() === recruit.toLowerCase());
