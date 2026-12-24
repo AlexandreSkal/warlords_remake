@@ -548,7 +548,13 @@ void URTSUnitMovement::Tick(float DeltaTime)
 		Moving.Add(&Unit);
 		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Character.GetActorLocation()), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius()});
 	}
-	const TArray<FVector2D> Steps = bLight ? RTSUnitSpacing::Steps(Bodies, DeltaTime) : TArray<FVector2D>();
+	TArray<FVector2D> Steps;
+	if (bLight)
+	{
+		WAR_TIME(Apart);
+		Steps = RTSUnitSpacing::Steps(Bodies, DeltaTime);
+	}
+	WAR_TIME(Moves); // writing the new places to the actors, to the end of the frame's work here
 	for (int32 Index = 0; Index < Moving.Num(); ++Index)
 	{
 		FUnit& Unit = *Moving[Index];

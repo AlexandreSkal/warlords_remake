@@ -1,7 +1,7 @@
 ---
 id: T276
 title: Formations by kind of unit, and our own walking
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T276-own-walking
@@ -13,8 +13,8 @@ critics: [critic-architecture, critic-gameplay]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: false
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Watch a group of mixed units move and a battle in the game; decide step 3b and the computer-match finding.
 ---
 
 ## Goal
@@ -60,6 +60,58 @@ Two parts, each merged when it is green:
 - `time_battle.sh` with a march of all units, our walking on and off.
 
 ## Implementer report
+
+Done, 2026-12-24 (Claude, manual session).
+
+**Rows by kind.** `Game/WarFormation.h/.cpp`: `RankOf` (flier: air; cavalry:
+wing; spellcaster, siege, builder: rear; range above 0: shooter; else front)
+and `Block`. `UWarMatch::Order` uses it; the block faces a move of 5 cells or
+more in 8 directions and keeps its facing after a shorter one. Test
+`Warlords.Game.Base.Formation`. Mechanics map `control/formations`: `partial`.
+
+**Our own walking.** `URTSUnitMovement::Walk/Stop/IsWalking/Way`, used by
+`UWarUnit::Walk` and `Halt` on a nav mesh, and by the order trail. Tests
+`Warlords.RTSUnits.Walk` (bare world) and new checks in
+`Warlords.Game.Buildings.Way` (nav mesh: own steps, engine asleep, speed seen
+by others, height of the ground, two units on one spot part in their sleep).
+`warlords.OwnWalking 0` gives walking back to the engine.
+
+**Checks.** `unreal/scripts/build_and_test.sh`: tests passed (last full run
+before the two timing columns `Apart` and `Moves` were added; after them the
+build and the run of `time_battle.sh`). `node hub/server/schema/cli.js`: valid.
+
+**Measured** (`time_battle.sh` with the new `LOOK_MARCH="0 4000"`, 1,600
+units, about 1,500 walking; other sessions kept the machine about twice as
+slow as in T271, so compare within this table only):
+
+| | game thread ms | engine's part |
+|---|---|---|
+| March, engine's walking | 140 to 153 | CharacterMovement 62 to 65, TickActors 27 to 30 |
+| March, ours, first version | 105 to 131 | three actor moves a unit a frame |
+| March, ours, final | 66 to 80 | CharacterMovement 4 to 5, TickActors 5 |
+| Fight, ours | 28 to 30 | |
+
+Of the final 66 ms: our steps 3.3, the push 0.7, writing places to the actors
+18.4, and `EndPhysics` + `EndOfFrameUpdates` + `SyncBodies` 16. A full march
+of 1,600 is therefore about 30 frames a second on a quiet machine, not 60.
+The fight was not measured against the engine's walking in the same hour.
+
+**Not done, and why.**
+
+- Step 3b (the actor follows a few times a second): out of scope here; the
+  measurement now asks for it.
+- One path for a group: each unit still asks; 1,600 asks in one step are a
+  spike (`PathFind` column).
+- Nobody watched a formation or a march on a screen.
+
+**Finding for the owner: the computer-match test is fragile.**
+`Warlords.Game.Computer.Match` failed with the rows at first. The cause is not
+the rows: with small changes that should not matter (spacing 120/130/140 cm,
+the order of units in a group) the same match ended at 2,270, 3,118, 3,358,
+3,699, 3,941, 4,204, 5,043 and 5,093 s, and twice not within 5,400 s. In the
+long ones both computers lose soldiers in defence around their mines and
+never gather the next wave. With the final code it passes. The test was not
+changed. This belongs to the computer player (T257/T275), not to this task.
 
 ## Review
 

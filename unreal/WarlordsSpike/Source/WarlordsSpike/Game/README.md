@@ -9,6 +9,8 @@ The rules of a match. The server decides; clients see what is replicated.
 - `WarSide`: stock, researches, army. `WarBody`: anything with a side and
   hits; `UWarUnit`, `Buildings/UWarBuilding` and `Economy/UWarMine` are bodies.
 - `WarMatch`: the clock (steps of 0.05 s), orders, clicks, commands, news.
+- `WarFormation`: where each unit of a group stands at the place it is sent to
+  (rows by kind of unit, T276). `UWarMatch::Order` asks it.
 - Each mechanic is a `UWorldSubsystem` in its folder: `Economy/`, `Buildings/`,
   `Combat/`, `Computer/` (the AI). It registers in `Initialize` and works on
   `On(EWarPhase)`. Systems meet through `UWarMatch` and the bodies, and call

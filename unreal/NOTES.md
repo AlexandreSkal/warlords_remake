@@ -761,3 +761,38 @@ took 14.7 ms (2026-12-24, one run with a nearly free processor).
 Anything new that moves a unit without its controller (a spell that throws,
 a lift) wakes it only if it changes the place, the speed or the movement
 mode; setting only an acceleration on a sleeping unit does too.
+
+## Our own walking and rows by kind (T276)
+
+- On a nav mesh `UWarUnit::Walk` asks `URTSUnitMovement::Walk`: the nav mesh
+  gives the way (partial ways allowed) and each frame takes one step along
+  it: place, speed (`MaxWalkSpeed`, as before), facing, and the height of the
+  ground (nav mesh and a line trace every 0.15 s). The engine sleeps for the
+  unit all the way. It gives up after 5 s without getting 10 cm on.
+  `warlords.OwnWalking 0` gives walking back to the engine, to compare.
+- The engine still walks a unit where there is no nav mesh (test worlds), one
+  in the air, and one without `RTSUnitClips`.
+- A standing unit pushed by a neighbour on a nav mesh steps aside in its
+  sleep. `GetVelocity()` of a unit that walks here is its real speed.
+- Read the way of a unit with `URTSUnitMovement::Way` (the order trail does),
+  not from the path following component.
+- `WarFormation::Block` places a group: fighters by hand in front, strongest
+  first, shooters, then casters, siege and builders, riders on the wings,
+  fliers apart. Kinds: `WarFormation::RankOf` (tags and range of the sheet).
+- `time_battle.sh` with `LOOK_MARCH="0 4000"` times a march instead of a
+  fight; `warlords.March <x> <y>` sends every unit walking. Columns `Walking`
+  (the steps), `Apart` (the push) and `Moves` (writing places to the actors).
+- Measured 2026-12-24 with 1,600 units, about 1,500 of them walking, on a
+  machine made about twice as slow by other sessions: game thread 153 ms a
+  frame with the engine's walking, 66 to 80 ms with ours. Of our 66 ms, the
+  steps are 3.3 and the push 0.7; writing the new place to 1,500 actors is
+  18.4, and the engine's work that follows from it (`EndPhysics`,
+  `EndOfFrameUpdates`, `SyncBodies`) another 16. So the next gain is not to
+  move the actor every frame (dossier, step 3b).
+- `Warlords.Game.Computer.Match` (two computers play to the end within 5,400 s)
+  depends on small things: with the same code and a group spacing of 120, 130
+  or 140 cm, or another order of the units in a group, it ended between 2,270
+  and 5,093 s, and twice not at all. The match is the same on every run of one
+  build. When it fails after a change that only moves units differently, look
+  at the computer player first (both sides lose soldiers in defence and never
+  gather a wave).

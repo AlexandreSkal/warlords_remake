@@ -239,7 +239,8 @@ and the `still` floor are measured; the others are estimates from them.
 | Today | | 27 | 27 or more, not measured | measured |
 | 1. Cheaper rules | done | 25 | 25 | done in T264 |
 | 2. Standing units sleep | done | 14, measured | 25 | done in T271 |
-| 3. Our own walking | 4 to 6 days | 10 to 11 | 11 to 13 | after 2 |
+| 3a. Our own walking, the actor moved every frame | done | 13 to 15 | about 35, from a busy run | done in T276 |
+| 3b. The actor follows a few times a second | 3 to 5 days | 10 to 11 | 11 to 13 | next |
 | 4. Draw, push and screen only for what changed | 2 days | 8 to 9 | 10 to 11 | after 3 |
 | 5. Rules spread over the frames | 2 days | same mean, no spikes | | after 3 |
 | 6. Units as plain data, no actor | weeks | 4 to 6 | 5 to 7 | only for 3,000 or more |
@@ -267,12 +268,28 @@ there only a few times a second, for clicks and for the engine. This is the
 design of the reference games inside Unreal, and it is also what makes the
 rules repeatable (F3) and cheap to send over a network (F2).
 
+**Step 3a, done in T276.** On a nav mesh a unit now takes its own steps in
+`URTSUnitMovement` and the engine sleeps for it all the way; a standing unit
+that is pushed steps aside in its sleep. Measured with 1,600 units, about
+1,500 of them walking, on a machine made about twice as slow by other
+sessions: the game thread took **153 ms a frame with the engine's walking and
+66 to 80 ms with ours**. The steps themselves cost 3.3 ms and the push 0.7.
+What is left is the detail named above: writing the new place to 1,500 actors
+costs 18 ms, and the engine's work that follows from it another 16. On a
+quiet machine a full march of 1,600 would run at about 30 frames a second, not
+60 yet. A fight was 30 ms in the same busy hour (14 on a quiet machine before).
+`warlords.OwnWalking 0` switches it off.
+
+**Step 3b, next.** Keep the place in our array, draw from it, and put the
+actor there a few times a second, or only for units on screen or in a fight.
+That removes most of those 34 ms.
+
 **Formations come with step 3** (owner, 2026-12-24). The rule is already
 decided on the Mechanics map (`control/formations`, same as WBC2): eight
 shapes, Block by default, shooters at the back and the strongest fighters in
-front, the shape turns to face the way of a long move. Today a group only
-forms a plain block (`WarFormation::Spread`) and every unit asks for a path of
-its own. With our own walking a group asks for **one** path and each unit
+front, the shape turns to face the way of a long move. Since T276 a group forms the Block in rows by kind of unit
+(`WarFormation::Block`); the other seven shapes are not done, and every unit
+still asks for a path of its own. With our own walking a group asks for **one** path and each unit
 keeps its place in the shape, which is both the mechanic and a saving (F8).
 The rows need no new data: `tags` in `content/balance/units` already say
 infantry, cavalry, archer, missile, spellcaster, siege, flier, and the sheet
