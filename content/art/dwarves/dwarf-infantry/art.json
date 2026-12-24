@@ -6,8 +6,8 @@
   "name": "Dwarf Infantry",
   "slots": {
     "concept/body": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
