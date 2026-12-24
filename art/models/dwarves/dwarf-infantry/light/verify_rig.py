@@ -28,9 +28,29 @@ images = {i.name: tuple(i.size) for i in bpy.data.images if i.name.startswith('T
 check(set(images.values()) == {(2048, 2048)} and any(i.endswith('_BC') for i in images), f'one texture set of 2048 px ({len(images)} pictures)')
 uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= 0 and uv.max() <= 1, 'one UV set inside the picture')
 ed = np.array([e.vertices for e in me.edges]); body = np.array(part) == 0; ed = ed[body[ed].all(1)]; rest = np.linalg.norm(co[ed[:, 0]] - co[ed[:, 1]], axis=1)
+import bmesh
+bm = bmesh.new(); bm.from_mesh(me); hat_low = co[np.array(part) == 1][:, 2].min()
+left = {e for e in bm.edges if len(e.link_faces) == 1 and part[e.verts[0].index] == 0 and max(v.co.z for v in e.verts) < hat_low}; rims = []
+while left:                                                        # one or two open edges are the tip of a rag; three or more go round a hole
+    todo = [left.pop()]; n = 1
+    while todo:
+        for e in [e for v in todo.pop().verts for e in v.link_edges if e in left]: left.remove(e); todo.append(e); n += 1
+    rims.append(n)
+check(max(rims, default=0) < 3, f'no holes in the body below the hat (longest open rim: {max(rims, default=0)} edges)')
+from mathutils.bvhtree import BVHTree
+board = BVHTree.FromPolygons([v.co for v in me.vertices], [tuple(f.vertices) for f in me.polygons if part[f.vertices[0]] == 3])
+top = max(v.co.z for v in me.vertices if part[v.index] == 3)
+def through(points):
+    """Body points in front of the shield, moved back to its rest place, where it faces up."""
+    M = rig.data.bones['lowerarm_l'].matrix_local @ rig.pose.bones['lowerarm_l'].matrix.inverted(); res = 0
+    for i in np.flatnonzero(body):
+        q = M @ __import__('mathutils').Vector(points[i])
+        if q.z > top - .20 and q.z < top + .3 and board.ray_cast(q + __import__('mathutils').Vector((0, 0, .5)), (0, 0, -1))[0] and (board.ray_cast(q + __import__('mathutils').Vector((0, 0, .5)), (0, 0, -1))[0].z < q.z): res += 1
+    return res
 if rig.animation_data: rig.animation_data.action = None
 for name in ('READY', 'STEP', 'RAISED', 'STRIKE'):
     poses.apply(rig, getattr(poses, name), BONES); e = meshes[0].evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); p = np.array([v.co for v in e.vertices])
+    n = through(p); check(n == 0, f'{name}: nothing of the body comes through the shield ({n} points)')
     grow = np.linalg.norm(p[ed[:, 0]] - p[ed[:, 1]], axis=1) - rest
     check(np.percentile(grow, 99) < .05 and grow.max() < .10, f'{name}: skin stretches at most {grow.max() * 100:.0f} cm on one edge, 99% under {np.percentile(grow, 99) * 100:.1f} cm')
     check(abs(p[:, 2].min()) < .035, f'{name}: stands on the floor ({p[:, 2].min() * 100:.1f} cm)')
