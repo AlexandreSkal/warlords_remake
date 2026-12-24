@@ -1,5 +1,4 @@
 #include "Game/Hud/WarHudModel.h"
-#include "Game/Hud/WarHudRules.h"
 #include "Game/Hud/WarHudTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -72,6 +71,21 @@ bool FWarHudGridTest::RunTest(const FString&)
 	TestNull(TEXT("an Armory does not"), Find(WarHud::Grid(*Test.Match, 1, {Test.Building(TEXT("armory"), 1, 9000.f, 0.f)}), TEXT("convert")));
 	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, 6000.f, 0.f, 0.4f);
 	TestEqual(TEXT("a site has no buttons"), WarHud::Grid(*Test.Match, 1, {Site}).Num(), 0);
+	Site->Builder = Cast<UWarUnit>(Smith);
+	TestEqual(TEXT("but its builder can leave"), Keys(WarHud::Grid(*Test.Match, 1, {Site})), FString(TEXT("X")));
+
+	Citadel->Hurt(Citadel->MaxHits * 0.5f, nullptr);
+	const TArray<FWarButton> Damaged = WarHud::Grid(*Test.Match, 1, {Citadel});
+	const FWarButton* Slow = Find(Damaged, TEXT("repair-building"));
+	const FWarButton* Fast = Find(Damaged, TEXT("repair-fast"));
+	TestTrue(TEXT("a damaged building can be repaired"), Slow && Slow->Why.IsEmpty() && Slow->Price.Gold > 0);
+	TestTrue(TEXT("faster for more"), Fast && Slow && Fast->Price.Gold > Slow->Price.Gold);
+	const auto Convert = [&] { return WarHud::Grid(*Test.Match, 1, {Citadel}).FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("convert") && Each.Why.IsEmpty(); }) != nullptr; };
+	TestFalse(TEXT("nothing to convert"), Convert());
+	Test.Mine(EWarResource::Gold, 1, War::Neutral, 3000.f, 1500.f);
+	TestTrue(TEXT("a mine beside it"), Convert());
+	Citadel->Converting = 0.5f;
+	TestNotNull(TEXT("it can stop"), Find(WarHud::Grid(*Test.Match, 1, {Citadel}), TEXT("stop-converting")));
 	return true;
 }
 
@@ -153,8 +167,13 @@ bool FWarHudPanelTest::RunTest(const FString&)
 
 	UWarBuilding* Works = Test.Building(TEXT("foundry"), 1, 3000.f, 0.f, 0.45f);
 	Panel = WarHud::Panel(*Test.Match, 1, {Works});
-	TestTrue(TEXT("a site grows"), Panel.Kind == FWarPanel::EKind::Building && Panel.Doing == TEXT("Being built, 45%") && FMath::IsNearlyEqual(Panel.Part, 0.45f));
+	TestTrue(TEXT("a site grows"), Panel.Kind == FWarPanel::EKind::Building && Panel.Doing == TEXT("Waits for a builder, 45%") && FMath::IsNearlyEqual(Panel.Part, 0.45f));
+	Works->Builder = Smith;
+	TestEqual(TEXT("with a builder"), WarHud::Panel(*Test.Match, 1, {Works}).Doing, FString(TEXT("Being built, 45%")));
+	Works->Builder = nullptr;
 	Works->Built = 1.f;
+	Works->Repeats = {TEXT("dwarven-smith")};
+	TestEqual(TEXT("what repeats"), Value(WarHud::Panel(*Test.Match, 1, {Works}), TEXT("Repeats")), FString(TEXT("Dwarven Smith")));
 	FWarWork Work;
 	Work.What = TEXT("dwarven-smith");
 	Work.Seconds = 40.f;
@@ -195,15 +214,12 @@ bool FWarHudMapTest::RunTest(const FString&)
 WAR_TEST(FWarHudGridCellsTest, "Hud.Cells")
 bool FWarHudGridCellsTest::RunTest(const FString&)
 {
-	const FWarBuildingType& Eyrie = *FWarCatalog::Get().Building(TEXT("eyrie")); // 5 x 3: .###. ##### .###.
+	const FName Eyrie(TEXT("eyrie")); // 5 x 3: .###. ##### .###.
 	const TArray<FVector2D> Cells = WarHud::Cells(Eyrie, 0);
 	const FBox2D Straight(Cells), Turned(WarHud::Cells(Eyrie, 1));
 	TestEqual(TEXT("the shape has eleven cells"), Cells.Num(), 11);
 	TestTrue(TEXT("3 rows deep along X, 5 cells wide"), Straight.GetSize().Equals(FVector2D(400.0, 800.0)));
 	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(800.0, 400.0)));
-	FWarHudWorld Test;
-	const FVector At = WarHudRules::Snap(*Test.Match, TEXT("eyrie"), FVector(130.f, 130.f, 7.f), 0);
-	TestTrue(TEXT("lands on the grid"), FMath::IsNearlyZero(FMath::Fmod(At.X + Cells[0].X - 100.0, 200.0)) && FMath::IsNearlyZero(FMath::Fmod(At.Y + Cells[0].Y - 100.0, 200.0)) && At.Z == 7.0);
 	return true;
 }
 
@@ -274,7 +290,14 @@ bool FWarHudNewsTest::RunTest(const FString&)
 	Test.Run(11.f);
 	Hero->Hurt(5.f, nullptr);
 	TestEqual(TEXT("and after ten seconds"), News(), FString(TEXT("Dwarf Hero is under attack")));
-	Hero->Hurt(100.f, nullptr);
+	UWarBuilding* Empty = Test.Building(TEXT("armory"), 1, -9000.f, 0.f, 0.5f);
+	News();
+	const float Before = Empty->Hits;
+	Test.Run(1.f);
+	TestTrue(TEXT("a site without a builder wears away, which is no attack"), Empty->Hits < Before && News().IsEmpty());
+	Empty->Hurt(50.f, nullptr);
+	TestEqual(TEXT("a blow is"), News(), FString(TEXT("Armory is under attack")));
+	Hero->Hurt(Hero->MaxHits, nullptr);
 	TestEqual(TEXT("the hero dies"), News(), FString(TEXT("Dwarf Hero has fallen")));
 	Test.Match->Side(2)->bLost = true;
 	TestEqual(TEXT("a side is out"), News(), FString(TEXT("Side 2 has been defeated!")));

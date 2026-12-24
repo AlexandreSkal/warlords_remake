@@ -13,6 +13,8 @@ class WARLORDSSPIKE_API AWarSide : public AInfo
 
 public:
 	AWarSide();
+	/** Joins the match, on the clients too. */
+	virtual void BeginPlay() override;
 
 	/** From 1. War::Neutral is nobody's. */
 	UPROPERTY(Replicated) int32 Number = 0;

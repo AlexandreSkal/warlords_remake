@@ -31,6 +31,12 @@ public:
 	/** Hands it over; UWarMatch::OnSideChanged tells the others. */
 	void SetSide(int32 NewSide);
 
+	/** 0 to 1 while it converts what is around it; below 0 when it does not. UWarEconomy moves it. */
+	UPROPERTY(Replicated) float Converting = -1.f;
+	bool IsConverting() const { return Converting >= 0.f; }
+	/** Whether another side may take it over as it stands now. */
+	virtual bool CanBeConverted() const { return false; }
+
 	/** Its sheet in the catalog; null for things without one, such as mines. */
 	virtual const FWarSheet* Sheet() const { return nullptr; }
 	bool IsAlive() const { return Hits > 0.f; }
@@ -38,6 +44,10 @@ public:
 	FVector Place() const;
 	/** Distance on the ground from At to the nearest edge of the body, never below 0. */
 	virtual float DistanceTo(const FVector& At) const;
+	/** The place on the edge of the body nearest to From. */
+	virtual FVector EdgeFrom(const FVector& From) const;
+	/** False while it is inside a building: nobody sees, finds or hurts it. */
+	virtual bool IsOnMap() const { return true; }
 	/** Room it takes on the ground from its middle, in cm. */
 	virtual float Radius() const;
 

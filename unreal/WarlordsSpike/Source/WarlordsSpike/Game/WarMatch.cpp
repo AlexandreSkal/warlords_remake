@@ -59,8 +59,13 @@ AWarSide* UWarMatch::AddSide(int32 Number)
 	}
 	AWarSide* Made = GetWorld()->SpawnActor<AWarSide>();
 	Made->Number = Number;
-	AllSides.Add(Made);
+	Join(*Made);
 	return Made;
+}
+
+void UWarMatch::Join(AWarSide& Side)
+{
+	AllSides.AddUnique(&Side);
 }
 
 AWarSide* UWarMatch::Side(int32 Number) const
@@ -187,7 +192,8 @@ void UWarMatch::Click(int32 Number, TConstArrayView<UWarUnit*> Units, UWarBody* 
 FString UWarMatch::Command(int32 Number, const FWarCommand& Wanted)
 {
 	AWarSide* Asking = Side(Number);
-	const FDoCommand* Do = Commands.Find(Wanted.Verb);
+	const FSomeCommand* Some = SomeCommands.FindByPredicate([&](const FSomeCommand& Each) { return Each.Verb == Wanted.Verb && Each.Takes(Wanted); });
+	const FDoCommand* Do = Some ? &Some->Do : Commands.Find(Wanted.Verb);
 	if (!Asking || Asking->bLost || !Do)
 	{
 		return Do ? TEXT("This side takes no part") : FString::Printf(TEXT("Nobody knows how to %s"), *Wanted.Verb.ToString());

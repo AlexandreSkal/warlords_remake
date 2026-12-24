@@ -26,7 +26,7 @@ namespace
 	constexpr int32 MostCards = 12;
 	constexpr int32 QueueShown = 6;
 	constexpr int32 TilesShown = 12;
-	constexpr int32 LinesShown = 5;
+	constexpr int32 LinesShown = 6;
 
 	using FArt = FWarScreenArt;
 
@@ -118,7 +118,7 @@ namespace
 			};
 			for (const UWarBody* Body : Match->Bodies())
 			{
-				if (!IsValid(Body) || !Body->IsAlive())
+				if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap())
 				{
 					continue;
 				}
@@ -245,8 +245,7 @@ void SWarScreen::Construct(const FArguments& Args)
 void SWarScreen::Put(FName Region, const TSharedRef<SWidget>& Widget)
 {
 	const FBox2D Box = Art->Region(Region);
-	// On a wider screen each region keeps to the side it is nearest to.
-	const double Side = Box.GetCenter().X < 640.0 ? 0.0 : Box.GetCenter().X > 1280.0 ? 1.0 : 0.5;
+	const double Side = FArt::Anchor(Box);
 	Canvas->AddSlot()
 		.Anchors(FAnchors(Side, 0.0))
 		.Offset(FMargin(Box.Min.X - Side * 1920.0, Box.Min.Y, Box.GetSize().X, Box.GetSize().Y))
@@ -590,6 +589,11 @@ TSharedRef<SWidget> SWarScreen::CommandGrid()
 	return Grid;
 }
 
+static FString CountText(const FWarButton* Card)
+{
+	return Card && Card->bRepeats ? (Card->Count ? FString::Printf(TEXT("x%d \x221E"), Card->Count) : FString(TEXT("\x221E"))) : Card && Card->Count ? FString::Printf(TEXT("x%d"), Card->Count) : FString();
+}
+
 TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 {
 	const auto Now = [this, Index] { return CardAt(Index); };
@@ -606,7 +610,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 				.IsFocusable(false)
 				.ContentPadding(FMargin(8.f, 8.f, 8.f, 6.f))
 				.OnHovered_Lambda([this, Index] { OverCard = Index; })
-				.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Pick(FName(Now()->Id)); } return FReply::Handled(); })
+				.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Pick(FName(Now()->Id), FSlateApplication::Get().GetModifierKeys().IsControlDown()); } return FReply::Handled(); })
 				[
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
@@ -631,7 +635,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 						+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom)
 						[
 							SNew(SHorizontalBox)
-							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 6.f, 0.f)[Words([Now] { return Now() && Now()->Count ? FString::Printf(TEXT("x%d"), Now()->Count) : FString(); }, 14.f, FArt::Pale)]
+							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 6.f, 0.f)[Words([Now] { return CountText(Now()); }, 14.f, FArt::Pale)]
 							+ SHorizontalBox::Slot().AutoWidth()[Words([Now] { return Now() ? Now()->KeyText() : FString(); }, 17.f, FArt::Gold)]
 						]
 					]

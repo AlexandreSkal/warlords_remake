@@ -1,0 +1,36 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "army-limit",
+  "name": "Army limit",
+  "status": "proposed",
+  "category": "economy",
+  "summary": "The limit is scale times the WBC2 limit: the highest Citadel (its armyLimit), what each other finished building adds, and half the Command of the living hero. Heroes and workers inside a mine use nothing.",
+  "parameters": [
+    {
+      "id": "scale",
+      "type": "number",
+      "default": 2,
+      "description": "Our limit is this many times that of WBC2 (T248, 21)."
+    },
+    {
+      "id": "most",
+      "type": "integer",
+      "default": 250,
+      "description": "The limit never passes this."
+    },
+    {
+      "id": "hero-command",
+      "type": "integer",
+      "default": 10,
+      "description": "Command of a hero whose sheet does not say it."
+    },
+    {
+      "id": "command-bend",
+      "type": "integer",
+      "default": 20,
+      "description": "Up to this Command half of it counts; above, Command minus half of this."
+    }
+  ],
+  "notes": "Source: mechanics-map match/army-limit (recommendation), program 0x528f80. The parts of buildings are in balance/buildings (armyLimit, armyLimitOther), in WBC2 numbers. A level 5 Citadel, Command 10 and ten buildings give 110."
+}

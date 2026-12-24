@@ -140,6 +140,12 @@ FLinearColor FWarScreenArt::OfType(FName Type)
 	return FLinearColor::MakeFromHSV8(uint8(Mixed * 37), 130, 255);
 }
 
+double FWarScreenArt::Anchor(const FBox2D& Region)
+{
+	const double Off = Region.GetCenter().X - 960.0;
+	return FMath::Abs(Off) < 10.0 ? 0.5 : Off < 0.0 ? 0.0 : 1.0; // the orders end near the middle, but belong to the block at the left
+}
+
 UTexture2D* FWarScreenArt::TakeMap(UWorld& World, const FWarMapView& View)
 {
 	if (!FApp::CanEverRender())

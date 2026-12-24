@@ -1,0 +1,1093 @@
+#include "Game/Buildings/WarBuildings.h"
+
+#include "Dom/JsonObject.h"
+#include "Engine/World.h"
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingLook.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "Game/WarSide.h"
+#include "Game/WarUnit.h"
+#include "GameFramework/Actor.h"
+#include "NavigationData.h"
+#include "NavigationSystem.h"
+
+namespace
+{
+	const FName Construction(TEXT("construction"));
+	const FName ForBuildings(TEXT("buildings"));
+	constexpr float Reach = 100.f;         // cm from a building at which a builder is there
+	constexpr float Sky = 5000.f;          // cm above and below a place where its ground is looked for
+	constexpr float UnitRadius = 35.f;
+	constexpr float Between = 130.f;       // cm between two units that came out
+
+	double Value(const TCHAR* Parameter)
+	{
+		return FWarCatalog::Get().Number(Construction, Parameter);
+	}
+
+	FVector Turned(const FVector2D& Local, int32 Turns)
+	{
+		FVector2D Now = Local;
+		for (int32 Left = ((Turns % 4) + 4) % 4; Left > 0; --Left)
+		{
+			Now = FVector2D(-Now.Y, Now.X);
+		}
+		return FVector(Now, 0.0);
+	}
+
+	FIntPoint TurnedSize(const FWarBuildingPlan& Plan, int32 Turns)
+	{
+		return Turns % 2 ? FIntPoint(Plan.Size.Y, Plan.Size.X) : Plan.Size;
+	}
+
+	/** The nav mesh, or null in a world that has none yet, as in a test. */
+	const ANavigationData* NavMesh(const UWorld* World, const UNavigationSystemV1*& Nav)
+	{
+		Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(World);
+		const ANavigationData* Mesh = Nav ? Nav->GetDefaultNavDataInstance() : nullptr;
+		return Mesh && Mesh->GetBounds().IsValid ? Mesh : nullptr;
+	}
+
+	/** What a player calls a building or a research. */
+	FString NameOf(FName Id)
+	{
+		if (const FWarBuildingType* Building = FWarCatalog::Get().Building(Id))
+		{
+			return Building->Name;
+		}
+		for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+		{
+			if (const FWarOffer* Found = FWarBuildingPlan::Of(Each.Key).Research(Id))
+			{
+				return Found->Name;
+			}
+		}
+		return Id.ToString();
+	}
+
+	FString NeedsBase(int32 Level)
+	{
+		return Level > 1 ? FString::Printf(TEXT("Needs a level %d Citadel"), Level) : FString(TEXT("Needs a Citadel"));
+	}
+}
+
+// ---------------------------------------------------------------- Start
+
+void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	Match = Collection.InitializeDependency<UWarMatch>();
+	Match->On(EWarPhase::Production).AddUObject(this, &UWarBuildings::Step);
+	Match->Teach(EWarOrder::Build, [this](UWarUnit& Unit, FWarOrder& Order, float Seconds) { return Build(Unit, Order, Seconds); });
+	Match->Teach(EWarOrder::Repair, [this](UWarUnit& Unit, FWarOrder& Order, float) { return Repair(Unit, Order); });
+	Match->TeachClick(80, [this](const UWarUnit& Unit, UWarBody* Target, const FVector&, FWarOrder& Out) { return ReadClick(Unit, Target, Out); });
+
+	Match->OnOrderEnded.AddWeakLambda(this, [this](UWarUnit& Unit, const FWarOrder& Order)
+	{
+		const UWarBuilding* Site = Cast<UWarBuilding>(Unit.Inside());
+		if (Order.Kind == EWarOrder::Build && Site)
+		{
+			StepOut(Unit, *Site);
+		}
+	});
+	Match->OnRemoved.AddWeakLambda(this, [this](UWarBody& Body)
+	{
+		const UWarBuilding* Site = Cast<UWarBuilding>(&Body);
+		if (Site && Site->Builder && Site->Builder->Inside() == Site && !GetWorld()->bIsTearingDown)
+		{
+			StepOut(*Site->Builder, *Site);
+		}
+	});
+	Match->OnAdded.AddWeakLambda(this, [this](UWarBody& Body)
+	{
+		if (UWarUnit* Unit = Cast<UWarUnit>(&Body))
+		{
+			SetPace(*Unit);
+		}
+	});
+	Match->OnSideChanged.AddUObject(this, &UWarBuildings::OnSideChanged);
+
+	Match->TeachCommand(TEXT("place"), [this](AWarSide& Side, const FWarCommand& Command) { return Place(Side, Command); });
+	// The rest is asked of one own building.
+	const auto Teach = [this](FName Verb, TFunction<FString(AWarSide&, UWarBuilding&, const FWarCommand&)> Do)
+	{
+		Match->TeachCommand(Verb, [this, Do](AWarSide& Side, const FWarCommand& Command)
+		{
+			UWarBuilding* Building = Cast<UWarBuilding>(Command.Subject.Get());
+			if (!Building || !Building->IsAlive() || Building->GetSide() != Side.Number)
+			{
+				return FString(TEXT("Not your building"));
+			}
+			const FString Why = Do(Side, *Building, Command);
+			CountArmy(Side);
+			return Why;
+		});
+	};
+	Teach(TEXT("train"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand& Command)
+	{
+		const FWarOffer* Offer = Building.Plan().Training(Command.What);
+		if (Command.Number == 1 && Offer && !Offer->Most)
+		{
+			if (!Building.Repeats.Remove(Command.What))
+			{
+				Building.Repeats.Add(Command.What);
+			}
+			return FString();
+		}
+		const FString Why = WhyNotTrain(Building, Command.What);
+		if (Why.IsEmpty())
+		{
+			Add(Side, Building, Offer->Id, Offer->Cost, Offer->Seconds);
+		}
+		return Why;
+	});
+	Teach(TEXT("research"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand& Command)
+	{
+		const FString Why = WhyNotResearch(Building, Command.What);
+		if (Why.IsEmpty())
+		{
+			const FWarOffer& Offer = *Building.Plan().Research(Command.What);
+			Add(Side, Building, Offer.Id, Offer.Cost, Offer.Seconds);
+		}
+		return Why;
+	});
+	Teach(TEXT("upgrade"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand&)
+	{
+		const FString Why = WhyNotUpgrade(Building);
+		if (Why.IsEmpty())
+		{
+			const FWarBuildingLevel& Next = Building.Plan().At(Building.Level + 1);
+			Add(Side, Building, Building.Type, Next.Cost, Next.Seconds);
+		}
+		return Why;
+	});
+	Teach(TEXT("cancel"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand& Command) { return Cancel(Side, Building, Command.Number); });
+	Teach(TEXT("repair"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand& Command) { return StartRepair(Side, Building, Command.Number == 1); });
+	Teach(TEXT("rally"), [](AWarSide&, UWarBuilding& Building, const FWarCommand& Command)
+	{
+		Building.bHasRally = true;
+		Building.Rally = Command.Place;
+		return FString();
+	});
+	Teach(TEXT("leave"), [](AWarSide&, UWarBuilding& Building, const FWarCommand&)
+	{
+		if (!Building.Builder)
+		{
+			return FString(TEXT("Nobody works there"));
+		}
+		Building.Builder->Stop();
+		return FString();
+	});
+	Match->TeachCommand(TEXT("raze"), [this](AWarSide& Side, const FWarCommand& Command)
+	{
+		UWarBody* Body = Command.Subject;
+		if (!Body || !Body->IsAlive() || Body->GetSide() != Side.Number || !Body->IsA<UWarBuilding>())
+		{
+			return FString(TEXT("Not your building"));
+		}
+		Body->Hurt(Body->Hits, nullptr);
+		CountArmy(Side);
+		return FString();
+	});
+}
+
+bool UWarBuildings::DoesSupportWorldType(const EWorldType::Type Type) const
+{
+	return Type == EWorldType::Game || Type == EWorldType::PIE;
+}
+
+UWarBuilding* UWarBuildings::SpawnBuilding(FName Type, int32 Side, const FVector& At, int32 Turns, bool bFinished)
+{
+	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
+	if (!Sheet)
+	{
+		UE_LOG(LogWar, Error, TEXT("No building %s in content/balance/buildings"), *Type.ToString());
+		return nullptr;
+	}
+	FActorSpawnParameters How;
+	How.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	AActor* Actor = GetWorld()->SpawnActor<AActor>(WarBuildingLook::ClassOf(Type), FTransform(FRotator(0.f, 90.f * Turns, 0.f), Snap(Type, At, Turns)), How);
+	Actor->SetReplicates(true);
+	UWarBuilding* Made = NewObject<UWarBuilding>(Actor);
+	Made->Setup(*Sheet, Side);
+	Made->Built = bFinished ? 1.f : 0.f;
+	Refit(*Made);
+	if (!bFinished)
+	{
+		Made->Hits = 1.f;
+	}
+	Made->RegisterComponent();
+	// Own builders may stand where it comes; nobody is walled in.
+	const TArray<TObjectPtr<UWarBody>> Now = Match->Bodies();
+	for (UWarBody* Body : Now)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (Unit && Unit->IsAlive() && Unit->IsOnMap() && Made->DistanceTo(Unit->Place()) <= 0.f)
+		{
+			const FVector Out = Exit(*Made, Unit->Place());
+			Unit->GetOwner()->SetActorLocation(FVector(Out.X, Out.Y, Out.Z + Unit->GetOwner()->GetSimpleCollisionHalfHeight()), false, nullptr, ETeleportType::TeleportPhysics);
+		}
+	}
+	return Made;
+}
+
+// ---------------------------------------------------------------- Placing
+
+bool UWarBuildings::Ground(const FVector& At, double& Height) const
+{
+	// Units are pawns and buildings are WorldDynamic, so only the land, rocks and trees answer.
+	FHitResult Hit;
+	const FVector Up(0.f, 0.f, Sky);
+	if (!GetWorld()->LineTraceSingleByObjectType(Hit, At + Up, At - Up, FCollisionObjectQueryParams(ECC_WorldStatic)))
+	{
+		return false;
+	}
+	Height = Hit.ImpactPoint.Z;
+	return true;
+}
+
+FVector UWarBuildings::Snap(FName Type, const FVector& At, int32 Turns) const
+{
+	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
+	const FIntPoint Size = TurnedSize(Plan, Turns);
+	const auto Side = [](double Where, int32 Cells)
+	{
+		return Cells % 2 ? (FMath::FloorToDouble(Where / War::Cell) + 0.5) * War::Cell : FMath::RoundToDouble(Where / War::Cell) * War::Cell;
+	};
+	FVector Place(Side(At.X, Size.X), Side(At.Y, Size.Y), At.Z);
+	double Sum = 0.0;
+	int32 Found = 0;
+	for (const FVector2D& Cell : Plan.Cells)
+	{
+		double Height = 0.0;
+		if (Ground(Place + Turned(Cell, Turns), Height))
+		{
+			Sum += Height;
+			++Found;
+		}
+	}
+	Place.Z = Found ? Sum / Found : At.Z;
+	return Place;
+}
+
+FString UWarBuildings::Lacks(const AWarSide& Side, const FWarCost& Price) const
+{
+	TArray<FString> Parts;
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		const EWarResource Kind = EWarResource(Index);
+		if (Side.Stock[Kind] < Price[Kind])
+		{
+			Parts.Add(FString::Printf(TEXT("%d %s"), Price[Kind] - Side.Stock[Kind], War::Name(Kind)));
+		}
+	}
+	return Parts.IsEmpty() ? FString() : TEXT("Needs ") + FString::Join(Parts, TEXT(", ")) + TEXT(" more");
+}
+
+FString UWarBuildings::WhyNotBuild(int32 Number, FName Type) const
+{
+	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
+	const AWarSide* Side = Match->Side(Number);
+	if (!Sheet || !Side || Sheet->Race != Side->Race)
+	{
+		return TEXT("Your race does not build this");
+	}
+	const FWarBuildingLevel& First = FWarBuildingPlan::Of(Type).At(1);
+	if (BaseLevel(Number) < First.BaseLevel)
+	{
+		return NeedsBase(First.BaseLevel);
+	}
+	for (const FName Id : Sheet->Requires)
+	{
+		if (!HasFinished(Number, Id))
+		{
+			return TEXT("Needs a ") + NameOf(Id);
+		}
+	}
+	return Lacks(*Side, First.Cost);
+}
+
+FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, int32 Turns) const
+{
+	const FString Why = WhyNotBuild(Number, Type);
+	if (!Why.IsEmpty())
+	{
+		return Why;
+	}
+	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
+	const FVector Place = Snap(Type, At, Turns);
+	const FIntPoint Size = TurnedSize(Plan, Turns);
+	double Height = 0.0;
+	// The cells around it out to the margin of the map must be land.
+	const int32 Edge = FMath::RoundToInt32(Value(TEXT("map-edge")));
+	for (int32 X = -Edge; X < Size.X + Edge; ++X)
+	{
+		for (int32 Y = -Edge; Y < Size.Y + Edge; ++Y)
+		{
+			const bool bInside = X >= 0 && X < Size.X && Y >= 0 && Y < Size.Y;
+			if (!bInside && !Ground(Place + FVector(X + 0.5 - Size.X * 0.5, Y + 0.5 - Size.Y * 0.5, 0.0) * War::Cell, Height))
+			{
+				return TEXT("Too near the edge of the map");
+			}
+		}
+	}
+	const UNavigationSystemV1* Nav = nullptr;
+	const ANavigationData* Mesh = NavMesh(GetWorld(), Nav);
+	double Low = MAX_dbl;
+	double High = -MAX_dbl;
+	for (const FVector2D& Cell : Plan.Cells)
+	{
+		FVector Middle = Place + Turned(Cell, Turns);
+		if (!Ground(Middle, Height))
+		{
+			return TEXT("Too near the edge of the map");
+		}
+		Middle.Z = Height;
+		Low = FMath::Min(Low, Height);
+		High = FMath::Max(High, Height);
+		bool bWalls = false; // beside a building the nav mesh ends early
+		for (const UWarBody* Body : Match->Bodies())
+		{
+			if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap())
+			{
+				continue;
+			}
+			if (Body->IsA<UWarBuilding>())
+			{
+				const float Far = Body->DistanceTo(Middle);
+				if (Far < War::Cell * 0.5f - 1.f)
+				{
+					return TEXT("Another building is in the way");
+				}
+				bWalls |= Far < War::Cell;
+				continue;
+			}
+			const FVector Away = (Body->Place() - Middle).GetAbs();
+			const FVector2D Out(FMath::Max(Away.X - War::Cell * 0.5, 0.0), FMath::Max(Away.Y - War::Cell * 0.5, 0.0));
+			if (Out.Size() < Body->Radius() - 1.f)
+			{
+				const UWarUnit* Unit = Cast<UWarUnit>(Body);
+				if (!Unit)
+				{
+					return TEXT("A mine is in the way");
+				}
+				if (Unit->GetSide() != Number || !CanBuild(*Unit))
+				{
+					return TEXT("A unit is in the way");
+				}
+			}
+		}
+		FNavLocation Near;
+		if (Mesh && !bWalls && !Nav->ProjectPointToNavigation(Middle, Near, FVector(60.f, 60.f, 500.f), Mesh))
+		{
+			return TEXT("Nobody can stand on this ground");
+		}
+	}
+	return High - Low > Value(TEXT("level-height")) ? FString(TEXT("The ground is not level")) : FString();
+}
+
+bool UWarBuildings::CanBuild(const UWarUnit& Unit, FName Type) const
+{
+	const FWarTable* Skills = FWarCatalog::Get().Table(Construction, TEXT("builder-skill"));
+	const bool bBuilder = Skills && Skills->Rows.ContainsByPredicate([&](const TArray<FString>& Row) { return Unit.Has(FName(*Row[0])); });
+	return bBuilder && (Type.IsNone() || FWarBuildingPlan::Of(Type).bHeroBuilds || !Unit.Has(TEXT("hero")));
+}
+
+float UWarBuildings::BuildSeconds(const UWarUnit& Unit, FName Type) const
+{
+	double Skill = Value(TEXT("skill-base"));
+	if (const FWarTable* Skills = FWarCatalog::Get().Table(Construction, TEXT("builder-skill")))
+	{
+		const TArray<FString>* Row = Skills->Rows.FindByPredicate([&](const TArray<FString>& Each) { return Unit.Has(FName(*Each[0])); });
+		Skill = Row ? FCString::Atod(*(*Row)[1]) : Skill;
+	}
+	const double Share = FMath::Max(1.0 - (Skill - Value(TEXT("skill-base"))) * Value(TEXT("skill-share")), 0.1);
+	return FWarBuildingPlan::Of(Type).At(1).Seconds * Share * (1.0 + Learned(Unit.GetSide(), TEXT("build-time"), nullptr, ForBuildings));
+}
+
+FString UWarBuildings::Place(AWarSide& Side, const FWarCommand& Command)
+{
+	UWarUnit* Best = nullptr;
+	for (UWarBody* Body : Command.Units)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (Unit && Unit->IsAlive() && Unit->GetSide() == Side.Number && CanBuild(*Unit, Command.What)
+			&& (!Best || FVector::DistSquared2D(Unit->Place(), Command.Place) < FVector::DistSquared2D(Best->Place(), Command.Place)))
+		{
+			Best = Unit;
+		}
+	}
+	if (!Best)
+	{
+		return TEXT("Needs a unit that can build this");
+	}
+	const FString Why = WhyNotPlace(Side.Number, Command.What, Command.Place, Command.Number);
+	if (Why.IsEmpty())
+	{
+		FWarOrder Order;
+		Order.Kind = EWarOrder::Build;
+		Order.What = Command.What;
+		Order.Place = Snap(Command.What, Command.Place, Command.Number);
+		Order.Number = Command.Number;
+		Best->Give(Order);
+	}
+	return Why;
+}
+
+// ---------------------------------------------------------------- Builders
+
+EWarStep UWarBuildings::Build(UWarUnit& Unit, FWarOrder& Order, float Seconds)
+{
+	const auto Refuse = [&](const FString& Why)
+	{
+		OnTold.Broadcast(Unit.GetSide(), Why);
+		return EWarStep::Done;
+	};
+	UWarBuilding* Site = Cast<UWarBuilding>(Order.Target.Get());
+	if (!Site)
+	{
+		if (!CanBuild(Unit, Order.What))
+		{
+			return EWarStep::Done;
+		}
+		const float Near = FWarBuildingPlan::Of(Order.What).Size.GetMax() * War::Cell * 0.5f + Reach;
+		const EWarWalk Walked = Unit.Walk(Order.Place, Near);
+		if (Walked != EWarWalk::Arrived)
+		{
+			return Walked == EWarWalk::Walking ? EWarStep::Going : Refuse(TEXT("The builder cannot get there"));
+		}
+		// Things may have changed on the way; only now is it paid.
+		const FString Why = WhyNotPlace(Unit.GetSide(), Order.What, Order.Place, Order.Number);
+		if (!Why.IsEmpty() || !Match->Side(Unit.GetSide())->Pay(FWarBuildingPlan::Of(Order.What).At(1).Cost))
+		{
+			return Refuse(Why);
+		}
+		Site = SpawnBuilding(Order.What, Unit.GetSide(), Order.Place, Order.Number, false);
+		Order.Target = Site;
+		Site->Builder = &Unit;
+		Unit.Enter(*Site);
+		return EWarStep::Going;
+	}
+	if (!Site->IsAlive() || Site->IsFinished() || Site->GetSide() != Unit.GetSide() || !CanBuild(Unit, Site->Type))
+	{
+		return EWarStep::Done;
+	}
+	if (Unit.Inside() != Site)
+	{
+		if (Site->Builder)
+		{
+			return Refuse(TEXT("Another builder works there"));
+		}
+		const EWarWalk Walked = Unit.WalkTo(*Site, Reach);
+		if (Walked != EWarWalk::Arrived)
+		{
+			return Walked == EWarWalk::Walking ? EWarStep::Going : Refuse(TEXT("The builder cannot get there"));
+		}
+		Site->Builder = &Unit;
+		Unit.Enter(*Site);
+	}
+	const float Share = Seconds / FMath::Max(BuildSeconds(Unit, Site->Type), Seconds);
+	Site->Built = Site->Built + Share > 1.f - UE_KINDA_SMALL_NUMBER ? 1.f : Site->Built + Share;
+	Site->Heal(Site->MaxHits * Share);
+	Site->Show();
+	return Site->IsFinished() ? EWarStep::Done : EWarStep::Going;
+}
+
+void UWarBuildings::StepOut(UWarUnit& Builder, const UWarBuilding& From) const
+{
+	const_cast<UWarBuilding&>(From).Builder = nullptr;
+	Builder.Leave(Exit(From, From.Place() + From.GetOwner()->GetActorForwardVector() * 10000.f));
+}
+
+EWarStep UWarBuildings::Repair(UWarUnit& Unit, FWarOrder& Order)
+{
+	UWarBuilding* Building = Cast<UWarBuilding>(Order.Target.Get());
+	if (!Building || !Building->IsAlive() || Building->GetSide() != Unit.GetSide())
+	{
+		return EWarStep::Done;
+	}
+	const EWarWalk Walked = Unit.WalkTo(*Building, Reach);
+	if (Walked == EWarWalk::Walking)
+	{
+		return EWarStep::Going;
+	}
+	const FString Why = Walked == EWarWalk::Arrived ? StartRepair(*Match->Side(Unit.GetSide()), *Building, false) : FString(TEXT("The builder cannot get there"));
+	if (!Why.IsEmpty())
+	{
+		OnTold.Broadcast(Unit.GetSide(), Why);
+	}
+	return EWarStep::Done;
+}
+
+bool UWarBuildings::ReadClick(const UWarUnit& Unit, UWarBody* Target, FWarOrder& Out) const
+{
+	UWarBuilding* Building = Cast<UWarBuilding>(Target);
+	if (!Building || !Building->IsAlive() || Building->GetSide() != Unit.GetSide() || !CanBuild(Unit, Building->Type))
+	{
+		return false;
+	}
+	const bool bHelp = !Building->IsFinished() && !Building->Builder;
+	const bool bMend = Building->IsFinished() && Building->Hits < Building->MaxHits && Building->RepairLeft <= 0.f;
+	Out.Kind = bHelp ? EWarOrder::Build : EWarOrder::Repair;
+	Out.Target = Building;
+	return bHelp || bMend;
+}
+
+FVector UWarBuildings::Exit(const UWarBuilding& Building, const FVector& To) const
+{
+	const UNavigationSystemV1* Nav = nullptr;
+	const ANavigationData* Mesh = NavMesh(GetWorld(), Nav);
+	const FVector Place = Building.Place();
+	const FVector2D Half = FVector2D(TurnedSize(Building.Plan(), Building.Turns())) * War::Cell * 0.5;
+	const auto Free = [&](FVector& At)
+	{
+		double Height = 0.0;
+		FNavLocation Near;
+		if (!Ground(At, Height) || FMath::Abs(Height - Place.Z) > 300.0)
+		{
+			return false;
+		}
+		At.Z = Height;
+		if (Mesh && !Nav->ProjectPointToNavigation(At, Near, FVector(40.f, 40.f, 300.f), Mesh))
+		{
+			return false;
+		}
+		return !Match->Bodies().ContainsByPredicate([&](const UWarBody* Body)
+		{
+			return IsValid(Body) && Body != &Building && Body->IsAlive() && Body->IsOnMap() && Body->DistanceTo(At) < UnitRadius;
+		});
+	};
+	for (int32 Ring = 0; Ring < 5; ++Ring)
+	{
+		// Places along the four sides, the nearest to where it wants to go first.
+		const FVector2D Out = Half + FVector2D(Value(TEXT("building-exit")) + UnitRadius + Ring * Between);
+		TArray<FVector> Places;
+		for (int32 Axis = 0; Axis < 2; ++Axis)
+		{
+			const int32 Steps = FMath::FloorToInt32(Out[1 - Axis] / Between);
+			for (int32 Step = -Steps; Step <= Steps; ++Step)
+			{
+				for (const double Way : {-1.0, 1.0})
+				{
+					FVector Each = Place;
+					Each[Axis] += Way * Out[Axis];
+					Each[1 - Axis] += Step * Between;
+					Places.Add(Each);
+				}
+			}
+		}
+		Places.Sort([&](const FVector& A, const FVector& B) { return FVector::DistSquared2D(A, To) < FVector::DistSquared2D(B, To); });
+		for (FVector& Each : Places)
+		{
+			if (Free(Each))
+			{
+				return Each;
+			}
+		}
+	}
+	return Place + FVector(Half.X + UnitRadius + Reach, 0.f, 0.f); // walled in all round: at least outside
+}
+
+// ---------------------------------------------------------------- Work
+
+FString UWarBuildings::WhyNot(const UWarBuilding& Building, const FWarOffer& Offer) const
+{
+	const AWarSide* Side = Match->Side(Building.GetSide());
+	if (!Side || !Building.IsAlive())
+	{
+		return TEXT("The building belongs to nobody");
+	}
+	if (Building.Level < Offer.Level)
+	{
+		return FString::Printf(TEXT("Needs a level %d %s"), Offer.Level, *NameOf(Building.Type));
+	}
+	for (const FName Id : Offer.Requires)
+	{
+		if (!Side->Known.Contains(Id) && !HasFinished(Side->Number, Id))
+		{
+			return (FWarCatalog::Get().Building(Id) ? TEXT("Needs a ") : TEXT("Needs ")) + NameOf(Id);
+		}
+	}
+	return BaseLevel(Side->Number) < Offer.BaseLevel ? NeedsBase(Offer.BaseLevel) : FString();
+}
+
+FString UWarBuildings::WhyNotTrain(const UWarBuilding& Building, FName What) const
+{
+	const FWarOffer* Offer = Building.Plan().Training(What);
+	if (!Offer)
+	{
+		return TEXT("This building does not train it");
+	}
+	const FString Why = WhyNot(Building, *Offer);
+	if (!Why.IsEmpty())
+	{
+		return Why;
+	}
+	const AWarSide& Side = *Match->Side(Building.GetSide());
+	if (Offer->Most)
+	{
+		int32 Had = Given.FindRef({Side.Number, What});
+		for (const UWarBody* Body : Match->Bodies())
+		{
+			const UWarBuilding* Each = Cast<UWarBuilding>(Body);
+			Had += Each && Each->GetSide() == Side.Number && Each->Queue.ContainsByPredicate([&](const FWarWork& Work) { return Work.What == What; });
+		}
+		if (Had >= Offer->Most)
+		{
+			return TEXT("Only one a match");
+		}
+	}
+	if (Building.Queue.Num() >= Value(TEXT("queue-most")))
+	{
+		return TEXT("The queue is full");
+	}
+	const FString Price = Lacks(Side, Offer->Cost);
+	if (!Price.IsEmpty())
+	{
+		return Price;
+	}
+	return Side.ArmyUsed + ArmyPoints(What) > Side.ArmyLimit ? FString(TEXT("No room in the army")) : FString();
+}
+
+FString UWarBuildings::WhyNotResearch(const UWarBuilding& Building, FName What) const
+{
+	const FWarOffer* Offer = Building.Plan().Research(What);
+	if (!Offer)
+	{
+		return TEXT("This building does not research it");
+	}
+	const AWarSide* Side = Match->Side(Building.GetSide());
+	if (Side && Side->Known.Contains(What))
+	{
+		return TEXT("Known already");
+	}
+	for (const UWarBody* Body : Match->Bodies())
+	{
+		const UWarBuilding* Each = Cast<UWarBuilding>(Body);
+		if (Each && Each->GetSide() == Building.GetSide() && Each->Queue.ContainsByPredicate([&](const FWarWork& Work) { return Work.What == What; }))
+		{
+			return TEXT("In work already");
+		}
+	}
+	const FString Why = WhyNot(Building, *Offer);
+	if (!Why.IsEmpty())
+	{
+		return Why;
+	}
+	if (Side->Known.Num() >= FWarCatalog::Get().Number(TEXT("research"), TEXT("known-most")))
+	{
+		return TEXT("Your side knows all it can hold");
+	}
+	return Building.Queue.Num() >= Value(TEXT("queue-most")) ? FString(TEXT("The queue is full")) : Lacks(*Side, Offer->Cost);
+}
+
+FString UWarBuildings::WhyNotUpgrade(const UWarBuilding& Building, FName) const
+{
+	const AWarSide* Side = Match->Side(Building.GetSide());
+	if (!Side || !Building.IsAlive() || !Building.IsFinished())
+	{
+		return TEXT("The building is not finished");
+	}
+	if (Building.Level >= Building.Plan().Levels.Num())
+	{
+		return TEXT("It has no higher level");
+	}
+	if (Building.Queue.ContainsByPredicate([&](const FWarWork& Work) { return Work.What == Building.Type; }))
+	{
+		return TEXT("In work already");
+	}
+	const FWarBuildingLevel& Next = Building.Plan().At(Building.Level + 1);
+	return BaseLevel(Side->Number) < Next.BaseLevel ? NeedsBase(Next.BaseLevel) : Lacks(*Side, Next.Cost);
+}
+
+FWarCost UWarBuildings::RepairPrice(const UWarBuilding& Building, bool bFast) const
+{
+	const FWarCatalog& Catalog = FWarCatalog::Get();
+	const FName Repairs(TEXT("repair"));
+	const FWarCost& Whole = Building.Plan().At(Building.Level).Cost;
+	const double Share = (1.0 - Building.Hits / Building.MaxHits) * Catalog.Number(Repairs, TEXT("price-share"))
+		* (1.0 + Learned(Building.GetSide(), TEXT("repair-price"), nullptr, ForBuildings));
+	FWarCost Price;
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		if (const int32 Full = Whole[EWarResource(Index)])
+		{
+			const double Slow = FMath::Max(FMath::RoundToDouble(Full * Share), Catalog.Number(Repairs, TEXT("least-price")));
+			Price[EWarResource(Index)] = FMath::RoundToInt32(Slow * (bFast ? Catalog.Number(Repairs, TEXT("fast-price")) : 1.0));
+		}
+	}
+	return Price;
+}
+
+FString UWarBuildings::WhyNotRepair(const UWarBuilding& Building, bool bFast) const
+{
+	const AWarSide* Side = Match->Side(Building.GetSide());
+	if (!Side || !Building.IsAlive() || !Building.IsFinished())
+	{
+		return TEXT("The building is not finished");
+	}
+	if (Building.RepairLeft > 0.f)
+	{
+		return TEXT("In repair already");
+	}
+	return Building.Hits >= Building.MaxHits ? FString(TEXT("Nothing to repair")) : Lacks(*Side, RepairPrice(Building, bFast));
+}
+
+FString UWarBuildings::StartRepair(AWarSide& Side, UWarBuilding& Building, bool bFast)
+{
+	const FString Why = WhyNotRepair(Building, bFast);
+	if (Why.IsEmpty())
+	{
+		Side.Pay(RepairPrice(Building, bFast));
+		Building.RepairLeft = Building.MaxHits - Building.Hits;
+		Building.RepairRate = Building.RepairLeft / FWarCatalog::Get().Number(TEXT("repair"), bFast ? TEXT("seconds-fast") : TEXT("seconds"));
+	}
+	return Why;
+}
+
+void UWarBuildings::Add(AWarSide& Side, UWarBuilding& Building, FName What, const FWarCost& Price, float Seconds)
+{
+	Side.Pay(Price);
+	FWarWork& Work = Building.Queue.AddDefaulted_GetRef();
+	Work.What = What;
+	Work.Paid = Price;
+	Work.Seconds = Seconds;
+}
+
+FString UWarBuildings::Cancel(AWarSide& Side, UWarBuilding& Building, int32 Index)
+{
+	if (Index != -1 && !Building.Queue.IsValidIndex(Index))
+	{
+		return TEXT("Nothing is there");
+	}
+	for (int32 Place = Building.Queue.Num() - 1; Place >= 0; --Place)
+	{
+		if (Index == -1 || Place == Index)
+		{
+			Side.Refund(Building.Queue[Place].Paid);
+			Building.Queue.RemoveAt(Place);
+		}
+	}
+	if (Index == -1)
+	{
+		Building.Repeats.Reset();
+	}
+	return FString();
+}
+
+// ---------------------------------------------------------------- Each step
+
+void UWarBuildings::Step(float Seconds)
+{
+	for (AWarSide* Side : Match->Sides())
+	{
+		CountArmy(*Side);
+	}
+	const TArray<TObjectPtr<UWarBody>> Now = Match->Bodies(); // new units join it
+	for (UWarBody* Body : Now)
+	{
+		UWarBuilding* Building = Cast<UWarBuilding>(Body);
+		AWarSide* Side = Building && Building->IsAlive() ? Match->Side(Building->GetSide()) : nullptr;
+		if (Side)
+		{
+			Work(*Side, *Building, Seconds);
+		}
+	}
+}
+
+void UWarBuildings::Work(AWarSide& Side, UWarBuilding& Building, float Seconds)
+{
+	if (!Building.IsFinished())
+	{
+		if (!Building.Builder && Building.Built > 0.f)
+		{
+			Building.Hurt(Value(TEXT("empty-loss")) * Seconds, nullptr);
+		}
+		return;
+	}
+	if (Building.RepairLeft > 0.f)
+	{
+		const float Mended = FMath::Min(Building.RepairRate * Seconds, Building.RepairLeft);
+		Building.RepairLeft -= Mended;
+		Building.Heal(Mended);
+	}
+	// What a lost building or level no longer allows is dropped before it starts.
+	while (!Building.Queue.IsEmpty() && Building.Queue[0].Done <= 0.f)
+	{
+		const FName What = Building.Queue[0].What;
+		const FWarOffer* Offer = Building.Plan().Training(What);
+		Offer = Offer ? Offer : Building.Plan().Research(What);
+		const FString Why = Offer ? WhyNot(Building, *Offer) : FString();
+		if (Why.IsEmpty())
+		{
+			break;
+		}
+		OnTold.Broadcast(Side.Number, Why);
+		Cancel(Side, Building, 0);
+	}
+	if (Building.Queue.IsEmpty())
+	{
+		Repeat(Side, Building);
+	}
+	if (Building.Queue.IsEmpty())
+	{
+		return;
+	}
+	FWarWork& First = Building.Queue[0];
+	First.Done = FMath::Min(First.Done + Seconds, First.Seconds);
+	if (First.Done >= First.Seconds - UE_KINDA_SMALL_NUMBER)
+	{
+		const FWarWork Done = First;
+		if (Complete(Side, Building, Done))
+		{
+			Building.Queue.RemoveAt(0);
+			CountArmy(Side);
+		}
+	}
+}
+
+void UWarBuildings::Repeat(AWarSide& Side, UWarBuilding& Building)
+{
+	for (int32 Tried = 0; Tried < Building.Repeats.Num(); ++Tried)
+	{
+		const int32 Index = (Building.NextRepeat + Tried) % Building.Repeats.Num();
+		const FWarOffer* Offer = Building.Plan().Training(Building.Repeats[Index]);
+		if (!Offer || !WhyNot(Building, *Offer).IsEmpty())
+		{
+			continue; // what is not allowed is passed over; what is too dear is waited for
+		}
+		if (WhyNotTrain(Building, Offer->Id).IsEmpty())
+		{
+			Add(Side, Building, Offer->Id, Offer->Cost, Offer->Seconds);
+			Building.NextRepeat = Index + 1;
+			CountArmy(Side);
+		}
+		return;
+	}
+}
+
+bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarWork& Done)
+{
+	if (Done.What == Building.Type)
+	{
+		++Building.Level;
+		Refit(Building);
+		Building.Show();
+		return true;
+	}
+	if (Building.Plan().Training(Done.What))
+	{
+		if (Army(Side.Number, false) + ArmyPoints(Done.What) > Side.ArmyLimit)
+		{
+			if (!Building.bToldFull)
+			{
+				Building.bToldFull = true;
+				OnTold.Broadcast(Side.Number, TEXT("You have no room for new units"));
+			}
+			return false;
+		}
+		Building.bToldFull = false;
+		const FVector To = Building.bHasRally ? Building.Rally : Building.Place() + Building.GetOwner()->GetActorForwardVector() * 10000.f;
+		const FVector At = Exit(Building, To);
+		UWarUnit* Unit = Match->SpawnUnit(Done.What, Side.Number, At, (At - Building.Place()).Rotation().Yaw);
+		if (Building.Stance != EWarStance::Standard)
+		{
+			Unit->Stance = Building.Stance;
+		}
+		++Given.FindOrAdd({Side.Number, Done.What});
+		if (Building.bHasRally)
+		{
+			FWarOrder Move;
+			Move.Place = Building.Rally;
+			Match->Order(Side.Number, {Unit}, Move, false);
+		}
+		return true;
+	}
+	Side.Known.AddUnique(Done.What);
+	for (UWarBody* Body : Match->Bodies())
+	{
+		if (Body->GetSide() != Side.Number || !Body->IsAlive())
+		{
+			continue;
+		}
+		if (UWarUnit* Unit = Cast<UWarUnit>(Body))
+		{
+			SetPace(*Unit);
+		}
+		else if (UWarBuilding* Own = Cast<UWarBuilding>(Body))
+		{
+			Refit(*Own);
+		}
+	}
+	return true;
+}
+
+void UWarBuildings::OnSideChanged(UWarBody& Body, int32 Was)
+{
+	if (UWarUnit* Unit = Cast<UWarUnit>(&Body))
+	{
+		SetPace(*Unit);
+	}
+	UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+	if (!Building)
+	{
+		return;
+	}
+	// Its work stops, and the price goes to whoever took it.
+	if (AWarSide* Side = Match->Side(Building->GetSide()))
+	{
+		Cancel(*Side, *Building, -1);
+	}
+	Building->Queue.Reset();
+	Building->Repeats.Reset();
+	Building->bHasRally = false;
+	Refit(*Building);
+	Building->Show();
+}
+
+// ---------------------------------------------------------------- The side
+
+int32 UWarBuildings::BaseLevel(int32 Side) const
+{
+	int32 Highest = 0;
+	for (const UWarBody* Body : Match->Bodies())
+	{
+		const UWarBuilding* Building = Cast<UWarBuilding>(Body);
+		if (Building && Building->GetSide() == Side && Building->IsAlive() && Building->IsFinished() && Building->Plan().bBase)
+		{
+			Highest = FMath::Max(Highest, Building->Level);
+		}
+	}
+	return Highest;
+}
+
+bool UWarBuildings::HasFinished(int32 Side, FName Type) const
+{
+	return Match->Bodies().ContainsByPredicate([&](const UWarBody* Body)
+	{
+		const UWarBuilding* Building = Cast<UWarBuilding>(Body);
+		return Building && Building->Type == Type && Building->GetSide() == Side && Building->IsAlive() && Building->IsFinished();
+	});
+}
+
+double UWarBuildings::Learned(int32 Number, FName Stat, const UWarUnit* Unit, FName For) const
+{
+	const AWarSide* Side = Match->Side(Number);
+	const FWarTable* Effects = FWarCatalog::Get().Table(TEXT("research"), TEXT("effects"));
+	if (!Side || !Effects || Side->Known.IsEmpty())
+	{
+		return 0.0;
+	}
+	double Sum = 0.0;
+	for (const TArray<FString>& Row : Effects->Rows)
+	{
+		if (Stat != FName(*Row[1]) || !Side->Known.Contains(FName(*Row[0])))
+		{
+			continue;
+		}
+		const FName Whom(*Row[2]);
+		const bool bHis = Unit ? Whom == Unit->Type || Unit->Has(Whom) || Whom == TEXT("all") || (Whom == TEXT("melee") && Unit->UnitType().Range == 0) : Whom == For;
+		Sum += bHis ? FCString::Atod(*Row[3]) : 0.0;
+	}
+	return Sum;
+}
+
+double UWarBuildings::ArmyPoints(FName Unit)
+{
+	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(Unit);
+	double Points = Sheet ? Sheet->ArmyPoints : 0.0;
+	const TSharedPtr<FJsonObject>* Stats = nullptr;
+	if (Sheet && Sheet->Raw && Sheet->Raw->TryGetObjectField(TEXT("stats"), Stats))
+	{
+		(*Stats)->TryGetNumberField(TEXT("armyPoints"), Points); // some take a part of a point
+	}
+	return !Sheet || Sheet->Tags.Contains(TEXT("hero")) ? 0.0 : Points;
+}
+
+int32 UWarBuildings::Army(int32 Side, bool bQueues) const
+{
+	TMap<FName, int32> Count;
+	for (const UWarBody* Body : Match->Bodies())
+	{
+		if (Body->GetSide() != Side || !Body->IsAlive())
+		{
+			continue;
+		}
+		if (const UWarUnit* Unit = Cast<UWarUnit>(Body))
+		{
+			// The worker of a mine is out of the army; the builder in a site is not.
+			Count.FindOrAdd(Unit->Type) += Unit->IsOnMap() || Cast<UWarBuilding>(Unit->Inside());
+		}
+		else if (const UWarBuilding* Building = Cast<UWarBuilding>(Body); Building && bQueues)
+		{
+			for (const FWarWork& Work : Building->Queue)
+			{
+				Count.FindOrAdd(Work.What) += Building->Plan().Training(Work.What) != nullptr;
+			}
+		}
+	}
+	int32 Points = 0;
+	for (const TPair<FName, int32>& Each : Count)
+	{
+		Points += Each.Value ? FMath::CeilToInt32(ArmyPoints(Each.Key) * Each.Value) : 0;
+	}
+	return Points;
+}
+
+void UWarBuildings::CountArmy(AWarSide& Side) const
+{
+	const FWarCatalog& Catalog = FWarCatalog::Get();
+	const FName Limits(TEXT("army-limit"));
+	const UWarBuilding* Base = nullptr;
+	double Points = 0.0;
+	double Command = 0.0;
+	for (const UWarBody* Body : Match->Bodies())
+	{
+		if (Body->GetSide() != Side.Number || !Body->IsAlive())
+		{
+			continue;
+		}
+		const UWarBuilding* Building = Cast<UWarBuilding>(Body);
+		if (Building && Building->IsFinished())
+		{
+			if (!Building->Plan().bBase)
+			{
+				Points += Building->Plan().At(Building->Level).Army;
+				continue;
+			}
+			// The highest Citadel counts in full, each other one a little.
+			const UWarBuilding* Lower = Base && Base->Level >= Building->Level ? Building : Base;
+			Base = Lower == Building ? Base : Building;
+			Points += Lower ? Lower->Plan().ArmyOther : 0;
+		}
+		const UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (Unit && Unit->Has(TEXT("hero")))
+		{
+			Command = Catalog.Number(Limits, TEXT("hero-command"));
+			const TSharedPtr<FJsonObject>* Stats = nullptr;
+			if (Unit->UnitType().Raw && Unit->UnitType().Raw->TryGetObjectField(TEXT("stats"), Stats))
+			{
+				(*Stats)->TryGetNumberField(TEXT("command"), Command);
+			}
+		}
+	}
+	const double Bend = Catalog.Number(Limits, TEXT("command-bend"));
+	Points += (Base ? Base->Plan().At(Base->Level).Army : 0) + (Command <= Bend ? Command * 0.5 : Command - Bend * 0.5);
+	Side.ArmyLimit = FMath::Min(FMath::FloorToInt32(Points * Catalog.Number(Limits, TEXT("scale"))), FMath::RoundToInt32(Catalog.Number(Limits, TEXT("most"))));
+	Side.ArmyUsed = Army(Side.Number, true);
+}
+
+void UWarBuildings::Refit(UWarBuilding& Building) const
+{
+	const float Share = Building.Hits / Building.MaxHits;
+	Building.MaxHits = Building.Plan().At(Building.Level).Hits * (1.0 + Learned(Building.GetSide(), TEXT("hits"), nullptr, ForBuildings));
+	Building.Hits = Building.MaxHits * Share;
+}
+
+void UWarBuildings::SetPace(UWarUnit& Unit) const
+{
+	const float Speed = Unit.UnitType().Speed;
+	Unit.SetPace(TEXT("research"), Speed > 0.f ? 1.f + float(Learned(Unit.GetSide(), TEXT("speed"), &Unit)) / Speed : 1.f);
+}

@@ -1,9 +1,10 @@
 #include "Engine/GameViewportClient.h"
-#include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/WarCameraPawn.h"
@@ -11,7 +12,6 @@
 #include "Game/WarGameMode.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
-#include "Game/WarStandIn.h"
 #include "Game/WarUnit.h"
 #include "HAL/IConsoleManager.h"
 #include "UnrealClient.h"
@@ -30,34 +30,20 @@ namespace WarHudDemo
 		return Found ? *Found : nullptr;
 	}
 
-	AStaticMeshActor* Block(UWorld& World, const FVector& At, const FVector& Size, const FLinearColor& Colour)
-	{
-		AStaticMeshActor* Actor = World.SpawnActor<AStaticMeshActor>(At + FVector(0.f, 0.f, Size.Z * 0.5f), FRotator::ZeroRotator);
-		Actor->SetMobility(EComponentMobility::Movable);
-		Actor->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
-		Actor->SetActorScale3D(Size / 100.f);
-		WarStandIn::Paint(*Actor->GetStaticMeshComponent(), Colour);
-		return Actor;
-	}
-
 	/** A base, an army, mines and an enemy around At. */
 	void Scene(UWorld& World, const FVector& At)
 	{
 		UWarMatch& Match = *World.GetSubsystem<UWarMatch>();
 		const auto Building = [&](FName Type, int32 Side, float X, float Y, float Built)
 		{
-			const FWarBuildingType& Sheet = *FWarCatalog::Get().Building(Type);
-			UWarBuilding* Made = NewObject<UWarBuilding>(Block(World, At + FVector(X, Y, 0.f), FVector(Sheet.Footprint.Y * 180.f, Sheet.Footprint.X * 180.f, 500.f), Match.Side(Side)->Colour));
-			Made->Setup(Sheet, Side);
+			UWarBuilding* Made = World.GetSubsystem<UWarBuildings>()->SpawnBuilding(Type, Side, At + FVector(X, Y, 0.f), 0, Built >= 1.f);
 			Made->Built = Built;
-			Made->RegisterComponent();
+			Made->Hits = Made->MaxHits * Built;
 			return Made;
 		};
 		AWarGameMode::Found(Match, 1, At, false);
 		AWarGameMode::Found(Match, 2, At + FVector(-6000.f, 3000.f, 0.f), true);
 		Match.Side(1)->Stock = {1000, 640, 90, 385};
-		Match.Side(1)->ArmyUsed = 14;
-		Match.Side(1)->ArmyLimit = 34;
 		Building(TEXT("citadel"), 1, -2600.f, -600.f, 1.f);
 		UWarBuilding* Armory = Building(TEXT("armory"), 1, -800.f, -2400.f, 1.f);
 		Building(TEXT("foundry"), 1, 1200.f, -2400.f, 1.f);
@@ -75,12 +61,12 @@ namespace WarHudDemo
 		Armory->Rally = At + FVector(900.f, 200.f, 0.f);
 		for (int32 Index = 0; Index < 4; ++Index)
 		{
-			UWarMine* Mine = NewObject<UWarMine>(Block(World, At + FVector(1500.f + Index * 700.f, 2200.f, 0.f), FVector(300.f, 300.f, 200.f), FLinearColor(0.5f, 0.4f, 0.2f)));
-			Mine->SetupMine(EWarResource(Index), 1 + Index % 3, Index == 0 ? 1 : War::Neutral);
-			Mine->Hits = Mine->MaxHits = 400.f + 100.f * (Index % 3);
-			Mine->Stock = 7350;
-			Mine->Workers = Index == 0 ? 4 : 0;
-			Mine->RegisterComponent();
+			UWarMine* Mine = World.GetSubsystem<UWarEconomy>()->SpawnMine(EWarResource(Index), 1 + Index % 3, At + FVector(1500.f + Index * 700.f, 2200.f, 0.f));
+			if (Index == 0)
+			{
+				Mine->SetSide(1);
+				Mine->Workers = 4;
+			}
 		}
 		const TCHAR* Kinds[] = {TEXT("dwarf-infantry"), TEXT("dwarf-crossbow"), TEXT("dwarf-infantry"), TEXT("dwarf-runner")};
 		for (int32 Index = 0; Index < 16; ++Index)

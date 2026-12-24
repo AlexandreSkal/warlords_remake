@@ -58,6 +58,21 @@ move 860 220
 shot {OUT}/06-ghost-bad.png
 10
 click 1250 420 right
+key W
+5
+key T
+5
+move 1060 600
+10
+shot {OUT}/06b-tower.png
+10
+expect Tower: click
+click 1060 600
+10
+expect Building
+200
+shot {OUT}/06c-site.png
+10
 key Tab
 key Tab
 20
@@ -70,13 +85,17 @@ move 295 510
 shot {OUT}/07-produce.png
 10
 click 295 510
+15
+expect queue 4
+key LeftControl+I
 10
-expect Nobody knows how to train
+shot {OUT}/07b-repeat.png
+10
 key Escape
 5
 click 1250 420 right
 5
-expect Nobody knows how to rally
+expect status ''
 look mine
 40
 on mine

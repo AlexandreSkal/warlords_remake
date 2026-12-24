@@ -1,9 +1,11 @@
 #include "Game/Hud/WarHudModel.h"
 
-#include "Dom/JsonObject.h"
+#include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
-#include "Game/Hud/WarHudRules.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -17,56 +19,21 @@ namespace
 	const FName HudBuilderTag(TEXT("builder"));
 	const FName HudHeroTag(TEXT("hero"));
 
-	/** The rows of a list on a building's sheet. */
-	TArray<const FJsonObject*> Rows(const FWarBuildingType& Type, const TCHAR* List)
-	{
-		TArray<const FJsonObject*> Found;
-		const TArray<TSharedPtr<FJsonValue>>* Values = nullptr;
-		if (Type.Raw && Type.Raw->TryGetArrayField(List, Values))
-		{
-			for (const TSharedPtr<FJsonValue>& Each : *Values)
-			{
-				Found.Add(Each->AsObject().Get());
-			}
-		}
-		return Found;
-	}
+	const UWarBuildings& Works(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarBuildings>(); }
+	const UWarEconomy& Economy(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarEconomy>(); }
 
-	FWarCost PriceOf(const FJsonObject& From)
-	{
-		FWarCost Price;
-		const TSharedPtr<FJsonObject>* Cost = nullptr;
-		if (From.TryGetObjectField(TEXT("cost"), Cost))
-		{
-			for (int32 Index = 0; Index < War::Resources; ++Index)
-			{
-				(*Cost)->TryGetNumberField(War::Name(EWarResource(Index)), Price[EWarResource(Index)]);
-			}
-		}
-		return Price;
-	}
-
-	FString RequiresText(int32 Base, const TArray<FString>& Needs)
+	FString RequiresText(int32 Base, const TArray<FName>& Needs)
 	{
 		TArray<FString> Parts;
 		if (Base > 0)
 		{
 			Parts.Add(FString::Printf(TEXT("Citadel level %d"), Base));
 		}
-		for (const FString& Need : Needs)
+		for (const FName Need : Needs)
 		{
-			Parts.Add(WarHud::NameOf(FName(*Need)));
+			Parts.Add(WarHud::NameOf(Need));
 		}
 		return FString::Join(Parts, TEXT(", "));
-	}
-
-	FString RequiresText(const FJsonObject& From)
-	{
-		int32 Base = 0;
-		TArray<FString> Needs;
-		From.TryGetNumberField(TEXT("baseLevel"), Base);
-		From.TryGetStringArrayField(TEXT("requires"), Needs);
-		return RequiresText(Base, Needs);
 	}
 
 	FString Whole(double Value)
@@ -136,7 +103,7 @@ namespace
 		if (Panel.bOwn)
 		{
 			Panel.Doing = DoingText(Unit);
-			Panel.Part = WarHudRules::Converting(Match, Unit);
+			Panel.Part = Unit.Converting;
 		}
 	}
 
@@ -168,7 +135,7 @@ namespace
 	{
 		Panel.Kind = FWarPanel::EKind::Building;
 		Panel.Lines.Add({TEXT("Hits"), HitsText(Building)});
-		const int32 Levels = Rows(Building.BuildingType(), TEXT("levels")).Num();
+		const int32 Levels = Building.Plan().Levels.Num();
 		if (Levels > 1)
 		{
 			Panel.Lines.Add({TEXT("Level"), FString::Printf(TEXT("%d of %d"), Building.Level, Levels)});
@@ -176,7 +143,7 @@ namespace
 		if (!Building.IsFinished())
 		{
 			Panel.Part = Building.Built;
-			Panel.Doing = FString::Printf(TEXT("Being built, %d%%"), FMath::RoundToInt32(Building.Built * 100.f));
+			Panel.Doing = FString::Printf(TEXT("%s, %d%%"), Building.Builder || !Panel.bOwn ? TEXT("Being built") : TEXT("Waits for a builder"), FMath::RoundToInt32(Building.Built * 100.f));
 		}
 		if (!Panel.bOwn)
 		{
@@ -188,17 +155,24 @@ namespace
 			const bool bLevel = Work.What == Building.Type;
 			Panel.Queue.Add({Work.What, bLevel ? FString::Printf(TEXT("Level %d"), Building.Level + 1) : WarHud::NameOf(Work.What), Work.Seconds > 0.f ? Work.Done / Work.Seconds : 0.f});
 		}
-		const float Converting = WarHudRules::Converting(Match, Building);
+		if (!Building.Repeats.IsEmpty())
+		{
+			Panel.Lines.Add({TEXT("Repeats"), FString::JoinBy(Building.Repeats, TEXT(", "), [](FName Each) { return WarHud::NameOf(Each); })});
+		}
 		if (Building.IsFinished() && !Building.Queue.IsEmpty())
 		{
 			const FWarWork& Work = Building.Queue[0];
 			Panel.Part = Panel.Queue[0].Part;
 			Panel.Doing = Panel.Queue[0].Name + TEXT(", ") + WarHud::Clock(FMath::CeilToDouble(Work.Seconds - Work.Done));
 		}
-		else if (Converting >= 0.f)
+		else if (Building.IsConverting())
 		{
-			Panel.Part = Converting;
+			Panel.Part = Building.Converting;
 			Panel.Doing = TEXT("Converting");
+		}
+		else if (Building.RepairLeft > 0.f)
+		{
+			Panel.Doing = TEXT("In repair");
 		}
 	}
 
@@ -210,7 +184,8 @@ namespace
 			{TEXT("Level"), FString::FromInt(Mine.Level)},
 			{TEXT("Hits"), HitsText(Mine)},
 			{TEXT("Left"), Mine.Stock > 0 ? FString::Printf(TEXT("%d %s"), Mine.Stock, War::Name(Mine.Kind)) : TEXT("Run dry")},
-			{TEXT("Workers"), FString::Printf(TEXT("%d of %d"), Mine.Workers, WarHudRules::MinePlaces(Match))},
+			{TEXT("Workers"), FString::Printf(TEXT("%d of %d"), Mine.Workers, Economy(Match).Places())},
+			{Panel.bOwn ? TEXT("Pays") : TEXT("Would pay"), FString::Printf(TEXT("%.2f a second"), Economy(Match).IncomePerSecond(Mine))},
 		};
 		if (Mine.Ruined > 0.f)
 		{
@@ -303,6 +278,15 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		Made.Text = Text;
 		return Made;
 	};
+	const auto AddConvert = [&](const UWarBody& By, const TCHAR* More) -> FWarButton&
+	{
+		const UWarEconomy& Rules = Economy(Match);
+		FWarButton& Made = Add(TEXT("convert"), TEXT("Convert"), EKeys::C, TEXT("convert"), TEXT(""));
+		Made.bCtrl = true;
+		Made.Text = FString::Printf(TEXT("Take the mines and buildings within %d m, in %s%s"), FMath::RoundToInt32(Rules.Reach(By) / 100.f), *Clock(Rules.ConvertSeconds(By)), More);
+		Made.Why = Rules.InReach(By).IsEmpty() ? TEXT("There is nothing here to convert") : TEXT("");
+		return Made;
+	};
 	const TArray<UWarUnit*> Own = Units(Side, Selection);
 	if (!Own.IsEmpty())
 	{
@@ -318,36 +302,54 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 			Add(TEXT("walls"), TEXT("Walls and towers"), EKeys::W, TEXT("walls"), TEXT("Choose a wall, a tower or a mortar"));
 			Add(TEXT("repair"), TEXT("Repair"), EKeys::E, TEXT("repair"), TEXT("Click a damaged building or an unfinished site"));
 		}
-		if (Own.ContainsByPredicate([&](const UWarUnit* Unit) { return WarHudRules::CanConvert(Match, *Unit); }))
+		if (UWarUnit* const* Converter = Own.FindByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); }))
 		{
-			Add(TEXT("convert"), TEXT("Convert"), EKeys::C, TEXT("convert"), TEXT("Take every mine and building around")).bCtrl = true;
+			AddConvert(**Converter, TEXT(""));
 		}
 	}
-	else if (const UWarBuilding* Own1 = Building(Side, Selection); Own1 && Own1->IsFinished())
+	else if (const UWarBuilding* Own1 = Building(Side, Selection); Own1 && !Own1->IsFinished())
 	{
+		if (Own1->Builder)
+		{
+			Add(TEXT("leave"), TEXT("Send the builder out"), EKeys::X, TEXT("cancel"), TEXT("The site waits for another"));
+		}
+	}
+	else if (Own1)
+	{
+		const FWarBuildingPlan& Plan = Own1->Plan();
 		if (IsProducer(*Own1))
 		{
 			Add(TEXT("produce"), TEXT("Produce"), EKeys::K, TEXT("produce"), TEXT("Units and researches"));
 		}
-		const TArray<const FJsonObject*> Levels = Rows(Own1->BuildingType(), TEXT("levels"));
-		if (Levels.IsValidIndex(Own1->Level))
+		if (Own1->Level < Plan.Levels.Num())
 		{
 			FWarButton& Upgrade = Add(TEXT("upgrade"), TEXT("Upgrade"), EKeys::U, TEXT("upgrade"), TEXT(""));
 			Upgrade.Name = FString::Printf(TEXT("Upgrade to level %d"), Own1->Level + 1);
-			Upgrade.Price = PriceOf(*Levels[Own1->Level]);
-			Upgrade.Why = WarHudRules::WhyNotUpgrade(Match, *Own1);
+			Upgrade.Price = Plan.At(Own1->Level + 1).Cost;
+			Upgrade.Why = Works(Match).WhyNotUpgrade(*Own1);
 		}
-		if (!Rows(Own1->BuildingType(), TEXT("trains")).IsEmpty())
+		if (!Plan.Trains.IsEmpty())
 		{
 			Add(TEXT("rally"), TEXT("Rally point"), EKeys::X, TEXT("guard"), TEXT("Click where new units go; a right click does the same"));
 		}
-		if (WarHudRules::Converting(Match, *Own1) >= 0.f)
+		if (Own1->Hits < Own1->MaxHits)
+		{
+			for (const bool bFast : {false, true})
+			{
+				FWarButton& Repair = Add(bFast ? TEXT("repair-fast") : TEXT("repair-building"), bFast ? TEXT("Repair fast") : TEXT("Repair"), EKeys::E, TEXT("repair"), bFast ? TEXT("Dearer, and done sooner") : TEXT("Its hits come back in time"));
+				Repair.bCtrl = bFast;
+				Repair.Price = Works(Match).RepairPrice(*Own1, bFast);
+				Repair.Why = Works(Match).WhyNotRepair(*Own1, bFast);
+			}
+		}
+		if (Own1->IsConverting())
 		{
 			Add(TEXT("stop-converting"), TEXT("Stop converting"), EKeys::C, TEXT("cancel"), TEXT("What it had done is lost")).bCtrl = true;
 		}
-		else if (WarHudRules::CanConvert(Match, *Own1))
+		else if (Economy(Match).CanConvert(*Own1))
 		{
-			Add(TEXT("convert"), TEXT("Convert"), EKeys::C, TEXT("convert"), TEXT("Take every mine and building around; it makes nothing meanwhile")).bCtrl = true;
+			FWarButton& Convert = AddConvert(*Own1, TEXT(". It makes nothing meanwhile"));
+			Convert.Why = Own1->Queue.IsEmpty() ? Convert.Why : TEXT("It is busy");
 		}
 	}
 	return Buttons;
@@ -360,7 +362,8 @@ TArray<FWarButton> WarHud::Buildings(const UWarMatch& Match, int32 Side, bool bW
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
 	{
 		const FWarBuildingType& Type = Each.Value;
-		const bool bWorks = !Rows(Type, TEXT("trains")).IsEmpty() || !Rows(Type, TEXT("researches")).IsEmpty() || !Rows(Type, TEXT("levels")).IsEmpty();
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type.Id);
+		const bool bWorks = !Plan.Trains.IsEmpty() || !Plan.Researches.IsEmpty() || Plan.Levels.Num() > 1;
 		if (!Owner || Type.Race != Owner->Race || bWorks == bWalls)
 		{
 			continue;
@@ -370,23 +373,18 @@ TArray<FWarButton> WarHud::Buildings(const UWarMatch& Match, int32 Side, bool bW
 		Card.Name = Type.Name;
 		Card.Price = Type.Cost;
 		TArray<FString> Makes;
-		for (const FJsonObject* Row : Rows(Type, TEXT("trains")))
+		for (const FWarOffer& Offer : Plan.Trains)
 		{
-			Makes.Add(NameOf(FName(*Row->GetStringField(TEXT("unit")))));
+			Makes.Add(Offer.Name);
 		}
-		const int32 Researches = Rows(Type, TEXT("researches")).Num();
+		const int32 Researches = Plan.Researches.Num();
 		if (Researches)
 		{
 			Makes.Add(FString::Printf(TEXT("%d researches"), Researches));
 		}
 		Card.Text = FString::Printf(TEXT("%d hits, %s to build"), Type.Hits, *Clock(Type.BuildSeconds)) + (Makes.IsEmpty() ? FString() : TEXT(". Makes: ") + FString::Join(Makes, TEXT(", ")));
-		TArray<FString> Needs;
-		for (const FName Need : Type.Requires)
-		{
-			Needs.Add(Need.ToString());
-		}
-		Card.Requires = RequiresText(Type.BaseLevel, Needs);
-		Card.Why = WarHudRules::WhyNotBuild(Match, Side, Type.Id);
+		Card.Requires = RequiresText(Type.BaseLevel, Type.Requires);
+		Card.Why = Works(Match).WhyNotBuild(Side, Type.Id);
 	}
 	GiveKeys(Cards);
 	return Cards;
@@ -396,56 +394,42 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 {
 	TArray<FWarButton> Cards;
 	const AWarSide* Owner = Match.Side(Building.GetSide());
-	const auto Add = [&](FName Id, const FJsonObject& Row) -> FWarButton&
+	const auto Add = [&](const FWarOffer& Offer) -> FWarButton&
 	{
 		FWarButton& Card = Cards.AddDefaulted_GetRef();
-		Card.Id = Id;
-		Card.Name = NameOf(Id);
-		Card.Requires = RequiresText(Row);
-		Card.Count = Building.Queue.FilterByPredicate([&](const FWarWork& Work) { return Work.What == Id; }).Num();
+		Card.Id = Offer.Id;
+		Card.Name = Offer.Name;
+		Card.Price = Offer.Cost;
+		Card.Requires = RequiresText(Offer.BaseLevel, Offer.Requires);
+		if (Offer.Level > 1)
+		{
+			Card.Requires += FString::Printf(TEXT("%slevel %d here"), Card.Requires.IsEmpty() ? TEXT("") : TEXT(", "), Offer.Level);
+		}
+		Card.Count = Building.Queue.FilterByPredicate([&](const FWarWork& Work) { return Work.What == Offer.Id; }).Num();
+		Card.bRepeats = Building.Repeats.Contains(Offer.Id);
 		return Card;
 	};
-	for (const FJsonObject* Row : Rows(Building.BuildingType(), TEXT("trains")))
+	for (const FWarOffer& Offer : Building.Plan().Trains)
 	{
-		const FName Id(*Row->GetStringField(TEXT("unit")));
-		FWarButton& Card = Add(Id, *Row);
-		if (const FWarUnitType* Unit = FWarCatalog::Get().Unit(Id))
+		FWarButton& Card = Add(Offer);
+		if (const FWarUnitType* Unit = FWarCatalog::Get().Unit(Offer.Id))
 		{
-			Card.Price = Unit->Cost;
-			Card.Text = FString::Printf(TEXT("Combat %d, hits %d, speed %d, damage %d%s. Takes %s, army %d"), Unit->Combat, Unit->Hits, Unit->Speed, Unit->Damage,
-				*(Unit->Range ? FString::Printf(TEXT(", range %d"), Unit->Range) : FString()), *Clock(Unit->BuildSeconds), Unit->ArmyPoints);
+			Card.Text = FString::Printf(TEXT("Combat %d, hits %d, speed %d, damage %d%s. Takes %s, army %g"), Unit->Combat, Unit->Hits, Unit->Speed, Unit->Damage,
+				*(Unit->Range ? FString::Printf(TEXT(", range %d"), Unit->Range) : FString()), *Clock(Offer.Seconds), UWarBuildings::ArmyPoints(Offer.Id));
 		}
-		int32 Level = 0;
-		if (Row->TryGetNumberField(TEXT("level"), Level) && Level > 1)
-		{
-			Card.Requires += FString::Printf(TEXT("%slevel %d here"), Card.Requires.IsEmpty() ? TEXT("") : TEXT(", "), Level);
-		}
-		Card.Why = WarHudRules::WhyNotTrain(Match, Building, Id);
+		Card.Why = Works(Match).WhyNotTrain(Building, Offer.Id);
 	}
-	const TArray<const FJsonObject*> Researches = Rows(Building.BuildingType(), TEXT("researches"));
-	for (const FJsonObject* Row : Researches)
+	for (const FWarOffer& Offer : Building.Plan().Researches)
 	{
-		const FName Id(*Row->GetStringField(TEXT("id")));
-		TArray<FString> Needs;
-		Row->TryGetStringArrayField(TEXT("requires"), Needs);
 		// A step of a row of researches shows when the one before it is known.
-		const bool bLater = Needs.ContainsByPredicate([&](const FString& Need)
-		{
-			return !FWarCatalog::Get().Building(FName(*Need)) && (!Owner || !Owner->Known.Contains(FName(*Need)));
-		});
-		if (bLater || (Owner && Owner->Known.Contains(Id)))
+		const bool bLater = Offer.Requires.ContainsByPredicate([&](FName Need) { return !FWarCatalog::Get().Building(Need) && (!Owner || !Owner->Known.Contains(Need)); });
+		if (bLater || (Owner && Owner->Known.Contains(Offer.Id)))
 		{
 			continue;
 		}
-		FWarButton& Card = Add(Id, *Row);
-		Card.Price = PriceOf(*Row);
-		Row->TryGetStringField(TEXT("effect"), Card.Text);
-		double Seconds = 0.0;
-		if (Row->TryGetNumberField(TEXT("seconds"), Seconds))
-		{
-			Card.Text += TEXT(" Takes ") + Clock(Seconds);
-		}
-		Card.Why = WarHudRules::WhyNotResearch(Match, Building, Id);
+		FWarButton& Card = Add(Offer);
+		Card.Text = Offer.Effect + TEXT(" Takes ") + Clock(Offer.Seconds);
+		Card.Why = Works(Match).WhyNotResearch(Building, Offer.Id);
 	}
 	GiveKeys(Cards);
 	return Cards;
@@ -529,12 +513,9 @@ FString WarHud::NameOf(FName What)
 	}
 	for (const TPair<FName, FWarBuildingType>& Each : Catalog.Buildings)
 	{
-		for (const FJsonObject* Row : Rows(Each.Value, TEXT("researches")))
+		if (const FWarOffer* Offer = FWarBuildingPlan::Of(Each.Key).Research(What))
 		{
-			if (FName(*Row->GetStringField(TEXT("id"))) == What)
-			{
-				return Row->GetStringField(TEXT("name"));
-			}
+			return Offer->Name;
 		}
 	}
 	return What.ToString();
@@ -550,29 +531,14 @@ FString WarHud::NameOf(const UWarBody& Body)
 	return Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
 }
 
-TArray<FVector2D> WarHud::Cells(const FWarBuildingType& Type, int32 Turns)
+TArray<FVector2D> WarHud::Cells(FName Type, int32 Turns)
 {
-	const TSharedPtr<FJsonObject>* Footprint = nullptr;
-	TArray<FString> Shape;
-	if (Type.Raw && Type.Raw->TryGetObjectField(TEXT("footprint"), Footprint))
+	TArray<FVector2D> Found = FWarBuildingPlan::Of(Type).Cells;
+	for (FVector2D& At : Found)
 	{
-		(*Footprint)->TryGetStringArrayField(TEXT("shape"), Shape);
-	}
-	TArray<FVector2D> Found;
-	for (int32 Y = 0; Y < Type.Footprint.Y; ++Y) // rows from the back to the front, which looks to +X
-	{
-		for (int32 X = 0; X < Type.Footprint.X; ++X)
+		for (int32 Turn = 0; Turn < (Turns & 3); ++Turn)
 		{
-			if (Shape.IsValidIndex(Y) && Shape[Y].IsValidIndex(X) && Shape[Y][X] == '.')
-			{
-				continue;
-			}
-			FVector2D At((Y + 0.5 - Type.Footprint.Y * 0.5) * War::Cell, (X + 0.5 - Type.Footprint.X * 0.5) * War::Cell);
-			for (int32 Turn = 0; Turn < (Turns & 3); ++Turn)
-			{
-				At = FVector2D(-At.Y, At.X); // as a yaw of 90 degrees
-			}
-			Found.Add(At);
+			At = FVector2D(-At.Y, At.X); // as a yaw of 90 degrees
 		}
 	}
 	return Found;
@@ -606,7 +572,7 @@ bool WarHud::IsIdleBuilder(const UWarBody& Body)
 bool WarHud::IsProducer(const UWarBody& Body)
 {
 	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
-	return Building && Building->IsFinished() && (!Rows(Building->BuildingType(), TEXT("trains")).IsEmpty() || !Rows(Building->BuildingType(), TEXT("researches")).IsEmpty());
+	return Building && Building->IsFinished() && (!Building->Plan().Trains.IsEmpty() || !Building->Plan().Researches.IsEmpty());
 }
 
 bool WarHud::IsHero(const UWarBody& Body)
@@ -754,7 +720,10 @@ TArray<FWarMessages::FEntry> FWarWatch::Look(const UWarMatch& Match, int32 Side)
 			{
 				Tell(FString::Printf(TEXT("%s is now level %d"), *Now.Name, Now.Level), Now.Place);
 			}
-			if (Now.Hits < Was->Hits && (Match.Seconds() - AlarmAt >= AlarmAgain || FVector::Dist2D(AlarmPlace, Now.Place) > AlarmNear))
+			// A site nobody works in wears away by itself.
+			const bool bEmpty = Building && !Now.bFinished && !Building->Builder;
+			const double Wear = bEmpty ? FWarCatalog::Get().Number(TEXT("construction"), TEXT("empty-loss")) * (Match.Seconds() - LookedAt) + 0.5 : 0.0;
+			if (Was->Hits - Now.Hits > Wear && (Match.Seconds() - AlarmAt >= AlarmAgain || FVector::Dist2D(AlarmPlace, Now.Place) > AlarmNear))
 			{
 				AlarmAt = Match.Seconds();
 				AlarmPlace = Now.Place;
@@ -798,6 +767,7 @@ TArray<FWarMessages::FEntry> FWarWatch::Look(const UWarMatch& Match, int32 Side)
 			Tell(Each->Number == Side ? FString(TEXT("You have been defeated!")) : FString::Printf(TEXT("Side %d has been defeated!"), Each->Number), FVector::ZeroVector);
 		}
 	}
+	LookedAt = Match.Seconds();
 	bLooked = true;
 	return News;
 }

@@ -18,6 +18,8 @@ struct FWarScreenArt
 	static TSharedRef<FWarScreenArt> Load(TArray<TObjectPtr<UTexture2D>>& Pictures);
 	/** The places of the layout at 1920 x 1080, by region. */
 	static TMap<FName, FBox2D> ReadLayout(const FString& File);
+	/** Where a region holds on when the screen is wider: 0 left, 0.5 the middle, 1 right. */
+	static double Anchor(const FBox2D& Region);
 	/** One picture of the ground from above, without the bodies; null when nothing can be drawn. */
 	static UTexture2D* TakeMap(UWorld& World, const FWarMapView& View);
 

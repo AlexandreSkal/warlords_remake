@@ -4,8 +4,7 @@
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Game/Buildings/WarBuilding.h"
-#include "Game/Hud/WarHudRules.h"
-#include "Game/WarCatalog.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
 
@@ -52,7 +51,7 @@ void AWarScreen::PaintBars(float Scale)
 	};
 	for (const UWarBody* Body : Match()->Bodies())
 	{
-		if (!IsValid(Body) || !Body->IsAlive() || Body->MaxHits <= 0.f || (Body->Hits >= Body->MaxHits && !bShowFull && !Chosen.Contains(Body)))
+		if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap() || Body->MaxHits <= 0.f || (Body->Hits >= Body->MaxHits && !bShowFull && !Chosen.Contains(Body)))
 		{
 			continue;
 		}
@@ -73,12 +72,12 @@ void AWarScreen::PaintBars(float Scale)
 
 void AWarScreen::PaintPlacing(float Scale)
 {
-	const FWarBuildingType* Type = InHand.bThere ? FWarCatalog::Get().Building(InHand.Type) : nullptr;
-	if (!Type)
+	if (!InHand.bThere)
 	{
 		return;
 	}
-	const FIntPoint Cells = WarHudRules::Size(InHand.Type, InHand.Turns) + FIntPoint(Margin * 2, Margin * 2);
+	const FIntPoint Size = FWarBuildingPlan::Of(InHand.Type).Size;
+	const FIntPoint Cells = (InHand.Turns % 2 ? FIntPoint(Size.Y, Size.X) : Size) + FIntPoint(Margin * 2, Margin * 2);
 	const FVector2D From = FVector2D(InHand.At) - FVector2D(Cells) * War::Cell * 0.5;
 	const int32 Wide = Cells.X + 1;
 	if (Measured.Type != InHand.Type || Measured.Turns != InHand.Turns || !Measured.At.Equals(InHand.At))
@@ -122,7 +121,7 @@ void AWarScreen::PaintPlacing(float Scale)
 		}
 	}
 	const FLinearColor Fill = InHand.Why.IsEmpty() ? FLinearColor(0.1f, 0.9f, 0.2f, 0.36f) : FLinearColor(1.f, 0.08f, 0.04f, 0.36f);
-	for (const FVector2D& Cell : WarHud::Cells(*Type, InHand.Turns))
+	for (const FVector2D& Cell : WarHud::Cells(InHand.Type, InHand.Turns))
 	{
 		const FVector2D At = (Cell + FVector2D(InHand.At) - From) / War::Cell;
 		const int32 X = FMath::FloorToInt32(At.X), Y = FMath::FloorToInt32(At.Y);

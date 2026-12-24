@@ -8,6 +8,7 @@
 class AWarCameraPawn;
 class SWarScreen;
 class UTexture2D;
+class UWarBuildings;
 class UWarMatch;
 struct FWarScreenArt;
 
@@ -75,12 +76,14 @@ public:
 	bool PressKey(const FKey& Key, bool bCtrl = false, bool bShift = false);
 	/** A round button. */
 	void Press(FName Button);
-	/** A card of the open dialog. */
-	void Pick(FName Card);
+	/** A card of the open dialog; bRepeat makes a unit over and over, or ends that. */
+	void Pick(FName Card, bool bRepeat = false);
 	void CloseDialog();
 	/** A click in the world while something is chosen; true ends the choice. */
 	bool Click(UWarBody* Target, const FVector& Place, bool bQueue);
 	void CancelQueued(int32 Index);
+	/** All of it, and what repeats. */
+	void EmptyQueue();
 	void Destroy();
 	/** Keeps only this type of the selected group, or drops it. */
 	void NarrowTo(FName Type, bool bDrop);
@@ -120,6 +123,8 @@ public:
 private:
 	TArray<UWarBody*> Selection() const;
 	AWarCameraPawn* Eye() const;
+	const UWarBuildings& Works() const;
+	void Hear(int32 To, const FString& Text);
 	void GoTo(const FVector& Place);
 	FVector Ground(const FVector& At) const;
 	void Open(EWarDialog Which);

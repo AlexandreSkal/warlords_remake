@@ -42,6 +42,7 @@ public:
 
 	// Taking part
 	AWarSide* AddSide(int32 Number);
+	void Join(AWarSide& Side);
 	AWarSide* Side(int32 Number) const;
 	const TArray<TObjectPtr<AWarSide>>& Sides() const { return AllSides; }
 	/** The unit's own model, or a plain stand-in when it has none yet. */
@@ -70,6 +71,8 @@ public:
 
 	// Commands
 	void TeachCommand(FName Verb, FDoCommand Do) { Commands.Add(Verb, MoveTemp(Do)); }
+	/** Only for what Takes says yes to; asked before the one who does the rest of the verb. */
+	void TeachCommand(FName Verb, TFunction<bool(const FWarCommand&)> Takes, FDoCommand Do) { SomeCommands.Add({Verb, MoveTemp(Takes), MoveTemp(Do)}); }
 	FString Command(int32 Side, const FWarCommand& Command);
 
 	// News
@@ -97,6 +100,13 @@ private:
 	TMap<EWarOrder, FOrderStep> Steps;
 	TArray<TPair<int32, FChooseOrder>> Clicks;
 	TMap<FName, FDoCommand> Commands;
+	struct FSomeCommand
+	{
+		FName Verb;
+		TFunction<bool(const FWarCommand&)> Takes;
+		FDoCommand Do;
+	};
+	TArray<FSomeCommand> SomeCommands;
 	double Played = 0.0;
 	float Left = 0.f;
 	bool bRunning = false;

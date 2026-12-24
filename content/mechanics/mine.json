@@ -1,0 +1,122 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "mine",
+  "name": "Mine",
+  "status": "implemented",
+  "category": "economy",
+  "summary": "A source of one resource, held by a side or by nobody. It pays its side by itself, more with workers inside, until its stock is gone; then a small part of it for ever. A razed one comes back neutral while it has stock left.",
+  "parameters": [
+    {
+      "id": "pay-every",
+      "type": "number",
+      "description": "Seconds between two payments.",
+      "default": 4
+    },
+    {
+      "id": "worker-pay",
+      "type": "number",
+      "description": "Extra resource of each payment for every place a worker takes. It comes out of the stock too.",
+      "default": 1
+    },
+    {
+      "id": "places",
+      "type": "integer",
+      "description": "Places for workers, the same at every level.",
+      "default": 8
+    },
+    {
+      "id": "dry-share",
+      "type": "number",
+      "description": "Part of the level's payment a dry mine still gives. Its workers add nothing.",
+      "default": 0.25
+    },
+    {
+      "id": "raze-loss",
+      "type": "number",
+      "description": "Times the reward that a razed mine loses from its stock.",
+      "default": 2
+    },
+    {
+      "id": "rebuild-seconds",
+      "type": "number",
+      "description": "Seconds until a razed mine with stock left stands again, neutral.",
+      "default": 240
+    }
+  ],
+  "tables": [
+    {
+      "id": "by-level",
+      "name": "By level",
+      "columns": [
+        "Level",
+        "Hits",
+        "Stock",
+        "Payment",
+        "Raze reward",
+        "Cells across"
+      ],
+      "rows": [
+        [
+          1,
+          400,
+          3000,
+          2,
+          75,
+          5
+        ],
+        [
+          2,
+          500,
+          8000,
+          4,
+          150,
+          6
+        ],
+        [
+          3,
+          600,
+          15000,
+          8,
+          300,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "stock-limit",
+      "name": "Most a side stores of each resource, by the level of its best base; 0 is no base",
+      "columns": [
+        "Base level",
+        "Limit"
+      ],
+      "rows": [
+        [
+          0,
+          1000
+        ],
+        [
+          1,
+          1000
+        ],
+        [
+          2,
+          1500
+        ],
+        [
+          3,
+          2000
+        ],
+        [
+          4,
+          2500
+        ],
+        [
+          5,
+          3000
+        ]
+      ]
+    }
+  ],
+  "notes": "WBC2 values (T250, content/mechanics-map/economy.json); the owner's own are dry-share (T248, 7) and the same eight places (T248, 5). Cells across is ours: WBC2 mines take 5x4 to 7x6 tiles. Read by Unreal (T258); the Godot prototype has its values in simulation/."
+}

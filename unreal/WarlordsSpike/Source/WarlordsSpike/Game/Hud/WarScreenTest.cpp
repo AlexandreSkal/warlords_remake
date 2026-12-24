@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/WarCameraPawn.h"
@@ -25,7 +26,7 @@ namespace
 			FActorSpawnParameters How;
 			How.Owner = Player;
 			Screen = World->SpawnActor<AWarScreen>(How);
-			for (const TCHAR* Verb : {TEXT("place"), TEXT("train"), TEXT("research"), TEXT("upgrade"), TEXT("cancel"), TEXT("rally"), TEXT("raze"), TEXT("convert")})
+			for (const TCHAR* Verb : {TEXT("place"), TEXT("train"), TEXT("research"), TEXT("upgrade"), TEXT("cancel"), TEXT("rally"), TEXT("raze"), TEXT("convert"), TEXT("repair")})
 			{
 				Match->TeachCommand(Verb, [this](AWarSide&, const FWarCommand& Command) { Asked.Add(Command); return FString(); });
 			}
@@ -78,7 +79,7 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 	Test.Match->Side(1)->Stock = {};
 	Screen.Press(TEXT("build"));
 	Screen.PressKey(EKeys::C);
-	TestTrue(TEXT("without gold nothing is in hand"), Screen.Placing().Type.IsNone() && Screen.Status() == TEXT("Needs 100 more gold"));
+	TestTrue(TEXT("without gold nothing is in hand"), Screen.Placing().Type.IsNone() && Screen.Status() == TEXT("Needs 100 gold, 100 stone more"));
 	return true;
 }
 
@@ -104,7 +105,7 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	Screen.PressKey(EKeys::K);
 	const int32 Before = Test.Asked.Num();
 	Screen.Pick(TEXT("catapult"));
-	TestTrue(TEXT("a Catapult needs the College"), Test.Asked.Num() == Before && Screen.Status() == TEXT("Needs College"));
+	TestTrue(TEXT("a Catapult needs the College"), Test.Asked.Num() == Before && Screen.Status() == TEXT("Needs a College"));
 
 	Works->Queue.SetNum(3);
 	Screen.CancelQueued(1);
@@ -112,6 +113,15 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	Screen.PressKey(EKeys::Delete);
 	TestEqual(TEXT("Delete takes the last"), Test.Asked.Last().Number, 2);
 
+	Screen.PressKey(EKeys::Delete, true);
+	TestEqual(TEXT("with Ctrl all of it"), Test.Asked.Last().Number, -1);
+	Screen.PressKey(EKeys::S, true);
+	TestTrue(TEXT("Ctrl and a letter repeats"), Test.Last(TEXT("train"), TEXT("dwarven-smith")) && Test.Asked.Last().Number == 1);
+	Screen.Pick(TEXT("dwarven-smith"), true);
+	TestTrue(TEXT("so does a click"), Test.Last(TEXT("train"), TEXT("dwarven-smith")) && Test.Asked.Last().Number == 1);
+
+	Citadel->Hurt(100.f, nullptr);
+	Test.Mine(EWarResource::Gold, 1, War::Neutral, 3000.f, 1500.f);
 	Test.Player->Select({Citadel});
 	Screen.Refresh();
 	TestTrue(TEXT("another selection closes the cards"), Screen.Dialog() == EWarDialog::None);
@@ -124,6 +134,15 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	Screen.PressKey(EKeys::X);
 	Screen.Click(nullptr, FVector(2000.f, 2000.f, 0.f), false);
 	TestTrue(TEXT("X and a click set the rally point"), Test.Last(TEXT("rally"), NAME_None) && Test.Asked.Last().Place.Equals(FVector(2000.f, 2000.f, 0.f)));
+	for (const bool bFast : {false, true})
+	{
+		Screen.PressKey(EKeys::E, bFast);
+		TestTrue(TEXT("E repairs, with Ctrl fast"), Test.Last(TEXT("repair"), NAME_None) && Test.Asked.Last().Number == int32(bFast));
+		Screen.Press(bFast ? TEXT("repair-fast") : TEXT("repair-building"));
+		TestTrue(TEXT("and by its button"), Test.Last(TEXT("repair"), NAME_None) && Test.Asked.Last().Number == int32(bFast));
+	}
+	Test.World->GetSubsystem<UWarBuildings>()->OnTold.Broadcast(1, TEXT("No room"));
+	TestTrue(TEXT("what the buildings tell is news"), Screen.Status() == TEXT("No room") && Screen.Messages().Shown()->Text == TEXT("No room"));
 	Screen.PressKey(EKeys::C, true);
 	TestTrue(TEXT("Ctrl+C converts from the Citadel"), Test.Last(TEXT("convert"), NAME_None) && Test.Asked.Last().Subject == Citadel);
 	Screen.PressKey(EKeys::D, true);
@@ -158,6 +177,7 @@ bool FWarScreenOrdersTest::RunTest(const FString&)
 	TestNull(TEXT("X stops"), Hero->Now());
 	Screen.PressKey(EKeys::D);
 	TestTrue(TEXT("D holds"), Doing(EWarOrder::Hold));
+	Mine->GetOwner()->SetActorLocation(FVector(300.f, 0.f, 50.f));
 	Screen.PressKey(EKeys::C, true);
 	TestTrue(TEXT("Ctrl+C converts"), Doing(EWarOrder::Convert));
 	TestFalse(TEXT("a hero does not build"), Screen.PressKey(EKeys::B));
@@ -263,6 +283,8 @@ bool FWarScreenLayoutTest::RunTest(const FString&)
 	{
 		TestTrue(FString::Printf(TEXT("%s has a place"), Name), Regions.Contains(Name));
 	}
+	TestEqual(TEXT("on a wide screen the orders stay with the selection"), FWarScreenArt::Anchor(Regions.FindRef(TEXT("command-grid"))), 0.0);
+	TestTrue(TEXT("the news in the middle, the stocks at the right"), FWarScreenArt::Anchor(Regions.FindRef(TEXT("message-bar"))) == 0.5 && FWarScreenArt::Anchor(Regions.FindRef(TEXT("resource-bar"))) == 1.0);
 	TestTrue(TEXT("the map at the bottom right"), Regions.FindRef(TEXT("minimap")).Max.Equals(FVector2D(1920.0, 1080.0)));
 	return true;
 }

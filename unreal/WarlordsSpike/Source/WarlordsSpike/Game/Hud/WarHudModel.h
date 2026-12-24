@@ -8,7 +8,6 @@ class UWarBody;
 class UWarBuilding;
 class UWarMatch;
 class UWarUnit;
-struct FWarBuildingType;
 
 /** A button or a card: what it is, its key, and why it cannot be used now. */
 struct FWarButton
@@ -26,6 +25,8 @@ struct FWarButton
 	FString Why;
 	/** How many wait in the queue. */
 	int32 Count = 0;
+	/** Made over and over. */
+	bool bRepeats = false;
 
 	FString KeyText() const;
 };
@@ -103,7 +104,7 @@ namespace WarHud
 	FString NameOf(const UWarBody& Body);
 
 	/** The cells of a building turned by quarter Turns, from its middle, in cm. */
-	TArray<FVector2D> Cells(const FWarBuildingType& Type, int32 Turns);
+	TArray<FVector2D> Cells(FName Type, int32 Turns);
 
 	/** The next of the side's bodies that Fits after the one given; null when none does. */
 	UWarBody* Next(const UWarMatch& Match, int32 Side, const UWarBody* After, TFunctionRef<bool(const UWarBody&)> Fits);
@@ -186,6 +187,7 @@ private:
 	TSet<FName> Known;
 	TSet<int32> Lost;
 	bool bLooked = false;
+	double LookedAt = 0.0;
 	double AlarmAt = -1000.0;
 	FVector AlarmPlace = FVector::ZeroVector;
 };

@@ -4,9 +4,9 @@
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
-#include "Game/Hud/WarHudRules.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -93,6 +93,7 @@ void AWarScreen::BeginPlay()
 	AddTickPrerequisiteActor(Mine); // it reads the mouse first
 	Mine->OnSelection.AddUObject(this, &AWarScreen::Refresh);
 	Mine->OnRefused.AddUObject(this, &AWarScreen::Warn);
+	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
 	{
 		Drawings = FWarScreenArt::Load(Pictures);
@@ -210,7 +211,21 @@ void AWarScreen::Refresh()
 	}
 	if (InHand.bThere)
 	{
-		InHand.Why = WarHudRules::WhyNotPlace(Now, Side(), InHand.Type, InHand.At, InHand.Turns);
+		InHand.Why = Works().WhyNotPlace(Side(), InHand.Type, InHand.At, InHand.Turns);
+	}
+}
+
+const UWarBuildings& AWarScreen::Works() const
+{
+	return *GetWorld()->GetSubsystem<UWarBuildings>();
+}
+
+void AWarScreen::Hear(int32 To, const FString& Text)
+{
+	if (To == Side())
+	{
+		News.Post({Text});
+		Warn(Text);
 	}
 }
 
@@ -242,7 +257,7 @@ FString AWarScreen::Status() const
 	}
 	if (NowDialog != EWarDialog::None)
 	{
-		return TEXT("Press a card's letter or click it. Esc closes");
+		return NowDialog == EWarDialog::Produce ? TEXT("Press a card's letter or click it; with Ctrl a unit repeats. Esc closes") : TEXT("Press a card's letter or click it. Esc closes");
 	}
 	return FString();
 }
@@ -318,19 +333,19 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		InHand.Turns = (InHand.Turns + 1) % 4;
 		if (InHand.bThere)
 		{
-			InHand.At = WarHudRules::Snap(*Match(), InHand.Type, InHand.At, InHand.Turns);
+			InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
 		}
 		Refresh();
 		return true;
 	}
 	Refresh();
 	const auto WithKey = [&](const FWarButton& Each) { return Each.Key == Key && Each.bCtrl == bCtrl; };
-	if (NowDialog != EWarDialog::None && !bCtrl && Key.ToString().Len() == 1)
+	if (NowDialog != EWarDialog::None && Key.ToString().Len() == 1)
 	{
 		// Inside the dialog the letters belong to its cards.
-		if (const FWarButton* Card = NowCards.FindByPredicate(WithKey))
+		if (const FWarButton* Card = NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }))
 		{
-			Pick(FName(Card->Id));
+			Pick(FName(Card->Id), bCtrl);
 		}
 		return true;
 	}
@@ -344,7 +359,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (Key == EKeys::Period) { SelectIdleBuilder(); return true; }
 	if (Key == EKeys::Tab) { SelectProducer(); return true; }
 	if (Key == EKeys::SpaceBar) { LastMessage(); return true; }
-	if (Key == EKeys::Delete) { CancelQueued(NowPanel.Queue.Num() - 1); return true; }
+	if (Key == EKeys::Delete) { bCtrl ? EmptyQueue() : CancelQueued(NowPanel.Queue.Num() - 1); return true; }
 	return false;
 }
 
@@ -416,7 +431,8 @@ void AWarScreen::Press(FName Id)
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
-	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting"))) { Ask(Id, Building); }
+	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave"))) { Ask(Id, Building); }
+	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
 	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
 	else if (Id == TEXT("stop"))
 	{
@@ -447,11 +463,20 @@ void AWarScreen::Aim(FName Button, const FString& Text)
 	Hint = Text;
 }
 
-void AWarScreen::Pick(FName Id)
+void AWarScreen::Pick(FName Id, bool bRepeat)
 {
 	const FWarButton* Card = NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; });
 	if (!Card)
 	{
+		return;
+	}
+	if (bRepeat)
+	{
+		if (NowDialog == EWarDialog::Produce && FWarCatalog::Get().Unit(Id))
+		{
+			Ask(TEXT("train"), WarHud::Building(Side(), Selection()), Id, FVector::ZeroVector, 1);
+			Refresh();
+		}
 		return;
 	}
 	if (!Card->Why.IsEmpty())
@@ -479,12 +504,12 @@ void AWarScreen::Place(FName Type)
 			if (Self.IsValid())
 			{
 				FWarPlacing& Hand = Self->InHand;
-				const FVector At = WarHudRules::Snap(*Self->Match(), Hand.Type, Place, Hand.Turns);
+				const FVector At = Self->Works().Snap(Hand.Type, Place, Hand.Turns);
 				if (!Hand.bThere || !FVector2D(Hand.At).Equals(FVector2D(At)))
 				{
 					Hand.At = At;
 					Hand.bThere = true;
-					Hand.Why = WarHudRules::WhyNotPlace(*Self->Match(), Self->Side(), Hand.Type, At, Hand.Turns);
+					Hand.Why = Self->Works().WhyNotPlace(Self->Side(), Hand.Type, At, Hand.Turns);
 				}
 			}
 		},
@@ -519,10 +544,10 @@ bool AWarScreen::Click(UWarBody* Target, const FVector& Place, bool bQueue)
 		}
 		Command.Verb = TEXT("place");
 		Command.What = InHand.Type;
-		Command.Place = WarHudRules::Snap(*Match(), InHand.Type, Place, InHand.Turns);
+		Command.Place = Works().Snap(InHand.Type, Place, InHand.Turns);
 		Command.Number = InHand.Turns;
 		Command.bQueue = bQueue;
-		const FString Why = WarHudRules::WhyNotPlace(*Match(), Side(), InHand.Type, Command.Place, InHand.Turns);
+		const FString Why = Works().WhyNotPlace(Side(), InHand.Type, Command.Place, InHand.Turns);
 		if (!Why.IsEmpty())
 		{
 			Warn(Why);
@@ -598,6 +623,16 @@ void AWarScreen::CancelQueued(int32 Index)
 	if (Building && Building->Queue.IsValidIndex(Index))
 	{
 		Ask(TEXT("cancel"), Building, NAME_None, FVector::ZeroVector, Index);
+		Refresh();
+	}
+}
+
+void AWarScreen::EmptyQueue()
+{
+	UWarBuilding* Building = WarHud::Building(Side(), Selection());
+	if (Building && (!Building->Queue.IsEmpty() || !Building->Repeats.IsEmpty()))
+	{
+		Ask(TEXT("cancel"), Building, NAME_None, FVector::ZeroVector, -1);
 		Refresh();
 	}
 }
