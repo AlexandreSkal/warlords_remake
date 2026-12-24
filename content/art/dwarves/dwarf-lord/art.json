@@ -357,8 +357,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -418,8 +418,8 @@
       ]
     },
     "views/helmet": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -480,8 +480,16 @@
     },
     "views/poleaxe": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T04:07:12.321Z",
+          "note": "Faca a lamina do Machado um pouco maior e faca com que Tenga uma lamina dupla os dois lados com essa lamina maior",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
