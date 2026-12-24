@@ -431,7 +431,7 @@ FString UWarBuildings::Place(AWarSide& Side, const FWarCommand& Command)
 		Order.What = Command.What;
 		Order.Place = Snap(Command.What, Command.Place, Command.Number);
 		Order.Number = Command.Number;
-		Best->Give(Order);
+		Best->Give(Order, Command.bQueue);
 	}
 	return Why;
 }
