@@ -1,0 +1,8 @@
+Use your built-in image generation tool to create ONE square 1:1 picture, in the highest resolution it offers. Look at the attached pictures first. Save the result as out.png in the current folder. Look at it; if it breaks a rule, generate it once more. Do not draw with code, do not collage, do not edit it afterwards, and answer only with the size of out.png.
+
+It is one of the four sides of an UNFINISHED dwarf citadel, from which a 3D model is made. The camera is parallel (no perspective), 30 degrees from above.
+IMAGE 1 is the GUIDE of this side in plain blocks: follow strictly its camera, its framing, the size, place, height and shape of every wall and beam. The building fills exactly the same pixels as in the guide. Replace the flat grey with real construction.
+IMAGE 2 is the approved look of this stage: the same stone, wall tops and timber.
+IMAGE 3 shows the masonry: the same block size and colour (its roofs, domes and iron, if any, are not drawn).
+WALLS: irregular, weathered granite blocks of different lengths, warm grey-brown with olive moss and dark joints, on a foot of larger boulders. Unfinished walls END IN CUT STONE BLOCKS: a clean level course that steps up by one block where the guide steps, seen from above as two faces of blocks with rubble and mortar between. Never battlements, bricks, ruins or crumbling edges. The rings are hollow, with earth inside.
+BUILDING ONLY on a plain pure white background: NO crane, no stock, no trestles, no people, no loose stones outside, NO grass, NO ground outside the ring wall. Inside the ring wall plain trodden mud. Flat even light, no shadow on the white. No text, no border.

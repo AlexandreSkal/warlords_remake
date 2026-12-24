@@ -5,6 +5,7 @@
 # FIRST_SEED (1): each match has its own seed, from this one on.
 # LONGEST (5400): seconds of play after which a match ends without a winner.
 # JOBS (1): matches at the same time; each takes about 4 GB of memory.
+# MATCH_MAP (L_Match): the map, such as L_Westeros.
 # MATCHES_DIR: where the records go (warlords-media/matches beside the checkout).
 # Build first: build_and_test.sh, and the map as told in ue/build_match_map.py.
 set -euo pipefail
@@ -15,17 +16,18 @@ many="${1:?how many matches?}"
 batch="${2:-$(date +%Y%m%d-%H%M)}"
 [[ "$many" =~ ^[1-9][0-9]*$ ]] || { echo "how many matches? a number"; exit 1; }
 [[ "$batch" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "the name of a batch has letters, digits, dots and dashes"; exit 1; }
-[ -f "$here/../WarlordsSpike/Content/Warlords/Maps/L_Match.umap" ] || { echo "no L_Match yet: see ue/build_match_map.py"; exit 1; }
+map="${MATCH_MAP:-L_Match}"
+[ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$map.umap" ] || { echo "no $map yet: see unreal/NOTES.md"; exit 1; }
 out="${MATCHES_DIR:-$here/../../../warlords-media/matches}"
 mkdir -p "$out/logs"
 out="$(realpath "$out")"
 build="$(git -C "$here" rev-parse --short HEAD)"
 git -C "$here" diff --quiet HEAD -- ../WarlordsSpike/Source ../../content || build="$build+"
-export engine project out batch build here
+export engine project map out batch build here
 one() {
   seed="$1"; log="$out/logs/$batch-$seed.log"
   code=0
-  timeout "${MATCH_TIMEOUT:-3600}" "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" "/Game/Warlords/Maps/L_Match?Computers=1?Hero=none" \
+  timeout "${MATCH_TIMEOUT:-3600}" "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" "/Game/Warlords/Maps/$map?Computers=1?Hero=none" \
     -game -nullrhi -unattended -nosplash -nosound -benchmark -fps=20 -stdout \
     -WarSeed="$seed" -WarRecord="$out" -WarBatch="$batch" -WarBuild="$build" -WarLongest="${LONGEST:-5400}" -WarQuit > "$log" 2>&1 || code=$?
   end="$(grep -aoE 'The match is over: .*' "$log" | tail -1 || true)"
