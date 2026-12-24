@@ -68,6 +68,13 @@ resources alike) but for the last. "Left" is the share of its cost the winner ke
 
 The limit of the Siegecraft battle is 300 s since then.
 
+Damage checked against WBC2 at the word of the owner, who found the Ballista weak
+against the Tower: it is so in WBC2 (one eighth to buildings, 2 a hit; a Catapult
+does 30). The tables of armor, hit chances and attack rate match the program,
+and 141 of 144 unit sheets its records; the other three are two heroes, made from
+their own rules, and the Dragon (range 4, 2 in the record). Found: the Scorpion
+should do full damage to buildings; noted on its card.
+
 No value was changed: these are for the owner to judge. A row takes 500 units a
 side (tried once without a window: 5 minutes for 120 s of battle).
 

@@ -293,7 +293,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Without No Pain and the Hunting research."
+        "note": "Without No Pain and the Hunting research. Checked against the program again on 2026-12-24 (0x523cf0): the Ballista (EMA4) does one eighth to buildings, the Catapult (EMC1) all. The Scorpion (EMA6) does all too, but ours still does one eighth."
       }
     },
     {

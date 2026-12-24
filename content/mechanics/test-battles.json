@@ -14,7 +14,7 @@
       "columns": ["Battle", "Name", "Ends after seconds"],
       "rows": [
         ["ballista-tower", "Ballistas against a Tower", 120],
-        ["ballista-tower-siegecraft", "The same with Siegecraft", 300],
+        ["ballista-tower-siegecraft", "Ballistas with +4 range against a Tower", 300],
         ["catapult-tower", "Catapults against a Tower", 120],
         ["ram-tower", "Rams against a Tower", 120],
         ["crossbow-tower", "Crossbows against a Tower", 120],

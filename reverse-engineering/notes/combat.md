@@ -77,7 +77,10 @@ named by their code in `Army.cfg`.
   (`0x5362e0`): 100% and 75% in 8 cells, 8 victims.
 - **Resistant to missiles** (`0x51d8a0`): ADGX, ADSX, AUIX, AUCX, AADU, and AOIX
   with No Pain take 1/8 of missile damage of types 0 to 2, at least 1.
-  Buildings take 1/8 of arrows and bolts (`0x523cf0`).
+  Buildings take 1/8 of arrows and bolts (`0x523cf0`): missile codes EMA0 to
+  EMA5 and EMM3 (`Army.cfg`), at least 1. Read again on 2026-12-24: the Ballista is
+  EMA4, so 30 x 60% (Tower, armor 4) / 8 = 2 a hit; the Catapult is EMC1 and does
+  60 x 50% = 30. The Scorpion (EMA6) is not in the list: full damage.
 - **Range** (`0x5156d0`): cells to the nearest cell of the target, diagonal = 1;
   may strike at range + 1. Minimum for ASCA and ADNX: 6 cells from range 12, 8
   from range 15.
