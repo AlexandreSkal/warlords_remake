@@ -1,7 +1,7 @@
 ---
 id: T193
 title: Dwarven Smith T-pose, hammer, cap, tongs and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T193-dwarven-smith-gear
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Look at the body and pieces of the Dwarven Smith in the Hub and go on to the 3D model, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ the hammer. This is the Views stage of the Flow: steps `gear` and `views`.
 - [x] `concept/body`, `hammer`, `cap` and `tongs`, 2048 px, strict front.
 - [x] Four sides of each in `views/`, with one height per item.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepted them (2026-12-24); `gear` and `views` marked.
 
 ## Implementer report
 
