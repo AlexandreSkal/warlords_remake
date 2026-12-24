@@ -7,9 +7,9 @@ const belongs = (row, race) => row.races?.includes(race);
 const valid = row => row?.name && /^[a-z0-9-]+$/i.test(row.code ?? '');
 
 function item(row, designs) {
-  const { code, name, icon, hits, combat, speed, damage } = row;
+  const { code, name, icon, portrait, sheet, hits, combat, speed, damage } = row;
   const design = designs.find(d => [slug(name), slug(code)].includes(d.id));
-  return { id: design?.id ?? slug(code), name: design?.name ?? name, code, icon,
+  return { id: design?.id ?? slug(code), name: design?.name ?? name, code, icon, portrait, sheet,
     manualIndex: row.manual_index, notes: design?.description, hits, combat, speed, damage };
 }
 
@@ -88,7 +88,11 @@ export async function loadCatalog(root, designs) {
       return Array.isArray(value) ? value : [];
     } catch { return []; }
   }
-  const [trees, buildings, merged] = await Promise.all(['tech-tree','buildings','units-merged'].map(rows));
+  const [trees, buildings, records, sheets] = await Promise.all(['tech-tree','buildings','units-merged','reference-sheets/index'].map(rows));
+  // Large pictures for Art compare (T167), made by build_reference_sheets.py.
+  const pictures = new Map(sheets.filter(entry => entry?.code).map(({ code, sheet, portrait }) =>
+    [code, { ...(sheet ? { sheet: 'sheets/' + sheet } : {}), ...(portrait ? { portrait: 'sheets/' + portrait } : {}) }]));
+  const merged = records.map(row => ({ ...row, ...pictures.get(row?.code) }));
   if (merged.length) return catalog(trees, buildings, merged, designs);
   const manual = await loadManualRows(root).catch(() => []);
   return catalog(trees, buildings, manual.map(row => ({

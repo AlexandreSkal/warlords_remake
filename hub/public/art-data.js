@@ -1,5 +1,8 @@
 // Client helpers for the unit art pipeline (T129).
 import { button, el, link } from './dom.js';
+import { openModels } from './components/art-screen.js';
+
+export { catalogUnit } from './art-compare.js';
 
 export const stages = [
   ['concept', 'Concept'], ['views', 'Views'], ['model', 'Model'], ['rig', 'Rig'], ['animation', 'Animation'],
@@ -47,13 +50,6 @@ export async function deleteArt(art, key, version) {
   return data;
 }
 
-const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
-// The catalog unit (WBC2 reference) that matches this art, or null.
-export function catalogUnit(catalog, art) {
-  const race = catalog?.races?.find(entry => entry.id === art.race);
-  return race?.units.find(entry => entry.id === art.unitId) ?? race?.units.find(entry => entry.id === art.unit)
-    ?? race?.units.find(entry => clean(entry.name) === clean(art.name)) ?? null;
-}
 // How far the unit is in the ten art steps, or null when there is no standard (T155).
 const stepsPath = art => '/api/art-steps/' + art.race + '/' + art.unit;
 export async function loadSteps(art) {
@@ -80,7 +76,7 @@ export async function upload(art, key, file, { note = '', basedOn = '', version 
 
 // The unit seen in the game is its own picture (`in-game.png` or `.mp4`), next
 // to the concept sheet or the assembled model (T150). A video wins over a still.
-const inGameFile = version => version.files.filter(file => /^in-game\b/.test(file.name) && ['image', 'video'].includes(file.kind))
+export const inGameFile = version => version.files.filter(file => /^in-game\b/.test(file.name) && ['image', 'video'].includes(file.kind))
   .sort((a, b) => b.kind.localeCompare(a.kind))[0] ?? null;
 
 // Slots that show the whole unit, so they need that picture.
@@ -103,21 +99,12 @@ export function frameButtons(video, fps) {
   return [button('Previous frame', () => step(-1), { class: 'quiet' }), button('Next frame', () => step(1), { class: 'quiet' })];
 }
 
-// Renders the main file of a version: image, video, 3D model on demand, or download links.
-// A lazy three.js view: the model loads only when the owner asks for it.
-function modelViewer(url) {
-  const stage = el('div', { class: 'viewer art-viewer' });
-  const open = button('Open 3D view', async () => {
-    open.disabled = true;
-    try {
-      const { loadModel, mountModel } = await import('./viewer.js');
-      if (!mountModel(stage, await loadModel(url, { prefix: '/art-media/' }))) throw new Error('WebGL unavailable.');
-      open.remove();
-    } catch (error) {
-      stage.replaceChildren(el('p', { role: 'alert' }, error.message));
-    }
-  });
-  return [stage, open];
+export const modelFiles = version => version.files.filter(file => file.kind === 'model');
+
+// The 3D opens large, over the page, and loads only when the owner asks for it (T167).
+function modelButton(art, key, version, label) {
+  const files = modelFiles(version).map(file => [file.name, mediaUrl(art, key, version.id, file.name)]);
+  return files.length ? button('Open 3D view', () => openModels(label, files)) : [];
 }
 
 // The sheet or model picture, and under it the unit in game where one belongs.
@@ -140,14 +127,14 @@ export function versionMedia(art, key, version, label) {
     el('figure', { class: 'art-media' }, picture, el('figcaption', {}, 'In game')));
 }
 
+// Renders the main file of a version: image, video, or download links.
 function mainMedia(art, key, version, label) {
   const file = primaryFile(version, key.split('/')[0]);
   if (!file) return el('p', { class: 'empty' }, 'No files.');
   const url = mediaUrl(art, key, version.id, file.name);
   // Views are a set (front, left, back, right): all of them show (T147).
   const gallery = key.startsWith('views/') ? version.files.filter(entry => entry.kind === 'image') : [];
-  const model = version.files.find(entry => entry.kind === 'model');
-  const viewer = model && model !== file ? modelViewer(mediaUrl(art, key, version.id, model.name)) : [];
+  const viewer = modelButton(art, key, version, label);
   if (gallery.length > 1) {
     return el('div', { class: 'art-media' }, el('div', { class: 'art-gallery' }, gallery.map(entry => {
       const view = entry.name.replace(/\.[^.]+$/, '');
@@ -165,7 +152,7 @@ function mainMedia(art, key, version, label) {
       el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer);
   }
   if (file.kind === 'model') {
-    return el('div', { class: 'art-media' }, modelViewer(url), el('p', {}, link('Download ' + file.name, url)));
+    return el('div', { class: 'art-media' }, viewer, el('p', {}, link('Download ' + file.name, url)));
   }
   return el('div', { class: 'art-media' }, el('p', {}, link('Download ' + file.name, url)));
 }

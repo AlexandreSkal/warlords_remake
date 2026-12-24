@@ -33,7 +33,7 @@ export function modelDetails(loaded) {
   return { triangles, clips: loaded.animations.map(clip => clip.name) };
 }
 
-export function mountModel(container, loaded) {
+export function mountModel(container, loaded, { label = 'Interactive 3D model' } = {}) {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('webgl2', { antialias: true });
   if (!context) return null;
@@ -51,7 +51,7 @@ export function mountModel(container, loaded) {
   const camera = new THREE.PerspectiveCamera(45, 1, radius / 100, radius * 100);
   const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.domElement.setAttribute('aria-label', 'Interactive 3D model');
+  renderer.domElement.setAttribute('aria-label', label);
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-describedby', 'model-orbit-help');
   container.append(canvas);
@@ -60,7 +60,7 @@ export function mountModel(container, loaded) {
   controls.minDistance = radius * 0.2;
   controls.maxDistance = radius * 20;
   const presets = {
-    Front: [0, 0, 1], Side: [1, 0, 0], '3/4': [1, 0.65, 1], Top: [0, 1, 0.001],
+    Front: [0, 0, 1], Side: [1, 0, 0], Back: [0, 0, -1], '3/4': [1, 0.65, 1], Top: [0, 1, 0.001],
   };
   function preset(view) {
     const direction = new THREE.Vector3(...presets[view]).normalize();
@@ -83,6 +83,7 @@ export function mountModel(container, loaded) {
   });
 
   function draw() {
+    canvas.dataset.angle = String(Math.round(THREE.MathUtils.radToDeg(controls.getAzimuthalAngle())));
     renderer.render(scene, camera);
   }
   controls.addEventListener('change', draw);
@@ -91,12 +92,43 @@ export function mountModel(container, loaded) {
     const height = container.clientHeight;
     if (!width || !height) return;
     camera.aspect = width / height;
+    // Zoom until the model fills the view, whatever its shape and side: `high`
+    // and `wide` are what it needs from the presets, `seen` what the camera has.
+    const size = bounds.getSize(new THREE.Vector3());
+    const wide = Math.hypot(size.x, size.z) / 2;
+    const high = Math.max(size.y / 2 * 0.9 + wide * 0.42, wide);
+    const seen = radius * 3 * Math.tan(Math.PI / 8);
+    camera.zoom = seen / (1.1 * Math.max(high, wide / camera.aspect) || seen);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     draw();
   });
   observer.observe(container);
-  return { preset };
+  return {
+    preset,
+    // Where the camera is, in model sizes, so models of any scale can share it.
+    pose: () => ({ offset: camera.position.clone().sub(controls.target).divideScalar(radius),
+      pan: controls.target.clone().sub(sphere.center).divideScalar(radius) }),
+    setPose({ offset, pan }) {
+      controls.target.copy(sphere.center).addScaledVector(pan, radius);
+      camera.position.copy(controls.target).addScaledVector(offset, radius);
+      controls.update();
+    },
+    onMove(listener) { controls.addEventListener('change', listener); },
+    dispose() {
+      observer.disconnect();
+      controls.dispose();
+      scene.traverse(object => {
+        object.geometry?.dispose();
+        for (const material of [object.material ?? []].flat()) {
+          for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+          material.dispose();
+        }
+      });
+      renderer.dispose();
+      renderer.forceContextLoss();
+    },
+  };
 }
 
 export async function showModel(container, model) {
