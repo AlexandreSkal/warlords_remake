@@ -3004,6 +3004,122 @@
           ]
         }
       ]
+    },
+    "views/helmet-t2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:11:01.809Z",
+          "author": "claude",
+          "note": "Tier-2 helmet from four sides (T160); the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2094966,
+              "sha256": "d59a3c5b046fb4a4e386b94f5798cdd81f5da94d59f885169a7187583481237f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2301683,
+              "sha256": "63116d8f686a28631edb60d8a1f68db70ec7cf576a8b87530af9cb30cb709222"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2265046,
+              "sha256": "6611a6e0725d45968a2da3274aa1e6e42be19dac34ca15224ef02b1b63eba12b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2297649,
+              "sha256": "72148897b76237653d6f06e729a8e0a2eef2c5dc9924b7503ed5f48c927716c0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "helmet-t2 v002",
+              "views/helmet v002"
+            ],
+            "prompt": "Save left.png. The iron-domed fleece hat of reference 1 (its front) seen exactly from its LEFT SIDE; the front of the hat points to the LEFT edge of the image. Strict side profile, not three-quarter. The dome is a little longer front to back than it is wide. One riveted brass band runs around the base of the dome; one band runs vertically up the middle of the side to the crown; the front-to-back band is seen edge-on along the dome outline. The nose guard is seen edge-on: a thin iron strip hanging down at the far LEFT, just in front of the fleece, ending slightly below the brim. The fleece brim has the side shape of reference 2. Same iron, brass, rivets, fleece, colours, light, dome height and brim thickness as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text. | Save back.png. The iron-domed fleece hat of reference 1 (its front) seen exactly from BEHIND. Same width and outline, same brass bands and rivets: one around the base, one vertical in the middle, two along the dome outline. NO nose guard at the back: the fleece is unbroken from side to side, shaped as in reference 2, underside not visible. Same iron, brass, rivets, fleece, colours, light, dome height and brim thickness as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048, crown at one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same dome, bands and brim; the base band sits a little lower on the sides"
+          },
+          "sources": [
+            "concept/helmet-t2@v002"
+          ]
+        }
+      ]
+    },
+    "views/axe-t2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:11:01.994Z",
+          "author": "claude",
+          "note": "Tier-2 axe from four sides (T160); back mirrored, edges composed from the front",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 691615,
+              "sha256": "3ba6931d1ae792ab79640180d6606d213f400ee7bc749888b315522ffb704285"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 398502,
+              "sha256": "15924bb24f040666db9428081f00531fb8d33ad10c01aec9d7766f648c3a6b28"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 692770,
+              "sha256": "856783ae9b08c13e097636d731c6e316de455aad7b1ee814db035ec4e250e101"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 395811,
+              "sha256": "8d3d2ab8486ce085abee730d1dea73188cf77da1ceaa7de5f57d61730c8844c4"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "axe-t2 v002 front",
+            "settings": "back is the front mirrored; left shows the hammer face, right the cutting edge. The image generator refused the axe"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict edge-on views, one height; blade and hammer thickness are our guess"
+          },
+          "sources": [
+            "concept/axe-t2@v002"
+          ]
+        }
+      ]
     }
   },
   "steps": {
