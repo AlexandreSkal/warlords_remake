@@ -40,6 +40,8 @@ def main():
         parts = list(model.transcribe(wave, language='en', beam_size=5, initial_prompt=HINT, chunk_length=10,
                                       condition_on_previous_text=False, temperature=0)[0])
         known[name] = ' '.join(part.text.strip() for part in parts)
+        if known[name].isupper():  # a shout
+            known[name] = known[name].capitalize()
         print(f'{min((part.avg_logprob for part in parts), default=-9):.2f}\t{name}\t{known[name]}', flush=True)
         # Saved line by line, so it can stop and go on later.
         args.out.write_text(json.dumps(dict(sorted(known.items())), indent=1, ensure_ascii=False) + '\n')

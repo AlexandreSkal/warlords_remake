@@ -1,7 +1,7 @@
 ---
 id: T286
 title: Show what each WBC2 voice line says
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T286-voice-line-text
@@ -33,3 +33,13 @@ original audio says, out of curiosity.
 
 - [x] A test that failed before the change and passes after it (unit and e2e).
 - [x] Seen at 1300 and 390 pixels wide.
+
+## Implementer report
+
+The ten units with a voice have their texts. Words Whisper clearly misheard were corrected by
+context, not by ear (12 lines, such as "Gouge their eyes!"); the names of the runes are a guess.
+The other units come from the same tool, about 15 seconds a line on a busy PC.
+
+## Review
+
+Own review; no independent critic ran.
