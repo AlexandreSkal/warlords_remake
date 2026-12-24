@@ -16,7 +16,7 @@ small pictures do not show clearly.
 | 8 **ID** | Weapon | Dark brown whip, coiled in the right hand; left hand is an empty fist |
 | 9 | Forearms | One dark spike or gap at the left wrist (guess: a short bracer spur) |
 | 10 | Feet | Lower legs widen to the ground; big feet with two or three long dark claws rising up the shin |
-| 11 | Pose | Flies in the game, body level, arms forward. No tail |
+| 11 **ID** | Pose | Never stands: always in the air (owner, T244). Body level, chest down, arms down and forward, legs behind, wings a little raised. Attack: whip arm up and wings beaten down, then arm down and the whip stretched straight to the ground. No tail |
 
 ## What each option does
 
@@ -32,4 +32,4 @@ small pictures do not show clearly.
 | 8 whip | keep | keep, thick braided leather | adapt: whip of iron links with a hooked blade |
 | 9 forearm | keep one spur | leather bracers, one spur | black iron bracers, one spur each |
 | 10 feet | keep | keep | keep |
-| 11 | no tail | no tail | no tail |
+| 11 pose | flies, whips from the air; no tail | the same | the same |

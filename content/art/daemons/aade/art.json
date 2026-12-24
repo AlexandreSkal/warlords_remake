@@ -8,7 +8,7 @@
   "slots": {
     "concept/option-a": {
       "approved": "v002",
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -22,7 +22,7 @@
           "created": "2026-12-24T16:01:37.371Z",
           "note": "A posicao deles in game é voando veja o wbc2 como se posicional voando e dando chicotadas deve seguir o mesmo principio",
           "from": "v003",
-          "closedBy": null
+          "closedBy": "v004"
         }
       ],
       "versions": [
@@ -120,6 +120,42 @@
             "reason": "Battle picture is a montage for size and colour in the game camera: standing poses of the sheet, one hovering, no whip strike or level flight, slight blur in the ground where the minotaurs were. Open faults of the sheet as in VA02"
           },
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-24T16:18:39.123Z",
+          "author": "claude",
+          "note": "Always in the air, as in WBC2: level flight from the front and the back, wind-up with the whip above him, strike with the whip stretched to the ground. The design is that of VA03. Pose study in simple 3D, not the final drawing",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2094797,
+              "sha256": "3088b19caf2d90af5eb7e6583dcff2e868640f08c61cab6c0448f22d69cfbf8a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2736435,
+              "sha256": "9d4765fd33014b40527f414c4e559366c016cfb9b934ccf53ebb5aac909ab22b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender and Pillow, no image generator",
+            "prompt": "art/concepts/daemons/daemon/flying-pictures.py",
+            "references": [
+              "concept/option-a v003 sheet",
+              "WBC2 AADE and AADEf frames (flight and attack)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Poses, wings, colours, whip and size fit WBC2 and VA03. Made without an image generator (quota): skin stretched on the shoulders and sides, face approximate, soles without detail; final drawing still to be made with flying-sheet-prompt.txt"
+          },
+          "code": "VA04"
         }
       ],
       "title": "Fiel: Asa Pintada"
