@@ -1063,8 +1063,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1138,6 +1138,363 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:23.825Z",
+          "author": "claude",
+          "note": "Heavy walk after WBC2, both hammers swing. 77 cm/s, for when he is slowed (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 563618,
+              "sha256": "f4121b3683ff451358c16d19276de55d2e9434a531442b931f18cdc205676cf2"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 464373,
+              "sha256": "836feb3621b03b87ee90c00eb33e6f78426a3bd0b30cc8a09f4f6ea450b7a30c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 897140,
+              "sha256": "c1539b8f64284c02738ee71056a725e62d5e2d6597a3b0b0bf72d5be9c27d3b5"
+            },
+            {
+              "name": "A_DwarvenSmith_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205228,
+              "sha256": "2ffb94928209eaee5a146e5e34f39ba5e1fc3c17b5e7a191f81dafdcf3d1b523"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.023Z",
+          "author": "claude",
+          "note": "Run at his balance speed, 200 cm/s, hammers held ahead. Same captured motion as the Dwarf Infantry, head level (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 532625,
+              "sha256": "ec7abc9d7448bf6a5dae30cbbf7e359ffac1569ed26f8d8ef3cb4f745d1f90e7"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 472669,
+              "sha256": "48aa973bb3aac78b53964cbc4f42152577d538e38e27d357e7fae7b5b83c2d80"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 893964,
+              "sha256": "b40fc2faefeb827673d3b2106893f7f8e7efe443d2f8f1ac7ac2a866ffc41a86"
+            },
+            {
+              "name": "A_DwarvenSmith_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "dca759345e0ac515b85b89e0b057a3983437f27923ca6da4aca4a5726cdda412"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.203Z",
+          "author": "claude",
+          "note": "Standing and breathing, a hammer hanging in each hand; 56-frame loop (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 445671,
+              "sha256": "aefca10eed1be896c8b895c1eec2c3a54f19d6a930b7832f2afe342279b76505"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 193937,
+              "sha256": "2928e0033f632e2e55aa91b72f7732412c8d8884dda5a351cdefd7d002a05f8c"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 905964,
+              "sha256": "28d24ca503681bff8d055a298a8b2373b515bbb4ca86d3d30c82b0bfd9decc5a"
+            },
+            {
+              "name": "A_DwarvenSmith_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 255196,
+              "sha256": "df30f1da8f177f7246b4d59ac26f13100267854c731deebe3d194fe867db72a0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.376Z",
+          "author": "claude",
+          "note": "Hammer up over the head, step in, blow down in front of him, hit on frame 16 of 36; the left hammer is the counterweight (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 565203,
+              "sha256": "4bc08f6b2f4583a3ca27c684372a5b62c22d514cd73f046129af82964558e314"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 568426,
+              "sha256": "35cd7303d7c8888e09981fb1e1f0eead22e5de92a83469a098b1d9dadf3ecaa4"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1119740,
+              "sha256": "e6b1be88a21c031b51dc92f30e332fd5a1a2861b7e187dd67296c62c96b53a81"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 900336,
+              "sha256": "60cfa7807b07a6949c4f7ee2d471d86f68f191b76be341ac1d40378fe9e9cd1c"
+            },
+            {
+              "name": "A_DwarvenSmith_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 221212,
+              "sha256": "24c17e9defd7437dc5a06222492fa6d99c098088deb16e4e78e33e8afee4210d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-inspect": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.598Z",
+          "author": "claude",
+          "note": "Now and then he lifts the right hammer to his face and looks it over; in WBC2 he reads a plan (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleInspect-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391467,
+              "sha256": "7f49811a484d02bcc6beb03c9aa3272bc3a049c2aa3cee9260bdb5cf375540b5"
+            },
+            {
+              "name": "IdleInspect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 307260,
+              "sha256": "939dcc10aec68f5cac90530be21fcb113e7c8fec1db10e3840f67760b7bf93ca"
+            },
+            {
+              "name": "IdleInspect-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 619708,
+              "sha256": "5e46b78aa87fde019244b97ed697c5d5e3b766ed052566086bd7fd37d844e258"
+            },
+            {
+              "name": "IdleInspect.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 899688,
+              "sha256": "1eb3279db8f889a0fed0bbaa694f53303ec471fb335477cf114f910d15c748b9"
+            },
+            {
+              "name": "A_DwarvenSmith_IdleInspect.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250300,
+              "sha256": "2142f1687badad5c92d4af54cc8817ecba0c35daac147718c947ddd0c181223e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:23:24.847Z",
+          "author": "claude",
+          "note": "Struck, arms fly up, knees, falls on his face; both hammers stay in his hands (T217)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 347925,
+              "sha256": "db58e43e1ca6016407ce481c9d26951bfd573c25de1d07693362d81397912b92"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 543299,
+              "sha256": "592549d900ec5418f54da3e9489cdade42b2c0cac09eb2082793864f8aa08ca3"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 922612,
+              "sha256": "b04d323625f08219d9eaee85266386abd033ce3bc58166006b498a0c08697764"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 904404,
+              "sha256": "64def818ea5569cc687f3d42401a2bbd97561fe3a7915f04fab8289c5c98efbf"
+            },
+            {
+              "name": "A_DwarvenSmith_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 230572,
+              "sha256": "9a70d94edcf36f64457b1734afe0e0f6310ce9023f3ef5e22ec14393f2100e5e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -1168,6 +1525,11 @@
     },
     "light": {
       "done": "2026-12-24T11:03:58.638Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "blender": {
+      "done": "2026-12-24T11:17:38.520Z",
       "by": "owner",
       "concept": "v003"
     }

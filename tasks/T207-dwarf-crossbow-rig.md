@@ -1,7 +1,7 @@
 ---
 id: T207
 title: Join the Dwarf Crossbow and give it the shared skeleton
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T207-dwarf-crossbow-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled and rig/body (VB01) in the Hub; start the animation or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
