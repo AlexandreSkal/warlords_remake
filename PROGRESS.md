@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T199 in review (2026-12-24), waits for the owner: three options of the Dwarf Lord (VA01 Senhor da Crista, VB01 Velho Rei da Montanha, VC01 Conquistador). Next, after the choice: concept/character v002.
 - T191 in review (2026-12-23), waits for the owner: the Dwarf Runner has two captured runs, animation/walk v002 (244 cm/s) and animation/sprint v001 (411 cm/s for the 400 of his balance speed), already in Unreal. Every unit in the game follows the speed rule. Shared code: `art/pipeline/tools/captured.py`.
 - T189 complete (2026-12-23), jog approved by the owner. **Speed rule**: every unit has two ways to move and one fits its balance speed (`movement` in `content/art/unit-standard.json`; "Check animations" in the Hub's Art flow page). Dwarf Infantry has animation/jog v001 at 200 cm/s and Unreal picks walk or run by speed. Not reviewed by an independent critic.
 - T192 in review (2026-12-23), waits for the owner: Dwarf Infantry without the hat as a test, `model/assembled` v006 beside v005. The game keeps the hat until the owner chooses; then rig, clips, Unreal and concept follow.
