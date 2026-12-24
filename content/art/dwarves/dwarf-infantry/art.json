@@ -3410,8 +3410,8 @@
       ]
     },
     "animation/jog": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
