@@ -122,8 +122,16 @@
     },
     "concept/option-a": {
       "approved": "v001",
-      "status": "approved",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T02:36:24.236Z",
+          "note": "mude o martelo na mao dele, coloque dois como e no modelo original do wbc2, e de cabo menor",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
