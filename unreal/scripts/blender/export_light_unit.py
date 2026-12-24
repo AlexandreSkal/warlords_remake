@@ -26,6 +26,7 @@ assert not missing, f'clips not in the blend: {missing}'
 
 for image in bpy.data.images:
     kind = image.name.rsplit('_', 1)[-1]
+    kind = {'BC': 'color', 'N': 'normal', 'ORM': 'orm'}.get(kind, kind)
     if kind in spec['textures']:
         image.file_format = 'PNG'
         image.save(filepath=os.path.join(out, f'T_{name}_{kind}.png'))

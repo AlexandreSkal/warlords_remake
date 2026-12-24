@@ -18,6 +18,7 @@ GLB = {'pelvis': 'DEF-hips', 'spine_01': 'DEF-spine.001', 'spine_02': 'DEF-spine
 for s, a, b in SIDES:
     BVH.update({f'clavicle_{s}': a + 'Collar', f'upperarm_{s}': a + 'Shoulder', f'lowerarm_{s}': a + 'Elbow', f'hand_{s}': a + 'Wrist', f'thigh_{s}': a + 'Hip', f'calf_{s}': a + 'Knee', f'foot_{s}': a + 'Ankle', f'ball_{s}': a + 'Toe'})
     GLB.update({f'clavicle_{s}': f'DEF-shoulder.{b}', f'upperarm_{s}': f'DEF-upper_arm.{b}', f'lowerarm_{s}': f'DEF-forearm.{b}', f'hand_{s}': f'DEF-hand.{b}', f'thigh_{s}': f'DEF-thigh.{b}', f'calf_{s}': f'DEF-shin.{b}', f'foot_{s}': f'DEF-foot.{b}', f'ball_{s}': f'DEF-toe.{b}'})
+UE = {n: {'head': 'Head'}.get(n, n) for n in GLB}                                       # the second Quaternius library has Unreal's names
 YUP = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)                         # Y up facing +Z to Z up facing -Y
 
 
@@ -101,11 +102,12 @@ def glb_clip(path, action):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=path); rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); sc = bpy.context.scene
     act = bpy.data.actions[action]; rig.animation_data_create(); rig.animation_data.action = act
     if act.slots: rig.animation_data.action_slot = act.slots[0]
+    names = GLB if 'DEF-hips' in rig.data.bones else UE
     unit = lambda m: np.array((rig.matrix_world @ m).to_quaternion().to_matrix()); spot = lambda m: np.array((rig.matrix_world @ m).translation)
-    rest = {n: rig.data.bones[b].matrix_local for n, b in GLB.items()}; h = {n: spot(m) for n, m in rest.items()}; leg = np.linalg.norm(h['thigh_l'] - h['calf_l']) + np.linalg.norm(h['calf_l'] - h['foot_l']); q, m = [], []
+    rest = {n: rig.data.bones[b].matrix_local for n, b in names.items()}; h = {n: spot(m) for n, m in rest.items()}; leg = np.linalg.norm(h['thigh_l'] - h['calf_l']) + np.linalg.norm(h['calf_l'] - h['foot_l']); q, m = [], []
     f0, f1 = (round(x) for x in act.frame_range)
     for f in range(f0, f1 + 1):
-        sc.frame_set(f); now = {n: rig.pose.bones[b].matrix.copy() for n, b in GLB.items()}
+        sc.frame_set(f); now = {n: rig.pose.bones[b].matrix.copy() for n, b in names.items()}
         q.append(quat(np.stack([unit(now[n]) @ unit(rest[n]).T for n in GLB]))); m.append([(spot(now[n]) - h[n]) / leg for n in ('pelvis', 'foot_l', 'foot_r')])
     return dict(loop=False, seconds=round((f1 - f0) / sc.render.fps, 3)), smooth(np.array(q)), np.array(m)
 

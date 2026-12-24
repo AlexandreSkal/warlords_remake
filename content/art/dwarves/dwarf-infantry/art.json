@@ -2935,8 +2935,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3039,8 +3039,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3146,12 +3146,57 @@
           "sources": [
             "rig/body@v006"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:21:00.593Z",
+          "author": "claude",
+          "note": "Whole body in the blow, from a free throwing animation: he turns, steps in and bends over the axe; hit on frame 19 of 38",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 493029,
+              "sha256": "4313336387272215b740628a98ca4aad7fb8328effe741be74f7aada1a5ed440"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 607269,
+              "sha256": "c3407da4100f17f7eedb65e6b656fecdb4e08c5ca257fa8e7de532a415e73675"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1967296,
+              "sha256": "00ba1ed1b980525a739d925d58a04f1f0076653d135f9a5bea37d5acd4d52c8c"
+            },
+            {
+              "name": "A_DwarfInfantry_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 225180,
+              "sha256": "29efc87103b694963f3977a87117039be7f68fe94a65fc113f2dcf3d6d5425a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
         }
       ]
     },
     "animation/idle-shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3209,8 +3254,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3311,6 +3356,58 @@
           ]
         }
       ]
+    },
+    "animation/get-up": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:21:00.832Z",
+          "author": "claude",
+          "note": "From where Death ends back to his feet, for the test key 2 in Unreal; 46 frames",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "GetUp-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 238654,
+              "sha256": "5896cf6586743036a57ea3f557cf883b7d1649188b9d4246ded8f0d44543053b"
+            },
+            {
+              "name": "GetUp.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 793241,
+              "sha256": "6e9c1a38292cf5cab2513a408cd30393b6d7441a69fb700f6e299aacf0afc64e"
+            },
+            {
+              "name": "GetUp.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1968848,
+              "sha256": "01c0ae16a6771cf75820360d2c4b87827e2511f7bfc04995b068cbc207865f9a"
+            },
+            {
+              "name": "A_DwarfInfantry_GetUp.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 240220,
+              "sha256": "857712133b006bf19d80f0c630fb8a7828ef8b8ab73e5135ca0d09b883cdca16"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -3346,6 +3443,11 @@
     },
     "blender": {
       "done": "2026-12-24T01:27:47.254Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "animation": {
+      "done": "2026-12-24T02:21:01.270Z",
       "by": "claude",
       "concept": "v005"
     }

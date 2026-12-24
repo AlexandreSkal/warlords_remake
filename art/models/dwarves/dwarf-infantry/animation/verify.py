@@ -64,6 +64,7 @@ for c, (B, V, hits) in data.items():
 for c in ('Walk', 'Idle'): check(gap(data[c][0][0], data[c][0][-1]) < 1e-3, f'{c}: last frame equals the first')
 for c in ('Attack', 'IdleShield'): check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
+check(gap(data['Death'][0][-1], data['GetUp'][0][0]) < 5e-3 and gap(stand, data['GetUp'][0][-1]) < 1e-3, 'GetUp: from the end of Death to Idle frame 1')
 
 B, V, _ = data['Walk']; n = info['Walk']['frames'][1] - 1; speed = info['Walk']['strideMetres'] / n
 for s in 'lr':
@@ -76,7 +77,7 @@ for name in ('Walk', 'Idle'):
 L, V, _ = data['Walk']; twist = lambda b, n: np.degrees(np.arctan2(*(np.array(b[n][:3, :3]) @ mesh_rest[n])[[0, 1]] * [1, -1]))
 mesh_rest = {b.name: np.array(b.matrix_local)[:3, :3].T @ [0, -1, 0] for b in rig.data.bones}; chest = [twist(b, 'spine_03') for b in L]
 check(np.ptp(chest) > 30, f'Walk: the shoulders swing {np.ptp(chest):.0f} degrees')
-B, V, _ = data['Attack']; hit = info['Attack']['events']['hit']; p = at(B, 'ball_r'); check(np.ptp(p[:, 1]) < .02, f'Attack: the rear foot stays ({np.ptp(p[:, 1]) * 100:.1f} cm)')
+B, V, _ = data['Attack']; hit = info['Attack']['events']['hit']; still = {s: at(B, f'ball_{s}')[12:29] for s in 'lr'}; slide = max(np.ptp(p[:, :2], axis=0).max() for p in still.values()); check(slide < .04, f'Attack: both feet stay while he strikes ({slide * 100:.1f} cm)')
 head = V[:, part == 2]; tip = head[:, np.argmax(np.linalg.norm(head[0] - B[0]['hand_r'][:3, 3], axis=1))]
 check(tip[:, 2].argmax() + 1 < hit and tip[:, 2].max() > 1.5 and tip[hit - 1:, 2].min() < .45, f'Attack: the axe comes from above ({tip[:, 2].max():.2f} m) to below the knee line ({tip[hit - 1:, 2].min():.2f} m)')
 check(-tip[hit - 1, 1] > .8, f'Attack: the axe reaches {-tip[hit - 1, 1]:.2f} m in front at the hit frame {hit}')

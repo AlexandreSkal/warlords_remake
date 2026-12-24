@@ -1,0 +1,16 @@
+{
+  "name": "DwarfInfantry",
+  "folder": "/Game/Warlords/DwarfInfantry",
+  "blend": "dwarves/dwarf-infantry",
+  "clips": ["Walk", "Idle", "Attack", "IdleShield", "Death", "GetUp"],
+  "idle": "Idle",
+  "move": "Walk",
+  "attack": "Attack",
+  "idle_extra": "IdleShield",
+  "death": "Death",
+  "get_up": "GetUp",
+  "speed": 200,
+  "speedNote": "Balance speed 4. The Walk clip covers 77 cm/s, so it plays 2.6 times faster.",
+  "textures": {"color": 2048, "normal": 1024, "orm": 1024},
+  "lods": [[1.0, 1.0], [0.20, 0.45], [0.10, 0.18], [0.05, 0.07]]
+}

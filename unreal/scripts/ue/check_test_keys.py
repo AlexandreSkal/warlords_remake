@@ -8,7 +8,8 @@ import os
 import unreal
 
 OUT = os.environ["LOOK_OUT"]
-CLASS = unreal.load_class(None, "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit.BP_DwarfRunnerUnit_C")
+NAME = os.environ.get("LOOK_UNITS", "DwarfRunner/BP_DwarfRunnerUnit")
+CLASS = unreal.load_class(None, f"/Game/Warlords/{NAME}.{NAME.split('/')[1]}_C")
 s = {"n": 0, "seen": set()}
 
 
