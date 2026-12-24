@@ -47,7 +47,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "Outline and materials are right and it reads best from above. Fix if chosen: the generator's crackle on clay and iron, the windows are too large, and the dwarves in the game picture came out about a fifth too big, so the building looks smaller than its 14 m."
-          }
+          },
+          "code": "VA01"
         }
       ],
       "title": "Barro e Ferro"
@@ -92,7 +93,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Scale against the dwarves matches the guide (about ten dwarves wide, 28 % of the screen width). The blue cloth matches the clothes of the units. The ground in the game picture is darker than in the game."
-          }
+          },
+          "code": "VB01"
         }
       ],
       "title": "Pedreira"
@@ -137,7 +139,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Scale matches the guide (about 30 % of the screen width). Two hoops instead of the three asked for. The dark walls stand out least from dark ground, and the smoke would be an effect in the engine."
-          }
+          },
+          "code": "VC01"
         }
       ],
       "title": "Fornalha Antiga"
@@ -186,7 +189,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA02"
         },
         {
           "id": "v002",
@@ -224,7 +228,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Barro e Ferro"
@@ -284,7 +289,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -336,7 +342,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Pronta"
@@ -382,7 +389,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -420,7 +428,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Fundação"
@@ -466,7 +475,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -504,7 +514,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Meia obra"
@@ -564,7 +575,8 @@
           },
           "sources": [
             "concept/stage-1@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -616,7 +628,8 @@
           },
           "sources": [
             "concept/stage-1@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Fundação"
@@ -676,7 +689,8 @@
           },
           "sources": [
             "concept/stage-2@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -728,7 +742,8 @@
           },
           "sources": [
             "concept/stage-2@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Meia obra"
@@ -764,7 +779,8 @@
           },
           "sources": [
             "concept/character@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -792,7 +808,8 @@
           },
           "sources": [
             "concept/character@v002"
-          ]
+          ],
+          "code": "VA02"
         },
         {
           "id": "v003",
@@ -827,7 +844,8 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA03"
         },
         {
           "id": "v004",
@@ -862,7 +880,8 @@
           },
           "sources": [
             "model/light@v002"
-          ]
+          ],
+          "code": "VA04"
         },
         {
           "id": "v005",
@@ -897,7 +916,8 @@
           },
           "sources": [
             "model/light@v003"
-          ]
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Construção"
@@ -948,7 +968,8 @@
           },
           "sources": [
             "views/body@v002"
-          ]
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -989,7 +1010,8 @@
           },
           "sources": [
             "model/body@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -1023,7 +1045,8 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA02"
         },
         {
           "id": "v003",
@@ -1057,7 +1080,8 @@
           },
           "sources": [
             "model/light@v002"
-          ]
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Pronta"
@@ -1100,7 +1124,8 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -1135,7 +1160,8 @@
           },
           "sources": [
             "model/light@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Fundação"
@@ -1178,7 +1204,8 @@
           },
           "sources": [
             "model/light@v001"
-          ]
+          ],
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -1213,7 +1240,8 @@
           },
           "sources": [
             "model/light@v002"
-          ]
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Meia obra"

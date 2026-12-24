@@ -117,7 +117,8 @@
           },
           "sources": [
             "concept/option-b@v001"
-          ]
+          ],
+          "code": "VB02"
         }
       ]
     },
@@ -162,7 +163,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Easiest to spot from above: blue disc on a pale body, unlike the Infantry and the Runner. The hat is the only blue, so it is small from the side. Boots are laced; the approved units have plain ones"
-          }
+          },
+          "code": "VB01"
         }
       ],
       "title": "Caçador da Montanha"
@@ -208,7 +210,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "Strong and different idea, but in the battle the blue shield with the anvil makes him easy to mix up with the Infantry. Heaviest gear for the triangle limit"
-          }
+          },
+          "code": "VC01"
         }
       ],
       "title": "Besteiro de Cerco"
@@ -255,7 +258,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Closest to the old unit and the most blue. From the game camera the iron hat reads like a straw cone: make it flatter and darker in the final concept. A little squat, about 4.5 heads"
-          }
+          },
+          "code": "VA01"
         }
       ],
       "title": "Chapéu de Ferro"

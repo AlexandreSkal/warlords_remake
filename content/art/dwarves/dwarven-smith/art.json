@@ -116,7 +116,8 @@
           },
           "sources": [
             "concept/option-a@v001"
-          ]
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -170,7 +171,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Right clan and role. From above the blue shirt is near the Runner and the brown apron near the Infantry coat; cap and hammer tell him apart. Hammer haft longer than asked, fine crackle on the leather"
-          }
+          },
+          "code": "VA01"
         },
         {
           "id": "v002",
@@ -205,7 +207,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Six clear T-shaped hammers, same man and cameras as v001. The fine crackle on shirt and leather is a little stronger than in v001; the final concept removes it"
-          }
+          },
+          "code": "VA03"
         }
       ],
       "title": "Mestre da Forja"
@@ -252,7 +255,8 @@
           "verdict": {
             "result": "pass",
             "reason": "Easiest of the three to spot in the game: only unit with a blue head and a pale apron. Blue brighter and cleaner than the race colour and crackle on the cloth, to fix in the final concept"
-          }
+          },
+          "code": "VB01"
         }
       ],
       "title": "Pedreiro"
@@ -299,7 +303,8 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "Strong outline from behind, but the arms are too muscular for the race style, the blue is low and partly hidden, and the pack turns into a soft bag in the battle picture and costs triangles"
-          }
+          },
+          "code": "VC01"
         }
       ],
       "title": "Construtor de Campo"
