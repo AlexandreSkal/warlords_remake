@@ -1,7 +1,7 @@
 ---
 id: T280
 title: Blood and special effects, first set, with a section in the Hub
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T280-visual-effects
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch the films at /game/effects and answer the five points under "To decide"
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -35,7 +35,7 @@ section for effects in the Hub and put some there, on a character.
 - [x] Tests `Warlords.Game.Effects` failed on an empty class and pass now.
 - [x] Hub tests `e2e/effects.spec.js` failed before the page and pass now.
 - [x] Films watched frame by frame.
-- [ ] The owner decides the open points.
+- [x] The owner decided the open points (2026-12-24, T290).
 
 ## Implementer report
 

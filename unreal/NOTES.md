@@ -774,10 +774,14 @@ mode; setting only an acceleration on a sleeping unit does too.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `death`, `fireball`, `stone`, `breath`. `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`. `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
   multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
   box, such as the hand of a body.
-- The cost in a large battle is not measured yet.
+- Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
+  band over the last piece of the way. The CPU writes it at the start and at the end.
+- Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
+  `Effects`). 200 dead cost 3 to 8 ms while the engine ticked them; asleep, nothing that shows
+  (`LOOK_CHECK=time_bodies.py scripts/capture_look.sh <folder>`). Both on a busy machine.

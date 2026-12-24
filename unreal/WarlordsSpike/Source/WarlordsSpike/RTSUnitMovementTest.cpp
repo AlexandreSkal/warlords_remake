@@ -199,7 +199,7 @@ bool FRTSUnitSleepTest::RunTest(const FString&)
 	Tick(1);
 	TestFalse(TEXT("one that falls dead wakes, for the engine to end it"), Army->IsAsleep(*B));
 	Tick(60);
-	TestFalse(TEXT("and does not sleep"), Army->IsAsleep(*B));
+	TestTrue(TEXT("and then sleeps for good: a field of dead costs nothing"), Army->IsAsleep(*B));
 
 	if (IConsoleVariable* Switch = IConsoleManager::Get().FindConsoleVariable(TEXT("warlords.SleepingUnits")); TestNotNull(TEXT("switch"), Switch))
 	{

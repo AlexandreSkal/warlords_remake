@@ -1,5 +1,6 @@
-"""The two materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
-drops and sparks, M_FxStain what stays on the ground. Their looks are the
+"""The three materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
+drops and sparks, M_FxStain what stays on the ground, M_FxTrail
+the line behind an arrow (T290). Their looks are the
 fx_*.ush files beside this one. Run by scripts/headless.sh after a change.
 The numbers of each instance are those of Game/Effects/WarEffects.cpp."""
 import importlib
@@ -104,6 +105,35 @@ def stain():
     matgraph.finish(m)
 
 
+def trail():
+    m, g = begin("M_FxTrail", unreal.BlendMode.BLEND_ALPHA_COMPOSITE)
+    m.set_editor_property("two_sided", True)
+    uv = g.node(unreal.MaterialExpressionTextureCoordinate)
+    place = g.hlsl(code("fx_trail_place.ush"), {
+        "UV": (uv, ""),
+        "P": (g.node(unreal.MaterialExpressionWorldPosition,
+                     world_position_shader_offset=unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS), ""),
+        "Eye": (g.node(unreal.MaterialExpressionCameraPositionWS), ""),
+        "Time": (g.node(unreal.MaterialExpressionTime), ""),
+        "Birth": (numbers(g, 0, 4), ""),
+        "Goal": (numbers(g, 4, 4), ""),
+        "Form": (numbers(g, 8, 4), ""),
+    }, {"return": 3, "Fade": 1})
+    g.out(place, MP.MP_WORLD_POSITION_OFFSET)
+    look = g.hlsl("""float across = 1.0 - abs(UV.y * 2.0 - 1.0);
+Opacity = Fade * saturate(across * 2.5) * Strength;
+return Pale * Opacity;""", {
+        "UV": (uv, ""),
+        "Fade": (to_pixel(g, place, "Fade"), ""),
+        "Strength": (g.scalar("Strength", 0.5), ""),
+        "Pale": (g.vector("Pale", (0.75, 0.70, 0.60)), ""),
+    }, {"return": 3, "Opacity": 1})
+    g.out(look, MP.MP_EMISSIVE_COLOR)
+    g.out(look, MP.MP_OPACITY, "Opacity")
+    matgraph.finish(m)
+
+
 puff()
 stain()
+trail()
 print("effects made")

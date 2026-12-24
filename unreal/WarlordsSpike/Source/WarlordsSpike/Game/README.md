@@ -15,7 +15,8 @@ The rules of a match. The server decides; clients see what is replicated.
   each other's public functions; they do not reach inside.
 - `Effects/`: `UWarEffects` draws blood, fire, dust and stains when a body is hurt or
   dies or a shot lands. Only for show. `warlords.Blood 0|1|2`; `warlords.Effect blood` (or
-  `death`, `fireball`, `stone`, `breath`) stages one. Settings: `content/effects/settings.json`.
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`) stages one. The
+  figure of a dead unit lies 30 s, but leaves the match after 6 (`UWarUnit::Die`). Settings: `content/effects/settings.json`.
 - `Hero/`: `FWarHero` is what a hero has learned (levels, profession, class,
   attributes bought) and makes his sheet from it; `UWarHeroes` keeps the one of
   the player, rewards him when `UWarVictory` ends the match, and saves him in

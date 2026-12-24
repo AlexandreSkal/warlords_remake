@@ -9,10 +9,12 @@
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarStandIn.h"
+#include "Game/WarTiming.h"
 #include "Game/WarUnit.h"
 #include "GameFramework/Character.h"
 #include "HAL/IConsoleManager.h"
 #include "Materials/MaterialInterface.h"
+#include "Misc/ConfigCacheIni.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
@@ -23,6 +25,8 @@ static TAutoConsoleVariable<int32> CVarBlood(TEXT("warlords.Blood"), 1, TEXT("Ho
 namespace
 {
 	constexpr int32 MostPuffs = 4096;
+	constexpr int32 MostLines = 1024;
+	constexpr int32 LineNumbers = 12;  // as M_FxTrail reads them
 	constexpr int32 PuffNumbers = 14;  // as M_FxPuff reads them
 	constexpr int32 StainNumbers = 10;  // as M_FxStain reads them
 
@@ -82,6 +86,26 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	Names(TEXT("tags"), DryTags);
 	Names(TEXT("races"), DryRaces);
 	Names(TEXT("units"), DryUnits);
+	const TSharedPtr<FJsonObject> Dead = Json->GetObjectField(TEXT("bodies"));
+	MostFallen = Dead->GetIntegerField(TEXT("most"));
+	LieSeconds = Dead->GetNumberField(TEXT("seconds"));
+	const auto Colours = [&](const TCHAR* Name, EWarBlood Colour)
+	{
+		const TSharedPtr<FJsonObject> Who = Json->GetObjectField(TEXT("blood"))->GetObjectField(Name);
+		TArray<FString> Found;
+		Who->TryGetStringArrayField(TEXT("races"), Found);
+		for (const FString& Each : Found) { BloodOfRace.Add(FName(Each), Colour); }
+		Found.Reset();
+		Who->TryGetStringArrayField(TEXT("units"), Found);
+		for (const FString& Each : Found) { BloodOfUnit.Add(FName(Each), Colour); }
+	};
+	Colours(TEXT("black"), EWarBlood::Black);
+	Colours(TEXT("green"), EWarBlood::Green);
+	int32 Chosen = 0;
+	if (GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Chosen, GGameUserSettingsIni))
+	{
+		CVarBlood->Set(FMath::Clamp(Chosen, 0, 2), ECVF_SetByGameSetting);
+	}
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
 	Missiles->OnEnd.AddUObject(this, &UWarEffects::Ended);
@@ -150,7 +174,7 @@ void UWarEffects::Puff(const FWarPuff& New)
 	Puffs->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, New.At, FVector(FMath::Max(Reach / 50.f, 1.f))), true, false, true);
 }
 
-void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float Strength, float Spreads, float Seconds)
+void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float Strength, float Spreads, float Seconds, EWarBlood Colour)
 {
 	if (MostStains <= 0)
 	{
@@ -167,7 +191,7 @@ void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float S
 	Lying[Index] = {Kind, Now() + Lasts};
 	const float Numbers[StainNumbers] = {
 		float(At.X), float(At.Y), float(At.Z), float(Now()), Lasts, FMath::Min(FadeSeconds, Lasts), Spreads, Radius,
-		float(Kind) + FMath::Clamp(Strength, 0.f, 1.f) * 0.9f, FMath::FRand() };
+		float(Kind) + FMath::Clamp(Strength, 0.f, 1.f) * 0.9f, float(Colour) + FMath::FRand() * 0.99f };
 	Marks->SetCustomData(Index, Numbers, false);
 	// A box around the ground it may lie on: the material looks through it.
 	Marks->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, At, FVector(Radius / 50.f, Radius / 50.f, Kind == EWarStain::Light ? 3.2f : 0.8f)), true, false, true);
@@ -194,7 +218,7 @@ bool UWarEffects::Bleeds(const UWarBody& Body) const
 	return !DryUnits.Contains(Type.Id) && !DryRaces.Contains(Type.Race) && Type.Tags.Intersect(DryTags).IsEmpty();
 }
 
-void UWarEffects::Bleed(const FVector& At, const FVector& Way, float Strength)
+void UWarEffects::Bleed(const FVector& At, const FVector& Way, float Strength, EWarBlood Colour)
 {
 	const bool bMuch = CVarBlood.GetValueOnGameThread() > 1;
 	const int32 Drops = FMath::RoundToInt32((bMuch ? 14.f : 6.f) * FMath::Clamp(Strength, 0.4f, 1.f));
@@ -208,6 +232,7 @@ void UWarEffects::Bleed(const FVector& At, const FVector& Way, float Strength)
 		Drop.Seconds = FMath::FRandRange(0.45f, 0.7f);
 		Drop.Size = FMath::FRandRange(5.f, bMuch ? 15.f : 10.f);
 		Drop.Grown = Drop.Size * 0.6f;
+		Drop.Strength = 1.f + float(Colour);
 		Puff(Drop);
 	}
 }
@@ -220,7 +245,7 @@ void UWarEffects::Hurt(UWarBody& Body, float Amount, UWarBody* By)
 	}
 	const float Share = FMath::Clamp(Amount / FMath::Max(Body.MaxHits, 1.f) * 5.f, 0.2f, 1.f);
 	const FVector Way = By ? (Body.Place() - By->Place()).GetSafeNormal2D() : FVector::ZeroVector;
-	Bleed(Body.Place() + FVector(0.f, 0.f, 25.f), Way, Share);
+	Bleed(Body.Place() + FVector(0.f, 0.f, 25.f), Way, Share, BloodOf(Body));
 }
 
 void UWarEffects::Died(UWarBody& Body, UWarBody* By)
@@ -230,6 +255,7 @@ void UWarEffects::Died(UWarBody& Body, UWarBody* By)
 	{
 		return;
 	}
+	Lay(*Body.GetOwner());
 	const FVector Ground = GroundUnder(Body);
 	const UCapsuleComponent* Room = Shape(Body);
 	const float Size = Room ? FMath::Clamp(Room->GetScaledCapsuleRadius() / 35.f, 0.8f, 4.f) : 1.f;
@@ -246,8 +272,8 @@ void UWarEffects::Died(UWarBody& Body, UWarBody* By)
 	}
 	const bool bMuch = CVarBlood.GetValueOnGameThread() > 1;
 	const FVector Way = By ? (Body.Place() - By->Place()).GetSafeNormal2D() : FVector::ZeroVector;
-	Bleed(Body.Place() + FVector(0.f, 0.f, 20.f), Way, 1.f);
-	Stain(EWarStain::Blood, Ground + Way * 25.f + Aside(15.f), (bMuch ? 130.f : 90.f) * Size * FMath::FRandRange(0.85f, 1.2f), bMuch ? 1.f : 0.75f, 3.f);
+	Bleed(Body.Place() + FVector(0.f, 0.f, 20.f), Way, 1.f, BloodOf(Body));
+	Stain(EWarStain::Blood, Ground + Way * 25.f + Aside(15.f), (bMuch ? 130.f : 90.f) * Size * FMath::FRandRange(0.85f, 1.2f), bMuch ? 1.f : 0.75f, 3.f, 0.f, BloodOf(Body));
 }
 
 void UWarEffects::Blaze(const FVector& At, float Size)
@@ -322,6 +348,12 @@ void UWarEffects::Thud(const FVector& At, float Size)
 void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 {
 	const FName Kind = Shot.Kind->Id;
+	int32 Line = INDEX_NONE;
+	if (Flying.RemoveAndCopyValue(Shot.Id, Line))
+	{
+		Drawn[Line].Ends = Now();
+		WriteTrail(Line);
+	}
 	if (Kind == TEXT("fire"))
 	{
 		// One ball for one target; it burns the ground only where it gets down to it.
@@ -361,6 +393,7 @@ void UWarEffects::Burn(UWarBody& Body, float Seconds)
 
 void UWarEffects::Tick(float DeltaTime)
 {
+	WAR_TIME(Effects);
 	Super::Tick(DeltaTime);
 	if (!Missiles || GetWorld()->IsPaused())
 	{
@@ -377,8 +410,16 @@ void UWarEffects::Tick(float DeltaTime)
 	for (const FWarShot& Shot : Missiles->InTheAir())
 	{
 		const bool bFire = Shot.Kind->Id == TEXT("fire"), bStone = Shot.Kind->Id == TEXT("stone");
-		if (Shot.Wait > 0.f || (!bFire && !bStone))
+		if (Shot.Wait > 0.f)
 		{
+			continue;
+		}
+		if (!bFire && !bStone)
+		{
+			if ((Shot.Kind->Id == TEXT("arrow") || Shot.Kind->Id == TEXT("bolt")) && !Flying.Contains(Shot.Id))
+			{
+				Trail(Shot);
+			}
 			continue;
 		}
 		// Along the piece of its way since the last frame, so that the tail has no gaps.
@@ -491,4 +532,89 @@ void UWarEffects::Tick(float DeltaTime)
 			Each->MarkRenderInstancesDirty();
 		}
 	}
+}
+
+void UWarEffects::Lay(AActor& Body)
+{
+	Body.SetLifeSpan(LieSeconds);
+	Fallen.RemoveAll([](const TWeakObjectPtr<AActor>& Each) { return !Each.IsValid(); });
+	Fallen.Add(&Body);
+	while (Fallen.Num() > FMath::Max(MostFallen, 1))
+	{
+		Fallen[0]->SetLifeSpan(0.1f); // not now: the rules may still be looking at it
+		Fallen.RemoveAt(0);
+	}
+}
+
+void UWarEffects::Trail(const FWarShot& Shot)
+{
+	if (!Lines)
+	{
+		Lines = Pool(TEXT("M_FxTrail"), TEXT("Plane"), MostLines, LineNumbers);
+		Drawn.SetNum(MostLines);
+	}
+	const int32 Index = NextLine;
+	NextLine = (NextLine + 1) % MostLines;
+	if (const uint32* Old = Flying.FindKey(Index))
+	{
+		Flying.Remove(uint32(*Old)); // more arrows in the air than lines
+	}
+	Flying.Add(Shot.Id, Index);
+	FLine& New = Drawn[Index];
+	New.From = Shot.From;
+	New.To = Shot.To;
+	New.Born = Now() - Shot.Seen;
+	New.Seconds = FMath::Max(Shot.Seconds, 0.01f);
+	New.Ends = New.Born + New.Seconds;
+	New.Top = Shot.Kind->Arc * FVector::Dist2D(Shot.From, Shot.To);
+	New.Width = Shot.Kind->Id == TEXT("bolt") ? 9.f : 6.f;
+	New.Tail = FMath::Clamp(1300.f / FMath::Max(Shot.Kind->Speed, 1.f), 0.16f, 0.25f); // some 13 m of the way
+	WriteTrail(Index);
+	const FVector Middle = (New.From + New.To) / 2.0;
+	Lines->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, Middle, FVector(FVector::Dist2D(New.From, New.To) / 100.f + 1.f)), true, false, true);
+}
+
+void UWarEffects::WriteTrail(int32 Index)
+{
+	const FLine& Line = Drawn[Index];
+	const float Numbers[LineNumbers] = {
+		float(Line.From.X), float(Line.From.Y), float(Line.From.Z), float(Line.Born),
+		float(Line.To.X), float(Line.To.Y), float(Line.To.Z), Line.Seconds,
+		Line.Top, float(Line.Ends), Line.Width, Line.Tail };
+	Lines->SetCustomData(Index, Numbers, true);
+}
+
+int32 UWarEffects::Trails() const
+{
+	int32 Count = 0;
+	for (const FLine& Each : Drawn)
+	{
+		Count += Each.Seconds > 0.f && Each.Ends + Each.Tail > Now();
+	}
+	return Count;
+}
+
+EWarBlood UWarEffects::BloodOf(const UWarBody& Body) const
+{
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	if (!Unit)
+	{
+		return EWarBlood::Red;
+	}
+	const EWarBlood* Own = BloodOfUnit.Find(Unit->UnitType().Id);
+	const EWarBlood* Kin = BloodOfRace.Find(Unit->UnitType().Race);
+	return Own ? *Own : Kin ? *Kin : EWarBlood::Red;
+}
+
+int32 UWarEffects::Blood()
+{
+	return CVarBlood.GetValueOnGameThread();
+}
+
+void UWarEffects::SetBlood(int32 Level)
+{
+	Level = FMath::Clamp(Level, 0, 2);
+	CVarBlood->Set(Level, ECVF_SetByConsole);
+	GConfig->SetInt(TEXT("Warlords"), TEXT("Blood"), Level, GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
 }

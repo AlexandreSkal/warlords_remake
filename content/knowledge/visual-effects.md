@@ -24,7 +24,7 @@ An effect in an RTS is information first: who was hit, from where, how wide, who
 - `UWarEffects` hears of hits, deaths and landed shots and draws them with two pools: up to 4,096 puffs (fire, smoke, dust, drops, sparks) and 400 stains (blood, burnt, dent, light).
 - The processor only starts a puff; its whole flight is computed on the graphics card. A stain multiplies the colour of the ground, so it keeps the light of the scene.
 - Unreal's own tool is Niagara. It is better for rich single effects; joining many small bursts there needs Data Channels. We can use it later for large spells.
-- **Not measured yet**: the cost of these effects in a battle of 1,600 units.
+- Cost with 400 units fighting: 0.02 ms a frame of the game thread. Not measured with 1,600 units.
 
 ## Lessons from reference games
 
@@ -40,7 +40,7 @@ An effect in an RTS is information first: who was hit, from where, how wide, who
 
 ## Open questions for Warlords
 
-They are on the Effects page, "To decide": how much blood, how long bodies stay, whether they come apart, blood colour by race, and what comes next.
+None open. The owner decided on 2026-12-24 (Effects page, "Decided"): some blood by default with a choice in the pause menu, bodies for 30 seconds, no pieces, black blood for Daemons and green for spiders, buildings that burn and fall next.
 
 ## Sources
 
