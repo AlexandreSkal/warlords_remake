@@ -1,7 +1,7 @@
 ---
 id: T191
 title: Two runs for the Dwarf Runner, one at his balance speed
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T191-runner-two-runs
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve animation/walk v002 and animation/sprint v001 of the Dwarf Runner in the Hub.
 ---
 
 ## Goal
