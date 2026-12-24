@@ -664,6 +664,304 @@
           "code": "VB01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:20.739Z",
+          "author": "claude",
+          "note": "Crossbowman in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2012279,
+              "sha256": "22b8f896ece1cd7b9f52604c554b874076d322a330a022ded3b83b8253428ed2"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1363921,
+              "sha256": "ca0d8d5f53dbdeaaf916d0dda1c8f15206cba9810d66e3bdf171cedcdcd50d0b"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33269916,
+              "sha256": "8c0edc97c1960529901b8c6553494a4834baa11445fdc9d21d2559979036e75e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-56b4-7c2c-bebc-75d48e8c145c",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "998k triangles; matches the four views, fingers apart, knife, strap and beard right. The wool came out darker than the views and the forehead has shiny spots; both corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:20.980Z",
+          "author": "claude",
+          "note": "Felt hat in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1748674,
+              "sha256": "95ef12e113a57157b2b0c2209290842aaee60540381685d5ea94899776a8b9d8"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 487560,
+              "sha256": "0155e0556dd9c4b2d7119eb2b64d5c403487109e817eb234cca8bf8f475babfb"
+            },
+            {
+              "name": "helmet-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19864644,
+              "sha256": "65a7a4ee5275dd5786e61bc51ea4cf83c13a7b361e8ae9f426cf620b8e844b8c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-6dff-774e-9d6e-dd4336a24713",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "500k triangles; hollow inside, brim and tear right. A second small tear at the side, and much bluer than the approved picture; the colour is corrected in the light model"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/quiver": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:21.195Z",
+          "author": "claude",
+          "note": "Quiver with bolts in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "quiver-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2042025,
+              "sha256": "7b765b897fdb48c30a97432686125dece9685bfe6fa122d04d3bc26aefd9e13f"
+            },
+            {
+              "name": "quiver-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 521431,
+              "sha256": "e0c139fced61c10c899fa2f373918bb230ca1e8010cb66a625315492bdba6b9f"
+            },
+            {
+              "name": "quiver-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17851444,
+              "sha256": "ab14a07929ff29b6c151f0697fe4124bf6d9e90b53c6d754619104310af94f8f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-7aca-744a-9434-c77211c8ce05",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; stitching, bands and strap loops right. The bolts stand in a ring with an empty middle; filled in the light model"
+          },
+          "sources": [
+            "views/quiver@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/crossbow": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:21.413Z",
+          "author": "claude",
+          "note": "Crossbow in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "crossbow-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1668524,
+              "sha256": "24747f6168697ab628d18133f51d9c65d6a8f4d1697d91f657024dc01cffde5d"
+            },
+            {
+              "name": "crossbow-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 702642,
+              "sha256": "71a7bb24d13b680f2f3f269e0b25d7e70f32bba12f8e1f4c5d7bdec49b65f8c2"
+            },
+            {
+              "name": "crossbow-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17706544,
+              "sha256": "fd5714f352b27a9abd4244dcd93f0039410412b6183bbc7da1be6d54b6f07428"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a629-85dc-77d2-a311-21ce21cb83c8",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "481k triangles; bow, string, stirrup, nut and trigger all right and apart"
+          },
+          "sources": [
+            "views/crossbow@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:00:21.636Z",
+          "author": "claude",
+          "note": "Light crossbowman with hat, quiver and crossbow, 5,855 triangles (T203); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2022273,
+              "sha256": "102079d3e7b5933f6bc43d301a53e6870d8fce7427750edcd36b71d8127e212c"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2848234,
+              "sha256": "2c0977f178b1a8edbb2f69b550e2fd771a85b869320e8cd991f34fc85e44241d"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 120344,
+              "sha256": "16e38b6dcd94db8351e95f301dc8f74f3ee018b829e2ea7621e6d808ef897ce5"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30442640,
+              "sha256": "8586178d4e9ee158af107a3b71c18e086cb79d2c31a62efd78af5207146d1e7d"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18593928,
+              "sha256": "32fd3ef2b83a8aa8ca700030e31c78e442f42fd395bde18481e11a8b7328f462"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3517336,
+              "sha256": "0bae407db5ae968253ebd60e67f3e6cfd2139ebdf7cb8808ec3a008589370925"
+            },
+            {
+              "name": "quiver-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4231044,
+              "sha256": "6de84412c8664b5025fa7b99e2eaabf2ccd6490071f31cf605ca904855bcf270"
+            },
+            {
+              "name": "crossbow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4100452,
+              "sha256": "903590b7607595641f99345c78108153a6b552f38a96596b366e4fd4506a1a85"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 17973520,
+              "sha256": "cdef136833c5eac6e2ac4c80aaf0b042e281e328d88f539c3750c383437d9157"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/light: make_light_body.py, make_light_gear.py, make_set.py; body 2048 px, gear 1024 px. Tripo Smart Low Poly P2 (01a2a62c-4747-7661-80e3-62cac11021b4) tried for the body and rejected: holes and slipped textures"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; not joined or rigged yet, gear only placed near its final spot"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/quiver@v001",
+            "model/crossbow@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
     }
   },
   "steps": {
