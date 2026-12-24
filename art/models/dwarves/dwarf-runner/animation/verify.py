@@ -66,6 +66,9 @@ for c in GAITS:
         slip = max((abs(d[i] - speed) for i in on), default=9); check(len(on) >= .15 * n and slip < .25 * speed, f'{c}: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {slip * 100:.1f} of {speed * 100:.1f} cm per frame')
     bend = lambda i, b: np.linalg.norm(B[(i + 1) % n][b][:3, 3] - 2 * B[i % n][b][:3, 3] + B[(i - 1) % n][b][:3, 3]); inside = max(bend(i, b) for i in range(1, n - 1) for b in B[0]); seam = max(bend(i, b) for i in (0, n - 1) for b in B[0])
     check(seam <= max(1.1 * inside, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inside * 100:.1f} cm)')
+turn = lambda B: B['head'][:3, :3] @ T[:3, :3].T; T = np.array(rig.data.bones['head'].matrix_local)   # from his T-pose
+lean = [np.degrees(np.arctan2(-(u := turn(b) @ (0, 0, 1))[1], u[2])) for b in data[next(iter(info))][0]]
+check(max(map(abs, lean)) < 10, f'{next(iter(info))}: head up, looks ahead ({min(lean):.0f} to {max(lean):.0f} degrees)')
 for c, foot in (('Attack', 'l'), ('IdleStretch', 'l')):                          # the rear foot turns on its toes
     p = at(data[c][0], f'ball_{foot}'); p = p[25:48] if c == 'IdleStretch' else p; check(np.ptp(p[:, 1]) < .02, f'{c}: the planted rear foot stays ({np.ptp(p[:, 1]) * 100:.1f} cm)')
 B, V = data['Attack']; hit = info['Attack']['events']['hit']; reach = -at(B, 'hand_r')[:, 1]

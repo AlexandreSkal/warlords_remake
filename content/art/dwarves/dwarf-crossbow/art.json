@@ -263,6 +263,399 @@
         }
       ],
       "title": "Chapéu de Ferro"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:25.625Z",
+          "author": "claude",
+          "note": "T-pose without hat, quiver or crossbow; the quiver strap and the knife stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1597501,
+              "sha256": "ceef71041d6d4da8707964c2c5c9e353af188243048babab9783e80f9093935f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v003",
+              "dwarf-runner concept/body v001 (pose only)"
+            ],
+            "prompt": "Save body-tpose-front.png. Body for a 3D model. The exact man of reference 1, in the T-POSE of reference 2 (reference 2 gives ONLY the pose, framing and surface realism, not the clothes, body or face). Same lean weathered scarred face, long iron-grey beard tied once near its end with a cord, long grey hair, same proportions (about 5.2 heads tall), thick sleeveless coat of matted greyish sheepskin with the wool outside, open at the front, to mid thigh with muddy hem, charcoal wool shirt with long sleeves to the wrist, wide leather belt with aged brass buckle, sheathed hunting knife on the belt at the RIGHT side of the picture, dark brown leather trousers, undyed wool leg wraps, plain worn muddy boots without laces. KEEP the one broad leather strap that runs over the coat from the shoulder at the RIGHT side of the picture down to the hip at the LEFT side. CHANGES: NO HAT: it is a separate model. Head bare: long grey hair, thin and flat, close to the skull on top with a high weathered forehead, falling behind the shoulders, so a hat fits over it; both ears partly covered by hair. NO QUIVER and NO BOLTS: separate model, nothing shows behind the shoulder. No crossbow. The shirt is plain heavy charcoal wool with broad irregular folds, the trousers and strap plain old leather: no crackle, no wormy fine pattern, no scales. Arms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The coat ends at the shoulders and leaves the sleeves free. Clear gap between arms and torso and between the legs, feet shoulder width apart, both boots fully visible. STRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. Plain pure white background, no shadow, no text, one figure, soft neutral even light, hard film realism, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man, empty hands, clear gaps at armpits and legs. Head without the hat is ours: thin grey hair, high forehead. A little fine texture on boots and leg wraps"
+          },
+          "sources": [
+            "concept/character@v003"
+          ]
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:25.774Z",
+          "author": "claude",
+          "note": "Blue felt hat, alone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hat.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1136111,
+              "sha256": "a36df4da938662ec9328f43c1e2fc8874e2313d8e65317f8fd211226d2d83f56"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v003",
+              "option-b v001 sheet"
+            ],
+            "prompt": "Save gear-hat.png. Object for a 3D model: only the hat of the man in reference 1, alone, empty, no head, face, hair or beard. A wide-brimmed soft battered hat of one thick old felt, worn greyed medium blue (#2F5FA8), faded on top, sweat stained, soft rounded crown with one or two big dents, very wide brim that droops a little at both sides and is lifted slightly in front, one small tear at the brim edge at the left side of the picture. Same shape, colour and proportions of crown and brim as in reference 1; reference 2 shows the same hat from above and behind (ignore its brown blotches). The brim is drawn thick, like 1.5 cm felt. Few big shapes, no fine crackle or wormy pattern, no brown pattern, no band, no buckle, no feather. STRICT FRONT VIEW, camera at the height of the brim, orthographic look, level, not three-quarter, so the brim is seen nearly edge-on and only a little of the dark blue underside shows. The hat fills 85 percent of the frame width. Plain pure white background, no shadow, no text, soft even light, realistic film costume prop.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, thick brim, no brown blotches. Blue a little lighter than on the character"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-b@v001"
+          ]
+        }
+      ]
+    },
+    "concept/quiver": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:25.896Z",
+          "author": "claude",
+          "note": "Round leather quiver with eight bolts, alone, without the strap",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-quiver.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1439770,
+              "sha256": "31ab44576ebb850ba20a310d25478b4f8a14c310d14e941c5c2f7d59c14f8c00"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v003",
+              "option-b v001 sheet"
+            ],
+            "prompt": "Save gear-quiver.png. Object for a 3D model: only the big round leather quiver with its crossbow bolts that the man in the references wears on his back (reference 2, right figure, shows its outer side), alone, no person, no strap. Standing exactly VERTICAL. A plain thick cylinder of old dark brown leather, slightly narrower at the bottom, about 2.6 times as tall as wide, a thick folded leather rim band at the top, a thick band at the bottom, one simple seam of big stitches down the middle of the front. Eight thick short bolts stand in it close together with their feathered ends up, showing about one quarter of the total height; broad short pale feathers touching each other, so they form one compact bunch with no thin gaps; all bolts about the same height and nearly vertical. Few big shapes, thick parts, broad creases and scuffs, no fine crackle pattern. STRICT FRONT VIEW, seen perfectly straight on, orthographic, upright, the opening of the quiver not visible from above. The object fills 86 percent of the frame height. Plain pure white background, no shadow, no text, soft even light, realistic worn material.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compact bunch without thin gaps; tidier than on the character"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-b@v001"
+          ]
+        }
+      ]
+    },
+    "concept/crossbow": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:26.003Z",
+          "author": "claude",
+          "note": "Crossbow of option B seen from above: the top of the stock is the front",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-crossbow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1062260,
+              "sha256": "bf652b7294ac50e7feaa8767a4a1a403651da89d9c8f990533d3bda5e578c049"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-b v001 sheet"
+            ],
+            "prompt": "Save gear-crossbow.png. Prop for a fantasy strategy game 3D model: only the crossbow that the dwarf in the reference holds, alone, no person, no hand, no bolt. Same design: a heavy plain dark wooden stock, a thick dark iron bow, a riveted iron plate where the bow meets the stock, an iron foot stirrup at the front end, a thick hemp string. VIEW: seen exactly from ABOVE, flat like a plan drawing: the top face of the stock faces the camera. The stock is exactly VERTICAL in the picture, the shoulder butt at the bottom, the bow and the stirrup at the TOP. The bow is a wide shallow arc, exactly symmetrical left and right, its two tips bending down towards the butt; the string is at rest, a straight horizontal thick rope from tip to tip, crossing over the stock. On the stock: a straight groove for the bolt and one simple round iron nut behind the string. Stock about 1.25 times as long as the bow is wide; the butt a little wider than the middle. All parts drawn thick and simple: string as thick as a finger, stirrup as a thick bar. Few big shapes, worn wood with a few broad scratches, dull dark iron, no fine crackle pattern, no engraving. Orthographic look, no perspective, whole object in the frame, height fills 88 percent of the frame. Plain pure white background, no shadow, no text, soft even light, realistic.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Correctly built and symmetrical, thick string and stirrup"
+          },
+          "sources": [
+            "concept/option-b@v001"
+          ]
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:26.111Z",
+          "author": "claude",
+          "note": "Crossbowman from four sides, no hat or loose gear; left and right are both drawn because knife and strap differ",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1597501,
+              "sha256": "ceef71041d6d4da8707964c2c5c9e353af188243048babab9783e80f9093935f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1068169,
+              "sha256": "36ffbb75ea1087d891e8c762df10ee8e96cf1ac10219b4185df8e5ed25ba8de2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1608802,
+              "sha256": "494579500829dfecad7984cfc5b2b175e0996db8137237fdb1b8566f843bfd57"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1041135,
+              "sha256": "176d2c76858d195a060b291f59359f406b2fbec0ff115653551a5a423eaa69bb"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-runner views/body v001 (camera only)",
+              "option-b v001 sheet (back)"
+            ],
+            "prompt": "Save left.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bare head with long flat grey hair, long grey beard tied near its end with a cord, thick sleeveless matted greyish sheepskin coat to mid thigh with muddy hem, charcoal wool shirt with long sleeves, brown leather trousers, undyed wool leg wraps, plain muddy boots without laces; same colours, materials and light. Reference 2 shows ONLY the camera direction and pose, not the design. No hat, no quiver, no bolts, no weapon in the hands. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle or wormy pattern on cloth or leather. View from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the charcoal sleeve around it; the other arm is hidden. Beard and nose in profile, belly slightly forward, legs together in profile, both boots pointing left. On this side the SHEATHED HUNTING KNIFE of reference 1 hangs over the coat at belt height, near the front edge of the coat (left part of the body in the picture), handle up. The broad leather strap goes over the top of this shoulder, close to the neck, and is only seen there, short, partly hidden by hair and arm; no strap at the hip on this side. The belt is under the coat and not visible at the side. | Save right.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bare head with long flat grey hair, long grey beard tied near its end with a cord, thick sleeveless matted greyish sheepskin coat to mid thigh with muddy hem, charcoal wool shirt with long sleeves, brown leather trousers, undyed wool leg wraps, plain muddy boots without laces; same colours, materials and light. Reference 2 shows ONLY the camera direction and pose, not the design. No hat, no quiver, no bolts, no weapon in the hands. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle or wormy pattern on cloth or leather. View from HIS RIGHT side: he faces the RIGHT edge of the image in exact profile, his right arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the charcoal sleeve around it; the other arm is hidden. Beard and nose in profile, belly slightly forward, legs together in profile, both boots pointing right. NO KNIFE on this side. The broad leather strap comes down from the chest at the right of the picture, wraps around this hip over the coat a little above belt height, and rises again towards the back at the left of the picture: a shallow U under the arm. No strap on the top of this shoulder. The belt is under the coat and not visible at the side. | Save back.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bare head with long flat grey hair, long grey ",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale; hands of the back view from a second drawing, without thumbs"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same height, coat hem, belt height and strap line in all four; knife only on his left. Back coat is a little cleaner at the hem"
+          },
+          "sources": [
+            "concept/body@v001"
+          ]
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:26.613Z",
+          "author": "claude",
+          "note": "Hat from four sides; the tear is on his right side",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1136111,
+              "sha256": "a36df4da938662ec9328f43c1e2fc8874e2313d8e65317f8fd211226d2d83f56"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1317422,
+              "sha256": "9bf3dd08b0d6203625e10d64689ccfb70cf6ee0d2e1b89c21de0dae4dd1c86cd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1371745,
+              "sha256": "ac028dd18f1117078a405556c553677856fe9d7eeb3d91d39e2342abe101c283"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1331775,
+              "sha256": "09669a86d450e0e5cc6a3a8f180d692a15e1b9cc63bb4db1c1dcbf28cc77a0d9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/helmet v001"
+            ],
+            "prompt": "Save left.png. The empty blue felt hat of reference 1 (its front) seen exactly from its LEFT SIDE, strict profile, not three-quarter: the front of the hat points to the LEFT edge of the image. The brim runs all around, equally wide in front and behind; at the left it is lifted slightly, at the middle, over the ear, it dips lowest towards the camera, at the right (the nape) it droops a little. Same crown height, soft dents, brim thickness and total height in the frame as reference 1; the crown is a little longer front to back. No tear on this side. The brim is seen nearly edge-on. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | Save back.png. The empty blue felt hat of reference 1 (its front) seen exactly from BEHIND, strict back view. Same outline, width, crown height and brim thickness as reference 1, mirrored; the brim droops a little lower at the nape so the underside is not visible. The one small tear at the brim edge is now at the RIGHT side of the picture. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | Save right.png. Edit of reference 1, a blue felt hat seen from its right side, its front pointing to the RIGHT edge of the image: keep it exactly as it is, same outline, size, position, folds, colours and light. ONLY ONE change: add the one small tear of reference 2 at the brim edge, here in the lower middle of the brim, a little to the right of the centre, seen from the side: a short ragged notch about as tall as the brim is thick times two, with a few pale loose threads. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale; right is the left one mirrored, tear added"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same crown, brim width and blue; the brim falls a little lower at the nape"
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ]
+        }
+      ]
+    },
+    "views/quiver": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:27.117Z",
+          "author": "claude",
+          "note": "Quiver from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1439770,
+              "sha256": "31ab44576ebb850ba20a310d25478b4f8a14c310d14e941c5c2f7d59c14f8c00"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1440953,
+              "sha256": "6effda3b6e7a426bdc53971b3f8ab1f9da6ebc36363b60919af8a34f22c55f05"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1469990,
+              "sha256": "2c60bb21548d0a6323566070710e4cfaaf630ee4d037b3ed17200bb2819ffbb6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519987,
+              "sha256": "c49fb51d78419bcdf0505d158f66c40deef31268664d66fe2d62e214417e92c9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/quiver v001"
+            ],
+            "prompt": "Save left.png. The ROUND, cylindrical leather quiver of reference 1 (its front) seen exactly from its LEFT SIDE. It is a true cylinder, so it has the same width, height, rim band and bottom band as in reference 1, rounded shading towards both edges. The stitched seam of the front is now seen edge-on at the far LEFT outline as a few small bumps; the visible leather is plain. At the far RIGHT outline two short thick leather loops, one under the rim and one low, stick out slightly: they carry the quiver on the back. The eight bolts with pale broad feathers stand in the same round compact bunch, same height. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | Save back.png. The ROUND, cylindrical leather quiver of reference 1 (its front) seen exactly from BEHIND, the side that lies on the man's back. Same outline, width, height, rim band, bottom band and the same compact bunch of eight bolts with pale broad feathers. No stitched seam: plain old leather, with two short wide thick leather loops riveted flat on the centre, one under the rim and one low. Alone, no person. Same colours, materials, wear and light as reference 1. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one scale"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline from every side, as a round quiver must be; two loops at the back for the strap"
+          },
+          "sources": [
+            "concept/quiver@v001"
+          ]
+        }
+      ]
+    },
+    "views/crossbow": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:25:27.590Z",
+          "author": "claude",
+          "note": "Crossbow from four sides: front is the top, back is the underside with the trigger; right mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1062260,
+              "sha256": "bf652b7294ac50e7feaa8767a4a1a403651da89d9c8f990533d3bda5e578c049"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 593363,
+              "sha256": "23b441d831702db2e7ebd7d966aef6a7c26074151976a050511d93158c60e6fd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 815869,
+              "sha256": "0d771cacbca3c52cb5be4be61b1240c1088df7e0bd9565191b8bdc75a41eb22b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 594891,
+              "sha256": "f857122b5c404753c13395fd94cc681058dd42907bff49dc5a0d8214ee4e5297"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-crossbow/crossbow_views.py",
+            "source": "outline, wood and iron of concept/crossbow v001",
+            "settings": "The image generator refused these sides, as it did for the axe. Plain solid, orthographic; drawing template only, not a game model"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline and heights as the front. Stock depth, butt and trigger are our guess; the surface is plainer and greyer than the front, so take the texture from the front"
+          },
+          "sources": [
+            "concept/crossbow@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

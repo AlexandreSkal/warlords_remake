@@ -205,7 +205,10 @@ moving parts, creatures use a neutral standing pose with limbs apart.
 - Shields: face flat to the camera **plus a back view** (`gear-shield-back.png`)
   and use multi-view; from one image Tripo mirrors the front onto the back
   (pilot). Same for cloaks and anything with an inside.
-- Weapons: flat side view, straight, whole object visible.
+- Weapons: flat side view, straight, whole object visible. The image generator
+  often refuses the other sides of a weapon: render them in Blender from a plain
+  solid with the outline and materials of the front (T198,
+  `art/models/dwarves/dwarf-crossbow/crossbow_views.py`).
 
 ### RTS readability
 

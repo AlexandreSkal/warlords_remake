@@ -1,16 +1,16 @@
 {
- "Run": {
+ "Walk": {
   "frames": [
    1,
-   15
+   29
   ],
   "fps": 24,
   "loop": true,
   "wbc2": "own",
-  "strideMetres": 1.336,
+  "strideMetres": 0.926,
   "motion": [
-   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, Angry_FR",
-   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, SwingShoulders_FR"
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, Proud_FW",
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, SwingShoulders_FW"
   ],
   "wbc2Frames": []
  },
