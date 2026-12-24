@@ -1,7 +1,7 @@
 ---
 id: T173
 title: Named options, building steps, and the Citadel concept, views and construction stages
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T173-citadel-concept-and-stages
@@ -37,5 +37,20 @@ animation, filling Views, Model and Animation of the pipeline.
 ## Acceptance checks
 
 - [x] Tests failed before the change and pass after it.
-- [ ] The pictures are in the main Hub, in review, with honest verdicts.
+- [x] The pictures are in the main Hub, in review, with honest verdicts.
 - [ ] Owner approves the concept.
+
+## Implementer report
+
+- Hub part merged first (143d20b): option names, building steps, Art compare.
+- Citadel pictures, all v001 and in review: `views/body`, `concept/stage-1`
+  (Fundação), `concept/stage-2` (Meia obra), `views/stage-1`, `views/stage-2`,
+  and the draft `animation/construction` (plain blocks, 11 s, from
+  `scale/construction.py`).
+- Known flaws, also in the verdicts: stage 2 walls are too high (near 85 %),
+  its back view repeats loose stock, its side view does not match the front in
+  small details. The right side is always the mirrored left.
+- Plan for the 3D: stages 1 and 2 are cut from the light model of the finished
+  building plus one shared scaffolding, so the walls line up; the animation
+  follows the build progress.
+- No independent reviewer ran. No 3D before the owner approves the concept.
