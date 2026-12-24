@@ -383,10 +383,11 @@ bool FWarMineWayTest::RunTest(const FString&)
 	const FVector From(-2000.f, 0.f, 0.f), To(2000.f, 0.f, 0.f);
 	const auto Length = [&]
 	{
+		FPlatformProcess::Sleep(0.002f); // other threads make the mesh, in real time
 		const UNavigationPath* Path = UNavigationSystemV1::FindPathToLocationSynchronously(Test.World, From, To);
 		return Path && Path->IsValid() && !Path->IsPartial() ? Path->GetPathLength() : -1.0;
 	};
-	TestTrue(TEXT("a straight way over open ground"), Test.Until([&] { return Length() > 0.0; }, 20.f) >= 0.f && Length() < 4010.0);
+	TestTrue(TEXT("a straight way over open ground"), Test.Until([&] { const double Now = Length(); return Now > 0.0 && Now < 4010.0; }, 20.f) >= 0.f);
 	Test.Mine(EWarResource::Gold, 3, 1);
 	TestTrue(TEXT("a mine put there is walked around"), Test.Until([&] { return Length() > 4100.0; }, 20.f) >= 0.f);
 	Test.Run(3.f); // the mesh is made again piece by piece
