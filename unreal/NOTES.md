@@ -409,3 +409,16 @@ a unit (also after `setup_dwarf_infantry.py` and `lock_dwarf_root.py`).
   camera only with `bUseClientSideCameraUpdates = false`.
 - Checks: `LOOK_CHECK=film_zoom.py scripts/capture_look.sh <dir>`, then
   `python3 scripts/zoom_flicker.py <dir>`.
+
+## Cheaper unit movement (T170, 2026-12-23)
+
+- `RTSUnitMovement` moves every unit that has `RTSUnitClips` along the nav
+  mesh, without sweeps or overlap events; `RTSUnitSpacing` keeps units apart.
+  `warlords.LightMovement 0` goes back to the engine's movement.
+- Only the nav mesh stops a unit now. Rebuild it after moving buildings.
+- The engine's own avoidance (`SetAvoidanceEnabled`) changed nothing here.
+- `LOOK_CHECK=time_army.py scripts/capture_look.sh <dir>` times an army;
+  with `LOOK_TRACE=1`, `scripts/trace_timers.sh <dir>/walk.utrace` lists what
+  the game thread spent.
+- `LOOK_CHECK=check_crowd.py` checks crossing groups, feet, interaction and
+  a gathering.
