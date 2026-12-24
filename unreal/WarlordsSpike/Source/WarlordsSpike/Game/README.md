@@ -25,6 +25,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `cancel` | Subject, Number (place in the queue) | takes it out, pays back |
 | `rally` | Subject, Place | where new units go |
 | `raze` | Subject | destroys an own building or mine |
+| `resign` | none | the side gives up and has lost |
 
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
 `Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
