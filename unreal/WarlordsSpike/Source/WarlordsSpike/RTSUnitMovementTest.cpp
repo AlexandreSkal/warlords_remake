@@ -1,3 +1,4 @@
+#include "AIController.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -5,6 +6,9 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/AutomationTest.h"
+#include "Navigation/PathFollowingComponent.h"
+#include "NavigationPath.h"
+#include "AITypes.h"
 #include "RTSUnitMovement.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -115,6 +119,99 @@ bool FRTSUnitMovementTest::RunTest(const FString&)
 		Tick(1);
 		TestEqual(TEXT("on again"), A->GetCharacterMovement()->DefaultLandMovementMode.GetValue(), MOVE_NavWalking);
 	}
+
+	World->EndPlay(EEndPlayReason::Quit);
+	GEngine->DestroyWorldContext(World);
+	World->DestroyWorld(false);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitSleepTest, "Warlords.RTSUnits.Sleep",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRTSUnitSleepTest::RunTest(const FString&)
+{
+	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
+	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
+	World->InitializeActorsForPlay(FURL());
+	World->BeginPlay();
+	URTSUnitMovement* Army = World->GetSubsystem<URTSUnitMovement>();
+
+	FActorSpawnParameters Always;
+	Always.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	const auto Spawn = [&](double X)
+	{
+		ACharacter* Unit = World->SpawnActor<ACharacter>(FVector(X, 0, 0), FRotator::ZeroRotator, Always);
+		Unit->SpawnDefaultController();
+		Unit->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+		Army->Add(*Unit);
+		return Unit;
+	};
+	const auto Tick = [&](int32 Frames) { for (int32 i = 0; i < Frames; ++i) { Army->Tick(1.f / 30.f); } };
+	ACharacter* A = Spawn(0);
+	AAIController* Mind = Cast<AAIController>(A->GetController());
+	if (!TestNotNull(TEXT("it has a mind"), Mind))
+	{
+		return false;
+	}
+	const auto Ticks = [&] { return A->IsActorTickEnabled() || A->GetCharacterMovement()->IsComponentTickEnabled() || Mind->IsActorTickEnabled() || Mind->GetPathFollowingComponent()->IsComponentTickEnabled(); };
+
+	const auto Parts = [&] { return TArray<bool>{A->IsActorTickEnabled(), A->GetCharacterMovement()->IsComponentTickEnabled(), Mind->IsActorTickEnabled(), Mind->GetPathFollowingComponent()->IsComponentTickEnabled()}; };
+	// As in a running game; the path follower ticks by itself only while it has a way.
+	A->SetActorTickEnabled(true);
+	Mind->SetActorTickEnabled(true);
+	const TArray<bool> Before = Parts();
+	TestTrue(TEXT("the unit, its movement and its mind tick"), Before[0] && Before[1] && Before[2]);
+	Tick(5);
+	TestFalse(TEXT("it does not sleep at once"), Army->IsAsleep(*A));
+	Tick(25);
+	TestTrue(TEXT("after standing a while it sleeps"), Army->IsAsleep(*A) && Army->Asleep() == 1);
+	TestFalse(TEXT("asleep, the engine visits none of its parts"), Ticks());
+
+	// A straight way: this world has no nav mesh to ask.
+	const FVector Goal(800, 0, 0);
+	FAIMoveRequest Wanted(Goal);
+	Wanted.SetUsePathfinding(false);
+	const FNavPathSharedPtr Way = MakeShared<FNavigationPath, ESPMode::ThreadSafe>(TArray<FVector>{A->GetActorLocation(), Goal});
+	TestTrue(TEXT("the way is taken"), Mind->GetPathFollowingComponent()->RequestMove(Wanted, Way).IsValid());
+	Tick(1);
+	TestFalse(TEXT("asked to walk, it wakes"), Army->IsAsleep(*A));
+	TestTrue(TEXT("awake, its parts tick as before"), Parts()[0] && Parts()[1] && Parts()[2]);
+	Tick(60);
+	TestFalse(TEXT("on its way it stays awake"), Army->IsAsleep(*A));
+	Mind->StopMovement();
+	Tick(30);
+	TestTrue(TEXT("at rest it sleeps again"), Army->IsAsleep(*A));
+
+	A->SetActorLocation(FVector(300, 300, 0));
+	Tick(1);
+	TestFalse(TEXT("moved from outside, it wakes"), Army->IsAsleep(*A));
+	Tick(30);
+
+	ACharacter* B = Spawn(310);
+	B->SetActorLocation(A->GetActorLocation() + FVector(10, 0, 0));
+	Tick(1);
+	TestFalse(TEXT("pushed by a neighbour, it wakes"), Army->IsAsleep(*A));
+	Tick(90);
+	TestTrue(TEXT("apart and at rest, both sleep"), Army->Asleep() == 2 && FVector::Dist2D(A->GetActorLocation(), B->GetActorLocation()) > 60.0);
+
+	B->GetCharacterMovement()->DisableMovement();
+	Tick(1);
+	TestFalse(TEXT("one that falls dead wakes, for the engine to end it"), Army->IsAsleep(*B));
+	Tick(60);
+	TestFalse(TEXT("and does not sleep"), Army->IsAsleep(*B));
+
+	if (IConsoleVariable* Switch = IConsoleManager::Get().FindConsoleVariable(TEXT("warlords.SleepingUnits")); TestNotNull(TEXT("switch"), Switch))
+	{
+		Switch->Set(0);
+		Tick(60);
+		TestTrue(TEXT("off: nobody sleeps"), Army->Asleep() == 0 && Ticks());
+		Switch->Set(1);
+		Tick(30);
+		TestTrue(TEXT("on again"), Army->IsAsleep(*A));
+	}
+	Army->Remove(*A);
+	TestTrue(TEXT("one that leaves the army ticks again"), Ticks());
 
 	World->EndPlay(EEndPlayReason::Quit);
 	GEngine->DestroyWorldContext(World);

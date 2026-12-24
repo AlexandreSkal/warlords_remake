@@ -1,6 +1,8 @@
 #include "RTSUnitMovement.h"
 
+#include "AIController.h"
 #include "Game/WarTiming.h"
+#include "Navigation/PathFollowingComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
@@ -9,8 +11,14 @@
 static TAutoConsoleVariable<bool> CVarLightMovement(TEXT("warlords.LightMovement"), true,
 	TEXT("Units follow the nav mesh and keep apart by a light push; 0 uses the engine's character movement."));
 
+static TAutoConsoleVariable<bool> CVarSleepingUnits(TEXT("warlords.SleepingUnits"), true,
+	TEXT("The engine does not tick a unit that stands still; 0 ticks all of them in every frame."));
+
+CSV_DEFINE_CATEGORY_MODULE(WARLORDSSPIKE_API, WarUnits, true);
+
 namespace
 {
+	constexpr float SleepAfter = 0.5f;   // seconds at rest
 	constexpr float PartRate = 8.f;      // of the overlap, per second
 	constexpr float MostStep = 150.f;    // cm/s, so nobody is thrown
 	constexpr float LookAhead = 200.f;   // cm between two bodies about to meet
@@ -107,8 +115,82 @@ void URTSUnitMovement::Remove(ACharacter& Character)
 	const int32 Index = Units.IndexOfByPredicate([&](const FUnit& Unit) { return Unit.Character == &Character; });
 	if (Index != INDEX_NONE)
 	{
+		SetAsleep(Units[Index], false);
 		Units.RemoveAtSwap(Index);
 	}
+}
+
+bool URTSUnitMovement::IsAsleep(const ACharacter& Character) const
+{
+	const FUnit* Unit = Units.FindByPredicate([&](const FUnit& Each) { return Each.Character == &Character; });
+	return Unit && Unit->bAsleep;
+}
+
+static UPathFollowingComponent* FollowerOf(AController* Mind)
+{
+	const AAIController* Own = Cast<AAIController>(Mind);
+	return Own ? Own->GetPathFollowingComponent() : nullptr;
+}
+
+void URTSUnitMovement::SetAsleep(FUnit& Unit, bool bOn)
+{
+	if (Unit.bAsleep == bOn)
+	{
+		return;
+	}
+	Unit.bAsleep = bOn;
+	Unit.Stood = 0.f;
+	Sleeping += bOn ? 1 : -1;
+	ACharacter* Character = Unit.Character.Get();
+	if (!Character)
+	{
+		return;
+	}
+	UCharacterMovementComponent* Movement = Character->GetCharacterMovement();
+	if (bOn)
+	{
+		Unit.Lay = Character->GetActorLocation();
+		Unit.Mode = Movement->MovementMode;
+		Unit.Mind = Character->GetController();
+	}
+	AController* Mind = Unit.Mind.Get();
+	UPathFollowingComponent* Follower = FollowerOf(Mind);
+	if (bOn)
+	{
+		// As each was, so that waking gives back no tick it did not have.
+		Unit.bTicked[0] = Character->IsActorTickEnabled();
+		Unit.bTicked[1] = Movement->IsComponentTickEnabled();
+		Unit.bTicked[2] = Mind && Mind->IsActorTickEnabled();
+		Unit.bTicked[3] = Follower && Follower->IsComponentTickEnabled();
+		Movement->StopMovementImmediately();
+	}
+	const auto Ticks = [&](int32 Part) { return !bOn && Unit.bTicked[Part]; };
+	if (Unit.bTicked[0]) { Character->SetActorTickEnabled(Ticks(0)); }
+	if (Unit.bTicked[1]) { Movement->SetComponentTickEnabled(Ticks(1)); }
+	if (Mind && Unit.bTicked[2]) { Mind->SetActorTickEnabled(Ticks(2)); }
+	if (Follower && Unit.bTicked[3]) { Follower->SetComponentTickEnabled(Ticks(3)); }
+}
+
+bool URTSUnitMovement::IsAtRest(const ACharacter& Character)
+{
+	const UCharacterMovementComponent& Movement = *Character.GetCharacterMovement();
+	const AController* Mind = Character.GetController();
+	const AAIController* Own = Cast<AAIController>(Mind);
+	// A player's own pawn listens to the keys in every frame; one in the air has to land.
+	return (!Mind || Own) && Movement.IsMovingOnGround() && Movement.Velocity.SizeSquared() < 1.0 && Movement.GetCurrentAcceleration().IsNearlyZero()
+		&& (!Own || Own->GetMoveStatus() == EPathFollowingStatus::Idle);
+}
+
+bool URTSUnitMovement::IsCalled(const FUnit& Unit)
+{
+	const ACharacter& Character = *Unit.Character;
+	const UCharacterMovementComponent& Movement = *Character.GetCharacterMovement();
+	const AAIController* Own = Cast<AAIController>(Unit.Mind.Get());
+	return (Own && Own->GetMoveStatus() != EPathFollowingStatus::Idle)       // asked to walk
+		|| Character.GetController() != Unit.Mind.Get()                       // another mind
+		|| Movement.MovementMode != Unit.Mode                                 // dead, into a building, thrown
+		|| !Movement.Velocity.IsNearlyZero() || !Movement.GetCurrentAcceleration().IsNearlyZero()
+		|| !Character.GetActorLocation().Equals(Unit.Lay, 0.01);              // moved from outside
 }
 
 void URTSUnitMovement::SetLight(FUnit& Unit, bool bOn)
@@ -146,7 +228,11 @@ void URTSUnitMovement::Tick(float DeltaTime)
 {
 	WAR_TIME(Spacing);
 	Super::Tick(DeltaTime);
-	Units.RemoveAll([](const FUnit& Unit) { return !Unit.Character.IsValid(); });
+	Units.RemoveAll([&](const FUnit& Unit)
+	{
+		Sleeping -= !Unit.Character.IsValid() && Unit.bAsleep;
+		return !Unit.Character.IsValid();
+	});
 	const bool bWanted = CVarLightMovement.GetValueOnGameThread();
 	if (bWanted != bLight)
 	{
@@ -156,33 +242,52 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			SetLight(Unit, bLight);
 		}
 	}
-	if (!bLight)
+	const bool bSleep = CVarSleepingUnits.GetValueOnGameThread();
+	for (FUnit& Unit : Units)
 	{
-		return;
+		if (Unit.bAsleep && (!bSleep || IsCalled(Unit)))
+		{
+			SetAsleep(Unit, false);
+		}
 	}
-	TArray<ACharacter*> Moving;
+	TArray<FUnit*> Moving;
 	TArray<RTSUnitSpacing::FBody> Bodies;
 	Moving.Reserve(Units.Num());
 	Bodies.Reserve(Units.Num());
-	for (const FUnit& Unit : Units)
+	for (FUnit& Unit : Units)
 	{
 		ACharacter& Character = *Unit.Character;
 		if (Character.GetCharacterMovement()->MovementMode == MOVE_None)
 		{
 			continue; // dead: the others step over it
 		}
-		Moving.Add(&Character);
+		Moving.Add(&Unit);
 		Bodies.Add({FVector2D(Character.GetActorLocation()), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius()});
 	}
-	const TArray<FVector2D> Steps = RTSUnitSpacing::Steps(Bodies, DeltaTime);
+	const TArray<FVector2D> Steps = bLight ? RTSUnitSpacing::Steps(Bodies, DeltaTime) : TArray<FVector2D>();
 	for (int32 Index = 0; Index < Moving.Num(); ++Index)
 	{
-		if (Steps[Index].SizeSquared() > FMath::Square(0.05))
+		FUnit& Unit = *Moving[Index];
+		ACharacter& Character = *Unit.Character;
+		if (bLight && Steps[Index].SizeSquared() > FMath::Square(0.05))
 		{
-			// The next movement puts it back on the nav mesh if this left it.
-			Moving[Index]->AddActorWorldOffset(FVector(Steps[Index], 0.0));
+			// Awake, so that the next movement puts it back on the nav mesh if this left it.
+			SetAsleep(Unit, false);
+			Character.AddActorWorldOffset(FVector(Steps[Index], 0.0));
+			continue;
+		}
+		if (Unit.bAsleep)
+		{
+			continue;
+		}
+		Unit.Stood = IsAtRest(Character) ? Unit.Stood + DeltaTime : 0.f;
+		if (bSleep && Unit.Stood >= SleepAfter)
+		{
+			SetAsleep(Unit, true);
 		}
 	}
+	CSV_CUSTOM_STAT(WarUnits, Asleep, Sleeping, ECsvCustomStatOp::Set);
+	CSV_CUSTOM_STAT(WarUnits, All, Units.Num(), ECsvCustomStatOp::Set);
 }
 
 TStatId URTSUnitMovement::GetStatId() const
