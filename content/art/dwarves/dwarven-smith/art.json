@@ -712,6 +712,306 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:39.908Z",
+          "author": "claude",
+          "note": "Smith in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1184775,
+              "sha256": "296144f814acd806041e06778d45a639372a41daec779da7fac43a404330b035"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3942605,
+              "sha256": "ef48ff0b0d0f1c166312884949019aa70c6a4d6be2b901f055c18790d3d39e2c"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31730980,
+              "sha256": "e4b849127f17bf56726ed8edebbf59b97cd88ace75a4e132aa415decbfd25399"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-60a8-7a1d-91ca-af312eb16745",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "996k triangles; matches the four views, fingers apart, gaps clear. For the bake: shirt blue differs front and back, a grey stain on the back"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/cap": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.155Z",
+          "author": "claude",
+          "note": "Leather cap with goggles in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "cap-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1908442,
+              "sha256": "57c383f1a5155eb9abb3671b2c9660a43e8df03fbc6c4ee868ff6a4986a8ed87"
+            },
+            {
+              "name": "cap-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3498562,
+              "sha256": "82d2eca7d575836ccf49e36f46d3b299c98d4c69aa486862a97b65a45a196868"
+            },
+            {
+              "name": "cap-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19168468,
+              "sha256": "88566f2e1a27a1910c714b28ecc0ddf5349f99cd094532ab3b0dffd97a7cf7a6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-6ca5-79b6-9ba4-7298375b5e2d",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "487k triangles; goggles, strap and buckle right. Solid underneath: the light cap is opened for the head"
+          },
+          "sources": [
+            "views/cap@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.379Z",
+          "author": "claude",
+          "note": "Short hammer in high detail, one model for both hands",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hammer-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1023643,
+              "sha256": "e252f4219caf5b99af97e0d1b574e3dd3c37ae7b27071385cfb296168a29d1db"
+            },
+            {
+              "name": "hammer-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1556814,
+              "sha256": "d2a2f8912bc3e8cb01ea969c3eb84550df940c0ef58506c6c25e97c4e85c9604"
+            },
+            {
+              "name": "hammer-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18770708,
+              "sha256": "184459d33e2ed1056fee3a833c0be57f75be089d9d145293f663caf5cd44e424"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-79f1-7c79-b6e4-5aaf219837ad",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; clear T shape, clean from all sides"
+          },
+          "sources": [
+            "views/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/tongs": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.601Z",
+          "author": "claude",
+          "note": "Tongs in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "tongs-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 778385,
+              "sha256": "a8cb1eebafeef62440d5fd4e4007011f371d6044de2f0ece302519732c877b47"
+            },
+            {
+              "name": "tongs-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1351884,
+              "sha256": "caad68968c13c9ed6ece65ab23e32bc1c28e01126b7fb3adfd29de287a943947"
+            },
+            {
+              "name": "tongs-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18240204,
+              "sha256": "95f54b57648846171e87821cbf24b0568934a69e108192511bf64b01fafc5f0d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a630-8481-7538-b468-4eee28b57614",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "498k triangles; ring open, arms apart"
+          },
+          "sources": [
+            "views/tongs@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:03:40.811Z",
+          "author": "claude",
+          "note": "Light Smith with cap, two hammers and tongs, 5,834 triangles (T206); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1655682,
+              "sha256": "d170c67d342a9d215e2c83d045a4c1b26d0ca95df46dc8cf43c707112cca6579"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2522553,
+              "sha256": "e77db959c0efbcd48e328df72f0518305f39377f796fdb35be36d5a90bd7d5f4"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 197982,
+              "sha256": "8bb6cea1b97a9e60edf90a58196d946f31f9b9c731a57d3627dabb8446dcea37"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21854320,
+              "sha256": "ecf3d35d8bf969c8be71eb1f6f803c14148a5f855d9e2b4aff243d1213f38d58"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5490112,
+              "sha256": "d7abd1f4bb9e445e356d2e9f519c19c4f514f68c8504d8d5d35d092d395bc0d7"
+            },
+            {
+              "name": "cap-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3222356,
+              "sha256": "83900715ae421816a2cce96003d40372d71ce01ac22fa3b5358eaba3eb67d70c"
+            },
+            {
+              "name": "hammer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4389876,
+              "sha256": "51a218320d8e9a4a61a1dc76af1ab5454eb24575f6190d8e12215a077ff5df66"
+            },
+            {
+              "name": "tongs-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4361812,
+              "sha256": "b46219d3af63b4404c1fd7168b77e9cb34e52db0423d29c29d2bd7e75bb84145"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10250670,
+              "sha256": "3f95b62267bbe055e6d38ab91d154319c3db436a417ab61e8a6f6e1d165f6b16"
+            }
+          ],
+          "tool": {
+            "provider": "tripo + blender",
+            "task": "01a2a632-eb0a-7bc4-a41d-dbc60cff41f9",
+            "model": "Smart Low Poly P2 (P-v4.0-20261209)",
+            "settings": "body: quads, face limit 2000, baked, holes closed and shirt evened by fix_body.py; cap, hammer, tongs: art/models/dwarves/dwarven-smith/light/make_light_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, same look at game size, no hole in sight; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/cap@v001",
+            "model/hammer@v001",
+            "model/tongs@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
