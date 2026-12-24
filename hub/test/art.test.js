@@ -6,7 +6,7 @@ import { once } from 'node:events';
 import { Readable, Writable } from 'node:stream';
 import test from 'node:test';
 import {
-  addFile, approveVersion, artRoute, createArt, deleteArt, findArt, linkVersion, listArt, readArt, requestVersion, validateArt,
+  addFile, approveVersion, artRoute, createArt, deleteArt, fileKind, findArt, linkVersion, listArt, readArt, requestVersion, validateArt,
 } from '../server/art.js';
 import { readdir } from 'node:fs/promises';
 
@@ -62,6 +62,17 @@ test('videos and models are stored in the media root, outside content', async t 
   assert.equal(art.slots['animation/walk'].versions[0].files[0].kind, 'video');
   assert.equal((await stat(join(media, 'art/dwarves/dwarf-infantry/animation/walk/v001/walk.mp4'))).size, 5);
   await assert.rejects(stat(join(content, 'art/dwarves/dwarf-infantry/animation')), { code: 'ENOENT' });
+});
+
+test('voice lines are audio in the media root, served with their type (T267)', async t => {
+  const { content, media } = await roots(t);
+  await createArt(content, { ...unit, name: 'Dwarf Infantry' });
+  const art = await addFile({ content, media }, { ...unit, stage: 'voice', slot: 'select-1', name: 'select-1.wav', data: Buffer.from('sound') });
+  const [file] = art.slots['voice/select-1'].versions[0].files;
+  assert.equal(file.kind, 'audio');
+  assert.equal(file.store, 'media');
+  assert.equal(fileKind('select-1.mp3'), 'audio');
+  assert.equal((await stat(join(media, 'art/dwarves/dwarf-infantry/voice/select-1/v001/select-1.wav'))).size, 5);
 });
 
 test('a new version never overwrites and closes the open requests', async t => {
