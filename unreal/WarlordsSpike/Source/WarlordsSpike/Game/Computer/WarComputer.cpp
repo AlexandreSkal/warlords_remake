@@ -293,6 +293,38 @@ float UWarComputer::Danger(const FScene& Now, const FVector& At, float Radius) c
 	return Sum;
 }
 
+float UWarComputer::Towers(const FMind& Mind, const FVector& At, float Margin) const
+{
+	float Sum = 0.f;
+	for (const TWeakObjectPtr<UWarBody>& Body : Mind.Seen)
+	{
+		const UWarBuilding* Building = Cast<UWarBuilding>(Body.Get());
+		const float Range = Building && Building->IsAlive() && Building->GetSide() != War::Neutral ? WarLinks::Shoots(*Building) : 0.f;
+		if (Range > 0.f && Building->DistanceTo(At) < Range + Margin)
+		{
+			Sum += WarLinks::Strength(Building->Type) * Building->Hits / Building->MaxHits;
+		}
+	}
+	return Sum;
+}
+
+bool UWarComputer::IsSafe(const FMind& Mind, const FScene& Now, const FVector& At) const
+{
+	if (Danger(Now, At, Value(TEXT("danger-cells")) * War::Cell) > 0.f || Towers(Mind, At, Room) > 0.f)
+	{
+		return false;
+	}
+	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
+	{
+		const AWarSide* Other = Match->Side(It->Side);
+		if (Other && Other != Now.Side && !Other->bLost && FVector::Dist2D(At, It->GetActorLocation()) < Value(TEXT("start-cells")) * War::Cell)
+		{
+			return false; // every side has towers there
+		}
+	}
+	return true;
+}
+
 bool UWarComputer::InWave(const FMind& Mind, const UWarUnit& Unit) const
 {
 	return Mind.Wave.Contains(&Unit);
@@ -318,7 +350,12 @@ bool UWarComputer::Defend(FMind& Mind, const FScene& Now)
 	}
 	const FVector At = Threat->Place();
 	TArray<UWarUnit*> Home = Now.Soldiers.FilterByPredicate([&](const UWarUnit* Unit) { return !InWave(Mind, *Unit); });
-	if (!Mind.Wave.IsEmpty() && StrengthOf(Home) < Danger(Now, At, Guard))
+	float Own = StrengthOf(Home);
+	for (const UWarBuilding* Each : Now.Buildings)
+	{
+		Own += Each->DistanceTo(At) < WarLinks::Shoots(*Each) ? WarLinks::Strength(Each->Type) * Each->Hits / Each->MaxHits : 0.f;
+	}
+	if (!Mind.Wave.IsEmpty() && Own < Danger(Now, At, Guard))
 	{
 		UE_LOG(LogWar, Display, TEXT("Computer %d calls its attack back"), Now.Side->Number);
 		Mind.Wave.Reset();
@@ -350,7 +387,7 @@ bool UWarComputer::Convert(FMind& Mind, const FScene& Now)
 		for (UWarMine* Mine : Now.Mines)
 		{
 			const FVector At = Mine->Place();
-			if (!Mine->IsAlive() || Mine->Stock <= 0 || Mine->GetSide() == Now.Side->Number || Danger(Now, At, Alarm) > 0.f)
+			if (!Mine->IsAlive() || Mine->Stock <= 0 || Mine->GetSide() == Now.Side->Number || !IsSafe(Mind, Now, At))
 			{
 				continue;
 			}
@@ -469,7 +506,7 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 	UWarUnit* Builder = nullptr;
 	for (UWarUnit* Each : Now.Builders)
 	{
-		Builder = !Each->Now() ? Each : Builder;
+		Builder = !Each->Now() && MaySend(Mind, *Each, nullptr) ? Each : Builder; // one that was shut in lets another try
 	}
 	if (!Builder && Now.Builders.IsEmpty())
 	{
@@ -509,6 +546,7 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 		++Mind.PlaceTry; // not here again when it fails
 		if (Match->Command(Now.Side->Number, Command).IsEmpty())
 		{
+			Mind.Sent.Add({Builder, nullptr}, Match->Seconds());
 			UE_LOG(LogWar, Display, TEXT("Computer %d builds: %s at %.0f s"), Now.Side->Number, *Type.ToString(), Match->Seconds());
 			return true;
 		}
@@ -730,7 +768,7 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 		const int32 Home = Now.Soldiers.Num() - Wave.Num();
 		const float Enough = FMath::Min(Value(TEXT("wave-first")) + Mind.Waves * Value(TEXT("wave-more")), Value(TEXT("wave-most")));
 		const bool bFull = Now.Side->ArmyLimit > 0 && Now.Side->ArmyUsed >= Now.Side->ArmyLimit - 1 && Home >= Value(TEXT("wave-first"));
-		if ((Home >= Enough || bFull) && March(Mind, Now, Mind.Home))
+		if ((Home >= Enough || bFull) && March(Mind, Now, Mind.Home) && (bFull || StrengthOf(Now.Soldiers) >= Towers(Mind, Mind.Goal, Room) * Value(TEXT("tower-share"))))
 		{
 			Mind.Wave.Reset();
 			for (UWarUnit* Unit : Now.Soldiers)

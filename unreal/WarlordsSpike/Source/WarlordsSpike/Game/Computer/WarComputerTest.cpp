@@ -205,21 +205,101 @@ bool FWarComputerPlaceTest::RunTest(const FString&)
 	Test.Run(3.f); // the nav mesh
 	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
 	Test.Match->Side(2)->Stock = {200, 200, 200, 200}; // enough for one building at a time
-	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 2, 3500.f, 0.f);
+	Test.Unit(TEXT("dwarven-smith"), 2, 3500.f, 0.f);
+	TArray<UWarUnit*> Sent;
 	TArray<FVector> Places;
-	for (int32 Index = 0; Index < 3; ++Index)
+	for (int32 Index = 0; Index < 2; ++Index)
 	{
-		if (!TestTrue(TEXT("a builder is sent to a place for the Armory"), Test.Until([&] { return Smith->Doing(EWarOrder::Build) && !Smith->Now()->Target; }, 60.f) >= 0.f))
+		UWarUnit* Builder = nullptr;
+		Test.Until([&]
+		{
+			UWarUnit** Found = Test.Of<UWarUnit>(2).FindByPredicate([](const UWarUnit* Each) { return Each->Doing(EWarOrder::Build) && !Each->Now()->Target; });
+			Builder = Found ? *Found : nullptr;
+			return Builder != nullptr;
+		}, 10.f);
+		if (!TestNotNull(TEXT("a builder is sent to a place for the Armory"), Builder))
 		{
 			return false;
 		}
-		Places.Add(Smith->Now()->Place);
+		Sent.Add(Builder);
+		Places.Add(Builder->Now()->Place);
 		FWarOrder Stop; // as if the way was closed
-		Stop.Place = Smith->Place();
-		Test.Match->Order(2, {Smith}, Stop, false);
+		Stop.Place = Builder->Place();
+		Test.Match->Order(2, {Builder}, Stop, false);
 		Test.Run(0.1f);
 	}
-	TestTrue(TEXT("when he does not get there, the next place is another"), Places[0] != Places[1] && Places[1] != Places[2] && Places[0] != Places[2]);
+	TestTrue(TEXT("when he does not get there, the next place is another"), Places[0] != Places[1]);
+	TestTrue(TEXT("and another builder goes, for he may be shut in"), Sent[0] != Sent[1]);
+	return true;
+}
+
+WAR_TEST(FWarComputerExitTest, "Computer.Exit")
+bool FWarComputerExitTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, FVector::ZeroVector, 0.f);
+	Site->Built = 0.95f;
+	// A closed yard before its gate, 4 m deep.
+	const float Edge = 600.f;
+	for (float Y = -900.f; Y <= 900.f; Y += War::Cell)
+	{
+		Test.Building(TEXT("wall"), 1, FVector(Edge + 500.f, Y, 0.f));
+	}
+	for (float X = Edge - 100.f; X <= Edge + 500.f; X += War::Cell)
+	{
+		Test.Building(TEXT("wall"), 1, FVector(X, -900.f, 0.f));
+		Test.Building(TEXT("wall"), 1, FVector(X, 900.f, 0.f));
+	}
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -1500.f, 0.f);
+	Test.Run(3.f); // the nav mesh
+	FWarOrder Build;
+	Build.Kind = EWarOrder::Build;
+	Build.Target = Site;
+	Test.Match->Order(1, {Smith}, Build, false);
+	if (!TestTrue(TEXT("the site is finished"), Test.Until([&] { return Site->IsFinished() && Smith->IsOnMap(); }, 60.f) > 0.f))
+	{
+		return false;
+	}
+	FWarOrder Go;
+	Go.Place = FVector(-2500.f, 0.f, 0.f);
+	Test.Match->Order(1, {Smith}, Go, false);
+	TestTrue(TEXT("the builder comes out where a way leads on"), Test.Until([&] { return FVector::Dist2D(Smith->Place(), Go.Place) < 200.f; }, 60.f) > 0.f);
+	return true;
+}
+
+WAR_TEST(FWarStartingTowersTest, "Computer.Towers")
+bool FWarStartingTowersTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	AWarGameMode::Found(*Test.Match, 1, Test.Start(1), false);
+	AWarGameMode::PlaceTowers(*Test.Match, 1, Test.Start(1));
+	const TArray<UWarBuilding*> Towers = Test.Of<UWarBuilding>(1, TEXT("tower"));
+	TestEqual(TEXT("three towers"), Towers.Num(), 3);
+	for (const UWarBuilding* Each : Towers)
+	{
+		const double Cells = FVector::Dist2D(Each->Place(), Test.Start(1)) / War::Cell;
+		TestTrue(FString::Printf(TEXT("finished, %.1f cells from the start"), Cells), Each->IsFinished() && Cells > 6.0 && Cells < 15.0);
+	}
+	TestTrue(TEXT("for nothing"), Test.Match->Side(1)->Stock == FWarCost{300, 300, 300, 300});
+	return true;
+}
+
+WAR_TEST(FWarComputerHeroTest, "Computer.Hero")
+bool FWarComputerHeroTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	AWarGameMode::Found(*Test.Match, 1, Test.Start(1), false);
+	AWarGameMode::PlaceTowers(*Test.Match, 1, Test.Start(1));
+	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
+	UWarUnit* Hero = Test.Of<UWarUnit>(2, TEXT("dwarf-hero"))[0];
+	double Closest = MAX_dbl;
+	Test.Until([&]
+	{
+		Closest = FMath::Min(Closest, FVector::Dist2D(Hero->Place(), Test.Start(1)));
+		return !Hero->IsAlive();
+	}, 200.f);
+	TestTrue(FString::Printf(TEXT("its Hero leaves the free mines under enemy towers alone; he came as near as %.0f m"), Closest / 100.0), Hero->IsAlive() && Closest > 5200.0);
+	TestEqual(TEXT("and takes his own four"), Test.Of<UWarMine>(2).Num(), 4);
 	return true;
 }
 
@@ -229,6 +309,8 @@ bool FWarComputerMatchTest::RunTest(const FString&)
 	FMatchField Test;
 	AWarGameMode::Found(*Test.Match, 1, Test.Start(1), true);
 	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
+	AWarGameMode::PlaceTowers(*Test.Match, 1, Test.Start(1));
+	AWarGameMode::PlaceTowers(*Test.Match, 2, Test.Start(2));
 	UWarVictory* Victory = Test.World->GetSubsystem<UWarVictory>();
 	Victory->Watch();
 	const float Took = Test.Until([&] { return !Test.Match->IsRunning(); }, 3600.f);

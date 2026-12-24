@@ -1,6 +1,7 @@
 #include "Game/Computer/WarComputerLinks.h"
 
 #include "Engine/World.h"
+#include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Economy/WarEconomy.h"
@@ -72,4 +73,10 @@ float WarLinks::Strength(FName Type)
 		Result = FMath::Sqrt(Gives * Mine->Hits / (Takes * Other->Hits));
 	}
 	return Known.Add(Type, Result);
+}
+
+float WarLinks::Shoots(const UWarBuilding& Building)
+{
+	const FWarSheet* Sheet = FWarCatalog::Get().Building(Building.Type);
+	return Sheet && Sheet->Damage > 0 && Building.IsFinished() ? Sheet->Range * War::Cell : 0.f;
 }

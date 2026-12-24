@@ -33,4 +33,6 @@ namespace WarLinks
 	// Combat
 	/** What one such unit or building is worth in a fight; a Dwarf Infantry is 1. */
 	float Strength(FName Type);
+	/** How far a building shoots, in cm; 0 when it does not. */
+	float Shoots(const UWarBuilding& Building);
 }

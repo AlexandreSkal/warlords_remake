@@ -11,6 +11,7 @@
 #include "Game/WarUnit.h"
 #include "GameFramework/Actor.h"
 #include "NavigationData.h"
+#include "NavMesh/RecastNavMesh.h"
 #include "NavigationSystem.h"
 
 namespace
@@ -48,6 +49,23 @@ namespace
 		Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(World);
 		const ANavigationData* Mesh = Nav ? Nav->GetDefaultNavDataInstance() : nullptr;
 		return Mesh && Mesh->GetBounds().IsValid ? Mesh : nullptr;
+	}
+
+	/** Whether a way leads out of the nook between buildings and trees that At may be in. */
+	bool LeadsOn(const ANavigationData* Mesh, const FVector& At)
+	{
+		constexpr double Far = 1200.0;
+		const ARecastNavMesh* Recast = Cast<ARecastNavMesh>(Mesh);
+		TArray<NavNodeRef> Around;
+		if (!Recast || !Recast->GetPolysWithinPathingDistance(At, Far * 1.5, Around))
+		{
+			return !Recast;
+		}
+		return Around.ContainsByPredicate([&](NavNodeRef Each)
+		{
+			TArray<FVector> Corners;
+			return Recast->GetPolyVerts(Each, Corners) && Corners.ContainsByPredicate([&](const FVector& Corner) { return FVector::Dist2D(Corner, At) > Far; });
+		});
 	}
 
 	/** What a player calls a building or a research. */
@@ -581,7 +599,7 @@ FVector UWarBuildings::Exit(const UWarBuilding& Building, const FVector& To) con
 		Places.Sort([&](const FVector& A, const FVector& B) { return FVector::DistSquared2D(A, To) < FVector::DistSquared2D(B, To); });
 		for (FVector& Each : Places)
 		{
-			if (Free(Each))
+			if (Free(Each) && (!Mesh || LeadsOn(Mesh, Each)))
 			{
 				return Each;
 			}

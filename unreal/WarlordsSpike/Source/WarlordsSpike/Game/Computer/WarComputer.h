@@ -90,6 +90,10 @@ private:
 	bool InWave(const FMind& Mind, const UWarUnit& Unit) const;
 	/** Strength of the enemies it sees within Radius of At. */
 	float Danger(const FScene& Now, const FVector& At, float Radius) const;
+	/** Strength of the enemy buildings it knows of that shoot as far as At. */
+	float Towers(const FMind& Mind, const FVector& At, float Margin) const;
+	/** Whether the Hero may go there alone: no soldiers seen, and no towers seen or to be expected. */
+	bool IsSafe(const FMind& Mind, const FScene& Now, const FVector& At) const;
 	/** Whether a building may make it now, its price aside. */
 	bool Offers(const FScene& Now, const UWarBuilding& Building, FName Unit) const;
 	int32 OpenPlaces(const FScene& Now, const UWarMine& Mine) const;
