@@ -1,6 +1,6 @@
 """Join the light body, hat, axe and shield in one mesh with one texture and the shared skeleton (T168).
 
-blender -b -P assemble.py -- <dir with body-light.blend, *-light.glb> <out dir>
+blender -b -P assemble.py -- <dir with body-closed.blend, *-light.glb> <out dir>
 
 Dwarf in metres, facing -Y, T-pose. The gear is fixed in the mesh: hat on
 head, axe on hand_r, shield on lowerarm_l. There are no finger bones, so both
@@ -20,7 +20,7 @@ from humanoid_rig import build_armature, BONES
 
 HEIGHT = 1.40                      # without the hat; provisional (T145)
 AXE, SHIELD, HAT = .50, .62, .244  # parts of the height
-bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'body-light.blend'))
+bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'body-closed.blend'))
 body = next(o for o in bpy.data.objects if o.type == 'MESH')
 P = np.array([body.matrix_world @ v.co for v in body.data.vertices]); K = HEIGHT / np.ptp(P[:, 2]); Z0 = P[:, 2].min()
 at = lambda front, left, up: Vector((left * K, -front * K, (up - Z0) * K))      # from the model's axes to ours
@@ -103,11 +103,12 @@ strap, grip = bands; ys, yg = p[strap][:, 1].mean(), p[grip][:, 1].mean()
 tree = BVHTree.FromPolygons([Vector(x) for x in p], [tuple(f.vertices) for f in shield.data.polygons if f.vertices[0] in set(board)])
 def board_back(y, z):
     h = tree.ray_cast(Vector((-1, y, z)), Vector((1, 0, 0))); return h[0].x if h[0] else 0
+GAP = .034                                                               # longer strap and grip: room for the bent elbow
 OUT = .085                                                               # the shield sits further out than its bands, free of the elbow
 p0 = p.copy(); y0 = ys, yg
 p[strap + grip, 1] += OUT / s; ys += OUT / s; yg += OUT / s
 shift_x = grip_l.x + yg * s                                              # world x of the shield's middle
-need = max(v[2] - board_back((shift_x - v[0]) / s, 0) * s for v in arm) + .004      # rest on the highest point of the arm
+need = max(v[2] - board_back((shift_x - v[0]) / s, 0) * s for v in arm) + GAP      # rest on the highest point of the arm
 q = p.copy()
 under = lambda x0, x1: arm[(arm[:, 0] > x0) & (arm[:, 0] < x1)][:, 2].min()
 strap_low = (under(shift_x - (ys + .07) * s, shift_x - (ys - .07) * s) - .034 - need) / s
@@ -120,21 +121,23 @@ mid = p[strap][:, 2].mean()
 put(shield, [Vector((shift_x - b * s, -(c - mid) * s + .006 * K, need + a * s)) for a, b, c in q])
 
 # --- hat: over the brows; what it hides of the head goes away ------------------------------------------------------
+# It sits tilted back, so that the forehead and the eyes stay free. Work happens in the hat's own frame.
+TILT, WIDE, TALL = 12, .87, .90
 hat, p = load('hat'); s = HAT * HEIGHT * .98; c = (p.min(0) + p.max(0)) / 2
-base = .905 * HEIGHT; hy = -.008 * K
-put(hat, [Vector((b * s, -a * s + hy, base + d * s)) for a, b, d in zip(p[:, 0] - c[0], p[:, 1] - c[1], p[:, 2] - p[:, 2].min())])
-tree = BVHTree.FromObject(hat, bpy.context.evaluated_depsgraph_get())
-brim = min(v.co.z for v in hat.data.vertices)
+seat = Vector((0, -.015 * K, .922 * HEIGHT)); R = Matrix.Rotation(math.radians(-TILT), 3, 'X'); Ri = R.transposed()
+own = [Vector((b * s * WIDE, -a * s * WIDE, d * s * TALL)) for a, b, d in zip(p[:, 0] - c[0], p[:, 1] - c[1], p[:, 2] - p[:, 2].min())]
+tree = BVHTree.FromPolygons(own, [tuple(f.vertices) for f in hat.data.polygons]); put(hat, [R @ v + seat for v in own])
+bm = bmesh.new(); bm.from_mesh(body.data); n = sum(len(f.verts) - 2 for f in bm.faces); CUT = .010
+near = [v for v in bm.verts if v.co.z > .8 * HEIGHT and math.hypot(v.co.x, v.co.y) < .3]; near = list({g for v in near for g in [v, *v.link_edges, *v.link_faces]})
+bmesh.ops.bisect_plane(bm, geom=near, plane_co=R @ Vector((0, 0, CUT)) + seat, plane_no=R @ Vector((0, 0, 1)), dist=1e-5, clear_outer=True)
 tucked = 0
-for v in body.data.vertices:
-    if v.co.z < brim - .004 or math.hypot(v.co.x, v.co.y) > .3: continue
-    ax = Vector((0, hy, max(min(v.co.z, brim + .10), brim + .02))); d = v.co - ax; r = d.length
-    if r < 1e-4: continue
-    h = tree.ray_cast(ax + d.normalized() * .6, -d.normalized())
-    if h[0] and (h[0] - ax).length * .90 < r: v.co = ax + d.normalized() * (h[0] - ax).length * .88; tucked += 1
-bm = bmesh.new(); bm.from_mesh(body.data); n = len(bm.faces)
-gone = [f for f in bm.faces if min(v.co.z for v in f.verts) > brim + .030]
-hidden = sum(len(f.verts) - 2 for f in gone); bmesh.ops.delete(bm, geom=gone, context='FACES'); bm.to_mesh(body.data); bm.free()
+for v in bm.verts:                                                      # a clean edge just inside the brim; the face below it keeps its shape
+    d = Ri @ (v.co - seat)
+    if d.z < CUT - .001 or math.hypot(d.x, d.y) > .3: continue
+    flat = Vector((d.x, d.y, 0)); h = tree.ray_cast(Vector((0, 0, d.z)) + flat.normalized() * .6, -flat.normalized())
+    lim = math.hypot(h[0].x, h[0].y) - .006 if h[0] else 9
+    if flat.length > lim: v.co = R @ (flat.normalized() * lim + Vector((0, 0, d.z))) + seat; tucked += 1
+hidden = n - sum(len(f.verts) - 2 for f in bm.faces); bm.to_mesh(body.data); bm.free()
 print('tucked under the hat', tucked, 'hidden triangles removed', hidden)
 
 # --- one mesh, one UV layout, one material --------------------------------------------------------------------------
