@@ -4,6 +4,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarComputerHero.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hero/WarHeroes.h"
@@ -13,6 +14,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
 #include "Game/WarSide.h"
+#include "Game/WarUnit.h"
 #include "Kismet/GameplayStatics.h"
 
 namespace
@@ -46,6 +48,20 @@ void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool
 	Side->Colour = Colours[(Number - 1) % UE_ARRAY_COUNT(Colours)];
 	Side->Stock = {300, 300, 300, 300};
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
+	FWarHero Made;
+	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(StartingHero);
+	if (bComputer && !Hero && Sheet)
+	{
+		int32 Best = 0;
+		for (const AWarSide* Other : Match.Sides())
+		{
+			const UWarUnit* His = Other->bComputer ? nullptr : Match.Hero(Other->Number);
+			Best = FMath::Max(Best, His ? His->Learned().Level : 0);
+		}
+		Made = WarComputerHero::Make(*Sheet, Side->Race, WarComputerHero::Level(Best, Match.Dice), Match.Dice);
+		Hero = &Made;
+		UE_LOG(LogWar, Display, TEXT("The hero of the computer, side %d: %s, level %d"), Number, *Made.Class.ToString(), Made.Level);
+	}
 	Match.SpawnUnit(StartingHero, Number, At, Yaw, Hero);
 	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
 }
@@ -99,7 +115,13 @@ void AWarGameMode::StartPlay()
 		const FString Slot = UGameplayStatics::HasOption(OptionsString, TEXT("Hero")) ? UGameplayStatics::ParseOption(OptionsString, TEXT("Hero")) : TEXT("WarlordsHeroes");
 		Heroes.Open(1, StartingHero, Slot == TEXT("none") ? FString() : Slot);
 	}
+	TArray<const AWarStart*> Starts;
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
+	{
+		Starts.Add(*It);
+	}
+	Starts.Sort([](const AWarStart& A, const AWarStart& B) { return A.Side < B.Side; }); // the hero of a computer looks at those of the players
+	for (const AWarStart* It : Starts)
 	{
 		Found(*Match, It->Side, It->GetActorLocation(), It->Side >= FirstComputer, It->Side == 1 ? Heroes.Own() : nullptr);
 		if (It->bTowers)

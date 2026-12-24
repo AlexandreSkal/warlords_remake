@@ -2,7 +2,7 @@
 
 #include "Game/WarCatalog.h"
 
-static_assert(War::Attributes == 4, "FWarHero::Bought has one place for each");
+static_assert(War::Attributes == 4 && War::Skills == 10, "FWarHero::Bought and Extra have one place for each");
 
 namespace
 {
@@ -124,6 +124,6 @@ FWarUnitType FWarHero::Grown(const FWarUnitType& Base) const
 	{
 		Made.Armor[Index] = FCString::Atoi(*(*Calling)[ClassArmor + Index]);
 	}
-	FWarCatalog::Get().WorkOutHero(Made);
+	FWarCatalog::Get().WorkOutHero(Made, Extra);
 	return Made;
 }
