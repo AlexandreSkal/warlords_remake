@@ -25,7 +25,7 @@ def mesh(p, name, all_pieces=False):
     co, there = works.at(pieces, p, still=True); q = shape.Quads(); hours = []
     for k, c, on in zip(pieces, co, there):
         n = 8 if not all_pieces and k.kind == "brick" and k.start < p - .10 else len(c)  # buried bricks need no top or ends
-        if on or all_pieces: q.co += list(np.array(k.q.co) if all_pieces else c)[:n]; q.no += k.q.no[:n]; q.uv += k.q.uv[:n]; hours += [(k.start, min(k.end, 1.01))] * n
+        if on or all_pieces: q.co += list(np.array(k.q.co) if all_pieces else c)[:n]; q.no += k.q.no[:n]; q.uv += k.q.uv[:n]; q.tone += k.q.tone[:n]; hours += [(k.start, min(k.end, 1.01))] * n
     o = shape.to_object(q, name, bpy); o.data.materials.append(mat)
     if all_pieces: o.data.uv_layers.new(name="Hours").data.foreach_set("uv", np.array(hours, np.float32).ravel())
     return o
@@ -66,27 +66,30 @@ def pose(team, frame, p):
         o.data = clip[(frame + first) % len(clip)]; o.hide_render = not a <= p < b
 
 
-if MODE == "stages":
-    stats = {}
-    for name, p in works.STAGES.items():
+if MODE == "stages":  # VIEWS=game,back limits the pictures and skips the export
+    stats = {}; VIEWS = os.environ.get("VIEWS")
+    for name, p in () if VIEWS else works.STAGES.items():
         o = mesh(p, "Citadel " + name); stats[name] = export(o, os.path.join(OUT, f"citadel-{name}.glb")); bpy.data.objects.remove(o)
-    o = mesh(1, "Citadel build", True); stats["build"] = export(o, os.path.join(OUT, "citadel-build.glb")); bpy.data.objects.remove(o)
-    s, cam = render.stage(1280, 800); team = workers()
+    if not VIEWS: o = mesh(1, "Citadel build", True); stats["build"] = export(o, os.path.join(OUT, "citadel-build.glb")); bpy.data.objects.remove(o)
+    s, cam = render.stage(1280, 800, TEX); team = workers()
     for name, p in works.STAGES.items():
         o = mesh(p, name); pose(team, 8, p)
         for view, target, az, pitch, across in (("game", (.6, -1.6, 1.2), 0, 38, 31), ("back", (.6, 0, 1.2), 180, 38, 31), ("close", (-1, -4, 1.6), -24, 24, 15), ("crane", (9, -2, 3.2), 28, 18, 17)):
+            if VIEWS and view not in VIEWS.split(","): continue
             render.look(cam, target, az, pitch, across); render.shot(os.path.join(OUT, f"{name}-{view}.png"))
         bpy.data.objects.remove(o)
     print("STATS " + json.dumps(stats))
 else:
-    s, cam = render.stage(1280, 720); render.look(cam, (.6, -1.4, 1.6), 0, 38, 33); team = workers()
+    s, cam = render.stage(1280, 720, TEX); render.look(cam, (.6, -1.4, 1.6), 0, 38, 33); team = workers()
     q = shape.Quads()
-    for k in pieces: q.co += k.q.co; q.no += k.q.no; q.uv += k.q.uv
+    for k in pieces: q.join(k.q)
     o = shape.to_object(q, "site", bpy); o.data.materials.append(mat)
+    lamps = render.lamps(shape.lights(), .5)
     part, of = map(int, os.environ.get("PART", "1/1").split("/")); total = SECONDS * FPS
     # two seconds more on the finished building
     for f in range(part - 1, total + 2 * FPS, of):
         p = min(1, f / total); co, _ = works.at(pieces, p)
         o.data.vertices.foreach_set("co", np.concatenate(co).astype(np.float32).ravel()); o.data.update()
         pose(team, f, p)
+        for l, (kind, _, k) in zip(lamps, shape.lights()): l.hide_render = p < {"window": .81, "torch": .93, "brazier": .937}[kind]
         render.shot(os.path.join(OUT, f"frame-{f:04d}.png"))

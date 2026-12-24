@@ -122,8 +122,16 @@
     },
     "concept/option-a": {
       "approved": "v001",
-      "status": "approved",
-      "requests": [],
+      "status": "review",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T02:36:24.236Z",
+          "note": "mude o martelo na mao dele, coloque dois como e no modelo original do wbc2, e de cabo menor",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -162,6 +170,41 @@
           "verdict": {
             "result": "pass",
             "reason": "Right clan and role. From above the blue shirt is near the Runner and the brown apron near the Infantry coat; cap and hammer tell him apart. Hammer haft longer than asked, fine crackle on the leather"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:42:06.504Z",
+          "author": "claude",
+          "note": "Two short hammers, one in each hand, with the block head and peg of the WBC2 hammer; haft much shorter. Everything else as v001",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1929509,
+              "sha256": "a5862c85860717dee8531ce114a34f0e25a080be84232e7d7a102399c558cb97"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2438599,
+              "sha256": "470f466770f234e74299318d0907949ea29908a1b205ee616f754e2e2de3c8c2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "WBC2 portrait ADBX and close-up of its hammer"
+            ],
+            "prompt": "[Shortened] SHEET, pass 1: \n- Remove the long sledgehammer everywhere, also the haft that ran up along his forearm.\n- He now holds TWO identical short one-handed hammers, one in EACH hand, in all three views (six hammers in total). Head: the plain rectangular iron block of image 3, redrawn realistically: dark worn iron, lightly chamfered edges, brighter rubbed edges, small round rust-brown peg end in the middle of the side. About as big as his fist and a half, heavy and easy to read from above.\n- Haft: dark brown worn wood, VERY SHORT: the whole hammer is about 35 cm long, on a man of 1.40 m, about the length from his elbow to his knuckles. The hand grips the lower half; only a small stub of the haft shows behind the fist. Nothing reaches the elbow.\n- Arms hang as before, both fists closed around the hafts, hammer heads forward and down beside the thighs, clear of the apron and of the legs, never touching the ground. Natural fists with the right number of fingers.\n\n\nSHEET, pass 2 (heads crosswise): The iron block is now mounted lengthwise on the handle, which is a drawing mistake. Draw ordinary blacksmith's hammers: a clear T shape, the long side of the rectangular iron block set CROSSWISE at 90 degrees to the wooden handle, the handle fitted through the middle of the block, with its small rust-brown wooden end visible. Same dark worn iron and same block size. The handle stays dark and very short: about a hand's width between fist and block, a small stub behind the fist, about 35 cm in total. In the two front views the block is seen from its long side, so the T shape is clear at a glance. The tools hang clear of the apron and legs. One in each hand, in all three views.\n\nIN-GAME: of the six smiths (leather cap with goggles, blue shirt, brown apron): each long sledgehammer becomes TWO short one-handed hammers, plain rectangular dark iron head set CROSSWISE on the haft (a clear T shape, haft through the middle of the head), very short dark wooden haft, about 35 cm in total on a man of 1.40 m.\n- The three smiths building the wall and the two fighting the skeletons hold one hammer in EACH hand: one raised or striking, the other low and ready, both clearly visible.\n- The smith carrying the timber beam keeps the beam; his two hammers hang from his belt, one on each hip, no hammer in his hands.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Six clear T-shaped hammers, same man and cameras as v001. The fine crackle on shirt and leather is a little stronger than in v001; the final concept removes it"
           }
         }
       ],
