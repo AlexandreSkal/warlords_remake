@@ -1,7 +1,7 @@
 ---
 id: T250
 title: Study every WBC2 mechanic, by segment
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T250-wbc2-mechanics
@@ -36,5 +36,11 @@ again in Unreal, and record beside it what Warlords does.
 - [ ] Nothing guessed is marked as confirmed.
 
 ## Implementer report
+
+Five agents wrote the 12 segments of `content/mechanics-map/` and the Dwarves
+buildings (`content/balance/buildings/dwarves.json`); program addresses are in
+`reverse-engineering/notes/`. Most rules were read from the program. Checked in
+play: blow and walking speed, a stopped site, the hero's panel. What stays
+unknown is marked `guess` on its card. Not reviewed by an independent critic.
 
 ## Review
