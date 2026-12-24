@@ -199,7 +199,8 @@ bool FWarConvertTest::RunTest(const FString&)
 	UWarUnit* Lord = Test.Unit(TEXT("dwarf-lord"), 1, 0.f, -9000.f);
 	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -400.f, 0.f);
 	TestTrue(TEXT("the level 1 Dwarf hero: 32 s, 10 cells"), Test.Economy->ConvertSeconds(*Hero) == 32.f && Test.Economy->Reach(*Hero) == 2000.f);
-	TestTrue(TEXT("a general: 45 s, 4 cells"), Test.Economy->ConvertSeconds(*Lord) == 45.f && Test.Economy->Reach(*Lord) == 800.f);
+	TestTrue(TEXT("a general of a living hero: 44 s, 4 cells"), Test.Economy->ConvertSeconds(*Lord) == 44.f && Test.Economy->Reach(*Lord) == 800.f);
+	TestEqual(TEXT("the hero of another side does not help"), Test.Economy->ConvertSeconds(*Test.Unit(TEXT("dwarf-lord"), 2, 9000.f, -9000.f)), 45.f);
 	TestFalse(TEXT("a builder does not convert"), Test.Economy->CanConvert(*Smith));
 
 	Test.Tell(EWarOrder::Convert, Hero);
@@ -237,6 +238,8 @@ bool FWarConvertTest::RunTest(const FString&)
 		Test.Mine(EWarResource::Gold, 1, War::Neutral, At.X, At.Y);
 	}
 	TestEqual(TEXT("eight at most"), Test.Economy->InReach(*Lord).Num(), 8);
+	Hero->Hurt(100000.f, nullptr);
+	TestEqual(TEXT("without his hero a general needs 45 s"), Test.Economy->ConvertSeconds(*Lord), 45.f);
 	return true;
 }
 

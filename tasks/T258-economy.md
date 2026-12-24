@@ -51,9 +51,10 @@ Part of the first playable match, Dwarves against Dwarves (T248).
 
 For the reviewer and the owner:
 
-- Generals: the coordinator said they use a Conversion skill of their own (45 s).
-  Three cards say the living hero's points above 10 shorten their time (44 s with
-  the level 1 Dwarf). Built as told; the cards keep the WBC2 rule.
+- Generals follow the cards: 45 s, less 1 s per point above 10 of the living
+  hero's Conversion skill (44 s with the level 1 Dwarf hero).
+- The stock limit and the two places of a Smith are built as recommended; the
+  owner has not answered those questions yet, so their cards stay `open`.
 - Guessed: a dry mine takes no more workers; the raze reward stops at the stock
   limit; the mine sizes (10, 12 and 12 m across, round).
 - Missing: armour of mines, garrisons stopping a conversion, skills of a hero

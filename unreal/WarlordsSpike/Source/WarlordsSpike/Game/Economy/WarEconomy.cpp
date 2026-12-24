@@ -338,7 +338,12 @@ float UWarEconomy::ConvertSeconds(const UWarBody& Converter) const
 	{
 		return FMath::Min(Table(ConvertFile, TEXT("time-to-convert"), Number(ConvertFile, TEXT("base-conversion"))), Number(ConvertFile, TEXT("longest-time")));
 	}
-	const double Above = FMath::Max(Number(ConvertFile, TEXT("general-skill")) - Number(ConvertFile, TEXT("general-skill-from")), 0.0);
+	const bool bHeroLives = Match->Bodies().ContainsByPredicate([&](const UWarBody* Body)
+	{
+		const UWarUnit* Hero = Cast<UWarUnit>(Body);
+		return Hero && Hero->GetSide() == Converter.GetSide() && Hero->IsAlive() && Hero->Has(TEXT("hero"));
+	});
+	const double Above = bHeroLives ? FMath::Max(Number(ConvertFile, TEXT("base-conversion")) - Number(ConvertFile, TEXT("general-skill-from")), 0.0) : 0.0;
 	return FMath::Max(Number(ConvertFile, TEXT("general-time")) - Above, Number(ConvertFile, TEXT("general-shortest")));
 }
 

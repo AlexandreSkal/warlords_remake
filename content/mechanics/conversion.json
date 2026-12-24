@@ -76,19 +76,13 @@
     {
       "id": "general-time",
       "type": "number",
-      "description": "Seconds a general needs.",
+      "description": "Seconds a general needs without help from a hero.",
       "default": 45
-    },
-    {
-      "id": "general-skill",
-      "type": "integer",
-      "description": "Conversion skill of a general; units have none of their own yet. Each point above general-skill-from takes a second off.",
-      "default": 10
     },
     {
       "id": "general-skill-from",
       "type": "integer",
-      "description": "A general's Conversion skill up to this changes nothing.",
+      "description": "Each point of Conversion skill above this, of the living hero of the side, takes a second off a general's time.",
       "default": 10
     },
     {
