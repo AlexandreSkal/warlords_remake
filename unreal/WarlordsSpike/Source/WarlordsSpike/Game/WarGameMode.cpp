@@ -8,12 +8,15 @@
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarScreen.h"
+#include "Game/Record/WarRecorder.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
 #include "Game/WarSide.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/App.h"
+#include "Misc/CommandLine.h"
 
 namespace
 {
@@ -123,5 +126,9 @@ void AWarGameMode::StartPlay()
 		return;
 	}
 	GetWorld()->GetSubsystem<UWarVictory>()->Watch();
+	if (const FString Folder = UWarRecorder::FolderFor(FCommandLine::Get(), FApp::IsUnattended()); !Folder.IsEmpty())
+	{
+		GetWorld()->GetSubsystem<UWarRecorder>()->Open(Folder);
+	}
 	Match->Begin();
 }

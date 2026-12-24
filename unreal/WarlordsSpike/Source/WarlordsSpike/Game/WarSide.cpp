@@ -63,6 +63,8 @@ int32 AWarSide::Receive(EWarResource Kind, int32 Amount)
 {
 	const int32 Fits = FMath::Clamp(StockLimit - Stock[Kind], 0, FMath::Max(Amount, 0));
 	Stock[Kind] += Fits;
+	Earned[Kind] += Fits;
+	Wasted[Kind] += FMath::Max(Amount, 0) - Fits;
 	return Fits;
 }
 

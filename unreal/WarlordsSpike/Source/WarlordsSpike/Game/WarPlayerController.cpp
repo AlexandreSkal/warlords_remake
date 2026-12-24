@@ -1,6 +1,8 @@
 #include "Game/WarPlayerController.h"
 
 #include "Engine/World.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Record/WarRecorder.h"
 #include "Game/WarBody.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
@@ -186,6 +188,15 @@ void AWarPlayerController::ReadMouse()
 	const bool bShift = IsInputKeyDown(EKeys::LeftShift) || IsInputKeyDown(EKeys::RightShift);
 	UWarBody* Body = nullptr;
 	FVector Ground = FVector::ZeroVector;
+
+	// "Look at this": a place, a moment and a picture for the record of the match.
+	UWarRecorder* Recorder = GetWorld()->GetSubsystem<UWarRecorder>();
+	if (WasInputKeyJustPressed(EKeys::F8) && Recorder && Recorder->IsOpen())
+	{
+		Under(Mouse, Body, Ground);
+		Recorder->Mark(Side, Ground);
+		GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.Broadcast(Side, TEXT("Marked for the record of this match"));
+	}
 
 	if (HasMode())
 	{

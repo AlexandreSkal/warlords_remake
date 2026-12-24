@@ -30,6 +30,7 @@ import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { artRoute } from './art.js';
 import { loadMechanicsMap } from './mechanics-map.js';
+import { matchesRoute } from './matches.js';
 import { modulePreloads } from './module-preloads.js';
 import { warmPreviews } from './previews.js';
 import { createRuns } from './runs.js';
@@ -51,6 +52,7 @@ const aoe2UiNotes = join(hub, '../reverse-engineering/notes/aoe2-ui.json');
 const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
 // Art videos and models stay outside git (owner, 2026-12-22).
 const artMedia = resolve(process.env.HUB_ART_MEDIA_DIR || join(hub, '../../warlords-media'));
+const matches = resolve(process.env.HUB_MATCHES_DIR || join(artMedia, 'matches'));
 const artMaxUpload = Number(process.env.HUB_ART_MAX_UPLOAD_MB || 1024) * 1024 * 1024;
 const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
@@ -479,6 +481,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;
     if (request.method === 'GET') {
+      if (await matchesRoute(response, pathname, { folder: matches, json, serve })) return;
       if (await productionRoute(pathname, { content, response, json, searchParams })) return;
       const rawPath = request.url.split('?', 1)[0];
       if (/^\/reference-sounds[/\\]/.test(rawPath) || pathname.startsWith('/reference-sounds/')) {
