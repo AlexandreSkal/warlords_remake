@@ -1,7 +1,7 @@
 ---
 id: T161
 title: Dwarf Runner final concept, T-pose, gear and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T161-dwarf-runner-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Approve concept/character v002 in the Hub, then the body, the gear and the views.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ to the views. Make what the art flow needs up to step 4.
 - [x] `concept/character` v002, `concept/body`, `concept/satchel`,
       `concept/rope` and four views of each piece in the main Hub, in review.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character` v002; then mark concept, gear, views.
+- [x] Owner approves `concept/character` v002; then mark concept, gear, views.
 
 ## Implementer report
 
@@ -41,7 +41,7 @@ to the views. Make what the art flow needs up to step 4.
   with the same height.
 - The back view is a little cleaner and redder than the front: even the
   colours at the bake.
-- Steps 2 to 4 are not marked: they need the owner's approval of the concept.
+- Approved by the owner (2026-12-23); steps 2 to 4 marked.
 
 ## Review
 
