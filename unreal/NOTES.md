@@ -764,3 +764,16 @@ took 14.7 ms (2026-12-24, one run with a nearly free processor).
 Anything new that moves a unit without its controller (a spell that throws,
 a lift) wakes it only if it changes the place, the speed or the movement
 mode; setting only an acceleration on a sleeping unit does too.
+
+## Effects (T280)
+
+- Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
+  (`Content/` is not in git). Without them the game runs, with a warning and no effects.
+- Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
+  `death`, `fireball`, `stone`, `breath`. `FX_AT="x y"` is the place,
+  `LOOK_CVARS="warlords.Blood 2"` the setting.
+- Two pools of instances, no Niagara: a puff is started by the processor and flies in the
+  vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
+  multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
+  box, such as the hand of a body.
+- The cost in a large battle is not measured yet.
