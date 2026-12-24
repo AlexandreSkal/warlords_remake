@@ -43,4 +43,6 @@ player against the computer, two starts, mines, ways between them.
 - `AWarPlaced` of T269 and `check_westeros.py` are gone; the match needs neither.
 - `Warlords.Game.Computer.Match` ends or not by chance (T272, T274): it failed in
   some runs here and passed in others.
+- `Warlords.Game.Record.Match` (T279) is unsteady too: the same build passed it once and
+  failed it once ("a blow counts for no more than the hits there were"). Cause not looked for.
 - No independent reviewer ran.
