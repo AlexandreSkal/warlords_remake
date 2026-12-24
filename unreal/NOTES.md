@@ -700,3 +700,37 @@ game thread is the limit, mostly the Character Movement Component; the GPU
 stays near 12 ms. Spawning costs 0.3 to 0.6 ms a unit. The full reading, the
 faults found and the order of work are in
 `content/knowledge/unreal-engine-dossier.md`.
+
+## Quiet trees (T263, 2026-12-24)
+
+A second kind of tree after War for Westeros: narrow, near black, bluish
+conifers, darker than the grass. In a test map only, `Maps/L_QuietTrees`: the
+right half of L_TerrainLook has them, the left half keeps the trees of today.
+
+- Ordinary meshes with three levels of detail (Tall 2,900, 1,468 and 638
+  triangles), no Nanite, no voxels: the far leaves the engine draws by lot
+  (T235) are not used at all. Branches are bent cards with a picture laid out
+  from Poly Haven's scanned fir twigs (CC0).
+- The normals point out of the crown and are not turned over on the back of a
+  card, so a tree is lit as one body. Vertex colour red darkens the inside.
+- Five trees: Tall, Mid, Young, Old (bare below), Dead (half bare).
+- Rebuild, from `unreal/`:
+  1. `python3 scripts/assets/make_pine_branches.py WarlordsSpike/SourceArt/PolyHaven WarlordsSpike/SourceArt/QuietTrees`
+  2. `blender -b --python scripts/blender/quiet_trees.py -- WarlordsSpike/SourceArt/QuietTrees`
+  3. `scripts/headless.sh "scripts/ue/quiet_trees.py"` (`--look`: only the
+     colours, constants at the top of the script)
+  4. `scripts/headless.sh "scripts/ue/quiet_trees.py --map"` (`--map all`: the
+     whole map)
+- `LOOK_MAP=/Game/Warlords/Maps/L_QuietTrees` with any `capture_look.sh` check.
+
+Same places, trees of today against quiet ones (1080p):
+
+| | today | quiet |
+|---|---|---|
+| patches that jump at rest, wood / snow | 0.09 / 0.05 | 0.02 / 0.04 |
+| leaves at rest, change from frame to frame | 0.24 | 0.19 |
+| patches that jump, moving | 0.4 | 8.3 |
+
+The last line is not a blink: nearly all of it is one line where dark trees
+slide over white snow, and the frames there are steady. One run each.
+Zooming (`film_zoom.py`, at the base) is the same as before.

@@ -12,7 +12,7 @@ import unreal
 # name: right, up (metres on the home screen), ground in view (cm)
 ONLY = os.environ.get("LOOK_VIEWS")
 VIEWS = {"base": (0, 0, 4000), "wide": (0, 0, 7000), "close": (0, 0, 1500), "forest": (-50, 54, 5000), "forest wide": (-45, 45, 7000),
-         "lake": (-46, -60, 6000), "desert": (54, -62, 5000), "snow": (54, 54, 5000)}
+         "right wood": (17, 42, 5000), "lake": (-46, -60, 6000), "desert": (54, -62, 5000), "snow": (54, 54, 5000)}
 if ONLY:  # "forest,base"
     VIEWS = {name: VIEWS[name] for name in ONLY.split(",")}
 SETTLE, STILL, MOVING = 60, 120, 120
