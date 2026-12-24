@@ -1,6 +1,9 @@
 """The five levels of the Dwarf Citadel on one plot: plain blocks (T236).
 
     blender -b --factory-startup -P levels.py -- <dwarf.glb> <out_dir> <level 1-5>
+    ... -- <dwarf.glb> <out_dir> <level 1-5> <front|left|back|right>    guide for one of the four sides:
+        no perspective, 30 degrees from above so the yard shows over the wall, building only.
+        "left" is the building's own left (the quarters): its gate points to the left of the picture.
     sheet.sh <dwarf.glb> <out_dir>    all five and the labelled sheet
 
 Metres, front -Y. Game camera a little farther out, to fit level 5. Every level keeps the pieces of
@@ -16,7 +19,9 @@ import sys
 import bpy
 from mathutils import Vector
 
-DWARF, OUT, LEVEL = sys.argv[-3], sys.argv[-2], int(sys.argv[-1])
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+DWARF, OUT, LEVEL = ARGS[0], ARGS[1], int(ARGS[2])
+SIDE = ARGS[3] if len(ARGS) > 3 else None
 PITCH, HFOV, GROUND, HEIGHT = 38, 54, 57.0, 1.40
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete()
@@ -155,11 +160,14 @@ box("blue", 0, KY - 4.65, 5.95, 2.4, 0.1, 0.9)
 for s in (-1, 1):
     box("blue", s * 2.9, KY - 3.55, 2.7, 1.2, 0.1, 3.0, s * 0.68)
 # Yard: anvil on its block, crane, stock.
+BEFORE = set(o.name for o in bpy.data.objects)
 box("rough", -2.6, -7.2, 0, 1.3, 1.0, 0.5)
 box("iron", -2.6, -7.2, 0.5, 1.3, 0.55, 0.55)
 beam("wood", (4.0, -6.6, 0), (4.0, -6.6, 3.6), 0.3, 0.3)
 beam("iron", (4.0, -6.6, 3.5), (2.2, -7.2, 4.1), 0.22, 0.22)
 box("stone", 2.3, -7.2, 0.9, 0.8, 0.7, 0.6, 0.3)
+
+YARD = set(o.name for o in bpy.data.objects) - BEFORE
 
 # --- Level 2: four outer towers on the ring, tied to the keep by covered ways.
 BACK = 5.4 if LEVEL < 4 else 8.0
@@ -207,6 +215,11 @@ if LEVEL == 5:
     cone("iron", 0, KY, 16.5, 0.5, 0.12, 3.2, 12)
     cone("iron", 0, KY, 17.6, 0.55, 0.55, 0.3, 12)
 
+if SIDE:
+    for o in [o for o in bpy.data.objects if o.type == "MESH" and (o.data.materials[0] == M["blue"] or o.name in YARD)]:
+        bpy.data.objects.remove(o)
+    cone("mud", 0, 0, -0.05, 11.2, 11.2, 0.07, 64)
+    BUILDING = set(o.name for o in bpy.data.objects)
 bpy.ops.mesh.primitive_plane_add(size=300)
 put("ground")
 bpy.ops.mesh.primitive_circle_add(vertices=64, radius=13.2, fill_type="NGON", location=(0, 0, 0.02))
@@ -257,4 +270,19 @@ target = Vector((0, -0.6, 5.0))
 co.location = target + Vector((0, -dist * math.cos(p), dist * math.sin(p)))
 co.rotation_euler = (target - co.location).to_track_quat("-Z", "Y").to_euler()
 s.render.filepath = f"{OUT}/level-{LEVEL}.png"
+if SIDE:
+    for o in list(bpy.data.objects):  # Ground, path and dwarves: everything added after the building.
+        if o.name not in BUILDING and o not in (so, co):
+            bpy.data.objects.remove(o)
+    top = {1: 9.6, 2: 9.6, 3: 10.8, 4: 12.4, 5: 19.8}[LEVEL]
+    a, p = math.radians({"front": 0, "left": 90, "back": 180, "right": 270}[SIDE]), math.radians(30)
+    target = Vector((0, 0, top / 2 - 0.6))
+    co.location = target + 60 * Vector((math.sin(a) * math.cos(p), -math.cos(a) * math.cos(p), math.sin(p)))
+    co.rotation_euler = (target - co.location).to_track_quat("-Z", "Y").to_euler()
+    so.rotation_euler = (math.radians(35), 0, a - math.radians(35))  # The light turns with the camera.
+    cam.type, cam.ortho_scale = "ORTHO", 31.0
+    s.render.resolution_x = s.render.resolution_y = 1536
+    s.render.film_transparent = True
+    s.world.color = (.6, .6, .62)
+    s.render.filepath = f"{OUT}/level-{LEVEL}-{SIDE}.png"
 bpy.ops.render.render(write_still=True)
