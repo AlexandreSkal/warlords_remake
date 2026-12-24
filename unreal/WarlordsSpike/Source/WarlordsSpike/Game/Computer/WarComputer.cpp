@@ -426,11 +426,17 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 			continue;
 		}
 
-		if (Now.Soldiers.Num() < FCString::Atoi(*Row[2]))
+		const FWarCost Price = FWarBuildingPlan::Of(Type).At(Level).Cost;
+		FWarCost Plenty = Price;
+		for (int32 Index = 0; Index < War::Resources; ++Index)
+		{
+			Plenty[EWarResource(Index)] *= Value(TEXT("plenty"));
+		}
+		const bool bRich = Covers(Now.Free, Plenty);
+		if (Now.Soldiers.Num() < FCString::Atoi(*Row[2]) && !bRich)
 		{
 			return false; // the army comes first
 		}
-		const FWarCost Price = FWarBuildingPlan::Of(Type).At(Level).Cost;
 		const bool bPays = Covers(Now.Free, Price);
 		bool bDone = false;
 		if (bPays && Level == 1)
@@ -448,7 +454,11 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 		{
 			Take(Now.Free, Price); // saves for it
 		}
-		return bDone;
+		if (bDone || !bRich)
+		{
+			return bDone;
+		}
+		// What only waits for a level or a builder does not hold up the rest.
 	}
 	return false;
 }

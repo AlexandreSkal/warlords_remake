@@ -28,8 +28,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "L_Match, built by unreal/scripts; unreal/scripts/play_match.sh starts it."
       }
     },
     {
@@ -55,8 +55,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "AWarGameMode::Found: a Hero, a Dwarven Smith and 300 of each at each WarStart of the map."
       }
     },
     {
@@ -104,8 +104,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Four level 3 mines around each start of L_Match, one of each resource; 17 mines on the map."
       }
     },
     {
@@ -195,8 +195,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "UWarVictory, asked in every step. The list of buildings is content/mechanics/standard-victory.json. Guessed: a site that is not finished does not count, a builder inside one does."
       }
     },
     {
@@ -218,7 +218,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "The Defeat and Victory screens read AWarSide::bLost, with play again and quit. What happens to the units and buildings belongs to the outcome (T257)."
+        "note": "The units vanish, the buildings turn neutral, AWarSide::bLost and the screens follow. No allies yet."
       }
     },
     {
@@ -240,8 +240,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "He does not return, and his side plays on; it loses with its last significant thing. What he gives to combat and the army limit ends with him."
       }
     },
     {
@@ -261,8 +261,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The command resign does it. No button for it on the screen yet, and leaving the game does not count as resigning."
       }
     },
     {
@@ -542,8 +542,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "The one simple computer of the first match: UWarComputer, content/mechanics/computer-player.json. No levels."
       }
     },
     {
@@ -564,8 +564,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Plans every 15 s and repairs under two thirds every 20 s. It acts by orders and commands, sees only near its own things, defends, converts, builds, trains and attacks in growing waves. No choice between enemies, grudge, research, Citadel conversion or retreat of the hero."
       }
     },
     {

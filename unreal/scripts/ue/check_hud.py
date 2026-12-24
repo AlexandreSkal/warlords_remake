@@ -159,7 +159,78 @@ key H
 shot {OUT}/13-again.png
 10
 """
-if os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
+if os.environ.get("HUD_MATCH"):  # on L_Match, by play_match.sh --hands: a building near each start, then play again
+    STEPS = f"""
+move 960 500
+60
+shot {OUT}/1-start.png
+10
+key Period
+10
+expect selected 1 'Dwarven Smith'
+key B
+15
+click 117 425
+10
+expect placing citadel
+spot
+10
+shot {OUT}/2-ghost.png
+10
+click here
+10
+expect Building
+1200
+key Tab
+10
+expect selected 1 'Citadel'
+shot {OUT}/3-citadel.png
+10
+key Period
+10
+expect selected 1 'Dwarven Smith'
+click 1828 880
+20
+shot {OUT}/4-other-start.png
+10
+key B
+15
+key A
+10
+expect placing armory
+spot
+10
+shot {OUT}/5-ghost.png
+10
+click here
+10
+expect Building
+1800
+shot {OUT}/6-other-start.png
+10
+key Tab
+10
+expect selected 1 'Armory'
+lose 2
+30
+shot {OUT}/7-victory.png
+10
+key Enter
+200
+shot {OUT}/8-again.png
+10
+expect selected 0
+key Period
+10
+expect selected 1 'Dwarven Smith'
+key Tab
+10
+expect selected 1 'Dwarven Smith'
+key H
+10
+expect Hero
+"""
+elif os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
 move 960 500
 scene 990 -7210

@@ -182,6 +182,21 @@ bool FWarComputerShortTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarComputerRichTest, "Computer.Rich")
+bool FWarComputerRichTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-2400.f, 1000.f, 0.f));
+	Test.Building(TEXT("foundry"), 2, Test.Start(2) + FVector(-2400.f, -1400.f, 0.f));
+	Test.Run(3.f); // the nav mesh
+	AWarGameMode::Found(*Test.Match, 2, Test.Start(2) + FVector(-1200.f, 0.f, 0.f), true);
+	Test.Match->Side(2)->Stock = {2000, 2000, 2000, 2000};
+	const float Took = Test.Until([&] { return Test.Of<UWarBuilding>(2, TEXT("armory")).Num() == 2; }, 180.f);
+	TestTrue(FString::Printf(TEXT("with plenty in stock it does not wait for soldiers to build on; %d soldiers then"), Test.Soldiers(2)), Took >= 0.f);
+	return true;
+}
+
 WAR_TEST(FWarComputerPlaceTest, "Computer.Place")
 bool FWarComputerPlaceTest::RunTest(const FString&)
 {
@@ -189,6 +204,7 @@ bool FWarComputerPlaceTest::RunTest(const FString&)
 	Test.Building(TEXT("citadel"), 2, Test.Start(2));
 	Test.Run(3.f); // the nav mesh
 	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
+	Test.Match->Side(2)->Stock = {200, 200, 200, 200}; // enough for one building at a time
 	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 2, 3500.f, 0.f);
 	TArray<FVector> Places;
 	for (int32 Index = 0; Index < 3; ++Index)

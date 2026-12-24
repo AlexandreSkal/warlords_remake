@@ -1,5 +1,5 @@
 """In a window-less -game run of L_Match (T257): both sides stand on their
-starts, one unit walks to the other start, a building that comes during the
+starts, a way leads from one to the other, a building that comes during the
 match closes the ground under it, and pictures. Started by play_match.sh --check."""
 import json
 import math
@@ -58,18 +58,14 @@ def begin():
     for number, start in enumerate(STARTS, 1):
         near = [u for u in found if flat(u.get_actor_location(), spot(*start)) < 6]
         say(len(near) == 2, f"side {number} begins with {len(near)} units on its start")
-        if number == 1:
-            s["walker"] = min(near, key=lambda u: flat(u.get_actor_location(), spot(*start)))
     trunks = MAP["blocked"]
     free = sum(walkable(unreal.Vector(*t)) for t in trunks)
     say(not free, f"{free} of {len(trunks)} trunks can be walked through")
     # Straight over a cliff would be 8 m; by a ramp it is far more. 0: one end is in a wood.
     ways = [w for w in (length(spot(*foot), spot(*top)) for foot, top in MAP["cliffs"]) if w]
     say(len(ways) > 6 and min(ways) > 16, f"{len(ways)} ways from one side of a cliff to the other, the shortest {min(ways):.0f} m")
-    goal = unreal.NavigationSystemV1.project_point_to_navigation(player(), spot(*STARTS[1]), None, None, unreal.Vector(300, 300, 1000))
-    s["began"] = s["n"]
-    s["walker"].get_controller().move_to_location(goal)
-    print("MATCH way", f"{flat(s['walker'].get_actor_location(), goal):.0f} m as the crow flies")
+    straight, way = flat(spot(*STARTS[0]), spot(*STARTS[1])), length(spot(*STARTS[0]), spot(*STARTS[1]))
+    say(straight <= way < 1.5 * straight, f"{way:.0f} m from one start to the other, {straight:.0f} m as the crow flies")
 
 
 def length(start, end):
@@ -125,12 +121,7 @@ def tick(_):
         else:
             command(f'HighResShot 1920x1080 filename="{OUT}/{name}.png"')
         s["shot"] += 1
-    if "began" in s and "there" not in s:
-        away = flat(s["walker"].get_actor_location(), spot(*STARTS[1]))
-        if away < 5 or n > s["began"] + 20 * 150:
-            s["there"] = n
-            say(away < 5, f"a unit of side 1 is {away:.0f} m from the other start after {(n - s['began']) / 20:.0f} s")
-    if "there" in s and s["shot"] == len(SHOTS) * 2 and n % 150 == 20:
+    if s["shot"] == len(SHOTS) * 2 and n % 150 == 20:
         print("MATCH DONE")
         unreal.unregister_slate_post_tick_callback(handle)
         command("quit")

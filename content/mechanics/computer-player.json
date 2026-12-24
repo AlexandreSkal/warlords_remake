@@ -17,6 +17,7 @@
     {"id": "builders-kept", "type": "integer", "default": 2, "description": "Builders that stay out of the mines."},
     {"id": "queue-most", "type": "integer", "default": 2, "description": "Units in the queue of one building."},
     {"id": "second-choice", "type": "number", "default": 4, "description": "While it cannot pay for the unit it lacks most, it trains another whose part of the army is filled at most this many times as much."},
+    {"id": "plenty", "type": "number", "default": 3, "description": "With this many times the price in stock it builds without waiting for its soldiers."},
     {"id": "wave-first", "type": "integer", "default": 6, "description": "Soldiers of its first attack."},
     {"id": "wave-more", "type": "integer", "default": 4, "description": "More soldiers for each attack after it."},
     {"id": "wave-most", "type": "integer", "default": 30, "description": "It never waits for more soldiers than this."},
@@ -38,6 +39,7 @@
         ["armory", 1, 12],
         ["citadel", 4, 18],
         ["college", 1, 18],
+        ["armory", 1, 24],
         ["citadel", 5, 24]
       ]
     },
