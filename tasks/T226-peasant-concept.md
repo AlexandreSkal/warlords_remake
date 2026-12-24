@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T226-peasant-concept
 depends_on: [T223]
 area: [art]
-scope: [content/art/humans/peasant/**, tasks/T226-peasant-concept.md, tasks/T223-peasant-options.md, PROGRESS.md]
+scope: [content/art/humans/peasant/**, art/concepts/humans/peasant/**, tasks/T226-peasant-concept.md, tasks/T223-peasant-options.md, PROGRESS.md]
 validation: [manual]
 critics: []
 max_attempts: 2
@@ -41,6 +41,7 @@ Third run, 2026-12-24 19:04: drawn with Codex ImageGen, in the Hub as VA02.
 - Game picture: second drawing; the first kept the wide jerkin and little blue.
   Its blue was toned down by script towards the front. The jerkin still ends a
   little higher than on the front; the front rules.
+- Prompts used: `art/concepts/humans/peasant/character-*-prompt.txt`.
 - The pick hammer of option A is its own piece in step `gear`.
 - No `wbc2-details.md` exists for this unit (options made before T233): checked
   against the option and the WBC2 sheet.

@@ -305,6 +305,52 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:11:38.861Z",
+          "author": "claude",
+          "note": "Village Hand refined: whole shoulders and longer skirt in blue, three toggles, empty hands; the pick hammer becomes its own piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1552156,
+              "sha256": "d5737f434d1487dba9289a15edacb7937d24015416613534d31224d98d797c87"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2438966,
+              "sha256": "2d3e45a30a1070a72030b6480ac45e4b010df04622c6cae120189dd43107894a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "dwarf-infantry character v006 front"
+            ],
+            "prompt": "[Shortened; full prompts in art/concepts/humans/peasant/character-*-prompt.txt]\nMaster concept for a 3D game model. Image 1 is the approved human Peasant \"Village Hand\" in three views. Redraw exactly this man from the strict front: same face, about 25, tired and sunburnt, short messy ginger hair, light stubble; sleeveless pale tan leather jerkin closed with wooden toggles; blue wool tunic under it with wide sleeves to the elbow; bare sinewy forearms; belt with iron buckle; loose ochre trousers with patched knees; soft laced ankle boots with a loose folded cuff.\nImage 2 (Dwarf Infantry) is only the standard for photographed film-costume REALISM, heavy worn cloth, dirt, stance and framing. Do not copy his body, face, clothes or beard: he is another race.\n\nCHANGES from image 1:\n- More blue for the game camera: the jerkin has much deeper armholes, its shoulder straps are only a hand wide and sit close to the neck, so BOTH WHOLE SHOULDERS are blue wool. The jerkin ends a hand below the belt and the blue tunic skirt is longer, to just above the knees, full and hanging in a few heavy folds.\n- THREE big wooden toggles with leather loops, evenly spaced from the chest to the belt.\n- BOTH HANDS EMPTY, relaxed and slightly open, natural size, fingers together and clear. No hammer, no tool.\n- The sheathed knife hangs flat and short on the belt at his left hip (right side"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, empty hands, every detail of option A kept. Drawn at 1024x1536 and enlarged to 2048. In the game picture the jerkin ends a little higher and the blue is a little stronger than on the front, which rules"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
