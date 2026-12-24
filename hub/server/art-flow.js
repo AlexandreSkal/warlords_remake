@@ -104,9 +104,21 @@ const buildingGoals = {
   animation: 'Make `animation/construction`: from empty ground to the finished building through the stages, in the game camera, driven by one progress number, so it can stop at any moment and run backwards. Start from the scripts in `art/models/dwarves/citadel/`.',
 };
 
+// What spells summon (T238, T240): what it is, and what its stages and animation are.
+const summoned = {
+  bwic: ['It is one section of wall made of ice, from Ice magic, to block the way, without door, tower or people on it. It stands alone, on 3 by 2 cells, and must also look right beside another one. It must read as ice from above at once, also on snow.',
+    'stage 1 is the first ice coming out of the ground, stage 2 is the wall half grown, and the construction animation is that growth'],
+  bwbr: ['It is a bramble of thorns, from Nature magic, to block the way, on 2 by 2 cells: a thick tangle of thorny branches, not masonry. It must also look right beside another one, and must not be mistaken for a bush or tree of the map.',
+    'stage 1 is the first shoots coming out of the ground, stage 2 is the bramble half grown, and the construction animation is that growth'],
+  bmbp: ['It is a magic circle on the ground, on 3 by 3 cells, with candles around it and a dark glow rising from the middle, from Necromancy magic: Undead raised near it come with more experience. Units do not come out of it. It must be told apart at once from the Circle of Power (`circle-of-power`), its sister: look at that one in `content/art/common/` first if it exists. The glow is an effect that moves: keep it out of the solid model.',
+    'stage 1 is the circle being drawn on the ground, stage 2 is the circle whole with the candles unlit, and the construction animation is that summoning, until the glow rises'],
+  bmcp: ['It is a square stone platform with a magic circle, on 3 by 3 cells, with a small post of light on each corner, from Summoning magic: creatures summoned near it come with more experience. Units do not come out of it. It must be told apart at once from the Black Portal (`black-portal`), its sister: look at that one in `content/art/common/` first if it exists. The light is an effect that moves: keep it out of the solid model.',
+    'stage 1 is the stone coming out of the ground, stage 2 is the platform whole with the lights off, and the construction animation is that summoning, until the lights come on'],
+};
+
 // Buildings that are not built by a race: the ones of Common (temples, mines (T231),
-// quest buildings (T234), guardians, the Wall of Ice (T238)) and the spider eggs of
-// the Dark Elves (T237).
+// quest buildings (T234), guardians, what spells summon) and the spider eggs of the
+// Dark Elves (T237).
 function specialNotes(art) {
   if (!isBuilding(art)) return '';
   if (art.unitId === 'bmeg') {
@@ -126,8 +138,9 @@ function specialNotes(art) {
   if (/^bwg[csi]$/.test(art.unitId ?? '')) {
     return neutral + ' Leave one clear spot for the colour of the player who summoned it. It is a guardian: a statue on a pedestal that stays in its place and shoots bolts of energy, summoned by magic or placed on the map, never built, with one level only. The WBC2 data calls it a golem, but it is not one of the golems of the Dark Dwarves, which are units that walk: they must not be mistaken for each other. Make clear where the bolt leaves from. In place of building work, stage 1 is the pedestal with the first pieces, stage 2 is the statue half formed, and the construction animation is the summoning, without builders, scaffolding or crane. The three guardians (`clay-guardian`, `stone-guardian`, `iron-guardian`, from weakest to strongest) are one family that must be told apart from above at once by material and strength: look at the ones already in `content/art/common/` first.';
   }
-  if (art.unitId === 'bwic') {
-    return neutral + ' Leave one small clear spot for the colour of the player who summoned it. It is one section of wall made of ice, summoned by Ice magic to block the way for some minutes, never built, with one level only and without door, tower or people on it. It stands alone, on 3 by 2 cells, and must also look right beside another one. It must read as ice from above at once, also on snow. In place of building work, stage 1 is the first ice coming out of the ground, stage 2 is the wall half grown, and the construction animation is that growth, which runs backwards when the magic ends, without builders, scaffolding or crane.';
+  if (summoned[art.unitId]) {
+    const [what, growth] = summoned[art.unitId];
+    return neutral + ' Leave one small clear spot for the colour of the player who summoned it. ' + what + ' It is summoned by magic for some minutes, never built, with one level only. In place of building work, ' + growth + ', which runs backwards when the magic ends, without builders, scaffolding or crane.';
   }
   return neutral + owned;
 }

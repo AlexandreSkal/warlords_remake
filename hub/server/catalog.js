@@ -7,7 +7,7 @@ const belongs = (row, race) => row.races?.includes(race);
 const valid = row => row?.name && /^[a-z0-9-]+$/i.test(row.code ?? '');
 
 // Buildings nobody builds and that train nobody: the mines (T231), the ones that
-// give quests (T234), the guardians and the spider eggs (T237), the Wall of Ice (T238). The prices in the
+// give quests (T234), the guardians and the spider eggs (T237), what spells summon (T238, T240). The prices in the
 // data are not shown. The start of the code finds them, in this order. They are in
 // Common, or in `race`. `name` is for the guardians: the data calls them golems, as
 // the units of the Dark Dwarves, and the manual guardians.
@@ -15,10 +15,13 @@ const mine = resource => ({ tier: 'M', notes: 'Gives ' + resource + '. Found on 
 const quest = { tier: 'Q', notes: 'Heroes receive quests here. Found on the map, not built.' };
 const guardian = name => ({ tier: 'G', name, notes: 'A statue that shoots bolts of energy. Summoned by magic or placed on the map, not built.' });
 const eggs = { tier: 'E', race: 'Dark Elves', notes: 'Laid by the Queen Spider in the units she kills, not built. They hatch into Spiders.' };
-const iceWall = { tier: 'S', notes: 'A section of wall. Summoned by Ice magic for some minutes, not built.' };
+const summoned = (what, magic) => ({ tier: 'S', notes: what + ' Summoned by ' + magic + ' magic for some minutes, not built.' });
 const places = { BRG: mine('gold'), BRS: mine('stone'), BRM: mine('metal'), BRC: mine('crystal'), BMSH: quest, BZMA: quest,
-  BWGC: guardian('Clay Guardian'), BWGS: guardian('Stone Guardian'), BWGI: guardian('Iron Guardian'), BMEG: eggs, BWIC: iceWall };
-const placeKey = row => (/^(?:BR[GSMC](?=\d$)|BMSH$|BZMA$|BWG[CSI]$|BMEG$|BWIC$)/i.exec(row.code)?.[0] ?? '').toUpperCase();
+  BWGC: guardian('Clay Guardian'), BWGS: guardian('Stone Guardian'), BWGI: guardian('Iron Guardian'), BMEG: eggs,
+  BWIC: summoned('A section of wall.', 'Ice'), BWBR: summoned('A bramble that blocks the way.', 'Nature'),
+  BMBP: summoned('Undead raised near it come with more experience.', 'Necromancy'),
+  BMCP: summoned('Creatures summoned near it come with more experience.', 'Summoning') };
+const placeKey = row => (/^(?:BR[GSMC](?=\d$)|BMSH$|BZMA$|BWG[CSI]$|BMEG$|BWIC$|BWBR$|BMBP$|BMCP$)/i.exec(row.code)?.[0] ?? '').toUpperCase();
 
 function item(row, designs) {
   const { code, name, icon, portrait, sheet, hits, combat, speed, damage } = row;
