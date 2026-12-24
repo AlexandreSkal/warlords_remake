@@ -25,6 +25,7 @@
   "limitsNote": "Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
   "heroes": "Heroes may keep loose gear and more detail. Their limits are set with the first hero.",
   "art": {
-    "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner"
+    "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner",
+    "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit": "dwarves/dwarf-infantry"
   }
 }

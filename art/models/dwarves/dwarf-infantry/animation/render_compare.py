@@ -14,7 +14,7 @@ s.render.engine = 'BLENDER_EEVEE'; s.render.resolution_x = s.render.resolution_y
 w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.55, .6, .55, 1)
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); s.collection.objects.link(sun); sun.data.energy = 2.6; sun.rotation_euler = (math.radians(45), 0, math.radians(35))
 bpy.ops.mesh.primitive_plane_add(size=20); g = bpy.context.object; m = bpy.data.materials.new('ground'); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.20, .23, .20, 1); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 1; g.data.materials.append(m)
-c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(c); s.camera = c; c.data.type = 'ORTHO'; c.data.ortho_scale = 3.0 if clip == 'Death' else 2.35
+c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(c); s.camera = c; c.data.type = 'ORTHO'; c.data.ortho_scale = 3.0 if clip in ('Attack', 'Death', 'GetUp') else 2.35
 az, el = (math.radians(float(x)) for x in view.split(',')); d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
 c.location = Vector((0, 0, .62)) + d * 8; c.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
 end = info['frames'][1] - (1 if info['loop'] else 0); os.makedirs(out, exist_ok=True)
