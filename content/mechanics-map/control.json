@@ -734,8 +734,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "Block is enough for the first match."
+        "state": "partial",
+        "note": "T276: the Block only (WarFormation). Those who fight by hand in front, the strongest first, shooters behind, casters, siege and builders last, riders on the wings, fliers in a block of their own; it faces a move of 5 cells or more in 8 directions and keeps its facing after a shorter one. The other seven shapes, choosing one and turning by hand are not done."
       }
     },
     {
