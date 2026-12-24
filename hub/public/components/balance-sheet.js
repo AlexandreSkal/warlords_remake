@@ -87,6 +87,8 @@ export function balanceSheetPanel(race, unitId) {
         el('p', {}, 'Damage type: ', attributeLink(attributes, damageAttribute(document.damageType), document.damageType),
           document.reference ? ' · WBC2 ' + document.reference : '',
           document.tags?.length ? ' · Tags: ' + document.tags.join(', ') : ''),
+        document.attributes ? el('div', {}, el('h3', {}, 'Attributes'), pairs(Object.entries(document.attributes)
+          .map(([key, value]) => [attributeLink(attributes, key, key.toUpperCase()), value]))) : null,
         el('h3', {}, 'Stats'), pairs(stats),
         armor.length ? el('div', {}, el('h3', {}, 'Armor'), pairs(armor)) : null,
         el('p', {}, 'Cost: ' + (cost.join(', ') || 'free')),

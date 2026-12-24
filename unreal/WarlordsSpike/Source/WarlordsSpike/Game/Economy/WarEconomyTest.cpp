@@ -243,6 +243,17 @@ bool FWarConvertTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarConvertSkillTest, "Economy.ConvertSkill")
+bool FWarConvertSkillTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	TestEqual(TEXT("a Dwarf, Conversion 11"), Test.Economy->ConvertSeconds(*Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f)), 32.f);
+	UWarUnit* Undead = Test.Unit(TEXT("undead-hero"), 2, 6000.f, 0.f);
+	TestEqual(TEXT("an Undead, Conversion 8"), Test.Economy->ConvertSeconds(*Undead), 39.f);
+	TestEqual(TEXT("and Command 8"), Test.Economy->Reach(*Undead), 8.f * War::Cell);
+	return true;
+}
+
 WAR_TEST(FWarConvertStopTest, "Economy.ConvertStops")
 bool FWarConvertStopTest::RunTest(const FString&)
 {

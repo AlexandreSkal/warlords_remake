@@ -79,6 +79,7 @@ private:
 		double DreadUntil = 0.0;
 		double SafeUntil = 0.0;
 		double MoraleUntil = 0.0;
+		int32 MoraleSkill = 0;        // of the hero who gave it; it outlives him
 		float Rest = 0.f;             // part of the next hit recovered
 		float Mana = 0.f;
 		float Pace = 0.f, Slope = 1.f, Group = 1.f; // set on the unit
@@ -89,6 +90,7 @@ private:
 	{
 		TWeakObjectPtr<UWarBody> Hero;
 		FName Race;
+		float RestSeconds = 0.f;      // for one hit of his army, by his Health
 		bool IsThere() const;
 	};
 	/** What the researches of a side add to a type; Count of them are known. */

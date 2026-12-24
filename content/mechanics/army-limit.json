@@ -20,12 +20,6 @@
       "description": "The limit never passes this."
     },
     {
-      "id": "hero-command",
-      "type": "integer",
-      "default": 10,
-      "description": "Command of a hero whose sheet does not say it."
-    },
-    {
       "id": "command-bend",
       "type": "integer",
       "default": 20,

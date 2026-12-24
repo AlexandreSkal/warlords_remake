@@ -322,7 +322,7 @@ float UWarEconomy::Reach(const UWarBody& Converter) const
 {
 	const UWarUnit* Unit = Cast<UWarUnit>(&Converter);
 	const double Cells = !Unit ? Number(ConvertFile, TEXT("citadel-radius"))
-		: Unit->Has(TEXT("hero")) ? FMath::Min(Number(ConvertFile, TEXT("base-command")), Number(ConvertFile, TEXT("most-command")))
+		: Unit->Has(TEXT("hero")) ? FMath::Min(double(Unit->UnitType().Skill(EWarSkill::Command)), Number(ConvertFile, TEXT("most-command")))
 		: Number(ConvertFile, TEXT("general-radius"));
 	return Cells * War::Cell;
 }
@@ -336,14 +336,17 @@ float UWarEconomy::ConvertSeconds(const UWarBody& Converter) const
 	}
 	if (Unit->Has(TEXT("hero")))
 	{
-		return FMath::Min(Table(ConvertFile, TEXT("time-to-convert"), Number(ConvertFile, TEXT("base-conversion"))), Number(ConvertFile, TEXT("longest-time")));
+		return FMath::Min(Table(ConvertFile, TEXT("time-to-convert"), Unit->UnitType().Skill(EWarSkill::Conversion)), Number(ConvertFile, TEXT("longest-time")));
 	}
-	const bool bHeroLives = Match->Bodies().ContainsByPredicate([&](const UWarBody* Body)
+	double Above = 0.0;
+	for (const UWarBody* Body : Match->Bodies())
 	{
 		const UWarUnit* Hero = Cast<UWarUnit>(Body);
-		return Hero && Hero->GetSide() == Converter.GetSide() && Hero->IsAlive() && Hero->Has(TEXT("hero"));
-	});
-	const double Above = bHeroLives ? FMath::Max(Number(ConvertFile, TEXT("base-conversion")) - Number(ConvertFile, TEXT("general-skill-from")), 0.0) : 0.0;
+		if (Hero && Hero->GetSide() == Converter.GetSide() && Hero->IsAlive() && Hero->Has(TEXT("hero")))
+		{
+			Above = FMath::Max(Above, Hero->UnitType().Skill(EWarSkill::Conversion) - Number(ConvertFile, TEXT("general-skill-from")));
+		}
+	}
 	return FMath::Max(Number(ConvertFile, TEXT("general-time")) - Above, Number(ConvertFile, TEXT("general-shortest")));
 }
 
