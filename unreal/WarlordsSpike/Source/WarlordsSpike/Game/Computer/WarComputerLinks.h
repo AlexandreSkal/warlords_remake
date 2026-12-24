@@ -27,6 +27,8 @@ namespace WarLinks
 	/** Empty when the side may put it there and can pay for it. */
 	FString WhyNotPlace(const UWorld& World, const AWarSide& Side, FName Type, const FVector& At);
 	int32 BaseLevel(const UWorld& World, int32 Side);
+	/** Whether a way leads the unit to At; true in a world without a nav mesh. */
+	bool Reaches(const UWarUnit& Unit, const FVector& At);
 	/** False while it is inside a building. */
 	bool IsOnMap(const UWarBody& Body);
 

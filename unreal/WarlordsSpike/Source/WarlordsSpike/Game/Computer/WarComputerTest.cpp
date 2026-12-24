@@ -233,6 +233,38 @@ bool FWarComputerPlaceTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarComputerReachTest, "Computer.Reach")
+bool FWarComputerReachTest::RunTest(const FString&)
+{
+	// Where the first building goes, and then the same with that place inside a closed ring of walls.
+	FVector First = FVector::ZeroVector;
+	for (const bool bRing : {false, true})
+	{
+		FMatchField Test;
+		Test.Building(TEXT("citadel"), 2, Test.Start(2));
+		for (float Out = -900.f; bRing && Out <= 900.f; Out += War::Cell)
+		{
+			for (const float Way : {-900.f, 900.f})
+			{
+				Test.Building(TEXT("wall"), 1, First + FVector(Out, Way, 0.f));
+				Test.Building(TEXT("wall"), 1, First + FVector(Way, Out, 0.f));
+			}
+		}
+		Test.Run(3.f); // the nav mesh
+		Test.Match->Side(2)->bComputer = true;
+		Test.Match->Side(2)->Stock = {200, 200, 200, 200};
+		UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 2, 5000.f, 3000.f);
+		if (!TestTrue(TEXT("a builder is sent"), Test.Until([&] { return Smith->Doing(EWarOrder::Build); }, 10.f) >= 0.f))
+		{
+			return false;
+		}
+		const FVector At = Smith->Now()->Place;
+		TestTrue(TEXT("not to a place without a way"), !bRing || FVector::Dist2D(At, First) > 900.f);
+		First = At;
+	}
+	return true;
+}
+
 WAR_TEST(FWarComputerExitTest, "Computer.Exit")
 bool FWarComputerExitTest::RunTest(const FString&)
 {

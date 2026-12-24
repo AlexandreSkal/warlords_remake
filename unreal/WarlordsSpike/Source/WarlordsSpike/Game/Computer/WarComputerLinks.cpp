@@ -10,6 +10,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "NavigationSystem.h"
 
 void WarLinks::PlaceMine(UWorld& World, EWarResource Kind, int32 Level, const FVector& At)
 {
@@ -45,6 +46,20 @@ FString WarLinks::WhyNotPlace(const UWorld& World, const AWarSide& Side, FName T
 int32 WarLinks::BaseLevel(const UWorld& World, int32 Side)
 {
 	return World.GetSubsystem<UWarBuildings>()->BaseLevel(Side);
+}
+
+bool WarLinks::Reaches(const UWarUnit& Unit, const FVector& At)
+{
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Unit.GetWorld());
+	const ANavigationData* Mesh = Nav ? Nav->GetDefaultNavDataInstance() : nullptr;
+	FNavLocation From, To;
+	const FVector Extent(200.f, 200.f, 1000.f);
+	if (!Mesh || !Nav->ProjectPointToNavigation(Unit.Place(), From, Extent, Mesh))
+	{
+		return true;
+	}
+	return Nav->ProjectPointToNavigation(At, To, Extent, Mesh)
+		&& Nav->TestPathSync(FPathFindingQuery(&Unit, *Mesh, From.Location, To.Location));
 }
 
 bool WarLinks::IsOnMap(const UWarBody& Body)

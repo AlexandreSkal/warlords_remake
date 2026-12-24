@@ -4,6 +4,7 @@
 #include "EngineUtils.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
@@ -108,6 +109,11 @@ void UWarComputer::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 	Match = Collection.InitializeDependency<UWarMatch>();
+	Collection.InitializeDependency<UWarBuildings>()->OnTold.AddWeakLambda(this, [this](int32 Number, const FString& Text)
+	{
+		const AWarSide* Side = Match->Side(Number);
+		UE_CLOG(Side && Side->bComputer, LogWar, Display, TEXT("Computer %d is told: %s"), Number, *Text);
+	});
 	Match->On(EWarPhase::World).AddWeakLambda(this, [this](float) { Step(); });
 }
 
@@ -534,7 +540,8 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 		const float Out = Ring ? (5 + 3 * Ring) * War::Cell : 0.f;
 		const FVector At = WarLinks::Snap(*GetWorld(), Type, Mind.Home + Mind.Ahead.RotateAngleAxis(Turn, FVector::UpVector) * Out);
 		const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Half + Room; };
-		if (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight) || !WarLinks::WhyNotPlace(*GetWorld(), *Now.Side, Type, At).IsEmpty())
+		if (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight) || !WarLinks::WhyNotPlace(*GetWorld(), *Now.Side, Type, At).IsEmpty()
+			|| !WarLinks::Reaches(*Builder, At))
 		{
 			continue;
 		}
