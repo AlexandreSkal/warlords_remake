@@ -176,6 +176,43 @@ bool FWarCombatChoiceTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatSpareTest, "Combat.SparesConverted")
+bool FWarCombatSpareTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarBuilding* Base = Test.Building(TEXT("armory"), 2, 1000.f, 0.f);
+	Test.Order(*Hero, EWarOrder::Convert, Base);
+	Test.Run(0.5f);
+	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 600.f, 600.f);
+	UWarUnit* Bow = Test.Unit(TEXT("dwarf-crossbow"), 1, 600.f, -600.f);
+	Test.Run(8.f);
+	TestTrue(TEXT("the hero converts"), Hero->IsConverting());
+	TestTrue(TEXT("nobody attacks by himself what the hero converts"), Base->Hits == Base->MaxHits && !Test.Combat.Victim(*Axe) && !Test.Combat.Victim(*Bow));
+
+	UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 600.f, 1400.f);
+	Test.Run(1.f);
+	TestTrue(TEXT("but its soldiers they do"), Test.Combat.Victim(*Axe) == Foe);
+	Foe->Hurt(1000000.f, nullptr);
+
+	Test.Order(*Axe, EWarOrder::Attack, Base);
+	TestTrue(TEXT("and an order counts"), Test.Until([&] { return Base->Hits < Base->MaxHits; }, 20.f) > 0.f);
+	Axe->Stop();
+	Test.Run(0.5f);
+	const float Left = Base->Hits;
+	Hero->Stop();
+	TestTrue(TEXT("when he gives up they attack again"), Test.Until([&] { return Base->Hits < Left; }, 20.f) > 0.f);
+
+	// On his way to it, too.
+	Hero->GetOwner()->SetActorLocation(FVector(-3500.f, 0.f, 100.f));
+	Axe->Stop();
+	Bow->Stop();
+	Test.Order(*Hero, EWarOrder::Convert, Base);
+	Test.Run(1.f);
+	TestTrue(TEXT("nor what he walks to"), !Hero->IsConverting() && !Test.Combat.Victim(*Axe) && !Test.Combat.Victim(*Bow));
+	return true;
+}
+
 WAR_TEST(FWarCombatOrdersTest, "Combat.Orders")
 bool FWarCombatOrdersTest::RunTest(const FString&)
 {

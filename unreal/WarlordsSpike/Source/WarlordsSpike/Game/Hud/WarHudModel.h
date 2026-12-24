@@ -81,6 +81,24 @@ struct FWarPanel
 	TOptional<EWarStance> Stance;
 };
 
+/** An order as it is shown on the ground. */
+struct FWarStop
+{
+	EWarOrder Kind = EWarOrder::Move;
+	/** Where its mark goes: the place, or the target. */
+	FVector Place = FVector::ZeroVector;
+	/** Where the unit stands to do it, and goes on from. */
+	FVector Stand = FVector::ZeroVector;
+};
+
+/** The orders of a unit, one after the other; units that go together share one. */
+struct FWarRoute
+{
+	const UWarUnit* Unit = nullptr;
+	int32 Units = 1;
+	TArray<FWarStop> Stops;
+};
+
 /** What the screen shows, worked out from the match without any widget. */
 namespace WarHud
 {
@@ -118,6 +136,9 @@ namespace WarHud
 	/** The name of a unit, building, mine or research. */
 	FString NameOf(FName What);
 	FString NameOf(const UWarBody& Body);
+
+	/** Where units are going, by all their orders; none for the idle. */
+	TArray<FWarRoute> Routes(const UWarMatch& Match, TConstArrayView<UWarUnit*> Units);
 
 	/** The cells of a building turned by quarter Turns, from its middle, in cm. */
 	TArray<FVector2D> Cells(FName Type, int32 Turns);

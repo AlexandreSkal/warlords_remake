@@ -1,5 +1,7 @@
 #include "Game/Hud/WarHudModel.h"
 #include "Game/Hud/WarHudTest.h"
+#include "Game/Economy/WarEconomy.h"
+#include "Game/WarUnit.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -248,6 +250,48 @@ bool FWarHudGridCellsTest::RunTest(const FString&)
 	TestEqual(TEXT("the shape has eleven cells"), Cells.Num(), 11);
 	TestTrue(TEXT("3 rows deep along X, 5 cells wide"), Straight.GetSize().Equals(FVector2D(400.0, 800.0)));
 	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(800.0, 400.0)));
+	return true;
+}
+
+WAR_TEST(FWarHudRoutesTest, "Hud.Routes")
+bool FWarHudRoutesTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	TestTrue(TEXT("the idle go nowhere"), WarHud::Routes(*Test.Match, {Hero}).IsEmpty());
+
+	UWarMine* Mine = Test.World->GetSubsystem<UWarEconomy>()->SpawnMine(EWarResource::Gold, 1, FVector(6000.f, 0.f, 0.f));
+	FWarOrder Go;
+	Go.Place = FVector(1000.f, 0.f, 0.f);
+	Test.Match->Order(1, {Hero}, Go, false);
+	Test.Match->Click(1, {Hero}, Mine, Mine->Place(), true);
+	FWarOrder Stay;
+	Stay.Kind = EWarOrder::Hold;
+	Test.Match->Order(1, {Hero}, Stay, true);
+	TArray<FWarRoute> Found = WarHud::Routes(*Test.Match, {Hero});
+	if (TestTrue(TEXT("a stop for every order"), Found.Num() == 1 && Found[0].Unit == Hero && Found[0].Stops.Num() == 3))
+	{
+		const TArray<FWarStop>& Stops = Found[0].Stops;
+		TestTrue(TEXT("in their order"), Stops[0].Kind == EWarOrder::Move && Stops[1].Kind == EWarOrder::Convert && Stops[2].Kind == EWarOrder::Hold);
+		TestTrue(TEXT("he goes to the place"), Stops[0].Stand.Equals(Hero->Now()->Place, 1.0));
+		TestTrue(TEXT("the mark of a target is on it"), FVector::Dist2D(Stops[1].Place, Mine->Place()) < 1.f);
+		TestTrue(TEXT("he converts from as far as he reaches"), FMath::IsNearlyEqual(Mine->DistanceTo(Stops[1].Stand), 2000.f, 60.f));
+		TestTrue(TEXT("and stays there"), Stops[2].Stand.Equals(Stops[1].Stand, 1.0));
+	}
+
+	// Ten that go together have one way; one that goes elsewhere has its own.
+	TArray<UWarUnit*> Ten;
+	for (int32 Index = 0; Index < 10; ++Index) { Ten.Add(Test.Unit(TEXT("dwarf-infantry"), 1, -3000.f + Index % 5 * 150.f, Index / 5 * 150.f)); }
+	Go.Place = FVector(-3000.f, 4000.f, 0.f);
+	Test.Match->Order(1, Ten, Go, false);
+	Go.Place = FVector(0.f, 4000.f, 0.f);
+	Test.Match->Order(1, Ten, Go, true);
+	Found = WarHud::Routes(*Test.Match, Ten);
+	TestTrue(TEXT("a group shares a way"), Found.Num() == 1 && Found[0].Units == 10 && Found[0].Stops.Num() == 2);
+	Go.Place = FVector(-8000.f, 4000.f, 0.f);
+	Test.Match->Order(1, {Ten[3]}, Go, false);
+	Found = WarHud::Routes(*Test.Match, Ten);
+	TestTrue(TEXT("who goes elsewhere does not"), Found.Num() == 2);
 	return true;
 }
 

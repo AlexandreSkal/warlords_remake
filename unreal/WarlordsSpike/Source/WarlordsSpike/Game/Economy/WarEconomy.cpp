@@ -376,6 +376,27 @@ TArray<UWarBody*> UWarEconomy::InReach(const UWarBody& Converter) const
 	return Nearest;
 }
 
+bool UWarEconomy::IsBeingTaken(const UWarBody& Body, int32 Side) const
+{
+	if (Body.GetSide() == Side || !Body.CanBeConverted())
+	{
+		return false;
+	}
+	for (const UWarBody* Each : Match->Bodies())
+	{
+		if (!IsValid(Each) || Each->GetSide() != Side || !Each->IsAlive())
+		{
+			continue;
+		}
+		const UWarUnit* Unit = Cast<UWarUnit>(Each);
+		if ((Unit && Unit->Doing(EWarOrder::Convert) && Unit->Now()->Target == &Body) || (Each->IsConverting() && InReach(*Each).Contains(&Body)))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 bool UWarEconomy::Advance(UWarBody& Converter, float Seconds)
 {
 	Converter.Converting += Seconds / FMath::Max(ConvertSeconds(Converter), 1.f);

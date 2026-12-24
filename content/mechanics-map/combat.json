@@ -301,7 +301,7 @@
       "name": "Range",
       "group": "Range and siege",
       "origin": "wbc2",
-      "decision": "same",
+      "decision": "open",
       "wbc2": {
         "rule": "Distance is counted in cells to the nearest cell of the target, a diagonal counting as one. A unit may strike at up to its range plus 1 cell, and melee is range 0, so it must stand in the next cell. A unit too far away walks closer first. Sight does not limit the shot: any target its side sees will do.",
         "source": "0x5156d0, 0x516630, 0x527a10",
@@ -315,6 +315,10 @@
       "unreal": {
         "state": "partial",
         "note": "Cells became centimetres from edge to edge; melee reaches 80 cm. Sight does not count until there is a fog of war."
+      },
+      "question": {
+        "text": "The Tower and the Crossbow seem to reach too far (owner, 2026-12-24). Their values are those of WBC2: Tower 12, Crossbow 10. What differs is the view: WBC2 shows 32 cells across a 1024-pixel screen and ours 17.5 at the starting zoom (35 m), so a Crossbow covers 63% of the width instead of 34%, a Tower 74% instead of 41%. How far should they shoot?",
+        "recommendation": "Keep the values and make a cell of range 1.4 m instead of 2 m for everything that shoots: Crossbow 15.4 m instead of 22, Tower 18.2 m instead of 26. One number, and who outranges whom stays the same."
       }
     },
     {

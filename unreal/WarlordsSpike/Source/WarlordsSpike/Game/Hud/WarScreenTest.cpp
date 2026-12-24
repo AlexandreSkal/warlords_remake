@@ -205,6 +205,17 @@ bool FWarScreenOrdersTest::RunTest(const FString&)
 	Mine->GetOwner()->SetActorLocation(FVector(300.f, 0.f, 50.f));
 	Screen.PressKey(EKeys::C, true);
 	TestTrue(TEXT("Ctrl+C converts"), Doing(EWarOrder::Convert));
+	Screen.Order(EWarOrder::Move, nullptr, There, false);
+	Screen.PressKey(EKeys::C, true, true);
+	Screen.PressKey(EKeys::Z, false, true);
+	TestTrue(TEXT("with Shift they wait their turn"), Doing(EWarOrder::Move) && Hero->Queue().Num() == 3
+		&& Hero->Queue()[1].Kind == EWarOrder::Convert && Hero->Queue()[2].Kind == EWarOrder::Hold);
+	Test.Player->Select({Lord});
+	Screen.Order(EWarOrder::Move, nullptr, There, false);
+	Screen.PressKey(EKeys::S);
+	Screen.PressKey(EKeys::D, false, true);
+	TestTrue(TEXT("a spell too"), Lord->Doing(EWarOrder::Move) && Lord->Queue().Num() == 2 && Lord->Queue()[1].Kind == EWarOrder::Cast);
+	Test.Player->Select({Hero});
 	TestFalse(TEXT("a hero does not build"), Screen.PressKey(EKeys::B));
 	TestTrue(TEXT("so nothing opens"), Screen.Dialog() == EWarDialog::None);
 	return true;
