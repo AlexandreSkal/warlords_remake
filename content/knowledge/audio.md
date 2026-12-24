@@ -67,7 +67,9 @@ with Qwen3-TTS VoiceDesign (Apache-2.0), on this PC, at no cost. Lines, tone and
 `content/voice/<race>/<unit>.json`; how to run it is in
 `art/pipeline/voice/README.md`. One voice is fixed first and
 every line is said with it; a first round without that was refused. The WBC2
-recordings are only measured, never given to the model: the voice is ours and does not copy the actor's. The words are still WBC2's and
+recordings are only measured, never given to the model: the voice is ours and does not copy the actor's.
+That was refused too, as too human and flat, so the third round starts from the acting of
+the WBC2 recordings, for development only (see the README). The words are still WBC2's and
 must be rewritten before a release.
 
 ## Lessons from reference games
