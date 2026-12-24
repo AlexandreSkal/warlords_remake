@@ -10,7 +10,7 @@ import {
 import { flowPanel } from '../components/flow-panel.js';
 import { loadRuns, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
-import { comparisonUrl, kindOf, slotName } from '../art-compare.js';
+import { comparisonUrl, kindOf, slotName, versionName } from '../art-compare.js';
 import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
@@ -92,7 +92,7 @@ function cardFor(key) {
   const entries = [{ key, prefix: '', group: own, title: '' }, ...members].flatMap(member => {
     const slot = art.slots[member.key] ?? emptySlot;
     return [...slot.versions].reverse().map(version => ({
-      key: member.key, slot, version, group: member.group, id: member.prefix + version.id, title: member.title + version.id,
+      key: member.key, slot, version, group: member.group, id: member.prefix + version.id, title: member.title + versionName(version),
       latest: version === slot.versions.at(-1),
     }));
   });
@@ -140,7 +140,7 @@ function uploadForm(key, slot, version, errorBox) {
   const form = el('form', { 'aria-label': 'Upload a new version of ' + key, class: 'art-upload' },
     fileField(prefix + '-file'), noteField(prefix + '-note'),
     append ? el('div', { class: 'art-check' }, append,
-      el('label', { for: prefix + '-append' }, ' Add to ' + latest.id + ' instead of a new version')) : null,
+      el('label', { for: prefix + '-append' }, ' Add to ' + versionName(latest) + ' instead of a new version')) : null,
     el('button', { type: 'submit' }, 'Upload'));
   form.addEventListener('submit', event => {
     event.preventDefault();

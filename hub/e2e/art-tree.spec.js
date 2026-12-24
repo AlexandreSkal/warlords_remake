@@ -26,10 +26,10 @@ test('the genealogy joins options, refined concept and parts, left to right', as
   await expect(cards(page)).toHaveCount(6);
   await expect(lines(page)).toHaveCount(3);
   const left = async name => (await choose(page, name).boundingBox()).x;
-  expect(await left('concept option-a v001')).toBeLessThan(await left('concept character v002'));
-  expect(await left('concept character v002')).toBeLessThan(await left('concept axe v001'));
-  expect(await left('concept axe v001')).toBeLessThan(await left('model axe v001'));
-  await expect(choose(page, 'model axe v001')).toContainText('3D model');
+  expect(await left('concept option-a VA01')).toBeLessThan(await left('concept character VA03'));
+  expect(await left('concept character VA03')).toBeLessThan(await left('concept axe VA01'));
+  expect(await left('concept axe VA01')).toBeLessThan(await left('model axe VA01'));
+  await expect(choose(page, 'model axe VA01')).toContainText('3D model');
   await expect(choose(page, 'animation walk v001, In review, origin unknown')).toBeVisible();
   // Everything is inside the frame when it opens.
   const frame = await tree(page).boundingBox();
@@ -46,18 +46,18 @@ test('the genealogy joins options, refined concept and parts, left to right', as
 test('choosing a card lights its lineage and shows where it came from', async ({ page }) => {
   await family(page, 'fletcher');
   await expect(chosen(page).getByText('Choose a card to see it')).toBeVisible();
-  await choose(page, 'concept axe v001').click();
+  await choose(page, 'concept axe VA01').click();
   await expect(tree(page).locator('.tree-card.tree-lit')).toHaveCount(4);
   await expect(tree(page).locator('.tree-line.tree-lit')).toHaveCount(3);
-  await expect(chosen(page).getByRole('heading', { name: 'concept/axe v001' })).toBeVisible();
-  await expect(chosen(page).getByRole('img', { name: 'axe v001' })).toBeVisible();
+  await expect(chosen(page).getByRole('heading', { name: 'concept/axe VA01' })).toBeVisible();
+  await expect(chosen(page).getByRole('img', { name: 'axe VA01' })).toBeVisible();
   await expect(chosen(page).getByText('Made from:')).toBeVisible();
   await expect(chosen(page).getByText('null')).toHaveCount(0);
-  await chosen(page).getByRole('button', { name: 'model/axe v001' }).click();
-  await expect(chosen(page).getByRole('heading', { name: 'model/axe v001' })).toBeVisible();
+  await chosen(page).getByRole('button', { name: 'model/axe VA01' }).click();
+  await expect(chosen(page).getByRole('heading', { name: 'model/axe VA01' })).toBeVisible();
   await expect(page).toHaveURL(/tree\?at=model\/axe@v001$/);
   await page.reload();
-  await expect(chosen(page).getByRole('heading', { name: 'model/axe v001' })).toBeVisible();
+  await expect(chosen(page).getByRole('heading', { name: 'model/axe VA01' })).toBeVisible();
   await page.getByRole('button', { name: 'Fit', exact: true }).click();
   await choose(page, 'animation walk v001').click();
   await expect(chosen(page).getByText('Origin unknown: nothing was recorded.')).toBeVisible();
@@ -67,7 +67,7 @@ test('older versions open for one slot or for all', async ({ page }) => {
   await family(page, 'tanner');
   await tree(page).getByRole('button', { name: 'Show all versions of concept/character' }).click();
   await expect(cards(page)).toHaveCount(7);
-  await expect(choose(page, 'concept character v001')).toBeVisible();
+  await expect(choose(page, 'concept character VA02')).toBeVisible();
   await tree(page).getByRole('button', { name: 'Show only the latest version of concept/character' }).click();
   await expect(cards(page)).toHaveCount(6);
   await page.getByLabel('Show all versions', { exact: true }).check();
@@ -76,33 +76,33 @@ test('older versions open for one slot or for all', async ({ page }) => {
 
 test('the owner approves, sends back and deletes from the genealogy', async ({ page }) => {
   await family(page, 'potter');
-  await choose(page, 'concept axe v001').click();
-  await chosen(page).getByRole('button', { name: 'Approve v001' }).click();
-  await expect(choose(page, 'concept axe v001, Approved')).toBeVisible();
-  await expect(choose(page, 'concept character v002, Used')).toBeVisible();
-  await expect(choose(page, 'concept option-a v001, Used')).toBeVisible();
-  await expect(choose(page, 'concept option-b v001, In review')).toBeVisible();
-  await expect(chosen(page).getByRole('button', { name: 'Approve v001' })).toHaveCount(0);
+  await choose(page, 'concept axe VA01').click();
+  await chosen(page).getByRole('button', { name: 'Approve VA01' }).click();
+  await expect(choose(page, 'concept axe VA01, Approved')).toBeVisible();
+  await expect(choose(page, 'concept character VA03, Used')).toBeVisible();
+  await expect(choose(page, 'concept option-a VA01, Used')).toBeVisible();
+  await expect(choose(page, 'concept option-b VB01, In review')).toBeVisible();
+  await expect(chosen(page).getByRole('button', { name: 'Approve VA01' })).toHaveCount(0);
 
   await chosen(page).getByRole('button', { name: 'Request new version' }).click();
   await chosen(page).getByLabel('What should change?').fill('Longer haft');
   await chosen(page).getByRole('button', { name: 'Send request' }).click();
   await expect(chosen(page).getByText('Requested: Longer haft')).toBeVisible();
   await chosen(page).getByRole('button', { name: 'Details' }).click();
-  await expect(page.getByRole('dialog', { name: 'Details of concept/axe v001' }).getByText('Longer haft · open')).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Details of concept/axe VA01' }).getByText('Longer haft · open')).toBeVisible();
   await page.keyboard.press('Escape');
 
   page.on('dialog', dialog => void dialog.accept());
-  await chosen(page).getByRole('button', { name: 'Delete v001' }).click();
+  await chosen(page).getByRole('button', { name: 'Delete VA01' }).click();
   await expect(cards(page)).toHaveCount(5);
   // The model keeps its origin through the deleted concept.
-  await choose(page, 'model axe v001').click();
-  await expect(chosen(page).getByRole('button', { name: 'concept/character v002' })).toBeVisible();
+  await choose(page, 'model axe VA01').click();
+  await expect(chosen(page).getByRole('button', { name: 'concept/character VA03' })).toBeVisible();
 });
 
 test('the canvas moves by dragging, zooms by wheel and buttons, and works by keyboard', async ({ page }) => {
   await family(page, 'mercer');
-  const card = choose(page, 'concept axe v001');
+  const card = choose(page, 'concept axe VA01');
   const before = await card.boundingBox();
   // A drag that starts on a card moves the canvas and does not choose it.
   await page.mouse.move(before.x + 20, before.y + 20);

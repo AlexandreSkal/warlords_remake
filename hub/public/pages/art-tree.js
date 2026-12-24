@@ -1,10 +1,10 @@
 // The genealogy canvas: which version came from which, for one unit (T148).
-import { slotName } from '../art-compare.js';
+import { slotName, versionName } from '../art-compare.js';
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { buildTree, layoutTree, lineage, refOf } from '../art-tree.js';
 import {
-  approve, artUrl, confirmTrash, deleteArt, loadArt, pictureAttrs, requestForm, requestVersion, treeUrl, versionMedia, videoAttrs,
+  approve, artUrl, confirmTrash, deleteArt, loadArt, pictureAttrs, refName, requestForm, requestVersion, treeUrl, versionMedia, videoAttrs,
 } from '../art-data.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
@@ -38,7 +38,7 @@ function thumbnail({ key, stage, version }) {
 }
 
 function treeCard(node, place) {
-  const title = slotName(node.key, node.slot) + ' ' + node.version.id;
+  const title = slotName(node.key, node.slot) + ' ' + versionName(node.version);
   const choose = el('button', { type: 'button', class: 'tree-choose', 'data-ref': node.ref, 'aria-pressed': 'false',
     'aria-label': node.stage + ' ' + title + ', ' + stateLabels[node.state] + (node.unknown ? ', origin unknown' : ''),
     click: () => select(node.ref) },
@@ -195,7 +195,7 @@ async function act(task, errorBox) {
 
 function relatives(label, refs) {
   return refs.length ? el('p', { class: 'tree-relatives' }, label + ': ', refs.map(ref =>
-    button(ref.replace('@', ' '), () => { select(ref); centre(ref); }, { class: 'quiet' }))) : null;
+    button(refName(art, ref), () => { select(ref); centre(ref); }, { class: 'quiet' }))) : null;
 }
 
 function drawDetails() {
@@ -210,22 +210,22 @@ function drawDetails() {
   const canApprove = state !== 'approved' && state !== 'failed';
   // el() drops the parts that do not apply; replaceChildren would print them.
   ui.details.replaceChildren(el('div', {},
-    el('div', { class: 'section-heading' }, el('h2', {}, key + ' ' + version.id),
+    el('div', { class: 'section-heading' }, el('h2', {}, key + ' ' + versionName(version)),
       el('span', { class: 'status-badge tree-badge-' + state }, stateLabels[state])),
-    versionMedia(art, key, version, node.name + ' ' + version.id), versionSummary(version),
+    versionMedia(art, key, version, node.name + ' ' + versionName(version)), versionSummary(version),
     relatives('Made from', tree.edges.filter(edge => edge.to === node.ref).map(edge => edge.from))
       ?? el('p', { class: 'tree-relatives' }, node.unknown ? 'Origin unknown: nothing was recorded.' : 'Starts here.'),
     relatives('Used in', tree.edges.filter(edge => edge.from === node.ref).map(edge => edge.to)),
     openRequests(key, slot),
     el('div', { class: 'actions' },
-      canApprove ? button('Approve ' + version.id, () => act(() => approve(art, key, version.id), errorBox)) : null,
+      canApprove ? button('Approve ' + versionName(version), () => act(() => approve(art, key, version.id), errorBox)) : null,
       detailsButton(art, key, slot, version),
       button('Request new version', () => {
         request.hidden = !request.hidden;
         if (!request.hidden) request.querySelector('textarea').focus();
       }, { class: 'quiet' }),
-      button('Delete ' + version.id, () => {
-        if (confirmTrash('Delete ' + key + ' ' + version.id + '?')) void act(() => deleteArt(art, key, version.id), errorBox);
+      button('Delete ' + versionName(version), () => {
+        if (confirmTrash('Delete ' + key + ' ' + versionName(version) + '?')) void act(() => deleteArt(art, key, version.id), errorBox);
       }, { class: 'quiet danger' })),
     request, errorBox));
 }

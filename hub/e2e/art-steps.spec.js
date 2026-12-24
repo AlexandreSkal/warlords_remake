@@ -107,7 +107,7 @@ test('a building has its own steps and no rig, and its named options show their 
   await page.getByRole('button', { name: 'Open all' }).click();
   const card = page.getByRole('article', { name: 'concept/character' });
   await expect(card.getByLabel('Version', { exact: true }).locator('option'))
-    .toHaveText(['B · Pedreira · v001 · Latest', 'A · Barro e Ferro · v001 · In review']);
+    .toHaveText(['B · Pedreira · VB01 · Latest', 'A · Barro e Ferro · VA01 · In review']);
   await expect(page.getByRole('article', { name: 'concept/stage-1' }).getByRole('heading', { name: 'Foundation' })).toBeVisible();
   await expect(page.getByRole('article', { name: 'views/stage-1' })).toContainText('Not made yet.');
   await card.getByRole('button', { name: 'Compare' }).click();

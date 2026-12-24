@@ -90,6 +90,6 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
     '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
     '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',
     '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
-    '- Finish with a short summary in Portuguese: what to look at and what to decide.',
+    '- Finish with a short summary in Portuguese: what to look at and what to decide. Name each version by its code, like VA02 (`node hub/server/art-cli.js codes ' + art.race + ' ' + art.unit + '`).',
   ].filter((line, index, all) => line || all[index - 1]).join('\n');
 }
