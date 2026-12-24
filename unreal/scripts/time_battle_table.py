@@ -46,7 +46,7 @@ def worst(values):
 
 print(f"\n{side} a side ({2 * int(side)} units)")
 print(f"{'part':8} {'units':>5} {'frame':>12} {'game':>12} {'render':>12} {'gpu':>12} {'draws':>6} {'tris M':>7}")
-for part in ("empty", "meet", "fight", "still"):
+for part in ("empty", "meet", "fight", "march", "still"):
     if part not in marks or part + "-end" not in marks:
         continue
     cut = frames[marks[part][0]:marks[part + "-end"][0]]
@@ -62,12 +62,14 @@ for part in ("empty", "meet", "fight", "still"):
     asleep = f"  asleep {mean(column('WarUnits/Asleep', cut)):.0f} of {mean(column('WarUnits/All', cut)):.0f}" if "WarUnits/Asleep" in names else ""
     print(f"{part:8} {marks[part + '-end'][1]:5d} {cells[0]:>12} {cells[1]:>12} {cells[2]:>12} {cells[3]:>12} {draws:6.0f} {tris:7.2f}{asleep}")
 
-if "fight" in marks and "fight-end" in marks:
-    cut = frames[marks["fight"][0]:marks["fight-end"][0]]
+for busy in ("fight", "march"):
+    if busy not in marks or busy + "-end" not in marks:
+        continue
+    cut = frames[marks[busy][0]:marks[busy + "-end"][0]]
     for thread in ("GameThread", "RenderThread"):
         costs = sorted(((mean(column(n, cut)), n.split("/")[-1]) for n in names if n.startswith(f"Exclusive/{thread}/") and n != WAIT), reverse=True)
-        print(f"  {thread} in the fight, ms: " + ", ".join(f"{name} {value:.2f}" for value, name in costs[:8] if value >= 0.05))
+        print(f"  {thread} in the {busy}, ms: " + ", ".join(f"{name} {value:.2f}" for value, name in costs[:8] if value >= 0.05))
     # Our own systems (WAR_TIME in the code); Step holds the phases that follow it.
     ours = sorted(((mean(column(n, cut)), max(column(n, cut)), n.split("/")[-1]) for n in names if n.startswith("War/")), reverse=True)
     if ours:
-        print("  ours in the fight, ms mean (worst frame): " + ", ".join(f"{name} {value:.2f} ({top:.1f})" for value, top, name in ours))
+        print(f"  ours in the {busy}, ms mean (worst frame): " + ", ".join(f"{name} {value:.2f} ({top:.1f})" for value, top, name in ours))

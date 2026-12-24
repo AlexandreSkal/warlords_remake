@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|death|fireball|stone|breath> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|bolts|fireball|stone|breath> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Combat/WarMissiles.h"
@@ -72,7 +72,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|death|fireball|stone|breath> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|stone|breath> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -99,6 +99,52 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		Scene.Group(Infantry, 2, 200.f, 0.f, 180.f, 5, 2);
 		for (UWarBody* Body : Match->Bodies()) { Body->Hits = FMath::Min(Body->Hits, 28.f); } // or it lasts a minute
 		Match->Begin();
+	}
+	else if (Args[0] == TEXT("colours"))
+	{
+		// Red, black and green, each as its unit bleeds; those without a model are plain figures.
+		const FName Types[] = {Infantry, TEXT("quasit"), TEXT("spider")};
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			const TWeakObjectPtr<UWarBody> Victim(Scene.Unit(Types[Index], 2, 0.f, (Index - 1) * 280.f, 180.f));
+			Scene.Later(1.f, [=] { if (Victim.IsValid()) { Victim->Hurt(100000.f, nullptr); } });
+		}
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("arrows"))
+	{
+		// No unit of ours shoots arrows yet: the Crossbows stand in, the volley is staged.
+		static FWarMissileKind Arrow;
+		Arrow.Id = TEXT("arrow");
+		Arrow.Speed = 8000.f; // 40 cells a second, content/mechanics/missile-flight.json
+		Arrow.Arc = 0.12f;
+		Scene.Group(TEXT("dwarf-crossbow"), 1, -900.f, 0.f, 0.f, 8, 2);
+		Scene.Group(Infantry, 2, 700.f, 0.f, 180.f, 6, 3);
+		for (UWarBody* Body : Match->Bodies())
+		{
+			if (UWarUnit* Unit = Cast<UWarUnit>(Body)) { Unit->Stance = EWarStance::StandGround; }
+		}
+		Match->Begin();
+		for (int32 Index = 0; Index < 64; ++Index)
+		{
+			const FVector From = Scene.Ground(-770.f - (Index % 2) * 130.f, (Index / 2 % 8 - 3.5f) * 130.f) + FVector(0.f, 0.f, 110.f);
+			const FVector To = Scene.Ground(FMath::FRandRange(650.f, 1000.f), FMath::FRandRange(-380.f, 380.f));
+			Scene.Later(0.6f + Index / 16 * 1.4f + FMath::FRand() * 0.35f, [=] { Scene.Throw(Arrow, From, To); });
+		}
+	}
+	else if (Args[0] == TEXT("bolts"))
+	{
+		// A real fight: Crossbows against Infantry, by the rules.
+		Scene.Group(TEXT("dwarf-crossbow"), 1, -800.f, 0.f, 0.f, 8, 2);
+		Scene.Group(Infantry, 2, 750.f, 0.f, 180.f, 7, 2);
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("field"))
+	{
+		// As many dead as may lie at once, to time what they cost.
+		Scene.Group(Infantry, 2, -650.f, 0.f, 180.f, 20, 10);
+		Match->Begin();
+		Scene.Later(1.f, [=] { for (UWarBody* Body : TArray<TObjectPtr<UWarBody>>(Match->Bodies())) { if (Body->GetSide() == 2) { Body->Hurt(100000.f, nullptr); } } });
 	}
 	else if (Args[0] == TEXT("death"))
 	{

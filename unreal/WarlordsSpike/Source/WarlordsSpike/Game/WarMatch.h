@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/WarFormation.h"
 #include "Game/WarTypes.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "WarMatch.generated.h"
@@ -128,8 +129,3 @@ private:
 	bool bRunning = false;
 };
 
-namespace WarFormation
-{
-	/** Places for Count units around Centre in rows across the way From -> Centre, nearest rows first. */
-	WARLORDSSPIKE_API TArray<FVector> Spread(int32 Count, const FVector& From, const FVector& Centre, float Spacing);
-}

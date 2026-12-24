@@ -5,28 +5,33 @@
   "questions": {
     "blood-level": {
       "ask": "How much blood?",
-      "now": "\"Some\": a small burst on a hit, a stain under who dies. The game already has none, some and much; both films are under Blood.",
-      "recommend": "Keep \"some\" as the default and give the player the three choices in the options. It suits a dark look like War for Westeros and still allows a lower age rating."
+      "now": "The player chooses none, some or much in the pause menu.",
+      "recommend": "Keep \"some\" as the default and give the player the three choices in the options. It suits a dark look like War for Westeros and still allows a lower age rating.",
+      "decided": "\"Some\" is the default, and the player chooses none, some or much in the pause menu (owner, 2026-12-24). Made; the choice is kept for the next match."
     },
     "bodies": {
       "ask": "How long do the dead stay?",
-      "now": "The body leaves after about 6 seconds; its stain stays 90 seconds and fades.",
-      "recommend": "Bodies for 30 seconds, with a limit on how many, so a battlefield looks like one. The cost must be measured first."
+      "now": "30 seconds.",
+      "recommend": "Bodies for 30 seconds, with a limit on how many, so a battlefield looks like one. The cost must be measured first.",
+      "decided": "30 seconds, at most 200 at a time; the oldest leaves first (owner, 2026-12-24). Made. 200 bodies on the field show no cost that we could measure."
     },
     "pieces": {
       "ask": "Do bodies come apart?",
       "now": "No.",
-      "recommend": "Not for now. Every unit would need cut models. A different death for fire and for heavy blows gives more for less work."
+      "recommend": "Not for now. Every unit would need cut models. A different death for fire and for heavy blows gives more for less work.",
+      "decided": "No (owner, 2026-12-24). A different death for fire and heavy blows may come later."
     },
     "blood-colour": {
       "ask": "Does every race bleed red?",
-      "now": "Red for all. Undead, elementals, golems, ghosts, siege weapons and ships do not bleed.",
-      "recommend": "Black for Daemons and dark green for insects and spiders; red for the rest."
+      "now": "Black for Daemons, green for spiders, red for the rest.",
+      "recommend": "Black for Daemons and dark green for insects and spiders; red for the rest.",
+      "decided": "Black for Daemons, green for spiders, red for the rest (owner, 2026-12-24). Made."
     },
     "next": {
       "ask": "Which effects come next?",
-      "now": "Blood, death, fireball, thrown stone and fire breath are made.",
-      "recommend": "Arrow trails, then buildings that burn and fall, then one spell of each school."
+      "now": "Arrow trails are made.",
+      "recommend": "Arrow trails, then buildings that burn and fall, then one spell of each school.",
+      "decided": "Arrow trails, then buildings that burn and fall, then one spell of each school (owner, 2026-12-24). The trails are made."
     }
   },
   "effects": {
@@ -37,7 +42,8 @@
       "ours": [
         "Each hit throws a few drops; each death leaves a stain that spreads, darkens and fades after 90 seconds.",
         "The stain follows the ground and takes its light, so grass still looks like grass.",
-        "At most 400 stains; the oldest leaves first."
+        "At most 400 stains; the oldest leaves first.",
+        "Daemons bleed black and spiders green."
       ],
       "clips": [
         {
@@ -47,6 +53,10 @@
         {
           "file": "blood-much",
           "label": "Much blood"
+        },
+        {
+          "file": "colours",
+          "label": "Three colours: red, black (Quasit) and green (Spider), those two still without a model"
         }
       ],
       "games": {
@@ -134,12 +144,23 @@
     },
     "arrows": {
       "name": "Arrow trails",
-      "state": "idea",
+      "state": "made",
       "tells": "Where the shots come from and how many.",
       "ours": [
-        "Not made. A thin pale line behind each arrow, gone in a moment."
+        "A thin pale line behind each arrow and bolt, some ten metres long, gone a moment after it lands.",
+        "It costs the same however many frames it flies: the graphics card draws the whole flight.",
+        "No unit of ours shoots arrows yet, only bolts; the film with arrows is staged, the one with bolts is a real fight."
       ],
-      "clips": [],
+      "clips": [
+        {
+          "file": "bolts",
+          "label": "Crossbows against Infantry, a real fight"
+        },
+        {
+          "file": "arrows",
+          "label": "Volleys of arrows, staged"
+        }
+      ],
       "games": {
         "aoe4": "Thin trails behind arrows, easy to read from far.",
         "westeros": "Thin pale trails."

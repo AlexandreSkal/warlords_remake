@@ -37,6 +37,14 @@ test('a decision takes a comment that leads back to the page', async ({ page }) 
   await expect(page.locator('main a[href="/game/effects#questions.blood-level"]')).toBeVisible();
 });
 
+test('what the owner decided leaves the open list', async ({ page }) => {
+  await page.goto('/game/effects');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['To decide', 'Effects of our game', 'Decided', 'What the other games do']);
+  const bodies = page.getByRole('region', { name: 'How long do the dead stay?' });
+  await expect(bodies).toContainText('Decided: 30 seconds, at most 200');
+  await expect(bodies).not.toContainText('Suggestion');
+});
+
 test('films are served in parts and nothing else is reachable', async ({ request }) => {
   const part = await request.get('/effects-media/blood.mp4', { headers: { Range: 'bytes=0-9' } });
   expect(part.status()).toBe(206);

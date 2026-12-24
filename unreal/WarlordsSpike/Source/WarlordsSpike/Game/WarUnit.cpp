@@ -13,13 +13,15 @@
 #include "NavigationSystem.h"
 #include "Net/UnrealNetwork.h"
 #include "RTSUnitClips.h"
+#include "RTSUnitMovement.h"
+#include "TimerManager.h"
 
 namespace
 {
 	constexpr float AskAgain = 0.25f;    // seconds between two paths of one unit
 	constexpr float OffMesh = 40.f;      // cm from the nav mesh from where no path is found
 	constexpr float GoalMoved = 50.f;    // cm after which a moving goal needs a new path
-	constexpr float LieSeconds = 6.f;    // the dead stay this long
+	constexpr float LieSeconds = 6.f;    // the dead stay in the match this long; UWarEffects keeps their figures longer
 }
 
 void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -154,6 +156,10 @@ void UWarUnit::Halt()
 	bWalking = false;
 	if (ACharacter* Body = Character())
 	{
+		if (URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>())
+		{
+			Army->Stop(*Body);
+		}
 		if (AController* Controller = Body->GetController())
 		{
 			Controller->StopMovement();
@@ -179,7 +185,10 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		return EWarWalk::Blocked;
 	}
 	const double Time = GetWorld()->GetTimeSeconds();
-	const bool bStopped = Controller->GetMoveStatus() == EPathFollowingStatus::Idle;
+	// On a nav mesh its steps are taken by URTSUnitMovement: the mesh leaves out what cannot be walked through.
+	// Without one the engine walks it, against the walls it meets.
+	URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
+	const bool bStopped = !(Army && Army->IsWalking(*Body)) && Controller->GetMoveStatus() == EPathFollowingStatus::Idle;
 	const bool bMayAsk = AskedAt < 0.0 || Time - AskedAt >= AskAgain;
 	if (bMayAsk && (!bWalking || bStopped || FVector::Dist2D(Goal, To) > GoalMoved))
 	{
@@ -203,7 +212,10 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		}
 		Goal = To;
 		AskedAt = Time;
-		bWalking = Controller->MoveToLocation(To, FMath::Max(Within * 0.5f, 5.f), false, bPaths, bPaths, true, nullptr, true) != EPathFollowingRequestResult::Failed;
+		const float Accepted = FMath::Max(Within * 0.5f, 5.f);
+		const ERTSWalk Own = Army && bPaths ? Army->Walk(*Body, To, Accepted, true) : ERTSWalk::NotOurs;
+		bWalking = Own == ERTSWalk::Walking
+			|| (Own == ERTSWalk::NotOurs && Controller->MoveToLocation(To, Accepted, false, bPaths, bPaths, true, nullptr, true) != EPathFollowingRequestResult::Failed);
 		if (!bWalking)
 		{
 			return EWarWalk::Blocked;
@@ -332,4 +344,12 @@ void UWarUnit::Die(UWarBody* By)
 		Body->SetActorEnableCollision(false);
 	}
 	GetOwner()->SetLifeSpan(LieSeconds);
+	FTimerHandle Leaves;
+	GetWorld()->GetTimerManager().SetTimer(Leaves, FTimerDelegate::CreateWeakLambda(this, [this]
+	{
+		if (UWarMatch* Now = Match())
+		{
+			Now->Remove(*this);
+		}
+	}), LieSeconds, false);
 }
