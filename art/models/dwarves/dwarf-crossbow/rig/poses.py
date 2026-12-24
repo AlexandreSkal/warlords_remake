@@ -24,11 +24,11 @@ POSES = {
 }
 
 
-def arm(rig, turns, side, hand, at):
-    """Two-bone IK: hand is the turn of the hand, at = (point of the hand at rest, where it must be, elbow)."""
+def arm(rig, turns, side, hand, at, shoulder=None):
+    """Two-bone IK: hand is the turn of the hand, at = (point of the hand at rest, where it must be, elbow); shoulder: where the arm starts, else as posed."""
     rest = lambda b: rig.data.bones[b].head_local
     up_, lo_, ha_ = ('upperarm_' + side, 'lowerarm_' + side, 'hand_' + side); held, goal, pole = map(V, at)
-    A = rig.pose.bones[up_].matrix.translation; wrist = goal - hand @ (held - rest(ha_)); a, b = (rest(lo_) - rest(up_)), (rest(ha_) - rest(lo_))
+    A = shoulder or rig.pose.bones[up_].matrix.translation; wrist = goal - hand @ (held - rest(ha_)); a, b = (rest(lo_) - rest(up_)), (rest(ha_) - rest(lo_))
     d = wrist - A; n = min(max(d.length, abs(a.length - b.length) + .01), (a.length + b.length) * .995); miss = d.length - n; d.normalize()
     x = (a.length_squared - b.length_squared + n * n) / (2 * n); h = math.sqrt(max(a.length_squared - x * x, 0)); p = (pole - d * pole.dot(d)).normalized()
     elbow = A + d * x + p * h; u, f = elbow - A, A + d * n - elbow; hinge = u.cross(f).normalized(); s0 = V((0, 0, 1 if side == 'r' else -1))
