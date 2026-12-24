@@ -105,7 +105,8 @@ const buildingGoals = {
 };
 
 // Buildings that are not built by a race: the ones of Common (temples, mines (T231),
-// quest buildings (T234), guardians) and the spider eggs of the Dark Elves (T237).
+// quest buildings (T234), guardians, the Wall of Ice (T238)) and the spider eggs of
+// the Dark Elves (T237).
 function specialNotes(art) {
   if (!isBuilding(art)) return '';
   if (art.unitId === 'bmeg') {
@@ -124,6 +125,9 @@ function specialNotes(art) {
   }
   if (/^bwg[csi]$/.test(art.unitId ?? '')) {
     return neutral + ' Leave one clear spot for the colour of the player who summoned it. It is a guardian: a statue on a pedestal that stays in its place and shoots bolts of energy, summoned by magic or placed on the map, never built, with one level only. The WBC2 data calls it a golem, but it is not one of the golems of the Dark Dwarves, which are units that walk: they must not be mistaken for each other. Make clear where the bolt leaves from. In place of building work, stage 1 is the pedestal with the first pieces, stage 2 is the statue half formed, and the construction animation is the summoning, without builders, scaffolding or crane. The three guardians (`clay-guardian`, `stone-guardian`, `iron-guardian`, from weakest to strongest) are one family that must be told apart from above at once by material and strength: look at the ones already in `content/art/common/` first.';
+  }
+  if (art.unitId === 'bwic') {
+    return neutral + ' Leave one small clear spot for the colour of the player who summoned it. It is one section of wall made of ice, summoned by Ice magic to block the way for some minutes, never built, with one level only and without door, tower or people on it. It stands alone, on 3 by 2 cells, and must also look right beside another one. It must read as ice from above at once, also on snow. In place of building work, stage 1 is the first ice coming out of the ground, stage 2 is the wall half grown, and the construction animation is that growth, which runs backwards when the magic ends, without builders, scaffolding or crane.';
   }
   return neutral + owned;
 }

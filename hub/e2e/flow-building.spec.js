@@ -77,11 +77,12 @@ test('the quest buildings are in Common too (T234)', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Create three concepts' })).toBeVisible();
 });
 
-test('guardians are in Common and the spider eggs with the Dark Elves (T237)', async ({ page, request, hub }) => {
+test('guardians and the Wall of Ice are in Common, the spider eggs with the Dark Elves (T237, T238)', async ({ page, request, hub }) => {
   const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
   await page.request.post('/api/devices/pair', { data: { code } });
   for (const [race, title, name, note, unit, unitId] of [
     ['common', 'Guardians', 'Clay Guardian', 'Summoned by magic', 'clay-guardian', 'bwgc'],
+    ['common', 'Summoned walls', 'Wall of Ice', 'Summoned by Ice magic', 'wall-of-ice', 'bwic'],
     ['dark-elves', 'Eggs', 'Spider Eggs', 'Laid by the Queen Spider', 'spider-eggs', 'bmeg']]) {
     await page.goto('/races/' + race + '/buildings');
     const section = page.locator('section', { has: page.getByRole('heading', { name: title, exact: true }) });
