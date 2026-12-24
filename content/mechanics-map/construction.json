@@ -76,15 +76,15 @@
       "name": "Footprints",
       "group": "Building work",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "A footprint is a box of cells with some cells left open to walk: Citadel 8x8 with a broken front row, Armory 6x6, Foundry 7x6, tower 3x3, wall section 2x2. The size and shape are stored in each building's file.",
         "source": "GameData/*.bui 0x3e, 0x3f, 0x40; program 0x430d90; observed (Citadel grid)",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "The prototype gives every large Human building 2x2 cells of 2 units (T106). Which footprint do the Dwarves use in Unreal?",
-        "recommendation": "Take the WBC2 shapes in cells and choose the cell size from the final Citadel width (14 or 24 m, T171 and T236), so about 2 to 3 m a cell."
+      "ours": {
+        "rule": "The WBC2 shapes, 2 m a cell for now.",
+        "decided": "owner, 2026-12-24 (T248, 36)"
       },
       "values": "balance/buildings/dwarves",
       "links": [
@@ -335,15 +335,15 @@
       "name": "Repair",
       "group": "Damage and loss",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "Repair is ordered on the building itself (E) and needs no unit. The price is the building's price times the share of hits missing, halved, at least 5 of each resource it uses; the fast repair costs double. All missing hits come back evenly in 90 s, or 45 s for the fast one, however small the damage. Masonry halves both prices. New damage is not covered and needs another repair. Orcs cannot repair.",
         "source": "program 0x561bc0, 0x523eb0, 0x523f60; manual p. 24; Tips.txt",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "The prototype has free repairs by Peasants and the Hero, one hit per 0.75 s each (T104, a guess made before this was known). Which one goes to Unreal?",
-        "recommendation": "The WBC2 repair: paid, from the building's own panel, slow and fast."
+      "ours": {
+        "rule": "As in WBC2.",
+        "decided": "owner, 2026-12-24 (T248, 37)"
       },
       "values": "mechanics/repair",
       "links": [

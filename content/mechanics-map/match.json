@@ -64,15 +64,15 @@
       "name": "Starting towers",
       "group": "Set-up",
       "origin": "wbc2",
-      "decision": "changed",
+      "decision": "same",
       "wbc2": {
         "rule": "On random maps each side gets three finished towers of its race (Dwarf Tower) at random places about 7 to 14 cells from its start, except in Pitched Battle. \"Tough Starting Towers\" doubles their values and gives 750 hits. Each tower adds 2 to the army limit and counts for victory.",
         "source": "program 0x414530, 0x414800",
         "certainty": "confirmed"
       },
       "ours": {
-        "rule": "No starting towers in the first match: a side has only its Hero and one Smith.",
-        "decided": "T248, 16"
+        "rule": "Three finished towers of its race near each start, unless the rules of the map take them away.",
+        "decided": "owner, 2026-12-24 (T248, 28)"
       },
       "links": [
         "match/army-limit",
@@ -135,15 +135,15 @@
       "name": "Army limit",
       "group": "Army",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
         "rule": "Limit = highest Keep level (5, 10, 15, 20, 30; none 0) + 2 for most other finished buildings, mines and walls 0 + half the living hero's Command (above 20: Command minus 10) + the Barbarian Horde research. Extra Keeps add 2 each. The limit never passes 250. A unit starts only if used + queued + its cost fits; losing buildings kills nobody.",
         "source": "program 0x528f80, 0x5299d0, 0x51d190, 0x523e80, table 0x620ff8; observed 11 at the start",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "T248 item 21 wants the WBC2 formula with larger numbers, aiming at 100. Which numbers?",
-        "recommendation": "Double every part of the limit and keep unit costs: Citadel 10, 20, 30, 40, 60, other buildings 4, hero equal to his Command up to 20. A level 5 Citadel, Command 10 and ten buildings give 110."
+      "ours": {
+        "rule": "Double every part of the WBC2 limit and keep unit costs: Citadel 10, 20, 30, 40, 60, other buildings 4, hero equal to his Command up to 20.",
+        "decided": "owner, 2026-12-24 (T248, 27)"
       },
       "values": "mechanics/army-limit",
       "links": [

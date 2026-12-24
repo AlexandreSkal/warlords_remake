@@ -58,15 +58,15 @@
       "name": "What a side finds at its start",
       "group": "Map",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "On a random map every side gets four level 3 mines near its start, one of each resource, at two dice rolls of 1 to 8 cells on each axis, widening to 1 to 38 if there is no room. It also gets up to three towers of its own race, two rolls of 1 to 7 cells away, widening to 13. More mines are then spread over the whole map.",
         "source": "0x414de0 (mines), 0x414530 (towers), called by 0x574760; the towers are left out in some game modes not identified",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "Does a side start with free towers, as on WBC2's random maps? T248 item 16 says a start without a base.",
-        "recommendation": "No towers on the first map; keep the four level 3 mines near each start, one of each resource."
+      "ours": {
+        "rule": "Four level 3 mines and three towers near each start, unless the rules of the map take the towers away.",
+        "decided": "owner, 2026-12-24 (T248, 28)"
       },
       "links": [
         "terrain/random-map",
@@ -215,19 +215,15 @@
       "name": "Slopes and speed",
       "group": "Height",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
         "rule": "A step to a higher cell takes 8 off the unit's Speed for that step; a step down adds 8. Speed stays between 0 and 30. Dwarves and Dark Dwarves lose only 2 going up. Fliers ignore slopes. At Speed 10 a step takes 430 ms on the flat, 800 up (475 for a Dwarf) and 310 down (that the table is in ms per cell is inferred).",
         "source": "0x52c340; table at 0x6211b8",
         "certainty": "confirmed"
       },
       "ours": {
-        "rule": "Speed x0.8 going up and x1.2 down; cavalry 0.9 and 1.3. First values. No race differs.",
-        "decided": "T248, 9"
-      },
-      "question": {
-        "text": "In WBC2 Dwarves lose 2 Speed uphill instead of 8. At Speed 4 a Dwarf climbs at x0.75 of its pace and any other unit at x0.5. Should our Dwarves climb better too?",
-        "recommendation": "Yes: x0.9 up for Dwarves on foot instead of x0.8, and x1.2 down as everyone. It costs nothing to build and gives the race a feel. It cancels out in a mirror match."
+        "rule": "Speed x0.8 going up and x1.2 down; cavalry 0.9 and 1.3; Dwarves on foot 0.9 up.",
+        "decided": "owner, 2026-12-24 (T248, 29)"
       },
       "values": "mechanics/slope-speed",
       "links": [
