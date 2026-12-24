@@ -17,5 +17,17 @@ case-insensitively). Common spells have no level grid, so `level` is null.
 Related mechanics: `manuals-text/Battlecry_II_Spells/Casting_Table.txt`
 (cast success by hero Casting skill) and `Magery_Table.txt`.
 
-Spell numbers in the manual come from the manual, not from game data; the
-in-game spell table in the executable is not located yet.
+## Confirmed in the program (T250)
+
+- Cost and casting modifier: table `0x6271c0`, 6 bytes a spell (cost, modifier,
+  -1). It matches the manual except that the first spell of each sphere is
+  easier (Heal Self +5, Summon Sprite +2, the others +4), Sunshine is 0 and
+  Drain Mana costs 24 with -3 (manual 12, 0). `spells.json` keeps the manual.
+- Hero cast `0x565110`: mana spent on failure too; chance table `0x619210`; no
+  casting time or cooldown. Area effects `0x49fa10` (at most 24 targets) and
+  `0x4a0c20`.
+- Damage step in `0x429aa0`: 0 is x4, 1 is x2, 2 is x1, 3 is half. So Pillar of
+  Fire does 160/320/640, not 120/240/480. Drain Mana takes 50/75/125 mana.
+- Unit casters `0x421dd0`: fixed cost, never fail. Maximum and start mana are
+  the MANA column of `Army.cfg` (RuneLord 100:020). Automatic casting: `0x4f7c00`.
+- Rules in words: `content/mechanics-map/magic.json`.
