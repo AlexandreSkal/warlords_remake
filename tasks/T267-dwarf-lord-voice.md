@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Listen to the lines on the Dwarf Lord art page (Voice) and approve or ask for changes
+owner_action: Pick voice A, B or C on the Dwarf Lord art page (Voice), or say what to change
 ---
 
 ## Goal
@@ -36,3 +36,10 @@ Out of scope: sounds in Unreal, buildings, other units.
 - [x] Hub test for voice files failed before the change and passes after it.
 - [x] Every chosen take says the right words, checked by Whisper.
 - [ ] The owner likes the voice.
+
+## Review
+
+- Owner, 2026-12-24: refused all eleven. The voice was different in each line; he wants a
+  dwarf who clears his throat, hoarse and rough, in the spirit of Gimli in the films.
+  Two or three lines in one voice first, to approve before the rest.
+- The voice is described in words only; no recording of an actor is used.
