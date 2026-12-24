@@ -51,6 +51,11 @@ public:
 
 	/** Multiplies its speed until taken away with 1; systems use their own Reason. */
 	void SetPace(FName Reason, float Factor);
+	/** Points of Speed on top of its sheet, by reason; 0 ends one. */
+	void AddSpeed(FName Reason, float More);
+	/** Its Speed now, 0 to 30: sheet, research, hero, fear. It also sets the rate of its blows. */
+	float SpeedPoints() const;
+	/** How fast it walks now, in cm/s. */
 	float Speed() const;
 
 	/** Plays a clip over standing and walking; null ends it. */
@@ -71,6 +76,7 @@ private:
 	UPROPERTY(Transient) TArray<FWarOrder> Orders;
 	UPROPERTY(Replicated) TObjectPtr<UWarBody> In;
 	TMap<FName, float> Paces;
+	TMap<FName, float> Points;
 	FVector Goal = FVector::ZeroVector;
 	double AskedAt = -1.0;
 	bool bWalking = false;

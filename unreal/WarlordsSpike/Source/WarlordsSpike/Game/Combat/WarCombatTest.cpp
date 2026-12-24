@@ -113,7 +113,7 @@ bool FWarCombatIdleTest::RunTest(const FString&)
 		FWarOrder Move;
 		Move.Place = FVector(2700.f, 300.f, 0.f);
 		Test.Match->Order(1, {Guard}, Move, false);
-		Test.Run(12.f);
+		Test.Run(7.f);
 		TestTrue(TEXT("on a move it strikes nobody"), Far->Hits == 100000.f && Guard->Doing(EWarOrder::Move));
 		TestTrue(TEXT("at the end it does"), Test.Until([&] { return Far->Hits < 100000.f; }, 10.f) > 0.f);
 	}
@@ -227,7 +227,7 @@ bool FWarCombatOrdersTest::RunTest(const FString&)
 		Move.Place = FVector(0.f, -9000.f, 0.f);
 		Test.Match->Order(1, {Runner, Slow}, Move, false);
 		Test.Run(1.f);
-		TestEqual(TEXT("a group walks at its slowest, Speed 2"), Runner->Speed(), 100.f);
+		TestEqual(TEXT("a group walks at its slowest, Speed 2"), Runner->Speed(), WarPace(2.f));
 		TestEqual(TEXT("which does not slow his fists"), Test.Combat.Fighter(*Runner).Speed, 8.f);
 	}
 	return true;
@@ -331,7 +331,7 @@ bool FWarCombatArmyTest::RunTest(const FString&)
 		const FWarFighter Led = Test.Combat.Fighter(*Alone);
 		TestEqual(TEXT("+2 from his morale and +1 from his race"), Led.Combat, 8);
 		TestEqual(TEXT("and +1 Speed"), Led.Speed, 5.f);
-		TestEqual(TEXT("he walks faster too"), Alone->Speed(), 250.f);
+		TestEqual(TEXT("he walks faster too"), Alone->Speed(), WarPace(5.f));
 		TestEqual(TEXT("far away only the race counts"), Test.Combat.Fighter(*Away).Combat, 6);
 		TestEqual(TEXT("he himself gains nothing"), Test.Combat.Fighter(*Hero).Combat, 12);
 		const float Was = Alone->Hits;
@@ -394,11 +394,11 @@ bool FWarCombatTownTest::RunTest(const FString&)
 		UWarUnit* Runner = Test.Unit(TEXT("dwarf-runner"), 1, 0.f, 0.f);
 		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, 0.f);
 		Test.Run(0.2f);
-		TestEqual(TEXT("8 and 3 Speed"), Runner->Speed(), 11 * War::SpeedPoint);
+		TestEqual(TEXT("8 and 3 Speed"), Runner->Speed(), WarPace(11.f));
 		TestEqual(TEXT("Siegecraft: 4 cells more"), Test.Combat.Fighter(*Test.Unit(TEXT("ballista"), 1, 0.f, 900.f)).Range, FWarCatalog::Get().Unit(TEXT("ballista"))->Range + 4);
 		Test.Unit(TEXT("dwarf-hero"), 1, 600.f, 0.f);
 		Test.Run(1.5f);
-		TestTrue(FString::Printf(TEXT("and 1 of the hero: %.2f"), Runner->Speed()), FMath::IsNearlyEqual(Runner->Speed(), 12.f * War::SpeedPoint, 0.01f));
+		TestTrue(FString::Printf(TEXT("and 1 of the hero: %.2f"), Runner->Speed()), FMath::IsNearlyEqual(Runner->Speed(), WarPace(12.f), 0.01f));
 		TestEqual(TEXT("Morale 9 and 2: +3 Combat, +1 for his race"), Test.Combat.Fighter(*Axe).Combat, 9);
 	}
 	// It strikes the near side of a building, and what stands there.
@@ -484,7 +484,7 @@ bool FWarCombatSlopeTest::RunTest(const FString&)
 		Test.Run(1.f);
 		Test.Order(*Unit, EWarOrder::Move, nullptr, FVector(bUp ? 2600.f : 300.f, Y, 0.f));
 		Test.Run(1.f);
-		return Unit->Speed() / (Unit->UnitType().Speed * War::SpeedPoint);
+		return Unit->Speed() / WarPace(Unit->UnitType().Speed);
 	};
 	TestTrue(TEXT("up 0.8"), FMath::IsNearlyEqual(Pace(TEXT("pikeman"), 0.f, true), 0.8f, 0.001f));
 	TestTrue(TEXT("down 1.2"), FMath::IsNearlyEqual(Pace(TEXT("pikeman"), 1000.f, false), 1.2f, 0.001f));

@@ -50,6 +50,9 @@ struct FWarTable
 	WARLORDSSPIKE_API double At(const FString& Key, int32 Column = 1) const;
 };
 
+/** How fast one with so many points of Speed walks on level ground, in cm/s (content/mechanics/move-speed.json). */
+WARLORDSSPIKE_API float WarPace(float Points);
+
 /**
  * The values of the game, read from content/ (edited in the Hub). Nothing is
  * filled in for a file that is missing or broken: Errors names it.

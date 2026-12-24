@@ -129,7 +129,7 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 		{
 			Group.AddUnique(Unit);
 			Middle += Unit->Place();
-			Slowest = FMath::Min(Slowest, float(Unit->UnitType().Speed) * War::SpeedPoint);
+			Slowest = FMath::Min(Slowest, WarPace(Unit->SpeedPoints()));
 		}
 	}
 	if (Group.IsEmpty())

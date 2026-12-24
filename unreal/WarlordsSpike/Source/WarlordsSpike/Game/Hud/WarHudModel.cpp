@@ -137,7 +137,7 @@ namespace
 		Panel.Lines = {
 			{TEXT("Combat"), FString::FromInt(Type.Combat)},
 			{TEXT("Hits"), HitsText(Unit)},
-			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.Speed() / War::SpeedPoint))},
+			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.SpeedPoints()))},
 			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},
 		};
 		if (Type.Range)
