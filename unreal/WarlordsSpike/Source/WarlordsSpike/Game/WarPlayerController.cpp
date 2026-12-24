@@ -59,6 +59,10 @@ void AWarPlayerController::Select(TConstArrayView<UWarBody*> Bodies, bool bAdd)
 		}
 	}
 	OnSelection.Broadcast();
+	if (!Bodies.IsEmpty())
+	{
+		OnPicked.Broadcast();
+	}
 }
 
 void AWarPlayerController::SetMode(FMode NewMode)
@@ -94,6 +98,7 @@ void AWarPlayerController::Order(const TArray<UWarUnit*>& Units, const FWarOrder
 void AWarPlayerController::Command(const FWarCommand& Wanted)
 {
 	ServerCommand(Wanted);
+	OnAsked.Broadcast(Wanted);
 }
 
 void AWarPlayerController::ServerOrder_Implementation(const TArray<UWarUnit*>& Units, const FWarOrder& Wanted, bool bQueue)

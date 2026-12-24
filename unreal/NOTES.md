@@ -764,3 +764,17 @@ took 14.7 ms (2026-12-24, one run with a nearly free processor).
 Anything new that moves a unit without its controller (a spell that throws,
 a lift) wakes it only if it changes the place, the speed or the movement
 mode; setting only an acceleration on a sleeping unit does too.
+
+## Unit voices (T282, 2026-12-24)
+
+- `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_voices.py` brings the
+  lines of the Hub (`voice/lines`: the approved version, else the newest) into
+  `/Game/Warlords/Voices`. `Content/` is not in git: run it once in each
+  checkout, and again after a voice changes; only what changed is imported.
+- `scripts/check_voices.sh <dir>` plays with true clicks, records the sound of
+  the game and looks for each line in it (about a minute). It proves that the
+  right wave comes out, not that it sounds good.
+- On Linux the game opens the default output by its name: `PULSE_SINK` does
+  nothing. The check moves the stream to an output of its own.
+- A game without focus is silent (`UnfocusedVolumeMultiplier=0`), so also one
+  played with `-RenderOffscreen`.

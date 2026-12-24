@@ -37,6 +37,8 @@ public:
 	TArray<UWarUnit*> SelectedUnits() const;
 	void Select(TConstArrayView<UWarBody*> Bodies, bool bAdd = false);
 	FSimpleMulticastDelegate OnSelection;
+	/** This player has just picked them; OnSelection also tells of those who drop out by themselves. */
+	FSimpleMulticastDelegate OnPicked;
 
 	void SetMode(FMode NewMode);
 	void EndMode();
@@ -53,6 +55,9 @@ public:
 	/** An order this player has just given, to show it on the ground. */
 	DECLARE_MULTICAST_DELEGATE_OneParam(FOnOrdered, const FWarOrder&);
 	FOnOrdered OnOrdered;
+	/** What it has just asked of the server, which may still refuse. */
+	DECLARE_MULTICAST_DELEGATE_OneParam(FOnAsked, const FWarCommand&);
+	FOnAsked OnAsked;
 
 	/** What is under a place on the screen: a body first, and the ground. */
 	bool Under(const FVector2D& Screen, UWarBody*& Body, FVector& Ground) const;
