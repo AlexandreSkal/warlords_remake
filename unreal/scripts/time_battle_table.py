@@ -46,7 +46,7 @@ def worst(values):
 
 print(f"\n{side} a side ({2 * int(side)} units)")
 print(f"{'part':8} {'units':>5} {'frame':>12} {'game':>12} {'render':>12} {'gpu':>12} {'draws':>6} {'tris M':>7}")
-for part in ("empty", "meet", "fight"):
+for part in ("empty", "meet", "fight", "still"):
     if part not in marks or part + "-end" not in marks:
         continue
     cut = frames[marks[part][0]:marks[part + "-end"][0]]

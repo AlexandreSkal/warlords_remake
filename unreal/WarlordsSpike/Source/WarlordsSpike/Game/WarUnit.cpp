@@ -1,5 +1,7 @@
 #include "Game/WarUnit.h"
 
+#include "Game/WarTiming.h"
+
 #include "AIController.h"
 #include "Engine/World.h"
 #include "Game/WarCatalog.h"
@@ -161,6 +163,7 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		{
 			return EWarWalk::Blocked; // it ended as near as it gets
 		}
+		WAR_TIME(PathAsk);
 		// Without a nav mesh around it, as in a test world, a unit walks straight.
 		const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 		FNavLocation Near;

@@ -2,7 +2,8 @@
 Started by time_battle.sh. LOOK_SIDE is how many units each of the two sides
 gets from warlords.Battle (hero, Runelord, catapult, then rows of Infantry and
 Crossbows). The engine's CSV profiler records every frame; the frame numbers
-printed here say which rows are the empty map, the meeting and the fight."""
+printed here say which rows are the empty map, the meeting and the fight, and a last
+part in which the engine ticks no unit any more (see still())."""
 import os
 import time
 
@@ -54,6 +55,16 @@ def mark(label):
     print(f"LOOK mark {label} row {s['n'] - s['csv']} units {alive} moving {moving} wall {time.perf_counter():.3f}")
 
 
+def still():
+    """What is left when the engine no longer visits each unit: no unit, movement
+    component or controller ticks. Units stand; the rules and the drawing go on."""
+    for unit in units():
+        for actor in (unit, unit.get_controller()):
+            actor.set_actor_tick_enabled(False)
+            for part in actor.get_components_by_class(unreal.ActorComponent):
+                part.set_component_tick_enabled(False)
+
+
 def start():
     s["csv"] = s["n"]
     command("CsvProfile Start")
@@ -70,7 +81,10 @@ plan = {
     520: lambda: mark("meet-end"),
     521: lambda: mark("fight"),
     820: lambda: mark("fight-end"),
-    821: lambda: command("CsvProfile Stop"),
+    821: still,
+    830: lambda: mark("still"),
+    950: lambda: mark("still-end"),
+    951: lambda: command("CsvProfile Stop"),
 }
 
 

@@ -131,6 +131,8 @@ private:
 	/** Looks when it is time: keeps the victim or takes a better one within Radius cells of At, 0 for what it reaches. */
 	UWarBody* Look(UWarBody& Body, FState& Mine, const FVector& At, float Cells);
 	int32 Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
+	/** Apart: from the edge of Target to the edge of Body, in cm. */
+	int32 Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target, float Apart) const;
 	bool Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
 	float NearCells(const FWarFighter& Mine) const;
 	const FLearned& LearnedBy(const UWarUnit& Unit) const;
@@ -150,10 +152,22 @@ private:
 	double SecondAt = 0.0;
 
 	// Bodies by where they stand, gathered again in each step; those wide or few apart.
-	mutable TMap<FIntPoint, TArray<UWarBody*, TInlineAllocator<8>>> Grid;
-	struct FWide { UWarBody* Body; FVector2D At; float Reach; };
-	mutable TArray<FWide> Wide;
-	/** No edge of it is farther than this from its middle, in cm. */
+	/** A body as it stood when the step began: plain numbers, so that most of a crowd is passed over without asking the body. */
+	struct FSpot
+	{
+		UWarBody* Body;
+		FVector2D At;
+		float Reach;  // no edge of it is farther than this from its middle, in cm
+		float Radius;
+		int32 Side;
+		bool bUnit;
+		/** As UWarBody::DistanceTo. */
+		float DistanceTo(const FVector& From) const;
+	};
+	mutable TMap<FIntPoint, TArray<FSpot, TInlineAllocator<8>>> Grid;
+	mutable TArray<FSpot> Wide;
 	static float Reach(const UWarBody& Body);
+	/** Every body that may be within Radius of At; the caller asks the rest. */
+	void Spots(const FVector& At, float Radius, TFunctionRef<void(const FSpot&)> Do) const;
 	mutable double GatheredAt = -1.0;
 };

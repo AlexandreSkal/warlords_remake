@@ -124,6 +124,7 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 			Body.Stance = Unit->Has(TagBuilder) ? EWarStance::Cowardly : Casters.Contains(Body.Type) ? EWarStance::Magic : EWarStance::Standard;
 		}
 	});
+	Match->OnSideChanged.AddLambda([this](UWarBody&, int32) { GatheredAt = -1.0; });
 	Match->OnRemoved.AddLambda([this](UWarBody& Body)
 	{
 		GatheredAt = -1.0;
@@ -261,6 +262,7 @@ void UWarCombat::Gather() const
 	{
 		return;
 	}
+	WAR_TIME(Gather);
 	GatheredAt = Match->Seconds();
 	for (auto& Place : Grid)
 	{
@@ -272,26 +274,46 @@ void UWarCombat::Gather() const
 		if (IsValid(Body) && Body->IsAlive())
 		{
 			const FVector At = Body->Place();
-			if (Body->IsA<UWarUnit>())
+			const bool bUnit = Body->IsA<UWarUnit>();
+			const FSpot Spot = {Body, FVector2D(At), Reach(*Body), bUnit ? Body->Radius() : 0.f, Body->GetSide(), bUnit};
+			if (bUnit)
 			{
-				Grid.FindOrAdd(FIntPoint(FMath::FloorToInt32(At.X / GridSide), FMath::FloorToInt32(At.Y / GridSide))).Add(Body);
+				Grid.FindOrAdd(FIntPoint(FMath::FloorToInt32(At.X / GridSide), FMath::FloorToInt32(At.Y / GridSide))).Add(Spot);
 			}
 			else
 			{
-				Wide.Add({Body, FVector2D(At), Reach(*Body)});
+				Wide.Add(Spot);
 			}
 		}
 	}
 }
 
+float UWarCombat::FSpot::DistanceTo(const FVector& From) const
+{
+	return bUnit ? FMath::Max(float(FVector2D::Distance(At, FVector2D(From))) - Radius, 0.f) : Body->DistanceTo(From);
+}
+
 void UWarCombat::Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const
 {
-	Gather();
-	const auto Offer = [&](UWarBody* Body)
+	Spots(At, Radius, [&](const FSpot& Spot)
 	{
-		if (IsOut(*Body) && Body->DistanceTo(At) <= Radius)
+		if (IsOut(*Spot.Body) && Spot.DistanceTo(At) <= Radius)
 		{
-			Do(*Body);
+			Do(*Spot.Body);
+		}
+	});
+}
+
+void UWarCombat::Spots(const FVector& At, float Radius, TFunctionRef<void(const FSpot&)> Do) const
+{
+	Gather();
+	// First the plain numbers; the exact edge is asked only of those that pass.
+	const FVector2D Flat(At);
+	const auto Offer = [&](const FSpot& Spot)
+	{
+		if (FVector2D::DistSquared(Flat, Spot.At) <= FMath::Square(double(Radius) + Spot.Reach))
+		{
+			Do(Spot);
 		}
 	};
 	const float Out = Radius + 200.f; // the widest unit, and its last steps
@@ -302,19 +324,11 @@ void UWarCombat::Near(const FVector& At, float Radius, TFunctionRef<void(UWarBod
 		{
 			if (const auto* Here = Grid.Find(FIntPoint(X, Y)))
 			{
-				for (UWarBody* Body : *Here) { Offer(Body); }
+				for (const FSpot& Spot : *Here) { Offer(Spot); }
 			}
 		}
 	}
-	// Buildings, mines and walls are many in a long match: first the plain numbers, then the exact edge.
-	const FVector2D Flat(At);
-	for (const FWide& Each : Wide)
-	{
-		if (FVector2D::DistSquared(Flat, Each.At) <= FMath::Square(double(Radius) + Each.Reach))
-		{
-			Offer(Each.Body);
-		}
-	}
+	for (const FSpot& Spot : Wide) { Offer(Spot); }
 }
 
 float UWarCombat::Reach(const UWarBody& Body)
@@ -642,7 +656,12 @@ bool UWarCombat::Worth(const UWarBody& Body, const FWarFighter& Mine, const UWar
 
 int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
 {
-	const int32 Cells = FMath::FloorToInt32(FMath::Max(Target.DistanceTo(Body.Place()) - Body.Radius(), 0.f) / War::Cell) + 1;
+	return Score(Body, Mine, Target, Target.DistanceTo(Body.Place()) - Body.Radius());
+}
+
+int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target, float Apart) const
+{
+	const int32 Cells = FMath::FloorToInt32(FMath::Max(Apart, 0.f) / War::Cell) + 1;
 	int32 Points = Choice.Base + FMath::Max(int32(Choice.Distance) - Cells, 0);
 	const UWarBody* Theirs = Victim(Target);
 	Points += Theirs && Theirs->GetSide() == Body.GetSide() ? Choice.Attacker : 0.f;
@@ -659,6 +678,7 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	{
 		return Best;
 	}
+	WAR_TIME(Look);
 	Mine.LookAt = Now() + Choice.LookSeconds;
 	const FWarFighter Self = Fighter(Body);
 	const auto Fits = [&](const UWarBody& Each) { return Worth(Body, Self, Each) && (Cells > 0.f || InReach(Body, Each)); };
@@ -668,14 +688,19 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	}
 	int32 Most = Best ? Score(Body, Self, *Best) : MIN_int32;
 	const float Radius = Cells > 0.f ? Cells * War::Cell : (Self.Range + 3) * War::Cell;
-	Near(At, Radius, [&](UWarBody& Each)
+	// Hundreds stand within sight in a battle: friends and those too far are passed over by their numbers alone.
+	const FVector Here = Body.Place();
+	const float Own = Body.Radius();
+	const int32 Side = Body.GetSide();
+	Spots(At, Radius, [&](const FSpot& Spot)
 	{
-		if (&Each == Best || !Body.IsEnemyOf(Each))
+		UWarBody& Each = *Spot.Body;
+		if (Spot.Side == Side || &Each == Best || !Body.IsEnemyOf(Each) || !IsOut(Each) || Spot.DistanceTo(At) > Radius)
 		{
 			return;
 		}
 		// The score is cheap, so the rest is asked only of a better one.
-		const int32 Points = Score(Body, Self, Each);
+		const int32 Points = Score(Body, Self, Each, Spot.DistanceTo(Here) - Own);
 		if (Points > Most && Fits(Each))
 		{
 			Most = Points;
@@ -1023,6 +1048,7 @@ void UWarCombat::Tower(UWarBody& Body, FState& Mine)
 
 void UWarCombat::EverySecond()
 {
+	WAR_TIME(EverySecond);
 	static const float Command = Number(TEXT("morale-aura"), TEXT("hero-command"));
 	static const float Lasts = FWarCatalog::Get().Table(TEXT("morale-aura"), TEXT("command"))->At(Command, 3);
 	static const float Power = Number(TEXT("fear-effect"), TEXT("power")), Radius = Number(TEXT("fear-effect"), TEXT("radius")) * War::Cell,
@@ -1092,6 +1118,7 @@ void UWarCombat::EverySecond()
 
 void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 {
+	WAR_TIME(Condition);
 	if (!Mine.Dread.IsNone() && Now() >= Mine.DreadUntil)
 	{
 		Mine.Dread = FName();
