@@ -50,7 +50,8 @@ units but never fill the screen.
 - Scale guide: `art/concepts/dwarves/citadel/scale/blockout.py`, blocks seen
   by the Unreal camera (pitch 38, FOV 54, 40 m across). Level 1 is about 14 m
   wide and 6.5 m high to the roof ring, ten by four and a half dwarves, one
-  third of the screen. Level 5 with the same body still fits (guide-level-5).
+  third of the screen. Level 5 on the same body takes about 43 % of the width (guide-level-5),
+  close to the test castle; its top is cut there only by where it stands.
 - Options by `codex exec`, one run each; prompt in `option-prompt.txt` plus
   the text of each option in the manifest. Widths in the game pictures: A 36 %,
   B 28 %, C 30 %. A has dwarves about a fifth too big.
