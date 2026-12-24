@@ -1,0 +1,80 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "construction",
+  "name": "Construction",
+  "status": "proposed",
+  "category": "buildings",
+  "summary": "A builder walks to the place, pays, goes inside the site and raises it. A site begins with 1 hit and gains its hits evenly with the work; left empty it slowly falls apart. One builder a site. The Building skill of the builder changes the time.",
+  "parameters": [
+    {
+      "id": "skill-base",
+      "type": "number",
+      "default": 10,
+      "description": "Building skill at which a building takes the seconds of its sheet."
+    },
+    {
+      "id": "skill-share",
+      "type": "number",
+      "default": 0.1,
+      "description": "Share of the time each point of Building above skill-base saves; below it adds."
+    },
+    {
+      "id": "empty-loss",
+      "type": "number",
+      "default": 1,
+      "description": "Hits an empty site loses each second."
+    },
+    {
+      "id": "level-height",
+      "type": "number",
+      "default": 100,
+      "description": "Largest difference in cm between the highest and the lowest cell under a building. WBC2 asks for one same height of its grid; our ground is not in steps, so this is a first value."
+    },
+    {
+      "id": "map-edge",
+      "type": "integer",
+      "default": 1,
+      "description": "Cells kept free between a building and the edge of the map."
+    },
+    {
+      "id": "queue-most",
+      "type": "integer",
+      "default": 99,
+      "description": "Most items in the queue of one building (T113)."
+    },
+    {
+      "id": "rubble-seconds",
+      "type": "number",
+      "default": 20,
+      "description": "Seconds the rubble of a building lies there. It blocks nothing. A first value."
+    },
+    {
+      "id": "building-exit",
+      "type": "number",
+      "default": 60,
+      "description": "Free ground in cm between a building and a unit that comes out of it."
+    }
+  ],
+  "tables": [
+    {
+      "id": "builder-skill",
+      "name": "Building skill of those who can build, by unit tag",
+      "columns": [
+        "Tag",
+        "Building"
+      ],
+      "rows": [
+        [
+          "builder",
+          13
+        ],
+        [
+          "hero",
+          10
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: mechanics-map/construction (T250), program 0x407740, 0x51abc0, 0x521890. 13 is the Dwarven Smith; other builders get their own value when their race is built. The Hero has 10 until his abilities are in the game. Read by the Unreal game (T254), not by the simulation."
+}
