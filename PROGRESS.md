@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T190 in review (2026-12-23), waits for the owner: Dwarven Smith `concept/option-a` v002, two short hammers as the owner asked. After the approval, the game picture of `concept/character` v003 (T187) still shows one hammer and must be made again.
 - T188 in review (2026-12-23), waits for the owner: three options of the Dwarf Crossbow (A Chapéu de Ferro, B Caçador da Montanha, C Besteiro de Cerco). Next, after the choice: concept/character v003.
 - T184 complete (2026-12-23). Hub Flow buttons need no pairing code on the home network (`HUB_PAIRING=off` in the service; owner is the only user). Do not expose the Hub to the internet.
 - T187 in review (2026-12-23), waits for the owner: Dwarven Smith `concept/character` v003, from the option the owner picked (A, Mestre da Forja, T181 done). Next, after the approval: T-pose body, hammer and tongs apart (step `gear`).
