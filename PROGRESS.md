@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T188 in review (2026-12-23), waits for the owner: three options of the Dwarf Crossbow (A Chapéu de Ferro, B Caçador da Montanha, C Besteiro de Cerco). Next, after the choice: concept/character v003.
 - T184 complete (2026-12-23). Hub Flow buttons need no pairing code on the home network (`HUB_PAIRING=off` in the service; owner is the only user). Do not expose the Hub to the internet.
 - T187 in review (2026-12-23), waits for the owner: Dwarven Smith `concept/character` v003, from the option the owner picked (A, Mestre da Forja, T181 done). Next, after the approval: T-pose body, hammer and tongs apart (step `gear`).
 - T176 complete (2026-12-23). **Flow** at /production/flow: Hub buttons open Claude chats through Orca, one per stage from three concepts to animation, for any unit of any race. Rules for these runs: "Runs from the Hub" in agents/profiles/claude-manual.md. No real art stage was started from it yet. Not reviewed by an independent critic.
