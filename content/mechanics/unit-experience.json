@@ -1,0 +1,100 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "unit-experience",
+  "name": "Unit experience",
+  "status": "implemented",
+  "category": "progression",
+  "summary": "Units earn experience for what they kill and gain levels, which add Combat, Speed, hits and Resistance.",
+  "parameters": [
+    {
+      "id": "kill",
+      "type": "number",
+      "default": 1,
+      "description": "Points for a unit."
+    },
+    {
+      "id": "building",
+      "type": "number",
+      "default": 3,
+      "description": "Points for a building or a mine."
+    },
+    {
+      "id": "shooting-building",
+      "type": "number",
+      "default": 4,
+      "description": "Points for a building that shoots."
+    },
+    {
+      "id": "hero",
+      "type": "number",
+      "default": 5,
+      "description": "Points for a hero. WBC2 gives more for one above level 4: his level and 1."
+    },
+    {
+      "id": "most",
+      "type": "number",
+      "default": 30,
+      "description": "Levels lift Combat, Speed and Resistance no higher than this."
+    }
+  ],
+  "tables": [
+    {
+      "id": "levels",
+      "name": "Levels",
+      "columns": ["Level", "Points", "Resistance"],
+      "rows": [
+        [1, 0, 0],
+        [2, 5, 1],
+        [3, 10, 1],
+        [4, 20, 1],
+        [5, 40, 2],
+        [6, 80, 2],
+        [7, 160, 2],
+        [8, 320, 4]
+      ]
+    },
+    {
+      "id": "combat",
+      "name": "Combat gained, by the Combat before it",
+      "columns": ["From", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8"],
+      "rows": [
+        [0, 2, 2, 2, 2, 2, 2, 3],
+        [5, 2, 2, 2, 2, 2, 2, 3],
+        [9, 1, 1, 1, 1, 2, 2, 2],
+        [13, 1, 1, 1, 1, 1, 2, 2],
+        [17, 0, 1, 1, 0, 1, 1, 2],
+        [21, 0, 1, 1, 0, 1, 1, 1],
+        [25, 0, 0, 1, 0, 0, 1, 1],
+        [29, 0, 0, 0, 0, 0, 0, 1]
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Speed gained, by the Speed before it",
+      "columns": ["From", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8"],
+      "rows": [
+        [0, 1, 1, 1, 2, 2, 2, 3],
+        [5, 1, 1, 1, 1, 2, 2, 3],
+        [9, 0, 1, 0, 1, 1, 2, 2],
+        [13, 0, 1, 0, 1, 1, 1, 2],
+        [17, 0, 0, 1, 0, 0, 1, 2],
+        [21, 0, 0, 0, 0, 0, 0, 2]
+      ]
+    },
+    {
+      "id": "hits",
+      "name": "Hits gained, by the hits before it",
+      "columns": ["From", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8"],
+      "rows": [
+        [0, 2, 2, 2, 4, 5, 6, 20],
+        [31, 5, 5, 5, 10, 10, 10, 25],
+        [51, 10, 10, 20, 20, 30, 40, 50],
+        [71, 10, 10, 20, 20, 30, 30, 50],
+        [91, 10, 10, 10, 10, 20, 20, 50],
+        [121, 10, 10, 10, 10, 10, 10, 50]
+      ]
+    }
+  ],
+  "notes": "WBC2 program (0x40a120, 0x40a1e0, tables 0x61a120, 0x61a1c0, 0x61a260). The gain goes by the value without research or hero. Damage never grows. Heroes and titans do not level in a match. New units start with the points of the hero's Training. Read by Unreal (T268); not in the simulation."
+}

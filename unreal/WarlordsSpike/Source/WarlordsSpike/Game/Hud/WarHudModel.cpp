@@ -5,6 +5,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
@@ -137,7 +138,7 @@ namespace
 		Panel.Kind = FWarPanel::EKind::Unit;
 		Panel.bHero = Unit.Has(HudHeroTag);
 		Panel.Lines = {
-			{TEXT("Combat"), FString::FromInt(Type.Combat)},
+			{TEXT("Combat"), FString::FromInt(Type.Combat + Unit.MoreCombat)},
 			{TEXT("Hits"), HitsText(Unit)},
 			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.SpeedPoints()))},
 			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},
@@ -145,6 +146,11 @@ namespace
 		if (Type.Range)
 		{
 			Panel.Lines.Add({TEXT("Range"), FString::FromInt(Type.Range)});
+		}
+		if (UWarExperience::Learns(Unit))
+		{
+			const int32 Next = UWarExperience::Next(Unit);
+			Panel.Lines.Add({TEXT("Level"), Next ? FString::Printf(TEXT("%d (%d / %d)"), Unit.Level, Unit.Experience, Next) : FString::FromInt(Unit.Level)});
 		}
 		if (Panel.bOwn)
 		{
@@ -393,7 +399,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			FWarButton& Upgrade = Add(TEXT("upgrade"), TEXT("Upgrade"), EKeys::U, TEXT("upgrade"), TEXT(""));
 			Upgrade.Name = FString::Printf(TEXT("Upgrade to level %d"), Own1->Level + 1);
-			Upgrade.Price = Plan.At(Own1->Level + 1).Cost;
+			Upgrade.Price = Works(Match).Price(Side, Plan.At(Own1->Level + 1).Cost);
 			Upgrade.Why = Works(Match).WhyNotUpgrade(*Own1);
 		}
 		if (!Plan.Trains.IsEmpty())
@@ -439,7 +445,7 @@ TArray<FWarButton> WarHud::Buildings(const UWarMatch& Match, int32 Side, bool bW
 		FWarButton& Card = Cards.AddDefaulted_GetRef();
 		Card.Id = Type.Id;
 		Card.Name = Type.Name;
-		Card.Price = Type.Cost;
+		Card.Price = Works(Match).Price(Side, Type.Cost);
 		TArray<FString> Makes;
 		for (const FWarOffer& Offer : Plan.Trains)
 		{
@@ -467,7 +473,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		FWarButton& Card = Cards.AddDefaulted_GetRef();
 		Card.Id = Offer.Id;
 		Card.Name = Offer.Name;
-		Card.Price = Offer.Cost;
+		Card.Price = Works(Match).Price(Building.GetSide(), Offer.Cost);
 		Card.Requires = RequiresText(Offer.BaseLevel, Offer.Requires);
 		if (Offer.Level > 1)
 		{

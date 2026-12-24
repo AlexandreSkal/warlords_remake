@@ -211,8 +211,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": "Worked out from the attributes (T266). Nothing uses it yet."
+        "state": "partial",
+        "note": "Units use it against fear, awe, terror and chaos while the hero lives (T268). There is no poison to slow yet."
       }
     },
     {
@@ -325,8 +325,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": "Worked out from the attributes (T266). Nothing uses it yet."
+        "state": "partial",
+        "note": "New units start with its experience: 3 points under the level 1 Dwarf (T268). The hero's own experience and ability points wait for his levels."
       }
     },
     {
@@ -346,8 +346,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": "Worked out from the attributes (T266). Every side still pays 100%."
+        "state": "done",
+        "note": "Units, buildings, their levels and researches; 100% without a living hero (T268). The level 1 Dwarf pays 100%."
       }
     },
     {

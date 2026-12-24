@@ -20,7 +20,7 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnTold, int32 /*Side*/, const FString&)
 /**
  * Building, training, research, repair and the army limit. The questions
  * (WhyNot..., Snap, BaseLevel, Learned) are answered on clients too; an empty
- * text means it can be done. Prices are WBC2's at Merchant skill 10.
+ * text means it can be done.
  */
 UCLASS()
 class WARLORDSSPIKE_API UWarBuildings : public UWorldSubsystem
@@ -51,6 +51,8 @@ public:
 	FWarCost RepairPrice(const UWarBuilding& Building, bool bFast) const;
 
 	// The side
+	/** What the side pays for something with this price on its sheet: its hero's Merchant skill counts. */
+	FWarCost Price(int32 Side, const FWarCost& Sheet) const;
 	/** Level of the highest finished Citadel; 0 without one. */
 	int32 BaseLevel(int32 Side) const;
 	bool HasFinished(int32 Side, FName Type) const;

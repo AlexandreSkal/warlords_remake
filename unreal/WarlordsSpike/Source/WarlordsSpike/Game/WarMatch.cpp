@@ -82,6 +82,20 @@ AWarSide* UWarMatch::Side(int32 Number) const
 	return Found ? Found->Get() : nullptr;
 }
 
+const UWarUnit* UWarMatch::Hero(int32 Number) const
+{
+	static const FName Tag(TEXT("hero"));
+	for (const UWarBody* Body : AllBodies)
+	{
+		const UWarUnit* Unit = Body->GetSide() == Number && Body->IsAlive() ? Cast<UWarUnit>(Body) : nullptr;
+		if (Unit && Unit->Has(Tag))
+		{
+			return Unit;
+		}
+	}
+	return nullptr;
+}
+
 UWarUnit* UWarMatch::SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw)
 {
 	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(Type);

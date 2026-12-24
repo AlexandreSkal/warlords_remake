@@ -26,7 +26,7 @@ namespace
 	constexpr int32 MostCards = 12;
 	constexpr int32 QueueShown = 6;
 	constexpr int32 TilesShown = 12;
-	constexpr int32 LinesShown = 7;
+	constexpr int32 LinesShown = 8;
 
 	using FArt = FWarScreenArt;
 
