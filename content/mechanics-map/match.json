@@ -527,8 +527,8 @@
       "origin": "wbc2",
       "decision": "changed",
       "wbc2": {
-        "rule": "Six levels: Squire, Knight, Lord, Prince, Warlord, Emperor. Income and starting resources are the same as a player's. Each level adds 2 to the army limit. Prices follow a fixed Merchant skill: Squire 150%, Knight 100%, Lord and Prince 83%, Warlord 78%. Research takes 90, 80 and 70% of the time from Prince up. Building damage changes by -2, 0, 1, 2, 3 and 5, and mana returns faster from Lord up.",
-        "source": "program 0x528f80, 0x407740, 0x5237c0, 0x520520, 0x511fc0",
+        "rule": "Six levels: Squire, Knight, Lord, Prince, Warlord, Emperor. Income and starting resources are the same as a player's. Each level adds 2 to the army limit. Prices follow a fixed Merchant skill: Squire 150%, Knight 100%, Lord and Prince 83%, Warlord 78%. Research takes 90, 80 and 70% of the time from Prince up. Building damage changes by -2, 0, 1, 2, 3 and 5, and mana returns faster from Lord up. Its hero is as high as the best hero of the players, 2 more or less and at least level 3; a Squire's has a third of that and a Knight's two thirds.",
+        "source": "program 0x528f80, 0x407740, 0x5237c0, 0x520520, 0x511fc0; hero 0x424e80",
         "certainty": "confirmed"
       },
       "ours": {
@@ -543,7 +543,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "The one simple computer of the first match: UWarComputer, content/mechanics/computer-player.json. No levels."
+        "note": "The one simple computer of the first match: UWarComputer, content/mechanics/computer-player.json. No levels. Its hero follows the level of the player's (T275)."
       }
     },
     {
