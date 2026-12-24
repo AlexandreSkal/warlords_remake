@@ -7,8 +7,8 @@
   "unitId": "admx",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
