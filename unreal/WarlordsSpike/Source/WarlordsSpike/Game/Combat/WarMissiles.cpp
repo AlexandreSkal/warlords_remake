@@ -161,7 +161,11 @@ void UWarMissiles::Step(float Seconds)
 				Land(Shot);
 			}
 		}
-		if (!bOver)
+		if (bOver)
+		{
+			OnEnd.Broadcast(Shot, Shot.At(Shot.Flown));
+		}
+		else
 		{
 			Shots.Add(MoveTemp(Shot));
 		}
@@ -201,6 +205,10 @@ void UWarMissiles::Tick(float DeltaTime)
 			continue;
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
+		if (Shot.Kind->Id == TEXT("fire"))
+		{
+			continue; // UWarEffects draws it as flames
+		}
 		const FVector At = Shot.At(Shot.Seen);
 		const FVector Way = Shot.At(Shot.Seen + 0.01f) - Shot.At(Shot.Seen - 0.01f);
 		const FName Kind = Shot.Kind->Id;

@@ -101,6 +101,8 @@ day/night, grid, elevation.
 - `content/mechanics-map/`: every WBC2 mechanic and attribute by segment, our decision and its
   state in Unreal, shown in the Hub at `/game/mechanics` (T250). Update the
   `unreal` state with the code; only the owner closes an `open` card.
+- `content/effects/`: special effects (T280): `library.json` is the Hub page `/game/effects`
+  (films in `~/Projects/warlords-media/effects/`), `settings.json` is read by the game.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.
