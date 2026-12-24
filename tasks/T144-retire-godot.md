@@ -1,7 +1,7 @@
 ---
 id: T144
 title: Remove the Godot prototype, keeping its gameplay as reference
-status: todo
+status: blocked
 implementer: claude
 reviewer: claude
 branch: claude/T144-retire-godot
@@ -13,8 +13,8 @@ critics: [critic-architecture, game-critic]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Say when the Godot mechanics are in Unreal; only then remove it
 ---
 
 ## Goal
@@ -22,6 +22,9 @@ owner_action:
 Owner decision (2026-12-23): Warlords moves to Unreal and Godot is not
 continued. Remove everything Godot-only. The gameplay may be rebuilt in
 Unreal, so it stays available as reference.
+
+Owner (2026-12-24): wait until the mechanics have been moved to Unreal; only
+then remove Godot. Do not start before the owner says so.
 
 ## Requirements
 
