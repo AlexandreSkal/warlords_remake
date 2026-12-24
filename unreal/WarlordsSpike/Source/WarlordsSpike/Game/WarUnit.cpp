@@ -237,9 +237,29 @@ void UWarUnit::SetPace(FName Reason, float Factor)
 	}
 }
 
+void UWarUnit::AddSpeed(FName Reason, float More)
+{
+	Points.Add(Reason, More);
+	SetPace(NAME_None, 1.f);
+}
+
+float UWarUnit::SpeedPoints() const
+{
+	float Result = UnitType().Speed;
+	if (Result <= 0.f)
+	{
+		return 0.f; // it does not walk
+	}
+	for (const TPair<FName, float>& Each : Points)
+	{
+		Result += Each.Value;
+	}
+	return FMath::Clamp(Result, 0.f, 30.f);
+}
+
 float UWarUnit::Speed() const
 {
-	float Result = UnitType().Speed * War::SpeedPoint;
+	float Result = UnitType().Speed > 0 ? WarPace(SpeedPoints()) : 0.f;
 	for (const TPair<FName, float>& Pace : Paces)
 	{
 		Result *= Pace.Value;

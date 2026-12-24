@@ -372,7 +372,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	}
 	const FState* Mine = Known(Body);
 	const bool bLost = Mine && Mine->Dread == InChaos;
-	Made.Speed = FMath::Clamp(Unit->Speed() / War::SpeedPoint / (Mine ? Mine->Slope * Mine->Group : 1.f), 0.f, 30.f);
+	Made.Speed = Unit->SpeedPoints();
 	if (bLost)
 	{
 		FMemory::Memzero(Made.Armor);
@@ -1090,11 +1090,11 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 			const FString Row = Mine.Dread.ToString();
 			Points = (Points - Cell(TEXT("fear-effect"), TEXT("effects"), Row, 2)) * Cell(TEXT("fear-effect"), TEXT("effects"), Row, 3);
 		}
-		const float Pace = FMath::Clamp(Points, 1.f, 30.f) / Base;
+		const float Pace = FMath::Clamp(Points, 1.f, 30.f) - Base;
 		if (Pace != Mine.Pace)
 		{
 			Mine.Pace = Pace;
-			Unit.SetPace(TEXT("combat"), Pace);
+			Unit.AddSpeed(TEXT("combat"), Pace);
 		}
 	}
 
@@ -1120,7 +1120,7 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 	}
 
 	const float Most = Unit.Now() ? Unit.Now()->MostSpeed : 0.f;
-	const float Group = Most > 0.f ? FMath::Min(Most / (Type.Speed * War::SpeedPoint), 1.f) : 1.f;
+	const float Group = Most > 0.f ? FMath::Min(Most / WarPace(Unit.SpeedPoints()), 1.f) : 1.f;
 	if (Group != Mine.Group)
 	{
 		Mine.Group = Group;

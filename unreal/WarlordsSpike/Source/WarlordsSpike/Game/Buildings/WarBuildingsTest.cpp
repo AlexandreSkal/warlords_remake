@@ -383,9 +383,9 @@ bool FWarResearchTest::RunTest(const FString&)
 	TestTrue(TEXT("60 s"), Town.Match->Side(1)->Known.IsEmpty());
 	Town.Run(1.2f);
 	TestTrue(TEXT("known"), Town.Match->Side(1)->Known.Contains(TEXT("palace-messenger")));
-	TestEqual(TEXT("speed 8 and 3"), Runner->Speed(), 11 * War::SpeedPoint);
-	TestEqual(TEXT("and those that come later"), Town.Unit(TEXT("dwarf-runner"), 1, 2000.f, 500.f)->Speed(), 11 * War::SpeedPoint);
-	TestEqual(TEXT("not the enemy"), Town.Unit(TEXT("dwarf-runner"), 2, 2000.f, 900.f)->Speed(), 8 * War::SpeedPoint);
+	TestEqual(TEXT("speed 8 and 3"), Runner->Speed(), WarPace(11.f));
+	TestEqual(TEXT("and those that come later"), Town.Unit(TEXT("dwarf-runner"), 1, 2000.f, 500.f)->Speed(), WarPace(11.f));
+	TestEqual(TEXT("not the enemy"), Town.Unit(TEXT("dwarf-runner"), 2, 2000.f, 900.f)->Speed(), WarPace(8.f));
 	TestTrue(TEXT("Royal Messenger needs level 3"), Rules.WhyNotResearch(*Citadel, TEXT("royal-messenger")).Contains(TEXT("level 3 Citadel")));
 
 	UWarUnit* Infantry = Town.Unit(TEXT("dwarf-infantry"), 1, 3000.f, 0.f);

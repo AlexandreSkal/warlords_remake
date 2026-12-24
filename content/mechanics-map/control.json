@@ -81,8 +81,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "50 cm/s a point (unit-standard.json), not the WBC2 table: question for the owner in T255."
+        "state": "done",
+        "note": "WarPace, from mechanics/move-speed. The art still asks for clips by 50 cm/s a point (T260)."
       },
       "ours": {
         "rule": "The WBC2 table with 2 m a cell: Speed 4 walks 3.3 m/s, 10 walks 4.7 and 20 walks 6.9.",

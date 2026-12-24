@@ -81,7 +81,7 @@ private:
 		double MoraleUntil = 0.0;
 		float Rest = 0.f;             // part of the next hit recovered
 		float Mana = 0.f;
-		float Pace = 1.f, Slope = 1.f, Group = 1.f; // set on the unit
+		float Pace = 0.f, Slope = 1.f, Group = 1.f; // set on the unit
 		FVector Walked = FVector::ZeroVector;
 	};
 	/** What the hero of a side gives, found once a second. */
