@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { promisify } from 'node:util';
 import { addFile, readArt } from './art.js';
 import { loadCatalog } from './catalog.js';
@@ -23,9 +23,9 @@ export const lineName = file => file.replace(/\.[^.]+$/, '').slice(4)
 const plain = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export function createVoices({ content, media, reference, python, script, designs = async () => undefined }) {
-  async function loadRecipe() {
+  async function readVoice(file) {
     try {
-      return JSON.parse(await readFile(join(content, 'voice/recipe.json'), 'utf8'));
+      return JSON.parse(await readFile(join(content, 'voice', file), 'utf8'));
     } catch (error) {
       if (error.code === 'ENOENT') return null;
       throw error;
@@ -35,7 +35,7 @@ export function createVoices({ content, media, reference, python, script, design
   // What every question needs, read once for a list of units.
   async function load() {
     const [{ races }, sounds, recipe] = await Promise.all([
-      designs().then(found => loadCatalog(reference, found)), loadReferenceSounds(reference), loadRecipe()]);
+      designs().then(found => loadCatalog(reference, found)), loadReferenceSounds(reference), readVoice('recipe.json')]);
     return { races, sounds, recipe };
   }
 
@@ -64,6 +64,12 @@ export function createVoices({ content, media, reference, python, script, design
     const state = !latest || old ? 'todo' : slot.requests.some(entry => !entry.closedBy) ? 'retake'
       : slot.approved === latest.id ? 'done' : 'review';
     return { lines, state };
+  }
+
+  // What the WBC2 lines of a unit say, by line name (T286). A line nobody wrote down is left out.
+  async function textsOf(art) {
+    const [loaded, texts] = await Promise.all([load(), readVoice('wbc2-lines.json')]);
+    return Object.fromEntries(linesOf(art, loaded).map(({ name, from }) => [name, texts?.[basename(from)]]).filter(([, text]) => text));
   }
 
   let queue = Promise.resolve();
@@ -110,5 +116,5 @@ export function createVoices({ content, media, reference, python, script, design
     return run;
   };
 
-  return { load, stateOf, make };
+  return { load, stateOf, textsOf, make };
 }

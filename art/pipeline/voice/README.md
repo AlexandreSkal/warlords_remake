@@ -27,6 +27,13 @@ someone who agreed to it acts the lines, even the owner on a microphone, and
 `convert_performance.py` gives them a voice of ours. Never copy the voice of a
 real person, such as a film actor, without consent.
 
+## What the lines say
+
+The mark beside "WBC2 original" in the Hub shows the text (T286). The texts are in
+`content/voice/wbc2-lines.json`, by WBC2 file name, heard by Whisper with
+`transcribe_originals.py`, so a word may be wrong: correct it in the file. Running the
+tool again only hears lines that are not in it.
+
 ## Tried and refused
 
 - Voices from a written description (`generate_takes.py`, `pick_takes.py`): another voice

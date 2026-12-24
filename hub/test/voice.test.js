@@ -53,6 +53,15 @@ test('the voice of a unit is one version with every WBC2 line beside its origina
   assert.equal((await voices.stateOf(await readArt(content, lord))).state, 'done');
 });
 
+test('the page can say what each WBC2 line says', async t => {
+  const { content, voices } = await setup(t);
+  assert.deepEqual(await voices.textsOf(await readArt(content, lord)), {}); // nothing written down yet
+  await writeFile(join(content, 'voice/wbc2-lines.json'), JSON.stringify({
+    'ADGXSelect1.wav': 'Aye, lad?', 'ADGXReady.wav': 'Room for an old dwarf?', 'ADGXOrder1.wav': '', 'AAHXSelect2.wav': 'Of another unit' }));
+  assert.deepEqual(await voices.textsOf(await readArt(content, lord)), { 'select-1': 'Aye, lad?', ready: 'Room for an old dwarf?' });
+  assert.deepEqual(await voices.textsOf(await readArt(content, { race: 'dwarves', unit: 'hall' })), {});
+});
+
 test('two presses make one voice, and a new recipe may make another', async t => {
   const { content, voices } = await setup(t);
   const answers = await Promise.allSettled([voices.make(lord), voices.make(lord)]);

@@ -1,5 +1,6 @@
 // Client helpers for the unit art pipeline (T129).
 import { button, el, link } from './dom.js';
+import { api } from './api.js';
 import { artName, artSlug, versionName } from './art-compare.js';
 import { openModels } from './components/art-screen.js';
 
@@ -211,18 +212,37 @@ function mainMedia(art, key, version, label) {
   return el('div', { class: 'art-media' }, el('p', {}, link('Download ' + file.name, url)));
 }
 
+// A mark beside a line that shows what it says: on hover, on focus or with a tap (T286).
+function saysMark(id, name, text) {
+  const tip = el('span', { role: 'tooltip', id, class: 'voice-text' }, text);
+  const show = on => box.classList.toggle('open', on);
+  const mark = button('“ ”', () => show(true), { class: 'quiet', 'aria-label': 'What ' + name + ' says', 'aria-describedby': id,
+    focus: () => show(true), blur: () => show(false), keydown: event => { if (event.key === 'Escape') show(false); } });
+  const box = el('span', { class: 'voice-says' }, mark, tip);
+  return box;
+}
+
 // Every line of a voice, ours and the original, and one button that plays ours in a row.
 function voiceMedia(art, key, version) {
   const player = (file, label) => el('audio', { src: mediaUrl(art, key, version.id, file.name), controls: '', preload: 'none', 'aria-label': label });
+  const captions = [];
   const lines = voiceFiles(version).map(file => {
     const name = file.name.replace(/\.[^.]+$/, '').replaceAll('-', ' ').replace(/^./, letter => letter.toUpperCase());
     const original = originalOf(version, file);
+    const caption = el('figcaption', {}, 'WBC2 original');
+    if (original) captions.push([file.name.replace(/\.[^.]+$/, ''), name, caption]);
     const ours = player(file, name + ', Warlords');
     return { ours, node: el('div', { class: 'art-voice-line' }, el('h4', {}, name),
       el('figure', {}, el('figcaption', {}, 'Warlords'), ours),
-      original ? el('figure', {}, el('figcaption', {}, 'WBC2 original'), player(original, name + ', WBC2 original')) : null) };
+      original ? el('figure', {}, caption, player(original, name + ', WBC2 original')) : null) };
   });
   const box = el('div', { class: 'art-media art-voice' }, lines.map(line => line.node));
+  // The lines are here without waiting for the texts, and work without them.
+  void api('/api/voice/' + art.race + '/' + art.unit).then(texts => {
+    for (const [line, name, caption] of captions) {
+      if (texts[line]) caption.append(saysMark('says-' + [art.unit, version.id, line].join('-'), name, texts[line]));
+    }
+  }).catch(() => {});
   // One sound at a time.
   box.addEventListener('play', event => box.querySelectorAll('audio').forEach(audio => { if (audio !== event.target) audio.pause(); }), true);
   let row = -1; // the line `Play all` is at
