@@ -38,6 +38,9 @@ picture.
 - **No picture exists yet.** The front was asked once with the prompt below on
   2026-12-24 at 09:26; Codex refused it (429, image limit), open again at
   19:02:39 the same day.
+- Asked again at 09:37, when the owner pressed the button a second time: the
+  same refusal and the same time. Canva has no credits (T226). Do not try
+  before 19:03.
 - Done: the choice is committed and step `options` is marked for the owner.
 - Next: run the front prompt, review it, clean the white background, enlarge to
   2048; run the in-game prompt with the new front; add both, merge as review.
