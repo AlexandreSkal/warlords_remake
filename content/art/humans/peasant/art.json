@@ -95,6 +95,51 @@
         }
       ],
       "title": "Homem do Campo"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:08:21.674Z",
+          "author": "claude",
+          "note": "Option C, Load Carrier: tall wicker basket with stones and beams, long blue work coat, leather cap, pickaxe",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2088067,
+              "sha256": "1bd2a01d917e9ed13d899813bfe1eda10b65544aa2e8fef97464904341d6eace"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2733129,
+              "sha256": "b2ded4d8cdcb8d5be41e2c5a0580070786612132588120a66aeec4c376cecbdc"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 reference sheet AHBX",
+              "dwarf-infantry character v006 front",
+              "dwarven-smith option-b v001 in-game"
+            ],
+            "prompt": "[Shortened for the record: file instructions and what each reference is for left out]\nTHE RACE, HUMANS (new look): settled farmers of a poor kingdom. Taller and leaner than dwarves: 1.70 m, natural proportions, 7.5 heads tall, ordinary shoulders, long legs, sinewy arms of a man who works and eats little, never a bodybuilder. Trimmed or shaved face, tired, sunburnt, dirty. Materials are what a village makes: raw linen, hemp, wool, pale tan leather, ash wood, wicker, straw, very little iron. Colours: straw #C2A565, raw linen #B8AB90, ochre brown #8A6A3C, pale tan leather #8B6442, dark wool #3B3630. Team colour: worn medium blue #2F5FA8 on ONE large cloth easy to spot from above and behind; nothing else is blue. Lighter and warmer than the dark, iron dwarves.\nA grown-up, realistic war game, never cartoonish. Wear comes from mud, stains, patches and folds. NO crackle, NO vein pattern, NO mottled texture over cloth, leather or metal. Few big clear shapes. No text, no emblem, no armour, no shield, no sword.\n\nTHE UNIT: the PEASANT, the cheapest human: builds houses, works in mines, fights badly and only with his work tool. Must look poor, useful and not dangerous.\nTHIS OPTION:\n\"Load Carrier\". The man who carries everything, to the building site and down the mine. About 35, broad face, short dark beard, a close-fitting pale leather cap tied under the chin. On his back a big tall WICKER PACK BASKET from the neck to the hips, with a wooden frame and two broad leather straps, filled with cut stones and two short beams: his mark, read from above and behind. Blue: one long heavy wool work coat, from the shoulders to below the knees, wide sleeves to the wrists, open skirt split at the sides, all around the body, so blue shoulders, arms and the whole skirt show around the basket. A raw linen apron folded up into the belt. Dark wool trousers, leg wraps, muddy heavy shoes. Leans a little forward under the weight. Tool: a miner's pickaxe with a stout haft and a thick two-pointed iron head.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and tool in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, tool in the right hand. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera, unit scale, ground and light of image 3, no interface, no text, no health bars. A half-built human timber-frame farmhouse with pale wattle walls and a half-thatched roof, tidy timber scaffold, a small wooden crane, beams and straw in rows. SIX of these exact Peasants, well apart: two building on the house, one carrying a beam on his shoulder, one walking away seen from behind, two at the right edge defending themselves with their tools against two skeleton warriors with swords. ONE Dwarf Infantry (image 2, axe and tall curved shield) stands near a Peasant to compare size: the dwarf is clearly shorter (1.40 m against 1.70 m) and wider. Skeletons are as tall as the Peasants. No blood. The blue is easy to spot on every Peasant.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Most blue of the three and says builder and miner at once. The basket is the heaviest to model, stays on his back in every clip including fight and death, and hides part of the blue from behind"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Carregador"
     }
   }
 }
