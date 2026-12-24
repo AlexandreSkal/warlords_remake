@@ -512,6 +512,156 @@
           ]
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:29:42.831Z",
+          "author": "claude",
+          "note": "Runner in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1093055,
+              "sha256": "350f5c4dbf7199aaeb4c54560dcb15ff9cfb8592fd9a22df1e47464ef7c52172"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3809368,
+              "sha256": "b80db5f0d9eb7e668b9ded8999b1412cfdbce45aa8828de3b9986e3641e9ace7"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32125088,
+              "sha256": "7131361adbcf399db2299d10caec73ebc9521b3e9be387712536ad4eb668952c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a571-25a1-7434-8a77-ba14f5eccdfc",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "992k triangles; matches the four views, fingers apart, gaps clear. For the bake: blue darker than the concept, a white shiny spot on the left eyebrow, blue spilled on the neck at the collar"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/satchel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:29:43.009Z",
+          "author": "claude",
+          "note": "Satchel in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "satchel-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1713642,
+              "sha256": "595eb95f8ac93bcc7acaaa4d36bb19297f69c0f5fff3b2eac9df524a6c971d66"
+            },
+            {
+              "name": "satchel-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2470197,
+              "sha256": "69439aef47c63c95583fd270a91262cada9a0d60fee1415b38f51e1d21eb5025"
+            },
+            {
+              "name": "satchel-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18812724,
+              "sha256": "47be67baf497db92daf7ade45f78cc9ec2130776aa881cdc68af19c4461c6dbe"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a571-3244-78c3-b1f5-d226efaf01ca",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "493k triangles; flap, buckles and open belt loop right from all sides"
+          },
+          "sources": [
+            "views/satchel@v001"
+          ]
+        }
+      ]
+    },
+    "model/rope": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:29:43.154Z",
+          "author": "claude",
+          "note": "Climbing rope in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "rope-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1244055,
+              "sha256": "1cd9f83f32e250128187fb23726c42471a913899f744277f0ebbf32d6d943ee0"
+            },
+            {
+              "name": "rope-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2097738,
+              "sha256": "64d28a886f640dae01647f228987314c08a5565dc17fc7ebe34c985dcd8322f4"
+            },
+            {
+              "name": "rope-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20286292,
+              "sha256": "aab463948befd20ba5904d59776cafbbe2132e8f5d5bf3fa10aa7fc36fce5132"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a571-3d5d-7657-8cd1-6303101087e6",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "500k triangles; closed solid, belt loop open. The strands must become texture in the light model"
+          },
+          "sources": [
+            "views/rope@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
