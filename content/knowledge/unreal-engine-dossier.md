@@ -12,6 +12,12 @@ the engine works in the words of this project, how our game is built today,
 how far it scales (measured), how the reference games solve the same problems,
 the faults found in the code, and what to do about them.
 
+**Update, T264 (same day).** The owner set the goal: eight players, 1,600
+units, 60 frames a second. Today that is 30. The cheap fixes are done (combat
+costs 2 to 2.6 times less), and an experiment showed that two thirds of a
+frame is the engine visiting each unit, most of them standing still. The way
+to 60 is in "Reaching 1,600 units at 60 frames a second".
+
 **Verdict.** The base is sound for the game we planned. With the army limit
 of about 110 a player (T248, 27), a match of two players holds 220 to 300
 units and runs at about 100 frames a second on this PC; four players stay
@@ -146,7 +152,9 @@ Other numbers:
 
 ## How many units a map can hold
 
-On this PC, in the heaviest moment (everybody walking), as built today:
+On this PC, in a battle, as built when this page was written (T264 found
+that only one unit in eight walks in these battles; a whole army on the march
+was not measured):
 
 | Match | Units | Frames a second |
 |---|---|---|
@@ -164,6 +172,126 @@ the planned limit, and keep `time_battle.sh` as the test that guards it.
 
 If the game should one day hold 2,000 units or more, the unit must stop being
 an engine character (F1). That is a rewrite of movement, not of the rules.
+
+## Reaching 1,600 units at 60 frames a second (T264)
+
+The owner's goal after reading this page: maps of eight players, about 200
+units each, at 60 frames a second or more. Today that is 30. This section says
+where the time goes, what "a full engine character" means, and the steps.
+
+### Where the time goes
+
+Game thread with 1,600 units fighting, on a quiet machine, before T264
+(27 ms a frame; 60 frames a second allow 16.7 in all):
+
+| Part | ms | Whose |
+|---|---|---|
+| Character movement component | 11.8 | engine, one tick a unit |
+| Unit and controller ticks, and sorting them | 5.7 | engine |
+| Our rules (combat is nearly all of it) | 4.5 | ours |
+| Drawing units and pushing them apart | 1.5 | ours |
+| Screen | 1.5 | ours and Slate |
+| The rest | 2 | engine |
+
+Two experiments in T264 (`time_battle.sh` has both now):
+
+- **A column for each of our systems.** It showed that choosing a target was
+  three quarters of our rules, not the catalog lookups this page guessed
+  first. That is fixed (see F4 and F6): combat costs 2 to 2.6 times less.
+- **A part called `still`**: at the end of the battle the script switches off
+  every engine tick of every unit (unit, movement component, controller, path
+  follower). Units freeze; rules, drawing and screen go on. The game thread
+  fell to **a third**: from 66.8 to 22.9 ms with 1,600 units and from 36.3 to
+  13.8 with 800, on a machine that was busy and about twice as slow as the
+  table above. So two thirds of the frame is the engine visiting units, and
+  what is left, scaled to a quiet machine, is about 9 ms.
+
+One more fact changes the reading of all numbers of this page: in these
+battles only **one unit in eight was walking** at any moment (117 to 203 of
+1,600); the others stood in their rows or fought. A standing unit costs the
+engine as much as a walking one (T177 measured 8.8 against 9.0 ms). So most of
+those 17 ms are spent on units that do nothing.
+
+### What "a full engine character" is
+
+For each of our units the engine keeps, and visits every frame:
+
+1. **A character actor** with its tick.
+2. **The Character Movement Component**: written for the one hero of an
+   action game. Each frame it works out forces, friction, the floor, steps,
+   and whether the pawn is falling, even when it stands.
+3. **An AI controller**, a second actor, with a **path following component**
+   that ticks to see whether the path goes on.
+4. **A capsule** in the physics scene, moved with the unit.
+5. **A hidden skeleton mesh** attached to it, moved with it.
+6. **Our two components** (`UWarUnit`, `URTSUnitClips`), which do not tick.
+
+An RTS unit needs: a place, a facing, a path, a speed. The reference games
+keep exactly that, in arrays, and one loop walks all of them.
+
+### The steps, cheapest first
+
+Game thread with 1,600 units, in ms, on a quiet machine. Only the first row
+and the `still` floor are measured; the others are estimates from them.
+
+| Step | Work | Fighting | Marching | State |
+|---|---|---|---|---|
+| Today | | 27 | 27 or more, not measured | measured |
+| 1. Cheaper rules | done | 25 | 25 | done in T264 |
+| 2. Standing units sleep | 1 to 2 days | 12 to 14 | 25 | next |
+| 3. Our own walking | 4 to 6 days | 10 to 11 | 11 to 13 | after 2 |
+| 4. Draw, push and screen only for what changed | 2 days | 8 to 9 | 10 to 11 | after 3 |
+| 5. Rules spread over the frames | 2 days | same mean, no spikes | | after 3 |
+| 6. Units as plain data, no actor | weeks | 4 to 6 | 5 to 7 | only for 3,000 or more |
+
+**Step 2, standing units sleep.** When a unit has stood for a moment, switch
+off its ticks (unit, movement, controller, path follower) and switch them on
+when it gets an order to walk or is pushed. The `still` experiment is exactly
+this for all units, and in a fight seven of eight stand. To take care of: a
+sleeping unit pushed by its neighbours must stay on the ground and on the nav
+mesh. It does nothing for an army on the march.
+
+**Step 3, our own walking.** `URTSUnitMovement` already pushes units apart in
+one loop. It takes the rest: it asks the nav mesh for the path (as today),
+then walks every unit along its path itself: a few sums a unit a frame. The
+Character Movement Component and the path follower are switched off for good;
+the AI controller is no longer needed. The important detail: moving an Unreal
+actor is itself slow (it moves the capsule in the physics scene and every
+attached part). So the place of a unit lives in our array; the drawing reads
+it every frame (it already draws from its own list), and the actor is put
+there only a few times a second, for clicks and for the engine. This is the
+design of the reference games inside Unreal, and it is also what makes the
+rules repeatable (F3) and cheap to send over a network (F2).
+
+**Step 4.** The drawing compares the transform of every unit every frame and
+marks all of them as seen; the pushing sorts all of them; health bars project
+all of them. Do each only for units that moved or are on screen.
+
+**Step 5.** At 60 frames a second a rules step lands on one frame in three.
+With 1,600 units it is 2 to 3 ms now, so the spikes are small; spread the
+looking and the conditions over the three frames, or run the step on another
+thread once places live in our arrays (step 3 makes that possible).
+
+**Step 6** is the engine's Mass framework or our own arrays without any actor.
+Not needed for 1,600. It is the way to 3,000 and more, and step 3 is half of
+the road to it.
+
+### The graphics card
+
+With 1,600 units inside one screen the card took 12 to 16 ms, of 16.7 allowed,
+with other programs using it. Units are drawn in few batches and at their far
+versions, so the cost is mostly their shadows (F13). It needs a measurement on
+a quiet machine, then quality levels. In a real match 1,600 units are never in
+one screen; this is the worst case.
+
+### Is the map the problem?
+
+No, not for the number of units. The empty map at the place of the battle
+takes 8.1 ms a frame (120 frames a second), 2.5 to 4 of game thread. Trees
+cost the graphics card, up to 3.5 ms over the big forest (T178), which matters
+for the card's 16.7 ms but not for the units. The session that works on the
+trees (T263) attacks the right thing for the card; this section attacks the
+processor.
 
 ## Our art limits
 
@@ -287,9 +415,18 @@ Walking happens every frame and the rules read positions 20 times a second,
 so the same orders give different results at different frame rates. The dice
 (`UWarMatch::Dice`) start from a random seed. Consequences: no replays, no
 exact bug reports, tests of whole matches can pass or fail by chance.
-First step: seed the dice from the match setup and log the seed.
+First step, done in T264: the dice take `-WarSeed=N` on the command line and
+the log says which seed a match had.
 
-### F4. Values are looked up by text inside the inner loops (medium, cheap)
+### F4. Values are looked up by text inside the inner loops (done in T264)
+
+Done: names are made once, the target-choice numbers are plain fields, a unit
+or building keeps its sheet and its arms after the first lookup. Measuring
+first showed the larger cost was elsewhere: choosing a target asked hundreds
+of bodies within 12 cells for their place and size, each look. The grid now
+keeps those as plain numbers (see F6). Combat, 400 units in the test world:
+from 5.9 to 8.9 ms a step to 2.3 to 3.1, on a busy machine. What was written
+before the fix:
 
 `WarCombat.cpp` asks the catalog by name while it works: the helpers `Number`
 and `Cell` (lines 23 to 28) search a table by text, and `FWarTable::At` turns
@@ -301,7 +438,10 @@ unit a step (lines 403, 428, 445, 529, 639, 681, 913). The same pattern is in
 `Initialize` into plain fields, turn tags into booleans on the unit type when
 the catalog loads, and keep one `FWarFighter` a unit a step.
 
-### F5. One flat list of bodies, copied and cast every step (medium, cheap)
+### F5. One flat list of bodies, copied and cast every step (low: measured)
+
+Measured in T264: buildings, economy and the orders loop together take 0.2 ms
+of 27 with 1,600 units. Not worth changing now. Before the measurement:
 
 Four systems copy the whole list each step and ask each body what it is
 (`UWarMatch::Step`, `UWarBuildings::Step`, `UWarEconomy::Step`,
@@ -309,7 +449,11 @@ Four systems copy the whole list each step and ask each body what it is
 second. Cure: lists by kind and by side kept up to date when a body joins or
 leaves; count the army when something changes, not every step.
 
-### F6. Buildings and walls are outside the combat grid (medium, cheap)
+### F6. Buildings and walls are outside the combat grid (done in T264)
+
+Done another way: they stay in their list, but each entry has its place and
+its farthest corner as plain numbers, so a search passes over a building that
+is out of reach without asking it. Units in the grid have the same. Before:
 
 Units are in a grid of 10 m cells, rebuilt once a step: good. Buildings,
 mines and walls are in one list (`Wide`) that every search for a target scans
@@ -344,7 +488,10 @@ does just that and is much cheaper; an old engine report measured 120 against
 42 frames on a large level. Try it and check that units still walk round new
 buildings. Epic also advises tiles of 32 to 128 cells a side.
 
-### F10. Spawning reads a file from the disk every time (low, cheap)
+### F10. Spawning reads a file from the disk every time (half done in T264)
+
+Done: the class of a unit type is kept after the first spawn. Still open:
+loading the classes of the races in play when the match starts. Before:
 
 `WarStandIn::UnitClass` reads and parses `unreal/units/<type>.json` and loads
 the class on each `SpawnUnit`. Keep the class by type after the first time,
@@ -376,6 +523,9 @@ a small texture a few times a second.
 
 ### F13. Shadows and light are set for looks, not yet for speed (medium)
 
+T235 (merged after this was written) replaced virtual shadow maps by plain
+ones; the cache setting below is gone. Measure again before acting on this.
+
 - `r.Shadow.Virtual.Cache=0` (T178) redraws all shadows every frame. Epic's
   page calls this setting a debugging one, and says animated meshes spoil the
   cache anyway and that models without Nanite are "much more expensive" in
@@ -404,10 +554,11 @@ written, and run `time_battle.sh` in its acceptance checks.
 
 ### F16. Small things (low)
 
-- `DefaultEngine.ini` holds a `SecurityToken` of the Android file server, a
-  plugin we do not use, written by the editor. Our rule is no tokens in the
-  repository: remove the section.
-- Plugins on and unused: `PCGBiomeCore`, `PCGBiomeSample`, `Water`.
+- Done in T264: the section of the Android file server, with its
+  `SecurityToken`, left `DefaultEngine.ini`. The editor may write it again
+  when the project settings are saved; remove it again then.
+- Plugins on and unused: `PCGBiomeCore`, `PCGBiomeSample`, `Water`. Left
+  alone in T264: other sessions were building maps, and scripts name water.
 - `URTSUnitRenderer::Playing` and `Remove` search their list one by one.
 - Epic's forum reports a leak of animation tracks in 5.8 when crowd units die
   through the Mass framework. Our renderer frees its tracks itself
@@ -443,26 +594,25 @@ What to add:
 
 ## Suggested order of work
 
-Now, small and safe (each a task of its own, no change of behaviour):
+Done in T264: the cheap fixes (F4, F6, half of F10, the token of F16, the seed
+of F3) and a timing column for each of our systems.
 
-1. F4, F5, F6: values read once, lists by kind, buildings in the grid.
-2. F10: remember the class of each unit type.
-3. F16: the token and the unused plugins.
-4. F3, first step: the dice seeded from the match.
+Next, in this order (the section "Reaching 1,600 units at 60 frames a second"
+has the reasons and the expected numbers):
 
-This month, to decide the large questions:
-
-5. F2: run a server and a client with 200 and 400 units and measure traffic.
-6. F11: one packaged build.
-7. F9: try "Dynamic Modifiers Only".
-8. The art test: the 18% version at the usual zoom.
-
-Later, when the match is playable:
-
-9. F1 step 2: our own movement loop in place of the engine's component.
-10. F13: quality levels.
-11. F8: paths in the background, then groups, then flow fields.
-12. F7: spread the rules over the steps.
+1. Standing units sleep: no engine tick for a unit that stands. 1 to 2 days.
+2. A march in `time_battle.sh`: 1,600 units all walking, which no number of
+   this page covers yet, and one run on a quiet machine. Half a day.
+3. Our own walking: places in our arrays, the engine's movement component and
+   path follower off, the actor follows a few times a second. 4 to 6 days.
+4. Draw, push apart and health bars only for what moved or is on screen.
+5. The graphics card with 1,600 units on screen: unit shadows, quality levels
+   (F13). T235 already changed the shadows; measure again first.
+6. F2: a server and a client with 400 and 1,600 units; measure the traffic.
+7. F11: one packaged build.
+8. F9: "Dynamic Modifiers Only" for the nav mesh.
+9. F8: paths in the background, one path for a group, flow fields.
+10. The art test: the 18% version at the usual zoom.
 
 ## Open questions for Warlords
 

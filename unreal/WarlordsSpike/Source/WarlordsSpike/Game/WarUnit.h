@@ -73,7 +73,12 @@ private:
 	/** Drops the order in hand; the next one begins in the next step. */
 	void Finish();
 
+	const FWarUnitType* Found() const;
+
 	UPROPERTY(Transient) TArray<FWarOrder> Orders;
+	mutable const FWarUnitType* OwnSheet = nullptr; // of SheetOf, from the catalog
+	mutable FName SheetOf;
+	mutable TWeakObjectPtr<URTSUnitClips> ClipsFound;
 	UPROPERTY(Replicated) TObjectPtr<UWarBody> In;
 	TMap<FName, float> Paces;
 	TMap<FName, float> Points;

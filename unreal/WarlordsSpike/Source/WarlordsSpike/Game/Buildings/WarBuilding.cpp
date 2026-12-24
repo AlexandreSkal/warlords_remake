@@ -27,16 +27,26 @@ void UWarBuilding::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 	DOREPLIFETIME(UWarBuilding, RepairRate);
 }
 
+const FWarBuildingType* UWarBuilding::Found() const
+{
+	if (!OwnSheet || SheetOf != Type)
+	{
+		OwnSheet = FWarCatalog::Get().Building(Type);
+		SheetOf = Type;
+	}
+	return OwnSheet;
+}
+
 const FWarSheet* UWarBuilding::Sheet() const
 {
-	return FWarCatalog::Get().Building(Type);
+	return Found();
 }
 
 const FWarBuildingType& UWarBuilding::BuildingType() const
 {
-	const FWarBuildingType* Found = FWarCatalog::Get().Building(Type);
+	const FWarBuildingType* Mine = Found();
 	static const FWarBuildingType Unknown;
-	return Found ? *Found : Unknown;
+	return Mine ? *Mine : Unknown;
 }
 
 const FWarBuildingPlan& UWarBuilding::Plan() const

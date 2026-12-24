@@ -46,7 +46,7 @@ def worst(values):
 
 print(f"\n{side} a side ({2 * int(side)} units)")
 print(f"{'part':8} {'units':>5} {'frame':>12} {'game':>12} {'render':>12} {'gpu':>12} {'draws':>6} {'tris M':>7}")
-for part in ("empty", "meet", "fight"):
+for part in ("empty", "meet", "fight", "still"):
     if part not in marks or part + "-end" not in marks:
         continue
     cut = frames[marks[part][0]:marks[part + "-end"][0]]
@@ -66,3 +66,7 @@ if "fight" in marks and "fight-end" in marks:
     for thread in ("GameThread", "RenderThread"):
         costs = sorted(((mean(column(n, cut)), n.split("/")[-1]) for n in names if n.startswith(f"Exclusive/{thread}/") and n != WAIT), reverse=True)
         print(f"  {thread} in the fight, ms: " + ", ".join(f"{name} {value:.2f}" for value, name in costs[:8] if value >= 0.05))
+    # Our own systems (WAR_TIME in the code); Step holds the phases that follow it.
+    ours = sorted(((mean(column(n, cut)), max(column(n, cut)), n.split("/")[-1]) for n in names if n.startswith("War/")), reverse=True)
+    if ours:
+        print("  ours in the fight, ms mean (worst frame): " + ", ".join(f"{name} {value:.2f} ({top:.1f})" for value, top, name in ours))

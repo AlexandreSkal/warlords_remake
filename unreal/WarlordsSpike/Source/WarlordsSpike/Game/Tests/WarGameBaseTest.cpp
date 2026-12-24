@@ -10,6 +10,14 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
+WAR_TEST(FWarSeedTest, "Base.Seed")
+bool FWarSeedTest::RunTest(const FString&)
+{
+	TestEqual(TEXT("the seed asked for"), UWarMatch::SeedFrom(TEXT("-game -WarSeed=42 -log")), 42);
+	TestTrue(TEXT("one by chance otherwise, never below 0"), UWarMatch::SeedFrom(TEXT("-game")) >= 0);
+	return true;
+}
+
 WAR_TEST(FWarCatalogTest, "Base.Catalog")
 bool FWarCatalogTest::RunTest(const FString&)
 {
