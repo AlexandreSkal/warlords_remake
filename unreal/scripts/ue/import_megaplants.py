@@ -12,13 +12,17 @@ import unreal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
 import matgraph  # noqa: E402
+import tree_leaves  # noqa: E402
 
 importlib.reload(matgraph)
+importlib.reload(tree_leaves)
 ROOT, STAGE = "/Game/Warlords/Trees", "/Game/Warlords/Trees/Sources/Megaplants"
 MP, eal = unreal.MaterialProperty, unreal.EditorAssetLibrary
 # colour of the leaves, or petals; the packs carry no pictures
-LEAVES = {"Pine": (0.10, 0.135, 0.035), "Beech": (0.075, 0.125, 0.022), "Cherry": (0.62, 0.30, 0.39)}
+LEAVES = {"Pine": (0.10, 0.135, 0.035), "Beech": (0.062, 0.092, 0.027), "Cherry": (0.62, 0.30, 0.39)}
 BARK = {"Pine": (0.16, 0.10, 0.065), "Beech": (0.17, 0.15, 0.12), "Cherry": (0.10, 0.065, 0.05)}
+# middle, half height and radius (cm) of the crown, for its light (crown_light.ush)
+CROWN = {"Pine": (900, 230, 430), "Beech": (140, 130, 130), "Cherry": (380, 300, 380)}
 
 
 def look(kind):
@@ -34,11 +38,13 @@ def look(kind):
                         "Colour": (g.vector("Colour", colour), ""), "Rand": (g.node(unreal.MaterialExpressionPerInstanceRandom), "")},
                        {"return": 3})
         g.out(shade, MP.MP_BASE_COLOR)
-        g.out(g.const(0.65 if part == "Leaf" else 0.9), MP.MP_ROUGHNESS)
-        g.out(g.const(0.25), MP.MP_SPECULAR)
+        g.out(g.const(0.9), MP.MP_ROUGHNESS)
+        g.out(g.const(0.05 if part == "Leaf" else 0.25), MP.MP_SPECULAR)
         if part == "Leaf":
             m.set_editor_property("two_sided", True)
             m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
+            m.set_editor_property("tangent_space_normal", False)
+            g.out(tree_leaves.crown_normal(g, CROWN[kind]), MP.MP_NORMAL)
             g.out(g.op(unreal.MaterialExpressionMultiply, shade, g.const(0.6)), MP.MP_SUBSURFACE_COLOR)
         m.set_editor_property("used_with_nanite", True)
         m.set_editor_property("used_with_voxels", True)  # or the default material shows, black
