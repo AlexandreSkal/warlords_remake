@@ -26,6 +26,8 @@ public:
 	UPROPERTY(Replicated) FName Type;
 	UPROPERTY(Replicated) float Hits = 1.f;
 	UPROPERTY(Replicated) float MaxHits = 1.f;
+	/** Its attitude; a building hands its own on to what it trains. */
+	UPROPERTY(Replicated) EWarStance Stance = EWarStance::Standard;
 
 	int32 GetSide() const { return Side; }
 	/** Hands it over; UWarMatch::OnSideChanged tells the others. */

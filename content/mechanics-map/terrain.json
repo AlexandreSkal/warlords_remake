@@ -236,8 +236,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Read from the ground just walked; a rise of 10 cm a metre is a slope. Dwarves on foot climb at 0.9, the recommendation."
       }
     },
     {
@@ -261,8 +261,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The stored mechanic still has only the x1.2 from above."
+        "state": "done",
+        "note": "300 cm of ground are one level."
       }
     },
     {

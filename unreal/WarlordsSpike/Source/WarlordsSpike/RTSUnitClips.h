@@ -37,6 +37,10 @@ public:
 	UPROPERTY(Transient, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Action;
 	/** Otherwise Action stays on its last frame. */
 	UPROPERTY(Transient, BlueprintReadWrite, Category = "RTS Unit") bool bActionLoops = false;
+	/** How fast Action plays. */
+	float ActionRate = 1.f;
+	/** A new number plays the same Action again from its start. */
+	int32 ActionTimes = 0;
 
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;

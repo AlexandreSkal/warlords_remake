@@ -22,8 +22,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The clips must be time-scaled to these lengths."
+        "state": "done",
+        "note": "content/mechanics/attack-rate.json; each clip is stretched to the time."
       }
     },
     {
@@ -42,8 +42,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "The delay is waited before the clip starts."
       }
     },
     {
@@ -62,8 +62,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "Use the contact frame of each clip."
+        "state": "done",
+        "note": "Contact frames of the Dwarf clips; units without a model use the middle of the time."
       }
     },
     {
@@ -84,7 +84,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -105,7 +105,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -123,7 +123,7 @@
       "values": "mechanics/armor",
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -161,8 +161,8 @@
       "values": "mechanics/ignore-armor",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Built from the rule of the sheet; no test, no such unit in the first match."
       }
     },
     {
@@ -184,8 +184,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Awe stops shooting altogether, as its own card says."
       }
     },
     {
@@ -204,7 +204,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -229,8 +229,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "As ours. One level is 300 cm of ground (mechanics/high-ground). The hit chance does not change; a tower counts as one level higher."
       }
     },
     {
@@ -249,8 +249,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Seen as plain bolts, balls and stones, on the server only: clients of a net game do not see them yet. Lightning is not built."
       }
     },
     {
@@ -269,8 +269,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "How far a miss lands between 1 and 2 cells is a guess."
       }
     },
     {
@@ -289,8 +289,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Without No Pain and the Hunting research."
       }
     },
     {
@@ -310,8 +310,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Cells became centimetres from edge to edge; melee reaches 80 cm. Sight does not count until there is a fog of war."
       }
     },
     {
@@ -330,8 +330,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "A Catapult ordered at a target too near stands and waits."
       }
     },
     {
@@ -348,8 +348,8 @@
       "values": "mechanics/allowed-targets",
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "By the rule allowed-targets; without one, blows from the ground and stones do not reach fliers."
       }
     },
     {
@@ -366,8 +366,8 @@
       "values": "mechanics/splash-damage",
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Circles of 1.5 and 2.5 cells. The Gobshooter is not built."
       }
     },
     {
@@ -387,8 +387,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "By the rule splash-damage; only the units whose sheet has it, and no test."
       }
     },
     {
@@ -427,7 +427,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -464,8 +464,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Mines have no Combat or armor on file: Combat 0 and armor 2 are used."
       }
     },
     {
@@ -482,8 +482,8 @@
       "values": "mechanics/damage-multiplier",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Read from the sheets; filled in for the Dwarves, Ram and Pikeman."
       }
     },
     {
@@ -500,8 +500,8 @@
       "values": "mechanics/race-bonus",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Without the ** rule of the Dark Dwarves."
       }
     },
     {
@@ -557,8 +557,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Power 10 and radius 8 cells of the sources are guesses: WBC2's were not found. Resistance is known for the Dwarves only."
       }
     },
     {
@@ -575,7 +575,7 @@
       "values": "mechanics/fear-effect",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -593,8 +593,8 @@
       "values": "mechanics/fear-effect",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Built, but no unit sheet spreads it yet and it has no test. The longer fear of Orcs is missing."
       }
     },
     {
@@ -611,7 +611,7 @@
       "values": "mechanics/fear-effect",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -629,7 +629,7 @@
       "values": "mechanics/fear-effect",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -744,8 +744,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "Without skills a Dwarf Infantry needs 24 minutes to heal: nearly nothing in one fight."
+        "state": "partial",
+        "note": "18 s, or 10 s under the level 1 hero. Trolls, Undead and researches are missing."
       }
     },
     {
@@ -781,8 +781,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The unit dies and lies there for 6 s. Its army points are free again at once."
       }
     },
     {

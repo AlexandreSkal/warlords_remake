@@ -1,0 +1,52 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "regeneration",
+  "name": "Regeneration",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Units recover hits by themselves, also in a fight. The Health skill of the side's living hero sets how fast.",
+  "parameters": [
+    {
+      "id": "seconds",
+      "type": "number",
+      "default": 18,
+      "description": "Seconds for one hit on a side without a hero."
+    },
+    {
+      "id": "hero-health",
+      "type": "number",
+      "default": 10,
+      "description": "Health skill of the level 1 Dwarf hero."
+    }
+  ],
+  "tables": [
+    {
+      "id": "by-health",
+      "name": "Seconds for one hit by the hero's Health skill",
+      "columns": [
+        "Health skill",
+        "Seconds"
+      ],
+      "rows": [
+        [
+          0,
+          20
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          20,
+          3.1
+        ]
+      ]
+    }
+  ],
+  "notes": "WBC2 program (T250, heroes.json). Only the four rows found are given; between them the lower one counts. Faster Trolls, Undead only at night and the regeneration research are not built."
+}

@@ -80,6 +80,7 @@ private:
 		TArray<FPiece> Pieces; // the body first, then its gear
 		TWeakObjectPtr<UAnimSequence> Clip;
 		float Rate = 1.f;
+		int32 ActionTimes = 0; // of Clips, when Clip began
 		float ToExtra = 0.f; // seconds of standing until IdleExtra; below zero while it plays
 	};
 

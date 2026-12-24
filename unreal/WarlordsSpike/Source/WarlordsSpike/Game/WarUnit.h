@@ -54,7 +54,7 @@ public:
 	float Speed() const;
 
 	/** Plays a clip over standing and walking; null ends it. */
-	void Act(UAnimSequence* Clip, bool bLoop = false);
+	void Act(UAnimSequence* Clip, bool bLoop = false, float Rate = 1.f);
 	URTSUnitClips* Clips() const;
 	ACharacter* Character() const;
 

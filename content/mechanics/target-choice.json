@@ -1,0 +1,78 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "target-choice",
+  "name": "Choice of target",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "A unit scores each enemy near it that it can strike and takes the highest. It looks again four times a second and changes only for a higher score.",
+  "parameters": [
+    {
+      "id": "base",
+      "type": "number",
+      "default": 50,
+      "description": "Points of any enemy."
+    },
+    {
+      "id": "distance",
+      "type": "number",
+      "default": 11,
+      "description": "Points less the distance in cells, never under 0."
+    },
+    {
+      "id": "attacker",
+      "type": "number",
+      "default": 30,
+      "description": "More for an enemy that is attacking the unit's side."
+    },
+    {
+      "id": "harmless",
+      "type": "number",
+      "default": -40,
+      "description": "For a target that the unit cannot hurt."
+    },
+    {
+      "id": "near-cells",
+      "type": "number",
+      "default": 12,
+      "description": "An enemy counts as near within this distance, or the unit's own range if longer."
+    },
+    {
+      "id": "look-seconds",
+      "type": "number",
+      "default": 0.25,
+      "description": "Time between two looks."
+    },
+    {
+      "id": "lose-cells",
+      "type": "number",
+      "default": 16,
+      "description": "A unit without an attack order lets a target go at this distance. Stands in for losing sight of it until there is a fog of war."
+    },
+    {
+      "id": "post-cells",
+      "type": "number",
+      "default": 20,
+      "description": "A defensive unit fights within this distance of its post; a guard leaves a fight this far from its ward."
+    },
+    {
+      "id": "guard-cells",
+      "type": "number",
+      "default": 5,
+      "description": "A guard goes to its ward from this distance."
+    },
+    {
+      "id": "flee-cells",
+      "type": "number",
+      "default": 4,
+      "description": "A cowardly unit runs this far at a time."
+    },
+    {
+      "id": "alarm-seconds",
+      "type": "number",
+      "default": 4,
+      "description": "It remembers an attack for this long."
+    }
+  ],
+  "notes": "WBC2 program (0x5287c0, 0x528e30, attitudes 0x4fb8b0; notes/gameplay.md, T250). lose-cells is ours. WBC2 gives neutral buildings 21 points; we leave them alone without an order."
+}
