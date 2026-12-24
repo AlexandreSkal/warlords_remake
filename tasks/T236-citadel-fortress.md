@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Pick VA04 or VA05 (or ask for changes) and confirm the 24 m fortress
+owner_action: Look at the five levels in blocks (concept/levels); say "continue" after 19:02 on 2026-12-24 to draw level 1 with Codex
 ---
 
 ## Goal
@@ -28,7 +28,9 @@ the game. It becomes the reference for the next buildings.
 
 - [x] Blocks from the game camera with dwarves to scale (`fortress/blockout.py`).
 - [x] Candidates in the Hub, in review, with prompt and verdict.
-- [ ] The owner picks one and approves the refined concept.
+- [x] Levels 1 to 5 planned on one plot after WBC2 (`fortress/levels.py`).
+- [ ] Realistic level 1 with the owner's changes, in review.
+- [ ] The owner approves the refined concept.
 
 ## Implementer report
 
@@ -44,8 +46,27 @@ the game. It becomes the reference for the next buildings.
 
 - Footprint: the simulation and the pathing still use the old size.
 - 15,000 triangles will not hold this; Nanite for buildings is not tested.
-- Levels 2 to 5 have to grow from this layout.
 - Sheet with front and back, then the four sides, are still to draw.
+
+## Owner review 1 (2026-12-24): changes
+
+Neither VA04 nor VA05. The structure is good and the main towers are fine. Forge
+and quarters: round, with metal, not human houses. Towers on the wall: another
+layout or none. More metal, more dwarven culture. The base has five levels and
+must grow as in WBC2.
+
+Level plan (footprint fixed, WBC2 also keeps 8x8 in all five):
+
+| Level | New in WBC2 (BKD0-4) | Ours |
+|---|---|---|
+| 1 | keep, two side towers, gate tower | the same, with round forge and quarters, low ring wall with an iron cap, no wall towers |
+| 2 | four outer towers tied to the keep | four domed towers on the ring, covered ways with iron roofs |
+| 3 | wide side towers, back tower, ring of posts on the roof | the same, and a higher wall |
+| 4 | great dome on the keep, front ways become walls | the same |
+| 5 | central tower with dome and spire | the same, and the highest wall |
+
+Next: level 1 with `level-1-prompt.txt` (first two lines are for `agy`; drop them
+for Codex), then level 5 with the approved level 1 as reference, then 2 to 4.
 
 ## Review
 

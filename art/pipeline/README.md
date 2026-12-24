@@ -243,8 +243,9 @@ Codex is at its image limit. Each candidate in its own scratch folder:
   under `~/.gemini/antigravity-cli/brain/`; copy it from there.
 - It gives 1344 x 756 JPEG, below the 2048 of the rules: for choosing a design,
   not for Tripo without upscaling.
-- `agy usage` shows the weekly quota. The first two pictures and two failed
-  calls took 13 % of it.
+- The owner's plan gives very few pictures: after two, the image model answered
+  429 for a week (until 2026-12-31), with 68 % of the general quota left.
+  `agy usage` shows only the general quota, not the one of pictures.
 - Plain blocks from the game camera as the first reference hold layout and scale
   very well (`art/concepts/dwarves/citadel/fortress/`).
 
