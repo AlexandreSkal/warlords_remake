@@ -1,7 +1,7 @@
 ---
 id: T159
 title: Dwarf art style shown on the race page and three Dwarf Runner options
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T159-dwarf-style-runner
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Pick one of the three Dwarf Runner options in the Hub, or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

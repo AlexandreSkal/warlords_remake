@@ -38,6 +38,45 @@
             "result": "pass",
             "reason": "Clear unarmoured messenger silhouette, matching materials and one blue shirt."
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T00:19:22.781Z",
+          "author": "claude",
+          "note": "Approved option A from the front, hands empty, with the plain boots of the Infantry; the in-game picture is the one of option A",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1939272,
+              "sha256": "90da7f12ccdf63f898ffa16852c1d4b33db7bd7a8ce50428a9bb65fb4daf11af"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2576348,
+              "sha256": "a27fa1ac6cbe92a66540a6c8cc7ed5794c0f351de147202bc6aae148cbfc262f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet",
+              "dwarf-infantry character v005 (boots, proportions)"
+            ],
+            "prompt": "Master concept for a 3D model. Reference 1 is the approved dwarf runner (three views of the same man): redraw exactly this man, same face, bald crown, grey side hair, short grey beard in braids with dark iron rings, worn torn blue square-neck wool shirt with rolled sleeves (#2F5FA8), wide belt with iron buckle, battered leather satchel on his right hip, coil of rope on his left hip, brown wool trousers tied below the knee, muddy linen leg wraps, linen-wrapped hands. ONE change: his boots become the plain worn leather boots of the man in reference 2, no laces, no modern sole. Reference 2 is a unit of the same race: match its realism, body proportions (about 5.2 heads tall, same shoulder width and leg length), framing and stance; do not copy its clothes.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and relaxed, not a fighting pose, head level, feet shoulder width apart and level, arms hanging about 30 degrees away from the body with a clear gap, hands empty and half open. Natural strong arms, not a bodybuilder. Figure fills 85 percent of the frame height, clear margin on all sides. Plain pure white background, no shadow, no text, one figure, soft neutral even light, hard film realism, each material natural, no crackle pattern, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front and same man as option A. Fine crackle on the trousers, which the T-pose body no longer has"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ]
         }
       ]
     },
@@ -176,6 +215,301 @@
             "result": "pass",
             "reason": "Strong clear blue and closest to the Infantry materials; from behind the shoulder cloth is also the closest to the Infantry, so the two are easier to mix up"
           }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:19:22.887Z",
+          "author": "claude",
+          "note": "T-pose of the Runner without satchel and rope",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1624856,
+              "sha256": "7d262b661a19d0909938bc790848b1e2ff04c391303e0b58f901c25475e787e9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "first T-pose from character v002",
+              "option-a v001 front view (materials)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of reference 1, in the T-POSE of reference 2 (reference 2 gives ONLY the pose and framing, not the clothes, body or face). Same face, bald crown, grey side hair, short braided beard with iron rings, proportions, worn torn blue square-neck shirt with rolled sleeves, belt with iron buckle, brown wool trousers, muddy leg wraps, plain boots, linen-wrapped hands and wrists, bare forearms; same materials and wear. ONE change: NO SATCHEL and NO ROPE, they are separate models: the belt is plain all around and the trousers under them are fully visible.\nArms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The rolled sleeves end above the elbow. Clear gap between arms and torso and between the legs, feet shoulder width apart, both boots fully visible.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. Plain pure white background, no shadow, no text, one figure, soft neutral even light, hard film realism, no crackle pattern, not a toy. | Reference 1 gives the POSE, framing, face, body and outline: keep them exactly. Reference 2 is the same man and gives the SURFACE of every material: real heavy woven wool with dirt, fading and irregular folds, dusty brown trousers, frayed sleeves and neck, used leather, film costume photograph. Paint the man of reference 1 with the materials of reference 2. Shirt a worn, greyed medium blue (#2F5FA8), faded at the shoulders, stained. The clothes of reference 1 have a fine wormy crackle over them: do not copy it. Not clean, not smooth like a cartoon. Hands empty, no satchel, no rope, plain belt. Boots plain worn leather without laces. Strict front view, orthographic look, whole figure with both hands inside the frame, clear gaps at armpits and between the legs, plain pure white background, no shadow, no text, soft neutral even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Clear gaps at armpits and legs, empty hands, natural cloth"
+          },
+          "sources": [
+            "concept/character@v002",
+            "concept/option-a@v001"
+          ]
+        }
+      ]
+    },
+    "concept/satchel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:19:22.937Z",
+          "author": "claude",
+          "note": "Satchel of the right hip, alone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-satchel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3369582,
+              "sha256": "d7b9a8d6974b2e5cd6e1f0f9c42ac7f27c6924a2505b06de2fa169704bfd1492"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet"
+            ],
+            "prompt": "Object for a 3D model: only the leather satchel that the man in the reference wears on his hip, alone, no person, no belt. Same shape, two buckled straps on the flap, worn brown leather, scuffs and mud. A thick short belt loop on top, no long strap. Simplified: few big shapes, straps thick. STRICT FRONT VIEW, seen perfectly straight on, orthographic, upright and symmetrical. The object fills 80 percent of the frame. Plain pure white background, no shadow, no text, soft even light, realistic worn material, no crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, thick simple shapes"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ]
+        }
+      ]
+    },
+    "concept/rope": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:19:22.991Z",
+          "author": "claude",
+          "note": "Climbing rope of the left hip, alone, closed so it can become a solid model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-rope.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1565096,
+              "sha256": "9c70e70557e2ec30c399d861a8721c61293585f2e583bc6d50c2309d09274111"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet"
+            ],
+            "prompt": "Object for a 3D model: only the coil of climbing rope that the man in the reference wears on his hip, alone, no person, no belt. A compact long oval hank of thick hemp rope, about six thick strands lying close together with no gaps between them, bound near the top by one wide worn leather band with a belt loop. Rope drawn thick, worn and dirty. STRICT FRONT VIEW, seen perfectly straight on, orthographic, hanging vertically. The object fills 85 percent of the frame height. Plain pure white background, no shadow, no text, soft even light, realistic.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "No gaps between strands; tidier than on the character"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ]
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:19:23.043Z",
+          "author": "claude",
+          "note": "Runner from four sides, no satchel or rope; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1624856,
+              "sha256": "7d262b661a19d0909938bc790848b1e2ff04c391303e0b58f901c25475e787e9"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 911953,
+              "sha256": "76f8a68874cf3778a3823792d85bdc68aa1b071a6de4a04fefb4e4eb1c84fabd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1422697,
+              "sha256": "9b3e68a3af50f308255250b07285c45d025c814d904d439726350b56b92f40da"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 916110,
+              "sha256": "d9fa4cd80074d2a1f42006d8bd3c2b70e5bd82ad6c9f6c7c9ac34bda60089e7a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-infantry views/body v002 (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bald crown with grey side hair, braided beard, worn blue square-neck shirt with rolled sleeves, belt, brown wool trousers, leg wraps, plain boots without laces, linen-wrapped hands, same colours, materials and light. Reference 2 shows ONLY the camera direction and pose, not the design. No satchel, no rope. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle or wormy pattern on the fabrics.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down wrapped hand is seen end-on in front of the shoulder, with the rolled blue sleeve around it; the other arm is hidden. Beard and nose in profile, belly slightly forward, legs together in profile, both boots pointing left. | Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, bald crown with grey side hair, braided beard, worn blue square-neck shirt with rolled sleeves, belt, brown wool trousers, leg wraps, plain boots without laces, linen-wrapped hands, same colours, materials and light. Reference 2 shows ONLY the camera direction and pose, not the design. No satchel, no rope. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle or wormy pattern on the fabrics.\nView from directly BEHIND, exact back view, both arms straight out horizontally, no face visible. Reference 3 shows the back of the same man on its right side (ignore its pose, satchel, rope and camera height): bald crown with a ring of grey hair, plain blue back with a sweat stain and two small tears, plain belt, trousers with a centre seam.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same height, pose and clothes in all views. The back is a little cleaner and redder than the front; even the colours when the texture is baked"
+          },
+          "sources": [
+            "concept/body@v001"
+          ]
+        }
+      ]
+    },
+    "views/satchel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:19:23.246Z",
+          "author": "claude",
+          "note": "Satchel from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3369582,
+              "sha256": "d7b9a8d6974b2e5cd6e1f0f9c42ac7f27c6924a2505b06de2fa169704bfd1492"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1140686,
+              "sha256": "711007ccfabc310d1c0055a66a18faad7db7857a02358ecf1aeb28c5aa9090a6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3327975,
+              "sha256": "8a42c2fc84362b7609d5f4abca2e922495306c3b7866867cbe0f7fd300daed1a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1140818,
+              "sha256": "fdb2b4a859d3a43d4bd169925509f37d774e23dd24080c1b5e13d0634ec4e3b5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/satchel v001"
+            ],
+            "prompt": "The leather satchel of reference 1 (its front) seen exactly from its LEFT SIDE, exact profile: the front with the flap and the two buckles points to the LEFT edge of the image, the flat back is on the right. Depth about one third of its width. The flap folds over the top from the back, the side panel is plain leather with a seam, the belt loop on top is at the back edge. Same colours, materials, wear, light and height in the frame as reference 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | The leather satchel of reference 1 (its front) seen exactly from BEHIND: flat plain worn leather back panel with an edge seam, same outline and width, no buckles, no flap edge. The belt loop on top runs down the upper back and is fixed with two rivets. Same colours, materials, wear, light and height in the frame as reference 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, loop and height match; flat back sits on the hip"
+          },
+          "sources": [
+            "concept/satchel@v001"
+          ]
+        }
+      ]
+    },
+    "views/rope": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:19:23.452Z",
+          "author": "claude",
+          "note": "Rope from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1565096,
+              "sha256": "9c70e70557e2ec30c399d861a8721c61293585f2e583bc6d50c2309d09274111"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 796250,
+              "sha256": "3b32fed8113911042ba27ca80921c56a04b4fba896c52295cde3cc624738d611"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1526755,
+              "sha256": "dfda1c5a28f94c960d58ec303abe12b518d042794c9d0757888d5d8e648df49f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 798401,
+              "sha256": "65a8d44e4f49af4b14204bd161ec731386bad3cad5ef3c9c5deadc172069740c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/rope v001"
+            ],
+            "prompt": "The rope coil of reference 1 (its front) seen exactly from its SIDE, exact profile: narrower than the front, depth about half of its width, three or four thick strands side by side running vertically, rounded at top and bottom, the leather band goes around at the same height, the belt loop on top at the right edge, which is the back. Same colours, materials, wear, light and height in the frame as reference 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text. | The rope coil of reference 1 (its front) seen exactly from BEHIND: same outline, width and number of strands, slightly flatter, the leather band at the same height with one rivet and the overlapping end, the belt loop comes down from the top and is fixed to the band. Same colours, materials, wear, light and height in the frame as reference 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline and band match; the back has slightly thinner strands"
+          },
+          "sources": [
+            "concept/rope@v001"
+          ]
         }
       ]
     }
