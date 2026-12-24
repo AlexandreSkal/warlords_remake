@@ -1,3 +1,5 @@
+import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { expect, test } from './hub-fixture.js';
 import { newArt } from './art-helpers.js';
 
@@ -15,6 +17,27 @@ test('the standard lists its steps and what each unit in the game misses', async
   await expect(archer).toContainText('Go back to: Light model');
   await expect(archer.getByRole('link', { name: 'Unit art' })).toHaveAttribute('href', '/production/art/rangers/archer');
   await expect(units.getByRole('article', { name: 'BP_ScoutUnit' })).toContainText('In the game without art in the Hub.');
+});
+
+test('the button checks the animations against the present balance speed', async ({ page, hub }) => {
+  const units = join(hub.content, 'balance/units');
+  await mkdir(units, { recursive: true });
+  const speed = value => writeFile(join(units, 'archer.json'), JSON.stringify({ id: 'archer', stats: { speed: value } }));
+  await speed(6);
+  await page.goto('/production/unit-standard');
+  const section = page.getByRole('region', { name: 'Animation and speed' });
+  await expect(section).toContainText('Every unit has two ways to move');
+  await section.getByRole('button', { name: 'Check animations' }).click();
+  await expect(section).toContainText('1 of 1 units need new animations');
+  const row = section.getByRole('row').filter({ hasText: 'BP_ArcherUnit' });
+  await expect(row).toContainText('Run, plays at 1.67×');
+  await expect(row).toContainText('Make a clip near 300 cm/s.');
+  await speed(5);
+  await section.getByRole('button', { name: 'Check animations' }).click();
+  await expect(section).toContainText('All 1 units fit');
+  await expect(row).toContainText('Run, plays at 1.39×');
+  await expect(row).toContainText('the balance speed 5 asks for 250');
+  await rm(join(hub.content, 'balance'), { recursive: true });
 });
 
 test('Home and the art pages warn about units out of the standard', async ({ page }) => {

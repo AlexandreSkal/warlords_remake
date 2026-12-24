@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-24T02:33:03Z",
+  "audited": "2026-12-24T02:44:28Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit",
@@ -17,6 +17,17 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
+      "walkSpeed": 200,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 77
+        },
+        {
+          "clip": "Jog",
+          "speed": 197
+        }
+      ],
       "movingClips": []
     },
     {
@@ -33,6 +44,13 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
+      "walkSpeed": 400,
+      "gaits": [
+        {
+          "clip": "Run",
+          "speed": 237
+        }
+      ],
       "movingClips": []
     }
   ]

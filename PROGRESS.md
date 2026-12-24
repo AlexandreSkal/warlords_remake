@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T189 in review (2026-12-23), waits for the owner. **Speed rule**: every unit has two ways to move and one fits its balance speed (`movement` in `content/art/unit-standard.json`; "Check animations" in the Hub's Art flow page). Dwarf Infantry has animation/jog v001 at 200 cm/s and Unreal picks walk or run by speed. Open: the Dwarf Runner fails the rule (one clip, 237 cm/s for 400 needed), the owner decides on a faster run and a walk. Not reviewed by an independent critic.
 - T184 complete (2026-12-23). Hub Flow buttons need no pairing code on the home network (`HUB_PAIRING=off` in the service; owner is the only user). Do not expose the Hub to the internet.
 - T187 in review (2026-12-23), waits for the owner: Dwarven Smith `concept/character` v003, from the option the owner picked (A, Mestre da Forja, T181 done). Next, after the approval: T-pose body, hammer and tongs apart (step `gear`).
 - T176 complete (2026-12-23). **Flow** at /production/flow: Hub buttons open Claude chats through Orca, one per stage from three concepts to animation, for any unit of any race. Rules for these runs: "Runs from the Hub" in agents/profiles/claude-manual.md. No real art stage was started from it yet. Not reviewed by an independent critic.
@@ -23,7 +24,7 @@ a task or milestone finishes. Newest entries first.
 - T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
 - T186 complete (2026-12-23). Texture limit in the unit standard (owner): 2048 for colour, 1024 for normal and ORM; checked by the audit, the Hub and the importer. Tested a richer model at the closest zoom: works as a nearer LOD, not in the game (unreal/NOTES.md). The owner decided: common units keep only the light model, the high detail one is for heroes.
 - T180 complete (2026-12-23), approved by the owner. The old Dwarf Infantry and the Skeletons are out of Unreal; only units inside the standard enter the game. Test keys in Play: 1 attacks, 2 dies and gets up after two seconds; units stretch now and then; camera presets are on 9 and 0. New clip animation/get-up v001.
-- T185 in review (2026-12-23). Dwarf Infantry attack v002 from captured motion, get-up v001, and the unit in Unreal: 5,784 triangles near, 317 far, in L_TerrainLook beside the Runners; test keys 1 and 2 work. Open: at balance speed 4 (200 cm/s) the Walk clip plays 2.6 times faster than filmed; the owner decides on a lower speed or a jog clip. Next: owner sees it in the game (step 10).
+- T185 in review (2026-12-23). Dwarf Infantry attack v002 from captured motion, get-up v001, and the unit in Unreal: 5,784 triangles near, 317 far, in L_TerrainLook beside the Runners; test keys 1 and 2 work. The owner approved the attack; the jog came with T189. Next: owner sees it in the game (step 10).
 - T182 complete (2026-12-23). Dwarf Infantry walk v002 and death v002 from free motion capture (art/pipeline/mocap/, tool art/pipeline/tools/mocap.py): shoulders swing, he falls on his back with axe and shield in hand. Pending before any release: name the 100STYLE Dataset (CC BY 4.0) in the game credits.
 - T179 complete (2026-12-23). Dwarf Infantry animated after WBC2 (ADIX): walk, idle, attack, idle-shield, death v001. The nine old test animation slots were removed from the Hub at the owner's request (in the media trash).
 - T168 complete (2026-12-23), approved by the owner. Dwarf Infantry tier 1 joined and rigged: model/assembled v005 and rig/body v006, one mesh, one texture set, 5,784 triangles; second round fixed eyes, hat, holes and elbow after the owner's review. The shared humanoid skeleton (23 bones, no fingers) is art/pipeline/skeletons/humanoid.json with art/pipeline/tools/humanoid_rig.py. Sizes: 1.40 m, axe 0.50, shield 0.62 of it.
@@ -134,6 +135,7 @@ a task or milestone finishes. Newest entries first.
 | T169 | Dwarf Runner joined, one texture, shared skeleton. |
 | T172 | Dwarf Runner clips after WBC2: run, attack, idle, stretch, death. |
 | T177 | Dwarf Runner in Unreal; importer for light units; audit checks GPU drawing. |
+| T189 | Two ways to move per unit, checked against balance speed; Infantry jog. |
 | T186 | Texture limit for units; test of a richer model up close. |
 | T180 | Test keys for unit animations; old Dwarf Infantry and Skeletons removed from Unreal. |
 | T179 | Dwarf Infantry clips after WBC2: walk, idle, attack, axe on shield, death. |

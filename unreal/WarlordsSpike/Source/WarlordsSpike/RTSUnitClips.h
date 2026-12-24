@@ -18,10 +18,13 @@ class WARLORDSSPIKE_API URTSUnitClips : public UActorComponent
 
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Idle;
-	/** How the unit moves: a walk or a run. */
+	/** How the unit moves; with MoveFast, the slower of the two ways. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Move;
 	/** Ground speed in cm/s at which the feet of Move do not slide. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit", meta = (ClampMin = "1")) float MoveSpeed = 200.f;
+	/** The faster way to move, for speeds nearer to MoveFastSpeed than to MoveSpeed. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> MoveFast;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit", meta = (ClampMin = "1")) float MoveFastSpeed = 400.f;
 
 	/** Played once now and then while standing. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> IdleExtra;

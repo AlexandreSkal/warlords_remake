@@ -144,5 +144,12 @@
   "heroes": "Heroes may keep loose gear and more detail. Their limits are set with the first hero.",
   "art": {
     "/Game/Warlords/Archer/BP_ArcherUnit": "rangers/archer"
+  },
+  "movement": {
+    "cmPerSpeed": 50,
+    "gaits": 2,
+    "slowest": 0.75,
+    "fastest": 1.5,
+    "note": "Every unit has two ways to move, and one fits its balance speed."
   }
 }

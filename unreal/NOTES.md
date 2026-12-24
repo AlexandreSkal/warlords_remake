@@ -456,6 +456,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - All light units share one material, `Units/M_LightUnit`.
 - `idle_extra`, `attack`, `death` and `get_up` in the unit's file name its
   other clips (T180); a unit without one simply does not play it.
+- `move` and `move_fast` name the walk and the run (T189). The game plays the
+  one whose own speed is nearest to the unit's, and keeps it up to 10% past
+  the middle so that it does not flicker. `gpu_units.py` measures both speeds;
+  the audit records them for the speed rule of the Hub.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.

@@ -97,8 +97,9 @@ def run_cycle(path, first, last, steps=48, turn=70, least=.85):
     fast = np.percentile([f[1] / f[2] for f in found], 75); found = [f for f in found if f[1] / f[2] > least * fast]                    # speeding up and slowing down left out
     left = np.array([f[0] > 0 for f in found]); weight = np.where(left, .5 / max(left.sum(), 1), .5 / max((~left).sum(), 1)); weight /= weight.sum(); mean = lambda k: sum(w * f[k] for w, f in zip(weight, found))
     ref = smooth(found[0][3]); q = close(sum(w * f[3] * np.where((f[3] * ref).sum(-1, keepdims=True) < 0, -1, 1) for w, f in zip(weight, found))); q /= np.linalg.norm(q, axis=-1, keepdims=True)
-    print(f'{len(found)} cycles ({left.sum()} to the left), {mean(2):.2f} s, stride {mean(1):.2f} legs')
-    return dict(loop=True, seconds=round(float(mean(2)), 3), stride=round(float(mean(1)), 4), cycles=len(found)), q, close(mean(4))
+    m = close(mean(4)); go = (np.roll(m, -1, 0) - m)[:, 1:, 1] * steps; low = m[:, 1:, 2] < m[:, 1:, 2].min(0) + .012                     # what the standing foot covers is what must match the ground; the way of the hips comes out shorter
+    stride = float(np.median(go[low])); print(f'{len(found)} cycles ({left.sum()} to the left), {mean(2):.2f} s, stride {stride:.2f} legs, hips {mean(1):.2f}')
+    return dict(loop=True, seconds=round(float(mean(2)), 3), stride=round(stride, 4), cycles=len(found)), q, m
 
 
 def walk_cycle(path, first, last, steps=48):

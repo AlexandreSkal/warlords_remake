@@ -1,7 +1,7 @@
 ---
 id: T189
 title: Two ways to move for every unit, checked against its balance speed
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T189-unit-gaits
@@ -35,6 +35,27 @@ at least two ways to move; more later.
 
 ## Acceptance checks
 
-- [ ] Hub tests that failed before the change and pass after it.
-- [ ] Unreal tests of the choice between the two clips.
-- [ ] The Infantry's feet follow the ground at 200 cm/s in the game.
+- [x] Hub tests that failed before the change and pass after it.
+- [x] Unreal tests of the choice between the two clips.
+- [x] The Infantry's feet follow the ground at 200 cm/s in the game.
+
+## Implementer report
+
+- Jog v001: body and legs from 100STYLE `Angry_FR`, shoulders half from
+  `SwingShoulders_FR`, cycles straightened (`mocap.py run`). 15 frames, 1.25 m,
+  200 cm/s; Unreal measures 197. The stride comes from the standing foot: the
+  way of the hips came out 13% shorter, which made the feet slide.
+- `verify.py` passes for all seven clips, the FBX included. For a jog it asks
+  for the foot on the ground in 25% of the steps, not 40%: he is in the air.
+- Hub: rule, alerts and "Check animations"; 6 tests failed before, 242 pass.
+  Browser tests of the page: 10 pass.
+- Unreal: nine tests pass; 20 of 20 Infantry run at 200 cm/s in the game.
+- The Dwarf Runner fails the rule: one clip, 237 cm/s, plays 1.69 times as
+  fast at 400. The Hub test names it as the one known exception, so its art
+  step 10 shows as redo.
+- With two clips the Infantry fits speeds 1.2-2.3 and 3.0-5.9. A Morale bonus
+  (up to +7) can go past that; the feet then follow up to twice the clip speed.
+
+## Review
+
+Checked by the implementer only; no independent reviewer ran.
