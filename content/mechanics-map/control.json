@@ -1,0 +1,719 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "control",
+  "name": "Orders and movement",
+  "summary": "How a player selects and commands units, and how units move and choose what to fight.",
+  "mechanics": [
+    {
+      "id": "selection",
+      "name": "Selecting units",
+      "group": "Selection",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A click selects one unit or building and a dragged box all own units in it; Shift adds or removes. Alt or Ctrl with the box takes only air or only ground units. A double click or Ctrl+T takes all of one kind, and other keys take all combat units, idle builders or the hero. Enemy units and buildings can be selected one at a time to see their values.",
+        "source": "Hot_Keys.txt; 0x5115b0, 0x5117b0",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "selection-limit",
+      "name": "Selection limit",
+      "group": "Selection",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "At most 32 units fit in a selection, less if large ones are in it: a large unit takes more than one place.",
+        "source": "0x5115b0",
+        "certainty": "confirmed"
+      },
+      "question": {
+        "text": "WBC2 lets a player command 32 units at once, but we aim at armies of 100. Do we keep a limit?",
+        "recommendation": "No limit. Give the order to every selected unit and let formations grow with the group."
+      },
+      "links": [
+        "match/army-limit"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "control-groups",
+      "name": "Control groups",
+      "group": "Selection",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Ctrl and 1 to 9 saves the selection as a group and the number calls it back; a unit belongs to one group. Calling the group twice moves the view to it.",
+        "source": "Hot_Keys.txt; manual p. 20",
+        "certainty": "manual"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "move-speed",
+      "name": "Walking speed",
+      "group": "Movement",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit walks from cell to cell, and the time for one cell depends on its Speed now: Speed 1 0.9 s, 3 0.7 s, 4 0.6 s, 6 0.525 s, 10 0.43 s, 15 0.34 s, 20 0.29 s, 30 0.235 s. Speed counts from 0 to 30. A Dwarf at Speed 4 so walks 1.67 cells a second and a hero at 10 walks 2.33. Full table in notes/gameplay.md.",
+        "source": "0x52c340, table 0x6211b8; measured in play: Speed 10, 0.430 s a cell over 13.7 cells",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/attack-rate",
+        "terrain/map-grid",
+        "terrain/slope-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "content/mechanics/movement-speed.json is a compressed guess of the prototype; replace it with this table."
+      }
+    },
+    {
+      "id": "diagonal-steps",
+      "name": "Diagonal steps",
+      "group": "Movement",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "A diagonal step takes the same time as a straight one, so a unit covers 1.41 times the ground when it walks diagonally. The map is drawn flattened (32 x 24 pixels a cell), which hides it.",
+        "source": "0x52c340; about 0.45 s a diagonal cell measured in play at Speed 10",
+        "certainty": "confirmed"
+      },
+      "question": {
+        "text": "Units in Unreal turn freely and are not tied to cells. Do diagonals stay 41% faster?",
+        "recommendation": "No. Use the same metres a second in every direction, taken from the straight step."
+      },
+      "links": [
+        "control/move-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "speed-changes",
+      "name": "What changes Speed",
+      "group": "Movement",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The Speed that counts is the base plus research, levels and the hero's Morale (stronger inside his command radius), less 4 for Fear or 2 for Terror, and halved by Awe. Uphill and downhill steps change it for that step only. It never falls under 1. The same value sets the attack rate.",
+        "source": "0x5134c0, 0x52c340",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/morale-aura",
+      "links": [
+        "combat/attack-rate",
+        "combat/psychology",
+        "terrain/slope-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "blocking",
+      "name": "Units block each other",
+      "group": "Movement",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Units, own ones too, block the cells they stand on; nobody walks through or pushes another. A unit whose way is taken waits about five steps, then looks for a way around, and searches again until it gets there. When its goal cell is taken it stops at the nearest free one. Air and ground are separate layers.",
+        "source": "0x42d880, 0x42ddf0, 0x42a7d0; no code that pushes units was found",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "terrain/passability",
+        "control/flying"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "In Unreal use avoidance between moving units, but keep standing units solid."
+      }
+    },
+    {
+      "id": "flying",
+      "name": "Flying and floating units",
+      "group": "Movement",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Fliers use their own layer: they pass over water, woods, cliffs, buildings and ground units, and only other fliers block them. Slopes do not slow them. Only units that can strike the air can hit them. Floating units, such as wisps and elementals, stay on the ground layer but ignore slopes.",
+        "source": "0x42a7d0, 0x52c340; Army.cfg (A, F)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/air-and-ground"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "cavalry-charge",
+      "name": "No cavalry charge",
+      "group": "Movement",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Cavalry has no charge bonus in this game. It is only fast, and since Speed also sets the attack rate it strikes more often too.",
+        "source": "not found in 0x429180, 0x51cd20 or the manual",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/attack-rate",
+        "combat/unit-bonuses"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "move-order",
+      "name": "Move order",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A right click on the ground, or M and a click, sends the selection there. A unit with a move order ignores enemies and does not strike back until it arrives. The place then becomes its post, which its attitude may bring it back to.",
+        "source": "Hot_Keys.txt; 0x525c60, 0x4fca90, 0x4fc8b0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/attitudes",
+        "control/attack-move"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "group-speed",
+      "name": "Moving as a group",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A group walks at the Speed of its slowest member. Holding Ctrl while giving the order lets every unit walk at its own Speed.",
+        "source": "0x525c60, 0x526850; manual p. 20",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/formations"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attack-order",
+      "name": "Attack order",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A right click on an enemy, or A and a click, makes the units attack that target until it dies, is no longer seen or another order comes. The target may be a unit, a building or a neutral mine. An own building can be destroyed with Ctrl+D.",
+        "source": "Hot_Keys.txt; 0x526850, 0x516630; the neutral mine seen in play",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/chase"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attack-move",
+      "name": "Attack-move",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "There is no order to advance and fight on the way: it is not in the key list, the manual or the orders of the program. Players use a plain move and let the attitude act at the end, or set units to Rampant.",
+        "source": "Hot_Keys.txt; manual pp. 19 to 23; 0x41b4e0",
+        "certainty": "confirmed"
+      },
+      "question": {
+        "text": "WBC2 has no attack-move. Do we add it?",
+        "recommendation": "Yes, on A and a click on the ground, as in Age of Empires II: walk there, and fight any enemy met on the way with the normal choice of target."
+      },
+      "links": [
+        "control/move-order",
+        "control/target-choice"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "stop-order",
+      "name": "Stop",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Esc stops the selected units and drops their queue. Their attitude then takes over, from the place where they stand.",
+        "source": "Hot_Keys.txt; notes/gameplay.md",
+        "certainty": "manual"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "order-queue",
+      "name": "Order queue and waypoints",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Shift adds an order after the others: move, attack, build, convert or cast. Alt puts one in front of the queue and then goes on with it. Shift+Esc drops the last one.",
+        "source": "manual p. 20; Hot_Keys.txt",
+        "certainty": "manual"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "patrol",
+      "name": "Patrol",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "P and a click makes the unit walk between where it stands and that point without end. With Shift several points make a longer round. Enemies near the route are handled by the attitude.",
+        "source": "manual p. 20; 0x514200, 0x5298b0; the last sentence is inferred",
+        "certainty": "manual"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "guard",
+      "name": "Guard",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "G and a click on an own unit or building makes the unit protect it. It comes when the ward is 5 cells away or more, and leaves any fight when it is 20 cells away. In between it attacks enemies near the ward first, then those near itself. A building can be set to guard too, and the units it makes then do so. If the ward dies the unit goes back to a normal attitude.",
+        "source": "0x4fca90 and rules at 0x4fc6d0; manual p. 21",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "tower-garrison",
+      "name": "Units inside a tower",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A tower holds up to four small or medium ground units. They cannot be selected and add to the tower's speed, combat, damage or range by their kind. Unload brings them out.",
+        "source": "manual pp. 19 and 20; 0x513170",
+        "certainty": "manual"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitudes",
+      "name": "Attitudes",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "An attitude is what a unit does without an order. It is a short list of rules, read four times a second; the most important rule that fits wins. An enemy counts as near within 12 cells, or the unit's own range if longer, when its side sees it. A player's order comes first. A building's attitude passes to the units it makes, and Ctrl+F gives back the default.",
+        "source": "0x4fb8b0 to 0x4fc6d0, 0x4fca90, 0x424c80; Hot_Keys.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/attitude-standard",
+        "control/attitude-aggressive",
+        "control/attitude-defensive",
+        "control/attitude-stand-ground",
+        "control/attitude-cowardly",
+        "control/attitude-rampant",
+        "control/attitude-scout",
+        "control/guard"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "Each kind of unit has its own default (manual p. 21); which one was not found."
+      }
+    },
+    {
+      "id": "attitude-standard",
+      "name": "Standard",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Attacks enemies near, follows them as far as needed, and walks back to its post when none is near.",
+        "source": "0x4fc6d0, 0x4fca90",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/chase"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitude-aggressive",
+      "name": "Aggressive",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Like Standard, but it stays where the fight ended instead of walking back.",
+        "source": "0x4fc6d0; Game.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/chase"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitude-defensive",
+      "name": "Defensive",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Attacks enemies near only while they are within 20 cells of its post, then walks back.",
+        "source": "0x4fc6d0; Game.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/chase"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitude-stand-ground",
+      "name": "Stand Ground",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Attacks only what it can reach from where it stands. It never walks.",
+        "source": "0x4fc6d0; Game.txt",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitude-cowardly",
+      "name": "Cowardly",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Runs from whoever attacks it and from enemies near, 4 cells at a time, and walks back to its post when it is quiet. An attack is remembered for 4 s.",
+        "source": "0x4fb8b0, 0x4fb830, 0x519940",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "Likely the default of builders: not confirmed."
+      }
+    },
+    {
+      "id": "attitude-rampant",
+      "name": "Rampant",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Attacks enemies near, and otherwise wanders over the whole map looking for them.",
+        "source": "0x4fc6d0; manual p. 21",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitude-scout",
+      "name": "Scout",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Wanders at random over the map to uncover it, and never fights.",
+        "source": "0x4fc6d0; manual p. 21",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "vision/scouts"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitude-magic",
+      "name": "Magic attitudes",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Magic Attacker, Magic Defender and Magic Guardian also let a spellcaster cast its spells by itself when they are of use.",
+        "source": "manual p. 21; Tips.txt",
+        "certainty": "manual"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attitude-fallback",
+      "name": "Fallback and Roaming Guardian",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The manual lists two more: Fallback, which leaves the fight when close to death, and Roaming Guardian. The program holds rules for nine attitudes and neither was found among them.",
+        "source": "manual p. 21; 0x4fc6d0",
+        "certainty": "manual"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "target-choice",
+      "name": "Choosing a target",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit scores each enemy it sees, can strike and has near: 50 points, plus 11 less the distance in cells (never under 0), plus 30 if that enemy is attacking the unit's side. The highest score wins. So an attacker 11 cells away comes before a quiet enemy next door, and otherwise the nearest is taken. Walls are left alone and neutral buildings score only 21. Weak, wounded or valuable enemies get no preference.",
+        "source": "0x5287c0, 0x528e30",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/attitudes",
+        "combat/air-and-ground"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "changing-target",
+      "name": "Keeping or changing the target",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The choice is made again four times a second. A unit leaves its victim only for one with a higher score, so it drops an idle enemy for one that attacks its side. A target it cannot hurt loses 40 points. After an attack order of the player it does not change.",
+        "source": "0x528e30, 0x4fca90, 0x424c80",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/target-choice"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "retaliation",
+      "name": "Striking back",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit does not remember who struck it. An attacker only gains the 30 points that all attackers of the side get, so the whole group near turns on it. A unit on a move order does not strike back.",
+        "source": "0x528e30, 0x4fca90",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/target-choice",
+        "control/move-order"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "chase",
+      "name": "Chasing",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit follows its target until it is in range, and looks for the way again as the target moves. After an attack order there is no limit of distance; the chase ends when nobody on its side sees the target. Without an order the attitude sets the limit.",
+        "source": "0x516630, 0x4fca90",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/attitude-defensive",
+        "control/attitude-standard",
+        "vision/fog"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "building-targets",
+      "name": "Whom towers shoot",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Towers and other buildings that shoot choose with the same points as units, but only within their range. They leave a target that goes out of it.",
+        "source": "0x5226c0, 0x5287c0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/target-choice"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "formations",
+      "name": "Formations",
+      "group": "Formations",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Two or more units can hold one of 8 shapes: Block (the default), Defensive Circle, Wedge, Skirmish, Line, Single File, Wide Line and Column. Shooters stand at the back and the strongest fighters in front. The shape turns to face the way of a move of 5 cells or more, in 8 directions, and the left and right arrows turn it by hand. A formation gives no bonus.",
+        "source": "0x526350, 0x408520, tables 0x60f560; manual p. 23; Hot_Keys.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/group-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "Block is enough for the first match."
+      }
+    },
+    {
+      "id": "idle",
+      "name": "Idle units",
+      "group": "Behaviour",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit with nothing to do stands, turns now and then and plays a small idle move. Animals wander a few cells at random.",
+        "source": "0x52b250, 0x52b470, 0x52b760, 0x511110",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hotkeys",
+      "name": "Hotkeys",
+      "group": "Selection",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Every order has a key: Esc stop, M move, A attack, P patrol, G guard, F formation, Ctrl+C convert, B build, K buy units and skills, X rally point, E repair, S spells. The player can change them in a text file.",
+        "source": "Hot_Keys.txt; KeyMap.txt",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

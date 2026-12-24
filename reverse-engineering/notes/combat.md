@@ -48,3 +48,49 @@ against the manual.
 
 - Identify the ÷4 condition, the missile 1/6 term and the +0xa6 flags.
 - Decode the per-unit bonus list into a table (code → multiplier → target).
+
+## Attack rate, missiles and effects (T250)
+
+Read on 2026-12-24 from the executable unless a line says otherwise. This
+closes both points of "Open" and corrects the missile section above. Units are
+named by their code in `Army.cfg`.
+
+- **The three unknowns.** The ÷4 in melee is for a unit whose weapon has a
+  range. The missile 1/6 term is the target's current Speed (`0x5134c0`). The
+  flags at +0xa6 are 1 Fear, 2 Terror, 4 Awe, 8 Chaos; the first three cost a
+  shooter 20 points each.
+- **Attack rate** (`0x52bc70`, table `0x621348`): one blow = one animation, next
+  one at once. Milliseconds by current Speed 0 to 30: 3000 2500 2300 2100 1900
+  1700 1500 1400 1300 1200 | 1100 1000 950 900 850 800 750 700 650 600 | 550 500
+  490 480 470 460 450 445 440 435 | 430. `Army.cfg` LATENCY `ff:tttt` adds
+  (ff - 1) x tttt ms. **Measured in play** (hero, Speed 10, against a mine): 16
+  blows in 17.6 s, 1.10 s each; damage 21, 10 and 1.
+- **Missile height damage** (`0x5367e0`, table `0x6218cc`): height of the
+  shooter less that of the target, -7 to +7: 20 30 40 50 60 70 80 **100** 120
+  130 140 150 200 250 300 %. Buildings and fliers shoot from one level higher.
+- **Flight** (`0x532620`, `0x5353f0`): a missile walks a path, one point every 50
+  ms (25 ms with flag 2), with 1, 1.5, 3 or 3.75 points a cell. It leads a
+  moving target, and `0x5341a0` hits the first enemy low on the path. Flags at
+  +0x160: 0x40, 0x80, 0x100 arcs; 0x200 goes through and flies to full range;
+  0x400 splash; 0x2000 lightning.
+- **Splash** (`0x535ff0`): 100%, 75% in 8 cells, 56% in 12 more. Dragon breath
+  (`0x5362e0`): 100% and 75% in 8 cells, 8 victims.
+- **Resistant to missiles** (`0x51d8a0`): ADGX, ADSX, AUIX, AUCX, AADU, and AOIX
+  with No Pain take 1/8 of missile damage of types 0 to 2, at least 1.
+  Buildings take 1/8 of arrows and bolts (`0x523cf0`).
+- **Range** (`0x5156d0`): cells to the nearest cell of the target, diagonal = 1;
+  may strike at range + 1. Minimum for ASCA and ADNX: 6 cells from range 12, 8
+  from range 15.
+- **Melee multipliers** (`0x429180`): ADIX x3 elves; AWIX, AKIX x3 dwarves; AWCX x3
+  orcs; AHIX, AHJX x3 cavalry; ABGX x3 large; AKCX x3 heroes; AAAR x2 evil; AADE
+  x2 good; ASBA x4 and ADGX x2 buildings. With research: AHDX, AHEX x3 undead or
+  x2 all; AULX, AUAX x3 humans or x2 all; AOIX x2 infantry; AECX against dragons.
+- **Awe, Fear, Terror, Chaos** (`0x527d60`, about once a second): aura of the
+  source, at most 19 cells, chance (power - Resistance + 10) x 5%, at least 1%.
+  Who resists is safe for 30 s. Poison and disease use the same formula on a hit
+  (`0x511a70`).
+- **Titans** (`0x517b30`) throw 10 blasts of 150 damage over 8 x 8 cells each.
+- **Levels** at 5 10 20 40 80 160 320 points (`0x51d910`); gains by the base value,
+  tables `0x61a120` Combat, `0x61a1c0` Speed, `0x61a260` hits.
+
+Open: the hit frame inside an animation.
