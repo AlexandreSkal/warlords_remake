@@ -8,8 +8,16 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T03:23:26.466Z",
+          "note": "Set by Claude (T201): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v002",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -74,6 +82,150 @@
           }
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:23:22.819Z",
+          "author": "claude",
+          "note": "Option A, the Rune Elder: closest to WBC2; grey braids, dark mail, blue sash with ends front and back, tall staff with an anvil-shaped iron head and the rune",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1511250,
+              "sha256": "7bf9e8c18053e57bd29dc56d383aa9c904e517ac0b9c7d6cbc1c16fcf2980c0e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2901086,
+              "sha256": "bd6adee162489e043a9b63fff759b6f5f80504785b5a676c1ef1075c407fa899"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-crossbow option-b v001 sheet",
+              "WBC2 reference sheet ADOX",
+              "dwarf-crossbow character v003 in-game",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the RUNELORD, the army's only spellcaster, an elder who cuts runes in stone and wakes the fire in them. He fights from behind the line, throwing burning stones and calling rocks from the ground. No shield, axe or sword. He must be told apart from the Infantry and the Crossbow at a glance from above.\n\nTHIS OPTION: \n\"Rune Elder\". Closest to the old unit. About 70, bare head, long iron-grey hair combed back under a plain dark iron band, long grey beard in three braids with iron rings reaching the belly. Knee-length coat of heavy dark iron mail over charcoal wool, long sleeves. One big blue cloth: a very wide wool sash wound round the waist, with a broad end hanging to the shins in front and an equally broad one behind. A palm-sized grey stone tablet with the glowing rune hangs on a chain on the chest. Thick riveted dark iron shin guards over the boots. His clear mark is the STAFF: as tall as himself plus a head, thick dark oak, with a big head of dark iron shaped as two broad straight wings spread to the sides like the horns of a double anvil, about 55 cm wide, and between them a rough grey stone block with the glowing rune on front and back.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and staff in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, staff upright in his right hand, held away from the body, its foot on the ground, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact RuneLords stand apart from each other behind the line. One raises his staff and a burning rock flies from it to the right; one strikes the ground with the foot of his staff and jagged grey rocks break out of the earth under two skeletons; one walks forward. In front three Dwarf Infantry (image 1, axe and tall curved blue shield) hold back six skeleton warriors, and two Dwarf Crossbowmen (image 3, blue felt hat) shoot. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The magic is small and earthy: stone, dust, embers; it never hides a unit. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Faithful to the old unit and the staff is seen from afar. The two wings became an anvil, so the staff reads like a big hammer, close to the Smith; the least blue of the three; the shin guards look like boots; one staff in the battle is too big"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Ancião das Runas"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:23:24.023Z",
+          "author": "claude",
+          "note": "Option B, the Tombstone Bearer: shaved head, pale robe, blue stole, a granite slab on the back with one big burning rune, short staff with a rough stone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1923337,
+              "sha256": "f7805c2ee3c07af189a52c37445dfffd1d378efa39361819e28a7a8eaa421507"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2539822,
+              "sha256": "d31b9860ab2583162a8eda75b19a620d1ba975ae74069d93de81e0cea35aedb3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-crossbow option-b v001 sheet",
+              "WBC2 reference sheet ADOX",
+              "dwarf-crossbow character v003 in-game",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the RUNELORD, the army's only spellcaster, an elder who cuts runes in stone and wakes the fire in them. He fights from behind the line, throwing burning stones and calling rocks from the ground. No shield, axe or sword. He must be told apart from the Infantry and the Crossbow at a glance from above.\n\nTHIS OPTION: \n\"Tombstone Bearer\". A mason-priest who carries his altar with him. About 55, strong, shaved head with an old burn scar, thick dark brown beard with grey streaks in one heavy braid with one iron ring. His clear mark: on his BACK, on a harness of wide leather straps and iron hooks, a thick upright slab of rough grey granite, from the top of the head to the hips, as wide as his back, chipped edges, with ONE huge glowing ember rune cut deep in its outer face: from above and behind a burning stone on legs. Body: pale undyed heavy wool robe to the knees, dirty with stone dust, long sleeves, wide leather belt with a mason's chisel and a mallet. One big blue cloth: a very wide long wool stole hanging from both shoulders down the front to the shins, broad as the chest, and coming out under the slab behind as a broad skirt to the calves. Staff: plain, thick, shoulder-high oak pole with a heavy unshaped grey stone lashed in its split top with iron bands, no wings, no frame.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and staff in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, staff upright in his right hand, held away from the body, its foot on the ground, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact RuneLords stand apart from each other behind the line. One raises his staff and a burning rock flies from it to the right; one strikes the ground with the foot of his staff and jagged grey rocks break out of the earth under two skeletons; one walks forward. In front three Dwarf Infantry (image 1, axe and tall curved blue shield) hold back six skeleton warriors, and two Dwarf Crossbowmen (image 3, blue felt hat) shoot. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The magic is small and earthy: stone, dust, embers; it never hides a unit. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The burning slab says what he is from above and behind, unlike any other dwarf. From the front the rune is not seen, and at game distance the slab can look like a backpack: make it thicker and rougher. The slab adds weight to the triangle budget"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Portador da Lápide"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:23:25.054Z",
+          "author": "claude",
+          "note": "Option C, the Ember Seer: old half-blind hermit, huge blue mantle to the ankles, collar of seven rune stones, crooked staff with a burning stone in an iron cage",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2023879,
+              "sha256": "d11fc3aedde69455b8283236a282ef9d37eefd5078add875bfdcf3c4594b1b2c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2890995,
+              "sha256": "44bc5b6380d4d9af166c276e85574d05784bc4a178905e50d7848ddd22e9265b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-crossbow option-b v001 sheet",
+              "WBC2 reference sheet ADOX",
+              "dwarf-crossbow character v003 in-game",
+              "rune stone from dwarves-runes.svg"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nTHE UNIT: the RUNELORD, the army's only spellcaster, an elder who cuts runes in stone and wakes the fire in them. He fights from behind the line, throwing burning stones and calling rocks from the ground. No shield, axe or sword. He must be told apart from the Infantry and the Crossbow at a glance from above.\n\nTHIS OPTION: \n\"Ember Seer\". A half-blind hermit from the deep forges. About 80 but upright, lean hard face grey with ash, milky eyes, bald on top, long loose ash-white beard to the belt, no braids. His clear mark is the outline: one HUGE heavy blue wool mantle over both shoulders, open in front, falling to the ankles and spreading wide at the back, frayed and scorched along the hem; from above a big blue bell shape unlike any other dwarf. Round his neck, over the mantle, a heavy collar of seven fist-sized flat grey river stones on a thick iron chain, each stone with the small glowing rune. Under the mantle a long charcoal wool robe to the shins and a plain rope belt. Staff: a tall crooked iron-shod staff of black fire-hardened wood whose top is a big round open cage of three thick dark iron bars, like a miner's fire basket, holding one round stone that glows from cracks like a live coal; a thin trail of smoke.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and staff in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, staff upright in his right hand, held away from the body, its foot on the ground, left hand empty. In both front views his right hand is on the LEFT side of the picture; in the back view it is on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera (pitched 38 degrees down), unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A battle, dwarves on the left, skeletons on the right: THREE of these exact RuneLords stand apart from each other behind the line. One raises his staff and a burning rock flies from it to the right; one strikes the ground with the foot of his staff and jagged grey rocks break out of the earth under two skeletons; one walks forward. In front three Dwarf Infantry (image 1, axe and tall curved blue shield) hold back six skeleton warriors, and two Dwarf Crossbowmen (image 3, blue felt hat) shoot. All dwarves have the same height; skeletons are as tall as a human, 1.70 m. The magic is small and earthy: stone, dust, embers; it never hides a unit. The blue is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Most blue and a bell outline no other dwarf has. Closest to a common wizard, the runes of the collar are too small for the game, about 4.5 heads tall (a little squat), and the long mantle needs care when he walks"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Vidente da Brasa"
     }
   }
 }
