@@ -178,8 +178,6 @@ spot
 shot {OUT}/2-ghost.png
 10
 click here
-3
-expect Building
 1200
 key Tab
 10

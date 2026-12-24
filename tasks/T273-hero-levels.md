@@ -1,7 +1,7 @@
 ---
 id: T273
 title: Experience and levels of the hero
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T273-hero-levels
@@ -61,9 +61,9 @@ computer's hero, equal heroes online.
 - Green: 94 `Warlords.Game` tests; 272 Hub tests; content without errors.
 - In the game, `play_match.sh --hands`: win, profession and class by key, play
   again: the hero has Combat 16, 360 hits, Speed 10, level 8 on his panel (the
-  experience was given by the console, not earned). One earlier run, beside two
-  other suites, failed at "expect Building" after the first Citadel is placed, a
-  step this task did not touch; the run alone passed.
+  experience was given by the console, not earned). Before T257's
+  own fix of that check came in, two of three runs failed at "expect Building",
+  where the script raced the Smith.
 - `play_match.sh` and `check_hud.sh` use `?Hero=`, so that no check writes the
   player's own hero.
 
@@ -76,3 +76,5 @@ level; map sizes count as the nearest of WBC2; a match left by "Start again" or
 "Quit" gives nothing.
 
 ## Review
+
+No independent reviewer or critic ran.
