@@ -547,6 +547,16 @@ main:has(.map-wrap) h1 { font-size: 1.8rem; }
   .map-tools button { min-width: 2.75rem; padding-inline: .6rem; }
 }
 
+/* Special effects (T280). */
+.effect { margin-block: 1rem; }
+.effect h3 { margin: 0; }
+.effect-questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 1rem; }
+.effect-clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.effect-clips figure { margin: 0; }
+.effect-clips video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--backdrop); }
+.effect-games dt { font-weight: bold; }
+.effect-games dd { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+
 /* Voice of a unit (T267): one wide card, a row for each line. */
 .art-slot:has(.art-voice) { grid-column: 1 / -1; }
 .art-voice-line { display: grid; grid-template-columns: 8rem 1fr 1fr; gap: .2rem 1rem; align-items: center; padding: .4rem 0; border-top: 1px solid var(--border); }
