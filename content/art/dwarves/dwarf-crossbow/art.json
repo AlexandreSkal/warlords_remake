@@ -8,14 +8,14 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T02:36:39.607Z",
           "note": "Set by Claude (T188): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
           "from": "v002",
-          "closedBy": null
+          "closedBy": "v003"
         }
       ],
       "versions": [
@@ -79,6 +79,45 @@
             "result": "pass",
             "reason": "team colour flat and strong, crossbow fully separate from the body, identity kept; a faint blue halo at the belt edge is harmless"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:08:22.298Z",
+          "author": "claude",
+          "note": "Approved option B (Caçador da Montanha) from the front, hands empty, natural proportions, plain boots of the Infantry, rough sheepskin; the crossbow is seen in the game picture",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1885109,
+              "sha256": "2baa9ccf2062c636a1aac9703dc37abcf4b0910b6a158fdd09ee17b31edfa855"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2639567,
+              "sha256": "5c1ad2ddc0942cbbcc671f245029d55b2336ecc9c6fb4499661fb809b2af806e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-b v001 sheet and in-game",
+              "dwarf-infantry character v005"
+            ],
+            "prompt": "[Second passes and game picture shortened]\nMaster concept for a 3D game model. Image 1 is the approved dwarf crossbowman \"Mountain Hunter\" in three views: redraw exactly this man: lean, hard, weathered face, about 55, scars, long iron-grey beard tied once near its end with a cord, long grey hair, wide-brimmed soft floppy battered felt hat in the team blue, thick sleeveless coat of pale undyed sheepskin with the wool outside, open at the front, to mid thigh, charcoal wool shirt with long sleeves, wide leather belt with aged brass buckle, sheathed hunting knife on the belt at the RIGHT side of the picture, one broad leather strap running from the shoulder at the right side of the picture down to the hip at the left side, big round leather quiver on his back whose rim and thick pale-feathered bolts show above the shoulder at the RIGHT side of the picture, dark brown leather trousers, undyed wool leg wraps.\nImage 2 is the approved Dwarf Infantry of the same people and is the standard for BODY PROPORTIONS, stance, framing and SURFACE of the materials: about 5.2 heads tall, same shoulder width, same leg length, natural arms and hands. Match its photographed film-costume realism. Do not copy its hat, cloak, coat, mail or face.\n\nCHANGES from image 1:\n- NO CROSSBOW. Both hands are EMPTY, relaxed, half open, natural size.\n- Less squat: head and hat crown no bigger, legs as long as in image 2.\n- Boots become the plain worn muddy leather boots of image 2, NO laces.\n- The hat brim is wide but lifted enough in front that both eyes and the brow are clearly visible. The hat is one thick old felt, worn greyed medium blue (#2F5FA8), faded on top, sweat stained, a few real tears at the edge; no mottled brown pattern all over.\n- The sheepskin is matted heavy wool in big clumps, dirty at the hem, with leather visible at the cut edges, not neat repeated curls. The leather is thick old hide with broad creases and scuffs, no fine crackle pattern. The shirt is plain heavy woven wool with irregular folds.\n- The bolts are few (about eight), thick, with short broad feathers, easy to model.\n- Only the hat is blue. No emblem, no runes, no letters, no metal armour.\n\nSTRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and symmetrical, head level, looking at the camera, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap between arms and coat. Figure fills 85 percent of the frame height, clear margin on all sides. Plain pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Grown-up and serious, not cartoonish, not clean, not a toy.\n\nSECOND PASS (edit): coat as a real old matted sheepskin, greyer #8B7D66, muddy hem, no braids or repeated curls; hat level and symmetrical, plain worn felt, no brown blotches.\n\nIN-GAME (two edits of the option-b in-game): same scene; the six crossbowmen redrawn as this man with the option-b crossbow, coat as in the front; bolts short and thin, feathers at the rear.",
+            "settings": "front drawn at 1254 px, enlarged to 2048 and set to the height of the Infantry"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option B, same height as the Infantry. The hat hides the top of the head, and a little fine texture is left on the shirt. In the game picture he is still a little squat and the beard is hardly seen"
+          },
+          "sources": [
+            "concept/option-b@v001"
+          ]
         }
       ]
     },
