@@ -1,0 +1,54 @@
+// What a puff looks like (T280): Look is age 0-1, kind (0 fire, 1 smoke,
+// 2 dust, 3 blood, 4 spark), seed. Returns colour times opacity; Opacity
+// covers what is behind, so light may add up without covering.
+struct FFx
+{
+	float Hash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+	float Noise(float2 p)
+	{
+		float2 i = floor(p), f = frac(p);
+		f = f * f * (3.0 - 2.0 * f);
+		return lerp(lerp(Hash(i), Hash(i + float2(1, 0)), f.x), lerp(Hash(i + float2(0, 1)), Hash(i + 1.0), f.x), f.y);
+	}
+	float Cloud(float2 p) { return Noise(p) * 0.55 + Noise(p * 2.1 + 7.3) * 0.29 + Noise(p * 4.3 + 3.1) * 0.16; }
+} fx;
+Opacity = 0.0;
+float age = Look.x, seed = Look.z * 61.0;
+int kind = int(Look.y + 0.5);
+if (age <= 0.0 || age >= 1.0) return 0.0;
+float2 q = UV * 2.0 - 1.0;
+float edge = 1.0 - length(q);
+if (edge <= 0.0) return 0.0;
+float soft = saturate(Room / 25.0); // no hard line where it cuts the ground
+if (kind == 3)
+{
+	Opacity = saturate(edge * 4.0) * (1.0 - age * age);
+	return Blood * Opacity;
+}
+if (kind == 4)
+{
+	return float3(1.0, 0.45, 0.10) * Glow * saturate(edge * 2.0) * (1.0 - age);
+}
+if (kind == 2 && Strength > 1.0)
+{
+	Opacity = saturate(edge * 6.0);
+	return Dust * 0.35 * Opacity;
+}
+float cloud = fx.Cloud(UV * 2.6 + seed + float2(0.0, age * 1.4));
+if (kind == 0)
+{
+	// Tongues that climb, eaten from the edge: yellow heart, orange, red, soot.
+	float tongue = fx.Cloud(float2(UV.x * 3.4, UV.y * 2.0 + age * 2.2) + seed);
+	float body = saturate((edge * 1.1 + (cloud * 0.5 + tongue * 0.75) - 0.62 - age * 0.62) * 2.2);
+	float heat = saturate(body * 1.1 - age * 0.55 + (tongue - 0.5) * 0.5);
+	float3 colour = lerp(float3(0.10, 0.012, 0.003), float3(0.95, 0.13, 0.008), saturate(heat * 2.6));
+	colour = lerp(colour, float3(1.5, 0.42, 0.03), saturate(heat * 2.0 - 0.75));
+	colour = lerp(colour, float3(2.3, 1.25, 0.22), saturate(heat * 2.6 - 1.75));
+	float seen = body * soft * Strength;
+	Opacity = seen * 0.85;
+	return colour * Glow * seen;
+}
+float body = saturate((edge * 1.1 + cloud * 0.9 - 0.62) * 1.7);
+float seen = body * soft * Strength * saturate(age * 6.0) * (1.0 - age) * (kind == 1 ? 0.75 : 0.85);
+Opacity = seen;
+return (kind == 1 ? Smoke : Dust) * (0.65 + cloud * 0.6) * seen;

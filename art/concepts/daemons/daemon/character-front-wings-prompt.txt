@@ -1,0 +1,9 @@
+Use the built-in image generation tool to EDIT image 1. Make ONE square picture, save it in the current folder as front.png, and stop. Do not draw it with code. One picture only, no second version. If the tool refuses because of a usage limit, say so with the exact reset time and stop.
+
+Image 1 is the final front of our DAEMON, a creature for a 3D game model. Everything is right but ONE proportion: the wings are too small for him. The left figure of image 2 shows the right proportion: wings together 1.8 times as wide as he is tall.
+
+Change only this: keep the wings spread across 94 percent of the frame width, and draw his BODY SMALLER between them. From the top of the head to the soles he is only 52 percent of the frame width, less than half as wide with his arms as the wings are. The wing claws rise far above his head, by about half his height, and the lowest wing points hang at the height of his belt. The wing arms still grow from behind his shoulders. Center the whole figure in the frame, empty white above and below.
+
+Keep the same creature in every detail: bald head without ears or horns, short broad reptile muzzle that sticks out, nostril slits, wide mouth with big pale teeth; strong saturated red hide with a few scars; olive-black wing bones with one strong rib and two thinner ones; the blue paint and the rust red field with its small blue patch on each wing; scalloped lower wing edges; pale gold belt with the big bearded gold face mask, beard ending in points; short blue cloth with worn hem; ONE dark spur at the wrist at the right side of the picture only; empty half open hands with short dark claws; big feet with claws at the toes and three claws rising up each shin.
+
+Strict front, orthographic, standing straight and symmetrical, arms away from the body, legs apart. Pure white background, no floor, no shadow, no text, one figure, soft even light. Photographed realism, sharp detail on the face and on the gold mask.

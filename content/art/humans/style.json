@@ -1,0 +1,30 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "humans",
+  "name": "Humans",
+  "summary": "Settled farmers of a poor kingdom. Everything they wear is what a village makes: wool, linen, pale leather, wood and very little iron. Lighter and warmer than the dark, iron Dwarves. A grown-up war game, never cartoonish.",
+  "basis": "Taken from the approved Peasant (concept/character v001, VA02). WBC2 gives the design of each unit and its details; the body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs. The Peasant is the poorest unit: soldiers may carry more iron.",
+  "body": [
+    { "name": "Height", "value": "1.70 m; a dwarf is 1.40 m" },
+    { "name": "Proportions", "value": "About 7.5 heads tall, natural, long legs" },
+    { "name": "Shoulders", "value": "Ordinary width" },
+    { "name": "Build", "value": "Lean, sinewy arms of a man who works and eats little; not a bodybuilder" },
+    { "name": "Face", "value": "Tired, sunburnt, dirty; not handsome like a model" },
+    { "name": "Hair", "value": "Shaved, stubble or short trimmed beard; hair in big clear clumps" }
+  ],
+  "palette": [
+    { "name": "Team colour", "hex": "#2F5FA8", "use": "One large worn cloth, easy to spot from above and behind; nothing else is blue" },
+    { "name": "Pale tan leather", "hex": "#8B6442", "use": "Jerkins, belts, straps" },
+    { "name": "Ochre brown", "hex": "#8A6A3C", "use": "Trousers, coarse cloth" },
+    { "name": "Raw linen", "hex": "#B8AB90", "use": "Shirts, patches, wraps" },
+    { "name": "Straw", "hex": "#C2A565", "use": "Hats, thatch, wicker" },
+    { "name": "Dark wool", "hex": "#3B3630", "use": "Small dark accents" }
+  ],
+  "rules": [
+    { "name": "Materials", "text": "Coarse wool, raw linen, hemp, pale leather, ash wood, wicker, straw. Wear comes from mud, stains, patches and folds, not from a pattern over everything." },
+    { "name": "Clothes", "text": "Loose and mended: frayed hems, big stitches, patches, dried mud." },
+    { "name": "Shapes", "text": "Few big clear shapes that read from the game camera (38 degrees). Blue on the shoulders and all around the body." },
+    { "name": "Avoid", "text": "Cartoon looks, inflated muscles, clean or bright cloth, ornate metal, crackled or mottled surfaces." }
+  ]
+}

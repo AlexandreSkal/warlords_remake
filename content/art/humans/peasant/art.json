@@ -307,8 +307,8 @@
       "title": "Voice"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -351,6 +351,211 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:46:46.005Z",
+          "author": "claude",
+          "note": "T-pose with empty open hands; the sheathed knife stays on the belt",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1293237,
+              "sha256": "5e2de1c577ff7b2b737eaa2f096d899bb4cd8709cc6f8be05d62c02d7412c317"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v001",
+              "dwarven-smith views/body v001 (pose only)"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/body-front-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man, clothes and colours as the concept, clear gaps at armpits and legs"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:46:46.292Z",
+          "author": "claude",
+          "note": "Pick hammer of option A alone: flat face left, pick right",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hammer.png",
+              "kind": "image",
+              "store": "content",
+              "size": 807281,
+              "sha256": "6703797fb64b00300cf8be5a919ab7155d77cf44af8f31ec73a4175b19156beb"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/option-a v001 sheet",
+              "crop of its hammer"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/hammer-front-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same design as option A, flat side view, thick enough to model"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Pick hammer"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:47:04.684Z",
+          "author": "claude",
+          "note": "The Peasant from four sides; the right side is the left one mirrored with the knife painted out",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1293237,
+              "sha256": "5e2de1c577ff7b2b737eaa2f096d899bb4cd8709cc6f8be05d62c02d7412c317"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 693745,
+              "sha256": "23c3bb91f58dbfcc49dd2e91a6ac96504c2940e34f1b90bd1c0694008fac3933"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1219113,
+              "sha256": "7b55ff129f9aa4c88f05fde54e92b1cff68d701502c60ca1a2b53bc37d764288"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 690939,
+              "sha256": "118e1e19c51f824518f9f0c3b72c8510db9cc420e1853f6b3cf428d223180cf6"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarven-smith views/body v001 (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/body-{left,back,right-without-knife}-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Belt, hems, patches and soles at the same heights (guide lines). Knife only at his left. Faint fine texture on leather and trousers in the side views"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:47:04.883Z",
+          "author": "claude",
+          "note": "Pick hammer from four sides: left shows the pick, right the flat face; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 807281,
+              "sha256": "6703797fb64b00300cf8be5a919ab7155d77cf44af8f31ec73a4175b19156beb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 560779,
+              "sha256": "210e3883906d68e2f122bc096fad0539b9ead9873c5e534cd19176c1f6ba1c14"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 806117,
+              "sha256": "97b2545ce4338832b9573901954136354a8a89eec02db66e6f441f0c358f4d31"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578738,
+              "sha256": "d6aacda87e86d0cbdf3b03a686061bec02c1e4f0fe6c8e2873ddbc253da5fc6e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/hammer v001"
+            ],
+            "prompt": "Full prompts in art/concepts/humans/peasant/hammer-{left,right}-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Head and handle at the same heights; handle set to one width in every view"
+          },
+          "sources": [
+            "concept/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Pick hammer"
     }
   },
   "steps": {
@@ -358,6 +563,11 @@
       "done": "2026-12-24T12:26:41.036Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T22:40:43.228Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

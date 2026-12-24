@@ -1,0 +1,31 @@
+// Where a corner of a puff is now (T280). The CPU gives birth to a puff once;
+// this moves it until it is gone. Outputs: offset, Look (age 0-1, kind, seed).
+float age = (Time - Birth.w) / max(Speed.w, 0.01);
+Look = float3(age, Shape.w, Seed.x);
+if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
+float t = Time - Birth.w;
+bool thrown = Shape.w > 2.5 || Seed.y > 1.0; // drops, sparks and clods are not braked by the air
+float3 way = thrown ? Speed.xyz * t : Speed.xyz * (1.0 - exp(-2.0 * t)) * 0.5;
+float3 at = Birth.xyz + way - float3(0, 0, 0.5 * Shape.x * t * t);
+float grow = Speed.w > 0.0 ? 1.0 - (1.0 - age) * (1.0 - age) : 1.0;
+float size = lerp(Shape.y, Shape.z, grow);
+float3 right = View.ViewToTranslatedWorld[0].xyz, up = View.ViewToTranslatedWorld[1].xyz;
+float2 corner = UV - 0.5;
+if (Shape.w > 2.5)
+{
+	// A drop is as long as it is fast.
+	float3 now = Speed.xyz - float3(0, 0, Shape.x * t);
+	float2 on = float2(dot(now, right), dot(now, up));
+	float fast = length(on);
+	float2 d = on / max(fast, 0.01);
+	corner = d * corner.y * (1.0 + min(fast * 0.006, 2.5)) + float2(-d.y, d.x) * corner.x;
+}
+else
+{
+	float s, c;
+	sincos(Seed.x * 6.283 + age * (Seed.x - 0.5) * 1.6, s, c);
+	// Fire stands upright and is taller than wide; clouds turn slowly.
+	if (Shape.w < 0.5) corner = float2(corner.x * (Seed.x > 0.5 ? 1.0 : -1.0), corner.y * lerp(1.0, 1.7, age));
+	else corner = float2(corner.x * c - corner.y * s, corner.x * s + corner.y * c);
+}
+return at + (right * corner.x + up * corner.y) * size - P;

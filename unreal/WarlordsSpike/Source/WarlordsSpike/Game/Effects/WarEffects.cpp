@@ -1,0 +1,494 @@
+#include "Game/Effects/WarEffects.h"
+
+#include "Components/CapsuleComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Dom/JsonObject.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "Game/Combat/WarMissiles.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "Game/WarStandIn.h"
+#include "Game/WarUnit.h"
+#include "GameFramework/Character.h"
+#include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInterface.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+
+static TAutoConsoleVariable<int32> CVarBlood(TEXT("warlords.Blood"), 1, TEXT("How much blood is shown: 0 none, 1 some, 2 much"));
+
+namespace
+{
+	constexpr int32 MostPuffs = 4096;
+	constexpr int32 PuffNumbers = 14;  // as M_FxPuff reads them
+	constexpr int32 StainNumbers = 10;  // as M_FxStain reads them
+
+	/** FMath and not the dice of the match: effects must not change what the rules throw. */
+	FVector Aside(float Radius, float Up = 0.f)
+	{
+		return FVector(FMath::RandPointInCircle(Radius), Up);
+	}
+
+	bool ByFire(const UWarBody* By)
+	{
+		const FWarSheet* Sheet = By ? By->Sheet() : nullptr;
+		return Sheet && Sheet->DamageType == EWarDamage::Fire;
+	}
+
+	/** Of the figure itself: the dead have no collision any more, and an actor without it has no size. */
+	const UCapsuleComponent* Shape(const UWarBody& Body)
+	{
+		const ACharacter* Figure = Cast<ACharacter>(Body.GetOwner());
+		return Figure ? Figure->GetCapsuleComponent() : nullptr;
+	}
+
+	FVector GroundUnder(const UWarBody& Body)
+	{
+		const UCapsuleComponent* Room = Shape(Body);
+		return Body.Place() - FVector(0.f, 0.f, Room ? Room->GetScaledCapsuleHalfHeight() : 0.f);
+	}
+}
+
+void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	Match = Collection.InitializeDependency<UWarMatch>();
+	Missiles = Collection.InitializeDependency<UWarMissiles>();
+	if (!Match || !Missiles)
+	{
+		return;
+	}
+	const FString File = FPaths::ProjectDir() / TEXT("../../content/effects/settings.json");
+	FString Text;
+	TSharedPtr<FJsonObject> Json;
+	if (!FFileHelper::LoadFileToString(Text, *File) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) || !Json)
+	{
+		UE_LOG(LogWar, Error, TEXT("no effects: cannot read %s"), *File);
+		return;
+	}
+	const TSharedPtr<FJsonObject> Ground = Json->GetObjectField(TEXT("stains")), Dry = Json->GetObjectField(TEXT("bloodless"));
+	MostStains = Ground->GetIntegerField(TEXT("most"));
+	StainSeconds = Ground->GetNumberField(TEXT("seconds"));
+	FadeSeconds = Ground->GetNumberField(TEXT("fade"));
+	const auto Names = [&](const TCHAR* Field, TSet<FName>& Into)
+	{
+		TArray<FString> Found;
+		Dry->TryGetStringArrayField(Field, Found);
+		for (const FString& Each : Found) { Into.Add(FName(Each)); }
+	};
+	Names(TEXT("tags"), DryTags);
+	Names(TEXT("races"), DryRaces);
+	Names(TEXT("units"), DryUnits);
+	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
+	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
+	Missiles->OnEnd.AddUObject(this, &UWarEffects::Ended);
+}
+
+bool UWarEffects::DoesSupportWorldType(const EWorldType::Type Type) const
+{
+	return Type == EWorldType::Game || Type == EWorldType::PIE;
+}
+
+TStatId UWarEffects::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(UWarEffects, STATGROUP_Tickables);
+}
+
+double UWarEffects::Now() const
+{
+	return GetWorld()->GetTimeSeconds(); // the clock of the materials, which stands still in a pause
+}
+
+UInstancedStaticMeshComponent* UWarEffects::Pool(const TCHAR* Material, const TCHAR* Shape, int32 Most, int32 Numbers)
+{
+	const FString Path = FString::Printf(TEXT("/Game/Warlords/Effects/%s.%s"), Material, Material);
+	UMaterialInterface* Look = LoadObject<UMaterialInterface>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Look)
+	{
+		UE_LOG(LogWar, Warning, TEXT("no %s: run scripts/ue/make_effects.py"), Material);
+	}
+	if (!Host)
+	{
+		Host = GetWorld()->SpawnActor<AActor>();
+	}
+	UInstancedStaticMeshComponent* Made = NewObject<UInstancedStaticMeshComponent>(Host);
+	Made->SetStaticMesh(WarStandIn::Shape(Shape));
+	Made->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Made->SetCastShadow(false);
+	Made->SetReceivesDecals(false);
+	Made->SetNumCustomDataFloats(Numbers);
+	Made->SetVisibility(Look != nullptr);
+	if (Look)
+	{
+		Made->SetMaterial(0, Look);
+	}
+	Made->RegisterComponent();
+	TArray<FTransform> None;
+	None.Init(FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector), Most);
+	Made->AddInstances(None, false, true);
+	return Made;
+}
+
+void UWarEffects::Puff(const FWarPuff& New)
+{
+	if (!Puffs)
+	{
+		Puffs = Pool(TEXT("M_FxPuff"), TEXT("Plane"), MostPuffs, PuffNumbers);
+	}
+	const int32 Index = NextPuff;
+	NextPuff = (NextPuff + 1) % MostPuffs;
+	const float Numbers[PuffNumbers] = {
+		float(New.At.X), float(New.At.Y), float(New.At.Z), float(Now() - New.Age),
+		float(New.Speed.X), float(New.Speed.Y), float(New.Speed.Z), New.Seconds,
+		New.Falls, New.Size, New.Grown, float(New.Kind), FMath::FRand(), New.Strength };
+	// The material moves it; the mesh only has to be about as large as its way, or it is culled.
+	const float Reach = New.Grown + New.Speed.Size() * New.Seconds * 0.6f;
+	Puffs->SetCustomData(Index, Numbers, false);
+	Puffs->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, New.At, FVector(FMath::Max(Reach / 50.f, 1.f))), true, false, true);
+}
+
+void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float Strength, float Spreads, float Seconds)
+{
+	if (MostStains <= 0)
+	{
+		return;
+	}
+	if (!Marks)
+	{
+		Marks = Pool(TEXT("M_FxStain"), TEXT("Cube"), MostStains, StainNumbers);
+		Lying.Init({EWarStain::Blood, 0.0}, MostStains);
+	}
+	const int32 Index = NextStain;
+	NextStain = (NextStain + 1) % MostStains;
+	const float Lasts = Seconds > 0.f ? Seconds : StainSeconds;
+	Lying[Index] = {Kind, Now() + Lasts};
+	const float Numbers[StainNumbers] = {
+		float(At.X), float(At.Y), float(At.Z), float(Now()), Lasts, FMath::Min(FadeSeconds, Lasts), Spreads, Radius,
+		float(Kind) + FMath::Clamp(Strength, 0.f, 1.f) * 0.9f, FMath::FRand() };
+	Marks->SetCustomData(Index, Numbers, false);
+	// A box around the ground it may lie on: the material looks through it.
+	Marks->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, At, FVector(Radius / 50.f, Radius / 50.f, Kind == EWarStain::Light ? 3.2f : 0.8f)), true, false, true);
+}
+
+int32 UWarEffects::Stains(EWarStain Kind) const
+{
+	int32 Count = 0;
+	for (const FLying& Each : Lying)
+	{
+		Count += Each.Kind == Kind && Each.Ends > Now();
+	}
+	return Count;
+}
+
+bool UWarEffects::Bleeds(const UWarBody& Body) const
+{
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	if (!Unit || CVarBlood.GetValueOnGameThread() <= 0)
+	{
+		return false;
+	}
+	const FWarUnitType& Type = Unit->UnitType();
+	return !DryUnits.Contains(Type.Id) && !DryRaces.Contains(Type.Race) && Type.Tags.Intersect(DryTags).IsEmpty();
+}
+
+void UWarEffects::Bleed(const FVector& At, const FVector& Way, float Strength)
+{
+	const bool bMuch = CVarBlood.GetValueOnGameThread() > 1;
+	const int32 Drops = FMath::RoundToInt32((bMuch ? 14.f : 6.f) * FMath::Clamp(Strength, 0.4f, 1.f));
+	for (int32 Index = 0; Index < Drops; ++Index)
+	{
+		FWarPuff Drop;
+		Drop.Kind = EWarPuff::Blood;
+		Drop.At = At + Aside(12.f, FMath::FRandRange(-10.f, 15.f));
+		Drop.Speed = Way * FMath::FRandRange(60.f, bMuch ? 330.f : 210.f) + Aside(90.f, FMath::FRandRange(60.f, bMuch ? 330.f : 220.f));
+		Drop.Falls = 980.f;
+		Drop.Seconds = FMath::FRandRange(0.45f, 0.7f);
+		Drop.Size = FMath::FRandRange(5.f, bMuch ? 15.f : 10.f);
+		Drop.Grown = Drop.Size * 0.6f;
+		Puff(Drop);
+	}
+}
+
+void UWarEffects::Hurt(UWarBody& Body, float Amount, UWarBody* By)
+{
+	if (!Bleeds(Body) || ByFire(By))
+	{
+		return;
+	}
+	const float Share = FMath::Clamp(Amount / FMath::Max(Body.MaxHits, 1.f) * 5.f, 0.2f, 1.f);
+	const FVector Way = By ? (Body.Place() - By->Place()).GetSafeNormal2D() : FVector::ZeroVector;
+	Bleed(Body.Place() + FVector(0.f, 0.f, 25.f), Way, Share);
+}
+
+void UWarEffects::Died(UWarBody& Body, UWarBody* By)
+{
+	UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	if (!Unit)
+	{
+		return;
+	}
+	const FVector Ground = GroundUnder(Body);
+	const UCapsuleComponent* Room = Shape(Body);
+	const float Size = Room ? FMath::Clamp(Room->GetScaledCapsuleRadius() / 35.f, 0.8f, 4.f) : 1.f;
+	// How he died is how he lies: fire leaves ashes, a blade leaves blood.
+	if (ByFire(By) || Fires.ContainsByPredicate([&](const FBurning& Each) { return Each.Body == &Body; }))
+	{
+		Burn(Body, 3.f);
+		Stain(EWarStain::Scorch, Ground, 75.f * Size, 0.75f, 2.f);
+		return;
+	}
+	if (!Bleeds(Body))
+	{
+		return;
+	}
+	const bool bMuch = CVarBlood.GetValueOnGameThread() > 1;
+	const FVector Way = By ? (Body.Place() - By->Place()).GetSafeNormal2D() : FVector::ZeroVector;
+	Bleed(Body.Place() + FVector(0.f, 0.f, 20.f), Way, 1.f);
+	Stain(EWarStain::Blood, Ground + Way * 25.f + Aside(15.f), (bMuch ? 130.f : 90.f) * Size * FMath::FRandRange(0.85f, 1.2f), bMuch ? 1.f : 0.75f, 3.f);
+}
+
+void UWarEffects::Blaze(const FVector& At, float Size)
+{
+	const auto Many = [&](int32 Count, TFunctionRef<void(FWarPuff&)> Shape) { for (; Count > 0; --Count) { FWarPuff New; New.At = At; Shape(New); Puff(New); } };
+	Many(10, [&](FWarPuff& New)
+	{
+		New.Kind = EWarPuff::Smoke;
+		New.At += Aside(70.f * Size, 40.f);
+		New.Speed = Aside(90.f * Size, FMath::FRandRange(90.f, 190.f));
+		New.Seconds = FMath::FRandRange(1.4f, 2.4f);
+		New.Size = 70.f * Size;
+		New.Grown = 230.f * Size;
+		New.Strength = 0.5f;
+	});
+	Many(22, [&](FWarPuff& New)
+	{
+		New.Kind = EWarPuff::Fire;
+		const FVector Out = Aside(1.f);
+		New.At += Out * 35.f * Size + FVector(0.f, 0.f, 25.f);
+		New.Speed = Out * 480.f * Size + FVector(0.f, 0.f, FMath::FRandRange(40.f, 330.f) * Size);
+		New.Falls = -80.f;
+		New.Seconds = FMath::FRandRange(0.35f, 0.85f);
+		New.Size = 60.f * Size;
+		New.Grown = FMath::FRandRange(130.f, 210.f) * Size;
+	});
+	Many(18, [&](FWarPuff& New)
+	{
+		New.Kind = EWarPuff::Spark;
+		New.Speed = Aside(520.f * Size, FMath::FRandRange(200.f, 620.f));
+		New.Falls = 700.f;
+		New.Seconds = FMath::FRandRange(0.5f, 1.1f);
+		New.Size = FMath::FRandRange(5.f, 10.f);
+		New.Grown = 2.f;
+	});
+	Stain(EWarStain::Scorch, At, 150.f * Size, 0.9f, 0.3f);
+	Stain(EWarStain::Light, At, 520.f * Size, 1.f, 0.f, 0.8f);
+}
+
+void UWarEffects::Thud(const FVector& At, float Size)
+{
+	for (int32 Index = 0; Index < 16; ++Index)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		const float Turn = Index / 16.f * UE_TWO_PI + FMath::FRand() * 0.4f;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
+		New.At = At + Out * 30.f * Size + FVector(0.f, 0.f, 18.f);
+		New.Speed = Out * FMath::FRandRange(150.f, 330.f) * Size + FVector(0.f, 0.f, FMath::FRandRange(20.f, 130.f));
+		New.Seconds = FMath::FRandRange(0.8f, 1.5f);
+		New.Size = 45.f * Size;
+		New.Grown = FMath::FRandRange(120.f, 190.f) * Size;
+		New.Strength = 1.f;
+		Puff(New);
+	}
+	for (int32 Index = 0; Index < 14; ++Index)
+	{
+		FWarPuff New; // clods of earth
+		New.Kind = EWarPuff::Dust;
+		New.At = At + Aside(25.f * Size, 10.f);
+		New.Speed = Aside(260.f * Size, FMath::FRandRange(250.f, 560.f));
+		New.Falls = 980.f;
+		New.Seconds = FMath::FRandRange(0.6f, 1.f);
+		New.Size = FMath::FRandRange(9.f, 20.f) * Size;
+		New.Grown = New.Size;
+		New.Strength = 2.f; // above 1: earth, not dust
+		Puff(New);
+	}
+	Stain(EWarStain::Dent, At, 95.f * Size, 0.85f);
+}
+
+void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
+{
+	const FName Kind = Shot.Kind->Id;
+	if (Kind == TEXT("fire"))
+	{
+		// One ball for one target; it burns the ground only where it gets down to it.
+		FVector Ground = At;
+		Ground.Z = Shot.To.Z;
+		Blaze(Ground, Shot.Kind->bBursts ? 1.f : 0.6f);
+	}
+	else if (Kind == TEXT("stone") || Kind == TEXT("rock"))
+	{
+		FVector Ground = At;
+		Ground.Z = Shot.To.Z;
+		Thud(Ground, Kind == TEXT("stone") ? 1.f : 0.6f);
+	}
+}
+
+void UWarEffects::Breathe(const FVector& From, const FVector& To, const FVector& End, float Seconds)
+{
+	FBreath New;
+	New.From = From;
+	New.To = To;
+	New.End = End;
+	New.Began = Now();
+	New.Seconds = FMath::Max(Seconds, 0.1f);
+	Breaths.Add(New);
+}
+
+void UWarEffects::Burn(UWarBody& Body, float Seconds)
+{
+	const double Ends = Now() + Seconds;
+	if (FBurning* Same = Fires.FindByPredicate([&](const FBurning& Each) { return Each.Body == &Body; }))
+	{
+		Same->Ends = Ends; // two fires on one body are one
+		return;
+	}
+	Fires.Add({&Body, Ends});
+}
+
+void UWarEffects::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	if (!Missiles || GetWorld()->IsPaused())
+	{
+		return;
+	}
+	// How many of a thing that comes Rate times a second are due now.
+	const auto Due = [DeltaTime](float& Owed, float Rate)
+	{
+		Owed += Rate * FMath::Min(DeltaTime, 0.1f);
+		const int32 Count = FMath::FloorToInt32(Owed);
+		Owed -= Count;
+		return Count;
+	};
+	for (const FWarShot& Shot : Missiles->InTheAir())
+	{
+		const bool bFire = Shot.Kind->Id == TEXT("fire"), bStone = Shot.Kind->Id == TEXT("stone");
+		if (Shot.Wait > 0.f || (!bFire && !bStone))
+		{
+			continue;
+		}
+		// Along the piece of its way since the last frame, so that the tail has no gaps.
+		for (float Back = FMath::FRand() * 0.02f; Back < DeltaTime; Back += bFire ? 0.014f : 0.06f)
+		{
+			FWarPuff New;
+			New.At = Shot.At(FMath::Max(Shot.Seen - Back, 0.f)) + Aside(bFire ? 7.f : 12.f, FMath::FRandRange(-6.f, 6.f));
+			New.Kind = bFire ? EWarPuff::Fire : EWarPuff::Dust;
+			New.Speed = Aside(20.f, 25.f);
+			New.Seconds = bFire ? FMath::FRandRange(0.22f, 0.5f) : 0.7f;
+			New.Size = bFire ? 62.f : 30.f;
+			New.Grown = bFire ? 20.f : 60.f;
+			New.Strength = bFire ? 1.f : 0.25f;
+			Puff(New);
+			if (bFire && FMath::FRand() < 0.3f)
+			{
+				New.Kind = EWarPuff::Smoke;
+				New.Seconds = 1.f;
+				New.Size = 25.f;
+				New.Grown = 70.f;
+				New.Strength = 0.35f;
+				Puff(New);
+			}
+		}
+	}
+	for (int32 Index = Breaths.Num() - 1; Index >= 0; --Index)
+	{
+		FBreath& Each = Breaths[Index];
+		const float Part = float(Now() - Each.Began) / Each.Seconds;
+		if (Part >= 1.f)
+		{
+			Breaths.RemoveAtSwap(Index);
+			continue;
+		}
+		// A thin jet at the mouth that swells and rolls out over the ground.
+		const FVector Aim = FMath::Lerp(Each.To, Each.End, Part), Way = Aim - Each.From;
+		const float Flight = FMath::Max(Way.Size() / 2200.f, 0.15f);
+		for (int32 Count = Due(Each.Owed, 230.f); Count > 0; --Count)
+		{
+			FWarPuff New;
+			New.Kind = EWarPuff::Fire;
+			New.At = Each.From + Aside(8.f);
+			// M_FxPuff brakes a puff: it covers its speed x (1 - e^-2t) / 2.
+			New.Speed = (Way + Aside(55.f)) * 2.f / (1.f - FMath::Exp(-2.f * Flight));
+			New.Seconds = Flight * FMath::FRandRange(0.95f, 1.1f);
+			New.Size = 22.f;
+			New.Grown = FMath::FRandRange(150.f, 210.f);
+			New.Age = FMath::FRand() * FMath::Min(DeltaTime, 0.1f);
+			Puff(New);
+			if (Count % 3 == 0)
+			{
+				const FVector Out = Aside(1.f);
+				New.At = Aim + Out * 90.f + FVector(0.f, 0.f, 40.f);
+				New.Speed = Out * 260.f + Way.GetSafeNormal2D() * 220.f + FVector(0.f, 0.f, FMath::FRandRange(40.f, 200.f));
+				New.Falls = -120.f;
+				New.Seconds = FMath::FRandRange(0.5f, 1.1f);
+				New.Size = 110.f;
+				New.Grown = FMath::FRandRange(190.f, 290.f);
+				Puff(New);
+			}
+			if (Count % 10 == 1)
+			{
+				New.Kind = EWarPuff::Smoke;
+				New.At.Z += 60.f;
+				New.Speed = Aside(60.f, FMath::FRandRange(120.f, 220.f));
+				New.Seconds = FMath::FRandRange(1.5f, 2.6f);
+				New.Size = 120.f;
+				New.Grown = 330.f;
+				New.Strength = 0.45f;
+				Puff(New);
+			}
+		}
+		// Behind it the ground stays black, a mark for every metre.
+		const float Gone = FVector::Dist(Each.To, Aim);
+		if (Gone >= Each.Marked)
+		{
+			Each.Marked = Gone + 100.f;
+			Stain(EWarStain::Scorch, Aim, FMath::FRandRange(150.f, 200.f), 0.9f, 0.6f);
+			Stain(EWarStain::Light, Aim, 480.f, 0.8f, 0.f, 0.9f);
+		}
+	}
+	for (int32 Index = Fires.Num() - 1; Index >= 0; --Index)
+	{
+		FBurning& Each = Fires[Index];
+		const UWarBody* Body = Each.Body.Get();
+		if (!Body || Each.Ends <= Now())
+		{
+			Fires.RemoveAtSwap(Index);
+			continue;
+		}
+		const float Left = FMath::Min(float(Each.Ends - Now()), 1.f); // it dies down
+		for (int32 Count = Due(Each.Owed, 38.f); Count > 0; --Count)
+		{
+			FWarPuff New;
+			New.Kind = FMath::FRand() < 0.25f ? EWarPuff::Smoke : EWarPuff::Fire;
+			const bool bLies = !Body->IsAlive();
+			New.At = bLies ? GroundUnder(*Body) + Aside(55.f, 12.f) : Body->Place() + Aside(20.f, FMath::FRandRange(-50.f, 25.f));
+			New.Speed = Aside(12.f, FMath::FRandRange(50.f, bLies ? 90.f : 130.f));
+			New.Seconds = New.Kind == EWarPuff::Fire ? FMath::FRandRange(0.3f, 0.65f) : 1.4f;
+			New.Size = (New.Kind == EWarPuff::Fire ? 58.f : 40.f) * (0.4f + 0.6f * Left);
+			New.Grown = New.Kind == EWarPuff::Fire ? 26.f : 110.f;
+			New.Strength = New.Kind == EWarPuff::Fire ? 1.f : 0.35f;
+			Puff(New);
+		}
+	}
+	for (UInstancedStaticMeshComponent* Each : {Puffs.Get(), Marks.Get()})
+	{
+		if (Each)
+		{
+			Each->MarkRenderInstancesDirty();
+		}
+	}
+}

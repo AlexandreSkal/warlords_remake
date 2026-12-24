@@ -581,6 +581,10 @@ with its three versions by distance. Rebuild:
   where it comes from and for how long, colour alpha its kind (dome, crane wheel,
   load, rope). The rules are those of `art/models/dwarves/citadel/works.py`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
+- The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
+  read by `DYE` in `import_building.py`, which finds the banner by its place in
+  the picture. After a change: `scripts/headless.sh "scripts/ue/import_building.py --look"`.
+  The iron ring of the roof takes it too (T292).
 - Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.
@@ -617,7 +621,7 @@ Also:
   but unused. No houses and no cherry trees; the Cherry assets stay unused.
 - `light_unit_color.ush` finds the blue cloth of the pictures and dyes it, so
   textures keep the strong blue. The colour is that of the side (T278):
-  `AWarSide::Cloth`, set in `WarGameMode.cpp`, reaches the material as custom data
+  `AWarSide::Cloth`, given by `UWarMatch::AddSide` (T292), reaches the material as custom data
   0-2 of the instance, or as primitive data when a unit draws itself. `TEAM` in
   `import_light_unit.py` is for units outside a match; keep it as the first cloth.
   After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py
@@ -783,3 +787,15 @@ researches); add a row for a new one and start again, no build needed.
 - Build the map: `python3 scripts/terrain/make_arena_map.py WarlordsSpike/SourceArt/Arena`,
   then `B=scripts/ue/build_match_map.py; scripts/headless.sh "$B --arena"
   "$B --arena --scene" "$B --arena --nav-build" "$B --arena --save"`: about 70 s.
+## Effects (T280)
+
+- Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
+  (`Content/` is not in git). Without them the game runs, with a warning and no effects.
+- Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
+  `death`, `fireball`, `stone`, `breath`. `FX_AT="x y"` is the place,
+  `LOOK_CVARS="warlords.Blood 2"` the setting.
+- Two pools of instances, no Niagara: a puff is started by the processor and flies in the
+  vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
+  multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
+  box, such as the hand of a body.
+- The cost in a large battle is not measured yet.

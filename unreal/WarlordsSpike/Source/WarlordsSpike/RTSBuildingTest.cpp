@@ -28,6 +28,12 @@ bool FRTSBuildingTest::RunTest(const FString&)
 	TestEqual(TEXT("3 of 10 seconds"), House->Progress, 0.3f, 0.001f);
 	TestEqual(TEXT("the material knows"), Body->GetCustomPrimitiveData().Data[0], 0.3f, 0.001f);
 
+	const FLinearColor Red(0.2f, 0.03f, 0.02f);
+	House->SetBanners(Red);
+	const TArray<float>& Data = Body->GetCustomPrimitiveData().Data;
+	TestTrue(TEXT("and the colour of the banners"), Data.Num() >= 4 && FLinearColor(Data[1], Data[2], Data[3]).Equals(Red, 0.001f));
+	TestEqual(TEXT("beside the progress"), Data[0], 0.3f, 0.001f);
+
 	House->ToggleBuilding();
 	House->Work(3.f);
 	TestEqual(TEXT("the work can stop"), House->Progress, 0.3f, 0.001f);

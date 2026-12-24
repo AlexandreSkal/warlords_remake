@@ -37,6 +37,8 @@ public:
 	UPROPERTY(Replicated) int32 ArmyUsed = 0;
 	UPROPERTY(Replicated) int32 ArmyLimit = 0;
 
+	/** Takes the colour and the cloth of its Number; UWarMatch::AddSide does it, so no match forgets it. */
+	void Dress();
 	bool Affords(const FWarCost& Price) const;
 	/** Takes the price from the stock, or nothing and returns false. */
 	bool Pay(const FWarCost& Price);

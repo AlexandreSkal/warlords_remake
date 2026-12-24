@@ -67,6 +67,7 @@ AWarSide* UWarMatch::AddSide(int32 Number)
 	}
 	AWarSide* Made = GetWorld()->SpawnActor<AWarSide>();
 	Made->Number = Number;
+	Made->Dress();
 	Join(*Made);
 	return Made;
 }

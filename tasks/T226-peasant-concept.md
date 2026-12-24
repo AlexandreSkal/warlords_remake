@@ -1,7 +1,7 @@
 ---
 id: T226
 title: Human Peasant final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T226-peasant-concept
@@ -12,9 +12,9 @@ validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 0
-needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character (VA02) in the Hub, or ask for changes
+needs_owner_approval: false
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ picture.
       empty hands) and `in-game.png`, linked to `concept/option-a@v001`.
 - [x] More blue seen from above than in option A (T223).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept`.
+- [x] Owner approved `concept/character` (2026-12-24); step `concept` marked.
 
 ## Implementer report
 
