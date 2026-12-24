@@ -1,7 +1,7 @@
 ---
 id: T159
 title: Dwarf art style shown on the race page and three Dwarf Runner options
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T159-dwarf-style-runner
@@ -38,10 +38,25 @@ concept (`concept/character` v001).
 
 ## Acceptance checks
 
-- [ ] Tests failed before the change and pass after it.
-- [ ] The style and the Infantry reference show on `/races/dwarves`.
-- [ ] Three options in the main Hub, status review, honest verdicts.
+- [x] Tests failed before the change and pass after it.
+- [x] The style and the Infantry reference show on `/races/dwarves`.
+- [x] Three options in the main Hub, status review, honest verdicts.
 
 ## Implementer report
 
+- Style: `content/art/dwarves/style.json`, server `hub/server/race-style.js`,
+  route `/api/art-style/<race>`, panel `hub/public/components/race-style.js`.
+  The numbers left `art/pipeline/styles/dwarves.md`, so there is one source.
+  The team blue is now the worn #2F5FA8 of the approved Infantry.
+- Before: the unit test failed (module missing) and both browser tests failed.
+  After: 214 unit and 175 browser tests pass; page checked in a screenshot.
+- Options A, B and C by `codex exec`, one run each, plus one fix of the battle
+  scene of A (one runner had come out with the hat of the Infantry). Each
+  scene has two Infantry beside the Runners to compare.
+- Opinion: A. It keeps what the owner liked and is the easiest to tell from
+  the Infantry in the game camera.
+- Next, after the choice: `concept/character` v002, strict front, empty hands.
+
 ## Review
+
+Self-review by Claude; no independent reviewer ran.

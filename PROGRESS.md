@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T159 in review (2026-12-23). **Race art style**: `content/art/dwarves/style.json` (from the approved Dwarf Infantry) shows on `/races/dwarves` with the approved units; `art-cli.js style <race>` prints it for prompts. Dwarf Runner has three options (concept/option-a, b, c) in the Hub; next: the owner picks one, then concept/character v002.
 - T157 complete (2026-12-23). The Art steps checklist on the unit page starts closed like the other sections; See the steps opens it.
 - T155 complete (2026-12-23). **Art flow**: ten art steps every unit follows (`content/art/unit-standard.json`, `art/pipeline/README.md` section 0). The Hub shows "2 of 10" per unit, a checklist at the end of the unit page and closed sections; agents use `art-cli.js step`. Not reviewed by an independent critic.
 - **3D may start with the Dwarf Infantry**, following the art steps (owner, 2026-12-23). Other units wait for it. Team colour and terrain are still open.
