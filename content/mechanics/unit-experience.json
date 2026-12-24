@@ -29,7 +29,7 @@
       "id": "hero",
       "type": "number",
       "default": 5,
-      "description": "Points for a hero. WBC2 gives more for one above level 4: his level and 1."
+      "description": "The least points for a hero; one above level 4 gives his level and 1."
     },
     {
       "id": "most",

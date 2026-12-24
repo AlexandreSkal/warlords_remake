@@ -25,9 +25,13 @@ MATCH_OUT="$(realpath "$2")"
 export MATCH_OUT
 check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
-computers='?Computers=3'
-if [ "$1" = "--watch" ]; then computers='?Computers=1'; check=watch_match.py; fi
-if [ "$1" = "--hands" ]; then check=check_hud.py; export HUD_MATCH=1 HUD_OUT="$MATCH_OUT"; fi
+computers='?Computers=3?Hero=none' # nor is the player's own hero touched
+if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py; fi
+if [ "$1" = "--hands" ]; then
+  # A saved hero of its own, new each time: play again must show what he learned.
+  computers='?Computers=3?Hero=WarlordsHeroCheck'
+  rm -f "$here/../WarlordsSpike/Saved/SaveGames/WarlordsHeroCheck.sav"
+  check=check_hud.py; export HUD_MATCH=1 HUD_OUT="$MATCH_OUT"; fi
 export MATCH_LOG="$log" # the script reads there that the match is over
 timeout "${MATCH_TIMEOUT:-900}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map$computers" -game -vulkan -RenderOffscreen \
   -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=20 "${@:3}" \

@@ -14,7 +14,7 @@ for side in "${@:-50 100 200 400}"; do
   for n in $side; do
     rm -f "$csv"/*.csv
     LOOK_SIDE="$n" LOOK_CHECK=time_battle.py UE_LOG="$out/$n.log" LOOK_TIMEOUT="${LOOK_TIMEOUT:-900}" \
-      LOOK_MAP="/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode" \
+      LOOK_MAP="/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none" \
       "$here/capture_look.sh" "$out" > /dev/null || { echo "$n a side: the run failed, see $out/$n.log"; continue; }
     mv "$csv"/*.csv "$out/$n.csv"
     python3 "$here/time_battle_table.py" "$out/$n.log" "$out/$n.csv" "$n"

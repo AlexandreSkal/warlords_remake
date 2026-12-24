@@ -810,6 +810,34 @@ TSharedRef<SWidget> SWarScreen::Menu()
 		]);
 }
 
+TSharedRef<SWidget> SWarScreen::HeroAtTheEnd()
+{
+	const TSharedRef<SVerticalBox> All = SNew(SVerticalBox);
+	for (int32 Index = 0; Index < 3; ++Index)
+	{
+		All->AddSlot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 2.f)
+		[
+			Words([this, Index] { return Screen->Growth().Lines.IsValidIndex(Index) ? Screen->Growth().Lines[Index] : FString(); }, 19.f, Index == 1 ? FArt::Gold : FArt::Pale)
+		];
+	}
+	const TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
+	for (int32 Index = 0; Index < WarHud::GrowthButtons; ++Index)
+	{
+		const auto Button = [this, Index] { return Screen->Growth().Buttons.IsValidIndex(Index) ? &Screen->Growth().Buttons[Index] : nullptr; };
+		Row->AddSlot().AutoWidth().Padding(3.f, 0.f)
+		[
+			ShownWhen([Button] { return Button() != nullptr; },
+				SNew(SBox).WidthOverride(200.f).HeightOverride(64.f)
+				[
+					PlainButton([Button, Index] { return Button() ? FString::Printf(TEXT("%d  %s\n%s"), Index + 1, *Button()->Name, *Button()->Text) : FString(); }, 15.f,
+						[this, Button] { if (Button()) { Screen->Raise(Button()->Id); } }, [Button] { return Button() && Button()->Why.IsEmpty(); })
+				])
+		];
+	}
+	All->AddSlot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 8.f, 0.f, 0.f)[Row];
+	return ShownWhen([this] { return !Screen->Growth().Lines.IsEmpty(); }, All);
+}
+
 TSharedRef<SWidget> SWarScreen::EndOfMatch()
 {
 	const auto Won = [this] { return Screen->End() == WarHud::EEnd::Victory; };
@@ -818,7 +846,7 @@ TSharedRef<SWidget> SWarScreen::EndOfMatch()
 		SNew(SBorder).BorderImage(White()).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.6f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[
-			SNew(SBox).WidthOverride(620.f)
+			SNew(SBox).WidthOverride(940.f)
 			[
 				Framed(TEXT("frame"), 40.f,
 					SNew(SVerticalBox)
@@ -827,6 +855,7 @@ TSharedRef<SWidget> SWarScreen::EndOfMatch()
 					[
 						Words([this, Won] { return FString(Won() ? TEXT("The enemy has nothing left to fight with") : TEXT("You have nothing left to fight with")) + TEXT(", after ") + WarHud::Clock(Screen->Match()->Seconds()); }, 19.f, FArt::Pale)
 					]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 24.f)[HeroAtTheEnd()]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Play again (Enter)"), [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Look at the map"), [this] { Screen->WatchOn(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Quit"), [this] { Screen->Quit(); })])
