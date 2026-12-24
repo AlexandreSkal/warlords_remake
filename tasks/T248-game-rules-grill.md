@@ -102,6 +102,31 @@ and not objected to, so they stand until the owner says otherwise.
 23. A dead Hero does not come back in that match.
 24. Victory follows WBC2's own rule (T250 finds it).
 
+## Round 3, asked and not answered (2026-12-24)
+
+The recommendation is built meanwhile; the cards stay `open` until the owner
+answers. Nothing here is a decision.
+
+- 25: a Smith takes two of the eight places of a mine.
+- 26: stock limit 1000 at Citadel level 1, 500 more per level, up to 3000.
+- 27: army limit is the WBC2 formula doubled (about 110).
+- 28: no free towers at the start.
+- 29: Dwarves lose 10% of speed uphill, others 20%.
+- 30: WBC2 sight distances (4, 7, 10, 13, 16 and 19 cells).
+- 31: sight by building, growing with the Citadel.
+- 32: no limit to a selection.
+- 33: attack-move, which WBC2 lacks.
+- 34: 50 cm/s for each point of Speed (2 m/s at 4), decided for good on
+  watching a match. WBC2 at 2 m a cell gives 3.3, 4.7 and 6.9 m/s at Speed 4,
+  10 and 20, against our 2, 5 and 10, so slow Dwarves take more shots.
+- 35: the Foundry is in the first version (it trains the Smith).
+- 36: WBC2 footprints with a 2 m cell for now.
+- 37: paid repair as in WBC2 (90 s, or 45 s at double price).
+- 38: the Hero stays at level 1 in the first version; a lasting hero later.
+- 39: work queued in an unfinished building is paid at once (T113); WBC2 charges
+  when the work starts.
+- 40: the RuneLord uses Doomstones by himself.
+
 ## Scope change
 
 Owner, 2026-12-24: take WBC2 apart mechanic by mechanic (play it if needed),
