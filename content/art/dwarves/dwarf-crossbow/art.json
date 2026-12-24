@@ -962,6 +962,132 @@
           "code": "VB01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:15:38.404Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,978 triangles: hat on, quiver against the back, crossbow in the right hand (T207)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4407853,
+              "sha256": "60277e490521266a8a4d870407963d7dd2140497e24fc07d7a2075456db3d0c7"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7484835,
+              "sha256": "54c23c184686a9d52ac23d2c71de08f187fc588e7cc5a5bcfe467a3c0784bd57"
+            },
+            {
+              "name": "crossbow-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12584024,
+              "sha256": "5d124abaa9fd7fc9a79d359b4a5a7c12e2be665a93a19e04e63a7032da1f58b4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The stock is slimmer where the hand closes round it (7.6 to 4.8 cm)"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:15:38.579Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested carrying, ready, aiming, reloading and in a long stride (T207)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1167207,
+              "sha256": "5eaa3a961b64a94568ec905c6c4f91a1ee03e29aef679e1d388b44b2af932a9c"
+            },
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2910787,
+              "sha256": "1498d816a8782e81ba59615005623dfbffb6ae4d0e7a2072609786102f1f91d3"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 47383,
+              "sha256": "222cd02fe6ce1b8ce7a48240c65e6aa5dad436a0068f6248b9b81e3153ee0cba"
+            },
+            {
+              "name": "dwarf-crossbow.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12740140,
+              "sha256": "a310954bf1e00e11b1552c3197f3365171550675e26bc8f305304ff64cb22b9a"
+            },
+            {
+              "name": "SK_DwarfCrossbow.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11056684,
+              "sha256": "6b632dae6b5bf8b1b53608ae361e0d85011d6c256acf267f299695e3b0321449"
+            },
+            {
+              "name": "dwarf-crossbow.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12231841,
+              "sha256": "aad98406ff0af5177af88a4b6f31c6f4229c71300aaf09e1a71e4b611b9f6f7c"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 733,
+              "sha256": "1224c2008ab27d69abb4f55fb6a8a99b523190ee18e8c88d88a7759fa793ad52"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation; the wrists bend a lot when reloading"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
     }
   },
   "steps": {

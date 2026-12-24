@@ -1,7 +1,7 @@
 ---
 id: T207
 title: Join the Dwarf Crossbow and give it the shared skeleton
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T207-dwarf-crossbow-rig
@@ -11,10 +11,10 @@ scope: [art/models/dwarves/dwarf-crossbow/rig/**, content/art/dwarves/dwarf-cros
 validation: [manual]
 critics: []
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Look at model/assembled and rig/body (VB01) in the Hub; start the animation or ask for a new version
 ---
 
 ## Goal
@@ -31,10 +31,23 @@ crossbow in one mesh with one texture set, on the shared humanoid skeleton.
 
 ## Acceptance checks
 
-- [ ] `verify.py` passes on the blend and on the exported FBX.
-- [ ] Bent in carry, aim, reload and stride poses and looked at from the game camera.
-- [ ] `model/assembled` and `rig/body` in the Hub as review.
+- [x] `verify.py` passes on the blend and on the exported FBX.
+- [x] Bent in carry, aim, reload and stride poses and looked at from the game camera.
+- [x] `model/assembled` and `rig/body` in the Hub as review.
 
 ## Implementer report
 
+- 5,978 triangles, 23 bones, one material, colour 2048 px, normal and ORM 1024 px.
+  No Tripo credits.
+- `verify.py` passes on blend and FBX: limits, bones, axes, weights, rigid gear,
+  no holes, and five poses (carry, ready, aim, reload, stride) with stretch of the
+  skin, crossbow against the body, hat against quiver, floor and reach of the hands.
+- Changed against the light set: stock slimmer in the hand, trigger closer to the
+  wood, quiver further out and lower so that the hat brim clears it.
+- Known limits: the string has no bone; the wrists bend up to 85 degrees in the
+  reload test. The poses are tests, the clips are step 8.
+- Not in Unreal yet (step 9). Step `blender` is left for the owner's approval.
+
 ## Review
+
+Self-review by Claude; no independent reviewer ran.
