@@ -1,6 +1,8 @@
 #include "Game/WarPlayerController.h"
 
 #include "Engine/World.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Record/WarRecorder.h"
 #include "Game/WarBody.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
@@ -184,7 +186,21 @@ FBox2D AWarPlayerController::DragBox() const
 void AWarPlayerController::ReadMouse()
 {
 	FVector2D Mouse;
-	if (!GetMousePosition(Mouse.X, Mouse.Y))
+	const bool bMouse = GetMousePosition(Mouse.X, Mouse.Y);
+	// "Look at this": a place, a moment and a picture for the record of the match.
+	UWarRecorder* Recorder = GetWorld()->GetSubsystem<UWarRecorder>();
+	if (WasInputKeyJustPressed(EKeys::F8) && Recorder && Recorder->IsOpen())
+	{
+		UWarBody* Pointed = nullptr;
+		FVector At = GetPawn() ? GetPawn()->GetActorLocation() : FVector::ZeroVector;
+		if (bMouse)
+		{
+			Under(Mouse, Pointed, At);
+		}
+		Recorder->Mark(Side, At);
+		GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.Broadcast(Side, TEXT("Marked for the record of this match"));
+	}
+	if (!bMouse)
 	{
 		return;
 	}

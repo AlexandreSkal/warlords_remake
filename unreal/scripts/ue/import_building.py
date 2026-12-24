@@ -5,6 +5,7 @@
 The finished house (three versions by distance), the building site (one mesh
 whose pieces M_BuildingSite moves by the progress of the work), the smoke, and
 BP_Citadel, a thin Blueprint of RTSBuilding (C++). Safe to run again.
+`--look` only remakes the two materials of the house.
 A building over the limits of content/art/building-standard.json is refused."""
 import json
 import os
@@ -62,13 +63,29 @@ if (k == 4 && B.z < {C[2] / 2:.2f}) O.z += lift + 1.25;
 return Move + float3(O.x, -O.y, O.z) * 100;"""
 
 
+# Where the banner is in the colour picture: AREA of art/models/dwarves/citadel/shape.py, 4096 wide.
+BANNER = [n / 4096 for n in (3440, 0, 3440 + 256, 512)]
+# Its blue cloth takes the colour of the side (T284) and keeps folds and anvil; the pale hem stays.
+# 0.10 makes the bright blue of side 1 the blue that was painted. The washed blue of the clothes turns brown by the torch.
+DYE = f"""
+if (any(UV < float2({BANNER[0]:.6f}, {BANNER[1]:.6f})) || any(UV > float2({BANNER[2]:.6f}, {BANNER[3]:.6f}))) return Paint;
+float blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
+float worn = dot(Paint, float3(0.3, 0.59, 0.11)) / 0.0172;  // 1 is the usual brightness of that cloth
+return lerp(Paint, Team * 0.10 * min(worn, 1.6), smoothstep(0.10, 0.36, blue));"""
+
+
 def surface(path, textures, code, inputs):
     """Colour times tone, normal, ORM, glow that flickers, and a move of the points."""
     m = matgraph.material(path)
     g = matgraph.Graph(m)
     tone = g.node(M.MaterialExpressionVertexColor)
     color, normal, orm, glow = (g.tex(textures[f"T_{NAME}_{k}"], param=k) for k in ("color", "normal", "orm", "glow"))
-    g.out(g.op(M.MaterialExpressionMultiply, color, tone, "RGB", ""), P.MP_BASE_COLOR)
+    team = g.vector("TeamColor", (0.05, 0.15, 0.8))  # RTSBuilding.cpp always gives it
+    team.set_editor_property("use_custom_primitive_data", True)
+    team.set_editor_property("primitive_data_index", 1)
+    dyed = g.hlsl(DYE, {"Paint": (color, "RGB"), "Team": (team, ""),
+                        "UV": (g.node(M.MaterialExpressionTextureCoordinate), "")}, {"return": 3})
+    g.out(g.op(M.MaterialExpressionMultiply, dyed, tone), P.MP_BASE_COLOR)
     g.out(normal, P.MP_NORMAL, "RGB")
     for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):
         g.out(orm, prop, pin)
@@ -169,38 +186,49 @@ def blueprint(finished, site, puffs):
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
 
 
-textures = matgraph.import_textures({f"T_{NAME}_{k}": (os.path.join(SRC, f"T_{NAME}_{k}.png"), kind) for k, kind in
-                                     (("color", "color"), ("normal", "normal_gl"), ("orm", "mask"), ("glow", "color"))}, ROOT)
-for key, size in (("color", 4096), ("normal", 4096), ("orm", 2048), ("glow", 2048)):
-    textures[f"T_{NAME}_{key}"].set_editor_property("max_texture_size", size)
-    eal.save_loaded_asset(textures[f"T_{NAME}_{key}"])
-house = surface(f"{ROOT}/M_{NAME}", textures, SWAY + "\nreturn Move;", False)
-works = surface(f"{ROOT}/M_{NAME}Site", textures, SITE, True)
-puff = smoke(f"{SHARED}/M_ChimneySmoke")
-finished = read_mesh(f"SM_{NAME}", walls=True)
-for i in (1, 2):
-    far = read_mesh(f"SM_{NAME}_{i}")
-    far.set_material(0, house)
-    if meshes.set_lod_from_static_mesh(finished, i, far, 0, True) < 0:
-        raise RuntimeError(f"version {i} was not taken")
-meshes.set_lod_screen_sizes(finished, SCREENS)
-site, puffs = read_mesh(f"SM_{NAME}Site", walls=True), read_mesh(f"SM_{NAME}Smoke")
-for mesh, material in ((finished, house), (site, works), (puffs, puff)):
-    for slot in range(len(mesh.get_editor_property("static_materials"))):
-        mesh.set_material(slot, material)
-# the shader moves the points: tell the engine how far
-puffs.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 350))
-puffs.set_editor_property("negative_bounds_extension", unreal.Vector(150, 150, 50))
-site.set_editor_property("positive_bounds_extension", unreal.Vector(0, 0, 500))
-for mesh in (finished, site, puffs):
-    eal.save_loaded_asset(mesh, only_if_is_dirty=False)
-count = [finished.get_num_triangles(i) for i in range(finished.get_num_lods())]
-used = {str(s.get_editor_property("material_interface").get_name()) for s in finished.get_editor_property("static_materials")}
-print(f"finished {count} triangles, materials {used}, site {site.get_num_triangles(0)}, size {finished.get_bounds().box_extent * 2}")
-if count[0] > LIMITS["triangles"] or len(count) < LIMITS["versions"] or len(used) > LIMITS["materials"]:
-    raise RuntimeError(f"{NAME} stays out of the game: limits {LIMITS}")
-shapes = [meshes.get_convex_collision_count(mesh) for mesh in (finished, site)]
-if min(shapes) < 4:
-    raise RuntimeError(f"units would walk through the walls: {shapes} simple shapes")
-blueprint(finished, site, puffs)
-print(f"{NAME} ready")
+def materials(textures):
+    return (surface(f"{ROOT}/M_{NAME}", textures, SWAY + "\nreturn Move;", False),
+            surface(f"{ROOT}/M_{NAME}Site", textures, SITE, True))
+
+
+def build():
+    textures = matgraph.import_textures({f"T_{NAME}_{k}": (os.path.join(SRC, f"T_{NAME}_{k}.png"), kind) for k, kind in
+                                         (("color", "color"), ("normal", "normal_gl"), ("orm", "mask"), ("glow", "color"))}, ROOT)
+    for key, size in (("color", 4096), ("normal", 4096), ("orm", 2048), ("glow", 2048)):
+        textures[f"T_{NAME}_{key}"].set_editor_property("max_texture_size", size)
+        eal.save_loaded_asset(textures[f"T_{NAME}_{key}"])
+    house, works = materials(textures)
+    puff = smoke(f"{SHARED}/M_ChimneySmoke")
+    finished = read_mesh(f"SM_{NAME}", walls=True)
+    for i in (1, 2):
+        far = read_mesh(f"SM_{NAME}_{i}")
+        far.set_material(0, house)
+        if meshes.set_lod_from_static_mesh(finished, i, far, 0, True) < 0:
+            raise RuntimeError(f"version {i} was not taken")
+    meshes.set_lod_screen_sizes(finished, SCREENS)
+    site, puffs = read_mesh(f"SM_{NAME}Site", walls=True), read_mesh(f"SM_{NAME}Smoke")
+    for mesh, material in ((finished, house), (site, works), (puffs, puff)):
+        for slot in range(len(mesh.get_editor_property("static_materials"))):
+            mesh.set_material(slot, material)
+    # the shader moves the points: tell the engine how far
+    puffs.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 350))
+    puffs.set_editor_property("negative_bounds_extension", unreal.Vector(150, 150, 50))
+    site.set_editor_property("positive_bounds_extension", unreal.Vector(0, 0, 500))
+    for mesh in (finished, site, puffs):
+        eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+    count = [finished.get_num_triangles(i) for i in range(finished.get_num_lods())]
+    used = {str(s.get_editor_property("material_interface").get_name()) for s in finished.get_editor_property("static_materials")}
+    print(f"finished {count} triangles, materials {used}, site {site.get_num_triangles(0)}, size {finished.get_bounds().box_extent * 2}")
+    if count[0] > LIMITS["triangles"] or len(count) < LIMITS["versions"] or len(used) > LIMITS["materials"]:
+        raise RuntimeError(f"{NAME} stays out of the game: limits {LIMITS}")
+    shapes = [meshes.get_convex_collision_count(mesh) for mesh in (finished, site)]
+    if min(shapes) < 4:
+        raise RuntimeError(f"units would walk through the walls: {shapes} simple shapes")
+    blueprint(finished, site, puffs)
+    print(f"{NAME} ready")
+
+
+if "--look" in sys.argv:
+    materials({f"T_{NAME}_{k}": eal.load_asset(f"{ROOT}/T_{NAME}_{k}") for k in ("color", "normal", "orm", "glow")})
+else:
+    build()
