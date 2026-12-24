@@ -1,5 +1,4 @@
 #include "Dom/JsonObject.h"
-#include "Game/Buildings/WarBuilding.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -267,12 +266,6 @@ bool FWarStartTest::RunTest(const FString&)
 		}
 	}
 	TestEqual(TEXT("heroes and builders have cloth to dye"), Dressed, 4);
-
-	UWarBody* Smith = AWarGameMode::Place(*Test.Match, TEXT("dwarven-smith"), 3, FVector(0.f, 6000.f, 0.f), 45.f);
-	UWarBody* Citadel = AWarGameMode::Place(*Test.Match, TEXT("citadel"), 3, FVector(0.f, 9000.f, 0.f), 90.f);
-	TestTrue(TEXT("a placed unit stands there"), Smith && Smith->Type == TEXT("dwarven-smith") && FVector::Dist2D(Smith->Place(), FVector(0.f, 6000.f, 0.f)) < 50.f);
-	TestTrue(TEXT("a placed building is finished"), Cast<UWarBuilding>(Citadel) && Cast<UWarBuilding>(Citadel)->IsFinished());
-	TestTrue(TEXT("and their side has come with them, once"), Test.Match->Side(3) && Test.Match->Side(3)->Stock.Gold == 300 && Citadel->GetSide() == 3 && Test.Match->Sides().Num() == 3);
 
 	AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
 	TArray<UWarBody*> All(Test.Match->Bodies());

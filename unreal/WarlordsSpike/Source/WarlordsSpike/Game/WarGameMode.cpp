@@ -3,13 +3,14 @@
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
-#include "Game/Buildings/WarBuilding.h"
+#include "Game/Battle/WarBigBattle.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerHero.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarScreen.h"
+#include "Game/Record/WarRecorder.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -17,6 +18,8 @@
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/App.h"
+#include "Misc/CommandLine.h"
 
 namespace
 {
@@ -25,11 +28,6 @@ namespace
 
 // An AInfo has no place of its own, so these get one.
 AWarStart::AWarStart()
-{
-	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Place")));
-}
-
-AWarPlaced::AWarPlaced()
 {
 	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Place")));
 }
@@ -46,7 +44,7 @@ AWarGameMode::AWarGameMode()
 	HUDClass = AWarScreen::StaticClass();
 }
 
-static AWarSide* NewSide(UWarMatch& Match, int32 Number)
+void AWarGameMode::Dress(AWarSide& Side)
 {
 	// Bright on the map and the flags, dark and washed on the clothes. The blue cloth is the owner's (T269); the others are about as light.
 	struct FDress { FLinearColor Colour, Cloth; };
@@ -54,19 +52,22 @@ static AWarSide* NewSide(UWarMatch& Match, int32 Number)
 		{FLinearColor(0.05f, 0.15f, 0.8f), FLinearColor(0.017f, 0.030f, 0.054f)},
 		{FLinearColor(0.7f, 0.04f, 0.03f), FLinearColor(0.066f, 0.014f, 0.012f)},
 		{FLinearColor(0.05f, 0.5f, 0.1f), FLinearColor(0.017f, 0.040f, 0.019f)},
-		{FLinearColor(0.8f, 0.6f, 0.05f), FLinearColor(0.062f, 0.042f, 0.011f)}};
-	const FDress& Dress = Dresses[(Number - 1) % UE_ARRAY_COUNT(Dresses)];
-	AWarSide* Side = Match.AddSide(Number);
-	Side->Colour = Dress.Colour;
-	Side->Cloth = Dress.Cloth;
-	Side->Stock = {300, 300, 300, 300};
-	return Side;
+		{FLinearColor(0.8f, 0.6f, 0.05f), FLinearColor(0.062f, 0.042f, 0.011f)},
+		{FLinearColor(0.35f, 0.08f, 0.7f), FLinearColor(0.036f, 0.018f, 0.054f)},
+		{FLinearColor(0.85f, 0.25f, 0.02f), FLinearColor(0.070f, 0.027f, 0.009f)},
+		{FLinearColor(0.02f, 0.55f, 0.6f), FLinearColor(0.012f, 0.041f, 0.043f)},
+		{FLinearColor(0.75f, 0.15f, 0.4f), FLinearColor(0.062f, 0.021f, 0.034f)}};
+	const FDress& Worn = Dresses[(Side.Number - 1) % UE_ARRAY_COUNT(Dresses)];
+	Side.Colour = Worn.Colour;
+	Side.Cloth = Worn.Cloth;
 }
 
 void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero)
 {
-	AWarSide* Side = NewSide(Match, Number);
+	AWarSide* Side = Match.AddSide(Number);
 	Side->bComputer = bComputer;
+	Dress(*Side);
+	Side->Stock = {300, 300, 300, 300};
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
 	FWarHero Made;
 	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(StartingHero);
@@ -84,19 +85,6 @@ void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool
 	}
 	Match.SpawnUnit(StartingHero, Number, At, Yaw, Hero);
 	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
-}
-
-UWarBody* AWarGameMode::Place(UWarMatch& Match, FName Type, int32 Number, const FVector& At, float Yaw)
-{
-	if (!Match.Side(Number))
-	{
-		NewSide(Match, Number);
-	}
-	if (FWarCatalog::Get().Building(Type))
-	{
-		return Match.GetWorld()->GetSubsystem<UWarBuildings>()->SpawnBuilding(Type, Number, At, FMath::RoundToInt32(Yaw / 90.f), true);
-	}
-	return Match.SpawnUnit(Type, Number, At, Yaw);
 }
 
 void AWarGameMode::PlaceTowers(UWarMatch& Match, int32 Number, const FVector& At)
@@ -134,6 +122,12 @@ void AWarGameMode::StartPlay()
 {
 	Super::StartPlay();
 	UWarMatch* Match = GetWorld()->GetSubsystem<UWarMatch>();
+	if (const int32 Army = UGameplayStatics::GetIntOption(OptionsString, TEXT("Battle"), 0); Army > 0)
+	{
+		WarBigBattle::SetUp(*Match, Army, UGameplayStatics::GetIntOption(OptionsString, TEXT("Armies"), 2), FVector::ZeroVector);
+		Start(TEXT("battle"));
+		return;
+	}
 	for (TActorIterator<AWarMineSpot> It(GetWorld()); It; ++It)
 	{
 		WarLinks::PlaceMine(*GetWorld(), It->Kind, It->Level, It->GetActorLocation());
@@ -172,24 +166,20 @@ void AWarGameMode::StartPlay()
 			}
 		}
 	}
-	for (const bool bBuildings : {true, false}) // a building moves the units it finds in its place
-	{
-		for (TActorIterator<AWarPlaced> It(GetWorld()); It; ++It)
-		{
-			if ((FWarCatalog::Get().Building(It->Type) != nullptr) == bBuildings)
-			{
-				Place(*Match, It->Type, It->Side, It->GetActorLocation(), It->GetActorRotation().Yaw);
-			}
-		}
-	}
 	if (Match->Sides().IsEmpty())
 	{
-		UE_LOG(LogWar, Error, TEXT("The map has no WarStart and no WarPlaced; nobody plays"));
+		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
 		return;
 	}
-	if (Match->Sides().Num() > 1) // alone there is nothing to win
+	Start(FString());
+}
+
+void AWarGameMode::Start(const FString& Kind)
+{
+	GetWorld()->GetSubsystem<UWarVictory>()->Watch();
+	if (const FString Folder = UWarRecorder::FolderFor(FCommandLine::Get(), FApp::IsUnattended()); !Folder.IsEmpty())
 	{
-		GetWorld()->GetSubsystem<UWarVictory>()->Watch();
+		GetWorld()->GetSubsystem<UWarRecorder>()->Open(Folder, Kind);
 	}
-	Match->Begin();
+	GetWorld()->GetSubsystem<UWarMatch>()->Begin();
 }
