@@ -1,8 +1,22 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-24T01:35:21Z",
+  "audited": "2026-12-24T02:22:59Z",
   "units": [
+    {
+      "blueprint": "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit",
+      "name": "BP_DwarfInfantryUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5784,
+      "vertices": 5076,
+      "farVertices": 550,
+      "versions": 4,
+      "instanced": true,
+      "movingClips": []
+    },
     {
       "blueprint": "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit",
       "name": "BP_DwarfRunnerUnit",

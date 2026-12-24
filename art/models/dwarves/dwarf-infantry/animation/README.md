@@ -1,7 +1,7 @@
-# Dwarf Infantry, clips (T179, T182)
+# Dwarf Infantry, clips (T179, T182, T185)
 
 Art step 8, tier 1. The clips replicate the WBC2 unit ADIX, sheet by sheet,
-on the shared skeleton, except Walk and Death: their body and legs come from
+on the shared skeleton, except Walk, Attack, Death and GetUp: body and legs come from
 motion capture (`art/pipeline/mocap/`), the arms with the gear are ours. The
 files are in the Hub under `animation/*`.
 
@@ -17,9 +17,10 @@ blender -b -P verify.py     -- <out dir> <out dir>/A_DwarfInfantry_*.fbx
 | --- | --- | --- | --- |
 | Walk | captured | walk | Loop of 24 frames, 0.77 m, shoulders swing 44 degrees. |
 | Idle | first frame | idle | WBC2 holds one frame; the breathing is ours. |
-| Attack | `f` | attack | Axe over the shoulder, step in, chop to the ground. Hit: frame 14. |
+| Attack | captured | attack | The WBC2 blow with the whole body: turns, steps in, chops to the ground. 38 frames, hit: frame 19. |
 | IdleShield | `a` | idle-shield | Knocks the axe on the shield, played now and then. |
 | Death | captured | death | Hit, sinks, falls on his back. Hold the last frame. |
+| GetUp | captured | get-up | From the end of Death to Idle, for the test key 2 in Unreal. |
 
 - `clips.json`: frames, fps, loop, hit event, metres per walk loop, and the
   frame that matches each WBC2 sprite frame.

@@ -9,6 +9,8 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | --- | --- | --- |
 | `heavyset-walk.json` | 100STYLE, `Heavyset_FW`, frames 566-7086 | CC BY 4.0 |
 | `swing-shoulders-walk.json` | 100STYLE, `SwingShoulders_FW`, frames 416-7683 | CC BY 4.0 |
+| `overhand-throw.json` | Quaternius Universal Animation Library 2, `OverhandThrow` | CC0 1.0 |
+| `lying-to-standing.json` | Quaternius Universal Animation Library 2, `LayToIdle` | CC0 1.0 |
 | `fall-back.json` | Quaternius Universal Animation Library, `Death01` | CC0 1.0 |
 
 **The game credits must name** "The 100STYLE Dataset - Ian Mason"

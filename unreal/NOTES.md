@@ -480,7 +480,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `Action` on `RTSUnitClips`, which any game code may do.
 - A standing unit plays `idle_extra` once every 5 to 15 seconds.
 - The camera presets moved from the keys 1 and 2 to 9 and 0.
-- Check: `LOOK_CHECK=check_test_keys.py scripts/capture_look.sh <dir>`.
+- Check: `LOOK_CHECK=check_test_keys.py scripts/capture_look.sh <dir>`;
+  `LOOK_UNITS=DwarfInfantry/BP_DwarfInfantryUnit` picks another unit (T185).
 - Only units inside `content/art/unit-standard.json` enter the game (owner):
   `import_light_unit.py` refuses the others and a Hub test reads the audit.
 - `scripts/ue/retire_units.py` takes a unit out of the maps and the project.
