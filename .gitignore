@@ -24,3 +24,7 @@ __pycache__/
 /game/.godot/
 /game/bin/
 /simulation/build/
+
+# Hub preview cache and paired devices (T174, T176)
+/hub/cache/
+/hub/state/

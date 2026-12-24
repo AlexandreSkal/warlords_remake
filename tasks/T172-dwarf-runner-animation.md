@@ -1,7 +1,7 @@
 ---
 id: T172
 title: Animate the Dwarf Runner after WBC2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T172-dwarf-runner-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch the five clips and rig/body v002 (closed fists) of the Dwarf Runner in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

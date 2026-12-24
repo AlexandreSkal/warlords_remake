@@ -9,7 +9,7 @@ const width = async locator => (await locator.boundingBox()).width;
 test('the menu keeps every art page in one Art group', async ({ page }) => {
   await page.goto('/production/art');
   const group = page.locator('#hub-nav section[data-label="Art"]');
-  await expect(group.getByRole('link')).toHaveText(['Art pipeline', 'Art flow', 'Art compare']);
+  await expect(group.getByRole('link')).toHaveText(['Flow', 'Art pipeline', 'Art flow', 'Art compare']);
   await expect(page.locator('.breadcrumb li')).toHaveText(['Home', 'Studio', 'Art', 'Art pipeline']);
   await group.getByRole('link', { name: 'Art compare' }).click();
   await expect(page).toHaveURL(new RegExp(compare));

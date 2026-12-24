@@ -11,7 +11,9 @@ import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { artSteps, standardFor, stepProgress } from './art-steps.js';
 import { writeJson } from './files.js';
+import { preview } from './previews.js';
 import { loadRaceStyle } from './race-style.js';
+import { forever, notModified, revalidate, statTag } from './send.js';
 import { loadStandards } from './unit-standard.js';
 
 export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
@@ -575,20 +577,20 @@ export async function listArt(content) {
         const image = version?.files.find(file => file.kind === 'image');
         const rank = name === 'character' || name.startsWith('option-') ? 0 : name === 'body' ? 1 : 2;
         if (stage === 'concept' && image && (!cover || rank < cover.rank)) {
-          cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name) };
+          cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name), sha: image.sha256 };
         }
       }
       const standard = standardFor(standards, art);
       const progress = standard && stepProgress(standard, art);
       const steps = progress && { done: progress.done, total: progress.total,
         next: progress.steps.find(step => step.id === progress.next)?.name ?? null };
-      entries.push({ race: art.race, unit: art.unit, name: art.name, kind: art.kind ?? 'unit', unitId: art.unitId ?? null, stages: summary, openRequests, cover: cover?.url ?? null, steps });
+      entries.push({ race: art.race, unit: art.unit, name: art.name, kind: art.kind ?? 'unit', unitId: art.unitId ?? null, stages: summary, openRequests, cover: cover?.url ?? null, coverHash: cover?.sha ?? null, steps });
     }
   }
   return entries.sort((a, b) => a.race.localeCompare(b.race) || a.unit.localeCompare(b.unit));
 }
 
-async function serveMedia(request, response, pathname, { content, media, json }) {
+async function serveMedia(request, response, pathname, searchParams, { content, media, json }) {
   const parts = pathname.slice('/art-media/'.length).split('/').map(part => {
     try { return decodeURIComponent(part); } catch { return ''; }
   });
@@ -609,12 +611,25 @@ async function serveMedia(request, response, pathname, { content, media, json })
     if (['ENOENT', 'ENOTDIR'].includes(error.code) || error.status === 400) return notFound();
     throw error;
   }
-  const { size } = await stat(file);
+  // ?w=480 or ?w=light asks for a light copy (T174). ?v= carries the file's hash,
+  // so the browser may keep that answer for good.
+  const variant = searchParams?.get('w');
+  const light = variant ? await preview(file, variant) : null;
+  const exact = !variant || light;
+  file = light?.file ?? file;
   const ext = extension(name);
+  const info = await stat(file);
+  const { size } = info;
+  const tag = statTag(info);
   const headers = {
-    'Content-Type': types[ext] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff',
-    'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache',
+    'Content-Type': light?.type ?? types[ext] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff',
+    'Accept-Ranges': 'bytes', ETag: tag,
+    'Cache-Control': exact && /^[0-9a-f]{8}$/.test(searchParams?.get('v') ?? '') ? forever : revalidate,
   };
+  if (notModified(request, tag)) {
+    response.writeHead(304, headers);
+    return response.end();
+  }
   if (!types[ext]) headers['Content-Disposition'] = 'attachment; filename="' + name + '"';
   const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers?.range ?? '');
   let start = 0;
@@ -633,8 +648,10 @@ async function serveMedia(request, response, pathname, { content, media, json })
   headers['Content-Length'] = String(end - start + 1);
   response.writeHead(status, headers);
   if (request.method === 'HEAD' || size === 0) return response.end();
-  for await (const chunk of createReadStream(file, { start, end })) response.write(chunk);
-  response.end();
+  // Stops reading when the phone leaves the page, and never outruns a slow network.
+  await pipeline(createReadStream(file, { start, end }), response).catch(error => {
+    if (error.code !== 'ERR_STREAM_PREMATURE_CLOSE') throw error;
+  });
 }
 
 function limited(request, maxUpload) {
@@ -652,7 +669,7 @@ function limited(request, maxUpload) {
 
 export async function artRoute(request, response, pathname, searchParams, { body, json, content, media, maxUpload }) {
   if (pathname.startsWith('/art-media/') && ['GET', 'HEAD'].includes(request.method)) {
-    await serveMedia(request, response, pathname, { content, media, json });
+    await serveMedia(request, response, pathname, searchParams, { content, media, json });
     return true;
   }
   const stepsPath = /^\/api\/art-steps\/([^/]+)\/([^/]+)$/.exec(pathname);

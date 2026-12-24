@@ -29,6 +29,8 @@ export function checkUnits({ limits, art }, { units }) {
       if (unit.versions < limits.versions) report('unreal', `No versions for far away: has ${unit.versions}, needs ${limits.versions}.`);
       else over('farVertices', 'unreal', (has, limit) => `The farthest version is too heavy: ${has} vertices, the limit is ${limit}.`);
     }
+    if (unit.instanced === false) report('unreal', 'Not drawn together with its army on the GPU: run gpu_units.py.');
+    else if (unit.instanced !== true) report('audit', 'The audit does not say if the unit is drawn on the GPU.');
     return { blueprint: unit.blueprint, name: unit.name, art: art[unit.blueprint] ?? null, problems };
   });
 }

@@ -1,3 +1,4 @@
+import { lightPicture } from '../art-data.js';
 import { el, link } from '../dom.js';
 import { artUrl } from '../art-data.js';
 
@@ -19,7 +20,7 @@ export async function raceStylePanel(race) {
     references.length ? el('div', { class: 'race-style-references' }, references.map(unit => el('div', {},
       el('strong', {}, link(unit.name, artUrl(race, unit.unit))),
       el('div', { class: 'race-style-images' }, unit.images.map(image => el('a', { href: image.url },
-        el('img', { src: image.url, alt: unit.name + ' ' + image.name.replace(/\.\w+$/, '').replaceAll('-', ' '), loading: 'lazy' })))))))
+        el('img', { src: image.url, ...lightPicture(image.url, image.hash, '16rem'), alt: unit.name + ' ' + image.name.replace(/\.\w+$/, '').replaceAll('-', ' '), loading: 'lazy' })))))))
       : el('p', { class: 'empty' }, 'No approved unit yet.'),
     el('h3', {}, 'Body and proportions'), facts(style.body, 'value'),
     el('h3', {}, 'Colours'),

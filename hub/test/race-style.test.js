@@ -38,6 +38,10 @@ test('only units with an approved concept are references', async t => {
   await unit('dwarf-runner', 'Dwarf Runner', false);
   const result = await loadRaceStyle(content, 'dwarves');
   assert.equal(result.style.name, 'Dwarves');
+  for (const image of result.references[0].images) {
+    assert.match(image.hash, /^[0-9a-f]{64}$/);
+    delete image.hash;
+  }
   assert.deepEqual(result.references, [{ unit: 'dwarf-infantry', name: 'Dwarf Infantry', version: 'v001', images: [
     { name: 'character-front.png', url: '/art-media/dwarves/dwarf-infantry/concept/character/v001/character-front.png',
       path: 'art/dwarves/dwarf-infantry/concept/character/v001/character-front.png' },

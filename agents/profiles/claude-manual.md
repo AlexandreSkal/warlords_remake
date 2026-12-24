@@ -6,8 +6,9 @@ That is the only way Claude works on Warlords.
 
 ## No automatic switching
 
-- Only the owner starts Claude, by opening a session and asking. The request
-  covers that session, not later ones.
+- Only the owner starts Claude: by opening a session and asking, or by pressing
+  a Flow button in the Hub (owner, 2026-12-23; see "Runs from the Hub"). The
+  request covers that session, not later ones.
 - Codex, the runner, scheduled tasks, hooks and scripts never start Claude.
   When Codex reaches its limit it stops and waits for its next window.
 - Claude never starts Codex, schedules its own work, loops or wakes itself up.
@@ -19,9 +20,28 @@ That is the only way Claude works on Warlords.
   press it or call its endpoint; the owner decides when to run it.
 - The active profile in `AGENTS.md` stays profile-2. Nobody edits it to switch.
 
+## Runs from the Hub
+
+The Hub's Flow buttons and "Request new version" open a Claude chat in Orca
+with a prompt written by `hub/server/art-flow.js` (T176). A press is an owner
+request for one stage of one unit.
+
+- Agents never press these buttons, call `/api/runs`, or make a pairing code
+  unless the owner asks for the code in that chat. Tests use a fake Orca.
+- Commit first the pending `content/art/<race>/<unit>` changes on `main` (the
+  owner's approvals and notes), and nothing else. Leave the changes of others.
+- Do only the stage asked, in your own worktree and task, merge it as review
+  and stop. The owner starts the next stage in the Hub. Never start another run.
+- Other runs may be working on other units. Take the next free task number,
+  looking at `tasks/` and at all branches.
+- The owner reads the last message on a phone: short, in Portuguese, what to
+  look at and what to decide. A question ends the turn; the answer arrives as
+  the next message.
+
 ## How the owner switches
 
-- To Claude: open Claude Code in the repository and ask for the work.
+- To Claude: open Claude Code in the repository and ask for the work, or press a
+  Flow button in the Hub.
 - Back to Codex: end the session. There is nothing to undo.
 
 ## Roles in a Claude session

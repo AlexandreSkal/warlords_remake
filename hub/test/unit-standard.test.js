@@ -9,7 +9,7 @@ const standard = JSON.parse(await readFile(new URL('../../content/art/unit-stand
 const blueprint = '/Game/Warlords/DwarfInfantry/BP_DwarfUnit';
 const light = {
   blueprint, name: 'BP_DwarfUnit', meshes: 1, materials: 1, bones: 30, topBone: 'root',
-  triangles: 5000, vertices: 4000, farVertices: 300, versions: 3, movingClips: [],
+  triangles: 5000, vertices: 4000, farVertices: 300, versions: 3, movingClips: [], instanced: true,
 };
 const problems = change => checkUnits(standard, { units: [{ ...light, ...change }] })[0].problems;
 
@@ -28,6 +28,8 @@ test('each skipped step is named with what was found', () => {
     [{ movingClips: ['Walk'] }, 'blender', 'Clips that move the body by themselves: Walk.'],
     [{ versions: 1 }, 'unreal', 'No versions for far away: has 1, needs 3.'],
     [{ farVertices: 3134 }, 'unreal', 'The farthest version is too heavy: 3,134 vertices, the limit is 600.'],
+    [{ instanced: false }, 'unreal', 'Not drawn together with its army on the GPU: run gpu_units.py.'],
+    [{ instanced: undefined }, 'audit', 'The audit does not say if the unit is drawn on the GPU.'],
   ]) assert.deepEqual(problems(change), [{ step, text }]);
 });
 

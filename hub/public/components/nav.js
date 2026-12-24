@@ -78,6 +78,10 @@ export async function initNavigation(pathname) {
     branches.forEach(sync => sync());
     save();
   });
+  for (const tab of document.querySelectorAll('.tab-bar a')) {
+    tab.prepend(icon(tab.dataset.icon));
+    if (pathname === tab.pathname || pathname.startsWith(tab.pathname + '/')) tab.setAttribute('aria-current', 'page');
+  }
   main.tabIndex = -1;
   document.querySelector('.skip-link').addEventListener('click', () => main.focus());
 
@@ -90,13 +94,6 @@ export async function initNavigation(pathname) {
       a.append(el('span', { class: 'nav-count', 'aria-hidden': 'true' }, ' (' + (count || 'empty') + ')'));
     }
   }
-  void api('/api/content').then(data => showCounts({
-    worlds: data.worlds.length,
-    models: data.units.filter(unit => unit.model).length,
-  })).catch(() => {});
-  showCounts({ ...data, races: data.races.length });
-  for (const [key, endpoint] of Object.entries({ tasks: 'tasks', guide: 'knowledge', feedback: 'feedback' })) {
-    void api('/api/' + endpoint).then(items => showCounts({ [key]: items.length })).catch(() => {});
-  }
+  showCounts({ ...data.counts, ...data, races: data.races.length });
   return data;
 }

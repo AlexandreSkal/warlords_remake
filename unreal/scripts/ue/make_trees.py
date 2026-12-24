@@ -53,7 +53,7 @@ def export():
 
 
 def busy():
-    """Called every frame by headless_steps.py until it returns False."""
+    """One look per frame; False when every tree is done."""
     if now:
         if not now["result"].get_editor_property("is_complete"):
             return True
@@ -72,3 +72,6 @@ def busy():
         return False
     start(todo.pop(0))
     return True
+
+
+later = iter(busy, False)  # headless_steps.py goes on with it tick by tick

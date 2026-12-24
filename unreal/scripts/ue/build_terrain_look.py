@@ -18,7 +18,8 @@ HOME = 135.0
 BUILDINGS = [("Castle", (1, 21.5), 180, 0.5), ("House1", (-21.5, 11.5), 25, 0.7), ("House3", (23.5, 12.5), -35, 0.7),
              ("House2", (-17.5, -6.5), 70, 0.7), ("House4", (20, -4), -60, 0.7)]
 ARMIES = [("/Game/Warlords/DwarfInfantry/BP_DwarfUnit", (-6.5, -4.5), 0),
-          ("/Game/Warlords/Skeleton2/BP_SkeletonUnit", (6.5, -4.5), 180)]
+          ("/Game/Warlords/Skeleton2/BP_SkeletonUnit", (6.5, -4.5), 180),
+          ("/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit", (0, -12.5), 90)]
 
 eal = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -170,6 +171,30 @@ def ground(x, y):
     raise RuntimeError(f"no landscape at ({x:.0f}, {y:.0f})")
 
 
+def armies():
+    """Puts back the units that are there already. A unit not imported yet is left out."""
+    for path, (right, up), yaw in ARMIES:
+        if not eal.does_asset_exist(path):
+            print(f"no {path}, left out")
+            continue
+        cls = unreal.BlueprintEditorLibrary.generated_class(eal.load_asset(path))
+        half = unreal.get_default_object(cls).get_editor_property("capsule_component").get_scaled_capsule_half_height()
+        for a in unreal.GameplayStatics.get_all_actors_of_class(editor_world(), cls):
+            eas.destroy_actor(a)
+        for i in range(20):
+            x, y = on_screen(right + (i % 4 - 1.5) * 1.7, up + (i // 4 - 2) * 1.7)
+            spawn(cls, (x, y, ground(x, y) + half + 2), 0, HOME + 90 - yaw)
+
+
+def armies_again():
+    """On the finished level; its ground can be found some frames after loading."""
+    les.load_level(LEVEL)
+    for _ in range(60):
+        yield
+    armies()
+    save()
+
+
 def scene():
     """Second step: needs the landscape's collision, ready a few frames later."""
     for name, spot, yaw, scale in BUILDINGS:
@@ -177,12 +202,7 @@ def scene():
         a = eas.spawn_actor_from_object(eal.load_asset(f"/Game/Warlords/TestBuildings/SM_{name}"),
                                         unreal.Vector(x, y, ground(x, y) - 5), unreal.Rotator(roll=0, pitch=0, yaw=HOME - 90 + yaw))
         a.set_actor_scale3d(unreal.Vector(scale, scale, scale))
-    for path, (right, up), yaw in ARMIES:
-        cls = unreal.BlueprintEditorLibrary.generated_class(eal.load_asset(path))
-        half = unreal.get_default_object(cls).get_editor_property("capsule_component").get_scaled_capsule_half_height()
-        for i in range(20):
-            x, y = on_screen(right + (i % 4 - 1.5) * 1.7, up + (i // 4 - 2) * 1.7)
-            spawn(cls, (x, y, ground(x, y) + half + 2), 0, HOME + 90 - yaw)
+    armies()
     spawn(unreal.PlayerStart, (0, 0, ground(0, 0) + 120), 0, 90, "PlayerStart")
     editor_world().get_world_settings().set_editor_property(
         "default_game_mode", eal.load_blueprint_class("/Game/Variant_Strategy/Blueprints/BP_StrategyGameMode"))
@@ -227,6 +247,8 @@ elif "--save" in __import__("sys").argv:
     if half.x < 10000:
         raise RuntimeError(f"nav mesh does not cover the map: {half}")
     save()
+elif "--armies" in __import__("sys").argv:
+    later = armies_again()
 elif "--scene" in __import__("sys").argv:
     scene()
     save()

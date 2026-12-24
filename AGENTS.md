@@ -19,7 +19,9 @@ Active work profile: **profile-2** (`agents/profiles/profile-2.md`):
 Codex is the default and coordinates, implements and reviews. The owner may
 open a Claude session by hand when Codex runs out of tokens; it then follows
 `agents/profiles/claude-manual.md`. **Never switch agents automatically**: no
-agent, script, hook or schedule may start Claude (owner, 2026-12-15). The runner is
+agent, script, hook or schedule may start Claude (owner, 2026-12-15). The one
+exception is the owner pressing a Flow button in the Hub (owner, 2026-12-23;
+"Runs from the Hub" in `claude-manual.md`). The runner is
 `agents/runner/codex-coordinator.sh`, started on pc-gamer by the systemd user
 timer `warlords-codex` (units in `agents/runner/systemd/`).
 Every owner request becomes a task file in `tasks/` before work starts.
@@ -89,7 +91,8 @@ day/night, grid, elevation.
   drawn by `game/art/make_ui_art.py`.
 - `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
   captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
-  in git: the scripts rebuild them. Tests: `unreal/scripts/build_and_test.sh`.
+  in git: the scripts rebuild them. `unreal/units/*.json`: one light unit each,
+  imported by `scripts/ue/import_light_unit.py` (T177). Tests: `unreal/scripts/build_and_test.sh`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.

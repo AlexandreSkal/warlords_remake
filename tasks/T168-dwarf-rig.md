@@ -1,7 +1,7 @@
 ---
 id: T168
 title: Join the Dwarf Infantry (tier 1) and give it the shared skeleton
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T168-fixes
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 2
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled v005 and rig/body v006 of the Dwarf Infantry in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -54,4 +54,5 @@ skeleton. Tier 1 only.
 
 ## Review
 
+Approved by the owner on 2026-12-23, sizes included.
 Checked by the implementer only; no independent reviewer ran.

@@ -105,7 +105,7 @@ test('the Unreal steps read the audit', async t => {
   assert.deepEqual(await missing(), ['Not in the Unreal audit', 'Not in the Unreal audit']);
   const light = {
     blueprint: '/Game/Warlords/DwarfInfantry/BP_DwarfUnit', name: 'BP_DwarfUnit', meshes: 4, materials: 1, bones: 30,
-    topBone: 'root', triangles: 5000, farVertices: 300, versions: 3, movingClips: [],
+    topBone: 'root', triangles: 5000, farVertices: 300, instanced: true, versions: 3, movingClips: [],
   };
   const audit = data => writeFile(join(content, 'art/unreal-units.json'), JSON.stringify({ audited: '2026-12-23T00:00:00Z', units: [data] }));
   await audit(light);
