@@ -1,0 +1,5 @@
+Use the built-in image generation tool to EDIT image 1. Make ONE landscape 16:9 picture, save it in the current folder as in-game.png, and stop. Do not draw it with code. One picture only, no second version. If the tool refuses because of a usage limit, say so with the exact reset time and stop.
+
+Image 1 is our battle picture and is right except for one mistake: the winged creature at the TOP, the one that strikes with the whip, has only ONE wing. Give it its missing second wing, the one nearer to the camera: it grows from the near shoulder blade and spreads to the LEFT, behind and above its legs, as big as the other wing and as the near wing of the creature at the lower left: scalloped lower edge, olive-black bones, blue paint round a rust red field, one claw at the top joint. Its legs, belt, gold mask, cloth, both arms and the whip stay visible. Add the wing to its shadow on the mud. Image 2 is the creature from the front, the standard for the wings.
+
+Change nothing else: same camera, ground, light, the other two winged creatures, two dwarves, skeletons, all at the same place and size. No text, no interface.
