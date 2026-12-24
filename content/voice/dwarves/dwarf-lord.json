@@ -1,0 +1,24 @@
+{
+  "format": "warlords-voice",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-lord",
+  "unitId": "adgx",
+  "name": "Dwarf Lord",
+  "status": "review",
+  "language": "English",
+  "voice": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game.",
+  "lines": [
+    { "id": "select-1", "kind": "select", "text": "Aye, lad?", "tone": "Low and short, a calm question, attentive.", "weight": 45, "reference": "ADGXSelect1.wav" },
+    { "id": "select-2", "kind": "select", "text": "What's the plan?", "tone": "Low, quick and curious, almost under his breath.", "weight": 35, "reference": "ADGXSelect2.wav" },
+    { "id": "select-3", "kind": "select", "text": "Marching boots on!", "tone": "Loud, cheerful and eager, rallying his men.", "weight": 12, "reference": "ADGXSelect3.wav" },
+    { "id": "select-4", "kind": "select", "text": "Give an old dwarf a break, lad.", "tone": "Tired and grumbling, playful complaint, slow, falling at the end.", "weight": 8, "reference": "ADGXSelect4.wav" },
+    { "id": "order-1", "kind": "order", "text": "I like it!", "tone": "Pleased and approving, with a grin.", "weight": 45, "reference": "ADGXOrder1.wav" },
+    { "id": "order-2", "kind": "order", "text": "We're off, then!", "tone": "Bright, loud and quick, setting out with energy.", "weight": 35, "reference": "ADGXOrder2.wav" },
+    { "id": "order-3", "kind": "order", "text": "Haste makes waste.", "tone": "Low, slow and wise, a muttered proverb.", "weight": 12, "reference": "ADGXOrder3.wav" },
+    { "id": "order-4", "kind": "order", "text": "Slow and steady, lad.", "tone": "Low, patient and fatherly, slow.", "weight": 8, "reference": "ADGXOrder4.wav" },
+    { "id": "ready-1", "kind": "ready", "text": "You got room for an old dwarf, laddie?", "tone": "Loud, jovial and high-spirited, arriving at the gate, rising question.", "weight": 100, "reference": "ADGXReady.wav" },
+    { "id": "deathblow-1", "kind": "deathblow", "text": "Ooh, that's got to hurt!", "tone": "Gleeful wince, long drawn 'ooh', then laughing taunt.", "weight": 100, "reference": "ADGXDeathblow.wav" },
+    { "id": "conversion-1", "kind": "conversion", "text": "It's all yours now, laddie!", "tone": "Loud, generous and cheerful, handing something over.", "weight": 100, "reference": "ADGXConversion.wav" }
+  ]
+}

@@ -1,5 +1,6 @@
 #include "Game/WarMatch.h"
 
+#include "Game/WarTiming.h"
 #include "Engine/World.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
@@ -16,7 +17,8 @@ namespace
 void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
-	Dice.GenerateNewSeed();
+	Dice.Initialize(SeedFrom(FCommandLine::Get()));
+	UE_LOG(LogWar, Display, TEXT("The dice of this match start from -WarSeed=%d"), Dice.GetInitialSeed());
 	Teach(EWarOrder::Move, [](UWarUnit& Unit, FWarOrder& Order, float)
 	{
 		return Unit.Walk(Order.Place) == EWarWalk::Walking ? EWarStep::Going : EWarStep::Done;
@@ -39,6 +41,12 @@ void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 		}
 		return FString();
 	});
+}
+
+int32 UWarMatch::SeedFrom(const TCHAR* CommandLine)
+{
+	int32 Seed = 0;
+	return FParse::Value(CommandLine, TEXT("WarSeed="), Seed) ? Seed : int32(FPlatformTime::Cycles64() & 0x7fffffff);
 }
 
 bool UWarMatch::DoesSupportWorldType(const EWorldType::Type Type) const
@@ -245,6 +253,7 @@ void UWarMatch::Tick(float DeltaTime)
 
 void UWarMatch::Step()
 {
+	WAR_TIME(Step);
 	Played += War::StepSeconds;
 	const TArray<TObjectPtr<UWarBody>> Now = AllBodies; // orders may add and remove bodies
 	for (UWarBody* Body : Now)

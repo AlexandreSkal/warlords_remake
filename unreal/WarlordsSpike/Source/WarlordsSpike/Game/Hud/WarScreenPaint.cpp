@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/WarTiming.h"
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
@@ -86,6 +87,7 @@ bool AWarScreen::OnCanvas(const FVector& At, FVector2D& Out) const
 
 void AWarScreen::DrawHUD()
 {
+	WAR_TIME(Bars);
 	Super::DrawHUD();
 	if (!Canvas || !Player())
 	{

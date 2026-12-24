@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/WarTiming.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
@@ -128,6 +129,7 @@ void AWarScreen::EndPlay(const EEndPlayReason::Type Reason)
 
 void AWarScreen::Tick(float DeltaTime)
 {
+	WAR_TIME(Screen);
 	Super::Tick(DeltaTime);
 	AWarPlayerController* Mine = Player();
 	if (!Mine)

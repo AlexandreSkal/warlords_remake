@@ -1,5 +1,6 @@
 #include "RTSUnitMovement.h"
 
+#include "Game/WarTiming.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
@@ -143,6 +144,7 @@ void URTSUnitMovement::SetLight(FUnit& Unit, bool bOn)
 
 void URTSUnitMovement::Tick(float DeltaTime)
 {
+	WAR_TIME(Spacing);
 	Super::Tick(DeltaTime);
 	Units.RemoveAll([](const FUnit& Unit) { return !Unit.Character.IsValid(); });
 	const bool bWanted = CVarLightMovement.GetValueOnGameThread();

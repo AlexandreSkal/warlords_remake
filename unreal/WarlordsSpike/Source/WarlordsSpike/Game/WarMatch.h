@@ -89,6 +89,8 @@ public:
 
 	/** One random stream for the rules, so that a test can repeat a match. */
 	FRandomStream Dice;
+	/** The seed of the dice: `-WarSeed=7` on the command line, or one by chance. It is logged, to play a match again. */
+	static int32 SeedFrom(const TCHAR* CommandLine);
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;

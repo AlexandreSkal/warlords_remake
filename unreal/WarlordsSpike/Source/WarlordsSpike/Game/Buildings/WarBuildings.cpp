@@ -1,5 +1,6 @@
 #include "Game/Buildings/WarBuildings.h"
 
+#include "Game/WarTiming.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
@@ -797,6 +798,7 @@ FString UWarBuildings::Cancel(AWarSide& Side, UWarBuilding& Building, int32 Inde
 
 void UWarBuildings::Step(float Seconds)
 {
+	WAR_TIME(Buildings);
 	for (AWarSide* Side : Match->Sides())
 	{
 		CountArmy(*Side);
