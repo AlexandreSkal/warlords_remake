@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { raceStyleLink } from '../components/race-style.js';
 import { standardWarning } from '../components/unit-standard.js';
 import {
-  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
@@ -258,7 +258,7 @@ function comparedMedia(entry, what) {
   if (!file) return { text: 'No ' + comparable[what].name(stage) + ' in ' + entry.title + '.' };
   const views = what === 'picture' && stage === 'views' ? entry.version.files.filter(other => other.kind === 'image') : [];
   return views.length > 1 ? { type: 'gallery', urls: views.map(view => [view.name.replace(/\.[^.]+$/, ''), url(view)]) }
-    : { type: file.kind, url: url(file) };
+    : { type: file.kind, url: file.kind === 'model' ? modelUrls(art, entry.key, entry.version.id, file.name) : url(file) };
 }
 
 // Compare two versions of a card (any tier), or a version with the WBC2 original portrait.

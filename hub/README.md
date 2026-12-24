@@ -276,6 +276,26 @@ shown. Unit pages link to it from the Art pipeline panel.
   in-game picture. The cards with dropdown and buttons are in Concept and
   Model. Compare offers the WBC2 portrait as a side.
 
+## Speed
+
+The Hub is Node and plain browser modules, without a build step. What was heavy
+was the art, so the server gives light copies (T174):
+
+- `/art-media/...?w=480` or `960` is a WebP of a picture or the first frame of a
+  video, `?w=light` a small GLB (1024 px textures, at most about 200,000
+  triangles, meshopt). `server/previews.js` makes them with `sharp`, `ffmpeg` and
+  gltf-transform (`server/model-preview.js`, a separate low-priority process) and
+  keeps them in `hub/cache/` (`HUB_CACHE_DIR`), which can be deleted. New art is
+  prepared in the background every 5 minutes (`HUB_PREVIEW_WARM=0` turns it off).
+  Without the tools the original is sent.
+- Pages use them through `pictureAttrs`, `videoAttrs` and `modelUrls` in
+  `public/art-data.js`. Use these for new pictures. Tapping a picture opens the
+  original; 3D has **Original quality**.
+- `&v=<first 8 of the sha256>` lets the browser keep a file for good. Everything
+  else has an ETag and answers 304; text goes out as brotli or gzip
+  (`server/send.js`). A service worker would need HTTPS.
+- Each page names its scripts up front (`server/module-preloads.js`).
+
 ## Reference data
 
 The default reference directory is `../reverse-engineering/extracted/` relative to the Hub. Override it with `HUB_REFERENCE_DIR` (relative overrides resolve from the working directory). The Hub reads `units.json`, `units-merged.json`, `buildings.json`, and `spells.json` at runtime.

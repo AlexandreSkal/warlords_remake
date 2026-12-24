@@ -90,13 +90,6 @@ export async function initNavigation(pathname) {
       a.append(el('span', { class: 'nav-count', 'aria-hidden': 'true' }, ' (' + (count || 'empty') + ')'));
     }
   }
-  void api('/api/content').then(data => showCounts({
-    worlds: data.worlds.length,
-    models: data.units.filter(unit => unit.model).length,
-  })).catch(() => {});
-  showCounts({ ...data, races: data.races.length });
-  for (const [key, endpoint] of Object.entries({ tasks: 'tasks', guide: 'knowledge', feedback: 'feedback' })) {
-    void api('/api/' + endpoint).then(items => showCounts({ [key]: items.length })).catch(() => {});
-  }
+  showCounts({ ...data.counts, ...data, races: data.races.length });
   return data;
 }

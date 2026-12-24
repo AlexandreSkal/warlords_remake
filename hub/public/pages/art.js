@@ -1,7 +1,7 @@
 import { el, empty, link, main } from '../dom.js';
 import { heading } from '../components/page.js';
 import { standardUrl, standardWarning } from '../components/unit-standard.js';
-import { artUrl, createArt, stages } from '../art-data.js';
+import { artUrl, createArt, lightPicture, stages } from '../art-data.js';
 
 function field(label, name, value = '', attrs = {}) {
   const id = 'new-art-' + name;
@@ -53,7 +53,7 @@ export default async function render() {
       stages.map(([, label]) => el('th', { scope: 'col' }, label)), el('th', { scope: 'col' }, 'Requests'));
     const rows = units.map(entry => el('tr', {},
       el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit)), el('br'), el('small', {}, entry.race)),
-      el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
+      el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, ...lightPicture(entry.cover, entry.coverHash, '5rem'), alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
       el('td', {}, entry.steps ? [el('strong', {}, entry.steps.done + ' of ' + entry.steps.total), el('br'),
         el('small', {}, entry.steps.next ? 'Next: ' + entry.steps.next : 'All done')] : '—'),
       entry.error ? el('td', { colspan: String(stages.length), class: 'field-error' }, entry.error)

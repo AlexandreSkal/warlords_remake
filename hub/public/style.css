@@ -381,3 +381,6 @@ main:has(.tree-wrap) { max-width: none; }
 @media (max-width: 700px) {
   .art-screen-body { grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: 70dvh; overflow-y: auto; }
 }
+
+/* T174 */
+.art-zoom { display: block; }
