@@ -2,7 +2,8 @@
 Editor and store them as static Nanite meshes in /Game/Warlords/Trees (T178).
 Runs in scripts/headless.sh. The starting points are the samples that come
 with the engine; each tree changes the seed, the height in metres or the
-growth. Names after the script grow only those trees."""
+growth. Names after the script grow only those trees; --tint leaves the trees
+as they are and only colours them again."""
 import sys
 
 import unreal
@@ -19,7 +20,8 @@ TREES = {
 }
 pve = unreal.get_editor_subsystem(unreal.ProceduralVegetationEditorSubsystem)
 eal = unreal.EditorAssetLibrary
-todo = [n for n in TREES if not sys.argv[1:] or n in sys.argv[1:]]
+names = [n for n in sys.argv[1:] if n != "--tint"] or list(TREES)
+todo = [] if "--tint" in sys.argv else list(names)
 now = {}
 
 
@@ -52,11 +54,12 @@ def export():
     now.update(step="export", result=pve.export_with_settings(now["graph"], entry.get_editor_property("node_name"), out, True, True))
 
 
-# Leaf colour of each plant (0.5 is the sample's own colour), so that a wood is
-# not one flat green and stays readable under the low sun.
-TINTS = {"Leaf_A": (0.66, 0.72, 0.42), "Leaf_B": (0.80, 0.74, 0.36), "Leaf_C": (0.58, 0.68, 0.46),
-         "Spruce_A": (0.60, 0.66, 0.54), "Spruce_B": (0.66, 0.68, 0.48), "Spruce_C": (0.56, 0.64, 0.58),
-         "Shrub_A": (0.66, 0.70, 0.42), "Shrub_B": (0.74, 0.70, 0.40)}
+# Leaves of each plant: a colour laid over the sample's picture (0.5 changes
+# nothing) and how much brighter. The samples are near black under the low sun,
+# and one colour for all makes a wood a flat green.
+TINTS = {"Leaf_A": ((0.55, 0.55, 0.38), 1.7), "Leaf_B": ((0.64, 0.56, 0.32), 1.7), "Leaf_C": ((0.48, 0.54, 0.42), 1.6),
+         "Spruce_A": ((0.42, 0.50, 0.42), 1.9), "Spruce_B": ((0.48, 0.52, 0.36), 1.9), "Spruce_C": ((0.36, 0.48, 0.46), 1.9),
+         "Shrub_A": ((0.56, 0.55, 0.36), 1.6), "Shrub_B": ((0.62, 0.54, 0.32), 1.6)}
 
 
 def tint(name):
@@ -70,8 +73,15 @@ def tint(name):
         own = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
             "MI_" + name, ROOT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(own, leaves)
-    if not mel.set_material_instance_vector_parameter_value(own, "BaseColor Tint Leaves", unreal.LinearColor(*TINTS[name], 0)):
-        raise RuntimeError("the sample material has no leaf tint any more")
+    mel.clear_all_material_instance_parameters(own)
+    colour, bright = TINTS[name]
+    mel.set_material_instance_static_switch_parameter_value(own, "Tint BaseColor", True)
+    # The leaf tree's material reads the "Leaves" pair, the conifer's the other.
+    # Controls are brightness, saturation and contrast.
+    for end in ("", " Leaves"):
+        for param, value in (("BaseColor Tint", (*colour, 1)), ("BaseColor Controls", (bright, 1, 1, 0))):
+            if not mel.set_material_instance_vector_parameter_value(own, param + end, unreal.LinearColor(*value)):
+                raise RuntimeError(f"the sample material has no {param + end} any more")
     mel.update_material_instance(own)
     if leaves != own:
         mesh.set_material(slot, own)
@@ -102,4 +112,8 @@ def busy():
     return True
 
 
+if "--tint" in sys.argv:
+    for each in names:
+        tint(each)
+        print("tinted", each)
 later = iter(busy, False)  # headless_steps.py goes on with it tick by tick

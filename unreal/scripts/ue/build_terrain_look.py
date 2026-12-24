@@ -105,6 +105,7 @@ def scatter(data):
         comp = instances(holder, eal.load_asset(path), [
             unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0, 0, yaw), unreal.Vector(s, s, s))
             for x, y, z, yaw, s in items])
+        comp.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
         comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
 
 
@@ -125,6 +126,10 @@ def closed_woods(data):
     comp.set_editor_property("cast_shadow", False)
     comp.set_collision_enabled(unreal.CollisionEnabled.QUERY_ONLY)
     comp.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+    # A click looks for things by type, so the posts are of one it does not ask for.
+    comp.set_collision_object_type(unreal.CollisionChannel.ECC_VEHICLE)
+    # The nav mesh leaves out what blocks neither pawns nor vehicles; nothing here is a vehicle.
+    comp.set_collision_response_to_channel(unreal.CollisionChannel.ECC_VEHICLE, unreal.CollisionResponseType.ECR_BLOCK)
     comp.set_editor_property("can_ever_affect_navigation", True)
 
 

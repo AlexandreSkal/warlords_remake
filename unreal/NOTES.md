@@ -338,6 +338,7 @@ meadow, dirt trails and black dead soil, and grass that moves. Rebuild:
    for the three new models (stones, dry branches, weed).
 2. `python3 scripts/terrain/make_terrain_look.py WarlordsSpike/SourceArt/TerrainLook`
    and `blender -b --python scripts/blender/grass_tufts.py -- WarlordsSpike/SourceArt/TerrainLook/grass`.
+   Trees: `scripts/headless.sh scripts/ue/make_trees.py` (about 7 minutes, T178).
 3. `scripts/headless.sh scripts/ue/import_nature.py scripts/ue/terrain_look_materials.py
    scripts/ue/build_terrain_look.py "scripts/ue/build_terrain_look.py --scene"`,
    then `B=scripts/ue/build_terrain_look.py; scripts/headless.sh "$B --nav"
@@ -487,3 +488,26 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   The old Dwarf Infantry and the Skeletons left this way.
 - A second import of an FBX mesh does not update its clips; the importer now
   reads the clips apart.
+
+## Closed woods and tree shadows (T178, 2026-12-23)
+
+- The trees are grown by the engine's Procedural Vegetation Editor (plugin,
+  Experimental) from its own samples: `make_trees.py` makes three leaf trees,
+  three spruces and two shrubs in `/Game/Warlords/Trees`. `--tint` only colours
+  the leaves again. In the sample material "Controls" is brightness,
+  saturation, contrast; "Tint" needs alpha 1.
+- `make_terrain_look.py` plants them: closed woods (`WOODS`, the Forest zone,
+  the rim), an open edge with shrubs, single trees in the meadow. `CLOSED` and
+  `OPEN` are the metres between trunks.
+- No unit enters a closed wood: `ClosedWoods` in the level is an unseen post on
+  each trunk that only cuts the nav mesh.
+- After building the C++, `scripts/headless.sh scripts/ue/orders_to_edge.py`
+  once per checkout: a click into a wood or the lake sends the units to its edge.
+- `r.Shadow.Virtual.Cache=0`: with the cache, tree shadows were stored with
+  square pieces missing once the camera moved, and stayed so when it stopped (13% of
+  the picture wrong). HZB, receiver mask, static separation, depth range,
+  invalidation culling, larger Nanite buffers and Static mobility did not help.
+  Cost: 0.1 to 1 ms with the machine free, up to 3.5 ms over the big forest
+  with another editor open. A shadow LOD bias of 0.5 brings holes back.
+- `LOOK_CHECK=film_pan.py scripts/capture_look.sh <dir>` films a camera move;
+  `LOOK_CHECK=check_move.py` checks woods, orders and the four far zones.

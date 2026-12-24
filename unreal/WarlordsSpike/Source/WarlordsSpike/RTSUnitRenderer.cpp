@@ -6,11 +6,15 @@
 #include "Animation/AnimSingleNodeInstance.h"
 #include "Components/InstancedSkinnedMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/LocalPlayer.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/PlayerController.h"
 #include "RTSUnitClips.h"
+#include "SceneView.h"
 
 static TAutoConsoleVariable<bool> CVarGpuUnits(TEXT("warlords.GpuUnits"), true,
 	TEXT("Draw and animate units with URTSUnitClips on the GPU; 0 uses each unit's own skeleton."));
@@ -249,6 +253,37 @@ void URTSUnitRenderer::Tick(float DeltaTime)
 		}
 	}
 	bOnGpu = bWanted;
+	if (bOnGpu)
+	{
+		MarkSeen();
+	}
+}
+
+/** The game asks each unit whether it was drawn (the key that selects all on
+ *  screen); drawn here, a unit would say no. */
+void URTSUnitRenderer::MarkSeen() const
+{
+	const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	const ULocalPlayer* Local = Player ? Player->GetLocalPlayer() : nullptr;
+	FSceneViewProjectionData View;
+	if (!Local || !Local->ViewportClient || !Local->GetProjectionData(Local->ViewportClient->Viewport, View))
+	{
+		return;
+	}
+	const FMatrix ToScreen = View.ComputeViewProjectionMatrix();
+	const FIntRect Screen = View.GetConstrainedViewRect();
+	for (const FUnit& Unit : Units)
+	{
+		AActor* Actor = Unit.Pieces[0].Own.IsValid() ? Unit.Pieces[0].Own->GetOwner() : nullptr;
+		// Not on the skeleton itself, or the engine would animate it again.
+		UPrimitiveComponent* Body = Actor ? Cast<UPrimitiveComponent>(Actor->GetRootComponent()) : nullptr;
+		FVector2D At;
+		if (Body && FSceneView::ProjectWorldToScreen(Actor->GetActorLocation(), Screen, ToScreen, At)
+			&& Screen.Contains(FIntPoint(FMath::FloorToInt(At.X), FMath::FloorToInt(At.Y))))
+		{
+			Body->SetLastRenderTime(GetWorld()->GetTimeSeconds());
+		}
+	}
 }
 
 TStatId URTSUnitRenderer::GetStatId() const

@@ -53,6 +53,8 @@ WOODS = [((-37, 21), 10), ((-15, 40), 11), ((17, 42), 12), ((-38, -13), 8), ((-1
          ((-82, 26), 15), ((82, 34), 14), ((84, -28), 14), ((-90, -28), 16), ((8, 78), 17), ((4, -86), 13),
          ((22, -62), 8), ((-20, -84), 11)]
 RIM = 102
+# no wood here: the armies' field and the castle
+OPEN_GROUND = [((0, 3), 23), ((1, 24), 20)]
 # metres between trunks: closed woods let no unit through, open ones do
 CLOSED, OPEN = 2.7, 6.5
 LEAF, SPRUCE, SHRUBS = ("Leaf_A", "Leaf_B", "Leaf_C"), ("Spruce_A", "Spruce_B", "Spruce_C"), ("Shrub_A", "Shrub_B")
@@ -137,7 +139,7 @@ def build(seed):
     for (r, u), rad in [ZONES["Forest"]] + WOODS:
         d = np.hypot(R - r, U - u) / rad + 0.55 * big + 0.28 * mid
         wood = np.maximum(wood, 1 + (0.95 - d) * rad / 7)
-    clear = np.maximum.reduce([smoothstep(0.15, 0.6, w[k]) for k in ("Swamp", "Desert")] + [road, 1 - smoothstep(16, 23, np.hypot(R, (U - 3) * 1.1))])
+    clear = np.maximum.reduce([smoothstep(0.15, 0.6, w[k]) for k in ("Swamp", "Desert")] + [road] + [1 - smoothstep(rad - 7, rad, np.hypot(R - r, (U - u) * 1.1)) for (r, u), rad in OPEN_GROUND])
     wood = np.clip(wood, 0, 3) * (1 - clear) * (h > WATER + 0.25)
     w["Forest"] = np.maximum(w["Forest"], smoothstep(0.55, 1.0, wood) * (w["Snow"] < 0.4))
 
@@ -212,7 +214,7 @@ def scatter(rng, R, U, h, w, wood, big):
             continue
         i, j = at[2], at[3]
         deep, snow = wood[i, j], w["Snow"][i, j] > 0.4
-        if w["Road"][i, j] > 0.15 or h[i, j] < WATER + 0.1 or math.hypot(r, u) < 20:
+        if w["Road"][i, j] > 0.15 or h[i, j] < WATER + 0.1 or any(math.hypot(r - a, u - b) < rad - 4 for (a, b), rad in OPEN_GROUND):
             continue
         if deep >= 1:
             if not room(r, u, CLOSED * rng.uniform(0.85, 1.15)):
