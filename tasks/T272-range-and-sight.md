@@ -7,7 +7,7 @@ reviewer: codex
 branch: claude/T272-range-and-sight
 depends_on: [T270]
 area: [gameplay, data]
-scope: [unreal/WarlordsSpike/Source/WarlordsSpike/Game/Combat/**, content/mechanics/missile-flight.json, content/mechanics/sight.json, content/balance/units/ballista.json, content/mechanics-map/**, content/knowledge/attack-range.md]
+scope: [unreal/WarlordsSpike/Source/WarlordsSpike/Game/Combat/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Computer/**, content/mechanics/computer-player.json, content/mechanics/missile-flight.json, content/mechanics/sight.json, content/balance/units/ballista.json, content/mechanics-map/**, content/knowledge/attack-range.md]
 validation: [unit, manual]
 critics: [critic-gameplay]
 max_attempts: 2
@@ -52,9 +52,8 @@ is asked only when the shooter does not see the target himself.
 Open: Siegecraft gives the Ballista 4 cells, 15 in all (22.4 m), so it
 outranges the Tower again.
 
-For T257: `WarLinks::Shoots` in `Computer/WarComputerLinks.cpp` must count
-`(Range + 1) * WarRules::RangeCell()`, and `SightOf` in
-`Computer/WarComputer.cpp` can become `UWarCombat::SightOf`.
+The computer player (T257) now takes sight and the reach of a tower from the
+same functions; its own `mine-sight` is gone.
 
 ## Review
 

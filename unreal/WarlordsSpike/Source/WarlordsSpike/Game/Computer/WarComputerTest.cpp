@@ -312,6 +312,7 @@ bool FWarStartingTowersTest::RunTest(const FString&)
 	AWarGameMode::PlaceTowers(*Test.Match, 1, Test.Start(1));
 	const TArray<UWarBuilding*> Towers = Test.Of<UWarBuilding>(1, TEXT("tower"));
 	TestEqual(TEXT("three towers"), Towers.Num(), 3);
+	TestEqual(TEXT("it knows how far one shoots: 13 cells of 1.4 m"), WarLinks::Shoots(*Towers[0]), 1820.f);
 	for (const UWarBuilding* Each : Towers)
 	{
 		const double Cells = FVector::Dist2D(Each->Place(), Test.Start(1)) / War::Cell;

@@ -15,7 +15,6 @@
     {"id": "danger-cells", "type": "number", "default": 12, "description": "The hero leaves a mine alone with enemy soldiers this near to it, in cells."},
     {"id": "start-cells", "type": "number", "default": 27, "description": "The hero leaves the mines this near to the start of an enemy alone, in cells: a side begins with towers up to 14 cells out, and they shoot 12."},
     {"id": "tower-share", "type": "number", "default": 1.5, "description": "It attacks a place whose towers it has seen with this many times their strength."},
-    {"id": "mine-sight", "type": "number", "default": 10, "description": "How far a mine of its own sees, in cells (mechanics-map vision/building-sight)."},
     {"id": "builders-kept", "type": "integer", "default": 2, "description": "Builders that stay out of the mines."},
     {"id": "queue-most", "type": "integer", "default": 2, "description": "Units in the queue of one building."},
     {"id": "second-choice", "type": "number", "default": 4, "description": "While it cannot pay for the unit it lacks most, it trains another whose part of the army is filled at most this many times as much."},
