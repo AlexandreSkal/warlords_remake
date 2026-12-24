@@ -16,7 +16,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "WarlordsSpike", "SourceArt", "PolyHaven")
 API = "https://api.polyhaven.com/files/"
-UA = {"User-Agent": "warlords-spike/1.0"}
+UA = {"User-Agent": "asset-fetch/1.0"}
 
 # asset id -> (kind, resolution)
 ASSETS = {

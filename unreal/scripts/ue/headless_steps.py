@@ -9,13 +9,21 @@ import traceback
 import unreal
 
 steps = [s.split() for s in os.environ["UE_STEPS"].splitlines() if s.strip()]
-state = {"wait": 60, "failed": False, "nav_since": 0}
+state = {"wait": 60, "failed": False, "nav_since": 0, "busy": None}
 
 
 def tick(_):
     if state["wait"] > 0:
         state["wait"] -= 1
         return
+    if state["busy"]:
+        try:
+            if state["busy"]():
+                return
+        except BaseException:
+            state["failed"] = True
+            print("HEADLESS", traceback.format_exc())
+        state["busy"] = None
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     # A level that has just loaded locks its navigation for about 2 s; a build
     # asked for in that time is dropped. Give up after 3 minutes.
@@ -35,7 +43,9 @@ def tick(_):
     sys.argv = argv
     state["wait"] = 1  # a modal tick inside a step must not start the next one
     try:
-        exec(compile(open(argv[0]).read(), argv[0], "exec"), {"__name__": "__main__"})
+        names = {"__name__": "__main__"}
+        exec(compile(open(argv[0]).read(), argv[0], "exec"), names)
+        state["busy"] = names.get("busy")  # a step that works on over some frames
     except BaseException:
         state["failed"] = True
         print("HEADLESS", traceback.format_exc())
