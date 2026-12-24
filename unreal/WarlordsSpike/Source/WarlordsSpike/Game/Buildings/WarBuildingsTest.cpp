@@ -293,9 +293,10 @@ bool FWarTrainTest::RunTest(const FString&)
 	Town.Run(0.1f);
 	const int32 Metal = Town.Stock().Metal;
 	Foundry->Hurt(10000.f, nullptr);
+	TestTrue(TEXT("the queue of the lost building is lost"), Foundry->Queue.IsEmpty()); // asked now: later its rubble is gone, and it with it
 	Town.Until([&] { return Armory->Queue.IsEmpty(); }, 40.f);
 	TestTrue(TEXT("a lost Foundry drops the Infantry that waited, and pays it back"), Town.Units(TEXT("dwarf-infantry")).IsEmpty() && Town.Stock().Metal == Metal + 50);
-	TestTrue(TEXT("the queue of the lost building is lost"), Foundry->Queue.IsEmpty() && Town.Units(TEXT("dwarven-smith")).IsEmpty());
+	TestTrue(TEXT("and nobody comes out of it"), Town.Units(TEXT("dwarven-smith")).IsEmpty());
 
 	UWarBuilding* Site = Town.Building(TEXT("armory"), 3000.f, 3000.f, 1, false);
 	TestEqual(TEXT("a site takes orders"), Town.Do(TEXT("train"), Site, TEXT("dwarf-runner")), FString());

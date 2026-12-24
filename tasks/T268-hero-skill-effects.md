@@ -60,6 +60,8 @@ levels (`combat/unit-experience`, decision `same`) are part of this.
   Warlords.Game, 271 of the Hub, `check_hud.sh` with a picture of the panel.
 - Missing: poison, the hero's own experience and ability points, Training
   research and Lore, Hero abilities that lower prices.
+- `Buildings.Train` read a building after its rubble was gone and failed now and
+  then; it asks earlier now.
 - The computer player (T257, not on `main`) reads sheet prices in
   `WarComputer.cpp`; when it merges it must ask `UWarBuildings::Price`.
 
