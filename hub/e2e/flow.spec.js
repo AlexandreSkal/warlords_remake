@@ -5,7 +5,7 @@ import { expect, test } from './hub-fixture.js';
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 test.describe.configure({ mode: 'serial' });
 
-const add = (request, slot, name = 'sheet.png') => request.post('/api/art/rangers/fern/' + slot + '/files?name=' + name,
+const add = (request, slot, name = 'sheet.png') => request.post('/api/art/minotaurs/fern/' + slot + '/files?name=' + name,
   { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
 const launches = async hub => (await readFile(join(hub.orca, 'calls.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line)).filter(args => args[1] === 'launch');
 const launched = (hub, count) => expect.poll(async () => (await launches(hub)).length, { timeout: 15_000 }).toBe(count);
@@ -21,7 +21,7 @@ async function pair(page, request) {
 
 test('from the phone: pair, start, choose, approve and answer', async ({ page, request, hub }) => {
   test.setTimeout(120_000);
-  await request.post('/api/art', { data: { race: 'rangers', unit: 'fern', name: 'Fern' } });
+  await request.post('/api/art', { data: { race: 'minotaurs', unit: 'fern', name: 'Fern' } });
   await page.goto('/production/flow');
   const card = page.getByRole('article', { name: 'Fern' });
   await expect(card).toContainText('Create three concepts');
@@ -61,7 +61,7 @@ test('from the phone: pair, start, choose, approve and answer', async ({ page, r
   await setAgents(hub, 'done');
   await flow.getByRole('button', { name: 'Approve and make the views' }).tap({ timeout: 15_000 });
   await launched(hub, 4);
-  const art = await (await request.get('/api/art/rangers/fern')).json();
+  const art = await (await request.get('/api/art/minotaurs/fern')).json();
   expect(art.slots['concept/option-b'].approved).toBe('v001');
   expect(art.slots['concept/character'].approved).toBe('v001');
 });
