@@ -7,8 +7,8 @@
   "unitId": "aade",
   "slots": {
     "concept/option-a": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -197,6 +197,13 @@
         }
       ],
       "title": "Moderna: Corrente Negra"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T16:53:57.898Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
