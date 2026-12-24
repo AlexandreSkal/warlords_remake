@@ -1487,8 +1487,16 @@
     },
     "concept/levels": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T16:03:31.411Z",
+          "note": "No 1 e 2 esta ok o 3 e 4 ja ficaram muito parecidos e o 5 ta ok. Mas dependendo da mudanca no 3 e 4 5 tbm deve mudar",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
