@@ -195,10 +195,26 @@ shows one card per item (for example `concept/body`, `concept/helmet`,
 `model/body`, `animation/walk`). A card shows one version, the latest whose
 verdict is not `hard_fail`, and says which one is approved; the Version
 dropdown reaches all the others (T147). It also has the verdict, Tripo or
-Blender data, a compare dialog (side by side, image wipe, synced
-video frame steps), uploads, approvals and requests, which act on the version
+Blender data, a compare dialog, uploads, approvals and requests, which act on the version
 shown. Unit pages link to it from the Art pipeline panel.
 
+- The menu keeps Art pipeline, Art flow and Art compare in one **Art** group (T167).
+- Art compare (T167): `/production/art/compare` opens over the whole screen with
+  one to four items of equal width. Each is chosen by race, units or buildings,
+  name, what to show (WBC2 reference, 3D model, concept, views, in game,
+  animation) and version. The address keeps it:
+  `?item=<race>/<units|buildings>/<id>/<show>[/<slot>/<vNNN>/<file>]`, repeated;
+  without a file the item follows the current lead version.
+  `public/art-compare.js` picks what is offered, without DOM.
+- Large 3D (T167): Open 3D view and Compare on a card use the same dialog
+  (`public/components/art-screen.js`). Compare shows one thing on both sides,
+  chosen in What to compare: 3D model, picture or in game. Pictures have a wipe,
+  videos play and step together, models turn together. A closed or replaced
+  model frees its WebGL context.
+- The large WBC2 pictures come from `extracted/reference-sheets/`
+  (`build_reference_sheets.py`), linked by game code in `/api/catalog` as
+  `portrait` and `sheet` and served at `/reference-assets/sheets/`. Without them
+  the small icon shows.
 - Sections (T155): Concept, Views, Model, Rig, Animation and Art steps (T157) start closed and
   are built when opened; Go to the card in Full unit opens the right one. They
   stay as the owner left them until the page is left.

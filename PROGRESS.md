@@ -12,10 +12,12 @@ a task or milestone finishes. Newest entries first.
 - T156 complete (2026-12-23), approved by the owner and merged: selected units get thin rings on the ground that merge, as in War for Westeros; no text.
 - T146 complete (2026-12-23), approved by the owner and merged: L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
 - T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
-- T166 in review (2026-12-23). Light Dwarf Runner: model/light v001, 5,477 triangles (limit 6,000), built by art/models/dwarves/dwarf-runner/light/. Next: owner approves, then step 7: join, one texture, rig, shared with the Infantry.
+- T169 in review (2026-12-23). Dwarf Runner joined and rigged: model/assembled and rig/body v001, one mesh, one texture set, the 23 shared bones of T168 (art/models/dwarves/dwarf-runner/rig/). Next: owner approves, then step 8, animation; a run is the clip that matters.
+- T166 complete (2026-12-23), approved by the owner. Light Dwarf Runner: model/light v001, 5,477 triangles, built by art/models/dwarves/dwarf-runner/light/.
 - T164 done (2026-12-23). High detail Tripo models of the Dwarf Runner: model/body, model/satchel, model/rope v001. The owner allowed its 3D to start beside the Infantry. Approved by the owner. Next: the light model (T166).
 - T161 complete (2026-12-23), approved by the owner. Dwarf Runner concept/character v002, T-pose body, satchel, rope and their four views.
 - T159 complete (2026-12-23). **Race art style**: `content/art/dwarves/style.json` (from the approved Dwarf Infantry) shows on `/races/dwarves` with the approved units; `art-cli.js style <race>` prints it for prompts. Dwarf Runner has three options (concept/option-a, b, c) in the Hub; the owner approved option A.
+- T167 complete (2026-12-23). **Art compare** at /production/art/compare: one to four items (WBC2, 3D, concept, views, in game, animation) over the whole screen, kept in the address. Open 3D view and Compare on a card use the same large dialog; Compare shows only 3D, picture or in game. The menu has one Art group. Not reviewed by an independent critic.
 - T157 complete (2026-12-23). The Art steps checklist on the unit page starts closed like the other sections; See the steps opens it.
 - T155 complete (2026-12-23). **Art flow**: ten art steps every unit follows (`content/art/unit-standard.json`, `art/pipeline/README.md` section 0). The Hub shows "2 of 10" per unit, a checklist at the end of the unit page and closed sections; agents use `art-cli.js step`. Not reviewed by an independent critic.
 - T165 complete (2026-12-23), approved by the owner. Light Dwarf Infantry, tier 1: model/light v001, 5,940 triangles (limit 6,000), built by art/models/dwarves/dwarf-infantry/light/. Tier 2 is on hold (owner). Next: step 7: join, one texture, rig (T168).
@@ -111,6 +113,7 @@ a task or milestone finishes. Newest entries first.
 | T162 | Dwarf Infantry high detail models: body, hat, axe, shield. |
 | T165 | Dwarf Infantry light model, tier 1. |
 | T166 | Dwarf Runner light model. |
+| T169 | Dwarf Runner joined, one texture, shared skeleton. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |
