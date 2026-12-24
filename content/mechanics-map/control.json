@@ -81,8 +81,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "content/mechanics/movement-speed.json is a compressed guess of the prototype; replace it with this table."
+        "state": "partial",
+        "note": "50 cm/s a point (unit-standard.json), not the WBC2 table: question for the owner in T255."
       }
     },
     {
@@ -128,8 +128,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Research, hero, fear, awe and slopes. Levels are missing."
       }
     },
     {
@@ -211,7 +211,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -231,8 +231,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The slowest member sets it; Ctrl for each at its own speed is missing."
       }
     },
     {
@@ -251,8 +251,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Losing sight of the target does not end it yet. The key belongs to the HUD."
       }
     },
     {
@@ -276,8 +276,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "The recommendation. The key belongs to the HUD."
       }
     },
     {
@@ -327,8 +327,8 @@
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "The key belongs to the HUD."
       }
     },
     {
@@ -344,8 +344,8 @@
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "A building cannot guard yet. The key belongs to the HUD."
       }
     },
     {
@@ -388,8 +388,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "Each kind of unit has its own default (manual p. 21); which one was not found."
+        "state": "partial",
+        "note": "UWarBody::Stance and the command stance. Defaults are a guess: builders Cowardly, casters Magic, others Standard."
       }
     },
     {
@@ -408,8 +408,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "It lets go at 16 cells, in place of losing sight."
       }
     },
     {
@@ -428,7 +428,7 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -448,8 +448,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Built, no test."
       }
     },
     {
@@ -465,8 +465,8 @@
       },
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "The order Hold does the same."
       }
     },
     {
@@ -482,8 +482,8 @@
       },
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "Likely the default of builders: not confirmed."
+        "state": "done",
+        "note": ""
       }
     },
     {
@@ -499,8 +499,8 @@
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Wanders 10 to 20 cells at a time; no test."
       }
     },
     {
@@ -519,8 +519,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Wanders 10 to 20 cells at a time; no test."
       }
     },
     {
@@ -536,8 +536,8 @@
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Only the RuneLord and Doomstones; Defender and Guardian are missing."
       }
     },
     {
@@ -574,8 +574,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Neutral buildings are left alone instead of scoring 21."
       }
     },
     {
@@ -594,7 +594,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -615,7 +615,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -637,8 +637,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Without sight."
       }
     },
     {
@@ -657,7 +657,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },

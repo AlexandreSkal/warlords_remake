@@ -25,11 +25,17 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `cancel` | Subject, Number (place in the queue) | takes it out, pays back |
 | `rally` | Subject, Place | where new units go |
 | `raze` | Subject | destroys an own building or mine |
+| `stance` | Subject, Units, What (a name of `EWarStance`) | sets the attitude |
 
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
 `Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
 Combat. Priorities of a right click: attack an enemy 100, work in an own mine
 90, help build or repair 80, convert 70, move 0.
+
+`Cast` takes the spell in What: `doomstones`, `stonecall`. `Combat/`: `UWarCombat`
+answers who fights whom, fear, mana and expected damage; `WarRules` has the
+numbers without a world; `UWarMissiles` flies the shots. `warlords.Battle 30`
+in the console puts two armies on the map.
 
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.

@@ -26,8 +26,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "content/balance/units/dwarf-hero.json still holds the placeholder record (20 hits, combat 2, piercing); use the numbers here. Uses the Dwarf Lord model for now (T248, 16)."
+        "state": "partial",
+        "note": "Fights with his sheet and leads his army; level 1 fixed. Conversion is T258."
       }
     },
     {
@@ -109,8 +109,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Health 10 fixed; only four rows of the table are known."
       }
     },
     {
@@ -326,8 +326,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Morale 9 and Command 10, in mechanics/morale-aura."
       }
     },
     {
@@ -347,7 +347,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },

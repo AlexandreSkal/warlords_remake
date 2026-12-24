@@ -412,8 +412,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The effect on fighting is in mechanics/combat-research; buying it is T254."
       }
     },
     {
@@ -433,8 +433,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The effect on fighting is in mechanics/combat-research; buying it is T254."
       }
     },
     {
@@ -454,8 +454,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The effect on fighting is in mechanics/combat-research; buying it is T254."
       }
     },
     {

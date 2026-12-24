@@ -4,6 +4,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
+#include "HAL/IConsoleManager.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -452,6 +453,17 @@ bool FWarCombatSpellTest::RunTest(const FString&)
 	Test.Match->Order(1, {Caster}, Cast, false);
 	Test.Run(0.2f);
 	TestEqual(TEXT("with room it comes"), Elementals(), 1);
+
+	FCombatWorld Alone;
+	UWarUnit* Wise = Alone.Unit(TEXT("runelord"), 1, 0.f, 0.f);
+	TestTrue(TEXT("a caster casts by himself"), Wise->Stance == EWarStance::Magic);
+	Alone.Dummy(TEXT("dwarf-infantry"), 2, 900.f, 0.f);
+	Alone.Dummy(TEXT("dwarf-infantry"), 2, 900.f, 300.f);
+	Alone.Run(30.f);
+	TestTrue(TEXT("not against two"), Alone.Combat.Mana(*Wise) > 34.f);
+	Alone.Dummy(TEXT("dwarf-infantry"), 2, 900.f, -300.f);
+	Alone.Run(4.f);
+	TestTrue(TEXT("but against three within 6 cells"), Alone.Combat.Mana(*Wise) < 10.f);
 	return true;
 }
 
@@ -479,5 +491,33 @@ bool FWarCombatCrowdTest::RunTest(const FString&)
 	TestTrue(TEXT("a step of combat stays well under its 50 ms"), Rules * 1000.0 / 200 < 10.0);
 	return true;
 }
+
+/** To look at a fight in any map: warlords.Battle <units a side> [x y], in cm. */
+static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle"), TEXT("Two Dwarf armies meet: <units a side> [x y]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
+	if (!Match)
+	{
+		return;
+	}
+	const int32 Count = Args.IsEmpty() ? 25 : FCString::Atoi(*Args[0]);
+	const FVector Middle = Args.Num() > 2 ? FVector(FCString::Atof(*Args[1]), FCString::Atof(*Args[2]), 0.f) : FVector::ZeroVector;
+	Match->AddSide(1);
+	Match->AddSide(2)->Colour = FLinearColor(0.7f, 0.04f, 0.03f);
+	for (const int32 Side : {1, 2})
+	{
+		for (int32 Index = 0; Index < Count; ++Index)
+		{
+			const int32 Row = Index / 10;
+			const FName Type = Index == 0 ? TEXT("dwarf-hero") : Index == 1 ? TEXT("runelord") : Index == 2 ? TEXT("catapult") : Row % 2 ? TEXT("dwarf-crossbow") : TEXT("dwarf-infantry");
+			FVector At = Middle + FVector((Side == 1 ? -1.f : 1.f) * (700.f + Row * 160.f), (Index % 10 - 4.5f) * 160.f, 0.f);
+			FHitResult Ground;
+			At.Z = World->LineTraceSingleByChannel(Ground, At + FVector(0.f, 0.f, 5000.f), At - FVector(0.f, 0.f, 5000.f), ECC_WorldStatic) ? Ground.Location.Z : 0.f;
+			Match->SpawnUnit(Type, Side, At, Side == 1 ? 0.f : 180.f);
+		}
+	}
+	Match->Begin();
+}));
 
 #endif

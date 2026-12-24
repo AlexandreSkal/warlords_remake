@@ -604,10 +604,8 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	}
 	if (Shot.Kind->bPierces)
 	{
-		FWarFighter Level = Shot.By;
-		Level.Height = Shot.By.Height;
 		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
-		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * WarRules::Reach(Shot.By, Level);
+		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * float((Shot.By.Range + 1) * War::Cell);
 	}
 	GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Shot));
 }
