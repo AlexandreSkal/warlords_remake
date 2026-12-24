@@ -1,7 +1,7 @@
 ---
 id: T183
 title: Dwarf Citadel level 1 in 3D, with its construction stages and animation
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T183-citadel-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 2
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the light model, the two stages and the construction film in the Hub; approve or say what to change.
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -33,9 +33,19 @@ refazer os lados dos estágios e começar o 3D".
 
 - [x] `art/models/dwarves/citadel/verify.py` passes.
 - [x] Models, stages and film are in the Hub with honest verdicts.
-- [ ] Owner approves.
+- [x] Owner approves.
 
 Not in this task: Unreal (step 8), work clips for dwarves.
+
+## Owner review 3 (2026-12-24): approved, with one correction
+
+"quem faz a construção são os Smith ... altera a imagem desse anão que está
+ajudando. E aí sim está aprovado, pode ir para Unreal."
+
+Done: Dwarven Smiths in `animation/construction` v006 and in the pictures of the
+stages v003, with clips of building work (`smiths.py`). Recorded as approved with
+the correction, as the owner said. The Smiths are a stand-in made from the
+approved concept until the unit has its own model. Unreal goes on in T199.
 
 ## Owner review 2 (2026-12-23): much better, fewer torches
 

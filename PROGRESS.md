@@ -7,9 +7,12 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
-- T191 in review (2026-12-23), waits for the owner: the Dwarf Runner has two captured runs, animation/walk v002 (244 cm/s) and animation/sprint v001 (411 cm/s for the 400 of his balance speed), already in Unreal. Every unit in the game follows the speed rule. Shared code: `art/pipeline/tools/captured.py`.
+- T196 in review (2026-12-24), waits for the owner: calm walk for the Dwarf Runner, `animation/walk` v003, head up, 82 cm/s, already in Unreal. Captured heads lean 18 to 45 degrees too far forward on our skeleton: use `head=` in `Mocap`.
+- T197 in review (2026-12-24), waits for the owner: the Dwarf Infantry has no hat in the game, rig v007 and all clips. `concept/character` v006 and `animation/get-up` v002 wait for approval; then link the old versions that fit and mark the steps again. Its jog bends the head like the old Runner walk did.
+- T199 in review (2026-12-24), waits for the owner: three options of the Dwarf Lord (VA01 Senhor da Crista, VB01 Velho Rei da Montanha, VC01 Conquistador). Next, after the choice: concept/character v002.
+- T191 complete (2026-12-24), sprint approved, the slower run replaced in T196: the Dwarf Runner has two captured runs, animation/walk v002 (244 cm/s) and animation/sprint v001 (411 cm/s for the 400 of his balance speed), already in Unreal. Every unit in the game follows the speed rule. Shared code: `art/pipeline/tools/captured.py`.
 - T189 complete (2026-12-23), jog approved by the owner. **Speed rule**: every unit has two ways to move and one fits its balance speed (`movement` in `content/art/unit-standard.json`; "Check animations" in the Hub's Art flow page). Dwarf Infantry has animation/jog v001 at 200 cm/s and Unreal picks walk or run by speed. Not reviewed by an independent critic.
-- T192 in review (2026-12-23), waits for the owner: Dwarf Infantry without the hat as a test, `model/assembled` v006 beside v005. The game keeps the hat until the owner chooses; then rig, clips, Unreal and concept follow.
+- T192 complete (2026-12-24): the owner chose the Dwarf Infantry without the hat; done in T197.
 - T194 complete (2026-12-24). **Version codes**: every art version that comes from an option has an id with its letter, like VA02 (owner's request); the Hub and `art-cli.js codes <race> <unit>` show it, folders stay vNNN. Rule in `art/pipeline/README.md`, section 1. Always give `--from`. `hub/e2e/flow.spec.js` (first test) fails now and then on main too: it waits 15 s for the page's 10 s poll.
 - T190 in review (2026-12-23), waits for the owner: Dwarven Smith `concept/option-a` v002, two short hammers as the owner asked. After the approval, the game picture of `concept/character` v003 (T187) still shows one hammer and must be made again.
 - T195 in review (2026-12-24), waits for the owner: Dwarf Crossbow `concept/character` v003, from the option the owner picked (B, Caçador da Montanha, T188 done). Next, after the approval: T-pose body, hat, quiver and crossbow apart (step `gear`).
@@ -18,7 +21,7 @@ a task or milestone finishes. Newest entries first.
 - T176 complete (2026-12-23). **Flow** at /production/flow: Hub buttons open Claude chats through Orca, one per stage from three concepts to animation, for any unit of any race. Rules for these runs: "Runs from the Hub" in agents/profiles/claude-manual.md. No real art stage was started from it yet. Not reviewed by an independent critic.
 - T175 complete (2026-12-23). Hub designed for the phone first: short header, bottom bar, cards, 44 px targets; `hub/e2e/mobile.spec.js` keeps it.
 - T174 complete (2026-12-23). Hub sends light copies of pictures and models (made once in `hub/cache/`) and lets the browser keep them: an opened unit page went from 42.8 MB to 1.3 MB, near zero the second time. "Original quality" in the 3D view loads the full model. Run `npm ci` in hub/ after pulling.
-- T183 in review (2026-12-23), third version, waits for the owner. Citadel level 1 in 3D (`art/models/dwarves/citadel/`): body opened into a cone, walls rebuilt from scanned bricks without seams, lit windows, two torches at the back only, roof with chimney, trapdoor and barrels, banners (11,632 triangles); stages and construction film redone with the same bricks. Next after approval: Unreal (step 8) with moving fire and smoke, domes lifted by the crane, work clips for the dwarves.
+- T183 complete (2026-12-24), approved by the owner. Citadel level 1 in 3D (`art/models/dwarves/citadel/`): scanned bricks on a cone, 11,632 triangles, stages and construction film with Dwarven Smiths as the builders (a stand-in from the approved concept; replace it when the Smith has his model). Unreal is T199.
 - T173 complete (2026-12-23). Hub: options have names (`art-cli.js title`), buildings follow their own eight steps (`content/art/building-standard.json`) and join Art compare. Citadel level 1: concept, four sides and both construction stages in brick (v002) approved by the owner.
 - T171 complete (2026-12-23). Dwarf Citadel level 1, the first building: three options in the Hub and a scale guide from the game camera (14 m wide). The owner chose A, Barro e Ferro, and approved the size.
 - T170 complete (2026-12-23), approved by the owner and merged: lighter unit movement in Unreal (`RTSUnitMovement`): nav mesh walking and a light push between units. Crossing groups no longer jam.
@@ -140,6 +143,8 @@ a task or milestone finishes. Newest entries first.
 | T169 | Dwarf Runner joined, one texture, shared skeleton. |
 | T172 | Dwarf Runner clips after WBC2: run, attack, idle, stretch, death. |
 | T177 | Dwarf Runner in Unreal; importer for light units; audit checks GPU drawing. |
+| T196 | Calm walk for the Dwarf Runner, head up. |
+| T197 | Dwarf Infantry without the hat, everywhere. |
 | T191 | Two runs for the Dwarf Runner; captured motion shared between units. |
 | T192 | Dwarf Infantry without the hat, a test. |
 | T189 | Two ways to move per unit, checked against balance speed; Infantry jog. |

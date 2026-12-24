@@ -9,6 +9,7 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | --- | --- | --- |
 | `heavyset-walk.json` | 100STYLE, `Heavyset_FW`, frames 566-7086 | CC BY 4.0 |
 | `swing-shoulders-walk.json` | 100STYLE, `SwingShoulders_FW`, frames 416-7683 | CC BY 4.0 |
+| `proud-walk.json` | 100STYLE, `Proud_FW`, frames 497-6181 | CC BY 4.0 |
 | `angry-run.json` | 100STYLE, `Angry_FR`, frames 443-3013, straightened (`mocap.py run`) | CC BY 4.0 |
 | `swing-shoulders-run.json` | 100STYLE, `SwingShoulders_FR`, frames 438-4238, straightened | CC BY 4.0 |
 | `long-run.json` | Quaternius Universal Animation Library, `Jog_Fwd_Loop` | CC0 1.0 |
@@ -28,5 +29,7 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
   soles on the ground; used by the Dwarf Infantry and the Dwarf Runner (T191).
 - 100STYLE runs (`_FR`) were captured in a small room, nearly all in curves, and most
   are slow (about 1.8 leg lengths a cycle); `Angry_FR` is the fast one.
+- 100STYLE heads and necks lean 18 to 45 degrees further forward than ours, because the
+  rest pose of that skeleton has a straight neck. Give `head=` to `Mocap` to level them (T196).
 - CMU (mocap.cs.cmu.edu) may be used in sold products, but not resold as data.
 - Do not use Bandai Namco's set: non-commercial, no derivatives.

@@ -749,8 +749,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v006",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -918,6 +918,42 @@
             "model/light@v003"
           ],
           "code": "VA05"
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-24T03:11:30.848Z",
+          "author": "claude",
+          "note": "Dwarven Smiths build the Citadel: they dress stone, hammer timber, stir mortar and tread the crane wheel. 14 s.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1905275,
+              "sha256": "39a51c2156e92d5c8745243a98b90e7c24fed1ff0b65b4e9bbad0aa22feaf6fb"
+            },
+            {
+              "name": "citadel-build.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15456956,
+              "sha256": "db7f1793b658f9e248b28327f241519b04db4bda8455afd5885a4620de41d66e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Cap and goggles, red beard, apron and short hammer of the approved Smith concept, with clips of building work. Still a stand-in on the Runner's body until the Smith has his model. The domes still travel without the crane."
+          },
+          "sources": [
+            "animation/construction@v005"
+          ],
+          "code": "VA06"
         }
       ],
       "title": "Construção"
@@ -974,8 +1010,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1087,8 +1123,8 @@
       "title": "Pronta"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1162,13 +1198,49 @@
             "model/light@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:11:30.555Z",
+          "author": "claude",
+          "note": "The builders are Dwarven Smiths, as the owner asked, and two of them dress stone on oak blocks. 4,416 triangles.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12330684,
+              "sha256": "77b5c97c3158f18300485584636ec7da9a9b31d75c060e0d756c7c10a98e6660"
+            },
+            {
+              "name": "citadel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11581392,
+              "sha256": "356b721d7d4515e43bd329912ad0c6016c682186030861576062eb1270249d77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.30"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same walls and site as v002. The Smiths are a stand-in made from the approved concept, on the Runner's body, until the unit has its own model."
+          },
+          "sources": [
+            "model/stage-1@v002"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1242,6 +1314,42 @@
             "model/light@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:11:30.705Z",
+          "author": "claude",
+          "note": "The builders are Dwarven Smiths. 13,310 triangles.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12526543,
+              "sha256": "814eeb1afa319e212c12f98d6284749c8b52ffae830aeb6d8dc03b81866b2a6b"
+            },
+            {
+              "name": "citadel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12702044,
+              "sha256": "0e383c7dc8f950d5a8ff7d9172c80d9e1efac06248c14fa2783e28bca497868d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.56"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same walls and site as v002; the Smiths are a stand-in until the unit has its own model."
+          },
+          "sources": [
+            "model/stage-2@v002"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Meia obra"
@@ -1275,6 +1383,11 @@
     },
     "light": {
       "done": "2026-12-24T01:55:58.632Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "animation": {
+      "done": "2026-12-24T03:11:31.181Z",
       "by": "claude",
       "concept": "v002"
     }

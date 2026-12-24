@@ -74,7 +74,7 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 {
 	USkeletalMesh* Body = LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Warlords/DwarfRunner/SK_DwarfRunner.SK_DwarfRunner"));
 	UAnimSequence* Idle = Clip(TEXT("Idle"));
-	UAnimSequence* Walk = Clip(TEXT("Run"));
+	UAnimSequence* Walk = Clip(TEXT("Walk"));
 	UAnimSequence* Attack = Clip(TEXT("Attack"));
 	UAnimSequence* Stretch = Clip(TEXT("IdleStretch"));
 	if (!TestTrue(TEXT("Runner content"), Body && Idle && Walk && Attack && Stretch))
