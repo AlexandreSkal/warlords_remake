@@ -1,0 +1,92 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/WarTypes.h"
+
+struct FWarSheet;
+
+/** A kind of missile, from content/mechanics/missile-flight.json. */
+struct FWarMissileKind
+{
+	FName Id;
+	float Speed = 0.f; // cm/s
+	float Arc = 0.f;   // height by distance
+	bool bPierces = false;
+	bool bBursts = false;
+	bool bWeakOnBuildings = false;
+	bool bHeightDamage = false;
+	bool bHeightRange = false;
+};
+
+/** How a type fights, read once from its sheet and its rules. */
+struct FWarArms
+{
+	const FWarMissileKind* Missile = nullptr; // null: it strikes by hand
+	float Delay = 0.f;       // seconds added to each shot
+	float Contact = 0.5f;    // part of the clip at which it lands
+	bool bLeastRange = false;
+	bool bGround = true;
+	bool bAir = false;
+	bool bBuildings = true;
+	bool bIgnoresArmor = false;
+	bool bResistsMissiles = false;
+	bool bSplashes = false;
+	bool bFlies = false;
+	bool bDwarfOnFoot = false;
+	FName Dread;             // terror, fear, awe or chaos it spreads
+	TArray<TPair<FName, float>> Bonuses; // damage times this against a tag, a race or "building"
+
+	/** From a unit's or a building's sheet; kept by its id. */
+	WARLORDSSPIKE_API static const FWarArms& Of(const FWarSheet& Sheet);
+};
+
+/** All that counts in a fight about one side of it, at one moment. */
+struct FWarFighter
+{
+	const FWarArms* Arms = nullptr;
+	const FWarSheet* Sheet = nullptr;  // null for a mine
+	int32 Combat = 0;
+	int32 Damage = 0;
+	int32 Range = 0;                   // cells; 0 is by hand
+	float Speed = 0.f;                 // points
+	int32 Armor[War::DamageTypes] = {2, 2, 2, 2, 2}; // 2 lets all through
+	float Height = 0.f;                // cm of the ground it stands on
+	float DamageShare = 1.f;
+	float HitLoss = 0.f;               // points off the chance of its shots
+	bool bBuilding = false;
+	bool bCannotShoot = false;
+};
+
+/** How well a blow lands, in halves of the damage. */
+enum class EWarBlow : int32 { Miss = 0, Marginal = 1, Good = 2, Critical = 4, Death = 8 };
+
+/** The rules of a blow and of a shot, without the world. Numbers come from content/mechanics. */
+namespace WarRules
+{
+	/** A type as its sheet says it. */
+	WARLORDSSPIKE_API FWarFighter OnPaper(const FWarSheet& Sheet, bool bBuilding = false);
+
+	/** What passes the armor: at least 1, or 0 when it is immune. */
+	WARLORDSSPIKE_API int32 Through(int32 Damage, int32 Armor);
+	/** Above 30 it counts half, above 40 a quarter; a shooter has a quarter of his by hand. */
+	WARLORDSSPIKE_API int32 MeleeCombat(int32 Combat, bool bShooter);
+	WARLORDSSPIKE_API EWarBlow Blow(const FWarFighter& By, const FWarFighter& Against, int32 Roll);
+	WARLORDSSPIKE_API int32 BlowDamage(const FWarFighter& By, const FWarFighter& Against, EWarBlow How);
+	/** Percent, 1 to 99. */
+	WARLORDSSPIKE_API int32 ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo);
+	WARLORDSSPIKE_API int32 ShotDamage(const FWarFighter& By, const FWarFighter& Against);
+
+	/** -1 below, 0 level, 1 above: By's ground as seen from Against. */
+	WARLORDSSPIKE_API int32 Above(const FWarFighter& By, const FWarFighter& Against);
+	/** From edge to edge, in cm. */
+	WARLORDSSPIKE_API float Reach(const FWarFighter& By, const FWarFighter& Against);
+	/** Nearer than this a siege weapon cannot shoot. */
+	WARLORDSSPIKE_API float LeastReach(const FWarFighter& By);
+	WARLORDSSPIKE_API bool CanStrike(const FWarFighter& By, const FWarFighter& Against);
+
+	/** One attack without the delay of the shot. */
+	WARLORDSSPIKE_API float ClipSeconds(float Speed);
+	WARLORDSSPIKE_API float BlowSeconds(const FWarFighter& By);
+	/** Expected hits a second in a long fight at a usual distance; 0 when it cannot strike it. */
+	WARLORDSSPIKE_API float DamagePerSecond(const FWarFighter& By, const FWarFighter& Against);
+}

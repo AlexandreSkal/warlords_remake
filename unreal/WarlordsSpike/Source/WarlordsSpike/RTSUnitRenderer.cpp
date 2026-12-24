@@ -33,7 +33,7 @@ RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, flo
 	const bool bWasFast = Was && Was == Clips.MoveFast, bWasMoving = bWasFast || (Was && Was == Clips.Move);
 	if (Clips.Action)
 	{
-		return {Clips.Action, 1.f, Clips.bActionLoops};
+		return {Clips.Action, Clips.ActionRate, Clips.bActionLoops};
 	}
 	if (Action)
 	{
@@ -191,7 +191,7 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 	{
 		Play = {Clips.IdleExtra, 1.f, false};
 	}
-	const bool bNewClip = Unit.Clip != Play.Clip;
+	const bool bNewClip = Unit.Clip != Play.Clip || (Clips.Action && Unit.ActionTimes != Clips.ActionTimes);
 	if (!Play.Clip || (!bNewClip && FMath::IsNearlyEqual(Unit.Rate, Play.Rate, 0.05f)))
 	{
 		return;
@@ -223,6 +223,7 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 	}
 	Unit.Clip = Play.Clip;
 	Unit.Rate = Play.Rate;
+	Unit.ActionTimes = Clips.ActionTimes;
 }
 
 void URTSUnitRenderer::Move(FUnit& Unit)

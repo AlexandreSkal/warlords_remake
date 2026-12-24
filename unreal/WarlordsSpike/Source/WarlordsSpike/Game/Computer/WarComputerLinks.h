@@ -3,10 +3,6 @@
 #include "CoreMinimal.h"
 #include "Game/WarTypes.h"
 
-// Combat is built at the same time as this (T255). When it is in, drop this
-// line and the stand-ins it switches.
-#define WAR_HAS_COMBAT __has_include("Game/Combat/WarCombat.h")
-
 class AWarSide;
 class UWarBody;
 class UWarBuilding;
@@ -15,8 +11,7 @@ class UWarUnit;
 
 /**
  * All that the computer side and the start of a match ask of the systems for
- * mines, buildings and combat, in one place. While combat is not in the project
- * yet, a plain answer stands in for it.
+ * mines, buildings and combat, in one place.
  */
 namespace WarLinks
 {

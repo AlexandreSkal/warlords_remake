@@ -14,7 +14,7 @@
 
 namespace
 {
-	/** Two starts 100 m apart with four mines each, and a plain fight while combat is not there. */
+	/** Two starts 100 m apart with four mines each. */
 	struct FMatchField : FWarTestWorld
 	{
 		FMatchField()
@@ -44,9 +44,6 @@ namespace
 				WarLinks::PlaceMine(*World, EWarResource::Stone, 3, At + FVector(0.f, 1700.f, 0.f));
 				WarLinks::PlaceMine(*World, EWarResource::Crystal, 3, At + FVector(0.f, -1700.f, 0.f));
 			}
-#if !WAR_HAS_COMBAT
-			StandInCombat();
-#endif
 		}
 
 		static FVector Start(int32 Side) { return FVector(Side == 1 ? -5000.f : 5000.f, 0.f, 0.f); }
@@ -80,32 +77,6 @@ namespace
 			return World->GetSubsystem<UWarBuildings>()->SpawnBuilding(Type, Side, At, 0, Built >= 1.f);
 		}
 
-	private:
-		void StandInCombat()
-		{
-			const auto Fight = [this](UWarUnit& Unit, FWarOrder& Order, float Seconds)
-			{
-				UWarBody* Best = nullptr;
-				for (UWarBody* Body : Match->Bodies())
-				{
-					if (Body->IsAlive() && Body->IsEnemyOf(Unit) && Body->DistanceTo(Unit.Place()) < (Best ? Best->DistanceTo(Unit.Place()) : 2400.f))
-					{
-						Best = Body;
-					}
-				}
-				if (!Best)
-				{
-					return Order.Kind == EWarOrder::AttackMove && Unit.Walk(Order.Place, 150.f) == EWarWalk::Walking ? EWarStep::Going : EWarStep::Done;
-				}
-				if (Unit.WalkTo(*Best, 150.f) != EWarWalk::Walking)
-				{
-					Best->Hurt(Unit.UnitType().Damage * Seconds, &Unit);
-				}
-				return EWarStep::Going;
-			};
-			Match->Teach(EWarOrder::Attack, Fight);
-			Match->Teach(EWarOrder::AttackMove, Fight);
-		}
 	};
 }
 
@@ -163,6 +134,31 @@ bool FWarComputerGuardTest::RunTest(const FString&)
 	TestFalse(TEXT("four soldiers wait at home: they do not know of the enemy far away"), Guards.ContainsByPredicate([](const UWarUnit* Each) { return Each->Now() != nullptr; }));
 	Raider->GetOwner()->SetActorLocation(FVector(4800.f, 1300.f, 70.f));
 	TestTrue(TEXT("beside the Citadel it does not live long"), Test.Until([&] { return !Raider->IsAlive(); }, 60.f) > 0.f);
+	return true;
+}
+
+WAR_TEST(FWarComputerPlaceTest, "Computer.Place")
+bool FWarComputerPlaceTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	Test.Run(3.f); // the nav mesh
+	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 2, 3500.f, 0.f);
+	TArray<FVector> Places;
+	for (int32 Index = 0; Index < 3; ++Index)
+	{
+		if (!TestTrue(TEXT("a builder is sent to a place for the Armory"), Test.Until([&] { return Smith->Doing(EWarOrder::Build) && !Smith->Now()->Target; }, 60.f) >= 0.f))
+		{
+			return false;
+		}
+		Places.Add(Smith->Now()->Place);
+		FWarOrder Stop; // as if the way was closed
+		Stop.Place = Smith->Place();
+		Test.Match->Order(2, {Smith}, Stop, false);
+		Test.Run(0.1f);
+	}
+	TestTrue(TEXT("when he does not get there, the next place is another"), Places[0] != Places[1] && Places[1] != Places[2] && Places[0] != Places[2]);
 	return true;
 }
 

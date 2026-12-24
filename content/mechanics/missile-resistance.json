@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "missile-resistance",
+  "name": "Missile resistance",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "The unit takes a small part of the damage of piercing, crushing and slashing missiles, stones included. Fire and magic missiles hurt it in full.",
+  "parameters": [
+    {
+      "id": "share",
+      "type": "number",
+      "default": 0.125,
+      "description": "Part of the damage that gets through, at least 1."
+    }
+  ],
+  "notes": "WBC2 program (0x51d8a0): Dwarf Lord, Dwarf Runner, Skeleton, Skeleton Cavalry and Dragonlich. Orcs with No Pain and the Hunting research are not built."
+}

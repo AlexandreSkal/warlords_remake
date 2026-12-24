@@ -892,6 +892,10 @@ bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarW
 		const FVector To = Building.bHasRally ? Building.Rally : Building.Place() + Building.GetOwner()->GetActorForwardVector() * 10000.f;
 		const FVector At = Exit(Building, To);
 		UWarUnit* Unit = Match->SpawnUnit(Done.What, Side.Number, At, (At - Building.Place()).Rotation().Yaw);
+		if (Building.Stance != EWarStance::Standard)
+		{
+			Unit->Stance = Building.Stance;
+		}
 		++Given.FindOrAdd({Side.Number, Done.What});
 		if (Building.bHasRally)
 		{

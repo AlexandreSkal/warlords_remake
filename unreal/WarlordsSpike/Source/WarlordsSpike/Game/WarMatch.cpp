@@ -110,12 +110,14 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 {
 	TArray<UWarUnit*> Group;
 	FVector Middle = FVector::ZeroVector;
+	float Slowest = MAX_flt;
 	for (UWarUnit* Unit : Units)
 	{
 		if (IsValid(Unit) && Unit->IsAlive() && Unit->GetSide() == Number)
 		{
 			Group.AddUnique(Unit);
 			Middle += Unit->Place();
+			Slowest = FMath::Min(Slowest, float(Unit->UnitType().Speed) * War::SpeedPoint);
 		}
 	}
 	if (Group.IsEmpty())
@@ -140,6 +142,7 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 				}
 			}
 			Own.Place = Places[Best];
+			Own.MostSpeed = Slowest;
 			Places.RemoveAtSwap(Best);
 		}
 		if (!Own.Target)

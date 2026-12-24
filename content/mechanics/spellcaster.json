@@ -205,7 +205,70 @@
           8
         ]
       ]
+    },
+    {
+      "id": "unit-mana",
+      "name": "Mana of units",
+      "columns": [
+        "Unit",
+        "Maximum",
+        "At the start",
+        "Seconds per point"
+      ],
+      "rows": [
+        [
+          "runelord",
+          100,
+          20,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "unit-spells",
+      "name": "Spells of units",
+      "columns": [
+        "Unit",
+        "Spell",
+        "Mana",
+        "Damage",
+        "Radius in cells"
+      ],
+      "rows": [
+        [
+          "runelord",
+          "doomstones",
+          30,
+          50,
+          8
+        ],
+        [
+          "runelord",
+          "stonecall",
+          100,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "self-cast",
+      "name": "When a unit casts by itself",
+      "columns": [
+        "Unit",
+        "Enemies",
+        "Within cells",
+        "Or any when hits are under"
+      ],
+      "rows": [
+        [
+          "runelord",
+          3,
+          6,
+          40
+        ]
+      ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet."
+  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet. Unit tables: WBC2 program (T250, magic.json), read by Unreal (T255)."
 }

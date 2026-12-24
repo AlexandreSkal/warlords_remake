@@ -2,15 +2,13 @@
 
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
-#if WAR_HAS_COMBAT
-#include "Game/Combat/WarCombat.h"
-#endif
 
 void WarLinks::PlaceMine(UWorld& World, EWarResource Kind, int32 Level, const FVector& At)
 {
@@ -69,13 +67,8 @@ float WarLinks::Strength(FName Type)
 	float Result = 0.f;
 	if (Mine && Other)
 	{
-#if WAR_HAS_COMBAT
 		const float Gives = UWarCombat::DamagePerSecond(Type, Usual);
 		const float Takes = FMath::Max(UWarCombat::DamagePerSecond(Usual, Type), 0.01f);
-#else
-		const float Gives = Mine->Damage;
-		const float Takes = Other->Damage;
-#endif
 		Result = FMath::Sqrt(Gives * Mine->Hits / (Takes * Other->Hits));
 	}
 	return Known.Add(Type, Result);

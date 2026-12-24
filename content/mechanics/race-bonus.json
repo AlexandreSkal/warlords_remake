@@ -3,7 +3,7 @@
   "version": 1,
   "id": "race-bonus",
   "name": "Race bonuses",
-  "status": "proposed",
+  "status": "implemented",
   "category": "combat",
   "summary": "The hero's race changes the Combat of units of each race in the army (rows: unit race, columns: hero race).",
   "tables": [
@@ -209,5 +209,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Race_Bonuses.txt. ** : Dark Dwarf heroes grant +1 to any race's Siege Weapon or Golem."
+  "notes": "Source: WBC2 manual appendix, Race_Bonuses.txt. ** : Dark Dwarf heroes grant +1 to any race's Siege Weapon or Golem. Unreal (T255) reads it, without the ** rule."
 }

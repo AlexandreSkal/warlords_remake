@@ -486,7 +486,6 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 		if (Match->Command(Now.Side->Number, Command).IsEmpty())
 		{
 			UE_LOG(LogWar, Display, TEXT("Computer %d builds: %s at %.0f s"), Now.Side->Number, *Type.ToString(), Match->Seconds());
-			Mind.Placing = NAME_None;
 			return true;
 		}
 	}
