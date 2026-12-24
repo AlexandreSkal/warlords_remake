@@ -1,7 +1,7 @@
 {
   "format": "warlords-unit-standard",
   "version": 1,
-  "summary": "Every unit follows these steps, in this order, before it stays in the game. Hundreds of units share the screen, so each one must be light.",
+  "summary": "Every unit follows these steps, in this order, before it enters the game; one that misses a limit stays out. Hundreds of units share the screen, so each one must be light.",
   "steps": [
     { "id": "options", "name": "Three options", "tool": "Codex and Hub", "rule": "Three clearly different ideas of the WBC2 unit, realistic and not cartoonish. Each one: front, front and back from the game camera (38 degrees), and a battle scene in the game.", "needs": [{"slot": "concept/option-*", "count": 3}] },
     { "id": "concept", "name": "Concept", "tool": "Hub", "rule": "The owner picks one, it is refined, and the owner approves it in the Hub as concept/character: strict front, empty hands, with its in-game picture. No 3D before that.", "needs": [{"slot": "concept/character", "approved": true}] },
@@ -25,8 +25,6 @@
   "limitsNote": "Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
   "heroes": "Heroes may keep loose gear and more detail. Their limits are set with the first hero.",
   "art": {
-    "/Game/Warlords/DwarfInfantry/BP_DwarfUnit": "dwarves/dwarf-infantry",
-    "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner",
-    "/Game/Warlords/Skeleton2/BP_SkeletonUnit": "undead/skeleton"
+    "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner"
   }
 }

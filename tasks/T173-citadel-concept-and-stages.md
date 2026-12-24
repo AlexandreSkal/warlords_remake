@@ -1,7 +1,7 @@
 ---
 id: T173
 title: Named options, building steps, and the Citadel concept, views and construction stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T173-citadel-concept-and-stages
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character v002, views/body v002 and the two stage concepts v002 of the Citadel; then the four sides of the stages and the 3D.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -38,7 +38,7 @@ animation, filling Views, Model and Animation of the pipeline.
 
 - [x] Tests failed before the change and pass after it.
 - [x] The pictures are in the main Hub, in review, with honest verdicts.
-- [ ] Owner approves the concept.
+- [x] Owner approves the concept.
 
 ## Implementer report
 
@@ -70,3 +70,11 @@ courses), `views/body`, `concept/stage-1`, `concept/stage-2` and the draft
 `animation/construction`. `construction.py` got the crane, straight stock rows
 and walls at two thirds in stage 2. `views/stage-1` and `views/stage-2` are
 still the refused v001: they are redrawn once the stage concepts are approved.
+
+## Owner review 2 (2026-12-23): approved
+
+"aprovei tudo, pode refazer os lados dos estágios e começar o 3D". The Hub had
+no record of the clicks, so `concept/character`, `views/body`,
+`concept/stage-1` and `concept/stage-2` v002 were marked approved from these
+words. `views/stage-1` and `views/stage-2` v002 are redrawn in brick. The 3D is
+T181.

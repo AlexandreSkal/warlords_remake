@@ -134,6 +134,8 @@ day/night, grid, elevation.
   Advance simulation during mouse clicks and verify the resulting
   structure, unit or level. Extend both paths for every new action.
 
+- Only units inside `content/art/unit-standard.json` enter the game (owner,
+  2026-12-23). `import_light_unit.py` refuses the others.
 - Every unit follows the art flow, ten art steps in order (owner, 2026-12-23):
   steps and limits in `content/art/unit-standard.json`, how-to in
   `art/pipeline/README.md` section 0. Before art work on a unit run

@@ -76,6 +76,10 @@ bool FRTSUnitMovementTest::RunTest(const FString&)
 	const auto Between = [&] { return FVector::Dist2D(A->GetActorLocation(), B->GetActorLocation()); };
 	const auto Tick = [&](int32 Frames) { for (int32 i = 0; i < Frames; ++i) { Army->Tick(1.f / 30.f); } };
 	A->GetCapsuleComponent()->SetGenerateOverlapEvents(true);
+	for (const ACharacter* Unit : {A, B})
+	{
+		Unit->GetCharacterMovement()->SetMovementMode(MOVE_Walking); // on its feet; a world without a game mode leaves it at none
+	}
 	Army->Add(*A);
 	Army->Add(*B);
 
@@ -94,6 +98,10 @@ bool FRTSUnitMovementTest::RunTest(const FString&)
 	Tick(5);
 	TestTrue(TEXT("a unit that left pushes nobody"), A->GetActorLocation() == Alone);
 	Army->Add(*B);
+	B->GetCharacterMovement()->DisableMovement();
+	const FVector Lies = B->GetActorLocation();
+	Tick(5);
+	TestTrue(TEXT("a dead unit neither pushes nor is pushed"), A->GetActorLocation() == Alone && B->GetActorLocation() == Lies);
 	C->Destroy();
 
 	if (IConsoleVariable* Switch = IConsoleManager::Get().FindConsoleVariable(TEXT("warlords.LightMovement")); TestNotNull(TEXT("switch"), Switch))

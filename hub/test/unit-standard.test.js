@@ -6,16 +6,16 @@ import test from 'node:test';
 import { checkUnits, loadUnitStandard } from '../server/unit-standard.js';
 
 const standard = JSON.parse(await readFile(new URL('../../content/art/unit-standard.json', import.meta.url), 'utf8'));
-const blueprint = '/Game/Warlords/DwarfInfantry/BP_DwarfUnit';
+const blueprint = '/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit';
 const light = {
-  blueprint, name: 'BP_DwarfUnit', meshes: 1, materials: 1, bones: 30, topBone: 'root',
+  blueprint, name: 'BP_DwarfRunnerUnit', meshes: 1, materials: 1, bones: 30, topBone: 'root',
   triangles: 5000, vertices: 4000, farVertices: 300, versions: 3, movingClips: [], instanced: true,
 };
 const problems = change => checkUnits(standard, { units: [{ ...light, ...change }] })[0].problems;
 
 test('a unit inside the standard has no problems and points to its art', () => {
   assert.deepEqual(checkUnits(standard, { units: [light] }),
-    [{ blueprint, name: 'BP_DwarfUnit', art: 'dwarves/dwarf-infantry', problems: [] }]);
+    [{ blueprint, name: 'BP_DwarfRunnerUnit', art: 'dwarves/dwarf-runner', problems: [] }]);
 });
 
 test('each skipped step is named with what was found', () => {
@@ -31,6 +31,12 @@ test('each skipped step is named with what was found', () => {
     [{ instanced: false }, 'unreal', 'Not drawn together with its army on the GPU: run gpu_units.py.'],
     [{ instanced: undefined }, 'audit', 'The audit does not say if the unit is drawn on the GPU.'],
   ]) assert.deepEqual(problems(change), [{ step, text }]);
+});
+
+test('every unit in the game is inside the standard', async () => {
+  const { units } = await loadUnitStandard(new URL('../../content', import.meta.url).pathname);
+  assert.ok(units.length);
+  assert.deepEqual(units.filter(unit => unit.problems.length), []);
 });
 
 test('a far version is only judged when there are enough of them', () => {

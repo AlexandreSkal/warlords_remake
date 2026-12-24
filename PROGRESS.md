@@ -7,10 +7,12 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
-- T176 complete (2026-12-23). **Flow** at /production/flow: Hub buttons open Claude chats through Orca, one per stage from three concepts to animation, for any unit of any race. Devices are paired with `node hub/server/pair.js`. Rules for these runs: "Runs from the Hub" in agents/profiles/claude-manual.md. No real art stage was started from it yet. Not reviewed by an independent critic.
+- T184 complete (2026-12-23). Hub Flow buttons need no pairing code on the home network (`HUB_PAIRING=off` in the service; owner is the only user). Do not expose the Hub to the internet.
+- T176 complete (2026-12-23). **Flow** at /production/flow: Hub buttons open Claude chats through Orca, one per stage from three concepts to animation, for any unit of any race. Rules for these runs: "Runs from the Hub" in agents/profiles/claude-manual.md. No real art stage was started from it yet. Not reviewed by an independent critic.
 - T175 complete (2026-12-23). Hub designed for the phone first: short header, bottom bar, cards, 44 px targets; `hub/e2e/mobile.spec.js` keeps it.
 - T174 complete (2026-12-23). Hub sends light copies of pictures and models (made once in `hub/cache/`) and lets the browser keep them: an opened unit page went from 42.8 MB to 1.3 MB, near zero the second time. "Original quality" in the 3D view loads the full model. Run `npm ci` in hub/ after pulling.
-- T173 in review (2026-12-23), waits for the owner. Hub: options have names (`art-cli.js title`), buildings follow their own eight steps (`content/art/building-standard.json`) and join Art compare. The owner refused the first stages (bricks lost, messy site); v002 of the concept, four sides, both stages (brick edges, one treadwheel crane, orderly site) and the draft film are in the Hub. Next, after approval: four sides of the stages, Tripo, light model, stages cut from it, real animation.
+- T181 in progress (2026-12-23). Citadel level 1 in 3D: Tripo high model, light model, construction stages cut from it, real construction animation.
+- T173 complete (2026-12-23). Hub: options have names (`art-cli.js title`), buildings follow their own eight steps (`content/art/building-standard.json`) and join Art compare. Citadel level 1: concept, four sides and both construction stages in brick (v002) approved by the owner.
 - T171 complete (2026-12-23). Dwarf Citadel level 1, the first building: three options in the Hub and a scale guide from the game camera (14 m wide). The owner chose A, Barro e Ferro, and approved the size.
 - T170 complete (2026-12-23), approved by the owner and merged: lighter unit movement in Unreal (`RTSUnitMovement`): nav mesh walking and a light push between units. Crossing groups no longer jam.
 - T163 complete (2026-12-23), approved by the owner and merged: no flicker while zooming in Unreal. The camera is placed before the engine takes its place for the frame (one frame of sky per wheel step before), and motion blur is off.
@@ -18,6 +20,7 @@ a task or milestone finishes. Newest entries first.
 - T156 complete (2026-12-23), approved by the owner and merged: selected units get thin rings on the ground that merge, as in War for Westeros; no text.
 - T146 complete (2026-12-23), approved by the owner and merged: L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
 - T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
+- T180 in review (2026-12-23). The old Dwarf Infantry and the Skeletons are out of Unreal; only units inside the standard enter the game. Test keys in Play: 1 attacks, 2 dies and gets up after two seconds; units stretch now and then; camera presets are on 9 and 0. New clip animation/get-up v001. Next: the owner tests the Runner.
 - T179 in review (2026-12-23). Dwarf Infantry animated after WBC2 (ADIX): walk, idle, attack, idle-shield, death v001. The nine old test animation slots were removed from the Hub at the owner's request (in the media trash). Next: owner approves, then step 9, Unreal.
 - T168 complete (2026-12-23), approved by the owner. Dwarf Infantry tier 1 joined and rigged: model/assembled v005 and rig/body v006, one mesh, one texture set, 5,784 triangles; second round fixed eyes, hat, holes and elbow after the owner's review. The shared humanoid skeleton (23 bones, no fingers) is art/pipeline/skeletons/humanoid.json with art/pipeline/tools/humanoid_rig.py. Sizes: 1.40 m, axe 0.50, shield 0.62 of it.
 - T177 in review (2026-12-23). Dwarf Runner in Unreal, the first unit inside the unit standard: 5,477 triangles near, 382 far, drawn on the GPU (unreal/units/, import_light_unit.py). The audit and the Hub now also check the GPU drawing. Next: owner approves model/assembled v002 after seeing it in the game (step 10).
@@ -127,6 +130,7 @@ a task or milestone finishes. Newest entries first.
 | T169 | Dwarf Runner joined, one texture, shared skeleton. |
 | T172 | Dwarf Runner clips after WBC2: run, attack, idle, stretch, death. |
 | T177 | Dwarf Runner in Unreal; importer for light units; audit checks GPU drawing. |
+| T180 | Test keys for unit animations; old Dwarf Infantry and Skeletons removed from Unreal. |
 | T179 | Dwarf Infantry clips after WBC2: walk, idle, attack, axe on shield, death. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |

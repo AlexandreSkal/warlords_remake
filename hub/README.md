@@ -103,26 +103,25 @@ Unreal steps are not in the flow.
 Each press opens a Claude chat through Orca, which must be open on the PC. The
 same chat is in Orca on the phone. One run per unit, three in total.
 
-A device is paired once:
+On the owner's PC the service sets `HUB_PAIRING=off` (owner, 2026-12-23): any
+device on the home network may press the buttons, with no code. Whoever can open
+the Hub there can have Claude run commands on the PC, so do not forward this
+port or `warlords.alex` to the internet.
 
-```sh
-node hub/server/pair.js      # on the PC; the code works once, for 10 minutes
-```
-
-Type the code in the Hub. The pairing belongs to the browser and the address
-used (an IP and a name are two). Only a hash is kept, in `state/devices.json`
-(gitignored); remove its entry to unpair the device. The Hub uses plain HTTP,
-so pair and use it only on a network you trust: whoever holds the cookie can
-have Claude run commands on the PC.
+Without that setting a device is paired once: `node hub/server/pair.js` on the
+PC gives a code that works once, for 10 minutes, to type in the Hub. Only a hash
+is kept, in `state/devices.json` (gitignored). The pairing belongs to the
+browser and the address used.
 
 | Variable | Default | Use |
 |---|---|---|
+| `HUB_PAIRING` | on | `off`: the home network needs no code |
 | `HUB_MAX_RUNS` | 3 | Runs open at the same time |
 | `HUB_STATE_DIR` | `state/` | Paired devices and list of runs |
 | `ORCA_BIN` | `~/.orca/cli/bin/orca` | Orca command |
 
 Code: `server/art-flow.js` (stages and prompts), `server/runs.js`,
-`server/devices.js`. Tests use `test/fake-orca.cjs` and never start Claude.
+`server/devices.js`. Tests use `e2e/fake-orca.cjs` and never start Claude.
 
 ## Phone first
 

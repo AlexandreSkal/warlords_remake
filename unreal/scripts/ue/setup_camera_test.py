@@ -4,9 +4,9 @@ Runs inside the editor after scripts/assets/fetch_test_buildings.sh and
 scripts/blender/test_buildings.py:
 - imports the stand-in buildings to /Game/Warlords/TestBuildings;
 - adds URTSCameraComponent to the sample's BP_StrategyPawn;
-- places a castle, a village and two armies of COLS x ROWS at the player
+- places a castle, a village and an army of COLS x ROWS at the player
   start. Everything it places is labelled CamTest_*; running it again
-  replaces them. The 5 + 5 units of T126/T134 are moved into the armies.
+  replaces them.
 """
 import glob
 import importlib
@@ -43,8 +43,7 @@ BUILDINGS = [
 COLS, ROWS = 5, 4
 # name, class, (right, up) of the block, facing from the screen's right, spacing
 ARMIES = [
-    ("Dwarf", "/Game/Warlords/DwarfInfantry/BP_DwarfUnit", (-650, -450), 0, 170),
-    ("Skeleton", "/Game/Warlords/Skeleton2/BP_SkeletonUnit", (650, -450), 180, 170),
+    ("Runner", "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit", (0, -450), 90, 170),
 ]
 
 eal = unreal.EditorAssetLibrary
@@ -170,7 +169,7 @@ def place(built):
         raise RuntimeError(f"open L_DarkPlains first, not {world.get_name()}")
     actors = eas.get_all_level_actors()
     for a in actors:
-        if a.get_actor_label().startswith((LABEL, "Dwarf_Unit", "Skeleton_Unit")):
+        if a.get_actor_label().startswith(LABEL):
             eas.destroy_actor(a)
     start = next(a for a in eas.get_all_level_actors() if isinstance(a, unreal.PlayerStart)).get_actor_location()
     for name, spot, yaw, scale in BUILDINGS:

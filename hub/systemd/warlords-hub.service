@@ -6,6 +6,8 @@ After=network-online.target
 Type=simple
 WorkingDirectory=%h/Projects/warlords/hub
 Environment=CODEX_BIN=%h/.local/bin/codex
+# Any device at home may start Claude from the Hub, without a code (owner, T184)
+Environment=HUB_PAIRING=off
 ExecStart=/usr/bin/node server/index.js
 Restart=on-failure
 RestartSec=3

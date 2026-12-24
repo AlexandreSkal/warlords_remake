@@ -67,6 +67,11 @@ Unfinished walls end in their own material (brick courses, not mud). A
 construction stage is a realistic, orderly site: scaffolding, always one
 medieval crane, stock in rows, and every worker busy with a job.
 
+Left and right: in unit views `left` is the subject's own left (its front points
+to the left of the picture), as Tripo expects. The Citadel's `left.png` is the
+side at the left of the front view, the opposite: swap the two when sending
+them to Tripo. Draw new buildings the way units do.
+
 ## 1. Stages and versions
 
 Each unit moves through fixed **stages**. Every stage holds numbered,
@@ -344,9 +349,8 @@ Gear tiers in Unreal (T134): Blender socket empties do not export. Export
 each gear piece as its own skeletal mesh on the unit's skeleton, every
 vertex weighted 1.0 to its socket's bone, placed where the socket puts it
 in the rest pose; in Unreal it follows the body with Set Leader Pose and a
-tier swap changes the component's mesh. Exporter and checks:
-`unreal/scripts/blender/export_dwarf_infantry.py`,
-`unreal/scripts/test_export_dwarf.sh`.
+tier swap changes the component's mesh. Only heroes may still do this; the
+scripts left with the old Dwarf Infantry (T180).
 
 - Body: skeletal mesh, one skeleton asset per body type; IK Rig + IK
   Retargeter set up by hand (automatic retarget fails often with

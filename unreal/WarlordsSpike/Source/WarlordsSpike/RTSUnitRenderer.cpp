@@ -20,10 +20,15 @@ namespace
 	// Two limits, or a unit pushed around at a low speed would flicker between clips.
 	constexpr float StartMoving = 30.f, StopMoving = 10.f; // cm/s
 	constexpr float BlendTime = 0.2f;
+	constexpr float LeastStand = 5.f, MostStand = 15.f; // seconds from one IdleExtra to the next
 }
 
 RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, float Speed, bool bWasMoving, UAnimSequence* Action)
 {
+	if (Clips.Action)
+	{
+		return {Clips.Action, 1.f, Clips.bActionLoops};
+	}
 	if (Action)
 	{
 		return {Action, 1.f, false};
@@ -139,7 +144,8 @@ void URTSUnitRenderer::Show(FUnit& Unit)
 		Piece.Own->SetComponentTickEnabled(false);
 	}
 	Unit.Clip = nullptr;
-	Animate(Unit, 0.f);
+	Unit.ToExtra = FMath::FRandRange(LeastStand, MostStand);
+	Animate(Unit, 0.f, 0.f);
 }
 
 void URTSUnitRenderer::Hide(FUnit& Unit)
@@ -163,18 +169,26 @@ void URTSUnitRenderer::Hide(FUnit& Unit)
 	Unit.Clip = nullptr;
 }
 
-void URTSUnitRenderer::Animate(FUnit& Unit, float Blend)
+void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 {
 	const URTSUnitClips& Clips = *Unit.Clips;
-	const RTSUnitAnimation::FPlay Play = RTSUnitAnimation::Choose(Clips, Clips.GetOwner()->GetVelocity().Size2D(),
+	RTSUnitAnimation::FPlay Play = RTSUnitAnimation::Choose(Clips, Clips.GetOwner()->GetVelocity().Size2D(),
 		Unit.Clip.IsValid() && Unit.Clip == Clips.Move, ActionOf(*Unit.Pieces[0].Own));
+	if (Play.Clip != Clips.Idle || !Clips.IdleExtra || Unit.ToExtra < -Clips.IdleExtra->GetPlayLength())
+	{
+		Unit.ToExtra = FMath::FRandRange(LeastStand, MostStand);
+	}
+	else if ((Unit.ToExtra -= DeltaTime) < 0.f)
+	{
+		Play = {Clips.IdleExtra, 1.f, false};
+	}
 	const bool bNewClip = Unit.Clip != Play.Clip;
 	if (!Play.Clip || (!bNewClip && FMath::IsNearlyEqual(Unit.Rate, Play.Rate, 0.05f)))
 	{
 		return;
 	}
-	// Loops start anywhere, or an army would step as one.
-	const float Start = Play.bLoop ? FMath::FRand() * Play.Clip->GetPlayLength() : 0.f;
+	// Standing and moving start anywhere, or an army would step as one.
+	const float Start = Play.Clip == Clips.Idle || Play.Clip == Clips.Move ? FMath::FRand() * Play.Clip->GetPlayLength() : 0.f;
 	for (const FPiece& Piece : Unit.Pieces)
 	{
 		FRTSUnitBatch& Batch = Batches[Piece.Mesh.ResolveObjectPtr()];
@@ -230,7 +244,7 @@ void URTSUnitRenderer::Tick(float DeltaTime)
 		}
 		if (Unit.Pieces[0].Track != INDEX_NONE)
 		{
-			Animate(Unit, BlendTime);
+			Animate(Unit, BlendTime, DeltaTime);
 			Move(Unit);
 		}
 	}
