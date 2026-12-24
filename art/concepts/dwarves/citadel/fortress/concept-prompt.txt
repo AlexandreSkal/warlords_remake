@@ -1,0 +1,25 @@
+Use your image generation tool (generate_image) once to make ONE landscape 16:9 image, passing the three reference images named below by absolute path. Do NOT run any terminal command and do not copy the file; just generate it and answer with its path. If the tool fails or hits a limit, say exactly what it said and stop.
+Folder of the references: @FOLDER@
+
+SUBJECT: in-game screenshot of a realistic, grown-up medieval fantasy real-time strategy game: the CITADEL OF THE DWARVES, level 1, a small working mountain fortress.
+
+REFERENCES
+layout.png: plain blocks seen by the real game camera. This is the exact LAYOUT, camera, framing and SCALE. Keep every volume where it is and at the same size, and the dwarves as small as they are there. Its flat surfaces mean nothing; replace them all with real construction.
+realism.png: the level of REALISM and DETAIL to reach: single stones, overlapping roof tiles, beams that carry something, moss, damp, mud, small believable things in the yard. Take only that quality. Do not copy its buildings, its thatch, its palisade, its banners or its rain.
+dwarf.png: the people who live here and built it: same worn, dirty materials, same calm blue.
+Identity to keep from the old game: a broad round tapering keep, smaller round towers with dark iron domes, one slim gate tower with a pointed arch door.
+
+CONSTRUCTION
+Walls: irregular grey-brown mountain granite, blocks 20 to 40 cm (a dwarf is 1.40 m), uneven courses, recessed lime mortar, larger dressed stones on corners and door frames, sloping foot of rough boulders, damp and moss near the ground, soot by the forge.
+Keep: battered stone foot, round stone drum, heavy timber gallery on stone corbels and braces, wide skirt roof of thick overlapping hand-cut slates with moss and a few replaced ones, then a short stone ring and a low dome of overlapping hammered dark iron plates, riveted ribs, rust streaks.
+Smaller towers: same stone, same riveted iron domes, not shiny. Slim gate tower with a pointed stone arch and an iron-bound oak door.
+Left, in the yard: the forge, stone walls, slate roof, tall stone chimney with thin smoke, dull ember light inside the wide opening. Right: quarters, stone below, dark timber above, slate roof.
+Curtain wall: low, thick, dry-laid, uneven top with rough merlons and timber walkways on posts inside; squat corner towers with slate caps. Gatehouse: two unequal square stone towers with slate roofs, timber bridge between them, open iron-bound gate.
+Windows: few, small, deep set, shuttered or barred, a faint warm light in two or three only.
+Yard: a timber crane with rope lifting a cut stone, a big anvil under a patched canvas awning, stacked cut stone, timber, coal, barrels, a cart, trodden mud with wheel ruts, puddles, straw.
+Team colour: calm worn grey-blue #4F6B94, only the two long banners on the gate towers, one large cloth on the keep and the awning. A flat black anvil on the banners. Nothing else is blue; slate is neutral dark grey.
+
+LIGHT: overcast cool daylight, soft but clear shadows, muted natural colours, no orange glow, no bloom.
+GROUND: short uneven grass, muddy trodden path into the gate, rubble and weeds against the foot of the wall so it belongs to the ground.
+People: the dwarves of the layout, small, at the same places, dressed like dwarf.png.
+Asymmetric, built and repaired over generations, every beam and stone has a job. Looks like a finished high-end game environment, not an illustration, not a toy, not stylised. No oversized stones, no giant windows, no smooth clay, no skulls, no runes, no letters, no interface, no text, no border.

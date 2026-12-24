@@ -230,6 +230,24 @@ moving parts, creatures use a neutral standing pose with limbs apart.
 7. **Thin parts drawn thicker** than real (blades, fingers, straps, bones).
    Anything a few pixels wide may not reconstruct.
 
+### Images with Antigravity (T236)
+
+`agy` (Antigravity CLI, the owner's Google account) draws with Nano Banana when
+Codex is at its image limit. Each candidate in its own scratch folder:
+
+`agy --add-dir "$D" --mode accept-edits --print-timeout 4m -p "$(cat prompt.txt)" </dev/null`
+
+- At most 3 reference images, named in the prompt by absolute path.
+- Tell it to run no terminal command: headless mode refuses them. Never pass
+  `--dangerously-skip-permissions`. It answers with the path of the picture,
+  under `~/.gemini/antigravity-cli/brain/`; copy it from there.
+- It gives 1344 x 756 JPEG, below the 2048 of the rules: for choosing a design,
+  not for Tripo without upscaling.
+- `agy usage` shows the weekly quota. The first two pictures and two failed
+  calls took 13 % of it.
+- Plain blocks from the game camera as the first reference hold layout and scale
+  very well (`art/concepts/dwarves/citadel/fortress/`).
+
 ### Body pose
 
 - **T-pose** (arms horizontal, palms down) when rigging is the priority;

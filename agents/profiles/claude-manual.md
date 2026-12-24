@@ -16,6 +16,8 @@ That is the only way Claude works on Warlords.
   runs `codex exec` to generate images. Codex works in a scratch folder with
   the prompt and references attached; Claude reviews the result, adds it to
   the Hub and commits.
+  When Codex is at its image limit, `agy` does the same (owner, 2026-12-24):
+  "Images with Antigravity" in `art/pipeline/README.md`.
 - The Hub's Update button runs Codex (T075) and has no fallback. Agents do not
   press it or call its endpoint; the owner decides when to run it.
 - The active profile in `AGENTS.md` stays profile-2. Nobody edits it to switch.

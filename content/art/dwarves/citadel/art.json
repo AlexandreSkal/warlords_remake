@@ -147,7 +147,7 @@
     },
     "concept/character": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -230,6 +230,72 @@
             "concept/option-a@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T14:27:00.518Z",
+          "author": "claude",
+          "note": "Fortress with a courtyard, candidate 1: granite, slate, riveted iron domes, forge, quarters, wall with walkway. New direction asked by the owner after seeing the Citadel in the game (T236)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2052796,
+              "sha256": "64fedfecd00dccb6d1a0c560883afd37bb2d0a96d2e8020d1e4327186a4c7cc7"
+            }
+          ],
+          "tool": {
+            "provider": "Google Nano Banana (Antigravity CLI)",
+            "references": [
+              "fortress/guide-game.png (layout and scale)",
+              "War for Westeros screenshot from the owner (realism only, not in git)",
+              "dwarf-infantry character v006 front"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/concept-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Layout, scale and realism are right. To fix: only the game view exists, 1344x756; domes too smooth and shiny; the crane stands across the left wall and a stray post stands in front of the quarters; the wheel track rings the whole wall."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA04"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-24T14:27:00.579Z",
+          "author": "claude",
+          "note": "Fortress with a courtyard, candidate 2: same layout, cleaner yard, crane outside the wall, second chimney (T236)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2030353,
+              "sha256": "b169bbcd0a4df39ef2dc409327062bdfc3fa90258d2333b5a57e169d0b19dfbb"
+            }
+          ],
+          "tool": {
+            "provider": "Google Nano Banana (Antigravity CLI)",
+            "references": [
+              "fortress/guide-game.png (layout and scale)",
+              "War for Westeros screenshot from the owner (realism only, not in git)",
+              "dwarf-infantry character v006 front"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/concept-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Layout, scale and realism are right. To fix: only the game view exists, 1344x756; domes too smooth and shiny; the awning is half undyed; a stray post stands in front of the quarters; the wall reads a little like a human castle."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Barro e Ferro"
