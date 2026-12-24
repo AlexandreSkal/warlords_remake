@@ -857,7 +857,8 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 void UWarCombat::CastByItself(UWarUnit& Unit, FState& Mine)
 {
 	const FMana* Caster = Casters.Find(Unit.Type);
-	if (!Caster || Mine.bSwinging || Now() < Mine.LookAt || Mine.Mana < Cell(TEXT("spellcaster"), TEXT("unit-spells"), Unit.Type.ToString(), 2))
+	// Between two blows, or when it looks around.
+	if (!Caster || Now() < (Mine.bSwinging ? Mine.EndsAt : Mine.LookAt) || Mine.Mana < Cell(TEXT("spellcaster"), TEXT("unit-spells"), Unit.Type.ToString(), 2))
 	{
 		return;
 	}

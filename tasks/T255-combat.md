@@ -45,7 +45,7 @@ Built in `Game/Combat/`: `WarRules` (numbers of a blow and a shot), `UWarCombat`
 
 - The rule tests were written before their code. The tests in the world were
   written together with it, not one behaviour at a time; instead 12 values were
-  changed on purpose and 8 of the 15 tests failed as they should. The first
+  changed on purpose and 7 of the 15 tests failed as they should. The first
   acceptance check is therefore open.
 - Seen in play on `L_TerrainLook` with `warlords.Battle 30`: clips, bolts and
   fire balls show, 60 units came down to 11 in 50 s.
