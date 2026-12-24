@@ -66,6 +66,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Building")
 	void SetProgress(float NewProgress);
 
+	/** The colour of its side, linear and bright; the material darkens it to that of old cloth for the banners. */
+	void SetBanners(const FLinearColor& Colour);
+	const FLinearColor& GetBanners() const { return Banners; }
+
 	/** Finished: starts again from empty ground. Unfinished: stops the work, or goes on. */
 	UFUNCTION(BlueprintCallable, Category = "Building")
 	void ToggleBuilding();
@@ -78,6 +82,8 @@ public:
 
 private:
 	void Show();
+
+	FLinearColor Banners = FLinearColor(0.05f, 0.15f, 0.8f);
 
 	UPROPERTY(VisibleAnywhere, Category = "Building")
 	TObjectPtr<UStaticMeshComponent> Body;
