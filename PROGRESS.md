@@ -7,12 +7,26 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
-- **New 3D models are paused** (owner, 2026-12-23) until the RTS camera, proportions, team colour and terrain are settled. Concepts in Hub review stay there; do not turn any into 3D.
-- T151 in review (2026-12-23), branch claude/T151-gpu-unit-animation (contains T146 and T156): units are animated on the GPU, each in its own time. 300 units: standing 32.7 to 11.9 ms, walking 70.2 to 23.2 ms. New unit models must be added to unreal/scripts/ue/gpu_units.py.
-- T156 in review (2026-12-23), branch claude/T156-selection-rings (from T146): selected units get thin rings on the ground that merge, as in War for Westeros; no text.
-- T146 in review (2026-12-23), branch claude/T146-terrain-look (from T143): L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
-- T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38. Waiting for approval to merge.
+- T151 complete (2026-12-23), approved by the owner and merged: units are animated on the GPU, each in its own time. 300 units: standing 32.7 to 11.9 ms, walking 70.2 to 23.2 ms. New unit models must be added to unreal/scripts/ue/gpu_units.py.
+- T156 complete (2026-12-23), approved by the owner and merged: selected units get thin rings on the ground that merge, as in War for Westeros; no text.
+- T146 complete (2026-12-23), approved by the owner and merged: L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
+- T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
+- T159 in review (2026-12-23). **Race art style**: `content/art/dwarves/style.json` (from the approved Dwarf Infantry) shows on `/races/dwarves` with the approved units; `art-cli.js style <race>` prints it for prompts. Dwarf Runner has three options (concept/option-a, b, c) in the Hub; next: the owner picks one, then concept/character v002.
+- T157 complete (2026-12-23). The Art steps checklist on the unit page starts closed like the other sections; See the steps opens it.
+- T155 complete (2026-12-23). **Art flow**: ten art steps every unit follows (`content/art/unit-standard.json`, `art/pipeline/README.md` section 0). The Hub shows "2 of 10" per unit, a checklist at the end of the unit page and closed sections; agents use `art-cli.js step`. Not reviewed by an independent critic.
+- **3D may start with the Dwarf Infantry**, following the art steps (owner, 2026-12-23). Other units wait for it. Team colour and terrain are still open.
+- T145 in review (2026-12-23): the owner chose the dwarf with the sheepskin hat. `concept/character` v005 (master front without gear, 2048 px) and `concept/option-e1` v002 (game views, axe and shield, battle) wait for approval in the Hub. The hold on 3D is over (T155). Always three options first; Claude may run `codex exec` for images only.
+- T153 in review (2026-12-23). Unit standard: the steps every unit follows (`content/art/unit-standard.json`), an audit of the units in Unreal and Hub warnings on Home, the art pages and /production/unit-standard. Both units in the game fail it today (Dwarf 25k triangles in 4 meshes, Skeleton 80k). Limits are proposals until T151 tests a light Dwarf. The new Dwarf 3D (T145) can follow it.
 - T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.
+- T160 complete (2026-12-23), approved by the owner. Four-side views of the Dwarf Infantry tier-2 gear: views/helmet-t2 v001 and views/axe-t2 v001. Tier-2 3D waits with the rest.
+- T158 complete (2026-12-23), approved by the owner in the Hub. Dwarf Infantry tier-2 concepts redone in the new look: concept/helmet-t2 v002 and concept/axe-t2 v002.
+- T154 complete (2026-12-23), approved by the owner in the Hub. Dwarf Infantry sheepskin hat (concept/helmet v002), T-pose (concept/body v002) and four-side views of body, hat, axe and shield are done. The shield is bent like a roof tile (owner; views/shield v004, depth 12% of the height). Next: 3D once the other chat has finished. No 3D before that.
+- T152 complete (2026-12-23). The owner approved Dwarf Infantry concept/character v005. Its axe and shield are concept/axe v002, concept/shield v002 and views/shield v002 (front, back), in Hub review. Helmet, tier-2 gear and all 3D still follow the old look.
+- T150 complete (2026-12-23): Full unit is a summary (WBC2, concept, assembled 3D, each with its in-game picture), every whole-unit concept shares one card, the T-pose moved to Views, D/E/F/E1 split in sheet and in-game (character v004 and v005 show the E1 scene), body model has a GLB (v004), assembled v003 has a 38-degree shot and film from Unreal (art/pipeline/tools/ue_in_game_shot.py).
+- T149 complete (2026-12-23). Art cards show one short line; everything else recorded is behind Details.
+- T148 complete (2026-12-23). Genealogy canvas at /production/art/<race>/<unit>/tree: version cards joined by what each was made from, with approve, request and delete; replaces the History list. Versions record `sources` (`art-cli.js add --from`, `link`; rule in content/AGENTS.md); Dwarf Infantry and Skeleton are filled in. Next, when the owner asks: step 2 branch from a card with a request, step 3 combine parts of different branches.
+- T147 complete (2026-12-23). The unit art page has one card per item: gear tiers (`-t2`) and Tripo takes join it, the latest version shows and a Version dropdown reaches the rest (replaces the T140 pair). Full unit holds the character and assembled model once; Views show every picture. Dwarf axe, helmet and shield views (Blender renders) are in review; the shield back is wrong. The overview still counts slots, not cards.
+- T141 complete (2026-12-23). Dwarf Infantry has four more attacks (AttackDiagonal, AttackBackhand, AttackLeap, AttackShieldBash; make_attack_variants.py), interchangeable with Attack: 29 frames, hit on 14, Idle start and end. clips.json lists them with weights in sets.melee; no engine draws from it yet. verify.py 265 checks. Hub versions wait for the owner's approval. The Unreal export (T134) needs the new actions.
 - T140 complete (2026-12-22). The unit art page shows a version waiting for review beside the approved one, in each slot and in Full unit, with the approve button under it; a newer hard_fail version stays in History.
 - T137 complete (2026-12-22). Dwarf Infantry holds its gear: haft inside the closed right hand in every action, shield on the bracer near the wrist, no gear through the body in Idle, Walk and Attack (make_hold.py, contact.py; verify.py 143 checks). New Hub versions wait for the owner's approval: assembled v003, assembled-t2 v002, rig v003, attack v003, attack-t2 v003, walk v003. T134 must export the model again.
 - T135 complete (2026-12-22). WBC2 reference sheet per unit (144, outside git), sprite shadow decoding fixed, Dwarf style guide in art/pipeline/styles/dwarves.md, method in art/pipeline/README.md, first character concepts (Dwarf Crossbow, Runelord, Dwarf Berserker). Style approved by the owner; Crossbow and Runelord redone as v002 with our own rune set; the three concepts are in the Hub in review (owner: merge concepts unapproved and continue). Next: other Dwarves in batches of 3-4.
@@ -79,6 +93,15 @@ a task or milestone finishes. Newest entries first.
 | Commit | What |
 |---|---|
 | T140 | Hub art shows the version waiting for review beside the approved one. |
+| T141 | Four more Dwarf Infantry attacks to mix in a fight. |
+| T147 | One card per item on the Hub art page, with a version dropdown. |
+| T148 | Genealogy canvas for unit art in the Hub. |
+| T149 | One short line on Hub art cards, the rest behind Details. |
+| T150 | One concept card, a summary and in-game pictures on the Hub art page. |
+| T152 | New Dwarf Infantry axe and shield concepts from the approved character. |
+| T154 | Dwarf Infantry sheepskin hat, T-pose and four-side views. |
+| T158 | Dwarf Infantry tier-2 axe and helmet concepts in the new look. |
+| T160 | Dwarf Infantry tier-2 axe and helmet four-side views. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |

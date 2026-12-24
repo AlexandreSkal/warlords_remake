@@ -11,7 +11,8 @@ export function artPanel(race, unit, name = unit) {
         link('Start the art pipeline', '/production/art?' + new URLSearchParams({ race, unit, name, unitId: unit })));
     }
     const slots = Object.entries(art.slots);
-    const cover = ['concept/character', 'concept/body'].map(key => [key, art.slots[key]])
+    const options = slots.map(([key]) => key).filter(key => key.startsWith('concept/option-'));
+    const cover = ['concept/character', ...options, 'concept/body'].map(key => [key, art.slots[key]])
       .find(([, slot]) => slot?.approved);
     const coverVersion = cover && cover[1].versions.find(version => version.id === cover[1].approved);
     const coverFile = coverVersion?.files.find(file => file.kind === 'image');

@@ -1,0 +1,72 @@
+// How far a unit is in the art flow (T155). The ten steps and what each one
+// needs are in content/art/unit-standard.json; who marked a step done is in the
+// `steps` of the unit's art.json. A step counts only when the ones before it
+// count, and the steps after the concept are about one approved concept.
+import { loadUnitStandard } from './unit-standard.js';
+
+const conceptKey = 'concept/character';
+const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
+
+function approvedConcept(art) {
+  const slot = art.slots[conceptKey];
+  return slot?.versions.find(version => version.id === slot.approved) ?? null;
+}
+
+function missingSlot(art, { slot: key, count, approved }, concept) {
+  if (count) {
+    const prefix = key.replace('*', '');
+    const found = Object.entries(art.slots).filter(([name, slot]) => name.startsWith(prefix) && usable(slot).length).length;
+    return found < count ? key + ': ' + found + ' of ' + count : null;
+  }
+  const slot = art.slots[key];
+  let versions = usable(slot);
+  if (!versions.length) return key + ': not made yet';
+  if (approved) versions = versions.filter(version => version.id === slot.approved);
+  if (!versions.length) return key + ': not approved';
+  // An older version still counts when it is linked to this concept.
+  const fresh = version => !concept || version.created > concept.created
+    || version.sources?.includes(conceptKey + '@' + concept.id);
+  return versions.some(fresh) ? null : key + ': older than the approved concept';
+}
+
+function missingInUnreal(art, step, need, concept, { audited, units }) {
+  const mine = units.filter(unit => unit.art === art.race + '/' + art.unit);
+  if (!mine.length) return 'Not in the Unreal audit';
+  if (concept && !(audited > concept.created)) return 'The Unreal audit is older than the approved concept';
+  const problems = mine.flatMap(unit => unit.problems).filter(problem => need === 'clean' || problem.step === step.id).length;
+  return problems ? 'The Unreal audit still has ' + problems + (problems === 1 ? ' warning' : ' warnings') : null;
+}
+
+export function stepProgress(standard, art) {
+  const concept = approvedConcept(art);
+  const conceptIndex = standard.steps.findIndex(step => step.id === 'concept');
+  let reached = true;
+  const steps = standard.steps.map((step, index) => {
+    const later = index > conceptIndex;
+    const mark = art.steps?.[step.id];
+    const missing = step.needs.map(need => (need.unreal
+      ? missingInUnreal(art, step, need.unreal, concept, standard)
+      : missingSlot(art, need, later ? concept : null))).filter(Boolean);
+    // The options may be deleted once one was chosen; anything else must still be there.
+    const holds = mark && (index < conceptIndex || !missing.length) && (!later || mark.concept === concept?.id);
+    let state = 'todo';
+    if (reached) state = holds ? 'done' : mark ? 'redo' : 'next';
+    if (state !== 'done') reached = false;
+    const { id, name, tool, rule } = step;
+    return { id, name, tool, rule, state, missing: state === 'done' ? [] : missing,
+      ...(state === 'done' ? { date: mark.done, by: mark.by } : {}) };
+  });
+  return {
+    done: steps.filter(step => step.state === 'done').length,
+    total: steps.length,
+    next: steps.find(step => step.state !== 'done')?.id ?? null,
+    concept: concept?.id ?? null,
+    steps,
+  };
+}
+
+// Null when the content has no standard.
+export async function artSteps(content, art) {
+  const standard = await loadUnitStandard(content);
+  return standard && stepProgress(standard, art);
+}

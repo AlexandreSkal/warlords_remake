@@ -46,6 +46,23 @@ never clash with unit stats (`combat`, `speed`).
    and commits them. Hub Update runs never commit.
 7. Never put secrets, tokens or passwords in content files.
 
+## Unit standard (`art/unit-standard.json`, `art/unreal-units.json`)
+
+The rule for every unit in the game, and what Unreal really has. The second
+file is written only by `art/pipeline/tools/ue_unit_audit.py`; never edit it by
+hand. Limits change only when the owner decides. `steps` are the ten art steps
+of the art flow (T155); the Hub reads `needs` to say what a unit is missing.
+Keep the step ids: the warnings and the marks in `art.json` use them.
+
+## Race style (`art/<race>/style.json`)
+
+How every unit of the race looks (`warlords-race-style`, version 1): `summary`,
+`basis`, `body` (name, value), `palette` (name, hex, use), `rules` (name, text).
+The race page of the Hub shows it. The units with an approved
+`concept/character` join it as references by themselves; do not list them.
+Change it when the owner approves a unit that changes the look.
+`node hub/server/art-cli.js style <race>` checks and prints it.
+
 ## Unit art (`art/<race>/<unit>/art.json`)
 
 The art pipeline manifests (`warlords-art`, version 1) are written only by
@@ -54,9 +71,29 @@ Versions are immutable: add a new version, approve an older one to go back.
 
 - `art-cli.js create <race> <unit> <name>` starts a unit.
 - `art-cli.js add <race> <unit> <stage> <slot> <file> --author <you> --note
-  <why> [--based-on vNNN] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
+  <why> [--based-on vNNN] [--from <stage/slot@vNNN>,...] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
   --reason <text>]` adds a version; `--version vNNN` appends another file to
   the latest unapproved version.
+- Start `--note` with a short plain statement of what the picture is and why
+  ("Same Veteran, simpler shapes for the RTS camera"). Up to the first `;` or
+  full stop it is the only text on the Hub card. Reviews go in `--reason`,
+  settings and prompt in `--tool`, inspiration in its `references`.
+- `art-cli.js step <race> <unit>` lists the ten art steps; run it before you
+  work on a unit and do the next one. `step <race> <unit> <id> --author <you>`
+  marks it when it is really finished. Rules: `art/pipeline/README.md`, section 0.
+- Always record the origin: `--based-on` for the earlier version in the same
+  slot, `--from` for what it was made from in other slots (`model/axe` from
+  `concept/axe@v001`; a refined concept from the chosen `concept/option-a@v001`;
+  an assembled model, rig or clip from the rig or parts it used). The Hub draws
+  the genealogy from it. `art-cli.js link <race> <unit> <stage> <slot> <vNNN>
+  <stage/slot@vNNN>...` corrects it. Record only what is known.
+- A whole-unit concept (`concept/character`, `concept/option-<x>`) is always two
+  files in one version, never one merged image (owner, 2026-12-23): `sheet.png`
+  (front, front from 38 degrees, back from 38 degrees) and `in-game.png` (the
+  unit imagined in the game). Add the second with `--version vNNN`.
+- Every model version has a GLB, so it opens in the Hub; an FBX is an extra.
+- `model/assembled` also gets `in-game.jpg` or a short `in-game.mp4` from the
+  engine at 38 degrees (`art/pipeline/tools/ue_in_game_shot.py`).
 - `art-cli.js request ... <note>` records a request; `approve ... vNNN` is
   the owner's call unless the task says otherwise.
 - `art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]` removes a

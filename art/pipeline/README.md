@@ -4,6 +4,51 @@ Standard for every Warlords unit (T128, 2026-12-22). Research sources are at
 the end; items marked *(uncertain)* have no primary source and must be
 confirmed by our own pilots (see `pilot-dwarf-infantry.md`).
 
+## 0. Art flow: the ten art steps (rule)
+
+Owner, 2026-12-23: every unit follows these steps, in order. The steps, what
+each one needs and the limits live in `content/art/unit-standard.json` (shown
+in the Hub at `/production/unit-standard`); where this file says something
+else, the standard wins.
+
+| # | Step (id) | What to do | Needs before it can be marked |
+|---|---|---|---|
+| 1 | Three options (`options`) | Three clearly different ideas of the WBC2 unit, realistic, each with front, front and back at 38 degrees, and a battle scene | three `concept/option-*` |
+| 2 | Concept (`concept`) | The owner picks one; refine it; strict front, empty hands, plus its in-game picture | `concept/character` approved by the owner |
+| 3 | Body and gear apart (`gear`) | T-pose body without gear; each weapon, shield and headgear alone, a shield also from behind | `concept/body` |
+| 4 | Views (`views`) | Front, left, back and right of the body and of the pieces that need them | `views/body` |
+| 5 | High detail model (`tripo`) | Body and gear in Tripo: only the source of the detail, never in the game | `model/body` |
+| 6 | Light model (`light`) | A low poly version of the same shape | `model/light` |
+| 7 | Bake, join and rig (`blender`) | Bake the detail into the texture; one mesh with one material per gear tier; shared skeleton without fingers; walk clips in place | `rig/body` and `model/assembled` |
+| 8 | Animation (`animation`) | Idle, walk, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
+| 9 | Far versions (`unreal`) | Import; at least three versions by distance; reuse skeleton and clips | the unit in the Unreal audit, without a warning about this step |
+| 10 | Check in the game (`audit`) | Audit without warnings; the owner sees it in the game camera | a clean audit and `model/assembled` approved by the owner |
+
+Mark a step when it is really finished, looking at the result and not only at
+the files: `node hub/server/art-cli.js step <race> <unit> <id>`. Without an id
+it lists the steps and what the next one is missing. `undo` after the id takes
+back that step and the ones after it.
+
+- The Hub refuses a step out of order or with something missing.
+- From step 3 on, only versions newer than the approved concept count. When a
+  new concept is approved, steps 3 to 10 go back to redo. If an older version
+  still fits the new concept, link it to it (`art-cli.js link`) and mark again.
+- Size: natural proportions between races. A dwarf is a little shorter than a
+  human, a skeleton is as tall as a human, an orc a little taller.
+- Step 7: name the armature object `Armature`. With any other name Unreal adds
+  it as an extra bone above `root`, the root lock holds the wrong bone, and
+  the unit walks ahead and jumps back (T146).
+- Step 10: run `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
+  in the project that has the unit, then commit
+  `content/art/unreal-units.json` with the unit. Add the unit to `art` in the
+  standard, or the Hub reports it as unknown.
+
+The Hub warns on Home, on the art pages and on `/production/unit-standard`
+about each unit in the game that is out of the standard and says which step to
+go back to. Do not raise a limit to silence a warning; that is the owner's
+decision. Heroes may keep loose gear and more detail; their limits come with
+the first hero.
+
 ## 1. Stages and versions
 
 Each unit moves through fixed **stages**. Every stage holds numbered,
@@ -53,7 +98,11 @@ another port (the firewall only opens 5173). Never approve for the owner.
    `reverse-engineering/README.md`). Look at `<race>/<id>.png`: the portrait
    gives clothes and gear, the 8 game frames give silhouette and
    proportions, green marks the team-colour region (some units use blue).
-2. Write or read the race style guide in `art/pipeline/styles/<race>.md`:
+2. Run `node hub/server/art-cli.js style <race>` (T159): the look of the race
+   from `content/art/<race>/style.json`, also on the race page of the Hub, and
+   the approved units to attach. Approved units set the style, WBC2 only the
+   role. A race without one gets it from its first approved unit.
+   Then write or read the guide in `art/pipeline/styles/<race>.md`:
    identity, palette, body classes and, per unit, what stays and what
    changes. Role and silhouette stay; clothes, emblem and ornament are ours.
 3. Generate `character-front` with **two references**: the WBC2 portrait
@@ -61,7 +110,15 @@ another port (the firewall only opens 5173). Never approve for the owner.
    the race (style, proportions, materials). Say in the prompt what each
    image is for and what not to copy from it.
 4. Review against the image rules below and the style guide, record prompt,
-   provider and verdict with `art-cli.js`, and leave it in review.
+   provider, verdict and origin (`--from`) with `art-cli.js`, and leave it in review.
+   **First show three options** (owner, 2026-12-23): three clearly different
+   reimaginings of the same WBC2 unit, each with two separate pictures:
+   `sheet.png`, with the front at eye level and the front and back from the
+   game camera (38 degrees), and `in-game.png`, the unit imagined in a battle
+   seen from that camera. Never merge them in one file. The owner
+   picks or refines one; only then make the full-detail `character-front`,
+   and 3D after that is approved. These sheets are for choosing, never an
+   input for Tripo.
 5. Work in batches of 3–4 units of one race, different from each other
    first; adjust the guide from the owner's answer before the next batch.
 
@@ -155,6 +212,11 @@ notes. Put them in the version's notes.
    bones* on, smoothing *Face*. Check scale in Unreal (root bone ×100 is
    the common bug).
 
+Every item (body, weapon, helmet, shield) gets its own `views/<item>` slot in
+the Hub: front, left, back, right (T147). Review the back before the 3D run;
+the dwarf shield came out with its front copied on the back because it had no
+back view.
+
 ### Assembled preview (T131)
 
 `tools/assemble_unit.py` parents each gear GLB to a bone of the rigged body
@@ -225,6 +287,13 @@ action. Engine-neutral, frames counted as in Blender:
 - Melee attacks start and end on the Idle frame 1 pose, so Idle → Attack →
   Attack → Idle has no pop. RTS timing: 1.0–1.4 s, wind-up about 40 %,
   strike 3 frames, hit near the middle.
+- `sets` (reserved name, not an action; T141): named lists of
+  `{"clip", "weight"}` that the engine draws from by weight. Every clip of a
+  set has the same frames and `hit`, and starts and ends on Idle frame 1, so
+  the draw is visual only and never changes combat timing. Avoid playing
+  the same clip twice in a row.
+- `striker` (optional): `shield` when the shield lands the hit instead of the
+  weapon, for the impact sound and effect.
 - Generated motion (Tripo `text_to_motion`) is a starting take only: in
   T132 it spun the body and widened the stance. Hand-keying from the Idle
   pose by script was faster to get right.

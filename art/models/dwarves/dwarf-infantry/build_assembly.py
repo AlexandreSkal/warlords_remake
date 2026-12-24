@@ -15,7 +15,7 @@ socket empties, import each gear piece, orient it to the pivot convention in
 art/pipeline/README.md, decimate it to the gear budget, parent it to its
 socket with an identity local transform, shrink textures to 1K JPEG and pack
 everything. Then close the hand on the axe, seat the shield (make_hold.py)
-and key Attack (make_attack.py). Ends with tier 1 shown (apply_tier.py).
+and key Attack (make_attack.py) and its variants (make_attack_variants.py). Ends with tier 1 shown (apply_tier.py).
 """
 import math
 import os
@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import apply_tier  # noqa: E402
 import make_attack  # noqa: E402
+import make_attack_variants  # noqa: E402
 import make_hold  # noqa: E402
 
 args = sys.argv[sys.argv.index('--') + 1:]
@@ -403,6 +404,7 @@ make_hold.freeze_hand(rig, scene, hand)
 # ---------------------------------------------------------------- attack
 # Keyed from Idle frame 1 after the floor lift, so it stands like Idle.
 make_attack.build(rig, scene)
+make_attack_variants.build(rig, scene)
 
 # ---------------------------------------------------------------- finish
 rig.animation_data.action = saved_action

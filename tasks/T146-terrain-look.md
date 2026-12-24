@@ -1,7 +1,7 @@
 ---
 id: T146
 title: Study a living terrain look in Unreal and shortlist paid packs
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T146-terrain-look
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Play L_TerrainLook; judge the grounds; download the free Megascans (needs an Epic login).
+waiting_on:
+owner_action:
 ---
 
 ## Goal

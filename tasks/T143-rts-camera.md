@@ -1,7 +1,7 @@
 ---
 id: T143
 title: Fix the RTS camera in Unreal with a test scene
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T143-rts-camera
@@ -13,8 +13,8 @@ critics: [critic-gameplay]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Try the camera list in L_DarkPlains and approve the merge.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

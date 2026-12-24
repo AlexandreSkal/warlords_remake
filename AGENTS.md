@@ -69,7 +69,7 @@ day/night, grid, elevation.
 
 - `PROGRESS.md`: handoff log (read first).
 - `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools.
-- `art/pipeline/styles/<race>.md`: race style guides, read before any concept prompt (T135). WBC2 reference sheets: `reverse-engineering/scripts/build_reference_sheets.py`.
+- `content/art/<race>/style.json`: the look of a race (body, colours, rules), shown on its Hub page; `art-cli.js style <race>` prints it with the approved units to attach (T159). `art/pipeline/styles/<race>.md`: runes, units and prompt, read before any concept prompt (T135). WBC2 reference sheets: `reverse-engineering/scripts/build_reference_sheets.py`.
 - `art/concepts/<race>/`: original modeling reference sheets named by unit ID; new units use `<race>/<unit-id>/vNNN/` (see `art/pipeline/`).
 - `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
@@ -85,6 +85,9 @@ day/night, grid, elevation.
 - `game/`: Godot 4 desktop project. Run `game/verify.sh` for desktop checks. See `game/README.md`
   The only HUD is the Classic UI (T120, `content/ui/layout.json`); its art is
   drawn by `game/art/make_ui_art.py`.
+- `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
+  captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
+  in git: the scripts rebuild them. Tests: `unreal/scripts/build_and_test.sh`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.
@@ -125,6 +128,13 @@ day/night, grid, elevation.
   viewport button click and its keyboard shortcut in game/economy_test.gd.
   Advance simulation during mouse clicks and verify the resulting
   structure, unit or level. Extend both paths for every new action.
+
+- Every unit follows the art flow, ten art steps in order (owner, 2026-12-23):
+  steps and limits in `content/art/unit-standard.json`, how-to in
+  `art/pipeline/README.md` section 0. Before art work on a unit run
+  `node hub/server/art-cli.js step <race> <unit>`; mark each step when done. After importing or changing a unit in
+  Unreal, run `art/pipeline/tools/ue_unit_audit.py` and commit
+  `content/art/unreal-units.json`; the Hub warns about units out of it.
 
 - Do not read or move `.env` or other secret files. Never store passwords or
   tokens in the repository or in files.

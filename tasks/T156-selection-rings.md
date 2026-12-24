@@ -1,7 +1,7 @@
 ---
 id: T156
 title: Show selection as rings on the ground, without text
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T156-selection-rings
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Play L_TerrainLook, select one, some and all units, and judge the rings.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

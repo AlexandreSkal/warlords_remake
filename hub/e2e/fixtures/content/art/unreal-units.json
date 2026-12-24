@@ -1,0 +1,33 @@
+{
+  "format": "warlords-unreal-units",
+  "version": 1,
+  "audited": "2026-12-23T23:12:42Z",
+  "units": [
+    {
+      "blueprint": "/Game/Warlords/Archer/BP_ArcherUnit",
+      "name": "BP_ArcherUnit",
+      "meshes": 4,
+      "materials": 1,
+      "bones": 30,
+      "topBone": "root",
+      "triangles": 25227,
+      "vertices": 4000,
+      "farVertices": 300,
+      "versions": 1,
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Scout/BP_ScoutUnit",
+      "name": "BP_ScoutUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 30,
+      "topBone": "root",
+      "triangles": 5000,
+      "vertices": 4000,
+      "farVertices": 300,
+      "versions": 3,
+      "movingClips": []
+    }
+  ]
+}

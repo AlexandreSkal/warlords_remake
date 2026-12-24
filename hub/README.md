@@ -184,15 +184,55 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 
 ## Art pipeline
 
+`/production/unit-standard`, **Art flow** in the menu (T153, T155), shows the
+ten art steps every unit follows and what each unit in Unreal misses (`content/art/unit-standard.json` against
+`unreal-units.json`); Home and the art pages repeat the warning.
+
 `/production/art` lists every unit with art and its progress per stage
-(concept, views, model, rig, animation). `/production/art/<race>/<unit>`
-shows one card per slot (for example `concept/body`, `concept/helmet`,
-`model/body`, `animation/walk`) with the approved version, its verdict,
-Tripo or Blender data, the history, a compare dialog (side by side, image
-wipe, synced video frame steps), uploads, approvals and requests. A newer
-version waiting for review shows beside the approved one, here and in Full
-unit, unless its verdict is `hard_fail`. Unit pages link to it from the Art
-pipeline panel.
+(concept, views, model, rig, animation), plus the art steps done and the next
+one. `/production/art/<race>/<unit>`
+shows one card per item (for example `concept/body`, `concept/helmet`,
+`model/body`, `animation/walk`). A card shows one version, the latest whose
+verdict is not `hard_fail`, and says which one is approved; the Version
+dropdown reaches all the others (T147). It also has the verdict, Tripo or
+Blender data, a compare dialog (side by side, image wipe, synced
+video frame steps), uploads, approvals and requests, which act on the version
+shown. Unit pages link to it from the Art pipeline panel.
+
+- Sections (T155): Concept, Views, Model, Rig, Animation and Art steps (T157) start closed and
+  are built when opened; Go to the card in Full unit opens the right one. They
+  stay as the owner left them until the page is left.
+- Art steps (T155): the checklist at the end of the page
+  (`GET`/`POST /api/art-steps/<race>/<unit>`, `server/art-steps.js`). Marks are
+  in `steps` of `art.json`; a step needs the ones before it and the files in
+  `needs`. A newly approved concept sends the later steps back to redo.
+- Slot names decide the grouping: `<item>-t<N>` (gear tier) and
+  `<item>-tripo` (Tripo take) join the card of `<item>`. Any other name, such
+  as `attack-leap`, is an item with its own card.
+- Concept (T150): `concept/character` and every `concept/option-<x>` are
+  proposals for the same unit, so they share one card; it opens on the approved
+  one, else the newest character, else the newest option. `concept/body` (the T-pose) is what the views are made
+  from: it shows in the body card of Views, group T-pose.
+- In game (T150): `in-game.png|jpg|mp4` in a version is a picture of its own,
+  under the sheet or model. Only the concept and `model/assembled` have it and
+  say "not made yet" without it. A video wins over a still.
+- Text (T149): beside the picture only the version and state, one short line and
+  open requests. The line is the first statement of the note, without task
+  numbers (`public/art-text.js`). The Details button has the rest by subject;
+  the prompt and raw tool data are folded. Do not put more text on a card.
+- Genealogy (T148): `/production/art/<race>/<unit>/tree`, linked from the page
+  and from each card (it replaced the History list). A canvas of version cards
+  joined by what each was made from: drag, wheel or buttons to zoom, `?at=<slot>@<vNNN>`
+  to open on one. A slot shows its latest version until it is opened. Choosing a
+  card lights its lineage; approve, request and delete are in the side panel.
+  `public/art-tree.js` builds the graph and layout, without DOM.
+- `sources` on a version (optional, `["concept/axe@v001"]`) says what it was
+  made from in other slots; `basedOn` is the earlier version in its own. The
+  server refuses missing sources and loops, and a deleted version hands its
+  origins to what was made from it. Uploads take `from=` (repeatable).
+- Views cards show every picture. Views and Model list each concept item, with
+  "Not made yet." when it has nothing there. `concept/character` and
+  `concept/option-<x>` show the whole unit, so they get no such place.
 
 - Manifests: `content/art/<race>/<unit>/art.json` (`warlords-art` v1).
   Versions never overwrite older ones; approving moves a pointer.
@@ -210,9 +250,10 @@ pipeline panel.
   A second art with the same name in a race is refused (409 with `existing`).
 - Delete: `DELETE /api/art/<race>/<unit>[/<stage>/<slot>[/<vNNN>]]`, with a
   confirmation in the page. Files move to `<media>/.trash/`.
-- Full unit: the top of the unit art page shows the WBC2 portrait of the
-  matching catalog unit, the approved `concept/character` and
-  `model/assembled`; Compare offers the WBC2 portrait as a side.
+- Full unit: the top of the unit art page is a summary: the WBC2 portrait of
+  the matching catalog unit, the concept and the assembled 3D, each with its
+  in-game picture. The cards with dropdown and buttons are in Concept and
+  Model. Compare offers the WBC2 portrait as a side.
 
 ## Reference data
 

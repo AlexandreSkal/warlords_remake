@@ -1,7 +1,7 @@
 ---
 id: T151
 title: Animate units on the GPU
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T151-gpu-unit-animation
@@ -13,8 +13,8 @@ critics: [critic-architecture]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Play L_TerrainLook; walk and fight with the units; warlords.GpuUnits 0 or 1 in the console compares.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -84,7 +84,7 @@ UE 5.9 already has the parts (read in the engine source, not run yet):
 - [x] Pictures near and far, both paths; attack, with gear, and back to idle.
 - [x] `check_move.py` 4 of 4; a click finds 40 of 40 units both ways; shadows
       steady (largest jump 0.08 points, CPU 0.09).
-- [ ] The owner looks at it in Play.
+- [x] The owner looked at it in Play (2026-12-23).
 
 ## Known limits
 

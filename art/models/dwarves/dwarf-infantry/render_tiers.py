@@ -14,7 +14,8 @@ closeup: <out>/closeup-<action>.png: the right hand (row 1) and the left
         forearm with the shield (row 2) from four sides, at the frame given
         as <action>@<frame> (default: first frame). Tier 1.
 chain:  <out>/chain-tier1.mp4: Idle, Attack, Attack, Idle back to back, to
-        judge the blend from and to Idle.
+        judge the blend from and to Idle. With a list of actions, those play
+        between the two Idles and the file is mix-tier1.mp4.
 Tier N sets every upgrade track to N. Uses EEVEE; needs ffmpeg for clips.
 """
 import json
@@ -169,7 +170,7 @@ if MODE == 'chain':
     set_tier(1)
     tmp = tempfile.mkdtemp()
     n = 0
-    for name in ('Idle', 'Attack', 'Attack', 'Idle'):
+    for name in ('Idle', *(ACTION_ARG or ('Attack', 'Attack')), 'Idle'):
         act = use_action(name)
         f0, f1 = scene.frame_start, scene.frame_end
         if name == 'Idle':
@@ -179,7 +180,7 @@ if MODE == 'chain':
             n += 1
             scene.render.filepath = os.path.join(tmp, f'f{n:04d}.png')
             bpy.ops.render.render(write_still=True)
-    target = os.path.join(OUT, 'chain-tier1.mp4')
+    target = os.path.join(OUT, 'mix-tier1.mp4' if ACTION_ARG else 'chain-tier1.mp4')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-framerate', str(scene.render.fps),
                     '-i', os.path.join(tmp, 'f%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                     '-crf', '28', '-movflags', '+faststart', target], check=True)

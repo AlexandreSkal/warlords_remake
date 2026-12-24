@@ -1,0 +1,11 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "rangers",
+  "name": "Rangers",
+  "summary": "Quiet forest people in worn green cloth.",
+  "basis": "Taken from the approved Scout.",
+  "body": [{ "name": "Height", "value": "1.75 m" }],
+  "palette": [{ "name": "Moss", "hex": "#4A6B3A", "use": "Cloaks" }],
+  "rules": [{ "name": "Avoid", "text": "Bright metal." }]
+}

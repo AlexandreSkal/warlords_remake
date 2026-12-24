@@ -65,7 +65,10 @@
             }
           ],
           "tool": null,
-          "verdict": null
+          "verdict": null,
+          "sources": [
+            "model/body@v001"
+          ]
         }
       ]
     },
@@ -100,7 +103,10 @@
             "provider": "blender",
             "version": "5.3.1"
           },
-          "verdict": null
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ]
         }
       ]
     },
@@ -128,7 +134,10 @@
             "provider": "blender",
             "fps": 24
           },
-          "verdict": null
+          "verdict": null,
+          "sources": [
+            "model/body@v001"
+          ]
         }
       ]
     },
@@ -156,7 +165,10 @@
             "provider": "blender",
             "fps": 24
           },
-          "verdict": null
+          "verdict": null,
+          "sources": [
+            "model/body@v001"
+          ]
         }
       ]
     },
@@ -184,7 +196,10 @@
             "provider": "blender",
             "fps": 24
           },
-          "verdict": null
+          "verdict": null,
+          "sources": [
+            "model/body@v001"
+          ]
         }
       ]
     }

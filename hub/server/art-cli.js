@@ -3,16 +3,22 @@
 //   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>]
 //   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n]
 //        [--based-on vNNN] [--version vNNN] [--tool '{"provider":"tripo","task":"..."}']
+//        [--from stage/slot@vNNN,...]   (what it was made from in other slots)
 //        [--verdict pass|soft_fail|hard_fail] [--reason text]
+//   node hub/server/art-cli.js link <race> <unit> <stage> <slot> <vNNN> [stage/slot@vNNN ...]   (none clears it)
 //   node hub/server/art-cli.js approve <race> <unit> <stage> <slot> <vNNN>
 //   node hub/server/art-cli.js request <race> <unit> <stage> <slot> <note> [--from vNNN]
 //   node hub/server/art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]   (moves files to the trash)
+//   node hub/server/art-cli.js step <race> <unit> [<step> [done|undo]] [--author a]   (no step lists the ten art steps)
+//   node hub/server/art-cli.js style <race>   (how the race looks and the approved pictures to attach)
 //   node hub/server/art-cli.js validate
 // Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
 import { createReadStream } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addFile, approveVersion, createArt, deleteArt, listArt, requestVersion } from './art.js';
+import { addFile, approveVersion, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep } from './art.js';
+import { artSteps } from './art-steps.js';
+import { loadRaceStyle } from './race-style.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
@@ -40,12 +46,17 @@ try {
     const art = await addFile({ content, media }, {
       race, unit, stage, slot, name: options.name ?? basename(file), data: createReadStream(file),
       author: options.author, note: options.note, basedOn: options['based-on'], version: options.version,
+      sources: options.from?.split(','),
       tool: options.tool ? JSON.parse(options.tool) : null,
       verdict: options.verdict ? { result: options.verdict, reason: options.reason ?? '' } : null,
     });
     const target = art.slots[stage + '/' + slot];
     const version = options.version ?? target.versions.at(-1).id;
     console.log(stage + '/' + slot + ' ' + version + ' ' + basename(file));
+  } else if (command === 'link') {
+    const [race, unit, stage, slot, version, ...sources] = args;
+    await linkVersion(content, { race, unit, stage, slot, version, sources });
+    console.log(stage + '/' + slot + ' ' + version + ' from ' + (sources.join(', ') || 'nothing'));
   } else if (command === 'approve') {
     const [race, unit, stage, slot, version] = args;
     await approveVersion(content, { race, unit, stage, slot, version });
@@ -59,6 +70,30 @@ try {
     if (!unit || (stage && !slot)) throw new Error('Usage: delete <race> <unit> [<stage> <slot> [vNNN]]');
     await deleteArt({ content, media }, { race, unit, stage, slot, version });
     console.log('Deleted ' + (stage ? stage + '/' + slot + (version ? ' ' + version : '') : race + '/' + unit) + ' (moved to the trash)');
+  } else if (command === 'step') {
+    const [race, unit, step, action = 'done'] = args;
+    if (!['done', 'undo'].includes(action)) throw new Error('Usage: step <race> <unit> [<step> [done|undo]]');
+    if (step) await setStep(content, { race, unit, step, done: action === 'done', by: options.author ?? 'agent' });
+    const art = await readArt(content, { race, unit });
+    const progress = art && await artSteps(content, art);
+    if (!progress) throw new Error('No art steps for this unit.');
+    console.log(art.name + ': ' + progress.done + ' of ' + progress.total + ' art steps');
+    for (const entry of progress.steps) {
+      const open = entry.id === progress.next;
+      console.log((entry.state === 'done' ? '[x] ' : '[ ] ') + entry.id + ' - ' + entry.name +
+        (open ? ' <- ' + entry.state + (entry.missing.length ? ', missing: ' + entry.missing.join('; ') : ', ready to mark') : ''));
+    }
+  } else if (command === 'style') {
+    const [race] = args;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(race ?? '')) throw new Error('Usage: style <race>');
+    const result = await loadRaceStyle(content, race);
+    if (!result) throw new Error('No art style for ' + race + ': write content/art/' + race + '/style.json first.');
+    const { style, references } = result;
+    console.log([style.name + ': ' + style.summary, style.basis, '', 'Body', ...style.body.map(entry => '- ' + entry.name + ': ' + entry.value),
+      '', 'Colours', ...style.palette.map(entry => '- ' + entry.name + ' ' + entry.hex + ': ' + entry.use),
+      '', 'Rules', ...style.rules.map(entry => '- ' + entry.name + ': ' + entry.text),
+      '', 'Approved units, attach as style references',
+      ...references.flatMap(unit => unit.images.map(image => '- ' + unit.name + ' ' + unit.version + ': ' + join(content, image.path)))].join('\n'));
   } else if (command === 'validate') {
     const units = await listArt(content);
     const broken = units.filter(unit => unit.error);
@@ -66,7 +101,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, add, approve, request, delete, validate.');
+    throw new Error('Commands: create, add, link, approve, request, delete, step, style, validate.');
   }
 } catch (error) {
   console.error(error.message);

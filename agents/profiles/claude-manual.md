@@ -11,6 +11,10 @@ That is the only way Claude works on Warlords.
 - Codex, the runner, scheduled tasks, hooks and scripts never start Claude.
   When Codex reaches its limit it stops and waits for its next window.
 - Claude never starts Codex, schedules its own work, loops or wakes itself up.
+  One exception (owner, 2026-12-23): inside a session the owner opened, Claude
+  runs `codex exec` to generate images. Codex works in a scratch folder with
+  the prompt and references attached; Claude reviews the result, adds it to
+  the Hub and commits.
 - The Hub's Update button runs Codex (T075) and has no fallback. Agents do not
   press it or call its endpoint; the owner decides when to run it.
 - The active profile in `AGENTS.md` stays profile-2. Nobody edits it to switch.

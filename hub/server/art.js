@@ -9,7 +9,10 @@ import { createReadStream } from 'node:fs';
 import { cp, link, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, stat, unlink } from 'node:fs/promises';
 import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
+import { artSteps, stepProgress } from './art-steps.js';
 import { writeJson } from './files.js';
+import { loadRaceStyle } from './race-style.js';
+import { loadUnitStandard } from './unit-standard.js';
 
 export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
@@ -26,6 +29,7 @@ const types = {
 };
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const versionPattern = /^v\d{3,}$/;
+const sourcePattern = /^([a-z]+)\/([a-z0-9]+(?:-[a-z0-9]+)*)@(v\d{3,})$/;
 const filePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/;
 const manifestName = 'art.json';
 const textLimit = 4000;
@@ -85,6 +89,9 @@ export function validateArt(art) {
   for (const field of ['race', 'unit']) if (!idPattern.test(art[field] ?? '')) errors.push(field + ' is not a valid id');
   if (typeof art.name !== 'string' || !art.name) errors.push('name is required');
   if (art.unitId !== undefined && !idPattern.test(art.unitId ?? '')) errors.push('unitId is not a valid id');
+  if (art.steps !== undefined && (!art.steps || typeof art.steps !== 'object' || Array.isArray(art.steps) ||
+      Object.entries(art.steps).some(([id, mark]) => !idPattern.test(id) || typeof mark?.done !== 'string' || typeof mark.by !== 'string' ||
+        (mark.concept !== null && !versionPattern.test(mark.concept ?? ''))))) errors.push('steps must hold done, by and concept');
   if (!art.slots || typeof art.slots !== 'object' || Array.isArray(art.slots)) return [...errors, 'slots must be an object'];
   for (const [key, slot] of Object.entries(art.slots)) {
     const [stage, name, extra] = key.split('/');
@@ -104,6 +111,10 @@ export function validateArt(art) {
     for (const version of slot.versions) {
       if (!Array.isArray(version?.files) || version.files.some(file => !filePattern.test(file?.name ?? '') || !fileKind(file.name))) {
         errors.push(key + ' ' + version?.id + ': invalid files');
+      }
+      if (version?.sources !== undefined && (!Array.isArray(version.sources) ||
+          version.sources.some(source => !stages.includes(sourcePattern.exec(source)?.[1])))) {
+        errors.push(key + ' ' + version.id + ': invalid sources');
       }
       if (version?.verdict && !verdicts.includes(version.verdict.result)) errors.push(key + ' ' + version.id + ': invalid verdict');
     }
@@ -173,7 +184,7 @@ function sameName(a, b) {
   return clean(a) !== '' && clean(a) === clean(b);
 }
 
-async function raceArt(content, race) {
+export async function raceArt(content, race) {
   const units = await realpath(content).then(root => readdir(join(root, 'art', race), { withFileTypes: true })).catch(error => {
     if (['ENOENT', 'ENOTDIR'].includes(error.code)) return [];
     throw error;
@@ -216,6 +227,60 @@ export async function createArt(content, { race, unit, name, unitId }) {
   });
 }
 
+const refOf = (key, version) => key + '@' + version.id;
+const findVersion = (art, ref) => {
+  const [key, id] = ref.split('@');
+  return art.slots[key]?.versions.find(version => version.id === id);
+};
+// What a version was made from: the one before it in its slot and its sources in others (T148).
+function originsOf(key, version) {
+  const based = version.basedOn && Number(version.basedOn.slice(1)) < Number(version.id.slice(1)) ? [key + '@' + version.basedOn] : [];
+  return [...based, ...(version.sources ?? [])];
+}
+
+// Checks the sources of a version against the manifest: they exist and never lead back to it.
+function checkSources(art, sources, target = null) {
+  if (sources === undefined || sources === null) return [];
+  if (!Array.isArray(sources) || sources.length > 40) throw fail(400, 'Sources must be a list like concept/axe@v001.');
+  const unique = [...new Set(sources)];
+  for (const source of unique) {
+    if (typeof source !== 'string' || !sourcePattern.test(source)) throw fail(400, 'Write a source as stage/slot@vNNN.');
+    if (!findVersion(art, source)) throw fail(400, 'Source ' + source + ' does not exist.');
+  }
+  const seen = new Set();
+  const todo = [...unique];
+  while (todo.length) {
+    const ref = todo.pop();
+    if (ref === target) throw fail(409, 'A version cannot come from itself or from what was made from it.');
+    const version = !seen.has(ref) && findVersion(art, ref);
+    seen.add(ref);
+    if (version) todo.push(...originsOf(ref.split('@')[0], version));
+  }
+  return unique;
+}
+
+function setSources(version, sources) {
+  if (sources.length) version.sources = sources;
+  else delete version.sources;
+}
+
+// Before a version goes, what was made from it takes over its origins.
+function handOverOrigins(art, key, gone) {
+  const ref = refOf(key, gone);
+  for (const [otherKey, slot] of Object.entries(art.slots)) {
+    for (const version of slot.versions) {
+      const own = version.sources ?? [];
+      if (version !== gone && otherKey === key && version.basedOn === gone.id) {
+        version.basedOn = gone.basedOn;
+        setSources(version, [...new Set([...own, ...(gone.sources ?? [])])]);
+      } else if (own.includes(ref)) {
+        setSources(version, [...new Set(own.flatMap(source => source === ref ? originsOf(key, gone) : [source]))]
+          .filter(source => findVersion(art, source)));
+      }
+    }
+  }
+}
+
 async function updateSlot(content, input, change) {
   checkSlot(input);
   return await serialized(async () => {
@@ -224,7 +289,7 @@ async function updateSlot(content, input, change) {
     if (!art) throw fail(404, 'No art for this unit. Create it first.');
     const key = input.stage + '/' + input.slot;
     const slot = art.slots[key] ?? { approved: null, status: 'wip', requests: [], versions: [] };
-    await change(slot, { directory });
+    await change(slot, { directory, art });
     art.slots[key] = slot;
     await writeJson(directory, manifestName, art);
     return art;
@@ -273,9 +338,11 @@ export async function addFile({ content, media }, input) {
   const tool = checkTool(input.tool);
   const kind = fileKind(name);
   const store = kind === 'image' ? 'content' : 'media';
-  return updateSlot(content, input, async slot => {
+  return updateSlot(content, input, async (slot, { art }) => {
+    const sources = checkSources(art, input.sources);
     let target;
     if (version) {
+      if (sources.length) throw fail(400, 'Set the sources when the version is created, or link it.');
       target = slot.versions.find(entry => entry.id === version);
       if (!target) throw fail(404, 'Version not found.');
       if (target !== slot.versions.at(-1) || slot.approved === version) {
@@ -288,6 +355,7 @@ export async function addFile({ content, media }, input) {
         id: 'v' + String(next).padStart(3, '0'), created: new Date().toISOString(), author, note,
         basedOn, files: [], tool, verdict,
       };
+      setSources(target, sources);
     }
     const root = store === 'content' ? content : media;
     const directory = await unitDirectory(root, input.race, input.unit, { create: true });
@@ -313,6 +381,16 @@ export async function approveVersion(content, input) {
   });
 }
 
+// Records what a version was made from in other slots; an empty list clears it.
+export async function linkVersion(content, input) {
+  if (!versionPattern.test(input.version ?? '')) throw fail(400, 'Invalid version.');
+  return updateSlot(content, input, async (slot, { art }) => {
+    const target = slot.versions.find(entry => entry.id === input.version);
+    if (!target) throw fail(404, 'Version not found.');
+    setSources(target, checkSources(art, input.sources, refOf(input.stage + '/' + input.slot, target)));
+  });
+}
+
 export async function requestVersion(content, input) {
   const note = text(input.note, 'note', { required: true });
   const from = input.from || null;
@@ -322,6 +400,35 @@ export async function requestVersion(content, input) {
     const id = 'r' + String(slot.requests.length + 1).padStart(3, '0');
     slot.requests.push({ id, created: new Date().toISOString(), note, from, closedBy: null });
     slot.status = 'retake';
+  });
+}
+
+// Marks a step of the art flow done, or undoes it with the ones after it (T155).
+// Returns the new progress.
+export async function setStep(content, { race, unit, step, done = true, by }) {
+  const author = text(by, 'author') || 'owner';
+  if (typeof done !== 'boolean') throw fail(400, 'Done must be true or false.');
+  return serialized(async () => {
+    const art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    const standard = await loadUnitStandard(content);
+    if (!standard) throw fail(409, 'No unit standard.');
+    const { steps, concept } = stepProgress(standard, art);
+    const index = steps.findIndex(entry => entry.id === step);
+    if (index < 0) throw fail(400, 'Unknown step. Use ' + steps.map(entry => entry.id).join(', ') + '.');
+    if (done) {
+      const before = steps.slice(0, index).find(entry => entry.state !== 'done');
+      if (before) throw fail(409, 'Do "' + before.name + '" first.');
+      if (steps[index].state === 'done') throw fail(409, '"' + steps[index].name + '" is already done.');
+      if (steps[index].missing.length) throw fail(409, 'Missing: ' + steps[index].missing.join('; ') + '.');
+    }
+    const marks = { ...art.steps };
+    // What came after this step was made from what is being redone.
+    for (const entry of steps.slice(index)) delete marks[entry.id];
+    if (done) marks[step] = { done: new Date().toISOString(), by: author, concept };
+    art.steps = marks;
+    await writeJson(await unitDirectory(content, race, unit), manifestName, art);
+    return stepProgress(standard, art);
   });
 }
 
@@ -374,11 +481,13 @@ export async function deleteArt({ content, media }, input) {
     if (version === undefined || (target.versions.length === 1 && target.versions[0].id === version)) {
       if (version !== undefined && target.versions[0].id !== version) throw fail(404, 'Version not found.');
       await move([stage, slot]);
+      for (const gone of [...target.versions].reverse()) handOverOrigins(art, key, gone);
       delete art.slots[key];
     } else {
       const index = target.versions.findIndex(entry => entry.id === version);
       if (index < 0) throw fail(404, 'Version not found.');
       await move([stage, slot, version]);
+      handOverOrigins(art, key, target.versions[index]);
       target.versions.splice(index, 1);
       if (target.approved === version) {
         target.approved = null;
@@ -401,6 +510,7 @@ export async function listArt(content) {
     if (error.code === 'ENOENT') return [];
     throw error;
   });
+  const standard = await loadUnitStandard(content);
   const entries = [];
   for (const race of races.filter(entry => entry.isDirectory() && idPattern.test(entry.name))) {
     const units = await readdir(join(base, race.name), { withFileTypes: true });
@@ -423,12 +533,15 @@ export async function listArt(content) {
         openRequests += slot.requests.filter(request => !request.closedBy).length;
         const version = slot.versions.find(entry => entry.id === slot.approved);
         const image = version?.files.find(file => file.kind === 'image');
-        const rank = name === 'character' ? 0 : name === 'body' ? 1 : 2;
+        const rank = name === 'character' || name.startsWith('option-') ? 0 : name === 'body' ? 1 : 2;
         if (stage === 'concept' && image && (!cover || rank < cover.rank)) {
           cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name) };
         }
       }
-      entries.push({ race: art.race, unit: art.unit, name: art.name, stages: summary, openRequests, cover: cover?.url ?? null });
+      const progress = standard && stepProgress(standard, art);
+      const steps = progress && { done: progress.done, total: progress.total,
+        next: progress.steps.find(step => step.id === progress.next)?.name ?? null };
+      entries.push({ race: art.race, unit: art.unit, name: art.name, stages: summary, openRequests, cover: cover?.url ?? null, steps });
     }
   }
   return entries.sort((a, b) => a.race.localeCompare(b.race) || a.unit.localeCompare(b.unit));
@@ -501,6 +614,36 @@ export async function artRoute(request, response, pathname, searchParams, { body
     await serveMedia(request, response, pathname, { content, media, json });
     return true;
   }
+  const stepsPath = /^\/api\/art-steps\/([^/]+)\/([^/]+)$/.exec(pathname);
+  if (stepsPath && ['GET', 'POST'].includes(request.method)) {
+    const [, race, unit] = stepsPath;
+    try {
+      if (request.method === 'POST') {
+        const input = await body(request) ?? {};
+        json(response, 200, await setStep(content, { race, unit, step: input.step, done: input.done, by: 'owner' }));
+      } else {
+        const art = await readArt(content, { race, unit });
+        const progress = art && await artSteps(content, art);
+        json(response, progress ? 200 : 404, progress ?? { error: 'No art steps for this unit.' });
+      }
+    } catch (error) {
+      if (!error.status) throw error;
+      json(response, error.status, { error: error.message });
+    }
+    return true;
+  }
+  const stylePath = /^\/api\/art-style\/([^/]+)$/.exec(pathname);
+  if (stylePath && request.method === 'GET') {
+    try {
+      checkId(stylePath[1], 'race');
+      const result = await loadRaceStyle(content, stylePath[1]);
+      json(response, result ? 200 : 404, result ?? { error: 'No art style for this race.' });
+    } catch (error) {
+      if (!error.status) throw error;
+      json(response, error.status, { error: error.message });
+    }
+    return true;
+  }
   if (pathname !== '/api/art' && !pathname.startsWith('/api/art/')) return false;
   const parts = pathname === '/api/art' ? [] : pathname.slice('/api/art/'.length).split('/');
   try {
@@ -526,6 +669,7 @@ export async function artRoute(request, response, pathname, searchParams, { body
           ...target, name: searchParams.get('name'), version: searchParams.get('version'),
           note: searchParams.get('note') ?? '', author: searchParams.get('author') ?? 'owner',
           basedOn: searchParams.get('basedOn'),
+          sources: searchParams.getAll('from'),
           verdict: verdict ? { result: verdict, reason: searchParams.get('reason') ?? '' } : null,
           data: limited(request, maxUpload),
         });

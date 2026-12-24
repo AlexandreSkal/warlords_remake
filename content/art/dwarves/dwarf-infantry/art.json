@@ -6,7 +6,7 @@
   "name": "Dwarf Infantry",
   "slots": {
     "concept/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -30,11 +30,43 @@
             "result": "pass",
             "reason": "clean silhouette, open hands"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:20.641Z",
+          "author": "claude",
+          "note": "T-pose of the approved dwarf without hat or gear (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1731835,
+              "sha256": "5713136081226a70009078603db1dcd0721aa5023cb0917f6616c74d31bd32b9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v005",
+              "body v001 (pose only)"
+            ],
+            "prompt": "Use your built-in image generation tool. Do not draw with code and do not use an API key. If image generation is unavailable, stop and say so. Retry once at most if a rule is badly broken. Make ONE square image at the largest square size available, save it as body-tpose-front.png in the current directory, do nothing else, and end with one line on what is wrong, if anything.\nBody for a 3D model. The exact man of reference 1, in the T-POSE of reference 2 (reference 2 gives ONLY the pose, not the clothes, body or face). Same face, beard, proportions (about 5.2 heads tall, same width and short legs), thin matted fur collar, torn faded blue wool cloth over both shoulders (#3A5E94), brown leather coat hanging straight, belt with buckle, dark mail sleeves, muddy leg wraps, worn boots, same materials and wear. ONE change: NO HAT. The hat is a separate model. Head bare: thick brown hair, flat and close to the skull on top, falling to the shoulders, so a hat fits over it.\nArms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The blue cloth lies over the shoulders and upper arms and hangs clear of the forearms. Clear gap between arms and torso and between the legs, feet shoulder width apart, both boots fully visible.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. The whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. Plain pure white background, no shadow, no text, one figure, soft neutral even light, hard film realism, natural materials without any crackle pattern, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same face, clothes and proportions as the character; a faint crackle stays on the coat"
+          },
+          "sources": [
+            "concept/character@v005"
+          ]
         }
       ]
     },
     "concept/axe": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -58,11 +90,39 @@
             "result": "pass",
             "reason": "isolated piece on plain background"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:06:28.665Z",
+          "author": "claude",
+          "note": "Broad bearded axe of the approved concept, worn iron and plain wood (T152)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-axe.png",
+              "kind": "image",
+              "store": "content",
+              "size": 606716,
+              "sha256": "e242109be5337a3eb2b6c6159324381ec84b7299a0f5cbb706c13e107ff0ca82"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "gear.png of concept/option-e1 v003",
+            "settings": "cut out and enlarged 2.3x to 2048 px, nothing redrawn"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the concept; enlarged, so fine detail is soft. Only the front exists"
+          },
+          "sources": [
+            "concept/option-e1@v003"
+          ]
         }
       ]
     },
     "concept/helmet": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -86,11 +146,43 @@
             "result": "pass",
             "reason": "isolated piece on plain background"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:20.595Z",
+          "author": "claude",
+          "note": "Sheepskin hat of the approved dwarf, in place of the iron helmet (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-hat.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373904,
+              "sha256": "e6ea20dad1672a4a59d1f4dff5261b17b8223bd58ff3d0985dd17318bb48c6b5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v005 hat",
+              "two rejected tries (yarn loops, smooth plush)"
+            ],
+            "prompt": "Use your built-in image generation tool. Do not draw with code and do not use an API key. If image generation is unavailable, stop and say so. Make ONE square image at the largest square size available, save it as gear-hat.png in the current directory, do nothing else, and end with one line on what is wrong, if anything.  The hat of reference 1. Shape: low round dome with a thick rolled fleece brim, as in reference 3 but irregular, slightly squashed and lopsided, the brim uneven and blending softly into the dome. Fleece: natural matted sheepskin locks, curls about as big as a thumbnail, clumped and dirty, lighter brown on the worn tips, rough outline; finer than the thick yarn loops of reference 2 and much rougher than the smooth plush of reference 3. Alone, empty, no head, face, hair or beard. FRONT VIEW, camera at hat height, orthographic look, 78 percent of the frame width. Plain pure white background, no shadow, no text, soft neutral even light, photographed film costume, worn by a poor mountain soldier.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Reads as a hat, matches the character; browns slightly lighter than on the character"
+          },
+          "sources": [
+            "concept/character@v005"
+          ]
         }
       ]
     },
     "concept/shield": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -114,11 +206,39 @@
             "result": "pass",
             "reason": "isolated piece on plain background"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:06:28.710Z",
+          "author": "claude",
+          "note": "Tall blue shield of the approved concept, black anvil and chipped paint (T152)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2525348,
+              "sha256": "b301cc5195b699a1987b72f12ee25beb5848475d9f9b8f4721719f1e4e2df710"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "gear.png of concept/option-e1 v003",
+            "settings": "cut out and enlarged 1.7x to 2048 px, nothing redrawn"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches the concept, anvil fully visible; enlarged from a smaller picture"
+          },
+          "sources": [
+            "concept/option-e1@v003"
+          ]
         }
       ]
     },
     "views/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -166,13 +286,69 @@
           "verdict": {
             "result": "pass",
             "reason": "4 consistent views"
-          }
+          },
+          "sources": [
+            "concept/body@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:37.338Z",
+          "author": "claude",
+          "note": "Approved dwarf from four sides, no hat or gear (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1731835,
+              "sha256": "5713136081226a70009078603db1dcd0721aa5023cb0917f6616c74d31bd32b9"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1070474,
+              "sha256": "f70313da2ebb91b0b13fd6def1639d75a1a0706fe53f9d753165413d48a87bbd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1631314,
+              "sha256": "3f5d93f85193c63724036987ae17678069900c67df407411a8de9cee5fda2111"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1047415,
+              "sha256": "fd541db6dc361757160bea92fd69363aeb18a2415b90b77f3e5d1d4307be13ff"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "body v002 front",
+              "old views for the camera side"
+            ],
+            "prompt": "Save left.png. Turnaround view for a 3D model of the exact man of reference 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in reference 1), same proportions, hair without hat, beard, fur collar, torn blue shoulder cloth, coat, belt, mail sleeves, leg wraps, boots, same colours and light. Reference 2 shows ONLY the camera direction and pose, not the design. View from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder; the other arm is hidden. Beard and nose in profile, belly slightly forward, coat hanging straight, the blue cloth covers shoulder and upper back. | View from directly BEHIND, exact back view, camera at chest height, both arms straight out horizontally, no face visible. Reference 3 shows the back of his clothes (ignore its hat, axe, shield, camera height and pose): the blue cloth covers the whole upper back with a torn lower hem, fur collar behind the neck, plain coat with a centre back slit, belt. Hair falls to the shoulders. | View from HIS RIGHT side: he faces the RIGHT edge of the image in exact profile, his right arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder; the other arm is hidden. Beard and nose in profile, belly slightly forward, coat hanging straight, the blue cloth covers shoulder and upper back.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; every prompt also asks for orthographic look, white background, even light"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same design and height in all four; the torn hem of the cloth differs a little between views"
+          },
+          "sources": [
+            "concept/body@v002"
+          ]
         }
       ]
     },
     "model/body": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -205,7 +381,10 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "plain back, ~996k tris"
-          }
+          },
+          "sources": [
+            "concept/body@v001"
+          ]
         },
         {
           "id": "v002",
@@ -237,7 +416,10 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "back detail fixed, but ~973k tris is not a game mesh"
-          }
+          },
+          "sources": [
+            "views/body@v001"
+          ]
         },
         {
           "id": "v003",
@@ -269,7 +451,45 @@
           "verdict": {
             "result": "pass",
             "reason": "7,380 quads / 16.5k tris, textured"
-          }
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-23T22:45:06.275Z",
+          "author": "claude",
+          "note": "Same model as v003, now a GLB that opens in the 3D view; converted from its FBX with Blender, nothing remodelled (T150)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "body-multiview-p2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 371518,
+              "sha256": "afbacb8d52cf4ec2bb30d6dbaf310424b8c3e92f0c68297439b9c77c9f115e28"
+            },
+            {
+              "name": "body-multiview-p2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1193940,
+              "sha256": "98f19e068e8e64446c83f0d70c4c42144353bcc8b3354ce3de8a87348c3be585"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "source": "body-multiview-p2.fbx of v003",
+            "settings": "FBX import, GLB export with the texture embedded"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "7,380 quads / 16.5k tris, textured"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
         }
       ]
     },
@@ -308,7 +528,10 @@
           "verdict": {
             "result": "pass",
             "reason": "clean, both sides consistent"
-          }
+          },
+          "sources": [
+            "concept/axe@v001"
+          ]
         }
       ]
     },
@@ -347,7 +570,10 @@
           "verdict": {
             "result": "pass",
             "reason": "clean, hollow inside"
-          }
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ]
         }
       ]
     },
@@ -394,7 +620,10 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "back is a mirror of the front (no grip or straps)"
-          }
+          },
+          "sources": [
+            "concept/shield@v001"
+          ]
         }
       ]
     },
@@ -426,7 +655,10 @@
           "verdict": {
             "result": "pass",
             "reason": "UE5 names, ik bones present"
-          }
+          },
+          "sources": [
+            "model/body@v003"
+          ]
         },
         {
           "id": "v002",
@@ -458,7 +690,14 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 85 checks pass"
-          }
+          },
+          "sources": [
+            "model/axe@v001",
+            "model/helmet@v001",
+            "model/shield@v001",
+            "model/axe-t2@v001",
+            "model/helmet-t2@v001"
+          ]
         },
         {
           "id": "v003",
@@ -490,6 +729,45 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 143 checks; close-ups inspected"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-23T03:05:48.431Z",
+          "author": "claude",
+          "note": "Four new attack actions beside Attack (T141); body, gear and older actions unchanged",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "dwarf-infantry.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 7922680,
+              "sha256": "25508f08af5d0f4315fcc0a29240f5a939164fec550fde4674d7758090c965e0"
+            },
+            {
+              "name": "gear-tiers.json",
+              "kind": "file",
+              "store": "media",
+              "size": 468,
+              "sha256": "5c7716053eb30b58e0f238a2c3fdbcdf2d58af17df2dd963089046cfa36f5a3a"
+            },
+            {
+              "name": "clips.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1026,
+              "sha256": "bd1535f440e72f661582b608e1378ceaf70dc968f14ad85d45cc1314c0ca4c02"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "version": "5.3.1",
+            "verify": "art/models/dwarves/dwarf-infantry/verify.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
           }
         }
       ]
@@ -523,7 +801,10 @@
           "verdict": {
             "result": "pass",
             "reason": "57 frames, clean arms and legs; has root motion"
-          }
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
         },
         {
           "id": "v002",
@@ -548,7 +829,10 @@
           "verdict": {
             "result": "pass",
             "reason": "gear follows head, hand and forearm"
-          }
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
         },
         {
           "id": "v003",
@@ -580,7 +864,10 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 143 checks; close-ups inspected"
-          }
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
@@ -627,7 +914,13 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "preview: open T-pose hands, shield back still mirrors the front"
-          }
+          },
+          "sources": [
+            "rig/body@v001",
+            "model/axe@v001",
+            "model/helmet@v001",
+            "model/shield@v001"
+          ]
         },
         {
           "id": "v002",
@@ -667,7 +960,10 @@
           "verdict": {
             "result": "pass",
             "reason": "owner approved the T130 previews"
-          }
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         },
         {
           "id": "v003",
@@ -703,6 +999,20 @@
               "store": "media",
               "size": 3174888,
               "sha256": "1ab1702324b1a7ce5d9ea11d46b4fc657b99184f8651aa0e137e761f2aa70491"
+            },
+            {
+              "name": "in-game.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1024236,
+              "sha256": "1a2caa799f20724d9cfa420f26180c269fdc1c629c9bce21bfca8a2b13386b3c"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3986584,
+              "sha256": "42542c0bf8627a15d615c1b6948ea20a23c2f7cbedc7c5f25a558ee34e5fab78"
             }
           ],
           "tool": {
@@ -714,7 +1024,10 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 143 checks; close-ups inspected"
-          }
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
@@ -761,7 +1074,10 @@
           "verdict": {
             "result": "pass",
             "reason": "owner approved the T130 previews"
-          }
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         },
         {
           "id": "v002",
@@ -801,12 +1117,15 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 143 checks; close-ups inspected"
-          }
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
     "concept/helmet-t2": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -831,12 +1150,48 @@
           "verdict": {
             "result": "pass",
             "reason": "approved by the owner before the 3D run"
-          }
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T00:01:39.295Z",
+          "author": "claude",
+          "note": "Upgraded headgear: iron and brass dome over the same sheepskin brim (T158)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-helmet-t2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2094966,
+              "sha256": "d59a3c5b046fb4a4e386b94f5798cdd81f5da94d59f885169a7187583481237f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "helmet v002",
+              "character v005"
+            ],
+            "prompt": "Use your built-in image generation tool. Do not draw with code and do not use an API key. If image generation is unavailable, stop and say so. Retry once at most if a rule is badly broken. Make ONE square image at the largest square size available, do nothing else, and end with one line on what is wrong, if anything.  Save gear-helmet-t2.png. Concept of one gear piece for a strategy game character: the UPGRADED headgear of the dwarf in reference 2, who starts with the sheepskin hat of reference 1. An empty iron helmet, no head, face, hair or beard: a simple round low dome of dark hammered iron made of four plates, held by a brow band and one crossing pair of plain riveted straps with a dull brass tone, a short straight nose guard, and around the lower edge the SAME thick rolled brown sheepskin brim as reference 1, coming out below the iron so it still looks like his hat with iron over it. No horns, no wings, no crest, no engraving. From far away it must read as a pale iron dome over a dark fur ring, about as wide as reference 1. Realistic film costume prop with natural materials: calm hammered dark iron with scuffs, real wood and leather, NO crackle or scale pattern. Not ornate, not shiny, not a toy. Alone in the frame, orthographic look, strict front, not three-quarter. Plain pure white background, no shadow, no text, soft neutral even light. Camera at helmet height, symmetrical, 80 percent of the frame width.",
+            "settings": "drawn at 1254 px, enlarged to 2048"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches the hat and reads as an upgrade; the nose guard is a little long"
+          },
+          "sources": [
+            "concept/helmet@v002",
+            "concept/character@v005"
+          ]
         }
       ]
     },
     "concept/axe-t2": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -861,7 +1216,39 @@
           "verdict": {
             "result": "pass",
             "reason": "approved by the owner before the 3D run"
-          }
+          },
+          "sources": [
+            "concept/axe@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T00:01:39.338Z",
+          "author": "claude",
+          "note": "Upgraded axe: bigger blade with a brass line, hammer back, leather grip (T158)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-axe-t2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 691615,
+              "sha256": "3ba6931d1ae792ab79640180d6606d213f400ee7bc749888b315522ffb704285"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "axe v002, materials from shield v004 back and helmet-t2 v002",
+            "settings": "composed, blade 1.32x; the image generator refused the axe"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Design is clear but it is a composition: hammer back and brass line look flatter than the rest"
+          },
+          "sources": [
+            "concept/axe@v002",
+            "concept/helmet-t2@v002"
+          ]
         }
       ]
     },
@@ -893,7 +1280,10 @@
           "verdict": {
             "result": "pass",
             "reason": "used in the T130 assembly"
-          }
+          },
+          "sources": [
+            "concept/helmet-t2@v001"
+          ]
         }
       ]
     },
@@ -925,7 +1315,10 @@
           "verdict": {
             "result": "pass",
             "reason": "used in the T130 assembly"
-          }
+          },
+          "sources": [
+            "concept/axe-t2@v001"
+          ]
         }
       ]
     },
@@ -958,7 +1351,10 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "6.6 s, both arms rise"
-          }
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         },
         {
           "id": "v002",
@@ -1000,7 +1396,10 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 108 checks; owner approved the motion in T132"
-          }
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         },
         {
           "id": "v003",
@@ -1049,7 +1448,10 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 143 checks; close-ups inspected"
-          }
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
@@ -1090,7 +1492,10 @@
           "verdict": {
             "result": "soft_fail",
             "reason": "6.6 s, both arms rise"
-          }
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         },
         {
           "id": "v002",
@@ -1118,7 +1523,10 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 108 checks; gear stays on its bones"
-          }
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         },
         {
           "id": "v003",
@@ -1146,7 +1554,10 @@
           "verdict": {
             "result": "pass",
             "reason": "verify.py 143 checks; close-ups inspected"
-          }
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
@@ -1179,9 +1590,1558 @@
           "verdict": {
             "result": "hard_fail",
             "reason": "rejected in T132; kept as AttackTripo in the blend"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
+        }
+      ]
+    },
+    "concept/character": {
+      "approved": "v005",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T21:43:23.531Z",
+          "author": "claude",
+          "note": "LOW RESOLUTION PREVIEW (200 px), to judge the design: larger round hat, face visible, bigger axe and shield (T145). Canva ran out of AI credits before the upscale",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front-preview-200px.png",
+              "kind": "image",
+              "store": "content",
+              "size": 54439,
+              "sha256": "f9fdb64137b1221162f515b8fd1e22c1cf9dbfb4916a83b8caf38f62afb370fc"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKk2EDNg1kvRIl_j9d6yw",
+            "media": "MAHelaJrjWg",
+            "upscale": "pending",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "dwarf-crossbow character v002",
+              "dwarf-infantry body v001"
+            ],
+            "prompt": "stocky dwarf about 3.5 heads tall; very wide round hat pushed back, whole face visible; flat blue cowl; plate arms; 30% bigger axe; huge square shield as a diamond, round blue centre, black anvil (summary)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the request, but the file is a 200 px preview; needs the full size before any 3D work"
+          },
+          "sources": [
+            "concept/body@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T21:49:41.457Z",
+          "author": "claude",
+          "note": "LOW RESOLUTION PREVIEW (200 px): shorter legs and a curved scutum instead of the diamond shield; hat and axe unchanged (T145)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front-preview-200px.png",
+              "kind": "image",
+              "store": "content",
+              "size": 74394,
+              "sha256": "39c8c221699878d0caec03615120c7420d8e17539e382bf06650333d4b8e3bf4"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKk34vtPoAzvi3_jHdxbw",
+            "media": "MAHelZipcbI",
+            "upscale": "pending",
+            "references": [
+              "dwarf-infantry character v001",
+              "dwarf-crossbow character v002"
+            ],
+            "prompt": "v001 with two changes: shorter, thicker legs; tall curved scutum with rounded corners, iron rim and boss, blue face, black anvil (summary)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the request, but it is a 200 px preview and the boss covers the anvil, so the emblem no longer reads"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T21:55:47.564Z",
+          "author": "claude",
+          "note": "LOW RESOLUTION PREVIEW (200 px wide sheet): front, front from 38 degrees and back from 38 degrees, sturdier body (T145)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-sheet-preview-200px.png",
+              "kind": "image",
+              "store": "content",
+              "size": 38107,
+              "sha256": "d413d0ed3819382fd3a013a68a679910e3eaa989502f98a3e9bf9377eee29d04"
+            }
+          ],
+          "tool": {
+            "provider": "canva",
+            "job": "AaKk5kdc3_bU2OSoWMKmiw",
+            "media": "MAHelZ7v6xA",
+            "upscale": "pending",
+            "references": [
+              "dwarf-infantry character v002",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "three views of one dwarf, serious live-action fantasy realism, 4.5 heads, barrel chest, layered worn armour, round hat, blue wool cloak, axe, scutum with anvil and no boss (summary)"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Game views work and gear sits in the hands, but still close to v002: blue too bright, boss still covers the anvil, 200 px preview"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-23T22:41:51.047Z",
+          "author": "codex",
+          "note": "Master front view of the chosen dwarf, sheepskin hat (T145). Drawn at 1254 px, enlarged to 2048",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2595635,
+              "sha256": "019e40f9cb6201d9a9725c8d34518245546b04c54dba8971b0584d1ce0748428"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2940633,
+              "sha256": "61827982e29fdffccbabdde96f3b914da06e577725d02bbf44315d7b8e42b21c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e1 v001 front view"
+            ],
+            "prompt": "Make ONE square image at the largest square size available and save it as character-front.png in the current directory. It is the master concept from which a 3D model will be built. Redraw the exact man of the attached picture: SAME proportions (total height about 5.2 heads, head no larger than in the reference, same leg length, same width), same face, beard, hat, collar, coat, mail, leg wraps, same dull worn medium blue as in the reference, not brighter. Differences: STRICT FRONT VIEW, camera at chest height, orthographic look. Standing straight, feet shoulder width apart and level, both boots fully visible, arms slightly away from the body. Axe in his right hand (left side of the picture) hanging straight down along the leg, blade flat to the viewer; blade edge as long as the distance from his chin to the top of his hat, no longer. Shield on his left forearm (right side), upright, face flat to the viewer, held out to the side; its height is from his shoulder to just below his knee; torso, belt and beard stay visible; no fingers over the front of the rim. Figure and gear fill 80 percent of the frame, clear margin on all sides. Plain pure white background, no shadow, no text, one figure. Soft neutral light with gentle form shading, matte dirty materials, film realism like the reference, hard tired face. Not a toy, not cute, not cartoonish."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, white background, natural proportions. The hand holds the shield by its rim: in 3D it goes on the forearm"
+          },
+          "sources": [
+            "concept/option-e1@v001"
+          ]
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-23T22:49:50.819Z",
+          "author": "codex",
+          "note": "Master front view without axe and shield, empty hands, rougher clothes (T145). Drawn at 1254 px, enlarged to 2048",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2261987,
+              "sha256": "78b93a396c6b1b8445a0b06da290f438e91176ace9448a1c879aa3c9776f1ab5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2487144,
+              "sha256": "7e06edda9fdd1ecab08ace9d01ff779101d7a02353919262a7ac6406bc633dcd"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e1 v002 front view",
+              "option-e v001"
+            ],
+            "prompt": "Make ONE square image at the largest square size available and save it as character-front.png in the current directory. Master concept for a 3D model. Redraw the exact man of reference 1, WITHOUT the axe and WITHOUT the shield: both hands empty, relaxed, half open, natural size. Same proportions (about 5.2 heads tall, same width and leg length), face, hat, thin matted fur collar, torn faded blue cloth over both shoulders, cracked muddy leather coat hanging straight, belt, fine rusty mail sleeves, muddy leg wraps, worn boots; same dirt, wear, dull colours and hard film realism. Reference 2 shows how rough and real the materials must look. Do not clean him up, do not make cloth puffy or smooth, do not brighten the blue. STRICT FRONT VIEW, camera at chest height, orthographic look, standing straight, head level, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap. The coat and both hands fully visible. Figure fills 85 percent of the frame height, clear margin on all sides. Plain pure white background, no shadow, no text, one figure, soft neutral light with gentle form shading. | Make ONE square image at the largest square size available and save it as character-front.png in the current directory: the man of reference 1 in exactly the same pose, framing, proportions, clothes and empty hands, repainted as a real photographed costume like reference 2. The problem to fix: reference 1 has the same crackled, scaly, wiry pattern over everything. Remove that pattern completely. Each material must look different and natural: hat = soft matted curly sheepskin wool, no scales; beard and hair = natural wavy hair; shoulder cloth = heavy woven wool, faded blue (#3A5E94), dirty at the edges, ragged hem with a few tears, irregular folds; coat = one thick old brown leather hide with broad creases, darker wet hem, mud splashes and scuffs, large calm areas between them, no crackle; sleeves = small fine riveted mail rings, dark and slightly rusty; belt plain; leg wraps = rough wool bands with dried mud; boots = plain worn leather. Dirt and wear come from stains, scuffs and folds, not from a fine pattern. Strict front view, orthographic look, plain pure white background, no shadow, no text, soft neutral light, hard film realism, not clean, not plush, not a toy."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, natural materials, hands free for separate gear. The blue is darker than in the battle scene; the game sets the team colour"
+          },
+          "sources": [
+            "concept/option-e1@v002"
+          ]
+        }
+      ]
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:03:28.084Z",
+          "author": "codex",
+          "note": "Option A, shield-wall veteran: fur hat, long mail, plate arms, scutum (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2480349,
+              "sha256": "519a4450ee1c1b913ed629dac80914edbabc8e2d690963a3edf9341e28ad436b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "landscape concept sheet, three full-body views of the SAME dwarf side by side, equal scale, not overlapping, whole figure and gear inside the frame, plain pure white background, flat even light, no shadow, no text, no labels. View 1 (left): front, eye level. View 2 (middle): from the front and high above, camera pitched 38 degrees down, as in a real-time strategy game. View 3 (right): from directly behind and high above, camera pitched 38 degrees down, like image 2. FIXED in every option: - Serious, grounded, realistic, like a live-action epic fantasy film. Not a cartoon, not a toy, no oversized head, hands or boots. An original character, not an existing film character. - Powerful heavy dwarf warrior, about 4.5 heads tall, barrel chest, very broad shoulders, thick neck and forearms, SHORT sturdy legs, planted stance. Weathered face, dense beard, face clearly visible in view 1. - Hat clearly round and wide but moderate: from above, shoulders, axe and shield must still show around it. - Broad single-bladed battle axe in his right hand, properly gripped, blade about as long as his forearm. - Shield on his left forearm. In view 3 the inside of the shield with its straps is visible. - Team colour deep royal blue on the cloth over shoulders and upper back, and on the shield face. No other blue. - Emblem on the shield: one large simple flat black blacksmith's anvil, fully visible, nothing covering it, no metal boss. - Real worn materials: scratched steel, cracked leather, coarse wool. THIS OPTION: \"Shield-wall veteran\", the closest to image 1. Wide round hat of thick brown fur. Heavy draped wool cowl. Long riveted chainmail to the knee, polished but dented plate arms, wide belt. Auburn beard with two braids. Shield: Roman-style scutum, a tall rectangle with rounded, almost oval corners, curved like part of a cylinder, wooden with an iron rim. Colours: brown, steel, blue."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Hat hides most of the face from the game camera; elevated views may be steeper than 38 degrees; blue is darker than the guide"
           }
         }
       ]
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:03:28.141Z",
+          "author": "codex",
+          "note": "Option B, forge guard: iron kettle hat, dark lamellar and brass, pavise (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2028712,
+              "sha256": "0ef2588b1994623d3ccac0c71abb0ce8ebc80c65fa20c9d837eed5646b4e21b7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "landscape concept sheet, three full-body views of the SAME dwarf side by side, equal scale, not overlapping, whole figure and gear inside the frame, plain pure white background, flat even light, no shadow, no text, no labels. View 1 (left): front, eye level. View 2 (middle): from the front and high above, camera pitched 38 degrees down, as in a real-time strategy game. View 3 (right): from directly behind and high above, camera pitched 38 degrees down, like image 2. FIXED in every option: - Serious, grounded, realistic, like a live-action epic fantasy film. Not a cartoon, not a toy, no oversized head, hands or boots. An original character, not an existing film character. - Powerful heavy dwarf warrior, about 4.5 heads tall, barrel chest, very broad shoulders, thick neck and forearms, SHORT sturdy legs, planted stance. Weathered face, dense beard, face clearly visible in view 1. - Hat clearly round and wide but moderate: from above, shoulders, axe and shield must still show around it. - Broad single-bladed battle axe in his right hand, properly gripped, blade about as long as his forearm. - Shield on his left forearm. In view 3 the inside of the shield with its straps is visible. - Team colour deep royal blue on the cloth over shoulders and upper back, and on the shield face. No other blue. - Emblem on the shield: one large simple flat black blacksmith's anvil, fully visible, nothing covering it, no metal boss. - Real worn materials: scratched steel, cracked leather, coarse wool. THIS OPTION: \"Forge guard\", the heavy armoured one. Wide-brimmed round iron kettle hat with a dark leather roll under the brim. Body covered in layered dark iron plates: broad stepped pauldrons, lamellar cuirass and tassets, plated boots; aged brass rivets and edges. Short blue shoulder cape over the back plate. Black-grey beard, thick and square, bound with one brass clasp. Shield: medieval pavise, a tall flat-bottomed rectangle with rounded top corners and a raised vertical ridge down the middle, iron-bound, the anvil painted across the ridge. Colours: near-black iron, brass, blue."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Faint ground shadows; the shield ridge splits the anvil; front plate darker, reads less from afar"
+          }
+        }
+      ]
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:03:28.205Z",
+          "author": "codex",
+          "note": "Option C, mountain clansman: sheepskin hat and mantle, leather, oval shield (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2213265,
+              "sha256": "d9136b6f596191a7c592097e463521952777102142e0e18a36c786bba0cda968"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 dwarf-infantry portrait",
+              "game-view/guide-back38.png"
+            ],
+            "prompt": "landscape concept sheet, three full-body views of the SAME dwarf side by side, equal scale, not overlapping, whole figure and gear inside the frame, plain pure white background, flat even light, no shadow, no text, no labels. View 1 (left): front, eye level. View 2 (middle): from the front and high above, camera pitched 38 degrees down, as in a real-time strategy game. View 3 (right): from directly behind and high above, camera pitched 38 degrees down, like image 2. FIXED in every option: - Serious, grounded, realistic, like a live-action epic fantasy film. Not a cartoon, not a toy, no oversized head, hands or boots. An original character, not an existing film character. - Powerful heavy dwarf warrior, about 4.5 heads tall, barrel chest, very broad shoulders, thick neck and forearms, SHORT sturdy legs, planted stance. Weathered face, dense beard, face clearly visible in view 1. - Hat clearly round and wide but moderate: from above, shoulders, axe and shield must still show around it. - Broad single-bladed battle axe in his right hand, properly gripped, blade about as long as his forearm. - Shield on his left forearm. In view 3 the inside of the shield with its straps is visible. - Team colour deep royal blue on the cloth over shoulders and upper back, and on the shield face. No other blue. - Emblem on the shield: one large simple flat black blacksmith's anvil, fully visible, nothing covering it, no metal boss. - Real worn materials: scratched steel, cracked leather, coarse wool. THIS OPTION: \"Mountain clansman\", the rugged one, almost no metal armour. Broad round shaggy sheepskin hat, dark brown. Big shaggy fur mantle on the shoulders with a wide blue wool cloth wrapped over it, falling on the upper back. Thick tooled leather jerkin over a padded wool tunic, leather bracers, rope, pouches and a miner's lamp on the belt, fur-wrapped boots. Huge wild copper-red beard, unbraided, with a few iron rings. Shield: long flat Celtic oval shield, wooden planks bound with thick rawhide and iron strips, with a wide blue painted field. Colours: earthy browns, raw wool, copper, blue."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Faint ground shadows; hat narrower than WBC2; fur and small belt items are hard to model"
+          }
+        }
+      ]
+    },
+    "animation/attack-diagonal": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:47.965Z",
+          "author": "claude",
+          "note": "Step forward, cut from high right to low left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackdiagonal-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 91700,
+              "sha256": "860c49ad8decf7ee15042d2817c25ee9fe4f2bba19e145522ddee56a46d7aa1a"
+            },
+            {
+              "name": "attackdiagonal-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 95159,
+              "sha256": "b1d8770ed703a92f96dc552d371c7bfcec703578c672625e776d85956007b5f9"
+            },
+            {
+              "name": "attackdiagonal-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 239316,
+              "sha256": "605b0fb6d61f734f64c976d884859e96d9ca3be5d5098b9da67992e2f903570c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
+        }
+      ]
+    },
+    "animation/attack-backhand": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.079Z",
+          "author": "claude",
+          "note": "Coil to the left, sweep out to the right",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackbackhand-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 89468,
+              "sha256": "ce1195c5c06f2ba4420f9e9498c02ee2f6ee0f2b76104920b21e932d9c977b48"
+            },
+            {
+              "name": "attackbackhand-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 98035,
+              "sha256": "2aea492e907d445204f3707e721318b1bc732679a04dab4ef73aaa8157f7a27f"
+            },
+            {
+              "name": "attackbackhand-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 232708,
+              "sha256": "0eff488a1280fa15cecfef91052d47d14dfb757b7ef880f30a73d6af9861546d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
+        }
+      ]
+    },
+    "animation/attack-leap": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.188Z",
+          "author": "claude",
+          "note": "Crouch, hop forward, slam the axe down on landing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackleap-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 98250,
+              "sha256": "f19b6c75bb03d18be3cd9e62d40c601e9276fb81c1348b3e85c8c9ed0954b55d"
+            },
+            {
+              "name": "attackleap-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 104092,
+              "sha256": "51fc373f7ba0d47aee34bdc804d7d5cbfeae0c4241462c96052661df846a31a5"
+            },
+            {
+              "name": "attackleap-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 239675,
+              "sha256": "e72e80231a481fc114c8941a4f155e26645cd4716749b941ba382aa4dc7658af"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
+        }
+      ]
+    },
+    "animation/attack-shield-bash": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.295Z",
+          "author": "claude",
+          "note": "Step in and punch with the shield, axe held back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attackshieldbash-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 91512,
+              "sha256": "5500255553214d4a8e747ad7a5b9402f50e9e725d441d8bc16dc2e9e51f10fd1"
+            },
+            {
+              "name": "attackshieldbash-tier2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 90420,
+              "sha256": "7dda0393bf84042ad548b8ef44e4113f41516c681c315ef3af28bda425715697"
+            },
+            {
+              "name": "attackshieldbash-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 243116,
+              "sha256": "e8e70417308bc7f2fd683545fdd182e69001500a9dfd13bbe440674f41a7d2ec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
+        }
+      ]
+    },
+    "animation/attack-mix": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T03:05:48.397Z",
+          "author": "claude",
+          "note": "Idle, then all five attacks in a row, then Idle: chop, diagonal, backhand, leap, shield bash",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "mix-tier1.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 432527,
+              "sha256": "e273de696f326ffad3ca125dc03b6d70f55080fd63c32c85d6351509c6f7ed09"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
+            "frames": "1-29",
+            "fps": 24,
+            "hit": 14,
+            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py 265 checks; sheets and videos inspected"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
+        }
+      ]
+    },
+    "views/axe": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:00:49.091Z",
+          "author": "claude",
+          "note": "Rendered from the current tier-1 model axe-hd31 (T147); not used as input for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 39191,
+              "sha256": "77f62013662b8515b38512a2153ca107702bdaf81654ea536bd824bc2b3ea4bd"
+            },
+            {
+              "name": "left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 29392,
+              "sha256": "330aba9f7aee39910ad755f65725f5eb05a0062fe5373f7d099ef2df5da5a663"
+            },
+            {
+              "name": "back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 37924,
+              "sha256": "9476717f50956ce138618ad0c6c0a08d3592f1de13a4bf5950e200e6c58e45f8"
+            },
+            {
+              "name": "right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 30421,
+              "sha256": "c328cb8e0c40e6609a4690047d9322287256edf6504359bec0f34c2b194abc5b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/render_views.py",
+            "source": "axe-hd31.glb"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "four views of one mesh, inspected"
+          },
+          "sources": [
+            "model/axe@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:37.674Z",
+          "author": "claude",
+          "note": "New axe from four sides (T154); back mirrored, edges composed from the front",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 606716,
+              "sha256": "e242109be5337a3eb2b6c6159324381ec84b7299a0f5cbb706c13e107ff0ca82"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 377569,
+              "sha256": "c69009b5fa277e5edbb0caf2c2faa68f95a4479742709fc9f5878029ff792048"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 605601,
+              "sha256": "89d534dd6e10f658cc5fe42b6f9554a1ca1e14c01800a5c2335be353424872e4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 367034,
+              "sha256": "e58dd043e86b8f230d2aa30fb63bc67566ac0caa008a2b473affd5400b539c8c"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "axe v002 front",
+            "settings": "back is the front mirrored; edge views built from haft, socket and blade edge. The image generator refused the axe and Tripo multiview gave three-quarter sides"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict edge-on views, one height; blade thickness is our guess"
+          },
+          "sources": [
+            "concept/axe@v002"
+          ]
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:00:49.421Z",
+          "author": "claude",
+          "note": "Rendered from the current tier-1 model helmet-hd31 (T147); not used as input for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 58597,
+              "sha256": "1b7bc5ecbb6d0b200bf7a5b202c0da16c14cc37d89b4ca479ddbc9c2e85a1cbf"
+            },
+            {
+              "name": "left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 55236,
+              "sha256": "e52e2009691665bce2065bfa1bc56a8bd6522ba311d09e135a7aa1324fc3d5db"
+            },
+            {
+              "name": "back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 51835,
+              "sha256": "1b08aebc5a464685be391636b126559db9b87bd445a3cc67dcd6d6f60b1ad7ed"
+            },
+            {
+              "name": "right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 57194,
+              "sha256": "72f1d64d3dbd24747dd96e5fe66d1927a4344e3558f7a20b53551f462a798db7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/render_views.py",
+            "source": "helmet-hd31.glb"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "four views of one mesh, inspected"
+          },
+          "sources": [
+            "model/helmet@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:20:37.508Z",
+          "author": "claude",
+          "note": "Sheepskin hat from four sides; the right side is the left one mirrored (T154)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373904,
+              "sha256": "e6ea20dad1672a4a59d1f4dff5261b17b8223bd58ff3d0985dd17318bb48c6b5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2457497,
+              "sha256": "4e55c5eb13d94eec4ca9b6bba1e78e308d20dd8d1a76919794963c38e5080b6f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2320118,
+              "sha256": "50ae561720af47d53b83f81c9b26e62367dfcf422f4986856c1aa46fd48cba9d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2463774,
+              "sha256": "461492858ab2deb67822f8eb26e318c92c5b91ff06a59c873da93b1322166917"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "helmet v002"
+            ],
+            "prompt": "Save left.png. The hat of reference 1 (its front) seen exactly from its LEFT SIDE; the front of the hat points to the LEFT edge of the image. The brim runs all around, dips slightly over the ear in the middle, and the dome is a little longer front to back than it is wide. Same fleece, colours, brim thickness, light and height in the frame as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text. | Save back.png. The hat of reference 1 (its front) seen exactly from BEHIND. Same width and outline; the brim is a little lower at the nape, fleece slightly flatter and more matted, underside not visible. Same fleece, colours, brim thickness, light and height in the frame as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; every prompt also asks for orthographic look, white background, even light"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same fleece, brim and height; the brim dips a little over the ears"
+          },
+          "sources": [
+            "concept/helmet@v002"
+          ]
+        }
+      ]
+    },
+    "views/shield": {
+      "approved": "v004",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:00:49.766Z",
+          "author": "claude",
+          "note": "Rendered from the current tier-1 model shield-hd31 (T147); not used as input for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 122061,
+              "sha256": "ec6ddd5bd87d26f2e256e0c59c326b41aa2c0b31baca3c00fb1d1c423d86bd67"
+            },
+            {
+              "name": "left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 27975,
+              "sha256": "ee69623525cac5646990f672a312660114a070abab0449cc004e2c80181a0232"
+            },
+            {
+              "name": "back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 99037,
+              "sha256": "8b83a3ed16eadd576fbc9c7b809561819a49796b1e78336aaf886d37ace0f1ef"
+            },
+            {
+              "name": "right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 28423,
+              "sha256": "706526345f975a1180135252cf4d77519569b0f6c92059cc5f4756a9105ade2a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/pipeline/tools/render_views.py",
+            "source": "shield-hd31.glb"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "the back repeats the front with the emblem and has no grip or straps"
+          },
+          "sources": [
+            "model/shield@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T23:06:28.757Z",
+          "author": "claude",
+          "note": "New shield, front and back with forearm strap and grip; sides not drawn yet (T152)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2525348,
+              "sha256": "b301cc5195b699a1987b72f12ee25beb5848475d9f9b8f4721719f1e4e2df710"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2354983,
+              "sha256": "d29976ba5a41df5eb5a908aac42357596d936af0c5d3d667e380626e26307cc8"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "gear.png of concept/option-e1 v003",
+            "settings": "cut out and enlarged 1.7x to 2048 px, nothing redrawn"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Left and right are missing; needed before any 3D"
+          },
+          "sources": [
+            "concept/shield@v002",
+            "concept/option-e1@v003"
+          ]
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T23:20:37.834Z",
+          "author": "claude",
+          "note": "New shield from four sides; the right side is the left one mirrored (T154)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2525348,
+              "sha256": "b301cc5195b699a1987b72f12ee25beb5848475d9f9b8f4721719f1e4e2df710"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 723082,
+              "sha256": "90e090c334a994114aaccb5ef93a189b1a722a78ef50153b07b259aac33958cf"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2354983,
+              "sha256": "d29976ba5a41df5eb5a908aac42357596d936af0c5d3d667e380626e26307cc8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 723983,
+              "sha256": "3e6366153fbe1a3b57681a0f8b33d448202ca8b286c7c27f04f3bf79014121c1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "shield views v002 front and back"
+            ],
+            "prompt": "Save left.png. The shield of reference 1 (front) and reference 2 (back) seen exactly from the SIDE, edge-on, standing upright, same height in the frame. It is a curved shield like a shallow roman scutum: a tall narrow shape, thin iron rim with rivets, the painted blue front bulging gently toward the LEFT edge of the image, the wooden inside toward the RIGHT, where the leather forearm strap and hand grip stick out a little. Total depth about one fifth of the height.",
+            "settings": "sides drawn at 1254 px, enlarged to 2048 and set to one height; every prompt also asks for orthographic look, white background, even light"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Side shows the front bulging from top to bottom too; a scutum bends only across its width. Settle before 3D"
+          },
+          "sources": [
+            "concept/shield@v002",
+            "concept/option-e1@v003"
+          ]
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-23T23:51:20.601Z",
+          "author": "claude",
+          "note": "Shield bent like a roof tile: straight in height, curved across its width (T154)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2525348,
+              "sha256": "b301cc5195b699a1987b72f12ee25beb5848475d9f9b8f4721719f1e4e2df710"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 610762,
+              "sha256": "ccb5476503a7f5c5b79ed781dfa8d177aa44a98ae4daba221e12d479d73f67f5"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2354983,
+              "sha256": "d29976ba5a41df5eb5a908aac42357596d936af0c5d3d667e380626e26307cc8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 614993,
+              "sha256": "e76de14e77f86953ad3164ee90d1a2424d281c4c2a14ed7e88d14256add26528"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "source": "front and back of v003",
+            "settings": "front picture bent on a cylinder, depth 12% of the height, orthographic side renders; drawing template only, not a game model"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Sides match the front; strap and grip sit inside the curve, so they are hidden from the side. Front and back unchanged"
+          },
+          "sources": [
+            "concept/shield@v002",
+            "concept/option-e1@v003"
+          ]
+        }
+      ]
+    },
+    "concept/option-a1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:12:48.913Z",
+          "author": "codex",
+          "note": "Veteran (option A) with a smaller hat and a fuller beard, full detail (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2440168,
+              "sha256": "214f9f9f4f1fd46de0a6ae920bdf719577745e83ed75a9288ecf90399966db4a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001"
+            ],
+            "prompt": "Use your built-in image generation tool once to EDIT the attached concept sheet. Do not draw with code and do not use an API key. If image generation or the reference is unavailable, stop and say so. Retry once at most if a rule is badly broken. Save the final PNG as sheet.png in the current directory, do nothing else, and end with one line on what is wrong with it, if anything. Keep the same dwarf, same clothes, same axe, same curved scutum with the full black anvil, same three views (front at eye level; front from a camera pitched 38 degrees down; directly behind from the same height), same landscape layout, plain pure white background, flat light, no shadow, no text. Change only: 1. HAT: the round brown fur hat about 25 percent smaller in width and height, sitting further back on the head, so brow, eyes and nose are visible in the front view AND in the front view from above. 2. BEARD: much fuller and wider, a dense heavy auburn beard spreading over the chest down to just above the belt, two thick braids with iron rings inside the mass. 3. The raised camera must not be steeper than 38 degrees: legs and boots clearly visible. Everything visible in one view must match the others."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing the detail level only; elevated angles approximate"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-a2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:12:48.973Z",
+          "author": "codex",
+          "note": "Same Veteran simplified for the RTS camera: big shapes, calm surfaces (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1615965,
+              "sha256": "1917892bb8fa077b06419e3300582202b0813f6b6f6ea748239a9dc76bde7e93"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "RTS screenshot for detail level"
+            ],
+            "prompt": "Use your built-in image generation tool once, with the attached images as references. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry once at most if a rule is badly broken. Save the final PNG as sheet.png in the current directory, do nothing else, and end with one line on what is wrong with it, if anything. Redraw the dwarf of image 1 as a unit for a real-time strategy game where hundreds are on screen and each is about 70 pixels tall. Same character, silhouette, pose, proportions, hat size, big beard, axe, scutum with the full black anvil, colours, and the same three views in the same landscape layout, plain pure white background, flat light, no shadow, no text. Only the LEVEL OF DETAIL changes. Still a serious, grounded warrior: not cute, not a toy, no big eyes, no bigger head. LEVEL: simplified realistic, like a finished in-game RTS model. Image 2 is a screenshot of an RTS that shows how little detail such units carry: use it only for that. Rules: every area is one calm, matte, slightly weathered colour with soft shading. Chainmail is a plain dark grey surface with only a faint texture, no drawn rings. Beard is 6 to 8 big sculpted locks plus the two braids, no single hairs. Hat is one smooth rounded fur mass with a slightly soft edge. Cowl has 3 or 4 broad folds, no weave. Each arm has 2 large plates, no small straps. Shield has a thick rim, 4 wide planks, 4 large rivets, no scratches. Face is brow, nose and eye shadow only, no wrinkles or pores. Belt has one large buckle. Clear light and dark separation: light steel arms and axe, dark mail, blue cowl, warm beard."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing the detail level only; beard and boots look a little like a toy up close"
+          },
+          "sources": [
+            "concept/option-a1@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-a3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:12:49.030Z",
+          "author": "codex",
+          "note": "Same Veteran as a flat, faceted low-poly model (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1078435,
+              "sha256": "fcc55b1c950e02a8cdf320f9a168995b95602c9333005f1d36ce1437716d5b43"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001"
+            ],
+            "prompt": "Use your built-in image generation tool once, with the attached images as references. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry once at most if a rule is badly broken. Save the final PNG as sheet.png in the current directory, do nothing else, and end with one line on what is wrong with it, if anything. Redraw the dwarf of image 1 as a unit for a real-time strategy game where hundreds are on screen and each is about 70 pixels tall. Same character, silhouette, pose, proportions, hat size, big beard, axe, scutum with the full black anvil, colours, and the same three views in the same landscape layout, plain pure white background, flat light, no shadow, no text. Only the LEVEL OF DETAIL changes. Still a serious, grounded warrior: not cute, not a toy, no big eyes, no bigger head. LEVEL: flat low-poly game model, untextured. The whole figure is built from large visible flat facets with hard edges, about 1500 triangles in total, each part one solid matte colour with only facet shading: no texture, no scratches, no hair strands, no mail pattern, no fabric folds beyond a few big facets. Beard is one faceted wedge with two thick faceted braids. Hat is a faceted dome. Shield is a curved faceted board with a thick rim and the flat anvil. Face is a few planes: brow, nose, cheeks."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing the detail level only; braid rings missing, drifts to cartoon"
+          },
+          "sources": [
+            "concept/option-a1@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:27:10.414Z",
+          "author": "codex",
+          "note": "Option D, bare head: hair knot, mail, one iron shoulder; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4677506,
+              "sha256": "f65f5b0767c64fe990e85766ee924b3119320d19a102dcd400ba57664f6907b7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Bare head\". No hat, no helmet: greying brown hair pulled back in a short knot, temples shaved. Rust-stained mail shirt to mid-thigh over a padded jacket, leather belt, one simple iron shoulder plate on the axe side, leather bracers, wrapped lower legs, worn boots. About 5.5 heads tall."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. From above it reads as a human, not a dwarf; team blue almost gone"
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T22:45:05.956Z",
+          "author": "claude",
+          "note": "Option D, bare head: hair knot, mail, one iron shoulder; the pictures of v001 split in two files, sheet and in game, nothing redrawn (T150)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1786864,
+              "sha256": "0b9bf19fb437b3317fbaabe6be94a742a5f8102d616f1f6c729249c885032b26"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2862491,
+              "sha256": "f056392337138d763877c1c02ec309abd84c7c7aee5cf20ccdc628770ab00495"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Bare head\". No hat, no helmet: greying brown hair pulled back in a short knot, temples shaved. Rust-stained mail shirt to mid-thigh over a padded jacket, leather belt, one simple iron shoulder plate on the axe side, leather bracers, wrapped lower legs, worn boots. About 5.5 heads tall.",
+            "split": "sheet-and-battle.png of v001"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. From above it reads as a human, not a dwarf; team blue almost gone"
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-e": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:27:10.973Z",
+          "author": "codex",
+          "note": "Option E, sheepskin hat of C: leather coat, mail sleeves; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4258202,
+              "sha256": "7201ff46469a14f57d0fa596167c8d951e290b8efbf307e182e1af264defc625"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Sheepskin hat\". The round dark sheepskin hat of image 2, small, matted, pulled low over the brow, face still visible. Short fur collar, long hard leather coat split for walking, mail only on the arms, wide belt, wool leg wraps. No plate armour. About 5.5 heads tall."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Best dwarf silhouette; team blue still weak in battle; torn edges need simplifying for 3D"
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T22:45:06.059Z",
+          "author": "claude",
+          "note": "Option E, sheepskin hat of C: leather coat, mail sleeves; the pictures of v001 split in two files, sheet and in game, nothing redrawn (T150)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1232795,
+              "sha256": "f68414182d21cbd8b9580ec37f70967b6df481c0232f9aa2b408057b934c5c47"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3005431,
+              "sha256": "1d3442629ab57bab554da59099807d4bf773e269c7b81ea9e0c557c6c7649e31"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Sheepskin hat\". The round dark sheepskin hat of image 2, small, matted, pulled low over the brow, face still visible. Short fur collar, long hard leather coat split for walking, mail only on the arms, wide belt, wool leg wraps. No plate armour. About 5.5 heads tall.",
+            "split": "sheet-and-battle.png of v001"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Best dwarf silhouette; team blue still weak in battle; torn edges need simplifying for 3D"
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-f": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:27:11.590Z",
+          "author": "codex",
+          "note": "Option F, old soldier: bald, leather breastplate, torn blue scarf; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4863237,
+              "sha256": "bcdb197943394412f69adabeb7dfff71f6ae1ec4320de3173cb71e8d63dcb83d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Old soldier\". Bald, bare head, scarred scalp, thick dark grey-brown beard. The leanest and tallest: about 6 heads tall, long arms, ropey muscle. Dark boiled leather breastplate over mail, dented iron forearm guards, blue cloth wound around neck and one shoulder like a scarf with a torn tail down the back."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Close to 6 heads, reads as a human from above; team blue weak"
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T22:45:06.170Z",
+          "author": "claude",
+          "note": "Option F, old soldier: bald, leather breastplate, torn blue scarf; the pictures of v001 split in two files, sheet and in game, nothing redrawn (T150)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1782843,
+              "sha256": "624f7124babaa33c15fb42dd094429e222005ea055712224fbb54cd60dfcd813"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3054452,
+              "sha256": "cad32268a0d23329af7f5c7aee8ec2e1791306002b9144a98df999bc38d5e823"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a1 v001",
+              "option-c v001",
+              "War for Westeros Steam screenshot (mood)"
+            ],
+            "prompt": "Use your built-in image generation tool to make TWO images, one after the other. Do not draw with code and do not use an API key. If image generation or the references are unavailable, stop and say so. Retry each image once at most if a rule is badly broken. Save them as sheet.png and battle.png in the current directory, do nothing else, and end with one line on what is wrong, if anything. References: image 1 = the role, scutum shield with black anvil and axe type; its body is too squat and toy-like, do NOT keep its proportions, huge beard or clean surfaces. Image 2 = the beard to use (natural, wild, chest length, not wider than the neck and collar) and the sheepskin hat where asked. Image 3 = mood of a grown-up war RTS: natural bodies, leaning stances, hard low sun and long shadows, mud, dull colours with small faction colour accents. CHARACTER, both images: a starting infantry dwarf, a poor mountain soldier in used war gear. An original character. He must look like a real, dangerous man of 45 filmed for a grim war film, only shorter: natural head size, natural hands and feet, real neck, visible waist, legs clearly longer than in image 1, strong but not round. Hard tired eyes, broken nose, scars, dirt. Nothing cute, round, inflated, glossy or neat. Colours: soot, dark iron, dark brown leather, raw undyed wool; team colour is a dull dark slate blue, only on a torn wool shoulder cloth and on the chipped shield paint. Steel is dark and stained, not bright. Clothing hangs heavy and wet, with torn edges. Few big clear shapes, no small ornaments, no filigree. Axe: plain broad single-bladed war axe, notched edge. Shield: battered scutum, dented iron rim, faded black anvil fully visible, no boss. IMAGE 1, sheet.png: landscape, three full-body views of the same dwarf side by side, plain pure white background, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Not a stiff pose: guard stance, weight on the front leg, knees bent, shield arm forward, axe low and ready, chin down. Soft light from one side so the forms have real shadow, no shadow on the background. IMAGE 2, battle.png: landscape in-game view of a real-time strategy game, camera pitched 38 degrees down as in image 3, no interface, no text, no health bars: a loose squad of about ten of these exact dwarves charging and fighting a few skeleton warriors on muddy trampled ground, natural varied fighting poses, low hard sun, long shadows, dust. Each dwarf about one eighth of the image height. At that size read them by silhouette, not by small detail. THIS OPTION: \"Old soldier\". Bald, bare head, scarred scalp, thick dark grey-brown beard. The leanest and tallest: about 6 heads tall, long arms, ropey muscle. Dark boiled leather breastplate over mail, dented iron forearm guards, blue cloth wound around neck and one shoulder like a scarf with a torn tail down the back.",
+            "split": "sheet-and-battle.png of v001"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "For choosing only. Close to 6 heads, reads as a human from above; team blue weak"
+          },
+          "sources": [
+            "concept/option-a1@v001",
+            "concept/option-c@v001"
+          ]
+        }
+      ]
+    },
+    "concept/option-e1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-23T22:41:50.986Z",
+          "author": "codex",
+          "note": "Option E with the owner's three changes: wider and shorter legs, clearer team blue, simpler shapes; larger axe; three views and a battle scene (T145)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet-and-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4134392,
+              "sha256": "7124d288c6a25e2a0744bd2a2c6d8e46527890bb01a7d0ad5000f824848e56ae"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e v001",
+              "War for Westeros Steam screenshot (camera and mood)"
+            ],
+            "prompt": "Make ONE image and save it as sheet.png in the current directory: an edit of the attached concept sheet. Keep the same dwarf: same face, beard, dark sheepskin hat, fur collar, leather coat, mail sleeves, wide belt, leg wraps, notched broad axe, battered scutum with the full black anvil, same guard stance, same three views (front at eye level; front from above, camera pitched 38 degrees down; back from above, same pitch), landscape, plain pure white background, no text. Keep it grim, realistic, like a war film: not cute, not round, not clean, natural head and hands. Change only: 1. BODY: clearly a dwarf from any angle. Legs about 15 percent shorter, shoulders, chest, neck and forearms about 15 percent wider and heavier; about 5 heads tall. Dense and powerful, not fat, not squashed. 2. TEAM BLUE: a clearer medium blue (#2F62B0), worn but easy to see from far away: the wool cloth covers BOTH shoulders and the whole upper back as one solid piece, and the shield paint is mostly intact, with chips only near the rim. No other blue. 3. SIMPLER SHAPES for a 3D model: remove the small tears, loose threads, fringes and dangling strips. Cloth and coat are thick, whole pieces with a plain worn hem and few big folds. Coat split in two large front panels and one back panel. Leg wraps are 4 or 5 wide bands. Hat is one compact mass of short dark wool. Beard has a clear solid outline. Keep dirt, scratches and stains as surface wear only. | Make ONE image and save it as sheet.png in the current directory: the attached concept sheet with everything unchanged except the AXE, in all three views: same worn single-bladed design, but the blade 50 percent larger (blade edge about as long as his forearm from elbow to wrist) with a slightly thicker haft, held in the same hand. Also remove any shadow on the white background. Same layout, same dwarf, same colours. | Make ONE landscape image and save it as battle.png in the current directory: an in-game view of a grim, realistic medieval-fantasy war RTS, camera pitched 38 degrees down like the second attached image (use it only for camera, scale and mood). No interface, no text, no health bars. Ten of the exact dwarf soldiers of the first attached image fight six skeleton warriors on muddy trampled ground. Exact scale: a dwarf standing is 1.40 m tall, a skeleton 1.70 m, so a skeleton is only about one head taller, with normal human proportions and hunched. Dwarves keep the body of the first image: about 5 heads tall, visible legs, heads natural, broad but NOT squashed, NOT crouching low, NOT round. The axe is a one-handed axe: the blade is the size of the dwarf's head, never bigger. Dark sheepskin hats, dull medium blue cloth on both shoulders and upper back, blue scutum with black anvil, long brown leather coats. Varied upright fighting poses: striking, blocking, advancing in step, one falling skeleton; several dwarves seen from behind and some from the front. Low hard sun, long shadows, light dust, dark dull ground, the blue still easy to spot. Each dwarf about one eighth of the image height. Film realism, not cartoonish."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Reads as a dwarf from the game angle and the blue shows from behind. View angles approximate; the axe on the sheet is slightly larger than in the master front"
+          },
+          "sources": [
+            "concept/option-e@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-23T22:49:50.737Z",
+          "author": "codex",
+          "note": "Rougher and more realistic, between option E and v001; three views, axe and shield apart (front and back), battle scene (T145)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet-gear-battle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6305393,
+              "sha256": "00710408c722da127a92243c4c962476e22ea4962dc8cbf6b4b46020be7c17ca"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e1 v001",
+              "option-e v001"
+            ],
+            "prompt": "Make ONE image and save it as sheet.png in the current directory: a landscape concept sheet with three views of one dwarf (front at eye level; front from above, camera pitched 38 degrees down; back from above, same pitch), plain pure white background, no shadow, no text, same guard stance as both references. Reference 1 gives the BODY and DESIGN: keep its proportions, width, leg length, face, hat shape, the cloth covering both shoulders and upper back, coat cut, belt, scutum with full black anvil. Reference 2 gives the SURFACE and MOOD: this is the realism wanted, a filthy, wet, used war coat, matted wool, rusty mail, hard film realism. Result: about two thirds of the way from reference 1 towards reference 2 in wear and realism. Reference 1 looks too clean, soft and padded. So: cloth thinner, heavier and hanging, with uneven frayed hems and a few real tears; coat of cracked, creased, mud-stained leather that hangs straight and does not puff out like a bell; shoulder cloth faded, stained, greyed blue (#3A5E94 at its cleanest), with sharp irregular folds, not smooth rolls; fur collar thin, matted and dirty; mail as fine small dark rusty rings, not thick knitted loops; leg wraps uneven and muddy; shield paint chipped and scratched with the wood showing in places, rim dented; beard and hair unkempt. Avoid only thin loose threads and long dangling strips. Blue must still be easy to spot from above and behind. Axe: one-handed, blade edge about as long as his head, dark notched steel. Natural head, hands and feet. Not cute, not plush, not a toy. | Make ONE landscape image and save it as gear.png in the current directory: the weapons of the dwarf in the attached sheet as separate objects, no person, no hands, on a plain pure white background, no shadow, no text. Three objects side by side, not touching, same scale, each seen perfectly straight on, orthographic: 1) the axe standing upright, blade flat to the viewer, a one-handed axe with a wooden haft about four times as long as the iron socket, dark notched single blade, whole haft visible; 2) the scutum from the FRONT: tall rounded rectangle, faded chipped greyed-blue planks, full black anvil in the centre, dented riveted iron rim, no boss; 3) the same scutum from the BACK: bare curved wooden planks, two iron cross bars, one wide leather forearm strap near the middle and one leather hand grip beside it, placed so that a left forearm lies horizontally across the centre. Shield height about 1.6 times the axe length. Same worn, dirty film realism as the reference. | Make ONE landscape image and save it as battle.png in the current directory. Image 2 is the wanted picture: keep its camera, ground, light, layout, poses, scale and number of figures. Change only the dwarves' look so they match image 1: rougher and dirtier, torn faded greyed-blue shoulder cloth with ragged hem, cracked muddy leather coat hanging straight, thin matted fur collar, chipped scratched shields, dark rusty mail. Shields are always strapped to the left FOREARM, never held by the rim. Axe blades no bigger than a dwarf's head. The blue stays easy to spot. No interface, no text. Hard film realism, dwarves belong to the muddy ground. | Make ONE landscape image and save it as battle.png in the current directory: the attached game view (image 1) with everything unchanged except the team colour. The dwarves' shoulder and back cloth and the shield paint are now too grey. Make them a worn but clearly saturated medium blue (#2F5FA8), like the cloth in image 2, on every dwarf, front and back, so the team is spotted at a glance. Keep the ragged hem, dirt, coats, poses, ground, light and skeletons. No interface, no text."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Worn war gear, same body, blue easy to spot. The axe on the three views is larger than the separate one, which is the size to use"
+          },
+          "sources": [
+            "concept/option-e@v001"
+          ]
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-23T23:00:53.079Z",
+          "author": "claude",
+          "note": "Rougher and more realistic, between option E and v001; the pictures of v002 split in separate files, nothing redrawn (T150)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1216105,
+              "sha256": "a83cb4ec092ebc41e50632e675cb3a777ee1d609950130f8baafba2c914767e2"
+            },
+            {
+              "name": "gear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2564996,
+              "sha256": "3f5027df246406bd775bac5e445ea60ca64b7099664435c33cffc4e478cba459"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2487144,
+              "sha256": "7e06edda9fdd1ecab08ace9d01ff779101d7a02353919262a7ac6406bc633dcd"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-e1 v001",
+              "option-e v001"
+            ],
+            "prompt": "Make ONE image and save it as sheet.png in the current directory: a landscape concept sheet with three views of one dwarf (front at eye level; front from above, camera pitched 38 degrees down; back from above, same pitch), plain pure white background, no shadow, no text, same guard stance as both references. Reference 1 gives the BODY and DESIGN: keep its proportions, width, leg length, face, hat shape, the cloth covering both shoulders and upper back, coat cut, belt, scutum with full black anvil. Reference 2 gives the SURFACE and MOOD: this is the realism wanted, a filthy, wet, used war coat, matted wool, rusty mail, hard film realism. Result: about two thirds of the way from reference 1 towards reference 2 in wear and realism. Reference 1 looks too clean, soft and padded. So: cloth thinner, heavier and hanging, with uneven frayed hems and a few real tears; coat of cracked, creased, mud-stained leather that hangs straight and does not puff out like a bell; shoulder cloth faded, stained, greyed blue (#3A5E94 at its cleanest), with sharp irregular folds, not smooth rolls; fur collar thin, matted and dirty; mail as fine small dark rusty rings, not thick knitted loops; leg wraps uneven and muddy; shield paint chipped and scratched with the wood showing in places, rim dented; beard and hair unkempt. Avoid only thin loose threads and long dangling strips. Blue must still be easy to spot from above and behind. Axe: one-handed, blade edge about as long as his head, dark notched steel. Natural head, hands and feet. Not cute, not plush, not a toy. | Make ONE landscape image and save it as gear.png in the current directory: the weapons of the dwarf in the attached sheet as separate objects, no person, no hands, on a plain pure white background, no shadow, no text. Three objects side by side, not touching, same scale, each seen perfectly straight on, orthographic: 1) the axe standing upright, blade flat to the viewer, a one-handed axe with a wooden haft about four times as long as the iron socket, dark notched single blade, whole haft visible; 2) the scutum from the FRONT: tall rounded rectangle, faded chipped greyed-blue planks, full black anvil in the centre, dented riveted iron rim, no boss; 3) the same scutum from the BACK: bare curved wooden planks, two iron cross bars, one wide leather forearm strap near the middle and one leather hand grip beside it, placed so that a left forearm lies horizontally across the centre. Shield height about 1.6 times the axe length. Same worn, dirty film realism as the reference. | Make ONE landscape image and save it as battle.png in the current directory. Image 2 is the wanted picture: keep its camera, ground, light, layout, poses, scale and number of figures. Change only the dwarves' look so they match image 1: rougher and dirtier, torn faded greyed-blue shoulder cloth with ragged hem, cracked muddy leather coat hanging straight, thin matted fur collar, chipped scratched shields, dark rusty mail. Shields are always strapped to the left FOREARM, never held by the rim. Axe blades no bigger than a dwarf's head. The blue stays easy to spot. No interface, no text. Hard film realism, dwarves belong to the muddy ground. | Make ONE landscape image and save it as battle.png in the current directory: the attached game view (image 1) with everything unchanged except the team colour. The dwarves' shoulder and back cloth and the shield paint are now too grey. Make them a worn but clearly saturated medium blue (#2F5FA8), like the cloth in image 2, on every dwarf, front and back, so the team is spotted at a glance. Keep the ragged hem, dirt, coats, poses, ground, light and skeletons. No interface, no text.",
+            "split": "sheet-gear-battle.png of v002"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Worn war gear, same body, blue easy to spot. The axe on the three views is larger than the separate one, which is the size to use"
+          },
+          "sources": [
+            "concept/option-e@v001"
+          ]
+        }
+      ]
+    },
+    "views/helmet-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:11:01.809Z",
+          "author": "claude",
+          "note": "Tier-2 helmet from four sides (T160); the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2094966,
+              "sha256": "d59a3c5b046fb4a4e386b94f5798cdd81f5da94d59f885169a7187583481237f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2301683,
+              "sha256": "63116d8f686a28631edb60d8a1f68db70ec7cf576a8b87530af9cb30cb709222"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2265046,
+              "sha256": "6611a6e0725d45968a2da3274aa1e6e42be19dac34ca15224ef02b1b63eba12b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2297649,
+              "sha256": "72148897b76237653d6f06e729a8e0a2eef2c5dc9924b7503ed5f48c927716c0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "helmet-t2 v002",
+              "views/helmet v002"
+            ],
+            "prompt": "Save left.png. The iron-domed fleece hat of reference 1 (its front) seen exactly from its LEFT SIDE; the front of the hat points to the LEFT edge of the image. Strict side profile, not three-quarter. The dome is a little longer front to back than it is wide. One riveted brass band runs around the base of the dome; one band runs vertically up the middle of the side to the crown; the front-to-back band is seen edge-on along the dome outline. The nose guard is seen edge-on: a thin iron strip hanging down at the far LEFT, just in front of the fleece, ending slightly below the brim. The fleece brim has the side shape of reference 2. Same iron, brass, rivets, fleece, colours, light, dome height and brim thickness as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text. | Save back.png. The iron-domed fleece hat of reference 1 (its front) seen exactly from BEHIND. Same width and outline, same brass bands and rivets: one around the base, one vertical in the middle, two along the dome outline. NO nose guard at the back: the fleece is unbroken from side to side, shaped as in reference 2, underside not visible. Same iron, brass, rivets, fleece, colours, light, dome height and brim thickness as reference 1. Alone, empty, no head. Camera at hat height, orthographic look, symmetrical light. Plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048, crown at one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same dome, bands and brim; the base band sits a little lower on the sides"
+          },
+          "sources": [
+            "concept/helmet-t2@v002"
+          ]
+        }
+      ]
+    },
+    "views/axe-t2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:11:01.994Z",
+          "author": "claude",
+          "note": "Tier-2 axe from four sides (T160); back mirrored, edges composed from the front",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 691615,
+              "sha256": "3ba6931d1ae792ab79640180d6606d213f400ee7bc749888b315522ffb704285"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 398502,
+              "sha256": "15924bb24f040666db9428081f00531fb8d33ad10c01aec9d7766f648c3a6b28"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 692770,
+              "sha256": "856783ae9b08c13e097636d731c6e316de455aad7b1ee814db035ec4e250e101"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 395811,
+              "sha256": "8d3d2ab8486ce085abee730d1dea73188cf77da1ceaa7de5f57d61730c8844c4"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "axe-t2 v002 front",
+            "settings": "back is the front mirrored; left shows the hammer face, right the cutting edge. The image generator refused the axe"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict edge-on views, one height; blade and hammer thickness are our guess"
+          },
+          "sources": [
+            "concept/axe-t2@v002"
+          ]
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-23T23:26:37.435Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "concept": {
+      "done": "2026-12-23T23:26:37.482Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "gear": {
+      "done": "2026-12-23T23:55:04.849Z",
+      "by": "owner",
+      "concept": "v005"
+    },
+    "views": {
+      "done": "2026-12-23T23:55:23.190Z",
+      "by": "owner",
+      "concept": "v005"
     }
   }
 }

@@ -1,20 +1,24 @@
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { api } from '../api.js';
+import { raceStyleLink } from '../components/race-style.js';
+import { standardWarning } from '../components/unit-standard.js';
 import {
-  approve, catalogUnit, deleteArt, frameButtons, loadArt, mediaUrl, primaryFile, requestVersion, stages, upload, versionMedia,
+  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, loadArt, loadSteps, markStep, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  upload, versionMedia,
 } from '../art-data.js';
+import { sectionToggle, stepChecklist } from '../components/art-steps.js';
+import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
-const shown = new Map();
-const openHistory = new Set();
+const shown = new Map(); // card key -> id of the version picked in its dropdown
+const open = new Set(); // the large sections start closed (T155)
 let art;
+let steps = null; // progress in the art steps
 let wbc2 = null; // { url, code, name } of the matching WBC2 unit portrait
 const page = el('div');
 
-// Ask before deleting; the server moves the files to its trash.
 function confirmDelete(message, task, errorBox) {
-  if (!window.confirm(message + ' The files go to the trash folder.')) return;
-  void act(task, errorBox);
+  if (confirmTrash(message)) void act(task, errorBox);
 }
 
 function status(message) {
@@ -24,37 +28,89 @@ function status(message) {
 async function act(task, errorBox) {
   try {
     art = await task();
+    steps = await loadSteps(art);
     draw();
   } catch (error) {
     errorBox.replaceChildren(status(error.message));
   }
 }
 
-// The newest version when it still waits next to an approved one, or null.
-// A version its author already rejected is not put forward.
-function waitingVersion(slot) {
-  const latest = slot?.versions.at(-1);
-  return slot?.approved && latest && latest.id !== slot.approved && latest.verdict?.result !== 'hard_fail' ? latest : null;
+const emptySlot = { approved: null, status: 'missing', requests: [], versions: [] };
+// Slots that are another tier (axe-t2) or a Tripo take (attack-tripo) of an
+// item belong to that item's card (T147). Other names, like attack-leap, are
+// items of their own.
+const variantPattern = /^(.+)-(t\d+|tripo)$/;
+const failed = version => version.verdict?.result === 'hard_fail';
+
+// Every proposal for the whole unit is the concept: one card (T150).
+const conceptKey = 'concept/character';
+const modelKey = 'model/assembled';
+const optionPattern = /^concept\/(option-[a-z0-9]+)$/;
+const wholeUnit = key => key === conceptKey || optionPattern.test(key);
+
+// The slots a card holds besides its own: { key, prefix, group, title }.
+function memberSlots(key) {
+  const slots = Object.keys(art.slots);
+  const variants = slots.filter(other => variantPattern.exec(other)?.[1] === key)
+    .sort((a, b) => a.endsWith('-tripo') - b.endsWith('-tripo') || a.localeCompare(b, 'en', { numeric: true }))
+    .map(other => {
+      const suffix = variantPattern.exec(other)[2];
+      const group = suffix === 'tripo' ? 'Tripo take' : 'Tier ' + suffix.slice(1);
+      return { key: other, prefix: suffix + '-', group, title: group + ' · ' };
+    });
+  if (key === conceptKey) {
+    return [...variants, ...slots.filter(other => optionPattern.test(other)).map(other => {
+      const name = other.split('/')[1];
+      return { key: other, prefix: name + '-', group: '', title: 'Option ' + name.slice(7).toUpperCase() + ' · ' };
+    })];
+  }
+  // The T-pose is what the views are made from, not a concept (T150).
+  if (key === 'views/body' && art.slots['concept/body']) {
+    const alone = !art.slots[key]?.versions.length;
+    variants.push({ key: 'concept/body', prefix: alone ? '' : 'pose-', group: alone ? '' : 'T-pose', title: alone ? '' : 'T-pose · ' });
+  }
+  return variants;
 }
 
-function versionLabel(slot, version) {
+// { key, slot, entries } per item of a stage. Entries are its versions, tier 1
+// first and newest first inside a tier, each with the slot it lives in. The
+// concept has no tiers: the character, made from the chosen option, comes before
+// the options; newest first in both.
+function cardFor(key) {
+  const members = memberSlots(key);
+  const own = members.some(member => /^Tier/.test(member.group)) ? 'Tier 1' : members.some(member => member.group) ? 'Main' : '';
+  const entries = [{ key, prefix: '', group: own, title: '' }, ...members].flatMap(member => {
+    const slot = art.slots[member.key] ?? emptySlot;
+    return [...slot.versions].reverse().map(version => ({
+      key: member.key, slot, version, group: member.group, id: member.prefix + version.id, title: member.title + version.id,
+      latest: version === slot.versions.at(-1),
+    }));
+  });
+  if (key === conceptKey) {
+    entries.sort((a, b) => (b.key === key) - (a.key === key) || b.version.created.localeCompare(a.version.created));
+    entries.forEach((entry, index) => { entry.review = entry.latest && index > 0; });
+  }
+  return { key, slot: art.slots[key] ?? emptySlot, entries };
+}
+
+// The version a card opens on: the newest one that did not fail its own check.
+// Among concepts the approved one leads, because the others are alternatives.
+function leadEntry(card) {
+  return (card.key === conceptKey ? card.entries.find(isApproved) : null)
+    ?? card.entries.find(entry => !failed(entry.version)) ?? card.entries[0] ?? null;
+}
+
+const currentEntry = card => card.entries.find(entry => entry.id === shown.get(card.key)) ?? leadEntry(card);
+
+const isApproved = entry => entry.version.id === entry.slot.approved;
+
+function entryLabel(entry) {
   const tags = [];
-  if (version.id === slot.approved) tags.push('Approved');
-  if (version === slot.versions.at(-1) && version.id !== slot.approved) tags.push('Latest');
-  if (!tags.length) tags.push('Older');
-  return version.id + ' · ' + tags.join(' · ');
-}
-
-function details(version) {
-  const parts = [new Date(version.created).toLocaleString(), version.author];
-  if (version.basedOn) parts.push('from ' + version.basedOn);
-  return el('div', { class: 'art-details' },
-    el('small', {}, parts.filter(Boolean).join(' · ')),
-    version.note ? el('p', {}, version.note) : null,
-    version.verdict ? el('p', { class: 'verdict-' + version.verdict.result },
-      version.verdict.result + (version.verdict.reason ? ': ' + version.verdict.reason : '')) : null,
-    version.tool ? el('small', { class: 'art-tool' }, Object.entries(version.tool)
-      .map(([key, value]) => key + ': ' + (typeof value === 'object' ? JSON.stringify(value) : value)).join(' · ')) : null);
+  if (isApproved(entry)) tags.push('Approved');
+  else if (failed(entry.version)) tags.push('Failed its own check');
+  else if (entry.latest) tags.push(entry.review ? 'In review' : 'Latest');
+  else tags.push('Older');
+  return entry.title + ' · ' + tags.join(' · ');
 }
 
 function fileField(id) {
@@ -86,82 +142,75 @@ function uploadForm(key, slot, version, errorBox) {
   return form;
 }
 
-function requestForm(key, version, errorBox) {
-  const id = 'request-' + key.replace('/', '-');
-  const form = el('form', { 'aria-label': 'Request a new version of ' + key, class: 'art-request', hidden: '' },
-    el('label', { for: id }, 'What should change?'), el('textarea', { id, required: '', rows: '3' }),
-    el('button', { type: 'submit' }, 'Send request'));
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    void act(() => requestVersion(art, key, form.querySelector('textarea').value, version?.id), errorBox);
-  });
-  return form;
+function approveButton(entry, errorBox, options) {
+  return isApproved(entry) || failed(entry.version) ? null
+    : button('Approve ' + entry.title, () => act(() => approve(art, entry.key, entry.version.id), errorBox), options);
 }
 
-function historyList(key, slot, errorBox) {
-  const items = [...slot.versions].reverse().map(version => {
-    const file = primaryFile(version, key.split('/')[0]);
-    const thumb = file?.kind === 'image'
-      ? el('img', { class: 'art-thumb', src: mediaUrl(art, key, version.id, file.name), alt: '', loading: 'lazy' }) : null;
-    const canApprove = version.id !== slot.approved && version.verdict?.result !== 'hard_fail';
-    return el('li', {}, thumb, el('div', {},
-      el('strong', {}, versionLabel(slot, version)), details(version),
-      el('div', { class: 'actions' },
-        button('Show ' + version.id, () => { shown.set(key, version.id); draw(); }, { class: 'quiet' }),
-        canApprove ? button('Approve ' + version.id, () => act(() => approve(art, key, version.id), errorBox), { class: 'quiet' }) : null,
-        button('Delete ' + version.id, () => confirmDelete('Delete ' + key + ' ' + version.id + '?',
-          () => deleteArt(art, key, version.id), errorBox), { class: 'quiet danger' }))));
-  });
-  return el('ul', { class: 'art-history', 'aria-label': 'Versions of ' + key }, items);
+// Lists every version of the card; tiers become groups.
+function versionPicker(card, current, show) {
+  const id = 'version-' + card.key.replace('/', '-');
+  const groups = [...new Set(card.entries.map(entry => entry.group))];
+  const options = group => card.entries.filter(entry => entry.group === group)
+    .map(entry => el('option', { value: entry.id }, entryLabel(entry)));
+  const select = el('select', { id }, groups.length > 1
+    ? groups.map(group => el('optgroup', { label: group }, options(group))) : options(groups[0]));
+  select.value = current.id;
+  select.addEventListener('change', () => show(select.value));
+  return el('div', { class: 'art-picker' }, el('label', { for: id }, 'Version'), select);
 }
 
-function slotCard(key, slot) {
-  const name = key.split('/')[1];
-  const latest = slot.versions.at(-1);
-  const version = slot.versions.find(entry => entry.id === shown.get(key)) ??
-    slot.versions.find(entry => entry.id === slot.approved) ?? latest;
+// What the card says about the versions it is not showing.
+function otherVersion(card, entry) {
+  if (card.key === conceptKey && isApproved(entry)) {
+    const newer = card.entries.slice(0, card.entries.indexOf(entry)).find(other => !failed(other.version));
+    return newer ? 'Newer: ' + newer.title : '';
+  }
+  const approved = isApproved(entry) ? null : card.entries.find(other => isApproved(other) && (other.key === entry.key || card.key === conceptKey));
+  return approved ? 'Approved: ' + approved.title : '';
+}
+
+function itemCard(cardKey) {
+  const card = cardFor(cardKey);
+  const name = cardKey === conceptKey ? 'Concept' : cardKey.split('/')[1];
+  const entry = currentEntry(card);
+  // Status, requests and uploads are about the slot of the version on screen.
+  const { key, slot } = entry ?? card;
+  const version = entry?.version;
   const errorBox = el('div');
-  // Both versions show until the owner decides; History can still show one alone.
-  const showsApproved = version && version.id === slot.approved;
-  const waiting = showsApproved ? waitingVersion(slot) : null;
-  const rejected = showsApproved && !waiting && latest.id !== slot.approved
-    ? el('p', { class: 'art-waiting' }, latest.id + ' failed its own check and is only in History.') : null;
-  // Requests and uploads are about the newest version on screen.
-  const current = waiting ?? version;
-  const figure = (entry, state) => el('figure', { 'aria-label': state + ' ' + entry.id },
-    el('h4', { class: 'art-version' }, versionLabel(slot, entry)),
-    versionMedia(art, key, entry, name + ' ' + entry.id), details(entry),
-    entry === waiting ? el('p', { class: 'art-waiting' }, entry.id + ' is waiting for review. ',
-      button('Approve ' + entry.id, () => act(() => approve(art, key, entry.id), errorBox))) : null);
-  const approveShown = version && version.id !== slot.approved && version.verdict?.result !== 'hard_fail'
-    ? button('Approve ' + version.id, () => act(() => approve(art, key, version.id), errorBox)) : null;
-  const request = requestForm(key, current, errorBox);
-  const history = openHistory.has(key) ? historyList(key, slot, errorBox) : null;
-  const requests = slot.requests.length ? el('ul', { class: 'art-requests', 'aria-label': 'Requests for ' + key },
-    slot.requests.map(entry => el('li', {}, entry.note + ' · ' + (entry.closedBy ? 'done in ' + entry.closedBy : 'open')))) : null;
-  return el('article', { class: waiting ? 'art-slot art-slot-review' : 'art-slot', 'aria-label': key },
+  let node;
+  // Redraws this card only, so videos and 3D views in other cards keep running.
+  const show = id => {
+    shown.set(cardKey, id);
+    const next = itemCard(cardKey);
+    node.replaceWith(next);
+    next.querySelector('.art-picker select')?.focus();
+  };
+  const request = requestForm(key, note => act(() => requestVersion(art, key, note, version?.id), errorBox));
+  node = el('article', { class: 'art-slot' + (hasInGame(cardKey) ? ' art-slot-wide' : ''), 'aria-label': cardKey, tabindex: '-1' },
     el('div', { class: 'section-heading' }, el('h3', {}, name),
       el('span', { class: 'status-badge art-status-' + slot.status }, 'Status: ' + slot.status)),
-    waiting ? el('div', { class: 'art-review-pair' }, figure(version, 'Approved'), figure(waiting, 'Waiting for review'))
-      : version ? [el('h4', { class: 'art-version' }, versionLabel(slot, version)),
-      versionMedia(art, key, version, name + ' ' + version.id), details(version)] : empty('No versions yet.'),
-    rejected, requests,
-    el('div', { class: 'actions' },
-      approveShown,
-      button('History (' + slot.versions.length + ')', () => {
-        if (openHistory.has(key)) openHistory.delete(key); else openHistory.add(key);
-        draw();
-      }, { class: 'quiet', 'aria-expanded': String(openHistory.has(key)) }),
-      button('Compare', () => compare(key, slot), { class: 'quiet', ...(slot.versions.length < 2 && !wbc2 ? { disabled: '' } : {}) }),
+    !entry ? empty('Not made yet.') : [
+      card.entries.length > 1 ? versionPicker(card, entry, show) : el('h4', { class: 'art-version' }, entryLabel(entry)),
+      versionMedia(art, key, version, name + ' ' + entry.title), versionSummary(version),
+      otherVersion(card, entry) ? el('p', { class: 'art-approved' }, otherVersion(card, entry)) : null],
+    openRequests(key, slot),
+    entry ? el('div', { class: 'actions' },
+      approveButton(entry, errorBox),
+      detailsButton(art, key, slot, version),
+      el('a', { class: 'art-link-button', href: treeUrl(art, key + '@' + version.id) }, 'Genealogy (' + card.entries.length + ')'),
+      button('Compare', () => compare(card, entry), { class: 'quiet', ...(card.entries.length < 2 && !wbc2 ? { disabled: '' } : {}) }),
       button('Request new version', () => {
         request.hidden = !request.hidden;
         if (!request.hidden) request.querySelector('textarea').focus();
-      }, { class: 'quiet' }),
-      button('Delete slot', () => confirmDelete('Delete the slot ' + key + ' and its ' + slot.versions.length + ' version(s)?',
-        () => deleteArt(art, key), errorBox), { class: 'quiet danger' })),
-    request, history,
-    el('details', { class: 'art-upload-box' }, el('summary', {}, 'Upload a new version'), uploadForm(key, slot, current, errorBox)),
+      }, { class: 'quiet' })) : null,
+    entry ? request : null,
+    el('details', { class: 'art-upload-box' }, el('summary', {}, entry ? 'Upload or delete' : 'Upload the first version'),
+      uploadForm(key, slot, version, errorBox),
+      entry ? button('Delete slot', () => confirmDelete('Delete the slot ' + key + ' and its ' + slot.versions.length + ' version(s)?',
+        () => deleteArt(art, key), errorBox), { class: 'quiet danger' }) : null),
     errorBox);
+  return node;
 }
 
 function addSlotForm(stage, label) {
@@ -183,30 +232,32 @@ function addSlotForm(stage, label) {
   return form;
 }
 
-// Compare two versions of a slot, or a version with the WBC2 original portrait.
-function compare(key, slot, start = {}) {
-  const original = wbc2 && { id: 'WBC2', files: [{ name: 'wbc2', kind: 'image' }], original: true };
-  const choices = [...(original ? [original] : []), ...slot.versions];
-  const ids = choices.map(version => version.id);
-  const latest = slot.versions.at(-1)?.id;
-  let left = start.left ?? (slot.versions.length < 2 ? ids[0] : slot.approved && slot.approved !== latest ? slot.approved : slot.versions.at(-2).id);
-  let right = start.right ?? latest;
+// Compare two versions of a card (any tier), or a version with the WBC2 original portrait.
+function compare(card, current, withOriginal = false) {
+  const original = wbc2 && { id: 'WBC2', title: 'WBC2', original: true, version: { files: [{ name: 'wbc2', kind: 'image' }] } };
+  const choices = [...(original ? [original] : []), ...card.entries];
+  // Against the approved version of the same tier, else the one before it, else anything there is.
+  const others = card.entries.filter(entry => entry !== current);
+  const siblings = others.filter(entry => entry.key === current.key);
+  let left = (withOriginal ? original : siblings.find(isApproved) ?? siblings[0] ?? original ?? others[0]).id;
+  let right = current.id;
   let mode = 'side';
-  const dialog = el('dialog', { class: 'art-compare', 'aria-label': 'Compare ' + key });
+  const dialog = el('dialog', { class: 'art-compare', 'aria-label': 'Compare ' + card.key });
   const picker = (label, value, change) => {
     const id = 'compare-' + label.toLowerCase();
-    const select = el('select', { id }, ids.map(id => el('option', { value: id }, id === 'WBC2' ? 'WBC2 original' : id)));
+    const select = el('select', { id }, choices.map(choice => el('option', { value: choice.id }, choice.original ? 'WBC2 original' : choice.title)));
     select.value = value;
     select.addEventListener('change', () => change(select.value));
     return el('span', { class: 'edit-field' }, el('label', { for: id }, label), select);
   };
-  const urlFor = (version, file) => version.original ? wbc2.url : mediaUrl(art, key, version.id, file.name);
   const body = el('div', { class: 'compare-body' });
   const draw = () => {
-    const versions = [left, right].map(id => choices.find(version => version.id === id));
-    const files = versions.map(version => primaryFile(version, key.split('/')[0]));
-    const urls = versions.map((version, index) => files[index] && urlFor(version, files[index]));
-    const names = ['Left ' + left, 'Right ' + right];
+    const sides = [left, right].map(id => choices.find(choice => choice.id === id));
+    const stage = card.key.split('/')[0];
+    const files = sides.map(side => primaryFile(side.version, stage));
+    const urls = sides.map((side, index) => files[index]
+      && (side.original ? wbc2.url : mediaUrl(art, side.key, side.version.id, files[index].name)));
+    const names = ['Left ' + sides[0].title, 'Right ' + sides[1].title];
     const kind = files[0]?.kind === files[1]?.kind ? files[0]?.kind : 'mixed';
     if (kind === 'image' && mode === 'wipe') {
       const top = el('img', { src: urls[1], alt: names[1], class: 'wipe-top' });
@@ -218,7 +269,7 @@ function compare(key, slot, start = {}) {
     } else if (kind === 'video') {
       const videos = urls.map((url, index) => el('video', { src: url, muted: '', loop: '', playsinline: '', preload: 'auto', 'aria-label': names[index] }));
       videos.forEach(video => { video.muted = true; });
-      const fps = versions.find(version => !version.original)?.tool?.fps ?? 24;
+      const fps = sides.find(side => !side.original)?.version.tool?.fps ?? 24;
       const steps = videos.map(video => frameButtons(video, fps));
       body.replaceChildren(el('div', { class: 'compare-pair' }, videos.map((video, index) =>
         el('figure', {}, video, el('figcaption', {}, names[index])))),
@@ -228,14 +279,14 @@ function compare(key, slot, start = {}) {
         button('Previous frame', () => steps.forEach(([previous]) => previous.click()), { class: 'quiet' }),
         button('Next frame', () => steps.forEach(([, next]) => next.click()), { class: 'quiet' })));
     } else {
-      body.replaceChildren(el('div', { class: 'compare-pair' }, versions.map((version, index) => version.original
+      body.replaceChildren(el('div', { class: 'compare-pair' }, sides.map((side, index) => side.original
         ? el('figure', {}, el('img', { src: wbc2.url, alt: names[index], class: 'art-original' }),
           el('figcaption', {}, 'WBC2 original · ' + wbc2.name + ' (' + wbc2.code + ')'))
-        : el('figure', {}, versionMedia(art, key, version, names[index]), el('figcaption', {}, versionLabel(slot, version)), details(version)))));
+        : el('figure', {}, versionMedia(art, side.key, side.version, names[index]), el('figcaption', {}, entryLabel(side)), versionSummary(side.version)))));
     }
   };
   dialog.append(
-    el('div', { class: 'section-heading' }, el('h2', {}, 'Compare ' + key),
+    el('div', { class: 'section-heading' }, el('h2', {}, 'Compare ' + card.key),
       button('Close', () => dialog.close(), { class: 'quiet' })),
     el('div', { class: 'actions' },
       picker('Left', left, value => { left = value; draw(); }),
@@ -249,51 +300,117 @@ function compare(key, slot, start = {}) {
   dialog.showModal();
 }
 
-const approvedOf = slot => slot && slot.versions.find(version => version.id === slot.approved);
+// One column of the summary: the lead version of a card, its pictures and the way to the card.
+function summaryColumn(key, name) {
+  const card = cardFor(key);
+  const entry = leadEntry(card);
+  return el('div', { class: 'art-slot', role: 'group', 'aria-label': name }, el('h3', {}, name),
+    entry ? [
+      versionMedia(art, entry.key, entry.version, name + ' ' + entry.title),
+      el('p', { class: 'art-approved' }, entryLabel(entry)),
+      button('Go to the card', () => {
+        toggleSection(key.split('/')[0], true);
+        const target = page.querySelector('article[aria-label="' + key + '"]');
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+      }, { class: 'quiet' })] : empty('Not made yet.'));
+}
 
-// The whole unit at a glance: assembled model, full character concept and the WBC2 original.
+// The unit at a glance: what it was, what we imagine and what we have in 3D.
 function fullUnit() {
-  const figures = [];
-  if (wbc2) {
-    figures.push(el('figure', { class: 'art-full-item' }, el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
-      el('figcaption', {}, 'WBC2 original (' + wbc2.code + ')')));
-  }
-  // Every assembled model slot (assembled, assembled-t2, ...) shows, one per gear tier.
-  const assembled = Object.keys(art.slots).filter(key => /^model\/assembled(-|$)/.test(key)).sort()
-    .map(key => [key, 'Assembled model' + (key === 'model/assembled' ? '' : ' · ' + key.slice('model/assembled-'.length))]);
-  for (const [key, label] of [['concept/character', 'Character concept'], ...assembled]) {
-    const version = approvedOf(art.slots[key]);
-    if (!version) continue;
-    figures.push(el('figure', { class: 'art-full-item' }, versionMedia(art, key, version, label),
-      el('figcaption', {}, label + ' · ' + version.id + ' · Approved')));
-    const waiting = waitingVersion(art.slots[key]);
-    if (waiting) {
-      figures.push(el('figure', { class: 'art-full-item art-full-waiting' },
-        versionMedia(art, key, waiting, label + ' waiting for review'),
-        el('figcaption', {}, label + ' · ' + waiting.id + ' · Waiting for review')));
-    }
-  }
-  const target = ['model/assembled', 'concept/character', 'concept/body'].find(key => approvedOf(art.slots[key]));
+  const target = [modelKey, conceptKey, 'views/body'].find(key => cardFor(key).entries.length);
   return el('section', { class: 'panel art-full', 'aria-label': 'Full unit' },
     el('h2', {}, 'Full unit'),
-    figures.length > (wbc2 ? 1 : 0) ? null
-      : el('p', { class: 'empty' }, 'No assembled model or character concept approved yet. Add a model/assembled or concept/character slot.'),
-    el('div', { class: 'art-full-grid' }, figures),
-    wbc2 && target ? el('div', { class: 'actions' }, button('Compare with WBC2', () =>
-      compare(target, art.slots[target], { left: 'WBC2', right: art.slots[target].approved }))) : null);
+    steps ? el('div', { class: 'actions' },
+      el('span', {}, el('strong', {}, steps.done + ' of ' + steps.total + ' art steps'),
+        steps.next ? ' · Next: ' + steps.steps.find(step => step.id === steps.next).name : ' · All done'),
+      button('See the steps', () => showChecklist(true), { class: 'quiet' })) : null,
+    el('div', { class: 'art-slots art-summary-row' },
+      wbc2 ? el('figure', { class: 'art-slot art-full-item' }, el('h3', {}, 'WBC2 original'),
+        el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
+        el('figcaption', {}, wbc2.name + ' (' + wbc2.code + ')')) : null,
+      summaryColumn(conceptKey, 'Concept'), summaryColumn(modelKey, '3D')),
+    wbc2 && target ? el('div', { class: 'actions' }, button('Compare with WBC2', () => {
+      const card = cardFor(target);
+      compare(card, currentEntry(card), true);
+    })) : null);
+}
+
+const rank = key => (key === conceptKey || key === modelKey ? 0 : key.endsWith('/body') ? 1 : 2);
+const byItem = (a, b) => rank(a) - rank(b) || a.localeCompare(b);
+
+// The items of a stage: the whole unit first, then the body. Views and Model
+// also list the concept items that have nothing there yet, so a missing one is visible.
+function stageItems(stage) {
+  const slots = Object.keys(art.slots);
+  const items = slots.filter(key => key.startsWith(stage + '/') && key !== 'concept/body').map(key => (wholeUnit(key) ? conceptKey : key));
+  if (stage === 'views' || stage === 'model') {
+    items.push(...slots.filter(key => key.startsWith('concept/') && !wholeUnit(key)).map(key => stage + '/' + key.split('/')[1]));
+  }
+  // A tier whose tier-1 item does not exist keeps its own card.
+  const known = new Set(items);
+  const owner = key => { const base = variantPattern.exec(key)?.[1]; return known.has(base) ? base : key; };
+  return [...new Set(items.map(owner))].sort(byItem);
+}
+
+function stageSection([stage, label]) {
+  const keys = stageItems(stage);
+  const expanded = open.has(stage);
+  const id = 'stage-' + stage;
+  const made = keys.filter(key => cardFor(key).entries.length).length;
+  return el('section', { class: 'panel art-stage', 'aria-label': label, 'data-stage': stage },
+    sectionToggle(label, keys.length ? made + (made === 1 ? ' item' : ' items') + (made < keys.length ? ', ' + (keys.length - made) + ' missing' : '') : 'empty',
+      { expanded, toggle: () => toggleFromTitle(stage), controls: id }),
+    // Closed sections are not built, so their pictures and videos do not load.
+    el('div', { id, ...(expanded ? {} : { hidden: '' }) }, expanded ? [
+      keys.length ? el('div', { class: 'art-slots' }, keys.map(itemCard))
+        : empty('No ' + label.toLowerCase() + ' slots yet.'),
+      el('details', { class: 'art-add-wrap', ...(keys.length ? {} : { open: '' }) },
+        el('summary', {}, 'Add a slot'), addSlotForm(stage, label))] : null));
+}
+
+const stepSection = () => stepChecklist(steps, { expanded: open.has('steps'), toggle: () => toggleFromTitle('steps'), setStep });
+
+// The section is redrawn, so the focus goes back to its title.
+function toggleFromTitle(stage) {
+  toggleSection(stage);
+  page.querySelector('[data-stage="' + stage + '"] h2 button').focus();
+}
+
+function toggleSection(stage, expand = !open.has(stage)) {
+  if (expand === open.has(stage)) return;
+  if (expand) open.add(stage);
+  else open.delete(stage);
+  page.querySelector('[data-stage="' + stage + '"]')?.replaceWith(
+    stage === 'steps' ? stepSection() : stageSection(stages.find(([id]) => id === stage)));
+}
+
+function showChecklist(scroll) {
+  toggleSection('steps', true);
+  const target = page.querySelector('#art-steps');
+  target.focus({ preventScroll: true });
+  if (scroll) target.scrollIntoView({ block: 'start' });
+}
+
+// Marks or undoes a step, then redraws only what shows the progress.
+async function setStep(step, done, errorBox) {
+  try {
+    steps = await markStep(art, step, done);
+    page.querySelector('.art-full').replaceWith(fullUnit());
+    page.querySelector('#art-steps').replaceWith(stepSection());
+    showChecklist(false);
+  } catch (error) {
+    errorBox.replaceChildren(status(error.message));
+  }
 }
 
 function draw() {
   const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
-  page.replaceChildren(fullUnit(), ...stages.map(([stage, label]) => {
-    const keys = Object.keys(art.slots).filter(key => key.startsWith(stage + '/')).sort();
-    return el('section', { class: 'panel art-stage', 'aria-label': label },
-      el('h2', {}, label),
-      keys.length ? el('div', { class: 'art-slots' }, keys.map(key => slotCard(key, art.slots[key])))
-        : empty('No ' + label.toLowerCase() + ' slots yet.'),
-      el('details', { class: 'art-add-wrap', ...(keys.length ? {} : { open: '' }) },
-        el('summary', {}, 'Add a slot'), addSlotForm(stage, label)));
-  }));
+  const all = expand => () => [...stages.map(([stage]) => stage), 'steps'].forEach(stage => toggleSection(stage, expand));
+  page.replaceChildren(fullUnit(),
+    el('div', { class: 'actions art-stage-tools' }, button('Open all', all(true), { class: 'quiet' }), button('Close all', all(false), { class: 'quiet' })),
+    ...stages.map(stageSection),
+    steps ? stepSection() : '');
   if (focused) page.querySelector('article[aria-label="' + focused + '"] button')?.focus();
 }
 
@@ -308,8 +425,12 @@ export default async function render({ race, unit }) {
   const catalog = await api('/api/catalog').catch(() => null);
   const entry = catalogUnit(catalog, art);
   wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon, code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
+  steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
+  const warning = await standardWarning(art.race + '/' + art.unit);
+  if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
+    link('Genealogy of this unit', treeUrl(art)), ' ', raceStyleLink(art.race), ' ',
     entry ? link('Unit page', '/races/' + art.race + '/units/' + entry.id) : null, ' ',
     button('Delete this unit art', () => {
       if (!window.confirm('Delete all art of ' + art.name + '? The files go to the trash folder.')) return;
