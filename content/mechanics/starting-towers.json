@@ -1,0 +1,22 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "starting-towers",
+  "name": "Starting towers",
+  "status": "implemented",
+  "summary": "Each side begins with finished towers of its race at random places around its start, unless the map takes them away.",
+  "parameters": [
+    {"id": "towers", "type": "integer", "default": 3, "description": "Towers of each side."},
+    {"id": "nearest", "type": "number", "default": 7, "description": "Least distance from the start, in cells."},
+    {"id": "farthest", "type": "number", "default": 14, "description": "Most distance from the start, in cells."}
+  ],
+  "tables": [
+    {
+      "id": "tower-of-race",
+      "name": "The tower of each race",
+      "columns": ["Race", "Building"],
+      "rows": [["dwarves", "tower"]]
+    }
+  ],
+  "notes": "Source: mechanics-map match/starting-towers (WBC2, about 7 to 14 cells; owner, T248, 28). In Unreal the start on the map has the switch: AWarStart, Towers."
+}
