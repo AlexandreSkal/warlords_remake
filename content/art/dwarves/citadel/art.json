@@ -828,6 +828,41 @@
           "sources": [
             "model/light@v001"
           ]
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-24T02:40:48.011Z",
+          "author": "claude",
+          "note": "Construction with the new house, 14 s: at the end the windows light up, then torches, fires, stores and banners arrive.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1941569,
+              "sha256": "5c23101edba8bf570d509d784e47a440ce76452e93fbca00f5923373aaed61f7"
+            },
+            {
+              "name": "citadel-build.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15656324,
+              "sha256": "43e04448a3a2f58ca1344a957c1955413108b91abae7275e9cf1d801831ec8cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Still to improve: the domes travel through the air without the crane, the dwarves have no work clips, the fire does not move. Rendered in Blender, not in the game."
+          },
+          "sources": [
+            "model/light@v002"
+          ]
         }
       ],
       "title": "Construção"
@@ -920,6 +955,40 @@
           "sources": [
             "model/body@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:40:47.646Z",
+          "author": "claude",
+          "note": "After the owner's review: open base, scanned bricks without seams, torches, lit windows, roof in use, banners and barrels. 13,084 triangles, one 4096 px picture set, 14 m wide. Day and dusk.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6993455,
+              "sha256": "6da07ff581752cb196d374c985c94d094586555949b01fc599b7177f401d76bf"
+            },
+            {
+              "name": "citadel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12673552,
+              "sha256": "83473338d19c20844661726e4aa29c48c9fbd0df9a1989ab7923664e08ae60f4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The body is a cone again, like the WBC2 Citadel. Every course closes its circle, so the two textures above the windows are gone. Flames are still shapes: movement and smoke come in Unreal."
+          },
+          "sources": [
+            "model/light@v001"
+          ]
         }
       ],
       "title": "Pronta"
@@ -963,6 +1032,41 @@
           "sources": [
             "model/light@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:40:47.761Z",
+          "author": "claude",
+          "note": "Foundation with the new bricks and the open base: 4,368 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12326953,
+              "sha256": "0ea9ff054730ac017279ed324af185c8213626944d148d166d3d154ed247d9d1"
+            },
+            {
+              "name": "citadel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11575344,
+              "sha256": "247e6228429c0b4d59c640574f3376f24fa7377b8fed762bc615ecbed7ccc31b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.30"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Waist high, same bricks as the finished house, one crane, site in rows."
+          },
+          "sources": [
+            "model/light@v002"
+          ]
         }
       ],
       "title": "Fundação"
@@ -1005,6 +1109,41 @@
           },
           "sources": [
             "model/light@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T02:40:47.890Z",
+          "author": "claude",
+          "note": "Half built with the new bricks; the scaffolding steps back with the wall: 13,262 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12523184,
+              "sha256": "7098dbc89877608ff3a4e25f7bccca98e328e1f62ff6456e09ae07d9cbb86ff9"
+            },
+            {
+              "name": "citadel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12695996,
+              "sha256": "b21f9ae8ebe2bff1eca9ad2bee7823be8e330207003efc0eeaeefcf9150b0aeb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.56"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Walls end in bricks and line up with the finished house. Dwarves in the pictures use clips of the Runner."
+          },
+          "sources": [
+            "model/light@v002"
           ]
         }
       ],
