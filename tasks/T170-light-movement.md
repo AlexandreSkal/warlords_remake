@@ -1,7 +1,7 @@
 ---
 id: T170
 title: Cheaper unit movement
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T170-light-movement
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Move groups around and through each other in L_TerrainLook.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
