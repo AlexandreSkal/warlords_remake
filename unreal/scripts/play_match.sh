@@ -30,6 +30,7 @@ export MATCH_OUT
 check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
 computers='?Computers=3?Hero=none' # nor is the player's own hero touched
+[ "$1" = "--check" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
 if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py; fi
 if [ "$1" = "--hands" ]; then
   # A saved hero of its own, new each time: play again must show what he learned.

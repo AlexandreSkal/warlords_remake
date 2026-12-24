@@ -656,9 +656,9 @@ one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
 ## A map after War for Westeros (T269, 2026-12-24)
 
 `/Game/Warlords/Maps/L_Westeros`, beside L_TerrainLook and L_Match, which it does
-not change: north, snow, dry south, sand and coast on 252 m, the Dwarf Citadel
-and one of each dwarf, under `WarGameMode` with its screen and nobody to beat
-(`AWarPlaced`). Assets in `/Game/Warlords/Westeros`. From `unreal/`, with
+not change: north, snow, dry south, sand and coast on 252 m, and since T285 a
+match on it: side 1 in the north, side 2 in the south, 17 mines, three ways.
+Play it with `MATCH_MAP=L_Westeros scripts/play_match.sh`. Assets in `/Game/Warlords/Westeros`. From `unreal/`, with
 `A=WarlordsSpike/SourceArt` and a Python that has scipy:
 
 1. `scripts/assets/fetch_polyhaven.py` (CC0 scans), then
@@ -669,8 +669,9 @@ and one of each dwarf, under `WarGameMode` with its screen and nobody to beat
 4. `B=scripts/ue/build_westeros.py; scripts/headless.sh scripts/ue/westeros_look.py
    "$B" "$B --scene" "$B --nav-build" "$B --save"`. It needs the C++ built and the
    content of L_TerrainLook.
-5. `LOOK_MAP=/Game/Warlords/Maps/L_Westeros LOOK_CHECK=check_westeros.py
-   scripts/capture_look.sh <dir>`: ways, posts, true clicks.
+5. `MATCH_MAP=L_Westeros` before `scripts/play_match.sh --check <dir>`, `--hands`
+   and `--watch`, or `scripts/play_matches.sh`. Pictures only:
+   `LOOK_MAP=/Game/Warlords/Maps/L_Westeros scripts/capture_look.sh <dir>`.
 
 - Plants are cards with whole sprays, put where the scan had its leaves; normals
   and shade belong to the crown. Single leaves of a scan, thinned out, look bare.
@@ -682,8 +683,10 @@ and one of each dwarf, under `WarGameMode` with its screen and nobody to beat
   south 97 89 61 and 99 87 65, snow 103 114 130 and 76 92 110 (ours is lighter).
 - Start view at 1080p: 8.4 to 10.1 ms a frame, with other work on the machine.
   Blinking of the leaves (`film_rest.py`, `film_pan.py`) is not measured yet.
-- The way to the wood trail was missing in one run of five, cause unknown; the
-  check now says why when it happens.
+- Starts, ways and mines mirror each other left and right (`make_westeros.py`);
+  ground and plants do not. 34 m around a start are flat and free of trunks.
+- The mud was so dark and wet that the darker dwarves vanished on it at the
+  start of the north; it is now dry and grey brown. Look at units on each ground.
 - The dwarves were too light beside this ground: cloth like washed denim, white
   beards and skin the brightest things in view. `light_unit_color.ush` now darkens
   them, shades folds and what faces down, and `TEAM` is a dark steel blue. All

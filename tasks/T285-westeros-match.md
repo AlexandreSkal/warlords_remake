@@ -1,5 +1,5 @@
 ---
-id: T284
+id: T285
 title: A real match on L_Westeros
 status: in-progress
 implementer: claude
@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T269-westeros-map
 depends_on: [T269, T279]
 area: [art, gameplay]
-scope: [unreal/**, tasks/T284-westeros-match.md, PROGRESS.md]
+scope: [unreal/**, tasks/T285-westeros-match.md, PROGRESS.md]
 validation: [manual]
 critics: []
 max_attempts: 2

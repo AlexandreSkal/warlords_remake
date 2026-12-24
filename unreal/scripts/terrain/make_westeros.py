@@ -7,7 +7,7 @@ and left (meadow, mud trails, closed conifer woods, dark crags), snow at the
 top, the dry south at the lower right (straw, pale paths, sandstone ledges)
 with sand in the right corner and the sea along the lower right side.
 
-It is the field of a match (T284): side 1 begins in the north, side 2 in the
+It is the field of a match (T285): side 1 begins in the north, side 2 in the
 south, and three ways join them: over the snow, through the middle and past
 the southern woods. Starts, ways and mines mirror each other left and right,
 so that both have as far to go; ground and plants do not.

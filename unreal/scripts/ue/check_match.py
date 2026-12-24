@@ -90,6 +90,8 @@ def to_mine(place):
     """Metres of the shortest way from a start to the open ground round a mine."""
     r, u = place
     round_it = [spot(r + 6.5 * math.cos(k * math.pi / 4), u + 6.5 * math.sin(k * math.pi / 4)) for k in range(8)]
+    # the ground lies at different heights
+    round_it = [at for p in round_it if (at := unreal.NavigationSystemV1.project_point_to_navigation(player(), p, None, None, unreal.Vector(100, 100, 1500)))]
     return min([way for start in STARTS for at in round_it if (way := length(spot(*start), at))] or [9999])
 
 
