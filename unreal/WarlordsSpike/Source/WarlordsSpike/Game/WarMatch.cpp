@@ -27,6 +27,18 @@ void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 		Out.Place = Place;
 		return true;
 	});
+	TeachCommand(TEXT("stop"), [](AWarSide& Asking, const FWarCommand& Wanted)
+	{
+		for (UWarBody* Body : Wanted.Units)
+		{
+			UWarUnit* Unit = Cast<UWarUnit>(Body);
+			if (IsValid(Unit) && Unit->IsAlive() && Unit->GetSide() == Asking.Number)
+			{
+				Unit->Stop();
+			}
+		}
+		return FString();
+	});
 }
 
 bool UWarMatch::DoesSupportWorldType(const EWorldType::Type Type) const
