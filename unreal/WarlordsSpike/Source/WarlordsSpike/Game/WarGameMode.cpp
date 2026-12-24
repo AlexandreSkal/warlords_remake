@@ -2,6 +2,7 @@
 
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Game/Hud/WarScreen.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
@@ -11,7 +12,7 @@ AWarGameMode::AWarGameMode()
 {
 	DefaultPawnClass = AWarCameraPawn::StaticClass();
 	PlayerControllerClass = AWarPlayerController::StaticClass();
-	HUDClass = AWarHUD::StaticClass();
+	HUDClass = AWarScreen::StaticClass();
 }
 
 void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer)
