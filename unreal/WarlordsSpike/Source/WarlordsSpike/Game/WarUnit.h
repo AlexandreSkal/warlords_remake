@@ -1,0 +1,68 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/WarBody.h"
+#include "WarUnit.generated.h"
+
+class ACharacter;
+class UAnimSequence;
+class URTSUnitClips;
+struct FWarUnitType;
+
+enum class EWarWalk : uint8 { Walking, Arrived, Blocked };
+
+/** A soldier, a builder, a hero: a body that takes orders, one after the other. */
+UCLASS(ClassGroup = Warlords)
+class WARLORDSSPIKE_API UWarUnit : public UWarBody
+{
+	GENERATED_BODY()
+
+public:
+	virtual void Setup(const FWarSheet& Sheet, int32 InSide) override;
+	virtual const FWarSheet* Sheet() const override;
+	const FWarUnitType& UnitType() const;
+	bool Has(FName Tag) const;
+
+	/** Replaces what it does now, or waits its turn. */
+	void Give(const FWarOrder& Order, bool bQueue = false);
+	/** Forgets every order and stands. */
+	void Stop();
+	/** What it is doing; null when it stands idle. */
+	FWarOrder* Now() { return Orders.IsEmpty() ? nullptr : &Orders[0]; }
+	const FWarOrder* Now() const { return Orders.IsEmpty() ? nullptr : &Orders[0]; }
+	const TArray<FWarOrder>& Queue() const { return Orders; }
+	bool Doing(EWarOrder Kind) const { return Now() && Now()->Kind == Kind; }
+
+	/** Called by an order every step: walks until its middle is Within cm of Goal. */
+	EWarWalk Walk(const FVector& Goal, float Within = 30.f);
+	/** Walks until its edge is Within cm of the edge of Target. */
+	EWarWalk WalkTo(const UWarBody& Target, float Within);
+	/** Stands still, but keeps its orders. */
+	void Halt();
+	void Face(const FVector& At);
+
+	/** Multiplies its speed until taken away with 1; systems use their own Reason. */
+	void SetPace(FName Reason, float Factor);
+	float Speed() const;
+
+	/** Plays a clip over standing and walking; null ends it. */
+	void Act(UAnimSequence* Clip, bool bLoop = false);
+	URTSUnitClips* Clips() const;
+	ACharacter* Character() const;
+
+	virtual void BeginPlay() override;
+
+protected:
+	virtual void Die(UWarBody* By) override;
+
+private:
+	friend class UWarMatch;
+	/** Drops the order in hand; the next one begins in the next step. */
+	void Finish();
+
+	UPROPERTY(Transient) TArray<FWarOrder> Orders;
+	TMap<FName, float> Paces;
+	FVector Goal = FVector::ZeroVector;
+	double AskedAt = -1.0;
+	bool bWalking = false;
+};

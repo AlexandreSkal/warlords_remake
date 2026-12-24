@@ -1,0 +1,58 @@
+#pragma once
+
+#include "Components/ActorComponent.h"
+#include "CoreMinimal.h"
+#include "Game/WarTypes.h"
+#include "WarBody.generated.h"
+
+class UWarMatch;
+struct FWarSheet;
+
+/**
+ * Makes an actor part of the match: it has a side, hits and a sheet. Units,
+ * buildings and mines are kinds of it. Only the server changes it.
+ */
+UCLASS(ClassGroup = Warlords)
+class WARLORDSSPIKE_API UWarBody : public UActorComponent
+{
+	GENERATED_BODY()
+
+public:
+	UWarBody();
+
+	/** Before the component is registered. */
+	virtual void Setup(const FWarSheet& Sheet, int32 InSide);
+
+	UPROPERTY(Replicated) FName Type;
+	UPROPERTY(Replicated) float Hits = 1.f;
+	UPROPERTY(Replicated) float MaxHits = 1.f;
+
+	int32 GetSide() const { return Side; }
+	/** Hands it over; UWarMatch::OnSideChanged tells the others. */
+	void SetSide(int32 NewSide);
+
+	/** Its sheet in the catalog; null for things without one, such as mines. */
+	virtual const FWarSheet* Sheet() const { return nullptr; }
+	bool IsAlive() const { return Hits > 0.f; }
+	bool IsEnemyOf(const UWarBody& Other) const { return Side != Other.Side && Side != War::Neutral && Other.Side != War::Neutral; }
+	FVector Place() const;
+	/** Distance on the ground from At to the nearest edge of the body, never below 0. */
+	virtual float DistanceTo(const FVector& At) const;
+	/** Room it takes on the ground from its middle, in cm. */
+	virtual float Radius() const;
+
+	/** Takes hits away; By may be null. At 0 it dies, once. */
+	void Hurt(float Amount, UWarBody* By);
+	void Heal(float Amount);
+
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+
+protected:
+	/** The end of the body; UWarMatch::OnDeath follows. */
+	virtual void Die(UWarBody* By) {}
+	UWarMatch* Match() const;
+
+private:
+	UPROPERTY(Replicated) int32 Side = War::Neutral;
+};

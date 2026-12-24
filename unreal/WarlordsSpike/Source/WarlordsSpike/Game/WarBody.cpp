@@ -1,0 +1,109 @@
+#include "Game/WarBody.h"
+
+#include "Engine/World.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "GameFramework/Actor.h"
+#include "Net/UnrealNetwork.h"
+
+UWarBody::UWarBody()
+{
+	SetIsReplicatedByDefault(true);
+}
+
+void UWarBody::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(UWarBody, Type);
+	DOREPLIFETIME(UWarBody, Hits);
+	DOREPLIFETIME(UWarBody, MaxHits);
+	DOREPLIFETIME(UWarBody, Side);
+}
+
+void UWarBody::Setup(const FWarSheet& From, int32 InSide)
+{
+	Type = From.Id;
+	Hits = MaxHits = From.Hits;
+	Side = InSide;
+}
+
+UWarMatch* UWarBody::Match() const
+{
+	return GetWorld() ? GetWorld()->GetSubsystem<UWarMatch>() : nullptr;
+}
+
+void UWarBody::BeginPlay()
+{
+	Super::BeginPlay();
+	if (UWarMatch* Now = Match())
+	{
+		Now->Add(*this);
+	}
+}
+
+void UWarBody::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (UWarMatch* Now = Match())
+	{
+		Now->Remove(*this);
+	}
+	Super::EndPlay(Reason);
+}
+
+FVector UWarBody::Place() const
+{
+	return GetOwner()->GetActorLocation();
+}
+
+float UWarBody::Radius() const
+{
+	return GetOwner()->GetSimpleCollisionRadius();
+}
+
+float UWarBody::DistanceTo(const FVector& At) const
+{
+	return FMath::Max(float(FVector::Dist2D(Place(), At)) - Radius(), 0.f);
+}
+
+void UWarBody::SetSide(int32 NewSide)
+{
+	if (NewSide != Side)
+	{
+		const int32 Was = Side;
+		Side = NewSide;
+		if (UWarMatch* Now = Match())
+		{
+			Now->OnSideChanged.Broadcast(*this, Was);
+		}
+	}
+}
+
+void UWarBody::Hurt(float Amount, UWarBody* By)
+{
+	if (!IsAlive() || Amount <= 0.f)
+	{
+		return;
+	}
+	Hits = FMath::Max(Hits - Amount, 0.f);
+	UWarMatch* Now = Match();
+	if (Now)
+	{
+		Now->OnHurt.Broadcast(*this, Amount, By);
+	}
+	if (!IsAlive())
+	{
+		Die(By);
+		if (Now)
+		{
+			Now->OnDeath.Broadcast(*this, By);
+		}
+	}
+}
+
+void UWarBody::Heal(float Amount)
+{
+	if (IsAlive())
+	{
+		Hits = FMath::Min(Hits + FMath::Max(Amount, 0.f), MaxHits);
+	}
+}

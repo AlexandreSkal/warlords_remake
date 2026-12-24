@@ -1,0 +1,37 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/WarTypes.h"
+#include "GameFramework/Info.h"
+#include "WarSide.generated.h"
+
+/** One of the armies: its stock and what it has learned. The computer has one too. */
+UCLASS()
+class WARLORDSSPIKE_API AWarSide : public AInfo
+{
+	GENERATED_BODY()
+
+public:
+	AWarSide();
+
+	/** From 1. War::Neutral is nobody's. */
+	UPROPERTY(Replicated) int32 Number = 0;
+	UPROPERTY(Replicated) FName Race = TEXT("dwarves");
+	UPROPERTY(Replicated) FLinearColor Colour = FLinearColor(0.05f, 0.15f, 0.8f);
+	UPROPERTY(Replicated) bool bComputer = false;
+	UPROPERTY(Replicated) bool bLost = false;
+
+	UPROPERTY(Replicated) FWarCost Stock;
+	/** The most it can store of each resource. */
+	UPROPERTY(Replicated) int32 StockLimit = 1000;
+	/** Researches finished, by id. */
+	UPROPERTY(Replicated) TArray<FName> Known;
+
+	bool Affords(const FWarCost& Price) const;
+	/** Takes the price from the stock, or nothing and returns false. */
+	bool Pay(const FWarCost& Price);
+	/** Adds up to the limit; returns what fitted. What was above the limit already stays. */
+	int32 Receive(EWarResource Kind, int32 Amount);
+	/** Gives back a price; a refund is never lost to the limit. */
+	void Refund(const FWarCost& Price);
+};
