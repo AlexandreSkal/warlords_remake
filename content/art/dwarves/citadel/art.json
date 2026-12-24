@@ -552,13 +552,66 @@
             "concept/character@v005"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-24T23:07:47.640Z",
+          "author": "claude",
+          "note": "Four sides that match (T293). Front is the owner's picture of v004; left, back and right redrawn from v003 with its large dome and stone. Seen 30 degrees from above; left is the building's own left (quarters), as Tripo expects",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1902953,
+              "sha256": "61c205f46d4061597d3a4369aec6b6ff2d8ff5b4b94bc8627ddbdadadaf5868c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2119171,
+              "sha256": "9171926dddb23d269d187f63b4681b1eb9fd283a237343c43ed5b738709e6a3e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2266924,
+              "sha256": "62284f81e614ed157d690daa985a359fc8289e4a965d9faed8182421a99395c2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2074509,
+              "sha256": "c245fff119b927dbcb1e9facc35adcd1059fe68951948cb28e26f33bffcaaed7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "views/body v003 and v004",
+              "fortress/banana/level-1-*.jpg"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/views/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same parts, dome and stone in all sides; outline fits the block guide by 98 to 99 %. In the back view the wall towers have one hoop, in the front only the right one shows it."
+          },
+          "sources": [
+            "concept/character@v005"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Pronta"
     },
     "concept/stage-1": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -638,13 +691,52 @@
             "concept/character@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T23:07:48.423Z",
+          "author": "claude",
+          "note": "Foundation of the new Citadel (T293): the whole plan in low granite walls, one treadwheel crane, stock in rows, every dwarf at work",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2466700,
+              "sha256": "c612e28ff6d22929fbd51cb528948aefd89f57b934e56143c9eb049efe15ba66"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3951421,
+              "sha256": "a47ccaf55d3c43e8dd90a2eb48d68329db1eb4d93ac3c79e98de74c67d582e90"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "fortress/construction.py guides",
+              "concept/character v005"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/stages/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same plot as the finished building. The blocks are a little larger than in the finished walls, as in its foot courses. In the sheet the ring wall is a little higher than in the sides; the 3D is cut from the finished model."
+          },
+          "sources": [
+            "concept/character@v005"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Fundação"
     },
     "concept/stage-2": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -724,13 +816,52 @@
             "concept/character@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T23:07:48.647Z",
+          "author": "claude",
+          "note": "Half-built stage of the new Citadel (T293): walls at two thirds, scaffolding on two levels round keep and side towers, timber centring in the gate, dome and iron plates waiting outside",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2863762,
+              "sha256": "3c0a14c75fa66dc5fba4d54481edc8edf916d629fe08383bf5c34f219cc893b4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4108614,
+              "sha256": "72dc981404320504a16fe66f4cc567e5594e246cfdd7f770ed56d73fd372844f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "fortress/construction.py guides",
+              "concept/character v005"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/stages/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same plot and stone as the finished building. In the back view of the sheet the front scaffolding is missing; the four sides are right."
+          },
+          "sources": [
+            "concept/character@v005"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-1": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -838,13 +969,67 @@
             "concept/stage-1@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T23:07:48.876Z",
+          "author": "claude",
+          "note": "Four sides of the foundation, same camera and plot as views/body v005 (T293). Crane and stock are separate models",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1947296,
+              "sha256": "6ab50ab91e6cfe6422fec24cf09f169cd9821feb0c2dc8b8b692f6fe3d80478c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1967703,
+              "sha256": "1f024e9038c254754f47ebfa7cef61dd9ee42f112758a3c769d042bbf3f8eba8"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1901753,
+              "sha256": "2a86e9f6d3987bb092da8c188f1c48db8cc48cc9ae5cdc2627dcb038f0a2ccab"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1780166,
+              "sha256": "002495c02406175bb3cac9df0c899e149f47cc6593d978360387c5a841f267b3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "fortress/construction.py guides",
+              "concept/stage-1 v003",
+              "views/body v005"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/stages/views.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline fits the block guide by 96 to 99 %. The step of the ring wall is missing in the back view."
+          },
+          "sources": [
+            "concept/stage-1@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Fundação"
     },
     "views/stage-2": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -952,6 +1137,60 @@
             "concept/stage-2@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T23:07:49.389Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage, same camera and plot as views/body v005 (T293). Crane and stock are separate models",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2211954,
+              "sha256": "bad6abb479e8547e3478b5b89cf7912f4fecbcfd58954f61bf6a6fdb2af905cb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2205265,
+              "sha256": "dc35aba2175d4b19ae017bdcb1b57a24fd5ffa657cdab241ae3563a5d4c640c1"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2296621,
+              "sha256": "5894afbcbb28798abbe685060b119ea17d2b5bc36f14fbc8983ac10f31fc5046"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2063103,
+              "sha256": "056588203fb2e6c31af3d2281d105e41e06c94d8acd7dbeb855bd0d41c8920a1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "fortress/construction.py guides",
+              "concept/stage-2 v003",
+              "views/body v005"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/stages/views.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline fits the block guide by 96 to 99 %. Ladders and door tower agree in all sides; the quarters wall is a little higher at the left."
+          },
+          "sources": [
+            "concept/stage-2@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Meia obra"

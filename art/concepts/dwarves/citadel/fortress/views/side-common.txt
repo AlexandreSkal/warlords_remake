@@ -1,0 +1,13 @@
+Use your built-in image generation tool to EDIT image 1 into ONE square 1:1 picture, in the highest resolution it offers. Look at the attached pictures first. Save the result as out.png in the current folder. Look at it; if it breaks a rule, generate it once more. Do not draw with code, do not collage, do not edit it afterwards, and answer only with the size of out.png.
+
+It is one of the four sides of a dwarf citadel, from which a 3D model is made. The camera is parallel (no perspective), 30 degrees from above.
+IMAGE 1 is this side of the building, almost right. Keep its camera, its framing, the size and the place of every part, and its flat light on pure white.
+IMAGE 2 is the FRONT of the same building, already final. All details, materials and colours of the result must be those of image 2.
+IMAGE 3 is a plain block guide of this side: it shows how large the top dome is and where every part stands. Its colours mean nothing.
+
+CHANGE ONLY THIS in image 1:
+1. The top of the central keep: the small cap becomes the LARGE riveted iron dome of image 2, as wide and as high as in image 2 and image 3, on its short round stone ring with a few tiny square windows. SIZE: exactly HALF as wide as the slate roof below it, no wider, the same in every side. The slate roof runs up to that ring, no flat stone disc.
+2. The wall of the central keep is plain granite courses as in image 2: remove the iron hoops round the keep. The brown timber and iron band under the slate roof stays. Each round side tower keeps ONE iron hoop at half height.
+3. Remove loose stones outside the wall: the outer foot of the ring wall is a clean edge on pure white.
+4. Do not touch the stone: the same THICK, IRREGULAR, mossy grey-brown granite blocks as in images 1 and 2, same block size, same colour, same dark joints. Never small regular bricks, never paler or cleaner stone.
+5. Do not move or scale the building in the picture: the ring wall touches the same pixels as in image 1.
