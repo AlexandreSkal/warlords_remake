@@ -37,7 +37,8 @@ Some files named `.bmp` are really `RL`/`RS` sprites (`AEIXi.bmp`,
 `<CODE><suffix>.RLE`, code = unit/building code. Suffix `i` is the interface
 sheet (large portrait on top, small buttons below); the top block is used as
 the icon. Other suffixes are animation sheets, 8 direction rows each: none =
-stand, `w` walk, `f` fight, `d` death, `a` ambient (seen in ADSX, T172); `c`
+stand, `w` walk, `f` fight, `d` death, `a` ambient (seen in ADSX, T172;
+in ADIX he knocks the axe on the shield, T179); `c`
 and `z` are not mapped yet.
 
 `GameData/<CODE>.ani` (seen in ADSX, AEIX, ADIX, ADBX) has five 26-byte
