@@ -1,0 +1,10 @@
+// Colour of a light unit (T230). What is clearly blue in the picture is its
+// team cloth: it keeps its folds and wear and takes the team colour.
+const float3 Luma = float3(0.3, 0.59, 0.11);
+float blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
+float cloth = smoothstep(0.10, 0.36, blue);
+float worn = dot(Paint, Luma) / 0.075;  // 1 is the usual brightness of that cloth
+float3 dyed = Team * lerp(1, worn, 0.6);
+// Skin and leather a little calmer too, or they look like painted toys.
+float3 rest = lerp(dot(Paint, Luma).xxx, Paint, 0.82) * 0.85;
+return lerp(rest, dyed, cloth);

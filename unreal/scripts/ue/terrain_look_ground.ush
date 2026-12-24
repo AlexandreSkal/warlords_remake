@@ -1,5 +1,7 @@
 // Ground of the terrain look study (T146): meadow, forest floor, desert,
-// snow, swamp mud, dead black soil and dirt trails.
+// snow, swamp mud, dead soil and dirt trails. Colours after War for Westeros
+// (T230): neighbouring grounds are about equally bright and differ in hue, so
+// that the units are what stands out; the measured values are in NOTES.md.
 // Inputs: P world position (cm), W* landscape weights, Noise* 0..1, and per
 // ground texture C colour, N normal, A occlusion/roughness/metal.
 // Only grounds that show at this pixel are sampled, so a new ground costs
@@ -11,12 +13,21 @@
     CC = X##C.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM).rgb; \
     NN = UnpackNormalMap(X##N.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM)).xyz; \
     AA = X##A.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM).rg;
+// The same texture turned by 37 degrees and in another size, so that no tile shows.
+#define TAP_TURNED(X, CM, CC, NN, AA) { \
+    const float2x2 turn = float2x2(0.7986, -0.6018, 0.6018, 0.7986); \
+    float2 uv = mul(turn, P.xy) / CM, ux = mul(turn, dx) / CM, uy = mul(turn, dy) / CM; \
+    CC = X##C.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rgb; \
+    NN = UnpackNormalMap(X##N.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy)).xyz; \
+    NN.xy = mul(NN.xy, turn); \
+    AA = X##A.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rg; }
 // Ragged edges: the noise decides where a soft weight becomes a hard one.
 #define EDGE(W, AMOUNT, HARD) (saturate((W - 0.45 + rag * AMOUNT) * HARD + 0.5) * step(0.02, W))
 
 const float3 Luma = float3(0.3, 0.59, 0.11);
 float soft = lerp(4.0, 1.0, DETAIL);
-float2 dx = ddx(P.xy) * soft, dy = ddy(P.xy) * soft;
+float2 sharpX = ddx(P.xy), sharpY = ddy(P.xy);
+float2 dx = sharpX * soft, dy = sharpY * soft;
 float nb = saturate((NoiseBig - 0.5) * 1.8 + 0.5);
 float nm = saturate((NoiseMid - 0.5) * 1.8 + 0.5);
 float nf = saturate((NoiseFine - 0.5) * 1.8 + 0.5);
@@ -25,8 +36,8 @@ float rag = (nm - 0.5) * 0.5 + (nf - 0.5) * 0.7;
 float inDesert = saturate((1.3 - length(P.xy - DesertAt.xy) / DesertAt.z) * 3);
 float inSnow = saturate((1.3 - length(P.xy - SnowAt.xy) / SnowAt.z) * 3);
 float wetland = 1 - max(inDesert, inSnow);
-float road = EDGE(WRoad, 0.55, 3.0);
-float dead = EDGE(WDead, 0.70, 2.6) * (1 - road);
+float road = EDGE(WRoad, 0.60, 1.7);
+float dead = EDGE(WDead, 0.80, 1.6) * (1 - road);
 float swamp = EDGE(WSwamp, 0.60, 2.2) * (1 - road) * (1 - dead);
 float snow = EDGE(WSnow, 0.80, 2.2) * (1 - road) * (1 - dead) * (1 - swamp);
 float desert = EDGE(WDesert, 0.60, 1.6) * (1 - road) * (1 - dead) * (1 - swamp) * (1 - snow);
@@ -46,13 +57,24 @@ float total = 0.0001;
 
 [branch] if (grass > 0.004)
 {
-    // Dull green turf over soil, with bare and yellowed places.
-    TAP(Turf, 420, c, n, o)
-    float3 green = lerp(float3(0.10, 0.125, 0.045), float3(0.17, 0.155, 0.075), saturate(nb * 1.3 - 0.35));
-    c = green * (0.22 + 0.95 * dot(c, Luma));
-    o.g = 0.88;
-    float b = bare / max(grass, 0.01);
-    c = lerp(c, mudC * float3(0.40, 0.37, 0.31), b * 0.75);
+    // Blades that lie on the ground, painted: green, then moss, then brown and
+    // straw, in wide soft patches; worn thin beside the trails.
+    float3 c2, n2; float2 o2;
+    float2 dx = sharpX * 1.15, dy = sharpY * 1.15;  // the blades are what makes it grass
+    TAP(Turf, 800, c, n, o)
+    TAP_TURNED(Turf, 1130, c2, n2, o2)
+    float other = saturate((nm - 0.35) * 3.0);
+    c = lerp(c, c2, other); n = lerp(n, n2, other); o = lerp(o, o2, other);
+    float dry = saturate(nb * 1.5 - 0.50 + (nm - 0.5) * 0.7);
+    float moss = saturate((0.55 - nb) * 2.0 + (nf - 0.5) * 0.6);
+    float3 hue = lerp(float3(0.054, 0.060, 0.034), float3(0.042, 0.057, 0.034), moss);
+    hue = lerp(hue, float3(0.083, 0.071, 0.042), dry * 0.85);
+    float worn = saturate(WRoad * 2.2 + WDead * 1.6 + (nf - 0.5) * 0.8) * step(0.01, WRoad + WDead);
+    hue = lerp(hue, float3(0.062, 0.053, 0.042), worn * 0.8);
+    c = hue * (0.30 + 4.9 * dot(c, Luma));
+    n = normalize(n * float3(1.5, 1.5, 1));
+    float b = bare / max(grass, 0.01) * 0.8;
+    c = lerp(c, dot(mudC, Luma) * float3(0.52, 0.46, 0.40), b * 0.7);
     n = lerp(n, mudN, b);
     o = lerp(o, mudA, b);
     ADD(grass)
@@ -68,12 +90,12 @@ float total = 0.0001;
     // Wind-rippled sand, with cracked stony ground in the hollows.
     float dry = saturate((nm * 0.8 + nf * 0.35 - 0.66) * 5.0);
     TAP(Sand, 760, c, n, o)
-    c = dot(c, Luma) * float3(1.10, 0.84, 0.56) * 0.75;
+    c = dot(c, Luma) * float3(0.52, 0.435, 0.235);
     n = normalize(n * float3(1.6, 1.6, 1));
     o.g = 0.9;
     float3 c2, n2; float2 o2;
     TAP(Dry, 420, c2, n2, o2)
-    c2 = lerp(dot(c2, Luma).xxx, c2, 0.7) * float3(0.78, 0.74, 0.70);
+    c2 = lerp(dot(c2, Luma).xxx, c2, 0.7) * float3(0.56, 0.51, 0.36);
     c = lerp(c, c2, dry); n = lerp(n, n2, dry); o = lerp(o, o2, dry);
     ADD(desert)
 }
@@ -81,7 +103,7 @@ float total = 0.0001;
 {
     TAP(Snow, 900, c, n, o)
     float thin = saturate((nf * 0.7 + nm * 0.5 - 0.80) * 6.0);
-    c = lerp(0.60, 0.95, dot(c, Luma)) * float3(0.50, 0.54, 0.60);
+    c = lerp(0.60, 0.95, dot(c, Luma)) * float3(0.40, 0.44, 0.50);
     o.g = 0.62;
     float3 c2, n2; float2 o2;
     TAP(Stony, 330, c2, n2, o2)
@@ -97,14 +119,14 @@ float total = 0.0001;
 }
 [branch] if (dead > 0.004)
 {
-    // Black clods, scorched and cold.
+    // Cold broken soil, as dark as the mud and no darker, or units on it would
+    // stand before a hole.
     float burnt = saturate((nm - 0.45) * 4.0) * 0.6;
     TAP(Clod, 450, c, n, o)
     float3 c2, n2; float2 o2;
     TAP(Burnt, 380, c2, n2, o2)
-    c = lerp(dot(c, Luma) * float3(0.165, 0.160, 0.165),
-             lerp(dot(c2, Luma).xxx, c2, 0.25) * float3(0.17, 0.17, 0.18), burnt);
-    n = normalize(lerp(n, n2, burnt) * float3(1.5, 1.5, 1));
+    c = lerp(dot(c, Luma) * float3(0.33, 0.305, 0.30), dot(c2, Luma) * float3(0.36, 0.34, 0.35), burnt);
+    n = normalize(lerp(n, n2, burnt) * float3(1.7, 1.7, 1));
     o.g = lerp(o.g, o2.g, burnt);
     ADD(dead)
 }
@@ -113,9 +135,9 @@ float total = 0.0001;
     // Trodden mud, stony in places.
     float stony = saturate((nf - 0.5) * 3.5) * 0.7;
     TAP(Stony, 330, c, n, o)
-    c = lerp(mudC * float3(0.46, 0.41, 0.36), c * float3(0.42, 0.40, 0.38), stony);
-    n = normalize(lerp(mudN, n, stony) * float3(1.4, 1.4, 1));
-    c = lerp(c, dot(c, Luma) * float3(3.4, 2.7, 1.9), inDesert * 0.85);
+    c = lerp(dot(mudC, Luma) * float3(0.56, 0.495, 0.455), dot(c, Luma) * float3(0.50, 0.455, 0.425), stony);
+    n = normalize(lerp(mudN, n, stony) * float3(1.8, 1.8, 1));
+    c = lerp(c, dot(c, Luma) * float3(2.1, 1.75, 1.05), inDesert * 0.85);
     o = lerp(mudA, o, stony);
     ADD(road)
 }
@@ -124,16 +146,17 @@ float total = 0.0001;
 // the desert and the snow stay dry.
 float soaked = saturate(road * wetland * 0.95 + dead * 0.8 + swamp);
 float damp = saturate((nm - 0.32) * 2.4 + swamp * 0.5) * soaked;
-float pool = saturate((nm * 0.75 + (1 - nf) * 0.35 - 0.74) * 8.0) * saturate(road * wetland + dead * 0.7);
-col *= lerp(1.0, 0.58, damp);
-rgh = lerp(rgh, 0.36, damp * 0.75);
-rgh = lerp(rgh, 0.07, pool);
-col = lerp(col, float3(0.012, 0.012, 0.012), pool * 0.7);
-nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.93));
+float pool = saturate((nm * 0.75 + (1 - nf) * 0.35 - 0.80) * 5.0) * saturate(road * wetland + dead * 0.7);
+col *= lerp(1.0, 0.75, damp);
+rgh = lerp(rgh, 0.42, damp * 0.75);
+rgh = lerp(rgh, 0.16, pool);
+col = lerp(col, float3(0.030, 0.030, 0.032), pool * 0.6);
+nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.75));
 
-nor = normalize(lerp(float3(0, 0, 1), nor, lerp(0.4, 1.0, DETAIL)));
+nor = normalize(lerp(float3(0, 0, 1), nor, lerp(lerp(0.4, 1.0, DETAIL), 1.0, grass)));
 ao = lerp(1, ao, lerp(0.4, 1.0, DETAIL));
-col *= 0.8 + 0.4 * nb;
+// Wide patches of light and shade, cooler where dark, as under broken clouds.
+col *= lerp(float3(0.80, 0.82, 0.87), float3(1.14, 1.12, 1.04), nb);
 OutNormal = nor;
 OutRough = rgh;
 OutAO = ao;

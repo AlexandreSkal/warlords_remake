@@ -1,8 +1,35 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-24T03:18:07Z",
+  "audited": "2026-12-24T14:01:47Z",
   "units": [
+    {
+      "blueprint": "/Game/Warlords/DwarfCrossbow/BP_DwarfCrossbowUnit",
+      "name": "BP_DwarfCrossbowUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5978,
+      "vertices": 7505,
+      "farVertices": 563,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 200,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 80
+        },
+        {
+          "clip": "Jog",
+          "speed": 207
+        }
+      ],
+      "movingClips": []
+    },
     {
       "blueprint": "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit",
       "name": "BP_DwarfInfantryUnit",
@@ -22,6 +49,33 @@
         {
           "clip": "Walk",
           "speed": 80
+        },
+        {
+          "clip": "Jog",
+          "speed": 208
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/DwarfLord/BP_DwarfLordUnit",
+      "name": "BP_DwarfLordUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5991,
+      "vertices": 6408,
+      "farVertices": 537,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 200,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 77
         },
         {
           "clip": "Jog",
@@ -53,6 +107,60 @@
         {
           "clip": "Sprint",
           "speed": 411
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/DwarvenSmith/BP_DwarvenSmithUnit",
+      "name": "BP_DwarvenSmithUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5973,
+      "vertices": 5107,
+      "farVertices": 471,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 200,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 79
+        },
+        {
+          "clip": "Jog",
+          "speed": 209
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/RuneLord/BP_RuneLordUnit",
+      "name": "BP_RuneLordUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5954,
+      "vertices": 7320,
+      "farVertices": 540,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 150,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 85
+        },
+        {
+          "clip": "Jog",
+          "speed": 159
         }
       ],
       "movingClips": []

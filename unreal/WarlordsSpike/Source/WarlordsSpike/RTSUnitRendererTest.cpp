@@ -265,6 +265,14 @@ bool FRTSUnitTestKeysTest::RunTest(const FString&)
 	TestNull(TEXT("stands again"), Clips->Action.Get());
 	TestEqual(TEXT("moves again"), Movement->MovementMode.GetValue(), MOVE_Flying);
 
+	Clips->GetUp = nullptr;
+	Keys->Die(*Clips);
+	Pass(Late);
+	TestTrue(TEXT("dies without a clip to get up"), Clips->Action == Death);
+	Pass(Death->GetPlayLength() + 2.f + 0.1f);
+	TestNull(TEXT("and just stands again"), Clips->Action.Get());
+	TestEqual(TEXT("and moves"), Movement->MovementMode.GetValue(), MOVE_Flying);
+
 	Clips->Death = nullptr;
 	Keys->Die(*Clips);
 	Pass(Late);

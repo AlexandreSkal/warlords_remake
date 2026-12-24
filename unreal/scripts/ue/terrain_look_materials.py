@@ -26,7 +26,7 @@ MESHES = "/Game/Warlords/Nature/Meshes"
 eal = unreal.EditorAssetLibrary
 MP = unreal.MaterialProperty
 # short name in the shader -> Poly Haven ground (tile sizes are in the shader)
-GROUND = {"Turf": "leafy_grass", "Mud": "brown_mud_03", "Clod": "brown_mud_02", "Burnt": "burned_ground_01",
+GROUND = {"Turf": "laid_grass", "Mud": "brown_mud_03", "Clod": "brown_mud_02", "Burnt": "burned_ground_01",
           "Stony": "brown_mud_rocks_01", "Sand": "aerial_beach_01", "Dry": "dry_ground_rocks", "Snow": "snow_02",
           "Leaf": "forest_leaves_04"}
 NOISE = {"NoiseBig": 6100, "NoiseMid": 1450, "NoiseFine": 310}
@@ -55,7 +55,8 @@ def textures():
     files = {"T_Macro": (os.path.join(SRC, "Terrain/Textures/T_Macro.png"), "mask")}
     for ph in GROUND.values():
         for short, kind in (("diff", "color"), ("nor_dx", "normal"), ("arm", "mask")):
-            files[f"T_{ph}_{short}"] = (os.path.join(SRC, "PolyHaven", ph, f"{ph}_{short}_2k.jpg"), kind)
+            folder = "TerrainLook" if ph == "laid_grass" else "PolyHaven"  # ours: blender/laid_grass.py
+            files[f"T_{ph}_{short}"] = (os.path.join(SRC, folder, ph, f"{ph}_{short}_2k.jpg"), kind)
     have = {n: eal.load_asset(f"{ROOT}/Textures/{n}") for n in files if eal.does_asset_exist(f"{ROOT}/Textures/{n}")}
     if len(have) == len(files) and "--reimport" not in sys.argv:
         return have
@@ -63,16 +64,15 @@ def textures():
 
 
 def grass_types(meshes, mats):
-    """Most of the meadow stands still; a taller part of it moves, which is
-    what the eye follows. Rows: mesh, material, tufts per 100 m2 (a 10 x 10 m
+    """All of it stands still (owner, 2026-12-24): the ground itself shows laid
+    grass, and these few tufts give it an outline. Rows: mesh, material, tufts per 100 m2 (a 10 x 10 m
     square), scale range, shadow."""
     near, stones = 16000, 14000
     weed = eal.load_asset(f"{MESHES}/SM_weed_plant_02_a")
     spec = {
-        "GT_Meadow": [(meshes["grass_short"], "M_GrassStill", 420, (0.8, 1.35), near, False),
-                      (meshes["grass_mid"], "M_GrassStill", 170, (0.7, 1.2), near, True),
-                      (meshes["grass_mid"], "M_GrassBlade", 170, (0.9, 1.4), near, True)],
-        "GT_Tall": [(meshes["grass_tall"], "M_GrassBlade", 130, (0.7, 1.25), near, True),
+        "GT_Meadow": [(meshes["grass_short"], "M_GrassStill", 150, (0.8, 1.35), near, False),
+                      (meshes["grass_mid"], "M_GrassStill", 60, (0.7, 1.3), near, True)],
+        "GT_Tall": [(meshes["grass_tall"], "M_GrassStill", 90, (0.7, 1.25), near, True),
                     (weed, None, 25, (1.2, 2.2), 12000, True)],
         "GT_Dry": [(meshes["grass_tall"], "MI_GrassStraw", 90, (0.7, 1.4), near, True)],
         "GT_Reeds": [(meshes["grass_tall"], "MI_GrassReed", 170, (1.1, 2.6), near, True)],
@@ -198,7 +198,7 @@ def grass(tex):
         path = f"{ROOT}/{name}"
         mi = eal.load_asset(path) if eal.does_asset_exist(path) else matgraph.tools.create_asset(
             name, ROOT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-        matgraph.mel.set_material_instance_parent(mi, mats["M_GrassBlade"])
+        matgraph.mel.set_material_instance_parent(mi, mats["M_GrassStill"])
         matgraph.mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1))
         eal.save_loaded_asset(mi)
         mats[name] = mi

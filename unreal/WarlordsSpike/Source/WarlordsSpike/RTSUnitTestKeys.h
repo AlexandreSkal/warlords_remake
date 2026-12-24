@@ -10,7 +10,8 @@ class URTSUnitClips;
  * Keys to look at a unit's animations before the game has combat (T180). They
  * go to the selected units, or to all when none is selected:
  *   1  attack, again and again, until 1 is pressed again or the unit moves
- *   2  die, lie two seconds, get up and stand
+ *   2  die, lie two seconds, get up and stand; without a clip to
+ *      get up, they just stand again
  */
 UCLASS()
 class WARLORDSSPIKE_API URTSUnitTestKeys : public UTickableWorldSubsystem

@@ -8,7 +8,7 @@ import os
 import unreal
 
 GOALS = {"swamp": (-52, -2), "desert": (44, -58), "snow": (46, 48), "dead": (30, -8)}
-WOOD = (-60, 60)  # middle of the big forest
+WOOD = (-38, 70)  # 18 m of closed wood on every side
 s = {"n": 0, "units": {}}
 
 
@@ -56,7 +56,7 @@ def tick(_):
                 result = u.get_controller().move_to_location(goal)
                 s["units"][name] = (u, goal, flat(u.get_actor_location(), goal))
                 print("LOOK order", name, result)
-        elif s["n"] == 2000:  # 60 s of game time: the infantry walks at 2 m/s
+        elif s["n"] == 2900:  # 90 s of game time: the RuneLord walks at 1.5 m/s
             for name, (u, goal, was) in s["units"].items():
                 now = flat(u.get_actor_location(), goal)
                 print(f"LOOK {'ok  ' if now < was - 20 else 'FAIL'} {name}: {was:.0f} m away, now {now:.0f} m")
