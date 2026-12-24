@@ -1885,8 +1885,16 @@
     },
     "voice/test-a": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T21:25:11.775Z",
+          "note": "Refused by the owner: too human and without the expression of the original. Start from the original acting (test-d, test-e, test-f).",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1928,8 +1936,16 @@
     },
     "voice/test-b": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T21:25:11.839Z",
+          "note": "Refused by the owner: too human and without the expression of the original. Start from the original acting (test-d, test-e, test-f).",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1971,8 +1987,16 @@
     },
     "voice/test-c": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T21:25:11.904Z",
+          "note": "Refused by the owner: too human and without the expression of the original. Start from the original acting (test-d, test-e, test-f).",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -2011,6 +2035,210 @@
         }
       ],
       "title": "Voice C · Deepest"
+    },
+    "voice/test-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T21:25:10.214Z",
+          "author": "claude",
+          "note": "The original recording, a little lower (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 126166,
+              "sha256": "cd2db2d72c15956009ff4c4dd2f9a80a5b9706d497058682e2f97035838cfb24"
+            },
+            {
+              "name": "1-ours-you-got-room.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 246530,
+              "sha256": "528b3e5f3c1e3dccc347c714135bce272ff5f5a26a652dd401ae305cf01536ea"
+            },
+            {
+              "name": "2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 47044,
+              "sha256": "4b45e2d16b98a6c598ddaf4d6c2a4971999249d4540a6b81bfa7f451c1cff687"
+            },
+            {
+              "name": "2-ours-we-are-off-then.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 87486,
+              "sha256": "b87be72c5ca523a1ab4612ee99539f13248ddbc305b6f1e126c6093cb06031d3"
+            },
+            {
+              "name": "3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 100900,
+              "sha256": "def88edb5352779b06c4e43fd57cc2feb146799011f0e5c4bcd10a0b1f84d88a"
+            },
+            {
+              "name": "3-ours-that-has-got-to-hurt.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 199038,
+              "sha256": "034b359a7eddb5f52b6e18516ccc8d72c8d15fc4ea5b49e328b2cdf6038b2a88"
+            }
+          ],
+          "tool": {
+            "provider": "Praat, throat 0.96, pitch 0.96",
+            "references": [
+              "WBC2 ADGXReady",
+              "WBC2 ADGXOrder2",
+              "WBC2 ADGXDeathblow"
+            ]
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice D · Almost identical"
+    },
+    "voice/test-e": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T21:25:10.841Z",
+          "author": "claude",
+          "note": "The original recording, clearly lower, with a bigger body and some grit (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 126166,
+              "sha256": "cd2db2d72c15956009ff4c4dd2f9a80a5b9706d497058682e2f97035838cfb24"
+            },
+            {
+              "name": "1-ours-you-got-room.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 246274,
+              "sha256": "d7df487dff62fd1b835bb0e7eb21a17710c2586e46822f835e71cfad791d4564"
+            },
+            {
+              "name": "2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 47044,
+              "sha256": "4b45e2d16b98a6c598ddaf4d6c2a4971999249d4540a6b81bfa7f451c1cff687"
+            },
+            {
+              "name": "2-ours-we-are-off-then.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 87230,
+              "sha256": "3d5d668990471913205cafe252f08bab39cddec95e79cecd6ff4b1c3f6455edc"
+            },
+            {
+              "name": "3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 100900,
+              "sha256": "def88edb5352779b06c4e43fd57cc2feb146799011f0e5c4bcd10a0b1f84d88a"
+            },
+            {
+              "name": "3-ours-that-has-got-to-hurt.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 198782,
+              "sha256": "ed2111889a8c6086463ab7556960cc7bff8f02009f3cb44f0bdd0773c9c93af2"
+            }
+          ],
+          "tool": {
+            "provider": "Praat, throat 0.88, pitch 0.86, grit 0.35",
+            "references": [
+              "WBC2 ADGXReady",
+              "WBC2 ADGXOrder2",
+              "WBC2 ADGXDeathblow"
+            ]
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice E · Bigger and rougher"
+    },
+    "voice/test-f": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T21:25:11.302Z",
+          "author": "claude",
+          "note": "The original acting, moved onto our own hoarse voice (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 126166,
+              "sha256": "cd2db2d72c15956009ff4c4dd2f9a80a5b9706d497058682e2f97035838cfb24"
+            },
+            {
+              "name": "1-ours-you-got-room.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 136296,
+              "sha256": "60b4bf1d95cd0b4f59141359d190cdd4c2c95a32cfe9e90492dce48e407cad8f"
+            },
+            {
+              "name": "2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 47044,
+              "sha256": "4b45e2d16b98a6c598ddaf4d6c2a4971999249d4540a6b81bfa7f451c1cff687"
+            },
+            {
+              "name": "2-ours-we-are-off-then.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 50170,
+              "sha256": "dbe4cf9899cebeeb44de8f23561e1a0ab5500e8f4dd4773929d67139f2e546b8"
+            },
+            {
+              "name": "3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 100900,
+              "sha256": "def88edb5352779b06c4e43fd57cc2feb146799011f0e5c4bcd10a0b1f84d88a"
+            },
+            {
+              "name": "3-ours-that-has-got-to-hurt.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 109636,
+              "sha256": "39d84276918d2c06d53cef0c49f4f2e058bc4559fa6d1e1f81c177c15553f11c"
+            }
+          ],
+          "tool": {
+            "provider": "Chatterbox voice conversion, anchor c1.wav",
+            "references": [
+              "WBC2 ADGXReady",
+              "WBC2 ADGXOrder2",
+              "WBC2 ADGXDeathblow"
+            ]
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice F · Our voice, same acting"
     }
   },
   "steps": {
