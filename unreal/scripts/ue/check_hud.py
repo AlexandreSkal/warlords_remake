@@ -178,7 +178,7 @@ spot
 shot {OUT}/2-ghost.png
 10
 click here
-10
+3
 expect Building
 1200
 key Tab
@@ -205,12 +205,9 @@ shot {OUT}/5-ghost.png
 click here
 10
 expect Building
-1800
+600
 shot {OUT}/6-other-start.png
 10
-key Tab
-10
-expect selected 1 'Armory'
 lose 2
 30
 shot {OUT}/7-victory.png

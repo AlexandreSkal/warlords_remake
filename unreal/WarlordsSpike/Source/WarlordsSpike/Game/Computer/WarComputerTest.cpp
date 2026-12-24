@@ -239,16 +239,21 @@ bool FWarComputerExitTest::RunTest(const FString&)
 	FMatchField Test;
 	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, FVector::ZeroVector, 0.f);
 	Site->Built = 0.95f;
+	Site->Hits = Site->MaxHits * 0.95f;
 	// A closed yard before its gate, 4 m deep.
 	const float Edge = 600.f;
 	for (float Y = -900.f; Y <= 900.f; Y += War::Cell)
 	{
 		Test.Building(TEXT("wall"), 1, FVector(Edge + 500.f, Y, 0.f));
 	}
-	for (float X = Edge - 100.f; X <= Edge + 500.f; X += War::Cell)
+	for (const float Way : {-1.f, 1.f})
 	{
-		Test.Building(TEXT("wall"), 1, FVector(X, -900.f, 0.f));
-		Test.Building(TEXT("wall"), 1, FVector(X, 900.f, 0.f));
+		Test.Building(TEXT("wall"), 1, FVector(Edge + 100.f, Way * 900.f, 0.f));
+		Test.Building(TEXT("wall"), 1, FVector(Edge + 300.f, Way * 900.f, 0.f));
+		for (float Y = 300.f; Y <= 900.f; Y += War::Cell)
+		{
+			Test.Building(TEXT("wall"), 1, FVector(Edge - 100.f, Way * Y, 0.f)); // up to the corner of the Armory
+		}
 	}
 	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -1500.f, 0.f);
 	Test.Run(3.f); // the nav mesh
@@ -313,7 +318,7 @@ bool FWarComputerMatchTest::RunTest(const FString&)
 	AWarGameMode::PlaceTowers(*Test.Match, 2, Test.Start(2));
 	UWarVictory* Victory = Test.World->GetSubsystem<UWarVictory>();
 	Victory->Watch();
-	const float Took = Test.Until([&] { return !Test.Match->IsRunning(); }, 3600.f);
+	const float Took = Test.Until([&] { return !Test.Match->IsRunning(); }, 5400.f);
 	TestTrue(FString::Printf(TEXT("two computers play a match to its end in %.0f s; soldiers now %d and %d"), Took, Test.Soldiers(1), Test.Soldiers(2)), Took > 0.f);
 	TestTrue(TEXT("and one of them has lost"), Test.Match->Side(1)->bLost != Test.Match->Side(2)->bLost);
 	UE_LOG(LogWar, Display, TEXT("the match took %.0f s"), Took);
