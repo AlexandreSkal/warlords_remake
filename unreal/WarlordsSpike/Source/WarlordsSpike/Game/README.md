@@ -1,0 +1,37 @@
+# The game in C++
+
+The rules of a match. The server decides; clients see what is replicated.
+
+- `WarCatalog`: values from `content/`. No numbers of the game in code when a
+  file can hold them; add a missing one to the fitting file there.
+- `WarSide`: stock, researches, army. `WarBody`: anything with a side and
+  hits; `UWarUnit`, `Buildings/UWarBuilding` and `Economy/UWarMine` are bodies.
+- `WarMatch`: the clock (steps of 0.05 s), orders, clicks, commands, news.
+- Each mechanic is a `UWorldSubsystem` in its folder: `Economy/`, `Buildings/`,
+  `Combat/`, `Computer/` (the AI). It registers in `Initialize` and works on
+  `On(EWarPhase)`. Systems meet through `UWarMatch` and the bodies, and call
+  each other's public functions; they do not reach inside.
+- `Hud/` reads the state and sends orders and commands through
+  `AWarPlayerController`. No rules there.
+
+Commands (`FWarCommand`): Subject is the building unless said otherwise.
+
+| Verb | Fields | Does |
+|---|---|---|
+| `place` | Units (builders), What, Place, Number (quarter turns) | pays, places a site and sends the builders |
+| `train` | Subject, What | queues a unit |
+| `research` | Subject, What | queues a research |
+| `upgrade` | Subject | queues the next level |
+| `cancel` | Subject, Number (place in the queue) | takes it out, pays back |
+| `rally` | Subject, Place | where new units go |
+| `raze` | Subject | destroys an own building or mine |
+
+Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
+`Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
+Combat. Priorities of a right click: attack an enemy 100, work in an own mine
+90, help build or repair 80, convert 70, move 0.
+
+Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
+`unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.
+
+A match: a map with two `WarStart` actors and the game mode `WarGameMode`.

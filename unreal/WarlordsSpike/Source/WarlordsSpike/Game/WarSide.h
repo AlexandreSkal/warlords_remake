@@ -27,6 +27,10 @@ public:
 	/** Researches finished, by id. */
 	UPROPERTY(Replicated) TArray<FName> Known;
 
+	/** Points of the army on the map and in the queues, and the most it may have. */
+	UPROPERTY(Replicated) int32 ArmyUsed = 0;
+	UPROPERTY(Replicated) int32 ArmyLimit = 0;
+
 	bool Affords(const FWarCost& Price) const;
 	/** Takes the price from the stock, or nothing and returns false. */
 	bool Pay(const FWarCost& Price);

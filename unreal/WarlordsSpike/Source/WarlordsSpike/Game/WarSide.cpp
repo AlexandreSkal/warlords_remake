@@ -19,6 +19,8 @@ void AWarSide::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 	DOREPLIFETIME(AWarSide, Stock);
 	DOREPLIFETIME(AWarSide, StockLimit);
 	DOREPLIFETIME(AWarSide, Known);
+	DOREPLIFETIME(AWarSide, ArmyUsed);
+	DOREPLIFETIME(AWarSide, ArmyLimit);
 }
 
 bool AWarSide::Affords(const FWarCost& Price) const
