@@ -27,6 +27,10 @@ namespace WarLinks
 	/** Empty when the side may put it there and can pay for it. */
 	FString WhyNotPlace(const UWorld& World, const AWarSide& Side, FName Type, const FVector& At);
 	int32 BaseLevel(const UWorld& World, int32 Side);
+	/** What the side pays for something that costs Sheet. */
+	FWarCost Price(const UWorld& World, const AWarSide& Side, const FWarCost& Sheet);
+	/** Empty when the building may research it now and the side can pay. */
+	FString WhyNotResearch(const UWarBuilding& Building, FName What);
 	/** Whether a way leads the unit to At; true in a world without a nav mesh. */
 	bool Reaches(const UWarUnit& Unit, const FVector& At);
 	/** False while it is inside a building. */

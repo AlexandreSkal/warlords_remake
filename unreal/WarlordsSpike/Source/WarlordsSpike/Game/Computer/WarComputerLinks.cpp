@@ -48,6 +48,16 @@ int32 WarLinks::BaseLevel(const UWorld& World, int32 Side)
 	return World.GetSubsystem<UWarBuildings>()->BaseLevel(Side);
 }
 
+FWarCost WarLinks::Price(const UWorld& World, const AWarSide& Side, const FWarCost& Sheet)
+{
+	return World.GetSubsystem<UWarBuildings>()->Price(Side.Number, Sheet);
+}
+
+FString WarLinks::WhyNotResearch(const UWarBuilding& Building, FName What)
+{
+	return Building.GetWorld()->GetSubsystem<UWarBuildings>()->WhyNotResearch(Building, What);
+}
+
 bool WarLinks::Reaches(const UWarUnit& Unit, const FVector& At)
 {
 	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Unit.GetWorld());

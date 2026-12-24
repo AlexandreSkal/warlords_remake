@@ -1,4 +1,5 @@
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
@@ -6,6 +7,7 @@
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
+#include "Game/WarSide.h"
 #include "Components/BoxComponent.h"
 #include "Engine/CollisionProfile.h"
 #include "NavMesh/NavMeshBoundsVolume.h"
@@ -194,6 +196,172 @@ bool FWarComputerRichTest::RunTest(const FString&)
 	Test.Match->Side(2)->Stock = {2000, 2000, 2000, 2000};
 	const float Took = Test.Until([&] { return Test.Of<UWarBuilding>(2, TEXT("armory")).Num() == 2; }, 180.f);
 	TestTrue(FString::Printf(TEXT("with plenty in stock it does not wait for soldiers to build on; %d soldiers then"), Test.Soldiers(2)), Took >= 0.f);
+	return true;
+}
+
+WAR_TEST(FWarComputerPriceTest, "Computer.Price")
+bool FWarComputerPriceTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	Test.Unit(TEXT("undead-hero"), 2, 5000.f, 3000.f); // Merchant 11: all costs 98%
+	Test.Unit(TEXT("dwarven-smith"), 2, 3500.f, 0.f);
+	Test.Run(3.f); // the nav mesh
+	Test.Match->Side(2)->bComputer = true;
+	Test.Match->Side(2)->Stock = {98, 98, 0, 98};
+	TestTrue(TEXT("an Armory for 98 instead of 100"), Test.Until([&] { return !Test.Of<UWarBuilding>(2, TEXT("armory")).IsEmpty(); }, 60.f) >= 0.f);
+
+	FMatchField Other;
+	Other.Building(TEXT("citadel"), 2, Other.Start(2));
+	Other.Building(TEXT("armory"), 2, Other.Start(2) + FVector(-2400.f, 1000.f, 0.f));
+	Other.Building(TEXT("foundry"), 2, Other.Start(2) + FVector(-2400.f, -1400.f, 0.f));
+	Other.Unit(TEXT("undead-hero"), 2, 5000.f, 3000.f);
+	Other.Match->Side(2)->bComputer = true;
+	Other.Match->Side(2)->Stock = {39, 0, 0, 0};
+	TestTrue(TEXT("a Runner for 39 instead of 40"), Other.Until([&] { return Other.Match->Side(2)->Stock.Gold == 0; }, 20.f) >= 0.f);
+	return true;
+}
+
+WAR_TEST(FWarComputerResearchTest, "Computer.Research")
+bool FWarComputerResearchTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-2400.f, 1000.f, 0.f));
+	Test.Building(TEXT("foundry"), 2, Test.Start(2) + FVector(-2400.f, -1400.f, 0.f));
+	AWarSide& Side = *Test.Match->Side(2);
+	Side.bComputer = true;
+	Side.Stock = {300, 300, 300, 300};
+	Test.Run(20.f);
+	const auto Asked = [&]
+	{
+		return !Side.Known.IsEmpty() || Test.Of<UWarBuilding>(2).ContainsByPredicate([](const UWarBuilding* Each)
+			{ return Each->Queue.ContainsByPredicate([&](const FWarWork& Work) { return Each->Plan().Research(Work.What) != nullptr; }); });
+	};
+	TestFalse(TEXT("the first soldiers come before any research"), Asked());
+	Test.Until([&]
+	{
+		Side.Stock = {1000, 1000, 1000, 1000};
+		return Side.Known.Contains(TEXT("weaponsmith-2")) && Side.Known.Contains(TEXT("armorer-2"));
+	}, 600.f);
+	TestTrue(TEXT("with stock left it learns better weapons and armour, both levels"), Side.Known.Contains(TEXT("weaponsmith-2")) && Side.Known.Contains(TEXT("armorer-2")));
+	return true;
+}
+
+WAR_TEST(FWarComputerFullTest, "Computer.Full")
+bool FWarComputerFullTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	Citadel->Level = 3;
+	int32 Out = 0;
+	for (const TCHAR* Type : {TEXT("armory"), TEXT("armory"), TEXT("foundry"), TEXT("workshop"), TEXT("brewery")})
+	{
+		Test.Building(Type, 2, Test.Start(2) + FVector(-2400.f, -3600.f + 1800.f * Out++, 0.f));
+	}
+	Test.Run(3.f); // the nav mesh
+	AWarGameMode::Found(*Test.Match, 2, Test.Start(2) + FVector(-1200.f, 0.f, 0.f), true);
+	AWarSide& Side = *Test.Match->Side(2);
+	// The stock is full, and level 4 costs half of what it can hold: three times the price never fits.
+	const auto Full = [&](TFunctionRef<bool()> Done)
+	{
+		return [&Side, Done]
+		{
+			Side.Stock = {Side.StockLimit, Side.StockLimit, Side.StockLimit, Side.StockLimit};
+			return Done();
+		};
+	};
+	TestTrue(TEXT("with a full stock the Citadel goes on to level 4 without waiting for soldiers"), Test.Until(Full([&] { return Citadel->Level == 4; }), 180.f) >= 0.f);
+	TestTrue(TEXT("and more Armories go up"), Test.Until(Full([&] { return Test.Of<UWarBuilding>(2, TEXT("armory")).Num() >= 4; }), 300.f) >= 0.f);
+	TestTrue(TEXT("up to level 5, for the Dwarf Lords"), Test.Until(Full([&] { return Test.Of<UWarUnit>(2, TEXT("dwarf-lord")).Num() >= 1; }), 400.f) >= 0.f);
+	TestTrue(TEXT("most of the army limit is used"), Test.Until(Full([&] { return Side.ArmyUsed >= 0.8f * Side.ArmyLimit; }), 600.f) >= 0.f);
+	UE_LOG(LogWar, Display, TEXT("army %d of %d after %.0f s"), Side.ArmyUsed, Side.ArmyLimit, Test.Match->Seconds());
+	return true;
+}
+
+WAR_TEST(FWarComputerCallBackTest, "Computer.CallBack")
+bool FWarComputerCallBackTest::RunTest(const FString&)
+{
+	struct FCase
+	{
+		const TCHAR* What;
+		FVector At;    // where sixteen enemies turn up
+		float Gone;    // when the attack has come as far as this
+		bool bGoesOn;
+	};
+	const FCase Cases[] = {
+		{TEXT("not for a mine far out"), FVector(0.f, 4300.f, 0.f), 3000.f, true},
+		{TEXT("not when it is nearer to the enemy than to its home"), FMatchField::Start(2) + FVector(0.f, -900.f, 0.f), -1000.f, true},
+		{TEXT("but for its home while it is near"), FMatchField::Start(2) + FVector(0.f, -900.f, 0.f), 3000.f, false},
+	};
+	for (const FCase& Case : Cases)
+	{
+		FMatchField Test;
+		UWarBuilding* Enemy = Test.Building(TEXT("citadel"), 1, Test.Start(1));
+		Test.Building(TEXT("citadel"), 2, Test.Start(2));
+		WarLinks::PlaceMine(*Test.World, EWarResource::Gold, 3, FVector(0.f, 4300.f, 0.f));
+		for (UWarMine* Mine : Test.Of<UWarMine>(War::Neutral))
+		{
+			if (FMath::Abs(Mine->Place().X) < 100.f)
+			{
+				Mine->SetSide(2);
+			}
+		}
+		TArray<UWarUnit*> Wave;
+		for (int32 Index = 0; Index < 12; ++Index)
+		{
+			Wave.Add(Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f + 150.f * (Index % 3), -300.f + 150.f * (Index / 3)));
+		}
+		Test.Run(3.f); // the nav mesh
+		Test.Match->Side(2)->bComputer = true;
+		const auto Marching = [&]
+		{
+			return Wave.FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num();
+		};
+		if (!TestTrue(TEXT("twelve soldiers attack"), Test.Until([&] { return Marching() >= 10 && Wave[0]->Place().X < Case.Gone; }, 200.f) >= 0.f))
+		{
+			return false;
+		}
+		for (int32 Index = 0; Index < 16; ++Index)
+		{
+			Test.Unit(TEXT("dwarf-infantry"), 1, Case.At.X + 150.f * (Index % 4), Case.At.Y + 150.f * (Index / 4));
+		}
+		Test.Run(2.f);
+		TestEqual(FString::Printf(TEXT("the attack is called back: %s (%d go on)"), Case.What, Marching()), Marching() >= 10, Case.bGoesOn);
+	}
+	return true;
+}
+
+WAR_TEST(FWarComputerOutpostTest, "Computer.Outpost")
+bool FWarComputerOutpostTest::RunTest(const FString&)
+{
+	for (const int32 Raiders : {1, 6})
+	{
+		FMatchField Test;
+		Test.Building(TEXT("citadel"), 2, Test.Start(2));
+		WarLinks::PlaceMine(*Test.World, EWarResource::Gold, 3, FVector(0.f, 4300.f, 0.f));
+		for (UWarMine* Mine : Test.Of<UWarMine>(War::Neutral))
+		{
+			if (FMath::Abs(Mine->Place().X) < 100.f)
+			{
+				Mine->SetSide(2);
+			}
+		}
+		TArray<UWarUnit*> Guards;
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			Guards.Add(Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f, 150.f * Index));
+		}
+		for (int32 Index = 0; Index < Raiders; ++Index)
+		{
+			Test.Unit(TEXT("dwarf-infantry"), 1, 300.f + 150.f * Index, 3800.f);
+		}
+		Test.Run(3.f); // the nav mesh
+		Test.Match->Side(2)->bComputer = true;
+		Test.Run(3.f);
+		const bool bGo = Guards.ContainsByPredicate([](const UWarUnit* Each) { return Each->Now() != nullptr; });
+		TestEqual(FString::Printf(TEXT("three soldiers go to a mine far out against %d"), Raiders), bGo, Raiders < 3);
+	}
 	return true;
 }
 

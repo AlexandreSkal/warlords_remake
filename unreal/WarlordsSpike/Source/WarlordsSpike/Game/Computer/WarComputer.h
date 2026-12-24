@@ -41,8 +41,7 @@ private:
 		TMap<TPair<TWeakObjectPtr<UWarUnit>, TWeakObjectPtr<UWarBody>>, double> Sent;
 
 		FVector Rally = FVector::ZeroVector; // where new soldiers wait, clear of the buildings
-		FName Placing;        // the search for a place goes on in the next thoughts
-		int32 PlaceTry = 0;
+		TMap<FName, int32> Tried; // places looked at for each building: the search goes on in the next thoughts
 		TSet<TWeakObjectPtr<UWarBody>> Told; // buildings that know where new units go
 
 		// The attack under way
@@ -76,6 +75,7 @@ private:
 	bool Convert(FMind& Mind, const FScene& Now);
 	bool Build(FMind& Mind, FScene& Now);
 	bool Place(FMind& Mind, const FScene& Now, FName Type);
+	bool Research(const FScene& Now);
 	bool Work(FMind& Mind, const FScene& Now);
 	FVector RallyFor(const FMind& Mind, const FScene& Now) const;
 	bool Train(FMind& Mind, const FScene& Now);
@@ -86,6 +86,8 @@ private:
 	bool March(FMind& Mind, const FScene& Now, const FVector& From);
 	/** Sends one unit on an errand, unless it was sent on the same one a moment ago. */
 	bool Errand(FMind& Mind, const FScene& Now, UWarUnit& Unit, EWarOrder Kind, const FVector& At, UWarBody* Target) const;
+	/** So much in stock that it does not wait for its soldiers to pay this. */
+	bool IsRich(const FScene& Now, const FWarCost& Price) const;
 	bool MaySend(const FMind& Mind, UWarUnit& Unit, UWarBody* Target) const;
 	bool InWave(const FMind& Mind, const UWarUnit& Unit) const;
 	/** Strength of the enemies it sees within Radius of At. */
