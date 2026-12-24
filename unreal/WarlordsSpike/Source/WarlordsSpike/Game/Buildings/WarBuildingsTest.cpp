@@ -705,4 +705,23 @@ bool FWarBuildingWayTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarBannersTest, "Buildings.Banners")
+bool FWarBannersTest::RunTest(const FString&)
+{
+	FTown Test;
+	Test.Match->Side(2)->Colour = FLinearColor(0.7f, 0.04f, 0.03f);
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 0.f, 0.f, 2);
+	const ARTSBuilding* Model = Citadel ? Cast<ARTSBuilding>(Citadel->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the Citadel has its model"), Model))
+	{
+		return false;
+	}
+	TestTrue(TEXT("its banners show its side"), Model->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	Citadel->SetSide(1);
+	TestTrue(TEXT("and the side that takes it"), Model->GetBanners().Equals(Test.Match->Side(1)->Colour));
+	Citadel->SetSide(War::Neutral);
+	TestTrue(TEXT("grey when it is nobody's"), FMath::IsNearlyEqual(Model->GetBanners().R, Model->GetBanners().B));
+	return true;
+}
+
 #endif

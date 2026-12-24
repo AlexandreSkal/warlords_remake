@@ -1,0 +1,23 @@
+CITADEL: Image 6 (citadel.png): approved dwarf Citadel: the riveted dark iron, the weathered oak and the dirt of this race. Take the materials and palette from images 5 and 6, never shapes.
+PARTS:
+1. Bolt - ADAPT: same place and harpoon shape; shaft and barbed head a third thicker, hammered dark iron with a rubbed edge.
+2. Bow - ADAPT: same wide backward curve and tips; thicker limbs of dark oak with a flat iron strip along the front face, iron caps on the tips.
+3. Bindings of the bow - ADAPT, blue: same place, one on each side of the stock; thick worn blue rope, a half longer so that it reads from the game camera.
+4. String - ADAPT: thick twisted dark rope.
+5. Stock - ADAPT: same rising wedge, thin behind and deep in front, same slanting lower front edge; dark weathered oak, iron-lined groove, an iron shoe round the front end.
+6. Lock - ADAPT: same place; fewer, thicker dark iron pieces: a claw, one lever.
+7. Two cheeks - ADAPT the material only: exactly the shape, size and place of image 3, one single upright plate at each side of the stock, a triangle with a cut-off top and straight edges, half a wheel higher than the side beam; thick dark oak. Nothing else stands on the side beams beside them: no posts, no steps.
+8. Straps of the cheeks - ADAPT: same strap up the front edge and over the top; thick hammered dark iron, large rivets, worn edges.
+9. Pivot - ADAPT: a round dark iron axle end in a riveted ring, in the upper part of each cheek, on its broad outer side, clearly seen in views 2 and 3.
+10. Front wall - ADAPT: same low plank wall with EXACTLY FOUR upright straps folded over the top; heavy scarred oak, straps broader, chamfered, with large rivets.
+11. Side beams - ADAPT: same; thick square dark oak beams, open frame between them.
+12. Straps of the side beams - ADAPT: same places; dark iron, large rivets.
+13. Peg - ADAPT: a round pale worn wooden peg at the same place.
+14. Open floor - KEEP: three cross planks with gaps in the rear half.
+15. Roller of the winch - ADAPT, blue: same place across the rear; thicker, wound with worn blue rope over its whole length, the second large spot of blue.
+16. Bearings and cranks - ADAPT: square iron bearings and one short stout iron crank at each end.
+17. Four wheels - ADAPT: same very wide drums, all the same size, same places; tread of thick dark iron plates with flat rivets, dull, rubbed pale where it rolls, mud.
+18. Wheel faces - ADAPT: same solid oak disc with raised outer ring, sunken middle, one plank across and a circle of eight iron studs around the hub. No spokes.
+19. Hubs - ADAPT: thick square-cut iron hub cap.
+OPTION:
+THIS OPTION is "Our style": the same machine, part by part, built by the smiths and masons of our game. Dark brown weathered oak (between #5A3A26 and black-brown), dark iron #4A4C50, rubbed edges #8C8F94. Few big clear shapes. Add nothing that is not in the list: no crew, no shield, no spare bolts, no flag, no emblem.

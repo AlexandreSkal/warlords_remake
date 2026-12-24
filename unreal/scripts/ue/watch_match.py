@@ -1,4 +1,4 @@
-"""In a window-less -game run of L_Match?Computers=1 (T257): the computer plays both
+"""In a window-less -game run of a match map with ?Computers=1 (T257): the computer plays both
 sides. Pictures of both bases and of the whole map on the way. The rules log
 what happens; started by play_match.sh --watch."""
 import json
@@ -10,7 +10,7 @@ import unreal
 OUT = os.environ["MATCH_OUT"]
 FRAMES = 20  # in one second of play, see play_match.sh
 END = int(os.environ.get("MATCH_SECONDS", "3600"))
-STARTS = json.load(open(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Match/scatter.json")))["starts"]
+STARTS = json.load(open(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt", os.environ["MATCH_DATA"], "scatter.json")))["starts"]
 VIEWS = [("side-1", STARTS[0], 75), ("side-2", STARTS[1], 75), ("whole", (0, 0), 230)]
 AT = [60, 180, 420, *range(900, END, 600)]  # seconds of play
 s = {"n": 0, "end": END * FRAMES}

@@ -1,0 +1,4 @@
+PICTURE: the site seen by the game camera, on the map.
+IMAGE 1 is the LAYOUT in plain blocks: follow strictly its camera, its framing, the place, width and height of every wall, crane, scaffold and stock row, and the size of the dwarves. Its flat colours and the straight arms of the dwarves mean nothing.
+IMAGE 2 is the FINISHED building, already approved: take from it the stone, iron, light, short grass, muddy tracks, dwarves and realism. The unfinished building stands on the same plot. Do not draw the finished building.
+Trodden mud round the work, green grass outside. Six to eight small dwarves, dressed as builders without shields, each at a real job: laying a block, mixing mortar, carrying timber, guiding the load, one in the treadwheel.

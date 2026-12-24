@@ -1,0 +1,7 @@
+Use your image generation tool. Edit image 1 (sheet.png) once and save the result in the current folder as sheet-fixed.png (copy it from where the tool stores it). Look at the result; if the brackets are still wrong, regenerate it once. Do nothing else.
+
+Image 1 is the sheet of a dwarf tower: front at eye level, front from the game camera, back from the game camera. Image 2 (in-game.png) is the same tower in the game. Image 3 (guide-sheet.png) shows the crowns of brackets as plain blocks.
+
+KEEP everything of image 1: the three views, their places, size and camera, the iron dome, the stone, the copper windows, the blue bands, the mossy foot, the white background.
+CHANGE ONLY the two crowns of leaning wooden brackets. In image 1 they are too few and too far apart, and the upper and lower crown do not match. Make them dense, as in images 2 and 3: 20 equal posts around each crown, the gap between two posts HALF as wide as a post, one post exactly in the middle of the front under the middle window, upper and lower posts lined up. From the front about nine posts are seen in each crown. Same dark oak, iron shoe at the foot, one pale stone block on top of each post, same outward lean. All three views show the same crowns.
+No text, no people, no ground, no door, nothing new.

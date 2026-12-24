@@ -29,9 +29,12 @@ import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { artRoute } from './art.js';
+import { effectsPath, effectsRoute, loadEffects } from './effects.js';
 import { loadMechanicsMap } from './mechanics-map.js';
+import { matchesRoute } from './matches.js';
 import { modulePreloads } from './module-preloads.js';
 import { warmPreviews } from './previews.js';
+import { voices } from './voice-setup.js';
 import { createRuns } from './runs.js';
 import { oneDay, sendBody, sendFile } from './send.js';
 import { loadStandards } from './unit-standard.js';
@@ -51,13 +54,14 @@ const aoe2UiNotes = join(hub, '../reverse-engineering/notes/aoe2-ui.json');
 const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
 // Art videos and models stay outside git (owner, 2026-12-22).
 const artMedia = resolve(process.env.HUB_ART_MEDIA_DIR || join(hub, '../../warlords-media'));
+const matches = resolve(process.env.HUB_MATCHES_DIR || join(artMedia, 'matches'));
 const artMaxUpload = Number(process.env.HUB_ART_MAX_UPLOAD_MB || 1024) * 1024 * 1024;
 const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
 };
 
-const runsRoute = createRuns({ content, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
+const runsRoute = createRuns({ content, voices, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
 
 function json(response, status, data) {
   sendBody(response, status, 'application/json; charset=utf-8', JSON.stringify(data)).catch(error => {
@@ -119,7 +123,8 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   const owner = hero && data.races.find(race => race.id === hero[1]);
   const editable = editablePath(target.path) &&
     await readContentFile(content, target.path).then(file => file.document, () => null);
-  const record = (editable !== null && typeof editable === 'object' ? editable : null) ||
+  const effects = target.path === effectsPath ? await loadEffects(content).catch(() => null) : null;
+  const record = effects || (editable !== null && typeof editable === 'object' ? editable : null) ||
     Object.values(data).flat().find(item => item.path === target.path) ||
     (owner ? await raceHero(owner) : null);
   if (record) {
@@ -438,7 +443,7 @@ async function inboxRows(comments) {
     const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data, loadRows, loadManual);
     const editable = editablePath(target?.path);
     let targetUrl = buildings.get(target?.path) ??
-      (editable ? '/edit/' + target.path.slice(0, -('/' + editable.id + '.json').length) + '/' + editable.id : undefined);
+      (editable ? '/edit/' + target.path.slice(0, -('/' + editable.id + '.json').length) + '/' + editable.id : target?.path === effectsPath ? '/game/effects' : undefined);
     const record = !orphaned && referenceTarget(target?.path);
     if (record) {
       const { dataset, key } = record;
@@ -475,10 +480,12 @@ createServer({ requireHostHeader: false }, async (request, response) => {
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
     if (await runsRoute(request, response, pathname, { body, json })) return;
     if (await artRoute(request, response, pathname, searchParams, { body, json, content, media: artMedia, maxUpload: artMaxUpload })) return;
+    if (await effectsRoute(request, response, pathname, searchParams, { json, content, media: artMedia })) return;
     if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;
     if (request.method === 'GET') {
+      if (await matchesRoute(response, pathname, { folder: matches, json, serve })) return;
       if (await productionRoute(pathname, { content, response, json, searchParams })) return;
       const rawPath = request.url.split('?', 1)[0];
       if (/^\/reference-sounds[/\\]/.test(rawPath) || pathname.startsWith('/reference-sounds/')) {

@@ -1,0 +1,61 @@
+// A mark on the ground (T280). A box stands around the place and this looks
+// through it at what the camera sees there, so the mark lies on every bump
+// and blade of grass. The result multiplies the picture: the light stays that
+// of the ground. Form: kind + strength (0 blood, 1 scorch, 2 dent, 3 light of a
+// fire), colour of the blood (0 red, 1 black, 2 green) + seed.
+struct FFx
+{
+	float Hash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+	float Noise(float2 p)
+	{
+		float2 i = floor(p), f = frac(p);
+		f = f * f * (3.0 - 2.0 * f);
+		return lerp(lerp(Hash(i), Hash(i + float2(1, 0)), f.x), lerp(Hash(i + float2(0, 1)), Hash(i + 1.0), f.x), f.y);
+	}
+	float Cloud(float2 p) { return Noise(p) * 0.55 + Noise(p * 2.1 + 7.3) * 0.29 + Noise(p * 4.3 + 3.1) * 0.16; }
+} fx;
+float age = Time - Born.w;
+if (age < 0.0 || age >= Life.x || Life.w <= 0.0) return 1.0;
+float3 d = Seen - Born.xyz;
+// Only what is near the ground: legs may get dirty, heads do not.
+float low = saturate((abs(d.z) - 22.0) / -10.0);
+float2 q = d.xy / Life.w;
+int kind = int(Form.x);
+if (kind == 3)
+{
+	// Light multiplies by more than 1, on legs and faces too.
+	float lit = saturate(1.0 - length(q)) * saturate(1.0 - abs(d.z) / 160.0);
+	return 1.0 + float3(2.6, 1.05, 0.25) * lit * lit * frac(Form.x) * saturate((Life.x - age) / max(Life.y, 0.01)) * (0.85 + 0.15 * sin(Time * 31.0 + frac(Form.y) * 40.0));
+}
+float strength = frac(Form.x) / 0.9;
+float2 at = q * 2.2 + frac(Form.y) * 97.0;
+float cloud = fx.Cloud(at), fine = fx.Cloud(at * 3.7 + 11.0);
+float spread = Life.z > 0.0 ? lerp(0.35, 1.0, 1.0 - pow(saturate(1.0 - age / Life.z), 2.0)) : 1.0;
+float edge = spread - length(q);
+float gone = saturate((Life.x - age) / max(Life.y, 0.01));
+float mask;
+float3 tint;
+if (kind == 0)
+{
+	mask = saturate((edge * 1.15 + cloud * 1.15 - 0.72) * 4.0);
+	// Splashes around the pool.
+	mask = max(mask, saturate((fine - 0.66) * 14.0) * saturate(edge * 3.0) * 0.8);
+	// It dries: wine red at first, brown after some seconds.
+	float3 fresh = Form.y >= 2.0 ? float3(0.34, 1.0, 0.03) : Form.y >= 1.0 ? float3(0.10, 0.08, 0.12) : Fresh;
+	float3 dry = Form.y >= 2.0 ? float3(0.24, 0.55, 0.05) : Form.y >= 1.0 ? float3(0.16, 0.13, 0.15) : Dry;
+	tint = lerp(fresh, dry, saturate(age / 25.0)) * lerp(1.25, 0.7, saturate(mask * edge * 2.0));
+}
+else if (kind == 1)
+{
+	mask = saturate((edge * 1.3 + cloud * 0.8 - 0.55) * 1.8);
+	tint = float3(0.13, 0.11, 0.10) + fine * 0.10;
+}
+else
+{
+	float r = length(q);
+	float rim = saturate(1.0 - abs(r - 0.52 - cloud * 0.18) * 5.5);
+	float hole = saturate((0.55 - r + cloud * 0.25) * 3.0);
+	mask = max(hole, rim * 0.6) * saturate(edge * 4.0);
+	tint = lerp(float3(0.75, 0.62, 0.48), float3(0.30, 0.24, 0.19), hole);
+}
+return lerp(1.0, tint, saturate(mask) * strength * gone * low);

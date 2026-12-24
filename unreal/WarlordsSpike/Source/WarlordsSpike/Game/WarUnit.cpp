@@ -6,6 +6,7 @@
 #include "Engine/World.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
+#include "Game/WarSide.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Navigation/PathFollowingComponent.h"
@@ -13,13 +14,14 @@
 #include "Net/UnrealNetwork.h"
 #include "RTSUnitClips.h"
 #include "RTSUnitMovement.h"
+#include "TimerManager.h"
 
 namespace
 {
 	constexpr float AskAgain = 0.25f;    // seconds between two paths of one unit
 	constexpr float OffMesh = 40.f;      // cm from the nav mesh from where no path is found
 	constexpr float GoalMoved = 50.f;    // cm after which a moving goal needs a new path
-	constexpr float LieSeconds = 6.f;    // the dead stay this long
+	constexpr float LieSeconds = 6.f;    // the dead stay in the match this long; UWarEffects keeps their figures longer
 }
 
 void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -101,6 +103,11 @@ void UWarUnit::BeginPlay()
 		Body->SpawnDefaultController();
 	}
 	SetPace(NAME_None, 1.f);
+	const AWarSide* Mine = Match() ? Match()->Side(GetSide()) : nullptr;
+	if (Mine && Clips())
+	{
+		Clips()->SetCloth(Mine->Cloth);
+	}
 }
 
 void UWarUnit::Give(const FWarOrder& Order, bool bQueue)
@@ -337,4 +344,12 @@ void UWarUnit::Die(UWarBody* By)
 		Body->SetActorEnableCollision(false);
 	}
 	GetOwner()->SetLifeSpan(LieSeconds);
+	FTimerHandle Leaves;
+	GetWorld()->GetTimerManager().SetTimer(Leaves, FTimerDelegate::CreateWeakLambda(this, [this]
+	{
+		if (UWarMatch* Now = Match())
+		{
+			Now->Remove(*this);
+		}
+	}), LieSeconds, false);
 }

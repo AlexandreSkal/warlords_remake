@@ -141,6 +141,28 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 		TestTrue(TEXT("animated on the GPU"), Drawn->GetTransformProvider() && Drawn->GetTransformProvider()->IsEnabled());
 	}
 
+	// One batch for all sides: the colour of the cloth goes with each instance (T278).
+	const FLinearColor Red(0.2f, 0.03f, 0.02f);
+	const auto Wearing = [&](const USkeletalMesh* Mesh, const FLinearColor& Cloth)
+	{
+		const UInstancedSkinnedMeshComponent* Drawn = Renderer->Drawn(Mesh);
+		int32 Count = 0;
+		for (int32 Index = 0; Drawn && Drawn->GetNumCustomDataFloats() == 3 && Index < Drawn->GetInstanceCount(); ++Index)
+		{
+			float Data[3];
+			Count += Drawn->GetCustomData(Drawn->GetInstanceId(Index), MakeArrayView(Data)) && FLinearColor(Data[0], Data[1], Data[2]).Equals(Cloth, 0.001f);
+		}
+		return Count;
+	};
+	const FLinearColor Usual = ClipsOf(A)->GetCloth();
+	TestEqual(TEXT("all begin in the usual cloth"), Wearing(Body, Usual), 3);
+	ClipsOf(B)->SetCloth(Red);
+	TestEqual(TEXT("one is dyed"), Wearing(Body, Red), 1);
+	TestEqual(TEXT("with its gear"), Wearing(Axe, Red), 1);
+	TestEqual(TEXT("the others are not"), Wearing(Body, Usual), 2);
+	const TArray<float>& Own = B->GetMesh()->GetCustomPrimitiveData().Data;
+	TestTrue(TEXT("its own mesh too"), Own.Num() >= 3 && FLinearColor(Own[0], Own[1], Own[2]).Equals(Red, 0.001f));
+
 	B->SetActorLocation(FVector(500, 300, 0));
 	B->GetCharacterMovement()->Velocity = FVector(0, 200, 0);
 	Renderer->Tick(0.05f);
@@ -197,6 +219,7 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 		Renderer->Tick(0.05f);
 		TestEqual(TEXT("on again"), Renderer->Num(Body), 2);
 		TestFalse(TEXT("on again: own mesh hidden"), B->GetMesh()->IsVisible());
+		TestEqual(TEXT("on again: still dyed"), Wearing(Body, Red), 1);
 	}
 
 	World->EndPlay(EEndPlayReason::Quit);

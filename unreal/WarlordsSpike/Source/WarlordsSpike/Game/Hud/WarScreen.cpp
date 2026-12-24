@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/Effects/WarEffects.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/WarTiming.h"
 #include "Engine/GameViewportClient.h"
@@ -10,6 +11,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -104,6 +106,7 @@ void AWarScreen::BeginPlay()
 		}
 	});
 	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
+	GetWorld()->GetSubsystem<UWarVoices>()->Listen(*Mine);
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
 	{
 		Drawings = FWarScreenArt::Load(Pictures);
@@ -859,6 +862,17 @@ void AWarScreen::NextCamera()
 	{
 		View->SetPreset((View->GetPreset() + 1) % FMath::Max(View->Presets.Num(), 1));
 	}
+}
+
+FString AWarScreen::BloodName() const
+{
+	static const TCHAR* Names[] = {TEXT("none"), TEXT("some"), TEXT("much")};
+	return Names[FMath::Clamp(UWarEffects::Blood(), 0, 2)];
+}
+
+void AWarScreen::NextBlood()
+{
+	UWarEffects::SetBlood((UWarEffects::Blood() + 1) % 3);
 }
 
 void AWarScreen::Raise(FName What)

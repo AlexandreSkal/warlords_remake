@@ -1,0 +1,4 @@
+Use your built-in image generation tool to EDIT image 1 into ONE square 1:1 picture, in the highest resolution it offers. Look at the attached picture first. Save the result as out.png in the current folder. Do not draw with code, do not collage, do not edit it afterwards, and answer only with the size of out.png.
+
+Image 1 is a finished side view of a dwarf citadel in which the roof and dome of the central keep were pasted in. ONLY clean the joint: where the edge of that roof meets the wall, the chimney, the ring wall or the white background, remove halos, white gaps and leftovers of an older, larger dome, and let the ring wall run on naturally behind the roof.
+EVERYTHING ELSE stays exactly as it is: the dome keeps exactly this width and height (HALF as wide as the slate roof, do NOT enlarge it), and every tower, stone, window, colour, the camera, the size and the place in the picture do not change. Plain pure white background. No text, no border.

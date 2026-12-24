@@ -617,7 +617,7 @@ static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle")
 	const int32 Count = Args.IsEmpty() ? 25 : FCString::Atoi(*Args[0]);
 	const FVector Middle = Args.Num() > 2 ? FVector(FCString::Atof(*Args[1]), FCString::Atof(*Args[2]), 0.f) : FVector::ZeroVector;
 	Match->AddSide(1);
-	Match->AddSide(2)->Colour = FLinearColor(0.7f, 0.04f, 0.03f);
+	Match->AddSide(2);
 	for (const int32 Side : {1, 2})
 	{
 		for (int32 Index = 0; Index < Count; ++Index)

@@ -1,4 +1,4 @@
-"""In a window-less -game run of L_Match (T257): both sides stand on their
+"""In a window-less -game run of a match map (T257): both sides stand on their
 starts, a way leads from one to the other, a building that comes during the
 match closes the ground under it, and pictures. Started by play_match.sh --check."""
 import json
@@ -9,11 +9,12 @@ import time
 import unreal
 
 OUT = os.environ["MATCH_OUT"]
-MAP = json.load(open(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Match/scatter.json")))
+MAP = json.load(open(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt", os.environ["MATCH_DATA"], "scatter.json")))
 STARTS = MAP["starts"]
-BLOCK = (-50, -30)  # open ground in the first base
+WEST = "cliffs" not in MAP  # L_Westeros has other places
+BLOCK = (-50, -8) if WEST else (-50, -30)  # open ground in the first base
 # name, place (right, up), metres across the view
-SHOTS = [("start-1", STARTS[0], 60), ("start-2", STARTS[1], 60), ("hill", (0, 0), 60), ("hollow", (-4, 57), 60), ("whole", (0, 0), 230)]
+SHOTS = [("start-1", STARTS[0], 60), ("start-2", STARTS[1], 60), *([("middle", (0, 0), 60), ("snow", (0, 76), 60), ("south", (30, -42), 60)] if WEST else [("hill", (0, 0), 60), ("hollow", (-4, 57), 60)]), ("whole", (0, 0), 230)]
 s = {"n": 0, "shot": 0, "frames": []}
 
 
@@ -59,13 +60,45 @@ def begin():
         near = [u for u in found if flat(u.get_actor_location(), spot(*start)) < 6]
         say(len(near) == 2, f"side {number} begins with {len(near)} units on its start")
     trunks = MAP["blocked"]
-    free = sum(walkable(unreal.Vector(*t)) for t in trunks)
+    free = sum(way_onto(unreal.Vector(*t[:3])) for t in trunks)
     say(not free, f"{free} of {len(trunks)} trunks can be walked through")
+    fair()
+    if not WEST:
+        cliffs()
+    straight, way = flat(spot(*STARTS[0]), spot(*STARTS[1])), length(spot(*STARTS[0]), spot(*STARTS[1]))
+    say(straight <= way < 1.5 * straight, f"{way:.0f} m from one start to the other, {straight:.0f} m as the crow flies")
+
+
+def way_onto(place):
+    """The flat top of a post that shuts a wood is nav mesh too, but nobody gets up there."""
+    at = unreal.NavigationSystemV1.project_point_to_navigation(player(), place, None, None, unreal.Vector(20, 20, 300))
+    return at is not None and length(spot(*STARTS[0]), at) > 0
+
+
+def fair():
+    """Each mine is as far from its start as its twin from the other."""
+    half, worst = len(MAP["mines"]) // 2, 1
+    for (kind, level, one), (_, _, two) in zip(MAP["mines"][:half], MAP["mines"][half:]):
+        ways = [to_mine(place) for place in (one, two)]
+        worst = max(worst, max(ways) / min(ways))
+        if max(ways) > 999 or max(ways) / min(ways) > 1.25:
+            say(False, f"the {kind.lower()} mine {level} at {one} and its twin are {ways[0]:.0f} and {ways[1]:.0f} m away")
+    say(worst <= 1.25, f"the {half} pairs of mines are as far for both sides, at worst {worst:.2f} times")
+
+
+def to_mine(place):
+    """Metres of the shortest way from a start to the open ground round a mine."""
+    r, u = place
+    round_it = [spot(r + 6.5 * math.cos(k * math.pi / 4), u + 6.5 * math.sin(k * math.pi / 4)) for k in range(8)]
+    # the ground lies at different heights
+    round_it = [at for p in round_it if (at := unreal.NavigationSystemV1.project_point_to_navigation(player(), p, None, None, unreal.Vector(100, 100, 1500)))]
+    return min([way for start in STARTS for at in round_it if (way := length(spot(*start), at))] or [9999])
+
+
+def cliffs():
     # Straight over a cliff would be 8 m; by a ramp it is far more. 0: one end is in a wood.
     ways = [w for w in (length(spot(*foot), spot(*top)) for foot, top in MAP["cliffs"]) if w]
     say(len(ways) > 6 and min(ways) > 16, f"{len(ways)} ways from one side of a cliff to the other, the shortest {min(ways):.0f} m")
-    straight, way = flat(spot(*STARTS[0]), spot(*STARTS[1])), length(spot(*STARTS[0]), spot(*STARTS[1]))
-    say(straight <= way < 1.5 * straight, f"{way:.0f} m from one start to the other, {straight:.0f} m as the crow flies")
 
 
 def length(start, end):

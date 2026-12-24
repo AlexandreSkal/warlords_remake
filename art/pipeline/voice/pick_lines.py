@@ -18,7 +18,8 @@ import soundfile as sf
 from faster_whisper import WhisperModel
 from parselmouth.praat import call
 
-from pick_takes import errors, master, trim, words
+from finish import master, trim
+from pick_takes import errors, words
 
 
 def timbre(wave, rate):

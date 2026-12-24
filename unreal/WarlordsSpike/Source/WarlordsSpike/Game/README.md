@@ -15,17 +15,30 @@ The rules of a match. The server decides; clients see what is replicated.
   `Combat/`, `Computer/` (the AI). It registers in `Initialize` and works on
   `On(EWarPhase)`. Systems meet through `UWarMatch` and the bodies, and call
   each other's public functions; they do not reach inside.
+- `Effects/`: `UWarEffects` draws blood, fire, dust and stains when a body is hurt or
+  dies or a shot lands. Only for show. `warlords.Blood 0|1|2`; `warlords.Effect blood` (or
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`) stages one. The
+  figure of a dead unit lies 30 s, but leaves the match after 6 (`UWarUnit::Die`). Settings: `content/effects/settings.json`.
 - `Hero/`: `FWarHero` is what a hero has learned (levels, profession, class,
   attributes bought) and makes his sheet from it; `UWarHeroes` keeps the one of
   the player, rewards him when `UWarVictory` ends the match, and saves him in
   `Saved/SaveGames/WarlordsHeroes.sav`. `?Hero=none` in the address of the map
   plays with a new hero and saves nothing: every check script must use it. In the
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
+- `Computer/WarComputerHero` makes the hero of a computer side for each match, by
+  the level of the best hero of the players.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
   keys and buttons into orders, `SWarScreen` draws. Look at it with
   `unreal/scripts/check_hud.sh <folder>`: true clicks and keys, and pictures.
+
+- `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
+  listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of
+  the match, with dice of its own. Values: `content/mechanics/unit-voice.json`.
+  `warlords.VoiceVolume 0` in the console silences them. Bring new voices in with
+  `ue/import_voices.py`; `unreal/scripts/check_voices.sh <folder>` records a
+  match and looks for each line in the sound.
 
 Commands (`FWarCommand`): Subject is the building unless said otherwise.
 
@@ -63,6 +76,12 @@ answers who fights whom, fear, mana and expected damage; `WarRules` has the
 numbers without a world; `UWarMissiles` flies the shots; `UWarExperience` gives
 units points and levels (`UWarUnit::MoreCombat` and so on, on top of the sheet). `warlords.Battle 30`
 in the console puts two armies on the map.
+
+`Record/`: `UWarRecorder` writes down each match (T279) and only listens. A match
+in the window is always kept, in `~/Projects/warlords-media/matches/`; a run with
+`-unattended` only with `-WarRecord=<folder>`. F8 marks a moment, with a picture.
+Computers against each other: `unreal/scripts/play_matches.sh 10 <name>`. Tell a new
+mechanic's news through a delegate of `UWarMatch`, then note it there.
 
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.

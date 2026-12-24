@@ -1,0 +1,11 @@
+// Light of each environment (T269), laid over the picture by the place each
+// pixel lies at: the north dim and cool, the snow with blue shadows, the south
+// warm and bright. One map can so show three kinds of weather.
+// Inputs: C scene colour, Biome (r south, g snow).
+float l = dot(C, float3(0.3, 0.59, 0.11));
+float lit = saturate(l * 2.2);
+float3 north = lerp(float3(0.70, 0.76, 0.84), float3(0.74, 0.75, 0.76), lit);
+float3 snow = lerp(float3(0.78, 0.90, 1.08), float3(0.86, 0.88, 0.91), lit);
+float3 south = lerp(float3(1.16, 1.08, 0.96), float3(1.22, 1.13, 0.96), lit);
+float3 k = lerp(lerp(north, snow, Biome.g), south, Biome.r);
+return C * k * Amount + C * (1 - Amount);

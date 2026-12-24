@@ -543,7 +543,13 @@ void URTSUnitMovement::Tick(float DeltaTime)
 		ACharacter& Character = *Unit.Character;
 		if (Character.GetCharacterMovement()->MovementMode == MOVE_None)
 		{
-			continue; // dead: the others step over it
+			// Dead, or inside a building: the others step over it, and the engine need not visit it.
+			Unit.Stood += Unit.bAsleep ? 0.f : DeltaTime;
+			if (bSleep && Unit.Stood >= SleepAfter)
+			{
+				SetAsleep(Unit, true);
+			}
+			continue;
 		}
 		Moving.Add(&Unit);
 		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Character.GetActorLocation()), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius()});

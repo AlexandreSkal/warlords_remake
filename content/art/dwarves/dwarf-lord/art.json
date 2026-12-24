@@ -1388,485 +1388,167 @@
         }
       ]
     },
-    "voice/select-1": {
+    "voice/lines": {
       "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.147Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
+      "status": "review",
+      "requests": [],
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-24T20:13:21.869Z",
-          "author": "claude",
-          "note": "Aye, lad? (T267)",
+          "created": "2026-12-24T21:33:44.803Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
           "basedOn": null,
           "files": [
             {
               "name": "select-1.wav",
               "kind": "audio",
               "store": "media",
-              "size": 44860,
-              "sha256": "347048e553a4733d7408a1608afe8572edebc42100c85e9c42463856078ce4bb"
+              "size": 95546,
+              "sha256": "513a535d9ca812b37e77d9c27bc8eb4a6bff06fac1eb33568bb288816bbe643f"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "select-1-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 49538,
               "sha256": "641e94056f1b6a3a565892043a1f7b9e8f35488b575c9ad4e340eaeae2024a10"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "select-1_t02",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Low and short, a calm question, attentive."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Aye, lad?"
-    },
-    "voice/select-2": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.204Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:22.092Z",
-          "author": "claude",
-          "note": "What's the plan? (T267)",
-          "basedOn": null,
-          "files": [
+            },
             {
               "name": "select-2.wav",
               "kind": "audio",
               "store": "media",
-              "size": 51516,
-              "sha256": "e390c41ef9b663d980577bf52bb18d009eb8f559537b30c891c0da8aba862f1b"
+              "size": 99226,
+              "sha256": "92b49da643642ec56e4b6bd484fc53ab7c1bdbc0cec4beed2b085d59a4084a76"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "select-2-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 50866,
               "sha256": "4c02cb48de4673dc416e2c9c354bc5662c15ebcd26e68762239c5cac5782705c"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "select-2_t01",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Low, quick and curious, almost under his breath."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "What's the plan?"
-    },
-    "voice/select-3": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.261Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:22.267Z",
-          "author": "claude",
-          "note": "Marching boots on! (T267)",
-          "basedOn": null,
-          "files": [
+            },
             {
               "name": "select-3.wav",
               "kind": "audio",
               "store": "media",
-              "size": 89148,
-              "sha256": "319d16537d1e8b832eb74b0913aa1268ea2474f4ced2a670cc9111eae46291a3"
+              "size": 142660,
+              "sha256": "25409dd622ac440fbbe6f204bf085058d352771ec683545c3731da3aa1ec7a0a"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "select-3-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 72476,
               "sha256": "52eeda8916eead13cd91c0bbda3db83a6513c049266628dc1adb7280f815520b"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "select-3_t04",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Loud, cheerful and eager, rallying his men."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Marching boots on!"
-    },
-    "voice/select-4": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.318Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:22.474Z",
-          "author": "claude",
-          "note": "Give an old dwarf a break, lad. (T267)",
-          "basedOn": null,
-          "files": [
+            },
             {
               "name": "select-4.wav",
               "kind": "audio",
               "store": "media",
-              "size": 87356,
-              "sha256": "1fe82bcb6e7743d4b7c95b774a45d742e1442e941db5d12571a5da9c58983747"
+              "size": 199190,
+              "sha256": "8780e45ac5c6b20ca1570a110522728e43459ed963db6676f0510511e5d53cdd"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "select-4-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 101232,
               "sha256": "53c6fc4ae0e0bf0566d7c8856493770495c1b23461fe1cc383dd64e3289e9df1"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "select-4_t01",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Tired and grumbling, playful complaint, slow, falling at the end."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Give an old dwarf a break, lad."
-    },
-    "voice/order-1": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.374Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:22.633Z",
-          "author": "claude",
-          "note": "I like it! (T267)",
-          "basedOn": null,
-          "files": [
+            },
             {
               "name": "order-1.wav",
               "kind": "audio",
               "store": "media",
-              "size": 51820,
-              "sha256": "ac8206f9c64da2680d3463b12186af9bf6189511427443ceecaef9bbc2a76f39"
+              "size": 107010,
+              "sha256": "6bcd467d41aa6c453d3269a801861dc6aa620e22e54f34ed5c70bed4fd3da0eb"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "order-1-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 55854,
               "sha256": "0b98ad60ee713c5519272a00dce8411f95f15c78469455fe1ed8e83f22672425"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "order-1_t03",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Pleased and approving, with a grin."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "I like it!"
-    },
-    "voice/order-2": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.432Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:22.808Z",
-          "author": "claude",
-          "note": "We're off, then! (T267)",
-          "basedOn": null,
-          "files": [
+            },
             {
               "name": "order-2.wav",
               "kind": "audio",
               "store": "media",
-              "size": 48700,
-              "sha256": "b4ea510b2981a9ef2acff1638fc1e2a0166e859b931cc503150b971acad08364"
+              "size": 87230,
+              "sha256": "8e9935f4f949e54a4309d57c9ddb77027a148439d0ef608dd0febbc0ef9f0f7c"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "order-2-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 47044,
               "sha256": "4b45e2d16b98a6c598ddaf4d6c2a4971999249d4540a6b81bfa7f451c1cff687"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "order-2_t04",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Bright, loud and quick, setting out with energy."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "We're off, then!"
-    },
-    "voice/order-3": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.488Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:22.949Z",
-          "author": "claude",
-          "note": "Haste makes waste. (T267)",
-          "basedOn": null,
-          "files": [
+            },
             {
               "name": "order-3.wav",
               "kind": "audio",
               "store": "media",
-              "size": 85564,
-              "sha256": "8da7b354ca376f67957967a40beb8b6e1c424814cd25f2b4c68b2572a6b14a10"
+              "size": 126974,
+              "sha256": "b369cd8bbe81ad580f8bd95ee1d5377c72df8b5736bb25b15f75e412c063e9f4"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "order-3-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 64996,
               "sha256": "30fe2b84ebe48c38ff2925598fe0c111fecb19102290c131cb859d75cd1fa585"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "order-3_t02",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Low, slow and wise, a muttered proverb."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Haste makes waste."
-    },
-    "voice/order-4": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.550Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:23.144Z",
-          "author": "claude",
-          "note": "Slow and steady, lad. (T267)",
-          "basedOn": null,
-          "files": [
+            },
             {
               "name": "order-4.wav",
               "kind": "audio",
               "store": "media",
-              "size": 87356,
-              "sha256": "ef92f5b6f617a57ff02775fda18a7a42e9c4741c7403b317a6b216439629c2a6"
+              "size": 153570,
+              "sha256": "c85dbf7c78659705f18a4c3550c22f8085ff0b9f3aee40a12b29aa8a94480d18"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "order-4-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 78294,
               "sha256": "2eb4190edaaed126529ec8055f9283262a894dd5eec84607775b5e3e6b2e8171"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "order-4_t01",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Low, patient and fatherly, slow."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Slow and steady, lad."
-    },
-    "voice/ready-1": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.610Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:23.322Z",
-          "author": "claude",
-          "note": "You got room for an old dwarf, laddie? (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "ready-1.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 129340,
-              "sha256": "9da3297b4643a39cbbbafc1f737f8b1938d10c425b35cc6a873fc60ce6118ef9"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 246530,
+              "sha256": "84cbd6ea859ae5a28086419f72210ca2cd4dfcce7e2d5dde7cc91a7802c230ae"
+            },
+            {
+              "name": "ready-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 126166,
               "sha256": "cd2db2d72c15956009ff4c4dd2f9a80a5b9706d497058682e2f97035838cfb24"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "ready-1_t01",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Loud, jovial and high-spirited, arriving at the gate, rising question."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "You got room for an old dwarf, laddie?"
-    },
-    "voice/deathblow-1": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.662Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:23.461Z",
-          "author": "claude",
-          "note": "Ooh, that's got to hurt! (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "deathblow-1.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 97596,
-              "sha256": "0edba0817825055520c1131853be8308274473ea929950fa237a2d1ce018e794"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 199294,
+              "sha256": "d74d108f0ffa07ed1843654d3ba98574ebb80ce35d19c6828f537448a7324a7b"
+            },
+            {
+              "name": "deathblow-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 100900,
               "sha256": "def88edb5352779b06c4e43fd57cc2feb146799011f0e5c4bcd10a0b1f84d88a"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "deathblow-1_t03",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Gleeful wince, long drawn 'ooh', then laughing taunt."
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Ooh, that's got to hurt!"
-    },
-    "voice/conversion-1": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T20:49:25.721Z",
-          "note": "Refused by the owner: the voice changes from line to line and is not a dwarf. Redo with the fixed voice he picks among test-a, test-b and test-c.",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:13:23.588Z",
-          "author": "claude",
-          "note": "It's all yours now, laddie! (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "conversion-1.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 97340,
-              "sha256": "612fb1b7a76a7a35b7ecf9c2ad9ba001df685a393d17013b47804fa360f138d3"
             },
             {
-              "name": "wbc2-original.wav",
+              "name": "conversion.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 158526,
+              "sha256": "6988324de91b751aa92ba6905021d7218b54fda40bda501e56fedcf5e56891ff"
+            },
+            {
+              "name": "conversion-original.wav",
               "kind": "audio",
               "store": "media",
               "size": 82948,
@@ -1874,371 +1556,16 @@
             }
           ],
           "tool": {
-            "provider": "Qwen3-TTS 1.7B VoiceDesign",
-            "take": "conversion-1_t03",
-            "prompt": "Elderly Scottish dwarf king, male, about sixty. Deep, chesty, raspy baritone with a thick Scottish accent and rolled r's. Gruff but warm and good-humoured. Theatrical character acting for a fantasy strategy game. Delivery of this line: Loud, generous and cheerful, handing something over."
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
           },
           "verdict": null
         }
       ],
-      "title": "It's all yours now, laddie!"
-    },
-    "voice/test-a": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T21:25:11.775Z",
-          "note": "Refused by the owner: too human and without the expression of the original. Start from the original acting (test-d, test-e, test-f).",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:49:24.563Z",
-          "author": "claude",
-          "note": "Clears his throat, gruff and proud (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "1-aye-lad.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 37854,
-              "sha256": "79e2b3ca1f8d6c9b25d1f296ccc43a0892e8ac4c3be71d39b3d312d89cdb7990"
-            },
-            {
-              "name": "2-we-are-off-then.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 44710,
-              "sha256": "7fed0d817c6673cc633b7052b98c7b5745f53543fc2ea111a708a44ecdeab77a"
-            },
-            {
-              "name": "3-you-got-room-for-an-old-dwarf.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 145080,
-              "sha256": "cdec9f4e49775bd67e09e651e6b6ca456dd37e52d46f25a68074cac2b57a9b72"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B, one fixed voice of our own",
-            "anchor": "b2.wav"
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Voice A · Gruff veteran"
-    },
-    "voice/test-b": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T21:25:11.839Z",
-          "note": "Refused by the owner: too human and without the expression of the original. Start from the original acting (test-d, test-e, test-f).",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:49:24.766Z",
-          "author": "claude",
-          "note": "Hoarse and worn, slower (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "1-aye-lad.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 41552,
-              "sha256": "389c9d5be5a05b69f48dab5d4ea57052748967b6e7c9c45ecf2ba84479227e94"
-            },
-            {
-              "name": "2-we-are-off-then.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 54336,
-              "sha256": "322055868b8e937b4c98f64d46719c4b857eb15e7b67369a01852cd5f877f66b"
-            },
-            {
-              "name": "3-you-got-room-for-an-old-dwarf.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 147750,
-              "sha256": "bdadae979f048c8697c19bd39522e5b58d488e53e8598a2039487e22c22d9e52"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B, one fixed voice of our own",
-            "anchor": "c1.wav"
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Voice B · Hoarse old lord"
-    },
-    "voice/test-c": {
-      "approved": null,
-      "status": "retake",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-24T21:25:11.904Z",
-          "note": "Refused by the owner: too human and without the expression of the original. Start from the original acting (test-d, test-e, test-f).",
-          "from": "v001",
-          "closedBy": null
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T20:49:24.960Z",
-          "author": "claude",
-          "note": "The deepest and darkest (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "1-aye-lad.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 44348,
-              "sha256": "1fbf0a74213c39170bc7399455bf9040f635255f9275dbefbcab1b7238b92b63"
-            },
-            {
-              "name": "2-we-are-off-then.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 54840,
-              "sha256": "60e88f75c3a9d1f98cdfa6c4b8a011161bfdeb560184a10ff54d63f8c831c692"
-            },
-            {
-              "name": "3-you-got-room-for-an-old-dwarf.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 116796,
-              "sha256": "7960133d9056a5870f4c900403f7141cabe04be067cdb7f3e4c55851d1c20182"
-            }
-          ],
-          "tool": {
-            "provider": "Qwen3-TTS 1.7B, one fixed voice of our own",
-            "anchor": "c2.wav"
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Voice C · Deepest"
-    },
-    "voice/test-d": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T21:25:10.214Z",
-          "author": "claude",
-          "note": "The original recording, a little lower (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "1-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 126166,
-              "sha256": "cd2db2d72c15956009ff4c4dd2f9a80a5b9706d497058682e2f97035838cfb24"
-            },
-            {
-              "name": "1-ours-you-got-room.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 246530,
-              "sha256": "528b3e5f3c1e3dccc347c714135bce272ff5f5a26a652dd401ae305cf01536ea"
-            },
-            {
-              "name": "2-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 47044,
-              "sha256": "4b45e2d16b98a6c598ddaf4d6c2a4971999249d4540a6b81bfa7f451c1cff687"
-            },
-            {
-              "name": "2-ours-we-are-off-then.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 87486,
-              "sha256": "b87be72c5ca523a1ab4612ee99539f13248ddbc305b6f1e126c6093cb06031d3"
-            },
-            {
-              "name": "3-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 100900,
-              "sha256": "def88edb5352779b06c4e43fd57cc2feb146799011f0e5c4bcd10a0b1f84d88a"
-            },
-            {
-              "name": "3-ours-that-has-got-to-hurt.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 199038,
-              "sha256": "034b359a7eddb5f52b6e18516ccc8d72c8d15fc4ea5b49e328b2cdf6038b2a88"
-            }
-          ],
-          "tool": {
-            "provider": "Praat, throat 0.96, pitch 0.96",
-            "references": [
-              "WBC2 ADGXReady",
-              "WBC2 ADGXOrder2",
-              "WBC2 ADGXDeathblow"
-            ]
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Voice D · Almost identical"
-    },
-    "voice/test-e": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T21:25:10.841Z",
-          "author": "claude",
-          "note": "The original recording, clearly lower, with a bigger body and some grit (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "1-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 126166,
-              "sha256": "cd2db2d72c15956009ff4c4dd2f9a80a5b9706d497058682e2f97035838cfb24"
-            },
-            {
-              "name": "1-ours-you-got-room.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 246274,
-              "sha256": "d7df487dff62fd1b835bb0e7eb21a17710c2586e46822f835e71cfad791d4564"
-            },
-            {
-              "name": "2-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 47044,
-              "sha256": "4b45e2d16b98a6c598ddaf4d6c2a4971999249d4540a6b81bfa7f451c1cff687"
-            },
-            {
-              "name": "2-ours-we-are-off-then.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 87230,
-              "sha256": "3d5d668990471913205cafe252f08bab39cddec95e79cecd6ff4b1c3f6455edc"
-            },
-            {
-              "name": "3-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 100900,
-              "sha256": "def88edb5352779b06c4e43fd57cc2feb146799011f0e5c4bcd10a0b1f84d88a"
-            },
-            {
-              "name": "3-ours-that-has-got-to-hurt.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 198782,
-              "sha256": "ed2111889a8c6086463ab7556960cc7bff8f02009f3cb44f0bdd0773c9c93af2"
-            }
-          ],
-          "tool": {
-            "provider": "Praat, throat 0.88, pitch 0.86, grit 0.35",
-            "references": [
-              "WBC2 ADGXReady",
-              "WBC2 ADGXOrder2",
-              "WBC2 ADGXDeathblow"
-            ]
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Voice E · Bigger and rougher"
-    },
-    "voice/test-f": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-24T21:25:11.302Z",
-          "author": "claude",
-          "note": "The original acting, moved onto our own hoarse voice (T267)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "1-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 126166,
-              "sha256": "cd2db2d72c15956009ff4c4dd2f9a80a5b9706d497058682e2f97035838cfb24"
-            },
-            {
-              "name": "1-ours-you-got-room.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 136296,
-              "sha256": "60b4bf1d95cd0b4f59141359d190cdd4c2c95a32cfe9e90492dce48e407cad8f"
-            },
-            {
-              "name": "2-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 47044,
-              "sha256": "4b45e2d16b98a6c598ddaf4d6c2a4971999249d4540a6b81bfa7f451c1cff687"
-            },
-            {
-              "name": "2-ours-we-are-off-then.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 50170,
-              "sha256": "dbe4cf9899cebeeb44de8f23561e1a0ab5500e8f4dd4773929d67139f2e546b8"
-            },
-            {
-              "name": "3-original.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 100900,
-              "sha256": "def88edb5352779b06c4e43fd57cc2feb146799011f0e5c4bcd10a0b1f84d88a"
-            },
-            {
-              "name": "3-ours-that-has-got-to-hurt.wav",
-              "kind": "audio",
-              "store": "media",
-              "size": 109636,
-              "sha256": "39d84276918d2c06d53cef0c49f4f2e058bc4559fa6d1e1f81c177c15553f11c"
-            }
-          ],
-          "tool": {
-            "provider": "Chatterbox voice conversion, anchor c1.wav",
-            "references": [
-              "WBC2 ADGXReady",
-              "WBC2 ADGXOrder2",
-              "WBC2 ADGXDeathblow"
-            ]
-          },
-          "verdict": null
-        }
-      ],
-      "title": "Voice F · Our voice, same acting"
+      "title": "Voice"
     }
   },
   "steps": {

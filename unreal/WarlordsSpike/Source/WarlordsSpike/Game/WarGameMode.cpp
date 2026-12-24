@@ -3,17 +3,23 @@
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Game/Battle/WarBigBattle.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarComputerHero.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarScreen.h"
+#include "Game/Record/WarRecorder.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
 #include "Game/WarSide.h"
+#include "Game/WarUnit.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/App.h"
+#include "Misc/CommandLine.h"
 
 namespace
 {
@@ -40,12 +46,24 @@ AWarGameMode::AWarGameMode()
 
 void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero)
 {
-	static const FLinearColor Colours[] = {FLinearColor(0.05f, 0.15f, 0.8f), FLinearColor(0.7f, 0.04f, 0.03f), FLinearColor(0.05f, 0.5f, 0.1f), FLinearColor(0.8f, 0.6f, 0.05f)};
 	AWarSide* Side = Match.AddSide(Number);
 	Side->bComputer = bComputer;
-	Side->Colour = Colours[(Number - 1) % UE_ARRAY_COUNT(Colours)];
 	Side->Stock = {300, 300, 300, 300};
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
+	FWarHero Made;
+	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(StartingHero);
+	if (bComputer && !Hero && Sheet)
+	{
+		int32 Best = 0;
+		for (const AWarSide* Other : Match.Sides())
+		{
+			const UWarUnit* His = Other->bComputer ? nullptr : Match.Hero(Other->Number);
+			Best = FMath::Max(Best, His ? His->Learned().Level : 0);
+		}
+		Made = WarComputerHero::Make(*Sheet, Side->Race, WarComputerHero::Level(Best, Match.Dice), Match.Dice);
+		Hero = &Made;
+		UE_LOG(LogWar, Display, TEXT("The hero of the computer, side %d: %s, level %d"), Number, *Made.Class.ToString(), Made.Level);
+	}
 	Match.SpawnUnit(StartingHero, Number, At, Yaw, Hero);
 	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
 }
@@ -85,6 +103,12 @@ void AWarGameMode::StartPlay()
 {
 	Super::StartPlay();
 	UWarMatch* Match = GetWorld()->GetSubsystem<UWarMatch>();
+	if (const int32 Army = UGameplayStatics::GetIntOption(OptionsString, TEXT("Battle"), 0); Army > 0)
+	{
+		WarBigBattle::SetUp(*Match, Army, UGameplayStatics::GetIntOption(OptionsString, TEXT("Armies"), 2), FVector::ZeroVector);
+		Start(TEXT("battle"));
+		return;
+	}
 	for (TActorIterator<AWarMineSpot> It(GetWorld()); It; ++It)
 	{
 		WarLinks::PlaceMine(*GetWorld(), It->Kind, It->Level, It->GetActorLocation());
@@ -99,7 +123,13 @@ void AWarGameMode::StartPlay()
 		const FString Slot = UGameplayStatics::HasOption(OptionsString, TEXT("Hero")) ? UGameplayStatics::ParseOption(OptionsString, TEXT("Hero")) : TEXT("WarlordsHeroes");
 		Heroes.Open(1, StartingHero, Slot == TEXT("none") ? FString() : Slot);
 	}
+	TArray<const AWarStart*> Starts;
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
+	{
+		Starts.Add(*It);
+	}
+	Starts.Sort([](const AWarStart& A, const AWarStart& B) { return A.Side < B.Side; }); // the hero of a computer looks at those of the players
+	for (const AWarStart* It : Starts)
 	{
 		Found(*Match, It->Side, It->GetActorLocation(), It->Side >= FirstComputer, It->Side == 1 ? Heroes.Own() : nullptr);
 		if (It->bTowers)
@@ -122,6 +152,15 @@ void AWarGameMode::StartPlay()
 		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
 		return;
 	}
+	Start(FString());
+}
+
+void AWarGameMode::Start(const FString& Kind)
+{
 	GetWorld()->GetSubsystem<UWarVictory>()->Watch();
-	Match->Begin();
+	if (const FString Folder = UWarRecorder::FolderFor(FCommandLine::Get(), FApp::IsUnattended()); !Folder.IsEmpty())
+	{
+		GetWorld()->GetSubsystem<UWarRecorder>()->Open(Folder, Kind);
+	}
+	GetWorld()->GetSubsystem<UWarMatch>()->Begin();
 }

@@ -125,8 +125,8 @@ key Escape
 expect menu 1
 shot {OUT}/09-menu.png
 10
-click 1157 527
-click 960 445
+click 1157 499
+click 960 417
 10
 expect menu 0
 key One
@@ -309,6 +309,24 @@ keyup LeftShift
 10
 shot {OUT}/trail-4-released.png
 10
+"""
+if os.environ.get("HUD_VOICE"):  # what the units say, by check_voices.sh: a selection, an order that cuts, the hero, a new unit (T282)
+    STEPS = """
+move 640 360
+scene 990 -7210
+200
+on dwarven-smith
+100
+click 700 300 right
+100
+on dwarven-smith
+12
+click 760 330 right
+120
+key H
+100
+click 640 420 right
+200
 """
 s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 

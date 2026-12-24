@@ -7,6 +7,7 @@
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "RTSUnitClips.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -321,6 +322,20 @@ bool FWarStartTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("the second is the computer"), Test.Match->Side(2)->bComputer && !Test.Match->Side(1)->bComputer);
 
+	TestFalse(TEXT("two sides, two cloths"), Test.Match->Side(1)->Cloth.Equals(Test.Match->Side(2)->Cloth, 0.02f));
+	TestTrue(TEXT("the second wears red"), Test.Match->Side(2)->Cloth.R > 2.f * Test.Match->Side(2)->Cloth.B);
+	int32 Dressed = 0;
+	for (const UWarBody* Body : Test.Match->Bodies())
+	{
+		const UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr)
+		{
+			++Dressed;
+			TestTrue(TEXT("a unit wears the cloth of its side"), Clips->GetCloth().Equals(Test.Match->Side(Unit->GetSide())->Cloth));
+		}
+	}
+	TestEqual(TEXT("heroes and builders have cloth to dye"), Dressed, 4);
+
 	AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
 	TArray<UWarBody*> All(Test.Match->Bodies());
 	Player->Select(All);
@@ -344,6 +359,24 @@ bool FWarStartTest::RunTest(const FString&)
 	TestTrue(TEXT("the wheel brings it closer"), Eye->Width() < Width);
 	Eye->Zoom(-100.f);
 	TestTrue(TEXT("but not out of the world"), Eye->Width() <= 9000.f);
+	return true;
+}
+
+/** The arena and the console commands make their sides without the game mode. */
+WAR_TEST(FWarColoursTest, "Base.Colours")
+bool FWarColoursTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	const AWarSide* Blue = Test.Match->Side(1);
+	const AWarSide* Red = Test.Match->Side(2);
+	TestTrue(TEXT("the first side is blue"), Blue->Colour.B > 2.f * Blue->Colour.R && Blue->Cloth.B > Blue->Cloth.R);
+	TestTrue(TEXT("the second is red"), Red->Colour.R > 2.f * Red->Colour.B && Red->Cloth.R > 2.f * Red->Cloth.B);
+	for (const TCHAR* Type : {TEXT("dwarf-infantry"), TEXT("dwarf-crossbow"), TEXT("dwarf-runner"), TEXT("dwarf-lord"), TEXT("dwarven-smith"), TEXT("runelord"), TEXT("dwarf-hero")})
+	{
+		const UWarUnit* Unit = Test.Unit(Type, 2, 0.f, 0.f);
+		const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr;
+		TestTrue(FString::Printf(TEXT("%s of the second side wears red"), Type), Clips && Clips->GetCloth().Equals(Red->Cloth) && Clips->GetCloth().R > 2.f * Clips->GetCloth().B);
+	}
 	return true;
 }
 

@@ -109,6 +109,8 @@ public:
 	void SetSpeed(int32 Index);
 	FString CameraName() const;
 	void NextCamera();
+	FString BloodName() const;
+	void NextBlood();
 	void Restart();
 	void Quit();
 	/** Puts the end aside, to look at the map. */
