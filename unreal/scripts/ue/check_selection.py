@@ -47,8 +47,7 @@ def walk():
 
 
 def army():
-    kinds = [unreal.load_class(None, path) for path in (
-        "/Game/Warlords/DwarfInfantry/BP_DwarfUnit.BP_DwarfUnit_C", "/Game/Warlords/Skeleton2/BP_SkeletonUnit.BP_SkeletonUnit_C")]
+    kinds = [unreal.load_class(None, "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit.BP_DwarfRunnerUnit_C")] * 2
     for i in range(ARMY):
         right = (i % 26 - 12.5) * 1.35
         unreal.RTSBenchmark.spawn_unit(player(), kinds[right > 0], spot(right, 8 - (i // 26) * 1.35, 130), 135)

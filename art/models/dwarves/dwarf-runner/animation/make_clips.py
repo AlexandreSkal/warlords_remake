@@ -111,6 +111,16 @@ CLIPS = {
         11: dict(pelvis=(.27, 0, -.500), hips=(4, 87, 0), chest=(6, 5, 0), head=(28, 86), foot_l=(-.42, .13, .10, 138), foot_r=(-.42, -.13, .10, 138), hand_l=(.32, .12, -.30), hand_r=(-.02, .26, -.30), pole_l=(.2, 1, .3), pole_r=(.2, 1, .3)),
         13: dict(pelvis=(.27, 0, -.500), hips=(4, 88, 0), chest=(6, 7, 0), head=(34, 88), foot_l=(-.46, .14, .095, 134), foot_r=(-.46, -.14, .095, 134), hand_l=(.32, .12, -.30), hand_r=(-.02, .26, -.30), pole_l=(.2, 1, .3), pole_r=(.2, 1, .3)),
         16: dict(pelvis=(.27, 0, -.500), hips=(4, 88, 0), chest=(6, 7, 0), head=(34, 88), foot_l=(-.44, .22, .095, 134), foot_r=(-.45, -.20, .095, 134), hand_l=(.32, .12, -.30), hand_r=(-.02, .26, -.30), pole_l=(.2, 1, .3), pole_r=(.2, 1, .3))}, wbc2=None),
+    # Ours, WBC2 has none: from where Death ends back to his feet, for the test keys (T180). Keyed from standing down
+    # to lying and written backwards, so it settles on the ground just as Death does.
+    'GetUp': dict(loop=False, source='own', step=1.2, settle=32, reverse=True, keys={
+        1: {},
+        6: dict(pelvis=(.03, 0, -.170), hips=(0, 16, 0), chest=(0, 26, 0), head=(0, 18), foot_r=(.17, -.135, .125, 0), foot_l=heel(-.20, .13, 40), hand_r=(.20, .03, -.33), hand_l=(.16, .08, -.38)),
+        12: dict(pelvis=(.03, 0, -.415), hips=(0, 14, 0), chest=(0, 22, 0), head=(0, 16), foot_r=(.24, -.130, .125, 0), foot_l=(-.22, .12, .13, 100), hand_r=(.30, -.01, -.20), hand_l=(.18, .08, -.34), pole_r=(-.6, 1, 0)),
+        18: dict(pelvis=(.08, 0, -.425), hips=(0, 46, 0), chest=(0, 26, 0), head=(0, 34), foot_r=(-.12, -.120, .150, 112), foot_l=(-.28, .12, .11, 132), hand_l=(.20, .08, -.42), hand_r=(.20, .08, -.42), pole_l=(-.4, 1, 0), pole_r=(-.4, 1, 0)),
+        24: dict(pelvis=(.18, 0, -.430), hips=(0, 72, 0), chest=(0, 2, 0), head=(6, 52), foot_l=(-.36, .13, .10, 138), foot_r=(-.34, -.13, .10, 138), hand_l=(.18, .14, -.40), hand_r=(.12, .16, -.40), pole_l=(-.3, 1, .3), pole_r=(-.3, 1, .3)),
+        32: dict(pelvis=(.27, 0, -.500), hips=(4, 88, 0), chest=(6, 7, 0), head=(34, 88), foot_l=(-.44, .22, .095, 134), foot_r=(-.45, -.20, .095, 134), hand_l=(.32, .12, -.30), hand_r=(-.02, .26, -.30), pole_l=(.2, 1, .3), pole_r=(.2, 1, .3)),
+        34: dict(pelvis=(.27, 0, -.500), hips=(4, 88, 0), chest=(6, 7, 0), head=(34, 88), foot_l=(-.44, .22, .095, 134), foot_r=(-.45, -.20, .095, 134), hand_l=(.32, .12, -.30), hand_r=(-.02, .26, -.30), pole_l=(.2, 1, .3), pole_r=(.2, 1, .3))}, wbc2=None),
 }
 
 
@@ -147,6 +157,7 @@ def main():
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act; acts[name] = act; prev = {}; lifts = {}
         for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
         def solve(f, lift=0):
+            at = last + 1 - f if clip.get('reverse') else f
             g = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}
             R, P = {}, {}
             hips = turn(*g['hips']); R['root'] = Matrix.Identity(3); R['pelvis'] = hips; P['pelvis'] = H['pelvis'] + W(*g['pelvis']) + Vector((0, 0, lift))
@@ -160,7 +171,12 @@ def main():
             arms = Matrix.Rotation(math.radians((g['hips'][0] + cy) * clip.get('arm_yaw', 1)), 3, 'Z')
             for s, o in (('_l', 1), ('_r', -1)):
                 # legs
-                put('thigh' + s); fa, fl, fu, fp = g['foot' + s]; ank = W(fa, fl, fu); out_ = math.radians(FOOT_OUT * o)
+                put('thigh' + s); fa, fl, fu, fp = g['foot' + s]
+                bend = max(min(fp, 60), 0) if fu < .24 and fp < 80 else 0         # toes stay flat while the heel is up
+                if clip.get('reverse'):                                          # the foot rolls over its toes: they straighten bit by bit, and never enter the ground
+                    bend = max(min(fp, 60), 0) * min(max((115 - fp) / 55, 0), 1); a, t = math.radians(fp), math.radians(fp - bend)
+                    fu = max(fu, .125 * math.sin(a) + .09 * math.cos(a) + .08 * math.sin(t) + .035 * max(math.cos(t), 0))
+                ank = W(fa, fl, fu); out_ = math.radians(FOOT_OUT * o)
                 pole = Matrix.Rotation(math.radians(g['hips'][0] * .5), 3, 'Z') @ W(math.cos(out_), math.sin(out_), 0)
                 pole = pole.lerp(W(.25, .1 * o, -1), min(max((fp - 85) / 25, 0), 1))   # knees point down once he kneels
                 k, e, hinge = limb(P['thigh' + s], ank, len_('thigh' + s, 'calf' + s), len_('calf' + s, 'foot' + s), pole)
@@ -168,12 +184,11 @@ def main():
                     R[b + s] = frame(d, hinge) @ rest_frame(H[c + s] - H[b + s], W(1, 0, 0)).transposed()
                 P['calf' + s], P['foot' + s] = k, e
                 R['foot' + s] = Matrix.Rotation(out_ * .6, 3, 'Z') @ Matrix.Rotation(math.radians(fp), 3, 'X'); put('ball' + s)
-                bend = max(min(fp, 60), 0) if fu < .24 and fp < 80 else 0         # toes stay flat while the heel is up
                 R['ball' + s] = Matrix.Rotation(out_ * .6, 3, 'Z') @ Matrix.Rotation(math.radians(fp - bend), 3, 'X')
                 # arms
                 put('clavicle' + s); R['clavicle' + s] = R['spine_03'] @ Matrix.Rotation(math.radians(-9 * o * min(max((g['hand' + s][2] + .1) / .3, -1), 1)), 3, 'Y'); put('upperarm' + s)
                 hf, ho, hu = g['hand' + s]; pf, po, pu = g['pole' + s]
-                pole = arms @ W(pf, po * o, pu); target = P['upperarm' + s] + arms @ W(hf, ho * o, hu); target.z = max(target.z, FIST)
+                pole = arms @ W(pf, po * o, pu); target = P['upperarm' + s] + arms @ W(hf, ho * o, hu); target.z = max(target.z, FIST + (.018 * min((last - f) / 3, 1) if clip.get('reverse') else 0))
                 k, e, hinge = limb(P['upperarm' + s], target, len_('upperarm' + s, 'lowerarm' + s), len_('lowerarm' + s, 'hand' + s), pole)
                 for b, c, d in (('upperarm', 'lowerarm', k - P['upperarm' + s]), ('lowerarm', 'hand', e - k)):
                     R[b + s] = frame(d, hinge) @ rest_frame(H[c + s] - H[b + s], W(-1, 0, 0)).transposed()
@@ -184,8 +199,8 @@ def main():
                 local = rest[n] if not pa else rest[pa].inverted() @ rest[n]
                 q = (local.inverted() @ ((R[pa] @ rest[pa]).inverted() @ world if pa else world)).to_quaternion()
                 if n in prev and q.dot(prev[n]) < 0: q.negate()
-                prev[n] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f)
-            p = rig.pose.bones['pelvis']; p.location = rest['pelvis'].inverted() @ (P['pelvis'] - H['pelvis']); p.keyframe_insert('location', frame=f)
+                prev[n] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=at)
+            p = rig.pose.bones['pelvis']; p.location = rest['pelvis'].inverted() @ (P['pelvis'] - H['pelvis']); p.keyframe_insert('location', frame=at)
         for f in range(1, last + 1):
             solve(f)
             if 'settle' not in clip: continue

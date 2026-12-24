@@ -143,8 +143,8 @@
       "title": "Fornalha Antiga"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -230,8 +230,8 @@
       "title": "Barro e Ferro"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -342,8 +342,8 @@
       "title": "Pronta"
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -426,8 +426,8 @@
       "title": "Fundação"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -510,8 +510,8 @@
       "title": "Meia obra"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -565,13 +565,65 @@
           "sources": [
             "concept/stage-1@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:38:56.463Z",
+          "author": "claude",
+          "note": "Four sides of the foundation in brick courses. Right is the mirrored left. Crane and stock are separate models.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 725285,
+              "sha256": "8e0fed3cadd2d5089942ab5ed7ebde56a03996e978f8967c38ad01306420a620"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578227,
+              "sha256": "5592c5c4c3e4816b62c491cc7dd2c4ebcbbd859955eb07b5724c983a0bf84ff9"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 732511,
+              "sha256": "d812a6ec47d2537f8e0676182108aa43e7a4df63fbda4f550fad97677b3c0afc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578021,
+              "sha256": "ee22e47923ced1044e2a42d3cd1c3bae19065d05be2534a372000e6a65eeb327"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-1 v002",
+              "scale/sides-stage-1-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-1-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same scale and ground line; bricks up to the edge."
+          },
+          "sources": [
+            "concept/stage-1@v002"
+          ]
         }
       ],
       "title": "Fundação"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -624,6 +676,58 @@
           },
           "sources": [
             "concept/stage-2@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:38:56.521Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage: walls end in brick steps, scaffolding on all sides. Right is the mirrored left. Crane and stock are separate models.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2261042,
+              "sha256": "8f3874785e6ab8f334545eddd42cf0dd668d5c0eee72705377666c4737e7c3a1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1887989,
+              "sha256": "a133cacb763da894c25a6fa1601aa9a64b3662c3987d33093d54e10caa2a1e90"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2163279,
+              "sha256": "edad00d1e5717449d79af3f2644da9615d252e283029e1f50643e4b89fd78eb6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1889347,
+              "sha256": "1754acfd3a770adacf342decfa453373edc36fd888a662bd3a3eac2110115fc3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-2 v002",
+              "scale/sides-stage-2-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-2-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Good for the look, not for measures: the tops rise like small pyramids and the side view has more scaffolding levels than the front. In 3D the stage is cut from the finished model."
+          },
+          "sources": [
+            "concept/stage-2@v002"
           ]
         }
       ],
@@ -689,9 +793,222 @@
           "sources": [
             "concept/character@v002"
           ]
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T01:55:58.383Z",
+          "author": "claude",
+          "note": "Real construction, 14 s: crane, brick by brick, scaffolding, windows, roof, ring, domes. One number (progress) drives it, so it can stop or run backwards.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1884369,
+              "sha256": "d03e8c237cb80d75fe86ce9b316ab480b961a74576af263d845a2f4031389ed5"
+            },
+            {
+              "name": "citadel-build.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9456292,
+              "sha256": "960a7f7cd9841d3765d1c360906e4aec8bc2adbae9c6032f7f42b73941b954f7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Two things to improve: the domes travel through the air without the crane, and the dwarves have no work clips yet (they use those of the Runner). Rendered in Blender, not in the game."
+          },
+          "sources": [
+            "model/light@v001"
+          ]
         }
       ],
-      "title": "Rascunho em blocos"
+      "title": "Construção"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:55:57.572Z",
+          "author": "claude",
+          "note": "Citadel in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1339768,
+              "sha256": "f710173fd3e466c192930ad4ba98a1825a5f91d3b32ac7b89031eee55f54bf78"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3265493,
+              "sha256": "2772bea5554046c27f5eb7d04992a922ad0adf8494576dc574bc31ffa52a4101"
+            },
+            {
+              "name": "citadel-body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 47099184,
+              "sha256": "9b8e3943f19ed048a1d4911eb62224b13838b8d9bbe8bf6968de6a2cbf385d7d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a5af-cfdf-7c80-82c9-fbf5a267d9e6",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 4K, delight, face limit 1000000; left and right pictures swapped to Tripo order"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "998k triangles, round walls, bricks in relief, door and windows right. The roof came out blue because no side view shows it; the light model has its own roof."
+          },
+          "sources": [
+            "views/body@v002"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:55:57.931Z",
+          "author": "claude",
+          "note": "Finished Citadel for the game: 3,204 triangles, one 4096 px picture set, 14 m wide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3095457,
+              "sha256": "b566adbf73931a66f237d3d2bd9896aad23795e9184c04995cd5acedb1963df6"
+            },
+            {
+              "name": "citadel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7433816,
+              "sha256": "0ad3e618c012d1706798274855f74f2eaceea110fb23dc3a09b72513797c5245"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same bricks, domes and openings as the concept, roof in clay again. The body stands out more to the front than in the concept picture: it follows the approved left side. Two brick seams show beside the gate tower from close by. Banners and barrels are not made yet."
+          },
+          "sources": [
+            "model/body@v001"
+          ]
+        }
+      ],
+      "title": "Pronta"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:55:58.081Z",
+          "author": "claude",
+          "note": "Foundation cut from the finished walls, with crane, stock and trestles: 3,532 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3847398,
+              "sha256": "9a3d15c31ab1ef2c30bfd2466ea40193aa0c61752e27e2fd4014ce9b9f905c39"
+            },
+            {
+              "name": "citadel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7048592,
+              "sha256": "49d79e3fe090f90ea90f288c1f810ac3c9895d7b5db58f927bc3933d50f22593"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.30"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Waist high, ends in bricks, one crane, site in rows. The door arch is already going up, the concept had only two posts."
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:55:58.223Z",
+          "author": "claude",
+          "note": "Half built, walls at two thirds, scaffolding, crane, domes on cradles: 11,700 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4437952,
+              "sha256": "a56b550b96e886c0c3beaaf7acccf7c2050fb299d435f46650158a90c53c1a2c"
+            },
+            {
+              "name": "citadel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7881736,
+              "sha256": "4f45673fa5a395b53d819de36689d27b43559bf0335322262c354cc23fe992c4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "settings": "progress 0.56"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Walls line up with the finished building and end in brick steps; windows stay free of scaffolding. Dwarves in the pictures use clips of the Runner."
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ],
+      "title": "Meia obra"
     }
   },
   "steps": {
@@ -699,6 +1016,31 @@
       "done": "2026-12-24T01:08:40.678Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T01:34:23.435Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-24T01:34:23.548Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "construction": {
+      "done": "2026-12-24T01:38:56.929Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-24T01:55:58.549Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-24T01:55:58.632Z",
+      "by": "claude",
+      "concept": "v002"
     }
   }
 }

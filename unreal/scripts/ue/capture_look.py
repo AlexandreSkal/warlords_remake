@@ -59,11 +59,10 @@ def grass_variant(spec):
 
 
 def army(count):
-    """Fill the view with more units, half Dwarves and half Skeletons."""
+    """Fill the view with more units, all Dwarf Runners."""
     world = rig().get_owner()
     a = math.radians(135)
-    kinds = [unreal.load_class(None, path) for path in (
-        "/Game/Warlords/DwarfInfantry/BP_DwarfUnit.BP_DwarfUnit_C", "/Game/Warlords/Skeleton2/BP_SkeletonUnit.BP_SkeletonUnit_C")]
+    kinds = [unreal.load_class(None, "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit.BP_DwarfRunnerUnit_C")] * 2
     wide, made = 26, 0
     for i in range(count):
         right, up = (i % wide - (wide - 1) / 2) * 1.35, 8 - (i // wide) * 1.35

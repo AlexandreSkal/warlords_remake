@@ -5,6 +5,7 @@
 #include "Engine/Engine.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
+#include "UObject/Package.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/WorldSettings.h"
@@ -12,6 +13,7 @@
 #include "Misc/AutomationTest.h"
 #include "RTSUnitClips.h"
 #include "RTSUnitRenderer.h"
+#include "RTSUnitTestKeys.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -38,7 +40,17 @@ bool FRTSUnitChoiceTest::RunTest(const FString&)
 	const FPlay Hit = Choose(*Clips, 200.f, true, Attack);
 	TestTrue(TEXT("an attack comes first, once"), Hit.Clip == Attack && !Hit.bLoop);
 	TestEqual(TEXT("an attack keeps its speed"), Hit.Rate, 1.f);
+	Clips->Action = NewObject<UAnimSequence>();
+	TestTrue(TEXT("an order comes before all"), Choose(*Clips, 200.f, true, Attack).Clip == Clips->Action);
+	TestFalse(TEXT("once"), Choose(*Clips, 0.f, false, nullptr).bLoop);
+	Clips->bActionLoops = true;
+	TestTrue(TEXT("or on and on"), Choose(*Clips, 0.f, false, nullptr).bLoop);
 	return true;
+}
+
+static UAnimSequence* Clip(const TCHAR* Name)
+{
+	return LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/Warlords/DwarfRunner/A_DwarfRunner_%s.A_DwarfRunner_%s"), Name, Name));
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitRendererTest, "Warlords.RTSUnits.Renderer",
@@ -46,16 +58,17 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitRendererTest, "Warlords.RTSUnits.Render
 
 bool FRTSUnitRendererTest::RunTest(const FString&)
 {
-	const FString Root = TEXT("/Game/Warlords/DwarfInfantry/");
-	USkeletalMesh* Body = LoadObject<USkeletalMesh>(nullptr, *(Root + TEXT("SK_DwarfInfantry.SK_DwarfInfantry")));
-	USkeletalMesh* Axe = LoadObject<USkeletalMesh>(nullptr, *(Root + TEXT("Gear/axe_t1/SK_DwarfInfantry_axe_t1.SK_DwarfInfantry_axe_t1")));
-	UAnimSequence* Idle = LoadObject<UAnimSequence>(nullptr, *(Root + TEXT("Anims/MM_Idle_Dwarf.MM_Idle_Dwarf")));
-	UAnimSequence* Walk = LoadObject<UAnimSequence>(nullptr, *(Root + TEXT("Anims/MF_Unarmed_Walk_Fwd_Dwarf.MF_Unarmed_Walk_Fwd_Dwarf")));
-	UAnimSequence* Attack = LoadObject<UAnimSequence>(nullptr, *(Root + TEXT("SK_DwarfInfantryDwarfRig_Attack.SK_DwarfInfantryDwarfRig_Attack")));
-	if (!TestTrue(TEXT("dwarf content"), Body && Axe && Idle && Walk && Attack))
+	USkeletalMesh* Body = LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Warlords/DwarfRunner/SK_DwarfRunner.SK_DwarfRunner"));
+	UAnimSequence* Idle = Clip(TEXT("Idle"));
+	UAnimSequence* Walk = Clip(TEXT("Run"));
+	UAnimSequence* Attack = Clip(TEXT("Attack"));
+	UAnimSequence* Stretch = Clip(TEXT("IdleStretch"));
+	if (!TestTrue(TEXT("Runner content"), Body && Idle && Walk && Attack && Stretch))
 	{
 		return false;
 	}
+	// A light unit is one mesh; a hero's loose gear is a second one.
+	USkeletalMesh* Axe = DuplicateObject<USkeletalMesh>(Body, GetTransientPackage(), TEXT("Axe"));
 
 	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
 	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
@@ -130,6 +143,28 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 	Renderer->Tick(0.05f);
 	TestTrue(TEXT("stands again"), Renderer->Playing(*ClipsOf(C)) == Idle);
 
+	// Now and then a standing unit stretches, once.
+	ClipsOf(C)->IdleExtra = Stretch;
+	const auto Until = [&](const UAnimSequence* Wanted, float Most)
+	{
+		float Time = 0.f;
+		for (; Time < Most && Renderer->Playing(*ClipsOf(C)) != Wanted; Time += 0.05f)
+		{
+			Renderer->Tick(0.05f);
+		}
+		return Time;
+	};
+	TestTrue(TEXT("stretches after a while"), Until(Stretch, 20.f) < 20.f);
+	TestEqual(TEXT("once, whole"), Until(Idle, 20.f), Stretch->GetPlayLength(), 0.15f);
+	Until(Stretch, 20.f);
+	C->GetCharacterMovement()->Velocity = FVector(0, 200, 0);
+	Renderer->Tick(0.05f);
+	TestTrue(TEXT("a move ends the stretch"), Renderer->Playing(*ClipsOf(C)) == Walk);
+	C->GetCharacterMovement()->Velocity = FVector::ZeroVector;
+	Renderer->Tick(0.05f);
+	TestTrue(TEXT("and it does not go on after"), Renderer->Playing(*ClipsOf(C)) == Idle);
+	ClipsOf(C)->IdleExtra = nullptr;
+
 	const FVector Last = C->GetMesh()->GetComponentLocation();
 	A->Destroy();
 	Renderer->Tick(0.05f);
@@ -149,6 +184,77 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 		TestEqual(TEXT("on again"), Renderer->Num(Body), 2);
 		TestFalse(TEXT("on again: own mesh hidden"), B->GetMesh()->IsVisible());
 	}
+
+	World->EndPlay(EEndPlayReason::Quit);
+	GEngine->DestroyWorldContext(World);
+	World->DestroyWorld(false);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitTestKeysTest, "Warlords.RTSUnits.TestKeys",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRTSUnitTestKeysTest::RunTest(const FString&)
+{
+	UAnimSequence* Death = Clip(TEXT("Death"));
+	UAnimSequence* GetUp = Clip(TEXT("GetUp"));
+	if (!TestTrue(TEXT("Runner content"), Death && GetUp))
+	{
+		return false;
+	}
+	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
+	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
+	World->InitializeActorsForPlay(FURL());
+	World->BeginPlay();
+	URTSUnitTestKeys* Keys = World->GetSubsystem<URTSUnitTestKeys>();
+	ACharacter* Unit = World->SpawnActor<ACharacter>();
+	UCharacterMovementComponent* Movement = Unit->GetCharacterMovement();
+	Movement->DefaultLandMovementMode = MOVE_Flying; // the others need a ground
+	Movement->SetMovementMode(MOVE_Flying);
+	URTSUnitClips* Clips = NewObject<URTSUnitClips>(Unit);
+	Clips->Attack = Clip(TEXT("Attack"));
+	Clips->Death = Death;
+	Clips->GetUp = GetUp;
+	const auto Pass = [&](float Seconds) { for (float Time = 0.f; Time < Seconds; Time += 0.05f) { Keys->Tick(0.05f); } };
+	constexpr float Late = 0.5f; // units do not all start in the same frame
+
+	Movement->Velocity = FVector(400, 0, 0);
+	Keys->Attack(*Clips);
+	TestTrue(TEXT("stops to attack"), Movement->Velocity.IsZero());
+	Pass(Late);
+	TestTrue(TEXT("attacks"), Clips->Action == Clips->Attack && Clips->bActionLoops);
+	Pass(5.f);
+	TestTrue(TEXT("goes on attacking"), Clips->Action == Clips->Attack);
+	Movement->Velocity = FVector(400, 0, 0);
+	Pass(0.05f);
+	TestNull(TEXT("a move order ends it"), Clips->Action.Get());
+	Keys->Attack(*Clips);
+	Pass(Late);
+	Keys->Attack(*Clips);
+	Pass(0.05f);
+	TestNull(TEXT("so does the key again"), Clips->Action.Get());
+
+	Keys->Attack(*Clips);
+	Pass(Late);
+	Keys->Die(*Clips);
+	Pass(Late);
+	TestTrue(TEXT("dies, once"), Clips->Action == Death && !Clips->bActionLoops);
+	TestEqual(TEXT("cannot move"), Movement->MovementMode.GetValue(), MOVE_None);
+	Keys->Attack(*Clips);
+	Keys->Die(*Clips);
+	Pass(Death->GetPlayLength() - Late + 1.8f);
+	TestTrue(TEXT("lies there, whatever is pressed"), Clips->Action == Death);
+	Pass(Late + 0.3f);
+	TestTrue(TEXT("gets up after two seconds"), Clips->Action == GetUp && !Clips->bActionLoops);
+	TestEqual(TEXT("not walking yet"), Movement->MovementMode.GetValue(), MOVE_None);
+	Pass(GetUp->GetPlayLength() + 0.1f);
+	TestNull(TEXT("stands again"), Clips->Action.Get());
+	TestEqual(TEXT("moves again"), Movement->MovementMode.GetValue(), MOVE_Flying);
+
+	Clips->Death = nullptr;
+	Keys->Die(*Clips);
+	Pass(Late);
+	TestNull(TEXT("a unit without the clip ignores the key"), Clips->Action.Get());
 
 	World->EndPlay(EEndPlayReason::Quit);
 	GEngine->DestroyWorldContext(World);

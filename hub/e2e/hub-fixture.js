@@ -33,7 +33,7 @@ export const test = base.extend({
       await Promise.all(['server', 'public', 'node_modules/three', 'package.json'].map(path =>
         cp(join(hub, path), join(isolatedHub, path), { recursive: true })));
       const content = join(root, 'content');
-      await cp(join(hub, 'test/fake-orca.cjs'), join(root, 'orca', 'orca.cjs'));
+      await cp(join(hub, 'e2e/fake-orca.cjs'), join(root, 'orca', 'orca.cjs'));
       const tasks = join(root, 'tasks');
       if (editableContent) {
         await cp(join(fixtures, '..', 'fixtures-editable'), content, { recursive: true });

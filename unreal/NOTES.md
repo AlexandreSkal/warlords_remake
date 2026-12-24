@@ -46,6 +46,9 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
 
 ## Playable Tripo Skeleton (2026-12-23)
 
+History: these units were removed in T180 with their scripts; a copy of their
+content is in `~/Projects/warlords-media/unreal-retired/`.
+
 - Source: owner's Tripo export `skeleton 2.zip` (FBX + 2K PBR textures),
   80k faces, already rigged with the UE5 Mannequin bone names (87 bones)
   and one clip, `hit_to_head`. Kept in `WarlordsSpike/SourceArt/`
@@ -70,6 +73,9 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
   (needs the PIE world from `ListWorlds`).
 
 ## RTS sample with Skeleton units (2026-12-23)
+
+History: these units were removed in T180 with their scripts; a copy of their
+content is in `~/Projects/warlords-media/unreal-retired/`.
 
 - UE 5.9 ships a free top-down strategy sample as the Third Person
   template's Strategy variant (`Templates/TemplateResources/Standard/
@@ -176,6 +182,9 @@ Findings:
 
 ## Closer camera and Skeleton LODs (2026-12-23)
 
+History: these units were removed in T180 with their scripts; a copy of their
+content is in `~/Projects/warlords-media/unreal-retired/`.
+
 - `tune_strategy_camera.py`:
   - zoom (ortho width) now runs 6–90 m instead of 10–25 m, default 30 m;
   - each wheel step changes the zoom by 15% of its current value.
@@ -200,6 +209,9 @@ Findings:
   instead of hand LODs.
 
 ## Dwarf Infantry units (T134, 2026-12-22)
+
+History: these units were removed in T180 with their scripts; a copy of their
+content is in `~/Projects/warlords-media/unreal-retired/`.
 
 The Dwarf Infantry (T130 gear, T132 attack) joins the Skeletons as RTS
 units. Steps 2-4 ran on 2026-12-22 once the T126 session closed.
@@ -279,7 +291,7 @@ Fixes after the owner's first Play test (2026-12-22,
   keeps the zoom as the camera's ortho width; the component reads it as the
   width of ground seen.
 - Keys: `[` `]` or numpad 4/6 turn 45 degrees, Alt + mouse turns freely,
-  Backspace faces home, 1 and 2 pick pitch 32 and 38 (default).
+  Backspace faces home, 9 and 0 pick pitch 32 and 38 (default).
 - The list at the top right of the game picks the same two cameras, so the
   owner can keep comparing them (Slate, in the component; no Blueprint).
 - The sample turned mouse drags by a fixed -45 degrees;
@@ -442,8 +454,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   plays the unit's own clips. With `warlords.GpuUnits 0` such a unit stands
   in its T-pose, because nothing animates it on the CPU.
 - All light units share one material, `Units/M_LightUnit`.
-- The game plays idle, move and attack. Death and the idle stretch are
-  imported, but no code plays them yet.
+- `idle_extra`, `attack`, `death` and `get_up` in the unit's file name its
+  other clips (T180); a unit without one simply does not play it.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
@@ -459,3 +471,19 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   The scene and the units' movement (T170) set these times, not the models.
   With T170 merged, on a quieter machine, 300 Runners: 8.8 standing, 9.0
   running.
+
+## Test keys and retired units (T180, 2026-12-23)
+
+- In Play, for the selected units, or all when none is selected:
+  **1** attacks again and again until 1 or a move order; **2** dies, lies two
+  seconds, gets up and stands. `RTSUnitTestKeys` does it by setting
+  `Action` on `RTSUnitClips`, which any game code may do.
+- A standing unit plays `idle_extra` once every 5 to 15 seconds.
+- The camera presets moved from the keys 1 and 2 to 9 and 0.
+- Check: `LOOK_CHECK=check_test_keys.py scripts/capture_look.sh <dir>`.
+- Only units inside `content/art/unit-standard.json` enter the game (owner):
+  `import_light_unit.py` refuses the others and a Hub test reads the audit.
+- `scripts/ue/retire_units.py` takes a unit out of the maps and the project.
+  The old Dwarf Infantry and the Skeletons left this way.
+- A second import of an FBX mesh does not update its clips; the importer now
+  reads the clips apart.

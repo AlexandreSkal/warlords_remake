@@ -8,7 +8,9 @@ import { artSteps } from '../server/art-steps.js';
 
 const unit = { race: 'dwarves', unit: 'dwarf-infantry' };
 const png = Buffer.from('89504e470d0a1a0a', 'hex');
-const standard = await readFile(new URL('../../content/art/unit-standard.json', import.meta.url), 'utf8');
+const rules = JSON.parse(await readFile(new URL('../../content/art/unit-standard.json', import.meta.url), 'utf8'));
+const blueprint = '/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit';
+const standard = JSON.stringify({ ...rules, art: { [blueprint]: 'dwarves/dwarf-infantry' } });
 
 async function setup(t) {
   const directory = await mkdtemp(join(tmpdir(), 'warlords-steps-'));
@@ -104,7 +106,7 @@ test('the Unreal steps read the audit', async t => {
   const missing = async () => (await progress()).steps.slice(8).map(step => step.missing[0]);
   assert.deepEqual(await missing(), ['Not in the Unreal audit', 'Not in the Unreal audit']);
   const light = {
-    blueprint: '/Game/Warlords/DwarfInfantry/BP_DwarfUnit', name: 'BP_DwarfUnit', meshes: 4, materials: 1, bones: 30,
+    blueprint, name: 'BP_DwarfInfantryUnit', meshes: 4, materials: 1, bones: 30,
     topBone: 'root', triangles: 5000, farVertices: 300, instanced: true, versions: 3, movingClips: [],
   };
   const audit = data => writeFile(join(content, 'art/unreal-units.json'), JSON.stringify({ audited: '2026-12-23T00:00:00Z', units: [data] }));

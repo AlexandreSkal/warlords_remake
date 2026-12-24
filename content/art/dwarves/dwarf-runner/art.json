@@ -1258,6 +1258,61 @@
           ]
         }
       ]
+    },
+    "animation/get-up": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:39:25.966Z",
+          "author": "claude",
+          "note": "From where Death ends back to standing, for the test keys; ours, WBC2 has none",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "GetUp-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 639996,
+              "sha256": "95810721399eec7a12369cbf756eae30d1b6935e5a70cc5d9d6d3d03bd15149d"
+            },
+            {
+              "name": "GetUp.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 660314,
+              "sha256": "030049e977141d9f606a1b8ee3936d37abea0982bf81d5190fce5683244a8124"
+            },
+            {
+              "name": "GetUp.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1249040,
+              "sha256": "90fc09e69af57e39e2da7d75944fd26f40dff691bffefd2a4ff9725bf6e71e8f"
+            },
+            {
+              "name": "A_DwarfRunner_GetUp.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 229228,
+              "sha256": "1e681d59412a43db776a0c806d895d005015727e365f28c6107fac830f26f83f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; seen in the game by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
+        }
+      ]
     }
   },
   "steps": {

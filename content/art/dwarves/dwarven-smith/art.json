@@ -8,8 +8,16 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T01:41:04.420Z",
+          "note": "Set by Claude (T181): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v002",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -71,6 +79,154 @@
           }
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:40:57.009Z",
+          "author": "claude",
+          "note": "Option A, the Forge Master: closest to WBC2; copper braided beard, leather cap with goggles, blue shirt crossed by the straps of a long leather apron, tongs on the belt",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2058705,
+              "sha256": "cdc5ac8860e6203d11288d779a350fbeb2be181be3c4e3bf7a538a3c522728a5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2745758,
+              "sha256": "2f6e041f8079fb88c1414c24e1bed759133d63498d9535df0ef70727200aa962"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADBX",
+              "dwarf-runner character v002 in-game",
+              "citadel stage-2 v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarven SMITH: the worker who builds the houses, walls and towers and works in the mines. A craftsman, not a warrior: no armour, no shield, no helmet. He always has a heavy leather apron, bare forearms and ONE short one-handed sledgehammer with a big square dark iron head and a thick wooden haft about 60 cm long, held in the right hand; the left hand is free. He must be told apart from the infantry and the runner at a glance in the game.\n\nTHIS OPTION: \"The Forge Master\". Closest to the old unit. About 45, thick copper-red beard in two short braids with plain iron rings, close-fitting soot-black leather cap with old round brass goggles pushed up on the brow. Heavy wool shirt with sleeves rolled above the elbow, the whole shirt in the worn team blue, almost covered in front by a long dark brown leather apron from chest to knee, with two iron corner plates at the hem; the wide apron straps make a big X across the blue back. Short leather bracers. A pair of iron tongs through the back of the belt. Charcoal trousers.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and hammer in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady and heavy, feet apart, hammer hanging in the right hand, ready to work. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A half-built low dwarf brick house in the look of image 6, with a tidy timber scaffold and rows of brick and timber. About six of these exact smiths: three hammering and laying bricks at the house, one carrying a beam, two at the edge of the site fighting two skeleton warriors with their hammers. One Dwarf Infantry (image 2, with his axe and shield) and one Dwarf Runner (image 3) stand near them, the same height as the smiths, so the three units are seen together. Skeletons are as tall as a human, 1.70 m. The blue cloth is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Right clan and role. From above the blue shirt is near the Runner and the brown apron near the Infantry coat; cap and hammer tell him apart. Hammer haft longer than asked, fine crackle on the leather"
+          }
+        }
+      ],
+      "title": "Mestre da Forja"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:40:57.145Z",
+          "author": "claude",
+          "note": "Option B, the Stonemason: pointed blue hood over head and shoulders, pale rawhide apron, knee pads, chisel and mallet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2162830,
+              "sha256": "f02231153fa00f28e29e8cd4a2f2a4552c67de5bd3dd2fe889d805430ad035e5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2651433,
+              "sha256": "e48d3108c3a4be67ab7618121bbb562892274629d13a24a82adb60bbac324bf5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADBX",
+              "dwarf-runner character v002 in-game",
+              "citadel stage-2 v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarven SMITH: the worker who builds the houses, walls and towers and works in the mines. A craftsman, not a warrior: no armour, no shield, no helmet. He always has a heavy leather apron, bare forearms and ONE short one-handed sledgehammer with a big square dark iron head and a thick wooden haft about 60 cm long, held in the right hand; the left hand is free. He must be told apart from the infantry and the runner at a glance in the game.\n\nTHIS OPTION: \"The Stonemason\". A builder of walls more than a man of the forge. About 55, pale with stone dust, long dark beard streaked with grey, tied once near the end with a cord. The team colour is a big heavy hooded cowl in the worn blue: hood up over the head, wide cloth over the shoulders and upper back, ragged hem, so the pointed blue hood is his clear mark from above. Under it an undyed grey wool tunic with sleeves torn at the elbow, a thick pale scraped rawhide apron from waist to shin, split in the middle for kneeling, leather knee pads. Belt with one iron chisel and one wooden mallet. Forearms bare, wrists wrapped in dirty linen.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and hammer in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady and heavy, feet apart, hammer hanging in the right hand, ready to work. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A half-built low dwarf brick house in the look of image 6, with a tidy timber scaffold and rows of brick and timber. About six of these exact smiths: three hammering and laying bricks at the house, one carrying a beam, two at the edge of the site fighting two skeleton warriors with their hammers. One Dwarf Infantry (image 2, with his axe and shield) and one Dwarf Runner (image 3) stand near them, the same height as the smiths, so the three units are seen together. Skeletons are as tall as a human, 1.70 m. The blue cloth is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Easiest of the three to spot in the game: only unit with a blue head and a pale apron. Blue brighter and cleaner than the race colour and crackle on the cloth, to fix in the final concept"
+          }
+        }
+      ],
+      "title": "Pedreiro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:40:57.279Z",
+          "author": "claude",
+          "note": "Option C, the Field Builder: bare arms, black hair, leather apron, blue kilt, wooden pack with planks, chain and tongs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1928243,
+              "sha256": "a156b723d91e66f035c07a4cf1e418ec48a942b41e421517780a46b675249d90"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2753661,
+              "sha256": "04fd7b069367d4b4b0ababd5f02db45bf803cafbd6cfb7d634f030ae5716215a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "dwarf-runner option-a v001 sheet",
+              "WBC2 reference sheet ADBX",
+              "dwarf-runner character v002 in-game",
+              "citadel stage-2 v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; race rules as in style.json]\nThis is the Dwarven SMITH: the worker who builds the houses, walls and towers and works in the mines. A craftsman, not a warrior: no armour, no shield, no helmet. He always has a heavy leather apron, bare forearms and ONE short one-handed sledgehammer with a big square dark iron head and a thick wooden haft about 60 cm long, held in the right hand; the left hand is free. He must be told apart from the infantry and the runner at a glance in the game.\n\nTHIS OPTION: \"The Field Builder\". Carries his workshop on his back. About 35, black hair cropped short, bare head with a soot-stained forehead, short thick black beard. Bare shoulders and arms with burn scars, a sleeveless dark leather bib apron strapped over the bare back; one long heavy blacksmith glove to the elbow on the left arm only. A wooden pack frame on the back with a few short planks, a coil of chain and a pair of tongs tied to it: his clear mark from above. The team colour is one big heavy wool cloth in the worn blue wrapped round the waist as a wide kilt down to the knees, all the way round, open in front where the apron hangs over it. Dark trousers and leg wraps below.\n\nPICTURE 1, sheet.png: landscape, three full-body views of the same man side by side, same scale, not touching, whole figure and hammer in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady and heavy, feet apart, hammer hanging in the right hand, ready to work. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with the camera, unit scale, muddy ground, low sun and long shadows of image 5, no interface, no text, no health bars. A half-built low dwarf brick house in the look of image 6, with a tidy timber scaffold and rows of brick and timber. About six of these exact smiths: three hammering and laying bricks at the house, one carrying a beam, two at the edge of the site fighting two skeleton warriors with their hammers. One Dwarf Infantry (image 2, with his axe and shield) and one Dwarf Runner (image 3) stand near them, the same height as the smiths, so the three units are seen together. Skeletons are as tall as a human, 1.70 m. The blue cloth is easy to spot on every dwarf.\n"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Strong outline from behind, but the arms are too muscular for the race style, the blue is low and partly hidden, and the pack turns into a soft bag in the battle picture and costs triangles"
+          }
+        }
+      ],
+      "title": "Construtor de Campo"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T01:40:57.421Z",
+      "by": "claude",
+      "concept": null
     }
   }
 }
