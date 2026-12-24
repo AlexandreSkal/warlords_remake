@@ -16,6 +16,7 @@ import numpy as np
 
 src, out, only = sys.argv[sys.argv.index("--") + 1:][:3]
 os.makedirs(out, exist_ok=True)
+FIR = only.startswith("Fir")
 # name: file, object, height in metres in the game, sprays per level (or triangles of leaves when the
 # last number is 0), triangles of wood per level, length of a spray in metres
 PLANTS = {
@@ -26,6 +27,10 @@ PLANTS = {
     "Thorn_A": ("searsia_burchellii", "searsia_burchellii_large_LOD0", 5.2, (1000, 380, 140), (2600, 800, 220), 1.0),
     "Thorn_B": ("searsia_burchellii", "searsia_burchellii_medium_LOD0", 3.6, (650, 250, 95), (1800, 600, 160), 0.8),
     "Thorn_C": ("searsia_burchellii", "searsia_burchellii_small_LOD0", 1.7, (260, 110, 45), (500, 200, 60), 0.55),
+    "Fir_A": ("fir_tree_01", "fir_tree_01_a_LOD0", 9.6, (860, 320, 120), (900, 260, 70), 1.15),
+    "Fir_B": ("fir_tree_01", "fir_tree_01_b_LOD0", 7.8, (700, 270, 100), (900, 260, 70), 1.10),
+    "Fir_D": ("fir_sapling_medium", "fir_sapling_medium_a_LOD0", 5.6, (600, 230, 85), (600, 200, 60), 1.0),
+    "Fir_E": ("fir_sapling_medium", "fir_sapling_medium_c_LOD0", 2.8, (260, 110, 45), (300, 120, 40), 0.62),
     "Bush_A": ("searsia_lucida", "searsia_lucida_a_LOD0", 2.4, (380, 150, 60), (600, 250, 80), 0.62),
     "Bush_B": ("searsia_lucida", "searsia_lucida_c_LOD0", 1.6, (260, 110, 45), (500, 200, 60), 0.50),
     "Heath_A": ("wild_rooibos_bush", "wild_rooibos_bush_a", 0.80, (120, 56, 28), (200, 80, 30), 0.52),
@@ -39,7 +44,7 @@ PLANTS = {
 def triangles(o, keep_leaves):
     """Vertices, triangles and corner uvs of the leaf or of the wood part."""
     m = o.data
-    leafy = [any(k in s.name for k in ("leaves", "leaf", "twigs", "fern", "quiver_tree_02")) and "branches" not in s.name for s in m.materials]
+    leafy = [any(k in s.name for k in ("leaves", "leaf", "twig", "fern", "quiver_tree_02")) and "branches" not in s.name for s in m.materials]
     m.calc_loop_triangles()
     n = len(m.loop_triangles)
     tri, loops, mat = np.empty(n * 3, int), np.empty(n * 3, int), np.empty(n, int)
@@ -48,7 +53,13 @@ def triangles(o, keep_leaves):
     m.loop_triangles.foreach_get("material_index", mat)
     v, uv = np.empty(len(m.vertices) * 3), np.empty(len(m.loops) * 2)
     m.vertices.foreach_get("co", v)
-    m.uv_layers[0].data.foreach_get("uv", uv)
+    if m.uv_layers:
+        m.uv_layers[0].data.foreach_get("uv", uv)
+    else:  # the firs came without: bark laid round the trunk
+        corners = np.empty(len(m.loops), int)
+        m.loops.foreach_get("vertex_index", corners)
+        at = v.reshape(-1, 3)[corners]
+        uv = np.column_stack((np.arctan2(at[:, 1], at[:, 0]) / math.pi, at[:, 2] / 2)).ravel()
     pick = np.array(leafy)[mat] == keep_leaves
     return v.reshape(-1, 3), tri.reshape(-1, 3)[pick], uv.reshape(-1, 2)[loops].reshape(-1, 3, 2)[pick]
 
@@ -72,6 +83,13 @@ def sprays(v, tri, count, long, lod, middle, reach):
     rng = np.random.default_rng(11)
     spots = v[tri].mean(1)
     spots = spots[rng.permutation(len(spots))[:6000]]
+    if FIR:  # boughs down to the ground, as the reference's trees at the edge of a wood, and a pointed top
+        low = np.percentile(spots[:, 2], 3)
+        spots[:, 2] = np.maximum(height * (0.10 + 0.88 * (spots[:, 2] - low) / (height - low)), 0.06 * height)
+        side, t = spots[:, :2] - middle[:2], spots[:, 2] / height
+        far = np.linalg.norm(side, axis=1)
+        most = reach[:2].mean() * 1.75 * np.clip(1 - t, 0, 1) ** 0.85 + 0.05
+        spots[:, :2] = middle[:2] + side * np.minimum(1, most / np.maximum(far, 1e-3))[:, None]
     # The next place is always the one farthest from those taken; half of them near the outside.
     gap = np.full(len(spots), 1e9)
     weight = 0.55 + 0.45 * np.clip(np.linalg.norm((spots - middle) / reach, axis=1), 0, 1)
@@ -84,15 +102,22 @@ def sprays(v, tri, count, long, lod, middle, reach):
     corner, uvs = [], []
     for p in chosen:
         out_of = (p - middle) / reach
-        ahead = out_of / max(np.linalg.norm(out_of), 1e-3) * 0.9 + rng.normal(0, 0.55, 3) + (0, 0, 1.3 if "Heath" in only else 0.35)
+        if FIR:  # branches go straight out from the trunk and hang; the top ones rise
+            out_of = np.array((p[0] - middle[0], p[1] - middle[1], 0))
+            t = p[2] / height
+            tier = 0.065 * height  # boughs lie in tiers with shade between
+            p = np.array((p[0], p[1], (np.round(p[2] / tier) + rng.normal(0, 0.10)) * tier))
+            ahead = out_of / max(np.linalg.norm(out_of), 1e-3) + rng.normal(0, 0.22, 3) + (0, 0, -0.42 + 2.2 * t ** 4)
+        else:
+            ahead = out_of / max(np.linalg.norm(out_of), 1e-3) * 0.9 + rng.normal(0, 0.55, 3) + (0, 0, 1.3 if "Heath" in only else 0.35)
         ahead /= np.linalg.norm(ahead)
-        face = np.array((0, 0, 1.0)) + rng.normal(0, 0.55, 3) + out_of * 0.5
+        face = np.array((0, 0, 1.0)) + rng.normal(0, 0.30 if FIR else 0.55, 3) + out_of * (0.0 if FIR else 0.5)
         across = np.cross(ahead, face)
         across /= max(np.linalg.norm(across), 1e-3)
         up = np.cross(across, ahead)
-        size = long * rng.uniform(0.75, 1.2)
+        size = long * rng.uniform(0.75, 1.2) * (max(1.2 - 0.85 * p[2] / height, 0.35) if FIR else 1)
         u0, v0 = rng.integers(2) * 0.5, rng.integers(2) * 0.5
-        foot = p - ahead * size * 0.55
+        foot = p - ahead * size * (0.80 if FIR else 0.55)
         row = [[(foot + ahead * size * t + across * size * x + up * size * (0.10 * math.sin(t * math.pi) - 0.16 * abs(x)),
                  (u0 + 0.25 + 0.49 * x, v0 + 0.005 + 0.49 * t)) for x in (-0.5, 0, 0.5)] for t in ((0, 0.5, 1) if lod == 0 else (0, 1))]
         for a, b in zip(row, row[1:]):
@@ -101,6 +126,15 @@ def sprays(v, tri, count, long, lod, middle, reach):
                 for i in ((0, 1, 2), (0, 2, 3)):
                     corner.append([q[j][0] for j in i])
                     uvs.append([q[j][1] for j in i])
+    if FIR:  # the tip: two upright cards
+        tall = 0.13 * height
+        for a in (0.4, 0.4 + math.pi / 2):
+            d = np.array((math.cos(a), math.sin(a), 0)) * tall * 0.24
+            top = np.array((middle[0], middle[1], height * 1.02 - tall))
+            q = [(top + d * x + (0, 0, tall * y), (0.25 + 0.22 * x, 0.30 + 0.69 * y)) for x, y in ((-1, 0), (1, 0), (0.6, 1), (-0.6, 1))]
+            for i in ((0, 1, 2), (0, 2, 3)):
+                corner.append([q[j][0] for j in i])
+                uvs.append([q[j][1] for j in i])
     return np.array(corner), np.array(uvs)
 
 
@@ -147,10 +181,13 @@ def export(name, lod, leaf, leaf_uv, stem, stem_uv, middle, reach):
     uv = np.concatenate((leaf_uv, stem_uv))
     flat = corner.reshape(-1, 3)
     away = (flat - middle) / reach
+    if FIR:  # a cone, not a ball
+        t = np.clip(flat[:, 2] / height, 0, 1)
+        away = np.column_stack(((flat[:, :2] - middle[:2]) / (reach[:2].mean() * (1 - t) + 0.25)[:, None], t))
     out_of = away + (0, 0, 0.35)
     # Wood: straight out from its axis is near enough at this distance.
     out_of /= np.maximum(np.linalg.norm(out_of, axis=1, keepdims=True), 1e-6)
-    sky = np.clip(0.42 + 0.48 * np.linalg.norm(away, axis=1) ** 1.5 + 0.22 * away[:, 2], 0.32, 1)
+    sky = np.clip(0.34 + 0.42 * np.linalg.norm(away[:, :2], axis=1) + 0.28 * away[:, 2], 0.30, 1) if FIR else np.clip(0.42 + 0.48 * np.linalg.norm(away, axis=1) ** 1.5 + 0.22 * away[:, 2], 0.32, 1)
     me = bpy.data.meshes.new(name)
     me.from_pydata((flat * 100).tolist(), [], np.arange(len(flat)).reshape(-1, 3).tolist())
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv.ravel())
@@ -212,8 +249,10 @@ if only == "Agave":
     sys.exit(0)
 file, part, height, leaves, stems, long = PLANTS[only]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.fbx(filepath=f"{src}/{file}/{file}.fbx" if os.path.exists(f"{src}/{file}/{file}.fbx")
-                         else next(os.path.join(f"{src}/{file}", f) for f in os.listdir(f"{src}/{file}") if f.endswith(".fbx")))
+path = f"{src}/{file}/{file}.fbx"
+if not os.path.exists(path):
+    path = next(os.path.join(f"{src}/{file}", f) for f in os.listdir(f"{src}/{file}") if f.endswith(".fbx"))
+bpy.ops.import_scene.fbx(filepath=path)
 scene = bpy.context.scene
 scene.unit_settings.system, scene.unit_settings.scale_length = "METRIC", 0.01
 thing = bpy.data.objects[part]

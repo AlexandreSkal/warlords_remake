@@ -20,12 +20,14 @@ KINDS = {
     "broad": ("island_tree_02/textures/island_tree_02_leaves", (0, 0, 1, 1), 0, 46, (95, 135), 62),
     "narrow": ("othonna_cerarioides/textures/othonna_cerarioides", (0, 0, 1, 0.42), None, 44, (100, 150), 34),
     "small": ("searsia_burchellii/textures/searsia_burchellii", (0, 0, 0.6, 0.38), 0, 70, (62, 100), 60),
+    "fir": ("fir_tree_01/textures/fir_tree_01_twig", (0.18, 0, 1, 0.80), 0, 58, (90, 150), 50),
     "needle": ("wild_rooibos_bush/textures/wild_rooibos_bush", (0, 0, 0.62, 0.14), -35, 64, (95, 150), 30),
 }
 
 
 def leaves(stem, box, turn):
     path = os.path.join(SRC, stem)
+    green = "twig" in stem  # the picture also has bark and dead twigs
     diff = Image.open(path + ("_diff_1k.png" if os.path.exists(path + "_diff_1k.png") else "_diff_1k.jpg")).convert("RGB")
     alpha = Image.open(path + "_alpha_1k.png").convert("L")
     w, h = diff.size
@@ -36,10 +38,13 @@ def leaves(stem, box, turn):
     out = []
     for k, where in enumerate(ndimage.find_objects(label), 1):
         mask = (label[where] == k) & (cover[where] > 60)
-        if not 250 < mask.sum() < 40000 or cover[where].shape[0] < 12:
+        if not 250 < mask.sum() < 60000 or cover[where].shape[0] < 12:
             continue
         if np.asarray(diff)[where][mask].mean() > 165:
             continue  # an empty part of the scan, not a leaf
+        r, g, _ = np.asarray(diff)[where][mask].mean(0)
+        if green and (g < r * 1.08 or mask.sum() < 1500):
+            continue
         cut = np.dstack((np.asarray(diff)[where], np.where(label[where] == k, cover[where], 0))).astype("uint8")
         img = Image.fromarray(cut, "RGBA")
         if turn is None:  # lay the long side upright

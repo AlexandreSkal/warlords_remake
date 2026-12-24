@@ -6,6 +6,8 @@
 #include "GameFramework/Info.h"
 #include "WarGameMode.generated.h"
 
+class AWarSide;
+class UWarBody;
 class UWarMatch;
 
 /** Where a side begins, put on the map. */
@@ -20,6 +22,23 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Match") int32 Side = 1;
 	/** Whether the side begins with the towers of its race (content/mechanics/starting-towers.json). */
 	UPROPERTY(EditAnywhere, Category = "Match") bool bTowers = true;
+};
+
+/**
+ * A unit or a finished building that a side has from the beginning, put on the
+ * map. A map with these and no AWarStart shows them and no more: nobody to beat.
+ */
+UCLASS()
+class WARLORDSSPIKE_API AWarPlaced : public AInfo
+{
+	GENERATED_BODY()
+
+public:
+	AWarPlaced();
+
+	/** Its id in content/balance/units or buildings. */
+	UPROPERTY(EditAnywhere, Category = "Match") FName Type;
+	UPROPERTY(EditAnywhere, Category = "Match") int32 Side = 1;
 };
 
 /** Where a mine stands, put on the map; the match puts the mine there when it starts. */
@@ -51,6 +70,8 @@ public:
 
 	/** Puts a side on the map with what it begins with. */
 	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer);
+	/** Puts one unit or finished building there; the side comes with the first. */
+	static UWarBody* Place(UWarMatch& Match, FName Type, int32 Side, const FVector& At, float Yaw);
 	/** Gives the side its finished towers, at random places around At where they fit. */
 	static void PlaceTowers(UWarMatch& Match, int32 Side, const FVector& At);
 };

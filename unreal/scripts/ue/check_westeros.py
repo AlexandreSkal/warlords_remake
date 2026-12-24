@@ -1,5 +1,6 @@
-"""In a window-less -game run of L_Westeros (T269): each dwarf is sent to an
-environment and gets nearer; every goal has a whole path; woods and sea are shut.
+"""In a window-less -game run of L_Westeros (T269): each
+environment has a whole path from the start; woods and sea are shut; the dwarves
+of the match (WarGameMode) are chosen with a box and sent off with true clicks.
   LOOK_MAP=/Game/Warlords/Maps/L_Westeros LOOK_CHECK=check_westeros.py scripts/capture_look.sh <dir>"""
 import json
 import math
@@ -8,7 +9,9 @@ import os
 import unreal
 
 GOALS = {"snow": (6, 64), "far snow": (5, 96), "wood trail": (-34, 34), "west": (-72, 8), "south": (42, -34), "sand": (90, -8)}
-s = {"n": 0, "sent": []}
+# frame: words of War.Hud, at 1920x1080
+CLICKS = {240: ["press 200 60"], 244: ["move 900 500"], 248: ["move 1700 740"], 252: ["release 1700 740"], 258: ["shot match"], 262: ["click 1450 300 right"], 600: ["shot match-walk"]}
+s = {"n": 0}
 
 
 def spot(right, up):
@@ -33,17 +36,26 @@ def tick(_):
                 path = nav.find_path_to_location_synchronously(u, u.get_actor_location(), goal, u) if goal else None
                 whole = bool(path and path.is_valid() and not path.is_partial())
                 print(f"LOOK {'ok  ' if whole else 'FAIL'} path to {name}")
-                if goal:
-                    u.get_controller().move_to_location(goal)
-                    s["sent"].append((name, u, goal, flat(u.get_actor_location(), goal)))
+            s["units"] = units
             data = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Westeros/map/scatter.json")
             posts = json.load(open(data))["blocked"]
-            free = [p for p in posts if nav.project_point_to_navigation(units[0], unreal.Vector(*p[:3]), None, None, unreal.Vector(20, 20, 300)) is not None]
+            free = []
+            for p in posts:  # the flat top of a post is ground too, but nobody gets up there
+                at = nav.project_point_to_navigation(units[0], unreal.Vector(*p[:3]), None, None, unreal.Vector(20, 20, 300))
+                way = nav.find_path_to_location_synchronously(units[0], units[0].get_actor_location(), at, units[0]) if at else None
+                if way and way.is_valid() and not way.is_partial():
+                    free.append(p)
             print(f"LOOK {'ok  ' if not free else 'FAIL'} {len(free)} {free[:5]} of {len(posts)} trunks, rocks and sea posts can be walked through")
-        elif s["n"] == 900:
-            for name, u, goal, was in s["sent"]:
-                now = flat(u.get_actor_location(), goal)
-                print(f"LOOK {'ok  ' if now < was - 8 else 'FAIL'} {u.get_class().get_name()} to {name}: {was:.0f} m, now {now:.0f} m")
+        elif s["n"] in CLICKS:
+            for word in CLICKS[s["n"]]:
+                if word.startswith("shot"):
+                    word = f"shot {os.environ['LOOK_OUT']}/{word[5:]}.png"
+                unreal.SystemLibrary.execute_console_command(s["units"][0], "War.Hud " + word)
+            if s["n"] == 262:
+                s["was"] = [u.get_actor_location() for u in s["units"]]
+        elif s["n"] == 620:
+            for u, was in zip(s["units"], s["was"]):
+                print(f"LOOK {'ok  ' if flat(u.get_actor_location(), was) > 5 else 'FAIL'} {u.get_class().get_name()} walked {flat(u.get_actor_location(), was):.0f} m after the click")
             print("LOOK DONE")
             unreal.SystemLibrary.execute_console_command(None, "quit")
     except Exception as err:

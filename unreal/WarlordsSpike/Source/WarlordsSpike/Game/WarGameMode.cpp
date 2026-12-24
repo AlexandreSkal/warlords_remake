@@ -3,6 +3,7 @@
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
@@ -12,10 +13,16 @@
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
 #include "Game/WarSide.h"
+#include "Game/WarUnit.h"
 #include "Kismet/GameplayStatics.h"
 
 // An AInfo has no place of its own, so these get one.
 AWarStart::AWarStart()
+{
+	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Place")));
+}
+
+AWarPlaced::AWarPlaced()
 {
 	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Place")));
 }
@@ -32,16 +39,34 @@ AWarGameMode::AWarGameMode()
 	HUDClass = AWarScreen::StaticClass();
 }
 
-void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer)
+static AWarSide* NewSide(UWarMatch& Match, int32 Number)
 {
 	static const FLinearColor Colours[] = {FLinearColor(0.05f, 0.15f, 0.8f), FLinearColor(0.7f, 0.04f, 0.03f), FLinearColor(0.05f, 0.5f, 0.1f), FLinearColor(0.8f, 0.6f, 0.05f)};
 	AWarSide* Side = Match.AddSide(Number);
-	Side->bComputer = bComputer;
 	Side->Colour = Colours[(Number - 1) % UE_ARRAY_COUNT(Colours)];
 	Side->Stock = {300, 300, 300, 300};
+	return Side;
+}
+
+void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer)
+{
+	NewSide(Match, Number)->bComputer = bComputer;
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
 	Match.SpawnUnit(TEXT("dwarf-hero"), Number, At, Yaw);
 	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
+}
+
+UWarBody* AWarGameMode::Place(UWarMatch& Match, FName Type, int32 Number, const FVector& At, float Yaw)
+{
+	if (!Match.Side(Number))
+	{
+		NewSide(Match, Number);
+	}
+	if (FWarCatalog::Get().Building(Type))
+	{
+		return Match.GetWorld()->GetSubsystem<UWarBuildings>()->SpawnBuilding(Type, Number, At, FMath::RoundToInt32(Yaw / 90.f), true);
+	}
+	return Match.SpawnUnit(Type, Number, At, Yaw);
 }
 
 void AWarGameMode::PlaceTowers(UWarMatch& Match, int32 Number, const FVector& At)
@@ -103,11 +128,24 @@ void AWarGameMode::StartPlay()
 			}
 		}
 	}
+	for (const bool bBuildings : {true, false}) // a building moves the units it finds in its place
+	{
+		for (TActorIterator<AWarPlaced> It(GetWorld()); It; ++It)
+		{
+			if ((FWarCatalog::Get().Building(It->Type) != nullptr) == bBuildings)
+			{
+				Place(*Match, It->Type, It->Side, It->GetActorLocation(), It->GetActorRotation().Yaw);
+			}
+		}
+	}
 	if (Match->Sides().IsEmpty())
 	{
-		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
+		UE_LOG(LogWar, Error, TEXT("The map has no WarStart and no WarPlaced; nobody plays"));
 		return;
 	}
-	GetWorld()->GetSubsystem<UWarVictory>()->Watch();
+	if (Match->Sides().Num() > 1) // alone there is nothing to win
+	{
+		GetWorld()->GetSubsystem<UWarVictory>()->Watch();
+	}
 	Match->Begin();
 }

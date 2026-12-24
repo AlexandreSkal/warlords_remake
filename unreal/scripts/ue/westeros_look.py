@@ -29,7 +29,7 @@ NOISE = {"NoiseBig": 6100, "NoiseMid": 1450, "NoiseFine": 310}
 # Looks of leaves: picture -> look -> how much colour stays, two colours the
 # single plants differ between, snow. Numbers over 1 lighten.
 LEAVES = {
-    "pine": {"": (0.45, (1.35, 1.65, 1.62), (1.05, 1.40, 1.30), 0), "snow": (0.35, (0.75, 0.92, 1.05), (0.60, 0.80, 0.95), 0.95)},
+    "fir": {"": (0.55, (1.35, 1.55, 1.36), (0.92, 1.18, 1.04), 0), "snow": (0.35, (0.75, 0.92, 1.02), (0.60, 0.80, 0.92), 0.80)},
     "small": {"north": (0.45, (0.62, 0.78, 0.58), (0.46, 0.64, 0.52), 0), "snow": (0.35, (0.55, 0.66, 0.68), (0.44, 0.55, 0.58), 0.50),
               "south": (0.50, (1.15, 1.20, 0.72), (0.85, 1.00, 0.62), 0), "dry": (0.45, (1.05, 0.86, 0.52), (0.85, 0.75, 0.48), 0)},
     "narrow": {"south": (0.55, (0.62, 0.76, 0.54), (0.48, 0.64, 0.48), 0)},
@@ -41,14 +41,13 @@ LEAVES = {
     "quiver": {"sun": (0.7, (0.90, 0.90, 0.72), (0.75, 0.80, 0.62), 0)},
     "agave": {"sun": (1.0, (0.13, 0.20, 0.13), (0.16, 0.21, 0.12), 0)},
 }
-PICTURE = {"Pine": "pine", "Bush": "small", "Thorn": "small", "Cypress": "narrow", "Crooked": "broad", "Heath": "needle", "Fern": "fern",
+PICTURE = {"Fir": "fir", "Bush": "small", "Thorn": "small", "Cypress": "narrow", "Crooked": "broad", "Heath": "needle", "Fern": "fern",
            "Quiver_A": "aloe", "Quiver_B": "quiver", "Agave": "agave"}
 # Rock: colour that stays, tint, snow on top.
 ROCKS = {"dark": (0.25, (0.40, 0.42, 0.45), 0), "snow": (0.20, (0.42, 0.45, 0.50), 1.0), "sun": (0.55, (1.05, 0.86, 0.60), 0)}
 ROCK_FILES = ["rock_moss_set_01", "rock_moss_set_02", "rock_face_01", "rock_face_02", "namaqualand_boulder_03", "namaqualand_boulder_04",
               "namaqualand_boulder_05", "namaqualand_cliff_01", "dead_tree_trunk_02", "tree_stump_01"]
 ONLY = next((a[7:].split(",") for a in sys.argv if a.startswith("--only=")), None)  # plants to import again
-PINES = "/Game/Warlords/QuietTrees"
 
 
 def world_uv(g, cm):
@@ -190,7 +189,7 @@ def leaf_master(diff, mask):
     g.out(c, MP.MP_BASE_COLOR)
     g.out(g.const(0.92), MP.MP_ROUGHNESS)
     g.out(g.const(0.12), MP.MP_SPECULAR)
-    g.out(normal, MP.MP_NORMAL)  # the crown's direction, see quiet_trees.py
+    g.out(normal, MP.MP_NORMAL)  # the crown's direction, see westeros_plants.py
     g.out(g.tex(mask, param="Mask"), MP.MP_OPACITY_MASK, "R")
     matgraph.finish(m)
     return m
@@ -261,7 +260,7 @@ def grade(shared):
 
 def plant_materials():
     files = {}
-    for k in ("small", "narrow", "broad", "needle"):
+    for k in ("small", "narrow", "broad", "needle", "fir"):
         files[f"T_spray_{k}_diff"] = (f"{W}/spray_{k}_diff.png", "color")
         files[f"T_spray_{k}_alpha"] = (f"{W}/spray_{k}_alpha.png", "mask")
     files["T_fern_02_diff"] = (f"{PH}/fern_02/textures/fern_02_diff_1k.jpg", "color")
@@ -276,8 +275,7 @@ def plant_materials():
             t.set_editor_property("alpha_coverage_thresholds", unreal.Vector4(0.4, 0.4, 0.4, 0.4))
             eal.save_loaded_asset(t)
     white, solid = eal.load_asset("/Engine/EngineResources/WhiteSquareTexture"), None
-    pictures = {k: (tex[f"T_spray_{k}_diff"], tex[f"T_spray_{k}_alpha"]) for k in ("small", "narrow", "broad", "needle")}
-    pictures["pine"] = eal.load_asset(f"{PINES}/T_PineBranch_diff"), eal.load_asset(f"{PINES}/T_PineBranch_alpha")
+    pictures = {k: (tex[f"T_spray_{k}_diff"], tex[f"T_spray_{k}_alpha"]) for k in ("small", "narrow", "broad", "needle", "fir")}
     pictures["fern"] = tex["T_fern_02_diff"], tex["T_fern_02_alpha"]
     pictures["aloe"], pictures["agave"] = (tex["T_quiver_leaf_diff"], solid), (white, solid)
     pictures["quiver"] = tex["T_quiver_tree_02_diff"], solid

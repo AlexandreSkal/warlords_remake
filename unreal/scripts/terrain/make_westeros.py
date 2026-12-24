@@ -177,8 +177,8 @@ def scatter(rng, m):
         if south[i, j] > 0.5 and w["Road"][i, j] < 0.1 and ((-5 < t < 4 and rng.random() < 0.25) or (t >= 4 and near > 0.6 and rng.random() < 0.12)) and room(r, u, 1.0):
             put(str(rng.choice(round_ + small[:7])) + ":sun", r, u, rng.uniform(0.4, 1.5), 0.2, 0.9 if t < 2 else 0, 20)
 
-    pines = [("Pine_Tall", 5), ("Pine_Mid", 4), ("Pine_Old", 1.3), ("Pine_Dead", 0.35)]
-    size = {"Pine_Tall": (0.62, 0.86), "Pine_Mid": (0.62, 0.92), "Pine_Old": (0.64, 0.84), "Pine_Dead": (0.6, 0.8), "Pine_Young": (0.35, 0.8)}
+    pines = [("Fir_A", 4), ("Fir_B", 4), ("Fir_D", 3)]
+    size = {"Fir_A": (0.78, 1.12), "Fir_B": (0.78, 1.15), "Fir_D": (0.75, 1.2), "Fir_E": (0.55, 1.25)}
     for turn, (r, u) in enumerate(rng.uniform(-178, 178, (190000, 2))):
         at = cell(r, u)
         if not at:
@@ -200,7 +200,7 @@ def scatter(rng, m):
                         put(kind + look, r, u, rng.uniform(*size[kind]) * min(0.86 + 0.14 * deep, 1.12), 0.1, 1.6)
             elif deep > 0.2:
                 if roll < 0.22 and room(r, u, 1.9):
-                    put("Pine_Young" + look, r, u, rng.uniform(*size["Pine_Young"]), 0.05)
+                    put("Fir_E" + look, r, u, rng.uniform(*size["Fir_E"]), 0.05)
                 elif roll < 0.42 and room(r, u, 1.7):
                     kind = pick([("Bush_A", 3), ("Bush_B", 3), ("Thorn_C", 2)])
                     put(kind + (":snow" if cold else ":north"), r, u, rng.uniform(0.7, 1.15), 0.05)
@@ -216,7 +216,7 @@ def scatter(rng, m):
             elif not field and roll < (0.004 if cold else 0.007) and room(r, u, 2.2):
                 put(str(rng.choice(small)) + (":snow" if cold else ":dark"), r, u, rng.uniform(0.3, 1.0), 0.1, 0, 15)
             elif cold and roll < 0.008 and room(r, u, 6):
-                put("Pine_Young:snow", r, u, rng.uniform(0.35, 0.7), 0.05)
+                put("Fir_E:snow", r, u, rng.uniform(0.6, 1.2), 0.05)
         elif s > 0.6:
             # Growth keeps together in thickets, by the ledges and the shore.
             patch = m["mid"][i, j] + 0.6 * m["big"][i, j] + (0.35 if t < 14 else 0) + 0.5 * float(m["slope"][i, j] > 0.35)
@@ -259,7 +259,7 @@ def preview(m, inst, path):
     img = img * np.clip(1 + 0.5 * (gx - gy), 0.5, 1.4)[..., None]
     img[m["h"] < WATER] = (28, 84, 88)
     for kind, items in inst.items():
-        c = (20, 34, 30) if "Pine" in kind else (80, 76, 72) if "rock" in kind or "cliff" in kind or "boulder" in kind else (180, 90, 60) if ":r" in kind or "autumn" in kind else (60, 80, 40)
+        c = (20, 34, 30) if "Fir" in kind else (80, 76, 72) if "rock" in kind or "cliff" in kind or "boulder" in kind else (180, 90, 60) if ":r" in kind or "autumn" in kind else (60, 80, 40)
         for x, y, *_ in items:
             i, j = int((y / 100 + HALF) / STEP), int((x / 100 + HALF) / STEP)
             img[max(i - 1, 0):i + 1, max(j - 1, 0):j + 1] = c

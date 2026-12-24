@@ -20,8 +20,8 @@ eal, eas, les, land = base.eal, base.eas, base.les, base.land
 LEVEL = base.LEVEL = "/Game/Warlords/Maps/L_Westeros"
 ROOT = "/Game/Warlords/Westeros"
 DATA = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Westeros/map")
-UNITS = ("DwarfRunner", "DwarfInfantry", "DwarfCrossbow", "DwarvenSmith", "RuneLord", "DwarfLord", "DwarfBerserker")
-PICTURE = {"Pine": "pine", "Bush": "small", "Thorn": "small", "Cypress": "narrow", "Crooked": "broad", "Heath": "needle", "Fern": "fern",
+UNITS = ("dwarf-runner", "dwarf-infantry", "dwarf-crossbow", "dwarven-smith", "runelord", "dwarf-lord")  # those with a model in Unreal; no Berserker yet
+PICTURE = {"Fir": "fir", "Bush": "small", "Thorn": "small", "Cypress": "narrow", "Crooked": "broad", "Heath": "needle", "Fern": "fern",
            "Quiver_A": "aloe", "Quiver_B": "quiver", "Agave": "agave"}
 data = json.load(open(os.path.join(DATA, "scatter.json")))
 
@@ -45,7 +45,7 @@ def scatter():
     holder = base.spawn(unreal.Actor, label="Scatter")
     for kind, items in data["instances"].items():
         name, _, look = kind.partition(":")
-        path = next(p for p in (f"{ROOT}/Meshes/SM_{name}", f"/Game/Warlords/QuietTrees/SM_{name}", f"/Game/Warlords/Nature/Meshes/SM_{name}") if eal.does_asset_exist(p))
+        path = next(p for p in (f"{ROOT}/Meshes/SM_{name}", f"/Game/Warlords/Nature/Meshes/SM_{name}") if eal.does_asset_exist(p))
         mesh = eal.load_asset(path)
         comp = base.instances(holder, mesh, [
             unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(roll=a, pitch=b, yaw=yaw), unreal.Vector(s, s, s)) for x, y, z, yaw, s, a, b in items])
@@ -107,18 +107,14 @@ def light():
 
 
 def scene():
-    base.CITADEL = base.CITADEL[0], tuple(data["base"])
-    base.citadel()
-    found = [n for n in UNITS if eal.does_asset_exist(f"/Game/Warlords/{n}/BP_{n}Unit")]
-    for i, name in enumerate(found):
-        cls = unreal.BlueprintEditorLibrary.generated_class(eal.load_asset(f"/Game/Warlords/{name}/BP_{name}Unit"))
-        half = unreal.get_default_object(cls).get_editor_property("capsule_component").get_scaled_capsule_half_height()
-        x, y = base.on_screen((i - (len(found) - 1) / 2) * 2.2, 0)
-        base.spawn(cls, (x, y, base.ground(x, y) + half + 2), 0, base.HOME + 180, name)
-    print("units:", found, "not in Unreal yet:", [n for n in UNITS if n not in found])
-    base.spawn(unreal.PlayerStart, (0, 0, base.ground(0, 0) + 120), 0, 90, "PlayerStart")
-    base.editor_world().get_world_settings().set_editor_property(
-        "default_game_mode", eal.load_blueprint_class("/Game/Variant_Strategy/Blueprints/BP_StrategyGameMode"))
+    """What the match reads (WarGameMode): the finished Citadel and one of each dwarf, nobody to beat."""
+    placed = unreal.load_class(None, "/Script/WarlordsSpike.WarPlaced")
+    spots = [("citadel", data["base"], 0)] + [(kind, ((i - (len(UNITS) - 1) / 2) * 2.2, 0), base.HOME + 180) for i, kind in enumerate(UNITS)]
+    for kind, (r, u), yaw in spots:
+        x, y = base.on_screen(r, u)
+        base.spawn(placed, (x, y, base.ground(x, y)), 0, yaw, kind).set_editor_property("type", kind)
+    base.spawn(unreal.PlayerStart, (*base.on_screen(0, 6), base.ground(0, 0) + 120), 0, 90, "PlayerStart")
+    base.editor_world().get_world_settings().set_editor_property("default_game_mode", unreal.load_class(None, "/Script/WarlordsSpike.WarGameMode"))
     half = (data["vertices"] - 1) * data["step_cm"] / 200
     base.spawn(unreal.NavMeshBoundsVolume, label="NavBounds").set_actor_scale3d(unreal.Vector(half, half, 20))
 
@@ -134,6 +130,9 @@ elif "--scene" in sys.argv:
     scene()
     base.save()
 elif "--nav-build" in sys.argv:
+    # The Citadel comes when the match starts: its tiles are built again then.
+    nav = unreal.GameplayStatics.get_all_actors_of_class(base.editor_world(), unreal.RecastNavMesh)
+    nav[0].set_editor_property("runtime_generation", unreal.RuntimeGenerationType.DYNAMIC)
     unreal.SystemLibrary.execute_console_command(base.editor_world(), "RebuildNavigation")
 elif "--save" in sys.argv:
     nav = unreal.GameplayStatics.get_all_actors_of_class(base.editor_world(), unreal.RecastNavMesh)
