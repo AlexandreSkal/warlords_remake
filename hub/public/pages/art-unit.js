@@ -36,6 +36,7 @@ async function act(task, errorBox) {
     art = await task();
     steps = await loadSteps(art);
     draw();
+    main.querySelector('.flow-panel')?.refresh();
   } catch (error) {
     errorBox.replaceChildren(status(error.message));
   }
@@ -464,11 +465,17 @@ function draw() {
   if (focused) page.querySelector('article[aria-label="' + focused + '"] button')?.focus();
 }
 
+// Opens the voice and brings it to the screen (T267).
+function listen() {
+  toggleSection('voice', true);
+  page.querySelector('[data-stage="voice"]').scrollIntoView({ block: 'start' });
+}
+
 // A run ended: its versions are in the manifest now.
 async function reloadPage() {
   art = await loadArt(art.race, art.unit);
   steps = await loadSteps(art).catch(() => null);
-  main.querySelector('.flow-panel').replaceWith(flowPanel(art, reloadPage));
+  main.querySelector('.flow-panel').replaceWith(flowPanel(art, reloadPage, listen));
   draw();
 }
 
@@ -488,7 +495,7 @@ export default async function render({ race, unit }) {
   steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
   paired = await loadRuns().then(runs => runs.paired, () => false);
-  main.append(flowPanel(art, reloadPage));
+  main.append(flowPanel(art, reloadPage, listen));
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
@@ -501,4 +508,5 @@ export default async function render({ race, unit }) {
       deleteArt(art).then(() => location.assign('/production/art'), error => errorBox.replaceChildren(status(error.message)));
     }, { class: 'quiet danger' })), errorBox, page);
   draw();
+  if (location.hash === '#voice') listen();
 }

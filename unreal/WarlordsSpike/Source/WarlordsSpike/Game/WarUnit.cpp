@@ -6,6 +6,7 @@
 #include "Engine/World.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
+#include "Game/WarSide.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Navigation/PathFollowingComponent.h"
@@ -100,6 +101,11 @@ void UWarUnit::BeginPlay()
 		Body->SpawnDefaultController();
 	}
 	SetPace(NAME_None, 1.f);
+	const AWarSide* Mine = Match() ? Match()->Side(GetSide()) : nullptr;
+	if (Mine && Clips())
+	{
+		Clips()->SetCloth(Mine->Cloth);
+	}
 }
 
 void UWarUnit::Give(const FWarOrder& Order, bool bQueue)

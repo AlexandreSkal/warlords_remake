@@ -40,21 +40,35 @@ function pairDevice() {
 
 // Pairs first when needed. Resolves to the run, or null when the owner gave up.
 // `input` may be a function, called after that.
+const isPaired = async () => (await loadRuns()).paired || await pairDevice();
+
 export async function startRun(input) {
-  if (!(await loadRuns()).paired && !await pairDevice()) return null;
+  if (!await isPaired()) return null;
   const run = await api('/api/runs', typeof input === 'function' ? await input() : input);
   announce('Claude started on ' + run.name + '. The chat is in Orca too.');
   return run;
 }
 
+// The Hub makes the voice itself, in a few seconds (T267).
+async function makeVoice({ race, unit }) {
+  if (!await isPaired()) return null;
+  announce('Making the voice…');
+  const made = await api('/api/voice/' + race + '/' + unit, {});
+  announce('The voice of ' + made.name + ' is ready: ' + made.lines + ' lines.');
+  return made;
+}
+export const voiceButton = (art, done) => pressOnce('Make the voice', () => makeVoice(art), done, { class: 'quiet' });
+
 // A button that starts a run, once, and says what went wrong next to it.
-export function runButton(label, input, done, attrs = {}) {
+export const runButton = (label, input, done, attrs) => pressOnce(label, () => startRun(input), done, attrs);
+
+function pressOnce(label, task, done, attrs = {}) {
   const error = el('p', { class: 'field-error', role: 'alert' });
   const control = button(label, async () => {
     control.disabled = true;
     error.textContent = '';
     try {
-      const run = await startRun(input);
+      const run = await task();
       if (run) return await done(run);
     } catch (failure) {
       error.textContent = failure.message;
