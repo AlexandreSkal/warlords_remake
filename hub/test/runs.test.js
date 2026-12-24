@@ -7,6 +7,7 @@ import { createInterface } from 'node:readline';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { addFile, approveVersion, createArt, readArt } from '../server/art.js';
+import { isHome } from '../server/devices.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 
@@ -16,7 +17,7 @@ async function setup(t, env = {}) {
   const media = join(root, 'media');
   await mkdir(join(content, 'art'), { recursive: true });
   for (const kind of ['unit', 'building']) await cp(join(hub, '../content/art', kind + '-standard.json'), join(content, 'art', kind + '-standard.json'));
-  await cp(join(hub, 'test/fake-orca.cjs'), join(root, 'orca.cjs'));
+  await cp(join(hub, 'e2e/fake-orca.cjs'), join(root, 'orca.cjs'));
   const setState = state => writeFile(join(root, 'state.json'), JSON.stringify(state));
   await setState({ agents: [] });
   await createArt(content, { race: 'wood-elves', unit: 'archer', name: 'Archer' });
@@ -156,4 +157,17 @@ test('a card asks for a new version, and nothing is written when Orca is closed'
   const prompt = promptOf((await calls('launch')).at(-1));
   assert.match(prompt, /new version of `concept\/axe`, starting from v001/);
   assert.equal(prompt.split('"""').length, 3);
+});
+
+test('with pairing off, the home network starts runs without a code', async t => {
+  const { call, calls } = await setup(t, { HUB_PAIRING: 'off' });
+  assert.equal((await call('/api/runs')).data.paired, true);
+  assert.equal((await call('/api/runs', { ...archer, stage: 'options' }, { 'Content-Type': 'text/plain' })).status, 415, 'another site cannot send it');
+  assert.equal((await call('/api/runs', { ...archer, stage: 'options' })).status, 201);
+  assert.equal((await calls('launch')).length, 1);
+});
+
+test('home network addresses', () => {
+  for (const address of ['127.0.0.1', '::1', '192.168.68.76', '::ffff:192.168.68.76', '10.0.0.4', '172.16.3.1', 'fe80::1']) assert.equal(isHome(address), true, address);
+  for (const address of ['8.8.8.8', '::ffff:8.8.8.8', '172.32.0.1', '2001:db8::1', undefined]) assert.equal(isHome(address), false, String(address));
 });
