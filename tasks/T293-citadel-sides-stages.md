@@ -39,3 +39,39 @@ Same footprint and same wall material in all.
 - **Check**: `fortress/views/align.py` puts each side on its block guide (width,
   centre, lowest point) and prints how much of the outline fits.
 
+- The stages came out redder than the finished walls: `fortress/views/stone_colour.py`
+  gives all their pictures on white the same small change.
+
+## Result (all in review, none approved)
+
+| Slot | Version | Fits the guide |
+|---|---|---|
+| `views/body` | v005 (VA05) | 98 to 99 % |
+| `concept/stage-1`, `concept/stage-2` | v003 (VA03) | by eye |
+| `views/stage-1`, `views/stage-2` | v003 (VA03) | 96 to 99 % |
+
+## Acceptance checks
+
+- [x] Left and right show the same building as the front: no extra towers, exact side view.
+- [x] Same dome, stone and parts in the four sides.
+- [x] Both stages have `sheet.png`, `in-game.png` and four sides on the same plot.
+- [x] Unfinished walls end in stone blocks; one treadwheel crane; stock in rows.
+- [x] `art-cli.js validate` without problems.
+- [ ] The owner approves.
+
+## Implementer report
+
+Known small faults: the side towers have an iron hoop in the back, left and right views,
+in the front only one shows it; the foundation has slightly larger blocks than the
+finished wall; the sheets draw the ring wall a little higher than the sides; pictures were
+drawn at 1254 or 1672 px and enlarged to 2048. In 3D the stages are cut from the finished
+model, so none of this is copied. No independent reviewer ran.
+
+The approved model and stages in the Hub are still those of the old clay Citadel.
+
+Next, by the owner's button: mark `views` and `construction` with `--author owner`,
+then the high detail model from `views/body` v005 (replaces `model/body` v002).
+
+## Review
+
+Waits for the owner.
