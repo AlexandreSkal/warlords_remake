@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T201 in review (2026-12-24), waits for the owner: three options of the RuneLord (A Ancião das Runas, B Portador da Lápide, C Vidente da Brasa). Next, after the choice: concept/character v003.
 - T196 in review (2026-12-24), waits for the owner: calm walk for the Dwarf Runner, `animation/walk` v003, head up, 82 cm/s, already in Unreal. Captured heads lean 18 to 45 degrees too far forward on our skeleton: use `head=` in `Mocap`.
 - T197 in review (2026-12-24), waits for the owner: the Dwarf Infantry has no hat in the game, rig v007 and all clips. `concept/character` v006 and `animation/get-up` v002 wait for approval; then link the old versions that fit and mark the steps again. Its jog bends the head like the old Runner walk did.
 - T199 in review (2026-12-24), waits for the owner: three options of the Dwarf Lord (VA01 Senhor da Crista, VB01 Velho Rei da Montanha, VC01 Conquistador). Next, after the choice: concept/character v002.
