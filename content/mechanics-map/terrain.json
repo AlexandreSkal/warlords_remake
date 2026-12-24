@@ -247,8 +247,8 @@
       "origin": "wbc2",
       "decision": "changed",
       "wbc2": {
-        "rule": "A unit's missile gains 10 points of hit chance for each height level it stands above the target and loses 10 for each level below. The chance stays between 1 and 99. Damage and range do not change. The check for buildings that shoot is a different function and was not settled.",
-        "source": "0x51a670",
+        "rule": "A unit's missile gains 10 points of hit chance for each height level it stands above the target and loses 10 for each level below. The chance stays between 1 and 99. Its damage changes too: +20% one level up, -20% one down, up to 300% and 20% at seven levels. Range does not change.",
+        "source": "0x51a670; damage 0x5367e0, table 0x6218cc",
         "certainty": "confirmed"
       },
       "ours": {
