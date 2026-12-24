@@ -1012,6 +1012,132 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:12:59.593Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,973 triangles: cap on, tongs on the back of the belt, a hammer in each closed hand (T213)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1210179,
+              "sha256": "d3ae4ea3c999bafc07b64ccad78cbcf2274da3ff0ad5f75b761b029ea742be18"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2137265,
+              "sha256": "43937dd6b4d82c2b7f8029905fe1fe914f06951f8e3469e7ca96a83724e1401e"
+            },
+            {
+              "name": "smith-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9940408,
+              "sha256": "87672d74cff2951983878f4c66e3f85f4d7da13afbba1fc2068f4d824b4b22ec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The extra sixth finger of each hand is gone"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:12:59.800Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested standing, hammer raised, striking, working on one knee and in a long stride (T213)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2280280,
+              "sha256": "ea311ed1ca0d5f9b37ba027351e3634b1ae6638733d1df1a0fef650d44250f4f"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1041871,
+              "sha256": "38e717f00a17059982b4f7fa6ea9a5b639425e593fa20877c2d687d174735587"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 38250,
+              "sha256": "c8dd63b667524a78d1aeecccd94be705faa1c28cd51873827c7162a78d385d27"
+            },
+            {
+              "name": "dwarven-smith.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10049496,
+              "sha256": "a1a57ffe725658b5d72019beb2b11d606fe04ea725cefa13478018ce3d8f305a"
+            },
+            {
+              "name": "SK_DwarvenSmith.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8592044,
+              "sha256": "f7e4ecbf5985619fdb19c6771d2efe97d5301031d4791a4a1ab8c0ab56a60132"
+            },
+            {
+              "name": "dwarven-smith.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9700503,
+              "sha256": "1472b2e70248d2a3ed87dda942eda4fb176cf0cef0d9ca7fe41c64844e1938c7"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 585,
+              "sha256": "67485b3be76da2929668a5b166402fed746fdb911a1629de3569ceb5628a4df8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation; the tongs are rigid and stand a little off when he bends"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
