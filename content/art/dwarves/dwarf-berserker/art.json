@@ -7,8 +7,8 @@
   "unitId": "adjx",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -240,6 +240,11 @@
       "done": "2026-12-24T11:38:25.975Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T12:02:53.998Z",
+      "by": "owner",
+      "concept": "v002"
     }
   }
 }
