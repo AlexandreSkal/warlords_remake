@@ -8,14 +8,14 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T01:41:04.420Z",
           "note": "Set by Claude (T181): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
           "from": "v002",
-          "closedBy": null
+          "closedBy": "v003"
         }
       ],
       "versions": [
@@ -77,6 +77,46 @@
             "result": "soft_fail",
             "reason": "Matches the preview, including a second blue region at the waist beyond the shoulder cape."
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T02:34:35.080Z",
+          "author": "claude",
+          "note": "Approved option A (Mestre da Forja) from the front, hands empty, natural arms, plain boots of the Infantry, no crackle on the leather; in the game picture the hammer has a shorter haft",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1743209,
+              "sha256": "3c607a3314d580089b8f9f4ec8bfaa35bcfa99ad61a234cfacbbea4b1343da23"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2849241,
+              "sha256": "620a0db91d546fa682a09171d5689182d021c10c4cd359b55d63248933435626"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005",
+              "dwarf-runner character v002 (in-game picture)"
+            ],
+            "prompt": "[Game picture prompt shortened]\nMaster concept for a 3D game model. Image 1 is the approved dwarf smith in three views: redraw exactly this man: same hard weathered face, about 45, copper-red full beard with two short braids closed by plain iron rings, close-fitting soot-black leather cap with old round brass goggles pushed up on the brow, blue heavy wool shirt with sleeves rolled above the elbow, long dark brown leather apron from chest to knee with wide shoulder straps riveted with iron, two iron corner plates at the hem, wide belt with aged brass buckle, short leather bracers, charcoal trousers, undyed wool leg wraps.\nImage 2 is the approved Dwarf Infantry of the same people and is the standard for the BODY PROPORTIONS, stance, framing and SURFACE of the materials: about 5.2 heads tall, same shoulder width, same leg length, natural arms. Match its photographed film-costume realism. Do not copy its hat, cloak, coat, mail or face.\n\nCHANGES from image 1:\n- NO HAMMER. Both hands are EMPTY, relaxed, half open, natural size. No tongs visible.\n- Natural strong forearms of a real working man, not a bodybuilder.\n- Boots become the plain worn muddy leather boots of image 2, no laces.\n- Image 1 has a fine wormy crackle over the leather and cloth: remove it completely. The apron is one thick old hide with broad creases, soot and scorch marks, large calm areas, scuffed edge; the cap is plain black leather in a few sewn panels; the shirt is real heavy woven wool with irregular folds, sweat, soot and fading, a few real tears, frayed cuffs, in a worn greyed medium blue (#2F5FA8), faded on the shoulders. Trousers are plain dull charcoal wool. Dirt and wear come from stains, scuffs, mud and folds, never from a pattern.\n- Nothing else is blue. No emblem, no runes, no letters.\n\nSTRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and symmetrical, head level, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap between arms and apron. Figure fills 85 percent of the frame height, clear margin on all sides. Plain pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Grown-up and serious, not cartoonish, not clean, not a toy.\n\nIN-GAME: In-game view of a real-time strategy game. Image 1 is the previous version of this scene: keep its camera (pitched 38 degrees down), unit scale, muddy ground, low sun, long shadows, the half-built round brick house with tidy timber scaffold, the brick and timber stock, and the placing of the figures. One SHORT one-handed sledgehammer each, haft about 45 cm; X straps and tongs seen from behind; same height and proportions as Infantry and Runner.",
+            "settings": "front drawn at 1254 px, enlarged to 2048 and set to the height of the Infantry"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, same height and proportions as the Infantry. A little fine texture is left on the blue shirt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ]
         }
       ]
     },
