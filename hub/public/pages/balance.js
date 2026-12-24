@@ -145,7 +145,7 @@ export default async function render() {
   main.append(el('section', { class: 'panel', 'aria-label': 'Unit balance sheets' },
     el('p', {}, 'Change a value and press Enter or leave the cell to save it. Saved edits stay uncommitted until an agent reviews them in ',
       link('Pending changes', '/production/changes'), '. Rules and the full sheet are on each unit page; see ',
-      link('Mechanics', '/mechanics'), ' and ', link('Attributes', '/attributes'), '.'),
+      link('Mechanics map', '/game/mechanics'), ' and its ', link('Attributes', '/game/mechanics?in=attributes'), '.'),
     el('div', { class: 'filters' }, el('label', { for: 'balance-race' }, 'Race'), ' ', filter, ' ', count),
     status,
     el('div', { class: 'table-wrap' }, table)));

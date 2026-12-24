@@ -45,6 +45,8 @@ public:
 	void Join(AWarSide& Side);
 	AWarSide* Side(int32 Number) const;
 	const TArray<TObjectPtr<AWarSide>>& Sides() const { return AllSides; }
+	/** The living hero of a side; null without one. */
+	const UWarUnit* Hero(int32 Side) const;
 	/** The unit's own model, or a plain stand-in when it has none yet. */
 	UWarUnit* SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw = 0.f);
 	void Add(UWarBody& Body);
@@ -67,6 +69,8 @@ public:
 	/** To units of one side; those of others and the dead are left out. A place is spread over the group. */
 	void Order(int32 Side, TConstArrayView<UWarUnit*> Units, const FWarOrder& Order, bool bQueue);
 	/** The order each unit reads in a right click. */
+	/** What Unit would do on a right click there; false when nothing. */
+	bool Reads(const UWarUnit& Unit, UWarBody* Target, const FVector& Place, FWarOrder& Out) const;
 	void Click(int32 Side, TConstArrayView<UWarUnit*> Units, UWarBody* Target, const FVector& Place, bool bQueue);
 
 	// Commands
@@ -85,6 +89,8 @@ public:
 
 	/** One random stream for the rules, so that a test can repeat a match. */
 	FRandomStream Dice;
+	/** The seed of the dice: `-WarSeed=7` on the command line, or one by chance. It is logged, to play a match again. */
+	static int32 SeedFrom(const TCHAR* CommandLine);
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;

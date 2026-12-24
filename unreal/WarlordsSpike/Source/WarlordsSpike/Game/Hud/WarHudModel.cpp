@@ -5,6 +5,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
@@ -16,6 +17,8 @@ namespace
 {
 	constexpr double AlarmAgain = 10.0;    // seconds until the same fight is news again
 	constexpr float AlarmNear = 2500.f;    // cm; farther away it is another fight
+
+	constexpr float RouteGap = 450.f;      // cm, see WarHud::Routes
 
 	const FName HudBuilderTag(TEXT("builder"));
 	const FName HudHeroTag(TEXT("hero"));
@@ -135,7 +138,7 @@ namespace
 		Panel.Kind = FWarPanel::EKind::Unit;
 		Panel.bHero = Unit.Has(HudHeroTag);
 		Panel.Lines = {
-			{TEXT("Combat"), FString::FromInt(Type.Combat)},
+			{TEXT("Combat"), FString::FromInt(Type.Combat + Unit.MoreCombat)},
 			{TEXT("Hits"), HitsText(Unit)},
 			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.SpeedPoints()))},
 			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},
@@ -143,6 +146,11 @@ namespace
 		if (Type.Range)
 		{
 			Panel.Lines.Add({TEXT("Range"), FString::FromInt(Type.Range)});
+		}
+		if (UWarExperience::Learns(Unit))
+		{
+			const int32 Next = UWarExperience::Next(Unit);
+			Panel.Lines.Add({TEXT("Level"), Next ? FString::Printf(TEXT("%d (%d / %d)"), Unit.Level, Unit.Experience, Next) : FString::FromInt(Unit.Level)});
 		}
 		if (Panel.bOwn)
 		{
@@ -391,7 +399,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			FWarButton& Upgrade = Add(TEXT("upgrade"), TEXT("Upgrade"), EKeys::U, TEXT("upgrade"), TEXT(""));
 			Upgrade.Name = FString::Printf(TEXT("Upgrade to level %d"), Own1->Level + 1);
-			Upgrade.Price = Plan.At(Own1->Level + 1).Cost;
+			Upgrade.Price = Works(Match).Price(Side, Plan.At(Own1->Level + 1).Cost);
 			Upgrade.Why = Works(Match).WhyNotUpgrade(*Own1);
 		}
 		if (!Plan.Trains.IsEmpty())
@@ -437,7 +445,7 @@ TArray<FWarButton> WarHud::Buildings(const UWarMatch& Match, int32 Side, bool bW
 		FWarButton& Card = Cards.AddDefaulted_GetRef();
 		Card.Id = Type.Id;
 		Card.Name = Type.Name;
-		Card.Price = Type.Cost;
+		Card.Price = Works(Match).Price(Side, Type.Cost);
 		TArray<FString> Makes;
 		for (const FWarOffer& Offer : Plan.Trains)
 		{
@@ -465,7 +473,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		FWarButton& Card = Cards.AddDefaulted_GetRef();
 		Card.Id = Offer.Id;
 		Card.Name = Offer.Name;
-		Card.Price = Offer.Cost;
+		Card.Price = Works(Match).Price(Building.GetSide(), Offer.Cost);
 		Card.Requires = RequiresText(Offer.BaseLevel, Offer.Requires);
 		if (Offer.Level > 1)
 		{
@@ -665,6 +673,60 @@ FString WarHud::NameOf(const UWarBody& Body)
 		return Names[int32(Mine->Kind)];
 	}
 	return Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
+}
+
+TArray<FWarRoute> WarHud::Routes(const UWarMatch& Match, TConstArrayView<UWarUnit*> Units)
+{
+	TArray<FWarRoute> Found;
+	// Those of a group stand and go this far apart, and still have one way.
+	const float Together = FMath::Max(RouteGap * FMath::Sqrt(float(Units.Num())), RouteGap);
+	for (const UWarUnit* Unit : Units)
+	{
+		if (!Unit || !Unit->Now())
+		{
+			continue;
+		}
+		FWarRoute Made;
+		Made.Unit = Unit;
+		FVector From = Unit->Place();
+		for (const FWarOrder& Order : Unit->Queue())
+		{
+			FWarStop& Stop = Made.Stops.AddDefaulted_GetRef();
+			Stop.Kind = Order.Kind;
+			Stop.Place = Stop.Stand = From;
+			const UWarBody* Target = Order.Target;
+			if (IsValid(Target))
+			{
+				Stop.Place = Target->Place();
+				const FVector Edge = Target->EdgeFrom(From);
+				const float Within = Order.Kind == EWarOrder::Convert ? Economy(Match).Reach(*Unit) : Unit->Radius();
+				const float Way = Target->DistanceTo(From) - Within;
+				Stop.Stand = Way > 0.f ? From + (Edge - From).GetSafeNormal2D() * Way : From;
+			}
+			else if (Order.Kind != EWarOrder::Hold && Order.Kind != EWarOrder::Cast && Order.Kind != EWarOrder::Convert)
+			{
+				Stop.Place = Stop.Stand = Order.Place;
+			}
+			From = Stop.Stand;
+		}
+		FWarRoute* Same = Found.FindByPredicate([&](const FWarRoute& Each)
+		{
+			if (Each.Stops.Num() != Made.Stops.Num() || FVector::Dist2D(Each.Unit->Place(), Unit->Place()) > Together)
+			{
+				return false;
+			}
+			for (int32 Index = 0; Index < Made.Stops.Num(); ++Index)
+			{
+				if (Each.Stops[Index].Kind != Made.Stops[Index].Kind || FVector::Dist2D(Each.Stops[Index].Place, Made.Stops[Index].Place) > Together)
+				{
+					return false;
+				}
+			}
+			return true;
+		});
+		Same ? (void)++Same->Units : (void)Found.Add(MoveTemp(Made));
+	}
+	return Found;
 }
 
 TArray<FVector2D> WarHud::Cells(FName Type, int32 Turns)

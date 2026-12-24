@@ -2,7 +2,8 @@ import { el, link, main } from '../dom.js';
 import { editForm } from '../components/edit-form.js';
 import { heading } from '../components/page.js';
 
-const back = { 'balance/units': ['Balance', '/balance'], mechanics: ['Mechanics', '/mechanics'], attributes: ['Attributes', '/attributes'] };
+const back = { 'balance/units': ['Balance', '/balance'], mechanics: ['the Mechanics map', '/game/mechanics'],
+  attributes: ['the Mechanics map', '/game/mechanics?in=attributes'] };
 
 export default function render({ folder, id }) {
   const path = folder + '/' + id + '.json';

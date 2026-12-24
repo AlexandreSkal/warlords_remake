@@ -293,9 +293,10 @@ bool FWarTrainTest::RunTest(const FString&)
 	Town.Run(0.1f);
 	const int32 Metal = Town.Stock().Metal;
 	Foundry->Hurt(10000.f, nullptr);
+	TestTrue(TEXT("the queue of the lost building is lost"), Foundry->Queue.IsEmpty()); // asked now: later its rubble is gone, and it with it
 	Town.Until([&] { return Armory->Queue.IsEmpty(); }, 40.f);
 	TestTrue(TEXT("a lost Foundry drops the Infantry that waited, and pays it back"), Town.Units(TEXT("dwarf-infantry")).IsEmpty() && Town.Stock().Metal == Metal + 50);
-	TestTrue(TEXT("the queue of the lost building is lost"), Foundry->Queue.IsEmpty() && Town.Units(TEXT("dwarven-smith")).IsEmpty());
+	TestTrue(TEXT("and nobody comes out of it"), Town.Units(TEXT("dwarven-smith")).IsEmpty());
 
 	UWarBuilding* Site = Town.Building(TEXT("armory"), 3000.f, 3000.f, 1, false);
 	TestEqual(TEXT("a site takes orders"), Town.Do(TEXT("train"), Site, TEXT("dwarf-runner")), FString());
@@ -303,6 +304,71 @@ bool FWarTrainTest::RunTest(const FString&)
 	TestTrue(TEXT("but does not work"), Site->Queue.Num() == 1 && Site->Queue[0].Done == 0.f);
 	Town.Stock().Gold = 39;
 	TestTrue(TEXT("a Runner costs 40"), Rules.WhyNotTrain(*Armory, TEXT("dwarf-runner")).Contains(TEXT("1 gold")));
+	return true;
+}
+
+WAR_TEST(FWarMerchantTest, "Buildings.Merchant")
+bool FWarMerchantTest::RunTest(const FString&)
+{
+	FTown Town;
+	const UWarBuildings& Rules = *Town.Buildings;
+	const FWarCost Whole = {100, 50, 1, 0};
+	TestTrue(TEXT("100% without a hero"), Rules.Price(1, Whole) == Whole);
+	UWarUnit* Dwarf = Town.Unit(TEXT("dwarf-hero"), 1, 0.f, 9000.f);
+	TestTrue(TEXT("Merchant 10: the same"), Rules.Price(1, Whole) == Whole);
+	Dwarf->Hurt(100000.f, nullptr);
+	UWarUnit* Dear = Town.Unit(TEXT("minatour-hero"), 1, 0.f, 9000.f);
+	TestTrue(TEXT("Merchant 8: 105%, cut to whole numbers"), Rules.Price(1, Whole) == FWarCost{105, 52, 1, 0});
+	Town.Unit(TEXT("undead-hero"), 2, 3000.f, 9000.f);
+	TestTrue(TEXT("Merchant 11: 98%, at least 1"), Rules.Price(2, Whole) == FWarCost{98, 49, 1, 0});
+
+	// What is asked, shown and paid is the same everywhere.
+	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+	Town.Stock() = {104, 1000, 1000, 1000};
+	TestTrue(TEXT("a Citadel for 105"), Rules.WhyNotBuild(1, TEXT("citadel")).Contains(TEXT("1 gold")));
+	Town.Stock().Gold = 1000;
+	Town.Place(TEXT("citadel"), {Smith}, 1500.f, 0.f);
+	Town.Until([&] { return Town.Find(TEXT("citadel")) != nullptr; }, 20.f);
+	TestTrue(TEXT("paid on the ground"), Town.Stock() == FWarCost{895, 1000, 1000, 895});
+	UWarBuilding* Citadel = Town.Find(TEXT("citadel"));
+	if (!Citadel)
+	{
+		return false;
+	}
+	Citadel->Builder = nullptr;
+	Citadel->Built = 1.f;
+	Citadel->Hits = Citadel->MaxHits;
+	UWarBuilding* Armory = Town.Building(TEXT("armory"), 5000.f, 0.f);
+	UWarBuilding* Foundry = Town.Building(TEXT("foundry"), 5000.f, 3000.f);
+	Town.Run(0.1f);
+
+	const auto Pays = [&](const TCHAR* What, const FWarCost& Sheet, TFunctionRef<FString()> Do)
+	{
+		Town.Stock() = {5000, 5000, 5000, 5000};
+		const FString Why = Do();
+		FWarCost Left = {5000, 5000, 5000, 5000};
+		const FWarCost Price = Rules.Price(1, Sheet);
+		for (int32 Index = 0; Index < War::Resources; ++Index)
+		{
+			Left[EWarResource(Index)] -= Price[EWarResource(Index)];
+		}
+		TestTrue(FString::Printf(TEXT("%s %s"), What, *Why), Why.IsEmpty() && !(Price == Sheet) && Town.Stock() == Left);
+	};
+	Pays(TEXT("a unit"), Armory->Plan().Training(TEXT("dwarf-runner"))->Cost, [&] { return Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner")); });
+	Dear->Hurt(100000.f, nullptr);
+	TestEqual(TEXT("what is taken out pays back what was paid"), Town.Do(TEXT("cancel"), Armory, NAME_None, 0), FString());
+	TestTrue(TEXT("though he is dead"), Town.Stock() == FWarCost{5000, 5000, 5000, 5000});
+	Town.Unit(TEXT("minatour-hero"), 1, 0.f, 9000.f);
+	Pays(TEXT("a research"), Foundry->Plan().Research(TEXT("weaponsmith-1"))->Cost, [&] { return Town.Do(TEXT("research"), Foundry, TEXT("weaponsmith-1")); });
+	Pays(TEXT("a level"), Citadel->Plan().At(2).Cost, [&] { return Town.Do(TEXT("upgrade"), Citadel); });
+	Pays(TEXT("one that repeats"), Armory->Plan().Training(TEXT("dwarf-runner"))->Cost, [&]
+	{
+		const FString Why = Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner"), 1);
+		Town.Run(0.05f);
+		return Why;
+	});
+	Citadel->Hits = Citadel->MaxHits * 0.5f;
+	TestTrue(TEXT("a repair does not change"), Rules.RepairPrice(*Citadel, false) == FWarCost{25, 0, 0, 25});
 	return true;
 }
 

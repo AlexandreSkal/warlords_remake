@@ -1,5 +1,8 @@
 #include "Game/Hud/WarHudModel.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/Hud/WarHudTest.h"
+#include "Game/Economy/WarEconomy.h"
+#include "Game/WarUnit.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -129,6 +132,10 @@ bool FWarHudCardsTest::RunTest(const FString&)
 		TestTrue(TEXT("two are queued"), Smith->Count == 2 && Smith->Why.IsEmpty());
 	}
 	TestNotNull(TEXT("the first research"), Find(Cards, TEXT("weaponsmith-1")));
+	UWarUnit* Hero = Test.Unit(TEXT("minatour-hero"), 1, 0.f, 6000.f); // Merchant 8: 105%
+	TestTrue(TEXT("dearer under a poor merchant"), Find(WarHud::Products(*Test.Match, *Works), TEXT("dwarven-smith"))->Price == FWarCost{0, 42, 0, 42}
+		&& Find(WarHud::Buildings(*Test.Match, 1, false), TEXT("citadel"))->Price == FWarCost{105, 0, 0, 105});
+	Hero->Hurt(100000.f, nullptr);
 	TestNull(TEXT("not yet the second"), Find(Cards, TEXT("weaponsmith-2")));
 	Side.Known.Add(TEXT("weaponsmith-1"));
 	Cards = WarHud::Products(*Test.Match, *Works);
@@ -152,6 +159,11 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	TestTrue(TEXT("its values"), Value(Panel, TEXT("Combat")) == TEXT("5") && Value(Panel, TEXT("Hits")) == TEXT("50 / 80")
 		&& Value(Panel, TEXT("Speed")) == TEXT("4") && Value(Panel, TEXT("Damage")) == TEXT("10 slashing") && Value(Panel, TEXT("Attitude")) == TEXT("Standard"));
 	TestEqual(TEXT("it stands"), Panel.Doing, FString(TEXT("Idle")));
+	TestEqual(TEXT("its level, and the points to the next"), Value(Panel, TEXT("Level")), FString(TEXT("1 (0 / 5)")));
+	Test.World->GetSubsystem<UWarExperience>()->Give(*B, 5);
+	const FWarPanel Better = WarHud::Panel(*Test.Match, 1, {B});
+	TestTrue(TEXT("with what it gave"), Value(Better, TEXT("Level")) == TEXT("2 (5 / 10)") && Value(Better, TEXT("Combat")) == TEXT("7") && Value(Better, TEXT("Speed")) == TEXT("5"));
+	B->Hits = B->MaxHits = 80.f;
 	FWarOrder Move;
 	Move.Place = FVector(3000.f, 0.f, 0.f);
 	Test.Match->Order(1, {A}, Move, false);
@@ -248,6 +260,48 @@ bool FWarHudGridCellsTest::RunTest(const FString&)
 	TestEqual(TEXT("the shape has eleven cells"), Cells.Num(), 11);
 	TestTrue(TEXT("3 rows deep along X, 5 cells wide"), Straight.GetSize().Equals(FVector2D(400.0, 800.0)));
 	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(800.0, 400.0)));
+	return true;
+}
+
+WAR_TEST(FWarHudRoutesTest, "Hud.Routes")
+bool FWarHudRoutesTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	TestTrue(TEXT("the idle go nowhere"), WarHud::Routes(*Test.Match, {Hero}).IsEmpty());
+
+	UWarMine* Mine = Test.World->GetSubsystem<UWarEconomy>()->SpawnMine(EWarResource::Gold, 1, FVector(6000.f, 0.f, 0.f));
+	FWarOrder Go;
+	Go.Place = FVector(1000.f, 0.f, 0.f);
+	Test.Match->Order(1, {Hero}, Go, false);
+	Test.Match->Click(1, {Hero}, Mine, Mine->Place(), true);
+	FWarOrder Stay;
+	Stay.Kind = EWarOrder::Hold;
+	Test.Match->Order(1, {Hero}, Stay, true);
+	TArray<FWarRoute> Found = WarHud::Routes(*Test.Match, {Hero});
+	if (TestTrue(TEXT("a stop for every order"), Found.Num() == 1 && Found[0].Unit == Hero && Found[0].Stops.Num() == 3))
+	{
+		const TArray<FWarStop>& Stops = Found[0].Stops;
+		TestTrue(TEXT("in their order"), Stops[0].Kind == EWarOrder::Move && Stops[1].Kind == EWarOrder::Convert && Stops[2].Kind == EWarOrder::Hold);
+		TestTrue(TEXT("he goes to the place"), Stops[0].Stand.Equals(Hero->Now()->Place, 1.0));
+		TestTrue(TEXT("the mark of a target is on it"), FVector::Dist2D(Stops[1].Place, Mine->Place()) < 1.f);
+		TestTrue(TEXT("he converts from as far as he reaches"), FMath::IsNearlyEqual(Mine->DistanceTo(Stops[1].Stand), 2000.f, 60.f));
+		TestTrue(TEXT("and stays there"), Stops[2].Stand.Equals(Stops[1].Stand, 1.0));
+	}
+
+	// Ten that go together have one way; one that goes elsewhere has its own.
+	TArray<UWarUnit*> Ten;
+	for (int32 Index = 0; Index < 10; ++Index) { Ten.Add(Test.Unit(TEXT("dwarf-infantry"), 1, -3000.f + Index % 5 * 150.f, Index / 5 * 150.f)); }
+	Go.Place = FVector(-3000.f, 4000.f, 0.f);
+	Test.Match->Order(1, Ten, Go, false);
+	Go.Place = FVector(0.f, 4000.f, 0.f);
+	Test.Match->Order(1, Ten, Go, true);
+	Found = WarHud::Routes(*Test.Match, Ten);
+	TestTrue(TEXT("a group shares a way"), Found.Num() == 1 && Found[0].Units == 10 && Found[0].Stops.Num() == 2);
+	Go.Place = FVector(-8000.f, 4000.f, 0.f);
+	Test.Match->Order(1, {Ten[3]}, Go, false);
+	Found = WarHud::Routes(*Test.Match, Ten);
+	TestTrue(TEXT("who goes elsewhere does not"), Found.Num() == 2);
 	return true;
 }
 

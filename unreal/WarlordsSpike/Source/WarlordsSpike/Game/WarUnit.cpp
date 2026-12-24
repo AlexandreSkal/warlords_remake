@@ -1,5 +1,7 @@
 #include "Game/WarUnit.h"
 
+#include "Game/WarTiming.h"
+
 #include "AIController.h"
 #include "Engine/World.h"
 #include "Game/WarCatalog.h"
@@ -23,6 +25,11 @@ void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(UWarUnit, In);
+	DOREPLIFETIME(UWarUnit, Experience);
+	DOREPLIFETIME(UWarUnit, Level);
+	DOREPLIFETIME(UWarUnit, MoreCombat);
+	DOREPLIFETIME(UWarUnit, MoreSpeed);
+	DOREPLIFETIME(UWarUnit, MoreResistance);
 }
 
 void UWarUnit::Setup(const FWarSheet& From, int32 InSide)
@@ -30,16 +37,27 @@ void UWarUnit::Setup(const FWarSheet& From, int32 InSide)
 	Super::Setup(From, InSide);
 }
 
+const FWarUnitType* UWarUnit::Found() const
+{
+	// Asked many times in every step; the catalog lives as long as the game.
+	if (!OwnSheet || SheetOf != Type)
+	{
+		OwnSheet = FWarCatalog::Get().Unit(Type);
+		SheetOf = Type;
+	}
+	return OwnSheet;
+}
+
 const FWarSheet* UWarUnit::Sheet() const
 {
-	return FWarCatalog::Get().Unit(Type);
+	return Found();
 }
 
 const FWarUnitType& UWarUnit::UnitType() const
 {
-	const FWarUnitType* Found = FWarCatalog::Get().Unit(Type);
+	const FWarUnitType* Mine = Found();
 	static const FWarUnitType Unknown;
-	return Found ? *Found : Unknown;
+	return Mine ? *Mine : Unknown;
 }
 
 bool UWarUnit::Has(FName Tag) const
@@ -54,7 +72,11 @@ ACharacter* UWarUnit::Character() const
 
 URTSUnitClips* UWarUnit::Clips() const
 {
-	return GetOwner()->FindComponentByClass<URTSUnitClips>();
+	if (!ClipsFound.IsValid())
+	{
+		ClipsFound = GetOwner()->FindComponentByClass<URTSUnitClips>();
+	}
+	return ClipsFound.Get();
 }
 
 void UWarUnit::BeginPlay()
@@ -147,6 +169,7 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		{
 			return EWarWalk::Blocked; // it ended as near as it gets
 		}
+		WAR_TIME(PathAsk);
 		// Without a nav mesh around it, as in a test world, a unit walks straight.
 		const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 		FNavLocation Near;

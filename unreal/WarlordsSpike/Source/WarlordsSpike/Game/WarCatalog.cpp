@@ -94,6 +94,13 @@ void FWarCatalog::Load(const FString& Folder)
 	Each(TEXT("balance/units"), [&](const FString& File) { ReadUnit(File); });
 	Each(TEXT("balance/buildings"), [&](const FString& File) { ReadBuildings(File); });
 	Each(TEXT("mechanics"), [&](const FString& File) { ReadMechanic(File, TEXT("warlords-mechanic")); });
+	for (TPair<FName, FWarUnitType>& Known : Units)
+	{
+		if (Known.Value.Tags.Contains(TEXT("hero")))
+		{
+			WorkOutHero(Known.Value);
+		}
+	}
 }
 
 TSharedPtr<FJsonObject> FWarCatalog::Read(const FString& File, const TCHAR* Format)
@@ -191,6 +198,19 @@ void FWarCatalog::ReadUnit(const FString& File)
 		(*Stats)->TryGetStringField(TEXT("view"), View);
 		Type.View = FName(*View);
 	}
+	if (Type.Tags.Contains(TEXT("hero")))
+	{
+		const TSharedPtr<FJsonObject>* Made = nullptr;
+		Json->TryGetObjectField(TEXT("attributes"), Made);
+		for (int32 Index = 0; Index < War::Attributes; ++Index)
+		{
+			const TCHAR* Name = War::Name(EWarAttribute(Index));
+			if (!Made || !(*Made)->TryGetNumberField(Name, Type.Attributes[Index]))
+			{
+				Errors.Add(FString::Printf(TEXT("%s: a hero without the attribute %s"), *File, Name));
+			}
+		}
+	}
 	Units.Add(Type.Id, MoveTemp(Type));
 }
 
@@ -276,6 +296,36 @@ double FWarCatalog::Number(FName Mechanic, const FString& Parameter) const
 		return 0.0;
 	}
 	return *Value;
+}
+
+void FWarCatalog::WorkOutHero(FWarUnitType& Hero) const
+{
+	const FName File(TEXT("hero-skills"));
+	const FWarTable* Parts = Table(File, TEXT("skills"));
+	const FWarTable* PerPoint = Table(File, TEXT("hits"));
+	if (!Parts || !PerPoint)
+	{
+		UE_LOG(LogWar, Error, TEXT("content/mechanics/hero-skills.json has no table skills or hits"));
+		return;
+	}
+	const int32 Most = Number(File, TEXT("most"));
+	for (int32 Skill = 0; Skill < War::Skills; ++Skill)
+	{
+		double Points = 0.0;
+		for (int32 Index = 0; Index < War::Attributes; ++Index)
+		{
+			Points += Hero.Attributes[Index] * Parts->At(FString(War::Name(EWarSkill(Skill))), Index + 1);
+		}
+		Hero.Skills[Skill] = FMath::Min(FMath::FloorToInt32(Points), Most);
+	}
+	Hero.Hits = Number(File, TEXT("base-hits"));
+	for (int32 Point = 0; Point < Hero.Skill(EWarSkill::Health); ++Point)
+	{
+		Hero.Hits += PerPoint->At(double(Point));
+	}
+	Hero.Combat = Hero.Skill(EWarSkill::Combat);
+	Hero.Damage = Number(File, TEXT("base-damage")) + Hero.Attributes[int32(EWarAttribute::Str)] + Hero.Combat;
+	Hero.Speed = Hero.Skill(EWarSkill::Speed);
 }
 
 const FWarTable* FWarCatalog::Table(FName Mechanic, const FString& Id) const

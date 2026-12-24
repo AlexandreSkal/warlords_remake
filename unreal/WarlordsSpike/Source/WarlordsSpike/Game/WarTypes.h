@@ -13,16 +13,26 @@ enum class EWarResource : uint8 { Gold, Metal, Crystal, Stone };
 UENUM()
 enum class EWarDamage : uint8 { Piercing, Crushing, Slashing, Fire, Magic };
 
+/** What a hero is made of. */
+enum class EWarAttribute : uint8 { Str, Dex, Int, Cha };
+
+/** What his attributes make (content/mechanics/hero-skills.json). */
+enum class EWarSkill : uint8 { Combat, Health, Speed, Resistance, Magery, Command, Morale, Conversion, Training, Merchant };
+
 namespace War
 {
 	constexpr int32 Resources = 4;
 	constexpr int32 DamageTypes = 5;
+	constexpr int32 Attributes = 4;
+	constexpr int32 Skills = 10;
 	constexpr float Cell = 200.f;          // cm a side of a cell of the building grid
 	constexpr float StepSeconds = 0.05f;   // the rules advance in steps of this length
 	constexpr int32 Neutral = 0;           // the side of nobody
 
 	WARLORDSSPIKE_API const TCHAR* Name(EWarResource Kind);
 	WARLORDSSPIKE_API const TCHAR* Name(EWarDamage Kind);
+	WARLORDSSPIKE_API const TCHAR* Name(EWarAttribute Kind);
+	WARLORDSSPIKE_API const TCHAR* Name(EWarSkill Kind);
 }
 
 /** An amount of each resource: a price or a stock. */

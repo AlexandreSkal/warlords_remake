@@ -7,6 +7,10 @@ function redirectModels({ race, unit }, search) {
   return '/production/assets' + (query.size ? '?' + query : '');
 }
 
+// The Mechanics map took the place of the old Mechanics and Attributes lists (T261).
+const mapSegments = { combat: 'combat', economy: 'economy', progression: 'heroes' };
+const redirectToMap = ({ system }) => '/game/mechanics' + (system ? '?in=' + mapSegments[system] : '');
+
 export const routes = [
   ['home', /^\/$/],
   ['design', /^\/design\/?$/, (_, search) => '/design/vision' + search],
@@ -53,13 +57,10 @@ export const routes = [
   ['neutral', /^\/world\/neutral(?:\/(?<kind>units|objects)(?:\/(?<entity>[a-z0-9-]+))?)?\/?$/],
   ['map', /^\/world(?:\/(?<world>(?!campaign\/|neutral\/|etheria\/)[a-z0-9-]+))?\/maps\/(?<map>[a-z0-9-]+)\/?$/],
   ['world', /^\/world(?:\/(?<world>(?!campaign(?:\/|$)|neutral(?:\/|$)|etheria(?:\/|$))[a-z0-9-]+))?\/?$/],
-  ['legacy-systems', /^\/systems(?:\/(?<system>economy|combat|progression))?\/?$/,
-    ({ system }, search) => '/mechanics' + (system ? '/' + system : '') + search],
-  ['mechanics', /^\/mechanics\/?$/],
-  ['mechanic', /^\/mechanics\/(?<system>economy|combat|progression)\/?$/],
+  ['legacy-systems', /^\/(?:systems|mechanics)(?:\/(?<system>economy|combat|progression))?\/?$/, redirectToMap],
   ['mechanic-entry', /^\/mechanics\/(?<mechanic>[a-z0-9]+(?:-[a-z0-9]+)*)\/?$/],
   ['balance', /^\/balance\/?$/],
-  ['attributes', /^\/attributes\/?$/],
+  ['legacy-attributes', /^\/attributes\/?$/, () => '/game/mechanics?in=attributes'],
   ['attribute', /^\/attributes\/(?<attribute>[a-z0-9]+(?:-[a-z0-9]+)*)\/?$/],
   ['tasks', /^\/production\/tasks(?:\/(?<task>T\d+))?\/?$/],
   ['production', /^\/production\/?$/, (_, search) => '/production/tasks' + search],

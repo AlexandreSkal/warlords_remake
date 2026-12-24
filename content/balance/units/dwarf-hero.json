@@ -16,6 +16,12 @@
     "range": 0,
     "setupPoints": 1
   },
+  "attributes": {
+    "str": 6,
+    "dex": 4,
+    "int": 5,
+    "cha": 5
+  },
   "damageType": "crushing",
   "armor": {
     "piercing": 1,
@@ -30,5 +36,5 @@
     "crystal": 0,
     "stone": 0
   },
-  "notes": "A level 1 Dwarf hero as the WBC2 panel shows him (T250, content/mechanics-map/heroes.json): the panel adds 1 to his damage and shows view 10. Replaces the placeholder of the game record."
+  "notes": "A level 1 Dwarf hero as the WBC2 panel shows him (T250, content/mechanics-map/heroes.json): the panel adds 1 to his damage and shows view 10. Replaces the placeholder of the game record. Attributes: WBC2 reference card (T266). Unreal works out his skills, hits, combat, damage and speed from them (mechanics/hero-skills); the stats here are that result, and must be kept the same."
 }

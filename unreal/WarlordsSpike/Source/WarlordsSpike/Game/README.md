@@ -4,6 +4,8 @@ The rules of a match. The server decides; clients see what is replicated.
 
 - `WarCatalog`: values from `content/`. No numbers of the game in code when a
   file can hold them; add a missing one to the fitting file there.
+  A hero's skills and stats are worked out there from his attributes
+  (`WorkOutHero`); ask `UnitType().Skill(...)`, never a fixed number.
 - `WarSide`: stock, researches, army. `WarBody`: anything with a side and
   hits; `UWarUnit`, `Buildings/UWarBuilding` and `Economy/UWarMine` are bodies.
 - `WarMatch`: the clock (steps of 0.05 s), orders, clicks, commands, news.
@@ -40,6 +42,9 @@ A system may take over a verb for some subjects only (`TeachCommand` with
 `Takes`): Economy does `raze` for mines, and refuses `train`, `research` and
 `upgrade` for a building that converts.
 
+Prices on a sheet are not what a side pays: ask `UWarBuildings::Price(Side, Cost)`,
+which counts the Merchant skill of its hero.
+
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
 `Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
 Combat. Priorities of a right click: attack an enemy 100, work in an own mine
@@ -47,7 +52,8 @@ Combat. Priorities of a right click: attack an enemy 100, work in an own mine
 
 `Cast` takes the spell in What: `doomstones`, `stonecall`. `Combat/`: `UWarCombat`
 answers who fights whom, fear, mana and expected damage; `WarRules` has the
-numbers without a world; `UWarMissiles` flies the shots. `warlords.Battle 30`
+numbers without a world; `UWarMissiles` flies the shots; `UWarExperience` gives
+units points and levels (`UWarUnit::MoreCombat` and so on, on top of the sheet). `warlords.Battle 30`
 in the console puts two armies on the map.
 
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run

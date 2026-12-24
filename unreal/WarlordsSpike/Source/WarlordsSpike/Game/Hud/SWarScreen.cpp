@@ -26,7 +26,7 @@ namespace
 	constexpr int32 MostCards = 12;
 	constexpr int32 QueueShown = 6;
 	constexpr int32 TilesShown = 12;
-	constexpr int32 LinesShown = 7;
+	constexpr int32 LinesShown = 8;
 
 	using FArt = FWarScreenArt;
 
@@ -567,7 +567,7 @@ TSharedRef<SWidget> SWarScreen::RoundButton(int32 Index)
 				.ContentPadding(0.f)
 				.OnHovered_Lambda([this, Index] { OverButton = Index; })
 				.OnUnhovered_Lambda([this, Index] { OverButton = OverButton == Index ? INDEX_NONE : OverButton; })
-				.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Press(FName(Now()->Id)); } return FReply::Handled(); })
+				.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Press(FName(Now()->Id), FSlateApplication::Get().GetModifierKeys().IsShiftDown()); } return FReply::Handled(); })
 				[
 					SNew(SOverlay)
 					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
@@ -646,7 +646,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 				.IsFocusable(false)
 				.ContentPadding(FMargin(8.f, 8.f, 8.f, 6.f))
 				.OnHovered_Lambda([this, Index] { OverCard = Index; })
-				.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Pick(FName(Now()->Id), FSlateApplication::Get().GetModifierKeys().IsControlDown()); } return FReply::Handled(); })
+				.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Pick(FName(Now()->Id), FSlateApplication::Get().GetModifierKeys().IsControlDown(), FSlateApplication::Get().GetModifierKeys().IsShiftDown()); } return FReply::Handled(); })
 				[
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)

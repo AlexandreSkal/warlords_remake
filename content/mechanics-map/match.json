@@ -153,7 +153,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "As recommended: twice the WBC2 formula (mechanics/army-limit). The Hero counts as Command 10 until he has skills."
+        "note": "As recommended: twice the WBC2 formula (mechanics/army-limit), with the Command of the hero (T266)."
       }
     },
     {
@@ -603,6 +603,7 @@
         "rule": "Times are the real WBC2 seconds, with one general speed setting.",
         "decided": "T248, 17"
       },
+      "values": "mechanics/game-speed",
       "links": [
         "match/pause"
       ],

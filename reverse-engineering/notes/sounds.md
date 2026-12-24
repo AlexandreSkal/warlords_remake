@@ -26,3 +26,15 @@ git) with the index `extracted/sounds.json` (T028, 2026-12-09).
   `BPCV`, `BWT0` (no building with that code).
 - Generic combat sounds (`Attack*`, `Death*`, `Missile*`) are not linked to
   units by name; the link is probably in the unit binary data.
+
+## When a line plays (T267, from the decompiled code)
+
+- Select (`FUN_00501b10`) and order (`FUN_00501ee0`) draw 1 to 100. With four
+  lines: 1 to 45, 46 to 80, 81 to 92, 93 to 100. With three: 1 to 50, 51 to 90, 91 to 100.
+  With two: 1 to 55, 56 to 100.
+- One counter for all voices (`+0x188`): select and order need 91 ticks since
+  the last voice, deathblow (`FUN_00502790`) 31. A line that comes too early is dropped.
+- The length of a tick was not measured.
+- Dwarf Lord `ADGX`, by Whisper; three short lines were corrected by sense and
+  wait for the owner's ear (select 1, select 3, order 3). Text in
+  `content/voice/dwarves/dwarf-lord.json`.

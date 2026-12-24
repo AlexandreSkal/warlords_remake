@@ -169,12 +169,18 @@ namespace
 
 const FWarArms& FWarArms::Of(const FWarSheet& Sheet)
 {
+	if (Sheet.Arms && Sheet.ArmsOf == Sheet.Id)
+	{
+		return *Sheet.Arms;
+	}
 	static TMap<FName, TUniquePtr<FWarArms>> Known;
 	TUniquePtr<FWarArms>& Arms = Known.FindOrAdd(Sheet.Id);
 	if (!Arms)
 	{
 		Arms = MakeUnique<FWarArms>(Read(Sheet));
 	}
+	Sheet.Arms = Arms.Get();
+	Sheet.ArmsOf = Sheet.Id;
 	return *Arms;
 }
 

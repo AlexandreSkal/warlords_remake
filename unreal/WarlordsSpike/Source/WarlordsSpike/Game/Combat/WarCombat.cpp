@@ -1,10 +1,13 @@
 #include "Game/Combat/WarCombat.h"
 
+#include "Game/WarTiming.h"
 #include "Animation/AnimSequence.h"
 #include "Engine/World.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Economy/WarEconomy.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -19,17 +22,15 @@ namespace
 	constexpr float PostNear = 100.f;      // cm from its post at which a unit is home
 	constexpr float TryAgain = 1.f;        // seconds after the way was closed
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
+	// Names asked of every unit in every step: made once, not from text each time.
+	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), RaceUndead(TEXT("undead")),
+		TypeWall(TEXT("wall")), TypeRampart(TEXT("rampart"));
 
 	double Number(const TCHAR* Mechanic, const TCHAR* Name) { return FWarCatalog::Get().Number(Mechanic, Name); }
 	double Cell(const TCHAR* Mechanic, const TCHAR* Table, const FString& Row, int32 Column)
 	{
 		const FWarTable* Found = FWarCatalog::Get().Table(Mechanic, Table);
 		return Found ? Found->At(Row, Column) : 0.0;
-	}
-	bool HasRow(const TCHAR* Mechanic, const TCHAR* Table, const FString& Row)
-	{
-		const FWarTable* Found = FWarCatalog::Get().Table(Mechanic, Table);
-		return Found && Found->Rows.ContainsByPredicate([&](const TArray<FString>& Each) { return Each[0] == Row; });
 	}
 
 	/** The table of race bonuses has the short names of the manual. */
@@ -44,7 +45,7 @@ namespace
 	/** Heroes, titans, machines and the Undead feel nothing. */
 	bool FeelsNothing(const UWarUnit& Unit)
 	{
-		return Unit.Has(TEXT("hero")) || Unit.Has(TEXT("titan")) || Unit.Has(TEXT("siege")) || Unit.UnitType().Race == TEXT("undead");
+		return Unit.Has(TagHero) || Unit.Has(TagTitan) || Unit.Has(TagSiege) || Unit.UnitType().Race == RaceUndead;
 	}
 
 	/** Alive, and not inside a building: only then it can fight and be fought. */
@@ -53,7 +54,7 @@ namespace
 	/** The part of it that one at From strikes: the near side of a building. */
 	FVector Front(const UWarBody& Body, const FVector& From) { return Body.IsA<UWarUnit>() ? Body.Place() : Body.EdgeFrom(From); }
 
-	bool IsWall(const UWarBody& Body) { return Body.Type == TEXT("wall") || Body.Type == TEXT("rampart"); }
+	bool IsWall(const UWarBody& Body) { return Body.Type == TypeWall || Body.Type == TypeRampart; }
 }
 
 bool UWarCombat::FLead::IsThere() const { return Hero.IsValid() && Hero->IsAlive(); }
@@ -66,11 +67,9 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 	{
 		return;
 	}
-	for (const TCHAR* Name : {TEXT("base"), TEXT("distance"), TEXT("attacker"), TEXT("harmless"), TEXT("near-cells"), TEXT("look-seconds"),
-		TEXT("lose-cells"), TEXT("post-cells"), TEXT("guard-cells"), TEXT("flee-cells"), TEXT("alarm-seconds")})
-	{
-		Choice.Add(Name, Number(TEXT("target-choice"), Name));
-	}
+	const auto Chosen = [](const TCHAR* Name) { return float(Number(TEXT("target-choice"), Name)); };
+	Choice = {Chosen(TEXT("base")), Chosen(TEXT("distance")), Chosen(TEXT("attacker")), Chosen(TEXT("harmless")), Chosen(TEXT("near-cells")), Chosen(TEXT("look-seconds")),
+		Chosen(TEXT("lose-cells")), Chosen(TEXT("post-cells")), Chosen(TEXT("guard-cells")), Chosen(TEXT("flee-cells")), Chosen(TEXT("alarm-seconds"))};
 	if (const FWarTable* Mana = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-mana")))
 	{
 		for (const TArray<FString>& Row : Mana->Rows)
@@ -118,9 +117,10 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 		const UWarUnit* Unit = Cast<UWarUnit>(&Body);
 		if (Unit && Body.Stance == EWarStance::Standard)
 		{
-			Body.Stance = Unit->Has(TEXT("builder")) ? EWarStance::Cowardly : Casters.Contains(Body.Type) ? EWarStance::Magic : EWarStance::Standard;
+			Body.Stance = Unit->Has(TagBuilder) ? EWarStance::Cowardly : Casters.Contains(Body.Type) ? EWarStance::Magic : EWarStance::Standard;
 		}
 	});
+	Match->OnSideChanged.AddLambda([this](UWarBody&, int32) { GatheredAt = -1.0; });
 	Match->OnRemoved.AddLambda([this](UWarBody& Body)
 	{
 		GatheredAt = -1.0;
@@ -148,8 +148,6 @@ bool UWarCombat::DoesSupportWorldType(const EWorldType::Type Type) const
 {
 	return Type == EWorldType::Game || Type == EWorldType::PIE;
 }
-
-float UWarCombat::Value(const TCHAR* Name) const { return Choice.FindChecked(Name); }
 
 UWarCombat::FState& UWarCombat::State(const UWarBody& Body)
 {
@@ -184,6 +182,18 @@ FName UWarCombat::Dread(const UWarBody& Body) const
 {
 	const FState* Mine = Known(Body);
 	return Mine ? Mine->Dread : FName();
+}
+
+float UWarCombat::Resistance(const UWarUnit& Unit) const
+{
+	static const FWarTable* Table = FWarCatalog::Get().Table(TEXT("fear-effect"), TEXT("resistance"));
+	static const float Usual = Number(TEXT("fear-effect"), TEXT("resistance")), Most = Number(TEXT("unit-experience"), TEXT("most"));
+	const FString Name = Unit.Type.ToString();
+	const TArray<FString>* Row = Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return Each[0] == Name; }) : nullptr;
+	const float Born = Row ? FCString::Atof(*(*Row)[1]) : Usual;
+	const float Own = FMath::Min(Born + Unit.MoreResistance, FMath::Max(Born, Most));
+	const FLead* Lead = Leads.Find(Unit.GetSide());
+	return Lead && Lead->IsThere() ? FMath::Max(Own, float(Lead->Resistance)) : Own;
 }
 
 float UWarCombat::Mana(const UWarBody& Body) const
@@ -260,6 +270,7 @@ void UWarCombat::Gather() const
 	{
 		return;
 	}
+	WAR_TIME(Gather);
 	GatheredAt = Match->Seconds();
 	for (auto& Place : Grid)
 	{
@@ -271,26 +282,46 @@ void UWarCombat::Gather() const
 		if (IsValid(Body) && Body->IsAlive())
 		{
 			const FVector At = Body->Place();
-			if (Body->IsA<UWarUnit>())
+			const bool bUnit = Body->IsA<UWarUnit>();
+			const FSpot Spot = {Body, FVector2D(At), Reach(*Body), bUnit ? Body->Radius() : 0.f, Body->GetSide(), bUnit};
+			if (bUnit)
 			{
-				Grid.FindOrAdd(FIntPoint(FMath::FloorToInt32(At.X / GridSide), FMath::FloorToInt32(At.Y / GridSide))).Add(Body);
+				Grid.FindOrAdd(FIntPoint(FMath::FloorToInt32(At.X / GridSide), FMath::FloorToInt32(At.Y / GridSide))).Add(Spot);
 			}
 			else
 			{
-				Wide.Add(Body);
+				Wide.Add(Spot);
 			}
 		}
 	}
 }
 
+float UWarCombat::FSpot::DistanceTo(const FVector& From) const
+{
+	return bUnit ? FMath::Max(float(FVector2D::Distance(At, FVector2D(From))) - Radius, 0.f) : Body->DistanceTo(From);
+}
+
 void UWarCombat::Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const
 {
-	Gather();
-	const auto Offer = [&](UWarBody* Body)
+	Spots(At, Radius, [&](const FSpot& Spot)
 	{
-		if (IsOut(*Body) && Body->DistanceTo(At) <= Radius)
+		if (IsOut(*Spot.Body) && Spot.DistanceTo(At) <= Radius)
 		{
-			Do(*Body);
+			Do(*Spot.Body);
+		}
+	});
+}
+
+void UWarCombat::Spots(const FVector& At, float Radius, TFunctionRef<void(const FSpot&)> Do) const
+{
+	Gather();
+	// First the plain numbers; the exact edge is asked only of those that pass.
+	const FVector2D Flat(At);
+	const auto Offer = [&](const FSpot& Spot)
+	{
+		if (FVector2D::DistSquared(Flat, Spot.At) <= FMath::Square(double(Radius) + Spot.Reach))
+		{
+			Do(Spot);
 		}
 	};
 	const float Out = Radius + 200.f; // the widest unit, and its last steps
@@ -301,11 +332,26 @@ void UWarCombat::Near(const FVector& At, float Radius, TFunctionRef<void(UWarBod
 		{
 			if (const auto* Here = Grid.Find(FIntPoint(X, Y)))
 			{
-				for (UWarBody* Body : *Here) { Offer(Body); }
+				for (const FSpot& Spot : *Here) { Offer(Spot); }
 			}
 		}
 	}
-	for (UWarBody* Body : Wide) { Offer(Body); }
+	for (const FSpot& Spot : Wide) { Offer(Spot); }
+}
+
+float UWarCombat::Reach(const UWarBody& Body)
+{
+	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+	if (!Building)
+	{
+		return Body.Radius() + 1.f;
+	}
+	double Far = 0.0; // the corner of its ground farthest from its middle
+	for (const FBox2D& Each : Building->Plan().Blocks)
+	{
+		Far = FMath::Max(Far, FVector2D(FMath::Max(FMath::Abs(Each.Min.X), FMath::Abs(Each.Max.X)), FMath::Max(FMath::Abs(Each.Min.Y), FMath::Abs(Each.Max.Y))).Size());
+	}
+	return float(Far) + 1.f;
 }
 
 // What counts about a body
@@ -332,7 +378,7 @@ FIntPoint UWarCombat::Morale(const UWarBody& Body, const FState* Mine) const
 {
 	const FLead* Lead = Leads.Find(Body.GetSide());
 	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
-	if (!Mine || !Unit || Unit->Has(TEXT("hero")))
+	if (!Mine || !Unit || Unit->Has(TagHero))
 	{
 		return FIntPoint::ZeroValue;
 	}
@@ -340,9 +386,8 @@ FIntPoint UWarCombat::Morale(const UWarBody& Body, const FState* Mine) const
 	if (Mine->MoraleUntil > Now())
 	{
 		static const FWarTable* Table = FWarCatalog::Get().Table(TEXT("morale-aura"), TEXT("morale"));
-		static const double Skill = Number(TEXT("morale-aura"), TEXT("hero-morale"));
 		const UWarUnit* Hero = Lead ? ::Cast<UWarUnit>(Lead->Hero.Get()) : nullptr;
-		const double Points = Skill + (Hero ? LearnedBy(*Hero).Morale : 0);
+		const double Points = Mine->MoraleSkill + (Hero ? LearnedBy(*Hero).Morale : 0);
 		Bonus = Table ? FIntPoint(Table->At(Points, 1), Table->At(Points, 2)) : Bonus;
 	}
 	if (Lead && Lead->IsThere())
@@ -373,6 +418,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	const FState* Mine = Known(Body);
 	const bool bLost = Mine && Mine->Dread == InChaos;
 	Made.Speed = Unit->SpeedPoints();
+	Made.Combat += Unit->MoreCombat;
 	if (bLost)
 	{
 		FMemory::Memzero(Made.Armor);
@@ -608,22 +654,28 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 
 float UWarCombat::NearCells(const FWarFighter& Mine) const
 {
-	return FMath::Max(Value(TEXT("near-cells")), float(Mine.Range));
+	return FMath::Max(Choice.NearCells, float(Mine.Range));
 }
 
 bool UWarCombat::Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
 {
-	return IsOut(Target) && Body.IsEnemyOf(Target) && !IsWall(Target) && WarRules::CanStrike(Mine, Fighter(Target));
+	return IsOut(Target) && Body.IsEnemyOf(Target) && !IsWall(Target) && WarRules::CanStrike(Mine, Fighter(Target))
+		&& !GetWorld()->GetSubsystem<UWarEconomy>()->IsBeingTaken(Target, Body.GetSide());
 }
 
 int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
 {
-	const int32 Cells = FMath::FloorToInt32(FMath::Max(Target.DistanceTo(Body.Place()) - Body.Radius(), 0.f) / War::Cell) + 1;
-	int32 Points = Value(TEXT("base")) + FMath::Max(int32(Value(TEXT("distance"))) - Cells, 0);
+	return Score(Body, Mine, Target, Target.DistanceTo(Body.Place()) - Body.Radius());
+}
+
+int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target, float Apart) const
+{
+	const int32 Cells = FMath::FloorToInt32(FMath::Max(Apart, 0.f) / War::Cell) + 1;
+	int32 Points = Choice.Base + FMath::Max(int32(Choice.Distance) - Cells, 0);
 	const UWarBody* Theirs = Victim(Target);
-	Points += Theirs && Theirs->GetSide() == Body.GetSide() ? Value(TEXT("attacker")) : 0.f;
+	Points += Theirs && Theirs->GetSide() == Body.GetSide() ? Choice.Attacker : 0.f;
 	const FWarSheet* Sheet = Target.Sheet();
-	Points += Mine.Sheet && Sheet && Sheet->Armor[int32(Mine.Sheet->DamageType)] >= 9 ? Value(TEXT("harmless")) : 0.f;
+	Points += Mine.Sheet && Sheet && Sheet->Armor[int32(Mine.Sheet->DamageType)] >= 9 ? Choice.Harmless : 0.f;
 	return Points;
 }
 
@@ -635,23 +687,29 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	{
 		return Best;
 	}
-	Mine.LookAt = Now() + Value(TEXT("look-seconds"));
+	WAR_TIME(Look);
+	Mine.LookAt = Now() + Choice.LookSeconds;
 	const FWarFighter Self = Fighter(Body);
 	const auto Fits = [&](const UWarBody& Each) { return Worth(Body, Self, Each) && (Cells > 0.f || InReach(Body, Each)); };
-	if (Best && (!Fits(*Best) || (Cells > 0.f && Best->DistanceTo(At) > Value(TEXT("lose-cells")) * War::Cell)))
+	if (Best && (!Fits(*Best) || (Cells > 0.f && Best->DistanceTo(At) > Choice.LoseCells * War::Cell)))
 	{
 		Best = nullptr;
 	}
 	int32 Most = Best ? Score(Body, Self, *Best) : MIN_int32;
 	const float Radius = Cells > 0.f ? Cells * War::Cell : (Self.Range + 3) * War::Cell;
-	Near(At, Radius, [&](UWarBody& Each)
+	// Hundreds stand within sight in a battle: friends and those too far are passed over by their numbers alone.
+	const FVector Here = Body.Place();
+	const float Own = Body.Radius();
+	const int32 Side = Body.GetSide();
+	Spots(At, Radius, [&](const FSpot& Spot)
 	{
-		if (&Each == Best || !Body.IsEnemyOf(Each))
+		UWarBody& Each = *Spot.Body;
+		if (Spot.Side == Side || &Each == Best || !Body.IsEnemyOf(Each) || !IsOut(Each) || Spot.DistanceTo(At) > Radius)
 		{
 			return;
 		}
 		// The score is cheap, so the rest is asked only of a better one.
-		const int32 Points = Score(Body, Self, Each);
+		const int32 Points = Score(Body, Self, Each, Spot.DistanceTo(Here) - Own);
 		if (Points > Most && Fits(Each))
 		{
 			Most = Points;
@@ -740,7 +798,7 @@ EWarStep UWarCombat::DoGuard(UWarUnit& Unit, FWarOrder& Order)
 		return EWarStep::Done;
 	}
 	const float Away = Ward->DistanceTo(Unit.Place()) / War::Cell;
-	if (Away >= Value(TEXT("post-cells")))
+	if (Away >= Choice.PostCells)
 	{
 		Drop(Unit, Mine);
 		Mine.bErrand = true;
@@ -764,7 +822,7 @@ EWarStep UWarCombat::DoGuard(UWarUnit& Unit, FWarOrder& Order)
 		{
 			return EWarStep::Going;
 		}
-		Mine.bErrand = Away >= Value(TEXT("guard-cells"));
+		Mine.bErrand = Away >= Choice.GuardCells;
 	}
 	if (Mine.bErrand)
 	{
@@ -892,7 +950,7 @@ void UWarCombat::Flee(UWarUnit& Unit, FState& Mine, const FVector& From)
 	}
 	Unit.Halt();
 	Mine.bErrand = true;
-	Mine.Errand = URTSUnitOrders::WalkableGoal(Unit.GetOwner(), Unit.Place() + Away * Value(TEXT("flee-cells")) * War::Cell);
+	Mine.Errand = URTSUnitOrders::WalkableGoal(Unit.GetOwner(), Unit.Place() + Away * Choice.FleeCells * War::Cell);
 	Unit.Walk(Mine.Errand, 50.f);
 }
 
@@ -920,8 +978,8 @@ void UWarCombat::Alone(UWarUnit& Unit, FState& Mine)
 	{
 		if (Now() >= Mine.LookAt)
 		{
-			Mine.LookAt = Now() + Value(TEXT("look-seconds"));
-			UWarBody* Danger = Now() - Mine.HurtAt < Value(TEXT("alarm-seconds")) ? Mine.Attacker.Get() : nullptr;
+			Mine.LookAt = Now() + Choice.LookSeconds;
+			UWarBody* Danger = Now() - Mine.HurtAt < Choice.AlarmSeconds ? Mine.Attacker.Get() : nullptr;
 			float Best = Danger ? 0.f : MAX_flt;
 			Near(Unit.Place(), Cells * War::Cell, [&](UWarBody& Body)
 			{
@@ -954,7 +1012,7 @@ void UWarCombat::Alone(UWarUnit& Unit, FState& Mine)
 		CastByItself(Unit, Mine);
 	}
 	UWarBody* Target = Look(Unit, Mine, Unit.Place(), Cells);
-	if (Target && Unit.Stance == EWarStance::Defensive && Target->DistanceTo(Mine.Post) > Value(TEXT("post-cells")) * War::Cell)
+	if (Target && Unit.Stance == EWarStance::Defensive && Target->DistanceTo(Mine.Post) > Choice.PostCells * War::Cell)
 	{
 		Drop(Unit, Mine);
 		Target = nullptr;
@@ -999,10 +1057,11 @@ void UWarCombat::Tower(UWarBody& Body, FState& Mine)
 
 void UWarCombat::EverySecond()
 {
-	static const float Command = Number(TEXT("morale-aura"), TEXT("hero-command"));
-	static const float Lasts = FWarCatalog::Get().Table(TEXT("morale-aura"), TEXT("command"))->At(Command, 3);
+	WAR_TIME(EverySecond);
+	static const FWarTable* ByCommand = FWarCatalog::Get().Table(TEXT("morale-aura"), TEXT("command"));
+	static const FWarTable* ByHealth = FWarCatalog::Get().Table(TEXT("regeneration"), TEXT("by-health"));
 	static const float Power = Number(TEXT("fear-effect"), TEXT("power")), Radius = Number(TEXT("fear-effect"), TEXT("radius")) * War::Cell,
-		PerPoint = Number(TEXT("fear-effect"), TEXT("chance-per-point")), Safe = Number(TEXT("fear-effect"), TEXT("resist-seconds")), Usual = Number(TEXT("fear-effect"), TEXT("resistance"));
+		PerPoint = Number(TEXT("fear-effect"), TEXT("chance-per-point")), Safe = Number(TEXT("fear-effect"), TEXT("resist-seconds"));
 	Leads.Reset();
 	const TArray<TObjectPtr<UWarBody>> Bodies = Match->Bodies();
 	for (UWarBody* Body : Bodies)
@@ -1013,20 +1072,34 @@ void UWarCombat::EverySecond()
 			continue;
 		}
 		const bool bOut = Unit->IsOnMap();
-		if (Unit->Has(TEXT("hero")) && Unit->GetSide() != War::Neutral)
+		if (Unit->Has(TagHero) && Unit->GetSide() != War::Neutral)
 		{
 			const AWarSide* Side = Match->Side(Unit->GetSide());
-			Leads.Add(Unit->GetSide(), {Unit, Side ? Side->Race : FName()});
+			const FWarUnitType& Hero = Unit->UnitType();
+			const int32 Command = Hero.Skill(EWarSkill::Command), Morale = Hero.Skill(EWarSkill::Morale);
+			const float Lasts = ByCommand ? ByCommand->At(double(Command), 3) : 0.f;
+			Leads.Add(Unit->GetSide(), {Unit, Side ? Side->Race : FName(), ByHealth ? float(ByHealth->At(double(Hero.Skill(EWarSkill::Health)))) : 0.f, Hero.Skill(EWarSkill::Resistance)});
 			Near(Unit->Place(), bOut ? Command * War::Cell : -1.f, [&](UWarBody& Other)
 			{
 				if (Other.GetSide() == Unit->GetSide() && &Other != Unit)
 				{
-					State(Other).MoraleUntil = Now() + Lasts;
+					FState& Theirs = State(Other);
+					Theirs.MoraleUntil = Now() + Lasts;
+					Theirs.MoraleSkill = Morale;
 				}
 			});
 		}
+	}
+	// Fear after all heroes: their Resistance counts.
+	for (UWarBody* Body : Bodies)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (!IsValid(Unit) || !Unit->IsAlive() || !Unit->IsOnMap())
+		{
+			continue;
+		}
 		const FName Spreads = FWarArms::Of(Unit->UnitType()).Dread;
-		if (Spreads.IsNone() || !bOut)
+		if (Spreads.IsNone())
 		{
 			continue;
 		}
@@ -1043,9 +1116,7 @@ void UWarCombat::EverySecond()
 			{
 				return;
 			}
-			const FString Row = Other.Type.ToString();
-			const float Resistance = HasRow(TEXT("fear-effect"), TEXT("resistance"), Row) ? Cell(TEXT("fear-effect"), TEXT("resistance"), Row, 1) : Usual;
-			if (Match->Dice.RandRange(1, 100) > FMath::Max((Power - Resistance + 10.f) * PerPoint, 1.f))
+			if (Match->Dice.RandRange(1, 100) > FMath::Max((Power - Resistance(*Victim) + 10.f) * PerPoint, 1.f))
 			{
 				Theirs.SafeUntil = Now() + Safe;
 				return;
@@ -1068,6 +1139,7 @@ void UWarCombat::EverySecond()
 
 void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 {
+	WAR_TIME(Condition);
 	if (!Mine.Dread.IsNone() && Now() >= Mine.DreadUntil)
 	{
 		Mine.Dread = FName();
@@ -1075,12 +1147,13 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 		Mine.bErrand = false;
 	}
 
-	// Speed: hero and fear, on top of the research that UWarBuildings sets.
+	// Speed: hero and fear, on top of the research that UWarBuildings sets and of its levels.
 	const FWarUnitType& Type = Unit.UnitType();
 	if (Type.Speed > 0)
 	{
-		const float Base = Type.Speed + LearnedBy(Unit).Speed;
-		float Points = Mine.Dread == InChaos ? Type.Speed : Base;
+		const float Own = Type.Speed + Unit.MoreSpeed;
+		const float Base = Own + LearnedBy(Unit).Speed;
+		float Points = Mine.Dread == InChaos ? Own : Base;
 		if (Mine.Dread != InChaos)
 		{
 			Points += Morale(Unit, &Mine).Y;
@@ -1109,7 +1182,7 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 		static const float Least = Slope(TEXT("least-grade")), Up = Slope(TEXT("uphill")), Down = Slope(TEXT("downhill")), RiderUp = Slope(TEXT("uphill-cavalry")),
 			RiderDown = Slope(TEXT("downhill-cavalry")), DwarfUp = Slope(TEXT("uphill-dwarves"));
 		const double Grade = bStands || Arms.bFlies ? 0.0 : (Place.Z - Mine.Walked.Z) / Way;
-		const bool bRider = Type.Tags.Contains(TEXT("cavalry"));
+		const bool bRider = Type.Tags.Contains(TagCavalry);
 		const float Factor = Grade >= Least ? (bRider ? RiderUp : Arms.bDwarfOnFoot ? DwarfUp : Up) : Grade <= -Least ? (bRider ? RiderDown : Down) : 1.f;
 		Mine.Walked = Place;
 		if (Factor != Mine.Slope)
@@ -1127,10 +1200,9 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 		Unit.SetPace(TEXT("group"), Group);
 	}
 
-	static const float Plain = Number(TEXT("regeneration"), TEXT("seconds")),
-		Led = FWarCatalog::Get().Table(TEXT("regeneration"), TEXT("by-health"))->At(Number(TEXT("regeneration"), TEXT("hero-health")));
+	static const float Plain = Number(TEXT("regeneration"), TEXT("seconds"));
 	const FLead* Lead = Leads.Find(Unit.GetSide());
-	Mine.Rest = Unit.Hits < Unit.MaxHits ? Mine.Rest + Seconds / (Lead && Lead->IsThere() ? Led : Plain) : 0.f;
+	Mine.Rest = Unit.Hits < Unit.MaxHits ? Mine.Rest + Seconds / (Lead && Lead->IsThere() && Lead->RestSeconds > 0.f ? Lead->RestSeconds : Plain) : 0.f;
 	if (Mine.Rest >= 1.f)
 	{
 		Mine.Rest -= 1.f;
@@ -1144,6 +1216,7 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 
 void UWarCombat::Step(float Seconds)
 {
+	WAR_TIME(Combat);
 	if (Now() >= SecondAt)
 	{
 		SecondAt = Now() + 1.0 - 0.002;

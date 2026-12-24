@@ -1,10 +1,12 @@
 #include "Game/Buildings/WarBuildings.h"
 
+#include "Game/WarTiming.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -157,7 +159,7 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 		const FString Why = WhyNotTrain(Building, Command.What);
 		if (Why.IsEmpty())
 		{
-			Add(Side, Building, Offer->Id, Offer->Cost, Offer->Seconds);
+			Add(Side, Building, Offer->Id, Price(Side.Number, Offer->Cost), Offer->Seconds);
 		}
 		return Why;
 	});
@@ -167,7 +169,7 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 		if (Why.IsEmpty())
 		{
 			const FWarOffer& Offer = *Building.Plan().Research(Command.What);
-			Add(Side, Building, Offer.Id, Offer.Cost, Offer.Seconds);
+			Add(Side, Building, Offer.Id, Price(Side.Number, Offer.Cost), Offer.Seconds);
 		}
 		return Why;
 	});
@@ -177,7 +179,7 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 		if (Why.IsEmpty())
 		{
 			const FWarBuildingLevel& Next = Building.Plan().At(Building.Level + 1);
-			Add(Side, Building, Building.Type, Next.Cost, Next.Seconds);
+			Add(Side, Building, Building.Type, Price(Side.Number, Next.Cost), Next.Seconds);
 		}
 		return Why;
 	});
@@ -290,6 +292,21 @@ FVector UWarBuildings::Snap(FName Type, const FVector& At, int32 Turns) const
 	return Place;
 }
 
+FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet) const
+{
+	const FName Merchant(TEXT("merchant"));
+	const FWarTable* Table = FWarCatalog::Get().Table(Merchant, TEXT("cost"));
+	const UWarUnit* Hero = Match->Hero(Number);
+	const int32 Percent = Hero && Table ? Table->At(double(Hero->UnitType().Skill(EWarSkill::Merchant))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
+	FWarCost Made;
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		const int32 Whole = Sheet[EWarResource(Index)];
+		Made[EWarResource(Index)] = Whole > 0 ? FMath::Max(Whole * Percent / 100, 1) : 0;
+	}
+	return Made;
+}
+
 FString UWarBuildings::Lacks(const AWarSide& Side, const FWarCost& Price) const
 {
 	TArray<FString> Parts;
@@ -324,7 +341,7 @@ FString UWarBuildings::WhyNotBuild(int32 Number, FName Type) const
 			return TEXT("Needs a ") + NameOf(Id);
 		}
 	}
-	return Lacks(*Side, First.Cost);
+	return Lacks(*Side, Price(Number, First.Cost));
 }
 
 FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, int32 Turns) const
@@ -478,7 +495,7 @@ EWarStep UWarBuildings::Build(UWarUnit& Unit, FWarOrder& Order, float Seconds)
 		}
 		// Things may have changed on the way; only now is it paid.
 		const FString Why = WhyNotPlace(Unit.GetSide(), Order.What, Order.Place, Order.Number);
-		if (!Why.IsEmpty() || !Match->Side(Unit.GetSide())->Pay(FWarBuildingPlan::Of(Order.What).At(1).Cost))
+		if (!Why.IsEmpty() || !Match->Side(Unit.GetSide())->Pay(Price(Unit.GetSide(), FWarBuildingPlan::Of(Order.What).At(1).Cost)))
 		{
 			return Refuse(Why);
 		}
@@ -661,10 +678,10 @@ FString UWarBuildings::WhyNotTrain(const UWarBuilding& Building, FName What) con
 	{
 		return TEXT("The queue is full");
 	}
-	const FString Price = Lacks(Side, Offer->Cost);
-	if (!Price.IsEmpty())
+	const FString Missing = Lacks(Side, Price(Side.Number, Offer->Cost));
+	if (!Missing.IsEmpty())
 	{
-		return Price;
+		return Missing;
 	}
 	return Side.ArmyUsed + ArmyPoints(What) > Side.ArmyLimit ? FString(TEXT("No room in the army")) : FString();
 }
@@ -698,7 +715,7 @@ FString UWarBuildings::WhyNotResearch(const UWarBuilding& Building, FName What) 
 	{
 		return TEXT("Your side knows all it can hold");
 	}
-	return Building.Queue.Num() >= Value(TEXT("queue-most")) ? FString(TEXT("The queue is full")) : Lacks(*Side, Offer->Cost);
+	return Building.Queue.Num() >= Value(TEXT("queue-most")) ? FString(TEXT("The queue is full")) : Lacks(*Side, Price(Side->Number, Offer->Cost));
 }
 
 FString UWarBuildings::WhyNotUpgrade(const UWarBuilding& Building, FName) const
@@ -717,7 +734,7 @@ FString UWarBuildings::WhyNotUpgrade(const UWarBuilding& Building, FName) const
 		return TEXT("In work already");
 	}
 	const FWarBuildingLevel& Next = Building.Plan().At(Building.Level + 1);
-	return BaseLevel(Side->Number) < Next.BaseLevel ? NeedsBase(Next.BaseLevel) : Lacks(*Side, Next.Cost);
+	return BaseLevel(Side->Number) < Next.BaseLevel ? NeedsBase(Next.BaseLevel) : Lacks(*Side, Price(Side->Number, Next.Cost));
 }
 
 FWarCost UWarBuildings::RepairPrice(const UWarBuilding& Building, bool bFast) const
@@ -799,6 +816,7 @@ FString UWarBuildings::Cancel(AWarSide& Side, UWarBuilding& Building, int32 Inde
 
 void UWarBuildings::Step(float Seconds)
 {
+	WAR_TIME(Buildings);
 	for (AWarSide* Side : Match->Sides())
 	{
 		CountArmy(*Side);
@@ -878,7 +896,7 @@ void UWarBuildings::Repeat(AWarSide& Side, UWarBuilding& Building)
 		}
 		if (WhyNotTrain(Building, Offer->Id).IsEmpty())
 		{
-			Add(Side, Building, Offer->Id, Offer->Cost, Offer->Seconds);
+			Add(Side, Building, Offer->Id, Price(Side.Number, Offer->Cost), Offer->Seconds);
 			Building.NextRepeat = Index + 1;
 			CountArmy(Side);
 		}
@@ -914,6 +932,8 @@ bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarW
 		{
 			Unit->Stance = Building.Stance;
 		}
+		const UWarExperience& School = *GetWorld()->GetSubsystem<UWarExperience>();
+		School.Give(*Unit, School.Start(Side.Number));
 		++Given.FindOrAdd({Side.Number, Done.What});
 		if (Building.bHasRally)
 		{
@@ -1083,12 +1103,7 @@ void UWarBuildings::CountArmy(AWarSide& Side) const
 		const UWarUnit* Unit = Cast<UWarUnit>(Body);
 		if (Unit && Unit->Has(TEXT("hero")))
 		{
-			Command = Catalog.Number(Limits, TEXT("hero-command"));
-			const TSharedPtr<FJsonObject>* Stats = nullptr;
-			if (Unit->UnitType().Raw && Unit->UnitType().Raw->TryGetObjectField(TEXT("stats"), Stats))
-			{
-				(*Stats)->TryGetNumberField(TEXT("command"), Command);
-			}
+			Command = Unit->UnitType().Skill(EWarSkill::Command);
 		}
 	}
 	const double Bend = Catalog.Number(Limits, TEXT("command-bend"));

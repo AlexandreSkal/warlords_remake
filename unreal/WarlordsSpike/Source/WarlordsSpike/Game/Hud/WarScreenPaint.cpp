@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/WarTiming.h"
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
@@ -7,8 +8,14 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
+#include "AIController.h"
+#include "NavigationPath.h"
+#include "NavigationSystem.h"
+#include "Navigation/PathFollowingComponent.h"
+#include "GameFramework/Character.h"
 
-// What AWarScreen draws over the world: hits, the building in hand, the rally point.
+// What AWarScreen draws over the world: hits, the building in hand, the
+// rally point, and where orders lead.
 
 namespace
 {
@@ -18,6 +25,57 @@ namespace
 	const FLinearColor OwnHits(0.12f, 0.75f, 0.28f);
 	const FLinearColor EnemyHits(0.85f, 0.1f, 0.06f);
 	const FLinearColor NobodysHits(0.85f, 0.65f, 0.15f);
+
+	constexpr double MarkLasts = 0.7;        // seconds
+	constexpr double TrailEvery = 0.1;       // seconds between two looks at the orders
+	constexpr float TrailStep = 250.f;       // cm between two points on the ground
+	constexpr int32 MostTrails = 12;         // more would only cover the ground
+	constexpr float TrailShows = 0.5f;       // opacity: light
+
+	FLinearColor ColourOf(EWarOrder Kind)
+	{
+		switch (Kind)
+		{
+		case EWarOrder::Attack:
+		case EWarOrder::AttackMove: return FLinearColor(1.f, 0.12f, 0.06f);
+		case EWarOrder::Convert:
+		case EWarOrder::Work: return FLinearColor(1.f, 0.72f, 0.12f);
+		case EWarOrder::Build:
+		case EWarOrder::Repair: return FLinearColor(0.25f, 0.6f, 1.f);
+		case EWarOrder::Cast: return FLinearColor(0.7f, 0.35f, 1.f);
+		default: return FLinearColor(0.3f, 1.f, 0.35f);
+		}
+	}
+
+	/** Shapes with opacity, which the lines of a canvas do not know; all in one batch. */
+	struct FShapes
+	{
+		TArray<FCanvasUVTri> Triangles;
+
+		void Add(const FVector2D& P, const FVector2D& Q, const FVector2D& R, const FLinearColor& Colour)
+		{
+			FCanvasUVTri& Made = Triangles.AddDefaulted_GetRef();
+			Made.V0_Pos = P;
+			Made.V1_Pos = Q;
+			Made.V2_Pos = R;
+			Made.V0_Color = Made.V1_Color = Made.V2_Color = Colour;
+		}
+		void Line(const FVector2D& P, const FVector2D& Q, double Width, const FLinearColor& Colour)
+		{
+			const FVector2D Aside = FVector2D(P.Y - Q.Y, Q.X - P.X).GetSafeNormal() * Width * 0.5;
+			Add(P - Aside, Q - Aside, Q + Aside, Colour);
+			Add(P - Aside, Q + Aside, P + Aside, Colour);
+		}
+		void Draw(UCanvas& Canvas) const
+		{
+			if (!Triangles.IsEmpty())
+			{
+				FCanvasTriangleItem Item(Triangles, GWhiteTexture);
+				Item.BlendMode = SE_BLEND_Translucent;
+				Canvas.DrawItem(Item);
+			}
+		}
+	};
 }
 
 bool AWarScreen::OnCanvas(const FVector& At, FVector2D& Out) const
@@ -29,12 +87,15 @@ bool AWarScreen::OnCanvas(const FVector& At, FVector2D& Out) const
 
 void AWarScreen::DrawHUD()
 {
+	WAR_TIME(Bars);
 	Super::DrawHUD();
 	if (!Canvas || !Player())
 	{
 		return;
 	}
 	const float Scale = Canvas->SizeY / 1080.f;
+	PaintRoutes(Scale);
+	PaintMarks(Scale);
 	PaintRally(Scale);
 	PaintPlacing(Scale);
 	PaintBars(Scale);
@@ -94,23 +155,8 @@ void AWarScreen::PaintPlacing(float Scale)
 		return OnCanvas(FVector(From.X + X * War::Cell, From.Y + Y * War::Cell, Heights[Y * Wide + X]), Out);
 	};
 
-	// All in triangles: the lines of a canvas know no opacity.
-	TArray<FCanvasUVTri> Triangles;
-	const auto Add = [&](const FVector2D& P, const FVector2D& Q, const FVector2D& R, const FLinearColor& Colour)
-	{
-		FCanvasUVTri& Made = Triangles.AddDefaulted_GetRef();
-		Made.V0_Pos = P;
-		Made.V1_Pos = Q;
-		Made.V2_Pos = R;
-		Made.V0_Color = Made.V1_Color = Made.V2_Color = Colour;
-	};
-	const auto Line = [&](const FVector2D& P, const FVector2D& Q)
-	{
-		const FLinearColor Colour(1.f, 1.f, 1.f, 0.2f);
-		const FVector2D Aside = FVector2D(P.Y - Q.Y, Q.X - P.X).GetSafeNormal() * 0.75 * Scale;
-		Add(P - Aside, Q - Aside, Q + Aside, Colour);
-		Add(P - Aside, Q + Aside, P + Aside, Colour);
-	};
+	FShapes Shapes;
+	const auto Line = [&](const FVector2D& P, const FVector2D& Q) { Shapes.Line(P, Q, 1.5 * Scale, FLinearColor(1.f, 1.f, 1.f, 0.2f)); };
 	FVector2D A, B, C, D;
 	for (int32 Y = 0; Y <= Cells.Y; ++Y)
 	{
@@ -127,16 +173,11 @@ void AWarScreen::PaintPlacing(float Scale)
 		const int32 X = FMath::FloorToInt32(At.X), Y = FMath::FloorToInt32(At.Y);
 		if (X >= 0 && Y >= 0 && X < Cells.X && Y < Cells.Y && Corner(X, Y, A) && Corner(X + 1, Y, B) && Corner(X + 1, Y + 1, C) && Corner(X, Y + 1, D))
 		{
-			Add(A, B, C, Fill);
-			Add(A, C, D, Fill);
+			Shapes.Add(A, B, C, Fill);
+			Shapes.Add(A, C, D, Fill);
 		}
 	}
-	if (!Triangles.IsEmpty())
-	{
-		FCanvasTriangleItem Item(Triangles, GWhiteTexture);
-		Item.BlendMode = SE_BLEND_Translucent;
-		Canvas->DrawItem(Item);
-	}
+	Shapes.Draw(*Canvas);
 }
 
 void AWarScreen::PaintRally(float Scale)
@@ -152,4 +193,170 @@ void AWarScreen::PaintRally(float Scale)
 	DrawLine(From.X, From.Y, To.X, To.Y, Colour.CopyWithNewOpacity(0.5f), 2.f * Scale);
 	DrawLine(To.X, To.Y, To.X, To.Y - 34.f * Scale, Colour, 3.f * Scale); // a flag
 	DrawRect(Colour, To.X, To.Y - 34.f * Scale, 20.f * Scale, 12.f * Scale);
+}
+
+TArray<FVector> AWarScreen::OnGround(const TArray<FVector>& Points) const
+{
+	TArray<FVector> Made;
+	const auto Add = [&](const FVector& At) { Made.Add(Ground(At) + FVector(0.f, 0.f, Lift)); };
+	for (int32 Index = 0; Index < Points.Num(); ++Index)
+	{
+		if (Index > 0)
+		{
+			const int32 Parts = FMath::CeilToInt32(FVector::Dist2D(Points[Index - 1], Points[Index]) / TrailStep);
+			for (int32 Part = 1; Part < Parts; ++Part)
+			{
+				Add(FMath::Lerp(Points[Index - 1], Points[Index], double(Part) / Parts));
+			}
+		}
+		Add(Points[Index]);
+	}
+	return Made;
+}
+
+TArray<FVector> AWarScreen::Way(const UWarUnit& Unit, const FVector& From, const FVector& To) const
+{
+	const UNavigationPath* Path = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld())
+		? UNavigationSystemV1::FindPathToLocationSynchronously(GetWorld(), From, To, Unit.GetOwner()) : nullptr;
+	return OnGround(Path && Path->PathPoints.Num() > 1 ? Path->PathPoints : TArray<FVector>{From, To});
+}
+
+TArray<FVector> AWarScreen::WayNow(const UWarUnit& Unit, const FVector& To) const
+{
+	const ACharacter* Body = Unit.Character();
+	const AAIController* Controller = Body ? Cast<AAIController>(Body->GetController()) : nullptr;
+	const UPathFollowingComponent* Following = Controller ? Controller->GetPathFollowingComponent() : nullptr;
+	const FNavPathSharedPtr Path = Following && Following->GetStatus() == EPathFollowingStatus::Moving ? Following->GetPath() : nullptr;
+	if (!Path.IsValid() || !Path->IsValid())
+	{
+		return Way(Unit, Unit.Place(), To);
+	}
+	TArray<FVector> Points = {Unit.Place()};
+	const TArray<FNavPathPoint>& All = Path->GetPathPoints();
+	for (int32 Index = FMath::Max(int32(Following->GetNextPathIndex()), 1); Index < All.Num(); ++Index)
+	{
+		Points.Add(All[Index].Location);
+	}
+	return OnGround(Points);
+}
+
+void AWarScreen::PaintRoutes(float Scale)
+{
+	if (!Player()->IsInputKeyDown(EKeys::LeftShift) && !Player()->IsInputKeyDown(EKeys::RightShift))
+	{
+		Trails.Reset();
+		Ways.Reset();
+		TrailsAt = 0.0;
+		return;
+	}
+	const double Now = GetWorld()->GetRealTimeSeconds();
+	if (Now >= TrailsAt)
+	{
+		TrailsAt = Now + TrailEvery;
+		Trails.Reset();
+		for (const FWarRoute& Route : WarHud::Routes(*Match(), Player()->SelectedUnits()))
+		{
+			if (Trails.Num() == MostTrails)
+			{
+				break;
+			}
+			FTrail& Trail = Trails.AddDefaulted_GetRef();
+			FVector From = Route.Unit->Place();
+			for (const FWarStop& Stop : Route.Stops)
+			{
+				if (FVector::Dist2D(From, Stop.Stand) > 50.f)
+				{
+					// Who walks to convert stops before the end of his path.
+					if (&Stop == &Route.Stops[0] && Stop.Kind != EWarOrder::Convert)
+					{
+						Trail.Points = WayNow(*Route.Unit, Stop.Stand);
+					}
+					else
+					{
+						const TPair<FIntVector, FIntVector> Key(FIntVector(From / 50.0), FIntVector(Stop.Stand / 50.0));
+						const TArray<FVector>* Known = Ways.Find(Key);
+						Trail.Points.Append(Known ? *Known : Ways.Add(Key, Way(*Route.Unit, From, Stop.Stand)));
+					}
+				}
+				From = Stop.Stand;
+				FWarStop& Shown = Trail.Stops.Add_GetRef(Stop);
+				Shown.Place = Ground(Stop.Place) + FVector(0.f, 0.f, Lift);
+			}
+		}
+	}
+	FShapes Shapes;
+	const double Dash = 9.0 * Scale, Period = 16.0 * Scale;
+	for (const FTrail& Trail : Trails)
+	{
+		// From the end backwards, so that the dashes lie still while the unit walks.
+		double Gone = 0.0;
+		for (int32 Index = Trail.Points.Num() - 1; Index > 0; --Index)
+		{
+			FVector2D From, To;
+			if (!OnCanvas(Trail.Points[Index], From) || !OnCanvas(Trail.Points[Index - 1], To))
+			{
+				continue;
+			}
+			const double Long = FVector2D::Distance(From, To);
+			const FVector2D Ahead = (To - From).GetSafeNormal();
+			const bool bSeen = FBox2D(FVector2D::ZeroVector, FVector2D(Canvas->SizeX, Canvas->SizeY)).Intersect(FBox2D(FVector2D::Min(From, To), FVector2D::Max(From, To)));
+			for (double At = -FMath::Fmod(Gone, Period); bSeen && At < Long; At += Period)
+			{
+				const double Begin = FMath::Max(At, 0.0), End = FMath::Min(At + Dash, Long);
+				if (End > Begin)
+				{
+					Shapes.Line(From + Ahead * Begin, From + Ahead * End, 2.0 * Scale, FLinearColor(1.f, 0.95f, 0.75f, TrailShows));
+				}
+			}
+			Gone += Long;
+		}
+		for (const FWarStop& Stop : Trail.Stops)
+		{
+			FVector2D At;
+			if (OnCanvas(Stop.Place, At))
+			{
+				const auto Diamond = [&](double Size, const FLinearColor& Colour)
+				{
+					const FVector2D Wide(Size * Scale, 0.0), High(0.0, Size * 0.65 * Scale);
+					Shapes.Add(At - Wide, At - High, At + Wide, Colour);
+					Shapes.Add(At - Wide, At + Wide, At + High, Colour);
+				};
+				Diamond(9.0, FLinearColor(0.f, 0.f, 0.f, 0.6f));
+				Diamond(6.5, ColourOf(Stop.Kind).CopyWithNewOpacity(0.9f));
+			}
+		}
+	}
+	Shapes.Draw(*Canvas);
+}
+
+void AWarScreen::PaintMarks(float Scale)
+{
+	const double Now = GetWorld()->GetRealTimeSeconds();
+	Marks.RemoveAll([&](const FMark& Each) { return Now - Each.At > MarkLasts; });
+	FShapes Shapes;
+	for (const FMark& Mark : Marks)
+	{
+		const float Part = (Now - Mark.At) / MarkLasts;
+		const UWarBody* Target = Mark.Target.Get();
+		const FVector Middle = IsValid(Target) ? Target->Place() : Mark.Place;
+		const float Small = IsValid(Target) ? Target->Radius() + 20.f : 25.f;
+		const float Wide = Small + 90.f * FMath::Square(1.f - Part);
+		const FVector Base = Ground(Middle) + FVector(0.f, 0.f, Lift);
+		const FLinearColor Colour = ColourOf(Mark.Kind).CopyWithNewOpacity(FMath::Min(1.f, (1.f - Part) * 2.f) * 0.9f);
+		constexpr int32 Sides = 24;
+		FVector2D Last, Next;
+		bool bLast = OnCanvas(Base + FVector(Wide, 0.f, 0.f), Last);
+		for (int32 Index = 1; Index <= Sides; ++Index)
+		{
+			const float Turn = 2.f * UE_PI * Index / Sides;
+			const bool bNext = OnCanvas(Base + FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * Wide, Next);
+			if (bLast && bNext)
+			{
+				Shapes.Line(Last, Next, 3.0 * Scale, Colour);
+			}
+			Last = Next;
+			bLast = bNext;
+		}
+	}
+	Shapes.Draw(*Canvas);
 }

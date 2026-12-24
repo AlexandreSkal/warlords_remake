@@ -12,12 +12,6 @@
       "type": "number",
       "default": 18,
       "description": "Seconds for one hit on a side without a hero."
-    },
-    {
-      "id": "hero-health",
-      "type": "number",
-      "default": 10,
-      "description": "Health skill of the level 1 Dwarf hero."
     }
   ],
   "tables": [

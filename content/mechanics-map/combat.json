@@ -16,6 +16,7 @@
         "source": "0x52bc70, table 0x621348; measured in play: Speed 10, 16 blows in 17.6 s",
         "certainty": "confirmed"
       },
+      "values": "mechanics/attack-rate",
       "links": [
         "combat/reload-delay",
         "control/move-speed"
@@ -244,6 +245,7 @@
         "source": "0x532620, 0x533820, 0x5353f0",
         "certainty": "confirmed"
       },
+      "values": "mechanics/missile-flight",
       "links": [
         "combat/stray-shots"
       ],
@@ -284,6 +286,7 @@
         "source": "0x5367e0, 0x51d8a0, 0x523cf0, 0x431700; Help.cfg",
         "certainty": "confirmed"
       },
+      "values": "mechanics/missile-resistance",
       "links": [
         "combat/damage-to-buildings"
       ],
@@ -298,7 +301,7 @@
       "name": "Range",
       "group": "Range and siege",
       "origin": "wbc2",
-      "decision": "same",
+      "decision": "open",
       "wbc2": {
         "rule": "Distance is counted in cells to the nearest cell of the target, a diagonal counting as one. A unit may strike at up to its range plus 1 cell, and melee is range 0, so it must stand in the next cell. A unit too far away walks closer first. Sight does not limit the shot: any target its side sees will do.",
         "source": "0x5156d0, 0x516630, 0x527a10",
@@ -312,6 +315,10 @@
       "unreal": {
         "state": "partial",
         "note": "Cells became centimetres from edge to edge; melee reaches 80 cm. Sight does not count until there is a fog of war."
+      },
+      "question": {
+        "text": "Tower, Crossbow and above all the Ballista reach too far (owner, 2026-12-24): a Ballista strikes from 30 m and the view starts 35 m wide. The values are those of WBC2. In Age of Empires II and IV a bolt thrower does not outrange a tower. Study: content/knowledge/attack-range.md (T270). Which of the three changes?",
+        "recommendation": "All three. 1: a cell of range is 1.4 m instead of 2 m for all who shoot. 2: Ballista 14 to 11, just under the Tower; Catapult and Mortar still outrange it. 3: nobody shoots at what his side does not see, even before the fog is drawn. Damage of the Tower stays."
       }
     },
     {
@@ -558,7 +565,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Power 10 and radius 8 cells of the sources are guesses: WBC2's were not found. Resistance is known for the Dwarves only."
+        "note": "Power 10 and radius 8 cells of the sources are guesses: WBC2's were not found. The hero's Resistance and that of levels count (T268). The Resistance of a unit is known for the Dwarves only."
       }
     },
     {
@@ -729,6 +736,26 @@
       }
     },
     {
+      "id": "health-bars",
+      "name": "Health bars",
+      "group": "Health",
+      "origin": "own",
+      "decision": "own",
+      "ours": {
+        "rule": "The bar of a unit is hidden at full hits, shows once it is hurt and hides again when it is whole.",
+        "decided": "owner, 2026-12-18"
+      },
+      "values": "mechanics/hp-bar-visibility",
+      "links": [
+        "attributes/hits"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
       "id": "regeneration",
       "name": "Recovering hits",
       "group": "Health",
@@ -739,6 +766,7 @@
         "source": "0x512360, table 0x6198b0",
         "certainty": "confirmed"
       },
+      "values": "mechanics/regeneration",
       "links": [
         "weather/undead-night"
       ],
@@ -850,14 +878,14 @@
         "source": "0x51d910, 0x40a120, 0x40a1e0, tables 0x61a120 to 0x61a260; manual p. 28; Levels.txt",
         "certainty": "confirmed"
       },
-      "values": "mechanics/training",
+      "values": "mechanics/unit-experience",
       "links": [
         "combat/attack-rate"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Points, eight levels and their gains, shown on the unit's panel (T268). A hero is always worth 5, because he stays at level 1."
       }
     }
   ]

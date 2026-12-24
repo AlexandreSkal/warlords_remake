@@ -1,5 +1,6 @@
 #include "RTSUnitRenderer.h"
 
+#include "Game/WarTiming.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimSequenceTransformProviderBuilder.h"
 #include "Animation/AnimSequenceTransformProviderData.h"
@@ -248,6 +249,7 @@ void URTSUnitRenderer::Move(FUnit& Unit)
 
 void URTSUnitRenderer::Tick(float DeltaTime)
 {
+	WAR_TIME(Draw);
 	Super::Tick(DeltaTime);
 	const bool bWanted = CVarGpuUnits.GetValueOnGameThread();
 	for (FUnit& Unit : Units)

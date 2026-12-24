@@ -56,7 +56,7 @@
       "description": "Resistance of units without a row in the table."
     }
   ],
-  "notes": "Unreal (T255) reads the tables: Terror makes a unit flee, Awe stops shooting, Chaos takes armor to 0 and all bonuses away. Heroes, titans, machines and Undead are immune. Resistance: word 5 of the unit records (T255), the hero from heroes.json. Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled there. Since T101 units with effect terror cause it and the duration default is read; speed-penalty is not.",
+  "notes": "Unreal (T255) reads the tables: Terror makes a unit flee, Awe stops shooting, Chaos takes armor to 0 and all bonuses away. Heroes, titans, machines and Undead are immune. Resistance: word 5 of the unit records (T255), the hero from heroes.json. A unit uses the Resistance of its living hero if that is better (T268). Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled there. Since T101 units with effect terror cause it and the duration default is read; speed-penalty is not.",
   "tables": [
     {
       "id": "effects",

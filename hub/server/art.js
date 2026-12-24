@@ -17,19 +17,21 @@ import { forever, notModified, revalidate, statTag } from './send.js';
 import { loadStandards } from './unit-standard.js';
 import { assignCodes, codeGroup, codePattern } from './version-codes.js';
 
-export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
+export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'voice'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
 export const artKinds = ['unit', 'building']; // without a kind it is a unit (T173)
 export const verdicts = ['pass', 'soft_fail', 'hard_fail'];
 const kinds = {
   image: ['png', 'jpg', 'jpeg', 'webp'],
   video: ['mp4', 'webm'],
+  audio: ['wav', 'mp3', 'ogg'],
   model: ['glb'],
   file: ['fbx', 'blend', 'obj', 'zip', 'pdf', 'json', 'txt', 'md'],
 };
 const types = {
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp',
-  mp4: 'video/mp4', webm: 'video/webm', glb: 'model/gltf-binary',
+  mp4: 'video/mp4', webm: 'video/webm',
+  wav: 'audio/wav', mp3: 'audio/mpeg', ogg: 'audio/ogg', glb: 'model/gltf-binary',
 };
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const versionPattern = /^v\d{3,}$/;

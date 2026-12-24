@@ -87,6 +87,7 @@ void AWarPlayerController::Order(const TArray<UWarUnit*>& Units, const FWarOrder
 	if (!Units.IsEmpty())
 	{
 		ServerOrder(Units, Wanted, bQueue);
+		OnOrdered.Broadcast(Wanted);
 	}
 }
 
@@ -251,7 +252,14 @@ void AWarPlayerController::ReadMouse()
 		const TArray<UWarUnit*> Units = SelectedUnits();
 		if (!Units.IsEmpty())
 		{
+			// Read before the server acts on it: units may go into the target at once.
+			FWarOrder Meant;
+			const bool bRead = Match()->Reads(*Units[0], Body, Ground, Meant);
 			ServerClick(Units, Body, Ground, bShift);
+			if (bRead)
+			{
+				OnOrdered.Broadcast(Meant);
+			}
 		}
 	}
 }

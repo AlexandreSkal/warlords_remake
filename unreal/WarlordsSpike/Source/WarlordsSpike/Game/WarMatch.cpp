@@ -1,5 +1,6 @@
 #include "Game/WarMatch.h"
 
+#include "Game/WarTiming.h"
 #include "Engine/World.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
@@ -16,7 +17,8 @@ namespace
 void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
-	Dice.GenerateNewSeed();
+	Dice.Initialize(SeedFrom(FCommandLine::Get()));
+	UE_LOG(LogWar, Display, TEXT("The dice of this match start from -WarSeed=%d"), Dice.GetInitialSeed());
 	Teach(EWarOrder::Move, [](UWarUnit& Unit, FWarOrder& Order, float)
 	{
 		return Unit.Walk(Order.Place) == EWarWalk::Walking ? EWarStep::Going : EWarStep::Done;
@@ -39,6 +41,12 @@ void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 		}
 		return FString();
 	});
+}
+
+int32 UWarMatch::SeedFrom(const TCHAR* CommandLine)
+{
+	int32 Seed = 0;
+	return FParse::Value(CommandLine, TEXT("WarSeed="), Seed) ? Seed : int32(FPlatformTime::Cycles64() & 0x7fffffff);
 }
 
 bool UWarMatch::DoesSupportWorldType(const EWorldType::Type Type) const
@@ -72,6 +80,20 @@ AWarSide* UWarMatch::Side(int32 Number) const
 {
 	const TObjectPtr<AWarSide>* Found = AllSides.FindByPredicate([&](const AWarSide* Each) { return Each->Number == Number; });
 	return Found ? Found->Get() : nullptr;
+}
+
+const UWarUnit* UWarMatch::Hero(int32 Number) const
+{
+	static const FName Tag(TEXT("hero"));
+	for (const UWarBody* Body : AllBodies)
+	{
+		const UWarUnit* Unit = Body->GetSide() == Number && Body->IsAlive() ? Cast<UWarUnit>(Body) : nullptr;
+		if (Unit && Unit->Has(Tag))
+		{
+			return Unit;
+		}
+	}
+	return nullptr;
 }
 
 UWarUnit* UWarMatch::SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw)
@@ -165,6 +187,20 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 	}
 }
 
+bool UWarMatch::Reads(const UWarUnit& Unit, UWarBody* Target, const FVector& Place, FWarOrder& Out) const
+{
+	for (const TPair<int32, FChooseOrder>& Each : Clicks)
+	{
+		FWarOrder Meant;
+		if (Each.Value(Unit, Target, Place, Meant))
+		{
+			Out = Meant;
+			return true;
+		}
+	}
+	return false;
+}
+
 void UWarMatch::Click(int32 Number, TConstArrayView<UWarUnit*> Units, UWarBody* Target, const FVector& Place, bool bQueue)
 {
 	// Units that read the same order go as one group.
@@ -175,15 +211,11 @@ void UWarMatch::Click(int32 Number, TConstArrayView<UWarUnit*> Units, UWarBody* 
 		{
 			continue;
 		}
-		for (const TPair<int32, FChooseOrder>& Each : Clicks)
+		FWarOrder Meant;
+		if (Reads(*Unit, Target, Place, Meant))
 		{
-			FWarOrder Meant;
-			if (Each.Value(*Unit, Target, Place, Meant))
-			{
-				auto* Same = Groups.FindByPredicate([&](const auto& Group) { return Group.Key.Kind == Meant.Kind && Group.Key.Target == Meant.Target; });
-				(Same ? *Same : Groups.Emplace_GetRef(Meant, TArray<UWarUnit*>())).Value.Add(Unit);
-				break;
-			}
+			auto* Same = Groups.FindByPredicate([&](const auto& Group) { return Group.Key.Kind == Meant.Kind && Group.Key.Target == Meant.Target; });
+			(Same ? *Same : Groups.Emplace_GetRef(Meant, TArray<UWarUnit*>())).Value.Add(Unit);
 		}
 	}
 	for (const auto& Group : Groups)
@@ -221,6 +253,7 @@ void UWarMatch::Tick(float DeltaTime)
 
 void UWarMatch::Step()
 {
+	WAR_TIME(Step);
 	Played += War::StepSeconds;
 	const TArray<TObjectPtr<UWarBody>> Now = AllBodies; // orders may add and remove bodies
 	for (UWarBody* Body : Now)

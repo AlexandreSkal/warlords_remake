@@ -1,0 +1,11 @@
+// The direction the sun and the sky meet on a leaf (T235): the shape of the
+// crown, not the leaf's own. Far trees are drawn from voxels, and the engine
+// draws lots for the leaf's direction there on every frame, so each leaf went
+// bright and dark by itself. This one stays put, for near and far trees alike.
+// P: place inside the tree (cm). Crown: middle height, half height, radius (cm).
+float3 out_dir = float3(P.xy / Crown.z, (P.z - Crown.x) / Crown.y);
+// Tufts that lean their own way keep relief inside the crown.
+float3 cell = floor(P / Tuft);
+float3 h = frac(sin(float3(dot(cell, float3(12.99, 78.23, 37.72)), dot(cell, float3(39.35, 11.14, 83.16)),
+                           dot(cell, float3(73.16, 52.24, 9.15)))) * 43758.5);
+return normalize(normalize(out_dir + float3(0, 0, Up)) + (h - 0.5) * 2 * Relief);

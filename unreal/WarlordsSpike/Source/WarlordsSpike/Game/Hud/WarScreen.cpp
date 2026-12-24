@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/WarTiming.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
@@ -93,6 +94,14 @@ void AWarScreen::BeginPlay()
 	AddTickPrerequisiteActor(Mine); // it reads the mouse first
 	Mine->OnSelection.AddUObject(this, &AWarScreen::Refresh);
 	Mine->OnRefused.AddUObject(this, &AWarScreen::Warn);
+	Mine->OnOrdered.AddWeakLambda(this, [this](const FWarOrder& Order)
+	{
+		// What is done on the spot has no place to show.
+		if (Order.Target || (Order.Kind != EWarOrder::Hold && Order.Kind != EWarOrder::Cast && Order.Kind != EWarOrder::Convert))
+		{
+			Marks.Add({Order.Kind, Order.Place, Order.Target.Get(), GetWorld()->GetRealTimeSeconds()});
+		}
+	});
 	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
 	{
@@ -120,6 +129,7 @@ void AWarScreen::EndPlay(const EEndPlayReason::Type Reason)
 
 void AWarScreen::Tick(float DeltaTime)
 {
+	WAR_TIME(Screen);
 	Super::Tick(DeltaTime);
 	AWarPlayerController* Mine = Player();
 	if (!Mine)
@@ -365,13 +375,13 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		// Inside the dialog the letters belong to its cards.
 		if (const FWarButton* Card = NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }))
 		{
-			Pick(FName(Card->Id), bCtrl);
+			Pick(FName(Card->Id), bCtrl, bShift);
 		}
 		return true;
 	}
 	if (const FWarButton* Button = NowButtons.FindByPredicate(WithKey))
 	{
-		Press(FName(Button->Id));
+		Press(FName(Button->Id), bShift);
 		return true;
 	}
 	if (Key == EKeys::D && bCtrl) { Destroy(); return true; }
@@ -432,7 +442,7 @@ void AWarScreen::ReadRally()
 	}
 }
 
-void AWarScreen::Press(FName Id)
+void AWarScreen::Press(FName Id, bool bQueue)
 {
 	if (bMenu || ShowsEnd())
 	{
@@ -457,10 +467,10 @@ void AWarScreen::Press(FName Id)
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
 	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
-	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
+	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave"))) { Ask(Id, Building); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
-	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
+	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Id == TEXT("stop"))
 	{
 		FWarCommand Command;
@@ -490,7 +500,7 @@ void AWarScreen::Aim(FName Button, const FString& Text)
 	Hint = Text;
 }
 
-void AWarScreen::Pick(FName Id, bool bRepeat)
+void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 {
 	const FWarButton* Card = NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; });
 	if (!Card)
@@ -522,7 +532,7 @@ void AWarScreen::Pick(FName Id, bool bRepeat)
 		FWarOrder Cast;
 		Cast.Kind = EWarOrder::Cast;
 		Cast.What = Id;
-		Player()->Order(TArray<UWarUnit*>{WarHud::Caster(*Match(), Selection(), Id)}, Cast, false);
+		Player()->Order(TArray<UWarUnit*>{WarHud::Caster(*Match(), Selection(), Id)}, Cast, bQueue);
 		CloseDialog();
 		return;
 	}

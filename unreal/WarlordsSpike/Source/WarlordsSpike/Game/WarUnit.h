@@ -41,6 +41,13 @@ public:
 	void Halt();
 	void Face(const FVector& At);
 
+	/** Points for what it killed, its level from 1, and what the levels gave it; UWarExperience moves them. */
+	UPROPERTY(Replicated) int32 Experience = 0;
+	UPROPERTY(Replicated) int32 Level = 1;
+	UPROPERTY(Replicated) int32 MoreCombat = 0;
+	UPROPERTY(Replicated) int32 MoreSpeed = 0;
+	UPROPERTY(Replicated) int32 MoreResistance = 0;
+
 	/** Off the map, into a building; it keeps its orders and is safe there. */
 	void Enter(UWarBody& Building);
 	/** Back on the map, on the ground at At. */
@@ -73,7 +80,12 @@ private:
 	/** Drops the order in hand; the next one begins in the next step. */
 	void Finish();
 
+	const FWarUnitType* Found() const;
+
 	UPROPERTY(Transient) TArray<FWarOrder> Orders;
+	mutable const FWarUnitType* OwnSheet = nullptr; // of SheetOf, from the catalog
+	mutable FName SheetOf;
+	mutable TWeakObjectPtr<URTSUnitClips> ClipsFound;
 	UPROPERTY(Replicated) TObjectPtr<UWarBody> In;
 	TMap<FName, float> Paces;
 	TMap<FName, float> Points;

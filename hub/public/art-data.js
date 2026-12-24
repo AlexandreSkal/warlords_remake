@@ -7,6 +7,7 @@ export { catalogUnit } from './art-compare.js';
 
 export const stages = [
   ['concept', 'Concept'], ['views', 'Views'], ['model', 'Model'], ['rig', 'Rig'], ['animation', 'Animation'],
+  ['voice', 'Voice'],
 ];
 
 export const artUrl = (race, unit) => '/production/art/' + race + '/' + unit;
@@ -118,9 +119,15 @@ export const inGameFile = version => version.files.filter(file => /^in-game\b/.t
 // Slots that show the whole unit, so they need that picture.
 export const hasInGame = key => /^(concept\/(character|option-[a-z0-9]+)|model\/assembled(-t\d+)?)$/.test(key);
 
+// Our line first, then the WBC2 one it is compared with (`wbc2-*`, T267).
+const isOriginal = file => file.name.startsWith('wbc2-');
+const voiceFiles = version => version.files.filter(file => file.kind === 'audio')
+  .sort((a, b) => isOriginal(a) - isOriginal(b));
+
 // The file a card shows first: an image, except in animation slots, where the
 // video leads and contact sheets become links (T136).
 export function primaryFile(version, stage) {
+  if (stage === 'voice') return voiceFiles(version)[0] ?? version.files[0] ?? null;
   const order = stage === 'animation' ? ['video', 'image', 'model', 'file'] : ['image', 'video', 'model', 'file'];
   const own = version.files.filter(file => !/^in-game\b/.test(file.name));
   return (own.length ? own : [...version.files]).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))[0] ?? null;
@@ -197,6 +204,13 @@ function mainMedia(art, key, version, label) {
     video.muted = true;
     return el('div', { class: 'art-media' }, video,
       el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer);
+  }
+  if (file.kind === 'audio') {
+    return el('div', { class: 'art-media art-voice' }, voiceFiles(version).map(entry => {
+      const name = isOriginal(entry) ? 'WBC2 original' : 'Warlords';
+      return el('figure', {}, el('figcaption', {}, name),
+        el('audio', { src: mediaUrl(art, key, version.id, entry.name), controls: '', preload: 'none', 'aria-label': label + ' ' + name }));
+    }));
   }
   if (file.kind === 'model') {
     return el('div', { class: 'art-media' }, viewer, el('p', {}, link('Download ' + file.name, url)));

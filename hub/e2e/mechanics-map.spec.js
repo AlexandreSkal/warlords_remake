@@ -62,15 +62,16 @@ test('a chosen card shows both rules, its source and values, and lights what it 
   await expect(canvas(page).locator('.tree-line')).toHaveCount(0);
   await choose(page, /^Dry mine/).click();
   await expect(chosen(page).getByRole('heading', { name: 'Dry mine' })).toBeVisible();
-  const [theirs, ours] = [chosen(page).getByRole('region', { name: 'WBC2' }), chosen(page).getByRole('region', { name: 'Warlords' })];
+  const [theirs, ours] = [chosen(page).getByRole('region', { name: 'WBC2 reference' }), chosen(page).getByRole('region', { name: 'Warlords (new)' })];
   await expect(theirs).toContainText('Each worker adds 0.5 per second.');
   await expect(theirs).toContainText('manual p. 12');
   await expect(ours).toContainText('A dry mine pays 25%.');
   await expect(ours).toContainText('T248, 7');
+  await expect(ours).toContainText('In our game: Yes, with our own changes.');
+  await expect(ours).toContainText('In Unreal: Partly. Only the count');
   const [left, right] = [await theirs.boundingBox(), await ours.boundingBox()];
   expect(left.y).toBe(right.y);
   expect(right.x).toBeGreaterThan(left.x);
-  await expect(chosen(page).getByText('Only the count')).toBeVisible();
   await expect(chosen(page).getByRole('link', { name: 'mechanics/conversion' })).toHaveAttribute('href', '/mechanics/conversion');
   await expect(canvas(page).locator('.map-card.tree-lit')).toHaveCount(3);
   await expect(canvas(page).locator('.tree-line')).toHaveCount(2);
@@ -87,6 +88,31 @@ test('a chosen card shows both rules, its source and values, and lights what it 
   await expect(canvas(page).locator('.tree-line')).toHaveCount(0);
 });
 
+test('attributes are a segment of the map, and the old pages lead to it', async ({ page, hub }) => {
+  const attributes = segment('attributes', 'Attributes', [mechanic('health-skill', 'Health', { group: 'Hero skills', values: 'attributes/health-skill' })]);
+  await write(hub, { economy, match, attributes });
+  await mkdir(join(hub.content, 'attributes'), { recursive: true });
+  await writeFile(join(hub.content, 'attributes', 'health-skill.json'),
+    JSON.stringify({ format: 'warlords-attribute', version: 1, id: 'health-skill', name: 'Health', kind: 'hero-skill', summary: 'More hits.' }));
+  await page.goto('/attributes');
+  await expect(page).toHaveURL(/\/game\/mechanics\?in=attributes$/);
+  await expect(canvas(page).getByRole('heading', { name: 'Attributes' })).toBeInViewport();
+  await choose(page, /^Health/).click();
+  await chosen(page).getByRole('link', { name: 'attributes/health-skill' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Health' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to the Mechanics map' }).click();
+  await expect(chosen(page).getByRole('heading', { name: 'Health' })).toBeVisible();
+
+  for (const [old, now] of [['/mechanics', ''], ['/systems', ''], ['/mechanics/combat', '?in=combat'], ['/systems/economy', '?in=economy'], ['/mechanics/progression', '?in=heroes']]) {
+    await page.goto(old);
+    await expect(page).toHaveURL(new RegExp('/game/mechanics' + now.replace('?', '\\?') + '$'));
+    await expect(page.getByRole('heading', { level: 1, name: 'Mechanics map' })).toBeVisible();
+  }
+  const menu = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(menu.getByRole('link', { name: 'Mechanics', exact: true })).toHaveCount(0);
+  await expect(menu.getByRole('link', { name: 'Attributes' })).toHaveCount(0);
+});
+
 test('open questions are one press away, and filters and search combine', async ({ page, hub }) => {
   await open(page, hub);
   await filter(page, 'Open question 1').click();
@@ -95,7 +121,9 @@ test('open questions are one press away, and filters and search combine', async 
   await choose(page, /^Trade/).click();
   await expect(chosen(page)).toContainText('Do caravans exist?');
   await expect(chosen(page)).toContainText('Not in the first match.');
-  await expect(chosen(page).getByRole('region', { name: 'WBC2' })).toContainText('WBC2 has nothing like it.');
+  await expect(chosen(page).getByRole('region', { name: 'WBC2 reference' })).toContainText('WBC2 has nothing like it.');
+  await expect(chosen(page).getByRole('region', { name: 'Warlords (new)' })).toContainText('In our game: Not decided yet.');
+  await expect(chosen(page).getByRole('region', { name: 'Warlords (new)' })).toContainText('In Unreal: Not yet.');
   await page.reload();
   await expect(filter(page, 'Open question 1')).toHaveAttribute('aria-pressed', 'true');
   await expect(cards(page)).toHaveCount(1);
@@ -191,7 +219,7 @@ test.describe('on a phone', () => {
     await page.getByRole('button', { name: 'Fit', exact: true }).tap();
     await choose(page, /^Dry mine/).tap();
     await expect(chosen(page).getByRole('heading', { name: 'Dry mine' })).toBeInViewport();
-    await expect(chosen(page).getByRole('region', { name: 'Warlords' })).toBeVisible();
+    await expect(chosen(page).getByRole('region', { name: 'Warlords (new)' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
     await chosen(page).getByRole('button', { name: 'Show on the map' }).tap();
     await expect(choose(page, /^Dry mine/)).toBeInViewport();

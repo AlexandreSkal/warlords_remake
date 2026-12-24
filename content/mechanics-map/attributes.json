@@ -1,0 +1,794 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "attributes",
+  "name": "Attributes",
+  "summary": "The numbers of heroes and units: what each one is, what it changes and whether Unreal uses it.",
+  "mechanics": [
+    {
+      "id": "str",
+      "name": "Strength (STR)",
+      "group": "Attributes of the hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Counts twice in the Combat skill and once in Health, Conversion and Training. It is the only attribute that also adds damage by itself: hero damage is 5 + Strength + Combat skill. A Dwarf hero starts with 6.",
+        "source": "0x543aa0, 0x434e10; reference card",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/str",
+      "links": [
+        "attributes/combat-skill",
+        "attributes/health-skill",
+        "attributes/conversion-skill",
+        "attributes/training-skill",
+        "heroes/hero-damage"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
+      }
+    },
+    {
+      "id": "dex",
+      "name": "Dexterity (DEX)",
+      "group": "Attributes of the hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Counts twice in the Speed skill and once in Health, Resistance and Morale. A Dwarf hero starts with 4.",
+        "source": "0x543aa0, 0x434e10; reference card",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/dex",
+      "links": [
+        "attributes/speed-skill",
+        "attributes/health-skill",
+        "attributes/resistance-skill",
+        "attributes/morale-skill"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
+      }
+    },
+    {
+      "id": "int",
+      "name": "Intelligence (INT)",
+      "group": "Attributes of the hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Counts twice in the Magery skill and once in Resistance, Training and Merchant. A Dwarf hero starts with 5.",
+        "source": "0x543aa0, 0x434e10; reference card",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/int",
+      "links": [
+        "attributes/magery-skill",
+        "attributes/resistance-skill",
+        "attributes/training-skill",
+        "attributes/merchant-skill"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
+      }
+    },
+    {
+      "id": "cha",
+      "name": "Charisma (CHA)",
+      "group": "Attributes of the hero",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Counts twice in the Command skill and once in Morale, Conversion and Merchant. A Dwarf hero starts with 5.",
+        "source": "0x543aa0, 0x434e10; reference card",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/cha",
+      "links": [
+        "attributes/command-skill",
+        "attributes/morale-skill",
+        "attributes/conversion-skill",
+        "attributes/merchant-skill"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
+      }
+    },
+    {
+      "id": "skills",
+      "name": "How the ten skills are made",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Combat = 2 STR, Health = STR + DEX, Speed = 2 DEX, Resistance = DEX + INT, Magery = 2 INT, Command = 2 CHA, Morale = DEX + CHA, Conversion = STR + CHA, Training = STR + INT, Merchant = INT + CHA. Points bought, abilities and worn items add on top. A trained skill stops at 99.",
+        "source": "0x543aa0. The PDF manual is wrong for Command and Merchant; the reference card is right",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/hero-skills",
+      "links": [
+        "attributes/str",
+        "attributes/dex",
+        "attributes/int",
+        "attributes/cha",
+        "heroes/ability-points"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "All ten are worked out from the attributes (T266). Points, abilities and items do not add yet."
+      }
+    },
+    {
+      "id": "combat-skill",
+      "name": "Combat skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The hero's own Combat, on the same scale as any unit: 2 x Strength. It gives no direct bonus to the army. It also adds its value to his damage.",
+        "source": "0x434e10, 0x543aa0; Skills.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/combat-skill",
+      "links": [
+        "combat/melee-hit",
+        "heroes/hero-damage"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Worked out from the attributes (T266)."
+      }
+    },
+    {
+      "id": "health-skill",
+      "name": "Health skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Strength + Dexterity. Sets the hero's hits: 100 plus 20 a point up to 30, so 300 at 10. It also sets how fast his whole army recovers: 1 hit every 10 s at 10, 5 s at 15.",
+        "source": "0x543aa0, 0x434e10, 0x512360, table 0x6198b0",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/health-skill",
+      "links": [
+        "heroes/hero-hits",
+        "heroes/hero-regeneration"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Worked out from the attributes (T266). It sets his hits and how fast his army recovers."
+      }
+    },
+    {
+      "id": "speed-skill",
+      "name": "Speed skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The hero's own Speed, on the same scale as any unit: 2 x Dexterity. It counts for walking and for attack rate and gives no direct bonus to the army.",
+        "source": "0x434e10, 0x543aa0; Skills.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/speed-skill",
+      "links": [
+        "combat/attack-rate",
+        "control/move-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Worked out from the attributes (T266)."
+      }
+    },
+    {
+      "id": "resistance-skill",
+      "name": "Resistance skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "While the hero lives each unit uses his Resistance if it is better than its own. It lowers the chance of fear, awe, terror and chaos by 5% a point and slows poison. It does not reduce magic damage; armor does.",
+        "source": "0x51d3b0, 0x512360",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/resistance-skill",
+      "links": [
+        "combat/psychology",
+        "combat/poison"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "Units use it against fear, awe, terror and chaos while the hero lives (T268). There is no poison to slow yet."
+      }
+    },
+    {
+      "id": "magery-skill",
+      "name": "Magery skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "2 x Intelligence. Sets the maximum mana (20 at 10, 40 at 14, 100 at 20) and how fast it comes back (1 every 10 s at 10, 6.25 s at 20), and helps every spell to succeed.",
+        "source": "0x543aa0, table 0x619594, 0x499c00; Magery.txt",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/magery-skill",
+      "links": [
+        "magic/mana",
+        "magic/mana-regeneration",
+        "magic/casting-chance"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": "Worked out from the attributes (T266). The hero has no spells yet."
+      }
+    },
+    {
+      "id": "command-skill",
+      "name": "Command skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Its value is the command radius in cells, no limit for morale but at most 19 for spells and conversion. Half of it goes to the army limit, or Command minus 10 above 20. It also sets the retinue size and how long morale stays on units that walk away (half of it plus 1 s).",
+        "source": "0x51d070, 0x51d190, 0x527d60",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/command-skill",
+      "links": [
+        "heroes/morale-aura",
+        "match/army-limit",
+        "heroes/retinue",
+        "economy/hero-conversion",
+        "magic/spell-radius"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Worked out from the attributes (T266). Morale radius and time, conversion radius and army limit; no retinue or spells yet."
+      }
+    },
+    {
+      "id": "morale-skill",
+      "name": "Morale skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Dexterity + Charisma. Gives Combat and Speed to the units inside his command radius: +2 and +1 at 9, +3 and +1 at 12, +5 and +4 at 20. From 13 up the units outside get a smaller Combat bonus too.",
+        "source": "0x543aa0, 0x527d60, tables 0x6165a0 to 0x6166cc",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/morale-skill",
+      "links": [
+        "heroes/morale-aura",
+        "production/morale-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Worked out from the attributes (T266). The Morale research adds to it."
+      }
+    },
+    {
+      "id": "conversion-skill",
+      "name": "Conversion skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Seconds for the hero to convert: 45 up to skill 6, 42 at 7, 33 at 10, 32 at 11, 22 at 20, 12 at 30. The Conversion research cuts a quarter. Generals gain 1 s per point above 10 while he lives, not his own time as the game text says.",
+        "source": "0x51a250, 0x406d70, table 0x619a40",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/conversion-skill",
+      "links": [
+        "economy/hero-conversion",
+        "economy/general-conversion"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Worked out from the attributes (T266). The printed 80 to 48 s for skills 1 to 5 are in the table but the program never uses them."
+      }
+    },
+    {
+      "id": "training-skill",
+      "name": "Training skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "New units start with experience from skill 9 up: 1 at 9, 3 at 11, 12 at 20, 35 at 30, then 1 more a point. The hero's own experience after a battle changes by 5% a point: 100% at 6, 125% at 11. High skill also gives 1 to 7 extra ability points a level.",
+        "source": "tables 0x619268, 0x619de8, 0x619c58",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/training-skill",
+      "links": [
+        "production/starting-experience",
+        "heroes/hero-experience"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "partial",
+        "note": "New units start with its experience: 3 points under the level 1 Dwarf (T268). The hero's own experience and ability points wait for his levels."
+      }
+    },
+    {
+      "id": "merchant-skill",
+      "name": "Merchant skill",
+      "group": "Hero skills",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Price of units, buildings and research: 150% at 0, 100% at 10, 83% at 20, 74% at 30. A side without a hero pays 100%. A level 1 Dwarf has 10, so it changes nothing in the first match.",
+        "source": "0x407740, table 0x619f78",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/merchant-skill",
+      "links": [
+        "economy/merchant-skill"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "done",
+        "note": "Units, buildings, their levels and researches; 100% without a living hero (T268). The level 1 Dwarf pays 100%."
+      }
+    },
+    {
+      "id": "hits",
+      "name": "Hits",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The damage a body takes before it dies. A Goose has 4, a Dwarf Lord 280, the Human Titan 850. The hits of a hero come from his Health skill instead.",
+        "source": ".arm records (balance/units)",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/hits",
+      "links": [
+        "combat/regeneration",
+        "combat/death",
+        "heroes/hero-hits"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "combat",
+      "name": "Combat",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Fighting skill, 1 to 35 on the unit sheets. In melee the attacker's less the defender's sets the roll; a shot uses the shooter's alone. Above 30 it counts half and above 40 a quarter.",
+        "source": "0x429180, 0x51a670; .arm records (balance/units)",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/combat",
+      "links": [
+        "combat/melee-hit",
+        "combat/missile-hit",
+        "combat/shooters-in-melee"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "damage",
+      "name": "Damage",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The damage of a good hit before armor. The roll multiplies it by 4, 2, 1 or a half; damage itself has no spread. Levels never raise it.",
+        "source": "0x429aa0, 0x51d910",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/damage",
+      "links": [
+        "combat/melee-hit",
+        "combat/damage-and-armor",
+        "combat/unit-bonuses"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "0 to 30. The same number sets how fast a unit walks and how fast it strikes, and a quick target is harder to shoot: one sixth of its Speed is taken from the shooter's Combat.",
+        "source": "0x52c340, 0x52bc70, 0x51a670",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The WBC2 table with 2 m a cell: Speed 4 walks 3.3 m/s, 10 walks 4.7 and 20 walks 6.9.",
+        "decided": "owner, 2026-12-24 (T248, 34)"
+      },
+      "values": "attributes/speed",
+      "links": [
+        "control/move-speed",
+        "control/speed-changes",
+        "combat/attack-rate",
+        "combat/missile-hit"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Unit levels, which raise it, are missing (control/speed-changes)."
+      }
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Cells a unit can shoot; 0 means melee only. It strikes at up to its range plus 1 cell.",
+        "source": "0x5156d0, 0x516630; .arm field 0x36",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/range",
+      "links": [
+        "combat/attack-range",
+        "combat/minimum-range"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Cells became centimetres from edge to edge; melee reaches 80 cm."
+      }
+    },
+    {
+      "id": "view",
+      "name": "View",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "How far a unit sees, in six classes: 4 cells, Short 7, Average 10, Long 13, Very Long 16, Extreme 19.",
+        "source": "0x4060c0; .arm field 0x26",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "As in WBC2.",
+        "decided": "owner, 2026-12-24 (T248, 30)"
+      },
+      "values": "attributes/view",
+      "links": [
+        "vision/sight-distance",
+        "vision/fog"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "Read from the sheet, but nothing uses it before there is a fog of war."
+      }
+    },
+    {
+      "id": "army-points",
+      "name": "Army points",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "What a unit takes of the army limit. Four Peasants use 1; heroes, summoned units, retinue and workers inside a mine use 0.",
+        "source": "program 0x528f80, 0x5299d0; Army.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/army-points",
+      "links": [
+        "match/army-points",
+        "match/army-limit"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Heroes and workers in a mine take none. Summoned units and retinue do not exist yet."
+      }
+    },
+    {
+      "id": "setup-points",
+      "name": "Set-up points",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The price of a unit when armies are bought before the match, from 1 to 20 on the sheets.",
+        "source": "manual pp. 10-11, 32",
+        "certainty": "manual"
+      },
+      "values": "attributes/setup-points",
+      "links": [
+        "match/starting-army",
+        "production/setup-points"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "build-time",
+      "name": "Build time",
+      "group": "Unit stats",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Seconds to train the unit, the same for every side; some races and hero abilities shorten it.",
+        "source": "program 0x407740; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/build-time",
+      "links": [
+        "production/unit-time"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "partial",
+        "note": "Seconds of the sheet; no hero abilities."
+      }
+    },
+    {
+      "id": "piercing-damage",
+      "name": "Piercing damage",
+      "group": "Damage types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "One of the five kinds of attack; each unit has one. The target's piercing armor reduces it. Used by Dwarf Crossbow, Ballista, Dark Archer. As a missile it does one eighth to units that resist missiles.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51d8a0",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/piercing-damage",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/piercing-armor",
+        "combat/missile-resistance"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "crushing-damage",
+      "name": "Crushing damage",
+      "group": "Damage types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "One of the five kinds of attack; each unit has one. The target's crushing armor reduces it. Used by Dwarven Smith, Giant, Ogre, Bone Catapult. As a missile it does one eighth to units that resist missiles.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51d8a0",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/crushing-damage",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/crushing-armor",
+        "combat/missile-resistance"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "slashing-damage",
+      "name": "Slashing damage",
+      "group": "Damage types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "One of the five kinds of attack; each unit has one. The target's slashing armor reduces it. Used by Dwarf Berserker, Knight, Griffon. As a missile it does one eighth to units that resist missiles.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51d8a0",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/slashing-damage",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/slashing-armor",
+        "combat/missile-resistance"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "fire-damage",
+      "name": "Fire damage",
+      "group": "Damage types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "One of the five kinds of attack; each unit has one. The target's fire armor reduces it. Used by RuneLord, Red Mage, Dragon, Phoenix. Fire and magic missiles do not count as weapons: units that resist missiles take them in full.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51d8a0",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/fire-damage",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/fire-armor",
+        "combat/missile-resistance"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "magic-damage",
+      "name": "Magic damage",
+      "group": "Damage types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "One of the five kinds of attack; each unit has one. The target's magic armor reduces it. Used by Druid, Banshee, Black Mage, Mystic. Fire and magic missiles do not count as weapons: units that resist missiles take them in full.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51d8a0",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/magic-damage",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/magic-armor",
+        "combat/missile-resistance"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "piercing-armor",
+      "name": "Piercing armor",
+      "group": "Armor types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Percent of piercing damage that gets through: 150% at 0, down to 20% at 8. 9 is immune. Below 9 at least 1 always gets through. Armor added by research, skills and spells stops at 8.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51c520",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/piercing-armor",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/piercing-damage",
+        "production/armor-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "crushing-armor",
+      "name": "Crushing armor",
+      "group": "Armor types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Percent of crushing damage that gets through: 150% at 0, down to 20% at 8. 9 is immune. Below 9 at least 1 always gets through. Armor added by research, skills and spells stops at 8.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51c520",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/crushing-armor",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/crushing-damage",
+        "production/armor-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "slashing-armor",
+      "name": "Slashing armor",
+      "group": "Armor types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Percent of slashing damage that gets through: 150% at 0, down to 20% at 8. 9 is immune. Below 9 at least 1 always gets through. Armor added by research, skills and spells stops at 8.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51c520",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/slashing-armor",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/slashing-damage",
+        "production/armor-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "fire-armor",
+      "name": "Fire armor",
+      "group": "Armor types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Percent of fire damage that gets through: 150% at 0, down to 20% at 8. 9 is immune. Below 9 at least 1 always gets through. Armor added by research, skills and spells stops at 8.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51c520",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/fire-armor",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/fire-damage",
+        "production/armor-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
+      "id": "magic-armor",
+      "name": "Magic armor",
+      "group": "Armor types",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Percent of magic damage that gets through: 150% at 0, down to 20% at 8. 9 is immune. Below 9 at least 1 always gets through. Armor added by research, skills and spells stops at 8.",
+        "source": "0x429aa0, table 0x61a784; .arm records (balance/units); 0x51c520",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/magic-armor",
+      "links": [
+        "combat/damage-and-armor",
+        "attributes/magic-damage",
+        "production/armor-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    }
+  ]
+}

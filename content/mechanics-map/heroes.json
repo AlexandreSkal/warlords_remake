@@ -17,7 +17,10 @@
         "certainty": "confirmed"
       },
       "links": [
-        "heroes/attributes",
+        "attributes/str",
+        "attributes/dex",
+        "attributes/int",
+        "attributes/cha",
         "heroes/hero-hits",
         "heroes/hero-damage",
         "heroes/morale-aura",
@@ -27,7 +30,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Fights with his sheet and leads his army; level 1 fixed. He converts (UWarEconomy)."
+        "note": "Skills, hits, Combat, damage and Speed come from his attributes (T266). Level 1 fixed."
       }
     },
     {
@@ -41,14 +44,14 @@
         "source": "0x434e10; 300 hits at Health 10 seen in play",
         "certainty": "confirmed"
       },
-      "values": "attributes/health-skill",
+      "values": "mechanics/hero-skills",
       "links": [
-        "heroes/skills"
+        "attributes/health-skill"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "From his Health (T266)."
       }
     },
     {
@@ -62,14 +65,14 @@
         "source": "0x434e10; 23 and 20 seen in play, both with an unexplained +1",
         "certainty": "confirmed"
       },
-      "values": "attributes/combat-skill",
+      "values": "mechanics/hero-skills",
       "links": [
         "combat/damage-and-armor"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "From his Strength and Combat (T266); no abilities yet."
       }
     },
     {
@@ -110,7 +113,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Health 10 fixed; only four rows of the table are known."
+        "note": "By the Health of the hero; only four rows of the table are known."
       }
     },
     {
@@ -135,180 +138,6 @@
       }
     },
     {
-      "id": "attributes",
-      "name": "Four attributes",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "same",
-      "wbc2": {
-        "rule": "Strength feeds Combat (twice), Health, Conversion and Training. Dexterity feeds Speed (twice), Health, Resistance and Morale. Intelligence feeds Magery (twice), Resistance, Training and Merchant. Charisma feeds Command (twice), Morale, Conversion and Merchant. Only Strength also adds damage by itself.",
-        "source": "0x543aa0, 0x434e10; reference card",
-        "certainty": "confirmed"
-      },
-      "values": "attributes/str",
-      "links": [
-        "heroes/skills"
-      ],
-      "firstPlayable": true,
-      "unreal": {
-        "state": "none",
-        "note": ""
-      }
-    },
-    {
-      "id": "skills",
-      "name": "Ten skills",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "same",
-      "wbc2": {
-        "rule": "Combat = 2 STR, Health = STR + DEX, Speed = 2 DEX, Resistance = DEX + INT, Magery = 2 INT, Command = 2 CHA, Morale = DEX + CHA, Conversion = STR + CHA, Training = STR + INT, Merchant = INT + CHA. Points bought, abilities and worn items add on top. A trained skill stops at 99.",
-        "source": "0x543aa0. The PDF manual is wrong for Command and Merchant; the reference card is right",
-        "certainty": "confirmed"
-      },
-      "links": [
-        "heroes/attributes"
-      ],
-      "firstPlayable": true,
-      "unreal": {
-        "state": "none",
-        "note": ""
-      }
-    },
-    {
-      "id": "combat-speed-skills",
-      "name": "Combat and Speed skills",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "same",
-      "wbc2": {
-        "rule": "They are the hero's own Combat and Speed, on the same scale as any unit, and give no direct bonus to the army. Speed counts for walking and for attack rate.",
-        "source": "0x434e10; Skills.cfg",
-        "certainty": "confirmed"
-      },
-      "values": "attributes/speed-skill",
-      "links": [
-        "combat/melee-hit",
-        "combat/attack-rate",
-        "control/move-speed"
-      ],
-      "firstPlayable": true,
-      "unreal": {
-        "state": "none",
-        "note": ""
-      }
-    },
-    {
-      "id": "command-skill",
-      "name": "Command skill",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "same",
-      "wbc2": {
-        "rule": "Its value is the command radius in cells, no limit for morale but at most 19 for spells and conversion. Half of it goes to the army limit, or Command minus 10 above 20. It also sets the retinue size and how long morale stays on units that walk away (half of it plus 1 s).",
-        "source": "0x51d070, 0x51d190, 0x527d60",
-        "certainty": "confirmed"
-      },
-      "values": "mechanics/morale-aura",
-      "links": [
-        "heroes/morale-aura",
-        "match/army-limit",
-        "heroes/retinue"
-      ],
-      "firstPlayable": true,
-      "unreal": {
-        "state": "none",
-        "note": ""
-      }
-    },
-    {
-      "id": "conversion-skill",
-      "name": "Conversion skill",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "same",
-      "wbc2": {
-        "rule": "Seconds for the hero to convert: 45 up to skill 6, 42 at 7, 33 at 10, 32 at 11, 22 at 20, 12 at 30. The Conversion research cuts a quarter. Generals gain 1 s per point above 10 while he lives, not his own time as the game text says.",
-        "source": "0x51a250, 0x406d70, table 0x619a40",
-        "certainty": "confirmed"
-      },
-      "values": "mechanics/conversion",
-      "links": [
-        "economy/hero-conversion",
-        "economy/general-conversion"
-      ],
-      "firstPlayable": true,
-      "unreal": {
-        "state": "none",
-        "note": "The printed 80 to 48 s for skills 1 to 5 are in the table but the program never uses them."
-      }
-    },
-    {
-      "id": "resistance-skill",
-      "name": "Resistance skill",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "later",
-      "wbc2": {
-        "rule": "While the hero lives each unit uses his Resistance if it is better than its own. It lowers the chance of fear, awe, terror and chaos by 5% a point and slows poison. It does not reduce magic damage; armor does.",
-        "source": "0x51d3b0, 0x512360",
-        "certainty": "confirmed"
-      },
-      "values": "attributes/resistance-skill",
-      "links": [
-        "combat/psychology",
-        "combat/poison"
-      ],
-      "firstPlayable": false,
-      "unreal": {
-        "state": "none",
-        "note": ""
-      }
-    },
-    {
-      "id": "training-skill",
-      "name": "Training skill",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "later",
-      "wbc2": {
-        "rule": "New units start with experience from skill 9 up: 1 at 9, 3 at 11, 12 at 20, 35 at 30, then 1 more a point. The hero's own experience after a battle changes by 5% a point: 100% at 6, 125% at 11. High skill also gives 1 to 7 extra ability points a level.",
-        "source": "tables 0x619268, 0x619de8, 0x619c58",
-        "certainty": "confirmed"
-      },
-      "values": "mechanics/training",
-      "links": [
-        "production/starting-experience",
-        "heroes/hero-experience"
-      ],
-      "firstPlayable": false,
-      "unreal": {
-        "state": "none",
-        "note": ""
-      }
-    },
-    {
-      "id": "merchant-skill",
-      "name": "Merchant skill",
-      "group": "Attributes and skills",
-      "origin": "wbc2",
-      "decision": "later",
-      "wbc2": {
-        "rule": "Price of units, buildings and research: 150% at 0, 100% at 10, 83% at 20, 74% at 30. A side without a hero pays 100%. A level 1 Dwarf has 10, so it changes nothing in the first match.",
-        "source": "0x407740, table 0x619f78",
-        "certainty": "confirmed"
-      },
-      "values": "mechanics/merchant",
-      "links": [
-        "economy/merchant-skill"
-      ],
-      "firstPlayable": false,
-      "unreal": {
-        "state": "none",
-        "note": ""
-      }
-    },
-    {
       "id": "morale-aura",
       "name": "Morale aura",
       "group": "Leading the army",
@@ -321,13 +150,13 @@
       },
       "values": "mechanics/morale-aura",
       "links": [
-        "heroes/command-skill",
+        "attributes/command-skill",
         "production/morale-research"
       ],
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Morale 9 and Command 10, in mechanics/morale-aura."
+        "note": "By the Morale and Command of the hero."
       }
     },
     {

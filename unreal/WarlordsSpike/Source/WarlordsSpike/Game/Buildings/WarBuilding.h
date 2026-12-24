@@ -68,6 +68,9 @@ protected:
 
 private:
 	friend class UWarBuildings;
+	const FWarBuildingType* Found() const;
+	mutable const FWarBuildingType* OwnSheet = nullptr; // of SheetOf, from the catalog
+	mutable FName SheetOf;
 	int32 NextRepeat = 0;
 	bool bToldFull = false;
 	bool bBlocks = false;

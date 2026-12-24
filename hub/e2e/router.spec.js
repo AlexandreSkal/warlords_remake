@@ -69,12 +69,7 @@ const newPages = [
   ['/world/neutral', 'Neutrals', false],
   ['/world/neutral/units/wolf', 'Wolf', false],
   ['/world/neutral/objects/mine', 'Neutral objects'],
-  ['/mechanics', 'Mechanics', false],
-  ['/mechanics/economy', 'Economy', false],
-  ['/mechanics/combat', 'Combat', false],
-  ['/mechanics/progression', 'Progression', false],
   ['/balance', 'Balance'],
-  ['/attributes', 'Attributes'],
   ['/production/playtests', 'Playtests', false],
   ['/production/playtests/skirmish', 'Playtests', false],
 ];

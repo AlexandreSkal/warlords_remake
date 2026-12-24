@@ -74,10 +74,10 @@ public:
 	// What the player does
 	/** A key of the game went down; false when it means nothing now. */
 	bool PressKey(const FKey& Key, bool bCtrl = false, bool bShift = false);
-	/** A round button. */
-	void Press(FName Button);
+	/** A round button; bQueue lets an order wait its turn. */
+	void Press(FName Button, bool bQueue = false);
 	/** A card of the open dialog; bRepeat makes a unit over and over, or ends that. */
-	void Pick(FName Card, bool bRepeat = false);
+	void Pick(FName Card, bool bRepeat = false, bool bQueue = false);
 	void CloseDialog();
 	/** The attitude of the selection. */
 	void SetStance(EWarStance Stance);
@@ -145,6 +145,16 @@ private:
 	void PaintBars(float Scale);
 	void PaintPlacing(float Scale);
 	void PaintRally(float Scale);
+	/** While Shift is held: the way of the selected units through all their orders. */
+	void PaintRoutes(float Scale);
+	/** A ring that closes where an order was just given. */
+	void PaintMarks(float Scale);
+	/** Points on the ground along the way from From to To as Unit would walk it. */
+	TArray<FVector> Way(const UWarUnit& Unit, const FVector& From, const FVector& To) const;
+	/** The rest of the way it is walking now, else Way. */
+	TArray<FVector> WayNow(const UWarUnit& Unit, const FVector& To) const;
+	/** Adds points between, so that a line lies on the ground. */
+	TArray<FVector> OnGround(const TArray<FVector>& Points) const;
 	/** A place in the world on the canvas; false behind the eye. */
 	bool OnCanvas(const FVector& At, FVector2D& Out) const;
 
@@ -179,6 +189,25 @@ private:
 	bool bShowFull = false;
 	double RefreshAt = 0.0;
 	double LookAt = 0.0;
+
+	struct FMark
+	{
+		EWarOrder Kind = EWarOrder::Move;
+		FVector Place = FVector::ZeroVector;
+		TWeakObjectPtr<UWarBody> Target;
+		double At = 0.0;
+	};
+	TArray<FMark> Marks;
+	/** What PaintRoutes shows, worked out again a few times a second. */
+	struct FTrail
+	{
+		TArray<FVector> Points;
+		TArray<FWarStop> Stops;
+	};
+	TArray<FTrail> Trails;
+	double TrailsAt = 0.0;
+	/** Ways between places, kept while Shift is held: a search for each is dear. */
+	TMap<TPair<FIntVector, FIntVector>, TArray<FVector>> Ways;
 
 	/** Heights of the ground under the corners of the grid around the building in hand. */
 	TArray<float> Heights;
