@@ -333,7 +333,7 @@ def slit(part, a, h, tall=.72, wide=.17):
 
 SLITS = [("tower-1", -32, 3.55), ("tower1", 32, 3.55), ("tower-1", -150, 3.55), ("tower1", 150, 3.55), ("porch", -19, 3.75), ("porch", 0, 3.85), ("porch", 19, 3.75), ("body", 155, 4.3), ("body", 180, 4.3), ("body", -155, 4.3)]
 # wall torches: part, angle, height
-TORCHES = [("porch", -62, 2.75), ("porch", 62, 2.75), ("tower-1", 2, 2.35), ("tower1", -2, 2.35), ("body", 148, 2.5), ("body", -148, 2.5)]
+TORCHES = [("body", 148, 2.5), ("body", -148, 2.5)]  # only behind the house (owner, 2026-12-23)
 
 
 def flame(q, c, size=1.0, twist=0):
@@ -353,15 +353,6 @@ def torch(part, a, h):
     q.box(tip + (0, 0, -.5), tip + (0, 0, .1), .085, row=4)
     q.lathe([(tip[2] + .02, .05), (tip[2] + .08, .12), (tip[2] + .26, .15)], tip, "iron", 6, disc=False); flame(q, tip + (0, 0, .16), 1.15)
     return q, tip + n * .30 + (0, 0, .50)
-
-
-def brazier(x, y, z):
-    """Fire basket on three legs."""
-    q = Quads()
-    for k in range(3): t = 2.1 * k; q.box((x + .30 * math.sin(t), y + .30 * math.cos(t), z), (x - .10 * math.sin(t), y - .10 * math.cos(t), z + .62), .045, uv="iron")
-    q.lathe([(z + .48, .12), (z + .55, .24), (z + .80, .31)], (x, y), "iron", 8, disc=False); q.lathe([(z + .74, .29), (z + .80, 0)], (x, y), "ember", 8)
-    flame(q, (x, y, z + .74), 1.75, x)
-    return q, np.array((x, y, z + 2.0))
 
 
 def barrel(x, y, z=0.0, turn=0):
@@ -454,9 +445,8 @@ def polar(a, r): return AXIS[0] + r * math.sin(math.radians(a)), AXIS[1] - r * m
 def details():
     """Everything that makes the house lived in: (kind, quads). Lights are in lights()."""
     out = [("slit", slit(*s)) for s in SLITS] + [("torch", torch(*t)[0]) for t in TORCHES]
-    out += [("brazier", brazier(*polar(a, 2.45), ROOF_Z)[0]) for a in BRAZIERS]
     out += [("chimney", chimney(*polar(128, 2.35), ROOF_Z)), ("hatch", hatch(*polar(-122, 2.35), ROOF_Z, math.radians(58)))]
-    out += [("store", crate(*polar(76, 2.55), ROOF_Z, .62, .3)), ("store", crate(*polar(94, 2.62), ROOF_Z, .5, 1.0)), ("store", barrel(*polar(-78, 2.7), ROOF_Z)), ("store", barrel(*polar(-92, 2.6), ROOF_Z))]
+    out += [("store", barrel(*polar(-78, 2.7), ROOF_Z)), ("store", barrel(*polar(-92, 2.6), ROOF_Z))]
     for s in (-1, 1):
         out += [("store", barrel(s * x, y)) for x, y in ((1.75, -6.0), (2.38, -5.85), (2.02, -6.6))]; out.append(("banner", banner(s * 3.75, -5.35, s * .30)))
     out.append(("store", crate(-6.0, -2.75, 0, .72, .5))); out.append(("store", crate(6.15, -2.7, 0, .62, -.3)))
@@ -469,12 +459,9 @@ def details():
     return out
 
 
-BRAZIERS = (34, -34, 180)
-
-
 def lights():
     """Places of the warm lights: name, position, strength (1 = a wall torch)."""
-    out = [("torch", torch(*t)[1], 1.0) for t in TORCHES] + [("brazier", brazier(*polar(a, 2.45), ROOF_Z)[1], 1.6) for a in BRAZIERS]
+    out = [("torch", torch(*t)[1], 1.0) for t in TORCHES]
     for s in (-1, 1): p = wall("body", s * WINDOW, 3.0); out.append(("window", p + normal("body", s * WINDOW, 3.0) * (1, 1, 0) * .7, .7))
     return out
 

@@ -11,7 +11,7 @@ scope: [art/models/dwarves/citadel/**, art/concepts/dwarves/citadel/**, content/
 validation: [manual]
 critics: []
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: true
 waiting_on: owner
 owner_action: Look at the light model, the two stages and the construction film in the Hub; approve or say what to change.
@@ -36,6 +36,16 @@ refazer os lados dos estágios e começar o 3D".
 - [ ] Owner approves.
 
 Not in this task: Unreal (step 8), work clips for dwarves.
+
+## Owner review 2 (2026-12-23): much better, fewer torches
+
+Take out the three fires on the roof and leave only the chimney, the barrels and
+the trapdoor; take out the two torches by the door and the two on the towers.
+Only the two at the back stay.
+
+Done: `model/light` v003 and `animation/construction` v005, in review. The two
+crates on the roof went too. 11,632 triangles, building mesh 31,162. Stages 1 and
+2 never had torches, so v002 stays.
 
 ## Owner review 1 (2026-12-23): changes
 

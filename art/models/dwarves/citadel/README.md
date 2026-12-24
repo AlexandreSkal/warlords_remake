@@ -23,12 +23,12 @@ PART=1/4 blender -b -P make_site.py -- film <pictures> <frames> <same dir>
 python3 verify.py
 ```
 
-| Model | v001 | v002 (limit 15,000) |
+| Model | v001 | now (limit 15,000) |
 |---|---|---|
-| Finished | 3,204 | 13,084 |
+| Finished | 3,204 | 11,632 |
 | Stage 1, with crane and stock | 3,532 | 4,368 |
 | Stage 2, with crane, scaffolding and stock | 11,700 | 13,262 |
-| Building mesh, all pieces | 23,456 | 32,614 (over the limit, see below) |
+| Building mesh, all pieces | 23,456 | 31,162 (over the limit, see below) |
 
 - Shape: the body is a wide cone, radius 5.4 m at the ground and 3.4 m under
   the ring (owner, 2026-12-23: the first one looked like a cylinder).

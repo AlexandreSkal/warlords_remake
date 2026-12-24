@@ -192,7 +192,7 @@ def tops():
 def life():
     """What the dwarves bring in when the walls stand: stores, fires, banners, light in the windows."""
     out = []; n = {}
-    when = {"rock": 0.012, "grass": .952, "slit": .80, "torch": .905, "brazier": .925, "chimney": .845, "hatch": .84, "store": .93, "banner": .945}
+    when = {"rock": 0.012, "grass": .952, "slit": .80, "torch": .905, "chimney": .845, "hatch": .84, "store": .93, "banner": .945}
     for kind, q in shape.details():
         i = n[kind] = n.get(kind, 0) + 1; out.append(Piece(q, when[kind] + (.0035 * i if kind not in ("grass", "rock") else 0), path=((0, 0, 0 if kind in ("grass", "rock") else .5),)))
     return out
