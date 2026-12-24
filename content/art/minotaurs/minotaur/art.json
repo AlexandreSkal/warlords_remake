@@ -144,5 +144,12 @@
       ],
       "title": "Testa de Bronze"
     }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T12:26:05.632Z",
+      "by": "owner",
+      "concept": null
+    }
   }
 }
