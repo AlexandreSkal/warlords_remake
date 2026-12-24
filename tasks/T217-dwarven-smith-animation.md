@@ -46,7 +46,9 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
   planting it longer made it slide 2.2 cm a frame), and in the Attack an arm may
   move 38 cm and turn 60 degrees a frame, because the blow falls in three frames.
   The ground check leaves out the apron, which sinks under him in Death.
-- Known limits: no clip for building work, no GetUp. Not in Unreal yet (step 9).
+- No clip for building work: asked, the owner said to follow WBC2 (2026-12-24), where
+  the unit disappears while it builds (manual, "Constructing a Building").
+- Known limits: no GetUp. Not in Unreal yet (step 9).
 - Step `animation` is left unmarked for the owner's approval.
 
 ## Review

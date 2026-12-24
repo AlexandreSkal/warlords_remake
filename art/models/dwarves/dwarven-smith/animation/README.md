@@ -31,7 +31,9 @@ python3 film.py <out dir> <renders>
   and end flat on the ground in his hands.
 - When he lies dead, the front of the apron sinks up to about 11 cm in the ground:
   he would float on it otherwise.
-- WBC2 has no sheet for building work, and there is no clip for it here. No GetUp
+- No clip for building work (owner, 2026-12-24: follow the original). WBC2 has no
+  sheet for it: the manual says the unit disappears while building, then reappears
+  and announces the job is done. No GetUp
   clip either: the Infantry and the Runner have one for the Unreal test keys.
 - The duration of a WBC2 frame was not found, so the timing is ours.
 - Each clip is a table of key poses in `make_clips.py`; change it there, not in the blend.
