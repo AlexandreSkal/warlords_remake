@@ -71,6 +71,7 @@ day/night, grid, elevation.
 - `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools; `skeletons/humanoid.json` is the skeleton every humanoid unit shares (T168).
 - `content/art/<race>/style.json`: the look of a race (body, colours, rules), shown on its Hub page; `art-cli.js style <race>` prints it with the approved units to attach (T159). `art/pipeline/styles/<race>.md`: runes, units and prompt, read before any concept prompt (T135). WBC2 reference sheets: `reverse-engineering/scripts/build_reference_sheets.py`.
 - `art/concepts/<race>/`: original modeling reference sheets named by unit ID; new units use `<race>/<unit-id>/vNNN/` (see `art/pipeline/`).
+- `art/concepts/dwarves/citadel/`: scale guide for buildings, seen by the game camera (T171), and the prompt of the Citadel options.
 - `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
