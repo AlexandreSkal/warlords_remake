@@ -55,6 +55,8 @@ and quarters: round, with metal, not human houses. Towers on the wall: another
 layout or none. More metal, more dwarven culture. The base has five levels and
 must grow as in WBC2.
 
+Levels 3 to 5 of this plan were changed in T245.
+
 Level plan (footprint fixed, WBC2 also keeps 8x8 in all five):
 
 | Level | New in WBC2 (BKD0-4) | Ours |

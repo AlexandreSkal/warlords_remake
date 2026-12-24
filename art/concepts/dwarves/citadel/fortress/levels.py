@@ -1,10 +1,13 @@
 """The five levels of the Dwarf Citadel on one plot: plain blocks (T236).
 
     blender -b --factory-startup -P levels.py -- <dwarf.glb> <out_dir> <level 1-5>
+    sheet.sh <dwarf.glb> <out_dir>    all five and the labelled sheet
 
 Metres, front -Y. Game camera a little farther out, to fit level 5. Every level keeps the pieces of
 the one before, at the same place, as in WBC2 (BKD0 to BKD4); nothing leaves the
-circle of 12.5 m, so the footprint never changes. All bodies are round, all caps
+circle of 12.5 m, so the footprint never changes. Each level has its own outline
+(T245): 3 grows wide and stays low, 4 grows tall under great domes, 5 adds the
+central tower. All bodies are round, all caps
 are iron: no gables, no battlements, no slate cones.
 """
 import math
@@ -14,7 +17,7 @@ import bpy
 from mathutils import Vector
 
 DWARF, OUT, LEVEL = sys.argv[-3], sys.argv[-2], int(sys.argv[-1])
-PITCH, HFOV, GROUND, HEIGHT = 38, 54, 50.0, 1.40
+PITCH, HFOV, GROUND, HEIGHT = 38, 54, 57.0, 1.40
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete()
 
@@ -108,8 +111,10 @@ box("dark", 0, -4.15, 0, 1.3, 0.5, 2.3)
 for s in (-1, 1):
     if LEVEL < 3:
         tower(s * 5.0, 3.6, 2.2, 5.6 if s < 0 else 4.9)
-    else:  # Level 3: the side towers grow wide and tall.
-        tower(s * 5.7, 3.9, 3.1, 7.0)
+    elif LEVEL == 3:  # Wide but low: the keep's roof and its posts stay on top.
+        tower(s * 6.2, 3.6, 3.3, 5.8, 0.65)
+    else:  # Level 4: the same two towers rise above the keep's roof.
+        tower(s * 6.2, 3.6, 3.4, 9.2, 0.95)
 # Round forge and round quarters: low stone drums under iron shells.
 FX, QX, WY = -6.6, 6.6, -1.5
 cone("rough", FX, WY, 0, 2.6, 2.4, 0.6)
@@ -123,8 +128,8 @@ cone("stone", QX, WY, 0.6, 2.25, 2.0, 1.5)
 dome(QX, WY, 2.1, 2.25, 0.62)
 cone("iron", QX + 0.3, WY + 0.3, 3.2, 0.3, 0.28, 0.9)
 box("dark", QX - 0.75, WY - 2.05, 0, 1.0, 0.5, 1.5, -0.35)
-# Ring wall: thick, leaning in, iron cap, iron straps; higher from level 3 and 5.
-H = {1: 2.1, 2: 2.1, 3: 2.9, 4: 2.9, 5: 3.5}[LEVEL]
+# Ring wall: thick, leaning in, iron cap, iron straps; higher at levels 4 and 5.
+H = {1: 2.1, 2: 2.1, 3: 2.1, 4: 3.3, 5: 3.9}[LEVEL]
 R, GAP, N = 11.3, 17, 40
 for i in range(N):
     a = math.radians(-90 + GAP + (360 - 2 * GAP) * (i + 0.5) / N)
@@ -135,12 +140,13 @@ for i in range(N):
     box("iron", x, y, H, w, 1.45, 0.22, a + math.pi / 2)
     if i % 4 == 0:
         o = box("band", x * 1.05, y * 1.05, 0, 0.4, 0.75, H + 0.45, a + math.pi / 2)
-# Gate: one squat round-backed block with a riveted hood, wider than high.
+# Gate: one squat round-backed block with a riveted hood; taller towers from level 4.
+GATE = 2.6 if LEVEL < 4 else 4.4
 for s in (-1, 1):
     cone("rough", s * 2.7, -11.0, 0, 1.75, 1.6, 0.9)
-    cone("stone", s * 2.7, -11.0, 0.9, 1.55, 1.3, 2.6)
+    cone("stone", s * 2.7, -11.0, 0.9, 1.55, 1.3, GATE)
     hoop(s * 2.7, -11.0, 1.9, 1.5, 0.11)
-    dome(s * 2.7, -11.0, 3.5, 1.42, 0.5)
+    dome(s * 2.7, -11.0, 0.9 + GATE, 1.42, 0.5 if LEVEL < 4 else 0.8)
     box("blue", s * 2.7, -12.55, 1.0, 1.0, 0.08, 2.0)
 bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=1.9, depth=2.2, location=(0, -11.0, 2.3), rotation=(math.pi / 2, 0, 0))
 put("iron")
@@ -156,9 +162,10 @@ beam("iron", (4.0, -6.6, 3.5), (2.2, -7.2, 4.1), 0.22, 0.22)
 box("stone", 2.3, -7.2, 0.9, 0.8, 0.7, 0.6, 0.3)
 
 # --- Level 2: four outer towers on the ring, tied to the keep by covered ways.
-BACK = 5.4 if LEVEL == 2 else 7.6
+BACK = 5.4 if LEVEL < 4 else 8.0
+FRONT = 4.6 if LEVEL < 4 else 6.2
 if LEVEL >= 2:
-    for a, r, h in ((-47, 1.75, 4.6), (-133, 1.75, 4.6), (31, 1.8, BACK), (149, 1.8, BACK)):
+    for a, r, h in ((-47, 1.75, FRONT), (-133, 1.75, FRONT), (31, 1.8, BACK), (149, 1.8, BACK)):
         c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
         x, y = (10.7 if a < 0 else 11.0) * c, (10.7 if a < 0 else 11.0) * s
         tower(x, y, r, h)
@@ -176,25 +183,29 @@ if LEVEL >= 2:
                 k = (t + 0.5) / 9
                 p = [u + (v - u) * k for u, v in zip(start, end)]
                 box("stone", p[0], p[1], 0, 1.0, 1.0, p[2], math.atan2(end[1] - start[1], end[0] - start[0]))
-# --- Level 3: back tower and a ring of iron posts round the keep's roof.
+# --- Level 3: back tower and a crown of iron posts round the keep's roof.
 if LEVEL >= 3:
-    tower(0, 9.0, 2.0, 7.6)
+    tower(0, 9.0, 2.0, 7.6 if LEVEL == 3 else 9.0)
 if LEVEL == 3:
     for i in range(8):
         a = i * math.pi / 4 + 0.39
-        cone("iron", 2.5 * math.cos(a), KY + 2.5 * math.sin(a), 8.2, 0.14, 0.12, 1.5, 10)
-    hoop(0, KY, 9.7, 2.5, 0.12, "iron")
-# --- Level 4: a great dome covers the keep.
+        x, y = 3.3 * math.cos(a), KY + 3.3 * math.sin(a)
+        cone("iron", x, y, 7.9, 0.24, 0.17, 2.3, 10)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.36, location=(x, y, 10.4))
+        put("iron")
+    hoop(0, KY, 9.7, 3.3, 0.13, "iron")
+# --- Level 4: a great dome covers the whole roof of the keep.
 if LEVEL == 4:
-    cone("stone", 0, KY, 8.2, 2.9, 2.75, 1.1)
-    dome(0, KY, 9.3, 2.95, 0.75, 12)
-# --- Level 5: the dome is lifted on a second drum, with an iron spire.
+    cone("stone", 0, KY, 7.5, 4.3, 4.1, 1.3)
+    dome(0, KY, 8.8, 4.2, 0.8, 16)
+# --- Level 5: the dome is lifted on a tall second drum, with an iron spire.
 if LEVEL == 5:
-    cone("stone", 0, KY, 8.2, 2.9, 2.25, 3.6)
-    hoop(0, KY, 9.8, 2.62, 0.14)
-    dome(0, KY, 11.8, 2.5, 0.9, 12)
-    cone("iron", 0, KY, 13.9, 0.4, 0.1, 2.6, 12)
-    cone("iron", 0, KY, 14.8, 0.45, 0.45, 0.25, 12)
+    cone("stone", 0, KY, 7.5, 3.9, 2.9, 6.3)
+    hoop(0, KY, 9.8, 3.55, 0.16)
+    hoop(0, KY, 11.9, 3.22, 0.16)
+    dome(0, KY, 13.8, 3.2, 0.9, 16)
+    cone("iron", 0, KY, 16.5, 0.5, 0.12, 3.2, 12)
+    cone("iron", 0, KY, 17.6, 0.55, 0.55, 0.3, 12)
 
 bpy.ops.mesh.primitive_plane_add(size=300)
 put("ground")
@@ -242,7 +253,7 @@ except TypeError:
 s.view_settings.view_transform = "Standard"
 p = math.radians(PITCH)
 dist = GROUND / 2 / math.tan(math.radians(HFOV / 2))
-target = Vector((0, -0.6, 3.6))
+target = Vector((0, -0.6, 5.0))
 co.location = target + Vector((0, -dist * math.cos(p), dist * math.sin(p)))
 co.rotation_euler = (target - co.location).to_track_quat("-Z", "Y").to_euler()
 s.render.filepath = f"{OUT}/level-{LEVEL}.png"
