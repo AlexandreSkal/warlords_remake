@@ -1088,6 +1088,369 @@
           "code": "VB01"
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:17:59.615Z",
+          "author": "claude",
+          "note": "Walk after WBC2: crossbow at the hip in one hand, left arm swings. 77 cm/s, for when he is slowed (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 589413,
+              "sha256": "96e1fa6084211853e3c726714f1aa0f07287a3f88b5790d7d7726b258a26766a"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 507092,
+              "sha256": "5e2f505141453cf7fe1dc4acccd5e8606e8e9332c5d55a26605eb7f1cae4ff12"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1241812,
+              "sha256": "ca6258e990536c4d792d1d8fa82c66598c73b6ad48170fce4032ad5175b3c0fd"
+            },
+            {
+              "name": "A_DwarfCrossbow_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205228,
+              "sha256": "f37e4557cc7382ad1f4753fed2658f11eba6d207c02bdeed39fda4e7daa68cf9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script, motion capture",
+            "references": [
+              "100STYLE Heavyset_FW",
+              "100STYLE SwingShoulders_FW"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:17:59.818Z",
+          "author": "claude",
+          "note": "Run at his balance speed, 200 cm/s, crossbow at the hip. Same captured motion as the Dwarf Infantry, head level (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558411,
+              "sha256": "5052367f9280bb59140600a2668cce6480e1db68b2242dedc046cf6b600b3079"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 535741,
+              "sha256": "891d38d90ca195ab516a62ea9b2ebf5c19c85ca35f705f394b099348ff045c4f"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1238636,
+              "sha256": "ad9073967c4dec32f895ccd2eb8c7ebd9567dd79eb951d2d618fb3b5c6a94539"
+            },
+            {
+              "name": "A_DwarfCrossbow_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "3451516bd6d6911d8edf58cc7e6caf5aa512f587ea9ad64dabfbc99176407663"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script, motion capture",
+            "references": [
+              "100STYLE Angry_FR",
+              "100STYLE SwingShoulders_FR"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.017Z",
+          "author": "claude",
+          "note": "Standing and breathing, crossbow hanging in the right hand as in WBC2; 56-frame loop (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 481225,
+              "sha256": "8766a98e983ecdfabaea1cbbf90719b87785c6b36ba59afaabc8e94820f1253a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 198221,
+              "sha256": "a6ae9c823a1acd28cfe83f1475e96836462a0300388940466d4a85b51d018d90"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1249200,
+              "sha256": "8ccec870e6f2084d55ca2c54618073455099d345a7affca740b216aa0c1d5f83"
+            },
+            {
+              "name": "A_DwarfCrossbow_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 255084,
+              "sha256": "2c7bada635039ed43523badeb6f9efdc246c9e0146950bcc997a3e6c6dfd62a6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.240Z",
+          "author": "claude",
+          "note": "Swings the crossbow up, aims with both hands, shoots on frame 17 of 42, kick, lowers it with a loading gesture (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 535032,
+              "sha256": "7e5cc855bf7dbcb7028b1a0c9b7b564e7db9c14e4d469663b5afba4a159982b2"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 573805,
+              "sha256": "a444b6f23a94abe5def49814d63ce842161c2c46f412f902f77c460b8bf29574"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1187791,
+              "sha256": "119d8d272b0cc983c5d622882b49feeae8810e2c9af88c0a13c79bf62f231d43"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1246572,
+              "sha256": "59e9e2b982a0d60bdecb5ee0246e337dffced045aa069b6b0233c142faf3ac78"
+            },
+            {
+              "name": "A_DwarfCrossbow_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 229036,
+              "sha256": "5a067313f6e0059e08e89de18dd38c976bcf82608e410baa85279b0cfdd02671"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/idle-inspect": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.514Z",
+          "author": "claude",
+          "note": "Now and then he sights into the air and looks the crossbow over, after WBC2 sheet a (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleInspect-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 497344,
+              "sha256": "04542cb23723e8f2ae10ac95a16a97e854acd639f675c6e4d4e2e0e7d06bf6c6"
+            },
+            {
+              "name": "IdleInspect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 483125,
+              "sha256": "a1345f3b25f1f836c0c044fd52f339f76794794d9ed88fbd7ed48fe49cbb458d"
+            },
+            {
+              "name": "IdleInspect-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 959293,
+              "sha256": "4e68560eebc3a85f39a77c58eb31fae371a50d554b6e2393a73a18fc9b5f4a11"
+            },
+            {
+              "name": "IdleInspect.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1254376,
+              "sha256": "236e351f30cb50d51550e096c8044842d863bcc8077b522ab01fc1531cc7d4c1"
+            },
+            {
+              "name": "A_DwarfCrossbow_IdleInspect.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272188,
+              "sha256": "53bf082bb6e5f1fa0456a38025335b989bd6398c00d8daab772b6efc76924a5b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:18:00.763Z",
+          "author": "claude",
+          "note": "Struck, arms fly up, knees, falls on his face; the crossbow stays in his hand (T215)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 352136,
+              "sha256": "bd3b8d912aca648d65d5f4b7cc77c39f8734345c61097fbd33bfa2067065b65b"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 606347,
+              "sha256": "5dba43d29124195eaac7a28ea544e7c2472fd9f3f2b02dfb62f8833407f65b81"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1013392,
+              "sha256": "e45c96c2daec8bcbd3f349f77d1031e244ee3955a02f97a8979303bda1ca2e72"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1246992,
+              "sha256": "68519c01097b125f918b008596b10a0338f0f330932dfd4096062db1c56cc7e2"
+            },
+            {
+              "name": "A_DwarfCrossbow_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 222604,
+              "sha256": "fc26deb18e9a0cb2698531e91e72dbc2f17aa876ed90b28340be8cbb01eae63d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
     }
   },
   "steps": {
