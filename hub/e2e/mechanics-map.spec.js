@@ -46,7 +46,7 @@ test('the map groups every mechanic by segment, with decision and state in words
   await expect(choose(page, 'Dry mine, Changed, partly in Unreal')).toBeVisible();
   await expect(choose(page, 'Surrender, Not used, not in Unreal')).toContainText('Not used');
   await expect(segments(page).getByRole('button', { name: /Economy/ })).toContainText('1 done · 1 partial · 1 none');
-  await expect(segments(page).getByRole('button', { name: /Economy/ })).toContainText('1 open question');
+  await expect(segments(page).getByRole('button', { name: /Economy/ })).toContainText('1 open');
   await expect(segments(page).getByText('Not written yet: construction')).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
   const frame = await canvas(page).boundingBox();

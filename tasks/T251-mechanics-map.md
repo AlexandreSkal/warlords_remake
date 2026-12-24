@@ -1,7 +1,7 @@
 ---
 id: T251
 title: Canvas of all mechanics in the Hub
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T251-mechanics-map
@@ -34,9 +34,22 @@ mechanic by segment, so that he sees which are WBC2's, changed, our own or unuse
 
 ## Acceptance checks
 
-- [ ] Unit and browser tests fail before and pass after.
-- [ ] Looked at on wide and narrow screens with the real files.
+- [x] Unit and browser tests fail before and pass after.
+- [ ] Looked at on wide and narrow screens with the real files (6 of 12 existed; repeat when all do).
 
 ## Implementer report
+
+- Page `/game/mechanics` (Game > Mechanics map), data `GET /api/mechanics-map`,
+  checks in `hub/server/schema/mechanics-map.js`, used by `schema/cli.js`
+  (one file or the whole folder) and `/api/validate`.
+- The drag and zoom of the Genealogy moved to `hub/public/components/canvas.js`,
+  shared by both; it gained two-finger zoom. Its own tests pass unchanged.
+- Tests failed first, then: `npm test` 271 passed, `npm run test:e2e` 203 passed.
+- Seen at 1600 and 390 px with the six segments T250 had written (107
+  mechanics, no validation errors) and with 198 generated cards in 12 segments.
+- Stricter than the README says in words: `same`, `changed` and `unused` need a
+  `wbc2` rule. A link to a segment without a file is a warning, not an error.
+- Left out: editing and comments on the page, and the Hub's global search.
+- `critic-ui` was not run by the implementer.
 
 ## Review

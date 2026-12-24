@@ -466,7 +466,9 @@ span.flow-cover { background: var(--backdrop); }
 .run-done { border-color: #9fe0a8; color: #9fe0a8; }
 
 /* T251: mechanics map. The canvas itself is the one of the genealogy. */
-main:has(.map-wrap) { max-width: none; padding-block: 1.2rem; }
+main:has(.map-wrap) { max-width: none; padding-block: 1rem; }
+main:has(.map-wrap) .breadcrumb { margin: 0 0 .3rem; }
+main:has(.map-wrap) h1 { font-size: 1.8rem; }
 .map-same { --map: #8fc7ff; }
 .map-changed { --map: #d0adff; }
 .map-own { --map: #9fe0a8; }
@@ -483,12 +485,19 @@ main:has(.map-wrap) { max-width: none; padding-block: 1.2rem; }
 .map-bar { display: flex; height: .4rem; border-radius: .2rem; overflow: hidden; background: #3a3f55; }
 .map-bar-done { background: #f2f2f2; }
 .map-bar-partial { background: #8a93b5; }
-.map-filters, .map-filters > div { display: flex; flex-wrap: wrap; gap: .35rem; }
-.map-filters { gap: .35rem 1.2rem; margin-block: .6rem; }
+.map-dot { display: inline-block; width: .8em; height: .8em; vertical-align: -.05em; border: 2px solid currentColor; border-radius: 50%; }
+.map-dot-done { background: currentColor; }
+.map-dot-partial { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.map-bars, .map-filters > div, .map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.map-bars { gap: .4rem 1.2rem; margin-block: .6rem; }
+.map-filters { display: contents; }
+.map-tools { flex: 1; gap: .5rem; }
+.map-tools input { flex: 1 1 10rem; max-width: 18rem; padding: .35rem .55rem; }
+.map-tools [hidden] { display: none; }
 .map-chip { padding: .25rem .7rem; font-size: .9rem; border-radius: 1rem; background: transparent; color: var(--map, var(--text)); border-color: currentColor; }
 .map-chip[aria-pressed='true'] { background: var(--map, var(--text)); border-color: var(--map, var(--text)); color: var(--button-text); }
 .map-wrap { position: relative; }
-.map-wrap .tree-view { height: calc(100dvh - 25rem); }
+.map-wrap .tree-view { height: calc(100dvh - 26.5rem); }
 .map-nothing { position: absolute; inset: 2rem 0 auto; text-align: center; pointer-events: none; }
 .map-segment { position: absolute; border: 1px solid #4a5170; border-radius: .7rem; background: #141829cc; }
 .map-segment h2 { display: flex; align-items: center; margin: 0 1rem; font-size: clamp(1.4rem, calc(1.05rem / var(--scale, 1)), 2.8rem); white-space: nowrap; overflow: hidden; }
@@ -504,9 +513,11 @@ main:has(.map-wrap) { max-width: none; padding-block: 1.2rem; }
 .map-state-none { color: var(--muted); }
 .map-far .map-card { grid-template-rows: minmax(0, 1fr); align-content: center; padding: .2rem .5rem; }
 .map-far .map-card small { display: none; }
-.map-far .map-card strong { grid-area: 1 / 1; align-self: center; font-size: 1.45rem; line-height: 1.1; -webkit-line-clamp: 3; padding-inline-end: 1.6rem; overflow-wrap: anywhere; }
+.map-far .map-card strong { grid-area: 1 / 1; align-self: center; font-size: 1.3rem; line-height: 1.1; -webkit-line-clamp: 3; padding-inline-end: 1.6rem; overflow-wrap: anywhere; }
 .map-far .map-foot { grid-area: 1 / 1; justify-self: end; flex-direction: column; font-size: 0; }
-.map-far .map-foot .map-sign { font-size: 1.6rem; }
+.map-far .map-foot { align-items: center; align-self: stretch; }
+.map-far .map-foot .map-sign { font-size: 2.1rem; line-height: 1.1; }
+.map-far .map-foot .map-dot { width: 1.5rem; height: 1.5rem; border-width: 4px; }
 .tree-focus .map-card:not(.tree-lit) { opacity: .3; }
 .map-lines { pointer-events: none; }
 .map-details { position: absolute; inset: .6rem .6rem auto auto; width: 30rem; max-height: calc(100% - 1.2rem); margin: 0; overflow: auto; box-shadow: 0 0 1.5rem #000; }
@@ -528,7 +539,10 @@ main:has(.map-wrap) { max-width: none; padding-block: 1.2rem; }
   .map-jumps, .map-filters > div { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .map-jumps > *, .map-filters > div > * { flex: none; }
   .map-jump { width: 13rem; }
-  .map-filters { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .map-bars, .map-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .map-details { scroll-margin-top: 4rem; }
-  .tree-tools input[type='search'] { flex: 1 1 100%; }
+  .map-tools input { flex: 1 1 100%; max-width: none; }
+  .map-tools { gap: .4rem; }
+  .map-tools .muted { font-size: .85rem; }
+  .map-tools button { min-width: 2.75rem; padding-inline: .6rem; }
 }

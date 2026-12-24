@@ -14,9 +14,9 @@ const decisions = {
   unused: { sign: '✕', label: 'Not used', none: 'We do not want it.' },
 };
 const states = {
-  done: { sign: '●', label: 'In Unreal' },
-  partial: { sign: '◐', label: 'Partly in Unreal' },
-  none: { sign: '○', label: 'Not in Unreal' },
+  done: { label: 'In Unreal' },
+  partial: { label: 'Partly in Unreal' },
+  none: { label: 'Not in Unreal' },
 };
 const origins = { wbc2: 'WBC2', aoe2: 'Age of Empires II', own: 'Ours' };
 const certainties = { confirmed: 'Confirmed in the program or its data', observed: 'Seen in play', manual: 'From the manual', guess: 'A guess' };
@@ -31,6 +31,8 @@ let focused; // ref of the card Tab stops at
 let ui;
 
 const sign = text => el('span', { class: 'map-sign', 'aria-hidden': 'true' }, text);
+// A full, half or empty circle. Fonts draw the half one too small.
+const dot = state => el('span', { class: 'map-dot map-dot-' + state, 'aria-hidden': 'true' });
 const lowerFirst = text => text[0].toLowerCase() + text.slice(1);
 const plural = (count, word) => count + ' ' + word + (count === 1 ? '' : 's');
 const everything = () => map.segments.flatMap(segment => segment.mechanics.map(mechanic => ({ ref: refOf(segment, mechanic), segment, mechanic })));
@@ -59,7 +61,7 @@ function mapCard(ref, mechanic, place) {
     style: `left:${place.x}px;top:${place.y}px;width:${card.width}px;height:${card.height}px`, click: () => select(ref) },
   el('small', {}, mechanic.group ?? ''), el('strong', {}, mechanic.name),
   el('span', { class: 'map-foot' }, el('span', { class: 'map-decision' }, sign(decision.sign), ' ' + decision.label),
-    el('span', { class: 'map-state-' + mechanic.unreal.state, title: state.label }, sign(state.sign), ' ' + mechanic.unreal.state)));
+    el('span', { class: 'map-state-' + mechanic.unreal.state, title: state.label }, dot(mechanic.unreal.state), ' ' + mechanic.unreal.state)));
 }
 
 function draw() {
@@ -104,7 +106,7 @@ function mark() {
     const [ax, ay] = dx ? [dx, 0] : [0, dy];
     const edge = (place, way) => [place.x + card.width / 2 * (1 + ax * way), place.y + card.height / 2 * (1 + ay * way)];
     const [[x1, y1], [x2, y2]] = [edge(from, 1), edge(to, -1)];
-    const bend = Math.max(30, Math.hypot(x2 - x1, y2 - y1) / 3);
+    const bend = Math.hypot(x2 - x1, y2 - y1) / 3;
     return svg('path', { class: 'tree-line tree-lit',
       d: `M${x1} ${y1} C${x1 + ax * bend} ${y1 + ay * bend} ${x2 - ax * bend} ${y2 - ay * bend} ${x2} ${y2}` });
   }));
@@ -161,7 +163,7 @@ function drawDetails() {
     el('div', { class: 'section-heading' }, el('h2', {}, mechanic.name),
       button('Close', () => { select(null); cardNode(focused)?.focus({ preventScroll: true }); }, { class: 'quiet' })),
     el('p', { class: 'map-badges' }, el('span', { class: 'status-badge map-badge map-' + mechanic.decision }, sign(decision.sign), ' ' + decision.label),
-      ' ', el('span', { class: 'status-badge map-badge' }, sign(states[unreal.state].sign), ' ' + states[unreal.state].label),
+      ' ', el('span', { class: 'status-badge map-badge' }, dot(unreal.state), ' ' + states[unreal.state].label),
       mechanic.firstPlayable === true ? [' ', el('span', { class: 'status-badge map-badge' }, 'First match')] : null),
     el('p', { class: 'muted' }, [segment.name, mechanic.group, 'from ' + (origins[mechanic.origin] ?? 'an unknown origin')].filter(Boolean).join(' · ')),
     question ? el('section', { class: 'map-question', 'aria-label': 'Open question' }, el('h3', {}, 'Open question'), el('p', {}, question.text),
@@ -194,14 +196,14 @@ function showSegment(id) {
 function segmentButton(segment) {
   const { total, done, partial, none, open } = countStates(segment.mechanics);
   const part = (state, count) => el('i', { class: 'map-bar-' + state, style: 'flex-grow:' + count });
-  return button([el('strong', {}, segment.name), ' ', open ? el('span', { class: 'map-open' }, sign('?'), ' ' + plural(open, 'open question')) : '',
+  return button([el('strong', {}, segment.name), ' ', open ? el('span', { class: 'map-open' }, sign('?'), ' ' + open + ' open') : '',
     el('span', { class: 'map-bar', 'aria-hidden': 'true' }, total ? [part('done', done), part('partial', partial), part('none', none)] : null),
     ' ', el('small', {}, `${done} done · ${partial} partial · ${none} none`)], () => showSegment(segment.id), { class: 'map-jump', title: segment.summary });
 }
 
 // A pressed chip shows its kind; more chips of one kind add to it.
 function chip(kind, value, { sign: mark, label }, count) {
-  const node = button([mark ? sign(mark) : null, ' ' + label + ' ', el('b', {}, String(count))], () =>
+  const node = button([mark ? sign(mark) : dot(value), ' ' + label + ' ', el('b', {}, String(count))], () =>
     setFilter({ [kind]: filter[kind].includes(value) ? filter[kind].filter(entry => entry !== value) : [...filter[kind], value] }),
   { class: 'map-chip' + (kind === 'decisions' ? ' map-' + value : '') });
   ui.chips.push([node, () => filter[kind].includes(value)]);
@@ -271,12 +273,12 @@ export default async function render() {
   main.append(...[problemList(),
     el('nav', { class: 'map-jumps', 'aria-label': 'Segments' }, map.segments.map(segmentButton),
       map.missing.length ? el('p', { class: 'muted' }, 'Not written yet: ' + map.missing.join(', ')) : null),
-    el('div', { class: 'map-filters', role: 'group', 'aria-label': 'Filters' },
+    el('div', { class: 'map-bars' }, el('div', { class: 'map-filters', role: 'group', 'aria-label': 'Filters' },
       el('div', {}, counted(decisions, mechanic => mechanic.decision).map(([value, look, count]) => chip('decisions', value, look, count))),
       el('div', {}, counted(states, mechanic => mechanic.unreal.state).map(([value, look, count]) => chip('states', value, look, count)), first)),
-    el('div', { class: 'actions tree-tools' }, ui.search, ui.count, ui.clear,
+      el('div', { class: 'map-tools' }, ui.search, ui.count, ui.clear,
       button('Fit', fit, { class: 'quiet' }), button('−', () => board.zoom(1 / 1.25), { class: 'quiet', 'aria-label': 'Zoom out' }),
-      button('+', () => board.zoom(1.25), { class: 'quiet', 'aria-label': 'Zoom in' })),
+      button('+', () => board.zoom(1.25), { class: 'quiet', 'aria-label': 'Zoom in' }))),
     el('div', { class: 'map-wrap' }, board.view, ui.nothing, ui.details)].filter(Boolean));
   const wanted = selected;
   draw();
