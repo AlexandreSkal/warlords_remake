@@ -395,3 +395,17 @@ a unit (also after `setup_dwarf_infantry.py` and `lock_dwarf_root.py`).
 - HighResShot frames taken in a row look grainy in both ways (no TSR history).
 - A new worktree with a copied `Intermediate` builds the old worktree's
   sources: delete `Intermediate/Build` first.
+
+## Zoom without flicker (T163, 2026-12-23)
+
+- In a frame the engine ticks up to `TG_PostPhysics`, then takes the camera's
+  place, then ticks `TG_PostUpdateWork`. Anything that places the camera must
+  tick before that, or the frame shows the place somebody else gave it: the
+  sample pawn's `Zoom Modifier` throws the camera away at every wheel step.
+- Motion blur is off (`r.DefaultFeature.MotionBlur`): the zoom moves in steps,
+  so the view blurred and sharpened at each one.
+- In a test world, raise `GFrameCounter` before each `World->Tick`; components
+  tick once per engine frame. A controller without a local player updates its
+  camera only with `bUseClientSideCameraUpdates = false`.
+- Checks: `LOOK_CHECK=film_zoom.py scripts/capture_look.sh <dir>`, then
+  `python3 scripts/zoom_flicker.py <dir>`.

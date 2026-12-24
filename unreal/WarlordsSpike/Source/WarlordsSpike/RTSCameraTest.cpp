@@ -1,3 +1,11 @@
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Engine/Engine.h"
+#include "Engine/World.h"
+#include "GameFramework/DefaultPawn.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/WorldSettings.h"
+#include "RTSCameraComponent.h"
 #include "Misc/AutomationTest.h"
 #include "RTSCameraMath.h"
 
@@ -34,6 +42,52 @@ bool FRTSCameraMathTest::RunTest(const FString&)
 		const FVector Back = Camera + FRotator(-38.f, Turn, 0.f).Vector() * 2000.f;
 		TestTrue(TEXT("looks at the focus"), Back.Equals(Focus, 0.5f));
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSCameraFrameTest, "Warlords.RTSCamera.SameFrame",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRTSCameraFrameTest::RunTest(const FString&)
+{
+	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
+	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
+	World->InitializeActorsForPlay(FURL());
+	World->BeginPlay();
+	World->GetWorldSettings()->NotifyBeginPlay(); // a world without a game mode does not start its actors
+
+	APawn* Pawn = World->SpawnActor<ADefaultPawn>();
+	UCameraComponent* Camera = NewObject<UCameraComponent>(Pawn);
+	Camera->SetupAttachment(Pawn->GetRootComponent());
+	Camera->OrthoWidth = 3000.f;
+	Camera->RegisterComponent();
+	NewObject<URTSCameraComponent>(Pawn)->RegisterComponent();
+	APlayerController* Player = World->SpawnActor<APlayerController>();
+	Player->Possess(Pawn);
+	Player->PlayerCameraManager->bUseClientSideCameraUpdates = false; // there is no local player here
+	const auto Seen = [&]
+	{
+		++GFrameCounter; // components tick once per engine frame
+		World->Tick(LEVELTICK_All, 0.03f);
+		return Player->PlayerCameraManager->GetCameraLocation();
+	};
+	for (int32 i = 0; i < 100; ++i)
+	{
+		Seen();
+	}
+	const FVector Before = Seen();
+	TestTrue(TEXT("looks from a distance"), Before.Size() > 1000.0);
+
+	// What the zoom of the Strategy sample's pawn does at every wheel step.
+	Camera->SetOrthoWidth(3450.f);
+	Camera->SetRelativeLocation(FVector(6265, -6265, 10570));
+	const FVector After = Seen();
+	TestTrue(FString::Printf(TEXT("no frame from elsewhere: moved %.0f cm"), FVector::Dist(Before, After)), FVector::Dist(Before, After) < 500.0);
+	TestTrue(TEXT("the zoom shows in the same frame"), After.Size() > Before.Size() + 1.0);
+
+	World->EndPlay(EEndPlayReason::Quit);
+	GEngine->DestroyWorldContext(World);
+	World->DestroyWorld(false);
 	return true;
 }
 
