@@ -1,7 +1,7 @@
 ---
 id: T163
 title: No flicker while the camera zooms
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T163-zoom-flicker
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Zoom in and out in L_TerrainLook and say if it still flickers.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
