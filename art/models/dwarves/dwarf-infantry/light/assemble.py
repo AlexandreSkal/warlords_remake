@@ -1,11 +1,11 @@
-"""Join the light body, hat, axe and shield in one mesh with one texture and the shared skeleton (T168).
+"""Join the light body, axe and shield in one mesh with one texture and the shared skeleton (T168).
 
-blender -b -P assemble.py -- <dir with body-closed.blend, *-light.glb> <out dir> [bare]
+blender -b -P assemble.py -- <dir with body-closed.blend, *-light.glb> <out dir> [hat]
 
-With `bare` he wears no hat and keeps his whole head (T192).
+He wears no hat (owner, T197); with `hat` the old sheepskin hat comes back.
 
-Dwarf in metres, facing -Y, T-pose. The gear is fixed in the mesh: hat on
-head, axe on hand_r, shield on lowerarm_l. There are no finger bones, so both
+Dwarf in metres, facing -Y, T-pose. The gear is fixed in the mesh: axe on
+hand_r, shield on lowerarm_l. There are no finger bones, so both
 hands are closed here. Writes dwarf-infantry-t1.blend.
 """
 import json, math, os, sys
@@ -22,7 +22,7 @@ from humanoid_rig import build_armature, BONES
 
 HEIGHT = 1.40                      # without the hat; provisional (T145)
 AXE, SHIELD, HAT = .50, .62, .244  # parts of the height
-BARE = 'bare' in sys.argv
+BARE = 'hat' not in sys.argv[sys.argv.index('--') + 3:]
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'body-closed.blend'))
 body = next(o for o in bpy.data.objects if o.type == 'MESH')
 P = np.array([body.matrix_world @ v.co for v in body.data.vertices]); K = HEIGHT / np.ptp(P[:, 2]); Z0 = P[:, 2].min()
