@@ -317,8 +317,8 @@
         "note": "Cells became centimetres from edge to edge; melee reaches 80 cm. Sight does not count until there is a fog of war."
       },
       "question": {
-        "text": "The Tower and the Crossbow seem to reach too far (owner, 2026-12-24). Their values are those of WBC2: Tower 12, Crossbow 10. What differs is the view: WBC2 shows 32 cells across a 1024-pixel screen and ours 17.5 at the starting zoom (35 m), so a Crossbow covers 63% of the width instead of 34%, a Tower 74% instead of 41%. How far should they shoot?",
-        "recommendation": "Keep the values and make a cell of range 1.4 m instead of 2 m for everything that shoots: Crossbow 15.4 m instead of 22, Tower 18.2 m instead of 26. One number, and who outranges whom stays the same."
+        "text": "Tower, Crossbow and above all the Ballista reach too far (owner, 2026-12-24): a Ballista strikes from 30 m and the view starts 35 m wide. The values are those of WBC2. In Age of Empires II and IV a bolt thrower does not outrange a tower. Study: content/knowledge/attack-range.md (T270). Which of the three changes?",
+        "recommendation": "All three. 1: a cell of range is 1.4 m instead of 2 m for all who shoot. 2: Ballista 14 to 11, just under the Tower; Catapult and Mortar still outrange it. 3: nobody shoots at what his side does not see, even before the fog is drawn. Damage of the Tower stays."
       }
     },
     {
