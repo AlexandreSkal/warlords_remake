@@ -154,8 +154,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "The rule is done; the dotted line and the right click are the HUD."
+        "state": "done",
+        "note": "A right click, or X and a click, on the ground or the minimap. A plain line and a flag show while the building is selected, not only with Shift or Alt."
       }
     },
     {

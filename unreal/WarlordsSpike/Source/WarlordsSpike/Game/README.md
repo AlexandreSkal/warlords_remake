@@ -13,6 +13,9 @@ The rules of a match. The server decides; clients see what is replicated.
   each other's public functions; they do not reach inside.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
+  `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
+  keys and buttons into orders, `SWarScreen` draws. Look at it with
+  `unreal/scripts/check_hud.sh <folder>`: true clicks and keys, and pictures.
 
 Commands (`FWarCommand`): Subject is the building unless said otherwise.
 

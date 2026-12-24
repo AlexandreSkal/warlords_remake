@@ -196,10 +196,14 @@ namespace WarHudDemo
 			{
 				World->GetSubsystem<UWarMatch>()->SpawnUnit(TEXT("dwarf-infantry"), 1 + Index % 2, Now->Player()->GetPawn()->GetActorLocation() + FVector(Index % 20 * 130.f - 1300.f, Index / 20 * 130.f - 1300.f, 0.f))->Hurt(10.f + Index % 60, nullptr);
 			}
+			World->GetSubsystem<UWarMatch>()->End(); // a fight would cost more in one half of the measure than in the other
 		}
 		else if (Word == TEXT("shot") && Args.Num() > 1) { FScreenshotRequest::RequestScreenshot(Args[1], true, false); }
 		else if (Word == TEXT("hide")) // to measure what the screen costs
 		{
+			const double From = FPlatformTime::Seconds();
+			for (int32 Index = 0; Index < 100; ++Index) { Now->Refresh(); }
+			UE_LOG(LogWar, Display, TEXT("HUD %.2f ms to work out what is shown, ten times a second"), (FPlatformTime::Seconds() - From) * 10.0);
 			Now->bShowHUD = false;
 			World->GetGameViewport()->RemoveAllViewportWidgets();
 		}

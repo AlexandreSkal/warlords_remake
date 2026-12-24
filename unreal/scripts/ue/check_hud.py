@@ -168,9 +168,11 @@ release 1900 760
 shot {OUT}/army.png
 30
 measure with the screen
+measure with the screen again
 hide
 30
 measure without it
+measure without it again
 """
 s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
