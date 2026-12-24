@@ -64,6 +64,12 @@ numbers without a world; `UWarMissiles` flies the shots; `UWarExperience` gives
 units points and levels (`UWarUnit::MoreCombat` and so on, on top of the sheet). `warlords.Battle 30`
 in the console puts two armies on the map.
 
+`Record/`: `UWarRecorder` writes down each match (T279) and only listens. A match
+in the window is always kept, in `~/Projects/warlords-media/matches/`; a run with
+`-unattended` only with `-WarRecord=<folder>`. F8 marks a moment, with a picture.
+Computers against each other: `unreal/scripts/play_matches.sh 10 <name>`. Tell a new
+mechanic's news through a delegate of `UWarMatch`, then note it there.
+
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.
 
