@@ -151,6 +151,13 @@ lose 2
 30
 shot {OUT}/12-victory.png
 10
+key Enter
+300
+expect selected 0
+key H
+10
+shot {OUT}/13-again.png
+10
 """
 if os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
