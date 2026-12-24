@@ -3341,6 +3341,94 @@
           ]
         }
       ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:32:57.061Z",
+          "author": "claude",
+          "note": "Light dwarf with hat, axe and shield, 5,940 triangles (T165); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1723451,
+              "sha256": "b394b1e4a25725bf6b1e0c7b6fa9cd03a12357816aa4e3ae02b24459ff9e7c6b"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1793011,
+              "sha256": "c8a1f5975fe533d78e31f1d387cc7976b7690882343f4b1d914efe4be461d75a"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18474812,
+              "sha256": "643d525cf9f1555f391a0ad3545e8e8ec0c7eef365ae54f1f6a393e5412b6d84"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6304256,
+              "sha256": "dc42b1cbd69ec81933238c079dfe58d7da85761ba3a6524290d994cd2ce58a5a"
+            },
+            {
+              "name": "hat-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3577824,
+              "sha256": "be4f25f01abbd83706a09c7945634e792eb5a62aea86f761c87b863431c21088"
+            },
+            {
+              "name": "axe-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3323036,
+              "sha256": "5a64175e6673da6bd450689547843d316d5040782a0ba2ed4f907e022d51bc32"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5255112,
+              "sha256": "f140863eb386ba57473c4c2122b7420833c6efcc4897821cafd9a2417cfc6059"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 6165063,
+              "sha256": "a3b135c63285f22b68605280a6c7f3b7f7ed405bc1b58a78aa83ab2968de078b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo + blender",
+            "task": "01a2a571-090d-7c81-96cb-675f65e2c274",
+            "model": "Smart Low Poly P2 (P-v4.0-20261209)",
+            "settings": "body: quads, face limit 2000, baked; hat, axe, shield: art/models/dwarves/dwarf-infantry/light/make_light_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, same look at game size; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v005",
+            "model/helmet@v002",
+            "model/axe@v002",
+            "model/shield@v002"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -3362,6 +3450,11 @@
     "views": {
       "done": "2026-12-23T23:55:23.190Z",
       "by": "owner",
+      "concept": "v005"
+    },
+    "tripo": {
+      "done": "2026-12-24T00:32:57.479Z",
+      "by": "claude",
       "concept": "v005"
     }
   }

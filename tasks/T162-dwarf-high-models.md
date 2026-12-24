@@ -1,7 +1,7 @@
 ---
 id: T162
 title: High detail models of the Dwarf Infantry body, hat, axe and shield
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T162-dwarf-high-models
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on:
 owner_action: Review model/body, model/helmet, model/axe and model/shield (latest versions) and views/axe-t2 v002 in the Hub.
 ---
 
@@ -46,5 +46,5 @@ in parallel, the hat, the tier-1 axe and the shield.
 
 ## Review
 
-Checked by the implementer only; no independent reviewer ran. Step `tripo`
-is not marked yet: it waits for the owner's answer.
+Checked by the implementer only; no independent reviewer ran. The owner approved
+the four models in the Hub; step `tripo` is marked.
