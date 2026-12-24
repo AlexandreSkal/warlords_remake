@@ -47,7 +47,7 @@ RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
 ## Playable Tripo Skeleton (2026-12-23)
 
 History: these units were removed in T180 with their scripts; a copy of their
-content is in `~/Projects/warlords-media/unreal-retired/`.
+content was deleted on 2026-12-24 (owner); git keeps the scripts.
 
 - Source: owner's Tripo export `skeleton 2.zip` (FBX + 2K PBR textures),
   80k faces, already rigged with the UE5 Mannequin bone names (87 bones)
@@ -75,7 +75,7 @@ content is in `~/Projects/warlords-media/unreal-retired/`.
 ## RTS sample with Skeleton units (2026-12-23)
 
 History: these units were removed in T180 with their scripts; a copy of their
-content is in `~/Projects/warlords-media/unreal-retired/`.
+content was deleted on 2026-12-24 (owner); git keeps the scripts.
 
 - UE 5.9 ships a free top-down strategy sample as the Third Person
   template's Strategy variant (`Templates/TemplateResources/Standard/
@@ -183,7 +183,7 @@ Findings:
 ## Closer camera and Skeleton LODs (2026-12-23)
 
 History: these units were removed in T180 with their scripts; a copy of their
-content is in `~/Projects/warlords-media/unreal-retired/`.
+content was deleted on 2026-12-24 (owner); git keeps the scripts.
 
 - `tune_strategy_camera.py`:
   - zoom (ortho width) now runs 6–90 m instead of 10–25 m, default 30 m;
@@ -211,7 +211,7 @@ content is in `~/Projects/warlords-media/unreal-retired/`.
 ## Dwarf Infantry units (T134, 2026-12-22)
 
 History: these units were removed in T180 with their scripts; a copy of their
-content is in `~/Projects/warlords-media/unreal-retired/`.
+content was deleted on 2026-12-24 (owner); git keeps the scripts.
 
 The Dwarf Infantry (T130 gear, T132 attack) joins the Skeletons as RTS
 units. Steps 2-4 ran on 2026-12-22 once the T126 session closed.
