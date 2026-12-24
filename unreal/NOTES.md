@@ -508,8 +508,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   each trunk that only cuts the nav mesh.
 - After building the C++, `scripts/headless.sh scripts/ue/orders_to_edge.py`
   once per checkout: a click into a wood or the lake sends the units to its edge.
-- See also T235 below: async work and the size of the shadow store were behind
-  the shadows that still flashed.
+- Superseded by T235 below: virtual shadow maps are off, so the next point no
+  longer matters.
 - `r.Shadow.Virtual.Cache=0`: with the cache, tree shadows were stored with
   square pieces missing once the camera moved, and stayed so when it stopped (13% of
   the picture wrong). HZB, receiver mask, static separation, depth range,
@@ -626,31 +626,39 @@ Also:
 
 ## Steady trees and frame times (T235, 2026-12-24)
 
-Three causes, all in `Config/DefaultEngine.ini` or the leaf material:
+Two causes:
 
-- Shadows flashed because the graphics card worked on them while the tree data
-  was still being written: `r.RDG.AsyncCompute=0`.
-- They also flashed when the shadow store ran full and the engine changed the
-  detail of all shadows: `r.Shadow.Virtual.MaxPhysicalPages=8192` (512 MB).
-  16384 is slow and flashes again. A coarser `ResolutionLodBiasDirectional` is
-  up to 3 ms cheaper, but a line runs over the ground where the detail changes.
+- Shadows blinked, moving and at rest: with virtual shadow maps (VSM), for a
+  single frame the shadow of the trees came from a coarser map, with the gaps of
+  the crowns filled. Runs with the same settings fall by chance into a calm or
+  a blinking state, so one good run proves nothing: repeat. Our first answer
+  (async compute off and a larger page store) was such luck: only 463 of 8192
+  pages were in use. No setting of VSM stopped it (Nanite streaming, HZB,
+  dynamic resolution, forced sync in the driver).
+  Now `r.Shadow.Virtual.Enable=0`: plain shadow maps, 4096, four rings over
+  180 m (`light()` in `build_terrain_look.py`; `--light` only sets the light
+  again). Same cost. Unit shadows are a little softer.
 - Leaves blinked because the engine draws lots, every frame, for the direction
   of each leaf of a far (voxel) tree (`NaniteVertexFactory.ush`,
   `SGGX_DvisSample`). Our leaves take the direction from the shape of the crown
   (`crown_light.ush`, `tree_leaves.py`) and have no shine; TSR averages 32 frames.
   New trees need the same: `make_trees.py --tint`, `import_megaplants.py --look`.
 
-Flashing patches a frame, camera moving (`scripts/shadow_pops.py`), 1080p:
+Patches that jump, per frame (1080p):
 
-| | before | now |
+| | VSM | plain shadow maps |
 |---|---|---|
-| woods | 7 to 9 | 0.2 |
-| meadow | 9.3 | 0.5 |
-| desert | 51 | 2.0 (2.8 with no shadows at all: tall trees passing) |
+| desert, at rest (`rest_blinks.py`) | 0 or 40 to 57, by chance | 0 in 8 runs |
+| lake side, at rest | 7 to 17 | 0 in 8 runs |
+| woods, moving (`shadow_pops.py`) | 0.2 to 9 | 0 |
+| desert, moving | 2 to 51 | 4.5, tall trees passing |
+
+`LOOK_FPS=60 LOOK_CHECK=film_rest.py scripts/capture_look.sh <dir>` films go and
+stop. At the start view the idle units themselves count.
 
 Leaves with the camera at rest, change from frame to frame: 0.58 to 0.27.
 
-Frame time in ms, 3840x2160 (drawn at 1080p and enlarged, the engine's
+Frame time in ms (taken with VSM; plain maps cost the same), 3840x2160 (drawn at 1080p and enlarged, the engine's
 default), RX 9060 XT, 120 units, some load from other programs:
 
 | | before | now |

@@ -145,6 +145,11 @@ def light():
     sun.set_light_color(unreal.LinearColor(1.0, 0.93, 0.83, 1))
     sun.set_editor_property("atmosphere_sun_light", True)
     sun.set_editor_property("light_source_angle", 2.2)
+    # Shadow maps in four rings, for a camera 10 to 80 m away (T235).
+    sun.set_editor_property("dynamic_shadow_distance_movable_light", 18000.0)
+    sun.set_editor_property("dynamic_shadow_cascades", 4)
+    sun.set_editor_property("cascade_distribution_exponent", 2.0)
+    sun.set_editor_property("shadow_sharpen", 0.35)
     spawn(unreal.SkyAtmosphere, label="SkyAtmosphere")
     sky = spawn(unreal.SkyLight, (0, 0, 1000), label="SkyLight").light_component
     sky.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)

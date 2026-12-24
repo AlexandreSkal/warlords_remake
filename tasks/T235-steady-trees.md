@@ -35,3 +35,10 @@ Causes, numbers and frame times: `unreal/NOTES.md`, "Steady trees and frame
 times (T235)". Picture: `unreal/captures/t235-crowns.jpg` (before, now). The
 closed woods at full 4K run at about 50 frames a second, everything else at 60.
 Waits for the owner's test. Not reviewed by an independent critic.
+
+## Second round (2026-12-24)
+
+The owner still saw shadows blink, also with the camera at rest. Reproduced
+with `film_rest.py`; the first fix was luck. Switching features off one by one
+left virtual shadow maps as the cause: off, no blink in 8 runs at rest. Trees
+kept. Numbers in `unreal/NOTES.md`.
