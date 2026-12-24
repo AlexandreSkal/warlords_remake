@@ -130,6 +130,21 @@ browser and the address used.
 Code: `server/art-flow.js` (stages and prompts), `server/runs.js`,
 `server/devices.js`. Tests use `e2e/fake-orca.cjs` and never start Claude.
 
+## Matches
+
+`/production/matches` reads what the game wrote down of each match (T279), from
+`warlords-media/matches` (`HUB_MATCHES_DIR`): results, charts, units, and findings
+by the fixed rules of `public/match-analysis.js`. The same for an agent:
+
+```sh
+node hub/server/match-cli.js                 # batches and the last matches
+node hub/server/match-cli.js <id> --events   # one match, everything
+```
+
+When the owner asks what was wrong in his match: take the newest one of kind
+`player`, look at his marks (F8) and their pictures first, then the findings, then
+the events around them. A finding is a hint; look in the code before calling it a bug.
+
 ## Phone first
 
 Styles start from the phone: one short header, main places in a bar at the
@@ -247,6 +262,14 @@ what WBC2 does, what Warlords does and how far Unreal is. The files are read on 
 - `GET /api/mechanics-map` returns `{ segments, missing, problems }`. The checks are in
   `server/schema/mechanics-map.js`, the layout in `public/mechanics-map.js` (no DOM), and
   `public/components/canvas.js` is the drag and zoom, shared with the Genealogy.
+
+## Effects
+
+`/game/effects`, **Effects** in the menu (T280), shows the special effects of the game: what
+to decide, our films and what the reference games do. All of it is
+`../content/effects/library.json`, read on each load. A clip `blood` is `blood.mp4` in
+`effects/` of the media folder and `blood.jpg` in `../content/effects/stills/`, both served
+at `/effects-media/`. Comments point at `effects.<id>` or `questions.<id>` of that file.
 
 ## Art pipeline
 

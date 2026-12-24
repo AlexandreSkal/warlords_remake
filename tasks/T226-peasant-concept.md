@@ -1,20 +1,20 @@
 ---
 id: T226
 title: Human Peasant final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T226-peasant-concept
 depends_on: [T223]
 area: [art]
-scope: [content/art/humans/peasant/**, tasks/T226-peasant-concept.md, tasks/T223-peasant-options.md, PROGRESS.md]
+scope: [content/art/humans/peasant/**, art/concepts/humans/peasant/**, tasks/T226-peasant-concept.md, tasks/T223-peasant-options.md, PROGRESS.md]
 validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 0
-needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character (VA02) in the Hub, or ask for changes
+needs_owner_approval: false
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ picture.
       empty hands) and `in-game.png`, linked to `concept/option-a@v001`.
 - [x] More blue seen from above than in option A (T223).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept`.
+- [x] Owner approved `concept/character` (2026-12-24); step `concept` marked.
 
 ## Implementer report
 
@@ -41,6 +41,7 @@ Third run, 2026-12-24 19:04: drawn with Codex ImageGen, in the Hub as VA02.
 - Game picture: second drawing; the first kept the wide jerkin and little blue.
   Its blue was toned down by script towards the front. The jerkin still ends a
   little higher than on the front; the front rules.
+- Prompts used: `art/concepts/humans/peasant/character-*-prompt.txt`.
 - The pick hammer of option A is its own piece in step `gear`.
 - No `wbc2-details.md` exists for this unit (options made before T233): checked
   against the option and the WBC2 sheet.

@@ -1,0 +1,3 @@
+Use your built-in image generation tool to create ONE picture, landscape 16:9, in the highest resolution it offers. Look at the attached pictures first. Save the result as out.png in the current folder. Do not draw with code, do not collage, do not edit it afterwards, and answer only with the size of out.png.
+
+It is an in-game screenshot of a realistic, grown-up fantasy real-time strategy game: the CITADEL OF THE DWARVES, seen from above by the game camera.

@@ -28,6 +28,8 @@ public:
 	UPROPERTY(Replicated) bool bLost = false;
 
 	UPROPERTY(Replicated) FWarCost Stock;
+	/** Since the match began: what it received, and what found no room. Server only, for the record of the match. */
+	FWarCost Earned, Wasted;
 	/** The most it can store of each resource. */
 	UPROPERTY(Replicated) int32 StockLimit = 1000;
 	/** Researches finished, by id. */

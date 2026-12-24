@@ -6,6 +6,7 @@
 #include "GameFramework/Info.h"
 #include "WarGameMode.generated.h"
 
+class AWarSide;
 class UWarMatch;
 struct FWarHero;
 
@@ -50,15 +51,19 @@ public:
 	AWarGameMode();
 	virtual void StartPlay() override;
 
+	/** The colours of a side by its number: eight, then again from the first. */
+	static void Dress(AWarSide& Side);
 	/** Puts a side on the map with what it begins with. The players come first: a computer without a Hero gets one made after theirs. */
 	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer, const FWarHero* Hero = nullptr, FName Level = NAME_None);
 	/** Gives the side its finished towers, at random places around At where they fit. */
 	static void PlaceTowers(UWarMatch& Match, int32 Side, const FVector& At);
 
 private:
+	/** Everybody stands: victory, the record and the clock begin. */
+	void Start(const FString& Kind);
 	/** Puts the computer sides on the map and starts the match. Level: of the computers that the options do not name one for. */
 	void Open(FName Level);
-	void FoundAt(const AWarStart& Start, bool bComputer, FName Level);
+	void FoundAt(const AWarStart& Place, bool bComputer, FName Level);
 
 	/** From this side on the computer plays. */
 	int32 FirstComputer = 2;

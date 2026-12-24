@@ -5,8 +5,11 @@
 #     between them and the nav mesh around a new building, and takes pictures
 #   play_match.sh --hands <out-dir>  without one: true clicks and keys place a
 #     building near each start, win, and play again
+#   play_match.sh --level <out-dir>  without one: a true click chooses the level
+#     of the computer, wins, and is asked again
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
-#     to its end or for MATCH_SECONDS of play (3600); tells what they do
+#     to its end or for MATCH_SECONDS of play (3600); tells what they do.
+#     MATCH_LEVELS="emperor squire" gives them levels
 # Build it first: build_and_test.sh Warlords.Game, and the map as told in
 # ue/build_match_map.py. More arguments go to the game.
 set -euo pipefail
@@ -15,7 +18,7 @@ engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
 project="$here/../WarlordsSpike/WarlordsSpike.uproject"
 map=/Game/Warlords/Maps/L_Match
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/L_Match.umap" ] || { echo "no L_Match yet: see ue/build_match_map.py"; exit 1; }
-if [[ ! "${1:-}" =~ ^--(check|hands|watch)$ ]]; then
+if [[ ! "${1:-}" =~ ^--(check|hands|level|watch)$ ]]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
 [ -n "${2:-}" ] || { echo "$1 needs a folder for the pictures"; exit 1; }
@@ -26,7 +29,10 @@ export MATCH_OUT
 check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
 computers='?Computers=3?Hero=none' # nor is the player's own hero touched
-if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py; fi
+if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py
+  read -r one two <<< "${MATCH_LEVELS:-}" || true
+  computers+="${one:+?Level1=$one}${two:+?Level2=$two}"; fi
+if [ "$1" = "--level" ]; then computers='?Hero=none'; check=check_hud.py; export HUD_LEVEL=1 HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--hands" ]; then
   # A saved hero of its own, new each time: play again must show what he learned.
   computers='?Computers=3?Hero=WarlordsHeroCheck'

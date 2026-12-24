@@ -844,7 +844,7 @@ TArray<FWarButton> WarHud::Levels()
 		Button.Key = LevelKeys[Made.Num() - 1];
 		Button.Id = Each.Id;
 		Button.Name = Each.Name();
-		const int32 Hero = Each.Hero * 100.f;
+		const int32 Hero = FMath::RoundToInt32(Each.Hero * 100.f);
 		Button.Text = FString::Printf(TEXT("prices %d%%, army +%d, its hero at %s"), Prices ? int32(Prices->At(double(Each.Merchant))) : 100, int32(Each.Army * Scale),
 			*(Hero < 100 ? FString::Printf(TEXT("%d%% of your level"), Hero) : FString(TEXT("your level"))));
 	}

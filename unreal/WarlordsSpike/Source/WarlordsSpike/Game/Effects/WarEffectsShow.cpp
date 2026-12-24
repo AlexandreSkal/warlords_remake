@@ -1,0 +1,151 @@
+// Small scenes to look at the effects (T280):
+//   warlords.Effect <blood|death|fireball|stone|breath> [x y]
+#include "Components/CapsuleComponent.h"
+#include "Engine/World.h"
+#include "Game/Combat/WarMissiles.h"
+#include "Game/Combat/WarRules.h"
+#include "Game/Effects/WarEffects.h"
+#include "Game/WarMatch.h"
+#include "Game/WarSide.h"
+#include "Game/WarUnit.h"
+#include "HAL/IConsoleManager.h"
+#include "TimerManager.h"
+
+#if !UE_BUILD_SHIPPING
+
+namespace
+{
+	struct FEffectScene
+	{
+		UWorld* World;
+		UWarMatch* Match;
+		UWarEffects* Effects;
+		FVector Middle;
+
+		FVector Ground(float X, float Y) const
+		{
+			FVector At = Middle + FVector(X, Y, 0.f);
+			FHitResult Hit;
+			if (World->LineTraceSingleByChannel(Hit, At + FVector(0.f, 0.f, 5000.f), At - FVector(0.f, 0.f, 5000.f), ECC_WorldStatic))
+			{
+				At.Z = Hit.Location.Z;
+			}
+			return At;
+		}
+		UWarUnit* Unit(FName Type, int32 Side, float X, float Y, float Yaw) const { return Match->SpawnUnit(Type, Side, Ground(X, Y), Yaw); }
+		void Later(float Seconds, TFunction<void()> Do) const
+		{
+			FTimerHandle Timer;
+			World->GetTimerManager().SetTimer(Timer, FTimerDelegate::CreateLambda(MoveTemp(Do)), FMath::Max(Seconds, 0.01f), false);
+		}
+		/** Everybody of Side within Radius burns and falls. */
+		void Scorch(const FVector& At, float Radius, int32 Side) const
+		{
+			TArray<UWarBody*> Near;
+			for (UWarBody* Body : Match->Bodies())
+			{
+				if (Body->GetSide() == Side && Body->IsAlive() && Body->DistanceTo(At) < Radius) { Near.Add(Body); }
+			}
+			for (UWarBody* Body : Near)
+			{
+				const TWeakObjectPtr<UWarBody> Kept(Body);
+				Effects->Burn(*Body, 4.f);
+				Later(FMath::FRandRange(0.2f, 0.9f), [Kept] { if (Kept.IsValid()) { Kept->Hurt(100000.f, nullptr); } });
+			}
+		}
+		void Throw(const FWarMissileKind& Kind, const FVector& From, const FVector& To) const
+		{
+			FWarShot Shot;
+			Shot.Kind = &Kind;
+			Shot.From = From;
+			Shot.To = To;
+			Shot.bHarmless = true;
+			World->GetSubsystem<UWarMissiles>()->Launch(Shot);
+		}
+		void Group(FName Type, int32 Side, float X, float Y, float Yaw, int32 Wide, int32 Deep, float Gap = 130.f) const
+		{
+			for (int32 Index = 0; Index < Wide * Deep; ++Index)
+			{
+				Unit(Type, Side, X + (Index / Wide) * Gap, Y + (Index % Wide - (Wide - 1) / 2.f) * Gap, Yaw);
+			}
+		}
+	};
+}
+
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|death|fireball|stone|breath> [x y]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
+	UWarEffects* Effects = World->GetSubsystem<UWarEffects>();
+	if (!Match || !Effects || Args.IsEmpty())
+	{
+		return;
+	}
+	const FEffectScene Scene{World, Match, Effects, Args.Num() > 2 ? FVector(FCString::Atof(*Args[1]), FCString::Atof(*Args[2]), 0.f) : FVector::ZeroVector};
+	const FName Infantry(TEXT("dwarf-infantry"));
+	Match->AddSide(1)->Colour = FLinearColor(0.05f, 0.15f, 0.8f);
+	AWarSide* Red = Match->AddSide(2);
+	Red->Colour = FLinearColor(0.7f, 0.04f, 0.03f);
+	Red->Cloth = FLinearColor(0.160f, 0.040f, 0.034f); // as in WarGameMode.cpp
+	static FWarMissileKind Fire, Stone;
+	Fire.Id = TEXT("fire");
+	Fire.Speed = 1300.f;
+	Fire.bBursts = true;
+	Stone.Id = TEXT("stone");
+	Stone.Speed = 700.f;
+	Stone.Arc = 0.4f;
+	Stone.bBursts = true;
+	if (Args[0] == TEXT("blood"))
+	{
+		Scene.Group(Infantry, 1, -330.f, 0.f, 0.f, 5, 2);
+		Scene.Group(Infantry, 2, 200.f, 0.f, 180.f, 5, 2);
+		for (UWarBody* Body : Match->Bodies()) { Body->Hits = FMath::Min(Body->Hits, 28.f); } // or it lasts a minute
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("death"))
+	{
+		UWarUnit* Falls = Scene.Unit(Infantry, 2, 0.f, 0.f, 180.f);
+		UWarUnit* Strikes = Scene.Unit(Infantry, 1, -130.f, 0.f, 0.f);
+		Falls->Hits = Falls->MaxHits = 1000.f; // his end comes when the film wants it
+		const TWeakObjectPtr<UWarBody> Victim(Falls), Killer(Strikes);
+		Scene.Later(3.f, [=] { if (Victim.IsValid()) { Victim->Hurt(100000.f, Killer.Get()); } });
+		Falls->Stance = EWarStance::StandGround;
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("fireball"))
+	{
+		Scene.Unit(TEXT("runelord"), 1, -750.f, 0.f, 0.f);
+		Scene.Group(Infantry, 1, 250.f, 0.f, 180.f, 4, 2);
+		const FVector From = Scene.Ground(-690.f, 0.f) + FVector(0.f, 0.f, 130.f), To = Scene.Ground(310.f, 0.f);
+		Match->Begin();
+		Scene.Later(1.f, [=] { Scene.Throw(Fire, From, To); });
+		Scene.Later(1.f + FVector::Dist2D(From, To) / Fire.Speed, [=] { Scene.Scorch(To, 170.f, 1); });
+	}
+	else if (Args[0] == TEXT("stone"))
+	{
+		Scene.Group(Infantry, 1, 0.f, 0.f, 180.f, 4, 3);
+		const FVector From = Scene.Ground(-1500.f, 0.f) + FVector(0.f, 0.f, 100.f), To = Scene.Ground(130.f, 0.f);
+		Match->Begin();
+		Scene.Later(0.3f, [=] { Scene.Throw(Stone, From, To); });
+		Scene.Later(0.3f + FVector::Dist2D(From, To) / Stone.Speed, [=]
+		{
+			TArray<UWarBody*> Near;
+			for (UWarBody* Body : Match->Bodies()) { if (Body->IsAlive() && Body->DistanceTo(To) < 110.f) { Near.Add(Body); } }
+			for (UWarBody* Body : Near) { Body->Hurt(100000.f, nullptr); }
+		});
+	}
+	else if (Args[0] == TEXT("breath"))
+	{
+		Scene.Group(Infantry, 1, -120.f, 0.f, 180.f, 9, 3);
+		const FVector From = Scene.Ground(-900.f, -500.f) + FVector(0.f, 0.f, 900.f), To = Scene.Ground(0.f, -560.f), End = Scene.Ground(0.f, 560.f);
+		Match->Begin();
+		Scene.Later(0.8f, [=] { Effects->Breathe(From, To, End, 2.4f); });
+		for (int32 Index = 0; Index <= 12; ++Index)
+		{
+			const float Part = Index / 12.f;
+			Scene.Later(0.8f + 0.55f + Part * 2.4f, [=] { Scene.Scorch(FMath::Lerp(To, End, Part), 170.f, 1); });
+		}
+	}
+}));
+
+#endif

@@ -98,9 +98,14 @@ day/night, grid, elevation.
   The match itself (rules, economy, buildings, combat, screen) is C++ in
   `Source/WarlordsSpike/Game/`; read its `README.md` first (T252). Values come
   from `content/`.
+- `~/Projects/warlords-media/matches/`: a record of every match (T279), shown in the Hub at
+  `/production/matches`; `node hub/server/match-cli.js` prints them, `unreal/scripts/play_matches.sh 10`
+  lets computers play a batch without a window. How to read one: "Matches" in `hub/README.md`.
 - `content/mechanics-map/`: every WBC2 mechanic and attribute by segment, our decision and its
   state in Unreal, shown in the Hub at `/game/mechanics` (T250). Update the
   `unreal` state with the code; only the owner closes an `open` card.
+- `content/effects/`: special effects (T280): `library.json` is the Hub page `/game/effects`
+  (films in `~/Projects/warlords-media/effects/`), `settings.json` is read by the game.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.

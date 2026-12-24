@@ -581,6 +581,10 @@ with its three versions by distance. Rebuild:
   where it comes from and for how long, colour alpha its kind (dome, crane wheel,
   load, rope). The rules are those of `art/models/dwarves/citadel/works.py`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
+- The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
+  read by `DYE` in `import_building.py`, which finds the banner by its place in
+  the picture. After a change: `scripts/headless.sh "scripts/ue/import_building.py --look"`.
+  The iron ring of the roof is still blue for every side.
 - Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.
@@ -642,6 +646,9 @@ one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
   clicks, wins and plays again; `--watch <dir>` lets two computers play to the end.
   Add `-nullrhi` when the graphics card is busy: no pictures, the same match.
 - `L_Match?Computers=1`: the computer plays side 1 and up; 3: nobody does.
+- The player is asked how strong the computer shall be; `?Level=knight` skips that.
+  `scripts/play_match.sh --level <dir>` checks it with true clicks;
+  `MATCH_LEVELS="emperor squire"` with `--watch`, `LEVELS=` with `play_matches.sh`.
 - The ground has three heights, 3 m apart (z -300, 0, 300); the 34 m around a
   start are flat.
 - Clearings in the woods and nooks between buildings are islands of the nav mesh:
@@ -764,3 +771,16 @@ took 14.7 ms (2026-12-24, one run with a nearly free processor).
 Anything new that moves a unit without its controller (a spell that throws,
 a lift) wakes it only if it changes the place, the speed or the movement
 mode; setting only an acceleration on a sleeping unit does too.
+
+## Effects (T280)
+
+- Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
+  (`Content/` is not in git). Without them the game runs, with a warning and no effects.
+- Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
+  `death`, `fireball`, `stone`, `breath`. `FX_AT="x y"` is the place,
+  `LOOK_CVARS="warlords.Blood 2"` the setting.
+- Two pools of instances, no Niagara: a puff is started by the processor and flies in the
+  vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
+  multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
+  box, such as the hand of a body.
+- The cost in a large battle is not measured yet.
