@@ -143,8 +143,8 @@
       "title": "Fornalha Antiga"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -230,8 +230,8 @@
       "title": "Barro e Ferro"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -342,8 +342,8 @@
       "title": "Pronta"
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -426,8 +426,8 @@
       "title": "Fundação"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -565,6 +565,58 @@
           "sources": [
             "concept/stage-1@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:38:56.463Z",
+          "author": "claude",
+          "note": "Four sides of the foundation in brick courses. Right is the mirrored left. Crane and stock are separate models.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 725285,
+              "sha256": "8e0fed3cadd2d5089942ab5ed7ebde56a03996e978f8967c38ad01306420a620"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578227,
+              "sha256": "5592c5c4c3e4816b62c491cc7dd2c4ebcbbd859955eb07b5724c983a0bf84ff9"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 732511,
+              "sha256": "d812a6ec47d2537f8e0676182108aa43e7a4df63fbda4f550fad97677b3c0afc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578021,
+              "sha256": "ee22e47923ced1044e2a42d3cd1c3bae19065d05be2534a372000e6a65eeb327"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-1 v002",
+              "scale/sides-stage-1-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-1-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same scale and ground line; bricks up to the edge."
+          },
+          "sources": [
+            "concept/stage-1@v002"
+          ]
         }
       ],
       "title": "Fundação"
@@ -624,6 +676,58 @@
           },
           "sources": [
             "concept/stage-2@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:38:56.521Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage: walls end in brick steps, scaffolding on all sides. Right is the mirrored left. Crane and stock are separate models.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2261042,
+              "sha256": "8f3874785e6ab8f334545eddd42cf0dd668d5c0eee72705377666c4737e7c3a1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1887989,
+              "sha256": "a133cacb763da894c25a6fa1601aa9a64b3662c3987d33093d54e10caa2a1e90"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2163279,
+              "sha256": "edad00d1e5717449d79af3f2644da9615d252e283029e1f50643e4b89fd78eb6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1889347,
+              "sha256": "1754acfd3a770adacf342decfa453373edc36fd888a662bd3a3eac2110115fc3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-2 v002",
+              "scale/sides-stage-2-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-2-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Good for the look, not for measures: the tops rise like small pyramids and the side view has more scaffolding levels than the front. In 3D the stage is cut from the finished model."
+          },
+          "sources": [
+            "concept/stage-2@v002"
           ]
         }
       ],
@@ -699,6 +803,21 @@
       "done": "2026-12-24T01:08:40.678Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T01:34:23.435Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-24T01:34:23.548Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "construction": {
+      "done": "2026-12-24T01:38:56.929Z",
+      "by": "claude",
+      "concept": "v002"
     }
   }
 }
