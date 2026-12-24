@@ -1,7 +1,7 @@
 ---
 id: T175
 title: Hub designed for the phone first
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T174-hub-fast-mobile-flow
@@ -32,5 +32,12 @@ first and very responsive.
 
 ## Acceptance checks
 
-- [ ] Playwright checks at phone size for the main pages.
-- [ ] Looked at in screenshots.
+- [x] Playwright checks at phone size for the main pages.
+- [x] Looked at in screenshots.
+
+## Report
+
+Header, bottom bar, unit cards and touch sizes are in `hub/public/style.css`; checked by
+`hub/e2e/mobile.spec.js` at 360 px on eight pages and in screenshots at 390 px. Not tested on a real phone.
+
+No independent reviewer ran; the critics were used as checklists.

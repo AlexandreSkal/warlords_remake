@@ -7,6 +7,8 @@ import {
   approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
+import { flowPanel } from '../components/flow-panel.js';
+import { loadRuns, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
 import { comparisonUrl, kindOf, slotName } from '../art-compare.js';
 import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
@@ -15,6 +17,7 @@ import { detailsButton, openRequests, versionSummary } from '../components/art-d
 const shown = new Map(); // card key -> id of the version picked in its dropdown
 const open = new Set(); // the large sections start closed (T155)
 let art;
+let paired = false; // may this device start Claude (T176)
 let steps = null; // progress in the art steps
 let wbc2 = null; // { url, code, name } of the matching WBC2 unit portrait
 const page = el('div');
@@ -193,7 +196,12 @@ function itemCard(cardKey) {
     node.replaceWith(next);
     next.querySelector('.art-picker select')?.focus();
   };
-  const request = requestForm(key, note => act(() => requestVersion(art, key, note, version?.id), errorBox));
+  // On a paired device the request goes to Claude at once; anywhere else it waits.
+  const request = requestForm(key, note => act(async () => {
+    if (!paired) return requestVersion(art, key, note, version?.id);
+    await startRun({ race: art.race, unit: art.unit, slot: key, version: version?.id, note });
+    return loadArt(art.race, art.unit);
+  }, errorBox), paired ? 'Send to Claude' : undefined);
   node = el('article', { class: 'art-slot' + (hasInGame(cardKey) ? ' art-slot-wide' : ''), 'aria-label': cardKey, tabindex: '-1' },
     el('div', { class: 'section-heading' }, el('h3', {}, name),
       el('span', { class: 'status-badge art-status-' + slot.status }, 'Status: ' + slot.status)),
@@ -451,6 +459,14 @@ function draw() {
   if (focused) page.querySelector('article[aria-label="' + focused + '"] button')?.focus();
 }
 
+// A run ended: its versions are in the manifest now.
+async function reloadPage() {
+  art = await loadArt(art.race, art.unit);
+  steps = await loadSteps(art).catch(() => null);
+  main.querySelector('.flow-panel').replaceWith(flowPanel(art, reloadPage));
+  draw();
+}
+
 export default async function render({ race, unit }) {
   art = await loadArt(race, unit);
   if (!art) {
@@ -465,6 +481,8 @@ export default async function render({ race, unit }) {
     large: '/reference-assets/' + (entry.portrait ?? entry.icon), code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
   steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
+  paired = await loadRuns().then(runs => runs.paired, () => false);
+  main.append(flowPanel(art, reloadPage));
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',

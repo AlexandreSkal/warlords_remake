@@ -54,12 +54,12 @@ export default async function render() {
     const rows = units.map(entry => el('tr', {},
       el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit)), el('br'), el('small', {}, entry.race)),
       el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, ...lightPicture(entry.cover, entry.coverHash, '5rem'), alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
-      el('td', {}, entry.steps ? [el('strong', {}, entry.steps.done + ' of ' + entry.steps.total), el('br'),
+      el('td', {}, entry.steps ? [el('strong', {}, entry.steps.done + ' of ' + entry.steps.total), ' ', el('br'),
         el('small', {}, entry.steps.next ? 'Next: ' + entry.steps.next : 'All done')] : '—'),
       entry.error ? el('td', { colspan: String(stages.length), class: 'field-error' }, entry.error)
         : stages.map(([id]) => el('td', {}, id + ' ' + entry.stages[id].approved + '/' + entry.stages[id].slots)),
-      el('td', {}, entry.openRequests ? entry.openRequests + ' open' : '—')));
-    main.append(el('div', { class: 'table-wrap' }, el('table', { 'aria-label': 'Unit art' },
+      el('td', entry.openRequests ? {} : { class: 'nothing' }, entry.openRequests ? entry.openRequests + ' open' : '—')));
+    main.append(el('div', { class: 'table-wrap' }, el('table', { 'aria-label': 'Unit art', class: 'art-table' },
       el('thead', {}, header), el('tbody', {}, rows))));
   }
   main.append(createForm());

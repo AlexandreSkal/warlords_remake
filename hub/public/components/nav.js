@@ -78,6 +78,10 @@ export async function initNavigation(pathname) {
     branches.forEach(sync => sync());
     save();
   });
+  for (const tab of document.querySelectorAll('.tab-bar a')) {
+    tab.prepend(icon(tab.dataset.icon));
+    if (pathname === tab.pathname || pathname.startsWith(tab.pathname + '/')) tab.setAttribute('aria-current', 'page');
+  }
   main.tabIndex = -1;
   document.querySelector('.skip-link').addEventListener('click', () => main.focus());
 

@@ -32,6 +32,7 @@ import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { artRoute } from './art.js';
 import { modulePreloads } from './module-preloads.js';
 import { warmPreviews } from './previews.js';
+import { createRuns } from './runs.js';
 import { oneDay, sendBody, sendFile } from './send.js';
 import { loadStandards } from './unit-standard.js';
 import { aoe2Sections, loadAoe2, loadAoe2Overview, loadAoe2Ui, serveAoe2Asset } from './aoe2.js';
@@ -55,6 +56,8 @@ const modelTypes = {
   '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream',
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
 };
+
+const runsRoute = createRuns({ content, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
 
 function json(response, status, data) {
   sendBody(response, status, 'application/json; charset=utf-8', JSON.stringify(data)).catch(error => {
@@ -470,6 +473,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
   try {
     if (rejectUnlistedHost(request, response, json)) return;
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
+    if (await runsRoute(request, response, pathname, { body, json })) return;
     if (await artRoute(request, response, pathname, searchParams, { body, json, content, media: artMedia, maxUpload: artMaxUpload })) return;
     if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
@@ -617,6 +621,8 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         }
         return await serve(response, file, type);
       }
+      if (pathname === '/manifest.webmanifest') return await serve(response, join(publicRoot, 'manifest.webmanifest'), 'application/manifest+json');
+      if (/^\/brand\/icon-(?:180|512)\.png$/.test(rawPath)) return await serve(response, join(publicRoot, rawPath), 'image/png');
       if (rawPath === pathname && (brandPaths.has(pathname) || iconPaths.has(pathname))) {
         return await serve(response, join(publicRoot, pathname), 'image/svg+xml; charset=utf-8');
       }

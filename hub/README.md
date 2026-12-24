@@ -90,6 +90,47 @@ journalctl --user -u warlords-hub -f       # logs
 It starts with the owner's login session; `sudo loginctl enable-linger asantos`
 makes it start at boot.
 
+## Flow: start Claude from the Hub
+
+`/production/flow` (first tab on a phone) shows what is running, what needs a
+decision and what comes next for every unit with art, and starts any other unit
+of any race. One button per stage: three concepts, choose one, approve it and
+make the views, 3D, rig, animation. "Not good?" sends a note and asks for new
+versions; "Request new version" on a card does the same for one item. Pressing
+a button that goes on approves what is waiting in the stage before it. The
+Unreal steps are not in the flow.
+
+Each press opens a Claude chat through Orca, which must be open on the PC. The
+same chat is in Orca on the phone. One run per unit, three in total.
+
+A device is paired once:
+
+```sh
+node hub/server/pair.js      # on the PC; the code works once, for 10 minutes
+```
+
+Type the code in the Hub. The pairing belongs to the browser and the address
+used (an IP and a name are two). Only a hash is kept, in `state/devices.json`
+(gitignored); remove its entry to unpair the device. The Hub uses plain HTTP,
+so pair and use it only on a network you trust: whoever holds the cookie can
+have Claude run commands on the PC.
+
+| Variable | Default | Use |
+|---|---|---|
+| `HUB_MAX_RUNS` | 3 | Runs open at the same time |
+| `HUB_STATE_DIR` | `state/` | Paired devices and list of runs |
+| `ORCA_BIN` | `~/.orca/cli/bin/orca` | Orca command |
+
+Code: `server/art-flow.js` (stages and prompts), `server/runs.js`,
+`server/devices.js`. Tests use `test/fake-orca.cjs` and never start Claude.
+
+## Phone first
+
+Styles start from the phone: one short header, main places in a bar at the
+bottom, targets of at least 44 px, fields of 16 px (iOS zooms below that) and no
+sideways scroll at 360 px. `e2e/mobile.spec.js` checks this; add new pages to it.
+The Hub can be added to the home screen and opens on Flow.
+
 ## Design content
 
 Add UTF-8 JSON files under `../content/`. Use lowercase letters, digits,

@@ -198,11 +198,11 @@ function mainMedia(art, key, version, label) {
 export const confirmTrash = message => window.confirm(message + ' The files go to the trash folder.');
 
 // A hidden form for what should change; `send` gets the note.
-export function requestForm(key, send) {
+export function requestForm(key, send, label = 'Send request') {
   const id = 'request-' + key.replace('/', '-');
   const form = el('form', { 'aria-label': 'Request a new version of ' + key, class: 'art-request', hidden: '' },
     el('label', { for: id }, 'What should change?'), el('textarea', { id, required: '', rows: '3' }),
-    el('button', { type: 'submit' }, 'Send request'));
+    el('button', { type: 'submit' }, label));
   form.addEventListener('submit', event => {
     event.preventDefault();
     void send(form.querySelector('textarea').value);
