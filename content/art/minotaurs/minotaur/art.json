@@ -5,5 +5,144 @@
   "unit": "minotaur",
   "name": "Minotaur",
   "unitId": "amix",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:14:23.281Z",
+          "author": "claude",
+          "note": "Option A, Chain and Wool: closest to WBC2; up-curved horns, open blue felt coat with raw wool edges, flail with a spiked bronze ball",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2099903,
+              "sha256": "a507d3133958062db6391af7ece5dc2572aed29a1f4ff80295bdd1d2a71dd2bc"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2898627,
+              "sha256": "1d1b5faeb7ca06927f1f341107b1435bd56f483e1d58f820f04ed12cb8aa7585"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry character v006 front",
+              "dwarf-lord character v002 front",
+              "WBC2 reference sheet AMIX",
+              "dwarf-berserker character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; look of the people, sheet and battle rules in tasks/T224-minotaur-options.md]\nTHIS OPTION:\n\"Chain and Wool\". Closest to the old unit: a drover gone to war. Short up-curved horns set wide, dark brown coat, shaggy dark mane over neck and upper back. An open sleeveless BLUE coat of thick felt, as wide as the shoulders, hanging from the shoulders to the hips, with a broad band of matted raw sheep's wool round the collar, armholes and hem; the whole back is one big blue surface. Bare hairy chest seen in the opening. Wide raw-hide belt with a plain horn buckle, ragged knee-length hide breeches. Weapon in the right hand: a heavy FLAIL: a short thick wooden grip, FIVE very big chunky chain links, and a dark bronze ball as big as his own muzzle with eight short blunt cone studs. The left hand is an empty fist wrapped in rope."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Sheet: pass, three views agree, big blue back. In-game: the minotaur who hits holds a straight club instead of the flail; the fix waits for the image limit of Codex"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Corrente e Lã"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:14:23.370Z",
+          "author": "claude",
+          "note": "Option B, Broken Yoke: long level horns, reddish shaggy coat, blue kilt with the end over the left shoulder, half an ox yoke as a two-handed club",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2154807,
+              "sha256": "5f11ed71d6158eb41029e7280d8c01d8222690f5596d35ae6c79ba32f3b246d3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3121895,
+              "sha256": "09da7aed0c082cec4353294d6e08989d37734f0c8aeecfb3ad0e2183f21e52fd"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry character v006 front",
+              "dwarf-lord character v002 front",
+              "WBC2 reference sheet AMIX",
+              "dwarf-berserker character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; look of the people, sheet and battle rules in tasks/T224-minotaur-options.md]\nTHIS OPTION:\n\"Broken Yoke\". The beast of burden who broke free and made a weapon of it. Very WIDE, almost level horns like a long-horned highland ox, reddish-brown long shaggy coat, a heavy fringe of hair over the brow. Old bald rope and yoke scars across the neck and hump. No coat and no armour: a thick double loop of hemp rope lies round neck and shoulders like a collar with one end hanging on the chest. BLUE: one very big heavy cloth wound round the waist as a wide thick kilt to below the knees, with its end pulled up over the LEFT shoulder and falling broad down the back to the hips. Rope belt. Hide wraps on the forearms. Weapon: half of a huge wooden OX YOKE used as a two-handed war club, 1.5 m long: a thick dark curved beam with one deep round neck arch cut in it and the broken splintered end as the grip side bound in hide; the heavy end has two broad old bronze bands. In the sheet he holds it in the right hand, the heavy end down beside his leg, clear of the body."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Three views agree, outline clear from above, weapon of his own. Thin wavy pattern on the blue cloth: remove in the final concept"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Canga Partida"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:14:23.457Z",
+          "author": "claude",
+          "note": "Option C, Ram Brow: bison hump and dark mane, bronze plate on the brow, hide shoulder guard, long blue cloak, stone maul",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1883422,
+              "sha256": "5b2654b7915fc4d0fe61c03533524a8e51e317a9c7717b10741061977b18a264"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2869733,
+              "sha256": "62810ef510254260e20bf39e6903aa014aed5060f4c8845412a904d580c09025"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry character v006 front",
+              "dwarf-lord character v002 front",
+              "WBC2 reference sheet AMIX",
+              "dwarf-berserker character v002 in-game"
+            ],
+            "prompt": "[Shortened for the record: references as listed; look of the people, sheet and battle rules in tasks/T224-minotaur-options.md]\nTHIS OPTION:\n\"Ram Brow\". The living battering ram, guardian of the herd, the heaviest and most armoured. Built like a bison: huge hump, head carried LOW and forward, nearly black woolly mane over head, hump and chest, lighter brown hindquarters. Short very thick horns that curve forward. A single thick plate of old dark hammered bronze covers the forehead between the horns, tied with hide straps. One big shoulder guard on the LEFT shoulder made of three overlapping layers of thick boiled hide with a bronze edge. Broad hide girdle from ribs to hips. BLUE: one wide long heavy cloak hanging from the shoulders down the back to the calves, and nothing else blue; in front only its blue edge on the shoulders and a broad blue cloth panel, part of the same cloth, passed under the girdle and falling to the knees. Weapon in the right hand: a short heavy MAUL, thick wooden haft of 1 m and a squared block of rough grey stone as big as his head, bound crosswise with hide straps. The left hand is an empty fist."
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Sheet: pass, three views agree. In-game: the charging minotaur has no weapon and one dwarf carries a poleaxe without shield; the fix waits for the image limit of Codex"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Testa de Bronze"
+    }
+  }
 }
