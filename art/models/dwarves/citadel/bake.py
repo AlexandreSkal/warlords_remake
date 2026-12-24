@@ -120,11 +120,20 @@ brick = color[y0:y1, x0 + back].reshape(-1, 3).mean(0)
 disc = np.hypot(*np.meshgrid(np.linspace(-1, 1, roof.shape[1]), np.linspace(-1, 1, roof.shape[0]))) < .95
 roof[..., :3] = np.clip(roof[..., :3] * (.45 + .55 * brick * .9 / roof[disc][:, :3].mean(0)), 0, 1)
 roof[..., :3] = .75 * roof[..., :3] + .25 * roof[..., :3].mean(2, keepdims=True) * (1.05, .95, .8)
-paste("roof", roof); paste("timber", load(timber_png))
+paste("roof", roof); wood = load(timber_png); wood[..., :3] = np.clip(wood[..., :3] * (1.16, 1.0, .78), 0, 1); paste("timber", wood)
 noise = np.random.default_rng(1).normal(0, .02, (128, 128, 1))
 paste("mortar", np.clip(np.array((.60, .56, .49)) + noise, 0, 1)); 
+paste("soil", np.clip(np.array((.25, .18, .12)) + noise * 1.5, 0, 1))
 yy, xx = np.mgrid[0:128, 0:128]
 paste("rope", np.clip(np.array((.46, .37, .24)) * (.8 + .25 * np.sin((xx + yy) * .4))[..., None] + noise, 0, 1))
+
+# the side of a dome that stands in the wall is seen on the ground: mirror the free side
+for name, axis, low in (("dome1", 1, True), ("dome-1", 1, False), ("domeporch", 0, False)):
+    x0, y0, x1, y1 = box(RECT[name])
+    for a in (color, nrm, rough, metal, hit):
+        part = a[y0:y1, x0:x1]; n = part.shape[axis] // 2; flip = part[:, ::-1].copy() if axis else part[::-1].copy()
+        if a is nrm: flip[..., 1 - axis] = 1 - flip[..., 1 - axis]
+        where = (slice(None),) * axis + (slice(0, n) if low else slice(part.shape[axis] - n, None),); part[where] = flip[where]
 
 # the top of the ring: the plain blue iron below its rivets
 rx0, ry0, rx1, ry1 = box(RECT["ring"]); tx0, ty0, tx1, ty1 = box(RECT["rim"])
