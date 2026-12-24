@@ -35,7 +35,7 @@ export async function getRace(id) {
 
 export function recordCard(race, kind, record) {
   const building = kind === 'buildings';
-  const place = building && { M: 'Mine', Q: 'Quest building' }[record.tier]; // found on the map, never built
+  const place = building && { M: 'Mine', Q: 'Quest building', G: 'Guardian', E: 'Eggs' }[record.tier]; // never built
   const other = building ? 'units' : 'buildings';
   const relations = building ? record.trains : record.trainedAt;
   const path = '/races/' + race.id + '/';
@@ -62,7 +62,7 @@ export function catalogGrid(race, kind) {
   if (kind === 'units') return grid(race.units);
   const tiers = [...new Set(race.buildings.map(b => String(b.tier)))].sort();
   return el('div', {}, tiers.map(tier => el('section', {},
-    el('h2', {}, ({ T: 'Towers', W: 'Walls', C: 'Common buildings', M: 'Mines', Q: 'Quest buildings' })[tier] ?? 'Tier ' + tier),
+    el('h2', {}, ({ T: 'Towers', W: 'Walls', C: 'Common buildings', M: 'Mines', Q: 'Quest buildings', G: 'Guardians', E: 'Eggs' })[tier] ?? 'Tier ' + tier),
     grid(race.buildings.filter(b => String(b.tier) === tier)))));
 }
 

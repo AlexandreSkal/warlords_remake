@@ -203,6 +203,20 @@ test('a mine of Common gets orders of its own (T231)', async t => {
   assert.doesNotMatch(shrine, /It is a mine|colour of its owner/);
 });
 
+test('guardians and spider eggs get orders of their own, at every stage (T237)', () => {
+  const guardian = { race: 'common', unit: 'stone-guardian', name: 'Stone Guardian', kind: 'building', unitId: 'bwgs' };
+  const eggs = { race: 'dark-elves', unit: 'spider-eggs', name: 'Spider Eggs', kind: 'building', unitId: 'bmeg' };
+  for (const stage of ['options', 'views', 'model', 'animation']) {
+    const first = buildPrompt(guardian, { stage });
+    assert.match(first, /belongs to no race.*colour of the player who summoned it.*guardian.*summoned.*without builders, scaffolding or crane/i);
+    assert.doesNotMatch(first, /ruin|heroes receive quests|It is a mine/);
+    const second = buildPrompt(eggs, { stage });
+    assert.match(second, /Queen Spider.*without builders, scaffolding or crane/);
+    assert.doesNotMatch(second, /belongs to no race|ruin/);
+  }
+  assert.doesNotMatch(buildPrompt({ ...eggs, unit: 'dark-spire', unitId: 'bke0' }, { stage: 'options' }), /Queen Spider/);
+});
+
 test('one run per unit, a limit in total, and what each one says', async t => {
   const { call, pair, add, content, setState } = await setup(t, { HUB_MAX_RUNS: '2' });
   await pair();

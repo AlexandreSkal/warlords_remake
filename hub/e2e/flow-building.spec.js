@@ -4,15 +4,17 @@ import { expect, test } from './hub-fixture.js';
 
 test.use({ referenceFixture: 'catalog', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
+// The runs open now end. The tests here share one Hub, which takes three at a time.
+async function finish(hub) {
+  const { agents } = JSON.parse(await readFile(join(hub.orca, 'state.json'), 'utf8'));
+  await writeFile(join(hub.orca, 'state.json'), JSON.stringify({ agents: agents.map(agent => ({ ...agent, state: 'done' })) }));
+}
+
 test('from the page of a building to its approved concept, on the phone (T229)', async ({ page, request, hub }) => {
   test.setTimeout(120_000);
   const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
   await page.request.post('/api/devices/pair', { data: { code } });
   const launches = async () => (await readFile(join(hub.orca, 'calls.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line)).filter(args => args[1] === 'launch');
-  const finish = async () => {
-    const { agents } = JSON.parse(await readFile(join(hub.orca, 'state.json'), 'utf8'));
-    await writeFile(join(hub.orca, 'state.json'), JSON.stringify({ agents: agents.map(agent => ({ ...agent, state: 'done' })) }));
-  };
   const add = slot => request.post('/api/art/minotaurs/eyrie/' + slot + '/files?name=sheet.png',
     { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
 
@@ -26,11 +28,11 @@ test('from the page of a building to its approved concept, on the phone (T229)',
   expect((await launches()).at(-1).join(' ')).toContain('(a building)');
 
   for (const letter of 'abc') await add('concept/option-' + letter);
-  await finish();
+  await finish(hub);
   await flow.getByRole('button', { name: 'Choose Option A' }).tap({ timeout: 25_000 });
   await expect.poll(async () => (await launches()).length, { timeout: 15_000 }).toBe(2);
   await add('concept/character');
-  await finish();
+  await finish(hub);
   await flow.getByRole('button', { name: 'Approve and make the sides and stages' }).tap({ timeout: 25_000 });
   await expect.poll(async () => (await launches()).length, { timeout: 15_000 }).toBe(3);
   expect((await art()).slots['concept/character'].approved).toBe('v001');
@@ -73,6 +75,24 @@ test('the quest buildings are in Common too (T234)', async ({ page }) => {
   await expect(quests).not.toContainText('Trains');
   await quests.getByRole('link', { name: 'Shrine' }).tap();
   await expect(page.getByRole('button', { name: 'Create three concepts' })).toBeVisible();
+});
+
+test('guardians are in Common and the spider eggs with the Dark Elves (T237)', async ({ page, request, hub }) => {
+  const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+  await page.request.post('/api/devices/pair', { data: { code } });
+  for (const [race, title, name, note, unit, unitId] of [
+    ['common', 'Guardians', 'Clay Guardian', 'Summoned by magic', 'clay-guardian', 'bwgc'],
+    ['dark-elves', 'Eggs', 'Spider Eggs', 'Laid by the Queen Spider', 'spider-eggs', 'bmeg']]) {
+    await page.goto('/races/' + race + '/buildings');
+    const section = page.locator('section', { has: page.getByRole('heading', { name: title, exact: true }) });
+    await expect(section).toContainText(note);
+    await expect(section).not.toContainText(/Trains|Cost unavailable/);
+    await section.getByRole('link', { name }).tap();
+    await finish(hub);
+    await page.getByRole('button', { name: 'Create three concepts' }).tap();
+    await expect(page).toHaveURL(new RegExp('/production/art/' + race + '/' + unit + '$'));
+    expect(await (await request.get('/api/art/' + race + '/' + unit)).json()).toMatchObject({ name, kind: 'building', unitId });
+  }
 });
 
 test('an open page shows versions that came without a run it saw (T234)', async ({ page, request }) => {

@@ -237,7 +237,8 @@ lists, the comparisons and the genealogy. Art compare also takes our own buildin
 The page of a building has the Art pipeline panel (T229): "Create three concepts" makes the
 art as a building, without the WBC2 level in its name, and starts the first run. The Flow then has the same
 buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the two quest buildings (`BMSH`, `BZMA`, T234)
-are in Common beside the temples (T231). The orders of each stage are `buildingGoals` in `server/art-flow.js`.
+are in Common beside the temples (T231),
+with the three guardians (`BWGC`, `BWGS`, `BWGI`, T237); the Spider Eggs (`BMEG`) are in Dark Elves. The orders of each stage are `buildingGoals` in `server/art-flow.js`.
 
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation), plus the art steps done and the next

@@ -104,9 +104,14 @@ const buildingGoals = {
   animation: 'Make `animation/construction`: from empty ground to the finished building through the stages, in the game camera, driven by one progress number, so it can stop at any moment and run backwards. Start from the scripts in `art/models/dwarves/citadel/`.',
 };
 
-// The buildings of Common belong to no race: temples, mines (T231) and quest buildings (T234).
-function neutralNotes(art) {
-  if (!isBuilding(art) || art.race !== 'common') return '';
+// Buildings that are not built by a race: the ones of Common (temples, mines (T231),
+// quest buildings (T234), guardians) and the spider eggs of the Dark Elves (T237).
+function specialNotes(art) {
+  if (!isBuilding(art)) return '';
+  if (art.unitId === 'bmeg') {
+    return 'These are not a building but a clutch of eggs on the ground, small, on one cell. The Queen Spider of the Dark Elves lays them in a unit she killed and they hatch into Spiders. Nobody builds them: no foundation, walls or door, and one level only. They must match the Queen Spider and the Spider: look at both in the WBC2 reference and at their art in `content/art/dark-elves/` if it exists. Leave a small spot for the colour of the owner. In place of building work, stage 1 is the eggs just laid, stage 2 is half grown, and the construction animation is that growth, without builders, scaffolding or crane.';
+  }
+  if (art.race !== 'common') return '';
   const neutral = 'It belongs to no race: a neutral place, without emblem, people or building style of a race. Take the scale from an approved unit of any race.';
   const owned = ' Any race can take it: leave one clear spot for the colour of its owner.';
   const returns = ' stage 1 is the ruin, stage 2 is half restored, and the construction animation is that return, without builders, scaffolding or crane.';
@@ -116,6 +121,9 @@ function neutralNotes(art) {
   if (/^br[gsmc]\d$/.test(art.unitId ?? '')) {
     return neutral + owned + ' It is a mine: found on the map and converted, never built. When it is razed it comes back by itself, so for a mine' + returns
       + ' The four mines (`gold-mine`, `quarry`, `ore-mine`, `crystal-mine`) are one family that must be told apart from above at once by what they give: look at the ones already in `content/art/common/` first.';
+  }
+  if (/^bwg[csi]$/.test(art.unitId ?? '')) {
+    return neutral + ' Leave one clear spot for the colour of the player who summoned it. It is a guardian: a statue on a pedestal that stays in its place and shoots bolts of energy, summoned by magic or placed on the map, never built, with one level only. The WBC2 data calls it a golem, but it is not one of the golems of the Dark Dwarves, which are units that walk: they must not be mistaken for each other. Make clear where the bolt leaves from. In place of building work, stage 1 is the pedestal with the first pieces, stage 2 is the statue half formed, and the construction animation is the summoning, without builders, scaffolding or crane. The three guardians (`clay-guardian`, `stone-guardian`, `iron-guardian`, from weakest to strongest) are one family that must be told apart from above at once by material and strength: look at the ones already in `content/art/common/` first.';
   }
   return neutral + owned;
 }
@@ -132,7 +140,7 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
     'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : '') + '. This is an owner request.',
     '',
     'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage] + extra),
-    neutralNotes(art),
+    specialNotes(art),
     option ? 'The owner picked `' + option + '`.' : '',
     redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
