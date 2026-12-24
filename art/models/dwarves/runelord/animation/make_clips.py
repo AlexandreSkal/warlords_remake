@@ -1,8 +1,8 @@
-"""Key the clips of the RuneLord after the WBC2 unit ADOX (T216).
+"""Key the clips of the RuneLord after the WBC2 unit ADOX (T216, T218).
 
 blender -b --python-exit-code 1 -P make_clips.py -- <dir with runelord.blend and grip.json of rig/body> <out dir>
-Walk, Jog and Death take body, legs and left arm from motion capture; the other clips are
-tables of key poses, numbered in frames. Everything between is interpolated and the
+Walk and Jog take body, legs and left arm from motion capture; the other clips are
+tables of key poses after the WBC2 frames, numbered in frames. Everything between is interpolated and the
 limbs are solved with IK on every frame.
 
 Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
@@ -10,11 +10,13 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
             left (right shoulder forward), pitch + leans forward; chest adds to hips
   head      (yaw, pitch, roll) in the world
   foot_*    ankle position and pitch (+ = toes down)
-  hold      the right hand on the staff, in the world; from the right shoulder in a clip with `shoulder`
+  hold      the right hand on the staff, in the world
   up, rune  where the head of the staff points and where its rune looks (the forearm side of the fist)
   er, el    where the elbows point
   left      0 = left arm free along lu (upper arm) and lf (forearm), its thumb towards lt, 1 = hand on the staff
   slide     how far above the right hand the left one is; palm: where the left palm looks
+  loose     1 = the staff left the right hand: hold, up and rune go on for the staff alone, the arm
+            follows ru and rf, its thumb towards rt
   floor     1 = the staff touches the ground with its lowest point
   shoulders left forward, right forward, left up, right up
 """
@@ -29,10 +31,10 @@ from captured import Mocap, curve, plant
 from humanoid_rig import BONES
 
 FPS, FOOT_OUT, ANKLE, LEG = 24, 9, .095, .532                                     # LEG: hip to ankle, straight
-FOOT = .8154                                                                      # from the right hand down to the end of the staff
-REST = dict(pelvis=(0, 0, -.012), hips=(0, 0, 0), chest=(0, 3, 0), head=(0, 1, 0), foot_l=(.02, .180, ANKLE, 0), foot_r=(-.05, -.180, ANKLE, 0),
-            hold=(.17, -.435, .815), up=(.02, -.03, 1), rune=(1, 0, 0), er=(-.5, -.6, -.7), el=(0, .8, -.6), left=(0,), slide=(.123,), palm=(-.41, .22, .87),
-            lu=(-.04, .46, -.89), lf=(.24, .20, -.95), lt=(1, 0, 0), floor=(1,), shoulders=(0, 0, 0, 0))
+# As WBC2 holds it standing and walking: low at his side in one hand, its head ahead and a little up
+REST = dict(pelvis=(0, 0, -.012), hips=(0, 0, 0), chest=(0, 3, 0), head=(0, 2, 0), foot_l=(.02, .180, ANKLE, 0), foot_r=(-.05, -.180, ANKLE, 0),
+            hold=(.10, -.40, .74), up=(.93, .10, .36), rune=(.30, -.35, -.88), er=(-.8, -.6, -.2), el=(0, .8, -.6), left=(0,), slide=(.123,), palm=(-.41, .22, .87),
+            lu=(.06, .43, -.90), lf=(.62, .04, -.78), lt=(1, 0, .3), ru=(.2, -.9, -.3), rf=(.5, -.8, -.1), rt=(0, 0, 1), loose=(0,), floor=(0,), shoulders=(0, 0, 0, 0))
 
 
 def heel(forward, left, pitch):
@@ -43,58 +45,64 @@ def heel(forward, left, pitch):
 # Captured with the head level (T196): the calm, upright walk of the Dwarf Runner, a slow heavy run at his balance speed, the fall of the Dwarf Infantry
 WALK = Mocap(LEG, 'proud-walk', 'swing-shoulders-walk', mix=.3, frames=26, reach=1.05, lift=1.3, head=3, open=12)
 JOG = Mocap(LEG, 'swing-shoulders-run', frames=16, reach=1.0, lift=1.1, head=5, open=14)
-FALL = Mocap(LEG, 'fall-back', times=[(f, f - 1) for f in range(1, 43)] + [(50, 58), (53, 58)])   # (frame, captured frame): as captured, then he lies still sooner
-# Sheet w: the staff low at his side in one hand, its head ahead and a little up
-SIDE = dict(hold=(.10, -.40, .74), up=(.93, .10, .34), rune=(.30, -.35, -.88), er=(-.8, -.6, -.2), floor=(0,))
-# Sheet f: knees bent, leaning forward, both hands push the staff at the enemy
-CAST = dict(pelvis=(.03, 0, -.085), hips=(-6, 9, 0), chest=(-26, 12, 0), head=(-3, 6, 0), foot_l=(.15, .185, ANKLE, 0), foot_r=heel(-.05, -.185, 8),
-            hold=(.27, -.245, .82), up=(1, .17, .42), rune=(.33, .12, -.92), er=(-.5, -.8, .1), left=(1,), palm=(-.41, .22, .87), el=(-.2, .8, -.8), floor=(0,), shoulders=(38, 6, 0, 0))
-THRUST = {**CAST, 'pelvis': (.075, 0, -.105), 'hips': (-6, 12, 0), 'chest': (-24, 14, 0), 'hold': (.365, -.245, .835), 'up': (1, .17, .36), 'foot_r': heel(-.05, -.185, 14), 'shoulders': (42, 14, 0, 0)}
-# Sheet a: bent over the head of the staff, he scratches a rune in the ground
-DRAW = dict(pelvis=(-.02, 0, -.050), hips=(2, 12, 0), chest=(8, 20, 0), head=(4, 30, 0), hold=(.27, -.33, .74), up=(.62, .22, -.74), rune=(.72, -.42, .50), er=(-.35, -.65, -.8), floor=(1,),
-            lu=(-.20, .50, -.84), lf=(.35, .10, -.93), shoulders=(0, 10, 0, 0))
-stroke = lambda f, l, **k: {**DRAW, 'up': (f, l, -.74), 'hold': (.27 + (f - .62) * .30, -.33 + (l - .22) * .30, .74), **k}
-# On his back, the arm thrown out, the staff beside him with its head past his own, as in sheet d
-DOWN = dict(hold=(-.03, -.40, -.02), up=(-1, -.10, .125), rune=(.05, -.80, -.58), er=(-.8, 0, -.35), floor=(1,), lu=(-.22, .94, -.26), lf=(-.05, .98, -.10), lt=(-1, 0, .2))
+# Sheet f: he sinks on both feet and bends over the staff, both hands push it at the enemy and hold it there
+CAST = dict(pelvis=(-.045, 0, -.115), hips=(-4, 14, 0), chest=(-22, 22, 0), head=(-2, 22, 0),
+            hold=(.27, -.245, .78), up=(1, .17, .44), rune=(.33, .12, -.92), er=(-.5, -.8, .1), left=(1,), el=(-.2, .8, -.8), shoulders=(38, 8, 0, 0))
+THRUST = {**CAST, 'pelvis': (-.030, 0, -.135), 'hips': (-4, 17, 0), 'chest': (-20, 26, 0), 'head': (-2, 26, 0), 'hold': (.345, -.245, .80), 'up': (1, .17, .47), 'shoulders': (42, 14, 0, 0)}
+
+
+def sweep(right, steep=.70, **k):
+    """Sheet a: the head of the staff on the ground, `right` degrees to his right, its wings level."""
+    a = math.radians(right); f, l = math.cos(a), -math.sin(a); c = math.sqrt(1 - steep ** 2); return dict(up=(c * f, c * l, -steep), rune=(-steep * f, -steep * l, -c), er=(-.8, -.6, .1), floor=(1,), **k)
+
+
+FLAT = dict(pelvis=(-.42, 0, -.50), hips=(0, -88, 0), chest=(0, 0, 0), head=(0, -84, 0), foot_l=(.075, .20, .11, -72), foot_r=(.09, -.20, .11, -74), hold=(-.54, -.86, .06), up=(-1, .04, .018), rune=(.018, 0, 1), loose=(1,), floor=(1,),
+            ru=(.42, -.88, -.16), rf=(.46, -.86, -.12), lu=(.50, .84, -.16), lf=(.93, .20, .02), lt=(0, 0, 1))
 CLIPS = {
-    # Slowed down he walks calmly and leans on the staff: it stands on the ground while the left foot carries him.
-    'Walk': dict(loop=True, source='own', mocap=WALK, stick=True, keys={1: {}, WALK.frames + 1: {}}),
-    # The second way to move, at his balance speed (T189), the staff as in sheet w.
-    'Jog': dict(loop=True, source='w', mocap=JOG, swing=.35, grip=.25, keys={1: SIDE, JOG.frames + 1: SIDE}),
-    # Standing: WBC2 holds one frame; ours breathes, the staff stands on the ground.
+    # Sheet w: calm and upright, the staff rides at his side. Motion captured.
+    'Walk': dict(loop=True, source='w', mocap=WALK, swing=.35, keys={1: {}, WALK.frames + 1: {}}),
+    # The second way to move, at his balance speed (T189); WBC2 has only the walk.
+    'Jog': dict(loop=True, source='w', mocap=JOG, swing=.35, grip=.25, keys={1: {}, JOG.frames + 1: {}}),
+    # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='stand', keys={
-        1: {}, 33: dict(pelvis=(0, .006, -.018), chest=(0, 5, 0), head=(0, 0, 0), lu=(-.03, .49, -.88), lf=(.26, .22, -.94), shoulders=(0, 0, 1.5, 1.5)), 65: {}}),
-    # Sheet f: takes the staff in both hands, sinks and points it at the enemy, holds it while the spell leaves, stands up again.
+        1: {}, 33: dict(pelvis=(0, .006, -.018), chest=(0, 5, 0), head=(0, 1, 0), hold=(.102, -.403, .735), up=(.93, .10, .345), lu=(.07, .46, -.89), lf=(.63, .06, -.77), shoulders=(0, 0, 1.5, 1.5)), 65: {}}),
+    # Sheet f, frame by frame: the left hand comes over, both hands push, he holds it, and stands up again.
     'Attack': dict(loop=False, source='f', release=19, keys={
         1: {},
-        6: dict(pelvis=(-.03, 0, -.020), hips=(-3, -2, 0), chest=(-12, -5, 0), head=(-2, -6, 0), hold=(.22, -.39, .97), up=(-.10, -.02, 1), rune=(1, 0, .1), er=(-.4, -.8, -.5), floor=(0,), lu=(.30, .52, -.80), lf=(.62, -.50, .20), lt=(0, 0, 1), shoulders=(14, 4, 0, 6)),
-        9: dict(pelvis=(-.01, 0, -.050), hips=(-5, 3, 0), chest=(-21, 3, 0), head=(-3, 1, 0), foot_l=(.10, .184, .120, -5), hold=(.25, -.29, .95), up=(.55, .10, .84), rune=(.80, .02, -.52), er=(-.4, -.8, -.3), left=(.55,), el=(-.1, .8, -.7), floor=(0,), lu=(.42, .50, -.72), lf=(.70, -.62, .10), lt=(0, 0, 1), shoulders=(28, 5, 0, 4)),
-        13: CAST, 16: {**CAST, 'pelvis': (.02, 0, -.095), 'hold': (.255, -.245, .815), 'up': (1, .17, .45)},
-        19: THRUST,
-        21: {**THRUST, 'pelvis': (.055, 0, -.095), 'chest': (-26, 9, 0), 'head': (-3, 2, 0), 'hold': (.330, -.25, .855), 'up': (1, .18, .52)},
-        24: {**THRUST, 'pelvis': (.070, 0, -.102), 'hold': (.357, -.247, .835), 'up': (1, .17, .38)},
-        28: {**THRUST, 'pelvis': (.060, 0, -.098), 'hold': (.350, -.247, .83), 'up': (1, .17, .38)},
-        33: dict(pelvis=(.02, 0, -.040), hips=(-3, 4, 0), chest=(-15, 6, 0), head=(-2, 4, 0), foot_l=(.10, .184, .120, -4), hold=(.26, -.31, .90), up=(.60, .08, .80), rune=(.80, .02, -.52), er=(-.4, -.8, -.3), left=(.45,), el=(-.1, .8, -.7), floor=(0,), lu=(.36, .50, -.76), lf=(.70, -.50, -.10), lt=(0, 0, 1), shoulders=(22, 4, 0, 2)),
-        37: dict(pelvis=(0, 0, -.018), chest=(-4, 4, 0), head=(0, 2, 0), hold=(.19, -.41, .86), up=(.12, -.02, 1), floor=(0,), lu=(.08, .48, -.87), lf=(.45, 0, -.80), shoulders=(4, 0, 0, 0)),
+        5: dict(pelvis=(-.010, 0, -.040), hips=(-1, 5, 0), chest=(-6, 9, 0), head=(-1, 9, 0), hold=(.15, -.35, .75), up=(.96, .13, .38), rune=(.32, -.12, -.91), er=(-.7, -.7, -.1), lu=(.34, .46, -.82), lf=(.86, -.36, -.30), lt=(.5, 0, 1), shoulders=(14, 2, 0, 0)),
+        9: dict(pelvis=(-.030, 0, -.085), hips=(-3, 10, 0), chest=(-15, 16, 0), head=(-2, 16, 0), hold=(.21, -.29, .765), up=(1, .15, .41), rune=(.33, .04, -.92), er=(-.6, -.75, 0), left=(.6,), el=(-.1, .8, -.7), lu=(.42, .44, -.79), lf=(.84, -.48, -.22), lt=(.4, 0, 1), shoulders=(28, 5, 0, 0)),
+        13: CAST, 19: THRUST,
+        22: {**THRUST, 'pelvis': (-.036, 0, -.128), 'chest': (-21, 24, 0), 'hold': (.325, -.245, .80), 'up': (1, .17, .50)},
+        25: {**THRUST, 'hold': (.342, -.245, .80)}, 31: {**THRUST, 'pelvis': (-.034, 0, -.130), 'hold': (.335, -.245, .795)},
+        35: dict(pelvis=(-.020, 0, -.070), hips=(-2, 8, 0), chest=(-12, 13, 0), head=(-1, 13, 0), hold=(.20, -.30, .765), up=(1, .14, .41), rune=(.33, .02, -.92), er=(-.6, -.75, 0), left=(.45,), el=(-.1, .8, -.7), lu=(.40, .46, -.79), lf=(.84, -.44, -.26), lt=(.4, 0, 1), shoulders=(24, 4, 0, 0)),
+        39: dict(pelvis=(-.004, 0, -.025), chest=(-3, 5, 0), head=(0, 5, 0), hold=(.12, -.385, .745), lu=(.18, .45, -.87), lf=(.76, -.10, -.60), shoulders=(6, 0, 0, 0)),
         42: {}}),
-    # Sheet a: now and then he draws his own rune in the ground, a peak over a course of stone, and looks at it.
+    # Sheet a: bends over, sets the head of the staff on the ground and sweeps it to his right, straightening up and following it with his eyes, as if drawing a rune.
     'IdleRune': dict(loop=False, source='a', keys={
         1: {},
-        7: dict(hips=(1, 3, 0), chest=(3, 6, 0), head=(2, 10, 0), hold=(.22, -.40, .92), up=(.62, .06, .70), rune=(.62, -.60, -.25), er=(-.45, -.7, -.7), floor=(0,)),
-        13: dict(pelvis=(-.01, 0, -.035), hips=(2, 8, 0), chest=(6, 13, 0), head=(3, 22, 0), hold=(.27, -.36, .84), up=(.88, .12, -.22), rune=(.36, -.60, .72), er=(-.35, -.65, -.8), floor=(0,), shoulders=(0, 6, 0, 0)),
-        20: stroke(.48, .06), 28: stroke(.74, .22, head=(6, 27, 0)), 36: stroke(.48, .40, head=(9, 30, 0), chest=(11, 20, 0)),
-        41: stroke(.40, .38, floor=(1,), head=(8, 32, 0), chest=(11, 21, 0)), 51: stroke(.40, .06, head=(3, 32, 0), chest=(5, 21, 0)),
-        59: dict(pelvis=(-.01, 0, -.025), hips=(1, 5, 0), chest=(4, 10, 0), head=(3, 26, 0), hold=(.26, -.37, .86), up=(.88, .11, -.18), rune=(.36, -.52, .80), er=(-.35, -.65, -.8), floor=(0,), shoulders=(0, 4, 0, 0)),
-        66: dict(chest=(2, 5, 0), head=(2, 18, 0), hold=(.22, -.40, .92), up=(.62, .04, .70), rune=(.62, -.60, -.25), er=(-.45, -.7, -.7), floor=(0,)),
+        6: dict(hips=(1, 3, 0), chest=(3, 7, 0), head=(-2, 12, 0), hold=(.13, -.40, .74), up=(1, .04, .02), rune=(.02, -.25, -.97), er=(-.8, -.6, 0)),
+        12: dict(pelvis=(-.02, 0, -.030), hips=(2, 9, 0), chest=(8, 20, -4), head=(-4, 34, 0), hold=(.18, -.385, .70), shoulders=(0, 12, 0, -4), lu=(-.05, .48, -.88), lf=(.45, .10, -.88), **{k: v for k, v in sweep(4).items() if k not in ('floor', 'up', 'rune')}, up=(.85, -.05, -.50), rune=(-.50, -.05, -.85)),
+        18: dict(pelvis=(-.03, 0, -.045), hips=(2, 12, 0), chest=(9, 25, -5), head=(-8, 42, 0), hold=(.20, -.39, .66), shoulders=(0, 14, 0, -6), lu=(-.08, .48, -.88), lf=(.42, .10, -.90), **sweep(12)),
+        26: dict(pelvis=(-.03, 0, -.045), hips=(1, 12, 0), chest=(7, 24, -5), head=(-16, 42, 0), hold=(.20, -.40, .66), shoulders=(0, 14, 0, -6), lu=(-.08, .48, -.88), lf=(.42, .10, -.90), **sweep(20)),
+        37: dict(pelvis=(-.02, 0, -.035), hips=(-3, 8, 0), chest=(-3, 17, -6), head=(-34, 36, 0), hold=(.13, -.46, .66), shoulders=(0, 8, 0, -5), lu=(0, .48, -.88), lf=(.50, .08, -.86), **sweep(34, .72)),
+        48: dict(pelvis=(-.01, 0, -.045), hips=(-6, 5, 0), chest=(-8, 16, -12), head=(-52, 30, 0), hold=(.05, -.48, .72), shoulders=(0, 10, 0, -10), lu=(.05, .46, -.88), lf=(.58, .05, -.82), **sweep(46, .72)),
+        55: dict(pelvis=(-.01, 0, -.045), hips=(-6, 5, 0), chest=(-8, 16, -12), head=(-52, 30, 0), hold=(.05, -.48, .72), shoulders=(0, 10, 0, -10), lu=(.05, .46, -.88), lf=(.58, .05, -.82), **sweep(46, .72)),
+        58: dict(pelvis=(-.01, 0, -.022), hips=(-5, 4, 0), chest=(-10, 11, -6), head=(-46, 26, 0), hold=(.05, -.50, .75), shoulders=(0, 7, 0, -7), lu=(.05, .46, -.88), lf=(.58, .05, -.82), up=(.56, -.62, -.50), rune=(-.33, .37, -.84), er=(-.8, -.6, .05)),
+        64: dict(hips=(-3, 2, 0), chest=(-7, 6, 0), head=(-24, 15, 0), hold=(.10, -.425, .74), up=(.86, -.42, -.02), rune=(.05, -.10, -1), er=(-.8, -.6, 0)),
         74: {}}),
-    # Sheet d: thrown on his back, as captured. In WBC2 the staff flies off; here it is part of the mesh and falls beside him in his hand.
-    'Death': dict(loop=False, source='d', mocap=FALL, ease=7, settle=25, shoulder=True, keys={
+    # Sheet d: doubled over by the blow, thrown up and back, rolls over his back with his legs in the air and ends flat. The staff leaves his hand, turns over in the air and lands at his right.
+    'Death': dict(loop=False, source='d', settle=21, limp=True, keys={
         1: {},
-        6: dict(hold=(.24, -.28, -.02), up=(.18, -.06, 1), rune=(1, -.15, -.15), floor=(0,), lu=(.35, .72, -.50), lf=(.62, .30, .40), lt=(-.5, 0, 1)),
-        12: dict(hold=(.22, -.34, .02), up=(-.05, -.12, 1), rune=(.92, -.40, 0), floor=(0,), lu=(.30, .80, -.40), lf=(.60, .45, .30), lt=(-.4, 0, 1)),
-        18: dict(hold=(.14, -.36, .08), up=(-.50, -.15, .85), rune=(.60, -.75, .15), floor=(0,), lu=(.30, .90, .10), lf=(.35, .70, .55), lt=(-.9, 0, .4)),
-        23: dict(hold=(.04, -.39, .08), up=(-.92, -.12, .36), rune=(.22, -.85, -.35), floor=(0,), lu=(.05, .95, .15), lf=(.05, .90, .40), lt=(-1, 0, .2)),
-        27: DOWN, 53: DOWN}),
+        5: dict(pelvis=(-.09, 0, -.100), hips=(0, 16, 0), chest=(0, 38, 0), head=(0, 46, 0), hold=(.17, -.39, .60), up=(.92, .08, .40), er=(-.9, -.6, .1), lu=(.30, .84, -.30), lf=(.60, .60, -.50), lt=(.4, 0, 1)),
+        8: dict(pelvis=(-.13, 0, -.110), hips=(0, 14, 0), chest=(0, 46, 0), head=(0, 52, 0), foot_l=(.03, .180, .100, -3), hold=(.17, -.40, .58), up=(.90, .06, .44), er=(-.9, -.6, .1), lu=(.40, .88, -.10), lf=(.70, .55, -.40), lt=(.4, 0, 1)),
+        11: dict(pelvis=(-.24, 0, -.010), hips=(0, -26, 0), chest=(0, 46, 0), head=(0, 18, 0), foot_l=(.12, .17, .42, -45), foot_r=(.08, -.17, .30, -35), hold=(-.01, -.41, .74), up=(.45, -.05, .90), rune=(.88, -.15, -.42), lu=(.62, .76, .10), lf=(.82, .50, .05), lt=(-.2, 0, 1), ru=(.35, -.80, -.45), rf=(.62, -.70, -.25)),
+        14: dict(pelvis=(-.34, 0, -.120), hips=(0, -46, 0), chest=(0, 44, 0), head=(0, -2, 0), foot_l=(.07, .17, .68, -70), foot_r=(.05, -.17, .62, -66), hold=(.02, -.60, .76), up=(-.50, -.12, .86), rune=(.86, 0, .50), loose=(1,), lu=(.66, .74, .10), lf=(.88, .42, .10), lt=(-.3, 0, 1), ru=(.42, -.86, -.25), rf=(.66, -.74, 0)),
+        16.5: dict(pelvis=(-.40, 0, -.320), hips=(0, -60, 0), chest=(0, 40, 0), head=(0, -14, 0), foot_l=(-.05, .17, .66, -84), foot_r=(-.05, -.17, .58, -80), hold=(-.16, -.70, .68), up=(-1, -.10, .18), rune=(.18, 0, 1), loose=(1,), lu=(.62, .78, .05), lf=(.84, .50, .15), lt=(-.2, 0, 1), ru=(.42, -.90, -.10), rf=(.60, -.78, .10)),
+        19: dict(pelvis=(-.42, 0, -.440), hips=(0, -74, 0), chest=(0, 26, 0), head=(0, -36, 0), foot_l=(-.17, .17, .66, -96), foot_r=(-.17, -.17, .58, -92), hold=(-.32, -.78, .46), up=(-1, -.12, -.04), rune=(-.04, 0, 1), loose=(1,), lu=(.58, .80, 0), lf=(.84, .48, .12), lt=(-.1, 0, 1), ru=(.40, -.92, 0), rf=(.55, -.82, .10)),
+        22: dict(pelvis=(-.42, 0, -.480), hips=(0, -86, 0), chest=(0, 10, 0), head=(0, -62, 0), foot_l=(-.28, .17, .67, -102), foot_r=(-.20, -.17, .53, -98), hold=(-.44, -.83, .27), up=(-1, -.18, -.24), rune=(-.24, 0, 1), loose=(1,), lu=(.54, .82, -.06), lf=(.88, .40, .05), lt=(0, 0, 1), ru=(.40, -.91, -.10), rf=(.50, -.86, 0)),
+        25: dict(pelvis=(-.42, 0, -.495), hips=(0, -88, 0), chest=(0, 2, 0), head=(0, -78, 0), foot_l=(-.20, .17, .63, -100), foot_r=(-.02, -.18, .36, -88), hold=(-.51, -.85, .15), up=(-1, -.10, -.10), rune=(-.10, 0, 1), loose=(1,), lu=(.52, .83, -.12), lf=(.90, .32, .03), lt=(0, 0, 1), ru=(.42, -.89, -.14), rf=(.48, -.87, -.08)),
+        29: {**FLAT, 'foot_l': (-.04, .18, .42, -92), 'foot_r': (.08, -.195, .14, -76), 'hold': (-.54, -.86, .07)},
+        33: {**FLAT, 'foot_l': (.05, .195, .16, -78)}, 36: FLAT, 46: FLAT}),
 }
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
 SIDES = (('_l', 1), ('_r', -1))
@@ -129,7 +137,7 @@ def main():
     trunk = np.array([part[v.index] == 0 and share(v, 'clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball') < .4 for v in mesh.data.vertices])
     sole = {s: np.array([share(v, 'foot' + s, 'ball' + s) > .5 for v in mesh.data.vertices]) for s, _ in SIDES}
     g = grip['staff']; staff0 = basis(g['up'], g['front']).inverted(); l = grip['l']; info = {}
-    wood = [staff0 @ (v.co - Vector(g['at'])) for v in mesh.data.vertices if part[v.index] == 1]          # the staff, seen from the right hand
+    home = Vector(g['at']); own = rig.data.bones['weapon_r'].matrix_local.to_3x3(); wood = [staff0 @ (v.co - home) for v in mesh.data.vertices if part[v.index] == 1]          # the staff, seen from the right hand
     for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
 
     def body():
@@ -158,23 +166,13 @@ def main():
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
         aimed = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['rune']))); palms = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['palm'])))
         free = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['lt'])) @ basis(W(0, 1, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm_l', 'lu'), ('lowerarm_l', 'lf'))}
+        fallen = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['rt'])) @ basis(W(0, -1, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm_r', 'ru'), ('lowerarm_r', 'rf'))}
         wrist = lambda m: m['upperarm_r'] @ (H['lowerarm_r'] - H['upperarm_r']) + m['lowerarm_r'] @ (H['hand_r'] - H['lowerarm_r'])      # the captured one, seen from the shoulder
         middle = sum((wrist(source(f)[0]) for f in range(1, last)), Vector()) / (last - 1) if source else None
-        ahead = max(range(1, last), key=lambda f: -source(f)[1]['foot_l'].y) if clip.get('stick') else 0     # the left foot lands: so does the staff
-
-        def stick(f):
-            """The staff as a walking stick: its foot goes with the ground, then swings ahead. Point of the hand and turn of the staff."""
-            on = .56; p = ((f - ahead - .5) / (last - 1)) % 1; go = source.stride * on; lift = 0
-            if p < on: x = go * (.5 - p / on)
-            else:                                                                # leaves and lands with the speed of the ground
-                t = (p - on) / (1 - on); m = -source.stride * (1 - on); x = (2 * t ** 3 - 3 * t * t + 1) * -go / 2 + (t ** 3 - 2 * t * t + t) * m + (3 * t * t - 2 * t ** 3) * go / 2 + (t ** 3 - t * t) * m; lift = .075 * math.sin(math.pi * t) ** 2
-            foot = Vector((.15 + x, -.405, lift)); hf, hl = .155 + .30 * x, -.425
-            hand = Vector((hf, hl, lift + math.sqrt(FOOT ** 2 - (hf - foot.x) ** 2 - (hl - foot.y) ** 2)))
-            return W(*hand), basis(W(*(hand - foot)), W(1, 0, 0))
 
         def solve(f, lift=0):
             k = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}; m, move = source(f) if source else ({}, {})
-            have = 0 if not m else smooth((f - 1) / clip['ease']) if 'ease' in clip else 1
+            have = 1 if m else 0
             to = lambda b: R.__setitem__(b, R[b].to_quaternion().slerp(m[b], have).to_matrix()) if m else None
             R, P = {'root': Matrix.Identity(3)}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))
             P['pelvis'] = H['pelvis'] + W(*k['pelvis']).lerp(move.get('pelvis', Vector()), have) + Vector((0, 0, lift)); R['pelvis'] = turn(*k['hips'])
@@ -187,31 +185,38 @@ def main():
                 put('clavicle' + s); put('upperarm' + s); put('thigh' + s)
                 fa, fl, fu, fp = k['foot' + s]; w = math.radians(FOOT_OUT * o)
                 pole = Matrix.Rotation(math.radians(k['hips'][0] * .5), 3, 'Z') @ W(math.cos(w), math.sin(w), 0); ank = W(fa, fl, fu)
+                if clip.get('limp'): pole = pole.lerp(R['pelvis'] @ W(1, .15 * o, 0), smooth(-fp / 30))      # off the ground the knees point where his belly does
                 if m: pole = pole.lerp(m['thigh' + s] @ W(1, 0, 0), have); ank = ank.lerp(H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))), have)
                 legs(R, P, s, ank, pole)
-                for b, a in (('foot', fp), ('ball', 0)): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X'); to(b + s)
+                for b, a in (('foot', fp), ('ball', min(fp, 0))): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X'); to(b + s)
             # right arm: the hand is fixed to the staff
             hold, piece = W(*k['hold']), aimed(f)
-            if clip.get('stick'): hold, piece = stick(f)
-            elif clip.get('shoulder'): hold = W(*REST['hold']).lerp(P['upperarm_r'] + (hold if f >= xs[1] else W(*keys[xs[1]]['hold'])), smooth((f - 1) / (xs[1] - 1)))
-            elif m:                                                              # rides on the chest, with some of the captured swing
+            if m:                                                              # rides on the chest, with some of the captured swing
                 y = R['spine_03'] @ W(1, 0, 0); yaw = math.atan2(y.x, -y.y); hold = P['spine_03'] + Matrix.Rotation(.6 * yaw, 3, 'Z') @ (hold - H['spine_03']) + (wrist(m) - middle) * clip['swing']; piece = Matrix.Rotation(.35 * yaw, 3, 'Z') @ piece
             low = min((piece @ v).z for v in wood) + hold.z; touch = min(max(k['floor'][0], 0), 1)
-            if not clip.get('stick'): hold.z += -low * touch if low > 0 else -low                     # on the ground when asked, never in it
-            miss = arm(R, P, '_r', piece @ staff0, g['at'], hold, W(*k['er'])); left = min(max(k['left'][0], 0), 1)
-            if m and not clip.get('shoulder'): R.update({b: m[b].to_matrix() for b in ('upperarm_l', 'lowerarm_l')}); R['hand_l'] = m['lowerarm_l'].slerp(m['hand_l'], .4).to_matrix()
+            hold.z += -low * touch if low > 0 else -low                     # on the ground when asked, never in it
+            miss = arm(R, P, '_r', piece @ staff0, g['at'], hold, W(*k['er'])); left = min(max(k['left'][0], 0), 1); loose = min(max(k['loose'][0], 0), 1)
+            if loose:                                                            # the arm goes its own way
+                for b, t in fallen.items(): R[b] = R[b].to_quaternion().slerp(t(f).to_quaternion(), loose).to_matrix()
+                R['hand_r'] = R['hand_r'].to_quaternion().slerp(R['lowerarm_r'].to_quaternion(), loose).to_matrix()
+            if m: R.update({b: m[b].to_matrix() for b in ('upperarm_l', 'lowerarm_l')}); R['hand_l'] = m['lowerarm_l'].slerp(m['hand_l'], .4).to_matrix()
             else: R.update({b: t(f) for b, t in free.items()}); R['hand_l'] = R['lowerarm_l']
             if left:                                                             # thumb to the head of the staff
                 U = piece.col[0].copy(); held = {}; hand = basis(U, palms(f).col[1]) @ basis(l['along'], (0, 0, -1)).inverted()
                 far = arm(held, P, '_l', hand, l['at'], hold + U * k['slide'][0], W(*k['el']))
                 for b in held: R[b] = R[b].to_quaternion().slerp(held[b].to_quaternion(), left).to_matrix()
                 if left == 1: worst['l'] = max(worst.get('l', (0, 0)), (far[0], f)); worst['wl'] = max(worst.get('wl', (0, 0)), (far[1], f))
-            worst['r'] = max(worst.get('r', (0, 0)), (miss[0], f)); worst['wr'] = max(worst.get('wr', (0, 0)), (miss[1], f))
+            if not loose: worst['r'] = max(worst.get('r', (0, 0)), (miss[0], f)); worst['wr'] = max(worst.get('wr', (0, 0)), (miss[1], f))
             for b in BONES:
                 n, pa = b['name'], b['parent']; p = rig.pose.bones[n]
                 q = (rest[n].inverted() @ (R[pa].inverted() if pa else Matrix.Identity(3)) @ R[n] @ rest[n]).to_quaternion()
                 if n in prev and q.dot(prev[n]) < 0: q.negate()
                 prev[n] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f)
+            grip_at = P['upperarm_r'] + R['upperarm_r'] @ (H['lowerarm_r'] - H['upperarm_r']) + R['lowerarm_r'] @ (H['hand_r'] - H['lowerarm_r']) + R['hand_r'] @ (home - H['hand_r'])
+            p = rig.pose.bones['weapon_r']; q = (own.inverted() @ R['hand_r'].inverted() @ (piece @ staff0) @ own).to_quaternion(); at = own.inverted() @ R['hand_r'].inverted() @ (hold - grip_at)
+            if not loose: q, at = Quaternion(), Vector()                         # fixed in the hand
+            if 'weapon_r' in prev and q.dot(prev['weapon_r']) < 0: q.negate()
+            prev['weapon_r'] = q; p.rotation_quaternion = q; p.location = at; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
             p = rig.pose.bones['pelvis']; p.location = rest['pelvis'].inverted() @ (P['pelvis'] - H['pelvis']); p.keyframe_insert('location', frame=f)
 
         if source:                                                               # soles on the ground: down when that foot carries him, never below

@@ -1,4 +1,4 @@
-"""Check the rigged RuneLord against the unit standard and the shared skeleton (T214).
+"""Check the rigged RuneLord against the unit standard and the shared skeleton (T214), after free_staff.py (T218).
 
 blender -b --python-exit-code 1 -P verify.py -- <dir with runelord.blend, SK_RuneLord.fbx and grip.json>
 """
@@ -20,7 +20,7 @@ def common(where):
     rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE']; meshes = [o for o in bpy.data.objects if o.type == 'MESH']
     check(len(rigs) == 1 and rigs[0].name == shared['object'], f'{where}: one armature named {shared["object"]}')
     bones = {b.name: b.parent.name if b.parent else None for b in rigs[0].data.bones}
-    check(bones == {b['name']: b['parent'] for b in shared['bones']} and len(bones) <= limit['bones'], f'{where}: the {len(bones)} shared bones and parents')
+    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, 'weapon_r': 'hand_r'} and len(bones) <= limit['bones'], f'{where}: the shared bones and parents, and weapon_r for the staff: {len(bones)}')
     check(len(meshes) <= limit['meshes'] and len(meshes[0].data.materials) <= limit['materials'], f'{where}: one mesh, one material')
     tris = sum(len(p.vertices) - 2 for p in meshes[0].data.polygons); check(tris <= limit['triangles'], f'{where}: {tris} triangles, limit {limit["triangles"]}')
     return rigs[0], meshes[0]
@@ -32,7 +32,7 @@ check(max(abs(x) for b in shared['bones'] for r in (rig.data.bones[b['name']].ma
 check(abs(co[skin][:, 2].min()) < .003 and abs(co[skin][:, 2].max() - 1.40) < .005, f'feet on the floor, {co[skin][:, 2].max():.2f} m tall')
 ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]; names = {g.index: g.name for g in o.vertex_groups}
 check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
-check(all([names[g.group] for g in v.groups if g.weight > 0] == ['hand_r'] for v in me.vertices if part[v.index] == 1), 'staff fixed to hand_r')
+check(all([names[g.group] for g in v.groups if g.weight > 0] == ['weapon_r'] for v in me.vertices if part[v.index] == 1), 'staff fixed to weapon_r')
 size = {i.name: i.size[0] for i in bpy.data.images if i.users and i.size[0]}; print('     pictures', size)
 check(len(size) == 3 and size['runelord_color'] <= limit['colorTexture'] and max(size['runelord_normal'], size['runelord_orm']) <= limit['otherTexture'], 'one texture set inside the limits: colour, normal, ORM')
 uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= -1e-4 and uv.max() <= 1.0001, 'one UV set inside the picture')

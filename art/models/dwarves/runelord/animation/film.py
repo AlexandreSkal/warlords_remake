@@ -1,4 +1,4 @@
-"""Films and contact sheet of each clip, and the film beside the WBC2 sprites (T216).
+"""Films and contact sheet of each clip, and the film beside the WBC2 sprites (T216, T218).
 
 python3 film.py <out dir of make_clips.py> <renders dir> [<clip> ...]
 Renders first: render.py -- <renders dir> <clip> -90,30 -45,30

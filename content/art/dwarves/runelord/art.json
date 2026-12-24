@@ -708,7 +708,7 @@
     },
     "rig/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -780,6 +780,55 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:02.849Z",
+          "author": "claude",
+          "note": "The staff has a bone of its own (weapon_r, 24 bones), so that it flies off when he dies, as in WBC2; body, weights and textures as in v001 (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "runelord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12687076,
+              "sha256": "ace1328bf79900ac84b88e815ccad3dd2fdb33d923d0b8eebceafa01f700058d"
+            },
+            {
+              "name": "SK_RuneLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10916764,
+              "sha256": "f37469b5320dd6e6148ed025678250f4c68bdd30f4b9d77eff9e1ab292f44d85"
+            },
+            {
+              "name": "runelord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12198956,
+              "sha256": "b6afd696b7d7f1749461e29c1a62379f65bf1f6c1d576df69b813f3007568ad9"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 696,
+              "sha256": "41f99683a8bdfccc433d555ac6ec3e0398fde96a5013d1d698815a558cf8978d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/rig/free_staff.py on rig/body v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes on blend and FBX; not tested in Unreal"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -836,6 +885,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.079Z",
+          "author": "claude",
+          "note": "As WBC2: the staff low at his side, its head ahead; breathing, 64-frame loop (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 464714,
+              "sha256": "b8bf4b5852920f852317c7ca2e64ceb5aa3bbf65fa98207c05e6576d69bd7f26"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 210059,
+              "sha256": "f05d4388ee9eda65b51f7d9ed425b066ce5d7c182232963b1de4d67bf67f5136"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1318712,
+              "sha256": "b671b83a63e4a63f6817c69db745575b0647c1d3543e0195b7d3a72fbec5f847"
+            },
+            {
+              "name": "A_RuneLord_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 280876,
+              "sha256": "f75a7bdb1c8ff7de1de717f1493d0bac1ceec435c81c8fa552fca7fc6251ec7d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -892,6 +990,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.264Z",
+          "author": "claude",
+          "note": "As WBC2: calm walk, the staff low at his side, 83 cm/s (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 554973,
+              "sha256": "748b2d2a54596dde36f9b0f89c5e61afb0e6c43c473d8ff896866a76553d71a9"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 476641,
+              "sha256": "300de73a71d538d3e85a772eddcad78db1a468151c59baa13a053bdeb00d425a"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1038604,
+              "sha256": "bd583fc0fe9d6875a12decc3dd0ddd0f6a70ab3ad5577e2e159f468b50aa1c49"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1309284,
+              "sha256": "2ece4ae7199876b86d3fa08ba96f9744afd5c4afa765ba3213bbef818242ac2b"
+            },
+            {
+              "name": "A_RuneLord_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 218188,
+              "sha256": "eeffb82bd36ad9b4949a499f6bd4f6d53d2beea3b63705da5445c58011a8f584"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -955,6 +1109,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.499Z",
+          "author": "claude",
+          "note": "The trot of v001 on the rig with the free staff, 152 cm/s; WBC2 has only the walk (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 571738,
+              "sha256": "46f89bba9c84cb30c789a7623de53116d938b4b5d40473c0efebdaf480640d5d"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 586660,
+              "sha256": "2aa1905413b506271a13b1b3b6901977f40ead1d792e1adc2f2ee6eee691328b"
+            },
+            {
+              "name": "Jog-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1354707,
+              "sha256": "de340533855c9015ad8b844f64372319b62aa7329776b85cce989cdb158cb5a5"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1305632,
+              "sha256": "aa7c8963301a2f681f78efa69838771dbd4ffec15577c5900cba4d28eb774a2d"
+            },
+            {
+              "name": "A_RuneLord_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193436,
+              "sha256": "02484b0586e75d800d0c55c2fbf25aed29951feb7cfae6f700590ab0750faa28"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1018,6 +1228,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:03.758Z",
+          "author": "claude",
+          "note": "As WBC2: sinks on both feet, bends over the staff, pushes it with both hands and holds; the spell leaves on frame 19 of 42 (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 546534,
+              "sha256": "872f3622186c70847dce5228322c7259c115ca225a852c3daf218c923c1ca20c"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 560866,
+              "sha256": "1f2335611bdd1317aa03a86130c31bcac78b5653a1b0610b407b4955148a3049"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1063321,
+              "sha256": "d85194714ddf02fc4a9a429f099e6d1e6f3c85db320fc17ee22805580a713759"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1312964,
+              "sha256": "3c16c29c5d2343aee6def4372384cffe40f1bf0b64a35d2f38b4323b2dc9418c"
+            },
+            {
+              "name": "A_RuneLord_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 239932,
+              "sha256": "e22b968e770542607748955a473bbfae5a5e32159b9a027b71bdbee302b4c512"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1081,6 +1347,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:04.002Z",
+          "author": "claude",
+          "note": "As WBC2: sets the head of the staff on the ground and sweeps it to his right, following it with his eyes, 74 frames (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "IdleRune-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 554215,
+              "sha256": "62a5480fb76f0b1c49a80874494873404eb75f56a4134a5e7df2aab5b6ac1a66"
+            },
+            {
+              "name": "IdleRune.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 655622,
+              "sha256": "6083ea018b030634ed7958987c078d1628c4268038c3bb2a9347ef0f54667069"
+            },
+            {
+              "name": "IdleRune-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1043097,
+              "sha256": "48a9b5362ff15305ed1f113f268e6dca2f43369246c5c07d441f1bb6f6533db3"
+            },
+            {
+              "name": "IdleRune.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1321448,
+              "sha256": "0e5f8c5a57f85123cb2e09bb814363fd71eabe0b024c07139c9c802d8a3ea52b"
+            },
+            {
+              "name": "A_RuneLord_IdleRune.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 302812,
+              "sha256": "839ab3c1850a2e92797e290bd4d9b7ef110681538a48188fc22da74c65f2c98a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1144,6 +1466,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:31:04.241Z",
+          "author": "claude",
+          "note": "As WBC2: doubled over, thrown up and back, legs in the air, ends on his back; the staff flies off and lands at his right (T218)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 390021,
+              "sha256": "fcef8a73bdf928be499311addfa4682eda6f5b9dcde4fa0371e2b06001eb0076"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 705364,
+              "sha256": "0b4956fd74875c98577227b76db8dd05af7da54f62874a3e1b99fd1ad53bef91"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1196073,
+              "sha256": "02bb8e44b3a10ad95fd3b25b3b1782257592104527aab362e4d5867049c7efd7"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1313872,
+              "sha256": "ef37bff9ec4fe579b5fc0b6f575cb4c7a14fd7e9a9518ec948ff4f037b31c029"
+            },
+            {
+              "name": "A_RuneLord_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 242220,
+              "sha256": "895001ceabec8e8100af0a51fd0565b5d6c28f1774655b054fc0f783d245fea8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }
