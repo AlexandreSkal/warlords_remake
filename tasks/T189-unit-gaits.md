@@ -1,7 +1,7 @@
 ---
 id: T189
 title: Two ways to move for every unit, checked against its balance speed
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T189-unit-gaits
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve animation/jog v001 of the Dwarf Infantry in the Hub, and decide whether the Dwarf Runner gets a faster run and a walk.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

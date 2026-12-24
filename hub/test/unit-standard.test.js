@@ -75,9 +75,7 @@ test('without the numbers the movement is a problem, not a pass', () => {
 test('every unit in the game is inside the standard', async () => {
   const { units } = await loadUnitStandard(new URL('../../content', import.meta.url).pathname);
   assert.ok(units.length);
-  // The Runner's only clip is too slow for its balance speed; the owner decides when it gets new ones (T189).
-  const waiting = unit => unit.name === 'BP_DwarfRunnerUnit' && unit.problems.every(problem => problem.step === 'animation');
-  assert.deepEqual(units.filter(unit => unit.problems.length && !waiting(unit)), []);
+  assert.deepEqual(units.filter(unit => unit.problems.length), []);
 });
 
 test('a far version is only judged when there are enough of them', () => {
