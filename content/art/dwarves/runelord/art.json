@@ -476,6 +476,186 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:56.580Z",
+          "author": "claude",
+          "note": "RuneLord in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1710123,
+              "sha256": "f142f2efcc6d4d2d3accbac96cbfae20f0ae6c57707c212029bd41f6ad790646"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4776334,
+              "sha256": "f6dc0a387efced5ef967f25225e72e5d0d9c2c56f3651264a3ef50235bf927f8"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33686148,
+              "sha256": "6ca559ceac9ac64f0d802dc406ce07afec2a853c141efcdccadb5b8fb5488384"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-1a84-74de-ac79-12e30c19e841",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches the four views; braids, tablet, brow band and free sash ends right. The sash came out bluer and the mail blacker than the views, a black spot on the left thumb: corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/staff": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:56.772Z",
+          "author": "claude",
+          "note": "Winged staff in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "staff-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 471457,
+              "sha256": "4a914477db5e1c0d233ee966aa08c55d18eb1a65fb87e6d4457787531166bdf7"
+            },
+            {
+              "name": "staff-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 966744,
+              "sha256": "cf49b6259a1d0cea71d23652d8a7e4369f9a25229d9f6733c0c9ab1d3c0e0ba0"
+            },
+            {
+              "name": "staff-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18601744,
+              "sha256": "f8a1dfb67b05f26d437bd0477e4157f59d3b9e673243cb73296b27cdf917589d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-2628-7315-a139-188aefbc1282",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "494k triangles; three plates per wing, rune cut in on both faces, collar, grip and foot right"
+          },
+          "sources": [
+            "views/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:56.942Z",
+          "author": "claude",
+          "note": "Light RuneLord with his staff, 5,874 triangles (T211); staff still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1907491,
+              "sha256": "ab3a4b3a2cd627577601371eacc700453ff8049d15481474b8de5e7be7317bdf"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4272610,
+              "sha256": "8a987154cc051f7a48f666b607d697620a59862c7254a57b2df7a4886f1f6bcd"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148452,
+              "sha256": "57533a853675a33490784db1706f98e00c8e2200cf0c15f3184af814b21a8741"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 24133568,
+              "sha256": "c3f6dbde1607d87d1d39c0e10c842560da1010a7ffa433bb22b49fc9683c4c42"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19069540,
+              "sha256": "2b5645a608d40b9b46fc9c43a3c5ef6665c0c539977d4b76fab53a1106ab904c"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5064008,
+              "sha256": "259ea8a28fd897ad257959587abfa6ec02016ceafa66acb9716235cfa6cf0cd9"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 18466112,
+              "sha256": "c9ecf5a613639a75ede92be6cd96de6cca16d294f86f7c3bc267b9545a286ca3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/runelord/light: make_light_body.py, make_light_staff.py, make_set.py; body 2048 px, staff 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size, colours pulled to the approved views; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

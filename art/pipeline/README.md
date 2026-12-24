@@ -247,6 +247,8 @@ notes. Put them in the version's notes.
 4. Bake the high-detail Tripo texture onto the cleaned mesh.
    When Tripo's light body has holes or slipped textures, reduce the high model
    instead (T203, `art/models/dwarves/dwarf-crossbow/light/make_light_body.py`).
+   Grey patches between fingers come from the normal picture: limit its slope
+   (T211, end of `art/models/dwarves/runelord/light/make_light_body.py`).
 5. Rig on the shared body skeleton (one skeleton per body type so
    animations are shared). Humanoids: `skeletons/humanoid.json`, built by
    `tools/humanoid_rig.py`, which also copies old clips to it (T168). Gear as separate objects parented to bones.
