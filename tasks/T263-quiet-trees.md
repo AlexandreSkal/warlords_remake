@@ -1,7 +1,7 @@
 ---
 id: T263
 title: A second kind of tree, quiet and dark, after War for Westeros
-status: review
+status: retired
 implementer: claude
 reviewer: claude
 branch: claude/T263-quiet-trees
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Walk through L_QuietTrees and choose, left the trees of today, right the quiet ones
+owner_action: The new map layout; trees are chosen after it
 ---
 
 ## Goal
@@ -66,3 +66,11 @@ Poly Haven fir twigs, in the test map `L_QuietTrees`; numbers in
 Open: the owner's choice, the timing of the big closed forest, dry trees for
 the desert. Crown colour was judged by eye against the reference, not measured.
 Not reviewed by an independent critic.
+
+## Decision (2026-12-24)
+
+Refused by the owner after playing it: "não ficou bom". The owner is studying
+another map layout, for coherence and speed; trees wait for it. The owner also
+missed the match screen: the test map keeps the old camera game mode, so the
+next look test must run with `WarGameMode` and its screen.
+Scripts and the test map stay on this branch, not merged.
