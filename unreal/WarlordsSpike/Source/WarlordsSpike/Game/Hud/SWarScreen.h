@@ -53,6 +53,7 @@ private:
 	TSharedRef<SWidget> GroupRow();
 	TSharedRef<SWidget> StatusLine();
 	TSharedRef<SWidget> Menu();
+	TSharedRef<SWidget> HeroAtTheEnd();
 	TSharedRef<SWidget> EndOfMatch();
 
 	const FWarButton* ButtonAt(int32 Index) const;

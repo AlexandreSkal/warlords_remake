@@ -113,6 +113,10 @@ public:
 	void Quit();
 	/** Puts the end aside, to look at the map. */
 	void WatchOn() { bWatchOn = true; }
+	/** What the end tells about the hero; empty before it. */
+	const WarHud::FGrowth& Growth() const { return Grown; }
+	/** A profession, a class or an attribute for the hero. */
+	void Raise(FName What);
 	bool ShowsEnd() const { return Ended != WarHud::EEnd::None && !bWatchOn; }
 
 	/** Works out again what is shown; also done ten times a second. */
@@ -178,6 +182,7 @@ private:
 	TWeakObjectPtr<UWarUnit> OwnHero;
 	TWeakObjectPtr<UWarBody> LastIdle;
 	TWeakObjectPtr<UWarBody> LastProducer;
+	WarHud::FGrowth Grown;
 	WarHud::EEnd Ended = WarHud::EEnd::None;
 	bool bWatchOn = false;
 	FWarMapView Map;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/Hero/WarHero.h"
 #include "Game/WarBody.h"
 #include "WarUnit.generated.h"
 
@@ -21,6 +22,10 @@ public:
 	virtual void Setup(const FWarSheet& Sheet, int32 InSide) override;
 	virtual const FWarSheet* Sheet() const override;
 	const FWarUnitType& UnitType() const;
+	/** What a hero learned in matches before this one; its sheet has it. */
+	const FWarHero& Learned() const { return Hero; }
+	/** Before Setup, which takes the grown sheet. */
+	void SetLearned(const FWarHero& From);
 	bool Has(FName Tag) const;
 
 	/** Replaces what it does now, or waits its turn. */
@@ -83,7 +88,10 @@ private:
 	const FWarUnitType* Found() const;
 
 	UPROPERTY(Transient) TArray<FWarOrder> Orders;
-	mutable const FWarUnitType* OwnSheet = nullptr; // of SheetOf, from the catalog
+	UFUNCTION() void OnRep_Hero() { OwnSheet = nullptr; }
+	UPROPERTY(ReplicatedUsing = OnRep_Hero) FWarHero Hero;
+	mutable const FWarUnitType* OwnSheet = nullptr; // of SheetOf, from the catalog or Grown
+	mutable TSharedPtr<FWarUnitType> Grown;         // of a hero who has learned
 	mutable FName SheetOf;
 	mutable TWeakObjectPtr<URTSUnitClips> ClipsFound;
 	UPROPERTY(Replicated) TObjectPtr<UWarBody> In;

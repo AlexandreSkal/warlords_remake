@@ -13,6 +13,12 @@ The rules of a match. The server decides; clients see what is replicated.
   `Combat/`, `Computer/` (the AI). It registers in `Initialize` and works on
   `On(EWarPhase)`. Systems meet through `UWarMatch` and the bodies, and call
   each other's public functions; they do not reach inside.
+- `Hero/`: `FWarHero` is what a hero has learned (levels, profession, class,
+  attributes bought) and makes his sheet from it; `UWarHeroes` keeps the one of
+  the player, rewards him when `UWarVictory` ends the match, and saves him in
+  `Saved/SaveGames/WarlordsHeroes.sav`. `?Hero=none` in the address of the map
+  plays with a new hero and saves nothing: every check script must use it. In the
+  console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns

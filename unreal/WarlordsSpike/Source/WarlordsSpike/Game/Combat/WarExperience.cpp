@@ -55,7 +55,7 @@ int32 UWarExperience::Worth(const UWarBody& Killed)
 {
 	if (const UWarUnit* Unit = Cast<UWarUnit>(&Killed))
 	{
-		return PointsFor(Unit->Has(TEXT("hero")) ? TEXT("hero") : TEXT("kill"));
+		return Unit->Has(TEXT("hero")) ? FMath::Max(PointsFor(TEXT("hero")), Unit->Learned().Level + 1) : PointsFor(TEXT("kill"));
 	}
 	const FWarSheet* Sheet = Killed.Sheet(); // a mine has none
 	return PointsFor(Sheet && Sheet->Range > 0 ? TEXT("shooting-building") : TEXT("building"));

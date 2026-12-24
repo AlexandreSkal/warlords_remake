@@ -208,9 +208,18 @@ expect Building
 600
 shot {OUT}/6-other-start.png
 10
+teach 300
 lose 2
 30
 shot {OUT}/7-victory.png
+10
+key One
+10
+key One
+10
+shot {OUT}/7-hero.png
+10
+key One
 10
 key Enter
 200
@@ -226,6 +235,8 @@ expect selected 1 'Dwarven Smith'
 key H
 10
 expect Hero
+shot {OUT}/9-hero-again.png
+10
 """
 elif os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
@@ -334,6 +345,9 @@ def tick(_):
     if step.startswith("key "):  # a key, or one that is held for another
         keys = step[4:].split("+")
         s["steps"][:0] = [f"keydown {k}" for k in keys] + ["2"] + [f"keyup {k}" for k in reversed(keys)] + ["3"]
+        return
+    if step.startswith("teach "):  # experience for the hero, so that the end has all to show
+        unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])
         return
     unreal.SystemLibrary.execute_console_command(world(), "War.Hud " + step)
     s["next"] = s["n"] + 1

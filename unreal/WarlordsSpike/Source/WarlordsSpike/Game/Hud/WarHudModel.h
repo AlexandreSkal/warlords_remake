@@ -6,6 +6,7 @@
 
 class UWarBody;
 class UWarBuilding;
+class UWarHeroes;
 class UWarMatch;
 class UWarUnit;
 
@@ -151,6 +152,17 @@ namespace WarHud
 
 	enum class EEnd : uint8 { None, Victory, Defeat };
 	EEnd End(const UWarMatch& Match, int32 Side);
+
+	/** What the end of a match tells about the hero of the player. */
+	struct FGrowth
+	{
+		/** Empty when no hero earned anything. */
+		TArray<FString> Lines;
+		/** What he may choose now: professions, classes or attributes; at most GrowthButtons. */
+		TArray<FWarButton> Buttons;
+	};
+	constexpr int32 GrowthButtons = 4;
+	FGrowth Growth(const UWarHeroes& Heroes);
 }
 
 /** The square of the map, seen from above with -X up: positions 0 to 1 from its top left. */

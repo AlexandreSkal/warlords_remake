@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/Hero/WarHeroes.h"
 #include "Game/WarTiming.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -169,6 +170,10 @@ void AWarScreen::LookAtMatch()
 		News.Post(Each);
 	}
 	Ended = WarHud::End(*Match(), Side());
+	if (Ended != WarHud::EEnd::None)
+	{
+		Grown = WarHud::Growth(*GetWorld()->GetSubsystem<UWarHeroes>());
+	}
 	if (Ended != WarHud::EEnd::None && !bWatchOn)
 	{
 		CloseDialog();
@@ -319,6 +324,11 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (ShowsEnd())
 	{
+		if (const FWarButton* Button = Grown.Buttons.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }))
+		{
+			Raise(Button->Id);
+			return true;
+		}
 		if (Key == EKeys::Enter)
 		{
 			Restart();
@@ -849,6 +859,24 @@ void AWarScreen::NextCamera()
 	{
 		View->SetPreset((View->GetPreset() + 1) % FMath::Max(View->Presets.Num(), 1));
 	}
+}
+
+void AWarScreen::Raise(FName What)
+{
+	if (!ShowsEnd())
+	{
+		return;
+	}
+	UWarHeroes& Heroes = *GetWorld()->GetSubsystem<UWarHeroes>();
+	for (int32 Index = 0; Index < War::Attributes; ++Index)
+	{
+		if (What == War::Name(EWarAttribute(Index)))
+		{
+			Heroes.Buy(EWarAttribute(Index));
+		}
+	}
+	Heroes.Choose(What);
+	Grown = WarHud::Growth(Heroes);
 }
 
 void AWarScreen::Restart()
