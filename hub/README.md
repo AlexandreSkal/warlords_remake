@@ -222,6 +222,25 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 `content/` that differ from the last commit, with a diff. Comments in
 `content/feedback/` are left to the Feedback inbox.
 
+## Mechanics map
+
+`/game/mechanics`, **Mechanics map** in the menu (T251), is a canvas of every game
+mechanic from `../content/mechanics-map/` (one file per segment, format in its README):
+what WBC2 does, what Warlords does and how far Unreal is. The files are read on each load.
+
+- A card has its decision (colour, sign and word) and its state in Unreal (empty, half or
+  full circle). Zoomed out it keeps the signs and enlarges the name.
+- The boxes on top count done, partial and none in Unreal and the open questions of a
+  segment; pressing one goes to it. The chips count, explain the colours and filter.
+- A chosen card shows the WBC2 rule beside ours and lights its links; a link counts from
+  both ends. The address keeps card and filters:
+  `?at=economy/dry-mine&decision=open,changed&state=none&first&q=mine`.
+- Drag, wheel, two fingers; Tab enters the cards, arrow keys walk them, Escape closes.
+- A broken file or mechanic is named above the canvas and the rest still shows.
+- `GET /api/mechanics-map` returns `{ segments, missing, problems }`. The checks are in
+  `server/schema/mechanics-map.js`, the layout in `public/mechanics-map.js` (no DOM), and
+  `public/components/canvas.js` is the drag and zoom, shared with the Genealogy.
+
 ## Art pipeline
 
 `/production/unit-standard`, **Art flow** in the menu (T153, T155), shows the
@@ -236,7 +255,7 @@ have a title (`art-cli.js title`): named options read "A · Barro e Ferro" in th
 lists, the comparisons and the genealogy. Art compare also takes our own buildings.
 The page of a building has the Art pipeline panel (T229): "Create three concepts" makes the
 art as a building, without the WBC2 level in its name, and starts the first run. The Flow then has the same
-buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the two quest buildings (`BMSH`, `BZMA`, T234)
+buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the quest buildings (`BMSH`, `BZMA`, T234; `BZPY`, T253)
 are in Common beside the temples (T231),
 with the three guardians (`BWGC`, `BWGS`, `BWGI`, T237) and what spells summon (`BWIC`, `BWBR`, `BMBP`, `BMCP`, T240); the Spider Eggs (`BMEG`) are in Dark Elves. The orders of each stage are `buildingGoals` in `server/art-flow.js`.
 

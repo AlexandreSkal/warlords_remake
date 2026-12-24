@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadCatalog } from '../catalog.js';
 import { editablePath, mechanicCatalog, validateEditable } from '../../public/editable.js';
 import { validateContent } from './index.js';
+import { mapPath, validateMechanicsMap } from './mechanics-map.js';
 
 const layouts = [
   'ui/*.json',
@@ -15,7 +16,7 @@ const layouts = [
   'magic/*/school.json', 'magic/*/spells/*/spell.json',
   'world/world.json', 'world/maps/*/map.json',
   'neutral/units/*/{id}.json', 'neutral/objects/*/{id}.json',
-  'balance/units/*.json', 'mechanics/*.json', 'attributes/*.json',
+  'balance/units/*.json', 'mechanics/*.json', 'attributes/*.json', 'mechanics-map/*.json',
 ].map(layout => layout.split('/'));
 
 function matches(segment, name, parent) {
@@ -83,9 +84,10 @@ export async function validateContentDirectory(root) {
 
   await readDirectory([]);
   const editable = editableErrors(files);
+  const map = validateMechanicsMap(Object.fromEntries(Object.entries(files).filter(([path]) => mapPath.test(path))), root);
   const report = validateContent(files);
   const reference = process.env.HUB_REFERENCE_DIR || fileURLToPath(new URL('../../../reverse-engineering/extracted/', import.meta.url));
   const { warnings: training } = await loadCatalog(reference);
   warnings.push(...training);
-  return { errors: [...errors, ...editable, ...report.errors], warnings: [...warnings, ...report.warnings], validatedFiles: Object.keys(files).length };
+  return { errors: [...errors, ...editable, ...map.errors, ...report.errors], warnings: [...warnings, ...map.warnings, ...report.warnings], validatedFiles: Object.keys(files).length };
 }

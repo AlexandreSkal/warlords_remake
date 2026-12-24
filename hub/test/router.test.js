@@ -58,6 +58,7 @@ const paths = {
   '/world/neutral/objects/mine': 'neutral',
   '/systems': 'legacy-systems',
   '/systems/combat': 'legacy-systems',
+  '/game/mechanics': 'mechanics-map',
   '/mechanics': 'mechanics',
   '/mechanics/economy': 'mechanic',
   '/mechanics/combat': 'mechanic',

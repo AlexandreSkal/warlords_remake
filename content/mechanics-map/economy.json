@@ -1,0 +1,612 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "economy",
+  "name": "Economy",
+  "summary": "Four resources that come from mines by themselves: who holds the mines, how they are taken, staffed, emptied and razed.",
+  "mechanics": [
+    {
+      "id": "resources",
+      "name": "Four resources",
+      "group": "Resources",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Gold, metal (ore), stone and crystal. All four come from mines by themselves; nothing is carried and there is no wood. Buildings, units and research cost up to all four, paid when the work starts.",
+        "source": "manual.txt; System.xcr; notes/gameplay.md",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-income",
+        "economy/resource-cap"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "starting-resources",
+      "name": "Starting resources",
+      "group": "Resources",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A set-up level chosen per side gives the same amount of each of the four resources: Very Low 20, Low 100, Medium 300, High 600, Very High 1000.",
+        "source": "program 0x43b240",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "Every side starts with 300 of each, the WBC2 Medium level; the other levels come with the set-up screen.",
+        "decided": "T248, 16"
+      },
+      "links": [
+        "match/start-position",
+        "match/skirmish-setup"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "resource-cap",
+      "name": "Stored resource limit",
+      "group": "Resources",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "Each resource stops at a cap set by the highest Keep (Citadel) level: 1000 with no Keep or level 1, 1500 at level 2, 2000 at 3, 2500 at 4, 3000 at 5. Income above the cap is lost, and a mine loses no stock for a resource that is at the cap. The manual says 500 plus 500 per level, which gives the same numbers from level 1.",
+        "source": "program 0x5201a0, 0x43b740; observed at 1000",
+        "certainty": "confirmed"
+      },
+      "question": {
+        "text": "T248 item 22 says 1000 and 500 more per base level. Is a level 1 Citadel 1000 (as in WBC2) or 1500?",
+        "recommendation": "As in WBC2: 1000 without a base and at level 1, then 1500, 2000, 2500 and 3000."
+      },
+      "links": [
+        "economy/mine-stock"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mine-types",
+      "name": "Mine types and levels",
+      "group": "Mines",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "One mine type per resource: Gold Mine, Ore Mine, Quarry and Crystal Mine, each with levels 1 to 3. Hits are 400, 500 and 600. Mines stand on the map from the start; nobody builds them and the level never changes.",
+        "source": "Help.cfg; Building.cfg; manual p. 32",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-income",
+        "match/starting-mines"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mine-income",
+      "name": "Mine income",
+      "group": "Mines",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "An owned mine pays its resource with no worker needed: level 1 pays 2, level 2 pays 4, level 3 pays 8 every 4 seconds (0.5, 1 and 2 per second). The amount is worked out every 4 seconds and, for the player, shown in 16 small steps of 250 ms.",
+        "source": "program 0x5201a0, 0x43b320, 0x414800; measured in play",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-workers",
+        "economy/income-research",
+        "economy/mine-stock"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mine-stock",
+      "name": "Mine stock",
+      "group": "Mines",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A mine starts with 3000, 8000 or 15000 of its resource by level. Every payment takes the base income plus the workers' part out of the stock, so workers make it run dry sooner. Income research and hero bonuses do not use up stock. An untouched level 3 mine lasts about 125 minutes, with 8 worker points about 62.",
+        "source": "program 0x414800, 0x5201a0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/dry-mine",
+        "economy/mine-razing"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mine-workers",
+      "name": "Workers inside a mine",
+      "group": "Mines",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "A builder sent into an own mine is spent for good and leaves the army limit. Each worker point adds 1 every 4 seconds (0.25 per second), up to 8 points at any mine level, so a full mine gains 2 per second. Most builders count as 1 point; the Dwarven Smith and the Dark Dwarf Engineer count as 2, so four Smiths fill a mine. Wisps, Treants, Eagles and heroes count as 0.",
+        "source": "program 0x49c810, 0x51a5f0, 0x5201a0; Help.cfg (Smith \"Counts as 2 men when placed in a mine\")",
+        "certainty": "confirmed"
+      },
+      "question": {
+        "text": "WBC2 fills a mine with four Dwarven Smiths, because a Smith counts as two workers. T248 item 5 says eight workers. Is that eight Smiths, or eight places of which a Smith takes two?",
+        "recommendation": "Eight places; a Smith takes two and pays 0.5 per second, so four Smiths fill a mine. Other races use eight builders."
+      },
+      "values": "mechanics/mine-worker",
+      "links": [
+        "match/army-limit",
+        "economy/mine-conversion-effects",
+        "economy/dry-mine"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "dry-mine",
+      "name": "Dry mine",
+      "group": "Mines",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "When the stock reaches 0 the panel says \"Run Dry!\". The mine then pays 2 every 4 seconds (0.5 per second) at every level, for ever, and its workers add nothing. Income research still counts for it.",
+        "source": "program 0x5201a0; notes/gameplay.md",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "A dry mine keeps its workers and pays 25% of the base rate of its level (0.125, 0.25 or 0.5 per second), with nothing extra for workers.",
+        "decided": "T248, 7"
+      },
+      "links": [
+        "economy/mine-razing",
+        "economy/income-research"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mine-razing",
+      "name": "Razing a mine",
+      "group": "Mines",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Whoever destroys a mine gets 75, 150 or 300 of its resource by level, at most what is left; the owner who razes his own mine gets the same. The stock loses twice that amount, all workers are lost and the mine turns neutral.",
+        "source": "program 0x520b10; notes/gameplay.md",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-rebuild",
+        "economy/mine-workers"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mine-rebuild",
+      "name": "A razed mine comes back",
+      "group": "Mines",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A razed mine with stock left rebuilds by itself in 240 seconds, neutral and at the same level. Until then it pays nothing and cannot be converted. If no stock is left, which includes every dry mine, it is gone for good.",
+        "source": "program 0x520b10, 0x523080",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-razing",
+        "economy/conversion-order"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "conversion-order",
+      "name": "Conversion order",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Ctrl+C or the flag button makes a converter stand still and take every building in its radius with one order, up to 8. The radius is a circle measured to the nearest edge of the building. Neutral and enemy buildings count. If none is in reach the game says \"There is nothing here to convert\" and nothing starts.",
+        "source": "program 0x513a90, 0x53b850; observed",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/conversion",
+      "links": [
+        "economy/conversion-targets",
+        "economy/hero-conversion",
+        "economy/keep-conversion",
+        "economy/conversion-interruption"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "conversion-targets",
+      "name": "What can be converted",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Mines, Keeps, unit and research buildings, temples and flags, neutral or enemy. Not walls and towers, shrines, a building still under construction, one with units garrisoned inside, or a razed mine that is rebuilding. A converted building of another race keeps working for its new owner.",
+        "source": "program 0x523080; the last sentence is from the manual",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/conversion-order",
+        "match/standard-victory"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-conversion",
+      "name": "Hero conversion time and radius",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The hero's radius in cells is his Command skill, at most 19. Time falls with his Conversion skill: 45 s up to skill 6, 42 at 7, 39 at 8, 36 at 9, 33 at 10, 22 at 20, 12 at 30, 8 at 99. The slower values of 48 to 80 s printed for skills 1 to 5 are never used.",
+        "source": "program 0x51a250, 0x51d070, 0x406d70, table 0x619a40",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/conversion",
+      "links": [
+        "economy/conversion-order",
+        "economy/general-conversion"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "general-conversion",
+      "name": "Conversion by generals",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Generals (Dwarf Lord) and the Phoenix convert with a radius of 4 cells in 45 s. While the side's hero lives and his Conversion skill is above 10, a general needs 1 s less per point above 10, at least 20 s. The Phoenix never gets this bonus.",
+        "source": "program 0x51a250; manual p. 20",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/conversion",
+      "links": [
+        "economy/hero-conversion"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "keep-conversion",
+      "name": "Conversion by the Keep",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A finished Keep (Citadel) of any level converts every building within 28 cells, up to 8, in 150 s. It cannot start while it produces, and can do nothing else meanwhile.",
+        "source": "program 0x524d30; manual p. 20",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/conversion",
+      "links": [
+        "economy/conversion-order",
+        "economy/conversion-interruption"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "conversion-interruption",
+      "name": "What stops a conversion",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Any damage above 0 to the converter, hero, general or Keep, ends the conversion and all progress is lost; it does not start again by itself. A new order to the unit does the same. Damage to the mine does not stop it.",
+        "source": "program 0x519200 (units), 0x520937 and 0x524f50 (Keep)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/conversion-order",
+        "economy/conversion-rivals"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "conversion-rivals",
+      "name": "Two converters on one mine",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Progress belongs to the converter, not to the mine. When one reaches 100% the game searches its radius again and gives it every convertible building there that is not its own, even one that changed hands a moment before. So two rivals run side by side and the last to finish holds the mine.",
+        "source": "program 0x5178b0, 0x522551, 0x527970",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/conversion-interruption",
+        "economy/mine-conversion-effects"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mine-conversion-effects",
+      "name": "A mine changes hands",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A converted mine keeps its hits and stock and pays its new owner at the next 4-second step. All workers inside die. A converted building stops what it was producing or converting, and the full price of the unfinished item goes to the new owner, because the building changes hands before the refund.",
+        "source": "program 0x49c079, 0x49bff0, 0x522dd0; manual p. 33",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-workers",
+        "economy/refunds"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "conversion-research",
+      "name": "Faster conversion",
+      "group": "Conversion",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The Conversion research cuts the time to 75%. A Dryad general also needs 75%, and so does a Bronze Golem with its own research (PBRO). The factors multiply and the time never goes below 1 s.",
+        "source": "program 0x51a250; Help.cfg (PHOC)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/hero-conversion",
+        "economy/general-conversion"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "income-research",
+      "name": "Income research",
+      "group": "Bonuses",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Income I, II, III and IV add 1, 2, 4 or 6 every 4 seconds to every owned mine that pays, dry ones too (0.25, 0.5, 1 and 1.5 per second). A new level replaces the one before. The Daemons have a second line of 1, 2 and 4 that adds to it. Dwarves research it in the Trading Post.",
+        "source": "program 0x5272f0, table 0x620fe8; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-income",
+        "economy/trade"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-income",
+      "name": "Hero income bonuses",
+      "group": "Bonuses",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Some hero abilities pay for as long as the match lasts: one gives 2 gold every 4 seconds, another 2 of every resource every 4 seconds, as if the side owned one or four more level 1 mines.",
+        "source": "program 0x5272f0; Skills.cfg (026, 064, 106)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-income"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "income-buildings",
+      "name": "Buildings and units that pay",
+      "group": "Bonuses",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The Wood Elf Magic Well pays 2 gold every 4 seconds. The Wood Elf Ancient Wisp makes crystal; its rate was not found.",
+        "source": "program 0x5201a0; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-income"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "trade",
+      "name": "Trade",
+      "group": "Trading",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "After the Trade research a trading building changes any amount of one resource into another at 50%, or 66% when the hero has the Trading ability. Buildings with it include the Dwarf Trading Post, the Human Market and the Trader.",
+        "source": "program 0x4ca150; Skills.cfg 105; Help.cfg (PTRA)",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/income-research",
+        "economy/resource-cap"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "merchant-skill",
+      "name": "Merchant skill",
+      "group": "Trading",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The hero's Merchant skill sets the price of everything the side buys: 150% at 0, 140% at 1, 100% at 10, 83% at 20, 74% at 30. Once the hero is dead and gone the side pays the price of skill 10, 100%.",
+        "source": "program 0x407740, 0x406e30, table 0x619f78",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/merchant",
+      "links": [
+        "match/ai-levels"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "refunds",
+      "name": "Refunds",
+      "group": "Rewards",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Units and research are paid when their work starts. Stopping one gives the full price back. If the building is converted while it works, the refund goes to the new owner. Deleting an own unit or building (Ctrl+D) pays nothing, except a mine, which pays as if razed.",
+        "source": "program 0x522e90, 0x522dd0, 0x520b10; manual pp. 23, 26",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-razing",
+        "economy/resources"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "raze-reward",
+      "name": "Razing rewards by race",
+      "group": "Rewards",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Three races earn from every building they raze, also their own, except walls: Barbarians 100 gold, Minotaurs 100 metal, Orcs 100 stone.",
+        "source": "program 0x520b10; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/mine-razing"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "scavenging",
+      "name": "Scavenging and finds",
+      "group": "Rewards",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A Bronze Golem gains resources from ruined buildings, and the Undead feast from corpses. A hero picks up resource carts on the map, and quests may pay resources.",
+        "source": "Tips.txt; manual p. 35",
+        "certainty": "manual"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "send-resources",
+      "name": "Sending resources to an ally",
+      "group": "Trading",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The Diplomacy window sends any amount of a resource to another side.",
+        "source": "manual; XCIStrings.txt",
+        "certainty": "manual"
+      },
+      "links": [
+        "match/teams"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

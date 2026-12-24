@@ -30,6 +30,7 @@ import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { artRoute } from './art.js';
+import { loadMechanicsMap } from './mechanics-map.js';
 import { modulePreloads } from './module-preloads.js';
 import { warmPreviews } from './previews.js';
 import { createRuns } from './runs.js';
@@ -531,6 +532,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
           return json(response, 500, { error: hubLoadError });
         }
       }
+      if (pathname === '/api/mechanics-map') return json(response, 200, await loadMechanicsMap(content));
       if (pathname === '/api/catalog') {
         const { races } = await loadCatalog(reference, await loadContent(content));
         return json(response, 200, { races });

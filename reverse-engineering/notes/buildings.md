@@ -1,15 +1,18 @@
 # Building data (WBC2)
 
-`scripts/parse_buildings.py` → `extracted/buildings.json` (191 records) and
+`scripts/parse_buildings.py` → `extracted/buildings.json` (192 records) and
 `extracted/tech-tree.json` (12 races, what each race builds per tier).
 
 ## Sources
 
 - `GameData.xcr/*.bui`: 200-byte stat records (9 more are 1700-byte legacy
   records, loaded by `FUN_00417270` into the table at `DAT_0065621c`, with the
-  fields we read at the same offsets). Of these the parser takes the three that
-  spells summon (T240): `BMBP` Black Portal, `BMCP` Circle of Power, `BWBR` Wall of
-  Thorns. Skipped: `BZPY` Pyramid (Ruin), under Quests in `Building.cfg`, `BWRA`
+  fields we read at the same offsets). Of these the parser takes four (T240,
+  T253): `BMBP` Black Portal, `BMCP` Circle of Power, `BWBR` Wall of
+  Thorns, all three summoned by spells, and `BZPY` Pyramid (Ruin). The Pyramid is under
+  Quests in `Building.cfg` and stands in two scenarios (On Target, Skull Mountain), but
+  `Quest.cfg` has no quest for it and the manual names only the Shrine and the
+  Mausoleum. Its picture is whole, not a ruin. Skipped: `BWRA`
   Rampart, `BMFL` Flag, `BAGR` Gravestone, `BAHU` Huts, `BASH` Shipyard.
 - `System.xcr/Building.cfg`: race availability, tiers (`[CONSTRUCTION]`),
   what each building produces and requires (`[PRODUCTION]`), unit
@@ -35,7 +38,10 @@ Code prefixes: `A` unit, `B` building, `P` improvement (researched upgrade).
 | 0x3c | missile range | medium (12 on towers) |
 | 0x3e / 0x3f | footprint width / height in tiles | medium (walls 2x2, towers 3x3) |
 
-Unknown: 0x28, 0x2c, the rest of the record (kept in `raw`). Confirming
+0x2c is the View number (T250; read by `0x4060c0`, keeps rise 10, 13, 13, 16, 19
+cells by level).
+
+Unknown: 0x28, the rest of the record (kept in `raw`). Confirming
 the medium-confidence fields in code is a next step.
 
 ## Upgrade levels in the Hub

@@ -12,8 +12,8 @@ Offsets were inferred by comparing buildings with known relationships
 not confirmed in code yet. All u16 little-endian.
 
 Nine buildings have an older 1700-byte record. The loader (FUN_00417270) copies
-the fields read here from the same offsets. Only the three that spells summon are
-taken; see notes/buildings.md for the others.
+the fields read here from the same offsets. Only the three that spells summon and
+the Pyramid are taken; see notes/buildings.md for the others.
 """
 import json
 import re
@@ -24,7 +24,7 @@ from pathlib import Path
 
 RECORD_SIZE = 200
 OLD_RECORD_SIZE = 1700
-OLD_RECORDS = {"BMBP", "BMCP", "BWBR"}  # Black Portal, Circle of Power, Wall of Thorns
+OLD_RECORDS = {"BMBP", "BMCP", "BWBR", "BZPY"}  # Black Portal, Circle of Power, Wall of Thorns, Pyramid
 FIELDS = {
     "build_time": 0x1A,
     "cost_gold": 0x1C, "cost_metal": 0x1E, "cost_crystal": 0x20, "cost_stone": 0x22,

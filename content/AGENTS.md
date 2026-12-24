@@ -46,6 +46,16 @@ never clash with unit stats (`combat`, `speed`).
    and commits them. Hub Update runs never commit.
 7. Never put secrets, tokens or passwords in content files.
 
+## Mechanics map (`mechanics-map/<segment>.json`)
+
+Every game mechanic by segment, drawn at `/game/mechanics` in the Hub (T251).
+The format is in `mechanics-map/README.md`; values stay in `mechanics/` and
+`balance/`. When a mechanic is decided, added or built in Unreal, change its
+`decision`, `ours` or `unreal.state` in the same commit. Only the owner makes
+something `unused`. Validate with
+`node hub/server/schema/cli.js content/mechanics-map/<segment>.json`: links and
+`values` must exist; a link to a segment without a file is only a warning.
+
 ## Unit standard (`art/unit-standard.json`, `art/unreal-units.json`)
 
 The rule for every unit in the game, and what Unreal really has. The second
