@@ -1,7 +1,7 @@
 ---
 id: T224
 title: Three Minotaur options and a proposed look for the race
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T224-minotaur-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one Minotaur option in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -78,4 +78,5 @@ skeletons (1.70 m) in the approved battle ground and camera.
 
 ## Review
 
+The owner picked option A, Corrente e Lã (VA01), on 2026-12-24; T225 follows.
 Self-review by Claude; no independent reviewer ran.
