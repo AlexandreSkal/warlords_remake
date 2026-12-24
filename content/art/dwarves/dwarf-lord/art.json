@@ -8,14 +8,14 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T03:19:42.513Z",
           "note": "Set by Claude (T199): v001 is in the old look, before the race style. Replace it with the option the owner picks.",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -49,6 +49,46 @@
             "result": "pass",
             "reason": "strict front, tall helm and poleaxe keep the silhouette, team colour strong on shoulders and front, poleaxe clear of the body"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:31:47.334Z",
+          "author": "claude",
+          "note": "Approved option A (Senhor da Crista) from the front, hands empty: duller iron, real ring mail, clear greaves, slimmer trunk; the poleaxe is seen in the game picture",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1894954,
+              "sha256": "51a6d895b8913ada1e367ff8feee80dd3a2a31f7a63a4fff33a507c7835e5f07"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2450991,
+              "sha256": "1103c6de3a6e160d10c796a99ee7956aa91c887bf3259b4631449e8090b87490"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005"
+            ],
+            "prompt": "Master concept for a 3D game model. Image 1 is the approved Dwarf Lord \"Crested Thane\" in three views: redraw exactly this man: hard weathered face, about 45, broken nose, scars, dark brown full beard with two thick short braids closed by iron rings; close iron helm open at the face, with nose guard, brow band and cheek plates; on top a TALL thick upright crest of coarse horsehair in the team blue running from front to back, which goes on as a heavy mane behind the neck, seen at both sides of the neck; two very big rounded shoulder plates, each of three thick overlapping dark iron plates with large rivets; plain battered iron breastplate; mail shirt with long sleeves that hangs as a skirt to the knee; wide leather belt with aged brass buckle; iron bracers on both forearms; charcoal trousers.\nImage 2 is the approved Dwarf Infantry of the same people and is the standard for BODY PROPORTIONS, stance, framing and SURFACE of the materials: about 5.2 heads tall without the crest, same leg length, natural arms and hands. Match its photographed film-costume realism. Do not copy its hat, cloak, coat or face.\n\nCHANGES from image 1:\n- NO POLEAXE. Both hands are EMPTY, relaxed, half open, natural size.\n- Slimmer trunk: a broad strong man, not a barrel; the breastplate tapers a little to the belt. The head is no bigger than in image 2. The shoulder plates stay clearly the widest thing on him, but lie on the shoulders and leave the arms free to lift.\n- Duller, darker iron (#4A4C50): dark forged plate with a few big dents, soot, dull brown rust in the seams and rubbed grey only on the edges. Large calm areas. Remove completely the fine crackle and the network of little orange cracks that image 1 has over iron, leather and boots. No shine.\n- The mail is real riveted ring mail: small even interlocked rings in regular rows, hanging in heavy folds, a slightly uneven muddy hem. Not a wormy or cellular pattern.\n- Clear GREAVES: one plain curved dark iron plate on each shin from below the knee to the ankle, held by two leather straps, clearly separate from the boots. Charcoal wool trousers show between the mail hem and the greaves. Boots are the plain worn muddy leather boots of image 2, no laces.\n- The crest is dense stiff horsehair in thick clumps, worn greyed medium blue (#2F5FA8), a little faded and dusty at the tips, a simple solid shape easy to model, not fluffy, not a feather. It rises about two thirds of a head above the helm.\n- Only the crest and mane are blue. No emblem, no runes, no letters, no gold, no cape.\n\nSTRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and symmetrical, head level, looking at the camera, feet shoulder width apart and level, both boots fully visible, arms hanging about 30 degrees away from the body with a clear gap between arms and body. Figure with crest fills 88 percent of the frame height, clear margin on all sides, nothing cut. Plain pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Grown-up and serious, not cartoonish, not clean, not a toy.\n\nSECOND PASS (edit, from a too narrow and a too wide version): shoulder plates about 15 percent wider across, domed and thick, three overlapping plates each; chest and arms slightly broader; head, hands, legs, greaves and boots unchanged; iron dull, dark and sooty, no shine, no crackle.\n\nIN-GAME (two edits of the option-a in-game): same scene; the three Lords redrawn as this man, dark iron, both hands on the option-a poleaxe; a floating sword removed.",
+            "settings": "front drawn at 1254 px, enlarged to 2048 and set to the body height of the Infantry; the crest rises above it, so the feet stand 59 px lower in the picture"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, same body height as the Infantry, widest shoulders of the dwarves. Seen from the front the blue is only the crest and a little mane. In the game picture one skeleton has no sword and the Lords' iron is lighter than in the front"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
