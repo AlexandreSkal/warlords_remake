@@ -303,8 +303,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Uses the level 1 Dwarf hero for every hero: Command 10, Conversion 11, so 10 cells and 32 s."
+        "state": "done",
+        "note": "By the Command and Conversion of the hero (T266)."
       }
     },
     {

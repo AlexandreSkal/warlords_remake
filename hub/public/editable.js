@@ -26,6 +26,8 @@ export const editableKinds = {
         range: optional(amount), view: optional({ type: 'enum', values: viewRanges }), setupPoints: optional(amount),
         buildTime: optional(amount), armyPoints: optional(amount),
       } },
+      // Of a hero: mechanics/hero-skills makes his skills and stats from them.
+      attributes: optional({ type: 'object', fields: { str: amount, dex: amount, int: amount, cha: amount } }),
       damageType: { type: 'enum', values: damageTypes },
       armor: optional({ type: 'object', fields: Object.fromEntries(damageTypes.map(type => [type, optional(amount)])) }),
       cost: optional({ type: 'object', fields: {
