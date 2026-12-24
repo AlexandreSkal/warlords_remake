@@ -233,6 +233,310 @@
         }
       ],
       "title": "Conquistador"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:25.969Z",
+          "author": "claude",
+          "note": "T-pose of the Lord without helm and poleaxe; the shoulder plates stay on the body and lie on the raised arms",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1888735,
+              "sha256": "566bee1d81a0ee17e1e8c2e45e88ac73e11801b7a08e41c06c277d8540c9774a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "dwarf-runner body v001 (pose only)",
+              "concept/helmet (iron only)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE of image 2 (image 2 gives ONLY the pose and framing, not the clothes, body or face). Same hard weathered scarred face, about 45, broken nose, dark brown full beard with two thick short braids closed by iron rings; same proportions; plain battered iron breastplate with a slight middle ridge; wide leather belt with aged brass buckle; real riveted ring mail shirt, long sleeves to the bracers and hanging as a skirt to the knee with an uneven muddy hem; iron bracers on both forearms; charcoal wool trousers; one plain curved iron greave on each shin held by two leather straps; plain worn muddy leather boots without laces.\nCHANGE 1: NO HELM, NO CREST, NO BLUE MANE: they are a separate model. Head bare: short dark brown hair, flat and close to the skull so a tight helm fits over it, a little grey at the temples, both ears visible. Nothing blue anywhere. The bare neck and beard meet a plain leather collar at the top of the breastplate.\nCHANGE 2: T-pose. Arms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The big shoulder armour of image 1 stays: on each side three thick overlapping iron plates with large rivets, now lying on TOP of the raised arm: the largest domed plate caps the shoulder, the two smaller ones step outwards along the upper arm and end well before the elbow. They cover the top, front and back of the upper arm and leave the underside and the armpit free, so the mail sleeve is seen below them. Clear gap between arms and torso and between the legs, feet shoulder width apart, both boots fully visible.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. One figure. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.\n| pass 2: Image 1 is the T-pose front of a body for a 3D model: keep its pose, outline, proportions, face, hair, beard, armour shapes, rivets, mail, belt, clothes, boots and framing EXACTLY.\nChange only the material of the ARMOUR PLATES (breastplate, shoulder plates, bracers, greaves). In image 1 they look like painted plastic. Make them the SAME METAL as the iron skull, brow band and cheek plates of image 2: mid-grey worn forged iron, clearly METAL and not leather, with a soft dull metallic sheen, faint hammer marks, cloudy grey patina, soot in the corners, brown rust along the rims and round the rivets, bare grey rubbed edges, a few long scratches. The same lightness as in image 2, not black. The rims are iron, not leather piping. REMOVE the two small round dents on the chest; instead one wide shallow irregular dent low on the belly at the left of the picture and one on the top of one shoulder plate. No crackle or vein pattern. Nothing blue.\nSTRICT FRONT VIEW, orthographic look, whole figure with both hands in the frame with a margin, plain pure white background, no shadow, no text, soft even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man, empty hands, clear gaps, armpits free. Hair and ears under the helm are ours; iron a little lighter than in the concept"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.056Z",
+          "author": "claude",
+          "note": "Iron helm with the blue horsehair crest and mane in one piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1809507,
+              "sha256": "fddfbb65fe05f0adfa0eded4e2dcc988308b9efc7ee306f3b75c4f0fc5acaeb3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "option-a v001 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the helm of the man in image 1, alone and empty: no head, face, hair, beard, neck or shoulders. A close iron helm open at the face: rounded skull, riveted brow band, short straight nose guard, two long plain cheek plates hanging down at the sides, exactly as in image 1. On top the TALL thick upright crest of coarse stiff horsehair in worn greyed medium blue (#2F5FA8), running from front to back, about as high as the iron skull of the helm, a simple solid shape of thick clumps, not fluffy. Behind it goes on as a heavy mane of the same blue horsehair that hangs down behind the helm to the shoulder blades; image 2, right figure, shows it from behind. From the front the mane is seen behind and between the cheek plates and a little at both sides below them, its end lower than the cheek plates.\nThe camera is exactly level with the brow band, so the lower edges are level and there is no look up into the helm; through the open face only the plain dark leather lining and the blue mane behind are seen. Symmetrical. The whole piece fills 88 percent of the frame height, margin on all sides. Alone in the frame, STRICT FRONT VIEW, orthographic look, not three-quarter. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, level. Cheek plates a little longer than in the concept"
+          },
+          "sources": [
+            "concept/character@v002",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/poleaxe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.129Z",
+          "author": "claude",
+          "note": "One-bladed poleaxe with back spike, thick haft, about as long as he is tall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-poleaxe.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375368,
+              "sha256": "a1ec114683030f0b6ca07e8b827a8d461e05bdc68fb5e7588029a10aba0d5e8b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet"
+            ],
+            "prompt": "Prop for a fantasy strategy game 3D model: only the long poleaxe that the dwarf in the reference holds, alone, no person, no hand. Same design: a thick straight dark brown worn wooden haft, a big simple head of dark forged iron fixed by a long riveted iron socket: one broad curved crescent blade on the LEFT side of the picture, one short strong straight spike on the RIGHT side, and above the socket the end of the haft shows as a short blunt wooden point. A plain iron cap closes the butt.\nVIEW: flat side view, the blade in the plane of the picture, the haft exactly VERTICAL, head at the top, butt at the bottom. The whole weapon is about 1.45 m long; the blade is about 32 cm high, the head from blade edge to spike tip about 38 cm wide; the haft about 4.5 cm thick, drawn THICK and even over the whole length. The blade is one thick plain plate, a little brighter along the edge, with a few nicks. Few big shapes, no engraving.\nThe weapon fills 90 percent of the frame height, with margin above and below, nothing cut. Orthographic look, no perspective. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.\n| pass 2: Image 1 is a poleaxe prop for a 3D model: keep its shape, proportions, position, framing and colours EXACTLY. Repaint only the surface of the blade: remove the network of fine crack lines; it is one thick old plate of dark forged iron with soft hammer marks, soot, a few long scratches, dull rust near the socket and a brighter worn edge with a few nicks. Large calm areas, no shine. Exactly vertical, flat side view, plain pure white background, no shadow, no text.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same weapon as option A, thick enough to model"
+          },
+          "sources": [
+            "concept/character@v002",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.202Z",
+          "author": "claude",
+          "note": "The Lord from four sides without gear; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1888735,
+              "sha256": "566bee1d81a0ee17e1e8c2e45e88ac73e11801b7a08e41c06c277d8540c9774a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1156867,
+              "sha256": "e9fcba24453be4f58967da96f943ce34f5b5dd46be604333bd00200022df5087"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1818938,
+              "sha256": "761d06251c986e4cf2992814c38af9692136ba9eb8f6d9466342050f2a193fb9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1157968,
+              "sha256": "a4c65586c25bd8fd4787e64d23e2e238eda5b0ca9e9afa386eddc0be6a2b14e2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-runner views/body v001 (camera only)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in image 1), same proportions, short flat dark brown hair, dark brown beard, worn grey forged iron plates with brown rust along the rims, riveted ring mail with long sleeves hanging as a skirt to the knee with muddy hem, wide leather belt, iron bracers, charcoal trousers, plain worn boots without laces; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No helm, no crest, no weapon, nothing blue. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the round iron bracer, the mail sleeve and the three overlapping shoulder plates as nested arcs over the TOP, front and back of the arm around it (open below, the mail shows there); the other arm is hidden. Beard, one braid with iron ring and nose in profile, ear visible. The breastplate covers chest and belly, slightly forward, and meets a plain iron back plate at the side of the ribs, closed by one leather strap. The belt runs level around; the buckle is only seen edge-on at the front. The mail skirt hangs all around to the knee. Legs together in profile, both boots pointing left; the iron greave covers only the front and side of the shin, two leather straps go round the calf over the trousers.\n| back: Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in image 1), same proportions, short flat dark brown hair, dark brown beard, worn grey forged iron plates with brown rust along the rims, riveted ring mail with long sleeves hanging as a skirt to the knee with muddy hem, wide leather belt, iron bracers, charcoal trousers, plain worn boots without laces; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No helm, no crest, no weapon, nothing blue. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern.\nView from exactly BEHIND: the back of the head with short dark brown hair down to the nape, both ears, only a little beard showing at the sides of the neck, no face. Arms straight out to both sides, backs of the hands up, fingers together, thumbs hidden on the far side. A plain curved iron BACK PLATE with a plain rim covers the back from the neck to the belt; the three overlapping riveted plates of the shoulder armour on each side as in the front, same outline. The wide leather belt is plain behind, no buckle, no holes. The mail skirt hangs to the knee, same outline and hem height as in image 1. The greaves do not cover the calves: the charcoal trousers are seen with the two leather straps with a small iron buckle each, and the iron rims at the sides. Boot heels seen from behind.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Head, shoulders, belt, hem and soles at the same heights in all views. Back plate and greave straps are ours"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.530Z",
+          "author": "claude",
+          "note": "Helm from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1809507,
+              "sha256": "fddfbb65fe05f0adfa0eded4e2dcc988308b9efc7ee306f3b75c4f0fc5acaeb3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2263212,
+              "sha256": "0b6765295a9283c72744cd7160786466c2a24975e479a4fdf9fa8ff7a3fc81ae"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1863398,
+              "sha256": "a7c206374b82bcbdb8d2bf0776ef469ac6d4721e2d3179b2ce6acdb4c157affa"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2268067,
+              "sha256": "f67d387deec1905526f3c1f6460c3131710df69aa4e4543e38a2bc7e13020b78"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/helmet v001",
+              "option-a v001 sheet"
+            ],
+            "prompt": "The iron helm with blue horsehair crest of image 1 (its front) seen exactly from its LEFT SIDE, exact profile: the face opening and the nose guard point to the LEFT edge of the image. The rounded iron skull is a little longer front to back than wide; the riveted brow band runs level around it; the near long cheek plate hangs down at the front half, same length as in image 1; behind it the ear and neck are open. From the side the TALL crest is a big upright fan of coarse stiff blue horsehair that follows the middle of the skull from just above the brow over the top to the back, about as high as the iron skull all along, and goes on without a break as the heavy mane that hangs down behind the helm, close to the neck, ending at the same height as in image 1, its lower end hanging straight and slightly backwards. Image 2 shows the same helm on the man, for the design only. Simple solid shape, thick clumps, not fluffy. Top of the crest, brow band, cheek plate ends and mane end at the same heights as in image 1. Empty, no head. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.\n| back: The iron helm with blue horsehair crest of image 1 (its front) seen exactly from BEHIND: same width, outline and heights. The crest runs over the middle of the rounded iron skull and goes on without a break down the back as the heavy blue mane, which gets wider below the skull, covers the neck and ends at the same height and width as in image 1. The iron skull and the riveted brow band are seen at the left and right of the crest; at most the outer edges of the cheek plates show beside the mane. No face opening, no nose guard, no lining visible. Image 2, right figure, shows the same helm from behind, for the design only. Thick clumps of coarse stiff horsehair, not fluffy. Empty, no head. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Crest, band, cheek plates and mane end match; the nose guard is a little lower at the side"
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/poleaxe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:59:26.821Z",
+          "author": "claude",
+          "note": "Poleaxe from four sides: left shows the spike, right the edge of the blade; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375368,
+              "sha256": "a1ec114683030f0b6ca07e8b827a8d461e05bdc68fb5e7588029a10aba0d5e8b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263423,
+              "sha256": "e7a136cad1cf30069ca5757d9a542ddb743d6ee33ff7a033f2e8be1c628ee2a2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 376277,
+              "sha256": "da7d1a6148e95d52345fa2bb6f2874cffa8daddc28dbf9998f74e73530ff9a7d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263616,
+              "sha256": "0f1b65bea1df7cbc176cf50bc1f0df330595511bccc4b7b58b44eee6224ded9a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/poleaxe v001"
+            ],
+            "prompt": "The poleaxe prop of image 1 turned exactly 90 degrees round its haft, so that the EDGE of the curved blade points straight at the camera: the head is seen edge-on. The blade is now only a slim upright iron wedge, about 3 cm thick at the socket and thin at the edge, in front of the haft, centred, with the same top and bottom heights as the blade in image 1. Behind it the riveted iron socket, a little wider than the haft, with its rivet heads standing out slightly at the left and right. The spike is hidden behind. Above it the blunt wooden point, below it the same straight thick dark wooden haft and the iron cap at the butt, all at the same heights as in image 1. Exactly vertical and symmetrical. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.\n| spike side: Image 1 is a poleaxe seen with the edge of its blade towards the camera. Image 2 is the same poleaxe from the side. Draw it from the OPPOSITE side of image 1: now the short iron SPIKE points straight at the camera and the blade is hidden behind the haft. Keep the haft, its blunt wooden point, the riveted iron socket, the iron butt cap, all positions, sizes, colours and the framing of image 1 EXACTLY. CHANGE: remove the long slim blade wedge completely: haft, socket and wooden point are seen whole, with continuous wood grain. In its place, on the middle of the socket at the height of the spike in image 2, the spike is seen end-on: a small round iron collar, a little narrower than the socket, with the cone of the spike coming to a point in its centre. Nothing else sticks out. Exactly vertical and symmetrical, orthographic look, plain pure white background, no shadow, no text, soft even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Head, socket and butt at the same heights; blade on one side only"
+          },
+          "sources": [
+            "concept/poleaxe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
