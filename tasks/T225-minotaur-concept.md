@@ -1,7 +1,7 @@
 ---
 id: T225
 title: Minotaur final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T225-minotaur-concept
@@ -12,9 +12,9 @@ validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 0
-needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character (VA02) in the Hub, or ask for changes
+needs_owner_approval: false
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,8 +30,8 @@ picture.
       `--from concept/option-a@v001`.
 - [x] Every Minotaur in the battle holds the flail (VA01 shows a club on one).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept` and write
-      `content/art/minotaurs/style.json` from it (look proposed in T224).
+- [x] Owner approved `concept/character` (2026-12-24); mark step `concept` and write
+      `content/art/minotaurs/style.json` from it (done in T296).
 
 ## Implementer report
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Play the first match, L_Match: Dwarves against the computer.
+# Play a match, Dwarves against the computer, on L_Match or, with
+# MATCH_MAP=L_Westeros before the command, on another map.
 #   play_match.sh                    in a window
 #   play_match.sh --check <out-dir>  without one: checks the starts, the way
 #     between them and the nav mesh around a new building, and takes pictures
@@ -11,13 +12,16 @@
 #     to its end or for MATCH_SECONDS of play (3600); tells what they do.
 #     MATCH_LEVELS="emperor squire" gives them levels
 # Build it first: build_and_test.sh Warlords.Game, and the map as told in
-# ue/build_match_map.py. More arguments go to the game.
+# ue/build_match_map.py or ue/build_westeros.py. More arguments go to the game.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
 project="$here/../WarlordsSpike/WarlordsSpike.uproject"
-map=/Game/Warlords/Maps/L_Match
-[ -f "$here/../WarlordsSpike/Content/Warlords/Maps/L_Match.umap" ] || { echo "no L_Match yet: see ue/build_match_map.py"; exit 1; }
+name="${MATCH_MAP:-L_Match}"
+map=/Game/Warlords/Maps/$name
+case "$name" in L_Westeros) MATCH_DATA=Westeros/map ;; *) MATCH_DATA=Match ;; esac
+export MATCH_DATA # in SourceArt: where the scripts read the starts and mines
+[ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$name.umap" ] || { echo "no $name yet: see unreal/NOTES.md"; exit 1; }
 if [[ ! "${1:-}" =~ ^--(check|hands|level|watch)$ ]]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
@@ -29,6 +33,7 @@ export MATCH_OUT
 check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
 computers='?Computers=3?Hero=none' # nor is the player's own hero touched
+[ "$1" = "--check" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
 if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py
   read -r one two <<< "${MATCH_LEVELS:-}" || true
   computers+="${one:+?Level1=$one}${two:+?Level2=$two}"; fi

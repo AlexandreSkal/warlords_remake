@@ -296,8 +296,8 @@
       "title": "Voice"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -341,6 +341,208 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:56.169Z",
+          "author": "claude",
+          "note": "T-pose with empty open hands; coat, belt and the rope on his left wrist stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1848201,
+              "sha256": "2afc4f0be73bfdb359d6eff2c2aca98e4b5df22ea84e0c71cb999eb7d7485c82"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v001",
+              "peasant views/body v001 (pose only)"
+            ],
+            "prompt": "Full prompt in art/concepts/minotaurs/minotaur/body-front-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same head, clothes and colours as the concept, clear gaps under the arms and between the legs"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/flail": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:56.880Z",
+          "author": "claude",
+          "note": "Flail of option A alone, hanging straight: grip, five links, studded ball. Modelled in Blender: the image generator refused it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-flail.png",
+              "kind": "image",
+              "store": "content",
+              "size": 374798,
+              "sha256": "53224e3c41e9cdf8c4892ba2db7d0f2e8b27e3d100a008bd1e00e8b79be315a5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "references": [
+              "concept/option-a v001 sheet (measured)"
+            ],
+            "script": "art/models/minotaurs/minotaur/flail_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Sizes measured on option A. Ours: bronze cap and ring on the grip, chain on its end, studs on all four sides (13); surfaces plainer than the painting"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Flail"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:57.148Z",
+          "author": "claude",
+          "note": "The Minotaur from four sides; the right side is the left one mirrored with the rope painted out",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1848201,
+              "sha256": "2afc4f0be73bfdb359d6eff2c2aca98e4b5df22ea84e0c71cb999eb7d7485c82"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1224758,
+              "sha256": "e58bd510cde88f4b3a2159dd1a464068e41d641f4e2bc5a76a38f169d8686041"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1610582,
+              "sha256": "62ed96f2ac8881726463b3173a3750513198ea307f3f55791975e4a2ddc72ea9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1212164,
+              "sha256": "35704ac156d4aa984cebdcf62c77bd820d37bf2f776ea2e23d20c551a49de9a5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "peasant views/body v001 left (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Full prompts in art/concepts/minotaurs/minotaur/body-{left,back,back-without-claws,right-without-rope}-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Horns, belt, coat hem, breeches hem and soles at the same heights (guide lines). Rope only on his left wrist. Faint fine texture on felt and hide"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/flail": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:57.519Z",
+          "author": "claude",
+          "note": "Flail from four sides, one solid turned a quarter each time",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 374798,
+              "sha256": "53224e3c41e9cdf8c4892ba2db7d0f2e8b27e3d100a008bd1e00e8b79be315a5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 372514,
+              "sha256": "823b640162bc3cb3a89c9b9a3c6524986e480b544520ce1715f4f8c544b7cf90"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375428,
+              "sha256": "35f50ef5affc16750594c63b351db3c08c9660eeca0ea54fd74fca7d04e0fd45"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 372605,
+              "sha256": "ee28fe9792c6993c773028b149812f3ab2ca1adbd8ad18d48d6baf86613a5440"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "references": [
+              "concept/option-a v001 sheet (measured)"
+            ],
+            "script": "art/models/minotaurs/minotaur/flail_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same solid, camera and light in every view"
+          },
+          "sources": [
+            "concept/flail@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Flail"
     }
   },
   "steps": {
@@ -348,6 +550,11 @@
       "done": "2026-12-24T12:26:05.632Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T22:55:58.632Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
