@@ -63,6 +63,11 @@ one. Daemons have no style yet, so the options also propose their look.
 
 ### Next
 
+0. **First rewrite the prompts** (T233, owner, 2026-12-24): they follow the old
+   rule, three different ideas and WBC2 only as role and outline. Make
+   `art/concepts/daemons/aade/wbc2-details.md` and the options Fiel, Nosso estilo
+   and Moderna ("The three options" in `art/pipeline/README.md`). The ideas and
+   titles of B and C above no longer apply.
 1. For each option, in its own scratch folder: `infantry.png` (Dwarf Infantry
    `concept/character` v006 front), `lord.png` (Dwarf Lord v002 front),
    `wbc2.png` (reference sheet `common/daemon.png`), `battle.png` (Dwarf
