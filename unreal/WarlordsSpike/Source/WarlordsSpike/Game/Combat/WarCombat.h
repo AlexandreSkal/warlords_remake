@@ -42,6 +42,11 @@ public:
 	float Mana(const UWarBody& Body) const;
 	void SetStance(UWarBody& Body, EWarStance Stance);
 
+	/** How far a body sees around it, in cm. */
+	static float SightOf(const UWarBody& Body);
+	/** Whether a side sees it now, or did up to a quarter of a second ago. Its own it always sees. */
+	bool Sees(int32 Side, const UWarBody& Target) const;
+
 	/** Living bodies whose edge is within Radius of At. */
 	void Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const;
 	/** Where the ground is under it, and the height of its head. */
@@ -57,6 +62,8 @@ private:
 	{
 		TWeakObjectPtr<UWarBody> Victim;
 		double LookAt = 0.0;          // next choice of a target
+		mutable uint32 SeenBy = 0;    // a bit for each side
+		mutable double SeenUntil = 0.0; // then it is asked again
 
 		// The blow in hand
 		TWeakObjectPtr<UWarBody> Struck;
@@ -131,6 +138,8 @@ private:
 	void Shoot(UWarBody& Body, FState& Mine);
 	/** Leaves the fight; the time of a blow that landed still has to pass. */
 	void Drop(UWarBody& Body, FState& Mine);
+	/** A shooter needs one of his side to see the target; by hand nobody asks. */
+	bool Spies(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
 	bool InReach(const UWarBody& Body, const UWarBody& Target) const;
 
 	/** Looks when it is time: keeps the victim or takes a better one within Radius cells of At, 0 for what it reaches. */

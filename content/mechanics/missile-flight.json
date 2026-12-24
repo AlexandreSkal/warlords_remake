@@ -8,6 +8,12 @@
   "summary": "Missiles are real objects that fly to a place. The first enemy they meet low on their way is hit, so a shot that misses can hurt another.",
   "parameters": [
     {
+      "id": "range-cell",
+      "type": "number",
+      "default": 140,
+      "description": "Centimetres of one cell of range in Unreal, for all who shoot. Other distances count cells of 200 cm (owner, 2026-12-24, T272)."
+    },
+    {
       "id": "stray-cells",
       "type": "number",
       "default": 2,

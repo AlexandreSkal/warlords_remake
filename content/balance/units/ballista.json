@@ -17,7 +17,7 @@
     "combat": 8,
     "damage": 30,
     "speed": 3,
-    "range": 14,
+    "range": 11,
     "view": "average",
     "setupPoints": 4,
     "buildTime": 100,
@@ -37,5 +37,5 @@
     "crystal": 0,
     "stone": 0
   },
-  "notes": "WBC2 baseline from ADNX (game record; manual for view, build time and army points). Manual: Bolts do carry through damage."
+  "notes": "WBC2 baseline from ADNX (game record; manual for view, build time and army points). Manual: Bolts do carry through damage. Range is ours: 11, just under the Tower; WBC2 has 14 (owner, 2026-12-24, T272)."
 }

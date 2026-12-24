@@ -301,24 +301,25 @@
       "name": "Range",
       "group": "Range and siege",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
         "rule": "Distance is counted in cells to the nearest cell of the target, a diagonal counting as one. A unit may strike at up to its range plus 1 cell, and melee is range 0, so it must stand in the next cell. A unit too far away walks closer first. Sight does not limit the shot: any target its side sees will do.",
         "source": "0x5156d0, 0x516630, 0x527a10",
         "certainty": "confirmed"
       },
+      "ours": {
+        "rule": "A cell of range is 1.4 m instead of 2 m for all who shoot, still plus one cell. The Ballista has 11 instead of 14, just under the Tower (12); Catapult and Mortar outrange it. Nobody shoots at what his side does not see; under an attack order a shooter walks on until he sees the target. Damage of the Tower stays: a costly early attack is a principle of the game.",
+        "decided": "owner, 2026-12-24 (T270, T272)"
+      },
       "values": "attributes/range",
       "links": [
-        "control/chase"
+        "control/chase",
+        "vision/sight-distance"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Cells became centimetres from edge to edge; melee reaches 80 cm. Sight does not count until there is a fog of war."
-      },
-      "question": {
-        "text": "Tower, Crossbow and above all the Ballista reach too far (owner, 2026-12-24): a Ballista strikes from 30 m and the view starts 35 m wide. The values are those of WBC2. In Age of Empires II and IV a bolt thrower does not outrange a tower. Study: content/knowledge/attack-range.md (T270). Which of the three changes?",
-        "recommendation": "All three. 1: a cell of range is 1.4 m instead of 2 m for all who shoot. 2: Ballista 14 to 11, just under the Tower; Catapult and Mortar still outrange it. 3: nobody shoots at what his side does not see, even before the fog is drawn. Damage of the Tower stays."
+        "state": "done",
+        "note": "From edge to edge; melee reaches 80 cm. Siegecraft still gives the Ballista 4 cells, 15 in all, more than the Tower."
       }
     },
     {
@@ -338,7 +339,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "A Catapult ordered at a target too near stands and waits."
+        "note": "A Catapult ordered at a target too near stands and waits. These cells are of 1.4 m too: 8.4 and 11.2 m."
       }
     },
     {

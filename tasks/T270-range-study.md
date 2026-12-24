@@ -1,7 +1,7 @@
 ---
 id: T270
 title: Study attack range in other games before changing ours
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T270-range-study
@@ -13,8 +13,8 @@ critics: [critic-gameplay]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: choose among the three changes on the card combat/attack-range
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ range of archers, towers and siege (owner, 2026-12-24).
 
 ## Implementer report
 
-No value of the game changed.
+No value of the game changed here. The owner took all three changes; done in T272.
 
 ## Review
 

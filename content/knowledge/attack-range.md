@@ -19,9 +19,9 @@ Range in the unit of each game. "Walk" is the time a plain foot soldier needs to
 | Age of Empires IV, tiles | 5 (walk 4.0 s) | Keep 8 (6.4 s); wall tower 9 | Springald 7.5 (6.0 s) | Mangonel 8, Bombard 10, Trebuchet 16 |
 | Age of Empires II DE, tiles | Crossbowman 5 (5.2 s) | 8 (8.3 s) | Scorpion 7 (7.3 s) | Mangonel 7, Bombard Cannon 12 |
 | Warcraft III | Rifleman 40, 60 upgraded | Guard 70, Cannon 80 | none | Mortar Team 115 |
-| Warlords now, cells | Crossbow 10 (6.6 s) | 12 (7.8 s) | Ballista 14 (9.0 s) | Catapult 14, Mortar (a building) 16 |
+| Warlords before T272, cells | Crossbow 10 (6.6 s) | 12 (7.8 s) | Ballista 14 (9.0 s) | Catapult 14, Mortar (a building) 16 |
 | Warlords with cells of 1.4 m | 10 (4.6 s) | 12 (5.5 s) | 14 (6.3 s) | the same |
-| Same, Ballista 11 | 10 (4.6 s) | 12 (5.5 s) | 11 (5.0 s) | the same |
+| Now: same, Ballista 11 | 10 (4.6 s) | 12 (5.5 s) | 11 (5.0 s) | the same |
 
 A Warlords unit strikes one cell beyond its value; the times count it.
 
@@ -31,13 +31,15 @@ A Warlords unit strikes one cell beyond its value; the times count it.
 - **Who outranges a tower**: in all three games it is the weapon against buildings (Trebuchet, Bombard, Mortar Team).
 - **Sight**: a Mortar Team shoots 115 and sees 140 by day. In the data of Age of Empires IV the Springald, the Keep and the Crossbowman also see farther than they shoot. In WBC2 a Ballista sees 10 cells and shoots 14, so it needs somebody in front; the program lets it shoot at whatever its side sees.
 
-## What is wrong in ours
+## What was wrong in ours
 
 1. The distance: the view starts 35 m wide and a Ballista strikes at 30 m.
 2. The order: the Ballista outranges the Tower.
 3. No sight: there is no fog of war yet and combat does not ask who sees the target. A Ballista needs no scout, which WBC2 demands.
 
-## Proposal for Warlords
+## Decided for Warlords
+
+The owner took all of it on 2026-12-24; done in T272.
 
 1. A cell of range is 1.4 m instead of 2 m for all who shoot.
 2. Ballista 14 to 11, just under the Tower. Catapult and Mortar keep outranging it.
@@ -46,7 +48,7 @@ A Warlords unit strikes one cell beyond its value; the times count it.
 
 ## Open questions for Warlords
 
-- The owner decides the three changes: card `combat/attack-range` of the Mechanics map.
+- Siegecraft gives Ballista and Catapult 4 cells. A Ballista with it has 15 and outranges the Tower again. Keep it so?
 - How wide Age of Empires IV shows the map was not found, so screens were not compared with it.
 
 ## Sources

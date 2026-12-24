@@ -28,8 +28,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Only shooters ask it, four times a second (UWarCombat::Sees). No fog is drawn; fighters by hand still go for an enemy they do not see. A mine sees 10."
       }
     },
     {
@@ -53,8 +53,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Counts for who may be shot at. No fog is drawn."
       }
     },
     {

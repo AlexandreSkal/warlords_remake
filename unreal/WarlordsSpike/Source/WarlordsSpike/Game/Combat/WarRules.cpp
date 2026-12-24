@@ -15,7 +15,7 @@ namespace
 		TArray<FWarMissileKind> Kinds;
 		float Above, Below, RangeCells, Level;
 		float Resist, BuildingShare;
-		float MeleeReach, Contact;
+		float MeleeReach, Contact, RangeCell;
 
 		static const FTables& Get()
 		{
@@ -54,6 +54,7 @@ namespace
 			RangeCells = Values.Number(TEXT("high-ground"), TEXT("range-cells"));
 			Level = Values.Number(TEXT("high-ground"), TEXT("level-cm"));
 			Resist = Values.Number(TEXT("missile-resistance"), TEXT("share"));
+			RangeCell = Values.Number(TEXT("missile-flight"), TEXT("range-cell"));
 			BuildingShare = Values.Number(TEXT("missile-flight"), TEXT("building-share"));
 			MeleeReach = Values.Number(TEXT("attack-rate"), TEXT("melee-reach"));
 			Contact = Values.Number(TEXT("attack-rate"), TEXT("contact"));
@@ -268,6 +269,8 @@ int32 WarRules::Above(const FWarFighter& By, const FWarFighter& Against)
 	return FMath::Sign(Levels);
 }
 
+float WarRules::RangeCell() { return FTables::Get().RangeCell; }
+
 float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
 {
 	if (By.Range <= 0)
@@ -276,13 +279,13 @@ float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
 	}
 	// The higher place of a tower is in its range already.
 	const int32 High = By.Arms->Missile->bHeightRange && !By.bBuilding && !By.Arms->bFlies ? Above(By, Against) : 0;
-	return FMath::Max(By.Range + 1 + High * FTables::Get().RangeCells, 1.f) * War::Cell;
+	return FMath::Max(By.Range + 1 + High * FTables::Get().RangeCells, 1.f) * RangeCell();
 }
 
 float WarRules::LeastReach(const FWarFighter& By)
 {
 	const FWarTable* Table = By.Arms->bLeastRange ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
-	return Table ? Table->At(By.Range) * War::Cell : 0.f;
+	return Table ? Table->At(By.Range) * RangeCell() : 0.f;
 }
 
 bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)

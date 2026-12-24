@@ -78,6 +78,8 @@ namespace WarRules
 
 	/** -1 below, 0 level, 1 above: By's ground as seen from Against. */
 	WARLORDSSPIKE_API int32 Above(const FWarFighter& By, const FWarFighter& Against);
+	/** A cell of range in cm; other distances count War::Cell. */
+	WARLORDSSPIKE_API float RangeCell();
 	/** From edge to edge, in cm. */
 	WARLORDSSPIKE_API float Reach(const FWarFighter& By, const FWarFighter& Against);
 	/** Nearer than this a siege weapon cannot shoot. */

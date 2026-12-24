@@ -72,31 +72,34 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 WAR_TEST(FWarRulesHeightTest, "Combat.Rules.Height")
 bool FWarRulesHeightTest::RunTest(const FString&)
 {
-	// T248, 8. A cell is 200 cm; a unit strikes at its range and one cell more.
+	// T248, 8. A cell of range is 140 cm (T272); a unit strikes at its range and one cell more.
 	const FWarFighter Bow = Unit(TEXT("dwarf-crossbow")), Infantry = Unit(TEXT("dwarf-infantry"));
 	FWarFighter High = Bow, Low = Infantry, Mound = Bow;
 	High.Height = 300.f;
 	Mound.Height = 250.f;
-	TestEqual(TEXT("level: 11 cells"), WarRules::Reach(Bow, Infantry), 2200.f);
-	TestEqual(TEXT("from above: 12"), WarRules::Reach(High, Infantry), 2400.f);
+	TestEqual(TEXT("level: 11 cells"), WarRules::Reach(Bow, Infantry), 1540.f);
+	TestEqual(TEXT("from above: 12"), WarRules::Reach(High, Infantry), 1680.f);
 	TestEqual(TEXT("+20% damage"), WarRules::ShotDamage(High, Infantry), 18);
 	Low.Height = 300.f;
-	TestEqual(TEXT("from below: 10"), WarRules::Reach(Bow, Low), 2000.f);
+	TestEqual(TEXT("from below: 10"), WarRules::Reach(Bow, Low), 1400.f);
 	TestEqual(TEXT("-10% damage: 13.5"), WarRules::ShotDamage(Bow, Low), 13);
 	TestEqual(TEXT("less than a level is level"), WarRules::ShotDamage(Mound, Infantry), 15);
 
 	FWarFighter Catapult = Unit(TEXT("catapult")), Mage = Unit(TEXT("runelord"));
 	Catapult.Height = Mage.Height = 300.f;
-	TestEqual(TEXT("a stone flies farther: 14 + 1 + 1"), WarRules::Reach(Catapult, Infantry), 3200.f);
+	TestEqual(TEXT("a stone flies farther: 14 + 1 + 1"), WarRules::Reach(Catapult, Infantry), 2240.f);
 	TestEqual(TEXT("but hurts the same"), WarRules::ShotDamage(Catapult, Infantry), 60);
-	TestEqual(TEXT("fire does neither"), WarRules::Reach(Mage, Infantry), 1800.f);
+	TestEqual(TEXT("fire does neither"), WarRules::Reach(Mage, Infantry), 1260.f);
 	TestEqual(TEXT("fire: 30"), WarRules::ShotDamage(Mage, Infantry), 30);
 	TestEqual(TEXT("a tower shoots from above"), WarRules::ShotDamage(Building(TEXT("tower")), Infantry), 36);
 
-	TestEqual(TEXT("a Catapult needs 6 cells"), WarRules::LeastReach(Catapult), 1200.f);
+	TestEqual(TEXT("a Catapult needs 6 cells"), WarRules::LeastReach(Catapult), 840.f);
 	Catapult.Range = 18;
-	TestEqual(TEXT("and 8 from range 15"), WarRules::LeastReach(Catapult), 1600.f);
+	TestEqual(TEXT("and 8 from range 15"), WarRules::LeastReach(Catapult), 1120.f);
 	TestEqual(TEXT("others need none"), WarRules::LeastReach(Bow), 0.f);
+	const float Tower = WarRules::Reach(Building(TEXT("tower")), Infantry);
+	TestTrue(TEXT("a Tower outranges a Ballista"), WarRules::Reach(Unit(TEXT("ballista")), Infantry) < Tower);
+	TestTrue(TEXT("a Catapult and a Mortar outrange the Tower"), WarRules::Reach(Unit(TEXT("catapult")), Infantry) > Tower && WarRules::Reach(Building(TEXT("mortar")), Infantry) > Tower);
 	const FWarFighter Griffon = Unit(TEXT("griffon"));
 	TestTrue(TEXT("axes do not reach fliers"), !WarRules::CanStrike(Infantry, Griffon));
 	TestTrue(TEXT("nor do stones"), !WarRules::CanStrike(Unit(TEXT("catapult")), Griffon));

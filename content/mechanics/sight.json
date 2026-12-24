@@ -40,7 +40,75 @@
           16
         ]
       ]
+    },
+    {
+      "id": "sight-class",
+      "name": "Sight by View in Unreal, as in WBC2",
+      "columns": [
+        "View",
+        "Cells"
+      ],
+      "rows": [
+        [
+          "very-short",
+          4
+        ],
+        [
+          "short",
+          7
+        ],
+        [
+          "average",
+          10
+        ],
+        [
+          "long",
+          13
+        ],
+        [
+          "very-long",
+          16
+        ],
+        [
+          "extreme",
+          19
+        ]
+      ]
+    },
+    {
+      "id": "sight-number",
+      "name": "Sight of buildings in Unreal, by their View number from this one on",
+      "columns": [
+        "View",
+        "Cells"
+      ],
+      "rows": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          16,
+          19
+        ]
+      ]
     }
   ],
-  "notes": "Prototype distances (simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation."
+  "notes": "Prototype distances (simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation. Unreal reads the two tables of WBC2 (owner, 2026-12-24, T248 items 30 and 31)."
 }

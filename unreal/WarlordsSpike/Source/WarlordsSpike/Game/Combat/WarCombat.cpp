@@ -442,13 +442,72 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	return Made;
 }
 
+// Who sees whom
+
+float UWarCombat::SightOf(const UWarBody& Body)
+{
+	static const FWarTable* Classes = FWarCatalog::Get().Table(TEXT("sight"), TEXT("sight-class"));
+	static const FWarTable* Numbers = FWarCatalog::Get().Table(TEXT("sight"), TEXT("sight-number"));
+	static const float Usual = Classes ? Classes->At(TEXT("average")) * War::Cell : 0.f;
+	static TMap<FName, float> Known;
+	if (const UWarUnit* Unit = Cast<UWarUnit>(&Body))
+	{
+		const FName View = Unit->UnitType().View;
+		if (View.IsNone())
+		{
+			return Usual;
+		}
+		const float* Found = Known.Find(View);
+		return Found ? *Found : Known.Add(View, Classes ? Classes->At(View.ToString()) * War::Cell : 0.f);
+	}
+	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+	return Building && Numbers ? Numbers->At(double(Building->Plan().At(Building->Level).View)) * War::Cell : Usual; // a mine
+}
+
+bool UWarCombat::Sees(int32 Side, const UWarBody& Target) const
+{
+	if (Target.GetSide() == Side)
+	{
+		return true;
+	}
+	const FState* Mine = Known(Target);
+	if (!Mine || Now() >= Mine->SeenUntil)
+	{
+		static const FWarTable* Numbers = FWarCatalog::Get().Table(TEXT("sight"), TEXT("sight-number"));
+		static const float Most = Numbers ? Numbers->At(1000.0) * War::Cell : 0.f;
+		uint32 By = 0;
+		Spots(Target.Place(), Most + Reach(Target), [&](const FSpot& Spot)
+		{
+			const uint32 Bit = 1u << (Spot.Side & 31);
+			// One who sees it is enough for his side.
+			if (!(By & Bit) && IsOut(*Spot.Body) && Target.DistanceTo(Spot.Body->Place()) - Spot.Body->Radius() <= SightOf(*Spot.Body))
+			{
+				By |= Bit;
+			}
+		});
+		if (!Mine)
+		{
+			return (By & (1u << (Side & 31))) != 0;
+		}
+		Mine->SeenBy = By;
+		Mine->SeenUntil = Now() + Choice.LookSeconds;
+	}
+	return (Mine->SeenBy & (1u << (Side & 31))) != 0;
+}
+
+bool UWarCombat::Spies(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
+{
+	// Mostly he sees it himself, which is cheap to know.
+	return Mine.Range <= 0 || Target.DistanceTo(Body.Place()) - Body.Radius() <= SightOf(Body) || Sees(Body.GetSide(), Target);
+}
+
 // One fight
 
 bool UWarCombat::InReach(const UWarBody& Body, const UWarBody& Target) const
 {
 	const FWarFighter Mine = Fighter(Body), Theirs = Fighter(Target);
 	const float Apart = Target.DistanceTo(Body.Place()) - (Mine.bBuilding ? 0.f : Body.Radius());
-	return WarRules::CanStrike(Mine, Theirs) && Apart <= WarRules::Reach(Mine, Theirs) && Apart >= WarRules::LeastReach(Mine);
+	return WarRules::CanStrike(Mine, Theirs) && Apart <= WarRules::Reach(Mine, Theirs) && Apart >= WarRules::LeastReach(Mine) && Spies(Body, Mine, Target);
 }
 
 void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWalk)
@@ -472,7 +531,11 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		return;
 	}
 	const FWarFighter Self = Fighter(Body);
-	const float Reach = WarRules::Reach(Self, Fighter(Target));
+	float Reach = WarRules::Reach(Self, Fighter(Target));
+	if (!Spies(Body, Self, Target))
+	{
+		Reach = FMath::Min(Reach, SightOf(Body) - 10.f); // on to where he sees it himself
+	}
 	if (Target.DistanceTo(Body.Place()) - Body.Radius() <= Reach)
 	{
 		Unit->Walk(Unit->Place()); // too near for a siege weapon, or awed: it stands
@@ -645,7 +708,7 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	if (Shot.Kind->bPierces)
 	{
 		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
-		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * float((Shot.By.Range + 1) * War::Cell);
+		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * (Shot.By.Range + 1) * WarRules::RangeCell();
 	}
 	GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Shot));
 }
@@ -654,7 +717,7 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 
 float UWarCombat::NearCells(const FWarFighter& Mine) const
 {
-	return FMath::Max(Choice.NearCells, float(Mine.Range));
+	return FMath::Max(Choice.NearCells, Mine.Range * WarRules::RangeCell() / War::Cell);
 }
 
 bool UWarCombat::Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
@@ -690,13 +753,13 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	WAR_TIME(Look);
 	Mine.LookAt = Now() + Choice.LookSeconds;
 	const FWarFighter Self = Fighter(Body);
-	const auto Fits = [&](const UWarBody& Each) { return Worth(Body, Self, Each) && (Cells > 0.f || InReach(Body, Each)); };
+	const auto Fits = [&](const UWarBody& Each) { return Worth(Body, Self, Each) && (Cells > 0.f ? Spies(Body, Self, Each) : InReach(Body, Each)); };
 	if (Best && (!Fits(*Best) || (Cells > 0.f && Best->DistanceTo(At) > Choice.LoseCells * War::Cell)))
 	{
 		Best = nullptr;
 	}
 	int32 Most = Best ? Score(Body, Self, *Best) : MIN_int32;
-	const float Radius = Cells > 0.f ? Cells * War::Cell : (Self.Range + 3) * War::Cell;
+	const float Radius = Cells > 0.f ? Cells * War::Cell : Self.Range * WarRules::RangeCell() + 3 * War::Cell;
 	// Hundreds stand within sight in a battle: friends and those too far are passed over by their numbers alone.
 	const FVector Here = Body.Place();
 	const float Own = Body.Radius();
