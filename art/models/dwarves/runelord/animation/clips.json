@@ -1,0 +1,147 @@
+{
+ "Walk": {
+  "frames": [
+   1,
+   27
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "own",
+  "wbc2Frames": [],
+  "motion": [
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, Proud_FW",
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, SwingShoulders_FW"
+  ],
+  "strideMetres": 0.898
+ },
+ "Jog": {
+  "frames": [
+   1,
+   17
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "w",
+  "wbc2Frames": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "motion": [
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, SwingShoulders_FR"
+  ],
+  "strideMetres": 1.016
+ },
+ "Idle": {
+  "frames": [
+   1,
+   65
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "stand",
+  "wbc2Frames": [
+   1
+  ]
+ },
+ "Attack": {
+  "frames": [
+   1,
+   42
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "f",
+  "wbc2Frames": [
+   1,
+   4,
+   6,
+   9,
+   12,
+   15,
+   17,
+   20,
+   23,
+   26,
+   28,
+   31,
+   34,
+   37,
+   39,
+   42
+  ],
+  "events": {
+   "release": 19
+  }
+ },
+ "IdleRune": {
+  "frames": [
+   1,
+   74
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "a",
+  "wbc2Frames": [
+   1,
+   6,
+   11,
+   16,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   59,
+   64,
+   69,
+   74
+  ]
+ },
+ "Death": {
+  "frames": [
+   1,
+   53
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "d",
+  "wbc2Frames": [
+   1,
+   4,
+   8,
+   11,
+   15,
+   18,
+   22,
+   25,
+   29,
+   32,
+   36,
+   39,
+   43,
+   46,
+   50,
+   53
+  ],
+  "motion": [
+   "Universal Animation Library, Quaternius, CC0 1.0, https://quaternius.com/packs/universalanimationlibrary.html, Death01"
+  ]
+ }
+}
