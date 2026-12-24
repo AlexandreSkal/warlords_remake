@@ -1,0 +1,236 @@
+#include "Game/Combat/WarMissiles.h"
+
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "Game/Combat/WarCombat.h"
+#include "Game/WarBody.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "Game/WarStandIn.h"
+
+FVector FWarShot::At(float Time) const
+{
+	const float Part = Seconds > 0.f ? FMath::Clamp(Time / Seconds, 0.f, 1.f) : 1.f;
+	const float Top = Kind->Arc * FVector::Dist2D(From, To);
+	return FMath::Lerp(From, To, Part) + FVector(0.f, 0.f, 4.f * Top * Part * (1.f - Part));
+}
+
+void UWarMissiles::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	Match = Collection.InitializeDependency<UWarMatch>();
+	Combat = Collection.InitializeDependency<UWarCombat>();
+	if (!Match || !Combat)
+	{
+		return;
+	}
+	const FWarCatalog& Values = FWarCatalog::Get();
+	StrayLanding = Values.Number(TEXT("missile-flight"), TEXT("landing-reach"));
+	Near = Values.Number(TEXT("splash-damage"), TEXT("radius")) * War::Cell;
+	Far = Values.Number(TEXT("splash-damage"), TEXT("far-radius")) * War::Cell;
+	NearShare = Values.Number(TEXT("splash-damage"), TEXT("near-share"));
+	FarShare = Values.Number(TEXT("splash-damage"), TEXT("far-share"));
+	Match->On(EWarPhase::Combat).AddUObject(this, &UWarMissiles::Step);
+}
+
+bool UWarMissiles::DoesSupportWorldType(const EWorldType::Type Type) const
+{
+	return Type == EWorldType::Game || Type == EWorldType::PIE;
+}
+
+TStatId UWarMissiles::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(UWarMissiles, STATGROUP_Tickables);
+}
+
+void UWarMissiles::Launch(FWarShot Shot)
+{
+	Shot.Seconds = FVector::Dist2D(Shot.From, Shot.To) / FMath::Max(Shot.Kind->Speed, 1.f);
+	Shots.Add(MoveTemp(Shot));
+}
+
+bool UWarMissiles::MayHit(const FWarShot& Shot, const UWarBody& Body) const
+{
+	const bool bEnemy = Body.GetSide() != Shot.Side && Body.GetSide() != War::Neutral && Shot.Side != War::Neutral;
+	return Body.IsAlive() && (bEnemy || (&Body == Shot.Meant && Body.GetSide() != Shot.Side)) && !Shot.Struck.Contains(&Body)
+		&& WarRules::CanStrike(Shot.By, Combat->Fighter(Body));
+}
+
+void UWarMissiles::Strike(FWarShot& Shot, UWarBody& Body, float Share)
+{
+	Shot.Struck.Add(&Body);
+	const int32 Damage = WarRules::ShotDamage(Shot.By, Combat->Fighter(Body));
+	if (Damage > 0)
+	{
+		Body.Hurt(FMath::Max(FMath::FloorToInt32(Damage * Share + UE_KINDA_SMALL_NUMBER), 1), Shot.Shooter.Get());
+	}
+}
+
+void UWarMissiles::Burst(FWarShot& Shot, const FVector& At)
+{
+	TArray<UWarBody*> Around;
+	Combat->Near(At, Far, [&](UWarBody& Body) { if (MayHit(Shot, Body)) { Around.Add(&Body); } });
+	for (UWarBody* Body : Around)
+	{
+		Strike(Shot, *Body, Body->DistanceTo(At) <= Near ? NearShare : FarShare);
+	}
+}
+
+bool UWarMissiles::Fly(FWarShot& Shot, const FVector& Start, const FVector& End)
+{
+	const FVector Way = End - Start;
+	const FVector2D Way2D(Way);
+	const double Length = FMath::Max(Way2D.SizeSquared(), 1.0);
+	TArray<TPair<double, UWarBody*>> Met;
+	Combat->Near((Start + End) / 2.0, FMath::Sqrt(Length) / 2.0, [&](UWarBody& Body)
+	{
+		const double Part = FMath::Clamp((FVector2D(Body.Place() - Start) | Way2D) / Length, 0.0, 1.0);
+		const FVector Point = Start + Way * Part;
+		// Low enough to touch it. A missile that flies through skims the ground all the way.
+		if (Body.DistanceTo(Point) <= 0.f && (Shot.Kind->bPierces || Point.Z <= Combat->TopOf(Body)) && MayHit(Shot, Body))
+		{
+			Met.Emplace(Part, &Body);
+		}
+	});
+	Met.Sort([](const auto& A, const auto& B) { return A.Key < B.Key; });
+	for (const TPair<double, UWarBody*>& Each : Met)
+	{
+		Strike(Shot, *Each.Value);
+		if (!Shot.Kind->bPierces)
+		{
+			if (Shot.Kind->bBursts)
+			{
+				Burst(Shot, Start + Way * Each.Key);
+			}
+			return true;
+		}
+	}
+	return false;
+}
+
+void UWarMissiles::Land(FWarShot& Shot)
+{
+	if (Shot.Kind->bPierces)
+	{
+		return;
+	}
+	UWarBody* Hit = nullptr;
+	float Best = StrayLanding;
+	Combat->Near(Shot.To, StrayLanding, [&](UWarBody& Body)
+	{
+		if (Body.DistanceTo(Shot.To) <= Best && MayHit(Shot, Body))
+		{
+			Best = Body.DistanceTo(Shot.To);
+			Hit = &Body;
+		}
+	});
+	if (Hit)
+	{
+		Strike(Shot, *Hit);
+	}
+	if (Shot.Kind->bBursts)
+	{
+		Burst(Shot, Shot.To);
+	}
+}
+
+void UWarMissiles::Step(float Seconds)
+{
+	// A death may launch more; those begin in the next step.
+	TArray<FWarShot> Now = MoveTemp(Shots);
+	Shots.Reset();
+	for (int32 Index = 0; Index < Now.Num(); ++Index)
+	{
+		FWarShot& Shot = Now[Index];
+		const float Moves = Seconds - FMath::Min(Shot.Wait, Seconds);
+		Shot.Wait = FMath::Max(Shot.Wait - Seconds, 0.f);
+		const FVector Start = Shot.At(Shot.Flown);
+		Shot.Flown += Moves;
+		bool bOver = Shot.Flown >= Shot.Seconds;
+		if (!Shot.bHarmless)
+		{
+			if (Fly(Shot, Start, Shot.At(Shot.Flown)))
+			{
+				bOver = true;
+			}
+			else if (bOver)
+			{
+				Land(Shot);
+			}
+		}
+		if (!bOver)
+		{
+			Shots.Add(MoveTemp(Shot));
+		}
+	}
+}
+
+UInstancedStaticMeshComponent* UWarMissiles::Look(FName Kind)
+{
+	if (const TObjectPtr<UInstancedStaticMeshComponent>* Made = Looks.Find(Kind))
+	{
+		return *Made;
+	}
+	if (!Host)
+	{
+		Host = GetWorld()->SpawnActor<AActor>();
+	}
+	const bool bShaft = Kind == TEXT("arrow") || Kind == TEXT("bolt");
+	UInstancedStaticMeshComponent* Part = NewObject<UInstancedStaticMeshComponent>(Host);
+	Part->SetStaticMesh(WarStandIn::Shape(bShaft ? TEXT("Cube") : TEXT("Sphere")));
+	Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Part->SetCastShadow(false);
+	Part->RegisterComponent();
+	WarStandIn::Paint(*Part, bShaft ? FLinearColor(0.35f, 0.25f, 0.12f) : Kind == TEXT("fire") ? FLinearColor(1.f, 0.25f, 0.02f)
+		: Kind == TEXT("magic") ? FLinearColor(0.2f, 0.5f, 1.f) : FLinearColor(0.2f, 0.19f, 0.18f));
+	return Looks.Add(Kind, Part);
+}
+
+void UWarMissiles::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	// The rules jump from step to step; between two of them it is drawn on its way.
+	TMap<FName, TArray<FTransform>> Places;
+	for (FWarShot& Shot : Shots)
+	{
+		if (Shot.Wait > 0.f)
+		{
+			continue;
+		}
+		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
+		const FVector At = Shot.At(Shot.Seen);
+		const FVector Way = Shot.At(Shot.Seen + 0.01f) - Shot.At(Shot.Seen - 0.01f);
+		const FName Kind = Shot.Kind->Id;
+		const FVector Size = Kind == TEXT("arrow") ? FVector(0.9f, 0.05f, 0.05f) : Kind == TEXT("bolt") ? FVector(1.8f, 0.1f, 0.1f) : FVector(Shot.Kind->bBursts ? 0.5f : 0.3f);
+		Places.FindOrAdd(Kind).Emplace(Way.Rotation(), At, Size);
+	}
+	for (const TPair<FName, TArray<FTransform>>& Each : Places)
+	{
+		Look(Each.Key);
+	}
+	for (const TPair<FName, TObjectPtr<UInstancedStaticMeshComponent>>& Each : Looks)
+	{
+		TArray<FTransform> Now = Places.FindRef(Each.Key);
+		const int32 Had = Each.Value->GetInstanceCount();
+		if (Now.IsEmpty() && Had == 0)
+		{
+			continue;
+		}
+		if (Now.IsEmpty())
+		{
+			Each.Value->ClearInstances();
+			continue;
+		}
+		if (Now.Num() > Had)
+		{
+			TArray<FTransform> More(Now.GetData() + Had, Now.Num() - Had);
+			Each.Value->AddInstances(More, false, true);
+		}
+		while (Now.Num() < Had)
+		{
+			Now.Emplace(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector); // kept for the next one
+		}
+		Each.Value->BatchUpdateInstancesTransforms(0, Now, true, true, true);
+	}
+}

@@ -1,0 +1,483 @@
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Combat/WarCombat.h"
+#include "Game/Combat/WarMissiles.h"
+#include "Game/Economy/WarMine.h"
+#include "Game/Tests/WarTestWorld.h"
+#include "Game/WarCatalog.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+namespace
+{
+	struct FCombatWorld : FWarTestWorld
+	{
+		UWarCombat& Combat = *World->GetSubsystem<UWarCombat>();
+		UWarMissiles& Missiles = *World->GetSubsystem<UWarMissiles>();
+
+		/** One that stands there and takes it. */
+		UWarUnit* Dummy(FName Type, int32 Side, float X, float Y, float Hits = 100000.f)
+		{
+			UWarUnit* Made = Unit(Type, Side, X, Y);
+			Made->Hits = Made->MaxHits = Hits;
+			Occupy(*Made);
+			return Made;
+		}
+		/** A move order makes a unit deaf to the fight; this one ends nowhere near. */
+		void Occupy(UWarUnit& Busy)
+		{
+			Match->Teach(EWarOrder::Garrison, [](UWarUnit&, FWarOrder&, float) { return EWarStep::Going; });
+			FWarOrder Wait;
+			Wait.Kind = EWarOrder::Garrison;
+			Busy.Give(Wait);
+		}
+		void Order(UWarUnit& Who, EWarOrder Kind, UWarBody* Target, const FVector& Place = FVector::ZeroVector, bool bQueue = false)
+		{
+			FWarOrder Given;
+			Given.Kind = Kind;
+			Given.Target = Target;
+			Given.Place = Place;
+			Match->Order(Who.GetSide(), {&Who}, Given, bQueue);
+		}
+		template <class T> T* Thing(float X, float Y, TFunctionRef<void(T&)> Prepare)
+		{
+			AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>(FVector(X, Y, 0.f), FRotator::ZeroRotator);
+			Actor->SetMobility(EComponentMobility::Movable);
+			T* Made = NewObject<T>(Actor);
+			Prepare(*Made);
+			Made->RegisterComponent();
+			return Made;
+		}
+		UWarBuilding* Building(FName Type, int32 Side, float X, float Y)
+		{
+			return Thing<UWarBuilding>(X, Y, [&](UWarBuilding& Made)
+			{
+				Made.Setup(*FWarCatalog::Get().Building(Type), Side);
+				Made.Built = 1.f;
+			});
+		}
+		static float Apart(const UWarBody& A, const UWarBody& B) { return FVector::Dist2D(A.Place(), B.Place()); }
+	};
+}
+
+WAR_TEST(FWarCombatAttackTest, "Combat.Attack")
+bool FWarCombatAttackTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	UWarUnit* Target = Test.Dummy(TEXT("dwarf-infantry"), 2, 600.f, 0.f);
+	TArray<double> Times;
+	TSet<int32> Amounts;
+	Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody* By)
+	{
+		if (&Body == Target && By == Axe) { Times.Add(Test.Match->Seconds()); Amounts.Add(Amount); }
+	});
+	Test.Match->Click(1, {Axe}, Target, FVector::ZeroVector, false);
+	TestTrue(TEXT("a right click on an enemy attacks"), Axe->Doing(EWarOrder::Attack) && Axe->Now()->Target == Target);
+	Test.Run(60.f);
+	TestTrue(TEXT("he walked up"), Test.Apart(*Axe, *Target) < 200.f);
+	if (TestTrue(FString::Printf(TEXT("strikes many times: %d"), Times.Num()), Times.Num() > 25))
+	{
+		TestTrue(FString::Printf(TEXT("a blow every 1.9 s: %.3f"), (Times.Last() - Times[0]) / (Times.Num() - 1)), FMath::IsNearlyEqual((Times.Last() - Times[0]) / (Times.Num() - 1), 1.9, 0.01));
+	}
+	TestTrue(TEXT("a miss does 1, a marginal hit 5, a good one 10"), Amounts.Contains(1) && Amounts.Contains(5) && Amounts.Contains(10));
+	TestTrue(TEXT("and nothing between"), Amounts.Difference({1, 5, 10, 20, 40}).IsEmpty());
+
+	Target->Hurt(1000000.f, nullptr);
+	Test.Run(2.5f);
+	TestNull(TEXT("the order ends with the target"), Axe->Now());
+
+	// A neutral mine may be attacked too, but nobody does it by himself.
+	UWarMine* Mine = Test.Thing<UWarMine>(600.f, 1000.f, [](UWarMine& Made) { Made.SetupMine(EWarResource::Gold, 1); Made.Hits = Made.MaxHits = 400.f; });
+	Test.Run(5.f);
+	TestEqual(TEXT("a mine is left alone"), Mine->Hits, 400.f);
+	Test.Order(*Axe, EWarOrder::Attack, Mine);
+	Test.Run(15.f);
+	TestTrue(TEXT("until told"), Mine->Hits < 400.f);
+	return true;
+}
+
+WAR_TEST(FWarCombatIdleTest, "Combat.Stances")
+bool FWarCombatIdleTest::RunTest(const FString&)
+{
+	{
+		FCombatWorld Test;
+		UWarUnit* Guard = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 1500.f, 0.f, 10.f);
+		TestTrue(TEXT("an idle unit fights an enemy near"), Test.Until([&] { return !Foe->IsAlive(); }, 60.f) > 0.f);
+		TestTrue(TEXT("and walks back to its post"), Test.Until([&] { return Guard->Place().X < 120.f; }, 15.f) >= 0.f);
+
+		UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 2800.f, 0.f);
+		Test.Run(3.f);
+		TestEqual(TEXT("13 cells away is not near"), Far->Hits, 100000.f);
+		FWarOrder Move;
+		Move.Place = FVector(2700.f, 300.f, 0.f);
+		Test.Match->Order(1, {Guard}, Move, false);
+		Test.Run(12.f);
+		TestTrue(TEXT("on a move it strikes nobody"), Far->Hits == 100000.f && Guard->Doing(EWarOrder::Move));
+		TestTrue(TEXT("at the end it does"), Test.Until([&] { return Far->Hits < 100000.f; }, 10.f) > 0.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Post = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+		FWarCommand Stand;
+		Stand.Verb = TEXT("stance");
+		Stand.What = TEXT("StandGround");
+		Stand.Units = {Post};
+		TestTrue(TEXT("the command sets a stance"), Test.Match->Command(1, Stand).IsEmpty() && Post->Stance == EWarStance::StandGround);
+		Stand.What = TEXT("Dancing");
+		TestFalse(TEXT("an unknown one is refused"), Test.Match->Command(1, Stand).IsEmpty());
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 600.f, 0.f);
+		Test.Run(3.f);
+		TestTrue(TEXT("standing ground it does not walk"), Post->Place().Size2D() < 5.f && Foe->Hits == 100000.f);
+		Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 120.f, 1.f);
+		TestTrue(TEXT("but strikes what it reaches"), Test.Until([&] { return Test.Match->Bodies().Num() < 3; }, 20.f) > 0.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+		TestTrue(TEXT("a builder is a coward"), Smith->Stance == EWarStance::Cowardly);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 800.f, 0.f);
+		Test.Run(5.f);
+		TestTrue(TEXT("he runs"), Test.Apart(*Smith, *Foe) > 1500.f);
+		Foe->Hurt(1000000.f, nullptr);
+		TestTrue(TEXT("and comes back when it is quiet"), Test.Until([&] { return Smith->Place().Size2D() < 120.f; }, 30.f) > 0.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Defender = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+		Test.Combat.SetStance(*Defender, EWarStance::Aggressive);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 1200.f, 0.f, 5.f);
+		Test.Until([&] { return !Foe->IsAlive(); }, 60.f);
+		Test.Run(5.f);
+		TestTrue(TEXT("an aggressive unit stays where the fight ended"), Defender->Place().X > 900.f);
+	}
+	return true;
+}
+
+WAR_TEST(FWarCombatChoiceTest, "Combat.Choice")
+bool FWarCombatChoiceTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Bow = Test.Unit(TEXT("dwarf-crossbow"), 1, 0.f, 0.f);
+	UWarUnit* Friend = Test.Dummy(TEXT("dwarf-infantry"), 1, 1500.f, 0.f);
+	UWarUnit* Quiet = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 600.f);
+	UWarUnit* Farther = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, -1400.f);
+	Test.Run(1.f);
+	TestTrue(TEXT("the nearest of two quiet ones"), Test.Combat.Victim(*Bow) == Quiet);
+	UWarUnit* Attacker = Test.Unit(TEXT("dwarf-infantry"), 2, 1700.f, 0.f);
+	Attacker->Hits = Attacker->MaxHits = 100000.f;
+	Test.Order(*Attacker, EWarOrder::Attack, Friend);
+	Test.Run(1.f);
+	TestTrue(TEXT("but rather one that attacks its side, though farther"), Test.Combat.Victim(*Bow) == Attacker);
+	Test.Order(*Bow, EWarOrder::Attack, Farther);
+	Test.Run(3.f);
+	TestTrue(TEXT("an order is not dropped for a better target"), Test.Combat.Victim(*Bow) == Farther);
+	return true;
+}
+
+WAR_TEST(FWarCombatOrdersTest, "Combat.Orders")
+bool FWarCombatOrdersTest::RunTest(const FString&)
+{
+	{
+		FCombatWorld Test;
+		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 1500.f, 300.f, 5.f);
+		Test.Order(*Axe, EWarOrder::AttackMove, nullptr, FVector(3000.f, 0.f, 0.f));
+		TestTrue(TEXT("attack-move fights on the way"), Test.Until([&] { return !Foe->IsAlive(); }, 60.f) > 0.f);
+		TestTrue(TEXT("then goes on to the place"), Test.Until([&] { return !Axe->Now(); }, 20.f) > 0.f && Axe->Place().X > 2900.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Axe = Test.Unit(TEXT("griffon"), 1, 0.f, 0.f);
+		Test.Order(*Axe, EWarOrder::Patrol, nullptr, FVector(1500.f, 0.f, 0.f));
+		for (int32 Round = 0; Round < 2; ++Round)
+		{
+			TestTrue(TEXT("a patrol goes there"), Test.Until([&] { return Axe->Place().X > 1400.f; }, 8.f) > 0.f);
+			TestTrue(TEXT("and back"), Test.Until([&] { return Axe->Place().X < 100.f; }, 8.f) > 0.f);
+		}
+		Test.Order(*Axe, EWarOrder::Move, nullptr, FVector(0.f, 800.f, 0.f));
+		Test.Run(4.f);
+		TestTrue(TEXT("until another order"), !Axe->Now() && Axe->Place().Y > 700.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Ward = Test.Dummy(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+		UWarUnit* Guard = Test.Unit(TEXT("griffon"), 1, 2000.f, 0.f);
+		Test.Order(*Guard, EWarOrder::Guard, Ward);
+		TestTrue(TEXT("a guard comes to its ward"), Test.Until([&] { return Test.Apart(*Ward, *Guard) < 500.f; }, 8.f) > 0.f);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, -1500.f, 20.f);
+		TestTrue(TEXT("strikes who comes near"), Test.Until([&] { return !Foe->IsAlive(); }, 30.f) > 0.f);
+		TestTrue(TEXT("and returns"), Test.Until([&] { return Test.Apart(*Ward, *Guard) < 500.f; }, 8.f) >= 0.f);
+		Ward->Hurt(1000000.f, nullptr);
+		Test.Run(0.2f);
+		TestNull(TEXT("it is over when the ward dies"), Guard->Now());
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 700.f, 0.f);
+		Test.Order(*Axe, EWarOrder::Hold, nullptr);
+		Test.Run(3.f);
+		TestTrue(TEXT("holding, it stays"), Axe->Place().Size2D() < 5.f && Foe->Hits == 100000.f && Axe->Doing(EWarOrder::Hold));
+
+		UWarUnit* Runner = Test.Unit(TEXT("dwarf-runner"), 1, 0.f, -3000.f);
+		UWarUnit* Slow = Test.Unit(TEXT("dwarf-berserker"), 1, 0.f, -3300.f);
+		FWarOrder Move;
+		Move.Place = FVector(0.f, -9000.f, 0.f);
+		Test.Match->Order(1, {Runner, Slow}, Move, false);
+		Test.Run(1.f);
+		TestEqual(TEXT("a group walks at its slowest, Speed 2"), Runner->Speed(), 100.f);
+		TestEqual(TEXT("which does not slow his fists"), Test.Combat.Fighter(*Runner).Speed, 8.f);
+	}
+	return true;
+}
+
+WAR_TEST(FWarCombatMissileTest, "Combat.Missiles")
+bool FWarCombatMissileTest::RunTest(const FString&)
+{
+	{
+		FCombatWorld Test;
+		UWarUnit* Bow = Test.Unit(TEXT("dwarf-crossbow"), 1, 0.f, 0.f);
+		UWarUnit* Target = Test.Dummy(TEXT("dwarf-infantry"), 2, 4000.f, 0.f);
+		int32 Hits = 0, Shots = 0;
+		TSet<int32> Amounts;
+		Test.Match->OnHurt.AddLambda([&](UWarBody&, float Amount, UWarBody*) { ++Hits; Amounts.Add(Amount); });
+		Test.Order(*Bow, EWarOrder::Attack, Target);
+		TestTrue(TEXT("a missile is in the air"), Test.Until([&] { return Test.Missiles.InTheAir().Num() > 0; }, 20.f) > 0.f);
+		TestTrue(TEXT("shot from 11 cells"), FMath::IsNearlyEqual(Test.Apart(*Bow, *Target), 2270.f, 40.f));
+		int32 Before = 0;
+		for (int32 Step = 0; Step < 20 * 135; ++Step) // 135 s: 50 shots at 2.7 s
+		{
+			Test.Run(0.05f);
+			const int32 Now = Test.Missiles.InTheAir().Num();
+			Shots += Now > Before;
+			Before = Now;
+		}
+		TestTrue(FString::Printf(TEXT("a shot every 2.7 s: %d in 135 s"), Shots), Shots >= 48 && Shots <= 51);
+		TestTrue(FString::Printf(TEXT("about 25%% of them hit: %d of 50"), Hits), Hits >= 5 && Hits <= 22);
+		TestTrue(TEXT("for 15 each"), Amounts.Num() == 1 && Amounts.Contains(15));
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Catapult = Test.Unit(TEXT("catapult"), 1, 0.f, 0.f);
+		UWarUnit* Target = Test.Dummy(TEXT("dwarf-infantry"), 2, 2400.f, 0.f);
+		UWarUnit* Beside = Test.Dummy(TEXT("dwarf-infantry"), 2, 2400.f, 250.f);
+		UWarUnit* Beyond = Test.Dummy(TEXT("dwarf-infantry"), 2, 2400.f, -480.f);
+		UWarUnit* Own = Test.Dummy(TEXT("dwarf-infantry"), 1, 2650.f, 0.f);
+		TSet<int32> Amounts;
+		Test.Match->OnHurt.AddLambda([&](UWarBody&, float Amount, UWarBody*) { Amounts.Add(Amount); });
+		Test.Order(*Catapult, EWarOrder::Attack, Target);
+		Test.Run(60.f);
+		TestTrue(TEXT("a stone does 60, 45 beside and 33 beyond"), Amounts.Difference({60, 45, 33}).IsEmpty() && Amounts.Contains(60) && Amounts.Contains(45) && Amounts.Contains(33));
+		TestTrue(TEXT("to all enemies around"), Target->Hits < 100000.f && Beside->Hits < 100000.f && Beyond->Hits < 100000.f);
+		TestEqual(TEXT("not to its own"), Own->Hits, 100000.f);
+
+		UWarUnit* Close = Test.Dummy(TEXT("dwarf-infantry"), 2, -900.f, 0.f);
+		Test.Order(*Catapult, EWarOrder::Attack, Close);
+		Test.Run(10.f);
+		TestEqual(TEXT("nearer than 6 cells it cannot shoot"), Close->Hits, 100000.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Ballista = Test.Unit(TEXT("ballista"), 1, 0.f, 0.f);
+		UWarUnit* First = Test.Dummy(TEXT("dwarf-infantry"), 2, 1600.f, 0.f);
+		UWarUnit* Behind = Test.Dummy(TEXT("dwarf-infantry"), 2, 2200.f, 0.f);
+		Test.Order(*Ballista, EWarOrder::Attack, First);
+		Test.Run(60.f);
+		TestTrue(TEXT("a bolt goes through to the next"), First->Hits < 100000.f && Behind->Hits < 100000.f);
+	}
+	return true;
+}
+
+WAR_TEST(FWarCombatTowerTest, "Combat.Tower")
+bool FWarCombatTowerTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarBuilding* Tower = Test.Building(TEXT("tower"), 1, 0.f, 0.f);
+	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 3000.f, 0.f);
+	Test.Run(3.f);
+	TestNull(TEXT("15 cells are out of its range"), Test.Combat.Victim(*Tower));
+	UWarUnit* Near = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 2400.f);
+	Test.Run(30.f);
+	TestTrue(TEXT("a tower shoots who is within 12"), Near->Hits < 100000.f && Far->Hits == 100000.f);
+	Tower->Built = 0.5f;
+	Test.Run(1.f);
+	const float Hits = Near->Hits;
+	Test.Run(20.f);
+	TestTrue(TEXT("a site does not"), Near->Hits >= Hits);
+
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, 6000.f, 0.f);
+	UWarUnit* Ram = Test.Unit(TEXT("battering-ram"), 1, 5000.f, 0.f);
+	Test.Run(30.f);
+	TestTrue(TEXT("a Ram breaks a building by itself"), Citadel->Hits < 500.f);
+	return true;
+}
+
+WAR_TEST(FWarCombatArmyTest, "Combat.Army")
+bool FWarCombatArmyTest::RunTest(const FString&)
+{
+	{
+		FCombatWorld Test;
+		UWarUnit* Alone = Test.Dummy(TEXT("dwarf-infantry"), 1, 0.f, 0.f, 80.f);
+		Alone->Hurt(20.f, nullptr);
+		Test.Run(37.f);
+		TestEqual(TEXT("1 hit every 18 s without a hero"), Alone->Hits, 62.f);
+		TestEqual(TEXT("Combat 5"), Test.Combat.Fighter(*Alone).Combat, 5);
+
+		UWarUnit* Hero = Test.Dummy(TEXT("dwarf-hero"), 1, 500.f, 0.f, 300.f);
+		UWarUnit* Away = Test.Dummy(TEXT("dwarf-infantry"), 1, 5000.f, 0.f, 80.f);
+		Test.Run(1.5f);
+		const FWarFighter Led = Test.Combat.Fighter(*Alone);
+		TestEqual(TEXT("+2 from his morale and +1 from his race"), Led.Combat, 8);
+		TestEqual(TEXT("and +1 Speed"), Led.Speed, 5.f);
+		TestEqual(TEXT("he walks faster too"), Alone->Speed(), 250.f);
+		TestEqual(TEXT("far away only the race counts"), Test.Combat.Fighter(*Away).Combat, 6);
+		TestEqual(TEXT("he himself gains nothing"), Test.Combat.Fighter(*Hero).Combat, 12);
+		const float Was = Alone->Hits;
+		Test.Run(30.f);
+		TestEqual(TEXT("1 hit every 10 s under him"), Alone->Hits, Was + 3.f);
+		Hero->Hurt(1000.f, nullptr);
+		Test.Run(8.f);
+		TestEqual(TEXT("it ends with him"), Test.Combat.Fighter(*Alone).Combat, 5);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Axe = Test.Dummy(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+		UWarUnit* Bow = Test.Dummy(TEXT("dwarf-crossbow"), 1, 500.f, 0.f);
+		Test.Match->Side(1)->Known = {TEXT("weaponsmith-1"), TEXT("armorer-1"), TEXT("fletcher"), TEXT("bowyer")};
+		TestEqual(TEXT("Weaponsmith: 15"), Test.Combat.Fighter(*Axe).Damage, 15);
+		TestEqual(TEXT("not for shooters, but Fletcher: 20"), Test.Combat.Fighter(*Bow).Damage, 20);
+		TestEqual(TEXT("Bowyer: 12"), Test.Combat.Fighter(*Bow).Range, 12);
+		TestEqual(TEXT("Armorer: 3"), Test.Combat.Fighter(*Axe).Armor[0], 3);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 1000.f, 0.f);
+		// 2% x 60, 3% x 30, 20% x 15, 25% x 7, 50% x 1 = 7.35 a blow.
+		TestTrue(TEXT("the estimate knows it"), FMath::IsNearlyEqual(Test.Combat.DamagePerSecond(*Axe, *Foe), 7.35f / 1.9f, 0.001f));
+		TestTrue(TEXT("on paper it does not"), FMath::IsNearlyEqual(UWarCombat::DamagePerSecond(TEXT("dwarf-infantry"), TEXT("dwarf-infantry")), 5.15f / 1.9f, 0.001f));
+	}
+	return true;
+}
+
+WAR_TEST(FWarCombatDreadTest, "Combat.Dread")
+bool FWarCombatDreadTest::RunTest(const FString&)
+{
+	const auto Meet = [&](FName Source, FName Type, FName Effect, TFunctionRef<void(FCombatWorld&, UWarUnit&, UWarUnit&)> Then)
+	{
+		FCombatWorld Test;
+		UWarUnit* Victim = Test.Dummy(Type, 1, 0.f, 0.f);
+		UWarUnit* Beast = Test.Dummy(Source, 2, 600.f, 0.f);
+		Test.Until([&] { return !Test.Combat.Dread(*Victim).IsNone(); }, 200.f);
+		TestEqual(TEXT("the effect"), Test.Combat.Dread(*Victim), Effect);
+		Test.Run(0.1f);
+		Then(Test, *Victim, *Beast);
+	};
+	Meet(TEXT("dragon"), TEXT("dwarf-infantry"), TEXT("terror"), [&](FCombatWorld& Test, UWarUnit& Victim, UWarUnit& Beast)
+	{
+		TestTrue(TEXT("terror drops the order"), !Victim.Now());
+		TestEqual(TEXT("2 Speed less"), Test.Combat.Fighter(Victim).Speed, 2.f);
+		const float Was = Test.Apart(Victim, Beast);
+		Test.Run(5.f);
+		TestTrue(TEXT("and he runs"), Test.Apart(Victim, Beast) > Was + 300.f);
+		Beast.GetOwner()->Destroy();
+		Test.Run(11.f);
+		TestTrue(TEXT("for 15 s"), Test.Combat.Dread(Victim).IsNone());
+	});
+	Meet(TEXT("archon"), TEXT("dwarf-crossbow"), TEXT("awe"), [&](FCombatWorld& Test, UWarUnit& Victim, UWarUnit&)
+	{
+		TestEqual(TEXT("awe halves the Speed"), Test.Combat.Fighter(Victim).Speed, 2.f);
+		TestTrue(TEXT("and stops shooting"), Test.Combat.Fighter(Victim).bCannotShoot);
+	});
+	Meet(TEXT("daemon"), TEXT("dwarf-infantry"), TEXT("chaos"), [&](FCombatWorld& Test, UWarUnit& Victim, UWarUnit&)
+	{
+		TestEqual(TEXT("chaos takes the armor"), Test.Combat.Fighter(Victim).Armor[4], 0);
+	});
+	return true;
+}
+
+WAR_TEST(FWarCombatSlopeTest, "Combat.Slopes")
+bool FWarCombatSlopeTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	AStaticMeshActor* Ramp = Test.World->SpawnActor<AStaticMeshActor>(FVector(0.f, 0.f, -50.f), FRotator(15.f, 0.f, 0.f)); // up toward +X
+	Ramp->SetMobility(EComponentMobility::Movable);
+	Ramp->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
+	Ramp->SetActorScale3D(FVector(60.f, 200.f, 1.f));
+	const auto Pace = [&](FName Type, float Y, bool bUp)
+	{
+		UWarUnit* Unit = Test.Match->SpawnUnit(Type, 1, FVector(bUp ? 500.f : 2000.f, Y, bUp ? 150.f : 560.f));
+		Test.Run(1.f);
+		Test.Order(*Unit, EWarOrder::Move, nullptr, FVector(bUp ? 2600.f : 300.f, Y, 0.f));
+		Test.Run(1.f);
+		return Unit->Speed() / (Unit->UnitType().Speed * War::SpeedPoint);
+	};
+	TestTrue(TEXT("up 0.8"), FMath::IsNearlyEqual(Pace(TEXT("pikeman"), 0.f, true), 0.8f, 0.001f));
+	TestTrue(TEXT("down 1.2"), FMath::IsNearlyEqual(Pace(TEXT("pikeman"), 1000.f, false), 1.2f, 0.001f));
+	TestTrue(TEXT("cavalry up 0.9"), FMath::IsNearlyEqual(Pace(TEXT("knight"), 2000.f, true), 0.9f, 0.001f));
+	TestTrue(TEXT("cavalry down 1.3"), FMath::IsNearlyEqual(Pace(TEXT("knight"), 3000.f, false), 1.3f, 0.001f));
+	TestTrue(TEXT("a Dwarf up 0.9"), FMath::IsNearlyEqual(Pace(TEXT("dwarf-infantry"), 4000.f, true), 0.9f, 0.001f));
+	return true;
+}
+
+WAR_TEST(FWarCombatSpellTest, "Combat.Spells")
+bool FWarCombatSpellTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Caster = Test.Unit(TEXT("runelord"), 1, 0.f, 0.f);
+	Test.Combat.SetStance(*Caster, EWarStance::StandGround);
+	UWarUnit* Near = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 1500.f);
+	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 1900.f);
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, 1500.f, 0.f);
+	int32 Doom = 0;
+	Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody*) { Doom += Amount == 50.f || Amount == 40.f; });
+	FWarOrder Cast;
+	Cast.Kind = EWarOrder::Cast;
+	Cast.What = TEXT("doomstones");
+	Test.Match->Order(1, {Caster}, Cast, false);
+	Test.Run(0.5f);
+	TestEqual(TEXT("20 mana are not enough"), Doom, 0);
+	Test.Run(20.f);
+	TestTrue(TEXT("a point every 2 s"), Test.Combat.Mana(*Caster) >= 30.f && Test.Combat.Mana(*Caster) < 31.f);
+	Test.Match->Order(1, {Caster}, Cast, false);
+	Test.Run(0.2f);
+	TestEqual(TEXT("50 to the unit and 40 through the Citadel's armor, not to one 9 cells away"), Doom, 2);
+	TestTrue(TEXT("it costs 30"), Test.Combat.Mana(*Caster) < 2.f);
+	TestTrue(TEXT("rocks fall"), Test.Missiles.InTheAir().Num() > 5);
+
+	Cast.What = TEXT("stonecall");
+	Test.Run(201.f);
+	const auto Elementals = [&] { return Test.Match->Bodies().FilterByPredicate([](const UWarBody* Body) { return Body->Type == TEXT("earth-elemental"); }).Num(); };
+	Test.Match->Order(1, {Caster}, Cast, false);
+	Test.Run(0.2f);
+	TestEqual(TEXT("no room in the army, no Elemental"), Elementals(), 0);
+	Test.Match->Side(1)->ArmyLimit = 10;
+	Test.Match->Order(1, {Caster}, Cast, false);
+	Test.Run(0.2f);
+	TestEqual(TEXT("with room it comes"), Elementals(), 1);
+	return true;
+}
+
+WAR_TEST(FWarCombatCrowdTest, "Combat.Crowd")
+bool FWarCombatCrowdTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	for (int32 Index = 0; Index < 400; ++Index)
+	{
+		const int32 Side = 1 + Index % 2, Row = Index / 2;
+		Test.Unit(Row % 3 ? TEXT("dwarf-infantry") : TEXT("dwarf-crossbow"), Side, (Side == 1 ? -1.f : 1.f) * (500.f + Row / 25 * 150.f), (Row % 25) * 150.f);
+	}
+	Test.Run(2.f);
+	double Rules = 0.0, Began = 0.0;
+	Test.Match->On(EWarPhase::Production).AddLambda([&](float) { Began = FPlatformTime::Seconds(); });
+	Test.Match->On(EWarPhase::World).AddLambda([&](float) { Rules += FPlatformTime::Seconds() - Began; });
+	const double Start = FPlatformTime::Seconds();
+	Test.Run(10.f);
+	const double All = FPlatformTime::Seconds() - Start;
+	AddInfo(FString::Printf(TEXT("400 units in battle: %.2f ms a step for combat, %.2f ms for the whole world"), Rules * 1000.0 / 200, All * 1000.0 / 200));
+	UE_LOG(LogWar, Display, TEXT("400 units in battle: %.2f ms a step for combat, %.2f ms for the whole world"), Rules * 1000.0 / 200, All * 1000.0 / 200);
+	int32 Alive = 0;
+	for (const UWarBody* Body : Test.Match->Bodies()) { Alive += Body->IsAlive(); }
+	TestTrue(FString::Printf(TEXT("they fight: %d of 400 left"), Alive), Alive < 400);
+	TestTrue(TEXT("a step of combat stays well under its 50 ms"), Rules * 1000.0 / 200 < 10.0);
+	return true;
+}
+
+#endif

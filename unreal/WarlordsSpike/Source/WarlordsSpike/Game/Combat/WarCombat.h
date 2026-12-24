@@ -1,0 +1,156 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/Combat/WarRules.h"
+#include "Game/WarMatch.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "WarCombat.generated.h"
+
+class UWarBody;
+class UWarMissiles;
+class UWarUnit;
+
+/**
+ * Fighting: the orders Attack, AttackMove, Hold, Patrol, Guard and Cast, what
+ * units and towers do by themselves, blows and shots, fear, the hero's hold on
+ * his army and the recovery of hits. WarRules has the numbers of a blow.
+ */
+UCLASS()
+class WARLORDSSPIKE_API UWarCombat : public UWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	/** All that counts about a body in a fight now: research, hero, fear, the ground. */
+	FWarFighter Fighter(const UWarBody& Body) const;
+	/** Whether an order to attack makes sense: not its own side, and within what it can strike. */
+	bool CanAttack(const UWarBody& By, const UWarBody& Target) const;
+	/** Expected hits a second of one against the other as they stand; the distance does not count. */
+	float DamagePerSecond(const UWarBody& By, const UWarBody& Against) const;
+	/** The same for types on paper, without research or hero; units and buildings. 0 for unknown ones. */
+	static float DamagePerSecond(FName By, FName Against);
+	/** Seconds By alone needs to bring Against down; MAX_flt when it cannot. */
+	float SecondsToKill(const UWarBody& By, const UWarBody& Against) const;
+
+	/** Whom it is fighting or walking up to; may be null. */
+	UWarBody* Victim(const UWarBody& Body) const;
+	/** terror, fear, awe or chaos; None when it is itself. */
+	FName Dread(const UWarBody& Body) const;
+	/** Mana of a unit that casts; 0 for others. */
+	float Mana(const UWarBody& Body) const;
+	void SetStance(UWarBody& Body, EWarStance Stance);
+
+	/** Living bodies whose edge is within Radius of At. */
+	void Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const;
+	/** Where the ground is under it, and the height of its head. */
+	static float GroundOf(const UWarBody& Body);
+	static float TopOf(const UWarBody& Body);
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
+
+private:
+	/** What the fight knows about one body. */
+	struct FState
+	{
+		TWeakObjectPtr<UWarBody> Victim;
+		double LookAt = 0.0;          // next choice of a target
+
+		// The blow in hand
+		TWeakObjectPtr<UWarBody> Struck;
+		FVector StruckAt = FVector::ZeroVector;
+		double ClipAt = 0.0, LandsAt = 0.0, EndsAt = 0.0;
+		float ClipSeconds = 0.f;
+		EWarBlow Blow = EWarBlow::Miss;
+		int32 MissedBy = 0;           // points above the chance of the shot; 0 or less is a hit
+		bool bSwinging = false, bClip = false, bLanded = false;
+
+		// Standing by itself
+		FVector Post = FVector::ZeroVector;
+		FVector Errand = FVector::ZeroVector; // where it runs or wanders to
+		bool bErrand = false;
+		double WaitUntil = 0.0;       // the way was closed
+		TWeakObjectPtr<UWarBody> Attacker;
+		double HurtAt = -1000.0;
+		bool bRound = false, bTurn = false; // of a patrol
+
+		// Its condition
+		FName Dread;
+		double DreadUntil = 0.0;
+		double SafeUntil = 0.0;
+		double MoraleUntil = 0.0;
+		float Rest = 0.f;             // part of the next hit recovered
+		float Mana = 0.f;
+		float Pace = 1.f, Slope = 1.f, Group = 1.f; // set on the unit
+		FVector Walked = FVector::ZeroVector;
+	};
+	/** What the hero of a side gives, found once a second. */
+	struct FLead
+	{
+		TWeakObjectPtr<UWarBody> Hero;
+		FName Race;
+		bool IsThere() const;
+	};
+	/** What the researches of a side change. */
+	struct FGain { FName Units, Value; int32 Amount = 0; };
+	struct FLearned { int32 Count = 0; TArray<FGain> Gains; };
+	struct FMana { float Most, Start, Seconds; int32 Enemies; float Within, Weak; };
+
+	FState& State(const UWarBody& Body);
+	const FState* Known(const UWarBody& Body) const;
+	double Now() const { return Match->Seconds() + 0.001; }
+	float Value(const TCHAR* Name) const; // of target-choice
+
+	void Step(float Seconds);
+	void EverySecond();
+	void Alone(UWarUnit& Unit, FState& Mine);
+	void Tower(UWarBody& Body, FState& Mine);
+	void Flee(UWarUnit& Unit, FState& Mine, const FVector& From);
+	void Wander(UWarUnit& Unit, FState& Mine);
+	void BackToPost(UWarUnit& Unit, FState& Mine);
+	void Condition(UWarUnit& Unit, FState& Mine, float Seconds);
+
+	EWarStep DoAttack(UWarUnit& Unit, FWarOrder& Order);
+	EWarStep DoAttackMove(UWarUnit& Unit, FWarOrder& Order);
+	EWarStep DoHold(UWarUnit& Unit);
+	EWarStep DoPatrol(UWarUnit& Unit, FWarOrder& Order);
+	EWarStep DoGuard(UWarUnit& Unit, FWarOrder& Order);
+	EWarStep DoCast(UWarUnit& Unit, FWarOrder& Order);
+	bool Cast(UWarUnit& Unit, FState& Mine, FName Spell);
+	void CastByItself(UWarUnit& Unit, FState& Mine);
+
+	/** One step of the fight with Target: walks up, strikes. bWalk false stays where it is. */
+	void Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWalk);
+	/** Goes on with the blow in hand; false when there is none. */
+	bool Swing(UWarBody& Body, FState& Mine);
+	void Begin(UWarBody& Body, FState& Mine, UWarBody& Target);
+	void Land(UWarBody& Body, FState& Mine);
+	void Shoot(UWarBody& Body, FState& Mine);
+	/** Leaves the fight; the time of a blow that landed still has to pass. */
+	void Drop(UWarBody& Body, FState& Mine);
+	bool InReach(const UWarBody& Body, const UWarBody& Target) const;
+
+	/** Looks when it is time: keeps the victim or takes a better one within Radius cells of At, 0 for what it reaches. */
+	UWarBody* Look(UWarBody& Body, FState& Mine, const FVector& At, float Cells);
+	int32 Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
+	bool Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
+	float NearCells(const FWarFighter& Mine) const;
+	int32 Gain(const UWarBody& Body, const FWarFighter& Fighter, FName Value) const;
+	/** Combat and Speed from the hero; both 0 without one. */
+	FIntPoint Morale(const UWarBody& Body, const FState* Mine) const;
+
+	void Gather() const;
+
+	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
+	TMap<const UWarBody*, TUniquePtr<FState>> States;
+	TMap<int32, FLead> Leads;
+	TMap<FName, FMana> Casters;
+	TMap<FName, float> Choice;
+	mutable TMap<int32, FLearned> Learned;
+	double SecondAt = 0.0;
+
+	// Bodies by where they stand, gathered again in each step; those wide or few apart.
+	mutable TMap<FIntPoint, TArray<UWarBody*, TInlineAllocator<8>>> Grid;
+	mutable TArray<UWarBody*> Wide;
+	mutable double GatheredAt = -1.0;
+};
