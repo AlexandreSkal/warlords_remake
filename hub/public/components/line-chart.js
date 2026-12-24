@@ -46,7 +46,7 @@ export function lineChart({ title, times, series, format = String, clock }) {
     }
     const minutes = [1, 2, 5, 10, 20, 30, 60].find(step => end / 60 / step <= 6) ?? 120;
     for (let time = 0; time <= end; time += minutes * 60) {
-      picture.append(svg('text', { x: x(time), y: height - 6, 'text-anchor': time ? 'middle' : 'start' }, time / 60 + ' min'));
+      picture.append(svg('text', { x: x(time), y: height - 6, 'text-anchor': time ? 'middle' : 'start' }, time ? time / 60 + ' min' : '0'));
     }
     for (const { colour, values } of series) {
       picture.append(svg('path', { class: 'chart-line', stroke: colour, d: values.map((value, index) => (index ? 'L' : 'M') + x(times[index]).toFixed(1) + ' ' + y(value).toFixed(1)).join('') }));

@@ -181,22 +181,27 @@ FBox2D AWarPlayerController::DragBox() const
 void AWarPlayerController::ReadMouse()
 {
 	FVector2D Mouse;
-	if (!GetMousePosition(Mouse.X, Mouse.Y))
+	const bool bMouse = GetMousePosition(Mouse.X, Mouse.Y);
+	// "Look at this": a place, a moment and a picture for the record of the match.
+	UWarRecorder* Recorder = GetWorld()->GetSubsystem<UWarRecorder>();
+	if (WasInputKeyJustPressed(EKeys::F8) && Recorder && Recorder->IsOpen())
+	{
+		UWarBody* Pointed = nullptr;
+		FVector At = GetPawn() ? GetPawn()->GetActorLocation() : FVector::ZeroVector;
+		if (bMouse)
+		{
+			Under(Mouse, Pointed, At);
+		}
+		Recorder->Mark(Side, At);
+		GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.Broadcast(Side, TEXT("Marked for the record of this match"));
+	}
+	if (!bMouse)
 	{
 		return;
 	}
 	const bool bShift = IsInputKeyDown(EKeys::LeftShift) || IsInputKeyDown(EKeys::RightShift);
 	UWarBody* Body = nullptr;
 	FVector Ground = FVector::ZeroVector;
-
-	// "Look at this": a place, a moment and a picture for the record of the match.
-	UWarRecorder* Recorder = GetWorld()->GetSubsystem<UWarRecorder>();
-	if (WasInputKeyJustPressed(EKeys::F8) && Recorder && Recorder->IsOpen())
-	{
-		Under(Mouse, Body, Ground);
-		Recorder->Mark(Side, Ground);
-		GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.Broadcast(Side, TEXT("Marked for the record of this match"));
-	}
 
 	if (HasMode())
 	{
