@@ -24,8 +24,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Table builder-skill in mechanics/construction says who builds. The grey menu is the HUD (WhyNotBuild gives the text)."
       }
     },
     {
@@ -46,8 +46,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "UWarBuildings::WhyNotPlace and Snap. Our ground has no steps, so up to 100 cm between cells counts as level (a first value)."
       }
     },
     {
@@ -67,8 +67,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Checked again and paid on arrival, as in WBC2. Unlike WBC2 a bad spot is refused at once, before the builder walks."
       }
     },
     {
@@ -93,8 +93,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "WBC2 shapes, 2 m a cell: the Citadel is 16 m wide. Only the solid cells block."
       }
     },
     {
@@ -113,8 +113,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "UWarUnit::Enter and Leave; the command leave takes him out early."
       }
     },
     {
@@ -133,7 +133,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -154,7 +154,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -175,8 +175,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Hits follow the work. The model of the Citadel grows piece by piece; stand-ins rise."
       }
     },
     {
@@ -195,8 +195,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "A site takes orders and starts them when finished, but they are paid when queued (T113)."
       }
     },
     {
@@ -210,15 +210,15 @@
         "source": "program 0x407740; .bui 0x1a; observed: Hero, Citadel, 10% to 90% in 48 s",
         "certainty": "confirmed"
       },
-      "values": "balance/buildings/dwarves",
+      "values": "mechanics/construction",
       "links": [
         "production/builders-research",
         "match/game-speed"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Building skill and Engineering. The Hero has 10 until his abilities exist."
       }
     },
     {
@@ -239,8 +239,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "No Merchant skill."
       }
     },
     {
@@ -263,8 +263,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Levels, hits and army limit. The resource cap is the economy; no option for the highest level."
       }
     },
     {
@@ -286,7 +286,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -306,8 +306,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Levels and army limit; the resource cap is the economy (BaseLevel gives the highest)."
       }
     },
     {
@@ -326,8 +326,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "What each building adds comes from its sheet; only the Dwarves have one."
       }
     },
     {
@@ -352,8 +352,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "As recommended: paid, slow or fast, ordered on the building. A right click of a builder also orders the slow one on arrival."
       }
     },
     {
@@ -396,8 +396,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Queue lost, builder unhurt, rubble blocks nothing. No garrison yet."
       }
     },
     {
@@ -416,8 +416,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The command raze, for buildings; units not yet."
       }
     },
     {
@@ -439,8 +439,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "A taken building stops its work and the price goes to the new owner. The conversion itself is the economy."
       }
     },
     {
@@ -461,8 +461,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Can be built, by builders only. It does not shoot."
       }
     },
     {
@@ -543,8 +543,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Mortar can be built. It does not shoot."
       }
     },
     {
@@ -565,8 +565,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Single pieces of 2x2 cells; no click and drag, no sections."
       }
     },
     {
@@ -586,8 +586,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Single pieces of 2x2 cells."
       }
     },
     {

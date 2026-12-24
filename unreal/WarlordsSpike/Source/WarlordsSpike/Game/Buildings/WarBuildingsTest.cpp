@@ -1,8 +1,9 @@
+#include "Game/Buildings/WarBuildingsTest.h"
+
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
-#include "Game/Buildings/WarBuildingsTest.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
 #include "NavMesh/RecastNavMesh.h"
