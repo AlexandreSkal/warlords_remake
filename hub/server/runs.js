@@ -30,7 +30,8 @@ function coverOf(art) {
 }
 const slotParts = key => ({ stage: key.split('/')[0], slot: key.split('/')[1] });
 
-export function createRuns({ content, directory, project, limit = Number(process.env.HUB_MAX_RUNS || 3) }) {
+// Ten at once (owner, 2026-12-24).
+export function createRuns({ content, directory, project, voices, limit = Number(process.env.HUB_MAX_RUNS || 10) }) {
   const devices = deviceStore(directory);
   const orca = async (...args) => {
     const bin = process.env.ORCA_BIN || join(homedir(), '.orca/cli/bin/orca');
@@ -151,12 +152,19 @@ export function createRuns({ content, directory, project, limit = Number(process
     return run;
   }
 
+  // The voice goes beside the flow and stops nothing (T267).
+  const voiceOf = async (art, loaded) => {
+    const voice = await voices?.stateOf(art, loaded);
+    return voice ? { voice } : {};
+  };
+
   async function units() {
     const found = [];
+    const loaded = await voices?.load();
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
       const now = art && await flow(art);
-      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, ...(coverOf(art) ?? {}), ...now });
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded) });
     }
     return found;
   }
@@ -166,7 +174,8 @@ export function createRuns({ content, directory, project, limit = Number(process
     const { method } = request;
     const reply = /^\/api\/runs\/([0-9a-f-]{36})(\/reply)?$/.exec(pathname);
     const flowPath = /^\/api\/flow(?:\/([a-z0-9-]+)\/([a-z0-9-]+))?$/.exec(pathname);
-    if (!reply && !flowPath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
+    const voicePath = /^\/api\/voice\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(pathname);
+    if (!reply && !flowPath && !voicePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
     try {
       if (pathname === '/api/devices/code' && method === 'POST') {
         await body(request);
@@ -184,7 +193,7 @@ export function createRuns({ content, directory, project, limit = Number(process
         else {
           const art = await readArt(content, { race: flowPath[1], unit: flowPath[2] });
           const now = art && await flow(art);
-          json(response, now ? 200 : 404, now ?? { error: 'No art steps for this unit.' });
+          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art) } : { error: 'No art steps for this unit.' });
         }
         return true;
       }
@@ -196,7 +205,10 @@ export function createRuns({ content, directory, project, limit = Number(process
         return true;
       }
       if (!paired) throw fail(401, 'This device is not paired with the Hub.');
-      if (pathname === '/api/runs' && method === 'POST') json(response, 201, await start(await body(request) ?? {}));
+      if (voicePath && method === 'POST') {
+        await body(request);
+        json(response, 201, await voices.make({ race: voicePath[1], unit: voicePath[2] }));
+      } else if (pathname === '/api/runs' && method === 'POST') json(response, 201, await start(await body(request) ?? {}));
       else if (reply?.[2] && method === 'POST') {
         const text = String((await body(request))?.text ?? '').trim();
         if (!text || text.length > noteLimit) throw fail(400, 'Write a message.');

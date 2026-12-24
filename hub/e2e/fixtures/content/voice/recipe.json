@@ -1,0 +1,10 @@
+{
+  "format": "warlords-voice-recipe",
+  "version": 1,
+  "id": "D",
+  "name": "Almost identical",
+  "note": "Picked by the owner for the Dwarf Lord on 2026-12-24 and used for every unit with lines in WBC2. Development only: the sound is still the WBC2 recording.",
+  "throat": 0.96,
+  "pitch": 0.96,
+  "grit": 0
+}
