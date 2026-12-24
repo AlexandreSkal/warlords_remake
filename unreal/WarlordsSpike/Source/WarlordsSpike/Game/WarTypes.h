@@ -7,7 +7,7 @@ class UWarBody;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogWar, Log, All);
 
-UENUM()
+UENUM(BlueprintType) // the map scripts set it by name
 enum class EWarResource : uint8 { Gold, Metal, Crystal, Stone };
 
 UENUM()
