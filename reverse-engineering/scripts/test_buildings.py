@@ -67,7 +67,7 @@ class BuildingTests(unittest.TestCase):
         self.assertEqual({code for code, row in buildings.items() if row.get("show_level")},
                          {"BKP0", "BKP2", "BRG0", "BRG1", "BRG2"})
 
-    def test_summoned_buildings_are_read_from_the_old_record_format(self):
+    def test_buildings_in_use_are_read_from_the_old_record_format(self):
         # The game copies the fields of a 1700-byte record from the same offsets (T240).
         def old(code, name):
             record = bytearray((code.encode() + b"\1" + name.encode()).ljust(1700, b"\0"))
@@ -77,8 +77,9 @@ class BuildingTests(unittest.TestCase):
             return bytes(record)
         buildings, _ = self.run_parser({"BMSH": "Shrine"}, old_records={
             "Bwbr.bui": old("BWBR", "Wall of Thorns"), "BMBP.BUI": old("BMBP", "Black Portal"),
-            "Bmcp.bui": old("BMCP", "Circle of Power"), "Bash.bui": old("BASH", "Shipyard")})
-        self.assertEqual(set(buildings), {"BMSH", "BWBR", "BMBP", "BMCP"})
+            "Bmcp.bui": old("BMCP", "Circle of Power"), "BZPY.BUI": old("BZPY", "Pyramid (Ruin)"),  # T253
+            "Bash.bui": old("BASH", "Shipyard")})
+        self.assertEqual(set(buildings), {"BMSH", "BWBR", "BMBP", "BMCP", "BZPY"})
         thorns = buildings["BWBR"]
         self.assertEqual((thorns["name"], thorns["hits"], thorns["footprint"], len(thorns["raw"])),
                          ("Wall of Thorns", 500, "2x2", 400))

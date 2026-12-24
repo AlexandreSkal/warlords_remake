@@ -114,7 +114,7 @@ ruin, stage 2 half restored, and `animation/construction` is that return,
 without builders or crane. The four mines are one family.
 The Shrine and the Mausoleum (T234), where heroes receive quests, are never built
 either and have no owner, so no team colour; their stages are the same: ruin,
-half restored, finished.
+half restored, finished. So for the Pyramid (T253), which gives no quest in WBC2.
 The Clay, Stone and Iron Guardian (T237, in Common) are statues that shoot, summoned
 by magic: pedestal, half formed, finished. WBC2's data calls them golems; the golems
 of the Dark Dwarves are units, not these. The Spider Eggs (in Dark Elves) are laid by

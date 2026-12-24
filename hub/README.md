@@ -236,7 +236,7 @@ have a title (`art-cli.js title`): named options read "A · Barro e Ferro" in th
 lists, the comparisons and the genealogy. Art compare also takes our own buildings.
 The page of a building has the Art pipeline panel (T229): "Create three concepts" makes the
 art as a building, without the WBC2 level in its name, and starts the first run. The Flow then has the same
-buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the two quest buildings (`BMSH`, `BZMA`, T234)
+buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the quest buildings (`BMSH`, `BZMA`, T234; `BZPY`, T253)
 are in Common beside the temples (T231),
 with the three guardians (`BWGC`, `BWGS`, `BWGI`, T237) and what spells summon (`BWIC`, `BWBR`, `BMBP`, `BMCP`, T240); the Spider Eggs (`BMEG`) are in Dark Elves. The orders of each stage are `buildingGoals` in `server/art-flow.js`.
 
