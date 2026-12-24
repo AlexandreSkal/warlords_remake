@@ -144,6 +144,29 @@ bool FWarComputerGuardTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarComputerRallyTest, "Computer.Rally")
+bool FWarComputerRallyTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	UWarBuilding* Armory = Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-2400.f, 0.f, 0.f)); // where new units would wait
+	Test.Match->Side(2)->bComputer = true;
+	Test.Run(3.f);
+	const float Edge = Armory->DistanceTo(Armory->Rally);
+	TestTrue(FString::Printf(TEXT("new units wait clear of the buildings, %.0f cm from the nearest"), Edge), Armory->bHasRally && Edge > 300.f);
+
+	// One that the crowd pushed in between the walls of the Armory finds its way out.
+	UWarUnit* Pushed = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	Pushed->GetOwner()->SetActorLocation(FVector(2317.f, 237.f, 96.f));
+	Test.Run(1.f);
+	TestTrue(TEXT("it stands inside"), Armory->DistanceTo(Pushed->Place()) <= 0.f);
+	FWarOrder Go;
+	Go.Place = FVector(0.f, 2500.f, 0.f);
+	Test.Match->Order(1, {Pushed}, Go, false);
+	TestTrue(TEXT("a unit inside the walls walks out"), Test.Until([&] { return FVector::Dist2D(Pushed->Place(), Go.Place) < 200.f; }, 60.f) > 0.f);
+	return true;
+}
+
 WAR_TEST(FWarComputerShortTest, "Computer.Short")
 bool FWarComputerShortTest::RunTest(const FString&)
 {

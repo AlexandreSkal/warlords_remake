@@ -138,6 +138,12 @@ void UWarComputer::Step()
 				Side->Number, Match->Seconds(), Stock.Gold, Stock.Metal, Stock.Crystal, Stock.Stone, Side->ArmyUsed, Side->ArmyLimit, Now.Soldiers.Num(), Now.Builders.Num(), Now.Buildings.Num(),
 				Now.Mines.FilterByPredicate([&](const UWarMine* Mine) { return Mine->GetSide() == Side->Number; }).Num());
 		}
+		const FVector Rally = RallyFor(Mind, Now);
+		if (Rally != Mind.Rally)
+		{
+			Mind.Rally = Rally; // a new building may stand where they waited
+			Mind.Told.Reset();
+		}
 		Think(Mind, Now);
 	}
 }
@@ -555,6 +561,17 @@ bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, FName
 		});
 }
 
+FVector UWarComputer::RallyFor(const FMind& Mind, const FScene& Now) const
+{
+	FVector At = Mind.Home + Mind.Ahead * 1.5f * Near;
+	const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Room; };
+	for (int32 Try = 0; Try < 4 && (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight)); ++Try)
+	{
+		At += Mind.Ahead * Room;
+	}
+	return At;
+}
+
 bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 {
 	const FWarCatalog& Catalog = FWarCatalog::Get();
@@ -617,7 +634,7 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		if (!Mind.Told.Contains(Building))
 		{
 			Mind.Told.Add(Building);
-			return Ask(Now, TEXT("rally"), Building, NAME_None, Mind.Home + Mind.Ahead * 1.5f * Near);
+			return Ask(Now, TEXT("rally"), Building, NAME_None, Mind.Rally);
 		}
 		for (const TPair<float, FName>& Each : Choices)
 		{
@@ -734,7 +751,7 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 		UE_LOG(LogWar, Display, TEXT("Computer %d goes home with %d of %d soldiers"), Now.Side->Number, Wave.Num(), Mind.WaveSize);
 		Mind.Wave.Reset();
 		Mind.PlanAt = Time + Value(TEXT("plan-seconds"));
-		return Send(Now, Wave, EWarOrder::Move, Mind.Home + Mind.Ahead * 2.f * Near);
+		return Send(Now, Wave, EWarOrder::Move, Mind.Rally);
 	}
 	TArray<UWarUnit*> Idle = Wave.FilterByPredicate([](const UWarUnit* Unit) { return !Unit->Now(); });
 	if (Idle.IsEmpty())

@@ -40,6 +40,7 @@ private:
 		/** When a unit was last sent to a target: what came to nothing is not tried again at once. */
 		TMap<TPair<TWeakObjectPtr<UWarUnit>, TWeakObjectPtr<UWarBody>>, double> Sent;
 
+		FVector Rally = FVector::ZeroVector; // where new soldiers wait, clear of the buildings
 		FName Placing;        // the search for a place goes on in the next thoughts
 		int32 PlaceTry = 0;
 		TSet<TWeakObjectPtr<UWarBody>> Told; // buildings that know where new units go
@@ -76,6 +77,7 @@ private:
 	bool Build(FMind& Mind, FScene& Now);
 	bool Place(FMind& Mind, const FScene& Now, FName Type);
 	bool Work(FMind& Mind, const FScene& Now);
+	FVector RallyFor(const FMind& Mind, const FScene& Now) const;
 	bool Train(FMind& Mind, const FScene& Now);
 	bool Attack(FMind& Mind, const FScene& Now);
 	bool Repair(FMind& Mind, const FScene& Now);
