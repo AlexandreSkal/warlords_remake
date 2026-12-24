@@ -1,7 +1,7 @@
 ---
 id: T198
 title: Dwarf Crossbow T-pose, gear apart and four sides
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T198-dwarf-crossbow-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Look at the four sides of body, hat, quiver and crossbow in the Hub; start the next stage or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ the T-pose body without gear, each gear piece alone and four sides of each.
 - [x] Sides match: same height and scale; knife only on his left, strap from
       his left shoulder to his right hip, tear of the hat on his right.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark steps `gear` and `views`.
+- [x] Owner accepted them (2026-12-24); steps `gear` and `views` marked.
 
 ## Implementer report
 
