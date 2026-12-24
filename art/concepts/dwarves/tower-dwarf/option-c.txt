@@ -1,0 +1,17 @@
+CITADEL: The tower belongs to the same people: same family of stone, iron, dirt and light. Do not copy its roofs or its shape.
+PARTS:
+1. Dome - ADAPT: same ball outline and size; today it is a war helmet of eight heavy forged iron segments with chamfered edges and thick flat ribs, dull dark iron, rust in the joints. No spike.
+2. Dark joint under the dome - REPLACE: by a narrow open shooting slit all around under the rim of the dome, black inside, with short iron posts.
+3. Upper drum - ADAPT: same height and width; cut with 16 flat faces instead of round, large dressed blocks of warm brown-grey stone with tight joints and chamfered edges.
+4. Upper windows - ADAPT: same ring of 8 and same tall almond shape pointed at both ends; forged from two thick curved copper plates, aged orange-brown, round a deep black slot.
+5. Upper bracket ring - ADAPT: same crown leaning outwards; 16 massive tapering stone and iron brackets with dark gaps between them, that now carry a narrow walkway behind the caps.
+6. Caps - ADAPT: one pale stone block on each bracket, chamfered, higher than the walkway, so that together they are its battlement.
+7. Upper team band - ADAPT: same place, all around; overlapping iron plates enamelled in worn blue, chipped, held by an iron strap above and below.
+8. Middle drum - ADAPT: as 3, with bare wall between the band and the windows.
+9. Lower windows - ADAPT: as 4, a little larger, straight under the upper ones.
+10. Lower bracket ring - ADAPT: as 5, the widest part of the tower.
+11. Caps of the lower brackets - ADAPT: as 6.
+12. Lower team band - ADAPT: as 7.
+13. Foot - REPLACE: by a foot of the same height that spreads a little towards the ground, of huge rough blocks; at the front one low, narrow, iron-bound door, 1.6 m high, for the garrison, with a flat black anvil of iron above it.
+OPTION:
+THIS OPTION is "Modern": what this tower would be if the old game were designed today. Same role, same outline of two equal storeys under a ball dome, same two crowns, two rings of almond windows and two blue bands: these must be seen first. Cut, construction and secondary parts are new as described. NO banner, NO ladder, NO props. There is no door at the back.

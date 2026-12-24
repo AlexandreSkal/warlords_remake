@@ -293,4 +293,22 @@ bool FWarStartTest::RunTest(const FString&)
 	return true;
 }
 
+/** The arena and the console commands make their sides without the game mode. */
+WAR_TEST(FWarColoursTest, "Base.Colours")
+bool FWarColoursTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	const AWarSide* Blue = Test.Match->Side(1);
+	const AWarSide* Red = Test.Match->Side(2);
+	TestTrue(TEXT("the first side is blue"), Blue->Colour.B > 2.f * Blue->Colour.R && Blue->Cloth.B > Blue->Cloth.R);
+	TestTrue(TEXT("the second is red"), Red->Colour.R > 2.f * Red->Colour.B && Red->Cloth.R > 2.f * Red->Cloth.B);
+	for (const TCHAR* Type : {TEXT("dwarf-infantry"), TEXT("dwarf-crossbow"), TEXT("dwarf-runner"), TEXT("dwarf-lord"), TEXT("dwarven-smith"), TEXT("runelord"), TEXT("dwarf-hero")})
+	{
+		const UWarUnit* Unit = Test.Unit(Type, 2, 0.f, 0.f);
+		const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr;
+		TestTrue(FString::Printf(TEXT("%s of the second side wears red"), Type), Clips && Clips->GetCloth().Equals(Red->Cloth) && Clips->GetCloth().R > 2.f * Clips->GetCloth().B);
+	}
+	return true;
+}
+
 #endif
