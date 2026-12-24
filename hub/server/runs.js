@@ -1,0 +1,216 @@
+// Claude runs started by the owner from the Hub (T176). Each one is a chat in
+// Orca, so it survives a Hub restart and the owner can open it on the phone.
+// Only a press of a button starts a run: nothing here starts one by itself.
+import { execFile } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import { acceptedBy, buildPrompt, flowOf, isOption, stages, usable } from './art-flow.js';
+import { approveVersion, listArt, mediaUrl, readArt, requestVersion } from './art.js';
+import { artSteps } from './art-steps.js';
+import { deviceStore } from './devices.js';
+import { writeJson } from './files.js';
+
+const execute = promisify(execFile);
+const fileName = 'runs.json';
+const kept = 200;
+const noteLimit = 4000;
+const fail = (status, message) => Object.assign(new Error(message), { status });
+const active = run => ['starting', 'working', 'needs-you', 'unknown'].includes(run.state);
+// The newest whole-unit concept, approved or not: the owner is choosing here.
+function coverOf(art) {
+  for (const key of ['concept/character', ...Object.keys(art.slots).filter(isOption)]) {
+    const version = usable(art.slots[key]).at(-1);
+    const image = version?.files.find(file => file.kind === 'image');
+    if (image) return { cover: mediaUrl(art, ...key.split('/'), version.id, image.name), coverHash: image.sha256 };
+  }
+  return null;
+}
+const slotParts = key => ({ stage: key.split('/')[0], slot: key.split('/')[1] });
+
+export function createRuns({ content, directory, project, limit = Number(process.env.HUB_MAX_RUNS || 3) }) {
+  const devices = deviceStore(directory);
+  const orca = async (...args) => {
+    const bin = process.env.ORCA_BIN || join(homedir(), '.orca/cli/bin/orca');
+    try {
+      const { stdout } = await execute(bin, [...args, '--json'], { cwd: project, timeout: 60_000, maxBuffer: 16 * 1024 * 1024 });
+      const answer = JSON.parse(stdout);
+      if (!answer.ok) throw new Error(answer.error?.message ?? 'Orca refused.');
+      return answer.result;
+    } catch (error) {
+      console.error('Orca:', error.message.split('\n').slice(-1)[0].slice(0, 300));
+      throw fail(503, 'Orca did not answer. Is it open on the PC?');
+    }
+  };
+  const load = async () => {
+    try {
+      return JSON.parse(await readFile(join(directory, fileName), 'utf8'));
+    } catch (error) {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    }
+  };
+
+  // Every open page asks; Orca is asked at most every 3 seconds.
+  let known = { at: 0, agents: null };
+  function agents() {
+    if (Date.now() - known.at > 3000) {
+      known = { at: Date.now(), agents: orca('agent', 'list').then(result => new Map(result.agents.map(agent => [agent.orcaSessionId, agent])), () => null) };
+    }
+    return known.agents;
+  }
+  async function list() {
+    const runs = await load();
+    if (!runs.length) return [];
+    const found = await agents();
+    return runs.map(run => {
+      const agent = found?.get(run.session);
+      const state = !found ? 'unknown' : !agent ? (Date.now() - Date.parse(run.started) < 60_000 ? 'starting' : 'closed')
+        : { working: 'working', done: 'done', blocked: 'needs-you', waiting: 'needs-you' }[agent.state] ?? 'unknown';
+      return { ...run, state, message: agent?.lastAssistantMessage ?? '' };
+    });
+  }
+
+  let queue = Promise.resolve();
+  function serialized(task) {
+    const run = queue.then(task);
+    queue = run.catch(() => {});
+    return run;
+  }
+
+  const flow = async art => {
+    const progress = await artSteps(content, art);
+    return progress && flowOf(progress, art);
+  };
+
+  // input: { race, unit, stage, version?, option?, redo?, note? } or { race, unit, slot, version?, note }.
+  const start = input => serialized(async () => {
+    const { race, unit, slot, version } = input;
+    const note = typeof input.note === 'string' ? input.note.trim() : '';
+    if (note.length > noteLimit) throw fail(400, 'The note is too long.');
+    let art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit. Create it first.');
+    known.at = 0; // What Orca says now, not a moment ago.
+    const runs = await list();
+    const same = runs.find(run => active(run) && run.race === race && run.unit === unit);
+    if (same) throw fail(409, 'Claude is already working on ' + art.name + '.');
+    if (runs.filter(active).length >= limit) throw fail(409, limit + ' runs are open already. Wait for one to finish.');
+    const now = await flow(art);
+    if (!now) throw fail(409, 'No art steps for this unit.');
+    const { action } = now;
+    let order;
+    if (slot) {
+      if (!note) throw fail(400, 'Say what should change.');
+      const target = { race, unit, ...slotParts(String(slot)) };
+      if (!art.slots[slot]) throw fail(404, 'Slot not found.');
+      // A second try after Orca did not answer does not write the request twice.
+      const written = art.slots[slot].requests.some(entry => !entry.closedBy && entry.note === note && entry.from === (version ?? null));
+      if (!written) art = await requestVersion(content, { ...target, note, from: version });
+      order = { slot, version, note };
+    } else if (input.redo) {
+      if (input.stage !== action.redo?.stage) throw fail(409, 'The unit moved on. Reload the page.');
+      if (!note) throw fail(400, 'Say what should change.');
+      if (input.stage === 'concept') art = await requestVersion(content, { race, unit, ...slotParts('concept/character'), note });
+      order = { stage: input.stage, redo: true, note };
+    } else {
+      if (!stages.some(entry => entry.id === input.stage) || input.stage !== action.stage) throw fail(409, 'The unit moved on. Reload the page.');
+      if (action.type === 'pick') {
+        const option = action.options.find(entry => entry.key === input.option);
+        if (!option || !isOption(option.key)) throw fail(400, 'Pick one of the options.');
+        art = await approveVersion(content, { race, unit, ...slotParts(option.key), version: option.version });
+        order = { stage: input.stage, option: option.key + '@' + option.version, note };
+      } else {
+        // The version on the phone's screen, not one that came later.
+        if (action.type === 'approve') {
+          if (input.version !== action.version) throw fail(409, 'There is a newer concept. Reload the page.');
+          art = await approveVersion(content, { race, unit, ...slotParts(action.key), version: action.version });
+        }
+        const before = now.stages[now.stages.findIndex(entry => entry.id === input.stage) - 1]?.id;
+        for (const { key, version: accepted } of acceptedBy(before, art)) {
+          art = await approveVersion(content, { race, unit, ...slotParts(key), version: accepted });
+        }
+        order = { stage: input.stage, note };
+      }
+    }
+    const result = await orca('agent', 'launch', '--agent', 'claude', '--worktree', 'path:' + project, '--surface', 'chat',
+      '--prompt', buildPrompt(art, order));
+    known.at = 0;
+    const session = result.outcome?.sessionId;
+    if (!session) throw fail(503, 'Orca did not open a chat.');
+    const run = { id: randomUUID(), session, race, unit, name: art.name, stage: order.stage ?? null, slot: order.slot ?? null,
+      redo: Boolean(order.redo), note, started: new Date().toISOString() };
+    await writeJson(directory, fileName, [run, ...await load()].slice(0, kept));
+    return { ...run, state: 'starting', message: '' };
+  });
+
+  async function find(id) {
+    const run = (await load()).find(entry => entry.id === id);
+    if (!run) throw fail(404, 'Run not found.');
+    return run;
+  }
+
+  async function units() {
+    const found = [];
+    for (const entry of await listArt(content)) {
+      const art = entry.error ? null : await readArt(content, entry);
+      const now = art && await flow(art);
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, ...(coverOf(art) ?? {}), ...now });
+    }
+    return found;
+  }
+
+  // Returns false when the path is not ours.
+  return async function runsRoute(request, response, pathname, { body, json }) {
+    const { method } = request;
+    const reply = /^\/api\/runs\/([0-9a-f-]{36})(\/reply)?$/.exec(pathname);
+    const flowPath = /^\/api\/flow(?:\/([a-z0-9-]+)\/([a-z0-9-]+))?$/.exec(pathname);
+    if (!reply && !flowPath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
+    try {
+      if (pathname === '/api/devices/code' && method === 'POST') {
+        await body(request);
+        json(response, 200, devices.createCode(request));
+        return true;
+      }
+      if (pathname === '/api/devices/pair' && method === 'POST') {
+        const cookie = await devices.pair((await body(request))?.code, request.headers['user-agent']);
+        response.setHeader('Set-Cookie', cookie);
+        json(response, 200, { paired: true });
+        return true;
+      }
+      if (flowPath && method === 'GET') {
+        if (!flowPath[1]) json(response, 200, await units());
+        else {
+          const art = await readArt(content, { race: flowPath[1], unit: flowPath[2] });
+          const now = art && await flow(art);
+          json(response, now ? 200 : 404, now ?? { error: 'No art steps for this unit.' });
+        }
+        return true;
+      }
+      const paired = await devices.isPaired(request);
+      if (pathname === '/api/runs' && method === 'GET') {
+        // What the owner and Claude wrote is for paired devices only.
+        const runs = (await list()).map(run => (paired ? run : { ...run, note: '', message: '', session: undefined }));
+        json(response, 200, { paired, limit, runs });
+        return true;
+      }
+      if (!paired) throw fail(401, 'This device is not paired with the Hub.');
+      if (pathname === '/api/runs' && method === 'POST') json(response, 201, await start(await body(request) ?? {}));
+      else if (reply?.[2] && method === 'POST') {
+        const text = String((await body(request))?.text ?? '').trim();
+        if (!text || text.length > noteLimit) throw fail(400, 'Write a message.');
+        await orca('agent', 'send', (await find(reply[1])).session, '--text', text.replace(/^-/, ' -'));
+        known.at = 0;
+        json(response, 200, { sent: true });
+      } else if (reply && !reply[2] && method === 'GET') {
+        const { entries } = await orca('agent', 'read', (await find(reply[1])).session, '--limit', '20');
+        json(response, 200, { messages: entries.filter(entry => entry.kind === 'message' && entry.role === 'assistant').slice(-3).map(entry => entry.text) });
+      } else json(response, 404, { error: 'Not found' });
+    } catch (error) {
+      if (!error.status) throw error;
+      json(response, error.status, { error: error.message });
+    }
+    return true;
+  };
+}

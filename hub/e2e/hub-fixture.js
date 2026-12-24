@@ -33,6 +33,7 @@ export const test = base.extend({
       await Promise.all(['server', 'public', 'node_modules/three', 'package.json'].map(path =>
         cp(join(hub, path), join(isolatedHub, path), { recursive: true })));
       const content = join(root, 'content');
+      await cp(join(hub, 'test/fake-orca.cjs'), join(root, 'orca', 'orca.cjs'));
       const tasks = join(root, 'tasks');
       if (editableContent) {
         await cp(join(fixtures, '..', 'fixtures-editable'), content, { recursive: true });
@@ -61,6 +62,9 @@ export const test = base.extend({
           HUB_TASKS_DIR: tasks,
           HUB_REFERENCE_DIR: join(root, referenceFixture),
           HUB_ART_MEDIA_DIR: join(root, 'art-media'),
+          HUB_STATE_DIR: join(root, 'hub-state'),
+          HUB_PREVIEW_WARM: '0',
+          ORCA_BIN: join(root, 'orca', 'orca.cjs'),
         },
         stdio: ['ignore', 'pipe', 'pipe'],
       });
@@ -86,7 +90,7 @@ export const test = base.extend({
         lines.close();
         server.stdout.resume();
       }
-      await use({ baseURL, content, feedback: join(content, 'feedback'), logs: join(root, 'hub', 'logs'), taskSymlink });
+      await use({ baseURL, content, orca: join(root, 'orca'), media: join(root, 'art-media'), feedback: join(content, 'feedback'), logs: join(root, 'hub', 'logs'), taskSymlink });
     } finally {
       if (server) {
         server.kill();

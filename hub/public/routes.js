@@ -65,6 +65,7 @@ export const routes = [
   ['feedback', /^\/production\/feedback\/?$/],
   ['playtests', /^\/production\/playtests(?:\/(?<playtest>[a-z0-9-]+))?\/?$/],
   ['assets', /^\/production\/assets\/?$/],
+  ['flow', /^\/production\/flow\/?$/],
   ['art', /^\/production\/art\/?$/],
   ['art-compare', /^\/production\/art\/compare\/?$/],
   ['art-unit', /^\/production\/art\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/?$/],

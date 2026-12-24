@@ -1,0 +1,114 @@
+// Starting and following Claude runs from the Hub (T176).
+import { button, el } from '../dom.js';
+import { api } from '../api.js';
+import { announce } from './comments.js';
+
+export const loadRuns = () => api('/api/runs');
+export const loadFlow = art => api('/api/flow/' + art.race + '/' + art.unit).catch(() => null);
+export const isOpen = run => ['starting', 'working', 'needs-you', 'unknown'].includes(run.state);
+
+const stateNames = { starting: 'Starting', working: 'Working', 'needs-you': 'Needs you', done: 'Finished', closed: 'Chat closed', unknown: 'Orca is not answering' };
+export const stateBadge = run => el('span', { class: 'status-badge run-' + run.state }, stateNames[run.state]);
+
+// Asks for the code the PC shows. Resolves to true once this device is paired.
+function pairDevice() {
+  return new Promise(resolve => {
+    const error = el('p', { class: 'field-error', role: 'alert' });
+    let paired = false;
+    const input = el('input', { id: 'pair-code', inputmode: 'numeric', autocomplete: 'one-time-code', required: '', maxlength: '9' });
+    const form = el('form', {}, el('h2', {}, 'Pair this device'),
+      el('p', {}, 'Claude can do anything on the PC, so the Hub starts it only from devices you paired. On the PC, or in any Orca chat, run:'),
+      el('pre', {}, 'node hub/server/pair.js'),
+      el('div', { class: 'edit-field' }, el('label', { for: 'pair-code' }, 'Code'), input), error,
+      el('div', { class: 'actions' }, button('Cancel', () => dialog.close(), { class: 'quiet' }), el('button', { type: 'submit' }, 'Pair')));
+    const dialog = el('dialog', { 'aria-label': 'Pair this device' }, form);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      try {
+        await api('/api/devices/pair', { code: input.value });
+        paired = true;
+        dialog.close();
+      } catch (failure) {
+        error.textContent = failure.message;
+      }
+    });
+    dialog.addEventListener('close', () => { dialog.remove(); resolve(paired); });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
+// Pairs first when needed. Resolves to the run, or null when the owner gave up.
+// `input` may be a function, called after that.
+export async function startRun(input) {
+  if (!(await loadRuns()).paired && !await pairDevice()) return null;
+  const run = await api('/api/runs', typeof input === 'function' ? await input() : input);
+  announce('Claude started on ' + run.name + '. The chat is in Orca too.');
+  return run;
+}
+
+// A button that starts a run, once, and says what went wrong next to it.
+export function runButton(label, input, done, attrs = {}) {
+  const error = el('p', { class: 'field-error', role: 'alert' });
+  const control = button(label, async () => {
+    control.disabled = true;
+    error.textContent = '';
+    try {
+      const run = await startRun(input);
+      if (run) return await done(run);
+    } catch (failure) {
+      error.textContent = failure.message;
+    }
+    control.disabled = false;
+  }, attrs);
+  return el('div', { class: 'run-button' }, control, error);
+}
+
+// "Not good": a note, then a new round of the same stage.
+export function redoForm(art, redo, done) {
+  const id = 'redo-' + art.race + '-' + art.unit;
+  const note = el('textarea', { id, rows: '3', maxlength: '4000', placeholder: 'What was wrong, what you want instead' });
+  return el('details', { class: 'run-redo' }, el('summary', {}, 'Not good? ' + redo.label),
+    el('label', { for: id }, 'What should change?'), note,
+    runButton(redo.label, () => ({ race: art.race, unit: art.unit, stage: redo.stage, redo: true, note: note.value }), done, { class: 'quiet' }));
+}
+
+// The last thing Claude said, and a place to answer.
+export function runDetails(run, paired) {
+  if (!paired || !run.session) return null;
+  const body = el('div', { class: 'run-messages' });
+  const id = 'reply-' + run.id;
+  const text = el('textarea', { id, rows: '2', maxlength: '4000', required: '' });
+  const error = el('p', { class: 'field-error', role: 'alert' });
+  const form = el('form', {}, el('label', { for: id }, 'Answer Claude'), text, el('button', { type: 'submit' }, 'Send'), error);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      await api('/api/runs/' + run.id + '/reply', { text: text.value });
+      form.reset();
+      error.textContent = '';
+      announce('Sent to Claude.');
+    } catch (failure) {
+      error.textContent = failure.message;
+    }
+  });
+  const details = el('details', { class: 'run-details', 'data-run': run.id }, el('summary', {}, run.state === 'needs-you' ? 'Read and answer' : 'What Claude said'), body, form);
+  details.addEventListener('toggle', async () => {
+    if (!details.open) return;
+    body.replaceChildren(el('p', { role: 'status' }, 'Loading…'));
+    try {
+      const { messages } = await api('/api/runs/' + run.id);
+      body.replaceChildren(...(messages.length ? messages.map(message => el('p', { class: 'run-message' }, message)) : [el('p', { class: 'empty' }, 'Nothing yet.')]));
+    } catch (failure) {
+      body.replaceChildren(el('p', { class: 'field-error' }, failure.message));
+    }
+  });
+  return details;
+}
+
+// Calls `tick` every ten seconds while the page is on the screen.
+export function whileVisible(tick) {
+  const timer = setInterval(() => { if (!document.hidden) void tick(); }, 10_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) void tick(); });
+  return () => clearInterval(timer);
+}

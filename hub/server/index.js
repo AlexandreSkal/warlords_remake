@@ -30,6 +30,10 @@ import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { artRoute } from './art.js';
+import { modulePreloads } from './module-preloads.js';
+import { warmPreviews } from './previews.js';
+import { createRuns } from './runs.js';
+import { oneDay, sendBody, sendFile } from './send.js';
 import { loadStandards } from './unit-standard.js';
 import { aoe2Sections, loadAoe2, loadAoe2Overview, loadAoe2Ui, serveAoe2Asset } from './aoe2.js';
 
@@ -53,13 +57,13 @@ const modelTypes = {
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
 };
 
+const runsRoute = createRuns({ content, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
+
 function json(response, status, data) {
-  response.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
+  sendBody(response, status, 'application/json; charset=utf-8', JSON.stringify(data)).catch(error => {
+    console.error(error);
+    response.destroy();
   });
-  response.end(JSON.stringify(data));
 }
 
 async function body(request, limit = 32_768, tooLarge = 'Comment is too large') {
@@ -196,12 +200,12 @@ async function addClientModules(directory, urlPrefix = '') {
 }
 
 await addClientModules(publicRoot);
+const preloadLinks = modulePreloads(publicRoot, assets);
 
-async function serve(response, file, type, status = 200) {
-  const data = await readFile(file);
-  response.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
-  response.end(data);
-}
+// Extracted game files, icons and the logo rarely change; the rest is checked each time.
+const rarelyChanges = /^\/(?:reference-assets|reference-sounds|icons|brand)\//;
+const serve = (response, file, type, status = 200) => sendFile(response, file, type,
+  { status, cache: rarelyChanges.test(response.req?.url ?? '') ? oneDay : undefined });
 
 async function serveReferenceSound(response, rawPath) {
   const match = /^\/reference-sounds\/(speech|sfx)\/([^/]+)$/.exec(rawPath);
@@ -263,18 +267,14 @@ function taskDetail(id, { frontMatter, body, error }) {
 }
 
 async function servePage(response, status, markup, title = 'Tasks') {
-  let html = (await readFile(shell, 'utf8')).replace('</body>', '<script type="module" src="/components/search.js"></script>\n</body>');
+  const { id } = matchRoute(new URL(response.req.url, 'http://localhost').pathname);
+  let html = (await readFile(shell, 'utf8')).replace('</head>', () => preloadLinks(id) + '</head>').replace('</body>', '<script type="module" src="/components/search.js"></script>\n</body>');
   if (markup !== undefined) {
     html = html
       .replace('<title>Warlords Hub</title>', () => '<title>' + escapeText(title) + ' · Warlords Hub</title>')
       .replace('<main id="main"></main>', () => '<main id="main">' + markup + '</main>');
   }
-  response.writeHead(status, {
-    'Content-Type': 'text/html; charset=utf-8',
-    'X-Content-Type-Options': 'nosniff',
-    'Cache-Control': 'no-store',
-  });
-  response.end(html);
+  await sendBody(response, status, 'text/html; charset=utf-8', html);
 }
 
 async function serveTasks(response, id) {
@@ -324,8 +324,13 @@ async function navigationCounts() {
   const [classes, schools, playtests] = await Promise.all([
     contentEntries('heroes/classes'), contentEntries('magic'), contentEntries('playtests'),
   ]);
-  const { races } = await loadContent(content);
+  const [{ races, worlds, units }, board, guide, comments] = await Promise.all([
+    loadContent(content), loadTasks(tasks).catch(() => null), loadKnowledgeIndex(knowledge).catch(() => null), readFeedback(feedback).catch(() => null),
+  ]);
   return {
+    // The menu shows these; one request instead of the full lists (T174).
+    counts: { worlds: worlds.length, models: units.filter(unit => unit.model).length,
+      ...(board ? { tasks: board.length } : {}), ...(guide ? { guide: guide.length } : {}), ...(comments ? { feedback: comments.length } : {}) },
     races: await navigationRaces(reference, races),
     heroClasses: classes.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
     schools: schools.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,
@@ -468,6 +473,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
   try {
     if (rejectUnlistedHost(request, response, json)) return;
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
+    if (await runsRoute(request, response, pathname, { body, json })) return;
     if (await artRoute(request, response, pathname, searchParams, { body, json, content, media: artMedia, maxUpload: artMaxUpload })) return;
     if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
@@ -615,6 +621,8 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         }
         return await serve(response, file, type);
       }
+      if (pathname === '/manifest.webmanifest') return await serve(response, join(publicRoot, 'manifest.webmanifest'), 'application/manifest+json');
+      if (/^\/brand\/icon-(?:180|512)\.png$/.test(rawPath)) return await serve(response, join(publicRoot, rawPath), 'image/png');
       if (rawPath === pathname && (brandPaths.has(pathname) || iconPaths.has(pathname))) {
         return await serve(response, join(publicRoot, pathname), 'image/svg+xml; charset=utf-8');
       }
@@ -661,4 +669,12 @@ createServer({ requireHostHeader: false }, async (request, response) => {
 }).listen(Number(process.env.HUB_PORT ?? 5173), process.env.HUB_HOST ?? '0.0.0.0', function () {
   const { address, port } = this.address();
   console.log('Warlords Hub listening on ' + address + ':' + port);
+  // Light copies of new art are made ahead, one at a time (T174).
+  if (process.env.HUB_PREVIEW_WARM !== '0') {
+    const warm = async () => {
+      await warmPreviews([content, artMedia]).catch(console.error);
+      setTimeout(warm, 5 * 60_000).unref();
+    };
+    setTimeout(warm, 15_000).unref();
+  }
 });

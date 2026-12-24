@@ -124,6 +124,8 @@ test('the task board announces a timed-out Update and disables both buttons duri
   await expect(status.getByRole('status')).toContainText('Last Update deferred 2 pending comments.');
   await expect(status.getByText('update-fixture.log')).toBeVisible();
   await expect(status.getByRole('button', { name: 'Update' })).toBeDisabled();
+  // On a phone this button is under Menu (T175).
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page.getByRole('banner').getByRole('button', { name: 'Update' })).toBeDisabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });

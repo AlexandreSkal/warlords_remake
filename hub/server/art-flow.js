@@ -1,0 +1,95 @@
+// Where a unit is in its art flow and what the owner can press next (T176).
+// The steps come from the standards; a stage here is what one Claude run does
+// before the owner looks again.
+const conceptKey = 'concept/character';
+export const stages = [
+  { id: 'options', name: 'Options', steps: ['options'], launch: 'Create three concepts', redo: 'Three other concepts' },
+  { id: 'concept', name: 'Concept', steps: ['concept'], launch: 'Refine this one', redo: 'Change the concept' },
+  { id: 'views', name: 'Views', steps: ['gear', 'views', 'construction'], launch: 'Make the views', redo: 'Redo the views' },
+  { id: 'model', name: '3D', steps: ['tripo', 'light'], launch: 'Make the 3D model', redo: 'Redo the 3D model' },
+  { id: 'rig', name: 'Rig', steps: ['blender'], launch: 'Join and rig it', redo: 'Redo the rig' },
+  { id: 'animation', name: 'Animation', steps: ['animation'], launch: 'Animate it', redo: 'Redo the animation' },
+];
+
+const joined = text => 'Approve and ' + text[0].toLowerCase() + text.slice(1);
+export const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
+export const isOption = key => /^concept\/option-[a-z0-9]+$/.test(key);
+
+// What the owner accepts by going on from a stage. model/assembled waits for the check in the game.
+const accepts = {
+  views: key => (key.startsWith('concept/') && key !== conceptKey && !isOption(key)) || key.startsWith('views/'),
+  model: key => key.startsWith('model/') && !key.startsWith('model/assembled'),
+  rig: key => key.startsWith('rig/'),
+};
+export function acceptedBy(stage, art) {
+  return Object.entries(art.slots).filter(([key]) => accepts[stage]?.(key)).flatMap(([key, slot]) => {
+    const latest = slot.versions.at(-1);
+    return slot.status === 'review' && latest && latest.verdict?.result !== 'hard_fail' && latest.id !== slot.approved
+      ? [{ key, version: latest.id }] : [];
+  });
+}
+
+// { stages: [{ id, name, state }], action }. Actions: launch { stage }, pick
+// { options }, approve { version, stage }, or end.
+export function flowOf(progress, art) {
+  const own = stages.map(stage => ({ ...stage, steps: progress.steps.filter(step => stage.steps.includes(step.id)) }))
+    .filter(stage => stage.steps.length);
+  const made = stage => stage.steps.every(step => step.state === 'done' || !step.missing.length);
+  const found = own.findIndex(stage => !made(stage));
+  const now = found < 0 ? own.length : found;
+  const next = own[now];
+  const previous = own[now - 1];
+  let action = { type: 'end' };
+  if (next?.id === 'concept') {
+    const latest = usable(art.slots[conceptKey]).at(-1);
+    const chosen = latest && latest.id !== art.slots[conceptKey].approved && art.slots[conceptKey].status !== 'retake';
+    action = chosen ? { type: 'approve', stage: own[now + 1].id, key: conceptKey, version: latest.id, label: joined(own[now + 1].launch) }
+      : { type: 'pick', stage: 'concept', label: next.launch, options: Object.entries(art.slots).filter(([key]) => isOption(key)).flatMap(([key, slot]) => {
+        const version = usable(slot).at(-1);
+        return version ? [{ key, version: version.id, title: slot.title ?? 'Option ' + key.slice('concept/option-'.length).toUpperCase() }] : [];
+      }).sort((a, b) => a.key.localeCompare(b.key)) };
+  } else if (next) {
+    action = { type: 'launch', stage: next.id,
+      label: ['options', 'concept', undefined].includes(previous?.id) ? next.launch : joined(next.launch) };
+  }
+  // "Not good" goes back to what is on the table: the concept while it waits for approval.
+  const table = action.type === 'approve' ? next : previous;
+  return {
+    stages: own.map(({ id, name }, index) => ({ id, name, state: index < now ? 'done' : index === now ? 'now' : 'todo' })),
+    action: { ...action, ...(table ? { redo: { stage: table.id, label: table.redo } } : {}) },
+  };
+}
+
+const goals = {
+  options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three clearly different ideas of the WBC2 original, each with \`sheet.png\` and \`in-game.png\`, never merged. Give each slot a short title. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
+  concept: 'Refine the option the owner picked into `concept/character`: strict front in full detail, with its `in-game.png`, linked to the option with `--from`.',
+  views: 'From the approved `concept/character`, make what the art flow asks up to the views: for a unit the T-pose body without gear, each gear piece alone and the four sides of each; for a building the four sides and the construction stages. Check that the sides match.',
+  model: 'From the views, make the high detail models in Tripo and then the light model within the limits of the standard.',
+  rig: 'Bake, join and rig the light model on the shared skeleton, as step 7 says.',
+  animation: 'Make the animations the art flow asks for, looking at the WBC2 original for the character of the movement, and reuse clips of units with the same skeleton when they fit.',
+};
+
+// The prompt of one run. `note` is what the owner typed; everything else is ours.
+export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
+  const name = stages.find(entry => entry.id === stage)?.launch ?? slot;
+  const where = art.race + '/' + art.unit;
+  const what = slot ? 'new version of ' + slot : (redo ? 'redo, ' : '') + name[0].toLowerCase() + name.slice(1);
+  return [
+    art.name + ' (' + art.race + '): ' + what,
+    '',
+    'The owner pressed a button in the Warlords Hub for `' + where + '`' + (art.kind === 'building' ? ' (a building)' : '') + '. This is an owner request.',
+    '',
+    'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : goals[stage]),
+    option ? 'The owner picked `' + option + '`.' : '',
+    redo ? 'The owner did not accept what is there. Make new versions; do not repeat the same idea.' : '',
+    note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
+    '',
+    'How to work:',
+    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + '`.',
+    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those. By pressing the button the owner accepted the stages before this one: mark their steps with `--author owner`.',
+    '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
+    '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',
+    '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
+    '- Finish with a short summary in Portuguese: what to look at and what to decide.',
+  ].filter((line, index, all) => line || all[index - 1]).join('\n');
+}

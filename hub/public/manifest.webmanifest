@@ -1,0 +1,13 @@
+{
+  "name": "Warlords Hub",
+  "short_name": "Warlords",
+  "start_url": "/production/flow",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#171b2b",
+  "icons": [
+    { "src": "/brand/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
