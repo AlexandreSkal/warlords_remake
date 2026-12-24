@@ -1,6 +1,6 @@
 ---
 id: T267
-title: Voice of the Dwarf Lord, first audio of the game
+title: Unit voices, first audio of the game
 status: review
 implementer: claude
 reviewer: claude
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Pick voice A, B or C on the Dwarf Lord art page (Voice), or say what to change
+owner_action: Listen to and approve the voices of the ten units in the Hub Flow
 ---
 
 ## Goal
@@ -43,3 +43,7 @@ Out of scope: sounds in Unreal, buildings, other units.
   dwarf who clears his throat, hoarse and rough, in the spirit of Gimli in the films.
   Two or three lines in one voice first, to approve before the rest.
 - The voice is described in words only; no recording of an actor is used.
+- Owner, 2026-12-24: refused A, B and C: too human, without the expression of the original. He
+  asked to start from the original recordings and change the tone a little, as near as possible.
+- Owner, 2026-12-24: chose Voice D for every unit with lines, as a step of the flow in the Hub
+  (last or in parallel), and ten runs at the same time instead of three.

@@ -140,6 +140,171 @@
         }
       ],
       "title": "Carregador"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T21:33:54.702Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 50434,
+              "sha256": "af259d252a4c5172119e8e6f1b28597c227df7325f4bcb09fc8d5d528360a3bc"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37548,
+              "sha256": "34c07a5e9bef7830eb810983c8ea2425024fdc4ab96fb4d4759d1fef4552927f"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 59138,
+              "sha256": "72967fc488b7253f9d67ad5f5fb5234f06c8197dc535b7ebaed1225b3089d0b1"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 33454,
+              "sha256": "2e734937ff46103666706336be8dc599e92d52df044a80d89f6840cbb4629f4b"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 93442,
+              "sha256": "081bef2d5aba5ded23afeb6da288a663aa16470ab36e481a287b84478f5ffe9a"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 51644,
+              "sha256": "0416fa3928aa3b5d85a32f5df17356d5937986c5feffd1399b5cc74a18b04c15"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 63746,
+              "sha256": "23a14c5be32852ea9d2a091b70078622f3178bce8c66926ce3dc84d66dd55989"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37546,
+              "sha256": "b0d53e43ec517beec4d47a2f5e1fa56f36f8d99fa2922225a9aaaa80064378c9"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 60930,
+              "sha256": "5011f47e49798fbcc6cd07ded89ad5d7ed1b1958a0bf61fc2ee392e5d79aacf9"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 35274,
+              "sha256": "7f99ba1e50f194536dc885e1cf8185c79c682cb9666a4fb1aec852cb68f73ef8"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 159234,
+              "sha256": "de3eae6704ff032a51de2e6ac31991464fc7b0b729cd6f8ba193ffb9d130a543"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 83932,
+              "sha256": "cdfd3416a2946e5497e6f22409d160b4a51c3a29e8b516edd77736e166f1afc8"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 92162,
+              "sha256": "54a251af54f99242fd5d57d5afcf81fb2699da598fb032d7480f6b709ae10c3a"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 50736,
+              "sha256": "f1ae1e41759094c468b77bedbdb71c243e11e19ca99b8be83671c084331a46ef"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 187394,
+              "sha256": "856566c1cddb00efb23454bfaa56f5291c553980d0e175aba4450f12771f3c7a"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 100758,
+              "sha256": "1a223533c0cfe53ef6b4eb7dd55a5cf2b13773630c3960c97b0e044e2f151c98"
+            },
+            {
+              "name": "build.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 70658,
+              "sha256": "267988bab03e9565167211a2dbf26f54fbd1134394b3bae359ec42a0581f31e5"
+            },
+            {
+              "name": "build-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37548,
+              "sha256": "c7600d420797147c6abd5f61af741ec44e96841414891baf9cc74abac4e4959e"
+            },
+            {
+              "name": "cant-build.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 209922,
+              "sha256": "cbe08a95baaef9eaba060879831cc894541a1028933efbd9aaf14cd15c7f1b4a"
+            },
+            {
+              "name": "cant-build-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 110118,
+              "sha256": "53e6774d2b5de471ba91f2e70a247ce5c2d3e73bd562fdb88f8ab6e6e52914c0"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   },
   "steps": {
