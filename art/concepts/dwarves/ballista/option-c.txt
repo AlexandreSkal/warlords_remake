@@ -1,0 +1,23 @@
+CITADEL: Image 6 (citadel.png): approved dwarf Citadel: the riveted dark iron, the weathered oak and the dirt of this race. Take the materials and palette from images 5 and 6, never shapes.
+PARTS:
+1. Bolt - KEEP the harpoon: thick shaft, long barbed iron head well past the front; ADAPT: three short iron fins at its rear end.
+2. Bow - ADAPT: same wide backward curve at the same place; layered limbs of dark forged spring steel over oak, thick at the root and thin at the bent tips.
+3. Bindings of the bow - KEEP the place and the blue: broad windings of worn blue rope on the inner part of each limb.
+4. String - ADAPT: thick twisted dark cable.
+5. Stock - KEEP the rising wedge, thin behind and deep in front; ADAPT: a slim iron-edged oak trough with a toothed iron rack along each side for the winch.
+6. Lock - REPLACE by a compact iron sliding claw with one long release lever.
+7. Two cheeks - KEEP place, height and the triangle with a cut-off top; ADAPT: each one a single thick forged iron plate with one large opening, bolted to the beams.
+8. Straps of the cheeks - ADAPT: a raised pale worn rib along the sloping front edge and over the top, at the same place.
+9. Pivot - ADAPT: one massive round trunnion like that of a cannon, same place, so that the stock can tilt.
+10. Front wall - KEEP a low oak plank wall with EXACTLY FOUR upright iron straps folded over the top; ADAPT: the wall leans back a little and its two ends are cut slantwise.
+11. Side beams - KEEP: two long heavy oak beams with an open frame; ADAPT: they rise in one square step under the cheeks.
+12. Straps of the side beams - ADAPT: same places; dark iron, large rivets.
+13. Peg - REPLACE by one folded iron stabiliser leg with a flat foot on the outside of each beam between the wheels, let down when it shoots.
+14. Open floor - KEEP: cross planks with gaps in the rear half.
+15. Roller of the winch - KEEP place and blue: one thick cylinder wound with worn blue rope across the rear.
+16. Bearings and cranks - REPLACE by one large iron hand wheel at each end of the roller.
+17. Four wheels - KEEP: four very wide drums at the four corners with steel treads; ADAPT: the treads have shallow broad cross ribs that grip the mud, the front pair is a little smaller than the rear pair.
+18. Wheel faces - KEEP: solid oak disc with raised outer ring and a circle of studs, one plank across; no spokes. ADAPT: an iron ring lines the outer edge.
+19. Hubs - ADAPT: domed iron hub cap with a cross pin.
+OPTION:
+THIS OPTION is "Modern": what this very machine would be if it were designed today for a realistic strategy game: same role, same outline, same identifying parts, cleaner construction in which one sees how it works. Dark brown weathered oak, dark iron #4A4C50, rubbed edges #8C8F94. No crew, no shield, no flag, no emblem, no gunpowder, no engine, no pipes.

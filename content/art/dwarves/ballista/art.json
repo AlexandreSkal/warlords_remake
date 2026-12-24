@@ -5,5 +5,143 @@
   "unit": "ballista",
   "name": "Ballista",
   "unitId": "adnx",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:16:36.849Z",
+          "author": "claude",
+          "note": "The WBC2 machine itself with real materials: red-brown wood, grey steel drum wheels, four straps on the front wall, blue bindings and roller",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1740752,
+              "sha256": "5ec0fef92da3fce32b738e1af87633366eea9df35a41f1a5b97fccd63bafb8c8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2819197,
+              "sha256": "34c4d33162c2c3d2f129a0cc0a4e04f84f66bb7188a52db024e272cc1b394bb2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/ballista/option-prompt.txt + option-a.txt",
+            "references": [
+              "WBC2 Ballista portrait and six game views (ADNX), enlarged",
+              "scale guide, art/concepts/dwarves/ballista/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 19 parts are there. The wooden peg sits behind the first beam strap instead of right over the front wheel, and that strap is narrower than in WBC2. The image tool refused the correction."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Madeira Vermelha e Aço"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:16:37.061Z",
+          "author": "claude",
+          "note": "The same machine built by our smiths: dark weathered oak, hammered dark iron with large rivets, iron on the bow and the front of the stock, thicker blue rope",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1912088,
+              "sha256": "4162db271a3987c6c47e60e02c768cb6de3da074f218c8b3dc5e543681054bad"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2841690,
+              "sha256": "2dea49e98d1e5451bdb5c852feace3ea0ef8e8853e73e50e91c7f3531ee910f2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/ballista/option-prompt.txt + option-b.txt",
+            "references": [
+              "WBC2 Ballista portrait and six game views (ADNX), enlarged",
+              "scale guide, art/concepts/dwarves/ballista/scale",
+              "dwarf-infantry character v005 in-game",
+              "citadel character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Outline and parts follow WBC2, but the bolt head lost its two barbs (a plain point), the wheel faces lack the plank across, and one crank is missing in the rear view. To correct in the final concept; the image tool refused the retry."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Carvalho e Ferro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:16:37.291Z",
+          "author": "claude",
+          "note": "Steel and oak bow, forged iron cheeks with a cannon-like pivot, toothed racks, two hand wheels on the winch, stabiliser legs let down to shoot, ribbed treads, smaller front wheels",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2270470,
+              "sha256": "520efb7171282738c8f6769c958e516db1f988098d3d9da5a3ecb45515586480"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2681277,
+              "sha256": "b66f26c0ff9b7b409cbf998afbf8fffc4e80ecf8b1e5781b76bf600351f6d8c6"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/ballista/option-prompt.txt + option-c.txt, then option-c-fix.txt",
+            "references": [
+              "WBC2 Ballista portrait and six game views (ADNX), enlarged",
+              "scale guide, art/concepts/dwarves/ballista/scale",
+              "dwarf-infantry character v005 in-game",
+              "citadel character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. The bolt head is drawn too large in the front view; the other views give its size."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Aço de Mola"
+    }
+  }
 }
