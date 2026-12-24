@@ -1,0 +1,301 @@
+#include "Game/Hud/WarHudModel.h"
+#include "Game/Hud/WarHudRules.h"
+#include "Game/Hud/WarHudTest.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+namespace
+{
+	const FWarButton* Find(const TArray<FWarButton>& Buttons, FName Id)
+	{
+		return Buttons.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; });
+	}
+
+	FString Value(const FWarPanel& Panel, const TCHAR* Line)
+	{
+		const TPair<FString, FString>* Found = Panel.Lines.FindByPredicate([&](const auto& Each) { return Each.Key == Line; });
+		return Found ? Found->Value : TEXT("(no such line)");
+	}
+
+	FString Keys(const TArray<FWarButton>& Buttons)
+	{
+		FString All;
+		for (const FWarButton& Each : Buttons) { All += Each.KeyText() + TEXT(" "); }
+		return All.TrimEnd();
+	}
+}
+
+WAR_TEST(FWarHudWordsTest, "Hud.Words")
+bool FWarHudWordsTest::RunTest(const FString&)
+{
+	TestEqual(TEXT("a clock"), WarHud::Clock(125.9), FString(TEXT("2:05")));
+	TestEqual(TEXT("with hours"), WarHud::Clock(3725.0), FString(TEXT("1:02:05")));
+	TestEqual(TEXT("a price"), WarHud::PriceText({100, 0, 0, 50}), FString(TEXT("100 gold + 50 stone")));
+	TestEqual(TEXT("no price"), WarHud::PriceText({}), FString(TEXT("Free")));
+	TestEqual(TEXT("initials of two words"), WarHud::Initials(TEXT("Dwarf Infantry")), FString(TEXT("DI")));
+	TestEqual(TEXT("and of one"), WarHud::Initials(TEXT("Citadel")), FString(TEXT("Ci")));
+	const TArray<TCHAR> Letters = WarHud::Letters({TEXT("Citadel"), TEXT("College"), TEXT("Dwarf Crossbow"), TEXT("Dwarf Runner"), TEXT("Dwarf")});
+	TestEqual(TEXT("letters, none twice"), FString(Letters), FString(TEXT("CODRW")));
+	TestEqual(TEXT("what tells them apart"), FString(WarHud::Letters({TEXT("Dwarf Runner"), TEXT("Dwarf Infantry")})), FString(TEXT("RI")));
+	return true;
+}
+
+WAR_TEST(FWarHudGridTest, "Hud.Grid")
+bool FWarHudGridTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	UWarBody* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarBody* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 300.f, 0.f);
+	UWarBody* Fighter = Test.Unit(TEXT("dwarf-infantry"), 1, 600.f, 0.f);
+	UWarBody* Enemy = Test.Unit(TEXT("dwarf-infantry"), 2, 900.f, 0.f);
+
+	TestEqual(TEXT("a fighter fights"), Keys(WarHud::Grid(*Test.Match, 1, {Fighter})), FString(TEXT("A G P D X")));
+	TestEqual(TEXT("a hero converts too"), Keys(WarHud::Grid(*Test.Match, 1, {Hero})), FString(TEXT("A G P D X ^C")));
+	TestEqual(TEXT("a builder builds and repairs"), Keys(WarHud::Grid(*Test.Match, 1, {Smith})), FString(TEXT("A G P D X B W E")));
+	TestEqual(TEXT("together all fit"), WarHud::Grid(*Test.Match, 1, {Hero, Smith, Fighter}).Num(), 9);
+	TestEqual(TEXT("the enemy obeys nobody"), WarHud::Grid(*Test.Match, 1, {Enemy}).Num(), 0);
+	TestEqual(TEXT("nothing selected"), WarHud::Grid(*Test.Match, 1, {}).Num(), 0);
+
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+	Test.Match->Side(1)->Stock = {250, 0, 0, 100};
+	const TArray<FWarButton> Buttons = WarHud::Grid(*Test.Match, 1, {Citadel});
+	const FWarButton* Upgrade = Find(Buttons, TEXT("upgrade"));
+	if (TestNotNull(TEXT("a Citadel has levels"), Upgrade))
+	{
+		TestTrue(TEXT("the second costs 300 gold and 100 stone"), Upgrade->Price == FWarCost{300, 0, 0, 100});
+		TestFalse(TEXT("50 gold are missing"), Upgrade->Why.IsEmpty());
+	}
+	Test.Match->Side(1)->Stock.Gold = 300;
+	TestTrue(TEXT("now it can"), Find(WarHud::Grid(*Test.Match, 1, {Citadel}), TEXT("upgrade"))->Why.IsEmpty());
+	TestNotNull(TEXT("and makes things"), Find(Buttons, TEXT("produce")));
+	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, 6000.f, 0.f, 0.4f);
+	TestEqual(TEXT("a site has no buttons"), WarHud::Grid(*Test.Match, 1, {Site}).Num(), 0);
+	return true;
+}
+
+WAR_TEST(FWarHudCardsTest, "Hud.Cards")
+bool FWarHudCardsTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	AWarSide& Side = *Test.Match->Side(1);
+	Side.Stock = {1000, 1000, 1000, 1000};
+	Side.ArmyLimit = 10;
+
+	TArray<FWarButton> Cards = WarHud::Buildings(*Test.Match, 1, false);
+	TestEqual(TEXT("eight working buildings"), Cards.Num(), 8);
+	const FWarButton* Citadel = Find(Cards, TEXT("citadel"));
+	const FWarButton* Armory = Find(Cards, TEXT("armory"));
+	if (!TestTrue(TEXT("with Citadel and Armory"), Citadel && Armory))
+	{
+		return true;
+	}
+	TestTrue(TEXT("100 gold and 100 stone"), Citadel->Price == FWarCost{100, 0, 0, 100});
+	TestTrue(TEXT("on C"), Citadel->Key == EKeys::C);
+	TestTrue(TEXT("a Citadel needs nothing"), Citadel->Why.IsEmpty());
+	TestFalse(TEXT("an Armory needs a Citadel"), Armory->Why.IsEmpty());
+	const TArray<FWarButton> Walls = WarHud::Buildings(*Test.Match, 1, true);
+	TestTrue(TEXT("tower, wall, rampart, mortar"), Walls.Num() == 4 && Find(Walls, TEXT("tower")) && Find(Walls, TEXT("mortar")));
+
+	Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+	UWarBuilding* Works = Test.Building(TEXT("foundry"), 1, 6000.f, 0.f);
+	TestTrue(TEXT("with one it can"), Find(WarHud::Buildings(*Test.Match, 1, false), TEXT("armory"))->Why.IsEmpty());
+
+	FWarWork Work;
+	Work.What = TEXT("dwarven-smith");
+	Works->Queue = {Work, Work};
+	Cards = WarHud::Products(*Test.Match, *Works);
+	const FWarButton* Smith = Find(Cards, TEXT("dwarven-smith"));
+	if (TestNotNull(TEXT("it makes Smiths"), Smith))
+	{
+		TestTrue(TEXT("for 40 metal and 40 stone"), Smith->Price == FWarCost{0, 40, 0, 40});
+		TestTrue(TEXT("two are queued"), Smith->Count == 2 && Smith->Why.IsEmpty());
+	}
+	TestNotNull(TEXT("the first research"), Find(Cards, TEXT("weaponsmith-1")));
+	TestNull(TEXT("not yet the second"), Find(Cards, TEXT("weaponsmith-2")));
+	Side.Known.Add(TEXT("weaponsmith-1"));
+	Cards = WarHud::Products(*Test.Match, *Works);
+	TestTrue(TEXT("what is known makes room for the next"), !Find(Cards, TEXT("weaponsmith-1")) && Find(Cards, TEXT("weaponsmith-2")));
+	return true;
+}
+
+WAR_TEST(FWarHudPanelTest, "Hud.Panel")
+bool FWarHudPanelTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	UWarUnit* A = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	UWarUnit* B = Test.Unit(TEXT("dwarf-infantry"), 1, 200.f, 0.f);
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 400.f, 0.f);
+	UWarUnit* Enemy = Test.Unit(TEXT("griffon"), 2, 800.f, 0.f);
+
+	TestTrue(TEXT("nothing"), WarHud::Panel(*Test.Match, 1, {}).Kind == FWarPanel::EKind::None);
+	A->Hurt(30.f, nullptr);
+	FWarPanel Panel = WarHud::Panel(*Test.Match, 1, {A});
+	TestTrue(TEXT("one unit"), Panel.Kind == FWarPanel::EKind::Unit && Panel.Title == TEXT("Dwarf Infantry") && Panel.bOwn);
+	TestTrue(TEXT("its values"), Value(Panel, TEXT("Combat")) == TEXT("5") && Value(Panel, TEXT("Hits")) == TEXT("50 / 80")
+		&& Value(Panel, TEXT("Speed")) == TEXT("4") && Value(Panel, TEXT("Damage")) == TEXT("10 slashing") && Value(Panel, TEXT("Range")) == TEXT("-"));
+	TestEqual(TEXT("it stands"), Panel.Doing, FString(TEXT("Idle")));
+	FWarOrder Move;
+	Move.Place = FVector(3000.f, 0.f, 0.f);
+	Test.Match->Order(1, {A}, Move, false);
+	Test.Match->Order(1, {A}, Move, true);
+	TestEqual(TEXT("it walks, and more waits"), WarHud::Panel(*Test.Match, 1, {A}).Doing, FString(TEXT("Moving, then 1 more")));
+
+	Panel = WarHud::Panel(*Test.Match, 1, {Smith, A, B});
+	TestTrue(TEXT("a group"), Panel.Kind == FWarPanel::EKind::Group && Panel.Title == TEXT("3 units"));
+	if (TestEqual(TEXT("by type"), Panel.Tiles.Num(), 2))
+	{
+		TestTrue(TEXT("the most first"), Panel.Tiles[0].Type == TEXT("dwarf-infantry") && Panel.Tiles[0].Count == 2 && Panel.Tiles[0].Hits == 130.f);
+	}
+	Panel = WarHud::Panel(*Test.Match, 1, {Enemy});
+	TestTrue(TEXT("the enemy can be read, not its orders"), Panel.bEnemy && Panel.Doing.IsEmpty() && Value(Panel, TEXT("Combat")) == TEXT("10"));
+
+	UWarBuilding* Works = Test.Building(TEXT("foundry"), 1, 3000.f, 0.f, 0.45f);
+	Panel = WarHud::Panel(*Test.Match, 1, {Works});
+	TestTrue(TEXT("a site grows"), Panel.Kind == FWarPanel::EKind::Building && Panel.Doing == TEXT("Being built, 45%") && FMath::IsNearlyEqual(Panel.Part, 0.45f));
+	Works->Built = 1.f;
+	FWarWork Work;
+	Work.What = TEXT("dwarven-smith");
+	Work.Seconds = 40.f;
+	Work.Done = 10.f;
+	Works->Queue = {Work, Work};
+	Panel = WarHud::Panel(*Test.Match, 1, {Works});
+	TestEqual(TEXT("a queue"), Panel.Queue.Num(), 2);
+	TestTrue(TEXT("a quarter done, 30 s to go"), Panel.Part == 0.25f && Panel.Doing == TEXT("Dwarven Smith, 0:30"));
+	TestTrue(TEXT("may be razed"), Panel.bCanDestroy);
+
+	UWarMine* Mine = Test.Mine(EWarResource::Metal, 2, War::Neutral, 6000.f, 0.f);
+	Mine->Stock = 7500;
+	Mine->Workers = 2;
+	Panel = WarHud::Panel(*Test.Match, 1, {Mine});
+	TestTrue(TEXT("a mine"), Panel.Kind == FWarPanel::EKind::Mine && Panel.Title == TEXT("Ore Mine") && !Panel.bCanDestroy);
+	TestTrue(TEXT("its level, stock, places and owner"), Value(Panel, TEXT("Level")) == TEXT("2") && Value(Panel, TEXT("Left")) == TEXT("7500 metal")
+		&& Value(Panel, TEXT("Workers")) == TEXT("2 of 8") && Value(Panel, TEXT("Owner")) == TEXT("Nobody"));
+	Mine->Stock = 0;
+	TestEqual(TEXT("dry"), Value(WarHud::Panel(*Test.Match, 1, {Mine}), TEXT("Left")), FString(TEXT("Run dry")));
+	Mine->Ruined = 200.f;
+	TestEqual(TEXT("razed"), WarHud::Panel(*Test.Match, 1, {Mine}).Doing, FString(TEXT("In ruins, back in 3:20")));
+	return true;
+}
+
+WAR_TEST(FWarHudMapTest, "Hud.Map")
+bool FWarHudMapTest::RunTest(const FString&)
+{
+	FWarMapView View;
+	View.Half = 10000.f;
+	TestTrue(TEXT("the middle"), View.ToMap(FVector::ZeroVector).Equals(FVector2D(0.5, 0.5)));
+	TestTrue(TEXT("-X is up"), View.ToMap(FVector(-10000.f, 0.f, 0.f)).Equals(FVector2D(0.5, 0.0)));
+	TestTrue(TEXT("-Y is right"), View.ToMap(FVector(0.f, -10000.f, 0.f)).Equals(FVector2D(1.0, 0.5)));
+	const FVector There(-1234.f, 5678.f, 0.f);
+	TestTrue(TEXT("and back"), View.ToWorld(View.ToMap(There)).Equals(There, 0.01));
+	return true;
+}
+
+WAR_TEST(FWarHudGridCellsTest, "Hud.Cells")
+bool FWarHudGridCellsTest::RunTest(const FString&)
+{
+	const FWarBuildingType& Eyrie = *FWarCatalog::Get().Building(TEXT("eyrie")); // 5 x 3: .###. ##### .###.
+	const TArray<FVector2D> Cells = WarHud::Cells(Eyrie, 0);
+	const FBox2D Straight(Cells), Turned(WarHud::Cells(Eyrie, 1));
+	TestEqual(TEXT("the shape has eleven cells"), Cells.Num(), 11);
+	TestTrue(TEXT("5 x 3 cells of 2 m"), Straight.GetSize().Equals(FVector2D(800.0, 400.0)));
+	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(400.0, 800.0)));
+	FWarHudWorld Test;
+	const FVector At = WarHudRules::Snap(*Test.Match, TEXT("eyrie"), FVector(130.f, 130.f, 7.f), 0);
+	TestTrue(TEXT("lands on the grid"), FMath::IsNearlyZero(FMath::Fmod(At.X + Cells[0].X - 100.0, 200.0)) && FMath::IsNearlyZero(FMath::Fmod(At.Y + Cells[0].Y - 100.0, 200.0)) && At.Z == 7.0);
+	return true;
+}
+
+WAR_TEST(FWarHudGroupsTest, "Hud.Groups")
+bool FWarHudGroupsTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	UWarUnit* A = Test.Unit(TEXT("griffon"), 1, 0.f, 0.f);
+	UWarUnit* B = Test.Unit(TEXT("griffon"), 1, 300.f, 0.f);
+	UWarUnit* C = Test.Unit(TEXT("griffon"), 1, 600.f, 0.f);
+	FWarGroups Groups;
+	Groups.Save(1, {A, B});
+	Groups.Save(2, {B});
+	TestTrue(TEXT("a unit belongs to one group"), Groups.Living(1).Num() == 1 && Groups.Living(2).Num() == 1);
+	Groups.Save(1, {C}, true);
+	TestEqual(TEXT("Shift adds"), Groups.Living(1).Num(), 2);
+	A->Hurt(1000.f, nullptr);
+	TestEqual(TEXT("the dead leave"), Groups.Living(1).Num(), 1);
+	Groups.Save(1, {});
+	TestEqual(TEXT("saving nothing keeps it"), Groups.Living(1).Num(), 1);
+	return true;
+}
+
+WAR_TEST(FWarHudNewsTest, "Hud.News")
+bool FWarHudNewsTest::RunTest(const FString&)
+{
+	FWarMessages Messages;
+	TestNull(TEXT("no news"), Messages.Cycle());
+	for (int32 Index = 1; Index <= 35; ++Index)
+	{
+		Messages.Post({FString::FromInt(Index)});
+	}
+	TestTrue(TEXT("keeps 30, shows the newest"), Messages.Num() == 30 && Messages.Shown()->Text == TEXT("35"));
+	TestEqual(TEXT("Space goes to the newest"), Messages.Cycle()->Text, FString(TEXT("35")));
+	TestEqual(TEXT("then to older ones"), Messages.Cycle()->Text, FString(TEXT("34")));
+	TestTrue(TEXT("and shows it"), Messages.Shown()->Text == TEXT("34") && Messages.Number() == 29);
+	Messages.Post({TEXT("new")});
+	TestEqual(TEXT("until something happens"), Messages.Shown()->Text, FString(TEXT("new")));
+
+	FWarHudWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, 3000.f, 0.f, 0.5f);
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 1, War::Neutral, 6000.f, 0.f);
+	FWarWatch Watch;
+	const auto News = [&]
+	{
+		TArray<FString> Texts;
+		for (const FWarMessages::FEntry& Each : Watch.Look(*Test.Match, 1)) { Texts.Add(Each.Text); }
+		return FString::Join(Texts, TEXT("; "));
+	};
+	TestEqual(TEXT("the first look tells nothing"), News(), FString());
+	Test.Unit(TEXT("dwarven-smith"), 1, 500.f, 0.f);
+	TestEqual(TEXT("a unit"), News(), FString(TEXT("Dwarven Smith ready")));
+	Site->Built = 1.f;
+	TestEqual(TEXT("a building"), News(), FString(TEXT("Armory finished")));
+	Mine->SetSide(1);
+	TestEqual(TEXT("a mine taken"), News(), FString(TEXT("Gold Mine is yours")));
+	Mine->SetSide(2);
+	TestEqual(TEXT("and lost"), News(), FString(TEXT("Gold Mine lost")));
+	Test.Match->Side(1)->Known.Add(TEXT("fletcher"));
+	TestEqual(TEXT("a research"), News(), FString(TEXT("Fletcher learned")));
+	Hero->Hurt(5.f, nullptr);
+	TestEqual(TEXT("an attack"), News(), FString(TEXT("Dwarf Hero is under attack")));
+	Hero->Hurt(5.f, nullptr);
+	TestEqual(TEXT("told once for a while"), News(), FString());
+	Site->Hurt(5.f, nullptr);
+	TestEqual(TEXT("but another place is news"), News(), FString(TEXT("Armory is under attack")));
+	Test.Run(11.f);
+	Hero->Hurt(5.f, nullptr);
+	TestEqual(TEXT("and after ten seconds"), News(), FString(TEXT("Dwarf Hero is under attack")));
+	Hero->Hurt(100.f, nullptr);
+	TestEqual(TEXT("the hero dies"), News(), FString(TEXT("Dwarf Hero has fallen")));
+	Test.Match->Side(2)->bLost = true;
+	TestEqual(TEXT("a side is out"), News(), FString(TEXT("Side 2 has been defeated!")));
+	TestTrue(TEXT("that is a victory"), WarHud::End(*Test.Match, 1) == WarHud::EEnd::Victory && WarHud::End(*Test.Match, 2) == WarHud::EEnd::Defeat);
+	return true;
+}
+
+WAR_TEST(FWarHudNextTest, "Hud.Next")
+bool FWarHudNextTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	UWarUnit* A = Test.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+	UWarUnit* B = Test.Unit(TEXT("dwarven-smith"), 1, 300.f, 0.f);
+	Test.Unit(TEXT("dwarven-smith"), 2, 600.f, 0.f);
+	Test.Unit(TEXT("dwarf-infantry"), 1, 900.f, 0.f);
+	TestTrue(TEXT("the first"), WarHud::Next(*Test.Match, 1, nullptr, WarHud::IsIdleBuilder) == A);
+	TestTrue(TEXT("the next"), WarHud::Next(*Test.Match, 1, A, WarHud::IsIdleBuilder) == B);
+	TestTrue(TEXT("round again"), WarHud::Next(*Test.Match, 1, B, WarHud::IsIdleBuilder) == A);
+	FWarOrder Move;
+	Move.Place = FVector(3000.f, 0.f, 0.f);
+	Test.Match->Order(1, {A, B}, Move, false);
+	TestNull(TEXT("none is idle"), WarHud::Next(*Test.Match, 1, nullptr, WarHud::IsIdleBuilder));
+	return true;
+}
+
+#endif
