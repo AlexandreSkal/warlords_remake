@@ -11,10 +11,10 @@ scope: [hub/**, content/art/building-standard.json, content/art/dwarves/citadel/
 validation: [unit, e2e, manual]
 critics: []
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Approve concept/character of the Citadel in the Hub and say if the construction stages are right; then the 3D starts.
+owner_action: Approve concept/character v002, views/body v002 and the two stage concepts v002 of the Citadel; then the four sides of the stages and the 3D.
 ---
 
 ## Goal
@@ -54,3 +54,19 @@ animation, filling Views, Model and Animation of the pipeline.
   building plus one shared scaffolding, so the walls line up; the animation
   follows the build progress.
 - No independent reviewer ran. No 3D before the owner approves the concept.
+
+## Owner review 1 (2026-12-23): stages refused
+
+The base concept is good, but the views of the finished base and the stages
+lost the brick detail; keep it. The half-built walls ended in a clay texture:
+must be bricks. Foundation and half-built need a more organised site, not
+chaotic: scaffolding, always one medieval crane, realistic work going on.
+
+Cause: `concept/character` v001 had smoothed the worked wall of option A, and
+everything made from it inherited that.
+
+Answer, all v002 and in review: `concept/character` (option A with real brick
+courses), `views/body`, `concept/stage-1`, `concept/stage-2` and the draft
+`animation/construction`. `construction.py` got the crane, straight stock rows
+and walls at two thirds in stage 2. `views/stage-1` and `views/stage-2` are
+still the refused v001: they are redrawn once the stage concepts are approved.
