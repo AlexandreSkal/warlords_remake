@@ -113,11 +113,11 @@ class Quads:
             j = (i + 1) % 4; r = ((row + i) % 10) / 10 if wood else 0
             y0, y1 = r + .012, r + (.088 if wood else .988); x1 = .01 + .98 * long; face = uv
             if uv == "stone": face = cut(row + i, n, thick if i % 2 else wide or thick)
-            self.add([ring[i], ring[j], end[j], end[i]], [at(face, .01, y0), at(face, .01, y1), at(face, x1, y1), at(face, x1, y0)], tone=tone)
+            self.add([ring[j], ring[i], end[i], end[j]], [at(face, .01, y1), at(face, .01, y0), at(face, x1, y0), at(face, x1, y1)], tone=tone)
         if uv == "stone": uv = cut(row, wide or thick, thick)
         E = .08 if wood else .9
         e = [at(uv, .02, .02), at(uv, E, .02), at(uv, E, E), at(uv, .02, E)]
-        self.add(ring[::-1], e, tone=np.asarray(tone) * .8); self.add(end, e, tone=np.asarray(tone) * .8)
+        self.add(ring, e, tone=np.asarray(tone) * .8); self.add(end[::-1], e, tone=np.asarray(tone) * .8)
 
     def lathe(self, profile, centre, area, segments=24, disc=True, tone=1.0, turns=1):
         """Turn (height, radius) round an upright axis, with the picture as a disc or rolled round it."""

@@ -13,8 +13,9 @@ LEVEL = "/Game/Warlords/Maps/L_TerrainLook"
 ROOT = "/Game/Warlords/TerrainLook"
 NATURE = "/Game/Warlords/Nature/Meshes"
 HOME = 135.0
-BUILDINGS = [("Castle", (1, 21.5), 180, 0.5), ("House1", (-21.5, 11.5), 25, 0.7), ("House3", (23.5, 12.5), -35, 0.7),
+BUILDINGS = [("House1", (-21.5, 11.5), 25, 0.7), ("House3", (23.5, 12.5), -35, 0.7),
              ("House2", (-17.5, -6.5), 70, 0.7), ("House4", (20, -4), -60, 0.7)]
+CITADEL = "/Game/Warlords/Citadel/BP_Citadel", (1, 21.5)  # made by import_building.py (T199)
 # Only units inside content/art/unit-standard.json (owner, 2026-12-23).
 ARMIES = [("/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit", (0, -4.5), 90),
           ("/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit", (8.5, -4.5), 90)]
@@ -157,6 +158,30 @@ def armies():
             spawn(cls, (x, y, ground(x, y) + half + 2), 0, HOME + 90 - yaw)
 
 
+def citadel():
+    """The Dwarf Citadel in the place of the stand-in castle, its door to the camera."""
+    path, spot = CITADEL
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label() in ("SM_Castle", "Castle", "Citadel"):
+            eas.destroy_actor(a)
+    if not eal.does_asset_exist(path):
+        print(f"no {path}, left out")
+        return
+    x, y = on_screen(*spot)
+    low = min(ground(x + 600 * i, y + 600 * j) for i in (-1, 0, 1) for j in (-1, 0, 1))
+    print(f"citadel on ground {ground(x, y):.0f}, lowest near it {low:.0f}")
+    spawn(unreal.BlueprintEditorLibrary.generated_class(eal.load_asset(path)), (x, y, low), 0, HOME + 90, "Citadel")
+
+
+def citadel_again():
+    """On the finished level; rebuild the nav mesh afterwards."""
+    les.load_level(LEVEL)
+    for _ in range(60):
+        yield
+    citadel()
+    save()
+
+
 def armies_again():
     """On the finished level; its ground can be found some frames after loading."""
     les.load_level(LEVEL)
@@ -173,6 +198,7 @@ def scene():
         a = eas.spawn_actor_from_object(eal.load_asset(f"/Game/Warlords/TestBuildings/SM_{name}"),
                                         unreal.Vector(x, y, ground(x, y) - 5), unreal.Rotator(roll=0, pitch=0, yaw=HOME - 90 + yaw))
         a.set_actor_scale3d(unreal.Vector(scale, scale, scale))
+    citadel()
     armies()
     spawn(unreal.PlayerStart, (0, 0, ground(0, 0) + 120), 0, 90, "PlayerStart")
     editor_world().get_world_settings().set_editor_property(
@@ -218,6 +244,8 @@ elif "--save" in __import__("sys").argv:
     if half.x < 10000:
         raise RuntimeError(f"nav mesh does not cover the map: {half}")
     save()
+elif "--citadel" in __import__("sys").argv:
+    later = citadel_again()
 elif "--armies" in __import__("sys").argv:
     later = armies_again()
 elif "--scene" in __import__("sys").argv:

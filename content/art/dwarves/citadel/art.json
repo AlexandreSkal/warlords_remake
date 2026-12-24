@@ -1353,6 +1353,63 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:41:59.282Z",
+          "author": "claude",
+          "note": "The Citadel in the game camera beside Runners and Infantry: 11,285 / 8,775 / 3,319 triangles by distance, one material; flickering windows, moving fire, chimney smoke. No builders yet: the Smith has no light model.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4704048,
+              "sha256": "84b736ca7758ea68f0cb937a5110c95544f26e16b0b6dd86025169b89fa27226"
+            },
+            {
+              "name": "in-game-far.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4443702,
+              "sha256": "3cfb8008bfdc4cd4ec8ccc15a3be1178d00f36b2049dadfb873008ae8c6b5b74"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11451295,
+              "sha256": "f6db8bcf24cba4fd5c57a5bdef3d7ceac87280dd95f287b7c044f5ce89e25c16"
+            },
+            {
+              "name": "citadel-in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 12308718,
+              "sha256": "3440b5ba3d603928927724ce2ef17f89a29880d7771b4b1884371ac802fdd515"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches the approved light model; units walk round it."
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {

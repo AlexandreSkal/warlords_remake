@@ -514,3 +514,31 @@ model up close is for heroes. Not in the game yet.
   the neck, which the light model already had fixed.
 - `set_forced_lod` does nothing on units drawn on the GPU.
 - Scripts, blend and film: `~/Projects/warlords-media/tests/t186-close-up/`.
+
+## Buildings: the Dwarf Citadel (T199, 2026-12-24)
+
+`BP_Citadel` is a thin Blueprint of `ARTSBuilding` (C++, `RTSBuilding.h`). One
+number, `Progress`, drives it: 0 is empty ground, 1 the finished house, and it
+can stop anywhere. While it grows it shows the mesh of the building site, whose
+material moves every piece by that number; finished, it shows the light mesh
+with its three versions by distance. Rebuild:
+
+1. `blender -b --python-exit-code 1 --python scripts/blender/export_citadel.py --
+   <folder with citadel_{color,normal,orm,glow}.png> WarlordsSpike/SourceArt/Citadel`.
+   The pictures come from `art/models/dwarves/citadel/paint.py`.
+2. `B=scripts/ue/build_terrain_look.py; scripts/headless.sh
+   scripts/ue/import_building.py "$B --citadel" "$B --nav" "$B --nav-build" "$B --save"`.
+   It refuses a building over the limits of `content/art/building-standard.json`
+   or without simple shapes for units to walk round.
+3. `LOOK_CHECK=check_building.py LOOK_PART=walk|stages|film
+   scripts/capture_look.sh <out-dir> "" <frames>`.
+
+- In Play, key **3** builds it again; pressed during the work it stops or goes on.
+- The path of a piece travels in its vertices: UV1 start and end, UV2 and UV3
+  where it comes from and for how long, colour alpha its kind (dome, crane wheel,
+  load, rope). The rules are those of `art/models/dwarves/citadel/works.py`.
+- Fire, the flicker of the windows and the chimney smoke are in the materials.
+- Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
+- Never copy `Intermediate/Build` from another checkout: its paths point there,
+  so the build updates the other checkout and leaves yours old.
+- No builders yet: they come with the light model of the Dwarven Smith.

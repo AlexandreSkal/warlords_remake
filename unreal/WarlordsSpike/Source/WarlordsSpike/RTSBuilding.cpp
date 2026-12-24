@@ -1,0 +1,118 @@
+#include "RTSBuilding.h"
+
+#include "Components/PointLightComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+
+namespace
+{
+	constexpr int32 ProgressSlot = 0;      // custom primitive data read by M_BuildingSite
+	constexpr float SmokeFrom = 0.93f;     // the forge is lit near the end of the work
+	constexpr float LampReach = 550.f;     // cm
+}
+
+ARTSBuilding::ARTSBuilding()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Body = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Body"));
+	SetRootComponent(Body);
+	Body->SetCanEverAffectNavigation(true);
+	Smoke = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Smoke"));
+	Smoke->SetupAttachment(Body);
+	Smoke->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Smoke->SetCastShadow(false);
+}
+
+void ARTSBuilding::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+	Smoke->SetStaticMesh(SmokePuffs);
+	for (UPointLightComponent* Lamp : Lamps)
+	{
+		if (Lamp)
+		{
+			Lamp->DestroyComponent();
+		}
+	}
+	Lamps.Reset();
+	for (const FRTSBuildingLight& Light : Lights)
+	{
+		UPointLightComponent* Lamp = NewObject<UPointLightComponent>(this, NAME_None, RF_Transient);
+		Lamp->CreationMethod = EComponentCreationMethod::UserConstructionScript;
+		Lamp->SetMobility(EComponentMobility::Movable);
+		Lamp->SetupAttachment(Body);
+		Lamp->SetRelativeLocation(Light.Place);
+		Lamp->SetLightColor(FLinearColor(1.f, 0.5f, 0.17f));
+		Lamp->SetIntensityUnits(ELightUnits::Candelas);
+		Lamp->SetAttenuationRadius(LampReach);
+		Lamp->SetCastShadows(false); // a village has many of them
+		Lamp->RegisterComponent();
+		Lamps.Add(Lamp);
+	}
+	Show();
+}
+
+void ARTSBuilding::SetProgress(float NewProgress)
+{
+	Progress = FMath::Clamp(NewProgress, 0.f, 1.f);
+	Show();
+}
+
+void ARTSBuilding::ToggleBuilding()
+{
+	if (Progress >= 1.f)
+	{
+		SetProgress(0.f);
+		bBuilding = true;
+	}
+	else
+	{
+		bBuilding = !bBuilding;
+	}
+}
+
+void ARTSBuilding::Work(float DeltaTime)
+{
+	if (bBuilding)
+	{
+		SetProgress(Progress + DeltaTime / FMath::Max(BuildSeconds, 1.f));
+		bBuilding = Progress < 1.f;
+	}
+}
+
+void ARTSBuilding::Show()
+{
+	UStaticMesh* Wanted = Progress < 1.f && Site ? Site : Finished;
+	if (Body->GetStaticMesh() != Wanted)
+	{
+		Body->SetStaticMesh(Wanted);
+	}
+	Body->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
+	Smoke->SetVisibility(Progress >= SmokeFrom);
+	const float Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.f;
+	for (int32 Index = 0; Index < Lamps.Num() && Index < Lights.Num(); ++Index)
+	{
+		if (Lamps[Index])
+		{
+			// Fire is never still: two uneven waves, each lamp on its own beat.
+			const float Beat = Time * 7.f + Index * 2.4f;
+			const float Flicker = 1.f + 0.10f * FMath::Sin(Beat) + 0.07f * FMath::Sin(Beat * 2.3f + 1.f);
+			Lamps[Index]->SetVisibility(Progress >= Lights[Index].LitFrom);
+			Lamps[Index]->SetIntensity(Lights[Index].Candelas * Flicker);
+		}
+	}
+}
+
+void ARTSBuilding::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	if (Player && Player->WasInputKeyJustPressed(EKeys::Three))
+	{
+		ToggleBuilding();
+	}
+	Work(DeltaTime);
+	Show();
+}

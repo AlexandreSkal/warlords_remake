@@ -153,7 +153,7 @@ def stock():
         q = Quads(); c = np.array((x, -7.4, 0))
         for y in (-.75, .75): q.box(c + (-.5, y, .22), c + (.5, y, .22), .44, .08)
         for d in (-.48, .48): q.box(c + (d, -.75, .22), c + (d, .75, .22), .44, .08, row=3)
-        q.add([c + (-.45, -.72, .34), c + (.45, -.72, .34), c + (.45, .72, .34), c + (-.45, .72, .34)], [shape.at("mortar", x, y) for x, y in ((.05, .05), (.95, .05), (.95, .95), (.05, .95))])
+        q.add([c + (-.45, -.72, .34), c + (.45, -.72, .34), c + (.45, .72, .34), c + (-.45, .72, .34)], [shape.at("mortar", x, y) for x, y in ((.05, .05), (.95, .05), (.95, .95), (.05, .95))], tone=.5)
         out.append(Piece(q, .05, .86))
     for x, y, turn in BENCHES:  # stone dressed on a block of oak
         q = Quads(); d = np.array((math.sin(turn), -math.cos(turn), 0)) * .24; c = np.array((x, y, 0))

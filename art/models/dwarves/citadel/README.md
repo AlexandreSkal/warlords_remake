@@ -57,3 +57,7 @@ python3 verify.py
   timber, stir mortar and tread the crane wheel. When the Smith has his own
   model, `smiths.py` should load it instead of dressing the Runner.
 - `shape.finished(1)` and `finished(2)` are the versions for farther away.
+
+`blender -b --python-exit-code 1 --python faces.py` checks that every face the
+game camera can see looks outwards. The game version is in `unreal/NOTES.md`,
+"Buildings".
