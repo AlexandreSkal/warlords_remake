@@ -227,5 +227,12 @@
       ],
       "title": "Vidente da Brasa"
     }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T03:47:55.720Z",
+      "by": "owner",
+      "concept": null
+    }
   }
 }
