@@ -23,6 +23,7 @@ from mathutils import Matrix, Quaternion, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../../../pipeline/tools'))
+from captured import Mocap, curve, plant
 from humanoid_rig import BONES
 
 FPS, FOOT_OUT, ANKLE = 24, 7, .095
@@ -30,46 +31,17 @@ REST = dict(pelvis=(0, 0, -.012), hips=(0, 0, 0), chest=(0, 7, 0), head=(0, 2), 
             lu=(.18, .52, -.83), lf=(.90, -.42, .10), lt=(.10, 0, 1), ru=(-.02, -.50, -.86), rf=(.62, -.34, -.70), rw=(.62, -.34, -.70), rh=(.80, -.10, .55), flick=(0,))
 
 
-def curve(xs, ys, x):
-    """Cubic through the keys without overshoot (Fritsch-Carlson)."""
-    xs, ys = np.asarray(xs, float), np.asarray(ys, float); h = np.diff(xs); d = np.diff(ys) / h; m = np.zeros(len(xs))
-    for i in range(1, len(xs) - 1):
-        if d[i - 1] * d[i] > 0: w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]; m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
-    i = int(np.clip(np.searchsorted(xs, x) - 1, 0, len(xs) - 2)); t = np.clip((x - xs[i]) / h[i], 0, 1)
-    return float((1 + 2 * t) * (1 - t) ** 2 * ys[i] + t * (1 - t) ** 2 * h[i] * m[i] + t * t * (3 - 2 * t) * ys[i + 1] + t * t * (t - 1) * h[i] * m[i + 1])
-
-
 def heel(forward, left, pitch):
     """Ankle of a planted foot whose heel lifts: the ball of the foot stays where it is."""
     a = math.radians(pitch); return forward + .117 - (.117 * math.cos(a) - .067 * math.sin(a)), left, ANKLE - .067 + .117 * math.sin(a) + .067 * math.cos(a), pitch
 
 
-class Mocap:
-    """Captured motion (art/pipeline/tools/mocap.py) on this body: turns as they are, travel scaled by the leg."""
-    def __init__(self, *files, mix=0, frames=None, reach=1, sway=1, lift=1, times=None, home=None):
-        self.d = [json.load(open(os.path.join(HERE, '../../../../pipeline/mocap', f + '.json'))) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home = times, home
-        self.loop, self.n = d['loop'], len(d['turns']); self.frames = frames or self.n; self.stride = d.get('stride', 0) * LEG * reach
-
-    def __call__(self, f):
-        """Turns by bone name, and travel (metres) of pelvis, foot_l and foot_r at frame f of the clip."""
-        x = curve(*zip(*self.times), f) if self.times else (f - 1) / self.frames * self.n; i = int(x); w = x - i; i, j = (i % self.n, (i + 1) % self.n) if self.loop else (min(i, self.n - 1), min(i + 1, self.n - 1)); turns, move = {}, {}
-        for k, b in enumerate(self.d[0]['bones']):
-            q = [Quaternion(d['turns'][i][k * 4:k * 4 + 4]).slerp(Quaternion(d['turns'][j][k * 4:k * 4 + 4]), w) for d in self.d]
-            turns[b] = q[0].slerp(q[1], self.mix) if len(q) > 1 and not b.startswith(('pelvis', 'thigh', 'calf', 'foot', 'ball')) else q[0]
-        for k in ('pelvis', 'foot_l', 'foot_r'):
-            v = Vector(self.d[0][k][i]).lerp(Vector(self.d[0][k][j]), w) * LEG; v.y *= self.reach; v.x *= self.sway if k == 'pelvis' else 1; v.z *= 1 if k == 'pelvis' else self.lift; move[k] = v
-        if self.home:                                                            # shifted until he is up, so that he rises where he fell
-            a, b, by = self.home; t = min(max((f - a) / (b - a), 0), 1); by *= 1 - t * t * (3 - 2 * t)
-            for v in move.values(): v.y += by
-        return turns, move
-
-
 LEG = .532                                                                       # hip to ankle of this body, straight
-WALK = Mocap('heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.5, lift=1.7)
-JOG = Mocap('angry-run', 'swing-shoulders-run', mix=.5, frames=15, reach=1.085, sway=1.3, lift=1.1)
-FALL = Mocap('fall-back')
-THROW = Mocap('overhand-throw', times=[(1, 0), (6, 3), (11, 5.6), (13.5, 7), (19, 10), (21, 11.5), (25, 17), (31, 24), (38, 32)])   # (frame, captured frame): a slow wind-up, a fast blow
-RISE = Mocap('lying-to-standing', times=[(1, 0), (14, 9), (24, 17), (34, 26), (46, 36)], home=(4, 22, .31 / .8288 * LEG))
+WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.5, lift=1.7)
+JOG = Mocap(LEG, 'angry-run', 'swing-shoulders-run', mix=.5, frames=15, reach=1.085, sway=1.3, lift=1.1)
+FALL = Mocap(LEG, 'fall-back')
+THROW = Mocap(LEG, 'overhand-throw', times=[(1, 0), (6, 3), (11, 5.6), (13.5, 7), (19, 10), (21, 11.5), (25, 17), (31, 24), (38, 32)])   # (frame, captured frame): a slow wind-up, a fast blow
+RISE = Mocap(LEG, 'lying-to-standing', times=[(1, 0), (14, 9), (24, 17), (34, 26), (46, 36)], home=(4, 22, .31 / .8288 * LEG))
 
 
 DOWN = dict(lu=(-.22, .94, -.26), lf=(-.26, .96, -.10), lt=(-.96, -.26, 0), ru=(-.32, -.88, -.36), rf=(-.48, -.84, -.24), rh=(-.84, .50, -.10))      # on his back, gear flat on the ground
@@ -240,20 +212,11 @@ def main():
             m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co.reshape(-1, 3)
 
         if source:                                                               # soles on the ground: down when that foot carries him, never below
-            low, feet, planted = {}, {}, set()
+            low, feet = {}, {}
             for f in range(1, last + 1):
                 solve(f); bpy.context.scene.frame_set(f); co = body()
                 for s in ('_l', '_r'): feet[f, s] = co[sole[s]]; low[f, s] = co[sole[s], 2].min()
-            for (f, s), z in low.items():
-                i, j = (f, f + 1) if f < last else (1, 2); v = feet[f, s][:, 2].argmin(); step = feet[j, s][v, 1] - feet[i, s][v, 1]          # of the point that touches
-                down = clip['loop'] and abs(step - source.stride / (last - 1)) < clip.get('grip', .35) * source.stride / (last - 1)
-                if down: planted.add((f, s))
-                soles[f, s] = -z if down else max((.008 if clip['loop'] else 0) - z, 0)
-            if clip['loop']:
-                for s in ('_l', '_r'):
-                    v = [soles[f, s] for f in range(1, last)]
-                    for i in range(last - 1): soles[i + 1, s] = v[i] if (i + 1, s) in planted else max(v[i] if v[i] > 0 else -low[i + 1, s], .25 * v[i - 1] + .5 * v[i] + .25 * v[(i + 1) % (last - 1)])
-                    soles[last, s] = soles[1, s]
+            soles.update(plant(low, feet, last, clip['loop'], source.stride, clip.get('grip', .35)))
         for f in range(1, last + 1):
             solve(f)
             if 'settle' not in clip and 'settled' not in clip: continue

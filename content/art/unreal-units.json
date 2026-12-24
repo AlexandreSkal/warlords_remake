@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-24T02:44:28Z",
+  "audited": "2026-12-24T03:00:55Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit",
@@ -21,11 +21,11 @@
       "gaits": [
         {
           "clip": "Walk",
-          "speed": 77
+          "speed": 80
         },
         {
           "clip": "Jog",
-          "speed": 197
+          "speed": 208
         }
       ],
       "movingClips": []
@@ -48,7 +48,11 @@
       "gaits": [
         {
           "clip": "Run",
-          "speed": 237
+          "speed": 244
+        },
+        {
+          "clip": "Sprint",
+          "speed": 411
         }
       ],
       "movingClips": []

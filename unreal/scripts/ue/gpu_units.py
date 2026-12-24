@@ -48,12 +48,13 @@ def prepare(path):
 
 
 def ground_speed(clip, mesh):
-    """How fast the ground passes under the foot that stands on it, in cm/s."""
+    """How fast the ground passes under the foot that stands on it, in cm/s:
+    at the ball of the foot, because the ankle turns over it in a run."""
     options = unreal.AnimPoseEvaluationOptions()
     options.set_editor_property("optional_skeletal_mesh", mesh)
     options.set_editor_property("extract_root_motion", False)
     length, steps = clip.get_play_length(), 60
-    feet = {"foot_l": [], "foot_r": []}
+    feet = {"ball_l": [], "ball_r": []}
     for i in range(steps):
         pose = unreal.AnimPoseExtensions.get_anim_pose_at_time(clip, length * i / steps, options)
         root = unreal.AnimPoseExtensions.get_bone_pose(pose, "root", unreal.AnimPoseSpaces.WORLD).translation
@@ -63,8 +64,8 @@ def ground_speed(clip, mesh):
     for at in feet.values():
         low = min(p.z for p in at)
         for a, b in zip(at, at[1:]):
-            if max(a.z, b.z) < low + 1.5:  # flat on the ground
-                speeds.append((b - a).length() * steps / length)
+            if max(a.z, b.z) < low + 1:  # on the ground
+                speeds.append((b - a).length2d() * steps / length)
     speeds.sort()
     return speeds[len(speeds) // 2]
 

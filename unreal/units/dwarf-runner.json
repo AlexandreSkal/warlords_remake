@@ -2,15 +2,16 @@
   "name": "DwarfRunner",
   "folder": "/Game/Warlords/DwarfRunner",
   "blend": "dwarves/dwarf-runner",
-  "clips": ["Run", "Idle", "Attack", "IdleStretch", "Death", "GetUp"],
+  "clips": ["Run", "Sprint", "Idle", "Attack", "IdleStretch", "Death", "GetUp"],
   "idle": "Idle",
   "move": "Run",
+  "move_fast": "Sprint",
   "attack": "Attack",
   "idle_extra": "IdleStretch",
   "death": "Death",
   "get_up": "GetUp",
   "speed": 400,
-  "speedNote": "Balance speed 8 is twice the Dwarf Infantry (4), which walks at 200 cm/s.",
+  "speedNote": "Balance speed 8, 50 cm/s a point. Sprint covers 400 cm/s and Run 230, for when he is slowed.",
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.20, 0.45], [0.10, 0.18], [0.05, 0.07]]
 }

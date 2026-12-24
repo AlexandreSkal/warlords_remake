@@ -958,7 +958,7 @@
     },
     "animation/walk": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1012,6 +1012,51 @@
             "result": "pass",
             "reason": "animation/verify.py passes; compared with the WBC2 frames by the author only"
           },
+          "sources": [
+            "rig/body@v002"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T03:01:28.469Z",
+          "author": "claude",
+          "note": "The slower of his two runs, from motion capture; for when he is slowed, about 240 cm/s",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 229845,
+              "sha256": "84ff8ba6134455863e64ea658dd1371e2c6172f8ea0b0a0129d2a5686153f011"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 471297,
+              "sha256": "8874c64917a3f2264191423bafb4315e6ea63c098120e769c9fa73bfebe1ab66"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1238900,
+              "sha256": "8da210626129dd95212ceedf540e5f97708d163fbde9e93358487ba0be0d4957"
+            },
+            {
+              "name": "A_DwarfRunner_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 183196,
+              "sha256": "3b2af0f76685d8c8440418dda0105ff93b01fc596e5252286eb8767e2e37284a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py"
+          },
+          "verdict": null,
           "sources": [
             "rig/body@v002"
           ]
@@ -1308,6 +1353,58 @@
             "result": "pass",
             "reason": "animation/verify.py passes; seen in the game by the author only"
           },
+          "sources": [
+            "rig/body@v002"
+          ]
+        }
+      ]
+    },
+    "animation/sprint": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:01:28.808Z",
+          "author": "claude",
+          "note": "His fast run, from a free animation: 400 cm/s, his balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Sprint-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 261569,
+              "sha256": "11c264a848df8b0eec056661c21afe65fbaaa437f3560876df87ea00573cb2c9"
+            },
+            {
+              "name": "Sprint.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 546607,
+              "sha256": "73ee8a8296bc5af5595f8e5312cc500200b696a19966399bd152905781162ba1"
+            },
+            {
+              "name": "Sprint.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1240044,
+              "sha256": "d6cc8c2fc9aa6f6116b2c0aa2e6876d26521c88d5959f497d4ceb3f70c68425e"
+            },
+            {
+              "name": "A_DwarfRunner_Sprint.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195724,
+              "sha256": "2344894fffbf78e00d1f8aef16ba296d82e70b90c2b9f4b43699de67c9c635f0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py"
+          },
+          "verdict": null,
           "sources": [
             "rig/body@v002"
           ]

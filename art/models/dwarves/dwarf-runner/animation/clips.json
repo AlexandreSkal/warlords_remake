@@ -2,22 +2,31 @@
  "Run": {
   "frames": [
    1,
-   17
+   15
   ],
   "fps": 24,
   "loop": true,
-  "wbc2": "w",
-  "strideMetres": 1.6,
-  "wbc2Frames": [
+  "wbc2": "own",
+  "strideMetres": 1.336,
+  "motion": [
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, Angry_FR",
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, SwingShoulders_FR"
+  ],
+  "wbc2Frames": []
+ },
+ "Sprint": {
+  "frames": [
    1,
-   3,
-   5,
-   7,
-   9,
-   11,
-   13,
-   15
-  ]
+   21
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "own",
+  "strideMetres": 3.332,
+  "motion": [
+   "Universal Animation Library, Quaternius, CC0 1.0, https://quaternius.com/packs/universalanimationlibrary.html, Jog_Fwd_Loop"
+  ],
+  "wbc2Frames": []
  },
  "Idle": {
   "frames": [
