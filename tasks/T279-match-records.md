@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T279-match-records
 depends_on: [T257]
 area: [gameplay, hub]
-scope: [unreal/WarlordsSpike/Source/WarlordsSpike/Game/Record/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarMatch.*, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarSide.*, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarGameMode.cpp, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarPlayerController.cpp, unreal/scripts/play_matches.sh, hub/**]
+scope: [unreal/WarlordsSpike/Source/WarlordsSpike/Game/Record/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Battle/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarBody.cpp, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarMatch.*, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarSide.*, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarGameMode.*, unreal/WarlordsSpike/Source/WarlordsSpike/Game/WarPlayerController.cpp, unreal/scripts/play_matches.sh, unreal/scripts/play_battle.sh, unreal/scripts/ue/build_field_map.py, hub/**]
 validation: [unit, e2e]
 critics: [critic-gameplay, critic-ui]
 max_attempts: 2
@@ -34,8 +34,11 @@ looks wrong in each (owner, 2026-12-24).
 5. The Hub lists the matches, shows one with charts, sums up a batch, and lists
    findings by fixed rules. An agent reads the same from the command line.
 
-Not here: the arena and big battles (T277), a better computer (T274),
-personalities of the computer.
+6. Big battles: a flat map where 2 to 8 armies of any size fight, e.g. 500
+   against 500, to watch or without a window (owner, 2026-12-24).
+
+Not here: the arena of small fights for balance (T277), a better computer
+(T274), personalities of the computer.
 
 ## Acceptance checks
 

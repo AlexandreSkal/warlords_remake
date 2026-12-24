@@ -67,6 +67,16 @@ test('marks of the player are listed, with their picture', () => {
   assert.deepEqual([finding.id, finding.level, finding.t, finding.picture], ['mark', 'look', 61, 'a-1.png']);
 });
 
+test('a few units of one type that do most of the killing are an oddity', () => {
+  const army = (killed, made = 24) => [side(1, { units: { catapult: { made, killed }, 'dwarf-infantry': { made: 500, killed: 200 } } }), side(2)];
+  const [finding] = findings(match({ sides: army(700), kind: 'battle' }));
+  assert.deepEqual([finding.id, finding.level], ['one-unit', 'odd']);
+  assert.match(finding.text, /catapult.*78%.*5%/);
+  assert.deepEqual(ids(match({ sides: army(150) })), []);
+  assert.deepEqual(ids(match({ sides: army(700, 600) })), [], 'many of them may well do most of it');
+  assert.deepEqual(ids(match({ sides: [side(1, { units: { catapult: { made: 1, killed: 9 }, 'dwarf-infantry': { made: 50, killed: 1 } } }), side(2)] })), [], 'too few deaths to tell');
+});
+
 test('chance of a split at least this uneven', () => {
   assert.equal(chance(5, 10), 1);
   assert.ok(Math.abs(chance(9, 10) - 22 / 1024) < 1e-9);

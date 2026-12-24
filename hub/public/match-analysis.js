@@ -14,6 +14,7 @@ const rules = {
   slowFrame: 33, slowShare: 0.1,
   research: 15 * minutes,
   uneven: 0.05,
+  oneUnitKills: 50, oneUnitShare: 0.5, oneUnitTimes: 4,
 };
 
 export const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
@@ -37,6 +38,18 @@ function longest(samples, test) {
 
 const ofSide = (sample, number) => sample.sides.find(entry => entry.side === number);
 const lasts = (stretch, seconds) => stretch && stretch.to - stretch.from >= seconds;
+
+/** What each type of unit did, over all these sides. */
+function tallies(sides) {
+  const units = {};
+  for (const side of sides) {
+    for (const [type, tally] of Object.entries(side.units ?? {})) {
+      const total = units[type] ??= { made: 0, lost: 0, killed: 0, dealt: 0, taken: 0 };
+      for (const key of Object.keys(total)) total[key] += tally[key] ?? 0;
+    }
+  }
+  return units;
+}
 
 export function findings(record) {
   const found = [];
@@ -82,6 +95,15 @@ export function findings(record) {
     }
   }
 
+  const types = Object.entries(tallies(sides));
+  const [made, killed] = ['made', 'killed'].map(key => types.reduce((sum, [, tally]) => sum + tally[key], 0));
+  for (const [type, tally] of types) {
+    const [ofKills, ofArmy] = [tally.killed / killed, tally.made / made];
+    if (killed >= rules.oneUnitKills && ofKills >= rules.oneUnitShare && ofKills >= ofArmy * rules.oneUnitTimes) {
+      add('odd', 'one-unit', type + ' made ' + Math.round(ofKills * 100) + '% of the kills with ' + Math.round(ofArmy * 100) + '% of the units.');
+    }
+  }
+
   const dead = sample => sample.sides.reduce((sum, entry) => sum + entry.lost, 0);
   const changes = samples.map((sample, index) => ({ t: sample.t, same: index > 0 && dead(sample) === dead(samples[index - 1]) }));
   const quiet = longest(changes.filter(({ t }) => t >= rules.quiet), ({ same }) => same);
@@ -123,15 +145,7 @@ export function sumUp(matches) {
   const wins = {};
   for (const { winner } of ended) wins[winner] = (wins[winner] ?? 0) + 1;
   const times = ended.map(({ seconds }) => seconds).sort((a, b) => a - b);
-  const units = {};
-  for (const { sides } of matches) {
-    for (const side of sides) {
-      for (const [type, tally] of Object.entries(side.units)) {
-        const total = units[type] ??= { made: 0, lost: 0, killed: 0, dealt: 0, taken: 0 };
-        for (const key of Object.keys(total)) total[key] += tally[key] ?? 0;
-      }
-    }
-  }
+  const units = tallies(matches.flatMap(({ sides }) => sides));
   const kinds = new Map();
   for (const match of matches) {
     const seen = new Set();
