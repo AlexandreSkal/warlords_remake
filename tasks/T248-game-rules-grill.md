@@ -75,6 +75,46 @@ Round 1 (owner, 2026-12-24):
 12. Scenery stays after War for Westeros; the dark tone is for creatures and
     daemons. Document 07 may still change this.
 
+Round 2 (owner, 2026-12-24). Answered: 19, 23, 24; the others were recommended
+and not objected to, so they stand until the owner says otherwise.
+
+13. Online play comes later. Start with one player against the AI, but every
+    order goes through the server side of Unreal's own network model. Measure
+    the traffic of hundreds of units early.
+14. Rules in Unreal C++ with automated tests, Blueprint only for looks, values
+    in `content/`, edited in the Hub.
+15. First playable: Dwarves against Dwarves on one map: convert mines, staff
+    them, build Citadel and Armory, train, fight, beat a simple AI.
+16. A side starts with a Hero, one Dwarven Smith and 300 of each resource,
+    without a base. The Hero uses the Dwarf Lord's model for now.
+17. Times are the real WBC2 seconds, with one general speed setting.
+18. Heroes, generals (Dwarf Lord) and the Citadel convert; one order takes every
+    mine in the radius. The Citadel is slower and reaches farther.
+19. Taking damage stops a conversion. The Hero's Conversion skill makes it
+    faster. Every converter has its own progress: whoever reaches 100% takes the
+    mine, and a rival still converting takes it from them on reaching 100%, so
+    the last to finish holds it.
+20. A razed mine pays 75, 150 or 300 by level, loses twice that from its stock and
+    comes back neutral after 4 minutes, same level. A side may raze its own.
+21. There is an army limit, by the WBC2 formula with larger numbers, aiming at
+    100 a player. Workers inside a mine do not count.
+22. Stored resources are capped: 1000 and 500 more per base level.
+23. A dead Hero does not come back in that match.
+24. Victory follows WBC2's own rule (T250 finds it).
+
+## Scope change
+
+Owner, 2026-12-24: take WBC2 apart mechanic by mechanic (play it if needed),
+build each one in Unreal, and reach a playable match of Dwarves against Dwarves
+with light stand-in models for missing bases. Parallel agents. A WBC2 rule that
+differs from a decision above goes back to the owner as a question. The Hub gets
+a canvas of all mechanics by segment, showing which are WBC2's, changed, our
+own or unused.
+
+- T250: study WBC2 by segment into `content/mechanics-map/`.
+- T251: the canvas in the Hub.
+- T252: the base of the game in Unreal; the mechanics follow, one task each.
+
 ## Implementer report
 
 ## Review
