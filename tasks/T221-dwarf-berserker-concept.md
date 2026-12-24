@@ -1,7 +1,7 @@
 ---
 id: T221
 title: Dwarf Berserker final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T221-dwarf-berserker-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at concept/character v002 (VA02) of the Dwarf Berserker in the Hub; approve it or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ picture.
       `concept/option-a@v001`.
 - [x] Same body height in the picture as the Dwarf Lord; the spike rises above.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character` v002; then mark step `concept`.
+- [x] Owner approves `concept/character` v002; then mark step `concept`.
 
 ## Implementer report
 
