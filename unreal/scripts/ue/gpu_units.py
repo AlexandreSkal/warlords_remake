@@ -2,10 +2,10 @@
 unit whose Blueprint carries an RTSUnitClips component.
 
 For each unit below: builds its meshes for instancing, lets their materials be
-used that way, and adds RTSUnitClips with the idle and moving clips. The speed
+used that way, and adds RTSUnitClips with its clips. The speed
 of the moving clip is measured from its feet, so they do not slide. Run
 through headless.sh; safe to run again, also after a model was replaced.
-Units made by import_light_unit.py come from unreal/units/*.json."""
+The units are those of unreal/units/*.json, made by import_light_unit.py."""
 import glob
 import json
 import os
@@ -13,20 +13,7 @@ import sys
 
 import unreal
 
-DWARF, SKELETON = "/Game/Warlords/DwarfInfantry", "/Game/Warlords/Skeleton2"
-UNITS = {
-    f"{DWARF}/BP_DwarfUnit": {
-        "meshes": [f"{DWARF}/SK_DwarfInfantry"] + [
-            f"{DWARF}/Gear/{g}/SK_DwarfInfantry_{g}" for g in ("helmet_t1", "helmet_t2", "axe_t1", "axe_t2", "shield_t1")],
-        "idle": f"{DWARF}/Anims/MM_Idle_Dwarf",
-        "move": f"{DWARF}/Anims/MF_Unarmed_Walk_Fwd_Dwarf",
-    },
-    f"{SKELETON}/BP_SkeletonUnit": {
-        "meshes": [f"{SKELETON}/Skeleton2_UE"],
-        "idle": f"{SKELETON}/Anims/MM_Idle_Skel2",
-        "move": f"{SKELETON}/Anims/MF_Unarmed_Jog_Fwd_Skel2",
-    },
-}
+UNITS = {}
 eal = unreal.EditorAssetLibrary
 for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..", "..", "units", "*.json"))):
     u = json.load(open(file))
@@ -35,6 +22,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "meshes": [f"{u['folder']}/SK_{u['name']}"],
             "idle": f"{u['folder']}/A_{u['name']}_{u['idle']}",
             "move": f"{u['folder']}/A_{u['name']}_{u['move']}",
+            "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "death", "get_up") if k in u},
         }
 materials = unreal.MaterialEditingLibrary
 USAGE = unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH
@@ -99,6 +87,8 @@ def add_clips(path, spec):
     clips.set_editor_property("idle", eal.load_asset(spec["idle"]))
     clips.set_editor_property("move", move)
     clips.set_editor_property("move_speed", speed)
+    for name, clip in spec["others"].items():
+        clips.set_editor_property(name, eal.load_asset(clip))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     print(f"{bp.get_name()}: {move.get_name()} covers {speed:.0f} cm/s")

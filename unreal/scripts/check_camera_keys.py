@@ -77,7 +77,7 @@ try:
         check("W", far > 50 and abs(turned(s["yaw"], way)) < 5, f"moved {far:.0f} cm towards {way:.0f}, camera {s['yaw']:.0f}")
         s = press(turn)
     check("Backspace", abs(turned(135, s["yaw"])) < 1, f"yaw {s['yaw']:.0f}")
-    for key, preset, pitch in (("One", 0, -32), ("Two", 1, -38)):
+    for key, preset, pitch in (("Nine", 0, -32), ("Zero", 1, -38)):
         s = press(key)
         check(key, s["preset"] == preset and abs(s["pitch"] - pitch) < 0.5, f"preset {s['preset']} pitch {s['pitch']:.0f}")
     before, s = s, press("Q", 0.3)

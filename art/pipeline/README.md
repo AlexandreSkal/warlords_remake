@@ -338,9 +338,8 @@ Gear tiers in Unreal (T134): Blender socket empties do not export. Export
 each gear piece as its own skeletal mesh on the unit's skeleton, every
 vertex weighted 1.0 to its socket's bone, placed where the socket puts it
 in the rest pose; in Unreal it follows the body with Set Leader Pose and a
-tier swap changes the component's mesh. Exporter and checks:
-`unreal/scripts/blender/export_dwarf_infantry.py`,
-`unreal/scripts/test_export_dwarf.sh`.
+tier swap changes the component's mesh. Only heroes may still do this; the
+scripts left with the old Dwarf Infantry (T180).
 
 - Body: skeletal mesh, one skeleton asset per body type; IK Rig + IK
   Retargeter set up by hand (automatic retarget fails often with

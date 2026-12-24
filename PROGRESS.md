@@ -16,6 +16,7 @@ a task or milestone finishes. Newest entries first.
 - T146 complete (2026-12-23), approved by the owner and merged: L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
 - T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
 - T168 in review (2026-12-23). Dwarf Infantry tier 1 joined and rigged: model/assembled v005 and rig/body v006, one mesh, one texture set, 5,784 triangles; second round fixed eyes, hat, holes and elbow after the owner's review. The shared humanoid skeleton (23 bones, no fingers) is art/pipeline/skeletons/humanoid.json with art/pipeline/tools/humanoid_rig.py. Sizes are provisional: 1.40 m, axe 0.50, shield 0.62 of it. Next: owner approves, then step 8, animation (the left arm needs new keys).
+- T180 in review (2026-12-23). The old Dwarf Infantry and the Skeletons are out of Unreal; only units inside the standard enter the game. Test keys in Play: 1 attacks, 2 dies and gets up after two seconds; units stretch now and then; camera presets are on 9 and 0. New clip animation/get-up v001. Next: the owner tests the Runner.
 - T177 in review (2026-12-23). Dwarf Runner in Unreal, the first unit inside the unit standard: 5,477 triangles near, 382 far, drawn on the GPU (unreal/units/, import_light_unit.py). The audit and the Hub now also check the GPU drawing. Next: owner approves model/assembled v002 after seeing it in the game (step 10).
 - T172 complete (2026-12-23), approved by the owner. Dwarf Runner animated after WBC2 (ADSX): run, attack, idle, idle-stretch, death v001, rig/body v002 with closed fists.
 - T169 complete (2026-12-23), approved by the owner. Dwarf Runner joined and rigged: model/assembled and rig/body v001, 23 shared bones of T168.
@@ -123,6 +124,7 @@ a task or milestone finishes. Newest entries first.
 | T169 | Dwarf Runner joined, one texture, shared skeleton. |
 | T172 | Dwarf Runner clips after WBC2: run, attack, idle, stretch, death. |
 | T177 | Dwarf Runner in Unreal; importer for light units; audit checks GPU drawing. |
+| T180 | Test keys for unit animations; old Dwarf Infantry and Skeletons removed from Unreal. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |

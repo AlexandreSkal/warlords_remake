@@ -15,9 +15,8 @@ NATURE = "/Game/Warlords/Nature/Meshes"
 HOME = 135.0
 BUILDINGS = [("Castle", (1, 21.5), 180, 0.5), ("House1", (-21.5, 11.5), 25, 0.7), ("House3", (23.5, 12.5), -35, 0.7),
              ("House2", (-17.5, -6.5), 70, 0.7), ("House4", (20, -4), -60, 0.7)]
-ARMIES = [("/Game/Warlords/DwarfInfantry/BP_DwarfUnit", (-6.5, -4.5), 0),
-          ("/Game/Warlords/Skeleton2/BP_SkeletonUnit", (6.5, -4.5), 180),
-          ("/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit", (0, -12.5), 90)]
+# Only units inside content/art/unit-standard.json (owner, 2026-12-23).
+ARMIES = [("/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit", (0, -4.5), 90)]
 
 eal = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

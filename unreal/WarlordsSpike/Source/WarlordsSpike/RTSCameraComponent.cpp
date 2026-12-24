@@ -68,7 +68,7 @@ void URTSCameraComponent::PrepareUnits()
 	SpawnHandle = GetWorld()->AddOnActorSpawnedHandler(FOnActorSpawned::FDelegate::CreateLambda(Prepare));
 }
 
-void URTSCameraComponent::ShowSelection(const APlayerController& Player, const FVector& Focus)
+TArray<AActor*> URTSCameraComponent::SelectedUnits(const APlayerController& Player)
 {
 	// The Strategy sample's controller keeps the selection in a Blueprint array.
 	const FArrayProperty* Property = FindFProperty<FArrayProperty>(Player.GetClass(), TEXT("Controlled Units"));
@@ -82,8 +82,13 @@ void URTSCameraComponent::ShowSelection(const APlayerController& Player, const F
 			Units.Add(Cast<AActor>(Item->GetObjectPropertyValue(Array.GetRawPtr(Index))));
 		}
 	}
+	return Units;
+}
+
+void URTSCameraComponent::ShowSelection(const APlayerController& Player, const FVector& Focus)
+{
 	// At 38 degrees the far corners of the view are just over one Width away.
-	SelectionRings->Show(Units, Focus, Width * 2.2f);
+	SelectionRings->Show(SelectedUnits(Player), Focus, Width * 2.2f);
 }
 
 void URTSCameraComponent::EndPlay(const EEndPlayReason::Type Reason)
@@ -168,8 +173,8 @@ void URTSCameraComponent::ReadKeys(APlayerController& Player)
 	if (Player.WasInputKeyJustPressed(EKeys::LeftBracket) || Player.WasInputKeyJustPressed(EKeys::NumPadFour)) { Turn(-1); }
 	if (Player.WasInputKeyJustPressed(EKeys::RightBracket) || Player.WasInputKeyJustPressed(EKeys::NumPadSix)) { Turn(1); }
 	if (Player.WasInputKeyJustPressed(EKeys::BackSpace)) { ResetTurn(); }
-	if (Player.WasInputKeyJustPressed(EKeys::One)) { SetPreset(0); }
-	if (Player.WasInputKeyJustPressed(EKeys::Two)) { SetPreset(1); }
+	if (Player.WasInputKeyJustPressed(EKeys::Nine)) { SetPreset(0); }
+	if (Player.WasInputKeyJustPressed(EKeys::Zero)) { SetPreset(1); }
 
 	FVector2D Mouse;
 	const bool bAlt = Player.IsInputKeyDown(EKeys::LeftAlt) && Player.GetMousePosition(Mouse.X, Mouse.Y);

@@ -5,7 +5,10 @@
 For units that followed the ten art steps. The unit brings its own clips, so
 it needs no Manny, no retargeted clips and no Anim Blueprint: RTSUnitRenderer
 plays its clips on the GPU. It has no physics asset either; its capsule is
-what orders and selection find. Safe to run again, also with a new model."""
+what orders and selection find. Safe to run again, also with a new model.
+
+A unit over the limits of content/art/unit-standard.json gets no Blueprint, so
+it cannot be placed in the game (owner, 2026-12-23)."""
 import json
 import os
 import sys
@@ -19,6 +22,7 @@ import matgraph  # noqa: E402
 
 path = sys.argv[1]
 SPEC = json.load(open(path if os.path.isabs(path) else os.path.join(UNREAL, path)))
+LIMITS = json.load(open(os.path.join(UNREAL, "..", "content", "art", "unit-standard.json")))["limits"]
 NAME, ROOT = SPEC["name"], SPEC["folder"]
 SRC = os.path.join(UNREAL, "WarlordsSpike", "SourceArt", NAME)
 MASTER = "/Game/Warlords/Units/M_LightUnit"
@@ -72,26 +76,37 @@ def material():
     return mi
 
 
-def import_mesh():
+def read_fbx(folder, **settings):
     task = unreal.AssetImportTask()
     ui = unreal.FbxImportUI()
-    for key, value in dict(import_mesh=True, import_as_skeletal=True, mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH,
-                           import_animations=True, import_materials=False, import_textures=False, create_physics_asset=False).items():
+    for key, value in dict(import_materials=False, import_textures=False, create_physics_asset=False, **settings).items():
         ui.set_editor_property(key, value)
-    for key, value in dict(filename=os.path.join(SRC, f"SK_{NAME}.fbx"), destination_path=ROOT, automated=True,
+    for key, value in dict(filename=os.path.join(SRC, f"SK_{NAME}.fbx"), destination_path=folder, automated=True,
                            replace_existing=True, save=True, options=ui).items():
         task.set_editor_property(key, value)
     tools.import_asset_tasks([task])
+
+
+def import_mesh():
+    kind = unreal.FBXImportType
+    read_fbx(ROOT, import_mesh=True, import_as_skeletal=True, mesh_type_to_import=kind.FBXIT_SKELETAL_MESH, import_animations=False)
     mesh = eal.load_asset(f"{ROOT}/SK_{NAME}")
     if not isinstance(mesh, unreal.SkeletalMesh):
         raise RuntimeError(f"no mesh; the folder has {eal.list_assets(ROOT)}")
-    for p in eal.list_assets(ROOT):
+    # Apart from the mesh: a second import of a mesh leaves its clips as they were.
+    new = f"{ROOT}/NewClips"
+    read_fbx(new, import_mesh=False, import_as_skeletal=True, mesh_type_to_import=kind.FBXIT_ANIMATION, import_animations=True,
+             skeleton=mesh.get_editor_property("skeleton"))
+    for p in eal.list_assets(new):
         a = eal.load_asset(p)
-        if isinstance(a, unreal.AnimSequence) and not a.get_name().startswith("A_"):
-            new = f"{ROOT}/A_{NAME}_{a.get_name().rsplit('_', 1)[-1]}"
-            if eal.does_asset_exist(new):
-                eal.delete_asset(new)
-            eal.rename_asset(a.get_path_name(), new)
+        if isinstance(a, unreal.AnimSequence):
+            to = f"{ROOT}/A_{NAME}_{a.get_name().rsplit('_', 1)[-1]}"
+            if eal.does_asset_exist(to):
+                eal.delete_asset(to)
+            if not eal.rename_asset(a.get_path_name(), to):
+                raise RuntimeError(f"could not store {to}")
+            print("read", to)
+    eal.delete_directory(new)
     physics = mesh.get_editor_property("physics_asset")
     if physics:
         mesh.set_editor_property("physics_asset", None)
@@ -133,6 +148,19 @@ def blueprint(mesh):
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
 
 
+def inside_standard(mesh):
+    lods = editor.list_lo_ds(mesh)
+    has = {"triangles": lods[0].num_triangles, "bones": len(unreal.AnimPoseExtensions.get_bone_names(
+               unreal.AnimPoseExtensions.get_anim_pose_at_time(clip(SPEC["idle"]), 0, unreal.AnimPoseEvaluationOptions()))),
+           "farVertices": editor.get_num_verts(mesh, lods[-1].index)}
+    over = [f"{key} {n}, the limit is {LIMITS[key]}" for key, n in has.items() if n > LIMITS[key]]
+    if len(lods) < LIMITS["versions"]:
+        over.append(f"{len(lods)} versions, it needs {LIMITS['versions']}")
+    if over:
+        raise RuntimeError(f"{NAME} stays out of the game: {'; '.join(over)}")
+    print(f"inside the standard: {has}")
+
+
 def build():
     mi = material()
     mesh = import_mesh()
@@ -162,6 +190,7 @@ def build():
         print(f"LOD{lod.index}: screen {lod.screen_size:.2f}, {lod.num_triangles} triangles, {editor.get_num_verts(mesh, lod.index)} vertices")
     for name in SPEC["clips"]:
         print(f"clip {name}: {clip(name).get_play_length():.3f} s")
+    inside_standard(mesh)
     yield from blueprint(mesh)
     print(f"{NAME} ready: {mesh.get_bounds().box_extent.z * 2:.0f} cm tall")
 

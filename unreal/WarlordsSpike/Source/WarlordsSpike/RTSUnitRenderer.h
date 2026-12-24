@@ -22,7 +22,7 @@ namespace RTSUnitAnimation
 		bool bLoop = true;
 	};
 
-	/** Action is a clip played once over everything else, such as an attack. */
+	/** Clips.Action first; then Action, a clip the unit's Blueprint plays once, such as an attack. */
 	WARLORDSSPIKE_API FPlay Choose(const URTSUnitClips& Clips, float Speed, bool bWasMoving, UAnimSequence* Action);
 }
 
@@ -80,11 +80,12 @@ private:
 		TArray<FPiece> Pieces; // the body first, then its gear
 		TWeakObjectPtr<UAnimSequence> Clip;
 		float Rate = 1.f;
+		float ToExtra = 0.f; // seconds of standing until IdleExtra; below zero while it plays
 	};
 
 	void Show(FUnit& Unit);
 	void Hide(FUnit& Unit);
-	void Animate(FUnit& Unit, float Blend);
+	void Animate(FUnit& Unit, float Blend, float DeltaTime);
 	void Move(FUnit& Unit);
 	FRTSUnitBatch* FindOrAddBatch(USkeletalMeshComponent& Own, UAnimSequence& First);
 

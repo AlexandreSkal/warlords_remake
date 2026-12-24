@@ -63,7 +63,7 @@ def click():
 
 
 def army():
-    names = os.environ.get("LOOK_UNITS", "DwarfInfantry/BP_DwarfUnit Skeleton2/BP_SkeletonUnit").split()
+    names = os.environ.get("LOOK_UNITS", "DwarfRunner/BP_DwarfRunnerUnit").split()
     kinds = [unreal.load_class(None, f"/Game/Warlords/{n}.{n.split('/')[1]}_C") for n in names]
     before = units() if os.environ.get("LOOK_UNITS") else []
     for i in range(ARMY):

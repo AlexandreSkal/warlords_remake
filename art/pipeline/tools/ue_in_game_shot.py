@@ -18,8 +18,8 @@ import unreal
 OUT = os.environ["SHOT_OUT"]
 RIGHT, UP, WIDTH = (float(value) for value in os.environ.get("SHOT_VIEW", "-7.5 -3.5 1300").split())
 FRAMES = int(os.environ.get("SHOT_FRAMES", "90"))
-UNIT = os.environ.get("SHOT_UNIT", "BP_DwarfUnit")
-CLIPS = os.environ.get("SHOT_CLIPS", "/Game/Warlords/DwarfInfantry/SK_DwarfInfantryDwarfRig_")
+UNIT = os.environ.get("SHOT_UNIT", "BP_DwarfRunnerUnit")
+CLIPS = os.environ.get("SHOT_CLIPS", "/Game/Warlords/DwarfRunner/A_DwarfRunner_")
 state = {"tick": 0, "film": 0, "ready": 0}
 
 

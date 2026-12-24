@@ -31,8 +31,7 @@ def command(text):
 
 def groups():
     old = units()
-    kinds = [unreal.load_class(None, path) for path in (
-        "/Game/Warlords/DwarfInfantry/BP_DwarfUnit.BP_DwarfUnit_C", "/Game/Warlords/Skeleton2/BP_SkeletonUnit.BP_SkeletonUnit_C")]
+    kinds = [unreal.load_class(None, "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit.BP_DwarfRunnerUnit_C")] * 2
     for i in range(2 * SIDE * ROWS):
         group, i = divmod(i, SIDE * ROWS)
         right = (group * 2 - 1) * (APART / 2 + i // SIDE * GAP)
