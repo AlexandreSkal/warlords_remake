@@ -603,6 +603,7 @@
         "rule": "Times are the real WBC2 seconds, with one general speed setting.",
         "decided": "T248, 17"
       },
+      "values": "mechanics/game-speed",
       "links": [
         "match/pause"
       ],

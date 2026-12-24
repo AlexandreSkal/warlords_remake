@@ -6,6 +6,7 @@ import { matchRoute } from '../router.js';
 const rootFor = {
   knowledge: '/guide', 'legacy-tasks': '/production/tasks', levels: '/world',
   models: '/production/assets', design: '/design/vision',
+  'mechanic-entry': '/game/mechanics', attribute: '/game/mechanics',
 };
 
 export async function initNavigation(pathname) {

@@ -5,7 +5,7 @@ Warlords does and how far Unreal is. The Hub draws it as a canvas (T251).
 Values live elsewhere: `content/mechanics/`, `content/balance/`. Point to them.
 
 Segments: `economy`, `match`, `construction`, `production`, `combat`, `control`
-(orders, movement), `terrain`, `vision`, `weather`, `heroes`, `magic`,
+(orders, movement), `terrain`, `vision`, `weather`, `attributes`, `heroes`, `magic`,
 `neutral` (temples, quests, creatures).
 
 ```json
@@ -38,6 +38,8 @@ Segments: `economy`, `match`, `construction`, `production`, `combat`, `control`
 }
 ```
 
+- `attributes` has one card for each file of `content/attributes/`, with the same id
+  (T261). Another segment links to it and does not repeat it.
 - `id`: kebab-case, unique in the segment. A link is `segment/id`.
 - `origin`: `wbc2`, `aoe2` or `own`. `wbc2` is left out when WBC2 has nothing like it.
 - `decision`: `same` (as in WBC2), `changed` (ours is derived from it), `own`

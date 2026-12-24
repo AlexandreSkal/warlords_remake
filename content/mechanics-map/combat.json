@@ -16,6 +16,7 @@
         "source": "0x52bc70, table 0x621348; measured in play: Speed 10, 16 blows in 17.6 s",
         "certainty": "confirmed"
       },
+      "values": "mechanics/attack-rate",
       "links": [
         "combat/reload-delay",
         "control/move-speed"
@@ -244,6 +245,7 @@
         "source": "0x532620, 0x533820, 0x5353f0",
         "certainty": "confirmed"
       },
+      "values": "mechanics/missile-flight",
       "links": [
         "combat/stray-shots"
       ],
@@ -284,6 +286,7 @@
         "source": "0x5367e0, 0x51d8a0, 0x523cf0, 0x431700; Help.cfg",
         "certainty": "confirmed"
       },
+      "values": "mechanics/missile-resistance",
       "links": [
         "combat/damage-to-buildings"
       ],
@@ -729,6 +732,26 @@
       }
     },
     {
+      "id": "health-bars",
+      "name": "Health bars",
+      "group": "Health",
+      "origin": "own",
+      "decision": "own",
+      "ours": {
+        "rule": "The bar of a unit is hidden at full hits, shows once it is hurt and hides again when it is whole.",
+        "decided": "owner, 2026-12-18"
+      },
+      "values": "mechanics/hp-bar-visibility",
+      "links": [
+        "attributes/hits"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": ""
+      }
+    },
+    {
       "id": "regeneration",
       "name": "Recovering hits",
       "group": "Health",
@@ -739,6 +762,7 @@
         "source": "0x512360, table 0x6198b0",
         "certainty": "confirmed"
       },
+      "values": "mechanics/regeneration",
       "links": [
         "weather/undead-night"
       ],

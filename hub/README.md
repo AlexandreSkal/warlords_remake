@@ -206,12 +206,11 @@ fails the save, the CLI and the folder report.
   (same race or listed in `races`, same id or WBC2 code) with links to
   attributes and mechanics, and add or remove rules. A new rule gets the
   mechanic's parameter defaults.
-- **Mechanics** groups the catalog by category under the Combat, Economy
-  and Progression overviews; `/mechanics/<id>` shows parameters, tables,
-  linked attributes and the units that use it. Guide articles declare
-  `sections: [/mechanics/<id>]` (old `/systems/` paths still match).
-- **Attributes** groups by kind; `/attributes/<id>` lists what it affects
-  and its mechanics.
+- `/mechanics/<id>` shows parameters, tables, linked attributes and the
+  units that use it; `/attributes/<id>` what it affects and its mechanics.
+  Both open from the values of a card on the Mechanics map; the old lists
+  (`/mechanics`, `/attributes`, `/systems`) lead there (T261). Guide articles
+  declare `sections: [/mechanics/<id>]` (old `/systems/` paths still match).
 
 The 144 sheets are seeded from WBC2 by
 `reverse-engineering/scripts/seed_balance.py`.
@@ -232,9 +231,10 @@ what WBC2 does, what Warlords does and how far Unreal is. The files are read on 
   full circle). Zoomed out it keeps the signs and enlarges the name.
 - The boxes on top count done, partial and none in Unreal and the open questions of a
   segment; pressing one goes to it. The chips count, explain the colours and filter.
-- A chosen card shows the WBC2 rule beside ours and lights its links; a link counts from
-  both ends. The address keeps card and filters:
-  `?at=economy/dry-mine&decision=open,changed&state=none&first&q=mine`.
+- A chosen card shows two boxes: **WBC2 reference** (how it works there) and **Warlords
+  (new)** (whether our game has it, whether Unreal does, and our rule when it differs).
+  It lights its links; a link counts from both ends. The address keeps card and filters:
+  `?at=economy/dry-mine&decision=open,changed&state=none&first&q=mine`; `?in=attributes` opens on a segment.
 - Drag, wheel, two fingers; Tab enters the cards, arrow keys walk them, Escape closes.
 - A broken file or mechanic is named above the canvas and the rest still shows.
 - `GET /api/mechanics-map` returns `{ segments, missing, problems }`. The checks are in

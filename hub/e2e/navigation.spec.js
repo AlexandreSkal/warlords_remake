@@ -6,7 +6,7 @@ test('the main menu opens every Hub section', async ({ page }) => {
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'Warlords Hub' })).toBeVisible();
 
-  for (const name of ['Races', 'Balance', 'Mechanics', 'Mechanics map', 'Attributes', 'UI', 'World', 'Tasks', 'Feedback inbox', 'Playtests', 'Assets', 'Design guide', 'Reference: WBC2', 'Reference: AoE2']) {
+  for (const name of ['Races', 'Balance', 'Mechanics map', 'UI', 'World', 'Tasks', 'Feedback inbox', 'Playtests', 'Assets', 'Design guide', 'Reference: WBC2', 'Reference: AoE2']) {
     const link = menu.getByRole('link', { name, exact: true });
     await link.click();
     await expect(main.getByRole('heading', { name, exact: true, level: 1 })).toBeVisible();
@@ -20,12 +20,12 @@ test('tree remembers collapsed branches and reveals the current route', async ({
   const game = nav.getByRole('button', {name:'Game', exact:true});
   const size = locator => locator.evaluate(node => parseFloat(getComputedStyle(node).fontSize));
   await expect(game).toBeVisible();
-  expect(await size(game)).toBeGreaterThan(await size(nav.getByRole('link', {name:'Mechanics', exact:true})));
+  expect(await size(game)).toBeGreaterThan(await size(nav.getByRole('link', {name:'Mechanics map', exact:true})));
   await expect(nav.getByText('3D Models')).toHaveCount(0);
   const studio = nav.locator('section[data-label="Studio"]');
   await expect(studio.getByRole('link', {name:'Mechanics'})).toHaveCount(0);
   const gameSection = nav.locator('section[data-label="Game"]');
-  for (const name of ['Races', 'Balance', 'Mechanics', 'Attributes']) {
+  for (const name of ['Races', 'Balance', 'Mechanics map']) {
     await expect(gameSection.getByRole('link', {name, exact:true})).toHaveCount(1);
   }
   expect(await size(nav.getByRole('button',{name:'Studio'}))).toBeGreaterThan(await size(nav.getByText('Tasks',{exact:false}).first()));

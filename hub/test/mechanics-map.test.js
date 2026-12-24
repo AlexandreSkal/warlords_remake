@@ -98,7 +98,7 @@ test('the file must be named after a known segment, and the whole folder is chec
   const report = await validateContentDirectory(root);
   assert.deepEqual(report.errors.sort((a, b) => a.path.localeCompare(b.path)), [
     { path: 'mechanics-map/combat.json#version', message: 'Unsupported version 2 of warlords-mechanics-map' },
-    { path: 'mechanics-map/cooking.json#segment', message: 'Use one of economy, match, construction, production, combat, control, terrain, vision, weather, heroes, magic, neutral' },
+    { path: 'mechanics-map/cooking.json#segment', message: 'Use one of economy, match, construction, production, combat, control, terrain, vision, weather, attributes, heroes, magic, neutral' },
     { path: 'mechanics-map/economy.json#segment', message: 'Must match the file name (economy)' },
     { path: 'mechanics-map/magic.json', message: 'Invalid JSON' },
     { path: 'mechanics-map/vision.json', message: 'Expected an object' },
@@ -120,7 +120,7 @@ test('the page data keeps what can be drawn and names every problem', async t =>
   assert.deepEqual(segments.map(({ id, name, mechanics }) => [id, name, mechanics.map(entry => entry.id)]),
     [['economy', 'Economy', ['mine-income', 'trade']]]);
   assert.deepEqual(segments[0].mechanics[0].links, ['match/x']);
-  assert.equal(missing.length, 9); // match and vision have a file, though a broken one
+  assert.equal(missing.length, 10); // match and vision have a file, though a broken one
   const messages = problems.map(({ path, message }) => path.split('#')[0] + ' ' + message);
   for (const expected of ['mechanics-map/match.json Invalid JSON', 'mechanics-map/vision.json Expected an object',
     'mechanics-map/economy.json Trade: Required when the decision is open']) assert.ok(messages.includes(expected), expected);
@@ -129,5 +129,5 @@ test('the page data keeps what can be drawn and names every problem', async t =>
 
 test('without a folder every segment is missing', async t => {
   const { segments, missing, problems } = await loadMechanicsMap(await contentRoot(t, {}));
-  assert.deepEqual([segments, missing.length, problems], [[], 12, []]);
+  assert.deepEqual([segments, missing.length, problems], [[], 13, []]);
 });

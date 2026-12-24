@@ -6,17 +6,17 @@ import { heading } from '../components/page.js';
 import { box, card, countStates, filterMap, layoutMap, linksOf, neighbour, refOf } from '../mechanics-map.js';
 
 const decisions = {
-  open: { sign: '?', label: 'Open question', none: 'Open: the owner must decide.' },
-  same: { sign: '=', label: 'Same as WBC2', none: 'As in WBC2.' },
-  changed: { sign: '≠', label: 'Changed' },
-  own: { sign: '★', label: 'Our own' },
-  later: { sign: '»', label: 'Later', none: 'Wanted, but not now.' },
-  unused: { sign: '✕', label: 'Not used', none: 'We do not want it.' },
+  open: { sign: '?', label: 'Open question', inGame: 'Not decided yet.' },
+  same: { sign: '=', label: 'Same as WBC2', inGame: 'Yes, the same as WBC2.' },
+  changed: { sign: '≠', label: 'Changed', inGame: 'Yes, with our own changes.' },
+  own: { sign: '★', label: 'Our own', inGame: 'Yes, our own rule.' },
+  later: { sign: '»', label: 'Later', inGame: 'Yes, but later.' },
+  unused: { sign: '✕', label: 'Not used', inGame: 'No, we do not want it.' },
 };
 const states = {
-  done: { label: 'In Unreal' },
-  partial: { label: 'Partly in Unreal' },
-  none: { label: 'Not in Unreal' },
+  done: { label: 'In Unreal', built: 'Yes.' },
+  partial: { label: 'Partly in Unreal', built: 'Partly.' },
+  none: { label: 'Not in Unreal', built: 'Not yet.' },
 };
 const origins = { wbc2: 'WBC2', aoe2: 'Age of Empires II', own: 'Ours' };
 const certainties = { confirmed: 'Confirmed in the program or its data', observed: 'Seen in play', manual: 'From the manual', guess: 'A guess' };
@@ -138,8 +138,10 @@ function setFilter(change) {
   fit();
 }
 
-function rule(title, text, notes) {
-  return el('section', { 'aria-label': title }, el('h3', {}, title), el('p', { class: 'map-rule' }, text),
+const answer = (question, text) => el('p', {}, el('strong', {}, question + ': '), text);
+
+function rule(title, text, notes, answers = []) {
+  return el('section', { 'aria-label': title }, el('h3', {}, title), answers, text ? el('p', { class: 'map-rule' }, text) : null,
     notes.filter(Boolean).map(note => el('p', { class: 'muted' }, note)));
 }
 
@@ -169,9 +171,9 @@ function drawDetails() {
     question ? el('section', { class: 'map-question', 'aria-label': 'Open question' }, el('h3', {}, 'Open question'), el('p', {}, question.text),
       question.recommendation ? el('p', {}, el('strong', {}, 'Recommended: '), question.recommendation) : null) : null,
     el('div', { class: 'map-rules' },
-      rule('WBC2', wbc2?.rule ?? 'WBC2 has nothing like it.', wbc2 ? [wbc2.source && 'Source: ' + wbc2.source, certainties[wbc2.certainty]] : []),
-      rule('Warlords', ours?.rule ?? decision.none ?? 'Not written.', [ours?.decided && 'Decided: ' + ours.decided])),
-    unreal.note ? el('p', {}, el('strong', {}, 'Unreal: '), unreal.note) : null,
+      rule('WBC2 reference', wbc2?.rule ?? 'WBC2 has nothing like it.', wbc2 ? [wbc2.source && 'Source: ' + wbc2.source, certainties[wbc2.certainty]] : []),
+      rule('Warlords (new)', ours?.rule, [ours?.decided && 'Decided: ' + ours.decided],
+        [answer('In our game', decision.inGame), answer('In Unreal', [states[unreal.state].built, unreal.note].filter(Boolean).join(' '))])),
     mechanic.values ? el('p', {}, el('strong', {}, 'Values: '), valuesLink(mechanic.values)) : null,
     near.length || lost.length ? el('div', { class: 'tree-relatives' }, el('strong', {}, 'Linked: '), near.map(other => {
       const { segment: theirs, mechanic: linked } = find(other);
@@ -292,5 +294,7 @@ export default async function render() {
   listen();
   fit();
   drawDetails();
+  const segment = new URLSearchParams(location.search).get('in');
   if (selected) board.centre(cardNode(selected), Math.max(board.camera.scale, 0.8));
+  else if (layout.boxes.some(entry => entry.id === segment)) showSegment(segment);
 }
