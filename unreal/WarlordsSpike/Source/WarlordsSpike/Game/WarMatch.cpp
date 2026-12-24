@@ -47,8 +47,13 @@ AWarSide* UWarMatch::AddSide(int32 Number)
 	}
 	AWarSide* Made = GetWorld()->SpawnActor<AWarSide>();
 	Made->Number = Number;
-	AllSides.Add(Made);
+	Join(*Made);
 	return Made;
+}
+
+void UWarMatch::Join(AWarSide& Side)
+{
+	AllSides.AddUnique(&Side);
 }
 
 AWarSide* UWarMatch::Side(int32 Number) const

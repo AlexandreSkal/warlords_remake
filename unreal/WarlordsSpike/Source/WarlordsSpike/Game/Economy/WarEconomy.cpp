@@ -384,19 +384,7 @@ bool UWarEconomy::Advance(UWarBody& Converter, float Seconds)
 	// Looks again: also what a rival has just taken, so the last to finish holds it.
 	for (UWarBody* Taken : InReach(Converter))
 	{
-		if (UWarBuilding* Building = Cast<UWarBuilding>(Taken))
-		{
-			if (AWarSide* Side = Match->Side(Converter.GetSide()))
-			{
-				for (const FWarWork& Work : Building->Queue)
-				{
-					Side->Refund(Work.Paid);
-				}
-			}
-			Building->Queue.Reset();
-			Building->bHasRally = false;
-		}
-		Taken->SetSide(Converter.GetSide());
+		Taken->SetSide(Converter.GetSide()); // UWarBuildings pays its queue back to the new owner
 	}
 	return true;
 }

@@ -66,6 +66,11 @@ float UWarBody::DistanceTo(const FVector& At) const
 	return FMath::Max(float(FVector::Dist2D(Place(), At)) - Radius(), 0.f);
 }
 
+FVector UWarBody::EdgeFrom(const FVector& From) const
+{
+	return Place() + (From - Place()).GetSafeNormal2D() * Radius();
+}
+
 void UWarBody::SetSide(int32 NewSide)
 {
 	if (NewSide != Side)
@@ -81,7 +86,7 @@ void UWarBody::SetSide(int32 NewSide)
 
 void UWarBody::Hurt(float Amount, UWarBody* By)
 {
-	if (!IsAlive() || Amount <= 0.f)
+	if (!IsAlive() || !IsOnMap() || Amount <= 0.f)
 	{
 		return;
 	}

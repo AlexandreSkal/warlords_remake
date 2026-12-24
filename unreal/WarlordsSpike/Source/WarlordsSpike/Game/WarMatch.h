@@ -42,6 +42,7 @@ public:
 
 	// Taking part
 	AWarSide* AddSide(int32 Number);
+	void Join(AWarSide& Side);
 	AWarSide* Side(int32 Number) const;
 	const TArray<TObjectPtr<AWarSide>>& Sides() const { return AllSides; }
 	/** The unit's own model, or a plain stand-in when it has none yet. */

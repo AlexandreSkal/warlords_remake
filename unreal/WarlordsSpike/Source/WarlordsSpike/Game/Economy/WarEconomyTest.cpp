@@ -300,6 +300,8 @@ bool FWarConvertBuildingsTest::RunTest(const FString&)
 	FWarWork Work;
 	Work.What = TEXT("dwarf-runner");
 	Work.Paid = {30, 20, 0, 0};
+	Work.Seconds = 1000.f;
+	Work.Done = 1.f; // begun: what has not begun is dropped without a Citadel
 	Armory->Queue = {Work, Work};
 	Test.Tell(EWarOrder::Convert, Hero);
 	Test.Run(32.5f);

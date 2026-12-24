@@ -145,15 +145,15 @@
         "text": "T248 item 21 wants the WBC2 formula with larger numbers, aiming at 100. Which numbers?",
         "recommendation": "Double every part of the limit and keep unit costs: Citadel 10, 20, 30, 40, 60, other buildings 4, hero equal to his Command up to 20. A level 5 Citadel, Command 10 and ten buildings give 110."
       },
-      "values": "attributes/army-points",
+      "values": "mechanics/army-limit",
       "links": [
         "match/army-points",
         "economy/mine-workers"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "As recommended: twice the WBC2 formula (mechanics/army-limit). The Hero counts as Command 10 until he has skills."
       }
     },
     {
@@ -173,8 +173,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Heroes and workers in a mine take none, builders in a site count. Summoned units and retinue do not exist yet."
       }
     },
     {
