@@ -1,7 +1,7 @@
 ---
 id: T212
 title: Join the Dwarf Lord and give him the shared skeleton
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T212-dwarf-lord-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled and rig/body (VA01) in the Hub; start the animation or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -47,7 +47,7 @@ in one mesh with one texture set, on the shared humanoid skeleton.
 - Known limits: the upper shoulder plate touches the cheek plate when a shoulder
   comes far forward; the blow must be a sweep because of the belly. The poses are
   tests, the clips are step 8.
-- Not in Unreal yet (step 9). Step `blender` is left for the owner's approval.
+- Not in Unreal yet (step 9). Accepted by the owner on 2026-12-24.
 
 ## Review
 

@@ -886,7 +886,7 @@
     },
     "rig/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -956,6 +956,433 @@
           },
           "sources": [
             "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T11:38:05.529Z",
+          "author": "claude",
+          "note": "Same body and 23 shared bones, plus one bone for the poleaxe, so that it slides in the hands and falls from them as in WBC2 (T219)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "axe-free.png",
+              "kind": "image",
+              "store": "content",
+              "size": 444972,
+              "sha256": "e82d289213d74d970c34654d9a8c88ec081e2f43226f81aa705b58a99be4efbc"
+            },
+            {
+              "name": "dwarf-lord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13223020,
+              "sha256": "de435dbdc92a60a267165d6612908de800bc2d7e0e1b0e87ce0c45f79e86ae9f"
+            },
+            {
+              "name": "SK_DwarfLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11267164,
+              "sha256": "f9932ec60263fb1bdef45ea05fa053b6d8dfc34a26e47b8492e626371abafa1d"
+            },
+            {
+              "name": "dwarf-lord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12723447,
+              "sha256": "38f3b4b341e3712c417205435ec321211c11b33fb9b7f6c3f498bf4eda9b17cf"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 803,
+              "sha256": "7d8f75afc455f9297f7b009b8744e74187f8826acaf2e9e8ca44e7c0486bcd10"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/rig/free_axe.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes on the blend and the FBX; not tested in Unreal"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:05.797Z",
+          "author": "claude",
+          "note": "Standing and breathing, the poleaxe across the belly in both hands as in WBC2, 60-frame loop (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 452866,
+              "sha256": "81d8e0043537d3a8a76a52e8e2d78081463de4a15f0b369e7b16957cd663e6fb"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 179614,
+              "sha256": "2fe13cf82c1e59d705c2b0482e97f855373bf22baeb02525da90a574ef2b66e6"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1357644,
+              "sha256": "cd8a1a22ecd9c3b0364c94cb1632036c6e0ce79cfdc8f7c50a8484b1c3748957"
+            },
+            {
+              "name": "A_DwarfLord_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 273756,
+              "sha256": "5f0f17375f96fdea89d70dff68e569710c2bac48e15ba2c0533b4fecb68d697b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:05.977Z",
+          "author": "claude",
+          "note": "Heavy walk as in WBC2, the shoulders swing the poleaxe from side to side, 75 cm/s, for when he is slowed (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 569854,
+              "sha256": "5627959353fd61958c93ebc03f5f1bd989e415da6356e62f08c3908d33505ff4"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 629627,
+              "sha256": "a910b155b57df5c519a95dd9543038c54792c5a36bb07321aa5bf155cd5d1cc6"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1225097,
+              "sha256": "825affb2b860b46c9a67834bc39891c3cbd2216267803a65a80445665d6b15d2"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1346908,
+              "sha256": "a2da58178c6c153cf2ec276aa5a84e283e08f65263b7874723f8ec50cc861025"
+            },
+            {
+              "name": "A_DwarfLord_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 213276,
+              "sha256": "2cccb2d57ce4bd6467b75152e450e286b3a1ed6001f970dd6ceb1c6c4dd28bae"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.199Z",
+          "author": "claude",
+          "note": "Heavy run at his balance speed, 201 cm/s, the poleaxe in both hands (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 518025,
+              "sha256": "c513bb3bb8bb1508a912b40689c6df88fa3b831ac20705e78e55b82d9a38b7fb"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 557754,
+              "sha256": "a0fc36a161bd8f80eec0b035330b709c2670e8de454189333f1286bc369f9f2d"
+            },
+            {
+              "name": "Jog-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1314472,
+              "sha256": "4cd45ba1e06653ecf466d02ff8c00ba5b5e32ab62b15950f4d9a597df7262c39"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1343744,
+              "sha256": "8007b39fddf590202af3befb686d4ef9571a5078bf42ce2b23bc9d3bad6b2630"
+            },
+            {
+              "name": "A_DwarfLord_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193020,
+              "sha256": "b174904799799a56aa5d00f945a7e54f93fc609e75da29ea7da075abe1778383"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.417Z",
+          "author": "claude",
+          "note": "Overhead blow as in WBC2: back past the left shoulder, over the head, down in front with a bent back; hits on frame 24 of 45 (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391829,
+              "sha256": "af6e1c8f9c6bc61e123fb7619e1be6f07dc21474e1401ba6559c3d7a1ff1761c"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 483767,
+              "sha256": "931642ca0cd0cea737ddfe3235f2860a4694c2b137966950089677baabfb9dba"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 896444,
+              "sha256": "e30126ba4f1855dc639ec9c83d7d151caa07c8fffb6bf62e3af65ea49b8cd6b4"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1355096,
+              "sha256": "da5d89aa664416e2483962a815aaa89404739336385f926f265c8c1f7b12b3bc"
+            },
+            {
+              "name": "A_DwarfLord_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 248716,
+              "sha256": "1aa34e53d131609a35bca6e223b58d2ecdb7daa5a05a49e3f9fcbd14dc303c71"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-lean": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.635Z",
+          "author": "claude",
+          "note": "Now and then he stands the poleaxe on the ground, leans on it and looks around, as in WBC2, 76 frames (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleLean-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 457410,
+              "sha256": "561f443fd2a899880c975d6c7ffa3175c433c63e32e7e4188a5e1ff9dc9f0fee"
+            },
+            {
+              "name": "IdleLean.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 478179,
+              "sha256": "5f088463da034d7e9f35984367722712a28f78702bdb1e5ea4aa43b3d166549f"
+            },
+            {
+              "name": "IdleLean-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 818486,
+              "sha256": "13591f7fb326bb69633f2e9dab2500232bc65e566a00d7836a84b65f50ecdda9"
+            },
+            {
+              "name": "IdleLean.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1365736,
+              "sha256": "bc68258789003d329b0f4082cb3a8c5fd472274df67435e2f4f18c5a799cd156"
+            },
+            {
+              "name": "A_DwarfLord_IdleLean.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 305324,
+              "sha256": "1327f1e6fe9d391ceace97f896a738e09a1bf5f1c518c62117765886437b2e94"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T11:38:06.860Z",
+          "author": "claude",
+          "note": "As in WBC2: the arms fly up, the poleaxe leaves them, he drops on his knees and falls on his face; hold the last frame (T219)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 326948,
+              "sha256": "a1d799854664af5e45c8fef107075f96e02a844b48309ed348a6a08d4ecc7fd8"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 536122,
+              "sha256": "6d39d81b91f572c9d6339de8072af5493ba29d9ac23c7a3e54eb831ca2c9c9d2"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 979865,
+              "sha256": "6808c7eb1448c14a68b74aa3a990dfc1e74c3532b05aea59650052a0b4605c4f"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1356896,
+              "sha256": "9024b18051432af104d4a357a7889424c5e07459789708ab0835067717341683"
+            },
+            {
+              "name": "A_DwarfLord_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 243004,
+              "sha256": "96d1e1d355fea7846e3427addaa1f195dfae1939123fa1b96539fabb65971152"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
           ],
           "code": "VA01"
         }

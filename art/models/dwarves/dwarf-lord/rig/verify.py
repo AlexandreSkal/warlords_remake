@@ -1,4 +1,4 @@
-"""Check the rigged Dwarf Lord against the unit standard and the shared skeleton (T212).
+"""Check the rigged Dwarf Lord against the unit standard and the shared skeleton (T212), after free_axe.py (T219).
 
 blender -b --python-exit-code 1 -P verify.py -- <dir with dwarf-lord.blend, SK_DwarfLord.fbx and grip.json>
 """
@@ -20,7 +20,7 @@ def common(where):
     rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE']; meshes = [o for o in bpy.data.objects if o.type == 'MESH']
     check(len(rigs) == 1 and rigs[0].name == shared['object'], f'{where}: one armature named {shared["object"]}')
     bones = {b.name: b.parent.name if b.parent else None for b in rigs[0].data.bones}
-    check(bones == {b['name']: b['parent'] for b in shared['bones']} and len(bones) <= limit['bones'], f'{where}: the {len(bones)} shared bones and parents')
+    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, 'weapon_r': 'hand_r'} and len(bones) <= limit['bones'], f'{where}: the shared bones and parents, and weapon_r for the poleaxe: {len(bones)}')
     check(len(meshes) <= limit['meshes'] and len(meshes[0].data.materials) <= limit['materials'], f'{where}: one mesh, one material')
     tris = sum(len(p.vertices) - 2 for p in meshes[0].data.polygons); check(tris <= limit['triangles'], f'{where}: {tris} triangles, limit {limit["triangles"]}')
     return rigs[0], meshes[0]
@@ -34,7 +34,7 @@ ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]; names 
 check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
 held = lambda ok: {tuple(sorted(names[g.group] for g in v.groups if g.weight > 0)) for v in me.vertices if ok(v)}
 iron = lambda v: part[v.index] == 1 and (v.co.y < .055 or v.co.z > 1.22)
-check(held(iron) == {('head',)}, 'helm fixed to head'); check(held(lambda v: part[v.index] == 2) == {('hand_r',)}, 'poleaxe fixed to hand_r')
+check(held(iron) == {('head',)}, 'helm fixed to head'); check(held(lambda v: part[v.index] == 2) == {('weapon_r',)}, 'poleaxe fixed to weapon_r')
 check(held(lambda v: part[v.index] == 1 and not iron(v)) <= {('head',), ('head', 'spine_03'), ('spine_03',)}, 'mane between head and upper spine')
 size = {i.name: i.size[0] for i in bpy.data.images if i.users and i.size[0]}; print('     pictures', size)
 check(len(size) == 3 and size['lord_color'] <= limit['colorTexture'] and max(size['lord_normal'], size['lord_orm']) <= limit['otherTexture'], 'one texture set inside the limits: colour, normal, ORM')
