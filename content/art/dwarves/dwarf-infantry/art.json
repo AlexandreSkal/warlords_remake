@@ -490,12 +490,55 @@
           "sources": [
             "views/body@v001"
           ]
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-24T00:19:11.548Z",
+          "author": "claude",
+          "note": "New dwarf in high detail (T162); source of the detail, not the game model",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 813923,
+              "sha256": "0312d95097c8babeaef5c71fafd487e406a01340c30c9a71cc47885085f2ffaf"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2065962,
+              "sha256": "858e3e448f1456142ba2a4fff19560e6af1002f9a12bea86fff1848867a95918"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33478432,
+              "sha256": "d3fd0fa7a5a78e94fc6f1df215cabcb0b8bad8a5de7ab8e78e348b78a717748a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a566-db01-74e0-80f7-0909e54a399d",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "996k triangles; matches the four views, fingers apart, coat open; blue and hair a little stronger than the concept"
+          },
+          "sources": [
+            "views/body@v002"
+          ]
         }
       ]
     },
     "model/axe": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -532,12 +575,55 @@
           "sources": [
             "concept/axe@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T00:19:11.900Z",
+          "author": "claude",
+          "note": "Tier-1 axe in high detail (T162)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "axe-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 505741,
+              "sha256": "50576c3b44746e9355d90bfad8eb3cd64c44c2c11134156184e9d2bd8717ef8f"
+            },
+            {
+              "name": "axe-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1171465,
+              "sha256": "d136baaedc76fa164b9b9289cb31c116c1dc9fe349b198f50358b7be86e8a9ab"
+            },
+            {
+              "name": "axe-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18705140,
+              "sha256": "611bd65ffcbdd3a23286281c8ecc2ce9fcfff7e887092901f2eb7a704b0d6038"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a566-f34c-7bd3-946c-5ba278d3689f",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; both sides right, thin blade, straight haft"
+          },
+          "sources": [
+            "views/axe@v002"
+          ]
         }
       ]
     },
     "model/helmet": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -574,19 +660,62 @@
           "sources": [
             "concept/helmet@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T00:19:11.731Z",
+          "author": "claude",
+          "note": "Sheepskin hat in high detail (T162)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1337140,
+              "sha256": "3aa35379b09f4e1d88c5ee957e072653c54755fd586026e8d5d5ca49700f52f9"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1518409,
+              "sha256": "080ad30b62f0c74689ccbc158fbd85bdc93a194a6b5d1297bc646855aa44fb0b"
+            },
+            {
+              "name": "helmet-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19463748,
+              "sha256": "511a911569d0d95ed9cce142623f251f3b8b8c2481e70949b696342c7e0b9f68"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a566-e6f0-790d-b8b6-444830dce1a9",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "485k triangles; outside is right, but the inside is nearly closed and must be hollowed in Blender; a little redder than the concept"
+          },
+          "sources": [
+            "views/helmet@v002"
+          ]
         }
       ]
     },
     "model/shield": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-23T00:53:04.760Z",
           "note": "Add a back view with the grip and straps before the next model run",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -623,6 +752,49 @@
           },
           "sources": [
             "concept/shield@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T00:19:12.061Z",
+          "author": "claude",
+          "note": "Shield bent like a roof tile, in high detail (T162)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "shield-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1034373,
+              "sha256": "49514264c63f0c4f8f90c8c5ff0af70c816968e05d47082ed3dbf1dfa73a1f8e"
+            },
+            {
+              "name": "shield-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1977890,
+              "sha256": "4a4ef6286b6c278d82ae19307376672763b5e0068b342b775198ab383adde219"
+            },
+            {
+              "name": "shield-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19691548,
+              "sha256": "190b6a3f0b0a2d511bc4b699af8407d2937d94b998b0b477ea5adf14b7b0794d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a566-ff0c-7b5b-be6d-5b8c4acc45fc",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "496k triangles; back has its own strap and grip, both hollow; depth 14% of the height against 12% planned"
+          },
+          "sources": [
+            "views/shield@v004"
           ]
         }
       ]
