@@ -196,6 +196,11 @@ test('a mine of Common gets orders of its own (T231)', async t => {
   const temple = promptOf((await calls('launch')).at(-1));
   assert.match(temple, /belongs to no race/);
   assert.doesNotMatch(temple, /never built/);
+  await createArt(content, { race: 'common', unit: 'shrine', name: 'Shrine', kind: 'building', unitId: 'bmsh' });
+  assert.equal((await call('/api/runs', { race: 'common', unit: 'shrine', stage: 'options' })).status, 201);
+  const shrine = promptOf((await calls('launch')).at(-1)); // T234
+  assert.match(shrine, /belongs to no race.*heroes receive quests/);
+  assert.doesNotMatch(shrine, /It is a mine|colour of its owner/);
 });
 
 test('one run per unit, a limit in total, and what each one says', async t => {

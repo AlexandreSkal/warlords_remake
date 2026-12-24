@@ -112,6 +112,9 @@ of a race, with one clear spot for the colour of the owner. A mine is never
 built, only converted, and a razed one comes back by itself: its stage 1 is the
 ruin, stage 2 half restored, and `animation/construction` is that return,
 without builders or crane. The four mines are one family.
+The Shrine and the Mausoleum (T234), where heroes receive quests, are never built
+either and have no owner, so no team colour; their stages are the same: ruin,
+half restored, finished.
 
 Owner's rules for buildings (2026-12-23): the wall detail of the chosen option
 stays in the concept, the views and every stage; never smooth it away.
