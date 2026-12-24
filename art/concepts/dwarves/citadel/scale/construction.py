@@ -2,9 +2,10 @@
 
     blender -b --factory-startup -P construction.py -- sides|stages|film <dwarf.glb> <out_dir>
 
-sides   the finished building straight from its four sides, orthographic
-stages  stage 1 (foundation) and stage 2 (half built), each from the game
-        camera, front and back, and from the four sides
+sides   the finished building and both stages straight from their four sides,
+        orthographic
+stages  stage 1 (foundation) and stage 2 (half built) from the game camera,
+        front and back
 film    PNG frames of the whole construction, 24 fps, for ffmpeg
 
 `progress` goes from 0 (empty ground) to 1 (finished). Stage 1 is what stands
@@ -91,7 +92,7 @@ def scaffold(x, y, r1, r2, height, wall, top, arc):
                 beam(at(a, z), at(b, z), 0.16)
 
 
-def build(p):
+def build(p, stock=True):
     while parts:
         o = parts.pop()
         mesh = o.data
@@ -134,7 +135,7 @@ def build(p):
             keep("door").scale = (1.15 * S, .2 * S, 2 * S)
     # stock beside the work: clay, bricks and timber, used up as it grows
     left = (1 - ramp(p, .3, .9)) * dug
-    if left > .05:
+    if stock and left > .05:
         cone("clay", -7.2, -3, 1.2 * left, .1, 0, .9 * left, 12)
         for i in range(5):
             beam((6.6 + i * .16, -3.6, .1), (6.6 + i * .16, -3.6 + 2.6 * left, .1), .14)
@@ -192,17 +193,17 @@ def render(name):
     bpy.ops.render.render(write_still=True)
 
 
-def game_camera(side=-1, ground=40.0):
+def game_camera(side=-1, ground=40.0, ahead=3.5):
     cam.data.type = "PERSP"
     cam.data.angle = math.radians(54)
     d, p = ground / 2 / math.tan(math.radians(27)), math.radians(38)
-    target = Vector((0, 3.5 * side, 0))
+    target = Vector((0, ahead * side, 0))
     cam.location = target + Vector((0, side * d * math.cos(p), d * math.sin(p)))
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
 
 
 def four_sides(name):
-    """One strip: front, left, back, right. Left is the building's own left side of the picture."""
+    """Front, left, back and right; left is the side at the left of the front view."""
     cam.data.type, cam.data.ortho_scale = "ORTHO", 16.0
     s.world.color = (1, 1, 1)
     s.render.resolution_x, s.render.resolution_y = 1024, 640
@@ -216,12 +217,13 @@ def four_sides(name):
 bpy.ops.mesh.primitive_plane_add(size=300)
 floor = bpy.context.object
 floor.data.materials.append(M["ground"])
-if MODE == "sides":
-    build(.93)  # finished, before the loose banners
+if MODE == "sides":  # the building only: no ground, banners or stock
     floor.hide_render = True
-    for o in [o for o in parts if o.data.materials[0] == M["wood"]]:
-        o.hide_render = True
-    four_sides("sides-finished")
+    for name, p in {"finished": .93, **STAGES}.items():
+        build(p, stock=False)
+        for o in parts:
+            o.hide_render = name == "finished" and o.data.materials[0] == M["wood"]
+        four_sides("sides-" + name)
 elif MODE == "stages":
     team = dwarves()
     for name, p in STAGES.items():
@@ -233,9 +235,11 @@ elif MODE == "stages":
 elif MODE == "film":
     team = dwarves()
     s.render.resolution_x, s.render.resolution_y = 1280, 720
-    game_camera(ground=30.0)
+    game_camera(ground=34.0, ahead=0.5)
     total = SECONDS * FPS
-    for f in range(total + FPS):  # one second on the finished building
+    # one second more on the finished building; PART=1/4 renders a quarter, to run four at once
+    part, of = map(int, os.environ.get("PART", "1/1").split("/"))
+    for f in range(part - 1, total + FPS, of):
         build(min(1, f / total))
         for i, o in enumerate(team):
             o.rotation_euler.x = 0.10 * math.sin(f / FPS * math.pi * 2 * 1.2 + i) if f < total else 0

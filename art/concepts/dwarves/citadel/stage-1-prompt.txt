@@ -1,0 +1,13 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Pass at most 5 reference images per call. Look at each; if it breaks a rule, regenerate it once. Do nothing else.
+
+SUBJECT: a CONSTRUCTION STAGE of the Dwarf Citadel, main base of a dark, realistic, grown-up fantasy real-time strategy game. The player sees it while dwarves build it.
+design.png: the FINISHED building, approved. Same materials, colours and realism; the unfinished one has the same footprint and outline on the ground, only less of it stands.
+design-in-game.png: the finished building in the game: camera, ground, light, size. The unfinished one stands on exactly the same spot with exactly the same width.
+guide.png and guide-back.png: plain blocks of THIS stage from the game camera, front and back: how high each part stands, where scaffolding, door frame and stock are, size of the dwarves.
+
+RULES: a dwarf is 1.40 m, the building 14 m wide. Smooth clay, no crackle, no scaly pattern. Few big clear shapes that read from high above. No text, no letters, no runes, no glow, no skulls. Worn blue only where named.
+sheet.png: three views of this stage side by side, same scale, not touching, plain pure white background, no ground, no people, flat even light: (1) strict front at eye level, (2) front from the game camera, 38 degrees down, (3) back from the same camera.
+in-game.png: same framing and camera as design-in-game.png, building site on trodden mud, about six dwarves as small as in guide.png, dressed like those in design-in-game.png but without shields, hammering, carrying timber and clay. No interface.
+
+THIS STAGE:
+STAGE 1, FOUNDATION, about one third of the work. Shallow dug ring of dark earth; the complete footprint of the round body, the two side towers and the gate tower laid in dark red brick with the first knee-high to waist-high courses of rammed ochre clay on top. The main body is an open low ring wall with bare trodden earth inside. Two bare timber posts mark the door. No scaffolding, no domes, no roof ring, no banners. Beside it a heap of wet clay, a stack of bricks and a pile of timber. One small worn blue pennant on a stake in the middle.

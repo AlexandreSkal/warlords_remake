@@ -190,6 +190,314 @@
         }
       ],
       "title": "Barro e Ferro"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:15:26.472Z",
+          "author": "claude",
+          "note": "Four sides of the finished building at one scale and ground line. Right is the mirrored left.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2044761,
+              "sha256": "afc18b5e0d909ffdd07805a4bfe2fbd14c73e688712ff90e3981099159280b4a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1460661,
+              "sha256": "92139fe002bc077afcba9a84f40876936ff802b9376b911e2b213d35a3ae7f7e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1865810,
+              "sha256": "e7d23ffd7597fc26653fa15d6913e757d529257aca569d11b730e41cf093bf38"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1461683,
+              "sha256": "955fd6b984a5e581003393ee895e441953c97bbd7cfbd85d48ad43f59f1ad87c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v001",
+              "scale/sides-finished-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/views-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same height and matching widths in all sides. The plaster texture differs a little between sides; banners and barrels are left out because they are loose props."
+          },
+          "sources": [
+            "concept/character@v001"
+          ]
+        }
+      ],
+      "title": "Pronta"
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:15:26.656Z",
+          "author": "claude",
+          "note": "Construction stage 1, just started: brick foundation, first clay course, door posts, piles of material and a player-colour pennant",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1546810,
+              "sha256": "7539739e6bd62ebac94383b2ae51c4f17729da9ce39ea1207edb75bd9bc68fbb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2099207,
+              "sha256": "ca15c9dbc5aebafd6e0af6c1eb5875e3c1342612f3ce509800586221dea34110"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v001",
+              "construction guide (scale/construction.py)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-1-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline matches the finished building; dwarves in scale."
+          },
+          "sources": [
+            "concept/character@v001"
+          ]
+        }
+      ],
+      "title": "Fundação"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:15:26.748Z",
+          "author": "claude",
+          "note": "Construction stage 2, halfway: clay walls with a raw top edge, door in place, scaffolding, no domes and no blue ring yet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2035606,
+              "sha256": "fca7662e7da1470d49e977a4c0c6385b5bfd3d0d714aebb7d878bfbdfce1715d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2070195,
+              "sha256": "7c880ac3dc2993c6a93c55ae56ae08c07f618fc143a4cf13510a5303fda5bd3f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v001",
+              "construction guide (scale/construction.py)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-2-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Usable, with two flaws. The walls stand near 85 % of the final height, not two thirds; the 3D will cut them at the right height. The back view repeats the loose stock (domes, ring piece) of the front."
+          },
+          "sources": [
+            "concept/character@v001"
+          ]
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:15:26.843Z",
+          "author": "claude",
+          "note": "Four sides of stage 1. Right is the mirrored left.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 422195,
+              "sha256": "946460310c9d54d5d5c96791a9647b8828276b08b92374eada5bc19484ba1659"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 314872,
+              "sha256": "897bb660598cc767139ad43358726808511c02d678eb5c6c673efc75526fc207"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 426003,
+              "sha256": "0554e2826c974609f0601f3acf2156dc4771c7d3dff386685b9ec6e55825f55c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 314449,
+              "sha256": "bcb517f17eda3dbf7df0c257c7165801b1bac7d283af9dae937527bcfc2f28d9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-1 v001",
+              "scale/sides-stage-1-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-1-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline follows the guide. Drawn in slightly different scales and normalised afterwards."
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ]
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:15:27.007Z",
+          "author": "claude",
+          "note": "Four sides of stage 2. Right is the mirrored left.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2507624,
+              "sha256": "5c885b5f64fb41369b40d2c05521415c9f57f1b7be2acad53fcdc292a07777a4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2109096,
+              "sha256": "bcdb1a7770332ff09b54d16fb59d2189c50bba6c388ab5ac8fb0c4e9db852256"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2446605,
+              "sha256": "d3d1a8979aec19fc12884f866f4d1c0e57d3cb1fdf76d1191b16cc22e20acd88"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2114724,
+              "sha256": "48595083b67bf032e2f4cd8cdc6312f9e8594e3a7ac94c3cc862b3c2cb2ffc62"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/stage-2 v001",
+              "scale/sides-stage-2-*.png"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/stage-2-views-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Good for the look, not for measures. The porch has no raw top edge in the side view, the scaffolding rings do not line up between front and side, and the side is about 4 % wider than the guide. In 3D the stage is cut from the finished model, so none of this is copied."
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ]
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:15:27.189Z",
+          "author": "claude",
+          "note": "Draft of the construction in plain blocks, 11 s, game camera: foundation, walls and scaffolding rising, domes and ring, scaffolding down. Shows timing and order only, not the final look.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 733024,
+              "sha256": "38ce95592c3467bafc2b0c51d9e6a683c4b9dbfbfb573cdc3f10488cad09e9de"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/concepts/dwarves/citadel/scale/construction.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Draft on purpose: no real model yet, and the dwarves stand still."
+          },
+          "sources": [
+            "concept/character@v001"
+          ]
+        }
+      ],
+      "title": "Rascunho em blocos"
     }
   },
   "steps": {

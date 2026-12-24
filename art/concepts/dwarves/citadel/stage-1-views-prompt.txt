@@ -1,0 +1,8 @@
+Use your image generation tool. Make exactly three separate images and save them in the current folder as front.png, left.png and back.png (copy them from where the tool stores them). Pass at most 5 reference images per call. Look at each; if it breaks a rule, regenerate it once. Do nothing else.
+
+These are orthographic views for a 3D model: the SAME unfinished building seen straight from its front, its left side and its back.
+design.png is the approved DESIGN of this construction stage (front, front from above, back from above). Keep every part, colour, height and material exactly.
+guide-front.png, guide-left.png, guide-back.png are plain blocks of the same stage: they show for each view which part stands where and the camera (straight on, no perspective). Use each one for its own view; shapes and heights come from design.png.
+In left.png: one side tower stands in front of the main body, in the middle; the gate tower is seen from its side at the RIGHT edge. The front door is not visible.
+In back.png: the main body between two side towers, no door, no gate tower.
+RULES: the building and what is fixed to it only. NO loose stock: no clay heap, bricks, timber pile, domes on the ground, leaning ring segment or flag. No ground, no people. Same scale and same ground line in all three. Landscape images, centred with margin, plain pure white background, flat even light without cast shadows, no perspective, no text. Smooth clay, no crackle.

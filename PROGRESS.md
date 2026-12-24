@@ -7,7 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
-- T173 in progress (2026-12-23). Hub: options have names (`art-cli.js title`), buildings follow their own eight steps (`content/art/building-standard.json`) and join Art compare. Citadel concept/character v001 waits for the owner; four sides, construction stages 1 and 2 and a draft construction film come next. No 3D before the concept is approved.
+- T173 in review (2026-12-23), waits for the owner. Hub: options have names (`art-cli.js title`), buildings follow their own eight steps (`content/art/building-standard.json`) and join Art compare. Citadel level 1 in the Hub: concept/character, four sides, construction stages Fundação and Meia obra with their sides, and a draft construction film in plain blocks. Next, after the concept is approved: Tripo, light model, stages cut from it, real animation.
 - T171 complete (2026-12-23). Dwarf Citadel level 1, the first building: three options in the Hub and a scale guide from the game camera (14 m wide). The owner chose A, Barro e Ferro, and approved the size.
 - T163 complete (2026-12-23), approved by the owner and merged: no flicker while zooming in Unreal. The camera is placed before the engine takes its place for the frame (one frame of sky per wheel step before), and motion blur is off.
 - T151 complete (2026-12-23), approved by the owner and merged: units are animated on the GPU, each in its own time. 300 units: standing 32.7 to 11.9 ms, walking 70.2 to 23.2 ms. New unit models must be added to unreal/scripts/ue/gpu_units.py.

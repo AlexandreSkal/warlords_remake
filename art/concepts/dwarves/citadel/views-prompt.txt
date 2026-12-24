@@ -1,0 +1,9 @@
+Use your image generation tool. Make exactly three separate images and save them in the current folder as front.png, left.png and back.png (copy them from where the tool stores them). Pass at most 5 reference images per call. Look at each; if it breaks a rule, regenerate it once. Do nothing else.
+
+These are the orthographic views that a 3D model will be made from: the SAME finished building seen straight from its front, its left side and its back.
+design.png is the approved DESIGN (front, front from above, back from above): ochre clay walls, dark red brick footing, pale stone frames, riveted dark iron domes, worn blue iron roof ring, small dome on the roof. Keep every part, colour and material exactly.
+guide-front.png, guide-left.png, guide-back.png are plain blocks of the same building: they show for each view which part stands where and the camera (straight on, at half height, no perspective). Use each one for its own view. Take shapes and widths of domes and walls from design.png.
+In left.png: one side tower with its dome stands in front of the main body, in the middle; the slim gate tower is seen from its side at the RIGHT edge, its door frame only a thin profile. No front door visible, no second side tower visible.
+In back.png: the main body between two side towers, no door, no windows on the main body, no gate tower.
+
+RULES: the building only: NO banners, NO banner stands, NO barrels, NO posts, no ground, no people. Same scale in all three: the main body and the roof ring have the same height and width in pixels in every image, and the same ground line. Landscape images, building centred with margin, plain pure white background, flat even light without cast shadows, no perspective, no text. Smooth old clay plaster with soft unevenness and rain streaks, NO crackle, no scaly or wormy pattern.
