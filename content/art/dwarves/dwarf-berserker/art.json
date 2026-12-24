@@ -233,6 +233,310 @@
         }
       ],
       "title": "Quebra-Túnel"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:11.618Z",
+          "author": "claude",
+          "note": "T-pose without helmet and blades: leather hood and short beard under the helmet, slim banded bracers, closed fists; the spiked shoulder plates stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2026566,
+              "sha256": "8a7610a8033c12b44be9fca5e9bcdd593758baf98e1b4919de8ce13e7918ff63"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "dwarf-lord views/body v001 (pose, framing, iron)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE and framing of image 2 (image 2 gives ONLY pose, framing and how iron looks, not the clothes, body or face). Everything he wears in image 1 stays the same in shape, size and colour: thick rolled collar of iron ring mail round the neck; wide long torn faded blue wool tabard (#2F5FA8, greyed) from under the collar to below the knees with muddy frayed hem, no emblem; wide brown leather belt with aged brass buckle; plain iron breastplate seen at both sides of the tabard; three overlapping riveted iron thigh plates on each side, like a skirt; round brown leather knee pads; one curved iron greave with straps on each shin; heavy boots.\nCHANGE 1: NO HELMET and no helmet spikes: it is a separate model. The head is bare of iron: a plain close-fitting brown leather arming hood, tight to the skull, covers hair, ears and neck and goes down into the mail collar; it leaves only the face free: hard, weathered, scarred, about 40, broken nose, short cropped dark brown beard close to the jaw. The head is of natural size, smaller than the helmet of image 1, and must fit inside it.\nCHANGE 2: NO BLADES and no spikes on the forearms: they are separate models. The forearm is seen whole: brown leather sleeve to the elbow, then a plain close-fitting bracer of dark leather with three narrow iron bands, up to the glove. Smooth and slim, nothing sticks out.\nCHANGE 3: T-pose. Arms straight out horizontally to both sides at shoulder height. The hands are EMPTY CLOSED FISTS in plain brown leather gloves, natural size, backs of the hands UP, fingers curled below, thumb to the front. The one big rounded iron shoulder plate of image 1 stays on each side, now lying on TOP of the raised arm like a cap: it covers the top, front and back of the shoulder and upper arm, ends well before the elbow and leaves the underside and the armpit free. On top of it stands the one short thick cone spike of image 1, pointing up and slightly outwards. No blue scraps under the shoulder plates.\nClear gap between arms and torso; legs apart with a clear gap of white between them on both sides of the tabard's lower end, feet shoulder width apart, both boots fully visible.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both fists inside the frame, arm span fills 88 percent of the frame width. One figure. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), clearly metal, not shiny, not plastic. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man and clothes as the concept, arms level, gaps clear. The head is ours: the concept never shows it. Fists instead of open hands because he never holds anything"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:11.668Z",
+          "author": "claude",
+          "note": "Closed helmet with eye slit and three spikes, in one piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2586156,
+              "sha256": "87d575299a9eac10f7fdb041f94f8b75c8787ca0a662961a09f16f14171dabd0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "crop of its helmet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the closed iron helmet of the man in image 1 (image 2 is an enlarged piece of image 1), alone and empty: no head, neck, mail collar or shoulders. Copy it exactly: a rounded dome that goes straight down into a cylinder, closed all round; one narrow straight horizontal eye slit, black inside; a vertical riveted iron strap down the middle of the front, cut by the slit; a riveted band round the lower rim; one tall thick cone spike upright on the top, on a round collar; one short thick cone spike at each side at the height just above the slit, on round collars, pointing straight outwards and very slightly up. Same proportions as in image 2. The spikes are solid forged cones with slightly blunt tips.\nThe camera is exactly level with the eye slit: the lower rim is seen nearly as a straight level line, there is no look up into the helmet. Symmetrical. The whole piece with the top spike fills 88 percent of the frame height, margin on all sides. Alone in the frame, STRICT FRONT VIEW, orthographic look, not three-quarter. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), clearly metal, not shiny, not plastic. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, level, same straps and spikes as the concept"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/blade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:11.719Z",
+          "author": "claude",
+          "note": "Forearm blade with three spikes, one piece for the left arm; mirror it for the right arm",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-blade.png",
+              "kind": "image",
+              "store": "content",
+              "size": 971662,
+              "sha256": "f589df0ced8ade978915e321aa53f70b4ef8f55e050b7986192f897fb544dcf1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v002",
+              "crop of its blade"
+            ],
+            "prompt": "One gear piece for a strategy game character: ONE forearm blade of the man in image 1, alone, no arm, no hand, no body: the one at the RIGHT side of the picture, enlarged in image 2. Copy its outline exactly: at the top it is a broad iron arm guard with a slightly slanted upper rim and two rivets, as wide as a forearm; its outer edge (right side of the picture) is a thick rounded back in one long curve, with three short thick cone spikes on round collars, pointing right; the inner edge (left side) curves in, and from the middle down becomes a ground cutting edge; the whole narrows into one big curved tusk whose tip ends at the bottom, pointing down and to the left. One thick solid forged piece, about as long as from his elbow to his knee.\nThe parts hidden by the arm in image 1 are not drawn: no straps, no leather, no glove. Position and angle as in image 2: upper rim at the top, tip at the bottom left. The whole piece fills 88 percent of the frame height, margin on all sides, nothing cut. Alone in the frame, flat view, orthographic look, no perspective. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and dull rust in the seams, NO crackle, vein, scale or wormy pattern. Dull dark forged iron (#4A4C50), clearly metal, not shiny, not plastic. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline, rivets and spikes as the concept, thick enough to model"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:18.157Z",
+          "author": "claude",
+          "note": "The Berserker from four sides without gear; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2026566,
+              "sha256": "8a7610a8033c12b44be9fca5e9bcdd593758baf98e1b4919de8ce13e7918ff63"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1050874,
+              "sha256": "c0179913efe4e633ba51fff99b970984b250dbdf1d29d17e00d1207e560c911b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1861728,
+              "sha256": "0d6c3f93863876e31140d1fa35f2b010fd3da65678c800ff968c83b51f0b1884"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1052825,
+              "sha256": "fa3e42ba400bc9fa924b8f4b5e3e7dd49b7060157160095802f81ba22de74def"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-lord views/body v001 (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (top of the hood, belt, hems and boot soles at the same heights as in image 1), same proportions, brown leather arming hood, rolled ring-mail collar, faded blue torn wool tabard with muddy frayed hem, wide brown leather belt, dark forged iron plates with rust along the rims, brown leather sleeves, dark leather bracers with narrow iron bands, brown leather gloves closed to EMPTY FISTS, leather knee pads, greaves, heavy boots; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No helmet, no blades, no weapon. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. Calm plain iron, leather and cloth: no crackle, vein or wormy pattern.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile. His left arm points straight at the camera, so it is seen end-on in front of the shoulder: the gloved closed fist (knuckles towards the camera, back of the hand up, thumb to the left), round it the iron-banded bracer and leather sleeve as rings, and over them the rounded iron shoulder plate as an arc over the TOP, front and back of the arm, open below, with its one thick cone spike standing upright on top. The other arm is hidden. Face in profile inside the leather hood, broken nose, short beard; the mail collar goes level all round the neck. The blue tabard is TWO flat cloths, one hanging in front and an equal one behind, both from the collar to below the knees, held by the belt; between them at his side are seen the plain iron breastplate, meeting an iron back plate at the ribs with one leather strap, and below the belt the overlapping riveted iron thigh plates, curved round the hip. The cloths are thin seen from the side. The belt runs level around; the buckle is only seen edge-on at the front. Legs together in profile, both boots pointing left; knee pad at the front of the knee; the iron greave covers the front and side of the shin, two leather straps with buckles go round the calf.\n| back: (same first paragraph) View from exactly BEHIND: the back of the head completely covered by the leather hood with one middle seam, no face, no beard. The rolled mail collar round the neck, a little deeper in the back. Arms straight out to both sides, fists seen from behind, backs of the hands up, thumbs hidden. The rounded iron shoulder plate with its one upright cone spike on each side, same outline as in front. The BACK blue wool tabard, equal in width, length, colour, muddy frayed hem to the front one, hangs from under the mail collar over the back plate to below the knees, with two or three real tears at other places than in front. The wide leather belt goes over it, plain behind, no buckle, no holes. Plain iron back plate at both sides of the tabard, below the belt the overlapping riveted iron thigh plates, same outline and heights as in image 1. No knee pads and no greave plates from behind: brown leather trousers at the hollow of the knee, and the calves in dark leather with two straps each and the iron rims of the greaves at the sides. Boot heels seen from behind. Image 3, right figure, shows the back of his clothes, for the design only (he has no helmet and no blades here, and image 1 gives the colours).",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side view moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Hood, spikes, fists, belt, thigh plates, hem and soles at the same heights in all views. Side straps, back plate and calf straps are ours"
+          },
+          "sources": [
+            "concept/body@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:18.333Z",
+          "author": "claude",
+          "note": "Helmet from four sides; closed back with a riveted strap; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2586156,
+              "sha256": "87d575299a9eac10f7fdb041f94f8b75c8787ca0a662961a09f16f14171dabd0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2524526,
+              "sha256": "b601ac54158dfebd83f7db0c8880bee52975a4d9ff48da3a00b4cff1c2cace4f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2754666,
+              "sha256": "27ba6f5babc77461b3e94bfe213f1e41d70466d159b0baa47ed7b0c1e7c39e8a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2523968,
+              "sha256": "99686d4fecb97790b658fdb406373550e49898aaa281b2f718bd0c72c6750c00"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/helmet v001"
+            ],
+            "prompt": "The closed iron helmet of image 1 (its front) seen exactly from its LEFT SIDE, exact profile: the front with the eye slit points to the LEFT edge of the image. A rounded dome going straight down into a closed wall, only a little longer front to back than wide (about 1.1 times). The tall thick cone spike upright on its round collar in the middle of the top. The near side spike points straight at the camera: seen end-on as a round riveted collar with the cone as concentric shading, its tip in the centre, no length to be seen, in the middle of the side at the same height as in image 1. The eye slit goes round the front only a short way: just its end is seen as a short dark notch at the left edge, at the same height as in image 1. The vertical riveted strap of the front is seen edge-on with its rivet heads as a thin line along the left outline; a same strap runs over the back outline at the right. The riveted lower band runs level around. Spike tip, collar, slit, side spike and band at the same heights as in image 1. Empty, no head. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.\n| back: The closed iron helmet of image 1 (its front) seen exactly from BEHIND: same width, outline and heights, same top spike on its collar, same two side spikes pointing straight out to left and right. The back is closed plain iron: NO eye slit, no opening. One vertical riveted iron strap runs down the middle without a break from the collar of the top spike to the riveted band at the lower rim. A few dents and scratches at other places than in front. Lower rim level, no look into the helmet. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Spikes, slit and band at the same heights. From the side the dome is a little squarer than from the front"
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/blade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:11:18.519Z",
+          "author": "claude",
+          "note": "Blade from four sides: left shows the spikes, right the hollow where the forearm lies and the cutting edge; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 971662,
+              "sha256": "f589df0ced8ade978915e321aa53f70b4ef8f55e050b7986192f897fb544dcf1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 451672,
+              "sha256": "a768194b0e98fd51371bd2267f7771413e2275d1ea8f00f8ded0d33fc70f404d"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 977108,
+              "sha256": "e900c7ad7dbc32edd5d70fd6d5dd9f7525d9ab54e6d8be6ddeb1aa4a14e6d1c4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 463664,
+              "sha256": "f3980b0d3c9f3aa5753787f032b365783d07930e4deef8766e9c0a2125af8b18"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/blade v001"
+            ],
+            "prompt": "front: see concept/blade v001. The generator refused the spike side, so left and right are renders of a plain solid with the outline and iron of the front.",
+            "settings": "left and right rendered in Blender",
+            "script": "art/models/dwarves/dwarf-berserker/blade_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, spikes and rivets match by construction; the iron of the two side views is plainer than in the front. The hollow guard is ours"
+          },
+          "sources": [
+            "concept/blade@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
