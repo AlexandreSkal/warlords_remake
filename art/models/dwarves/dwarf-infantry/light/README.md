@@ -47,6 +47,8 @@ blender -b dwarf-infantry-t1.blend --python-exit-code 1 -P verify_rig.py
   (`verify_rig.py` counts open rims) before showing a light model.
 - The hat sits 12 degrees back; the head is cut just inside its brim and nothing
   below moves, so the eyes keep their shape.
+- `assemble.py ... bare` leaves the hat out and keeps the whole head with its hair
+  (T192, a test the owner asked for): 5,444 triangles, all clips pass.
 - No finger bones: `assemble.py` closes both hands in the mesh.
 - Gear is rigid: hat on `head`, axe on `hand_r`, shield on `lowerarm_l`.
 - The shield lies across the left forearm: it is upright only while that

@@ -1008,7 +1008,7 @@
     },
     "model/assembled": {
       "approved": "v005",
-      "status": "approved",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -1224,6 +1224,44 @@
           "verdict": null,
           "sources": [
             "rig/body@v006"
+          ]
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-24T03:01:28.052Z",
+          "author": "claude",
+          "note": "Test without the hat: his own hair, the whole head; 5,444 triangles. The game still has the hat",
+          "basedOn": "v005",
+          "files": [
+            {
+              "name": "no-hat-views.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1003901,
+              "sha256": "7d4149873c883744566040d9c108abba235bb2496540a6c7a57e3ec529394b7e"
+            },
+            {
+              "name": "assembled-t1-no-hat.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16882116,
+              "sha256": "731e43105dd32e51705240f248fba98d52245e647b40f2cf8435bfb816ad0d16"
+            },
+            {
+              "name": "in-game.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 458122,
+              "sha256": "8a57ffd81d790aaf979d44bb1138735a41a83f8c6c9687833d60d5e7335484ff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "assemble.py bare"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v001"
           ]
         }
       ]

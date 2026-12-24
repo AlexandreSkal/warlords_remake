@@ -9,6 +9,7 @@ a task or milestone finishes. Newest entries first.
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
 - T191 in review (2026-12-23), waits for the owner: the Dwarf Runner has two captured runs, animation/walk v002 (244 cm/s) and animation/sprint v001 (411 cm/s for the 400 of his balance speed), already in Unreal. Every unit in the game follows the speed rule. Shared code: `art/pipeline/tools/captured.py`.
 - T189 complete (2026-12-23), jog approved by the owner. **Speed rule**: every unit has two ways to move and one fits its balance speed (`movement` in `content/art/unit-standard.json`; "Check animations" in the Hub's Art flow page). Dwarf Infantry has animation/jog v001 at 200 cm/s and Unreal picks walk or run by speed. Not reviewed by an independent critic.
+- T192 in review (2026-12-23), waits for the owner: Dwarf Infantry without the hat as a test, `model/assembled` v006 beside v005. The game keeps the hat until the owner chooses; then rig, clips, Unreal and concept follow.
 - T190 in review (2026-12-23), waits for the owner: Dwarven Smith `concept/option-a` v002, two short hammers as the owner asked. After the approval, the game picture of `concept/character` v003 (T187) still shows one hammer and must be made again.
 - T188 in review (2026-12-23), waits for the owner: three options of the Dwarf Crossbow (A Chapéu de Ferro, B Caçador da Montanha, C Besteiro de Cerco). Next, after the choice: concept/character v003.
 - T184 complete (2026-12-23). Hub Flow buttons need no pairing code on the home network (`HUB_PAIRING=off` in the service; owner is the only user). Do not expose the Hub to the internet.
@@ -139,6 +140,7 @@ a task or milestone finishes. Newest entries first.
 | T172 | Dwarf Runner clips after WBC2: run, attack, idle, stretch, death. |
 | T177 | Dwarf Runner in Unreal; importer for light units; audit checks GPU drawing. |
 | T191 | Two runs for the Dwarf Runner; captured motion shared between units. |
+| T192 | Dwarf Infantry without the hat, a test. |
 | T189 | Two ways to move per unit, checked against balance speed; Infantry jog. |
 | T186 | Texture limit for units; test of a richer model up close. |
 | T180 | Test keys for unit animations; old Dwarf Infantry and Skeletons removed from Unreal. |
