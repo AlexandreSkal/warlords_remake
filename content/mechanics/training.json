@@ -3,7 +3,7 @@
   "version": 1,
   "id": "training",
   "name": "Training",
-  "status": "proposed",
+  "status": "implemented",
   "category": "progression",
   "summary": "The hero's Training skill changes hero XP after a battle, ability points on level up and the starting XP of units the hero produces.",
   "tables": [
@@ -200,5 +200,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Training.txt. Not in the simulation."
+  "notes": "Source: WBC2 manual appendix, Training.txt, and the program (table 0x619268). Unreal reads Unit XP (T268): units start with it when they leave a building. Above 30 WBC2 gives 1 more a point; here 35 stays. Hero XP and Ability points wait for the levels of the hero. Not in the simulation."
 }

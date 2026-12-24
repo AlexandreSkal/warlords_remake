@@ -36,6 +36,8 @@ public:
 	UWarBody* Victim(const UWarBody& Body) const;
 	/** terror, fear, awe or chaos; None when it is itself. */
 	FName Dread(const UWarBody& Body) const;
+	/** What it sets against fear: its own, with its levels, or that of its living hero if better. */
+	float Resistance(const UWarUnit& Unit) const;
 	/** Mana of a unit that casts; 0 for others. */
 	float Mana(const UWarBody& Body) const;
 	void SetStance(UWarBody& Body, EWarStance Stance);
@@ -91,6 +93,7 @@ private:
 		TWeakObjectPtr<UWarBody> Hero;
 		FName Race;
 		float RestSeconds = 0.f;      // for one hit of his army, by his Health
+		int32 Resistance = 0;
 		bool IsThere() const;
 	};
 	/** What the researches of a side add to a type; Count of them are known. */

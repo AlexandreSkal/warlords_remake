@@ -22,6 +22,11 @@ void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(UWarUnit, In);
+	DOREPLIFETIME(UWarUnit, Experience);
+	DOREPLIFETIME(UWarUnit, Level);
+	DOREPLIFETIME(UWarUnit, MoreCombat);
+	DOREPLIFETIME(UWarUnit, MoreSpeed);
+	DOREPLIFETIME(UWarUnit, MoreResistance);
 }
 
 void UWarUnit::Setup(const FWarSheet& From, int32 InSide)

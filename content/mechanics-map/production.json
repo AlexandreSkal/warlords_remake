@@ -115,7 +115,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Price of the sheet, no Merchant skill."
+        "note": "Price of the sheet by the Merchant skill (T268); no Hero abilities."
       }
     },
     {
@@ -195,8 +195,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "From the Training skill of the living hero (T268); no Training research and no Lore."
       }
     },
     {
@@ -392,7 +392,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Prices and times of the sheet, no Hero abilities."
+        "note": "Prices and times of the sheet, the price by the Merchant skill (T268); no Hero abilities."
       }
     },
     {

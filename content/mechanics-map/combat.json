@@ -565,7 +565,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Power 10 and radius 8 cells of the sources are guesses: WBC2's were not found. Resistance is known for the Dwarves only."
+        "note": "Power 10 and radius 8 cells of the sources are guesses: WBC2's were not found. The hero's Resistance and that of levels count (T268). The Resistance of a unit is known for the Dwarves only."
       }
     },
     {
@@ -878,14 +878,14 @@
         "source": "0x51d910, 0x40a120, 0x40a1e0, tables 0x61a120 to 0x61a260; manual p. 28; Levels.txt",
         "certainty": "confirmed"
       },
-      "values": "mechanics/training",
+      "values": "mechanics/unit-experience",
       "links": [
         "combat/attack-rate"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Points, eight levels and their gains, shown on the unit's panel (T268). A hero is always worth 5, because he stays at level 1."
       }
     }
   ]
