@@ -51,7 +51,29 @@ move by the engine's nav mesh (T170). Art ready for the game is Dwarf only.
 
 ## Decisions
 
-(Filled in after each round.)
+Round 1 (owner, 2026-12-24):
+
+1. Where a document and a later decision differ, the later decision stands.
+2. The game logic is written again inside Unreal, not linked from
+   `simulation/`: the project is young, so take what is best in the long run.
+   `simulation/` and its tests are the reference for the rules until then.
+3. First playable race: Dwarves, on both sides. A building without art is a
+   plain block.
+4. Woods block every unit, as in Unreal today. Entering, stealth and ambush are
+   backlog (T249).
+5. Eight workers in a mine of any level.
+6. Workers make a mine run dry sooner.
+7. A dry mine keeps its workers and pays 25% of the base rate of its level,
+   with nothing extra for workers.
+8. Arrows from above: damage +20%, range +1; from below: damage -10%, range -1.
+   Direct magic does not change; the catapult changes range only. First values.
+9. Slopes: 0.8 up and 1.2 down; cavalry 0.9 and 1.3. First values.
+10. Who stands below a cliff does not see its top; fliers and allies on top
+    reveal it. Slopes do not block sight.
+11. Day and night 6 minutes each, set per map. Rain falls by day or night and
+    only touches races with a rule for it; after the first playable version.
+12. Scenery stays after War for Westeros; the dark tone is for creatures and
+    daemons. Document 07 may still change this.
 
 ## Implementer report
 
