@@ -59,7 +59,8 @@ for part in ("empty", "meet", "fight", "still"):
         cells.append(f"{mean(values):5.1f}/{worst(values):5.1f}")
     draws = mean(column("RHI/DrawCalls", cut)) if "RHI/DrawCalls" in names else 0
     tris = mean(column("RHI/PrimitivesDrawn", cut)) / 1e6 if "RHI/PrimitivesDrawn" in names else 0
-    print(f"{part:8} {marks[part + '-end'][1]:5d} {cells[0]:>12} {cells[1]:>12} {cells[2]:>12} {cells[3]:>12} {draws:6.0f} {tris:7.2f}")
+    asleep = f"  asleep {mean(column('WarUnits/Asleep', cut)):.0f} of {mean(column('WarUnits/All', cut)):.0f}" if "WarUnits/Asleep" in names else ""
+    print(f"{part:8} {marks[part + '-end'][1]:5d} {cells[0]:>12} {cells[1]:>12} {cells[2]:>12} {cells[3]:>12} {draws:6.0f} {tris:7.2f}{asleep}")
 
 if "fight" in marks and "fight-end" in marks:
     cut = frames[marks["fight"][0]:marks["fight-end"][0]]
