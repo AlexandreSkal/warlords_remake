@@ -32,7 +32,11 @@ function decision(art, { action, stages }, done) {
   return parts;
 }
 
-// `reload` brings the page up to date when a run ends.
+// The versions a decision shows. This page may have been opened before they came.
+const shownIn = ({ action }) => (action.type === 'pick' ? action.options : action.type === 'approve' ? [action] : []);
+const hasAll = (art, flow) => shownIn(flow).every(({ key, version }) => art.slots[key]?.versions.some(entry => entry.id === version));
+
+// `reload` brings the page up to date when a run ends or a new version came.
 export function flowPanel(art, reload) {
   const body = el('div');
   const node = el('section', { class: 'panel flow-panel', 'aria-label': 'Flow' }, el('h2', {}, 'Flow'), body);
@@ -46,7 +50,7 @@ export function flowPanel(art, reload) {
     }
     const run = runs?.runs.find(entry => entry.race === art.race && entry.unit === art.unit);
     const open = Boolean(run && isOpen(run));
-    if (wasOpen && !open) {
+    if ((wasOpen && !open) || (!open && !hasAll(art, flow))) {
       wasOpen = false;
       await reload();
       return;

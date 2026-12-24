@@ -27,13 +27,11 @@ test('from the page of a building to its approved concept, on the phone (T229)',
 
   for (const letter of 'abc') await add('concept/option-' + letter);
   await finish();
-  await page.reload(); // the page asks every ten seconds
-  await flow.getByRole('button', { name: 'Choose Option A' }).tap();
+  await flow.getByRole('button', { name: 'Choose Option A' }).tap({ timeout: 25_000 });
   await expect.poll(async () => (await launches()).length, { timeout: 15_000 }).toBe(2);
   await add('concept/character');
   await finish();
-  await page.reload(); // the page asks every ten seconds
-  await flow.getByRole('button', { name: 'Approve and make the sides and stages' }).tap();
+  await flow.getByRole('button', { name: 'Approve and make the sides and stages' }).tap({ timeout: 25_000 });
   await expect.poll(async () => (await launches()).length, { timeout: 15_000 }).toBe(3);
   expect((await art()).slots['concept/character'].approved).toBe('v001');
 
@@ -66,4 +64,23 @@ test('a mine is in Common and starts from its page (T231)', async ({ page, reque
   await page.getByRole('button', { name: 'Create three concepts' }).tap();
   await expect(page).toHaveURL(/\/production\/art\/common\/gold-mine$/);
   expect(await (await request.get('/api/art/common/gold-mine')).json()).toMatchObject({ kind: 'building', unitId: 'brg0' });
+});
+
+test('the quest buildings are in Common too (T234)', async ({ page }) => {
+  await page.goto('/races/common/buildings');
+  const quests = page.locator('section', { has: page.getByRole('heading', { name: 'Quest buildings', exact: true }) });
+  await expect(quests).toContainText('Heroes receive quests here.');
+  await expect(quests).not.toContainText('Trains');
+  await quests.getByRole('link', { name: 'Shrine' }).tap();
+  await expect(page.getByRole('button', { name: 'Create three concepts' })).toBeVisible();
+});
+
+test('an open page shows versions that came without a run it saw (T234)', async ({ page, request }) => {
+  await request.post('/api/art', { data: { race: 'minotaurs', unit: 'henge', name: 'Henge', kind: 'building' } });
+  await page.goto('/production/art/minotaurs/henge');
+  const flow = page.getByRole('region', { name: 'Flow' });
+  await expect(flow.getByRole('button', { name: 'Create three concepts' })).toBeVisible();
+  for (const letter of 'abc') await request.post('/api/art/minotaurs/henge/concept/option-' + letter + '/files?name=sheet.png',
+    { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
+  await expect(flow.getByRole('button', { name: 'Choose Option C' })).toBeVisible({ timeout: 25_000 }); // the page asks every ten seconds
 });
