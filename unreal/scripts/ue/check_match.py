@@ -127,9 +127,9 @@ def tick(_):
         s["shot"] += 1
     if "began" in s and "there" not in s:
         away = flat(s["walker"].get_actor_location(), spot(*STARTS[1]))
-        if away < 5 or n > s["began"] + 30 * 150:
+        if away < 5 or n > s["began"] + 20 * 150:
             s["there"] = n
-            say(away < 5, f"a unit of side 1 is {away:.0f} m from the other start after {(n - s['began']) / 30:.0f} s")
+            say(away < 5, f"a unit of side 1 is {away:.0f} m from the other start after {(n - s['began']) / 20:.0f} s")
     if "there" in s and s["shot"] == len(SHOTS) * 2 and n % 150 == 20:
         print("MATCH DONE")
         unreal.unregister_slate_post_tick_callback(handle)

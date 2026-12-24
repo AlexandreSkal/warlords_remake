@@ -56,6 +56,8 @@ struct FWarOrder
 	UPROPERTY() TObjectPtr<UWarBody> Target;
 	/** A type or a spell, when the order needs one. */
 	UPROPERTY() FName What;
+	/** Quarter turns of a building to place. */
+	UPROPERTY() int32 Number = 0;
 	/** Set once the unit has begun it. */
 	float Seconds = 0.f;
 };

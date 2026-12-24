@@ -146,15 +146,15 @@
       "title": "Fornalha Antiga"
     },
     "concept/character": {
-      "approved": "v002",
-      "status": "retake",
+      "approved": "v005",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T15:37:25.939Z",
           "note": "Owner, 2026-12-24: neither VA04 nor VA05. The structure is good, but forge and quarters must be round with metal domes, the towers on the wall go, more metal and dwarven culture, less human. It must grow from level 1 to 5 as in WBC2.",
           "from": "v004",
-          "closedBy": null
+          "closedBy": "v005"
         }
       ],
       "versions": [
@@ -304,13 +304,45 @@
             "concept/option-a@v001"
           ],
           "code": "VA05"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-24T18:14:09.049Z",
+          "author": "owner",
+          "note": "Realistic level 1 of the fortress, drawn by the owner in Gemini with the kit in fortress/banana (T247): round forge and quarters under iron, no towers on the wall, a large dome on the keep",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1874525,
+              "sha256": "088b859d534dca1db6500f4d3b536cc4e0268f800533a4036819968b66419be4"
+            }
+          ],
+          "tool": {
+            "provider": "Gemini, Nano Banana (owner)",
+            "references": [
+              "fortress/banana/level-1-concept.jpg",
+              "fortress/banana/style.jpg"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/banana/prompts.md"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Meets the owner's review of VA04 and VA05. The dome on the keep is larger than in the blocks."
+          },
+          "sources": [
+            "concept/levels@v002"
+          ],
+          "code": "VA06"
         }
       ],
       "title": "Barro e Ferro"
     },
     "views/body": {
-      "approved": "v002",
-      "status": "approved",
+      "approved": "v003",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -418,6 +450,108 @@
             "concept/character@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T17:42:15.114Z",
+          "author": "owner",
+          "note": "Realistic level 1 of the fortress, drawn by the owner in Gemini with the kit in art/concepts/dwarves/citadel/fortress/banana (T247). Seen 30 degrees from above so the yard shows. Left is the building's own left (quarters), as Tripo expects",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 626550,
+              "sha256": "ddeef80d78c5d71115c3e006de86585d278d98f38a0ffe4ff6d0d3d110b7224f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 637686,
+              "sha256": "34d9fd53d917111d2974aee0a077e6b51881a63ab343ab963c58adbcd0a91417"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 645319,
+              "sha256": "e187c3ca67cf199e88afdc5aff65845c784e3ab05195329a150a90a424b70c7a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 646952,
+              "sha256": "d6a0dd906dd7239c45d5fd5ba8efdfcc2a6f129f0fa97ecb95c0eba8c1dfc1ad"
+            }
+          ],
+          "tool": {
+            "provider": "Gemini, Nano Banana (owner)",
+            "references": [
+              "fortress/banana/level-1-{front,left,back,right}.jpg",
+              "fortress/banana/style.jpg"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/banana/prompts.md"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shapes follow the guides and the four sides agree. Small faults: the left view gives the side tower a door the front does not have; keep hoops are missing in the front view. 1024 pixels."
+          },
+          "sources": [
+            "concept/levels@v002"
+          ],
+          "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-24T18:14:09.143Z",
+          "author": "owner",
+          "note": "Second set of the owner for level 1, after the concept v005 with the large dome (T247)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 613998,
+              "sha256": "11f9c50b94d9b36ea1d220f0c97cc984ade84cea6471cf01d5de585a94bde7b1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 596000,
+              "sha256": "7095a9eae7a17a042d027d6d6e9f69daba22f15c4f6479f8c4d34c8d6bd1a5de"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 575882,
+              "sha256": "905d8759a317601cb7a3f348215ce81918a2b47df42816d179516ca55381b9f0"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 622356,
+              "sha256": "82ac66c7bb5101dded4cd86eb5315cb6b4fc27104534c1e1118fb4eca1ba985d"
+            }
+          ],
+          "tool": {
+            "provider": "Gemini, Nano Banana (owner)",
+            "prompt": "art/concepts/dwarves/citadel/fortress/banana/prompts.md"
+          },
+          "verdict": {
+            "result": "hard_fail",
+            "reason": "Front and back are good. Left and right show another building: extra tall towers and bridges of level 2, and a diagonal angle instead of a side. Not sent to Tripo; left and right to be drawn again."
+          },
+          "sources": [
+            "concept/character@v005"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Pronta"
@@ -1080,6 +1214,50 @@
             "views/body@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T17:46:00.007Z",
+          "author": "claude",
+          "note": "Level 1 of the realistic fortress in high detail, from the owner's four sides (T247). Source of the detail, not the game model. The gate is at +X in the file",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1571364,
+              "sha256": "c2a7b783a4d52a3caaa35424caf9fa1a40084a6d7a1cbc1b6740ca1431706090"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2259263,
+              "sha256": "c9ec0581950fc37540edaff45772d8d28df0e44764f28690b9e76c99df81ea24"
+            },
+            {
+              "name": "citadel-fortress-l1-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 43712776,
+              "sha256": "b83169cb2a20065d41425e51b828cff3d7fbf7212c0590d57e4cc8872475fc33"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a925-8dd4-7a15-8750-a977ffba3781",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 4K, delight, face limit 1000000; about 55 credits by the price table"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "997k triangles; shapes, domes, slate roof, gate and outer wall are right. The lower half of the walls inside the yard lost its stones and came out smooth and greenish, also on the inner side of the ring wall. To fix in the light model with real stone, as in the first Citadel."
+          },
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VA02"
         }
       ]
     },

@@ -1,9 +1,9 @@
 #include "Game/Computer/WarComputer.h"
 
-#include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
@@ -34,24 +34,6 @@ namespace
 		return Found ? Found->Rows : None;
 	}
 
-	/** Price of a building, or of its next level. */
-	FWarCost PriceOf(FName Type, int32 Level)
-	{
-		const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
-		const TArray<TSharedPtr<FJsonValue>>* Levels = nullptr;
-		if (!Sheet || !Sheet->Raw || !Sheet->Raw->TryGetArrayField(TEXT("levels"), Levels) || !Levels->IsValidIndex(Level - 1))
-		{
-			return Sheet ? Sheet->Cost : FWarCost();
-		}
-		FWarCost Price;
-		const TSharedPtr<FJsonObject> Cost = (*Levels)[Level - 1]->AsObject()->GetObjectField(TEXT("cost"));
-		for (int32 Index = 0; Index < War::Resources; ++Index)
-		{
-			Cost->TryGetNumberField(War::Name(EWarResource(Index)), Price[EWarResource(Index)]);
-		}
-		return Price;
-	}
-
 	bool Covers(const FWarCost& Stock, const FWarCost& Price)
 	{
 		return Stock.Gold >= Price.Gold && Stock.Metal >= Price.Metal && Stock.Crystal >= Price.Crystal && Stock.Stone >= Price.Stone;
@@ -75,13 +57,9 @@ namespace
 			const FName View = Unit->UnitType().View;
 			Cells = Views ? Views->At(View.IsNone() ? FString(TEXT("average")) : View.ToString()) : 0.0;
 		}
-		else if (const FWarSheet* Sheet = Body.Sheet())
+		else if (const UWarBuilding* Building = Cast<UWarBuilding>(&Body))
 		{
-			const TSharedPtr<FJsonObject>* Stats = nullptr;
-			if (Sheet->Raw && Sheet->Raw->TryGetObjectField(TEXT("stats"), Stats))
-			{
-				(*Stats)->TryGetNumberField(TEXT("view"), Cells);
-			}
+			Cells = Building->Plan().At(Building->Level).View;
 		}
 		return Cells * War::Cell;
 	}
@@ -144,6 +122,14 @@ void UWarComputer::Step()
 			Wake(Mind, *Side);
 		}
 		FScene Now = Look(Mind, *Side);
+		if (Match->Seconds() >= Mind.TellAt)
+		{
+			Mind.TellAt += 60.0;
+			const FWarCost& Stock = Side->Stock;
+			UE_LOG(LogWar, Display, TEXT("Computer %d at %.0f s: gold %d, metal %d, crystal %d, stone %d; army %d of %d, %d soldiers, %d builders, %d buildings, %d mines"),
+				Side->Number, Match->Seconds(), Stock.Gold, Stock.Metal, Stock.Crystal, Stock.Stone, Side->ArmyUsed, Side->ArmyLimit, Now.Soldiers.Num(), Now.Builders.Num(), Now.Buildings.Num(),
+				Now.Mines.FilterByPredicate([&](const UWarMine* Mine) { return Mine->GetSide() == Side->Number; }).Num());
+		}
 		Think(Mind, Now);
 	}
 }
@@ -206,7 +192,7 @@ UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
 			// A building is paid when its builder arrives.
 			if (Unit->Doing(EWarOrder::Build) && !Unit->Now()->Target)
 			{
-				Take(Now.Free, PriceOf(Unit->Now()->What, 1));
+				Take(Now.Free, FWarBuildingPlan::Of(Unit->Now()->What).At(1).Cost);
 			}
 			(WarLinks::Converts(*Unit) ? Now.Converters : Unit->Has(TEXT("builder")) ? Now.Builders : Now.Soldiers).Add(Unit);
 		}
@@ -243,6 +229,29 @@ bool UWarComputer::Send(const FScene& Now, const TArray<UWarUnit*>& Units, EWarO
 	Order.Target = Target;
 	Match->Order(Now.Side->Number, Units, Order, false);
 	return true;
+}
+
+bool UWarComputer::MaySend(const FMind& Mind, UWarUnit& Unit, UWarBody* Target) const
+{
+	const double* At = Mind.Sent.Find({&Unit, Target});
+	return !At || Match->Seconds() - *At >= Value(TEXT("try-again-seconds"));
+}
+
+bool UWarComputer::Errand(FMind& Mind, const FScene& Now, UWarUnit& Unit, EWarOrder Kind, const FVector& At, UWarBody* Target) const
+{
+	if (!MaySend(Mind, Unit, Target))
+	{
+		return false;
+	}
+	for (auto It = Mind.Sent.CreateIterator(); It; ++It)
+	{
+		if (Match->Seconds() - It->Value >= Value(TEXT("try-again-seconds")))
+		{
+			It.RemoveCurrent();
+		}
+	}
+	Mind.Sent.Add({&Unit, Target}, Match->Seconds());
+	return Send(Now, {&Unit}, Kind, At, Target);
 }
 
 bool UWarComputer::Ask(const FScene& Now, FName Verb, UWarBody* Subject, FName What, const FVector& At) const
@@ -341,7 +350,7 @@ bool UWarComputer::Convert(FMind& Mind, const FScene& Now)
 			// A richer mine is worth a longer way.
 			const double Way = FVector::Dist2D(Hero->Place(), At) - Mine->Level * 5.f * War::Cell;
 			const bool bTaken = Now.Converters.ContainsByPredicate([&](const UWarUnit* Other) { return Other->Doing(EWarOrder::Convert) && Other->Now()->Target == Mine; });
-			if (bReach && !bTaken && Way < BestWay)
+			if (bReach && !bTaken && Way < BestWay && MaySend(Mind, *Hero, Mine))
 			{
 				Best = Mine;
 				BestWay = Way;
@@ -349,11 +358,11 @@ bool UWarComputer::Convert(FMind& Mind, const FScene& Now)
 		}
 		if (Best)
 		{
-			return Send(Now, {Hero}, EWarOrder::Convert, Best->Place(), Best);
+			return Errand(Mind, Now, *Hero, EWarOrder::Convert, Best->Place(), Best);
 		}
-		if (FVector::Dist2D(Hero->Place(), Mind.Home) > 2.f * Near)
+		if (FVector::Dist2D(Hero->Place(), Mind.Home) > 2.f * Near && Errand(Mind, Now, *Hero, EWarOrder::Move, Mind.Home, nullptr))
 		{
-			return Send(Now, {Hero}, EWarOrder::Move, Mind.Home);
+			return true;
 		}
 	}
 	return false;
@@ -372,9 +381,9 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 		{
 			for (UWarUnit* Builder : Now.Builders)
 			{
-				if (!Builder->Now())
+				if (!Builder->Now() && Errand(Mind, Now, *Builder, EWarOrder::Build, Site->Place(), Site))
 				{
-					return Send(Now, {Builder}, EWarOrder::Build, Site->Place(), Site);
+					return true;
 				}
 			}
 		}
@@ -407,7 +416,7 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 		{
 			return false; // the army comes first
 		}
-		const FWarCost Price = PriceOf(Type, Level);
+		const FWarCost Price = FWarBuildingPlan::Of(Type).At(Level).Cost;
 		const bool bPays = Covers(Now.Free, Price);
 		bool bDone = false;
 		if (bPays && Level == 1)
@@ -498,7 +507,7 @@ int32 UWarComputer::OpenPlaces(const FScene& Now, const UWarMine& Mine) const
 	return Open;
 }
 
-bool UWarComputer::Work(const FMind& Mind, const FScene& Now)
+bool UWarComputer::Work(FMind& Mind, const FScene& Now)
 {
 	const int32 Out = Now.Builders.FilterByPredicate([](const UWarUnit* Unit) { return !Unit->Doing(EWarOrder::Work); }).Num();
 	if (Out <= FMath::RoundToInt32(Value(TEXT("builders-kept"))))
@@ -515,15 +524,15 @@ bool UWarComputer::Work(const FMind& Mind, const FScene& Now)
 		for (UWarMine* Mine : Now.Mines)
 		{
 			const int32 Takes = WarLinks::PlacesFor(*Unit, *Mine);
-			if (Takes > 0 && OpenPlaces(Now, *Mine) >= Takes && Danger(Now, Mine->Place(), Near) <= 0.f
-				&& (!Best || FVector::Dist2D(Mine->Place(), Unit->Place()) < FVector::Dist2D(Best->Place(), Unit->Place())))
+			if (Takes > 0 && MaySend(Mind, *Unit, Mine) && OpenPlaces(Now, *Mine) >= Takes && Danger(Now, Mine->Place(), Near) <= 0.f
+				&& (!Best || Now.Side->Stock[Mine->Kind] < Now.Side->Stock[Best->Kind])) // where it is poorest
 			{
 				Best = Mine;
 			}
 		}
 		if (Best)
 		{
-			return Send(Now, {Unit}, EWarOrder::Work, Best->Place(), Best);
+			return Errand(Mind, Now, *Unit, EWarOrder::Work, Best->Place(), Best);
 		}
 	}
 	return false;
@@ -531,28 +540,12 @@ bool UWarComputer::Work(const FMind& Mind, const FScene& Now)
 
 bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, FName Unit) const
 {
-	const TSharedPtr<FJsonObject>& Raw = Building.BuildingType().Raw;
-	const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
-	if (!Raw || !Raw->TryGetArrayField(TEXT("trains"), List))
-	{
-		return false;
-	}
-	for (const TSharedPtr<FJsonValue>& Each : *List)
-	{
-		const TSharedPtr<FJsonObject> Offer = Each->AsObject();
-		if (Offer->GetStringField(TEXT("unit")) != Unit.ToString())
+	const FWarOffer* Offer = Building.Plan().Training(Unit);
+	return Offer && Building.Level >= Offer->Level && WarLinks::BaseLevel(*GetWorld(), Now.Side->Number) >= Offer->BaseLevel
+		&& !Offer->Requires.ContainsByPredicate([&](FName Id)
 		{
-			continue;
-		}
-		TArray<FString> Requires;
-		Offer->TryGetStringArrayField(TEXT("requires"), Requires);
-		return WarLinks::BaseLevel(*GetWorld(), Now.Side->Number) >= Offer->GetIntegerField(TEXT("baseLevel"))
-			&& !Requires.ContainsByPredicate([&](const FString& Id)
-			{
-				return !Now.Side->Known.Contains(FName(*Id)) && !Now.Buildings.ContainsByPredicate([&](const UWarBuilding* Other) { return Other->IsFinished() && Other->Type == FName(*Id); });
-			});
-	}
-	return false;
+			return !Now.Side->Known.Contains(Id) && !Now.Buildings.ContainsByPredicate([&](const UWarBuilding* Other) { return Other->IsFinished() && Other->Type == Id; });
+		});
 }
 
 bool UWarComputer::Train(FMind& Mind, const FScene& Now)
@@ -617,7 +610,7 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		if (!Mind.Told.Contains(Building))
 		{
 			Mind.Told.Add(Building);
-			return Ask(Now, TEXT("rally"), Building, NAME_None, Mind.Home + Mind.Ahead * 3.f * Near);
+			return Ask(Now, TEXT("rally"), Building, NAME_None, Mind.Home + Mind.Ahead * 1.5f * Near);
 		}
 		if (Covers(Now.Free, Catalog.Unit(Best)->Cost) && Ask(Now, TEXT("train"), Building, Best))
 		{

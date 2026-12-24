@@ -1,0 +1,167 @@
+#include "Game/Buildings/WarBuildingPlan.h"
+
+#include "Dom/JsonObject.h"
+#include "Game/WarCatalog.h"
+
+namespace
+{
+	using FList = TArray<TSharedPtr<FJsonValue>>;
+
+	FWarCost ReadCost(const FJsonObject& From)
+	{
+		FWarCost Cost;
+		const TSharedPtr<FJsonObject>* Part = nullptr;
+		if (From.TryGetObjectField(TEXT("cost"), Part))
+		{
+			for (int32 Index = 0; Index < War::Resources; ++Index)
+			{
+				(*Part)->TryGetNumberField(War::Name(EWarResource(Index)), Cost[EWarResource(Index)]);
+			}
+		}
+		return Cost;
+	}
+
+	FWarBuildingLevel ReadLevel(const FJsonObject& From, const TCHAR* Seconds)
+	{
+		FWarBuildingLevel Level;
+		From.TryGetNumberField(TEXT("baseLevel"), Level.BaseLevel);
+		From.TryGetNumberField(Seconds, Level.Seconds);
+		From.TryGetNumberField(TEXT("armyLimit"), Level.Army);
+		Level.Cost = ReadCost(From);
+		const TSharedPtr<FJsonObject>* Stats = nullptr;
+		if (From.TryGetObjectField(TEXT("stats"), Stats))
+		{
+			(*Stats)->TryGetNumberField(TEXT("hits"), Level.Hits);
+			(*Stats)->TryGetNumberField(TEXT("view"), Level.View);
+		}
+		return Level;
+	}
+
+	FWarOffer ReadOffer(const FJsonObject& From, const TCHAR* Id)
+	{
+		FWarOffer Offer;
+		Offer.Id = FName(*From.GetStringField(Id));
+		From.TryGetStringField(TEXT("name"), Offer.Name);
+		From.TryGetStringField(TEXT("effect"), Offer.Effect);
+		From.TryGetNumberField(TEXT("seconds"), Offer.Seconds);
+		From.TryGetNumberField(TEXT("baseLevel"), Offer.BaseLevel);
+		From.TryGetNumberField(TEXT("level"), Offer.Level);
+		From.TryGetNumberField(TEXT("limit"), Offer.Most);
+		Offer.Cost = ReadCost(From);
+		TArray<FString> Requires;
+		From.TryGetStringArrayField(TEXT("requires"), Requires);
+		for (const FString& Each : Requires)
+		{
+			Offer.Requires.Add(FName(*Each));
+		}
+		return Offer;
+	}
+
+	void ReadShape(const FWarBuildingType& Type, FWarBuildingPlan& Plan)
+	{
+		// The rows go from the back of the building to its front, which looks to +X.
+		TArray<FString> Shape;
+		const TSharedPtr<FJsonObject>* Footprint = nullptr;
+		if (Type.Raw->TryGetObjectField(TEXT("footprint"), Footprint))
+		{
+			(*Footprint)->TryGetStringArrayField(TEXT("shape"), Shape);
+		}
+		const int32 Deep = Type.Footprint.Y;
+		const int32 Wide = Type.Footprint.X;
+		Plan.Size = FIntPoint(Deep, Wide);
+		const auto Corner = [&](int32 Row, int32 Column) { return FVector2D(Row - Deep * 0.5, Column - Wide * 0.5) * War::Cell; };
+		for (int32 Row = 0; Row < Deep; ++Row)
+		{
+			for (int32 Column = 0; Column < Wide; ++Column)
+			{
+				const auto Solid = [&](int32 At) { return !Shape.IsValidIndex(Row) || !Shape[Row].IsValidIndex(At) || Shape[Row][At] == TEXT('#'); };
+				if (!Solid(Column))
+				{
+					continue;
+				}
+				const int32 First = Column;
+				for (; Column < Wide && Solid(Column); ++Column)
+				{
+					Plan.Cells.Add(Corner(Row, Column) + FVector2D(War::Cell * 0.5));
+				}
+				const FBox2D Run(Corner(Row, First), Corner(Row + 1, Column));
+				// A run as wide as one that ends at this row makes that one deeper.
+				FBox2D* Above = Plan.Blocks.FindByPredicate([&](const FBox2D& Each)
+				{
+					return Each.Max.X == Run.Min.X && Each.Min.Y == Run.Min.Y && Each.Max.Y == Run.Max.Y;
+				});
+				if (Above)
+				{
+					Above->Max.X = Run.Max.X;
+				}
+				else
+				{
+					Plan.Blocks.Add(Run);
+				}
+			}
+		}
+	}
+
+	FWarBuildingPlan Read(const FWarBuildingType& Type)
+	{
+		FWarBuildingPlan Plan;
+		const FJsonObject& Raw = *Type.Raw;
+		const FList* List = nullptr;
+		if (Raw.TryGetArrayField(TEXT("levels"), List))
+		{
+			for (const TSharedPtr<FJsonValue>& Each : *List)
+			{
+				Plan.Levels.Add(ReadLevel(*Each->AsObject(), TEXT("seconds")));
+			}
+		}
+		if (Plan.Levels.IsEmpty())
+		{
+			Plan.Levels.Add(ReadLevel(Raw, TEXT("buildSeconds")));
+		}
+		if (Raw.TryGetArrayField(TEXT("trains"), List))
+		{
+			for (const TSharedPtr<FJsonValue>& Each : *List)
+			{
+				FWarOffer Offer = ReadOffer(*Each->AsObject(), TEXT("unit"));
+				if (const FWarUnitType* Unit = FWarCatalog::Get().Unit(Offer.Id))
+				{
+					Offer.Name = Unit->Name;
+					Offer.Cost = Unit->Cost;
+					Offer.Seconds = Unit->BuildSeconds;
+					Plan.Trains.Add(Offer);
+				}
+				else
+				{
+					UE_LOG(LogWar, Error, TEXT("%s trains %s, which has no sheet"), *Type.Id.ToString(), *Offer.Id.ToString());
+				}
+			}
+		}
+		if (Raw.TryGetArrayField(TEXT("researches"), List))
+		{
+			for (const TSharedPtr<FJsonValue>& Each : *List)
+			{
+				Plan.Researches.Add(ReadOffer(*Each->AsObject(), TEXT("id")));
+			}
+		}
+		Plan.bBase = Raw.TryGetNumberField(TEXT("armyLimitOther"), Plan.ArmyOther);
+		Raw.TryGetBoolField(TEXT("heroBuilds"), Plan.bHeroBuilds);
+		ReadShape(Type, Plan);
+		return Plan;
+	}
+}
+
+const FWarBuildingPlan& FWarBuildingPlan::Of(FName Type)
+{
+	static const TMap<FName, FWarBuildingPlan> Plans = []
+	{
+		TMap<FName, FWarBuildingPlan> Made;
+		for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+		{
+			Made.Add(Each.Key, Read(Each.Value));
+		}
+		return Made;
+	}();
+	static const FWarBuildingPlan None = [] { FWarBuildingPlan Made; Made.Levels.AddDefaulted(); return Made; }();
+	const FWarBuildingPlan* Found = Plans.Find(Type);
+	return Found ? *Found : None;
+}

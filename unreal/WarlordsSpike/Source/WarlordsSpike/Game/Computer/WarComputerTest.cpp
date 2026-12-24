@@ -1,23 +1,39 @@
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
-#if WAR_HAS_BUILDINGS
-#include "Game/Buildings/WarBuildings.h"
-#endif
+#include "Components/BoxComponent.h"
+#include "Engine/CollisionProfile.h"
+#include "NavMesh/NavMeshBoundsVolume.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
 namespace
 {
-	/** Two starts 100 m apart with four mines each, and plain verbs for the systems that are not there. */
+	/** Two starts 100 m apart with four mines each, and a plain fight while combat is not there. */
 	struct FMatchField : FWarTestWorld
 	{
 		FMatchField()
 		{
+			UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(World);
+			ANavMeshBoundsVolume* Bounds = World->SpawnActor<ANavMeshBoundsVolume>();
+			UBoxComponent* Box = NewObject<UBoxComponent>(Bounds); // a volume gets its brush only in the editor
+			Box->SetBoxExtent(FVector(9000.f, 5000.f, 500.f));
+			Box->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+			Box->RegisterComponent();
+			Nav->OnNavigationBoundsUpdated(Bounds);
+			// Other threads make the mesh in real time; the match runs faster than that.
+			Match->On(EWarPhase::Outcome).AddLambda([Nav](float)
+			{
+				if (Nav->IsNavigationBuildInProgress())
+				{
+					FPlatformProcess::Sleep(0.002f);
+				}
+			});
 			for (const int32 Side : {1, 2})
 			{
 				const FVector At = Start(Side);
@@ -28,12 +44,6 @@ namespace
 				WarLinks::PlaceMine(*World, EWarResource::Stone, 3, At + FVector(0.f, 1700.f, 0.f));
 				WarLinks::PlaceMine(*World, EWarResource::Crystal, 3, At + FVector(0.f, -1700.f, 0.f));
 			}
-#if !WAR_HAS_ECONOMY
-			StandInEconomy();
-#endif
-#if !WAR_HAS_BUILDINGS
-			StandInBuildings();
-#endif
 #if !WAR_HAS_COMBAT
 			StandInCombat();
 #endif
@@ -67,129 +77,10 @@ namespace
 
 		UWarBuilding* Building(FName Type, int32 Side, const FVector& At, float Built = 1.f)
 		{
-#if WAR_HAS_BUILDINGS
 			return World->GetSubsystem<UWarBuildings>()->SpawnBuilding(Type, Side, At, 0, Built >= 1.f);
-#else
-			UWarBuilding* Made = NewObject<UWarBuilding>(World->SpawnActor<AStaticMeshActor>(At, FRotator::ZeroRotator));
-			Made->Setup(*FWarCatalog::Get().Building(Type), Side);
-			Made->Built = Built;
-			Made->RegisterComponent();
-			return Made;
-#endif
 		}
 
 	private:
-		void StandInEconomy()
-		{
-			Match->Teach(EWarOrder::Convert, [this](UWarUnit& Unit, FWarOrder& Order, float Seconds)
-			{
-				if (Order.Target->DistanceTo(Unit.Place()) > 2000.f)
-				{
-					Unit.WalkTo(*Order.Target, 1500.f);
-					Order.Seconds = 0.f;
-				}
-				for (UWarBody* Body : Order.Seconds >= 10.f ? Match->Bodies() : TArray<TObjectPtr<UWarBody>>())
-				{
-					if (Body->IsA<UWarMine>() && Body->DistanceTo(Unit.Place()) <= 2000.f)
-					{
-						Body->SetSide(Unit.GetSide());
-					}
-				}
-				return Order.Seconds >= 10.f ? EWarStep::Done : EWarStep::Going;
-			});
-			Match->Teach(EWarOrder::Work, [](UWarUnit& Unit, FWarOrder& Order, float)
-			{
-				if (Unit.WalkTo(*Order.Target, 50.f) != EWarWalk::Arrived)
-				{
-					return EWarStep::Going;
-				}
-				CastChecked<UWarMine>(Order.Target)->Workers += 2;
-				Unit.GetOwner()->Destroy();
-				return EWarStep::Going;
-			});
-			Match->On(EWarPhase::Economy).AddLambda([this](float Seconds)
-			{
-				if ((Paid += Seconds) >= 1.f)
-				{
-					Paid -= 1.f;
-					for (int32 Side : {1, 2})
-					{
-						for (const UWarMine* Mine : Of<UWarMine>(Side))
-						{
-							Match->Side(Side)->Receive(Mine->Kind, 2 + Mine->Workers / 4);
-						}
-					}
-				}
-			});
-		}
-
-		void StandInBuildings()
-		{
-			Match->TeachCommand(TEXT("place"), [this](AWarSide& Side, const FWarCommand& Command)
-			{
-				const FString Why = WarLinks::WhyNotPlace(*World, Side, Command.What, Command.Place);
-				if (Why.IsEmpty() && Side.Pay(FWarCatalog::Get().Building(Command.What)->Cost))
-				{
-					FWarOrder Order;
-					Order.Kind = EWarOrder::Build;
-					Order.Target = Building(Command.What, Side.Number, Command.Place, 0.01f);
-					CastChecked<UWarUnit>(Command.Units[0])->Give(Order);
-				}
-				return Why;
-			});
-			Match->Teach(EWarOrder::Build, [](UWarUnit& Unit, FWarOrder& Order, float Seconds)
-			{
-				UWarBuilding* Site = CastChecked<UWarBuilding>(Order.Target);
-				if (Unit.WalkTo(*Site, 800.f) == EWarWalk::Arrived)
-				{
-					Site->Built = FMath::Min(Site->Built + Seconds / 10.f, 1.f);
-				}
-				return Site->IsFinished() || !Site->IsAlive() ? EWarStep::Done : EWarStep::Going;
-			});
-			const auto Make = [this](AWarSide& Side, const FWarCommand& Command, const FWarCost& Price)
-			{
-				if (!Side.Pay(Price))
-				{
-					return FString(TEXT("Too dear"));
-				}
-				CastChecked<UWarBuilding>(Command.Subject)->Queue.Add({Command.What, Price, 10.f, 0.f});
-				return FString();
-			};
-			Match->TeachCommand(TEXT("train"), [Make](AWarSide& Side, const FWarCommand& Command) { return Make(Side, Command, FWarCatalog::Get().Unit(Command.What)->Cost); });
-			Match->TeachCommand(TEXT("upgrade"), [Make](AWarSide& Side, FWarCommand Command)
-			{
-				Command.What = Command.Subject->Type;
-				return Make(Side, Command, {300, 0, 0, 100});
-			});
-			Match->TeachCommand(TEXT("rally"), [](AWarSide&, const FWarCommand& Command)
-			{
-				CastChecked<UWarBuilding>(Command.Subject)->Rally = Command.Place;
-				return FString();
-			});
-			Match->On(EWarPhase::Production).AddLambda([this](float Seconds)
-			{
-				for (int32 Side : {1, 2})
-				{
-					for (UWarBuilding* Each : Of<UWarBuilding>(Side))
-					{
-						if (!Each->Queue.IsEmpty() && (Each->Queue[0].Done += Seconds) >= Each->Queue[0].Seconds)
-						{
-							const FName What = Each->Queue[0].What;
-							Each->Queue.RemoveAt(0);
-							if (What == Each->Type)
-							{
-								++Each->Level;
-							}
-							else
-							{
-								Match->SpawnUnit(What, Side, Each->Place() + FVector(0.f, -900.f, 0.f));
-							}
-						}
-					}
-				}
-			});
-		}
-
 		void StandInCombat()
 		{
 			const auto Fight = [this](UWarUnit& Unit, FWarOrder& Order, float Seconds)
@@ -215,8 +106,6 @@ namespace
 			Match->Teach(EWarOrder::Attack, Fight);
 			Match->Teach(EWarOrder::AttackMove, Fight);
 		}
-
-		float Paid = 0.f;
 	};
 }
 
@@ -244,11 +133,12 @@ WAR_TEST(FWarComputerArmyTest, "Computer.Army")
 bool FWarComputerArmyTest::RunTest(const FString&)
 {
 	FMatchField Test;
-	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
 	UWarBuilding* Enemy = Test.Building(TEXT("citadel"), 1, Test.Start(1));
 	Test.Building(TEXT("citadel"), 2, Test.Start(2));
 	Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-2400.f, 0.f, 0.f));
 	Test.Building(TEXT("foundry"), 2, Test.Start(2) + FVector(-2400.f, -1800.f, 0.f));
+	Test.Run(3.f); // the nav mesh
+	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
 	Test.Match->Side(2)->Stock = {1000, 1000, 1000, 1000};
 	Test.Run(60.f);
 	const int32 Early = Test.Soldiers(2);

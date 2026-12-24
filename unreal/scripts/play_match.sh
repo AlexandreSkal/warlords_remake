@@ -3,6 +3,8 @@
 #   play_match.sh                    in a window
 #   play_match.sh --check <out-dir>  without one: checks the starts, the way
 #     between them and the nav mesh around a new building, and takes pictures
+#   play_match.sh --watch <out-dir>  without one: the computer plays both sides
+#     to the end or for MATCH_SECONDS of play (900); tells what they do
 # Build it first: build_and_test.sh Warlords.Game, and the map as told in
 # ue/build_match_map.py. More arguments go to the game.
 set -euo pipefail
@@ -11,16 +13,18 @@ engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
 project="$here/../WarlordsSpike/WarlordsSpike.uproject"
 map=/Game/Warlords/Maps/L_Match
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/L_Match.umap" ] || { echo "no L_Match yet: see ue/build_match_map.py"; exit 1; }
-if [ "${1:-}" != "--check" ]; then
+if [ "${1:-}" != "--check" ] && [ "${1:-}" != "--watch" ]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
-[ -n "${2:-}" ] || { echo "--check needs a folder for the pictures"; exit 1; }
+[ -n "${2:-}" ] || { echo "$1 needs a folder for the pictures"; exit 1; }
 log="${UE_LOG:-/tmp/claude-1000/ue_match.log}"
 mkdir -p "$2"
 MATCH_OUT="$(realpath "$2")"
 export MATCH_OUT
+check=check_match.py
+if [ "$1" = "--watch" ]; then map="$map?Watch"; check=watch_match.py; fi
 timeout "${MATCH_TIMEOUT:-400}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -RenderOffscreen \
-  -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=30 "${@:3}" \
-  -ExecCmds="py $here/ue/check_match.py" > "$log" 2>&1 || true
-grep -aE 'LogPython: (MATCH|Error|Trace)|Traceback|LogWar: |LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -60
+  -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=20 "${@:3}" \
+  -ExecCmds="py $here/ue/$check" > "$log" 2>&1 || true
+grep -aE 'LogPython: (MATCH|Error|Trace)|Traceback|LogWar: |LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -${MATCH_LINES:-120}
 grep -aq 'MATCH DONE' "$log" && ! grep -aq 'MATCH FAIL' "$log"

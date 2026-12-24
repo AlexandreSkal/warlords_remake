@@ -3,10 +3,8 @@
 #include "CoreMinimal.h"
 #include "Game/WarTypes.h"
 
-// The other systems are built at the same time as this one (T254, T255, T258).
-// When the last is in, drop these lines and the stand-ins they switch.
-#define WAR_HAS_ECONOMY __has_include("Game/Economy/WarEconomy.h")
-#define WAR_HAS_BUILDINGS __has_include("Game/Buildings/WarBuildings.h")
+// Combat is built at the same time as this (T255). When it is in, drop this
+// line and the stand-ins it switches.
 #define WAR_HAS_COMBAT __has_include("Game/Combat/WarCombat.h")
 
 class AWarSide;
@@ -17,8 +15,8 @@ class UWarUnit;
 
 /**
  * All that the computer side and the start of a match ask of the systems for
- * mines, buildings and combat, in one place. While one of them is not in the
- * project yet, a plain answer stands in for it.
+ * mines, buildings and combat, in one place. While combat is not in the project
+ * yet, a plain answer stands in for it.
  */
 namespace WarLinks
 {

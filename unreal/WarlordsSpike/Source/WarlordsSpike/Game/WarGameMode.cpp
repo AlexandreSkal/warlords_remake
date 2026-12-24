@@ -3,10 +3,13 @@
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Game/Computer/WarComputerLinks.h"
+#include "Game/Computer/WarVictory.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
 #include "Game/WarSide.h"
+#include "Kismet/GameplayStatics.h"
 
 // An AInfo has no place of its own, so these get one.
 AWarStart::AWarStart()
@@ -42,9 +45,15 @@ void AWarGameMode::StartPlay()
 {
 	Super::StartPlay();
 	UWarMatch* Match = GetWorld()->GetSubsystem<UWarMatch>();
+	for (TActorIterator<AWarMineSpot> It(GetWorld()); It; ++It)
+	{
+		WarLinks::PlaceMine(*GetWorld(), It->Kind, It->Level, It->GetActorLocation());
+	}
+	// L_Match?Watch: the computer plays every side.
+	const bool bWatch = UGameplayStatics::HasOption(OptionsString, TEXT("Watch"));
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
 	{
-		Found(*Match, It->Side, It->GetActorLocation(), It->Side != 1);
+		Found(*Match, It->Side, It->GetActorLocation(), bWatch || It->Side != 1);
 		if (It->Side == 1)
 		{
 			for (FConstPlayerControllerIterator Player = GetWorld()->GetPlayerControllerIterator(); Player; ++Player)
@@ -61,5 +70,6 @@ void AWarGameMode::StartPlay()
 		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
 		return;
 	}
+	GetWorld()->GetSubsystem<UWarVictory>()->Watch();
 	Match->Begin();
 }

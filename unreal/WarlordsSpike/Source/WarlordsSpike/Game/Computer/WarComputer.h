@@ -34,8 +34,11 @@ private:
 	{
 		FVector Home = FVector::ZeroVector;
 		FVector Ahead = FVector::ForwardVector; // toward the enemy
-		double ThinkAt = 0.0, PlanAt = 0.0, RepairAt = 0.0, MarchAt = 0.0;
+		double ThinkAt = 0.0, PlanAt = 0.0, RepairAt = 0.0, MarchAt = 0.0, TellAt = 0.0;
 		bool bAwake = false;
+
+		/** When a unit was last sent to a target: what came to nothing is not tried again at once. */
+		TMap<TPair<TWeakObjectPtr<UWarUnit>, TWeakObjectPtr<UWarBody>>, double> Sent;
 
 		FName Placing;        // the search for a place goes on in the next thoughts
 		int32 PlaceTry = 0;
@@ -72,13 +75,16 @@ private:
 	bool Convert(FMind& Mind, const FScene& Now);
 	bool Build(FMind& Mind, FScene& Now);
 	bool Place(FMind& Mind, const FScene& Now, FName Type);
-	bool Work(const FMind& Mind, const FScene& Now);
+	bool Work(FMind& Mind, const FScene& Now);
 	bool Train(FMind& Mind, const FScene& Now);
 	bool Attack(FMind& Mind, const FScene& Now);
 	bool Repair(FMind& Mind, const FScene& Now);
 
 	/** Sends the wave on to what is nearest of the enemy, or to search the map. */
 	bool March(FMind& Mind, const FScene& Now, const FVector& From);
+	/** Sends one unit on an errand, unless it was sent on the same one a moment ago. */
+	bool Errand(FMind& Mind, const FScene& Now, UWarUnit& Unit, EWarOrder Kind, const FVector& At, UWarBody* Target) const;
+	bool MaySend(const FMind& Mind, UWarUnit& Unit, UWarBody* Target) const;
 	bool InWave(const FMind& Mind, const UWarUnit& Unit) const;
 	/** Strength of the enemies it sees within Radius of At. */
 	float Danger(const FScene& Now, const FVector& At, float Radius) const;

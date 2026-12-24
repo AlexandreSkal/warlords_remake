@@ -1,0 +1,633 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "magic",
+  "name": "Magic",
+  "summary": "How heroes and units cast, and every spell by sphere: level, mana, casting modifier, and normal/Mastery/Grand Mastery values.",
+  "mechanics": [
+    {
+      "id": "mana",
+      "name": "Mana",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Magery sets the maximum: 2 a point up to 10, 25 at 11, 40 at 14, 100 at 20, then 5 a point. A hero does not start a battle full; a new one was seen with 2 of 20. Only heroes with a spell have a use for it.",
+        "source": "table 0x619594, 0x499c00; seen in play",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/spellcaster",
+      "links": [
+        "magic/mana-regeneration",
+        "heroes/skills"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mana-regeneration",
+      "name": "Mana recovery",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A hero gets 1 mana every 20 s at Magery 5, 10 s at 10, 6.25 s at 20, 4.6 s at 30. Meditation halves the time and the Summon Mana research divides it by 1.5, 2 and 3. Freeze Magic stops it for everyone.",
+        "source": "0x511fc0, table 0x619720",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/spellcaster",
+      "links": [
+        "magic/mana",
+        "production/hero-research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "casting-chance",
+      "name": "Chance to cast",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The mana is spent whether the spell works or not. Casting = sphere skill + Magery bonus + spell modifier + items + research (2 a level). Chance: 0% at 0, 10% at 1, 20% at 2, 40% at 5, 60% at 10, 90% at 20, 100% at 30. Gem of Wisdom adds 20 to 40 points to the next one.",
+        "source": "0x565110, 0x406ae0, table 0x619210",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/spell-mastery",
+        "magic/mana"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "casting-time",
+      "name": "Casting time",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "None. A hero's spell takes effect at the order, with no wind-up, no pause before the next and no interruption. Mana is the only brake.",
+        "source": "0x565110: no delay or cooldown found",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/mana"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "spell-radius",
+      "name": "Spell area",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Area spells reach the caster's command radius, at most 19 cells: 10 for a level 1 Dwarf hero, 8 for a unit. Some have a fixed one, such as Ring of Fire 6, Ring of Ice 7, Pillar of Fire 3. At most 24 targets are hit by one spell. The caster is the centre; no spell is aimed.",
+        "source": "0x49fa10, 0x51d070",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/command-skill"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": "Height does not change magic, as in T248, 8."
+      }
+    },
+    {
+      "id": "spell-mastery",
+      "name": "Mastery and Grand Mastery",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each spell has three strengths: normal, Mastery and Grand Mastery. The last two are class abilities and count only for the sphere of the hero's own class. In the sphere cards a/b/c gives the three.",
+        "source": "0x565110, 0x56bd40; Skills.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "heroes/abilities"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "learning-spells",
+      "name": "Learning spells",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Ten spheres of ten spells: levels 1 to 4, learned in level order. Priest or Wizard gives the common spells at level 2, the class gives a first spell at level 3, ability points buy the rest. Some abilities open a second sphere with +5 and its first spell.",
+        "source": "manual p. 34; Skills.cfg",
+        "certainty": "manual"
+      },
+      "links": [
+        "heroes/classes",
+        "heroes/ability-points",
+        "production/hero-research"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "magic-resistance",
+      "name": "Resisting magic",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A spell is never dodged. Damage spells are reduced by the armor against their type, like any blow, and armor 9 stops all of it. Resistance counts only for mind effects, poison, disease and Mutate, with a chance of (power - Resistance + 10) x 5%.",
+        "source": "0x429aa0, 0x49fa10",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/damage-and-armor",
+        "combat/psychology",
+        "heroes/resistance-skill"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "spell-effects-time",
+      "name": "Timed effects",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Most helpful and harmful spells last 1 to 3 minutes and run out by themselves. Calm removes them all, good and bad. They act on the units inside the area at the moment of casting; walking in later gives nothing.",
+        "source": "0x49fa10, 0x4a0c20; spell tables",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/sphere-ice",
+        "heroes/morale-aura"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "summoning",
+      "name": "Summoned units",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The unit appears beside the caster and stays until killed, except illusions and guardians, which last minutes. It needs free army limit, or the spell gives nothing. It starts with exactly the experience of the spell; the hero's Training is taken out. A Black Portal (undead) or Circle of Power (daemons) in the radius raises number or experience by a step.",
+        "source": "0x569df0, 0x571af0; spell tables",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/summon",
+      "links": [
+        "match/army-limit",
+        "neutral/summoned-buildings"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "magic-items",
+      "name": "Items made by magic",
+      "group": "Casting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Alchemy and Rune spells make an item for the hero to wear, with skill bonuses adding up to 1 to 9 by spell and mastery. It needs room in the inventory.",
+        "source": "spell tables; notes/heroes.md",
+        "certainty": "manual"
+      },
+      "links": [
+        "heroes/items",
+        "magic/sphere-alchemy",
+        "magic/sphere-rune"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "unit-spellcasters",
+      "name": "Unit spellcasters",
+      "group": "Unit magic",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Some units have mana of their own and one to three fixed spells. The price is fixed per unit and the spell never fails; most are cast at Mastery strength. They get 1 mana every 2 s, 0.1 s faster a level. Mana, maximum and start: Unicorn 40/10, Red Mage 40/20, White and Black Mage, Druid, Goblin Shaman and Mystic 50/25, Sorcerer 60/30, RuneLord 100/20.",
+        "source": "0x421dd0, 0x511fc0, 0x51e800; Army.cfg MANA column",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/spellcaster",
+      "links": [
+        "magic/runelord-spells",
+        "magic/unit-spells",
+        "control/attitude-magic"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "unit-spells",
+      "name": "Spells of other races' units",
+      "group": "Unit magic",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Mana cost: White Mage and Unicorn Heal Group 40, Cure 30. Red Mage Ring of Fire 40, Resist Fire 30. Black Mage Hand of Ice 20, Drain Mana 20; Harpy Drain Mana 20. Mystic Ring of Ice 50, White Ward 25. Druid and Goblin Shaman Lightning 40, Light/Darkness 50; Shaman Berserker 30. Sorcerer Pillar of Fire 35, Zombie 45, Darkstorm 40. Treants Entangle 20, Banshee Scare 40, Blackguard Invisibility 35, Engineer Earthpower 40, Summoner Banish 30, Daemongate 100.",
+        "source": "0x421dd0; manual unit tables",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/unit-spellcasters"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "unit-autocast",
+      "name": "Units casting by themselves",
+      "group": "Unit magic",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "With a Magic attitude a unit casts when it is worth it: a RuneLord uses Doomstones with 3 or more enemies within 6 cells, or with any enemy near when he has under 40 hits. He never spends the player's mana on Stonecall; the computer does it when at least 5 places of the army limit are free.",
+        "source": "0x4f7c00, 0x4f8840, 0x4f8bf0; manual p. 21",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "control/attitude-magic",
+        "magic/runelord-spells"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "runelord-attack",
+      "name": "RuneLord attack",
+      "group": "Unit magic",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "He throws fire: 30 fire damage at range 8, Combat 12, speed 3, 110 hits. The missile leaves at frame 5 of the attack. He comes from the College with a level 4 Citadel for 100 gold, 100 stone and 100 crystal in 55 s. No separate rune attack exists beside this and his two spells.",
+        "source": "ADOX.ARM; Army.cfg (EMF0 05:0100)",
+        "certainty": "confirmed"
+      },
+      "values": "balance/units/runelord",
+      "links": [
+        "combat/attack-range",
+        "magic/runelord-spells"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "runelord-spells",
+      "name": "RuneLord spells",
+      "group": "Unit magic",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Doomstones, 30 mana: rocks do 50 crushing damage to every enemy unit and building within 8 cells. Stonecall, 100 mana: one Earth Elemental, if the army limit has room; each level of its research adds 20 experience. He holds 100 mana and starts with 20, so the first Doomstones takes 20 s and a first Stonecall about 160 s.",
+        "source": "0x421dd0, 0x571200, 0x571af0; Army.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "balance/units/runelord",
+      "links": [
+        "magic/unit-spellcasters",
+        "magic/sphere-rune",
+        "magic/summoning"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mana-on-kill",
+      "name": "Mana from kills and souls",
+      "group": "Unit magic",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A Black Mage gains 5 mana for each enemy he kills. A Summoner can devour souls to gain mana.",
+        "source": "manual unit tables",
+        "certainty": "manual"
+      },
+      "values": "mechanics/mana-on-kill",
+      "links": [
+        "magic/unit-spellcasters"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "mana-research",
+      "name": "Mana research",
+      "group": "Unit magic",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Two researches of the Humans (PLI0, PLI1) and two of the Dark Elves (PSO0, PSO1) each add 15 to the maximum and the present mana of unit casters. Summon Mana speeds their recovery as it does the hero's. The Dwarves have none.",
+        "source": "0x51e800, 0x431700, 0x432dd0, 0x511fc0; Building.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "production/unit-research",
+        "magic/mana-regeneration"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-common",
+      "name": "Common spells",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Every caster knows these; casting uses his best sphere. Shield (5 mana): armor +1/2/3 for 30/60/90 s. Silver Arrow (10): the hero shoots, 30/40/50 piercing at range 6/8/10, for 30/60/90 s. Heroism (10): command radius +2/4/6 for 30/60/90 s.",
+        "source": "cost and modifier table 0x6271c0; spells.json; 0x564860",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "magic/learning-spells"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-healing",
+      "name": "Healing",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Heal Self (8 mana, +5): 50/150/250 hits. Cure (8, 0): poison and disease. Blessing (8, 0): Morale +2/4/6 for 1/2/3 min. White Ward (6, 0): Resistance +8/10/12 for 1/2/4 min. Invigorate (16, -2): Speed +2/3/4 for 1 min. Sunshine (10, 0): day, no rain, heals 50/75/100. Level 2: Heal Group (15, 0): 50/100/200. Life Ward (40, -1): one full heal at death, for 2/3/4 min. Level 3: Major Healing (40, -2): 50/150/500 to 32 units. Level 4: Resurrection (60, -4): raises own dead, at Grand Mastery all.",
+        "source": "cost and modifier table 0x6271c0; spells.json",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "weather/weather-spells",
+        "combat/healing"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-necromancy",
+      "name": "Necromancy",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Raise Skeleton (8 mana, +4) and Raise Zombie (8, 0) with 0/20/40 XP. Poison Cloud (8, 0): radius x1/2/3. Black Portal (5, +2): 1/2/3 min. Vampirism (30, -2): 1 min, a quarter, third or half of damage comes back. Darkstorm (18, -1): night and rain. Level 2: Raise Wight (15, 0). Ring of Ice (35, -2): 80/160/320 within 7. Level 3: Call the Dead (30, -1): all bones become Skeletons. Level 4: Raise Champion (50, -4): Vampire, Doom Knight, Liche or Shadow with 40/80/160 XP.",
+        "source": "cost and modifier table 0x6271c0; spells.json",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "magic/summoning",
+        "weather/weather-spells"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-pyromancy",
+      "name": "Pyromancy",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Hand of Flame (10 mana, +4): 20/30/40 fire. Soul Flame (6, 0): 10/15/20 XP to units. Cauterize (8, 0): heals 20/50/200. Resist Fire (7, 0): 1/2/3 min. Firebreath (30, -2): units shoot fire, 20/25/30 at range 5/5/8. Berserker (15, -1): Combat +6/8/10, Speed +4/5/6 for 3 min. Level 2: Ring of Fire (30, -2): 60/120/240 within 6. Fire Elemental (40, -4). Level 3: Pillar of Fire (40, -3): 160/320/640 within 3. Level 4: Armageddon (75, -10): 100/200/350 to units and buildings.",
+        "source": "cost and modifier table 0x6271c0; spells.json; 0x5708b0, 0x570460, 0x570b60. The manual prints 120/240/480 for Pillar of Fire",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "combat/burning"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-nature",
+      "name": "Nature",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Summon Sprite (10 mana, +2). Gemberry (12, 0): heals the caster 50, then the radius 50/100. Entangle (8, 0): Speed -4/6/8 on land. Shillelagh (8, 0): Combat +3/6/10 for 2 min. Wall of Thorns (4, 0): 10/20/30 min. Call Lightning (35, -1): 40/60/120 magic. Level 2: Summon Unicorn (20, -2). Change Weather (25, 0). Level 3: Summon Treant (40, -4). Level 4: Elementalism (50, -5): an Elemental of choice, 80/160 XP with mastery.",
+        "source": "cost and modifier table 0x6271c0; spells.json; 0x56ead0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "weather/weather-spells",
+        "magic/summoning"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-alchemy",
+      "name": "Alchemy",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Lesser Item (12 mana, +4): bonus 1/2/3. Transmute (15, 0): trades resources at 50/70/90%. Charm (6, 0): Merchant +2/4/6. Stone Golem (14, -1). Summon Guardian (24, -1): clay, stone or iron for 10/12/15 min. Acquire (22, -6): takes every mine within 5/7/10 cells at once. Level 2: Minor Item (24, -1): bonus 3/4/5. Bronze Golem (36, -4). Level 3: Major Item (40, -4): 5/6/7. Level 4: Create Artifact (70, -6): 7/8/9.",
+        "source": "cost and modifier table 0x6271c0; spells.json",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "magic/magic-items",
+        "economy/conversion-targets"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-summoning",
+      "name": "Summoning",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Summon Quasit (10 mana, +4): 1/2/3. Circle of Power (4, +1): 1/2/3 min. Phantom Steed (5, 0): cavalry Speed +2/3/4, Resistance +2/4/6, armor +1/2/3. Blink (3, 0): random jump. Eye of Oros (12, 0): 1/2/3 flying eyes for 60/90/120 s. Home Portal (20, 0): back to the start. Level 2: Summon Imp (14, 0). Banish (30, -4): destroys daemons of level 1-2, 1-4 or any. Level 3: Soulharvest (35, -4): 1/2/3 Succubi. Level 4: Daemongate (55, -8): a Daemon with 40/80/160 XP.",
+        "source": "cost and modifier table 0x6271c0; spells.json",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "magic/summoning",
+        "vision/eye-of-oros"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-illusion",
+      "name": "Illusion",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Shadowform (8 mana, +4): Speed +2/3/4, Resistance +2/4/6, armor +1/2/2. Scare (6, 0) and Awe (8, -1): radius x1/1.5/2. Light/Darkness (5, -1). Dragonfear (20, -4): a false Dragon for 2/3/4 min. Invisibility (30, -4): 1/2/3 min or until he acts. Level 2: Spectral Horde (14, -2): 4/6/8 false infantry. Mutate (50, -4): enemies become animals, not heroes, titans or machines. Level 3: Call Shadow (30, -3). Level 4: Transform (70, -8): turns 5/10/15 own units into others.",
+        "source": "cost and modifier table 0x6271c0; spells.json",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "vision/invisibility",
+        "combat/psychology"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-rune",
+      "name": "Rune magic",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The sphere of Dwarf and Dark Dwarf Runemasters. Level 1: Stoneskin (12 mana, +4): armor +2/3/4 for 1/2/2 min. Gem of Wisdom (4, 0): next cast +20/30/40 points. Dig (8, 0): building time -25/33/50% for 2/3/4 min. Earthpower (12, 0): repairs 200/400/800. Doomstones (16, 0): 30/50/80 crushing to units and buildings. Summon Guardian (24, -3): 10/12/15 min. Level 2: Resist Magic (25, -3): magic armor +5 for 1/2/3 min. Rune Item (40, -4): bonus 5/6/7. Level 3: Resist Missile (35, -4): 1/2/3 min. Level 4: Stonecall (50, -4): Earth Elemental with 0/40/80 XP.",
+        "source": "cost and modifier table 0x6271c0; spells.json; 0x571200, 0x571af0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "magic/runelord-spells",
+        "heroes/classes"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-ice",
+      "name": "Ice magic",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Hand of Ice (10 mana, +4): 20/30/40. Storm (8, 0). Ice Armor (14, 0): armor +1/2/3 for 1/2/2 min. Calm (10, 0): removes all effects, radius x1/2/3. Freeze (25, -2): Speed -6/8/10. Wall of Ice (4, 0): 10/20/30 min. Level 2: Ring of Ice (30, -2): 80/160/320 within 7. Freeze Magic (40, -4): stops all mana for 2/4/6 min and gives Ice casters +6/8/10. Level 3: Ice Floe (30, -3): 40/60/60 at range 12. Level 4: Ice Storm (65, -6): 100/200/300 to units and buildings.",
+        "source": "cost and modifier table 0x6271c0; spells.json; 0x56fc50. In the program Calm grows x1/2/4, not x1/2/3",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "weather/weather-spells",
+        "magic/spell-effects-time"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "sphere-chaos",
+      "name": "Chaos magic",
+      "group": "Spheres",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Level 1: Morph Combat (6 mana, +4) 1-3/6/8, Morph Speed (8, 0) 1-3/5/7, Morph Health (5, 0) 10-30/50/80 and Morph Damage (7, 0) 1-5/10/20: random and lasting, up or down, on friend and foe. Drain Mana (24, -3): enemies lose up to 50/75/125 mana. Morph Resources (30, 0): trades at 40-60% and up. Level 2: Morph Tower (12, 0). Wildfire (32, -5): 50/100/150 to units and buildings. Level 3: Learn Spell (30, -4): a random spell for this battle. Level 4: Chaos Plague (70, -7): disease and hits down to 50/40/33%.",
+        "source": "cost and modifier table 0x6271c0; spells.json; 0x56ad70, 0x4a0c20. The manual prints 12 mana and all mana drained for Drain Mana",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "magic/casting-chance",
+        "combat/chaos"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

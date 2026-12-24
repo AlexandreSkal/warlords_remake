@@ -7,6 +7,7 @@
   "summary": "How the one simple computer side of the first match plays. It gives the same orders and commands as a player, pays the same prices, sees only what is near its own things, and does one thing at a time.",
   "parameters": [
     {"id": "think-seconds", "type": "number", "default": 0.5, "description": "Seconds between two actions."},
+    {"id": "try-again-seconds", "type": "number", "default": 15, "description": "Seconds before a unit is sent again to a target it did not get to."},
     {"id": "plan-seconds", "type": "number", "default": 15, "description": "Seconds between two looks at whether to attack."},
     {"id": "repair-seconds", "type": "number", "default": 20, "description": "Seconds between two looks at damaged buildings."},
     {"id": "repair-share", "type": "number", "default": 0.66, "description": "A building below this share of its hits is repaired."},
