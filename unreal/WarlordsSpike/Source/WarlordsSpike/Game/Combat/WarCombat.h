@@ -91,9 +91,8 @@ private:
 		FName Race;
 		bool IsThere() const;
 	};
-	/** What the researches of a side change. */
-	struct FGain { FName Units, Value; int32 Amount = 0; };
-	struct FLearned { int32 Count = 0; TArray<FGain> Gains; };
+	/** What the researches of a side add to a type; Count of them are known. */
+	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0; };
 	struct FMana { float Most, Start, Seconds; int32 Enemies; float Within, Weak; };
 
 	FState& State(const UWarBody& Body);
@@ -135,7 +134,7 @@ private:
 	int32 Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
 	bool Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
 	float NearCells(const FWarFighter& Mine) const;
-	int32 Gain(const UWarBody& Body, const FWarFighter& Fighter, FName Value) const;
+	const FLearned& LearnedBy(const UWarUnit& Unit) const;
 	/** Combat and Speed from the hero; both 0 without one. */
 	FIntPoint Morale(const UWarBody& Body, const FState* Mine) const;
 
@@ -146,7 +145,7 @@ private:
 	TMap<int32, FLead> Leads;
 	TMap<FName, FMana> Casters;
 	TMap<FName, float> Choice;
-	mutable TMap<int32, FLearned> Learned;
+	mutable TMap<TPair<int32, FName>, FLearned> Learned; // UWarBuildings::Learned, kept: it is asked thousands of times a step
 	double SecondAt = 0.0;
 
 	// Bodies by where they stand, gathered again in each step; those wide or few apart.

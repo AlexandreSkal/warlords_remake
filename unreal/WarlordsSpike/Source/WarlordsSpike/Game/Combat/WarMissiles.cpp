@@ -53,7 +53,7 @@ void UWarMissiles::Launch(FWarShot Shot)
 bool UWarMissiles::MayHit(const FWarShot& Shot, const UWarBody& Body) const
 {
 	const bool bEnemy = Body.GetSide() != Shot.Side && Body.GetSide() != War::Neutral && Shot.Side != War::Neutral;
-	return Body.IsAlive() && (bEnemy || (&Body == Shot.Meant && Body.GetSide() != Shot.Side)) && !Shot.Struck.Contains(&Body)
+	return Body.IsAlive() && Body.IsOnMap() && (bEnemy || (&Body == Shot.Meant && Body.GetSide() != Shot.Side)) && !Shot.Struck.Contains(&Body)
 		&& WarRules::CanStrike(Shot.By, Combat->Fighter(Body));
 }
 

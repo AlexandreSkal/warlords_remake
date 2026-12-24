@@ -358,6 +358,82 @@ bool FWarCombatArmyTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatTownTest, "Combat.Town")
+bool FWarCombatTownTest::RunTest(const FString&)
+{
+	// Inside a building one neither fights nor is fought.
+	{
+		FCombatWorld Test;
+		UWarUnit* Bow = Test.Unit(TEXT("dwarf-crossbow"), 1, 0.f, 0.f);
+		UWarUnit* Smith = Test.Dummy(TEXT("dwarf-infantry"), 2, 1200.f, 0.f);
+		UWarBuilding* House = Test.Building(TEXT("armory"), 2, 1200.f, 6000.f);
+		Test.Order(*Bow, EWarOrder::Attack, Smith);
+		Test.Until([&] { return !Test.Missiles.InTheAir().IsEmpty(); }, 10.f);
+		TestTrue(TEXT("a bolt is on its way"), !Test.Missiles.InTheAir().IsEmpty() && Test.Combat.Victim(*Bow) == Smith);
+		Smith->Enter(*House);
+		TestFalse(TEXT("who went in cannot be attacked"), Test.Combat.CanAttack(*Bow, *Smith));
+		TestNull(TEXT("nor is he a victim any more"), Test.Combat.Victim(*Bow));
+		int32 Found = 0;
+		Test.Combat.Near(Smith->Place(), 500.f, [&](UWarBody&) { ++Found; });
+		TestEqual(TEXT("nothing finds him"), Found, 0);
+		Test.Run(3.f);
+		TestTrue(TEXT("the order ends, without a hurt"), !Bow->Doing(EWarOrder::Attack) && Smith->Hits == Smith->MaxHits);
+
+		UWarUnit* Hidden = Test.Unit(TEXT("dwarf-crossbow"), 2, 0.f, 900.f);
+		Hidden->Enter(*House);
+		Bow->Hits = Bow->MaxHits = 100000.f;
+		Test.Run(6.f);
+		TestTrue(TEXT("he does not shoot out of it"), Bow->Hits == Bow->MaxHits && !Test.Combat.Victim(*Hidden));
+		Hidden->Leave(FVector(0.f, 900.f, 0.f));
+		TestTrue(TEXT("outside he does"), Test.Until([&] { return Bow->Hits < Bow->MaxHits; }, 10.f) > 0.f);
+	}
+	// Research counts once, together with the hero.
+	{
+		FCombatWorld Test;
+		Test.Match->Side(1)->Known = {TEXT("palace-messenger"), TEXT("siegecraft"), TEXT("morale-1")};
+		UWarUnit* Runner = Test.Unit(TEXT("dwarf-runner"), 1, 0.f, 0.f);
+		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, 0.f);
+		Test.Run(0.2f);
+		TestEqual(TEXT("8 and 3 Speed"), Runner->Speed(), 11 * War::SpeedPoint);
+		TestEqual(TEXT("Siegecraft: 4 cells more"), Test.Combat.Fighter(*Test.Unit(TEXT("ballista"), 1, 0.f, 900.f)).Range, FWarCatalog::Get().Unit(TEXT("ballista"))->Range + 4);
+		Test.Unit(TEXT("dwarf-hero"), 1, 600.f, 0.f);
+		Test.Run(1.5f);
+		TestTrue(FString::Printf(TEXT("and 1 of the hero: %.2f"), Runner->Speed()), FMath::IsNearlyEqual(Runner->Speed(), 12.f * War::SpeedPoint, 0.01f));
+		TestEqual(TEXT("Morale 9 and 2: +3 Combat, +1 for his race"), Test.Combat.Fighter(*Axe).Combat, 9);
+	}
+	// It strikes the near side of a building, and what stands there.
+	{
+		FCombatWorld Test;
+		UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, 3000.f, 700.f);
+		const FVector Side = Citadel->EdgeFrom(FVector(0.f, 0.f, 0.f));
+		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, Side.X - 60.f, Side.Y);
+		Test.Order(*Axe, EWarOrder::Attack, Citadel);
+		TestTrue(TEXT("he reaches it"), Test.Until([&] { return Citadel->Hits < Citadel->MaxHits; }, 15.f) > 0.f);
+		const FVector Way = (Citadel->EdgeFrom(Axe->Place()) - Axe->Place()).GetSafeNormal2D();
+		TestTrue(TEXT("and looks at the wall before him"), (Axe->GetOwner()->GetActorForwardVector() | Way) > 0.99f);
+	}
+	// A building hands its attitude on.
+	{
+		FCombatWorld Test;
+		Test.Building(TEXT("citadel"), 1, 0.f, 0.f);
+		UWarBuilding* Armory = Test.Building(TEXT("armory"), 1, 4000.f, 0.f);
+		Armory->Stance = EWarStance::Defensive;
+		FWarWork Work;
+		Work.What = TEXT("dwarf-runner");
+		Work.Seconds = 1.f;
+		Work.Done = 0.5f;
+		Armory->Queue = {Work};
+		UWarUnit* Made = nullptr;
+		Test.Until([&]
+		{
+			for (UWarBody* Body : Test.Match->Bodies()) { Made = Body->Type == TEXT("dwarf-runner") ? Cast<UWarUnit>(Body) : Made; }
+			return Made != nullptr;
+		}, 5.f);
+		TestTrue(TEXT("to what it trains"), Made && Made->Stance == EWarStance::Defensive);
+	}
+	return true;
+}
+
 WAR_TEST(FWarCombatDreadTest, "Combat.Dread")
 bool FWarCombatDreadTest::RunTest(const FString&)
 {
