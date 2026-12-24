@@ -1,0 +1,18 @@
+Generate ONE image with your image generation tool (not by code), then answer with its absolute path and stop. Run no terminal command. Use the image-generator subagent once and tell it to generate exactly ONE picture, with no second version, review or refinement; if it fails, report the error and stop. Pass it this whole text and the reference images.
+
+Attach these three reference images:
+1. @D@/portrait.png : the DAEMON of an old strategy game, enlarged. This is the character to redraw as a real living creature. Keep his design and details as said in the list below. Do not copy its low resolution or plastic look.
+2. @D@/frames.png : the same daemon in the game from eight sides. It shows the shape of the wings, the back, and where the team colour is painted on the wings (bright green there; in our picture this paint is BLUE, never green).
+3. @D@/infantry.png : a unit of our game, only the standard for REALISM: photographed film-costume quality, worn materials, even light. Do not copy his clothes, face, body or gear.
+
+THE CHARACTER, part by part:
+@OPTION@
+In every part: 2.60 m tall, about 7.5 heads tall, human-like arms with five-fingered clawed hands, legs straight like a man's (knees forward), decent cloth round the hips, NO tail. Team colour is medium blue (#2F5FA8, a little faded), only where the list says so. The wing paint is on BOTH sides of the wings: it shows in the front views too.
+The head is an animal's, not a man's: the short muzzle sticks out like that of a lizard or a bulldog, no human nose, no ears.
+Grown-up war realism with few big clear shapes that read from far above. Not a cartoon, not a toy, no flames, no lava, no glowing eyes, no runes, no letters, no gore.
+
+THE PICTURE: landscape 16:9, three full-body views of this SAME daemon side by side, same scale, not touching, everything in frame with a margin including both wing tips and feet, on a plain pure white background, no floor, no shadow, no text, no labels:
+- left: front at eye level;
+- middle: front seen from above, camera pitched 38 degrees down;
+- right: back seen from above, camera pitched 38 degrees down, showing the outer side of the wings.
+He stands steady, feet apart, arms a little away from the body, wings raised and half open so that their shape is clear, narrow enough for three views to fit. Body, wings, clothes and weapon are identical in all three views. The whip is always in HIS right hand: at the left side of the figure in the two front views, at the right side in the back view.
