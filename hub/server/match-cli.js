@@ -32,7 +32,7 @@ if (!id) {
   match.samples.filter((_, index) => index % 8 === 0).forEach(({ t, frame, sides }) => say(clock(t).padStart(6), Math.round(frame) + ' ms', ...sides.map(now =>
     '| ' + now.side + ': stock ' + now.stock.join('/') + ' army ' + now.army + '/' + now.armyLimit + ' soldiers ' + now.soldiers + ' (' + now.idle + ' idle) mines ' + now.mines + ' citadel ' + now.citadel + ' lost ' + now.lost)));
   for (const { side, computer, orders, commands, units } of match.sides) {
-    say('side', side, computer ? 'computer' : 'player', orders, 'orders', JSON.stringify(commands));
+    say('side', side, match.kind === 'battle' ? '' : computer ? 'computer' : 'player', orders, 'orders', JSON.stringify(commands));
     for (const [type, tally] of Object.entries(units)) say('  ', type, JSON.stringify(tally));
   }
   if (flags.includes('--events')) for (const { t, side, kind, text, at } of match.events) say(clock(t), side, kind, text, at ? JSON.stringify(at) : '');
