@@ -321,11 +321,20 @@ script in the repository.
 
 ## 5. Unreal Engine 5
 
+Gear tiers in Unreal (T134): Blender socket empties do not export. Export
+each gear piece as its own skeletal mesh on the unit's skeleton, every
+vertex weighted 1.0 to its socket's bone, placed where the socket puts it
+in the rest pose; in Unreal it follows the body with Set Leader Pose and a
+tier swap changes the component's mesh. Exporter and checks:
+`unreal/scripts/blender/export_dwarf_infantry.py`,
+`unreal/scripts/test_export_dwarf.sh`.
+
 - Body: skeletal mesh, one skeleton asset per body type; IK Rig + IK
   Retargeter set up by hand (automatic retarget fails often with
   Mixamo/AccuRig skeletons).
-- Gear: static meshes on sockets (`hand_r_weapon`, `lowerarm_l_shield`,
-  `head_helmet`). Deforming armour per tier: skeletal mesh merge.
+- Gear: skinned pieces with leader pose (above). Static meshes on bone
+  sockets would also work but need the socket axes recomputed for
+  Unreal's bone frames. Deforming armour per tier: skeletal mesh merge.
 - Crowds: do not rely on Nanite skinned meshes (experimental). Large
   armies use vertex-animation textures (AnimToTexture) or Mass with ISM at
   distance; skeletal meshes only near the camera.

@@ -1,20 +1,20 @@
 ---
 id: T134
 title: Put controllable Dwarf Infantry units in the Unreal spike map
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T134-dwarf-unreal
 depends_on: [T126, T132]
 area: [art, infra]
-scope: [unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
+scope: [.mcp.json, unreal/captures/**, unreal/scripts/blender/export_dwarf_infantry.py, unreal/scripts/blender/check_dwarf_export.py, unreal/scripts/ue/setup_dwarf_infantry.py, unreal/scripts/ue/add_dwarf_units.py, unreal/scripts/ue/skeleton_response.py, unreal/scripts/ue/dsl/BP_DwarfUnit.dsl, unreal/scripts/test_export_dwarf.sh, unreal/NOTES.md, art/pipeline/README.md, tasks/T134-dwarf-infantry-in-unreal.md, PROGRESS.md]
 validation: [unit, manual]
 critics: [critic-architecture]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: In Play on Dark Plains, select dwarves and Skeletons with the mouse, move them (also a single Skeleton) and check speed, trails and the walk look; then approve.
 ---
 
 ## Goal
@@ -83,8 +83,8 @@ notes. No change to `game/`, `simulation/`, `bridge/` or `content/`.
 
 ## Acceptance checks
 
-- [ ] Export test fails before the export script exists and passes after.
-- [ ] In Play: the dwarves stand at the right size next to the Skeletons,
+- [x] Export test fails before the export script exists and passes after.
+- [x] In Play: the dwarves stand at the right size next to the Skeletons,
       with helmet, axe and shield in place, can be selected and moved,
       walk with the retargeted locomotion and play Attack when sent onto
       another unit. Capture from `CaptureGameViewport`.
@@ -92,9 +92,66 @@ notes. No change to `game/`, `simulation/`, `bridge/` or `content/`.
 
 ## Implementer report
 
-(Changed files, test output, captures, blockers.)
+Claude, 2026-12-22 (part 1, without the editor).
+
+- Branch starts from `claude/T126-unreal-spike` (scripts live there) with
+  `main` merged in; `.mcp.json` conflict resolved by keeping both servers
+  (`unreal-mcp`, `blender`).
+- `test_export_dwarf.sh` failed first (`export_dwarf_infantry.py could
+  not be opened`), then passed: 55 checks, 0 failures. Pose fidelity:
+  hand_r and pelvis at Attack 14, Walk 20 and Idle 100 match the source
+  blend within 0.00 cm.
+- FBX files exported to the T126 project's
+  `SourceArt/DwarfInfantry/` (outside git) and checked there.
+- `setup_dwarf_infantry.py`, `add_dwarf_units.py` and `BP_DwarfUnit.dsl`
+  are written but not run: the T126 session held the editor (owner chose
+  to prepare now, map later). DSL syntax taken from a read-only DSL
+  `Read` of `BP_StrategyUnit`. Untested points: FBX options under
+  Interchange (gear on the dwarf skeleton), adding components through
+  `SubobjectDataSubsystem`, the Response Animation property name, facing.
+
+Part 2, 2026-12-22 (after the owner closed the T126 session).
+
+- Stopped two Play sessions left open (one started by the other session
+  at 01:52 UTC, one at 01:56) before editing; no dirty packages were left
+  by others. Own MCP output file (`UE_PY_OUT`) to avoid sharing
+  `/tmp/claude-1000/ue_py_out.txt`.
+- `setup_dwarf_infantry.py`: first run failed on `collision_enabled`
+  (not a property of the component template); fixed with
+  `set_collision_profile_name`. Second run: body, gear on the dwarf
+  skeleton, Idle/Walk/Attack, retarget, BP_DwarfUnit with Helmet, Weapon,
+  Shield and Response Animation = Attack.
+- DSL written (first try blocked by a slow task: PIE start), compiled
+  and saved; `add_dwarf_units.py` placed 5 dwarves and saved Dark Plains.
+- Play checks and captures: see `unreal/NOTES.md`, "Dwarf Infantry
+  units". Mouse selection not driven by the agent.
 
 ## Review
 
-(No independent reviewer runs in a manual Claude session unless the owner
-asks for one.)
+No independent reviewer ran (manual Claude session). Pending: owner check
+in Play and approval.
+
+## Added 2026-12-22 (owner, after the first Play test)
+
+1. Dwarves walk slower (they ran at the jog speed of Manny).
+2. Black trails appear behind the units while they walk; find the cause
+   and remove it.
+3. Skeletons sometimes fall over depending on the move, mostly when a
+   single Skeleton is moved; find the cause and fix it.
+
+Part 3, 2026-12-22 (the three items above; details in `unreal/NOTES.md`).
+
+1. `WALK_SPEED` 200 in `setup_dwarf_infantry.py`; Play: about 197 cm/s.
+2. Trails were stale Virtual Shadow Map cache pages: the dwarf body had
+   no Physics Asset. `setup_dwarf_infantry.py` now creates one. With
+   `r.Shadow.Virtual.Cache 0` the trails vanished (cause confirmed); with
+   the Physics Asset and the cache on, no trails in 6 captures.
+3. Skeletons fell because their Response Animation was a Manny emote
+   played on the Skeleton2 skeleton (head from 163 cm to below the
+   floor), triggered by Interact, which a single-unit move always
+   requests. New `skeleton_response.py` retargets the dwarf Attack to
+   Skeleton2 and sets it; through a real Interact both Skeletons stayed
+   up (heads 163-170 cm). A single-Skeleton mouse move was not driven by
+   the agent.
+Saved in the editor: `BP_SkeletonUnit`, `SK_DwarfInfantry` and its
+Physics Asset, `BP_DwarfUnit`, `/Game/Warlords/Skeleton2/Anims/FromDwarf/`.

@@ -85,6 +85,9 @@ day/night, grid, elevation.
 - `game/`: Godot 4 desktop project. Run `game/verify.sh` for desktop checks. See `game/README.md`
   The only HUD is the Classic UI (T120, `content/ui/layout.json`); its art is
   drawn by `game/art/make_ui_art.py`.
+- `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
+  captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
+  in git: the scripts rebuild them. Tests: `unreal/scripts/build_and_test.sh`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.

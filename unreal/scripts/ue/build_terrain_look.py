@@ -1,0 +1,211 @@
+"""Build /Game/Warlords/Maps/L_TerrainLook (T146): the T143 camera scene
+(castle, houses, two armies) on the new ground. Runs inside the editor after
+terrain_look_materials.py; recreates the level from scratch.
+"""
+import json
+import math
+import os
+
+import unreal
+
+DATA = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/TerrainLook")
+LEVEL = "/Game/Warlords/Maps/L_TerrainLook"
+ROOT = "/Game/Warlords/TerrainLook"
+NATURE = "/Game/Warlords/Nature/Meshes"
+HOME = 135.0
+BUILDINGS = [("Castle", (1, 21.5), 180, 0.5), ("House1", (-21.5, 11.5), 25, 0.7), ("House3", (23.5, 12.5), -35, 0.7),
+             ("House2", (-17.5, -6.5), 70, 0.7), ("House4", (20, -4), -60, 0.7)]
+ARMIES = [("/Game/Warlords/DwarfInfantry/BP_DwarfUnit", (-6.5, -4.5), 0),
+          ("/Game/Warlords/Skeleton2/BP_SkeletonUnit", (6.5, -4.5), 180)]
+
+eal = unreal.EditorAssetLibrary
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+land = unreal.get_editor_subsystem(unreal.LandscapeEditorSubsystem)
+sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+
+
+def editor_world():
+    return unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+
+
+def fresh_level():
+    if not eal.does_asset_exist(LEVEL):
+        les.new_level(LEVEL)
+    if not editor_world().get_path_name().startswith(LEVEL + "."):
+        les.load_level(LEVEL)
+    if not editor_world().get_path_name().startswith(LEVEL + "."):
+        raise RuntimeError(f"could not open {LEVEL}")
+    for a in eas.get_all_level_actors():
+        if not isinstance(a, unreal.WorldSettings):
+            eas.destroy_actor(a)
+
+
+def spawn(cls, loc=(0, 0, 0), pitch=0.0, yaw=0.0, label=None):
+    a = eas.spawn_actor_from_class(cls, unreal.Vector(*loc), unreal.Rotator(roll=0, pitch=pitch, yaw=yaw))
+    if label:
+        a.set_actor_label(label)
+    return a
+
+
+def on_screen(right, up):
+    a = math.radians(HOME)
+    return 100 * (up * math.cos(a) - right * math.sin(a)), 100 * (up * math.sin(a) + right * math.cos(a))
+
+
+def landscape(data):
+    n, step = data["vertices"], data["step_cm"]
+    comps = (n - 1) // 63
+    ls = land.create_landscape(unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0), unreal.Vector(step, step, 100),
+                               unreal.IntPoint(comps, comps), 1, 63, eal.load_asset(f"{ROOT}/M_TerrainLook"))
+    ls.set_actor_label("Landscape_TerrainLook")
+    land.import_heightmap_from_file(ls, "Layer", os.path.join(DATA, "heightmap.png"))
+    for name in data["layers"]:
+        path = f"{ROOT}/{name}_LayerInfo"
+        info = eal.load_asset(path) if eal.does_asset_exist(path) else land.create_target_layer_info(name, ROOT)
+        eal.save_loaded_asset(info)
+        ls.set_target_layer_info(name, info)
+        land.import_weightmap_from_file(ls, "Layer", name, os.path.join(DATA, f"weight_{name}.png"))
+    o, e = ls.get_actor_bounds(False)
+    print(f"landscape {land.get_landscape_resolution(ls)}, centre {o}, half size {e}")
+
+
+def water(data):
+    """One sheet per wet zone, all at the level the heights were made for."""
+    for name in ("Lake", "Swamp"):
+        (right, up), radius = data["zones"][name]
+        a = spawn(unreal.StaticMeshActor, (*on_screen(right, up), data["water_cm"]), label="Water_" + name)
+        c = a.static_mesh_component
+        c.set_static_mesh(eal.load_asset("/Engine/BasicShapes/Plane"))
+        c.set_material(0, eal.load_asset(f"{ROOT}/M_LookWater"))
+        a.set_actor_scale3d(unreal.Vector(radius * 3.2, radius * 3.2, 1))
+        c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        c.set_editor_property("cast_shadow", False)
+
+
+def scatter(data):
+    holder = spawn(unreal.Actor, label="Scatter")
+    root = sds.k2_gather_subobject_data_for_instance(holder)[0]
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    for name, items in data["instances"].items():
+        handle, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(
+            parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent))
+        if fail and str(fail):
+            raise RuntimeError(str(fail))
+        comp = lib.get_object(lib.get_data(handle))
+        comp.set_static_mesh(eal.load_asset(f"{NATURE}/SM_{name}"))
+        comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        comp.add_instances([unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0, 0, yaw), unreal.Vector(s, s, s))
+                            for x, y, z, yaw, s in items], False, True)
+
+
+def light():
+    # Low sun from the left, a little behind the castle: units keep a lit
+    # side, shadows fall across the screen and wet mud still glints.
+    sun = spawn(unreal.DirectionalLight, (0, 0, 5000), -40, HOME + 112, "Sun").light_component
+    sun.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+    sun.set_intensity(7.5)
+    sun.set_light_color(unreal.LinearColor(1.0, 0.94, 0.86, 1))
+    sun.set_editor_property("atmosphere_sun_light", True)
+    sun.set_editor_property("light_source_angle", 1.2)
+    spawn(unreal.SkyAtmosphere, label="SkyAtmosphere")
+    sky = spawn(unreal.SkyLight, (0, 0, 1000), label="SkyLight").light_component
+    sky.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+    sky.set_editor_property("real_time_capture", True)
+    sky.set_intensity(2.2)
+    fog = spawn(unreal.ExponentialHeightFog, (0, 0, -300), label="Fog").component
+    fog.set_editor_property("fog_density", 0.02)
+    fog.set_editor_property("fog_height_falloff", 0.2)
+    fog.set_editor_property("start_distance", 3500.0)
+    pp = spawn(unreal.PostProcessVolume, label="Grade")
+    pp.set_editor_property("unbound", True)
+    s = pp.get_editor_property("settings")
+    for name, value in {
+            "color_saturation": unreal.Vector4(0.82, 0.82, 0.86, 1), "color_contrast": unreal.Vector4(1.12, 1.12, 1.12, 1),
+            "color_gain_shadows": unreal.Vector4(0.90, 0.97, 1.10, 1), "vignette_intensity": 0.35,
+            "bloom_intensity": 0.3, "auto_exposure_min_brightness": 0.0, "auto_exposure_max_brightness": 0.0,
+            "auto_exposure_bias": 0.7}.items():
+        s.set_editor_property("override_" + name, True)
+        s.set_editor_property(name, value)
+    pp.set_editor_property("settings", s)
+
+
+def ground(x, y):
+    hits = unreal.SystemLibrary.line_trace_multi(
+        editor_world(), unreal.Vector(x, y, 20000), unreal.Vector(x, y, -20000),
+        unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], unreal.DrawDebugTrace.NONE, True) or []
+    for hit in hits:
+        t = hit.to_tuple()
+        if any(isinstance(v, unreal.LandscapeProxy) for v in t):
+            return t[4].z
+    raise RuntimeError(f"no landscape at ({x:.0f}, {y:.0f})")
+
+
+def scene():
+    """Second step: needs the landscape's collision, ready a few frames later."""
+    for name, spot, yaw, scale in BUILDINGS:
+        x, y = on_screen(*spot)
+        a = eas.spawn_actor_from_object(eal.load_asset(f"/Game/Warlords/TestBuildings/SM_{name}"),
+                                        unreal.Vector(x, y, ground(x, y) - 5), unreal.Rotator(roll=0, pitch=0, yaw=HOME - 90 + yaw))
+        a.set_actor_scale3d(unreal.Vector(scale, scale, scale))
+    for path, (right, up), yaw in ARMIES:
+        cls = unreal.BlueprintEditorLibrary.generated_class(eal.load_asset(path))
+        half = unreal.get_default_object(cls).get_editor_property("capsule_component").get_scaled_capsule_half_height()
+        for i in range(20):
+            x, y = on_screen(right + (i % 4 - 1.5) * 1.7, up + (i // 4 - 2) * 1.7)
+            spawn(cls, (x, y, ground(x, y) + half + 2), 0, HOME + 90 - yaw)
+    spawn(unreal.PlayerStart, (0, 0, ground(0, 0) + 120), 0, 90, "PlayerStart")
+    editor_world().get_world_settings().set_editor_property(
+        "default_game_mode", eal.load_blueprint_class("/Game/Variant_Strategy/Blueprints/BP_StrategyGameMode"))
+
+
+def navigation(data):
+    """Units walk everywhere but the lake. The build itself ("--nav-build")
+    must come some frames later, or the mesh stays empty; headless_steps.py
+    waits for it and "--save" stores it."""
+    for a in eas.get_all_level_actors():
+        if isinstance(a, (unreal.NavMeshBoundsVolume, unreal.NavModifierVolume)):
+            eas.destroy_actor(a)
+    half = (data["vertices"] - 1) * data["step_cm"] / 2
+    spawn(unreal.NavMeshBoundsVolume, label="NavBounds").set_actor_scale3d(unreal.Vector(half / 100, half / 100, 20))
+    (right, up), radius = data["zones"]["Lake"]
+    lake = spawn(unreal.NavModifierVolume, (*on_screen(right, up), -200), label="NavLake")
+    lake.set_actor_scale3d(unreal.Vector(radius * 0.62, radius * 0.62, 4))
+    lake.set_editor_property("area_class", unreal.NavArea_Null)
+
+
+def save():
+    les.save_current_level()
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    print("saved")
+
+
+if "--light" in __import__("sys").argv:
+    les.load_level(LEVEL)
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label() in ("Sun", "SkyAtmosphere", "SkyLight", "Fog", "Grade"):
+            eas.destroy_actor(a)
+    light()
+    save()
+elif "--nav-build" in __import__("sys").argv:
+    unreal.SystemLibrary.execute_console_command(editor_world(), "RebuildNavigation")
+elif "--nav" in __import__("sys").argv:
+    les.load_level(LEVEL)
+    navigation(json.load(open(os.path.join(DATA, "scatter.json"))))
+elif "--save" in __import__("sys").argv:
+    nav = unreal.GameplayStatics.get_all_actors_of_class(editor_world(), unreal.RecastNavMesh)
+    half = nav[0].get_actor_bounds(False)[1] if nav else unreal.Vector()
+    if half.x < 10000:
+        raise RuntimeError(f"nav mesh does not cover the map: {half}")
+    save()
+elif "--scene" in __import__("sys").argv:
+    scene()
+    save()
+else:
+    data = json.load(open(os.path.join(DATA, "scatter.json")))
+    fresh_level()
+    landscape(data)
+    water(data)
+    scatter(data)
+    light()
+    save()

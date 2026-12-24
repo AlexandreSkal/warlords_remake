@@ -1,0 +1,397 @@
+# T126 spike notes
+
+Measurements on pc-gamer (Ryzen 9 5900XT 16c/32t, 32 GB RAM + 31 GB zram,
+RX 9060 XT 16 GB, RADV Vulkan 1.4, CachyOS, KDE Wayland).
+
+## Install (2026-12-22)
+
+- Zip `Linux_Unreal_Engine_5.9.0.zip`: 41.41 GB, 331,433 files, 87 GB
+  unpacked. Build 5.9.0, changelist 61469031.
+- `install_engine.sh`: 8 min 21 s, installed size 83 GB.
+
+## Spike project build
+
+- `WarlordsSpikeEditor` Linux Development (5 actions, shared PCH): 35 s.
+  RAM peak +3 GB over the 16.9 GB baseline. Unreal Build Accelerator runs
+  the actions locally.
+
+## Editor
+
+- Starts on the desktop session with `-vulkan` (needs DISPLAY=:0,
+  WAYLAND_DISPLAY=wayland-1 when launched from an agent shell).
+- Editor RSS after opening an empty level: 4.8 GB.
+
+## Unreal MCP
+
+- Enabled through the `.uproject` plugins `ModelContextProtocol` and
+  `AllToolsets`. Server auto-starts at http://127.0.0.1:8000/mcp,
+  loopback only, no authentication.
+- 4 meta-tools (`list_toolsets`, `describe_toolsets`, `describe_tools`,
+  `call_tool`) over 126 toolsets: actors, levels, assets, materials,
+  Blueprint and AnimBlueprint DSL (text form of Blueprints), Blueprint
+  diff, IK Rig and IK Retargeter, Control Rig, Sequencer, skeletal mesh,
+  physics assets, Niagara, PCG, StateTree, Behavior Tree, GAS, UMG,
+  profiling (CSV, GPU, memory, stats), automation tests, Live Coding,
+  Python execution.
+- Gotchas:
+  - The HTTP server rejects headers without a space after the colon
+    (`malformed_request_header`).
+  - `call_tool` needs `toolset_name` and the short `tool_name`; the full
+    `Toolset.Tool` form in `tool_name` returns "not found" in 5.9.0.
+  - `execute_python` output goes to the editor log (`LogPython`), not to
+    the tool result.
+- Probe: three cubes spawned through `AddToSceneFromAsset`, read back
+  through `execute_python` at x = 0, 200, 400. `scripts/mcp_call.py` is
+  the probe client.
+
+## Playable Tripo Skeleton (2026-12-23)
+
+- Source: owner's Tripo export `skeleton 2.zip` (FBX + 2K PBR textures),
+  80k faces, already rigged with the UE5 Mannequin bone names (87 bones)
+  and one clip, `hit_to_head`. Kept in `WarlordsSpike/SourceArt/`
+  (ignored, owner asset).
+- Tripo's FBX imports with a scale of 100 on `root` and bones in metres.
+  Retargeted clips drop that scale and the mesh collapses to ~1 cm.
+  `scripts/blender/fbx_for_unreal.py` re-exports it in centimetres
+  (scene unit 0.01, transforms applied, FBX_SCALE_NONE) at 1.80 m; then
+  every bone has scale 1.
+- `scripts/setup_spike_content.sh` copies the engine's Third Person
+  template (Manny, input, level). Template files are read-only and must be
+  made writable or the editor cannot save them.
+- `scripts/ue/setup_skeleton2.py` (run with `scripts/run_py.sh`, editor
+  open) imports the mesh, calls
+  `IKRetargetBatchOperation.auto_generate_retarget_assets` (both skeletons
+  matched the "Fortnite Humanoid" template), retargets `ABP_Unarmed` and
+  its 21 clips (idle, walk and jog in 8 directions, jump, fall, land), and
+  makes `BP_Skeleton2Character` the game mode pawn. No credits spent; no
+  Blueprint edited by hand.
+- Checked in Play: the Skeleton stands in idle at 1.80 m, facing forward.
+- Agents see the game through `SceneCaptureToolset.CaptureGameViewport`
+  (needs the PIE world from `ListWorlds`).
+
+## RTS sample with Skeleton units (2026-12-23)
+
+- UE 5.9 ships a free top-down strategy sample as the Third Person
+  template's Strategy variant (`Templates/TemplateResources/Standard/
+  Variant_Strategy`). `scripts/setup_strategy_content.sh` copies it to
+  `/Game/Variant_Strategy`; its level `LVL_Strategy` was the startup
+  map until Dark Plains. It brings an RTS camera, click and box selection, right-click move
+  orders that spread a group with an Environment Query, and 6 sample
+  units (Manny/Quinn).
+- `scripts/ue/add_skeleton_units.py` makes `BP_SkeletonUnit` (child of
+  `BP_StrategyUnit`) and places 5 at the player start. The sample's
+  construction script replaces the mesh with Manny or Quinn, and a class
+  default alone does not survive it; `ue/dsl/BP_SkeletonUnit.dsl`
+  overrides the construction script to set the Skeleton mesh.
+- The Blueprint DSL toolset reads and writes Blueprint graphs as text
+  (Read showed the whole BP_StrategyUnit graph), so Blueprint changes can
+  be reviewed in git as `.dsl` files.
+- Checked in Play: 5 Skeletons idle at the start, and a move order sends
+  them running as a group around the walls (navmesh path following).
+- `scripts/launch_editor.sh` opens the editor and waits for MCP: a
+  relaunch right after closing fails to bind port 8000 unless it waits
+  for the old sockets to clear.
+
+## Dark Plains RTS map (2026-12-23)
+
+`/Game/Warlords/Maps/L_DarkPlains` is now the startup map: a 504 m
+dark-fantasy plain with two flat base clearings (south and north), a
+muddy road between them, five lakes, low hills, fir groves and a dense
+forest rim. Cold low sun, fixed exposure, desaturated grade, long hard
+shadows. Ground, trees, dead wood and rocks are scanned CC0 assets from
+Poly Haven (list in `scripts/assets/fetch_polyhaven.py`; each download
+keeps a `source.json` with page and licence). Rebuild in this order
+(editor open, not in Play):
+
+1. `python3 scripts/assets/fetch_polyhaven.py` (~420 MB to
+   `SourceArt/PolyHaven`), then per model
+   `blender -b --python scripts/blender/split_for_unreal.py -- <asset>.fbx <asset>/ue`
+   (one cm-scale FBX per mesh, LOD0 only, origin at the base).
+2. `python3 scripts/terrain/make_dark_plains.py WarlordsSpike/SourceArt/Terrain`
+   (heightmap, Land/Shore/Mountain/Forest weights, scatter; seed 7) and
+   `python3 scripts/terrain/make_dark_textures.py` (macro variation and
+   water ripples).
+3. `scripts/run_py.sh scripts/ue/import_nature.py` (textures, materials
+   `M_PH_Surface`/`M_PH_Foliage` with instances, `SM_*` meshes; the big
+   firs take ~4 min the first time) and
+   `scripts/run_py.sh scripts/ue/make_dark_materials.py`.
+4. `scripts/run_py.sh scripts/ue/build_dark_plains.py` (level from scratch).
+5. `python3 scripts/ue/rebuild_nav.py`, then
+   `scripts/run_py.sh scripts/ue/add_skeleton_units.py`.
+6. Once per project: `python3 scripts/ue/tune_strategy_camera.py`.
+
+Findings:
+- The PCG Biome sample's landscape material is flat colour with no
+  textures, and its trees use leaf cards that read as loose green
+  squares from above, so the map no longer uses it (the plugins stay
+  enabled). The Water plugin is enabled but unused (the lakes are one
+  plane with `M_DarkWater`).
+- The Strategy camera is orthographic. Its zoom changes the ortho width,
+  clamped to 10-25 m, which is too close for a 504 m map;
+  `tune_strategy_camera.py` widens it to 15-90 m (default 30 m) and pans
+  faster. Judge screenshots by ortho width, not camera height.
+- A hard cut where the lake basin meets the plain left a 1.6 m step that
+  the slope test painted as a rock wall; the basin now blends over a
+  wide band.
+- The nav mesh does not follow an imported landscape. A
+  `RebuildNavigation` issued from the script that made the landscape
+  covered only 20 m; from a later call it covers the map, hence
+  `rebuild_nav.py` as its own step. Checked in Play: move orders succeed
+  at the south base and on the road.
+- Scanned firs need Nanite Foliage. Plain Nanite simplifies the
+  needles away at RTS distances (only trunks were left at 30 m view
+  width). `r.Nanite.Foliage=1` and `r.Nanite.AllowVoxels=1` in
+  DefaultEngine.ini (editor restart, shader recompile) plus
+  `shape_preservation = VOXELIZE` on the foliage meshes keep full
+  canopies at every zoom.
+- The fir's `twig_alpha` map does not match its needle atlas (the
+  needles are modelled geometry, ~2M triangles per tree); used as an
+  opacity mask it cut almost every needle. `M_PH_Foliage` has a
+  `UseOpacityMask` switch, off for the firs and on for the saplings.
+- Cost: ~5,800 Nanite instances (most of them 0.3-2M-triangle voxelized
+  firs) with Lumen and virtual shadow maps took 13.7 ms of GPU per frame
+  at the widest zoom (ProfileGPU, PIE viewport about 1280x750). Full
+  screen at 1440p still to measure.
+- When the editor window is not focused, PIE is throttled to exactly
+  3 fps (333 ms). That is the editor's "use less CPU in background"
+  setting, not rendering cost; it is not exposed to Python, so measure
+  GPU time with `ProfileGPU` or keep the window focused.
+- Interchange imports a material per FBX slot next to the mesh, and one
+  can take the mesh's name (the mesh then gets a `1` suffix).
+  `import_nature.py` imports through a scratch folder and keeps only
+  the renamed `SM_` mesh. Imports done while Play runs fail silently.
+- Trees have no collision yet: units walk through forests, and the nav
+  mesh ignores them.
+- `quit_editor()` over MCP saved, then crashed on shutdown (signal 11)
+  and the process hung; it had to be killed.
+- `les.new_level()` can create the asset without opening it. The first
+  build then wrote the terrain into `LVL_Strategy`; that level was
+  restored with `setup_strategy_content.sh` (its 5 Skeleton units were
+  not re-added). `build_dark_plains.py` now refuses to run unless the
+  open world is `L_DarkPlains`.
+
+- `build_dark_plains.py` destroys every actor in the level, including
+  the 5 Dwarf Infantry units T134 adds. Run T134's `add_dwarf_units.py`
+  again after a rebuild.
+
+## Closer camera and Skeleton LODs (2026-12-23)
+
+- `tune_strategy_camera.py`:
+  - zoom (ortho width) now runs 6–90 m instead of 10–25 m, default 30 m;
+  - each wheel step changes the zoom by 15% of its current value.
+- Unreal picks skeletal LODs by camera distance even with an ortho
+  camera, so zooming alone never changed the LOD. The pawn's
+  zoom event now also moves the camera back by 4× the view width along
+  its view direction (pitch -50, yaw 135: offset
+  `(1.816, -1.816, 3.064) × width`). Screen size is then about
+  200 / width (cm).
+- `skeleton_lods.py` generates and calibrates the Skeleton LODs:
+
+  | LOD | Triangles | Screen size | Used at zoom width |
+  |-----|-----------|-------------|--------------------|
+  | 0   | 79,936    | 1.0         | up to ~11 m        |
+  | 1   | 19,982    | 0.18        | 11–22 m            |
+  | 2   | 6,394     | 0.09        | 22–44 m            |
+  | 3   | 1,998     | 0.045       | over 44 m          |
+
+  Read in Play: widths 6 and 10 m gave LOD0, 15 and 20 m LOD1, 30 and
+  40 m LOD2, 50 and 90 m LOD3. Forced LOD3 still reads well at 10 m.
+- To compare later: Nanite skinned meshes (`r.Nanite.AllowSkinnedMeshes`)
+  instead of hand LODs.
+
+## Dwarf Infantry units (T134, 2026-12-22)
+
+The Dwarf Infantry (T130 gear, T132 attack) joins the Skeletons as RTS
+units. Steps 2-4 ran on 2026-12-22 once the T126 session closed.
+
+1. `blender -b --factory-startup --python-exit-code 1 -P
+   scripts/blender/export_dwarf_infantry.py -- WarlordsSpike/SourceArt/DwarfInfantry`
+   writes `SK_DwarfInfantry.fbx` (rig, body, Idle 1-369, Walk 1-57,
+   Attack 1-29) and one `SK_DwarfInfantry_<gear>.fbx` per gear piece, in
+   centimetres with bone scale 1. `scripts/test_export_dwarf.sh` checks
+   the files by re-importing them (55 checks: size, scale, actions, the
+   hand and pelvis match the source blend at the hit frame, each gear
+   piece weighted 1.0 to its bone and following it rigidly). Done; the
+   files are in place.
+2. `scripts/run_py.sh scripts/ue/setup_dwarf_infantry.py`: imports body
+   and gear to `/Game/Warlords/DwarfInfantry`, retargets `ABP_Unarmed`
+   from Manny, makes `BP_DwarfUnit` (child of `BP_StrategyUnit`) with
+   gear components Helmet, Weapon, Shield and the dwarf Attack as
+   Response Animation. Done: gear imported on the dwarf skeleton,
+   `ABP_Unarmed` and 21 clips retargeted (Fortnite Humanoid template on
+   both sides).
+3. Write `scripts/ue/dsl/BP_DwarfUnit.dsl` into `BP_DwarfUnit` through
+   `BlueprintToolsets.BlueprintDslToolset.Write`: sets the dwarf mesh
+   (the sample's script would swap it for Manny) and the leader pose of
+   the gear components. Done; the write warns that the parent's
+   BeginPlay/Overlap/Tick entries were kept (upsert), which is wanted.
+4. `scripts/run_py.sh scripts/ue/add_dwarf_units.py` places 5 dwarves
+   3 m in front of the Skeletons on the open level. Done, Dark Plains
+   saved.
+
+Gear: Unreal gets no sockets from Blender empties. Each piece is a
+skeletal mesh on the dwarf skeleton, skinned 1.0 to its socket's bone at
+its rest-pose place, following the body with Set Leader Pose. A tier swap
+is a change of the component's mesh (`gear-tiers.json`).
+
+Checked in Play (captures in `unreal/captures/t134-*.jpg`):
+- facing: toes 12.5 cm ahead of the foot along the actor's forward, as
+  the Skeletons (11.6 cm); head bone 116 cm above the feet (Skeleton 163);
+- gear: Helmet, Weapon and Shield present on all 5; each stays 0.00 cm
+  from its bone on the body while running and during Attack (leader pose);
+- move orders (`Move Unit To`, the interface the RTS controls call) send
+  them as a group at 600 cm/s with the retarget's jog;
+- sent onto a Skeleton with interact on arrival, the dwarf switches to
+  the single-node Attack and back to the Anim Blueprint after the clip.
+Not checked by an agent: mouse selection and right-click in the viewport
+(the same `Move Unit To` path); owner to try by hand. Open points: the
+jog is fast for short legs (lower Max Walk Speed or a dwarf blend space);
+the map is dark at night for reading the units; Idle/Walk from Blender
+are imported but the unit uses the retargeted Manny locomotion.
+
+Fixes after the owner's first Play test (2026-12-22,
+`captures/t134-fixes-no-trails.jpg`):
+- Speed: `WALK_SPEED` 200 cm/s in `setup_dwarf_infantry.py` sets the
+  CDO's Max Walk Speed (Play: about 197 cm/s, was 600).
+- Black trails behind walking dwarves: stale Virtual Shadow Map cache
+  pages (gone with `r.Shadow.Virtual.Cache 0`). The dwarf body had no
+  Physics Asset, which VSM uses for the bounds of moving skinned meshes.
+  `setup_dwarf_infantry.py` now creates one
+  (`SkeletalMeshEditorSubsystem.create_physics_asset`); no trails in 6
+  captures over two moves.
+- Skeletons falling: their Response Animation was the sample's
+  `MF_Emote_FingerGuns` (Manny skeleton) played on the Skeleton2
+  skeleton, which dropped the head from 163 cm to below the floor. It
+  played on Interact, which a single-unit move always requests on
+  arrival. `scripts/ue/skeleton_response.py` retargets the dwarf Attack
+  to Skeleton2 (`/Game/Warlords/Skeleton2/Anims/FromDwarf/`) and sets it
+  as the Response Animation of `BP_SkeletonUnit`; heads stay at
+  163-170 cm through Interact.
+- Zoom from a script: `pc.call_method("Do Camera Modify Zoom Command",
+  (delta,))` on the player controller; setting the camera directly is
+  overwritten by the pawn.
+
+## RTS camera and test scene (T143, 2026-12-23)
+
+- `URTSCameraComponent` (C++, on `BP_StrategyPawn`) replaces the sample's
+  fixed orthographic view: perspective, FOV 54 (about 32 vertical), turning
+  around the ground point in the middle of the screen. The sample still
+  keeps the zoom as the camera's ortho width; the component reads it as the
+  width of ground seen.
+- Keys: `[` `]` or numpad 4/6 turn 45 degrees, Alt + mouse turns freely,
+  Backspace faces home, 1 and 2 pick pitch 32 and 38 (default).
+- The list at the top right of the game picks the same two cameras, so the
+  owner can keep comparing them (Slate, in the component; no Blueprint).
+- The sample turned mouse drags by a fixed -45 degrees;
+  `scripts/ue/rts_camera_drag.py` makes them follow the camera.
+- Scene: `scripts/assets/fetch_test_buildings.sh` (CC0),
+  `scripts/blender/test_buildings.py`, `scripts/ue/setup_camera_test.py`.
+  It also raises the exposure of Dark Plains by 1 stop.
+- Checks: `scripts/build_and_test.sh` (editor closed), then in the open
+  editor `scripts/check_camera_keys.py`, `scripts/check_camera_list.py`
+  (real clicks on the list; a floating Content Browser window blocks them)
+  and `scripts/capture_camera.py`.
+- HighResShot shows an ortho view about 1.6 times wider than its width.
+- Not checked by an agent: Alt + mouse and right-button drag.
+- The project's Content was copied from the T126 worktree; open this one:
+  `warlords-T143/unreal/WarlordsSpike`.
+
+## Still to measure
+
+- 400 animated units FPS.
+- `simulation/` as a UE module.
+
+## Tripo Studio MCP (2026-12-22)
+
+- Skill `tripo-studio-mcp` 0.1.16 from Tripo-Developer/Tripo-Studio-MCP,
+  copied into the user skill folders (Orca profile and `~/.claude`).
+- MCP server `tripo` (user scope, Orca profile):
+  https://msapi.tripo3d.ai/mcp, OAuth with dynamic client registration.
+  `claude mcp login tripo` needs a TTY; from an agent shell run it under
+  `script` with `--no-browser` and open the single printed URL (the
+  terminal hyperlink repeats the URL, so copying it raw doubles it).
+- 40 tools: text/image/multiview to model, texture, PBR, remesh, smart
+  low poly, UV unwrap, segment, rig, motion presets, text to motion,
+  retarget, export (glb, fbx, usdz), uploads. The Tripo DCC Bridge is not
+  needed (Windows/macOS only).
+- Read-only check passed: model assets and model tasks listed (0 each on
+  a new account).
+
+## Terrain look study (T146, 2026-12-23)
+
+`/Game/Warlords/Maps/L_TerrainLook`: the T143 scene on a new ground with
+meadow, dirt trails and black dead soil, and grass that moves. Rebuild:
+
+1. `python3 scripts/assets/fetch_polyhaven.py`, then `split_for_unreal.py`
+   for the three new models (stones, dry branches, weed).
+2. `python3 scripts/terrain/make_terrain_look.py WarlordsSpike/SourceArt/TerrainLook`
+   and `blender -b --python scripts/blender/grass_tufts.py -- WarlordsSpike/SourceArt/TerrainLook/grass`.
+3. `scripts/headless.sh scripts/ue/import_nature.py scripts/ue/terrain_look_materials.py
+   scripts/ue/build_terrain_look.py "scripts/ue/build_terrain_look.py --scene"`,
+   then `B=scripts/ue/build_terrain_look.py; scripts/headless.sh "$B --nav"
+   "$B --nav-build" "$B --save"` for the nav mesh.
+4. `scripts/capture_look.sh <out-dir>` for pictures and frame time;
+   `LOOK_CHECK=check_move.py scripts/capture_look.sh <out-dir>` checks that
+   units walk.
+
+- After `setup_dwarf_infantry.py`, run `scripts/headless.sh
+  scripts/ue/lock_dwarf_root.py`: the dwarf export has an extra top bone, and
+  its walk travels and snaps back without this.
+- `LOOK_CHECK=check_smooth.py scripts/capture_look.sh <dir> "" 1` measures how
+  smoothly units walk; `shadow_flicker.py <dir>` how much shadows blink.
+- A level that has just loaded locks its navigation for about 2 s and drops a
+  build asked for in that time; `headless_steps.py` waits for the lock.
+- `headless.sh` and `capture_look.sh` need no window and no MCP, so they run
+  beside an editor open on another worktree.
+- Blending, grass colour and wind are HLSL text (`ue/terrain_look_*.ush`).
+- Grass density is per 100 m2 (10 x 10 m), not per 10 m2.
+- Grass takes some hundred frames to appear after the camera moves.
+- Layers: Grass, Forest, Desert, Snow, Swamp, Dead, Road; zones are in
+  `ZONES` in `terrain/make_terrain_look.py`.
+- `capture_look.sh` prices changes: `LOOK_GRASS=none|still|moving|noshadow`,
+  `LOOK_ARMY=260`, `LOOK_SERIES="cvar 1|cvar 2"` (add up in one run),
+  `LOOK_PROFILE=1`. Check that nothing else uses the machine: another
+  editor or a browser test run spoils the numbers.
+- Changing grass and calling `grass.FlushCache` in a -game run removes the
+  grass for good; change the grass types before it grows.
+- Update rate optimization with blending costs nearly as much as posing.
+- Single Layer Water needs Opacity 0, or it renders black.
+
+## Selection rings (T156, 2026-12-23)
+
+After `setup_strategy_content.sh`, run `scripts/headless.sh
+scripts/ue/clean_selection.py`: it makes the ring material and takes the
+"selected" text and the counter out of the sample's HUD (that content is not
+in git). Without it there are no rings, only a warning in the log.
+
+- `RTSSelectionRings` stamps a distance field around the selected units each
+  frame; a post-process material draws its outline. The larger value wins, so
+  overlapping rings merge.
+- Drawn after tonemapping, because TSR breaks up a thin decal that moves over
+  still ground. There, world position still carries the TSR jitter: take the
+  line of sight from `GetViewportUV`, or the ring shimmers.
+- Checks: `LOOK_CHECK=check_selection.py scripts/capture_look.sh <dir>`, the
+  same with `LOOK_ARMY=260` for frame time, and with `LOOK_STILL=1` followed
+  by `python3 scripts/ring_shimmer.py <dir>`.
+
+## Units animated on the GPU (T151, 2026-12-23)
+
+Run `scripts/headless.sh scripts/ue/gpu_units.py` after importing or changing
+a unit (also after `setup_dwarf_infantry.py` and `lock_dwarf_root.py`).
+
+- `RTSUnitRenderer` draws all units whose Blueprint has `RTSUnitClips`, with
+  the engine's `UAnimSequenceTransformProviderDataInstance`: the CPU only says
+  which clip, from when and how fast. `warlords.GpuUnits 0` in the console goes
+  back to one skeleton per unit.
+- A mesh needs "Optimize for Instancing" on every LOD, and its material the
+  usage InstancedSkinnedMesh, or units turn grey. The base material of Tripo
+  imports belongs to the engine: set the usage on our material instance.
+- An action the Blueprint starts with Play Animation is picked up and played.
+- Hidden meshes keep moving their physics bodies unless collision is off.
+- `LOOK_CHECK=check_gpu_units.py scripts/capture_look.sh <dir>` takes pictures
+  both ways and checks clicks; `LOOK_ARMY=260` times both ways.
+- `check_smooth.py` reads the unit's own skeleton: use it with
+  `LOOK_CVARS="warlords.GpuUnits 0"`.
+- HighResShot frames taken in a row look grainy in both ways (no TSR history).
+- A new worktree with a copied `Intermediate` builds the old worktree's
+  sources: delete `Intermediate/Build` first.
