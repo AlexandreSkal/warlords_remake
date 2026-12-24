@@ -52,6 +52,8 @@ class WARLORDSSPIKE_API URTSUnitRenderer : public UTickableWorldSubsystem
 public:
 	void Add(URTSUnitClips& Unit);
 	void Remove(URTSUnitClips& Unit);
+	/** Gives the unit's meshes the colour of its cloth; Add does it too. */
+	void Dye(const URTSUnitClips& Unit);
 
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
@@ -88,6 +90,7 @@ private:
 	void Hide(FUnit& Unit);
 	void Animate(FUnit& Unit, float Blend, float DeltaTime);
 	void Move(FUnit& Unit);
+	void Dye(const FUnit& Unit);
 	void MarkSeen() const;
 	FRTSUnitBatch* FindOrAddBatch(USkeletalMeshComponent& Own, UAnimSequence& First);
 

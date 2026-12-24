@@ -42,10 +42,18 @@ AWarGameMode::AWarGameMode()
 
 void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero)
 {
-	static const FLinearColor Colours[] = {FLinearColor(0.05f, 0.15f, 0.8f), FLinearColor(0.7f, 0.04f, 0.03f), FLinearColor(0.05f, 0.5f, 0.1f), FLinearColor(0.8f, 0.6f, 0.05f)};
+	// Bright on the map and the flags, washed on the clothes. The blue cloth is the owner's (T230); the others are about as light.
+	struct FDress { FLinearColor Colour, Cloth; };
+	static const FDress Dresses[] = {
+		{FLinearColor(0.05f, 0.15f, 0.8f), FLinearColor(0.056f, 0.079f, 0.108f)},
+		{FLinearColor(0.7f, 0.04f, 0.03f), FLinearColor(0.160f, 0.040f, 0.034f)},
+		{FLinearColor(0.05f, 0.5f, 0.1f), FLinearColor(0.046f, 0.098f, 0.050f)},
+		{FLinearColor(0.8f, 0.6f, 0.05f), FLinearColor(0.150f, 0.105f, 0.030f)}};
+	const FDress& Dress = Dresses[(Number - 1) % UE_ARRAY_COUNT(Dresses)];
 	AWarSide* Side = Match.AddSide(Number);
 	Side->bComputer = bComputer;
-	Side->Colour = Colours[(Number - 1) % UE_ARRAY_COUNT(Colours)];
+	Side->Colour = Dress.Colour;
+	Side->Cloth = Dress.Cloth;
 	Side->Stock = {300, 300, 300, 300};
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
 	FWarHero Made;

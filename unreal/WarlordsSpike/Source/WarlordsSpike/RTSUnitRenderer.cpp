@@ -26,6 +26,7 @@ namespace
 	constexpr float StartMoving = 30.f, StopMoving = 10.f; // cm/s
 	constexpr float KeepGait = 1.1f; // how far past the middle a unit keeps its walk or its run
 	constexpr float BlendTime = 0.2f;
+	constexpr int32 ClothFloats = 3; // custom data of an instance: the colour M_LightUnit dyes its cloth
 	constexpr float LeastStand = 5.f, MostStand = 15.f; // seconds from one IdleExtra to the next
 }
 
@@ -79,6 +80,32 @@ void URTSUnitRenderer::Add(URTSUnitClips& Clips)
 	{
 		Show(Unit);
 	}
+	Dye(Unit); // also when it stays on its own meshes
+}
+
+void URTSUnitRenderer::Dye(const URTSUnitClips& Clips)
+{
+	if (const FUnit* Unit = Units.FindByPredicate([&](const FUnit& Each) { return Each.Clips == &Clips; }))
+	{
+		Dye(*Unit);
+	}
+}
+
+void URTSUnitRenderer::Dye(const FUnit& Unit)
+{
+	const FLinearColor& Cloth = Unit.Clips->GetCloth();
+	const float Data[ClothFloats] = {Cloth.R, Cloth.G, Cloth.B};
+	for (const FPiece& Piece : Unit.Pieces)
+	{
+		if (Piece.Own.IsValid())
+		{
+			Piece.Own->SetCustomPrimitiveDataVector3(0, FVector(Cloth.R, Cloth.G, Cloth.B)); // for when it draws itself
+		}
+		if (Piece.Track != INDEX_NONE)
+		{
+			Batches[Piece.Mesh.ResolveObjectPtr()].Component->SetCustomData(Piece.Instance, MakeArrayView(Data));
+		}
+	}
 }
 
 void URTSUnitRenderer::Remove(URTSUnitClips& Clips)
@@ -108,6 +135,7 @@ FRTSUnitBatch* URTSUnitRenderer::FindOrAddBatch(USkeletalMeshComponent& Own, UAn
 	Batch.Component->SetCollisionEnabled(ECollisionEnabled::NoCollision); // the unit's capsule collides
 	Batch.Component->SetLightingChannels(true, true, false); // RTSUnitLight
 	Batch.Component->SetHasPerInstancePrevTransforms(true); // sharp while walking: TSR follows it
+	Batch.Component->SetNumCustomDataFloats(ClothFloats);
 	Batch.Component->RegisterComponent();
 
 	UAnimSequenceTransformProviderBuilder* Builder = UAnimSequenceTransformProviderBuilder::MakeBuilder(Mesh);
@@ -155,6 +183,7 @@ void URTSUnitRenderer::Show(FUnit& Unit)
 	}
 	Unit.Clip = nullptr;
 	Unit.ToExtra = FMath::FRandRange(LeastStand, MostStand);
+	Dye(Unit);
 	Animate(Unit, 0.f, 0.f);
 }
 

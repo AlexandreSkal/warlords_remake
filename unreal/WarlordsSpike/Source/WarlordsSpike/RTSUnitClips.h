@@ -42,6 +42,13 @@ public:
 	/** A new number plays the same Action again from its start. */
 	int32 ActionTimes = 0;
 
+	/** The colour its team cloth is dyed, linear. Keep the first value as TEAM in scripts/ue/import_light_unit.py. */
+	void SetCloth(const FLinearColor& Colour);
+	const FLinearColor& GetCloth() const { return Cloth; }
+
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+
+private:
+	FLinearColor Cloth = FLinearColor(0.056f, 0.079f, 0.108f);
 };
