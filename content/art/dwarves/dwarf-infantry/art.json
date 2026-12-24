@@ -800,8 +800,8 @@
       ]
     },
     "rig/body": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v006",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1006,108 +1006,9 @@
         }
       ]
     },
-    "animation/walk": {
-      "approved": "v001",
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T00:53:04.911Z",
-          "author": "claude",
-          "note": "Tripo walk preset on the rigged P2 body",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "walk.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 150221,
-              "sha256": "74594d95e5978e3f6541ff421cdc52cfe3df8bb35a8137a64463989f9ae86eea"
-            }
-          ],
-          "tool": {
-            "provider": "tripo",
-            "task": "01a2a051-00e9-7afe-84c3-f0385ea22bc9",
-            "settings": "preset:biped:walk",
-            "fps": 24
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "57 frames, clean arms and legs; has root motion"
-          },
-          "sources": [
-            "rig/body@v001"
-          ]
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-23T01:31:20.746Z",
-          "author": "claude",
-          "note": "Tripo walk with the gear parented to bones",
-          "basedOn": "v001",
-          "files": [
-            {
-              "name": "walk.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 201671,
-              "sha256": "bab96d1dd47efb607058aa2a634aff371e75b93c639c03ca0fdc62436ffcba0d"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/pipeline/tools/render_clip.py",
-            "fps": 24
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "gear follows head, hand and forearm"
-          },
-          "sources": [
-            "model/assembled@v001"
-          ]
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-23T02:27:37.832Z",
-          "author": "claude",
-          "note": "Walk with the T137 grip and shield; arms a little further out so gear clears the body",
-          "basedOn": "v002",
-          "files": [
-            {
-              "name": "walk.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 145271,
-              "sha256": "8a2d2c613ecef091efd9803e6c8b45fdd0b7c9dd3973c60a930288bd4a1abc22"
-            },
-            {
-              "name": "closeup-walk-15.png",
-              "kind": "image",
-              "store": "content",
-              "size": 529987,
-              "sha256": "7e279ae1bad839ad5e587fae14f1f36a51889ca7a4f02e3c9d5e0444b4ef400d"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/render_tiers.py",
-            "fps": 24
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 143 checks; close-ups inspected"
-          },
-          "sources": [
-            "rig/body@v003"
-          ]
-        }
-      ]
-    },
     "model/assembled": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -1618,281 +1519,6 @@
         }
       ]
     },
-    "animation/attack": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T01:41:59.870Z",
-          "author": "claude",
-          "note": "Tripo slash on the T130 rig, tier 1 (T132 replaces it with a one-handed chop)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "attack-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 311421,
-              "sha256": "738df6e78cb305a8ea5eef06dca9eb3f6717581fc33707a26b4d264d69b4ffa2"
-            }
-          ],
-          "tool": {
-            "provider": "tripo",
-            "task": "01a2a05d-da64-7bb2-932e-0fca374647d2",
-            "preset": "slash",
-            "fps": 24
-          },
-          "verdict": {
-            "result": "soft_fail",
-            "reason": "6.6 s, both arms rise"
-          },
-          "sources": [
-            "rig/body@v002"
-          ]
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-23T02:01:50.565Z",
-          "author": "claude",
-          "note": "T132 one-handed chop, hand-keyed: wind-up 2-11, strike 12-15 (hit 14), recovery to the Idle guard by 29; shield stays in front",
-          "basedOn": "v001",
-          "files": [
-            {
-              "name": "attack-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 62329,
-              "sha256": "bd1baa234fbba3563579a4043f9f489ef5c8f60096fbe53faf76e239d092f5d9"
-            },
-            {
-              "name": "chain-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 142723,
-              "sha256": "3b12f53c616e64dc74204c24293be926240b906c965c00f7b845557340eec787"
-            },
-            {
-              "name": "attack-sheet.png",
-              "kind": "image",
-              "store": "content",
-              "size": 920382,
-              "sha256": "dbc2cf32adad445fa7a31d0d1591513d9e3e8ca527eb41d8160bfcc6a8aa545c"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 108 checks; owner approved the motion in T132"
-          },
-          "sources": [
-            "rig/body@v002"
-          ]
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-23T02:27:37.593Z",
-          "author": "claude",
-          "note": "Same chop with the T137 grip and shield; straighter wrist at the hit",
-          "basedOn": "v002",
-          "files": [
-            {
-              "name": "attack-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 67745,
-              "sha256": "27bbace3d56b1c1879aaf7d9d0fe725e60100b5c0c322bdcafad8797ec1ff8e1"
-            },
-            {
-              "name": "chain-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 155909,
-              "sha256": "6d21060be6af9b5254abe1f88622786265407cd6e61c4ff3ae270999c3fd05e8"
-            },
-            {
-              "name": "attack-sheet.png",
-              "kind": "image",
-              "store": "content",
-              "size": 201422,
-              "sha256": "b72fac393fdf00c89b80223e524dc640b0af13320be243e5523dcd12a60236c4"
-            },
-            {
-              "name": "closeup-attack-14.png",
-              "kind": "image",
-              "store": "content",
-              "size": 494664,
-              "sha256": "1cd5ad1dea78459375e7d8713ff44142fbb774aa3bc2c4159ca0f6426af2d7ef"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 143 checks; close-ups inspected"
-          },
-          "sources": [
-            "rig/body@v003"
-          ]
-        }
-      ]
-    },
-    "animation/attack-t2": {
-      "approved": null,
-      "status": "review",
-      "requests": [
-        {
-          "id": "r001",
-          "created": "2026-12-23T01:51:07.549Z",
-          "note": "o movimento esta muito duro, o anao abaixa muito seu corpo na hora do ataque, deveria manter uma pose com a cabeca um pouco mais erqguida e na hora do ataque o machado e o escudo se chocam com o corpo dele, procure por modelos de animacoes onde nao temos colisao no proprio corpo",
-          "from": "v001",
-          "closedBy": "v002"
-        }
-      ],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T01:41:59.933Z",
-          "author": "claude",
-          "note": "Same slash with tier-2 gear",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "attack-tier2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 330760,
-              "sha256": "95f2613b4e668a6243aa2089f248803740de680958597480ebfec26d0841dea9"
-            }
-          ],
-          "tool": {
-            "provider": "tripo",
-            "task": "01a2a05d-da64-7bb2-932e-0fca374647d2",
-            "preset": "slash",
-            "fps": 24
-          },
-          "verdict": {
-            "result": "soft_fail",
-            "reason": "6.6 s, both arms rise"
-          },
-          "sources": [
-            "rig/body@v002"
-          ]
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-23T02:01:50.722Z",
-          "author": "claude",
-          "note": "T132 one-handed chop with tier-2 gear: body upright, head up, shield in front (answers r001)",
-          "basedOn": "v001",
-          "files": [
-            {
-              "name": "attack-tier2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 65637,
-              "sha256": "25c4b62b1a548f71e8a16f32f051ed1aeef7b0d1a694b781f479be7911b430ff"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 108 checks; gear stays on its bones"
-          },
-          "sources": [
-            "rig/body@v002"
-          ]
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-23T02:27:37.788Z",
-          "author": "claude",
-          "note": "Same chop, tier-2 gear, with the T137 grip and shield",
-          "basedOn": "v002",
-          "files": [
-            {
-              "name": "attack-tier2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 72928,
-              "sha256": "dad6e32f9e2fd9509ec55a1f06d87ef38cfc0e2e9820ee8106e3fc41c861c3c6"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 143 checks; close-ups inspected"
-          },
-          "sources": [
-            "rig/body@v003"
-          ]
-        }
-      ]
-    },
-    "animation/attack-tripo": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T02:01:50.768Z",
-          "author": "claude",
-          "note": "T132 take b: Tripo text-to-motion, retargeted. Rejected: 2 s, wide stance, torso spins half a turn, two swings, does not start or end in Idle",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "attacktripo-sheet.png",
-              "kind": "image",
-              "store": "content",
-              "size": 1268421,
-              "sha256": "e5f35868a35de7bcda4ed5b52db13c79d5c76631612f9324ea5ad942614b5cc9"
-            }
-          ],
-          "tool": {
-            "provider": "tripo",
-            "task": "01a2a081-2821-7507-9b36-1b2f7cfc2d9f",
-            "retarget": "01a2a083-30a4-7492-b85e-8389a2edadf1",
-            "credits": 30
-          },
-          "verdict": {
-            "result": "hard_fail",
-            "reason": "rejected in T132; kept as AttackTripo in the blend"
-          },
-          "sources": [
-            "rig/body@v002"
-          ]
-        }
-      ]
-    },
     "concept/character": {
       "approved": "v005",
       "status": "approved",
@@ -2174,252 +1800,6 @@
             "result": "soft_fail",
             "reason": "For choosing only. Faint ground shadows; hat narrower than WBC2; fur and small belt items are hard to model"
           }
-        }
-      ]
-    },
-    "animation/attack-diagonal": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T03:05:47.965Z",
-          "author": "claude",
-          "note": "Step forward, cut from high right to low left",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "attackdiagonal-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 91700,
-              "sha256": "860c49ad8decf7ee15042d2817c25ee9fe4f2bba19e145522ddee56a46d7aa1a"
-            },
-            {
-              "name": "attackdiagonal-tier2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 95159,
-              "sha256": "b1d8770ed703a92f96dc552d371c7bfcec703578c672625e776d85956007b5f9"
-            },
-            {
-              "name": "attackdiagonal-sheet.png",
-              "kind": "image",
-              "store": "content",
-              "size": 239316,
-              "sha256": "605b0fb6d61f734f64c976d884859e96d9ca3be5d5098b9da67992e2f903570c"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 265 checks; sheets and videos inspected"
-          },
-          "sources": [
-            "rig/body@v004"
-          ]
-        }
-      ]
-    },
-    "animation/attack-backhand": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T03:05:48.079Z",
-          "author": "claude",
-          "note": "Coil to the left, sweep out to the right",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "attackbackhand-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 89468,
-              "sha256": "ce1195c5c06f2ba4420f9e9498c02ee2f6ee0f2b76104920b21e932d9c977b48"
-            },
-            {
-              "name": "attackbackhand-tier2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 98035,
-              "sha256": "2aea492e907d445204f3707e721318b1bc732679a04dab4ef73aaa8157f7a27f"
-            },
-            {
-              "name": "attackbackhand-sheet.png",
-              "kind": "image",
-              "store": "content",
-              "size": 232708,
-              "sha256": "0eff488a1280fa15cecfef91052d47d14dfb757b7ef880f30a73d6af9861546d"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 265 checks; sheets and videos inspected"
-          },
-          "sources": [
-            "rig/body@v004"
-          ]
-        }
-      ]
-    },
-    "animation/attack-leap": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T03:05:48.188Z",
-          "author": "claude",
-          "note": "Crouch, hop forward, slam the axe down on landing",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "attackleap-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 98250,
-              "sha256": "f19b6c75bb03d18be3cd9e62d40c601e9276fb81c1348b3e85c8c9ed0954b55d"
-            },
-            {
-              "name": "attackleap-tier2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 104092,
-              "sha256": "51fc373f7ba0d47aee34bdc804d7d5cbfeae0c4241462c96052661df846a31a5"
-            },
-            {
-              "name": "attackleap-sheet.png",
-              "kind": "image",
-              "store": "content",
-              "size": 239675,
-              "sha256": "e72e80231a481fc114c8941a4f155e26645cd4716749b941ba382aa4dc7658af"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 265 checks; sheets and videos inspected"
-          },
-          "sources": [
-            "rig/body@v004"
-          ]
-        }
-      ]
-    },
-    "animation/attack-shield-bash": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T03:05:48.295Z",
-          "author": "claude",
-          "note": "Step in and punch with the shield, axe held back",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "attackshieldbash-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 91512,
-              "sha256": "5500255553214d4a8e747ad7a5b9402f50e9e725d441d8bc16dc2e9e51f10fd1"
-            },
-            {
-              "name": "attackshieldbash-tier2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 90420,
-              "sha256": "7dda0393bf84042ad548b8ef44e4113f41516c681c315ef3af28bda425715697"
-            },
-            {
-              "name": "attackshieldbash-sheet.png",
-              "kind": "image",
-              "store": "content",
-              "size": 243116,
-              "sha256": "e8e70417308bc7f2fd683545fdd182e69001500a9dfd13bbe440674f41a7d2ec"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 265 checks; sheets and videos inspected"
-          },
-          "sources": [
-            "rig/body@v004"
-          ]
-        }
-      ]
-    },
-    "animation/attack-mix": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
-      "versions": [
-        {
-          "id": "v001",
-          "created": "2026-12-23T03:05:48.397Z",
-          "author": "claude",
-          "note": "Idle, then all five attacks in a row, then Idle: chop, diagonal, backhand, leap, shield bash",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "mix-tier1.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 432527,
-              "sha256": "e273de696f326ffad3ca125dc03b6d70f55080fd63c32c85d6351509c6f7ed09"
-            }
-          ],
-          "tool": {
-            "provider": "blender",
-            "script": "art/models/dwarves/dwarf-infantry/make_attack_variants.py",
-            "frames": "1-29",
-            "fps": 24,
-            "hit": 14,
-            "clips": "art/models/dwarves/dwarf-infantry/clips.json"
-          },
-          "verdict": {
-            "result": "pass",
-            "reason": "verify.py 265 checks; sheets and videos inspected"
-          },
-          "sources": [
-            "rig/body@v004"
-          ]
         }
       ]
     },
@@ -3553,6 +2933,294 @@
           ]
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:27:48.839Z",
+          "author": "claude",
+          "note": "Walk after WBC2: 20-frame loop, 0.8 m per loop",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 600261,
+              "sha256": "235d1c7278f26f6756c764251b47f31ee8f04d61166800f0ea6606f2a8571941"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 508163,
+              "sha256": "f25e5fb5d66b258bb80d06d07ffd46b66938e6501017d7cd35df345aa5a96b7a"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1082914,
+              "sha256": "7a33870ebc5ec3b008bc3693e4fcd1653d4d5c923e1f1b29a566cd44d0ec73ae"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1961868,
+              "sha256": "b2d272d7d056481414f06996e5e6d209e945fce862237dda88a8389217f17b23"
+            },
+            {
+              "name": "A_DwarfInfantry_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195724,
+              "sha256": "5577b46081e1f8b341820c0a887e1131ad0de4255d8299a892b288f5ec0e9979"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:27:49.131Z",
+          "author": "claude",
+          "note": "Standing and breathing, 56-frame loop",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 251525,
+              "sha256": "99253316ee668972238c2e7cf469e0bacc1b0d0e7f6d61e27c562405f0d1f9d0"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 250670,
+              "sha256": "39c49718c4bc2a95cfef31245053214eb0a999543d09be1b8981172aff88f9e7"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1970864,
+              "sha256": "877066c6cfab2d5dca5a0a20c5723d51baf338254bb03e7309f841b98588c385"
+            },
+            {
+              "name": "A_DwarfInfantry_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 254748,
+              "sha256": "967cf9cbd89c7f4db61174d58be0d86e9cdebeff3feb02779d51a13252d2ba70"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:27:49.345Z",
+          "author": "claude",
+          "note": "Axe over the shoulder, step in, chop down to the ground, back; hit on frame 14 of 27",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 612347,
+              "sha256": "17653c8b4a756271a1085098eb15f4a3599ce5e37df13489919f12a6d21862ff"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 526428,
+              "sha256": "903fad59b76f9bb3827e56a8ecd6b9bde92d7939b3a85e82cfd278ecca600a43"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1047271,
+              "sha256": "bce8318f60a7b23c360033b4f55048b608299d3d856c63485cf1d7cbadc325e1"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1963844,
+              "sha256": "5f8508a440baf4506027da2034392fe9a8416df194b02eaf057e4e6baf5a5b36"
+            },
+            {
+              "name": "A_DwarfInfantry_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 209980,
+              "sha256": "d528a769ea03743c89b8ab2eff1307a7a07880ae5d131b113d65e2be416d5d21"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
+    },
+    "animation/idle-shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:27:49.615Z",
+          "author": "claude",
+          "note": "Now and then he knocks the axe on the shield, 46 frames, starts and ends on Idle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleShield-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 520685,
+              "sha256": "f8f57ce879b3d6d745457642449ef00b3fa55b102f442cdced727bb15b270fb4"
+            },
+            {
+              "name": "IdleShield.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 406133,
+              "sha256": "b4505ac7f3d68e65ecfd14a2857f71faeaecf48090d699c0f89214d13c1efd0e"
+            },
+            {
+              "name": "IdleShield-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 772606,
+              "sha256": "867a7b20ff03a2e91e7ba39ee50c9e7c8231eee17af43ebea852863403c88bac"
+            },
+            {
+              "name": "IdleShield.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1968608,
+              "sha256": "1e693e51e8fd65bf82c69c8357970dae7355266ded6f4a7fc8ee51c7a1305ebf"
+            },
+            {
+              "name": "A_DwarfInfantry_IdleShield.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 233756,
+              "sha256": "f84de9e45109eec294df7f2947f93f3fbf82437369c73beac5f1321063c6e745"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:27:49.868Z",
+          "author": "claude",
+          "note": "Arms fly up, falls on the knees, then face down; 28 frames, hold the last",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 467802,
+              "sha256": "3a1d4c89aadc9d46dff67cbb5221798f5f1b2b522d490ed449057371f96f3e7b"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 630298,
+              "sha256": "4b86b2a413ab903df957c07f56cc2f3d018d3dad06d6195ab9d4c60a0363134f"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1037612,
+              "sha256": "a04e7906e60cfd6f9f0785071ebf204746cef56bc32b1445ce30a7ed241e3194"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1964636,
+              "sha256": "9f512234b8c5067b38f767e3f659ebc22edf558dc2986ab9be792f489d58d831"
+            },
+            {
+              "name": "A_DwarfInfantry_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 212140,
+              "sha256": "e4d2b99a20f2c815ee062b7325b8eb3a99390d61e2172b01d5f8ae640f046b5b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -3583,6 +3251,11 @@
     },
     "light": {
       "done": "2026-12-24T00:42:31.841Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "blender": {
+      "done": "2026-12-24T01:27:47.254Z",
       "by": "claude",
       "concept": "v005"
     }

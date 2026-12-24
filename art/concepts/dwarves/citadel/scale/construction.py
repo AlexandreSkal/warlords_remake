@@ -2,13 +2,16 @@
 
     blender -b --factory-startup -P construction.py -- sides|stages|film <dwarf.glb> <out_dir>
 
-sides   the finished building straight from its four sides, orthographic
-stages  stage 1 (foundation) and stage 2 (half built), each from the game
-        camera, front and back, and from the four sides
+sides   the finished building and both stages straight from their four sides,
+        orthographic
+stages  stage 1 (foundation) and stage 2 (half built) from the game camera,
+        front and back
 film    PNG frames of the whole construction, 24 fps, for ffmpeg
 
 `progress` goes from 0 (empty ground) to 1 (finished). Stage 1 is what stands
-at 0.30 and stage 2 at 0.62: every wall keeps its footprint and only grows.
+at 0.30 and stage 2 at 0.56 (walls at two thirds): every wall keeps its
+footprint and only grows. A treadwheel crane stands at the right of the site
+in both stages, stock lies in straight rows and the way to the door is free.
 Same metres and camera as blockout.py.
 """
 import math
@@ -20,12 +23,12 @@ from mathutils import Vector
 
 MODE, DWARF, OUT = sys.argv[-3:]
 S = 1.2  # as SCALE in blockout.py
-STAGES = {"stage-1": 0.30, "stage-2": 0.62}
+STAGES = {"stage-1": 0.30, "stage-2": 0.56}
 SECONDS, FPS = 10, 24
 # x, y, radius at the ground, radius at the top, height, dome
 BODY = (0, 0, 4.0, 2.8, 5.2, False)
 TOWERS = [(-3.9, 0.3, 2.1, 1.15, 3.3, True), (3.9, 0.3, 2.1, 1.15, 3.3, True), (0, -3.5, 1.0, 0.75, 3.9, True)]
-WORKERS = [(-6.6, -4.6, 2.4), (6.4, -4.4, 3.9), (-1.9, -7.2, 3.0), (2.4, -7.0, 3.5), (8.2, -1.2, 4.6), (-8.4, -0.8, 1.6)]
+WORKERS = [(-6.6, -4.6, 2.4), (6.4, -4.4, 3.9), (-1.9, -7.2, 3.0), (2.4, -7.0, 3.5), (9.6, -3.6, 4.6), (-8.4, -0.8, 1.6)]
 
 
 def ramp(p, a, b):
@@ -91,7 +94,30 @@ def scaffold(x, y, r1, r2, height, wall, top, arc):
                 beam(at(a, z), at(b, z), 0.16)
 
 
-def build(p):
+def crane(p):
+    """Medieval crane: braced mast, jib with rope and load, and a treadwheel."""
+    up = ramp(p, .08, .18) * (1 - ramp(p, .92, .98))
+    if up < .05:
+        return
+    x, y, h = 8.0, 0.2, 7.0 * up
+    for dx, dy in ((-1.1, -1.1), (1.1, -1.1), (1.1, 1.1), (-1.1, 1.1)):
+        beam((x + dx, y + dy, .12), (x, y, .45 * h), .2)
+    beam((x - 1.3, y, .12), (x + 1.3, y, .12), .26)
+    beam((x, y - 1.3, .12), (x, y + 1.3, .12), .26)
+    beam((x, y, 0), (x, y, h), .34)
+    tip = (x - 3.4 * up, y - .9 * up, h + 1.2 * up)
+    beam((x + 1.5 * up, y + .4 * up, h - .55 * up), tip, .26)
+    beam((x, y, .6 * h), (x - 1.7 * up, y - .45 * up, h + .55 * up), .18)
+    load = max(1.0, 5.2 * ramp(p, .16, .82) + 1.0) * up
+    beam(tip, (tip[0], tip[1], load), .06, "dirt")
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(tip[0] * S, tip[1] * S, load * S))
+    keep("brick").scale = (.9 * S * up, .6 * S * up, .45 * S * up)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.15 * S * up, minor_radius=.16 * S * up,
+                                     location=((x + .9) * S, y * S, 1.35 * S * up), rotation=(math.pi / 2, 0, 0))
+    keep("wood")
+
+
+def build(p, stock=True):
     while parts:
         o = parts.pop()
         mesh = o.data
@@ -132,15 +158,21 @@ def build(p):
         if p > .84:
             bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -4.45 * S, S))
             keep("door").scale = (1.15 * S, .2 * S, 2 * S)
-    # stock beside the work: clay, bricks and timber, used up as it grows
-    left = (1 - ramp(p, .3, .9)) * dug
-    if left > .05:
-        cone("clay", -7.2, -3, 1.2 * left, .1, 0, .9 * left, 12)
-        for i in range(5):
-            beam((6.6 + i * .16, -3.6, .1), (6.6 + i * .16, -3.6 + 2.6 * left, .1), .14)
+    if stock:
+        crane(p)
+    # stock in straight rows beside the work, used up as it grows; the way to the door stays free
+    left = (1 - ramp(p, .3, .95)) * dug
+    if stock and left > .05:
         for i in range(3):
-            bpy.ops.mesh.primitive_cube_add(size=1, location=((-4.6 + i * .7) * S, -5.4 * S, .25 * left * S))
-            keep("brick").scale = (.6 * S, .5 * S, .5 * left * S)
+            for j in range(2):
+                bpy.ops.mesh.primitive_cube_add(size=1, location=((-8.2 + i * 1.15) * S, (-5.6 + j * 1.0) * S, .45 * left * S))
+                keep("brick").scale = (.9 * S, .7 * S, .9 * left * S)
+        for x in (-5.0, -4.0):  # mortar troughs
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(x * S, -6.0 * S, .18 * S))
+            keep("wood").scale = (.7 * S, 1.3 * S, .36 * S)
+        for i in range(5):  # timber rack, all one way
+            for j in range(max(1, round(3 * left))):
+                beam((4.6, -5.0 - i * .24, .15 + j * .22), (7.4, -5.0 - i * .24, .15 + j * .22), .2)
     up = ramp(p, .94, 1)
     if up > 0:
         for side in (-1, 1):
@@ -192,17 +224,17 @@ def render(name):
     bpy.ops.render.render(write_still=True)
 
 
-def game_camera(side=-1, ground=40.0):
+def game_camera(side=-1, ground=40.0, ahead=3.5):
     cam.data.type = "PERSP"
     cam.data.angle = math.radians(54)
     d, p = ground / 2 / math.tan(math.radians(27)), math.radians(38)
-    target = Vector((0, 3.5 * side, 0))
+    target = Vector((0, ahead * side, 0))
     cam.location = target + Vector((0, side * d * math.cos(p), d * math.sin(p)))
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
 
 
 def four_sides(name):
-    """One strip: front, left, back, right. Left is the building's own left side of the picture."""
+    """Front, left, back and right; left is the side at the left of the front view."""
     cam.data.type, cam.data.ortho_scale = "ORTHO", 16.0
     s.world.color = (1, 1, 1)
     s.render.resolution_x, s.render.resolution_y = 1024, 640
@@ -216,12 +248,13 @@ def four_sides(name):
 bpy.ops.mesh.primitive_plane_add(size=300)
 floor = bpy.context.object
 floor.data.materials.append(M["ground"])
-if MODE == "sides":
-    build(.93)  # finished, before the loose banners
+if MODE == "sides":  # the building only: no ground, banners or stock
     floor.hide_render = True
-    for o in [o for o in parts if o.data.materials[0] == M["wood"]]:
-        o.hide_render = True
-    four_sides("sides-finished")
+    for name, p in {"finished": .93, **STAGES}.items():
+        build(p, stock=False)
+        for o in parts:
+            o.hide_render = name == "finished" and o.data.materials[0] == M["wood"]
+        four_sides("sides-" + name)
 elif MODE == "stages":
     team = dwarves()
     for name, p in STAGES.items():
@@ -233,9 +266,11 @@ elif MODE == "stages":
 elif MODE == "film":
     team = dwarves()
     s.render.resolution_x, s.render.resolution_y = 1280, 720
-    game_camera(ground=30.0)
+    game_camera(ground=34.0, ahead=0.5)
     total = SECONDS * FPS
-    for f in range(total + FPS):  # one second on the finished building
+    # one second more on the finished building; PART=1/4 renders a quarter, to run four at once
+    part, of = map(int, os.environ.get("PART", "1/1").split("/"))
+    for f in range(part - 1, total + FPS, of):
         build(min(1, f / total))
         for i, o in enumerate(team):
             o.rotation_euler.x = 0.10 * math.sin(f / FPS * math.pi * 2 * 1.2 + i) if f < total else 0

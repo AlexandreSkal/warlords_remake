@@ -4,7 +4,13 @@ unit whose Blueprint carries an RTSUnitClips component.
 For each unit below: builds its meshes for instancing, lets their materials be
 used that way, and adds RTSUnitClips with the idle and moving clips. The speed
 of the moving clip is measured from its feet, so they do not slide. Run
-through headless.sh; safe to run again, also after a model was replaced."""
+through headless.sh; safe to run again, also after a model was replaced.
+Units made by import_light_unit.py come from unreal/units/*.json."""
+import glob
+import json
+import os
+import sys
+
 import unreal
 
 DWARF, SKELETON = "/Game/Warlords/DwarfInfantry", "/Game/Warlords/Skeleton2"
@@ -22,6 +28,14 @@ UNITS = {
     },
 }
 eal = unreal.EditorAssetLibrary
+for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..", "..", "units", "*.json"))):
+    u = json.load(open(file))
+    if eal.does_asset_exist(f"{u['folder']}/BP_{u['name']}Unit"):
+        UNITS[f"{u['folder']}/BP_{u['name']}Unit"] = {
+            "meshes": [f"{u['folder']}/SK_{u['name']}"],
+            "idle": f"{u['folder']}/A_{u['name']}_{u['idle']}",
+            "move": f"{u['folder']}/A_{u['name']}_{u['move']}",
+        }
 materials = unreal.MaterialEditingLibrary
 USAGE = unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH
 editor = unreal.SkeletalMeshEditorSubsystem

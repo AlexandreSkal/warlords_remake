@@ -7,15 +7,18 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
-- T173 in progress (2026-12-23). Hub: options have names (`art-cli.js title`), buildings follow their own eight steps (`content/art/building-standard.json`) and join Art compare. Citadel concept/character v001 waits for the owner; four sides, construction stages 1 and 2 and a draft construction film come next. No 3D before the concept is approved.
+- T173 in review (2026-12-23), waits for the owner. Hub: options have names (`art-cli.js title`), buildings follow their own eight steps (`content/art/building-standard.json`) and join Art compare. The owner refused the first stages (bricks lost, messy site); v002 of the concept, four sides, both stages (brick edges, one treadwheel crane, orderly site) and the draft film are in the Hub. Next, after approval: four sides of the stages, Tripo, light model, stages cut from it, real animation.
 - T171 complete (2026-12-23). Dwarf Citadel level 1, the first building: three options in the Hub and a scale guide from the game camera (14 m wide). The owner chose A, Barro e Ferro, and approved the size.
+- T170 complete (2026-12-23), approved by the owner and merged: lighter unit movement in Unreal (`RTSUnitMovement`): nav mesh walking and a light push between units. Crossing groups no longer jam.
 - T163 complete (2026-12-23), approved by the owner and merged: no flicker while zooming in Unreal. The camera is placed before the engine takes its place for the frame (one frame of sky per wheel step before), and motion blur is off.
 - T151 complete (2026-12-23), approved by the owner and merged: units are animated on the GPU, each in its own time. 300 units: standing 32.7 to 11.9 ms, walking 70.2 to 23.2 ms. New unit models must be added to unreal/scripts/ue/gpu_units.py.
 - T156 complete (2026-12-23), approved by the owner and merged: selected units get thin rings on the ground that merge, as in War for Westeros; no text.
 - T146 complete (2026-12-23), approved by the owner and merged: L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
 - T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
-- T168 in review (2026-12-23). Dwarf Infantry tier 1 joined and rigged: model/assembled v005 and rig/body v006, one mesh, one texture set, 5,784 triangles; second round fixed eyes, hat, holes and elbow after the owner's review. The shared humanoid skeleton (23 bones, no fingers) is art/pipeline/skeletons/humanoid.json with art/pipeline/tools/humanoid_rig.py. Sizes are provisional: 1.40 m, axe 0.50, shield 0.62 of it. Next: owner approves, then step 8, animation (the left arm needs new keys).
-- T172 in review (2026-12-23). Dwarf Runner animated after WBC2 (ADSX): animation/walk (a run), attack, idle, idle-stretch, death v001, and rig/body v002 with closed fists (art/models/dwarves/dwarf-runner/animation/). Next: owner approves, then step 9, Unreal.
+- T179 in review (2026-12-23). Dwarf Infantry animated after WBC2 (ADIX): walk, idle, attack, idle-shield, death v001. The nine old test animation slots were removed from the Hub at the owner's request (in the media trash). Next: owner approves, then step 9, Unreal.
+- T168 complete (2026-12-23), approved by the owner. Dwarf Infantry tier 1 joined and rigged: model/assembled v005 and rig/body v006, one mesh, one texture set, 5,784 triangles; second round fixed eyes, hat, holes and elbow after the owner's review. The shared humanoid skeleton (23 bones, no fingers) is art/pipeline/skeletons/humanoid.json with art/pipeline/tools/humanoid_rig.py. Sizes: 1.40 m, axe 0.50, shield 0.62 of it.
+- T177 in review (2026-12-23). Dwarf Runner in Unreal, the first unit inside the unit standard: 5,477 triangles near, 382 far, drawn on the GPU (unreal/units/, import_light_unit.py). The audit and the Hub now also check the GPU drawing. Next: owner approves model/assembled v002 after seeing it in the game (step 10).
+- T172 complete (2026-12-23), approved by the owner. Dwarf Runner animated after WBC2 (ADSX): run, attack, idle, idle-stretch, death v001, rig/body v002 with closed fists.
 - T169 complete (2026-12-23), approved by the owner. Dwarf Runner joined and rigged: model/assembled and rig/body v001, 23 shared bones of T168.
 - T166 complete (2026-12-23), approved by the owner. Light Dwarf Runner: model/light v001, 5,477 triangles, built by art/models/dwarves/dwarf-runner/light/.
 - T164 done (2026-12-23). High detail Tripo models of the Dwarf Runner: model/body, model/satchel, model/rope v001. The owner allowed its 3D to start beside the Infantry. Approved by the owner. Next: the light model (T166).
@@ -120,6 +123,8 @@ a task or milestone finishes. Newest entries first.
 | T168 | Dwarf Infantry joined, one texture; shared humanoid skeleton. |
 | T169 | Dwarf Runner joined, one texture, shared skeleton. |
 | T172 | Dwarf Runner clips after WBC2: run, attack, idle, stretch, death. |
+| T177 | Dwarf Runner in Unreal; importer for light units; audit checks GPU drawing. |
+| T179 | Dwarf Infantry clips after WBC2: walk, idle, attack, axe on shield, death. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |

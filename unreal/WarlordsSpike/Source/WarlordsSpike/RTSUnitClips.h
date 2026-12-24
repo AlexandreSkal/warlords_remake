@@ -8,8 +8,8 @@ class UAnimSequence;
 
 /**
  * Put on a unit to have it drawn and animated on the GPU with its army
- * (URTSUnitRenderer). A unit without it, such as a hero, keeps its own
- * skeleton on the CPU. scripts/ue/gpu_units.py adds and fills it.
+ * (URTSUnitRenderer) and moved cheaply (URTSUnitMovement). A unit without it,
+ * such as a hero, keeps its own skeleton and the engine's movement. scripts/ue/gpu_units.py adds and fills it.
  */
 UCLASS(ClassGroup = RTS, meta = (BlueprintSpawnableComponent))
 class WARLORDSSPIKE_API URTSUnitClips : public UActorComponent

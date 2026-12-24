@@ -1,0 +1,13 @@
+{
+  "name": "DwarfRunner",
+  "folder": "/Game/Warlords/DwarfRunner",
+  "blend": "dwarves/dwarf-runner",
+  "clips": ["Run", "Idle", "Attack", "IdleStretch", "Death"],
+  "idle": "Idle",
+  "move": "Run",
+  "attack": "Attack",
+  "speed": 400,
+  "speedNote": "Balance speed 8 is twice the Dwarf Infantry (4), which walks at 200 cm/s.",
+  "textures": {"color": 2048, "normal": 1024, "orm": 1024},
+  "lods": [[1.0, 1.0], [0.20, 0.45], [0.10, 0.18], [0.05, 0.07]]
+}
