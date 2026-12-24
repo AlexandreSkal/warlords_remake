@@ -5,5 +5,82 @@
   "unit": "aade",
   "name": "Daemon",
   "unitId": "aade",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T15:41:36.785Z",
+          "author": "claude",
+          "note": "Faithful to WBC2: red hide, bald head, bat wings with blue paint, gold belt mask, short blue cloth, leather whip, big claws. Sheet only, the battle picture is missing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1158394,
+              "sha256": "bc03ca836a934492d5d679ac15826b6a3ffa342b412e81886e2bd45d03abf81d"
+            }
+          ],
+          "tool": {
+            "provider": "Google Nano Banana (Antigravity CLI)",
+            "references": [
+              "WBC2 AADE portrait, enlarged",
+              "WBC2 AADE 8 game frames, enlarged",
+              "dwarf-infantry character v006 front (realism)"
+            ],
+            "prompt": "art/concepts/daemons/daemon/sheet-prompt.txt with option-a.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Kept: hide, mask, cloth, whip, spur, claws, wing paint on the back. To fix: face too human with small ears instead of the short reptile muzzle; no blue on the inner side of the wings; several wing ribs instead of one; back view hardly from above; in-game.png missing (image quota)"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Asa Pintada"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T15:41:37.043Z",
+          "author": "claude",
+          "note": "Modern: short horns, charcoal plates on shoulders and back, dark girdle with the mask, long blue panels, iron chain whip with a hook. Sheet only, the battle picture is missing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1159806,
+              "sha256": "08acd7a92eac57cda8d0218e065d5248287010ccca3f061cfb036c002c9b74bb"
+            }
+          ],
+          "tool": {
+            "provider": "Google Nano Banana (Antigravity CLI)",
+            "references": [
+              "WBC2 AADE portrait, enlarged",
+              "WBC2 AADE 8 game frames, enlarged",
+              "dwarf-infantry character v006 front (realism)"
+            ],
+            "prompt": "art/concepts/daemons/daemon/sheet-prompt.txt with option-c.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Kept: red hide, wings, blue band, mask, whip as chain, claws. To fix: horns stand up instead of lying back; small ears; back view hardly from above; chain links too thin for the game camera; in-game.png missing (image quota)"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Corrente Negra"
+    }
+  }
 }
