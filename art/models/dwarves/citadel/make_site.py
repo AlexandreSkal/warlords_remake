@@ -1,7 +1,7 @@
 """Stages, building mesh and film of the Citadel (T183).
 
-    blender -b -P make_site.py -- stages <pictures dir> <out dir> [dir with Run.glb, Attack.glb, Idle.glb]
-    PART=1/4 blender -b -P make_site.py -- film <pictures dir> <out dir> [dir with Run.glb, Attack.glb, Idle.glb]
+    blender -b -P make_site.py -- stages <pictures dir> <out dir> [smiths.blend]
+    PART=1/4 blender -b -P make_site.py -- film <pictures dir> <out dir> [smiths.blend]
 
 stages  citadel-stage-1.glb, citadel-stage-2.glb and their pictures, and
         citadel-build.glb: every piece, with its hours (start, end) in the
@@ -37,27 +37,21 @@ def export(o, path):
     o.data.calc_loop_triangles(); return len(o.data.loop_triangles)
 
 
-# where the masons stand: x, y, turn (degrees, 0 looks at the camera), from, until, clip, first frame.
-# The clips are those of the Dwarf Runner until there are clips for building work.
-JOBS = [(-4.9, -8.7, 180, .03, .93, "Attack", 0), (-2.2, -7.4, 150, 0, 1.1, "Idle", 5), (3.0, -7.6, 200, .02, 1.1, "Idle", 20), (9.6, -7.4, 270, .03, .9, "Attack", 9),
-        (12.95, -1.0, 90, .10, .93, "Run", 0), (8.9, -4.6, 150, .06, 1.1, "Idle", 33), (-7.6, -4.9, 135, .03, 1.1, "Attack", 17)]
+# where the Smiths work: x, y, turn (degrees, 0 looks at the camera), from, until, clip, first frame
+JOBS = [(-4.95, -8.75, 180, .06, .85, "Stir", 0), (-3.0, -7.3, 120, .03, .93, "Hammer", 5), (3.6, -7.3, 240, .03, .93, "Hammer", 17), (9.75, -7.2, 270, .03, .83, "Hammer", 9),
+        (12.95, -1.0, 90, .10, .93, "Walk", 0), (8.9, -4.6, 150, .06, 1.1, "Idle", 33), (-7.3, -4.9, 135, .36, .84, "Hammer", 12), (-4.6, -7.9, 160, .87, 1.1, "Idle", 20)]
 
 
 def workers():
+    """The Smiths of smiths.py: one mesh for every frame of a clip."""
     if not WORKER: return []
+    with bpy.data.libraries.load(WORKER) as (there, here): here.meshes = [n for n in there.meshes if n[-4] == "-"]
     clips = {}
-    for clip in sorted({j[5] for j in JOBS}):
-        before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(WORKER, clip + ".glb")); new = [o for o in bpy.data.objects if o not in before]
-        body = [o for o in new if o.type == "MESH" and o.find_armature()]; act = max(bpy.data.actions, key=lambda a: a.frame_range[1]); a, b = map(int, act.frame_range); clips[clip] = []
-        for f in range(a, b):
-            bpy.context.scene.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); m = bpy.data.meshes.new_from_object(body[0].evaluated_get(dg)); m.transform(body[0].matrix_world); clips[clip].append(m)
-        for o in new: bpy.data.objects.remove(o)
-        for x in list(bpy.data.actions): bpy.data.actions.remove(x)
-    zs = [v.co.z for v in clips["Idle"][0].vertices]; k = 1.40 / (max(zs) - min(zs)); print("WORKER", {c: len(m) for c, m in clips.items()}, "scale", round(k, 3))
-    out = []
+    for m in sorted(here.meshes, key=lambda m: m.name): clips.setdefault(m.name.split("-")[0], []).append(m)
+    print("SMITHS", {c: len(m) for c, m in clips.items()}); out = []
     for x, y, turn, a, b, clip, first in JOBS:
-        o = bpy.data.objects.new("mason", clips[clip][0]); bpy.context.scene.collection.objects.link(o)
-        o.location = (x, y, -min(zs) * k + (.24 if clip == "Run" else 0)); o.scale = (k, k, k); o.rotation_euler.z = math.radians(turn); out.append((o, a, b, clips[clip], first))
+        o = bpy.data.objects.new("smith", clips[clip][0]); bpy.context.scene.collection.objects.link(o)
+        o.location = (x, y, .24 if clip == "Walk" else 0); o.rotation_euler.z = math.radians(turn); out.append((o, a, b, clips[clip], first))
     return out
 
 

@@ -5,7 +5,7 @@ bricks: each one takes a real brick of the scan, and the length of a course is
 fitted to its circle, so no seam exists. Everything is a list of loose quads
 with corners, normals, texture coordinates and a tone (soot, damp, moss, age).
 """
-import functools, math
+import copy, functools, math
 
 import numpy as np
 
@@ -252,7 +252,7 @@ def dome(name):
     return q
 
 
-def ring(k, n=48):
+def ring(k, n=48, beams=True):
     """One of n pieces of the blue iron ring; every other piece rests on the end of a roof beam."""
     q = Quads(); a = [2 * math.pi * (k + d) / n for d in (0, 1)]
     p = lambda t, r, z: np.array((AXIS[0] + r * math.sin(t), AXIS[1] - r * math.cos(t), z))
@@ -262,7 +262,7 @@ def ring(k, n=48):
     q.add([p(a[0], RING, z0), p(a[1], RING, z0), p(a[1], RING, z1), p(a[0], RING, z1)], [f("ring", 0, 0), f("ring", 1, 0), f("ring", 1, 1), f("ring", 0, 1)], [o(a[0]), o(a[1]), o(a[1]), o(a[0])])
     for (r0, h0), (r1, h1) in (((RING, z1), (RING_IN, z1)), ((RING_IN, z1), (RING_IN, ROOF_Z)), ((RING_IN, z0), (RING, z0))):
         q.add([p(a[0], r0, h0), p(a[1], r0, h0), p(a[1], r1, h1), p(a[0], r1, h1)], [f("rim", 0, 0), f("rim", 1, 0), f("rim", 1, 1), f("rim", 0, 1)])
-    if k % 2:
+    if k % 2 and beams:
         m = (a[0] + a[1]) / 2; q.box(p(m, RING_IN, z0 - .13), p(m, RING + .22, z0 - .13), .24, .2, row=k)
     return q
 
@@ -275,8 +275,8 @@ def roof(k, n=32):
     top = ROOF_Z + .22; up = [np.array((0, 0, 1.))] * 4
     for r0, r1, z in ((RING_IN + .02, STEP, ROOF_Z), (STEP, .0, top)):
         q.add([p(a[0], r0, z), p(a[1], r0, z), p(a[1], r1, z), p(a[0], r1, z)], [tex(a[0], r0), tex(a[1], r0), tex(a[1], r1), tex(a[0], r1)], up)
-    y0, y1, _ = ROWS[4]; x = (k * 152) % 2048
-    f = lambda d, y: ((x + d * 152) / SIZE, 1 - y / SIZE)
+    y0, y1, _ = ROWS[4]; w = 4864 // n; x = (k * w) % 2048
+    f = lambda d, y: ((x + d * w) / SIZE, 1 - y / SIZE)
     q.add([p(a[0], STEP, ROOF_Z), p(a[1], STEP, ROOF_Z), p(a[1], STEP, top), p(a[0], STEP, top)], [f(0, y1), f(1, y1), f(1, y0), f(0, y0)], tone=.7)
     return q
 
@@ -466,18 +466,52 @@ def lights():
     return out
 
 
-def finished():
-    """The finished building as one list of quads."""
-    q = Quads()
+def courses(widest=20):
+    """The walls for far away: bricks side by side joined into longer pieces, none standing out."""
+    q = Quads(); run = []
+
+    def close():
+        if not run: return
+        a, z = run[0], run[-1]; tone = np.mean([b.tone for b in run], 0); f = lambda x, y: (x / SIZE, 1 - y / SIZE)
+        P = [(a.a0, a.h0), (z.a1, a.h0), (z.a1, a.h1), (a.a0, a.h1)]; x0, x1, y0, y1 = a.px[0], z.px[1], a.px[2], a.px[3]; out = .06 if a.footing else .012
+        co = [wall(a.part, t, h, out) for t, h in P]
+        q.add(co, [f(x0, y0), f(x1, y0), f(x1, y1), f(x0, y1)], [normal(a.part, t, h) for t, h in P], [np.clip(tone * weather(a.part, t, h, c), 0, 1) for (t, h), c in zip(P, co)]); run.clear()
     for b in bricks():
-        if not b.hidden: q.join(brick_quads(b))
+        if b.hidden: close(); continue
+        if run and (b.part, b.h0) == (run[-1].part, run[-1].h0) and abs(b.a0 - run[-1].a1) < .01 and abs(b.px[0] - run[-1].px[1]) < 1 and b.a1 - run[0].a0 < widest: run.append(b)
+        else: close(); run.append(b)
+    close(); return q
+
+
+def finished(level=0):
+    """The finished building as one list of quads; level 1 and 2 are for farther away."""
+    q = Quads()
+    if level == 2:
+        q.join(courses())
+        for name in ("dome-1", "dome1", "domeporch", "domeroof"):
+            profile = {"domeporch": DOME_PORCH, "domeroof": DOME_ROOF}.get(name, DOME); q.lathe(profile[1::3] + [profile[-1]] * (len(profile) % 3 != 2), HOME[name], name, 10)
+        for k in range(16): q.join(ring(k, 16, False)); q.join(roof(k, 16))
+        for name in ("door", "window-1", "window1"):
+            stones, fill = opening(name); q.join(fill)
+            for _, s in stones: q.co += s.co[:4]; q.no += s.no[:4]; q.uv += s.uv[:4]; q.tone += s.tone[:4]
+        for kind, d in details():
+            if kind == "slit": q.co += d.co[:4]; q.no += d.no[:4]; q.uv += d.uv[:4]; q.tone += d.tone[:4]
+            elif kind in ("chimney", "torch"): q.join(d)
+        return q
+    for b in bricks():
+        if b.hidden: continue
+        if level: b, keep = copy.copy(b), b; b.out = .07 if keep.footing else 0
+        d = brick_quads(b)
+        if level and not b.footing: d.co, d.no, d.uv, d.tone = d.co[:4], d.no[:4], d.uv[:4], d.tone[:4]
+        q.join(d)
     for name in ("dome-1", "dome1", "domeporch", "domeroof"): q.join(dome(name))
     for k in range(48): q.join(ring(k))
     for k in range(32): q.join(roof(k))
     for name in ("door", "window-1", "window1"):
         stones, fill = opening(name); q.join(fill)
         for _, s in stones: q.join(s)
-    for _, d in details(): q.join(d)
+    for kind, d in details():
+        if level == 0 or kind not in ("grass", "rock"): q.join(d)
     return q
 
 
