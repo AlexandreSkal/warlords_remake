@@ -2990,6 +2990,51 @@
           "sources": [
             "rig/body@v006"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:41:25.325Z",
+          "author": "claude",
+          "note": "From motion capture of a heavy man: shoulders swing 44 degrees (v001: 12), hips sway, feet roll; 24-frame loop, 0.77 m",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 607569,
+              "sha256": "5544d7bcf686a4d7085f647d91372c23bb01966ce58cbe588ceb1aa3e515e4e5"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 594029,
+              "sha256": "7f7b2541e78724fa0ced52f421ea27caabfdf30c2dba59bb5e411b84709c7cf9"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1962792,
+              "sha256": "f1da206f01a710415268a0bb3bc49f8fb4d15590f4111c2dfb7638f24c72dc6c"
+            },
+            {
+              "name": "A_DwarfInfantry_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205228,
+              "sha256": "fed02c10efb010eb7745dc3a64efba067c4217e2aade83aee5a0d96a12e0be1b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
         }
       ]
     },
@@ -3209,6 +3254,51 @@
               "store": "media",
               "size": 212140,
               "sha256": "e4d2b99a20f2c815ee062b7325b8eb3a99390d61e2172b01d5f8ae640f046b5b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:41:25.522Z",
+          "author": "claude",
+          "note": "New fall from a free animation: hit, sinks, falls on his back; axe and shield stay in his hands and end flat; 42 frames",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 500891,
+              "sha256": "dec6fef32f6a74fd98d7c3ff1f591aa92a770f444bf5f4f9f47b704ee206b7a1"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 820408,
+              "sha256": "1d2fb7e94c28a23fcbc3e6171b6da877a673bbe3468e098fcca756807b2499c0"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1968384,
+              "sha256": "e80f759712fa6486a0a4cae9300b7bcbec8c9cf2dcf5af2ef565f890f484ccdc"
+            },
+            {
+              "name": "A_DwarfInfantry_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 231948,
+              "sha256": "cb3ffd1db1a38ff5f82b8a9501b00e3e752c547918907098aa2982aecf439aff"
             }
           ],
           "tool": {

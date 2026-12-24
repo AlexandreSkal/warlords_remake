@@ -70,7 +70,7 @@ day/night, grid, elevation.
 ## Structure
 
 - `PROGRESS.md`: handoff log (read first).
-- `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools; `skeletons/humanoid.json` is the skeleton every humanoid unit shares (T168).
+- `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools; `skeletons/humanoid.json` is the skeleton every humanoid unit shares (T168); `mocap/` holds free motion capture for it, with licenses (T182).
 - `content/art/<race>/style.json`: the look of a race (body, colours, rules), shown on its Hub page; `art-cli.js style <race>` prints it with the approved units to attach (T159). `art/pipeline/styles/<race>.md`: runes, units and prompt, read before any concept prompt (T135). WBC2 reference sheets: `reverse-engineering/scripts/build_reference_sheets.py`.
 - `art/concepts/<race>/`: original modeling reference sheets named by unit ID; new units use `<race>/<unit-id>/vNNN/` (see `art/pipeline/`).
 - `art/concepts/dwarves/citadel/`: scale guide for buildings, seen by the game camera (T171), and the prompt of the Citadel options.
