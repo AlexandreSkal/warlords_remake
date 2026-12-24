@@ -44,6 +44,8 @@ public:
 
 	/** Orders for the selected units. */
 	void Order(const FWarOrder& Order, bool bQueue);
+	/** To some of them only. */
+	void Order(const TArray<UWarUnit*>& Units, const FWarOrder& Order, bool bQueue);
 	void Command(const FWarCommand& Command);
 	/** Why the last command was refused, for the HUD. */
 	DECLARE_MULTICAST_DELEGATE_OneParam(FOnRefused, const FString&);

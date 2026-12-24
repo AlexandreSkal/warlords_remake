@@ -79,7 +79,11 @@ void AWarPlayerController::EndMode()
 
 void AWarPlayerController::Order(const FWarOrder& Wanted, bool bQueue)
 {
-	const TArray<UWarUnit*> Units = SelectedUnits();
+	Order(SelectedUnits(), Wanted, bQueue);
+}
+
+void AWarPlayerController::Order(const TArray<UWarUnit*>& Units, const FWarOrder& Wanted, bool bQueue)
+{
 	if (!Units.IsEmpty())
 	{
 		ServerOrder(Units, Wanted, bQueue);
