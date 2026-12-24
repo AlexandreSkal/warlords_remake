@@ -18,11 +18,13 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 
 | Verb | Fields | Does |
 |---|---|---|
-| `place` | Units (builders), What, Place, Number (quarter turns) | pays, places a site and sends the builders |
-| `train` | Subject, What | queues a unit |
+| `place` | Units (builders), What, Place, Number (quarter turns) | sends the nearest builder; on arrival he pays, places the site and works in it |
+| `train` | Subject, What, Number (1: turn repeating on or off) | queues a unit |
 | `research` | Subject, What | queues a research |
 | `upgrade` | Subject | queues the next level |
-| `cancel` | Subject, Number (place in the queue) | takes it out, pays back |
+| `cancel` | Subject, Number (place in the queue; -1: all) | takes it out, pays back |
+| `repair` | Subject, Number (1: fast) | pays for the missing hits, which come back in time |
+| `leave` | Subject (a site) | puts the builder out; the site waits |
 | `rally` | Subject, Place | where new units go |
 | `raze` | Subject | destroys an own building or mine |
 
