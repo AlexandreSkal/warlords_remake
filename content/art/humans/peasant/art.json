@@ -5,5 +5,96 @@
   "unit": "peasant",
   "name": "Peasant",
   "unitId": "peasant",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:07:55.964Z",
+          "author": "claude",
+          "note": "Option A, Village Hand: closest to WBC2; bare ginger head, tan jerkin with wooden toggles over a blue tunic, ochre trousers, pick hammer",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1812049,
+              "sha256": "5b31ba99917c8acc502ec5e251abbbb7faae44f41c82621f874b0f691c9cb580"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2583815,
+              "sha256": "27fe8a5d83382f0fabecd95775fa1b31105d893c22bb02dcd57159aff9fdb671"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 reference sheet AHBX",
+              "dwarf-infantry character v006 front",
+              "dwarven-smith option-b v001 in-game"
+            ],
+            "prompt": "[Shortened for the record: file and retry instructions left out]\nREFERENCES\nImage 1: the old unit (portrait and small game frames). Gives only the ROLE and the outline: an unarmoured human worker. Do not copy its low quality, plastic muscles or bright green.\nImage 2: approved Dwarf Infantry of our game. Gives the ART STYLE: realism, worn materials, light, level of detail. Do not copy his body, clothes or colours of leather; he is another race.\nImage 3: approved game scene. Gives the CAMERA (pitched 38 degrees down), unit scale, ground, low sun and long shadows. Do not copy its brick building or its hooded workers.\n\nTHE RACE, HUMANS (new look): settled farmers of a poor kingdom. Taller and leaner than dwarves: 1.70 m, natural proportions, 7.5 heads tall, ordinary shoulders, long legs, sinewy arms of a man who works and eats little, never a bodybuilder. Trimmed or shaved face, tired, sunburnt, dirty. Materials are what a village makes: raw linen, hemp, wool, pale tan leather, ash wood, wicker, straw, very little iron. Colours: straw #C2A565, raw linen #B8AB90, ochre brown #8A6A3C, pale tan leather #8B6442, dark wool #3B3630. Team colour: worn medium blue #2F5FA8 on ONE large cloth easy to spot from above and behind; nothing else is blue. Lighter and warmer than the dark, iron dwarves.\nA grown-up, realistic war game, never cartoonish. Wear comes from mud, stains, patches and folds. NO crackle, NO vein pattern, NO mottled texture over cloth, leather or metal. Few big clear shapes. No text, no emblem, no armour, no shield, no sword.\n\nTHE UNIT: the PEASANT, the cheapest human: builds houses, works in mines, fights badly and only with his work tool. Must look poor, useful and not dangerous.\nTHIS OPTION:\n\"Village Hand\". Closest to the old unit. About 25, bare head with short messy ginger hair, light stubble. A sleeveless pale tan leather jerkin closed in front with three big wooden toggles, open at the throat. Under it one loose thick BLUE wool tunic: its wide sleeves cover shoulders and upper arms to the elbow and its broad skirt hangs from under the jerkin down to mid thigh, all around the body. Bare forearms. Wide belt with a sheathed knife. Loose ochre trousers with patched knees, tucked into soft ankle shoes. Tool: a mason's pick hammer with a stout ash handle as long as his forearm and hand, iron head flat on one side and a thick point on the other.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and tool in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, tool in the right hand. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera, unit scale, ground and light of image 3, no interface, no text, no health bars. A half-built human timber-frame farmhouse with pale wattle walls and a half-thatched roof, tidy timber scaffold, a small wooden crane, beams and straw in rows. SIX of these exact Peasants, well apart: two building on the house, one carrying a beam on his shoulder, one walking away seen from behind, two at the right edge defending themselves with their tools against two skeleton warriors with swords. ONE Dwarf Infantry (image 2, axe and tall curved shield) stands near a Peasant to compare size: the dwarf is clearly shorter (1.40 m against 1.70 m) and wider. Skeletons are as tall as the Peasants. No blood. The blue is easy to spot on every Peasant.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Faithful to the old unit and the lightest to model and animate. The jerkin covers most of the blue: from above only sleeves and hem show, the weakest team colour of the three; only two of the three toggles asked for"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Mão da Aldeia"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T12:07:56.047Z",
+          "author": "claude",
+          "note": "Option B, Man of the Fields: wide straw hat, raw linen smock, big blue shawl down the back, two-pronged pitchfork",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2092414,
+              "sha256": "b9e44861c09fe57ca700fad4c93c4fe43d8a41ce2926f6bc87adfc9c3ef06e3c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2674263,
+              "sha256": "76e2b96f954879fca8838333ad7cedb9ab16d9505ce80ea373d338db75158c70"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "WBC2 reference sheet AHBX",
+              "dwarf-infantry character v006 front",
+              "dwarven-smith option-b v001 in-game"
+            ],
+            "prompt": "[Shortened for the record: file and retry instructions left out]\nREFERENCES\nImage 1: the old unit (portrait and small game frames). Gives only the ROLE and the outline: an unarmoured human worker. Do not copy its low quality, plastic muscles or bright green.\nImage 2: approved Dwarf Infantry of our game. Gives the ART STYLE: realism, worn materials, light, level of detail. Do not copy his body, clothes or colours of leather; he is another race.\nImage 3: approved game scene. Gives the CAMERA (pitched 38 degrees down), unit scale, ground, low sun and long shadows. Do not copy its brick building or its hooded workers.\n\nTHE RACE, HUMANS (new look): settled farmers of a poor kingdom. Taller and leaner than dwarves: 1.70 m, natural proportions, 7.5 heads tall, ordinary shoulders, long legs, sinewy arms of a man who works and eats little, never a bodybuilder. Trimmed or shaved face, tired, sunburnt, dirty. Materials are what a village makes: raw linen, hemp, wool, pale tan leather, ash wood, wicker, straw, very little iron. Colours: straw #C2A565, raw linen #B8AB90, ochre brown #8A6A3C, pale tan leather #8B6442, dark wool #3B3630. Team colour: worn medium blue #2F5FA8 on ONE large cloth easy to spot from above and behind; nothing else is blue. Lighter and warmer than the dark, iron dwarves.\nA grown-up, realistic war game, never cartoonish. Wear comes from mud, stains, patches and folds. NO crackle, NO vein pattern, NO mottled texture over cloth, leather or metal. Few big clear shapes. No text, no emblem, no armour, no shield, no sword.\n\nTHE UNIT: the PEASANT, the cheapest human: builds houses, works in mines, fights badly and only with his work tool. Must look poor, useful and not dangerous.\nTHIS OPTION:\n\"Man of the Fields\". The farmer called away from the harvest. About 50, thin, grey stubble. A very wide, shallow, frayed STRAW HAT, a pale disc wider than his shoulders seen from above: his mark. A long loose raw linen smock to the knees with sleeves rolled above the elbow, tied with a hemp rope. Blue: one big thick wool shawl lying over both shoulders, crossed on the chest, its wide triangle hanging down the back to the waist, clearly larger than the hat so that it shows around and below it from above. Bare shins with straw and rag wraps, wooden clogs. Tool: a two-pronged pitchfork as tall as he is, thick ash pole, thick iron prongs, held upright in the right hand.\n\nPICTURE 1, sheet.png: landscape, very wide, three full-body views of the same man side by side, same scale, not touching, whole figure and tool in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart, arms a little away from the body, tool in the right hand. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape 16:9 in-game view of a real-time strategy game with the camera, unit scale, ground and light of image 3, no interface, no text, no health bars. A half-built human timber-frame farmhouse with pale wattle walls and a half-thatched roof, tidy timber scaffold, a small wooden crane, beams and straw in rows. SIX of these exact Peasants, well apart: two building on the house, one carrying a beam on his shoulder, one walking away seen from behind, two at the right edge defending themselves with their tools against two skeleton warriors with swords. ONE Dwarf Infantry (image 2, axe and tall curved shield) stands near a Peasant to compare size: the dwarf is clearly shorter (1.40 m against 1.70 m) and wider. Skeletons are as tall as the Peasants. No blood. The blue is easy to spot on every Peasant.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Easiest to tell apart: pale hat disc and a clean blue triangle from behind; the fork fits his piercing damage. The hat hides the face, the clogs are too big, the fork prongs are thin, and the long fork has to go away while he builds"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Homem do Campo"
+    }
+  }
 }
