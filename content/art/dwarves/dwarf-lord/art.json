@@ -357,8 +357,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -418,8 +418,8 @@
       ]
     },
     "views/helmet": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -481,7 +481,15 @@
     "views/poleaxe": {
       "approved": null,
       "status": "review",
-      "requests": [],
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T04:07:12.321Z",
+          "note": "Faca a lamina do Machado um pouco maior e faca com que Tenga uma lamina dupla os dois lados com essa lamina maior",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -535,6 +543,56 @@
             "concept/poleaxe@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T04:08:53.735Z",
+          "author": "claude",
+          "note": "Double blade, 22 percent larger, the same on both sides; no spike",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 561398,
+              "sha256": "79fe3548c223ad174a93394ee07a2efb4de18b2268875b9b3ec0936d7f87cafe"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263534,
+              "sha256": "2c75953163cf7fb008e8b03e66d20b8ac0f6a841dde659727657bd4880ae45ad"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 560516,
+              "sha256": "711eb711247459cf792df09f68d6452b95768008fdd36b4b7bb152dc15ff75c9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263386,
+              "sha256": "eb6dc0b9abef76e0c788bdd6e9d92a38211b5badd4e0ad89bc461772d329368c"
+            }
+          ],
+          "tool": {
+            "provider": "script",
+            "script": "art/models/dwarves/dwarf-lord/poleaxe_views.py",
+            "settings": "blade of v001 enlarged 1.22 times and mirrored in place of the spike; haft, socket and butt unchanged"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Blade heights match in the four views; the rest of the weapon is as in v001"
+          },
+          "sources": [
+            "concept/poleaxe@v001"
+          ],
+          "code": "VA02"
         }
       ]
     }
@@ -547,6 +605,11 @@
     },
     "concept": {
       "done": "2026-12-24T03:46:28.604Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "gear": {
+      "done": "2026-12-24T04:07:29.174Z",
       "by": "owner",
       "concept": "v002"
     }
