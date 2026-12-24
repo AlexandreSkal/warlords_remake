@@ -1,5 +1,7 @@
 """Key the clips of the Dwarf Infantry after the WBC2 unit ADIX (T179).
 
+Walk and Death take body and legs from motion capture instead (T182).
+
 blender -b -P make_clips.py -- <dwarf-infantry-t1.blend from light/> <out dir>
 Each clip is a table of key poses, numbered like the frames of the WBC2 sheet
 it copies. Everything between is interpolated; the legs are solved with IK.
@@ -42,32 +44,32 @@ def heel(forward, left, pitch):
     a = math.radians(pitch); return forward + .117 - (.117 * math.cos(a) - .067 * math.sin(a)), left, ANKLE - .067 + .117 * math.sin(a) + .067 * math.cos(a), pitch
 
 
-STRIDE, LOOP = .80, 20
+class Mocap:
+    """Captured motion (art/pipeline/tools/mocap.py) on this body: turns as they are, travel scaled by the leg."""
+    def __init__(self, *files, mix=0, frames=None, reach=1, sway=1, lift=1):
+        self.d = [json.load(open(os.path.join(HERE, '../../../../pipeline/mocap', f + '.json'))) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift
+        self.loop, self.n = d['loop'], len(d['turns']); self.frames = frames or self.n; self.stride = d.get('stride', 0) * LEG * reach
+
+    def __call__(self, f):
+        """Turns by bone name, and travel (metres) of pelvis, foot_l and foot_r at frame f of the clip."""
+        x = (f - 1) / self.frames * self.n; i = int(x); w = x - i; i, j = (i % self.n, (i + 1) % self.n) if self.loop else (min(i, self.n - 1), min(i + 1, self.n - 1)); turns, move = {}, {}
+        for k, b in enumerate(self.d[0]['bones']):
+            q = [Quaternion(d['turns'][i][k * 4:k * 4 + 4]).slerp(Quaternion(d['turns'][j][k * 4:k * 4 + 4]), w) for d in self.d]
+            turns[b] = q[0].slerp(q[1], self.mix) if len(q) > 1 and not b.startswith(('pelvis', 'thigh', 'calf', 'foot', 'ball')) else q[0]
+        for k in ('pelvis', 'foot_l', 'foot_r'):
+            v = Vector(self.d[0][k][i]).lerp(Vector(self.d[0][k][j]), w) * LEG; v.y *= self.reach; v.x *= self.sway if k == 'pelvis' else 1; v.z *= 1 if k == 'pelvis' else self.lift; move[k] = v
+        return turns, move
 
 
-def walk():
-    """Sheet w: 16 frames are one stride. Right foot lands in frame 3 with the shield forward, left foot in 11 with the axe forward."""
-    foot = [(-1.5, .215, .150, -10), (0, .240, .118, -13), (1, .190, ANKLE, 0), (3.5, .065, ANKLE, 0), (6, -.06, ANKLE, 0), (7, *heel(-.11, 0, 7)[::2], 7), (8, *heel(-.16, 0, 17)[::2], 17), (9, *heel(-.21, 0, 29)[::2], 29),
-            (10, *heel(-.26, 0, 42)[::2], 42), (11.4, -.20, .245, 50), (12.8, -.02, .205, 26), (14.5, .215, .150, -10), (16, .240, .118, -13)]
-    c = list(zip(*foot))
-    def leg(t):
-        t = (t + 1.5) % 16 - 1.5; return [curve(c[0], c[i], t) for i in (1, 2, 3)]
-    mix = lambda a, b, k: tuple(x + (y - x) * (k + 1) / 2 for x, y in zip(a, b)); keys = {}
-    for i in range(LOOP):
-        t = 16 * i / LOOP; k = math.cos(2 * math.pi * (t - 3) / 16)               # +1: right foot in front, -1: left foot in front
-        k2 = math.cos(2 * math.pi * (t - 4) / 8); lean = math.sin(2 * math.pi * (t - 3) / 16)   # lowest just after a foot lands; lean over the standing foot
-        fr, ur, pr = leg(t - 3); fl, ul, pl = leg(t - 11); late = math.cos(2 * math.pi * (t - 3.8) / 16)
-        keys[1 + i] = dict(pelvis=(.01, -.018 * lean, -.040 - .014 * k2), hips=(7 * k, 3, 2.5 * lean), chest=(-13 * k, 6, -3 * lean), head=(0, 3),
-                           foot_r=(fr, -.150, ur, pr), foot_l=(fl, .150, ul, pl),
-                           lu=mix((-.22, .55, -.80), (.38, .48, -.79), late), lf=mix((.84, -.50, .06), (.92, -.36, .12), late), lt=mix((.02, .04, 1), (.12, 0, 1), late),
-                           ru=mix((.30, -.42, -.86), (-.42, -.44, -.80), late), rf=mix((.74, -.12, -.66), (.22, -.36, -.91), late),
-                           rw=mix((.70, -.12, -.70), (-.06, -.36, -.93), late), rh=mix((.68, .22, .70), (.90, -.30, -.05), late))
-    keys[LOOP + 1] = keys[1]; return keys
+LEG = .532                                                                       # hip to ankle of this body, straight
+WALK = Mocap('heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.5, lift=1.7)
+FALL = Mocap('fall-back')
 
 
 GUARD = dict(foot_l=(.225, .165, ANKLE, 0))
 CLIPS = {
-    'Walk': dict(loop=True, source='w', keys=walk(), wbc2=[1 + round(i * LOOP / 16) for i in range(16)]),
+    # A strong, heavy man's walk with swinging shoulders, captured. The shield arm keeps its guard and turns with the chest.
+    'Walk': dict(loop=True, source='w', mocap=WALK, arms='r', keys={k: dict(lu=(.10, .56, -.82), lf=(.88, -.44, .08), lt=(.08, .02, 1)) for k in (1, WALK.frames + 1)}, wbc2=[1 + round(i * WALK.frames / 16) for i in range(16)]),
     # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='stand', wbc2=[1], keys={
         1: {}, 29: dict(pelvis=(0, .005, -.018), chest=(0, 9, 0), head=(0, 1), lu=(.17, .55, -.82), lf=(.90, -.42, .07), ru=(-.03, -.54, -.84), rf=(.62, -.36, -.69), rw=(.62, -.36, -.69)), 57: {}}),
@@ -98,19 +100,15 @@ CLIPS = {
         9.5: dict(chest=(5, 9, 0), head=(8, 8), lu=(.13, .58, -.80), lf=(.64, -.76, .07), ru=(.36, -.66, -.66), rf=(.86, -.18, -.30), rw=(.86, -.18, -.30), rh=(.34, .10, .93)),
         12: dict(chest=(4, 8, 0), head=(4, 4), lu=(.16, .55, -.82), lf=(.78, -.61, .08), ru=(.12, -.54, -.83), rf=(.68, -.32, -.66), rw=(.68, -.32, -.66), rh=(.74, -.06, .66)),
         15: {}}),
-    # Sheet d: arched back with the shield arm thrown up, down on the knees, then on his face. There the gear flies off; ours is one mesh and stays in his hands.
-    'Death': dict(loop=False, source='d', step=1.8, settle=9.6, keys={
-        0: {},
-        1: dict(pelvis=(-.02, 0, -.025), hips=(0, -5, 0), chest=(-6, -6, 0), head=(0, -12), lu=(.55, .55, -.55), lf=(.88, -.10, .45), lt=(-.45, .10, .88), ru=(.10, -.68, -.72), rf=(.74, -.20, -.60), rw=(.74, -.20, -.60), rh=(.60, .15, .75)),
-        2.2: dict(pelvis=(-.045, 0, -.035), hips=(-3, -9, 0), chest=(-10, -13, 0), head=(0, -24), foot_l=heel(.02, .175, 8), lu=(.62, .55, .20), lf=(.66, .10, .74), lt=(-.74, .15, .66), ru=(.22, -.84, -.50), rf=(.84, .05, -.45), rw=(.84, .02, -.45), rh=(.40, .25, .85)),
-        4: dict(pelvis=(-.055, .0, -.075), hips=(-5, -10, 0), chest=(-12, -16, 0), head=(0, -28), foot_l=heel(-.01, .170, 22), foot_r=heel(-.06, -.170, 24), lu=(.42, .52, .74), lf=(.30, .25, .92), lt=(-.90, .20, .32), ru=(.26, -.86, -.42), rf=(.86, .10, -.38), rw=(.86, .05, -.38), rh=(.32, .22, .88)),
-        6: dict(pelvis=(-.02, .0, -.205), hips=(-4, -5, 0), chest=(-10, -14, 0), head=(0, -24), foot_l=(-.17, .165, .185, 68), foot_r=(-.19, -.165, .185, 70), lu=(.40, .52, .75), lf=(.26, .25, .93), lt=(-.92, .20, .28), ru=(.24, -.86, -.44), rf=(.86, .10, -.40), rw=(.86, .05, -.40), rh=(.34, .15, .88)),
-        7.2: dict(pelvis=(.03, .0, -.275), hips=(-2, 0, 0), chest=(-6, -8, 0), head=(0, -12), foot_l=(-.23, .16, .170, 80), foot_r=(-.24, -.16, .170, 80), lu=(.55, .52, .65), lf=(.48, .22, .85), lt=(-.80, .30, .50), ru=(.32, -.84, -.42), rf=(.88, .05, -.42), rw=(.88, .02, -.42), rh=(.36, -.30, .85)),
-        8.4: dict(pelvis=(.09, .0, -.300), hips=(0, 30, 0), chest=(0, 14, 0), head=(0, 24), foot_l=(-.28, .16, .165, 94), foot_r=(-.29, -.16, .165, 94), lu=(.70, .62, .20), lf=(.80, .45, .20), lt=(-.30, .85, .40), ru=(.42, -.82, -.35), rf=(.86, -.02, -.48), rw=(.86, -.02, -.48), rh=(.38, -.80, .46)),
-        9.4: dict(pelvis=(.14, .0, -.385), hips=(0, 66, 0), chest=(0, 12, 0), head=(0, 54), foot_l=(-.34, .16, .165, 114), foot_r=(-.35, -.16, .165, 114), lu=(.62, .76, -.10), lf=(.72, .68, -.08), lt=(-.66, .72, .10), ru=(.40, -.88, -.22), rf=(.96, -.08, -.22), rw=(.96, -.08, -.22), rh=(.08, -.98, .12)),
-        10.4: dict(pelvis=(.17, .0, -.440), hips=(0, 92, 0), chest=(0, 3, 0), head=(-14, 74), foot_l=(-.38, .16, .125, 138), foot_r=(-.39, -.16, .125, 138), lu=(.56, .73, -.40), lf=(.68, .73, -.10), lt=(-.75, .66, 0), ru=(.32, -.73, -.62), rf=(.86, -.12, -.60), rw=(.98, -.12, -.14), rh=(-.12, -.99, 0)),
-        12: dict(pelvis=(.17, .0, -.440), hips=(0, 101, 0), chest=(0, 1, 0), head=(-20, 80), foot_l=(-.40, .18, .095, 142), foot_r=(-.40, -.17, .095, 142), lu=(.56, .73, -.40), lf=(.68, .73, -.10), lt=(-.75, .66, 0), ru=(.32, -.73, -.62), rf=(.86, -.12, -.60), rw=(.98, -.12, -.14), rh=(-.12, -.99, 0)),
-        15: dict(pelvis=(.17, .0, -.440), hips=(0, 101, 0), chest=(0, 1, 0), head=(-20, 80), foot_l=(-.40, .20, .095, 142), foot_r=(-.40, -.18, .095, 142), lu=(.56, .73, -.40), lf=(.68, .73, -.10), lt=(-.75, .66, 0), ru=(.32, -.73, -.62), rf=(.86, -.12, -.60), rw=(.98, -.12, -.14), rh=(-.12, -.99, 0))}),
+    # Not the WBC2 fall, where the gear flies off: hit, sinks, sits down and falls on his back, captured. The arms are keyed so that axe and shield stay in his hands and end flat on the ground.
+    'Death': dict(loop=False, source='d', settle=25, mocap=FALL, ease=7, wbc2=[1 + round(i * 41 / 15) for i in range(16)], keys={
+        1: {},
+        5: dict(lu=(.30, .62, -.72), lf=(.72, -.10, .68), lt=(-.55, .15, .80), ru=(.10, -.68, -.72), rf=(.74, -.30, -.60), rh=(.60, .10, .75)),
+        12: dict(lu=(.20, .72, -.66), lf=(.80, .30, .10), lt=(-.10, .10, 1), ru=(-.05, -.66, -.75), rf=(.42, -.50, -.76), rh=(.86, -.20, .30)),
+        19: dict(lu=(.62, .70, .10), lf=(.62, .52, .58), lt=(-.62, .10, .76), ru=(.45, -.86, .05), rf=(.55, -.62, .55), rh=(-.20, -.50, .84)),
+        24: dict(lu=(.15, .95, .25), lf=(.05, .85, .52), lt=(-.95, .02, .20), ru=(.0, -.95, .28), rf=(-.10, -.85, .50), rh=(-.80, -.30, .50)),
+        28: dict(lu=(-.22, .94, -.26), lf=(-.26, .96, -.10), lt=(-.96, -.26, 0), ru=(-.32, -.88, -.36), rf=(-.48, -.84, -.24), rh=(-.84, .50, -.10)),
+        42: dict(lu=(-.22, .94, -.26), lf=(-.26, .96, -.10), lt=(-.96, -.26, 0), ru=(-.32, -.88, -.36), rf=(-.48, -.84, -.24), rh=(-.84, .50, -.10))}),
 }
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
 
@@ -130,6 +128,9 @@ def arm_turns(k):
     return {'upperarm_l': aim(k['lu'], lt, L), 'lowerarm_l': aim(k['lf'], lt, L), 'upperarm_r': aim(k['ru'], rh, R), 'lowerarm_r': aim(k['rf'], rh, R), 'hand_r': aim(k['rw'], rh, R)}
 
 
+MIDDLE = ('pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head')
+
+
 def main():
     src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=src); rig = bpy.data.objects['Armature']; mesh = next(o for o in bpy.data.objects if o.type == 'MESH'); sc = bpy.context.scene; sc.render.fps = FPS
@@ -139,6 +140,7 @@ def main():
     len_ = lambda a, b: (H[b] - H[a]).length
     names = {g.index: g.name for g in mesh.vertex_groups}; part = np.array([d.value for d in mesh.data.attributes['part'].data])
     trunk = np.array([part[v.index] == 0 and sum(g.weight for g in v.groups if names[g.group].startswith(('clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball'))) < .4 for v in mesh.data.vertices])
+    sole = {s: np.array([any(names[g.group] in ('foot' + s, 'ball' + s) and g.weight > .5 for g in v.groups) for v in mesh.data.vertices]) for s in ('_l', '_r')}
     acts, info = {}, {}
     for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
     for name, clip in CLIPS.items():
@@ -153,22 +155,36 @@ def main():
                 if arms[a][n].dot(arms[b][n]) < 0: arms[b][n].negate()
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act; acts[name] = act; prev = {}; lifts = {}
 
+        source, soles = clip.get('mocap'), {}
+
         def solve(f, lift=0):
+            m, move = source(f) if source else ({}, {}); have = 0 if not m else min((f - 1) / clip['ease'], 1) if 'ease' in clip else 1; have = have * have * (3 - 2 * have)
+            to = lambda b, r: r.to_quaternion().slerp(m[b], have).to_matrix() if m else r
             g = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in ('pelvis', 'hips', 'chest', 'head', 'foot_l', 'foot_r')}
             R, P = {'root': Matrix.Identity(3)}, {}
-            R['pelvis'] = turn(*g['hips']); P['pelvis'] = H['pelvis'] + W(*g['pelvis']) + Vector((0, 0, lift))
+            R['pelvis'] = turn(*g['hips']); P['pelvis'] = H['pelvis'] + W(*g['pelvis']).lerp(move.get('pelvis', Vector()), have) + Vector((0, 0, lift))
             for i, b in enumerate(('spine_01', 'spine_02', 'spine_03')): R[b] = turn(*(h + c * (i + 1) / 3 for h, c in zip(g['hips'], g['chest'])))
+            for b in MIDDLE[:4]: R[b] = to(b, R[b])
             put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))
             for b in ('spine_01', 'spine_02', 'spine_03'): put(b)
             R['head'] = turn(*g['head']); R['neck_01'] = R['spine_03'].to_quaternion().slerp(R['head'].to_quaternion(), .5).to_matrix()
+            for b in MIDDLE[4:]: R[b] = to(b, R[b])
             for n in arms[xs[0]]: R[n] = Quaternion([curve(xs, [arms[x][n][i] for x in xs], f) for i in range(4)]).normalized().to_matrix()
+            if 'arms' in clip:                                                   # the axe arm swings as captured, the shield arm rides on the chest
+                y = R['spine_03'] @ W(1, 0, 0); ride = Matrix.Rotation(.85 * math.atan2(y.x, -y.y), 3, 'Z')
+                for n in ('upperarm_l', 'lowerarm_l'): R[n] = ride @ R[n]
+                out, aside = Matrix.Rotation(math.radians(16), 3, 'Y'), Matrix.Rotation(math.radians(-30), 3, 'Z')          # clear of the wide coat
+                R['upperarm_r'] = out @ m['upperarm_r'].to_matrix(); R['lowerarm_r'] = aside @ out @ m['lowerarm_r'].to_matrix(); R['hand_r'] = aside @ out @ m['lowerarm_r'].slerp(m['hand_r'], .4).to_matrix()
             R['hand_l'] = R['lowerarm_l']
             for s, o in (('_l', 1), ('_r', -1)):
                 up = (R['upperarm' + s] @ W(0, o, 0)).z                          # the shoulder follows a raised arm
                 R['clavicle' + s] = R['spine_03'] @ Matrix.Rotation(math.radians(-o * (24 * max(up + .1, 0) - 8 * max(-up - .5, 0))), 3, 'Y')
+                if m: R['clavicle' + s] = to('clavicle' + s, R['clavicle' + s])
                 put('thigh' + s); fa, fl, fu, fp = g['foot' + s]; a, e = P['thigh' + s], W(fa, fl, fu); w = math.radians(FOOT_OUT * o)
                 pole = Matrix.Rotation(math.radians(g['hips'][0] * .5), 3, 'Z') @ W(math.cos(w), math.sin(w), 0)
                 pole = pole.lerp(W(.25, .1 * o, -1), min(max((fp - 85) / 25, 0), 1))  # knees point down once he kneels
+                if m:
+                    e = e.lerp(H['foot' + s] + move['foot' + s], have) + Vector((0, 0, soles.get((f, s), 0) * have)); knee = m['thigh' + s] @ W(1, 0, 0); pole = pole.lerp(knee, have)
                 la, lb = len_('thigh' + s, 'calf' + s), len_('calf' + s, 'foot' + s); v = e - a; n = min(v.length, (la + lb) * .9985); v.normalize(); q = (pole - v * pole.dot(v)).normalized()
                 c = (la * la + n * n - lb * lb) / (2 * la * n); k = a + v * la * c + q * la * math.sqrt(max(1 - c * c, 0)); e = a + v * n; hinge = q.cross(v)
                 for b, ch, d in (('thigh', 'calf', k - a), ('calf', 'foot', e - k)):
@@ -177,6 +193,7 @@ def main():
                 R['foot' + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(fp), 3, 'X')
                 bend = max(min(fp, 60), 0) * min(max((132 - fp) / 34, 0), 1) * min(max((.27 - fu) / .04, 0), 1)     # toes stay flat while the heel is up
                 R['ball' + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(fp - bend), 3, 'X')
+                for b in ('foot' + s, 'ball' + s): R[b] = to(b, R[b])
             for b in BONES:
                 n, pa = b['name'], b['parent']; p = rig.pose.bones[n]
                 q = (rest[n].inverted() @ (R[pa].inverted() if pa else Matrix.Identity(3)) @ R[n] @ rest[n]).to_quaternion()
@@ -184,17 +201,35 @@ def main():
                 prev[n] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f)
             p = rig.pose.bones['pelvis']; p.location = rest['pelvis'].inverted() @ (P['pelvis'] - H['pelvis']); p.keyframe_insert('location', frame=f)
 
+        def body():
+            m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co.reshape(-1, 3)
+
+        if source:                                                               # soles on the ground: down when that foot carries him, never below
+            low, feet, planted = {}, {}, set()
+            for f in range(1, last + 1):
+                solve(f); bpy.context.scene.frame_set(f); co = body()
+                for s in ('_l', '_r'): feet[f, s] = co[sole[s]]; low[f, s] = co[sole[s], 2].min()
+            for (f, s), z in low.items():
+                i, j = (f, f + 1) if f < last else (1, 2); v = feet[f, s][:, 2].argmin(); step = feet[j, s][v, 1] - feet[i, s][v, 1]          # of the point that touches
+                down = clip['loop'] and abs(step - source.stride / (last - 1)) < .35 * source.stride / (last - 1)
+                if down: planted.add((f, s))
+                soles[f, s] = -z if down else max((.008 if clip['loop'] else 0) - z, 0)
+            if clip['loop']:
+                for s in ('_l', '_r'):
+                    v = [soles[f, s] for f in range(1, last)]
+                    for i in range(last - 1): soles[i + 1, s] = v[i] if (i + 1, s) in planted else max(v[i] if v[i] > 0 else -low[i + 1, s], .25 * v[i - 1] + .5 * v[i] + .25 * v[(i + 1) % (last - 1)])
+                    soles[last, s] = soles[1, s]
         for f in range(1, last + 1):
             solve(f)
             if 'settle' not in clip: continue
             for _ in range(2):                                                   # he comes to rest on the ground, never in it
-                w = min(max((f - at(clip['settle']) + 3) / 3, 0), 1); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
-                co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); low = co[2::3][trunk].min()
+                w = min(max((f - at(clip['settle']) + 3) / 3, 0), 1); low = body()[trunk, 2].min()
                 if w or low < -.012: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1); solve(f, lifts[f])
         n = {'w': 16, 'f': 17, 'd': 16, 'a': 16, 'stand': 1}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=clip.get('wbc2') or [min(last, round(at(k))) for k in range(n)])
+        if source: info[name]['motion'] = [d['credit'] for d in source.d]
         if 'hit' in clip: info[name]['events'] = {'hit': round(at(clip['hit']))}
-        if name == 'Walk': info[name]['strideMetres'] = STRIDE
+        if name == 'Walk': info[name]['strideMetres'] = round(source.stride, 3)
     rig.animation_data.action = acts['Idle']; sc.frame_start, sc.frame_end = 1, info['Idle']['frames'][1] - 1; sc.frame_set(1)
     json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'dwarf-infantry-clips.blend'), compress=True); print('CLIPS', {k: v['frames'][1] for k, v in info.items()})

@@ -1,0 +1,122 @@
+"""Turn free motion capture into small source files for the shared skeleton (T182).
+
+python3 mocap.py bvh <file.bvh> <first> <last> <out.json> "<credit>"      one averaged walk cycle (100STYLE files)
+blender -b -P mocap.py -- glb <file.glb> <action> <out.json> "<credit>"   one clip as it is (Quaternius files)
+
+Output, one row per frame: `turns` = world turn of every bone from its T-pose
+(quaternion wxyz), which fits any unit of humanoid.json because they all rest in
+the same T-pose; `pelvis`, `foot_l`, `foot_r` = travel from the T-pose in leg
+lengths (hip to ankle). Space of the skeleton: facing -Y, +Z up. A walk is in
+place: the mean speed is taken out and given as `stride` per cycle.
+"""
+import json, sys
+import numpy as np
+
+SIDES = (('l', 'Left', 'L'), ('r', 'Right', 'R'))
+BVH = {'pelvis': 'Hips', 'spine_01': 'Chest', 'spine_02': 'Chest3', 'spine_03': 'Chest4', 'neck_01': 'Neck', 'head': 'Head'}
+GLB = {'pelvis': 'DEF-hips', 'spine_01': 'DEF-spine.001', 'spine_02': 'DEF-spine.002', 'spine_03': 'DEF-spine.003', 'neck_01': 'DEF-neck', 'head': 'DEF-head'}
+for s, a, b in SIDES:
+    BVH.update({f'clavicle_{s}': a + 'Collar', f'upperarm_{s}': a + 'Shoulder', f'lowerarm_{s}': a + 'Elbow', f'hand_{s}': a + 'Wrist', f'thigh_{s}': a + 'Hip', f'calf_{s}': a + 'Knee', f'foot_{s}': a + 'Ankle', f'ball_{s}': a + 'Toe'})
+    GLB.update({f'clavicle_{s}': f'DEF-shoulder.{b}', f'upperarm_{s}': f'DEF-upper_arm.{b}', f'lowerarm_{s}': f'DEF-forearm.{b}', f'hand_{s}': f'DEF-hand.{b}', f'thigh_{s}': f'DEF-thigh.{b}', f'calf_{s}': f'DEF-shin.{b}', f'foot_{s}': f'DEF-foot.{b}', f'ball_{s}': f'DEF-toe.{b}'})
+YUP = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)                         # Y up facing +Z to Z up facing -Y
+
+
+def about(axis, degrees):
+    a = np.radians(degrees); c, s, o, i = np.cos(a), np.sin(a), np.ones_like(a), np.zeros_like(a)
+    return np.moveaxis(np.array({'X': [[o, i, i], [i, c, -s], [i, s, c]], 'Y': [[c, i, s], [i, o, i], [-s, i, c]], 'Z': [[c, -s, i], [s, c, i], [i, i, o]]}[axis]), -1, 0)
+
+
+def quat(m):
+    """Rotation matrices (..., 3, 3) to quaternions wxyz."""
+    t = np.stack([1 + m[..., 0, 0] + m[..., 1, 1] + m[..., 2, 2], 1 + m[..., 0, 0] - m[..., 1, 1] - m[..., 2, 2], 1 - m[..., 0, 0] + m[..., 1, 1] - m[..., 2, 2], 1 - m[..., 0, 0] - m[..., 1, 1] + m[..., 2, 2]], -1)
+    a, b, c = m[..., 2, 1] - m[..., 1, 2], m[..., 0, 2] - m[..., 2, 0], m[..., 1, 0] - m[..., 0, 1]
+    d, e, f = m[..., 0, 1] + m[..., 1, 0], m[..., 0, 2] + m[..., 2, 0], m[..., 1, 2] + m[..., 2, 1]
+    rows = np.stack([np.stack([t[..., 0], a, b, c], -1), np.stack([a, t[..., 1], d, e], -1), np.stack([b, d, t[..., 2], f], -1), np.stack([c, e, f, t[..., 3]], -1)], -2)
+    q = np.take_along_axis(rows, t.argmax(-1)[..., None, None].repeat(4, -1), -2)[..., 0, :]; return q / np.linalg.norm(q, axis=-1, keepdims=True)
+
+
+def smooth(q):
+    """Same turns, no sign jumps from frame to frame (axis 0)."""
+    q = q.copy()
+    for i in range(1, len(q)): q[i] *= np.where((q[i] * q[i - 1]).sum(-1, keepdims=True) < 0, -1, 1)
+    return q
+
+
+def read_bvh(path, first, last):
+    names, parent, offset, channels, stack, end = [], [], [], [], [], False
+    with open(path) as f:
+        for line in f:
+            t = line.split()
+            if not t: continue
+            if t[0] in ('ROOT', 'JOINT'): names.append(t[1]); parent.append(stack[-1] if stack else -1); offset.append(None); channels.append([])
+            elif t[0] == 'End': end = True
+            elif t[0] == '{': stack.append(-2 if end else len(names) - 1)
+            elif t[0] == '}': stack.pop(); end = False
+            elif t[0] == 'OFFSET' and not end: offset[-1] = [float(x) for x in t[1:]]
+            elif t[0] == 'CHANNELS': channels[-1] = t[2:]
+            elif t[0] == 'Frame': dt = float(t[2]); break
+        data = np.array([[float(x) for x in l.split()] for i, l in enumerate(f) if first <= i < last])
+    R, P, k = {}, {}, 0
+    for n, p, o, ch in zip(names, parent, offset, channels):
+        turn, move = np.tile(np.eye(3), (len(data), 1, 1)), np.tile(o, (len(data), 1))
+        for c in ch:
+            if c.endswith('position'): move[:, 'XYZ'.index(c[0])] = data[:, k]
+            else: turn = turn @ about(c[0], data[:, k])
+            k += 1
+        R[n], P[n] = (turn, move) if p < 0 else (R[names[p]] @ turn, P[names[p]] + np.einsum('nij,j->ni', R[names[p]], o))
+    rest = {}
+    for n, p, o in zip(names, parent, offset): rest[n] = np.array(o) + (rest[names[p]] if p >= 0 else 0)
+    return {n: YUP @ r @ YUP.T for n, r in R.items()}, {n: p @ YUP.T for n, p in P.items()}, {n: YUP @ r for n, r in rest.items()}, dt
+
+
+def close(v):
+    """steps + 1 samples to a loop of `steps`: the difference between end and start is spread over the cycle."""
+    k = np.linspace(-.5, .5, len(v)).reshape(-1, *[1] * (v.ndim - 1)); return (v - k * (v[-1] - v[0]))[:-1]
+
+
+def walk_cycle(path, first, last, steps=48):
+    R, P, rest, dt = read_bvh(path, first, last); hips = R['Hips']
+    leg = np.linalg.norm(rest['LeftHip'] - rest['LeftKnee']) + np.linalg.norm(rest['LeftKnee'] - rest['LeftAnkle'])
+    yaw = np.unwrap(np.arctan2(-hips[:, 0, 1], hips[:, 1, 1])); ahead = np.stack([np.sin(yaw), -np.cos(yaw)], 1)
+    gap = ((P['LeftAnkle'] - P['RightAnkle'])[:, :2] * ahead).sum(1); start = np.where((gap[:-1] < 0) & (gap[1:] >= 0))[0]        # the left foot passes the right one
+    turns, moves, stride, time = [], [], [], []; floor = np.percentile(np.minimum(P['LeftAnkle'][:, 2], P['RightAnkle'][:, 2]), 5)
+    middle = np.median(np.diff(start))
+    for a, b in zip(start, start[1:]):
+        if abs(b - a - middle) > .06 * middle or abs(yaw[b] - yaw[a]) > .15: continue
+        x = np.linspace(a, b, steps + 1); i = np.minimum(x.astype(int), len(yaw) - 2); w = x - i; mix = lambda v: v[i] + (v[i + 1] - v[i]) * w.reshape(-1, *[1] * (v.ndim - 1))
+        go = P['Hips'][b, :2] - P['Hips'][a, :2]; face = np.arctan2(go[0], -go[1]); back = about('Z', np.array([-np.degrees(face)]))[0]       # walk towards -Y
+        if abs(((yaw[a:b].mean() - face) + np.pi) % (2 * np.pi) - np.pi) > .35: continue
+        home = P['Hips'][a:b].mean(0); drift = np.outer((x - (a + b) / 2) / (b - a), [*go, 0])
+        turns.append(np.stack([quat(back @ R[BVH[n]][np.round(x).astype(int)]) for n in BVH], 1))
+        flat = np.array([home[0], home[1], 0]); row = [(mix(P[j]) - flat - drift) @ back.T for j in ('Hips', 'LeftAnkle', 'RightAnkle')]
+        row[0][:, 2] -= floor + rest['Hips'][2] - rest['LeftAnkle'][2]; row[1][:, 2] -= floor; row[2][:, 2] -= floor; row[1][:, 0] -= rest['LeftAnkle'][0]; row[2][:, 0] -= rest['RightAnkle'][0]
+        moves.append(np.stack(row, 1) / leg); stride.append(np.linalg.norm(go) / leg); time.append((b - a) * dt)
+    ref = smooth(turns[0]); q = close(sum(t * np.where((t * ref).sum(-1, keepdims=True) < 0, -1, 1) for t in turns)); q /= np.linalg.norm(q, axis=-1, keepdims=True); m = close(np.mean(moves, 0))
+    print(f'{len(turns)} cycles, {np.mean(time):.2f} s, stride {np.mean(stride):.2f} legs')
+    return dict(loop=True, seconds=round(float(np.mean(time)), 3), stride=round(float(np.mean(stride)), 4), cycles=len(turns)), q, m
+
+
+def glb_clip(path, action):
+    import bpy
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=path); rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); sc = bpy.context.scene
+    act = bpy.data.actions[action]; rig.animation_data_create(); rig.animation_data.action = act
+    if act.slots: rig.animation_data.action_slot = act.slots[0]
+    unit = lambda m: np.array((rig.matrix_world @ m).to_quaternion().to_matrix()); spot = lambda m: np.array((rig.matrix_world @ m).translation)
+    rest = {n: rig.data.bones[b].matrix_local for n, b in GLB.items()}; h = {n: spot(m) for n, m in rest.items()}; leg = np.linalg.norm(h['thigh_l'] - h['calf_l']) + np.linalg.norm(h['calf_l'] - h['foot_l']); q, m = [], []
+    f0, f1 = (round(x) for x in act.frame_range)
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f); now = {n: rig.pose.bones[b].matrix.copy() for n, b in GLB.items()}
+        q.append(quat(np.stack([unit(now[n]) @ unit(rest[n]).T for n in GLB]))); m.append([(spot(now[n]) - h[n]) / leg for n in ('pelvis', 'foot_l', 'foot_r')])
+    return dict(loop=False, seconds=round((f1 - f0) / sc.render.fps, 3)), smooth(np.array(q)), np.array(m)
+
+
+if __name__ == '__main__':
+    args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    if args[0] == 'bvh': info, q, m = walk_cycle(args[1], int(args[2]), int(args[3])); out, credit = args[4:6]
+    else: info, q, m = glb_clip(*args[1:3]); out, credit = args[3:5]
+    row = lambda a: [round(float(x), 5) for x in np.ravel(a)]
+    with open(out, 'w') as f:
+        json.dump(dict(format='warlords-mocap', version=1, credit=credit, **info, bones=list(BVH)), f, indent=1); f.seek(f.tell() - 2)
+        for k, key in enumerate(('pelvis', 'foot_l', 'foot_r')): f.write(f',\n "{key}": ' + json.dumps([row(r) for r in m[:, k]]))
+        f.write(',\n "turns": [\n  ' + ',\n  '.join(json.dumps(row(r)) for r in q) + '\n ]\n}\n')
+    json.load(open(out))

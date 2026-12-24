@@ -67,8 +67,15 @@ check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
 
 B, V, _ = data['Walk']; n = info['Walk']['frames'][1] - 1; speed = info['Walk']['strideMetres'] / n
 for s in 'lr':
-    sole = V[:n][:, np.isin(main, [f'foot_{s}', f'ball_{s}']), 2].min(1); d = np.diff(at(B, f'ball_{s}')[:, 1]); on = [i for i in range(n) if sole[i] < .015 and sole[(i + 1) % n] < .015]
-    check(len(on) >= n / 2 and max(abs(d[i] - speed) for i in on) < .02, f'Walk: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {max(abs(d[i] - speed) for i in on) * 100:.1f} cm per frame')
+    foot = V[:, np.isin(main, [f'foot_{s}', f'ball_{s}'])]; sole = foot[:, :, 2].min(1); low = foot[:, :, 2].argmin(1)
+    d = [foot[i + 1, low[i], 1] - foot[i, low[i], 1] for i in range(n)]; on = [i for i in range(n) if sole[i] < .004 and sole[i + 1] < .004]     # the point that touches: heel, then sole, then toes
+    check(len(on) >= .4 * n and max(abs(d[i] - speed) for i in on) < .02, f'Walk: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {max(abs(d[i] - speed) for i in on) * 100:.1f} cm per frame')
+for name in ('Walk', 'Idle'):
+    L, k = data[name][0], len(data[name][0]) - 1; bend = lambda i, b: np.linalg.norm(L[(i + 1) % k][b][:3, 3] - 2 * L[i % k][b][:3, 3] + L[(i - 1) % k][b][:3, 3]); inside = max(bend(i, b) for i in range(1, k - 1) for b in L[0]); seam = max(bend(i, b) for i in (0, k - 1) for b in L[0])
+    check(seam <= max(1.1 * inside, .002), f'{name}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inside * 100:.1f} cm)')
+L, V, _ = data['Walk']; twist = lambda b, n: np.degrees(np.arctan2(*(np.array(b[n][:3, :3]) @ mesh_rest[n])[[0, 1]] * [1, -1]))
+mesh_rest = {b.name: np.array(b.matrix_local)[:3, :3].T @ [0, -1, 0] for b in rig.data.bones}; chest = [twist(b, 'spine_03') for b in L]
+check(np.ptp(chest) > 30, f'Walk: the shoulders swing {np.ptp(chest):.0f} degrees')
 B, V, _ = data['Attack']; hit = info['Attack']['events']['hit']; p = at(B, 'ball_r'); check(np.ptp(p[:, 1]) < .02, f'Attack: the rear foot stays ({np.ptp(p[:, 1]) * 100:.1f} cm)')
 head = V[:, part == 2]; tip = head[:, np.argmax(np.linalg.norm(head[0] - B[0]['hand_r'][:3, 3], axis=1))]
 check(tip[:, 2].argmax() + 1 < hit and tip[:, 2].max() > 1.5 and tip[hit - 1:, 2].min() < .45, f'Attack: the axe comes from above ({tip[:, 2].max():.2f} m) to below the knee line ({tip[hit - 1:, 2].min():.2f} m)')
