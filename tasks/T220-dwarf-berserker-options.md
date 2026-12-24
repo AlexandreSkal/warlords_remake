@@ -1,7 +1,7 @@
 ---
 id: T220
 title: Three Dwarf Berserker options in the race style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T220-dwarf-berserker-options
@@ -45,7 +45,7 @@ the Dwarf Berserker (WBC2 ADJX) in the race style, for the owner to pick one.
   tall, with the iron bands of the shell in sight and thicker helmet bars.
 - In the battles of A and B the Infantry wears the fur hat the owner dropped
   (T197); it comes from the reference picture and changes nothing here.
-- The `options` step is not marked: the owner accepts it by going on.
+- The owner picked option A (2026-12-24); step `options` marked.
 - Next, after the choice: `concept/character` v002, strict front, empty hands.
 
 ## Review
