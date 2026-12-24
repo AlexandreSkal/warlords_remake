@@ -1,0 +1,404 @@
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Economy/WarEconomy.h"
+#include "Game/Economy/WarMine.h"
+#include "Game/Tests/WarTestWorld.h"
+#include "Game/WarCatalog.h"
+#include "Components/BoxComponent.h"
+#include "Engine/CollisionProfile.h"
+#include "NavMesh/NavMeshBoundsVolume.h"
+#include "NavigationPath.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+namespace
+{
+	struct FEconomyWorld : FWarTestWorld
+	{
+		UWarEconomy* Economy = World->GetSubsystem<UWarEconomy>();
+
+		UWarMine* Mine(EWarResource Kind, int32 Level, int32 Side, float X = 0.f, float Y = 0.f)
+		{
+			UWarMine* Made = Economy->SpawnMine(Kind, Level, FVector(X, Y, 0.f));
+			Made->SetSide(Side);
+			return Made;
+		}
+
+		/** A plain block; how buildings are placed and grow is not tested here. */
+		UWarBuilding* Building(FName Type, int32 Side, float X, float Y)
+		{
+			AStaticMeshActor* Block = World->SpawnActor<AStaticMeshActor>(FVector(X, Y, 0.f), FRotator::ZeroRotator);
+			Block->SetMobility(EComponentMobility::Movable);
+			Block->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
+			UWarBuilding* Made = NewObject<UWarBuilding>(Block);
+			Made->Setup(*FWarCatalog::Get().Building(Type), Side);
+			Made->Built = 1.f;
+			Made->RegisterComponent();
+			return Made;
+		}
+
+		FWarCost& Stock(int32 Side) { return Match->Side(Side)->Stock; }
+
+		void Tell(EWarOrder Kind, UWarUnit* Unit, UWarBody* Target = nullptr)
+		{
+			FWarOrder Order;
+			Order.Kind = Kind;
+			Order.Target = Target;
+			Match->Order(Unit->GetSide(), {Unit}, Order, false);
+		}
+
+		FString Ask(int32 Side, FName Verb, UWarBody* Subject)
+		{
+			FWarCommand Command;
+			Command.Verb = Verb;
+			Command.Subject = Subject;
+			return Match->Command(Side, Command);
+		}
+	};
+}
+
+// Numbers: content/mechanics-map/economy.json and T248.
+
+WAR_TEST(FWarMineIncomeTest, "Economy.Income")
+bool FWarMineIncomeTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarMine* Gold = Test.Mine(EWarResource::Gold, 1, 1);
+	UWarMine* Metal = Test.Mine(EWarResource::Metal, 2, 1, 2000.f);
+	UWarMine* Stone = Test.Mine(EWarResource::Stone, 3, 2, 4000.f);
+	UWarMine* Free = Test.Mine(EWarResource::Crystal, 3, War::Neutral, 6000.f);
+	TestTrue(TEXT("hits by level"), Gold->Hits == 400.f && Metal->Hits == 500.f && Stone->MaxHits == 600.f);
+	TestTrue(TEXT("stock by level"), Gold->Stock == 3000 && Metal->Stock == 8000 && Stone->Stock == 15000);
+	TestEqual(TEXT("level 1 pays 0.5 a second"), Test.Economy->IncomePerSecond(*Gold), 0.5f);
+	TestEqual(TEXT("level 3 pays 2"), Test.Economy->IncomePerSecond(*Stone), 2.f);
+
+	Test.Run(3.5f);
+	TestEqual(TEXT("nothing before 4 s"), Test.Stock(1).Gold, 0);
+	Test.Run(37.f);
+	TestTrue(TEXT("ten payments in 40 s"), Test.Stock(1) == FWarCost{20, 40, 0, 0});
+	TestTrue(TEXT("each to its own side"), Test.Stock(2) == FWarCost{0, 0, 0, 80});
+	TestTrue(TEXT("out of the stock"), Gold->Stock == 2980 && Stone->Stock == 14920);
+	TestEqual(TEXT("a free mine gives nothing away"), Free->Stock, 15000);
+
+	Gold->Stock = 3;
+	Test.Run(8.f);
+	TestEqual(TEXT("the last payment is what is left"), Test.Stock(1).Gold, 23);
+	TestTrue(TEXT("then it is dry"), Gold->IsDry());
+	Gold->Workers = 8;
+	TestEqual(TEXT("a dry one pays a quarter, workers or not"), Test.Economy->IncomePerSecond(*Gold), 0.125f);
+	Test.Run(40.f);
+	TestEqual(TEXT("5 in 40 s"), Test.Stock(1).Gold, 28);
+	TestTrue(TEXT("for ever, workers inside"), Gold->Stock == 0 && Gold->Workers == 8);
+	return true;
+}
+
+WAR_TEST(FWarStockLimitTest, "Economy.StockLimit")
+bool FWarStockLimitTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 3, 1);
+	Test.Stock(1).Gold = 995;
+	Test.Run(4.5f);
+	TestTrue(TEXT("1000 without a base; the rest is lost"), Test.Stock(1).Gold == 1000 && Mine->Stock == 14992);
+	Test.Run(8.f);
+	TestTrue(TEXT("at the limit the mine keeps its stock"), Test.Stock(1).Gold == 1000 && Mine->Stock == 14992);
+
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+	TestEqual(TEXT("1000 at level 1"), Test.Economy->StockLimit(1), 1000);
+	Citadel->Level = 3;
+	TestEqual(TEXT("2000 at level 3"), Test.Economy->StockLimit(1), 2000);
+	Test.Run(4.f);
+	TestTrue(TEXT("and then more comes in"), Test.Match->Side(1)->StockLimit == 2000 && Test.Stock(1).Gold == 1008);
+	Citadel->Level = 5;
+	TestEqual(TEXT("3000 at level 5"), Test.Economy->StockLimit(1), 3000);
+	Citadel->Built = 0.5f;
+	TestEqual(TEXT("a site does not count"), Test.Economy->StockLimit(1), 1000);
+	return true;
+}
+
+WAR_TEST(FWarMineWorkersTest, "Economy.Workers")
+bool FWarMineWorkersTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 3, 1);
+	UWarMine* Other = Test.Mine(EWarResource::Gold, 1, 2, 0.f, 6000.f);
+	TArray<UWarUnit*> Smiths;
+	for (int32 Index = 0; Index < 5; ++Index)
+	{
+		Smiths.Add(Test.Unit(TEXT("dwarven-smith"), 1, -1200.f, (Index - 2) * 200.f));
+	}
+	UWarUnit* Soldier = Test.Unit(TEXT("dwarf-infantry"), 1, -1200.f, 800.f);
+	int32 Deaths = 0, Gone = 0;
+	Test.Match->OnDeath.AddLambda([&](UWarBody&, UWarBody*) { ++Deaths; });
+	Test.Match->OnRemoved.AddLambda([&](UWarBody&) { ++Gone; });
+
+	Test.Match->Click(1, {Smiths[0], Soldier}, Other, Other->Place(), false);
+	TestFalse(TEXT("not in a mine of others"), Smiths[0]->Doing(EWarOrder::Work));
+	Test.Match->Click(1, {Smiths[0], Soldier}, Mine, Mine->Place(), false);
+	TestTrue(TEXT("a right click sends the builder in, not the soldier"), Smiths[0]->Doing(EWarOrder::Work) && !Soldier->Doing(EWarOrder::Work));
+	TestTrue(TEXT("he goes in"), Test.Until([&] { return Mine->Workers > 0; }, 15.f) > 0.f);
+	TestEqual(TEXT("a Smith takes two places"), Mine->Workers, 2);
+	TestTrue(TEXT("and is gone from the map, not dead"), Gone == 1 && Deaths == 0);
+	TestEqual(TEXT("each place pays 0.25 a second"), Test.Economy->IncomePerSecond(*Mine), 2.5f);
+
+	Smiths.RemoveAt(0);
+	Test.Match->Click(1, Smiths, Mine, Mine->Place(), false);
+	Test.Until([&] { return Mine->Workers == 8; }, 15.f);
+	Test.Run(3.f);
+	TestTrue(TEXT("four fill it, the fifth stays outside and is free"), Mine->Workers == 8 && Gone == 4
+		&& Test.Match->Bodies().FilterByPredicate([](const UWarBody* Each) { return Each->Type == TEXT("dwarven-smith") && !Cast<UWarUnit>(Each)->Now(); }).Num() == 1);
+	const int32 Before = Mine->Stock;
+	Test.Run(40.f);
+	TestEqual(TEXT("a full one gives 4 a second out of its stock"), Before - Mine->Stock, 160);
+	return true;
+}
+
+WAR_TEST(FWarMineRazeTest, "Economy.Raze")
+bool FWarMineRazeTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 2, 1);
+	Mine->Workers = 4;
+	UWarUnit* Raider = Test.Unit(TEXT("dwarf-infantry"), 2, 3000.f, 0.f);
+	Mine->Hurt(1000.f, Raider);
+	TestTrue(TEXT("whoever destroys it gets 150"), Test.Stock(2).Gold == 150 && Test.Stock(1).Gold == 0);
+	TestTrue(TEXT("it loses twice that, its workers and its owner"), Mine->Stock == 7700 && Mine->Workers == 0 && Mine->GetSide() == War::Neutral);
+	TestTrue(TEXT("a ruin pays nothing and cannot be converted"), Test.Economy->IncomePerSecond(*Mine) == 0.f && !Mine->CanBeConverted());
+	Test.Run(239.f);
+	TestFalse(TEXT("still a ruin after 239 s"), Mine->IsAlive());
+	Test.Run(1.5f);
+	TestTrue(TEXT("240 s later it stands, whole and free"), Mine->Hits == 500.f && Mine->Ruined == 0.f && Mine->CanBeConverted() && Mine->GetSide() == War::Neutral && Mine->Level == 2);
+
+	Mine->SetSide(1);
+	TestFalse(TEXT("an enemy cannot ask for it"), Test.Ask(2, TEXT("raze"), Mine).IsEmpty());
+	TestTrue(TEXT("its owner can"), Test.Ask(1, TEXT("raze"), Mine).IsEmpty());
+	TestTrue(TEXT("and is paid the same"), !Mine->IsAlive() && Test.Stock(1).Gold == 150 && Mine->Stock == 7400);
+
+	bool bPassed = false;
+	Test.Match->TeachCommand(TEXT("raze"), [&](AWarSide&, const FWarCommand&) { bPassed = true; return FString(); });
+	Test.Ask(1, TEXT("raze"), Raider);
+	TestTrue(TEXT("other bodies are for the one who knows them"), bPassed);
+
+	UWarMine* Poor = Test.Mine(EWarResource::Stone, 3, 1, 0.f, 4000.f);
+	Poor->Stock = 40;
+	Poor->Hurt(1000.f, Raider);
+	TestEqual(TEXT("no more than what is left"), Test.Stock(2).Stone, 40);
+	const TWeakObjectPtr<UWarMine> Dry = Test.Mine(EWarResource::Metal, 1, 1, 0.f, -4000.f);
+	Dry->Stock = 0;
+	Dry->Hurt(1000.f, Raider);
+	TestEqual(TEXT("a dry one gives nothing"), Test.Stock(2).Metal, 0);
+	Test.Run(1.f);
+	TestFalse(TEXT("without stock it is gone for good"), Test.Match->Bodies().ContainsByPredicate([](const UWarBody* Each) { return Each->IsA<UWarMine>() && !Each->IsAlive() && static_cast<const UWarMine*>(Each)->IsDry(); }));
+	return true;
+}
+
+WAR_TEST(FWarConvertTest, "Economy.Convert")
+bool FWarConvertTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarUnit* Lord = Test.Unit(TEXT("dwarf-lord"), 1, 0.f, -9000.f);
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -400.f, 0.f);
+	TestTrue(TEXT("the level 1 Dwarf hero: 32 s, 10 cells"), Test.Economy->ConvertSeconds(*Hero) == 32.f && Test.Economy->Reach(*Hero) == 2000.f);
+	TestTrue(TEXT("a general of a living hero: 44 s, 4 cells"), Test.Economy->ConvertSeconds(*Lord) == 44.f && Test.Economy->Reach(*Lord) == 800.f);
+	TestEqual(TEXT("the hero of another side does not help"), Test.Economy->ConvertSeconds(*Test.Unit(TEXT("dwarf-lord"), 2, 9000.f, -9000.f)), 45.f);
+	TestFalse(TEXT("a builder does not convert"), Test.Economy->CanConvert(*Smith));
+
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(0.2f);
+	TestTrue(TEXT("nothing here to convert: nothing starts"), !Hero->Now() && !Hero->IsConverting());
+
+	UWarMine* Near = Test.Mine(EWarResource::Gold, 1, War::Neutral, 1200.f, 0.f);
+	UWarMine* Edge = Test.Mine(EWarResource::Metal, 1, 2, 0.f, 2450.f);    // its edge is 1950 away
+	UWarMine* Far = Test.Mine(EWarResource::Stone, 1, War::Neutral, 0.f, -2550.f); // and 2050
+	Near->Hits = 100.f;
+	Edge->Workers = 6;
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(16.f);
+	TestTrue(TEXT("half way after 16 s"), FMath::IsNearlyEqual(Hero->Converting, 0.5f, 0.01f));
+	TestEqual(TEXT("and nothing has changed hands"), Near->GetSide(), War::Neutral);
+	Test.Run(15.9f);
+	TestEqual(TEXT("not at 31.9 s"), Near->GetSide(), War::Neutral);
+	Test.Run(0.3f);
+	TestTrue(TEXT("one order takes all in the radius, neutral and enemy"), Near->GetSide() == 1 && Edge->GetSide() == 1);
+	TestEqual(TEXT("and no more"), Far->GetSide(), War::Neutral);
+	TestTrue(TEXT("hits stay, workers die"), Near->Hits == 100.f && Edge->Workers == 0);
+	TestTrue(TEXT("the hero is free again"), !Hero->Now() && !Hero->IsConverting());
+
+	// By a click, from too far away.
+	Test.Match->Click(1, {Hero, Smith}, Far, Far->Place(), false);
+	TestTrue(TEXT("a right click converts, for those who can"), Hero->Doing(EWarOrder::Convert) && Smith->Doing(EWarOrder::Move));
+	Test.Run(3.f);
+	TestTrue(TEXT("he walks only until it is in reach"), Hero->IsConverting() && Far->DistanceTo(Hero->Place()) > 1900.f);
+	Test.Run(32.f);
+	TestEqual(TEXT("and takes it"), Far->GetSide(), 1);
+
+	for (int32 Index = 0; Index < 9; ++Index)
+	{
+		const FVector At = Lord->Place() + FRotator(0.f, Index * 40.f, 0.f).RotateVector(FVector(1100.f + Index, 0.f, 0.f));
+		Test.Mine(EWarResource::Gold, 1, War::Neutral, At.X, At.Y);
+	}
+	TestEqual(TEXT("eight at most"), Test.Economy->InReach(*Lord).Num(), 8);
+	Hero->Hurt(100000.f, nullptr);
+	TestEqual(TEXT("without his hero a general needs 45 s"), Test.Economy->ConvertSeconds(*Lord), 45.f);
+	return true;
+}
+
+WAR_TEST(FWarConvertStopTest, "Economy.ConvertStops")
+bool FWarConvertStopTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarUnit* Rival = Test.Unit(TEXT("dwarf-hero"), 2, 2400.f, 0.f);
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 3, War::Neutral, 1200.f, 0.f);
+
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(20.f);
+	Mine->Hurt(50.f, Rival);
+	Test.Run(0.2f);
+	TestTrue(TEXT("damage to the mine does not stop it"), Hero->IsConverting());
+	Hero->Hurt(1.f, Rival);
+	Test.Run(0.2f);
+	TestTrue(TEXT("damage to the converter does"), !Hero->IsConverting() && !Hero->Doing(EWarOrder::Convert));
+	Test.Run(20.f);
+	TestEqual(TEXT("and it does not go on by itself"), Mine->GetSide(), War::Neutral);
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(1.f);
+	TestTrue(TEXT("a new one begins at the start"), Hero->Converting > 0.f && Hero->Converting < 0.05f);
+	FWarOrder Move;
+	Move.Place = Hero->Place();
+	Test.Match->Order(1, {Hero}, Move, false);
+	TestFalse(TEXT("another order ends it"), Hero->IsConverting());
+
+	// Rivals side by side: each has its own progress, the last to finish holds the mine.
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(10.f);
+	Test.Tell(EWarOrder::Convert, Rival);
+	Test.Run(22.5f);
+	TestTrue(TEXT("the first to finish has it"), Mine->GetSide() == 1 && Rival->IsConverting());
+	Test.Run(10.f);
+	TestEqual(TEXT("until the other finishes"), Mine->GetSide(), 2);
+
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(1.f);
+	Hero->Hurt(10000.f, Rival);
+	TestFalse(TEXT("the dead convert nothing"), Hero->IsConverting());
+	Test.Run(35.f);
+	TestEqual(TEXT("so it stays"), Mine->GetSide(), 2);
+	return true;
+}
+
+WAR_TEST(FWarConvertBuildingsTest, "Economy.ConvertBuildings")
+bool FWarConvertBuildingsTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarBuilding* Armory = Test.Building(TEXT("armory"), 2, 800.f, 0.f);
+	UWarBuilding* Tower = Test.Building(TEXT("tower"), 2, 0.f, 800.f);
+	UWarBuilding* Wall = Test.Building(TEXT("wall"), 2, 0.f, -800.f);
+	UWarBuilding* Site = Test.Building(TEXT("foundry"), 2, -800.f, 0.f);
+	Site->Built = 0.9f;
+	FWarWork Work;
+	Work.What = TEXT("dwarf-runner");
+	Work.Paid = {30, 20, 0, 0};
+	Armory->Queue = {Work, Work};
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(32.5f);
+	TestEqual(TEXT("a building that works changes hands"), Armory->GetSide(), 1);
+	TestTrue(TEXT("towers, walls and sites do not"), Tower->GetSide() == 2 && Wall->GetSide() == 2 && Site->GetSide() == 2);
+	TestTrue(TEXT("its work stops and is paid back to the new owner"), Armory->Queue.IsEmpty() && Test.Stock(1) == FWarCost{60, 40, 0, 0} && Test.Stock(2) == FWarCost());
+	return true;
+}
+
+WAR_TEST(FWarConvertCitadelTest, "Economy.ConvertCitadel")
+bool FWarConvertCitadelTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 0.f, 0.f);
+	UWarUnit* Raider = Test.Unit(TEXT("dwarf-infantry"), 2, 0.f, 3000.f);
+	TestTrue(TEXT("150 s, 28 cells"), Test.Economy->ConvertSeconds(*Citadel) == 150.f && Test.Economy->Reach(*Citadel) == 5600.f);
+	TestEqual(TEXT("nothing in reach"), Test.Ask(1, TEXT("convert"), Citadel), FString(TEXT("There is nothing here to convert")));
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 1, War::Neutral, 5000.f, 0.f);
+	TestFalse(TEXT("the enemy cannot ask"), Test.Ask(2, TEXT("convert"), Citadel).IsEmpty());
+	Citadel->Built = 0.5f;
+	TestFalse(TEXT("a site cannot"), Test.Ask(1, TEXT("convert"), Citadel).IsEmpty());
+	Citadel->Built = 1.f;
+	Citadel->Queue.AddDefaulted();
+	TestFalse(TEXT("nor one at work"), Test.Ask(1, TEXT("convert"), Citadel).IsEmpty());
+	Citadel->Queue.Reset();
+
+	bool bTrained = false;
+	Test.Match->TeachCommand(TEXT("train"), [&](AWarSide&, const FWarCommand&) { bTrained = true; return FString(); });
+	TestTrue(TEXT("it begins"), Test.Ask(1, TEXT("convert"), Citadel).IsEmpty() && Citadel->IsConverting());
+	TestTrue(TEXT("and does nothing else meanwhile"), !Test.Ask(1, TEXT("train"), Citadel).IsEmpty() && !bTrained);
+	Test.Run(75.f);
+	TestTrue(TEXT("half way after 75 s"), FMath::IsNearlyEqual(Citadel->Converting, 0.5f, 0.01f));
+	Citadel->Hurt(1.f, Raider);
+	TestFalse(TEXT("damage ends it"), Citadel->IsConverting());
+	TestTrue(TEXT("then it works again"), Test.Ask(1, TEXT("train"), Citadel).IsEmpty() && bTrained);
+	Test.Ask(1, TEXT("convert"), Citadel);
+	Test.Ask(1, TEXT("stop-converting"), Citadel);
+	TestFalse(TEXT("so does its owner"), Citadel->IsConverting());
+	Test.Ask(1, TEXT("convert"), Citadel);
+	Test.Run(149.5f);
+	TestEqual(TEXT("not yet"), Mine->GetSide(), War::Neutral);
+	Test.Run(1.f);
+	TestTrue(TEXT("150 s later it is taken"), Mine->GetSide() == 1 && !Citadel->IsConverting());
+
+	Mine->SetSide(War::Neutral);
+	Test.Ask(1, TEXT("convert"), Citadel);
+	Citadel->SetSide(2);
+	TestFalse(TEXT("a Citadel that changes hands stops"), Citadel->IsConverting());
+	return true;
+}
+
+WAR_TEST(FWarMineLookTest, "Economy.Look")
+bool FWarMineLookTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarMine* Mine = Test.Mine(EWarResource::Crystal, 2, War::Neutral);
+	const AWarMineSite* Site = CastChecked<AWarMineSite>(Mine->GetOwner());
+	const auto Lumps = [&] { return Site->Lumps.FilterByPredicate([](const UStaticMeshComponent* Each) { return Each->IsVisible(); }).Num(); };
+	TestEqual(TEXT("a lump for each level"), Lumps(), 2);
+	TestFalse(TEXT("no flag when free"), Site->Flag->IsVisible());
+	TestTrue(TEXT("each resource has its shape"), Site->Lumps[0]->GetStaticMesh()
+		!= CastChecked<AWarMineSite>(Test.Mine(EWarResource::Gold, 2, War::Neutral, 3000.f)->GetOwner())->Lumps[0]->GetStaticMesh());
+	Mine->SetSide(1);
+	TestTrue(TEXT("the flag of its owner"), Site->Flag->IsVisible());
+	Mine->Hurt(1000.f, nullptr);
+	TestTrue(TEXT("a ruin has neither"), Lumps() == 0 && !Site->Flag->IsVisible());
+	return true;
+}
+
+WAR_TEST(FWarMineWayTest, "Economy.Way")
+bool FWarMineWayTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
+	ANavMeshBoundsVolume* Bounds = Test.World->SpawnActor<ANavMeshBoundsVolume>();
+	UBoxComponent* Box = NewObject<UBoxComponent>(Bounds); // a volume gets its brush only in the editor
+	Box->SetBoxExtent(FVector(3000.f, 3000.f, 500.f));
+	Box->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+	Box->RegisterComponent();
+	Nav->OnNavigationBoundsUpdated(Bounds);
+	const FVector From(-2000.f, 0.f, 0.f), To(2000.f, 0.f, 0.f);
+	const auto Length = [&]
+	{
+		FPlatformProcess::Sleep(0.002f); // other threads make the mesh, in real time
+		const UNavigationPath* Path = UNavigationSystemV1::FindPathToLocationSynchronously(Test.World, From, To);
+		return Path && Path->IsValid() && !Path->IsPartial() ? Path->GetPathLength() : -1.0;
+	};
+	TestTrue(TEXT("a straight way over open ground"), Test.Until([&] { const double Now = Length(); return Now > 0.0 && Now < 4010.0; }, 20.f) >= 0.f);
+	Test.Mine(EWarResource::Gold, 3, 1);
+	TestTrue(TEXT("a mine put there is walked around"), Test.Until([&] { return Length() > 4100.0; }, 20.f) >= 0.f);
+	Test.Run(3.f); // the mesh is made again piece by piece
+	FNavLocation Found;
+	const bool bOnTop = Nav->ProjectPointToNavigation(FVector::ZeroVector, Found, FVector(100.f, 100.f, 1000.f));
+	TestFalse(FString::Printf(TEXT("nobody stands on it, at %s"), *Found.Location.ToString()), bOnTop);
+
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -1500.f, -1400.f); // from a corner
+	Test.Tell(EWarOrder::Work, Smith, Test.Match->Bodies()[0]);
+	TestTrue(TEXT("a builder still finds the door"), Test.Until([&] { return CastChecked<UWarMine>(Test.Match->Bodies()[0])->Workers == 2; }, 20.f) > 0.f);
+	return true;
+}
+
+#endif

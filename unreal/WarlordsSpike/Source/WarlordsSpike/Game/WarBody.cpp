@@ -18,6 +18,7 @@ void UWarBody::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 	DOREPLIFETIME(UWarBody, Hits);
 	DOREPLIFETIME(UWarBody, MaxHits);
 	DOREPLIFETIME(UWarBody, Side);
+	DOREPLIFETIME(UWarBody, Converting);
 }
 
 void UWarBody::Setup(const FWarSheet& From, int32 InSide)

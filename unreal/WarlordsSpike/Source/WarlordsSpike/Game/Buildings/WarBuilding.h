@@ -38,4 +38,6 @@ public:
 	UPROPERTY(Replicated) FVector Rally = FVector::ZeroVector;
 
 	bool IsFinished() const { return Built >= 1.f; }
+	/** Finished, and of the kinds that produce or research: no walls and no towers. */
+	virtual bool CanBeConverted() const override;
 };

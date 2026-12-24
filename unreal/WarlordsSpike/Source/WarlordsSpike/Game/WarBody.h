@@ -31,6 +31,12 @@ public:
 	/** Hands it over; UWarMatch::OnSideChanged tells the others. */
 	void SetSide(int32 NewSide);
 
+	/** 0 to 1 while it converts what is around it; below 0 when it does not. UWarEconomy moves it. */
+	UPROPERTY(Replicated) float Converting = -1.f;
+	bool IsConverting() const { return Converting >= 0.f; }
+	/** Whether another side may take it over as it stands now. */
+	virtual bool CanBeConverted() const { return false; }
+
 	/** Its sheet in the catalog; null for things without one, such as mines. */
 	virtual const FWarSheet* Sheet() const { return nullptr; }
 	bool IsAlive() const { return Hits > 0.f; }

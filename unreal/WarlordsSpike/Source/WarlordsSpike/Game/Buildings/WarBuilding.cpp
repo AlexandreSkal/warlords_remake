@@ -1,5 +1,6 @@
 #include "Game/Buildings/WarBuilding.h"
 
+#include "Dom/JsonObject.h"
 #include "Game/WarCatalog.h"
 #include "Net/UnrealNetwork.h"
 
@@ -23,4 +24,12 @@ const FWarBuildingType& UWarBuilding::BuildingType() const
 	const FWarBuildingType* Found = FWarCatalog::Get().Building(Type);
 	static const FWarBuildingType Unknown;
 	return Found ? *Found : Unknown;
+}
+
+bool UWarBuilding::CanBeConverted() const
+{
+	const TSharedPtr<FJsonObject>& Raw = BuildingType().Raw;
+	const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+	const bool bWorks = Raw && ((Raw->TryGetArrayField(TEXT("trains"), List) && !List->IsEmpty()) || (Raw->TryGetArrayField(TEXT("researches"), List) && !List->IsEmpty()));
+	return bWorks && IsAlive() && IsFinished();
 }
