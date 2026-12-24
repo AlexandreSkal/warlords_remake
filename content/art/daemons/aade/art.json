@@ -8,14 +8,14 @@
   "slots": {
     "concept/option-a": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T15:46:26.359Z",
           "note": "siga o estilo do A mas com asas maiores, veja in game quie as asas dele sao bem grande",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -48,6 +48,35 @@
             "reason": "Kept: hide, mask, cloth, whip, spur, claws, wing paint on the back. To fix: face too human with small ears instead of the short reptile muzzle; no blue on the inner side of the wings; several wing ribs instead of one; back view hardly from above; in-game.png missing (image quota)"
           },
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T15:48:30.781Z",
+          "author": "claude",
+          "note": "Same daemon as VA01 with wings 2.4 times as wide: the span is now about 1.8 times his height, as in the WBC2 portrait. Blue paint now also on the front of the wings. Sheet only",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2806563,
+              "sha256": "5dc6fa183511e9dd0a3f4e52f56f0075dd632e06ec33e49103f96b53bd12e33f"
+            }
+          ],
+          "tool": {
+            "provider": "Edit of VA01 with Pillow, no image generator",
+            "prompt": "art/concepts/daemons/daemon/bigger-wings.py",
+            "references": [
+              "concept/option-a v001 sheet",
+              "WBC2 AADE portrait and game frames (wing proportion)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Wing size fits WBC2; body, mask, cloth and whip are those of VA01. Still open from VA01: face too human with small ears, several wing ribs instead of one, back view hardly from above. All three views use the same wing picture, slightly soft when enlarged; in-game.png missing (image quota)"
+          },
+          "code": "VA02"
         }
       ],
       "title": "Fiel: Asa Pintada"
