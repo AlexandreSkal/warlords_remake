@@ -1,0 +1,261 @@
+#include "RTSUnitRenderer.h"
+
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSequenceTransformProviderBuilder.h"
+#include "Animation/AnimSequenceTransformProviderData.h"
+#include "Animation/AnimSingleNodeInstance.h"
+#include "Components/InstancedSkinnedMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/Character.h"
+#include "RTSUnitClips.h"
+
+static TAutoConsoleVariable<bool> CVarGpuUnits(TEXT("warlords.GpuUnits"), true,
+	TEXT("Draw and animate units with URTSUnitClips on the GPU; 0 uses each unit's own skeleton."));
+
+namespace
+{
+	// Two limits, or a unit pushed around at a low speed would flicker between clips.
+	constexpr float StartMoving = 30.f, StopMoving = 10.f; // cm/s
+	constexpr float BlendTime = 0.2f;
+}
+
+RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, float Speed, bool bWasMoving, UAnimSequence* Action)
+{
+	if (Action)
+	{
+		return {Action, 1.f, false};
+	}
+	if (Clips.Move && Speed > (bWasMoving ? StopMoving : StartMoving))
+	{
+		return {Clips.Move, FMath::Clamp(Speed / FMath::Max(Clips.MoveSpeed, 1.f), 0.5f, 2.f), true};
+	}
+	return {Clips.Idle, 1.f, true};
+}
+
+/** A clip the unit's Blueprint plays by itself (BP_StrategyUnit: when it interacts). */
+static UAnimSequence* ActionOf(USkeletalMeshComponent& Body)
+{
+	UAnimSingleNodeInstance* Single = Body.GetAnimationMode() == EAnimationMode::AnimationSingleNode ? Body.GetSingleNodeInstance() : nullptr;
+	return Single ? Cast<UAnimSequence>(Single->GetCurrentAsset()) : nullptr;
+}
+
+void URTSUnitRenderer::Add(URTSUnitClips& Clips)
+{
+	const ACharacter* Owner = Cast<ACharacter>(Clips.GetOwner());
+	if (!Owner || !Owner->GetMesh() || !Clips.Idle)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("%s has URTSUnitClips but no mesh or no idle clip"), *GetNameSafe(Clips.GetOwner()));
+		return;
+	}
+	FUnit& Unit = Units.AddDefaulted_GetRef();
+	Unit.Clips = &Clips;
+	Unit.Pieces.AddDefaulted_GetRef().Own = Owner->GetMesh();
+	Owner->ForEachComponent<USkeletalMeshComponent>(false, [&](USkeletalMeshComponent* Mesh)
+	{
+		if (Mesh != Owner->GetMesh() && Mesh->GetSkeletalMeshAsset())
+		{
+			Unit.Pieces.AddDefaulted_GetRef().Own = Mesh;
+		}
+	});
+	if (bOnGpu)
+	{
+		Show(Unit);
+	}
+}
+
+void URTSUnitRenderer::Remove(URTSUnitClips& Clips)
+{
+	const int32 Index = Units.IndexOfByPredicate([&](const FUnit& Unit) { return Unit.Clips == &Clips; });
+	if (Index != INDEX_NONE)
+	{
+		Hide(Units[Index]);
+		Units.RemoveAtSwap(Index);
+	}
+}
+
+FRTSUnitBatch* URTSUnitRenderer::FindOrAddBatch(USkeletalMeshComponent& Own, UAnimSequence& First)
+{
+	USkeletalMesh* Mesh = Own.GetSkeletalMeshAsset();
+	if (FRTSUnitBatch* Batch = Batches.Find(Mesh))
+	{
+		return Batch->Animation ? Batch : nullptr;
+	}
+	if (!Host)
+	{
+		Host = GetWorld()->SpawnActor<AActor>();
+	}
+	FRTSUnitBatch& Batch = Batches.Add(Mesh);
+	Batch.Component = NewObject<UInstancedSkinnedMeshComponent>(Host);
+	Batch.Component->SetSkinnedAssetAndUpdate(Mesh);
+	Batch.Component->SetCollisionEnabled(ECollisionEnabled::NoCollision); // the unit's capsule collides
+	Batch.Component->SetLightingChannels(true, true, false); // RTSUnitLight
+	Batch.Component->SetHasPerInstancePrevTransforms(true); // sharp while walking: TSR follows it
+	Batch.Component->RegisterComponent();
+
+	UAnimSequenceTransformProviderBuilder* Builder = UAnimSequenceTransformProviderBuilder::MakeBuilder(Mesh);
+	FAnimSequenceTransformProviderSequence Sequence;
+	Sequence.Sequence = &First;
+	Batch.Sequences.Add(&First, Builder->AddSequence(Sequence));
+	TArray<FText> Errors;
+	Batch.Animation = Builder->Build(Batch.Component, Errors);
+	if (!Batch.Animation)
+	{
+		for (const FText& Error : Errors)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("%s stays on the CPU: %s"), *Mesh->GetName(), *Error.ToString());
+		}
+		return nullptr;
+	}
+	Batch.Component->SetTransformProvider(Batch.Animation);
+	return &Batch;
+}
+
+void URTSUnitRenderer::Show(FUnit& Unit)
+{
+	UAnimSequence* Idle = Unit.Clips->Idle;
+	for (const FPiece& Piece : Unit.Pieces)
+	{
+		if (!Piece.Own.IsValid() || !FindOrAddBatch(*Piece.Own, *Idle))
+		{
+			return; // the whole unit keeps its own meshes
+		}
+	}
+	for (FPiece& Piece : Unit.Pieces)
+	{
+		USkeletalMesh* Mesh = Piece.Own->GetSkeletalMeshAsset();
+		FRTSUnitBatch& Batch = Batches[Mesh];
+		Piece.Mesh = Mesh;
+		Piece.At = Piece.Own->GetComponentTransform();
+		Piece.Track = Batch.Animation->AllocateTrack();
+		Piece.Instance = Batch.Component->AddInstance(Piece.At, Piece.Track, true);
+		// Its physics bodies cost more than all the rest of a moving army; the
+		// unit's capsule is what orders and selection find.
+		Piece.Collision = Piece.Own->GetCollisionEnabled();
+		Piece.Own->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Piece.Own->SetVisibility(false);
+		Piece.Own->SetComponentTickEnabled(false);
+	}
+	Unit.Clip = nullptr;
+	Animate(Unit, 0.f);
+}
+
+void URTSUnitRenderer::Hide(FUnit& Unit)
+{
+	for (FPiece& Piece : Unit.Pieces)
+	{
+		FRTSUnitBatch* Batch = Piece.Track != INDEX_NONE ? Batches.Find(Piece.Mesh.ResolveObjectPtr()) : nullptr;
+		if (Batch && Batch->Component)
+		{
+			Batch->Component->RemoveInstance(Piece.Instance);
+			Batch->Animation->DeallocateTrack(Piece.Track);
+		}
+		if (Piece.Track != INDEX_NONE && Piece.Own.IsValid())
+		{
+			Piece.Own->SetCollisionEnabled(Piece.Collision);
+			Piece.Own->SetVisibility(true);
+			Piece.Own->SetComponentTickEnabled(true);
+		}
+		Piece.Track = INDEX_NONE;
+	}
+	Unit.Clip = nullptr;
+}
+
+void URTSUnitRenderer::Animate(FUnit& Unit, float Blend)
+{
+	const URTSUnitClips& Clips = *Unit.Clips;
+	const RTSUnitAnimation::FPlay Play = RTSUnitAnimation::Choose(Clips, Clips.GetOwner()->GetVelocity().Size2D(),
+		Unit.Clip.IsValid() && Unit.Clip == Clips.Move, ActionOf(*Unit.Pieces[0].Own));
+	const bool bNewClip = Unit.Clip != Play.Clip;
+	if (!Play.Clip || (!bNewClip && FMath::IsNearlyEqual(Unit.Rate, Play.Rate, 0.05f)))
+	{
+		return;
+	}
+	// Loops start anywhere, or an army would step as one.
+	const float Start = Play.bLoop ? FMath::FRand() * Play.Clip->GetPlayLength() : 0.f;
+	for (const FPiece& Piece : Unit.Pieces)
+	{
+		FRTSUnitBatch& Batch = Batches[Piece.Mesh.ResolveObjectPtr()];
+		if (!bNewClip)
+		{
+			Batch.Animation->SetPlayRate(Piece.Track, 0, Play.Rate);
+			continue;
+		}
+		int32* Known = Batch.Sequences.Find(Play.Clip);
+		if (!Known)
+		{
+			FAnimSequenceTransformProviderSequence Sequence;
+			Sequence.Sequence = Play.Clip;
+			Known = &Batch.Sequences.Add(Play.Clip, Batch.Animation->AllocateSequence(Sequence));
+		}
+		FAnimSequenceTrackAutoPlayData Data;
+		Data.SequenceIndex = *Known;
+		Data.Position = Start;
+		Data.PlayRate = Play.Rate;
+		Data.BlendTime = Blend;
+		Data.LoopMode = Play.bLoop ? EAnimSequenceTrackLoopMode::Loop : EAnimSequenceTrackLoopMode::Clamp;
+		Batch.Animation->SetAutoPlayData(Piece.Track, 0, Data);
+	}
+	Unit.Clip = Play.Clip;
+	Unit.Rate = Play.Rate;
+}
+
+void URTSUnitRenderer::Move(FUnit& Unit)
+{
+	for (FPiece& Piece : Unit.Pieces)
+	{
+		const FTransform& Now = Piece.Own->GetComponentTransform();
+		const bool bMoved = !Now.Equals(Piece.At, 0.001);
+		// Once more after the last step, so its previous place catches up.
+		if (bMoved || Piece.bMoved)
+		{
+			Batches[Piece.Mesh.ResolveObjectPtr()].Component->SetInstanceTransforms(Piece.Instance, Now, Piece.At, true);
+		}
+		Piece.At = Now;
+		Piece.bMoved = bMoved;
+	}
+}
+
+void URTSUnitRenderer::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	const bool bWanted = CVarGpuUnits.GetValueOnGameThread();
+	for (FUnit& Unit : Units)
+	{
+		if (bWanted != bOnGpu)
+		{
+			bWanted ? Show(Unit) : Hide(Unit);
+		}
+		if (Unit.Pieces[0].Track != INDEX_NONE)
+		{
+			Animate(Unit, BlendTime);
+			Move(Unit);
+		}
+	}
+	bOnGpu = bWanted;
+}
+
+TStatId URTSUnitRenderer::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(URTSUnitRenderer, STATGROUP_Tickables);
+}
+
+int32 URTSUnitRenderer::Num(const USkeletalMesh* Mesh) const
+{
+	const UInstancedSkinnedMeshComponent* Component = Drawn(Mesh);
+	return Component ? Component->GetInstanceCount() : 0;
+}
+
+const UInstancedSkinnedMeshComponent* URTSUnitRenderer::Drawn(const USkeletalMesh* Mesh) const
+{
+	const FRTSUnitBatch* Batch = Batches.Find(const_cast<USkeletalMesh*>(Mesh));
+	return Batch ? Batch->Component : nullptr;
+}
+
+const UAnimSequence* URTSUnitRenderer::Playing(const URTSUnitClips& Clips) const
+{
+	const FUnit* Unit = Units.FindByPredicate([&](const FUnit& Each) { return Each.Clips == &Clips; });
+	return Unit ? Unit->Clip.Get() : nullptr;
+}

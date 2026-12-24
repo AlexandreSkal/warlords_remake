@@ -8,7 +8,8 @@ a task or milestone finishes. Newest entries first.
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
 - **New 3D models are paused** (owner, 2026-12-23) until the RTS camera, proportions, team colour and terrain are settled. Concepts in Hub review stay there; do not turn any into 3D.
-- T156 in review (2026-12-23), branch claude/T156-selection-rings (from T146): selected units get thin rings on the ground that merge, as in War for Westeros; no text. Next: T151, unit animation on the GPU.
+- T151 in review (2026-12-23), branch claude/T151-gpu-unit-animation (contains T146 and T156): units are animated on the GPU, each in its own time. 300 units: standing 32.7 to 11.9 ms, walking 70.2 to 23.2 ms. New unit models must be added to unreal/scripts/ue/gpu_units.py.
+- T156 in review (2026-12-23), branch claude/T156-selection-rings (from T146): selected units get thin rings on the ground that merge, as in War for Westeros; no text.
 - T146 in review (2026-12-23), branch claude/T146-terrain-look (from T143): L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
 - T143 in review (2026-12-23), branch claude/T143-rts-camera (contains T126 and T134): perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38. Waiting for approval to merge.
 - T139 complete (2026-12-23). Lord v001, Runner v001 and Smith v002 await owner review in the Hub. Smith retains the extra blue sash from the preview (soft_fail). Next planned concepts are Titan, Griffon, Ballista and Battering Ram.

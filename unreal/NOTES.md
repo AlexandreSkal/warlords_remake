@@ -373,3 +373,25 @@ in git). Without it there are no rings, only a warning in the log.
 - Checks: `LOOK_CHECK=check_selection.py scripts/capture_look.sh <dir>`, the
   same with `LOOK_ARMY=260` for frame time, and with `LOOK_STILL=1` followed
   by `python3 scripts/ring_shimmer.py <dir>`.
+
+## Units animated on the GPU (T151, 2026-12-23)
+
+Run `scripts/headless.sh scripts/ue/gpu_units.py` after importing or changing
+a unit (also after `setup_dwarf_infantry.py` and `lock_dwarf_root.py`).
+
+- `RTSUnitRenderer` draws all units whose Blueprint has `RTSUnitClips`, with
+  the engine's `UAnimSequenceTransformProviderDataInstance`: the CPU only says
+  which clip, from when and how fast. `warlords.GpuUnits 0` in the console goes
+  back to one skeleton per unit.
+- A mesh needs "Optimize for Instancing" on every LOD, and its material the
+  usage InstancedSkinnedMesh, or units turn grey. The base material of Tripo
+  imports belongs to the engine: set the usage on our material instance.
+- An action the Blueprint starts with Play Animation is picked up and played.
+- Hidden meshes keep moving their physics bodies unless collision is off.
+- `LOOK_CHECK=check_gpu_units.py scripts/capture_look.sh <dir>` takes pictures
+  both ways and checks clicks; `LOOK_ARMY=260` times both ways.
+- `check_smooth.py` reads the unit's own skeleton: use it with
+  `LOOK_CVARS="warlords.GpuUnits 0"`.
+- HighResShot frames taken in a row look grainy in both ways (no TSR history).
+- A new worktree with a copied `Intermediate` builds the old worktree's
+  sources: delete `Intermediate/Build` first.
