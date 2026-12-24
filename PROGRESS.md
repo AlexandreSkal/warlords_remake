@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T170 in review (2026-12-23): lighter unit movement in Unreal (`RTSUnitMovement`): nav mesh walking and a light push between units. Crossing groups no longer jam. Waiting for the owner's test.
 - T163 complete (2026-12-23), approved by the owner and merged: no flicker while zooming in Unreal. The camera is placed before the engine takes its place for the frame (one frame of sky per wheel step before), and motion blur is off.
 - T151 complete (2026-12-23), approved by the owner and merged: units are animated on the GPU, each in its own time. 300 units: standing 32.7 to 11.9 ms, walking 70.2 to 23.2 ms. New unit models must be added to unreal/scripts/ue/gpu_units.py.
 - T156 complete (2026-12-23), approved by the owner and merged: selected units get thin rings on the ground that merge, as in War for Westeros; no text.
