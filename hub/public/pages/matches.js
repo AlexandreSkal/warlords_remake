@@ -8,15 +8,15 @@ import { el, empty, link, main } from '../dom.js';
 import { clock, resources } from '../match-analysis.js';
 
 const index = '/production/matches';
-const colours = ['#3987e5', '#e66767', '#199e70', '#c98500']; // as the sides in the game
+const colours = ['#3987e5', '#e66767', '#199e70', '#c98500', '#9887ef', '#e76624', '#00a8b8', '#e24d8b']; // as the sides in the game
 const levelNames = { bug: '✖ Bug', odd: '▲ Odd', look: '⚑ Marked' };
 const count = value => Math.round(value).toLocaleString('en');
-const nameOf = ({ side, computer }) => 'Side ' + side + (computer ? ' (computer)' : ' (player)');
+const nameOf = ({ side, computer }, kind) => 'Side ' + side + (kind === 'battle' ? '' : computer ? ' (computer)' : ' (player)');
 const day = started => new Date(started).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const words = id => id.replaceAll('-', ' ');
 
-function result({ state, winner, sides }) {
-  if (state === 'won') return nameOf(sides.find(({ side }) => side === winner) ?? { side: winner, computer: true }) + ' won';
+function result({ state, winner, sides, kind }) {
+  if (state === 'won') return nameOf(sides.find(({ side }) => side === winner) ?? { side: winner, computer: true }, kind) + ' won';
   return { nobody: 'Nobody left', time: 'No winner in time', quit: 'Left before the end', crash: 'Stopped, maybe a crash', running: 'Being played' }[state] ?? state;
 }
 
@@ -50,16 +50,16 @@ function batchPanel(batch) {
 async function showList() {
   heading('Matches');
   main.append(el('p', {}, 'Every match played in the game window is kept here. In a match, F8 marks a moment to look at later. ',
-    'Computers play a batch with ', el('code', {}, 'unreal/scripts/play_matches.sh 10'), '.'));
+    'Computers play a batch with ', el('code', {}, 'unreal/scripts/play_matches.sh 10'), ', and big armies meet with ', el('code', {}, 'play_battle.sh 500'), '.'));
   const { matches, batches, broken } = await api('/api/matches');
   if (!matches.length && !broken.length) return main.append(empty('No match yet.'));
   if (broken.length) main.append(el('p', { role: 'alert' }, 'Cannot be read: ' + broken.join(', ')));
   const only = new URLSearchParams(location.search).get('show') ?? 'all';
-  const choices = [['all', 'All'], ['player', 'Played by hand'], ['computer', 'Computers']];
+  const choices = [['all', 'All'], ['player', 'Played by hand'], ['computer', 'Computers'], ['battle', 'Big battles']];
   main.append(el('nav', { class: 'actions match-filter', 'aria-label': 'Which matches' }, choices.map(([id, name]) =>
     el('a', { href: id === 'all' ? index : index + '?show=' + id, ...(id === only ? { 'aria-current': 'true' } : {}) }, name))));
   const shown = matches.filter(({ kind }) => only === 'all' || kind === only);
-  if (only !== 'player') main.append(...batches.map(batchPanel));
+  if (only !== 'player') main.append(...batches.filter(({ kind }) => only === 'all' ? kind !== 'battle' : kind === only).map(batchPanel));
   main.append(shown.length ? table('Matches', ['Match', 'Result', 'Length', 'Found', 'Batch'], shown.map(match => [
     link(day(match.started), index + '/' + match.id), result(match), clock(match.seconds), counted(match.findings), match.batch || (match.kind === 'player' ? 'By hand' : '—')]))
     : empty('No match of this kind yet.'));
@@ -93,7 +93,10 @@ async function showMatch(id) {
   const valueOf = (sample, side, read) => { const now = sample.sides.find(entry => entry.side === side); return now ? read(now) : 0; };
   if (samples.length > 1) {
     main.append(el('section', { class: 'charts', 'aria-label': 'Over time' }, measures.map(([name, read]) => lineChart({ title: name, times, clock, format: count,
-      series: sides.map((side, order) => ({ name: nameOf(side), colour: colours[order % colours.length], values: samples.map(sample => valueOf(sample, side.side, read)) })) }))));
+      series: sides.map((side, order) => ({ name: nameOf(side, match.kind), colour: colours[order % colours.length], values: samples.map(sample => valueOf(sample, side.side, read)) })) })),
+      lineChart({ title: 'Milliseconds a frame', times: times.slice(1), clock, format: count, series: [
+        { name: 'on average', colour: '#c4c4c4', values: samples.slice(1).map(({ frame }) => frame) },
+        { name: 'the longest', colour: '#d28e05', values: samples.slice(1).map(({ worst }) => worst) }] })));
     main.append(el('details', { class: 'panel' }, el('summary', {}, 'The numbers'), table('Numbers over time',
       ['Time', ...sides.flatMap(({ side }) => ['Side ' + side + ' ' + resources.join(' / '), 'Soldiers', 'Army'])],
       samples.map(sample => [clock(sample.t), ...sides.flatMap(({ side }) => {
@@ -102,7 +105,7 @@ async function showMatch(id) {
       })]))));
   }
   for (const side of sides) {
-    main.append(el('section', { class: 'panel', 'aria-label': nameOf(side) }, el('h2', {}, nameOf(side)), table('Units of side ' + side.side, unitHead, unitRows(side.units ?? {}))));
+    main.append(el('section', { class: 'panel', 'aria-label': nameOf(side, match.kind) }, el('h2', {}, nameOf(side, match.kind)), table('Units of side ' + side.side, unitHead, unitRows(side.units ?? {}))));
   }
   main.append(el('details', { class: 'panel' }, el('summary', {}, 'What happened (' + events.length + ')'),
     table('What happened', ['Time', 'Side', 'What', ''], events.map(event => [clock(event.t), String(event.side), event.kind, event.text]))));

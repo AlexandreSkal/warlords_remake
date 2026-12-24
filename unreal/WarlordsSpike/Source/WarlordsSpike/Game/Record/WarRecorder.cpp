@@ -174,7 +174,7 @@ FString UWarRecorder::FolderFor(const TCHAR* CommandLine, bool bUnattended)
 	return bUnattended ? FString() : FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../warlords-media/matches"));
 }
 
-void UWarRecorder::Open(const FString& Folder)
+void UWarRecorder::Open(const FString& Folder, const FString& Kind)
 {
 	if (bOpen || State != TEXT("running"))
 	{
@@ -183,6 +183,7 @@ void UWarRecorder::Open(const FString& Folder)
 	const FDateTime Now = FDateTime::UtcNow();
 	Id = FString::Printf(TEXT("%s-%d"), *Now.ToString(TEXT("%Y%m%d-%H%M%S")), Match->Dice.GetInitialSeed());
 	Started = Now.ToIso8601();
+	KindGiven = Kind;
 	Path = Folder.IsEmpty() ? FString() : Folder / Id + TEXT(".json");
 	Seconds = Match->Seconds();
 	SampleAt = WatchAt = Seconds;
@@ -216,7 +217,7 @@ void UWarRecorder::Open(const FString& Folder)
 bool UWarRecorder::IsPlayer(int32 Number) const
 {
 	const AWarSide* Side = Match->Side(Number);
-	return Side && !Side->bComputer;
+	return Side && !Side->bComputer && KindGiven.IsEmpty();
 }
 
 UWarRecorder::FTally& UWarRecorder::Of(const UWarBody& Body)
@@ -579,7 +580,7 @@ TSharedRef<FJsonObject> UWarRecorder::Record() const
 		}
 		Rows.Add(MakeShared<FJsonValueObject>(Row));
 	}
-	Out->SetStringField(TEXT("kind"), bByHand ? TEXT("player") : TEXT("computer"));
+	Out->SetStringField(TEXT("kind"), !KindGiven.IsEmpty() ? *KindGiven : bByHand ? TEXT("player") : TEXT("computer"));
 	Out->SetArrayField(TEXT("sides"), Rows);
 	Out->SetArrayField(TEXT("samples"), Samples);
 	Out->SetArrayField(TEXT("events"), Events);

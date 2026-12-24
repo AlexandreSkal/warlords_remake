@@ -70,7 +70,7 @@ export function findings(record) {
       return now && now.soldiers >= rules.idleSoldiers && now.idle >= now.soldiers * 0.9;
     });
     if (lasts(idle, rules.idleArmy)) add('odd', 'idle-army', 'Its army stood without an order for ' + clock(idle.to - idle.from) + '.', { side, t: idle.from });
-    if (!computer) continue;
+    if (!computer || record.kind === 'battle') continue;
     const said = events.filter(event => event.kind === 'computer' && event.side === side);
     const attacks = said.filter(event => /^attacks with/.test(event.text)).length;
     const back = said.filter(event => /attack back|goes home/.test(event.text));
@@ -85,7 +85,7 @@ export function findings(record) {
   const dead = sample => sample.sides.reduce((sum, entry) => sum + entry.lost, 0);
   const changes = samples.map((sample, index) => ({ t: sample.t, same: index > 0 && dead(sample) === dead(samples[index - 1]) }));
   const quiet = longest(changes.filter(({ t }) => t >= rules.quiet), ({ same }) => same);
-  if (lasts(quiet, rules.quiet)) add('odd', 'quiet', 'Nobody died for ' + clock(quiet.to - quiet.from) + '.', { t: quiet.from });
+  if (record.kind !== 'battle' && lasts(quiet, rules.quiet)) add('odd', 'quiet', 'Nobody died for ' + clock(quiet.to - quiet.from) + '.', { t: quiet.from });
   if (byHand) {
     const slow = samples.filter(({ frame }) => frame > rules.slowFrame);
     if (slow.length && slow.length >= samples.length * rules.slowShare) {

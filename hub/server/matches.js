@@ -43,7 +43,7 @@ export async function loadMatches(folder) {
     }
   }
   const batches = Map.groupBy(found.matches.filter(({ batch }) => batch), ({ batch }) => batch);
-  found.batches = [...batches].map(([name, matches]) => ({ name, build: matches[0].build, started: matches.at(-1).started, ...sumUp(matches) }));
+  found.batches = [...batches].map(([name, matches]) => ({ name, kind: matches[0].kind, build: matches[0].build, started: matches.at(-1).started, ...sumUp(matches) }));
   return found;
 }
 

@@ -23,8 +23,8 @@ class WARLORDSSPIKE_API UWarRecorder : public UWorldSubsystem
 	GENERATED_BODY()
 
 public:
-	/** Begins with what is on the map now. Without a folder nothing is written. */
-	void Open(const FString& Folder);
+	/** Begins with what is on the map now. Without a folder nothing is written. Kind is told from who plays unless given. */
+	void Open(const FString& Folder, const FString& Kind = FString());
 	/** Where records go: -WarRecord=<folder>, or warlords-media/matches beside the checkout. Empty when this run is a check and did not ask for it. */
 	static FString FolderFor(const TCHAR* CommandLine, bool bUnattended);
 	bool IsOpen() const { return bOpen; }
@@ -90,7 +90,7 @@ private:
 	TArray<TSharedPtr<FJsonValue>> Samples, Events;
 	TMap<TWeakObjectPtr<UWarBody>, int32> Levels; // of finished buildings
 	TMap<TWeakObjectPtr<UWarBody>, FStill> Still;
-	FString Id, Path, State, Started;
+	FString Id, Path, State, Started, KindGiven;
 	double Seconds = 0.0, SampleAt = 0.0, WatchAt = 0.0, StuckAt = 0.0, SaveAt = 0.0, Longest = 0.0;
 	double FrameAt = 0.0, FrameSum = 0.0, FrameWorst = 0.0;
 	int32 Frames = 0, Winner = 0, Marks = 0, Dropped = 0;

@@ -27,6 +27,9 @@ test('the list sums up a batch and leads to a match', async ({ page }) => {
   await expect(batch).toContainText('2 matches, 2 with a winner: side 2 won 2');
   await expect(batch).toContainText('In 1 of 2 matches, as: dwarf-runner does not get on');
   await expect(page.getByRole('table', { name: 'Matches' }).locator('tbody tr')).toHaveCount(3);
+  await page.getByRole('link', { name: 'Big battles' }).click();
+  await expect(page.getByText('No match of this kind yet.')).toBeVisible();
+  await expect(batch).toHaveCount(0);
   await page.getByRole('link', { name: 'Played by hand' }).click();
   await expect(page.getByRole('table', { name: 'Matches' }).locator('tbody tr')).toHaveCount(1);
   await expect(batch).toHaveCount(0);
