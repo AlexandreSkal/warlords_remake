@@ -7,8 +7,8 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T208 in review (2026-12-24), waits for the owner: RuneLord T-pose body and staff, each from four sides (all VA01; concept VA02 approved, T205 done). Next, after the owner accepts: mark `gear` and `views`, then Tripo. Brow band, tablet and sash stay on the body.
 - T209 in review (2026-12-24), waits for the owner: Dwarf Lord poleaxe with a double blade, 22% larger, `views/poleaxe` v002 (VA02). Step `gear` is marked. Next, after the approval: mark `views`, then Tripo from these views (the concept pictures still show one blade).
-- T205 in review (2026-12-24), waits for the owner: final concept of the RuneLord from option A (Ancião das Runas), concept/character v003 (VA02), with a new staff head (wings up, `staff.png`). T201 is done. Next, after the approval: step `gear` (T-pose body, staff).
 - T203 in review (2026-12-24), waits for the owner: Dwarf Crossbow in 3D. High detail body, hat, quiver and crossbow, and `model/light` v001 (5,855 triangles, body without holes), all VB01. T198 is done. Next, after the owner accepts: mark `tripo` and `light`, then step 7 (join, one texture, rig). The light body is reduced from the high model by script, not by Tripo Smart Low Poly.
 - T196 in review (2026-12-24), waits for the owner: calm walk for the Dwarf Runner, `animation/walk` v003, head up, 82 cm/s, already in Unreal. Captured heads lean 18 to 45 degrees too far forward on our skeleton: use `head=` in `Mocap`.
 - T197 in review (2026-12-24), waits for the owner: the Dwarf Infantry has no hat in the game, rig v007 and all clips. `concept/character` v006 and `animation/get-up` v002 wait for approval; then link the old versions that fit and mark the steps again. Its jog bends the head like the old Runner walk did.

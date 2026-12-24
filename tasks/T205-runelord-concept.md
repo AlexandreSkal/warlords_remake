@@ -1,7 +1,7 @@
 ---
 id: T205
 title: RuneLord final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T205-runelord-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Approve concept/character v003 (VA02) of the RuneLord in the Hub, or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ picture.
       `concept/option-a@v001`.
 - [x] Same body height in the picture as the approved Infantry.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character` v003; then mark step `concept`.
+- [x] Owner approved `concept/character` v003 (2026-12-24); step `concept` marked.
 
 ## Implementer report
 
