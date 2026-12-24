@@ -734,3 +734,16 @@ Same places, trees of today against quiet ones (1080p):
 The last line is not a blink: nearly all of it is one line where dark trees
 slide over white snow, and the frames there are steady. One run each.
 Zooming (`film_zoom.py`, at the base) is the same as before.
+
+Frame time at 3840x2160 with 120 units, camera still, two runs each taken in
+turn (no other Unreal at the start or end of a run, but other programs loaded
+the processor):
+
+| | today | quiet |
+|---|---|---|
+| wood on the right | 13.9, 13.2 ms | 12.2, 10.4 ms |
+| snow | 12.7, 11.9 ms | 11.2, 9.0 ms |
+| base | 11.9, 11.9 ms | 12.5, 11.9 ms |
+
+The big closed forest was not timed: it is on the left half, so it needs
+`--map all`.

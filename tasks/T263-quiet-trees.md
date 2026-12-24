@@ -1,7 +1,7 @@
 ---
 id: T263
 title: A second kind of tree, quiet and dark, after War for Westeros
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T263-quiet-trees
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Say yes to the free test wood, and whether T235 (ground, shadows) goes to main
+owner_action: Walk through L_QuietTrees and choose, left the trees of today, right the quiet ones
 ---
 
 ## Goal
@@ -52,8 +52,17 @@ Ways to build them:
 
 ## Acceptance checks
 
-- [ ] A test wood of the new trees beside the present one, same camera.
+- [x] A test wood of the new trees beside the present one, same camera.
 - [ ] Crowns darker than the grass and near the reference in saturation.
 - [ ] Blinking at rest and moving (`film_rest.py`, `film_pan.py`) below today's.
 - [ ] Frame time in the woods not worse than 19.5 ms at 4K.
 - [ ] Owner chooses before the whole map changes.
+
+## Result (2026-12-24)
+
+The owner said yes to the test wood and to merging T235. Made from the free
+Poly Haven fir twigs, in the test map `L_QuietTrees`; numbers in
+`unreal/NOTES.md`, "Quiet trees (T263)"; picture `unreal/captures/t263-today-and-quiet.jpg`.
+Open: the owner's choice, the timing of the big closed forest, dry trees for
+the desert. Crown colour was judged by eye against the reference, not measured.
+Not reviewed by an independent critic.
