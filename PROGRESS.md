@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T223 in review (2026-12-24), waits for the owner: three Human Peasant options, A Mão da Aldeia (VA01), B Homem do Campo (VB01), C Carregador (VC01), the first Human unit; the proposed look of the race is in `tasks/T223-peasant-options.md`. Next, after the owner picks: `concept/character`, and write `content/art/humans/style.json` from it.
 - T219 in review (2026-12-24), waits for the owner: Dwarf Lord animated after WBC2 (ADGX): walk, jog (201 cm/s, his balance speed is 200), idle, attack (hit on frame 24), idle-lean and death, all v001 (VA01), and `rig/body` v002 (VA02) with an extra bone `weapon_r` for the poleaxe (24 bones, shared skeleton unchanged). Next, after the owner accepts: approve the rig v002 with them, mark `animation`, then step 9, Unreal; test `weapon_r` there (`art/models/dwarves/dwarf-lord/animation/README.md`).
 - T221 in review (2026-12-24), waits for the owner: Dwarf Berserker final concept from option A, Espinho de Ferro, `concept/character` v002 (VA02). Next, after the owner approves: mark `concept`, then step 3: body, helmet and forearm blade apart.
 - T220 complete (2026-12-24): three Dwarf Berserker options; the owner picked A, Espinho de Ferro (VA01).
