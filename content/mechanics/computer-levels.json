@@ -1,0 +1,26 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "computer-levels",
+  "name": "Computer levels",
+  "status": "implemented",
+  "category": "progression",
+  "summary": "Six levels of the computer, from Squire to Emperor. All gather and see alike; a higher one pays less, may have a larger army and hero, researches faster, has stronger towers and attacks with more soldiers.",
+  "parameters": [],
+  "tables": [
+    {
+      "id": "levels",
+      "name": "What each level has",
+      "columns": ["Level", "Merchant skill", "Army limit", "Research time (%)", "Building damage", "Seconds less per mana", "Hero level (%)", "Attack size (%)", "Repair chance (%)", "Experience for beating it"],
+      "rows": [
+        ["squire", 0, 2, 100, -2, 0, 33.4, 40, 10, 1],
+        ["knight", 10, 4, 100, 0, 0, 66.7, 60, 10, 1],
+        ["lord", 20, 6, 100, 1, 0.2, 100, 80, 25, 2],
+        ["prince", 20, 8, 90, 2, 0.3, 100, 100, 100, 3],
+        ["warlord", 25, 10, 80, 3, 0.4, 100, 130, 100, 4],
+        ["emperor", 25, 12, 70, 5, 0.6, 100, 160, 100, 5]
+      ]
+    }
+  ],
+  "notes": "WBC2 program: Merchant 0x60e530 (instead of the skill of its hero; prices in mechanics/merchant), army limit 0x528f80 (in WBC2 points: mechanics/army-limit doubles them), research 0x5237c0, damage 0x520520, mana 0x620b98, hero 0x424e80 (mechanics/computer-hero), size of its groups 0x4eada0 and 0x4ec430 (here of the attacks in mechanics/computer-player), repairs 0x4f7470, experience 0x4502f0. Knight is the level WBC2 offers first. Two values are not those of WBC2, where they look like mistakes: the Emperor paid as with Merchant 0 (150%), here as the Warlord; the Squire repaired always, here as seldom as the Knight. Not in ours: the most towers it builds (3, 7, 13, 20, 30, 45), how often it aims at a human rather than another computer, how often it casts, and what it plans to own. A computer without a level plays by the rules of a player. Read by Unreal (T283); not in the simulation."
+}

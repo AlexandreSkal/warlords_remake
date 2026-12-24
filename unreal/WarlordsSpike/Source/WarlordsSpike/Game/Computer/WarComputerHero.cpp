@@ -42,14 +42,14 @@ namespace
 	}
 }
 
-int32 WarComputerHero::Level(int32 Players, FRandomStream& Dice)
+int32 WarComputerHero::Level(int32 Players, float Share, FRandomStream& Dice)
 {
 	const int32 Least = HeroNumber(TEXT("least-level"));
 	const int32 Spread = HeroNumber(TEXT("spread"));
 	const int32 Last = HeroTable(TEXT("hero-levels"), TEXT("levels")).Rows.Num();
 	const int32 Sign = Dice.RandRange(0, 1) ? -1 : 1;
 	const int32 Near = FMath::Max(Players, Least) + Sign * Dice.RandRange(0, Spread);
-	return FMath::Clamp(FMath::FloorToInt32(Near * HeroNumber(TEXT("level-share"))), Least, FMath::Max(Last, Least));
+	return FMath::Clamp(FMath::FloorToInt32(Near * Share), Least, FMath::Max(Last, Least));
 }
 
 FWarHero WarComputerHero::Make(const FWarUnitType& Base, FName Race, int32 Level, FRandomStream& Dice)

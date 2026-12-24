@@ -6,6 +6,7 @@
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarExperience.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hero/WarHeroes.h"
@@ -798,6 +799,7 @@ WarHud::EEnd WarHud::End(const UWarMatch& Match, int32 Side)
 
 namespace
 {
+	const FKey LevelKeys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 	const TCHAR* AttributeNames[War::Attributes] = {TEXT("Strength"), TEXT("Dexterity"), TEXT("Intelligence"), TEXT("Charisma")};
 	const FKey GrowthKeys[WarHud::GrowthButtons] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four};
 
@@ -825,6 +827,42 @@ namespace
 		}
 		return FString::Join(Parts, TEXT(", "));
 	}
+}
+
+TArray<FWarButton> WarHud::Levels()
+{
+	TArray<FWarButton> Made;
+	const FWarTable* Prices = FWarCatalog::Get().Table(TEXT("merchant"), TEXT("cost"));
+	const double Scale = FWarCatalog::Get().Number(TEXT("army-limit"), TEXT("scale"));
+	for (const FWarComputerLevel& Each : FWarComputerLevel::All())
+	{
+		if (Made.Num() == UE_ARRAY_COUNT(LevelKeys))
+		{
+			break;
+		}
+		FWarButton& Button = Made.AddDefaulted_GetRef();
+		Button.Key = LevelKeys[Made.Num() - 1];
+		Button.Id = Each.Id;
+		Button.Name = Each.Name();
+		const int32 Hero = Each.Hero * 100.f;
+		Button.Text = FString::Printf(TEXT("prices %d%%, army +%d, its hero at %s"), Prices ? int32(Prices->At(double(Each.Merchant))) : 100, int32(Each.Army * Scale),
+			*(Hero < 100 ? FString::Printf(TEXT("%d%% of your level"), Hero) : FString(TEXT("your level"))));
+	}
+	return Made;
+}
+
+FString WarHud::Rival(const UWarMatch& Match, int32 Side)
+{
+	TArray<const AWarSide*> Others;
+	for (const AWarSide* Each : Match.Sides())
+	{
+		if (Each->Number != Side)
+		{
+			Others.Add(Each);
+		}
+	}
+	const FString Name = Others.Num() == 1 ? FWarComputerLevel::Of(Others[0]).Name() : FString();
+	return Name.IsEmpty() ? FString(TEXT("The enemy")) : FString::Printf(TEXT("The computer (%s)"), *Name);
 }
 
 WarHud::FGrowth WarHud::Growth(const UWarHeroes& Heroes)

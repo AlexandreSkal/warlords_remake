@@ -340,6 +340,54 @@ bool FWarComputerHeroTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarComputerLevelAttackTest, "Computer.Level.Attack")
+bool FWarComputerLevelAttackTest::RunTest(const FString&)
+{
+	// Ten soldiers make the first attack: a Squire is content with 4, an Emperor waits for 16.
+	struct FRow { const TCHAR* Level; int32 Goes; };
+	for (const FRow& Row : {FRow{TEXT("squire"), 4}, {TEXT("knight"), 6}, {TEXT(""), 10}, {TEXT("emperor"), 16}})
+	{
+		for (const int32 Soldiers : {Row.Goes - 1, Row.Goes})
+		{
+			FMatchField Test;
+			Test.Match->Side(2)->bComputer = true;
+			Test.Match->Side(2)->Level = Row.Level;
+			for (int32 Index = 0; Index < Soldiers; ++Index)
+			{
+				Test.Unit(TEXT("dwarf-infantry"), 2, 4000.f, (Index - Soldiers / 2) * 150.f);
+			}
+			Test.Run(18.f); // it looks after 15 s
+			const bool bGoes = Test.Of<UWarUnit>(2).ContainsByPredicate([](const UWarUnit* Each) { return Each->Doing(EWarOrder::AttackMove); });
+			TestEqual(FString::Printf(TEXT("'%s' attacks with %d"), Row.Level, Soldiers), bGoes, Soldiers == Row.Goes);
+		}
+	}
+	return true;
+}
+
+WAR_TEST(FWarComputerLevelRepairTest, "Computer.Level.Repair")
+bool FWarComputerLevelRepairTest::RunTest(const FString&)
+{
+	int32 Looks[2] = {0, 0};
+	for (const int32 Index : {0, 1})
+	{
+		for (int32 Seed = 1; Seed <= 8; ++Seed)
+		{
+			FMatchField Test;
+			Test.Match->Dice.Initialize(Seed);
+			AWarSide& Side = *Test.Match->Side(2);
+			UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, Test.Start(2));
+			Side.bComputer = true;
+			Side.Level = Index ? TEXT("emperor") : TEXT("squire");
+			Side.Stock = {900, 900, 900, 900};
+			Citadel->Hits = Citadel->MaxHits * 0.5f;
+			Test.Run(25.f); // it looks after 20 s
+			Looks[Index] += Citadel->Hits > Citadel->MaxHits * 0.5f;
+		}
+	}
+	TestTrue(FString::Printf(TEXT("an Emperor repairs at once, a Squire seldom: %d and %d of 8"), Looks[1], Looks[0]), Looks[1] == 8 && Looks[0] <= 3);
+	return true;
+}
+
 WAR_TEST(FWarComputerMatchTest, "Computer.Match")
 bool FWarComputerMatchTest::RunTest(const FString&)
 {

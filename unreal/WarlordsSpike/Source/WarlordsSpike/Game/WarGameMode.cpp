@@ -5,6 +5,7 @@
 #include "EngineUtils.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerHero.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hero/WarHeroes.h"
@@ -40,7 +41,7 @@ AWarGameMode::AWarGameMode()
 	HUDClass = AWarScreen::StaticClass();
 }
 
-void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero)
+void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero, FName Level)
 {
 	// Bright on the map and the flags, washed on the clothes. The blue cloth is the owner's (T230); the others are about as light.
 	struct FDress { FLinearColor Colour, Cloth; };
@@ -52,6 +53,8 @@ void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool
 	const FDress& Dress = Dresses[(Number - 1) % UE_ARRAY_COUNT(Dresses)];
 	AWarSide* Side = Match.AddSide(Number);
 	Side->bComputer = bComputer;
+	Side->Level = Level;
+	UE_CLOG(bComputer && !Level.IsNone() && FWarComputerLevel::Of(Side).Id.IsNone(), LogWar, Error, TEXT("There is no computer level '%s'; side %d plays by the rules of a player"), *Level.ToString(), Number);
 	Side->Colour = Dress.Colour;
 	Side->Cloth = Dress.Cloth;
 	Side->Stock = {300, 300, 300, 300};
@@ -66,9 +69,9 @@ void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool
 			const UWarUnit* His = Other->bComputer ? nullptr : Match.Hero(Other->Number);
 			Best = FMath::Max(Best, His ? His->Learned().Level : 0);
 		}
-		Made = WarComputerHero::Make(*Sheet, Side->Race, WarComputerHero::Level(Best, Match.Dice), Match.Dice);
+		Made = WarComputerHero::Make(*Sheet, Side->Race, WarComputerHero::Level(Best, FWarComputerLevel::Of(Side).Hero, Match.Dice), Match.Dice);
 		Hero = &Made;
-		UE_LOG(LogWar, Display, TEXT("The hero of the computer, side %d: %s, level %d"), Number, *Made.Class.ToString(), Made.Level);
+		UE_LOG(LogWar, Display, TEXT("The hero of the computer, side %d%s: %s, level %d"), Number, *(Level.IsNone() ? FString() : TEXT(", ") + Level.ToString()), *Made.Class.ToString(), Made.Level);
 	}
 	Match.SpawnUnit(StartingHero, Number, At, Yaw, Hero);
 	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
@@ -114,44 +117,76 @@ void AWarGameMode::StartPlay()
 		WarLinks::PlaceMine(*GetWorld(), It->Kind, It->Level, It->GetActorLocation());
 	}
 	// The computer plays all sides but the first; from this one on with L_Match?Computers=1.
-	const int32 FirstComputer = UGameplayStatics::GetIntOption(OptionsString, TEXT("Computers"), 2);
+	FirstComputer = UGameplayStatics::GetIntOption(OptionsString, TEXT("Computers"), 2);
 	// The player's hero is kept in Saved/SaveGames; ?Hero=none plays with a new one and saves nothing.
+	const FString Slot = UGameplayStatics::HasOption(OptionsString, TEXT("Hero")) ? UGameplayStatics::ParseOption(OptionsString, TEXT("Hero")) : TEXT("WarlordsHeroes");
+	const bool bSaves = Slot != TEXT("none");
 	UWarHeroes& Heroes = *GetWorld()->GetSubsystem<UWarHeroes>();
 	Heroes.Across = 2.f * GetDefault<AWarCameraPawn>()->Bounds / War::Cell;
 	if (FirstComputer > 1)
 	{
-		const FString Slot = UGameplayStatics::HasOption(OptionsString, TEXT("Hero")) ? UGameplayStatics::ParseOption(OptionsString, TEXT("Hero")) : TEXT("WarlordsHeroes");
-		Heroes.Open(1, StartingHero, Slot == TEXT("none") ? FString() : Slot);
+		Heroes.Open(1, StartingHero, bSaves ? Slot : FString());
 	}
-	TArray<const AWarStart*> Starts;
+	bool bPlayer = false, bComputer = false;
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
 	{
-		Starts.Add(*It);
-	}
-	Starts.Sort([](const AWarStart& A, const AWarStart& B) { return A.Side < B.Side; }); // the hero of a computer looks at those of the players
-	for (const AWarStart* It : Starts)
-	{
-		Found(*Match, It->Side, It->GetActorLocation(), It->Side >= FirstComputer, It->Side == 1 ? Heroes.Own() : nullptr);
-		if (It->bTowers)
+		(It->Side < FirstComputer ? bPlayer : bComputer) = true;
+		if (It->Side < FirstComputer)
 		{
-			PlaceTowers(*Match, It->Side, It->GetActorLocation());
-		}
-		if (It->Side == 1)
-		{
-			for (FConstPlayerControllerIterator Player = GetWorld()->GetPlayerControllerIterator(); Player; ++Player)
-			{
-				if (AWarCameraPawn* Eye = Cast<AWarCameraPawn>((*Player)->GetPawn()))
-				{
-					Eye->GoTo(It->GetActorLocation());
-				}
-			}
+			FoundAt(**It, false, NAME_None);
 		}
 	}
-	if (Match->Sides().IsEmpty())
+	if (!bPlayer && !bComputer)
 	{
 		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
 		return;
 	}
+	// A player says how strong the computer shall be, unless ?Level=lord did.
+	if (bPlayer && bComputer && !UGameplayStatics::HasOption(OptionsString, TEXT("Level")))
+	{
+		GetWorld()->GetSubsystem<UWarLevelChoice>()->Ask(bSaves, [this](FName Level) { Open(Level); });
+		return;
+	}
+	Open(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Level"))));
+}
+
+void AWarGameMode::Open(FName Level)
+{
+	TArray<const AWarStart*> Starts;
+	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
+	{
+		if (It->Side >= FirstComputer)
+		{
+			Starts.Add(*It);
+		}
+	}
+	Starts.Sort([](const AWarStart& A, const AWarStart& B) { return A.Side < B.Side; }); // the same dice make the same match
+	for (const AWarStart* Start : Starts)
+	{
+		const FString Own = UGameplayStatics::ParseOption(OptionsString, FString::Printf(TEXT("Level%d"), Start->Side)); // ?Level2=knight
+		FoundAt(*Start, true, Own.IsEmpty() ? Level : FName(*Own));
+	}
 	GetWorld()->GetSubsystem<UWarVictory>()->Watch();
-	Match->Begin();
+	GetWorld()->GetSubsystem<UWarMatch>()->Begin();
+}
+
+void AWarGameMode::FoundAt(const AWarStart& Start, bool bComputer, FName Level)
+{
+	UWarMatch& Match = *GetWorld()->GetSubsystem<UWarMatch>();
+	const FVector At = Start.GetActorLocation();
+	Found(Match, Start.Side, At, bComputer, Start.Side == 1 ? GetWorld()->GetSubsystem<UWarHeroes>()->Own() : nullptr, Level);
+	if (Start.bTowers)
+	{
+		PlaceTowers(Match, Start.Side, At);
+	}
+	if (Start.Side == 1)
+	{
+		for (FConstPlayerControllerIterator Player = GetWorld()->GetPlayerControllerIterator(); Player; ++Player)
+		{
+			if (AWarCameraPawn* Eye = Cast<AWarCameraPawn>((*Player)->GetPawn()))
+			{
+				Eye->GoTo(At);
+			}
+		}
+	}
 }

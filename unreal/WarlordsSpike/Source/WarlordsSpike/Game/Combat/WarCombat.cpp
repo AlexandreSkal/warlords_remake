@@ -7,6 +7,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
@@ -413,6 +414,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	Made.Height = GroundOf(Body);
 	if (!Unit || !Sheet)
 	{
+		Made.Damage += Made.Damage > 0 ? FWarComputerLevel::Of(Match->Side(Body.GetSide())).Damage : 0;
 		return Made;
 	}
 	const FState* Mine = Known(Body);
@@ -1210,7 +1212,7 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 	}
 	if (const FMana* Caster = Casters.Find(Unit.Type))
 	{
-		Mine.Mana = FMath::Min(Mine.Mana + Seconds / Caster->Seconds, Caster->Most);
+		Mine.Mana = FMath::Min(Mine.Mana + Seconds / (Caster->Seconds - FWarComputerLevel::Of(Match->Side(Unit.GetSide())).ManaSeconds), Caster->Most);
 	}
 }
 

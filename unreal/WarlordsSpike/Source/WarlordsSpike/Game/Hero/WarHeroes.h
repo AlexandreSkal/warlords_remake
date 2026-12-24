@@ -32,7 +32,7 @@ struct FWarReward
 /**
  * The hero the player keeps from match to match. He learns at the end of one,
  * by what his side did in it (content/mechanics/hero-experience.json), and is
- * saved. The heroes of the computer stay at level 1.
+ * saved. Those of the computer are made anew (WarComputerHero).
  */
 UCLASS()
 class WARLORDSSPIKE_API UWarHeroes : public UWorldSubsystem

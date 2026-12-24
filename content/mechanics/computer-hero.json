@@ -20,12 +20,6 @@
       "description": "He is at most this many levels above or below the players' best hero."
     },
     {
-      "id": "level-share",
-      "type": "number",
-      "default": 1,
-      "description": "Part of that level he has. WBC2: a third for the Squire, two thirds for the Knight, all from Lord to Emperor."
-    },
-    {
       "id": "levels-an-attribute",
       "type": "number",
       "default": 10,
@@ -106,5 +100,5 @@
       ]
     }
   ],
-  "notes": "WBC2 program (0x424e80), skirmish. His skills come from his attributes as in mechanics/hero-skills, and these points on top. A 0 under \"Bonus divided by\" gives no bonus. WBC2 makes half of the Runemasters wizards, with a little less Resistance and Morale; ours are all priests. His race ability from level 5, his skill in magic and his spells wait for ours. WBC2 gives the computer prices of its own; ours pays by the Merchant skill of its hero, as a player. Read by Unreal (T275); not in the simulation."
+  "notes": "WBC2 program (0x424e80), skirmish. His skills come from his attributes as in mechanics/hero-skills, and these points on top. A 0 under \"Bonus divided by\" gives no bonus. WBC2 makes half of the Runemasters wizards, with a little less Resistance and Morale; ours are all priests. The part of the players' level he has is in mechanics/computer-levels. His race ability from level 5, his skill in magic and his spells wait for ours. Read by Unreal (T275); not in the simulation."
 }
