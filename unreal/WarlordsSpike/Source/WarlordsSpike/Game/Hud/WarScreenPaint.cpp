@@ -4,6 +4,7 @@
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Hud/WarHudRules.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
@@ -77,8 +78,7 @@ void AWarScreen::PaintPlacing(float Scale)
 	{
 		return;
 	}
-	const bool bSideways = InHand.Turns % 2 == 1;
-	const FIntPoint Cells = FIntPoint(bSideways ? Type->Footprint.Y : Type->Footprint.X, bSideways ? Type->Footprint.X : Type->Footprint.Y) + FIntPoint(Margin * 2, Margin * 2);
+	const FIntPoint Cells = WarHudRules::Size(InHand.Type, InHand.Turns) + FIntPoint(Margin * 2, Margin * 2);
 	const FVector2D From = FVector2D(InHand.At) - FVector2D(Cells) * War::Cell * 0.5;
 	const int32 Wide = Cells.X + 1;
 	if (Measured.Type != InHand.Type || Measured.Turns != InHand.Turns || !Measured.At.Equals(InHand.At))

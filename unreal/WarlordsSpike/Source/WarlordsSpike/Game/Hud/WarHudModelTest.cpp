@@ -68,6 +68,8 @@ bool FWarHudGridTest::RunTest(const FString&)
 	Test.Match->Side(1)->Stock.Gold = 300;
 	TestTrue(TEXT("now it can"), Find(WarHud::Grid(*Test.Match, 1, {Citadel}), TEXT("upgrade"))->Why.IsEmpty());
 	TestNotNull(TEXT("and makes things"), Find(Buttons, TEXT("produce")));
+	TestNotNull(TEXT("and converts what is around it"), Find(Buttons, TEXT("convert")));
+	TestNull(TEXT("an Armory does not"), Find(WarHud::Grid(*Test.Match, 1, {Test.Building(TEXT("armory"), 1, 9000.f, 0.f)}), TEXT("convert")));
 	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, 6000.f, 0.f, 0.4f);
 	TestEqual(TEXT("a site has no buttons"), WarHud::Grid(*Test.Match, 1, {Site}).Num(), 0);
 	return true;
@@ -197,8 +199,8 @@ bool FWarHudGridCellsTest::RunTest(const FString&)
 	const TArray<FVector2D> Cells = WarHud::Cells(Eyrie, 0);
 	const FBox2D Straight(Cells), Turned(WarHud::Cells(Eyrie, 1));
 	TestEqual(TEXT("the shape has eleven cells"), Cells.Num(), 11);
-	TestTrue(TEXT("5 x 3 cells of 2 m"), Straight.GetSize().Equals(FVector2D(800.0, 400.0)));
-	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(400.0, 800.0)));
+	TestTrue(TEXT("3 rows deep along X, 5 cells wide"), Straight.GetSize().Equals(FVector2D(400.0, 800.0)));
+	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(800.0, 400.0)));
 	FWarHudWorld Test;
 	const FVector At = WarHudRules::Snap(*Test.Match, TEXT("eyrie"), FVector(130.f, 130.f, 7.f), 0);
 	TestTrue(TEXT("lands on the grid"), FMath::IsNearlyZero(FMath::Fmod(At.X + Cells[0].X - 100.0, 200.0)) && FMath::IsNearlyZero(FMath::Fmod(At.Y + Cells[0].Y - 100.0, 200.0)) && At.Z == 7.0);

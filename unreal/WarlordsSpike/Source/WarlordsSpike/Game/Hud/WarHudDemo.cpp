@@ -47,7 +47,7 @@ namespace WarHudDemo
 		const auto Building = [&](FName Type, int32 Side, float X, float Y, float Built)
 		{
 			const FWarBuildingType& Sheet = *FWarCatalog::Get().Building(Type);
-			UWarBuilding* Made = NewObject<UWarBuilding>(Block(World, At + FVector(X, Y, 0.f), FVector(Sheet.Footprint.X * 180.f, Sheet.Footprint.Y * 180.f, 500.f), Match.Side(Side)->Colour));
+			UWarBuilding* Made = NewObject<UWarBuilding>(Block(World, At + FVector(X, Y, 0.f), FVector(Sheet.Footprint.Y * 180.f, Sheet.Footprint.X * 180.f, 500.f), Match.Side(Side)->Colour));
 			Made->Setup(Sheet, Side);
 			Made->Built = Built;
 			Made->RegisterComponent();

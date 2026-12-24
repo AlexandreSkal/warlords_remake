@@ -16,7 +16,6 @@ namespace
 
 	const FName HudBuilderTag(TEXT("builder"));
 	const FName HudHeroTag(TEXT("hero"));
-	const FName HudGeneralTag(TEXT("general"));
 
 	/** The rows of a list on a building's sheet. */
 	TArray<const FJsonObject*> Rows(const FWarBuildingType& Type, const TCHAR* List)
@@ -319,7 +318,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 			Add(TEXT("walls"), TEXT("Walls and towers"), EKeys::W, TEXT("walls"), TEXT("Choose a wall, a tower or a mortar"));
 			Add(TEXT("repair"), TEXT("Repair"), EKeys::E, TEXT("repair"), TEXT("Click a damaged building or an unfinished site"));
 		}
-		if (Any(HudHeroTag) || Any(HudGeneralTag))
+		if (Own.ContainsByPredicate([&](const UWarUnit* Unit) { return WarHudRules::CanConvert(Match, *Unit); }))
 		{
 			Add(TEXT("convert"), TEXT("Convert"), EKeys::C, TEXT("convert"), TEXT("Take every mine and building around")).bCtrl = true;
 		}
@@ -341,6 +340,14 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		if (!Rows(Own1->BuildingType(), TEXT("trains")).IsEmpty())
 		{
 			Add(TEXT("rally"), TEXT("Rally point"), EKeys::X, TEXT("guard"), TEXT("Click where new units go; a right click does the same"));
+		}
+		if (WarHudRules::Converting(Match, *Own1) >= 0.f)
+		{
+			Add(TEXT("stop-converting"), TEXT("Stop converting"), EKeys::C, TEXT("cancel"), TEXT("What it had done is lost")).bCtrl = true;
+		}
+		else if (WarHudRules::CanConvert(Match, *Own1))
+		{
+			Add(TEXT("convert"), TEXT("Convert"), EKeys::C, TEXT("convert"), TEXT("Take every mine and building around; it makes nothing meanwhile")).bCtrl = true;
 		}
 	}
 	return Buttons;
@@ -552,7 +559,7 @@ TArray<FVector2D> WarHud::Cells(const FWarBuildingType& Type, int32 Turns)
 		(*Footprint)->TryGetStringArrayField(TEXT("shape"), Shape);
 	}
 	TArray<FVector2D> Found;
-	for (int32 Y = 0; Y < Type.Footprint.Y; ++Y)
+	for (int32 Y = 0; Y < Type.Footprint.Y; ++Y) // rows from the back to the front, which looks to +X
 	{
 		for (int32 X = 0; X < Type.Footprint.X; ++X)
 		{
@@ -560,7 +567,7 @@ TArray<FVector2D> WarHud::Cells(const FWarBuildingType& Type, int32 Turns)
 			{
 				continue;
 			}
-			FVector2D At((X + 0.5 - Type.Footprint.X * 0.5) * War::Cell, (Y + 0.5 - Type.Footprint.Y * 0.5) * War::Cell);
+			FVector2D At((Y + 0.5 - Type.Footprint.Y * 0.5) * War::Cell, (X + 0.5 - Type.Footprint.X * 0.5) * War::Cell);
 			for (int32 Turn = 0; Turn < (Turns & 3); ++Turn)
 			{
 				At = FVector2D(-At.Y, At.X); // as a yaw of 90 degrees

@@ -7,7 +7,9 @@ import time
 import unreal
 
 OUT = os.environ["HUD_OUT"]
+# The pointer goes to the middle first: at an edge it scrolls the view.
 STEPS = f"""
+move 960 500
 scene 990 -7210
 150
 shot {OUT}/01-start.png
@@ -116,8 +118,8 @@ shot {OUT}/12-victory.png
 """
 if os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
-scene 990 -7210
 move 960 500
+scene 990 -7210
 5
 army {os.environ["HUD_ARMY"]}
 150

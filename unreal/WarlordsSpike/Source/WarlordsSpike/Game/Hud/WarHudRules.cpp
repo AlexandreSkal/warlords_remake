@@ -5,6 +5,7 @@
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
+#include "Game/WarUnit.h"
 
 // STAND-IN until T254 and T258 are merged; see the header.
 
@@ -137,8 +138,7 @@ FString WarHudRules::WhyNotPlace(const UWarMatch& Match, int32 Side, FName Type,
 	{
 		return Why;
 	}
-	const FIntPoint Size = FWarCatalog::Get().Building(Type)->Footprint;
-	const FVector2D Half = FVector2D(Turns % 2 ? Size.Y : Size.X, Turns % 2 ? Size.X : Size.Y) * War::Cell * 0.5;
+	const FVector2D Half = FVector2D(Size(Type, Turns)) * War::Cell * 0.5;
 	const FBox2D Room(FVector2D(At) - Half, FVector2D(At) + Half);
 	for (const UWarBody* Body : Match.Bodies())
 	{
@@ -150,18 +150,25 @@ FString WarHudRules::WhyNotPlace(const UWarMatch& Match, int32 Side, FName Type,
 	return FString();
 }
 
+// -> FWarBuildingPlan::Of(Type).Size, turned
+FIntPoint WarHudRules::Size(FName Type, int32 Turns)
+{
+	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
+	const FIntPoint Wide = Sheet ? Sheet->Footprint : FIntPoint(1, 1);
+	return Turns % 2 ? Wide : FIntPoint(Wide.Y, Wide.X); // the front looks to +X
+}
+
 // -> UWarBuildings::Snap(Type, At, Turns)
 FVector WarHudRules::Snap(const UWarMatch& Match, FName Type, const FVector& At, int32 Turns)
 {
-	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
-	const FIntPoint Size = Sheet ? Sheet->Footprint : FIntPoint(1, 1);
+	const FIntPoint Cells = Size(Type, Turns);
 	// An odd number of cells has its middle in a cell, an even one on a line.
 	const auto Near = [](double Value, int32 Cells)
 	{
 		const double Middle = Cells % 2 ? War::Cell * 0.5 : 0.0;
 		return FMath::RoundToDouble((Value - Middle) / War::Cell) * War::Cell + Middle;
 	};
-	return FVector(Near(At.X, Turns % 2 ? Size.Y : Size.X), Near(At.Y, Turns % 2 ? Size.X : Size.Y), At.Z);
+	return FVector(Near(At.X, Cells.X), Near(At.Y, Cells.Y), At.Z);
 }
 
 // -> UWarBuildings::WhyNotTrain(At, Unit)
@@ -198,13 +205,21 @@ FString WarHudRules::WhyNotUpgrade(const UWarMatch& Match, const UWarBuilding& A
 	return Lacks(Match, At.GetSide(), Base, {}, PriceOf(Next));
 }
 
-// -> UWarEconomy, whatever T258 names it
+// -> UWarEconomy::CanConvert(Body)
+bool WarHudRules::CanConvert(const UWarMatch&, const UWarBody& Body)
+{
+	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	return Building ? Building->IsFinished() && Building->Type == TEXT("citadel") : Unit && (Unit->Has(TEXT("hero")) || Unit->Has(TEXT("general")));
+}
+
+// -> Body.Converting
 float WarHudRules::Converting(const UWarMatch&, const UWarBody&)
 {
 	return -1.f;
 }
 
-// -> the number T258 puts in content/mechanics
+// -> UWarEconomy::Places()
 int32 WarHudRules::MinePlaces(const UWarMatch&)
 {
 	return 8; // T248, 5

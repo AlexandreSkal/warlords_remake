@@ -416,6 +416,7 @@ void AWarScreen::Press(FName Id)
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
+	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting"))) { Ask(Id, Building); }
 	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
 	else if (Id == TEXT("stop"))
 	{

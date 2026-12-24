@@ -25,7 +25,7 @@ namespace
 			FActorSpawnParameters How;
 			How.Owner = Player;
 			Screen = World->SpawnActor<AWarScreen>(How);
-			for (const TCHAR* Verb : {TEXT("place"), TEXT("train"), TEXT("research"), TEXT("upgrade"), TEXT("cancel"), TEXT("rally"), TEXT("raze")})
+			for (const TCHAR* Verb : {TEXT("place"), TEXT("train"), TEXT("research"), TEXT("upgrade"), TEXT("cancel"), TEXT("rally"), TEXT("raze"), TEXT("convert")})
 			{
 				Match->TeachCommand(Verb, [this](AWarSide&, const FWarCommand& Command) { Asked.Add(Command); return FString(); });
 			}
@@ -124,6 +124,8 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	Screen.PressKey(EKeys::X);
 	Screen.Click(nullptr, FVector(2000.f, 2000.f, 0.f), false);
 	TestTrue(TEXT("X and a click set the rally point"), Test.Last(TEXT("rally"), NAME_None) && Test.Asked.Last().Place.Equals(FVector(2000.f, 2000.f, 0.f)));
+	Screen.PressKey(EKeys::C, true);
+	TestTrue(TEXT("Ctrl+C converts from the Citadel"), Test.Last(TEXT("convert"), NAME_None) && Test.Asked.Last().Subject == Citadel);
 	Screen.PressKey(EKeys::D, true);
 	TestTrue(TEXT("Ctrl+D razes"), Test.Last(TEXT("raze"), NAME_None) && Test.Asked.Last().Subject == Citadel);
 	return true;
