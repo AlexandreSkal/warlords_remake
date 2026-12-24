@@ -1,0 +1,793 @@
+#include "Game/Hud/WarScreen.h"
+
+#include "Engine/GameViewportClient.h"
+#include "Engine/World.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Economy/WarMine.h"
+#include "Game/Hud/SWarScreen.h"
+#include "Game/Hud/WarHudRules.h"
+#include "Game/Hud/WarScreenArt.h"
+#include "Game/WarCameraPawn.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "Game/WarSide.h"
+#include "Game/WarUnit.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "LandscapeProxy.h"
+#include "RTSCameraComponent.h"
+
+namespace
+{
+	constexpr double RefreshEvery = 0.1;     // seconds
+	constexpr double LookEvery = 0.25;
+	constexpr double WarningLasts = 4.0;
+	constexpr double TwiceWithin = 0.35;     // between two presses of a group
+	constexpr double PictureAfter = 1.0;     // seconds of the world, so that the ground is there
+	constexpr float FarView = 40000.f;       // cm; as far as the frame on the map reaches
+}
+
+AWarScreen::AWarScreen()
+{
+	PrimaryActorTick.bTickEvenWhenPaused = true;
+}
+
+UWarMatch* AWarScreen::Match() const
+{
+	return GetWorld()->GetSubsystem<UWarMatch>();
+}
+
+AWarPlayerController* AWarScreen::Player() const
+{
+	return Cast<AWarPlayerController>(GetOwningPlayerController());
+}
+
+int32 AWarScreen::Side() const
+{
+	return Player() ? Player()->Side : War::Neutral;
+}
+
+AWarCameraPawn* AWarScreen::Eye() const
+{
+	return Player() ? Cast<AWarCameraPawn>(Player()->GetPawn()) : nullptr;
+}
+
+TArray<UWarBody*> AWarScreen::Selection() const
+{
+	TArray<UWarBody*> Bodies;
+	if (const AWarPlayerController* Mine = Player())
+	{
+		for (const TWeakObjectPtr<UWarBody>& Each : Mine->Selection())
+		{
+			if (Each.IsValid() && Each->IsAlive())
+			{
+				Bodies.Add(Each.Get());
+			}
+		}
+	}
+	return Bodies;
+}
+
+void AWarScreen::BeginPlay()
+{
+	Super::BeginPlay();
+	const FWarCatalog& Catalog = FWarCatalog::Get();
+	bShowFull = Catalog.Number(TEXT("hp-bar-visibility"), TEXT("show-at-full")) != 0.0;
+	if (const FWarTable* Table = Catalog.Table(TEXT("game-speed"), TEXT("speeds")))
+	{
+		for (const TArray<FString>& Row : Table->Rows)
+		{
+			AllSpeeds.Add({Row[0], float(Table->At(Row[0]))});
+			if (AllSpeeds.Last().Factor == 1.f)
+			{
+				NowSpeed = AllSpeeds.Num() - 1;
+			}
+		}
+	}
+	AWarPlayerController* Mine = Player();
+	if (!Mine)
+	{
+		return;
+	}
+	AddTickPrerequisiteActor(Mine); // it reads the mouse first
+	Mine->OnSelection.AddUObject(this, &AWarScreen::Refresh);
+	Mine->OnRefused.AddUObject(this, &AWarScreen::Warn);
+	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
+	{
+		Drawings = FWarScreenArt::Load(Pictures);
+		SAssignNew(Widget, SWarScreen).Screen(this);
+		Viewport->AddViewportWidgetContent(Widget.ToSharedRef(), 5);
+		// The mouse belongs to the buttons too, and stays seen while it drags a box.
+		FInputModeGameAndUI Both;
+		Both.SetHideCursorDuringCapture(false);
+		Mine->SetInputMode(Both);
+	}
+	Refresh();
+}
+
+void AWarScreen::EndPlay(const EEndPlayReason::Type Reason)
+{
+	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
+	if (Viewport && Widget)
+	{
+		Viewport->RemoveViewportWidgetContent(Widget.ToSharedRef());
+	}
+	Widget.Reset();
+	Super::EndPlay(Reason);
+}
+
+void AWarScreen::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	AWarPlayerController* Mine = Player();
+	if (!Mine)
+	{
+		return;
+	}
+	ReadKeys();
+	ReadRally();
+	const double Now = GetWorld()->GetRealTimeSeconds();
+	if (Now >= RefreshAt)
+	{
+		RefreshAt = Now + RefreshEvery;
+		Refresh();
+	}
+	if (Now >= LookAt)
+	{
+		LookAt = Now + LookEvery;
+		LookAtMatch();
+	}
+	if (Widget)
+	{
+		MeasureFrame();
+		if (!Picture && GetWorld()->GetTimeSeconds() > PictureAfter)
+		{
+			Map.Half = Eye() ? Eye()->Bounds + 1000.f : Map.Half;
+			Picture = FWarScreenArt::TakeMap(*GetWorld(), Map);
+		}
+	}
+	Mine->CurrentMouseCursor = Aiming.IsNone() ? EMouseCursor::Default : EMouseCursor::Crosshairs;
+	bHadMode = Mine->HasMode();
+}
+
+void AWarScreen::LookAtMatch()
+{
+	for (const FWarMessages::FEntry& Each : Watch.Look(*Match(), Side()))
+	{
+		News.Post(Each);
+	}
+	Ended = WarHud::End(*Match(), Side());
+	if (Ended != WarHud::EEnd::None && !bWatchOn)
+	{
+		CloseDialog();
+		Player()->EndMode();
+	}
+}
+
+void AWarScreen::Refresh()
+{
+	const UWarMatch& Now = *Match();
+	const TArray<UWarBody*> Chosen = Selection();
+	NowPanel = WarHud::Panel(Now, Side(), Chosen);
+	NowButtons = WarHud::Grid(Now, Side(), Chosen);
+	const auto Has = [&](FName Id) { return NowButtons.ContainsByPredicate([&](const FWarButton& Each) { return Each.Id == Id; }); };
+	const UWarBuilding* Building = WarHud::Building(Side(), Chosen);
+	NowCards.Reset();
+	switch (NowDialog)
+	{
+	case EWarDialog::Buildings:
+	case EWarDialog::Walls:
+		if (Has(TEXT("build")))
+		{
+			NowCards = WarHud::Buildings(Now, Side(), NowDialog == EWarDialog::Walls);
+		}
+		break;
+	case EWarDialog::Produce:
+		if (Building && Building == DialogOf && Has(TEXT("produce")))
+		{
+			NowCards = WarHud::Products(Now, *Building);
+		}
+		break;
+	default: break;
+	}
+	if (NowCards.IsEmpty())
+	{
+		NowDialog = EWarDialog::None;
+	}
+	Idle = 0;
+	OwnHero.Reset();
+	for (UWarBody* Body : Now.Bodies())
+	{
+		if (IsValid(Body) && Body->IsAlive() && Body->GetSide() == Side())
+		{
+			Idle += WarHud::IsIdleBuilder(*Body);
+			if (!OwnHero.IsValid() && WarHud::IsHero(*Body))
+			{
+				OwnHero = Cast<UWarUnit>(Body);
+			}
+		}
+	}
+	if (InHand.bThere)
+	{
+		InHand.Why = WarHudRules::WhyNotPlace(Now, Side(), InHand.Type, InHand.At, InHand.Turns);
+	}
+}
+
+void AWarScreen::Warn(const FString& Why)
+{
+	Warning = Why;
+	WarnedAt = GetWorld()->GetRealTimeSeconds();
+}
+
+bool AWarScreen::IsWarning() const
+{
+	return !InHand.Why.IsEmpty() || IsRefused();
+}
+
+bool AWarScreen::IsRefused() const
+{
+	return !Warning.IsEmpty() && GetWorld()->GetRealTimeSeconds() - WarnedAt < WarningLasts;
+}
+
+FString AWarScreen::Status() const
+{
+	if (IsRefused())
+	{
+		return Warning;
+	}
+	if (Player() && Player()->HasMode())
+	{
+		return InHand.Type.IsNone() || InHand.Why.IsEmpty() ? Hint : InHand.Why;
+	}
+	if (NowDialog != EWarDialog::None)
+	{
+		return TEXT("Press a card's letter or click it. Esc closes");
+	}
+	return FString();
+}
+
+FString AWarScreen::DialogTitle() const
+{
+	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowPanel.Title;
+}
+
+void AWarScreen::CloseDialog()
+{
+	NowDialog = EWarDialog::None;
+	NowCards.Reset();
+}
+
+void AWarScreen::Open(EWarDialog Which)
+{
+	NowDialog = NowDialog == Which ? EWarDialog::None : Which;
+	DialogOf = WarHud::Building(Side(), Selection());
+	Refresh();
+}
+
+bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
+{
+	AWarPlayerController* Mine = Player();
+	if (!Mine)
+	{
+		return false;
+	}
+	if (ShowsEnd())
+	{
+		if (Key == EKeys::Enter)
+		{
+			Restart();
+		}
+		return Key == EKeys::Enter;
+	}
+	if (Key == EKeys::Escape || Key == EKeys::F12)
+	{
+		if (bMenu)
+		{
+			OpenMenu(false);
+		}
+		else if (Key == EKeys::Escape && NowDialog != EWarDialog::None)
+		{
+			CloseDialog();
+		}
+		else if (Key == EKeys::Escape && (bHadMode || Mine->HasMode()))
+		{
+			Mine->EndMode();
+		}
+		else
+		{
+			OpenMenu(true);
+		}
+		return true;
+	}
+	if (bMenu)
+	{
+		return false;
+	}
+	static const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Digits); ++Index)
+	{
+		if (Key == Digits[Index])
+		{
+			bCtrl || bShift ? SaveGroup(Index + 1, bShift) : RecallGroup(Index + 1);
+			return true;
+		}
+	}
+	if (!InHand.Type.IsNone() && Key == EKeys::R)
+	{
+		InHand.Turns = (InHand.Turns + 1) % 4;
+		if (InHand.bThere)
+		{
+			InHand.At = WarHudRules::Snap(*Match(), InHand.Type, InHand.At, InHand.Turns);
+		}
+		Refresh();
+		return true;
+	}
+	Refresh();
+	const auto WithKey = [&](const FWarButton& Each) { return Each.Key == Key && Each.bCtrl == bCtrl; };
+	if (NowDialog != EWarDialog::None && !bCtrl && Key.ToString().Len() == 1)
+	{
+		// Inside the dialog the letters belong to its cards.
+		if (const FWarButton* Card = NowCards.FindByPredicate(WithKey))
+		{
+			Pick(FName(Card->Id));
+		}
+		return true;
+	}
+	if (const FWarButton* Button = NowButtons.FindByPredicate(WithKey))
+	{
+		Press(FName(Button->Id));
+		return true;
+	}
+	if (Key == EKeys::D && bCtrl) { Destroy(); return true; }
+	if (Key == EKeys::H && !bCtrl) { SelectHero(); return true; }
+	if (Key == EKeys::Period) { SelectIdleBuilder(); return true; }
+	if (Key == EKeys::Tab) { SelectProducer(); return true; }
+	if (Key == EKeys::SpaceBar) { LastMessage(); return true; }
+	if (Key == EKeys::Delete) { CancelQueued(NowPanel.Queue.Num() - 1); return true; }
+	return false;
+}
+
+void AWarScreen::ReadKeys()
+{
+	static const TArray<FKey> Watched = []
+	{
+		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete,
+			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
+		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
+		{
+			Keys.Add(FKey(FName(1, &Letter)));
+		}
+		return Keys;
+	}();
+	const AWarPlayerController* Mine = Player();
+	const bool bAlt = Mine->IsInputKeyDown(EKeys::LeftAlt) || Mine->IsInputKeyDown(EKeys::RightAlt);
+	const bool bCtrl = Mine->IsInputKeyDown(EKeys::LeftControl) || Mine->IsInputKeyDown(EKeys::RightControl);
+	const bool bShift = Mine->IsInputKeyDown(EKeys::LeftShift) || Mine->IsInputKeyDown(EKeys::RightShift);
+	for (const FKey& Key : Watched)
+	{
+		if (!bAlt && Mine->WasInputKeyJustPressed(Key))
+		{
+			PressKey(Key, bCtrl, bShift);
+		}
+	}
+}
+
+void AWarScreen::ReadRally()
+{
+	AWarPlayerController* Mine = Player();
+	UWarBuilding* Building = WarHud::Building(Side(), Selection());
+	FVector2D Mouse;
+	if (!Building || bHadMode || bMenu || !Mine->WasInputKeyJustPressed(EKeys::RightMouseButton) || !Mine->GetMousePosition(Mouse.X, Mouse.Y)
+		|| !NowButtons.ContainsByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("rally"); }))
+	{
+		return;
+	}
+	UWarBody* Body = nullptr;
+	FVector At;
+	if (Mine->Under(Mouse, Body, At))
+	{
+		Ask(TEXT("rally"), Building, NAME_None, Body ? Body->Place() : At);
+	}
+}
+
+void AWarScreen::Press(FName Id)
+{
+	if (bMenu || ShowsEnd())
+	{
+		return;
+	}
+	Refresh();
+	const FWarButton* Button = NowButtons.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; });
+	if (!Button)
+	{
+		return;
+	}
+	if (!Button->Why.IsEmpty())
+	{
+		Warn(Button->Why);
+		return;
+	}
+	Player()->EndMode();
+	UWarBuilding* Building = WarHud::Building(Side(), Selection());
+	const FString Text = Button->Name + TEXT(": ") + Button->Text + TEXT(". A right click ends it");
+	if (Id == TEXT("build")) { Open(EWarDialog::Buildings); }
+	else if (Id == TEXT("walls")) { Open(EWarDialog::Walls); }
+	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
+	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
+	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
+	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
+	else if (Id == TEXT("stop"))
+	{
+		FWarCommand Command;
+		Command.Verb = TEXT("stop");
+		Command.Units.Append(Player()->SelectedUnits());
+		Player()->Command(Command);
+	}
+	else { Aim(Id, Text); }
+	Refresh();
+}
+
+void AWarScreen::Aim(FName Button, const FString& Text)
+{
+	CloseDialog();
+	const TWeakObjectPtr<AWarScreen> Self(this);
+	Player()->SetMode({
+		[Self](UWarBody* Target, const FVector& Place, bool bQueue) { return !Self.IsValid() || Self->Click(Target, Place, bQueue); },
+		nullptr,
+		[Self]
+		{
+			if (Self.IsValid())
+			{
+				Self->Aiming = NAME_None;
+			}
+		}});
+	Aiming = Button;
+	Hint = Text;
+}
+
+void AWarScreen::Pick(FName Id)
+{
+	const FWarButton* Card = NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; });
+	if (!Card)
+	{
+		return;
+	}
+	if (!Card->Why.IsEmpty())
+	{
+		Warn(Card->Why);
+		return;
+	}
+	if (NowDialog != EWarDialog::Produce)
+	{
+		Place(Id);
+		return;
+	}
+	Ask(FWarCatalog::Get().Unit(Id) ? TEXT("train") : TEXT("research"), WarHud::Building(Side(), Selection()), Id);
+	Refresh();
+}
+
+void AWarScreen::Place(FName Type)
+{
+	CloseDialog();
+	const TWeakObjectPtr<AWarScreen> Self(this);
+	Player()->SetMode({
+		[Self](UWarBody* Target, const FVector& Place, bool bQueue) { return !Self.IsValid() || Self->Click(Target, Place, bQueue); },
+		[Self](const FVector& Place)
+		{
+			if (Self.IsValid())
+			{
+				FWarPlacing& Hand = Self->InHand;
+				const FVector At = WarHudRules::Snap(*Self->Match(), Hand.Type, Place, Hand.Turns);
+				if (!Hand.bThere || !FVector2D(Hand.At).Equals(FVector2D(At)))
+				{
+					Hand.At = At;
+					Hand.bThere = true;
+					Hand.Why = WarHudRules::WhyNotPlace(*Self->Match(), Self->Side(), Hand.Type, At, Hand.Turns);
+				}
+			}
+		},
+		[Self]
+		{
+			if (Self.IsValid())
+			{
+				Self->InHand = FWarPlacing();
+			}
+		}});
+	InHand.Type = Type;
+	Hint = WarHud::NameOf(Type) + TEXT(": click where it goes. R turns it, Shift places more, a right click ends it");
+}
+
+bool AWarScreen::Click(UWarBody* Target, const FVector& Place, bool bQueue)
+{
+	const TArray<UWarBody*> Chosen = Selection();
+	if (!InHand.Type.IsNone())
+	{
+		FWarCommand Command;
+		for (UWarUnit* Unit : WarHud::Units(Side(), Chosen))
+		{
+			if (Unit->Has(TEXT("builder")))
+			{
+				Command.Units.Add(Unit);
+			}
+		}
+		if (Command.Units.IsEmpty())
+		{
+			Warn(TEXT("No builder is selected"));
+			return true;
+		}
+		Command.Verb = TEXT("place");
+		Command.What = InHand.Type;
+		Command.Place = WarHudRules::Snap(*Match(), InHand.Type, Place, InHand.Turns);
+		Command.Number = InHand.Turns;
+		Command.bQueue = bQueue;
+		const FString Why = WarHudRules::WhyNotPlace(*Match(), Side(), InHand.Type, Command.Place, InHand.Turns);
+		if (!Why.IsEmpty())
+		{
+			Warn(Why);
+			return false;
+		}
+		Player()->Command(Command);
+		return !bQueue;
+	}
+	const bool bOwn = Target && Target->GetSide() == Side();
+	if (Aiming == TEXT("attack"))
+	{
+		const bool bVictim = Target && !bOwn;
+		Order(bVictim ? EWarOrder::Attack : EWarOrder::AttackMove, bVictim ? Target : nullptr, Place, bQueue);
+	}
+	else if (Aiming == TEXT("patrol"))
+	{
+		Order(EWarOrder::Patrol, nullptr, Place, bQueue);
+	}
+	else if (Aiming == TEXT("guard"))
+	{
+		if (!bOwn)
+		{
+			Warn(TEXT("Choose an own unit or building"));
+			return false;
+		}
+		Order(EWarOrder::Guard, Target, Place, bQueue);
+	}
+	else if (Aiming == TEXT("repair"))
+	{
+		const UWarBuilding* Building = Cast<UWarBuilding>(Target);
+		const bool bSite = Building && !Building->IsFinished();
+		if (!bOwn || Target->IsA<UWarUnit>() || (!bSite && Target->Hits >= Target->MaxHits))
+		{
+			Warn(TEXT("Choose a damaged building of your own"));
+			return false;
+		}
+		Order(bSite ? EWarOrder::Build : EWarOrder::Repair, Target, Place, bQueue);
+	}
+	else if (Aiming == TEXT("rally"))
+	{
+		if (UWarBuilding* Building = WarHud::Building(Side(), Chosen))
+		{
+			Ask(TEXT("rally"), Building, NAME_None, Place);
+		}
+		return true;
+	}
+	return !bQueue;
+}
+
+void AWarScreen::Order(EWarOrder Kind, UWarBody* Target, const FVector& Place, bool bQueue)
+{
+	FWarOrder Wanted;
+	Wanted.Kind = Kind;
+	Wanted.Target = Target;
+	Wanted.Place = Target ? Target->Place() : Place;
+	Player()->Order(Wanted, bQueue);
+}
+
+void AWarScreen::Ask(FName Verb, UWarBody* Subject, FName What, const FVector& Place, int32 Number)
+{
+	FWarCommand Command;
+	Command.Verb = Verb;
+	Command.Subject = Subject;
+	Command.What = What;
+	Command.Place = Place;
+	Command.Number = Number;
+	Player()->Command(Command);
+}
+
+void AWarScreen::CancelQueued(int32 Index)
+{
+	UWarBuilding* Building = WarHud::Building(Side(), Selection());
+	if (Building && Building->Queue.IsValidIndex(Index))
+	{
+		Ask(TEXT("cancel"), Building, NAME_None, FVector::ZeroVector, Index);
+		Refresh();
+	}
+}
+
+void AWarScreen::Destroy()
+{
+	const TArray<UWarBody*> Chosen = Selection();
+	Refresh();
+	if (NowPanel.bCanDestroy)
+	{
+		UWarBuilding* Building = WarHud::Building(Side(), Chosen);
+		Ask(TEXT("raze"), Building ? Building : Chosen[0]);
+	}
+}
+
+void AWarScreen::NarrowTo(FName Type, bool bDrop)
+{
+	TArray<UWarBody*> Kept = Selection();
+	Kept.RemoveAll([&](const UWarBody* Each) { return (Each->Type == Type) == bDrop; });
+	Player()->Select(Kept);
+}
+
+void AWarScreen::SaveGroup(int32 Slot, bool bAdd)
+{
+	TArray<UWarBody*> Own = Selection();
+	Own.RemoveAll([this](const UWarBody* Each) { return Each->GetSide() != Side(); });
+	Saved.Save(Slot, Own, bAdd);
+}
+
+void AWarScreen::RecallGroup(int32 Slot)
+{
+	const TArray<UWarBody*> Bodies = Saved.Living(Slot);
+	if (Bodies.IsEmpty())
+	{
+		return;
+	}
+	Player()->Select(Bodies);
+	const double Now = FPlatformTime::Seconds();
+	if (Slot == LastSlot && Now - LastRecall < TwiceWithin)
+	{
+		FVector Middle = FVector::ZeroVector;
+		for (const UWarBody* Body : Bodies)
+		{
+			Middle += Body->Place() / Bodies.Num();
+		}
+		GoTo(Middle);
+	}
+	LastSlot = Slot;
+	LastRecall = Now;
+}
+
+void AWarScreen::SelectOne(UWarBody* Body, bool bGo)
+{
+	if (Body)
+	{
+		Player()->Select({Body});
+		if (bGo)
+		{
+			GoTo(Body->Place());
+		}
+	}
+}
+
+void AWarScreen::SelectHero()
+{
+	Refresh();
+	const TArray<UWarBody*> Chosen = Selection();
+	SelectOne(OwnHero.Get(), Chosen.Num() == 1 && Chosen[0] == OwnHero.Get());
+}
+
+void AWarScreen::SelectIdleBuilder()
+{
+	LastIdle = WarHud::Next(*Match(), Side(), LastIdle.Get(), WarHud::IsIdleBuilder);
+	SelectOne(LastIdle.Get(), true);
+}
+
+void AWarScreen::SelectProducer()
+{
+	LastProducer = WarHud::Next(*Match(), Side(), LastProducer.Get(), WarHud::IsProducer);
+	SelectOne(LastProducer.Get(), true);
+}
+
+void AWarScreen::LastMessage()
+{
+	const FWarMessages::FEntry* Entry = News.Cycle();
+	if (Entry && !Entry->Place.IsZero())
+	{
+		GoTo(Entry->Place);
+	}
+}
+
+void AWarScreen::GoTo(const FVector& Place)
+{
+	if (AWarCameraPawn* Mine = Eye())
+	{
+		Mine->GoTo(Place);
+	}
+}
+
+FVector AWarScreen::Ground(const FVector& At) const
+{
+	TArray<FHitResult> Hits;
+	GetWorld()->LineTraceMultiByObjectType(Hits, FVector(At.X, At.Y, 50000.f), FVector(At.X, At.Y, -50000.f), FCollisionObjectQueryParams(ECC_WorldStatic));
+	const FHitResult* Land = Hits.FindByPredicate([](const FHitResult& Hit) { return Cast<ALandscapeProxy>(Hit.GetActor()) != nullptr; });
+	Land = Land ? Land : Hits.IsEmpty() ? nullptr : &Hits[0];
+	return FVector(At.X, At.Y, Land ? Land->ImpactPoint.Z : At.Z);
+}
+
+void AWarScreen::MapClick(const FVector2D& At, bool bOrder, bool bQueue)
+{
+	AWarPlayerController* Mine = Player();
+	const FVector Place = Ground(Map.ToWorld(At));
+	if (!bOrder)
+	{
+		if (Aiming.IsNone())
+		{
+			GoTo(Place);
+		}
+		else if (Click(nullptr, Place, bQueue))
+		{
+			Mine->EndMode();
+		}
+	}
+	else if (Mine->HasMode())
+	{
+		Mine->EndMode();
+	}
+	else if (UWarBuilding* Building = WarHud::Building(Side(), Selection()))
+	{
+		Ask(TEXT("rally"), Building, NAME_None, Place);
+	}
+	else
+	{
+		Order(EWarOrder::Move, nullptr, Place, bQueue);
+	}
+}
+
+void AWarScreen::OpenMenu(bool bOpen)
+{
+	bMenu = bOpen;
+	Player()->SetPause(bOpen);
+}
+
+void AWarScreen::SetSpeed(int32 Index)
+{
+	if (AllSpeeds.IsValidIndex(Index))
+	{
+		NowSpeed = Index;
+		UGameplayStatics::SetGlobalTimeDilation(this, AllSpeeds[Index].Factor);
+	}
+}
+
+FString AWarScreen::CameraName() const
+{
+	const URTSCameraComponent* View = Eye() ? Eye()->FindComponentByClass<URTSCameraComponent>() : nullptr;
+	return View && View->Presets.IsValidIndex(View->GetPreset()) ? View->Presets[View->GetPreset()].Name.ToString() : FString();
+}
+
+void AWarScreen::NextCamera()
+{
+	if (URTSCameraComponent* View = Eye() ? Eye()->FindComponentByClass<URTSCameraComponent>() : nullptr)
+	{
+		View->SetPreset((View->GetPreset() + 1) % FMath::Max(View->Presets.Num(), 1));
+	}
+}
+
+void AWarScreen::Restart()
+{
+	Player()->SetPause(false);
+	Player()->RestartLevel(); // the same map and options
+}
+
+void AWarScreen::Quit()
+{
+	UKismetSystemLibrary::QuitGame(this, Player(), EQuitPreference::Quit, false);
+}
+
+void AWarScreen::MeasureFrame()
+{
+	Frame.Reset();
+	AWarPlayerController* Mine = Player();
+	int32 Wide = 0, High = 0;
+	Mine->GetViewportSize(Wide, High);
+	const double Floor = Eye() ? Eye()->GetActorLocation().Z : 0.0;
+	for (const FVector2D& Corner : {FVector2D(0, 0), FVector2D(Wide, 0), FVector2D(Wide, High), FVector2D(0, High)})
+	{
+		FVector From, Way;
+		if (Mine->DeprojectScreenPositionToWorld(Corner.X, Corner.Y, From, Way))
+		{
+			const double Far = Way.Z < -0.01 ? (Floor - From.Z) / Way.Z : FarView;
+			Frame.Add(Map.ToMap(From + Way * FMath::Clamp(Far, 0.0, double(FarView))));
+		}
+	}
+}

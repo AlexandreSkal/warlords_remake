@@ -1,0 +1,268 @@
+#include "Game/Hud/WarScreen.h"
+
+#include "Game/Hud/WarHudTest.h"
+#include "Game/Hud/WarScreenArt.h"
+#include "Game/WarCameraPawn.h"
+#include "Game/WarPlayerController.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+namespace
+{
+	/** A player with a camera and the screen; what it commands is written down, not done. */
+	struct FScreenWorld : FWarHudWorld
+	{
+		AWarPlayerController* Player;
+		AWarCameraPawn* Eye;
+		AWarScreen* Screen;
+		TArray<FWarCommand> Asked;
+
+		FScreenWorld()
+		{
+			Player = World->SpawnActor<AWarPlayerController>();
+			Eye = World->SpawnActor<AWarCameraPawn>();
+			Player->Possess(Eye);
+			FActorSpawnParameters How;
+			How.Owner = Player;
+			Screen = World->SpawnActor<AWarScreen>(How);
+			for (const TCHAR* Verb : {TEXT("place"), TEXT("train"), TEXT("research"), TEXT("upgrade"), TEXT("cancel"), TEXT("rally"), TEXT("raze")})
+			{
+				Match->TeachCommand(Verb, [this](AWarSide&, const FWarCommand& Command) { Asked.Add(Command); return FString(); });
+			}
+			Match->Side(1)->Stock = {1000, 1000, 1000, 1000};
+			Match->Side(1)->ArmyLimit = 50;
+		}
+
+		bool Last(FName Verb, FName What) const { return !Asked.IsEmpty() && Asked.Last().Verb == Verb && Asked.Last().What == What; }
+	};
+}
+
+WAR_TEST(FWarScreenBuildTest, "Hud.Screen.Build")
+bool FWarScreenBuildTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+	UWarUnit* Fighter = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, 0.f);
+	Test.Player->Select({Smith, Fighter});
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		TestTrue(TEXT("B opens the buildings"), Screen.Dialog() == EWarDialog::Buildings);
+		bKeys ? (void)Screen.PressKey(EKeys::C) : Screen.Pick(TEXT("citadel"));
+		TestTrue(TEXT("then a Citadel is in hand"), Screen.Dialog() == EWarDialog::None && Screen.Placing().Type == TEXT("citadel") && Test.Player->HasMode());
+		Test.Player->EndMode();
+		TestTrue(TEXT("and put away"), Screen.Placing().Type.IsNone());
+	}
+	Screen.Pick(TEXT("citadel"));
+	TestTrue(TEXT("without the dialog no card can be picked"), Screen.Placing().Type.IsNone());
+
+	Screen.Press(TEXT("build"));
+	Screen.Pick(TEXT("citadel"));
+	Screen.PressKey(EKeys::R);
+	TestTrue(TEXT("Shift goes on"), !Screen.Click(nullptr, FVector(3030.f, 40.f, 0.f), true));
+	if (TestTrue(TEXT("a place command"), Test.Last(TEXT("place"), TEXT("citadel"))))
+	{
+		const FWarCommand& Asked = Test.Asked.Last();
+		TestTrue(TEXT("with the builder alone"), Asked.Units.Num() == 1 && Asked.Units[0] == Smith);
+		TestTrue(TEXT("on the grid, turned once, in the queue"), Asked.Place.Equals(FVector(3000.f, 0.f, 0.f)) && Asked.Number == 1 && Asked.bQueue);
+	}
+	TestTrue(TEXT("a plain click ends it"), Screen.Click(nullptr, FVector(-3000.f, 0.f, 0.f), false));
+
+	Test.Asked.Reset();
+	Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+	TestFalse(TEXT("on a building it cannot stand"), Screen.Click(nullptr, FVector(3000.f, 0.f, 0.f), false));
+	TestTrue(TEXT("and the reason is told"), Test.Asked.IsEmpty() && Screen.IsWarning() && !Screen.Status().IsEmpty());
+	Test.Player->EndMode();
+
+	Test.Match->Side(1)->Stock = {};
+	Screen.Press(TEXT("build"));
+	Screen.PressKey(EKeys::C);
+	TestTrue(TEXT("without gold nothing is in hand"), Screen.Placing().Type.IsNone() && Screen.Status() == TEXT("Needs 100 more gold"));
+	return true;
+}
+
+WAR_TEST(FWarScreenProduceTest, "Hud.Screen.Produce")
+bool FWarScreenProduceTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+	UWarBuilding* Works = Test.Building(TEXT("foundry"), 1, 6000.f, 0.f);
+	Test.Player->Select({Works});
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		TestTrue(TEXT("K opens what it makes"), Screen.Dialog() == EWarDialog::Produce);
+		bKeys ? (void)Screen.PressKey(EKeys::S) : Screen.Pick(TEXT("dwarven-smith"));
+		TestTrue(TEXT("a Smith"), Test.Last(TEXT("train"), TEXT("dwarven-smith")) && Test.Asked.Last().Subject == Works);
+		TestTrue(TEXT("and another can follow"), Screen.Dialog() == EWarDialog::Produce);
+		bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Pick(TEXT("weaponsmith-1"));
+		TestTrue(TEXT("a research"), Test.Last(TEXT("research"), TEXT("weaponsmith-1")));
+		Screen.PressKey(EKeys::Escape);
+	}
+	Screen.PressKey(EKeys::K);
+	const int32 Before = Test.Asked.Num();
+	Screen.Pick(TEXT("catapult"));
+	TestTrue(TEXT("a Catapult needs the College"), Test.Asked.Num() == Before && Screen.Status() == TEXT("Needs College"));
+
+	Works->Queue.SetNum(3);
+	Screen.CancelQueued(1);
+	TestTrue(TEXT("a click takes one out"), Test.Last(TEXT("cancel"), NAME_None) && Test.Asked.Last().Number == 1);
+	Screen.PressKey(EKeys::Delete);
+	TestEqual(TEXT("Delete takes the last"), Test.Asked.Last().Number, 2);
+
+	Test.Player->Select({Citadel});
+	Screen.Refresh();
+	TestTrue(TEXT("another selection closes the cards"), Screen.Dialog() == EWarDialog::None);
+	for (const bool bKeys : {true, false})
+	{
+		Test.Asked.Reset();
+		bKeys ? (void)Screen.PressKey(EKeys::U) : Screen.Press(TEXT("upgrade"));
+		TestTrue(TEXT("U asks for the next level"), Test.Last(TEXT("upgrade"), NAME_None) && Test.Asked.Last().Subject == Citadel);
+	}
+	Screen.PressKey(EKeys::X);
+	Screen.Click(nullptr, FVector(2000.f, 2000.f, 0.f), false);
+	TestTrue(TEXT("X and a click set the rally point"), Test.Last(TEXT("rally"), NAME_None) && Test.Asked.Last().Place.Equals(FVector(2000.f, 2000.f, 0.f)));
+	Screen.PressKey(EKeys::D, true);
+	TestTrue(TEXT("Ctrl+D razes"), Test.Last(TEXT("raze"), NAME_None) && Test.Asked.Last().Subject == Citadel);
+	return true;
+}
+
+WAR_TEST(FWarScreenOrdersTest, "Hud.Screen.Orders")
+bool FWarScreenOrdersTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarUnit* Enemy = Test.Unit(TEXT("dwarf-infantry"), 2, 2000.f, 0.f);
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 1, War::Neutral, 4000.f, 0.f);
+	Test.Player->Select({Hero});
+	const FVector There(1000.f, 1000.f, 0.f);
+	const auto Doing = [&](EWarOrder Kind, const UWarBody* Target = nullptr) { return Hero->Doing(Kind) && Hero->Now()->Target == Target; };
+
+	Screen.PressKey(EKeys::A);
+	TestTrue(TEXT("A and an enemy"), Screen.Click(Enemy, Enemy->Place(), false) && Doing(EWarOrder::Attack, Enemy));
+	Screen.Press(TEXT("attack"));
+	Screen.Click(Mine, Mine->Place(), false);
+	TestTrue(TEXT("a mine of nobody too"), Doing(EWarOrder::Attack, Mine));
+	Screen.PressKey(EKeys::A);
+	Screen.Click(nullptr, There, false);
+	TestTrue(TEXT("A and the ground"), Doing(EWarOrder::AttackMove));
+	Screen.PressKey(EKeys::P);
+	TestTrue(TEXT("with Shift it waits and P stays"), !Screen.Click(nullptr, There, true) && Hero->Queue().Num() == 2);
+	Test.Player->EndMode();
+	Screen.PressKey(EKeys::X);
+	TestNull(TEXT("X stops"), Hero->Now());
+	Screen.PressKey(EKeys::D);
+	TestTrue(TEXT("D holds"), Doing(EWarOrder::Hold));
+	Screen.PressKey(EKeys::C, true);
+	TestTrue(TEXT("Ctrl+C converts"), Doing(EWarOrder::Convert));
+	TestFalse(TEXT("a hero does not build"), Screen.PressKey(EKeys::B));
+	TestTrue(TEXT("so nothing opens"), Screen.Dialog() == EWarDialog::None);
+	return true;
+}
+
+WAR_TEST(FWarScreenSelectTest, "Hud.Screen.Select")
+bool FWarScreenSelectTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarUnit* A = Test.Unit(TEXT("dwarf-infantry"), 1, 4000.f, 0.f);
+	UWarUnit* B = Test.Unit(TEXT("dwarf-infantry"), 1, 4000.f, 400.f);
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -4000.f, 0.f);
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, -4000.f);
+
+	Test.Player->Select({A, B});
+	Screen.PressKey(EKeys::One, true);
+	Test.Player->Select({});
+	Screen.PressKey(EKeys::One);
+	TestEqual(TEXT("a group comes back"), Test.Player->Selection().Num(), 2);
+	TestTrue(TEXT("the view stays"), FVector::Dist2D(Test.Eye->GetActorLocation(), FVector::ZeroVector) < 1.f);
+	Screen.PressKey(EKeys::One);
+	TestTrue(TEXT("twice: it goes there"), FVector::Dist2D(Test.Eye->GetActorLocation(), FVector(4000.f, 200.f, 0.f)) < 5.f);
+
+	Test.Player->Select({A, B, Smith});
+	Screen.NarrowTo(TEXT("dwarf-infantry"), false);
+	TestEqual(TEXT("a click on a type keeps it"), Test.Player->Selection().Num(), 2);
+	Test.Player->Select({A, B, Smith});
+	Screen.NarrowTo(TEXT("dwarf-infantry"), true);
+	TestTrue(TEXT("Shift drops it"), Test.Player->Selection().Num() == 1 && Test.Player->Selection()[0] == Smith);
+
+	Test.Player->Select({});
+	Screen.PressKey(EKeys::Period);
+	TestTrue(TEXT(". finds an idle builder"), Test.Player->Selection()[0] == Smith && FVector::Dist2D(Test.Eye->GetActorLocation(), Smith->Place()) < 5.f);
+	Screen.PressKey(EKeys::H);
+	TestTrue(TEXT("H finds the hero"), Test.Player->Selection()[0] == Hero);
+	UWarBuilding* Armory = Test.Building(TEXT("armory"), 1, 0.f, 4000.f);
+	Screen.PressKey(EKeys::Tab);
+	TestTrue(TEXT("Tab finds a building that makes something"), Test.Player->Selection()[0] == Armory);
+
+	Test.Player->Select({A});
+	const FVector There(-5000.f, 3000.f, 0.f);
+	Screen.MapClick(Screen.MapView().ToMap(There), false, false);
+	TestTrue(TEXT("a click on the map looks there"), FVector::Dist2D(Test.Eye->GetActorLocation(), There) < 5.f);
+	Screen.MapClick(Screen.MapView().ToMap(FVector::ZeroVector), true, false);
+	TestTrue(TEXT("a right click sends there"), A->Doing(EWarOrder::Move) && FVector::Dist2D(A->Now()->Place, FVector::ZeroVector) < 5.f);
+	Screen.PressKey(EKeys::A);
+	Screen.MapClick(Screen.MapView().ToMap(There), false, false);
+	TestTrue(TEXT("a target can be on the map"), A->Doing(EWarOrder::AttackMove) && !Test.Player->HasMode());
+	Test.Player->Select({Armory});
+	Screen.MapClick(Screen.MapView().ToMap(There), true, false);
+	TestTrue(TEXT("so can a rally point"), Test.Last(TEXT("rally"), NAME_None));
+	return true;
+}
+
+WAR_TEST(FWarScreenMenuTest, "Hud.Screen.Menu")
+bool FWarScreenMenuTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 2500.f, 0.f);
+	Test.Player->Select({Smith});
+	Screen.PressKey(EKeys::B);
+	Screen.PressKey(EKeys::Escape);
+	TestTrue(TEXT("Esc closes the cards first"), Screen.Dialog() == EWarDialog::None && !Screen.IsMenuOpen());
+	Screen.PressKey(EKeys::A);
+	Screen.PressKey(EKeys::Escape);
+	TestTrue(TEXT("then ends a choice"), !Test.Player->HasMode() && !Screen.IsMenuOpen());
+	Screen.PressKey(EKeys::Escape);
+	TestTrue(TEXT("then opens the menu"), Screen.IsMenuOpen());
+	TestFalse(TEXT("under it the letters rest"), Screen.PressKey(EKeys::B));
+	Screen.PressKey(EKeys::Escape);
+	TestFalse(TEXT("and closes it"), Screen.IsMenuOpen());
+
+	TestTrue(TEXT("five speeds, normal at first"), Screen.Speeds().Num() == 5 && Screen.Speeds()[Screen.Speed()].Factor == 1.f);
+	Screen.SetSpeed(4);
+	TestEqual(TEXT("very fast is twice"), Test.World->GetWorldSettings()->TimeDilation, 2.f);
+
+	Test.Run(1.f);
+	Smith->Hurt(5.f, nullptr);
+	Test.Run(1.f);
+	TestTrue(TEXT("an attack is told"), Screen.Messages().Shown() && Screen.Messages().Shown()->bAlarm);
+	Test.Eye->GoTo(FVector::ZeroVector);
+	Screen.PressKey(EKeys::SpaceBar);
+	TestTrue(TEXT("Space goes there"), FVector::Dist2D(Test.Eye->GetActorLocation(), Smith->Place()) < 5.f);
+
+	TestTrue(TEXT("nobody has won"), Screen.End() == WarHud::EEnd::None);
+	Test.Match->Side(1)->bLost = true;
+	Test.Run(1.f);
+	TestTrue(TEXT("a defeat is seen"), Screen.End() == WarHud::EEnd::Defeat);
+	TestFalse(TEXT("and the keys of the match rest"), Screen.PressKey(EKeys::B));
+	return true;
+}
+
+WAR_TEST(FWarScreenLayoutTest, "Hud.Screen.Layout")
+bool FWarScreenLayoutTest::RunTest(const FString&)
+{
+	const TMap<FName, FBox2D> Regions = FWarScreenArt::ReadLayout(FWarCatalog::ContentFolder() / TEXT("ui/layout.json"));
+	for (const TCHAR* Name : {TEXT("army-size"), TEXT("idle-peasant"), TEXT("next-production"), TEXT("message-bar"), TEXT("day-night"), TEXT("resource-bar"),
+		TEXT("card-dialog"), TEXT("control-groups"), TEXT("status-line"), TEXT("hero-portrait"), TEXT("selection-panel"), TEXT("command-grid"), TEXT("minimap")})
+	{
+		TestTrue(FString::Printf(TEXT("%s has a place"), Name), Regions.Contains(Name));
+	}
+	TestTrue(TEXT("the map at the bottom right"), Regions.FindRef(TEXT("minimap")).Max.Equals(FVector2D(1920.0, 1080.0)));
+	return true;
+}
+
+#endif
