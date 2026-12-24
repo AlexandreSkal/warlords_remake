@@ -1,7 +1,7 @@
 ---
 id: T199
 title: Dwarf Citadel in Unreal, built in the game camera
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T183-citadel-3d
@@ -31,6 +31,17 @@ steps: the Citadel in the game, seen being built, beside the units.
 
 ## Acceptance checks
 
-- [ ] C++ tests pass; triangles and versions inside the building limits.
-- [ ] Pictures and film from the game camera in the Hub (`model/assembled`).
+- [x] C++ tests pass; triangles and versions inside the building limits.
+- [x] Pictures and film from the game camera in the Hub (`model/assembled`).
 - [ ] Owner approves.
+
+## Log
+
+- 2026-12-24: ten C++ tests pass, `Warlords.RTSBuilding.Work` among them; the
+  import refuses a building over the limits. `check_building.py`: a unit sent
+  behind the Citadel goes round it (never nearer than 6.9 m to its middle) and
+  arrives; the film ends with the work at 1.00.
+- Beams were inside out in `shape.py`; fixed, and `faces.py` checks it. The
+  approved Blender films were not rendered again.
+- Open: builders wait for the Smith's light model; the site mesh has 30,647
+  triangles while the work lasts; no independent review was run.

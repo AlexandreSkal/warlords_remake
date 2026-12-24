@@ -11,7 +11,7 @@ import unreal
 OUT, PART = os.environ["LOOK_OUT"], os.environ.get("LOOK_PART", "walk")
 FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
 AT = [float(x) for x in os.environ.get("BUILD_AT", "0.15 0.35 0.6 0.85 1").split()]
-RIGHT, UP, WIDTH = (float(x) for x in os.environ.get("BUILD_VIEW", "1 15 4000").split())
+RIGHT, UP, WIDTH = (float(x) for x in os.environ.get("BUILD_VIEW", "1 18 4300").split())
 s = {"n": 0, "i": 0, "near": 1e9, "off": 0.0}
 
 
@@ -44,13 +44,19 @@ def start():
     pawn.set_actor_location(to, False, False)
     pawn.get_component_by_class(unreal.CameraComponent).set_ortho_width(WIDTH)
     command("r.ScreenPercentage 100")
+    if PART != "walk":  # the units come to the door, into the picture
+        for i, u in enumerate(armies()):
+            u.get_controller().move_to_location(spot(RIGHT + (i % 10 - 4.5) * 1.5, 11 - i // 10 * 1.5), 30)
+
+
+def armies():
+    return [u for u in in_play(unreal.Character) if isinstance(u.get_controller(), unreal.AIController)]
 
 
 def walk(n):
     here = s["house"].get_actor_location()
     if n == 0:
-        units = [u for u in in_play(unreal.Character) if isinstance(u.get_controller(), unreal.AIController)]
-        s["unit"] = u = min(units, key=lambda x: flat(x.get_actor_location(), here))
+        s["unit"] = u = min(armies(), key=lambda x: flat(x.get_actor_location(), here))
         s["goal"] = unreal.NavigationSystemV1.project_point_to_navigation(u, spot(1, 36), None, None, unreal.Vector(300, 300, 1000))
         print("LOOK order", u.get_controller().move_to_location(s["goal"], 50), f"{flat(u.get_actor_location(), s['goal']):.0f} m")
     at = s["unit"].get_actor_location()
@@ -75,11 +81,13 @@ def stages(n):
 
 def film(n):
     if n == 0:
-        s["house"].set_editor_property("build_seconds", max(1, (FILM - 45) / 15))  # 3 s of the finished house
-        s["house"].set_progress(0)
-        s["house"].set_editor_property("building", True)
+        s["house"].set_editor_property("build_seconds", max(1, (FILM - 45) / 15) if FILM > 45 else 1)  # 3 s of the finished house
+        s["house"].set_progress(1)
+        s["house"].toggle_building()  # what key 3 does
     if n % 2 == 0:
         if n // 2 >= FILM:
+            done = s["house"].get_editor_property("progress")
+            print(f"LOOK {'ok  ' if done >= 1 else 'FAIL'} the work ends at {done:.2f}")
             return True
         picture(f"film_{n // 2:04d}", "1280x720")
     return False

@@ -75,7 +75,7 @@ def surface(path, textures, code, inputs):
     time = g.node(M.MaterialExpressionTime)
     place = g.node(M.MaterialExpressionWorldPosition)
     shine = g.hlsl("return G * S * (1 + .10 * sin(T * 7 + dot(W, .004)) + .06 * sin(T * 16.1 + dot(W, .007)));",
-                   {"G": (glow, "RGB"), "S": (g.scalar("glow strength", 6.0), ""), "T": (time, ""), "W": (place, "")}, {"shine": 3})
+                   {"G": (glow, "RGB"), "S": (g.scalar("glow strength", 4.0), ""), "T": (time, ""), "W": (place, "")}, {"shine": 3})
     g.out(shine, P.MP_EMISSIVE_COLOR)
     uv = [g.node(M.MaterialExpressionTextureCoordinate, coordinate_index=i) for i in range(4)]
     given = {"UV": (uv[0], ""), "L": (g.node(M.MaterialExpressionLocalPosition), ""), "T": (time, "")}
@@ -117,10 +117,10 @@ return at + (right * q.x - up * q.y) * size - L;""",
     thick = g.hlsl(age + """
 float2 q = (UV - .5) * 2, s = UV * 3 + F.x * 17 + float2(0, T * .12);
 float n = .5 + .25 * sin(s.x * 4.1 + sin(s.y * 5.3 + F.x * 9)) + .25 * sin(s.y * 6.7 + sin(s.x * 7.9));
-return saturate(1 - dot(q, q)) * saturate(.35 + n) * saturate(a * 6) * (1 - a) * .34;""",
+return saturate(1 - dot(q, q)) * saturate(.35 + n) * saturate(a * 6) * (1 - a) * .6;""",
                    {"UV": (uv, ""), "F": (phase, ""), "T": (time, "")}, {"thick": 1})
     g.out(thick, P.MP_OPACITY)
-    g.out(g.vector("smoke", (.055, .052, .05)), P.MP_EMISSIVE_COLOR)
+    g.out(g.vector("smoke", (.24, .23, .22)), P.MP_EMISSIVE_COLOR)
     matgraph.finish(m)
     return m
 
@@ -161,7 +161,7 @@ def blueprint(finished, site, puffs):
         bp = tools.create_asset(f"BP_{NAME}", ROOT, unreal.Blueprint, factory)
     cdo = unreal.get_default_object(unreal.BlueprintEditorLibrary.generated_class(bp))
     lamps = [matgraph.struct(unreal.RTSBuildingLight, place=unreal.Vector(p[0] * 100, -p[1] * 100, p[2] * 100),
-                             candelas=16.0 * light["strength"], lit_from=INFO["fire"][light["kind"]])
+                             candelas=8.0 * light["strength"], lit_from=INFO["fire"][light["kind"]])
              for light in INFO["lights"] for p in [light["position"]]]
     for key, value in dict(finished=finished, site=site, smoke_puffs=puffs, lights=lamps, build_seconds=30.0).items():
         cdo.set_editor_property(key, value)
