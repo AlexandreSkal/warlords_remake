@@ -38,9 +38,9 @@ Part of the first playable match, Dwarves against Dwarves (T248).
 
 Built in `Game/Combat/`: `WarRules` (numbers of a blow and a shot), `UWarCombat`
 (orders, attitudes, targets, fear, hero, recovery, slopes, spells),
-`UWarMissiles` (flight and look). Values: six new files in `content/mechanics/`
+`UWarMissiles` (flight and look). Values: five new files in `content/mechanics/`
 (`attack-rate`, `missile-flight`, `missile-resistance`, `target-choice`,
-`regeneration`, `combat-research`) and new parameters in the old ones;
+`regeneration`) and new parameters in the old ones;
 `simulation/` reads what it read before and its tests pass.
 
 - The rule tests were written before their code. The tests in the world were
@@ -49,9 +49,15 @@ Built in `Game/Combat/`: `WarRules` (numbers of a blow and a shot), `UWarCombat`
   acceptance check is therefore open.
 - Seen in play on `L_TerrainLook` with `warlords.Battle 30`: clips, bolts and
   fire balls show, 60 units came down to 11 in 50 s.
-- 400 units fighting: 3.7 ms a step (20 steps a second) for the combat phase,
-  measured headless while other agents were building.
-- Outside the folder: rules on seven unit sheets, one seam commit.
+- 400 units fighting before that merge: 3.7 ms a step (20 steps a second) for the
+  combat phase, headless, while other agents were building.
+- Outside the folder: rules on seven unit sheets and three seam commits:
+  attitude, clip rate and group speed (`efc1bf5`), a building hands its attitude
+  on, two economy tests with the fighters out of the way.
+- After the merge of T254 and T258: research comes from `UWarBuildings::Learned`
+  (damage, range, armor, Morale); who is inside a building neither fights nor is
+  found; blows meet the near side of a building. Full `Warlords` filter: 57
+  passed. 400 units: 3.5 ms a step.
 
 Guessed: power 10 and radius 8 cells of fear sources, how far a miss lands,
 arcs, 16 cells at which a unit lets go, default attitudes, 300 cm a height level.

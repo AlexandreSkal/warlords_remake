@@ -460,5 +460,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Morale.txt and Command.txt. Above 30 Morale: +1 per 10 points inside, +1 per 20 outside. Above 30 Command: +1 army limit per point, retinue stays 8, +1 sec per 2 points. Command skill 1 or less gives no bonus army limit. Not in the simulation. Unreal (T255): the hero stays at level 1, so Morale 9 and Command 10 give +2 Combat and +1 Speed within 10 cells."
+  "notes": "Source: WBC2 manual appendix, Morale.txt and Command.txt. Above 30 Morale: +1 per 10 points inside, +1 per 20 outside. Above 30 Command: +1 army limit per point, retinue stays 8, +1 sec per 2 points. Command skill 1 or less gives no bonus army limit. Not in the simulation. Unreal (T255): the hero stays at level 1, so Morale 9 and Command 10 give +2 Combat and +1 Speed within 10 cells; the Morale researches of mechanics/research add to the 9."
 }

@@ -389,7 +389,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "UWarBody::Stance and the command stance. Defaults are a guess: builders Cowardly, casters Magic, others Standard."
+        "note": "UWarBody::Stance and the command stance. Defaults are a guess: builders Cowardly, casters Magic, others Standard; a building with another one hands it to what it trains."
       }
     },
     {
