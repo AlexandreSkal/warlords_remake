@@ -16,6 +16,7 @@
     {"id": "mine-sight", "type": "number", "default": 10, "description": "How far a mine of its own sees, in cells (mechanics-map vision/building-sight)."},
     {"id": "builders-kept", "type": "integer", "default": 2, "description": "Builders that stay out of the mines."},
     {"id": "queue-most", "type": "integer", "default": 2, "description": "Units in the queue of one building."},
+    {"id": "second-choice", "type": "number", "default": 4, "description": "While it cannot pay for the unit it lacks most, it trains another whose part of the army is filled at most this many times as much."},
     {"id": "wave-first", "type": "integer", "default": 6, "description": "Soldiers of its first attack."},
     {"id": "wave-more", "type": "integer", "default": 4, "description": "More soldiers for each attack after it."},
     {"id": "wave-most", "type": "integer", "default": 30, "description": "It never waits for more soldiers than this."},
@@ -48,7 +49,7 @@
         ["dwarf-runner", 1],
         ["dwarf-infantry", 4],
         ["dwarf-crossbow", 3],
-        ["dwarf-berserker", 2],
+        ["dwarf-berserker", 1],
         ["runelord", 1],
         ["ballista", 0.5],
         ["battering-ram", 0.5]

@@ -36,7 +36,15 @@ namespace
 
 	bool Covers(const FWarCost& Stock, const FWarCost& Price)
 	{
-		return Stock.Gold >= Price.Gold && Stock.Metal >= Price.Metal && Stock.Crystal >= Price.Crystal && Stock.Stone >= Price.Stone;
+		for (int32 Index = 0; Index < War::Resources; ++Index)
+		{
+			// What it saves for may leave less than nothing of a kind this does not cost.
+			if (Price[EWarResource(Index)] > FMath::Max(Stock[EWarResource(Index)], 0))
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	void Take(FWarCost& Stock, const FWarCost& Price)
@@ -582,27 +590,27 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		{
 			continue;
 		}
-		// The unit it has the fewest of for its part; it waits for the price of that one.
-		FName Best;
-		float Fewest = MAX_flt;
+		// The unit it has the fewest of for its part, or while it cannot pay for that one the next it can.
+		TArray<TPair<float, FName>> Choices;
 		for (const TArray<FString>& Row : Rows(TEXT("army")))
 		{
 			const FName Unit(*Row[0]);
-			const float Filled = (Have.FindRef(Unit) + 1) / FMath::Max(FCString::Atof(*Row[1]), 0.01f);
-			if (Filled < Fewest && Offers(Now, *Building, Unit))
+			if (Offers(Now, *Building, Unit))
 			{
-				Best = Unit;
-				Fewest = Filled;
+				Choices.Emplace((Have.FindRef(Unit) + 1) / FMath::Max(FCString::Atof(*Row[1]), 0.01f), Unit);
 			}
 		}
+		Choices.StableSort([](const TPair<float, FName>& A, const TPair<float, FName>& B) { return A.Key < B.Key; });
+		const float Most = Choices.IsEmpty() ? 0.f : Choices[0].Key * Value(TEXT("second-choice"));
+		Choices.RemoveAll([&](const TPair<float, FName>& Each) { return Each.Key > Most; });
 		for (const TPair<FName, FWarUnitType>& Each : Catalog.Units)
 		{
 			if (bBuilder && Each.Value.Tags.Contains(TEXT("builder")) && Offers(Now, *Building, Each.Key))
 			{
-				Best = Each.Key;
+				Choices.Insert({0.f, Each.Key}, 0);
 			}
 		}
-		if (Best.IsNone())
+		if (Choices.IsEmpty())
 		{
 			continue;
 		}
@@ -611,9 +619,12 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 			Mind.Told.Add(Building);
 			return Ask(Now, TEXT("rally"), Building, NAME_None, Mind.Home + Mind.Ahead * 1.5f * Near);
 		}
-		if (Covers(Now.Free, Catalog.Unit(Best)->Cost) && Ask(Now, TEXT("train"), Building, Best))
+		for (const TPair<float, FName>& Each : Choices)
 		{
-			return true;
+			if (Covers(Now.Free, Catalog.Unit(Each.Value)->Cost) && Ask(Now, TEXT("train"), Building, Each.Value))
+			{
+				return true;
+			}
 		}
 	}
 	return false;
@@ -685,29 +696,31 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 			Wave.Add(Unit.Get());
 		}
 	}
+	if (Time >= Mind.PlanAt)
+	{
+		// Those of an attack that still goes on are not counted: enough new ones follow them.
+		Mind.PlanAt = Time + Value(TEXT("plan-seconds"));
+		const int32 Home = Now.Soldiers.Num() - Wave.Num();
+		const float Enough = FMath::Min(Value(TEXT("wave-first")) + Mind.Waves * Value(TEXT("wave-more")), Value(TEXT("wave-most")));
+		const bool bFull = Now.Side->ArmyLimit > 0 && Now.Side->ArmyUsed >= Now.Side->ArmyLimit - 1 && Home >= Value(TEXT("wave-first"));
+		if ((Home >= Enough || bFull) && March(Mind, Now, Mind.Home))
+		{
+			Mind.Wave.Reset();
+			for (UWarUnit* Unit : Now.Soldiers)
+			{
+				Mind.Wave.Add(Unit);
+			}
+			Mind.WaveSize = Now.Soldiers.Num();
+			++Mind.Waves;
+			Mind.MarchAt = Time + MarchEvery;
+			UE_LOG(LogWar, Display, TEXT("Computer %d attacks with %d soldiers at %.0f s"), Now.Side->Number, Mind.WaveSize, Time);
+			return Send(Now, Now.Soldiers, EWarOrder::AttackMove, Mind.Goal);
+		}
+	}
 	if (Wave.IsEmpty())
 	{
 		Mind.Wave.Reset();
-		if (Time < Mind.PlanAt)
-		{
-			return false;
-		}
-		Mind.PlanAt = Time + Value(TEXT("plan-seconds"));
-		const float Enough = FMath::Min(Value(TEXT("wave-first")) + Mind.Waves * Value(TEXT("wave-more")), Value(TEXT("wave-most")));
-		const bool bFull = Now.Side->ArmyLimit > 0 && Now.Side->ArmyUsed >= Now.Side->ArmyLimit - 1 && Now.Soldiers.Num() >= Value(TEXT("wave-first"));
-		if ((Now.Soldiers.Num() < Enough && !bFull) || !March(Mind, Now, Mind.Home))
-		{
-			return false;
-		}
-		for (UWarUnit* Unit : Now.Soldiers)
-		{
-			Mind.Wave.Add(Unit);
-		}
-		Mind.WaveSize = Now.Soldiers.Num();
-		++Mind.Waves;
-		Mind.MarchAt = Time + MarchEvery;
-		UE_LOG(LogWar, Display, TEXT("Computer %d attacks with %d soldiers at %.0f s"), Now.Side->Number, Mind.WaveSize, Time);
-		return Send(Now, Now.Soldiers, EWarOrder::AttackMove, Mind.Goal);
+		return false;
 	}
 
 	if (Time < Mind.MarchAt)

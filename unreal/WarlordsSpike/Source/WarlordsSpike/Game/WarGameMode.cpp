@@ -49,11 +49,11 @@ void AWarGameMode::StartPlay()
 	{
 		WarLinks::PlaceMine(*GetWorld(), It->Kind, It->Level, It->GetActorLocation());
 	}
-	// L_Match?Watch: the computer plays every side.
-	const bool bWatch = UGameplayStatics::HasOption(OptionsString, TEXT("Watch"));
+	// The computer plays all sides but the first; from this one on with L_Match?Computers=1.
+	const int32 FirstComputer = UGameplayStatics::GetIntOption(OptionsString, TEXT("Computers"), 2);
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
 	{
-		Found(*Match, It->Side, It->GetActorLocation(), bWatch || It->Side != 1);
+		Found(*Match, It->Side, It->GetActorLocation(), It->Side >= FirstComputer);
 		if (It->Side == 1)
 		{
 			for (FConstPlayerControllerIterator Player = GetWorld()->GetPlayerControllerIterator(); Player; ++Player)

@@ -115,6 +115,13 @@ bool FWarComputerArmyTest::RunTest(const FString&)
 	const int32 Early = Test.Soldiers(2);
 	TestTrue(FString::Printf(TEXT("it trains soldiers, %d in the first minute"), Early), Early > 0);
 	TestTrue(TEXT("and attacks the enemy's Citadel"), Test.Until([&] { return Enemy->Hits < Enemy->MaxHits; }, 600.f) > 0.f);
+	const auto There = [&]
+	{
+		Enemy->Hits = Enemy->MaxHits; // it never falls, so the first attack goes on
+		Test.Match->Side(2)->Stock = {1000, 1000, 1000, 1000};
+		return Test.Of<UWarUnit>(2).FilterByPredicate([&](const UWarUnit* Each) { return Enemy->DistanceTo(Each->Place()) < 2000.f; }).Num();
+	};
+	TestTrue(TEXT("those trained since follow when they are enough"), Test.Until([&] { return There() >= 14; }, 600.f) > 0.f);
 	return true;
 }
 
@@ -134,6 +141,21 @@ bool FWarComputerGuardTest::RunTest(const FString&)
 	TestFalse(TEXT("four soldiers wait at home: they do not know of the enemy far away"), Guards.ContainsByPredicate([](const UWarUnit* Each) { return Each->Now() != nullptr; }));
 	Raider->GetOwner()->SetActorLocation(FVector(4800.f, 1300.f, 70.f));
 	TestTrue(TEXT("beside the Citadel it does not live long"), Test.Until([&] { return !Raider->IsAlive(); }, 60.f) > 0.f);
+	return true;
+}
+
+WAR_TEST(FWarComputerShortTest, "Computer.Short")
+bool FWarComputerShortTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-2400.f, 0.f, 0.f));
+	Test.Match->Side(2)->bComputer = true;
+	Test.Match->Side(2)->Stock = {1000, 0, 0, 0}; // Infantry, which it lacks most, needs metal
+	Test.Run(90.f);
+	const int32 Runners = Test.Of<UWarUnit>(2, TEXT("dwarf-runner")).Num();
+	TestTrue(FString::Printf(TEXT("without metal it trains what gold buys, %d Runners"), Runners), Runners >= 2);
+	TestTrue(TEXT("but does not fill its army with it"), Runners <= 6);
 	return true;
 }
 

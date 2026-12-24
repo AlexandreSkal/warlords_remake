@@ -4,7 +4,7 @@
 #   play_match.sh --check <out-dir>  without one: checks the starts, the way
 #     between them and the nav mesh around a new building, and takes pictures
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
-#     to the end or for MATCH_SECONDS of play (900); tells what they do
+#     to its end or for MATCH_SECONDS of play (3600); tells what they do
 # Build it first: build_and_test.sh Warlords.Game, and the map as told in
 # ue/build_match_map.py. More arguments go to the game.
 set -euo pipefail
@@ -22,8 +22,11 @@ mkdir -p "$2"
 MATCH_OUT="$(realpath "$2")"
 export MATCH_OUT
 check=check_match.py
-if [ "$1" = "--watch" ]; then map="$map?Watch"; check=watch_match.py; fi
-timeout "${MATCH_TIMEOUT:-400}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -RenderOffscreen \
+# Nobody plays during the check, so that nothing moves by itself.
+computers='?Computers=3'
+if [ "$1" = "--watch" ]; then computers='?Computers=1'; check=watch_match.py; fi
+export MATCH_LOG="$log" # the script reads there that the match is over
+timeout "${MATCH_TIMEOUT:-900}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map$computers" -game -vulkan -RenderOffscreen \
   -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=20 "${@:3}" \
   -ExecCmds="py $here/ue/$check" > "$log" 2>&1 || true
 grep -aE 'LogPython: (MATCH|Error|Trace)|Traceback|LogWar: |LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -${MATCH_LINES:-120}
