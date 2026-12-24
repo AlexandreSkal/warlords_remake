@@ -29,16 +29,27 @@ void UWarUnit::Setup(const FWarSheet& From, int32 InSide)
 	Super::Setup(From, InSide);
 }
 
+const FWarUnitType* UWarUnit::Found() const
+{
+	// Asked many times in every step; the catalog lives as long as the game.
+	if (!OwnSheet || SheetOf != Type)
+	{
+		OwnSheet = FWarCatalog::Get().Unit(Type);
+		SheetOf = Type;
+	}
+	return OwnSheet;
+}
+
 const FWarSheet* UWarUnit::Sheet() const
 {
-	return FWarCatalog::Get().Unit(Type);
+	return Found();
 }
 
 const FWarUnitType& UWarUnit::UnitType() const
 {
-	const FWarUnitType* Found = FWarCatalog::Get().Unit(Type);
+	const FWarUnitType* Mine = Found();
 	static const FWarUnitType Unknown;
-	return Found ? *Found : Unknown;
+	return Mine ? *Mine : Unknown;
 }
 
 bool UWarUnit::Has(FName Tag) const
@@ -53,7 +64,11 @@ ACharacter* UWarUnit::Character() const
 
 URTSUnitClips* UWarUnit::Clips() const
 {
-	return GetOwner()->FindComponentByClass<URTSUnitClips>();
+	if (!ClipsFound.IsValid())
+	{
+		ClipsFound = GetOwner()->FindComponentByClass<URTSUnitClips>();
+	}
+	return ClipsFound.Get();
 }
 
 void UWarUnit::BeginPlay()

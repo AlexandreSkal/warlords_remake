@@ -1,5 +1,6 @@
 #include "Game/Combat/WarMissiles.h"
 
+#include "Game/WarTiming.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -137,6 +138,7 @@ void UWarMissiles::Land(FWarShot& Shot)
 
 void UWarMissiles::Step(float Seconds)
 {
+	WAR_TIME(Missiles);
 	// A death may launch more; those begin in the next step.
 	TArray<FWarShot> Now = MoveTemp(Shots);
 	Shots.Reset();

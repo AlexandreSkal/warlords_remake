@@ -28,6 +28,12 @@ void WarStandIn::Paint(UStaticMeshComponent& Part, const FLinearColor& Colour)
 
 UClass* WarStandIn::UnitClass(FName Type)
 {
+	// A model found once is kept: its file is not read again for every unit that is made.
+	static TMap<FName, TWeakObjectPtr<UClass>> Known;
+	if (UClass* Kept = Known.FindRef(Type).Get())
+	{
+		return Kept;
+	}
 	// The hero borrows the Dwarf Lord's model until he has his own (T248, 16).
 	const FString Model = Type == TEXT("dwarf-hero") ? TEXT("dwarf-lord") : Type.ToString();
 	const FString File = FPaths::ProjectDir() / TEXT("../units") / Model + TEXT(".json");
@@ -39,6 +45,7 @@ UClass* WarStandIn::UnitClass(FName Type)
 		const FString Path = Json->GetStringField(TEXT("folder")) / Name;
 		if (UClass* Class = LoadClass<ACharacter>(nullptr, *FString::Printf(TEXT("%s.%s_C"), *Path, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{
+			Known.Add(Type, Class);
 			return Class;
 		}
 	}

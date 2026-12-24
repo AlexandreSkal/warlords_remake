@@ -98,7 +98,6 @@ private:
 	FState& State(const UWarBody& Body);
 	const FState* Known(const UWarBody& Body) const;
 	double Now() const { return Match->Seconds() + 0.001; }
-	float Value(const TCHAR* Name) const; // of target-choice
 
 	void Step(float Seconds);
 	void EverySecond();
@@ -144,12 +143,17 @@ private:
 	TMap<const UWarBody*, TUniquePtr<FState>> States;
 	TMap<int32, FLead> Leads;
 	TMap<FName, FMana> Casters;
-	TMap<FName, float> Choice;
+	/** content/mechanics/target-choice.json, read once. */
+	struct FChoice { float Base = 0.f, Distance = 0.f, Attacker = 0.f, Harmless = 0.f, NearCells = 0.f, LookSeconds = 0.f, LoseCells = 0.f, PostCells = 0.f, GuardCells = 0.f, FleeCells = 0.f, AlarmSeconds = 0.f; };
+	FChoice Choice;
 	mutable TMap<TPair<int32, FName>, FLearned> Learned; // UWarBuildings::Learned, kept: it is asked thousands of times a step
 	double SecondAt = 0.0;
 
 	// Bodies by where they stand, gathered again in each step; those wide or few apart.
 	mutable TMap<FIntPoint, TArray<UWarBody*, TInlineAllocator<8>>> Grid;
-	mutable TArray<UWarBody*> Wide;
+	struct FWide { UWarBody* Body; FVector2D At; float Reach; };
+	mutable TArray<FWide> Wide;
+	/** No edge of it is farther than this from its middle, in cm. */
+	static float Reach(const UWarBody& Body);
 	mutable double GatheredAt = -1.0;
 };

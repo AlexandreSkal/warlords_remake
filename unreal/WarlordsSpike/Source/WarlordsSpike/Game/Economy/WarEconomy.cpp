@@ -1,5 +1,6 @@
 #include "Game/Economy/WarEconomy.h"
 
+#include "Game/WarTiming.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Economy/WarMine.h"
@@ -207,6 +208,7 @@ int32 UWarEconomy::StockLimit(int32 Side) const
 
 void UWarEconomy::Step(float Seconds)
 {
+	WAR_TIME(Economy);
 	const TArray<TObjectPtr<UWarBody>> Now = Match->Bodies(); // the emptied ones go
 	for (UWarBody* Body : Now)
 	{

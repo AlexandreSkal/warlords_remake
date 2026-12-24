@@ -66,3 +66,7 @@ if "fight" in marks and "fight-end" in marks:
     for thread in ("GameThread", "RenderThread"):
         costs = sorted(((mean(column(n, cut)), n.split("/")[-1]) for n in names if n.startswith(f"Exclusive/{thread}/") and n != WAIT), reverse=True)
         print(f"  {thread} in the fight, ms: " + ", ".join(f"{name} {value:.2f}" for value, name in costs[:8] if value >= 0.05))
+    # Our own systems (WAR_TIME in the code); Step holds the phases that follow it.
+    ours = sorted(((mean(column(n, cut)), max(column(n, cut)), n.split("/")[-1]) for n in names if n.startswith("War/")), reverse=True)
+    if ours:
+        print("  ours in the fight, ms mean (worst frame): " + ", ".join(f"{name} {value:.2f} ({top:.1f})" for value, top, name in ours))

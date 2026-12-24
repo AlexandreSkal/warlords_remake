@@ -21,6 +21,9 @@ struct FWarSheet
 	float BuildSeconds = 0.f;
 	/** The whole sheet, for what only one system needs. */
 	TSharedPtr<FJsonObject> Raw;
+	/** FWarArms::Of keeps its answer here: it is asked for every blow. */
+	mutable const struct FWarArms* Arms = nullptr;
+	mutable FName ArmsOf; // the Id it was kept for: a copy with another Id asks again
 };
 
 struct FWarUnitType : FWarSheet
