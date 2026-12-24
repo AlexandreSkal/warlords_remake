@@ -1,0 +1,9 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "daemons",
+  "unit": "aade",
+  "name": "Daemon",
+  "unitId": "aade",
+  "slots": {}
+}
