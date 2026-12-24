@@ -1,7 +1,7 @@
 ---
 id: T201
 title: Three RuneLord options in the race style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T201-runelord-options

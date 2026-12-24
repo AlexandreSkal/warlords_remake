@@ -8,14 +8,14 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T03:23:26.466Z",
           "note": "Set by Claude (T201): v002 is in the old look, before the race style. Replace it with the option the owner picks.",
           "from": "v002",
-          "closedBy": null
+          "closedBy": "v003"
         }
       ],
       "versions": [
@@ -80,6 +80,54 @@
             "result": "pass",
             "reason": "rune matches our set on staff and tablet, identity kept; the shaft is wide for the hand, so narrow the grip when the staff becomes its own piece"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T03:52:39.097Z",
+          "author": "claude",
+          "note": "Option A (Ancião das Runas) from the front, hands empty: build of the Infantry, real ring mail, clear greaves, broader blue sash; the wings of the staff now rise, so it does not read as a hammer (staff.png)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2758509,
+              "sha256": "cc721f8c19744daf9b673812f6dfd7df8fe9bb8a2f8d28eba99c052bfcc36cb9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2557143,
+              "sha256": "6136d2c3e344393038d20af5d475d306cfe7652e8f106ca40a37ae30f8d2bcad"
+            },
+            {
+              "name": "staff.png",
+              "kind": "image",
+              "store": "content",
+              "size": 932934,
+              "sha256": "d48e05f263708f6dc77c176aa8d9aed602f34b1f7ea399161a31a5bc9d8377b8"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "dwarf-infantry character v005",
+              "dwarf-lord character v002"
+            ],
+            "prompt": "[Shortened for the record]\nFRONT, first pass: redraw the man of option A from the strict front, hands empty, no staff; ring mail and greaves as the Dwarf Lord, proportions as the Infantry, broader sash, tablet with the exact stone rune. It came out as tall and slim as a human.\n\nFRONT, second pass (edit):\nImage 1 is the RuneLord, an old dwarf. Keep the man, face, hair, brow band, three braids, tablet with its exact rune (one open chevron over TWO bars), mail coat, blue sash, greaves, boots, pose, framing and white background. Change only this:\n\n1. BODY PROPORTIONS. He looks like a tall human. Make him a dwarf with exactly the build of image 2 (Dwarf Lord, under his armour) and image 3 (Dwarf Infantry): about 5.2 heads tall. The head stays natural but is larger against the body, the trunk is broad and deep with wide heavy shoulders, thick strong arms and a thick neck, the legs are shorter and sturdier with the feet wider apart, as in image 2. Shoulders across the mail are about 42 percent of his height. Strong old man, not fat, no round belly. Hands natural, reaching the upper thigh.\n2. SURFACE. Remove the network of fine cracks from the greaves, boots, tablet and cloth. Greaves: plain dull dark sooty iron like image 2, calm, a few dents. Boots: plain worn muddy leather like image 2. Tablet: plain rough grey stone with chipped edges.\n3. MAIL: smaller, finer, even interlocked rings in regular rows exactly like the mail skirt of image 2, hanging in heavy vertical folds.\n4. SASH: worn greyed blue (#2F5FA8, a little faded), thick wool like the shoulder cloth of image 3. Mud only as a soft brown stain near the lower hem, no speckles or flakes. A frayed hem with a few real tears.\n\nStrict front, orthographic, symmetrical, hands empty, whole figure with clear margin, 84 percent of the frame height, pure white background, no floor, no shadow, no text. Photographed film-costume realism, not cartoonish.\n\nSTAFF: keep the oak shaft and the stone block with the rune of option A; the two iron wings sweep up like an open V, each of three stepped riveted plates; 1.70 m long, head 50 cm wide; no hammer, no anvil.\n\nIN-GAME: edit of the option-a in-game; only the three RuneLords redrawn as this man with this staff.",
+            "settings": "front drawn at 1254 px, background cleaned to white, enlarged to 2048 and set to the body height of the Infantry; in-game: everything right of x=745 is the option-a picture"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same man as option A, same body height as the Infantry, rune matches our set. The staff head differs from option A on purpose. The tablet covers the middle braid: care in 3D. In the game picture the staff of the middle RuneLord has a bigger head than the others"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
