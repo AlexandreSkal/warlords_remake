@@ -1,0 +1,9 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "minotaurs",
+  "unit": "minotaur",
+  "name": "Minotaur",
+  "unitId": "amix",
+  "slots": {}
+}
