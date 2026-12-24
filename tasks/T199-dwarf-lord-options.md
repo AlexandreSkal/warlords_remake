@@ -1,7 +1,7 @@
 ---
 id: T199
 title: Three Dwarf Lord options in the race style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T199-dwarf-lord-options
