@@ -1,0 +1,12 @@
+Use the built-in image generation tool to EDIT image 1. Make ONE landscape 16:9 picture, save it in the current folder as in-game.png, and stop. Do not draw it with code. One picture only, no second version. If the tool refuses because of a usage limit, say so with the exact reset time and stop.
+
+Image 1 is our battle picture, a rough montage. Image 2 is the final DAEMON from the front: the standard for his head, hide, wings, blue paint, gold belt mask, cloth, feet and colours. Image 3 shows the approved flying POSES, a rough 3D study, and his WHIP. Image 4 is the same daemon in the old game: copy only its poses, not its green paint.
+
+Keep the camera (38 degrees down), the muddy ground, the low sun, the two dwarves at the left and the skeletons at the right, same size and place. Repair the blurred ground in the middle. Redraw the three daemons as the creature of image 2, ALL IN THE AIR, no foot on the ground, wings never overlapping, all facing the skeletons at the right:
+- one flies level about 2 m above the ground, body horizontal, arms forward and down, whip coiled in the right hand;
+- one winds up: right arm raised, the whip curling above him, wings beating down;
+- one strikes: body bent forward in the air, the whip about 3 m long stretched down to a skeleton that breaks apart.
+Each one has two arms, two legs and two complete wings, and his own soft dark shadow on the mud, separated from the body, so that the height reads at once.
+Whip: dark brown braided leather, drawn thick, only in the RIGHT hand; the left hand is empty. The blue wing paint is easy to see on each one.
+Size: daemons 2.60 m tall, wings 1.8 times that; skeletons 1.70 m; dwarves 1.40 m. No tail, no horns, no ears.
+No other creatures, no blood, no flames, no interface, no text. Realistic, serious.
