@@ -20,7 +20,7 @@ test('loads seed races, world, and unit files with comment paths', async () => {
   const { races, worlds, units } = await loadContent(root);
   const humans = races.find(race => race.id === 'humans');
   assert.ok(humans.draft);
-  assert.ok(races.some(race => race.id === 'demons'));
+  assert.ok(!races.some(race => race.id === 'demons'), 'the race is Daemons');
   assert.ok(worlds.some(world => world.regions.some(region => region.homeRace === 'humans')));
   assert.deepEqual(units.filter(unit => unit.race === 'humans').map(unit => unit.id),
     ['black-mage', 'griffon', 'knight', 'peasant', 'red-mage', 'white-mage']);
