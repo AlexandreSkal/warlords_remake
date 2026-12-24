@@ -50,6 +50,9 @@ public:
 	/** Why the last command was refused, for the HUD. */
 	DECLARE_MULTICAST_DELEGATE_OneParam(FOnRefused, const FString&);
 	FOnRefused OnRefused;
+	/** An order this player has just given, to show it on the ground. */
+	DECLARE_MULTICAST_DELEGATE_OneParam(FOnOrdered, const FWarOrder&);
+	FOnOrdered OnOrdered;
 
 	/** What is under a place on the screen: a body first, and the ground. */
 	bool Under(const FVector2D& Screen, UWarBody*& Body, FVector& Ground) const;

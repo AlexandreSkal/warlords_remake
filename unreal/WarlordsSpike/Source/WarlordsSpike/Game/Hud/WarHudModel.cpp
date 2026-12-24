@@ -17,6 +17,8 @@ namespace
 	constexpr double AlarmAgain = 10.0;    // seconds until the same fight is news again
 	constexpr float AlarmNear = 2500.f;    // cm; farther away it is another fight
 
+	constexpr float RouteGap = 450.f;      // cm, see WarHud::Routes
+
 	const FName HudBuilderTag(TEXT("builder"));
 	const FName HudHeroTag(TEXT("hero"));
 
@@ -665,6 +667,60 @@ FString WarHud::NameOf(const UWarBody& Body)
 		return Names[int32(Mine->Kind)];
 	}
 	return Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
+}
+
+TArray<FWarRoute> WarHud::Routes(const UWarMatch& Match, TConstArrayView<UWarUnit*> Units)
+{
+	TArray<FWarRoute> Found;
+	// Those of a group stand and go this far apart, and still have one way.
+	const float Together = FMath::Max(RouteGap * FMath::Sqrt(float(Units.Num())), RouteGap);
+	for (const UWarUnit* Unit : Units)
+	{
+		if (!Unit || !Unit->Now())
+		{
+			continue;
+		}
+		FWarRoute Made;
+		Made.Unit = Unit;
+		FVector From = Unit->Place();
+		for (const FWarOrder& Order : Unit->Queue())
+		{
+			FWarStop& Stop = Made.Stops.AddDefaulted_GetRef();
+			Stop.Kind = Order.Kind;
+			Stop.Place = Stop.Stand = From;
+			const UWarBody* Target = Order.Target;
+			if (IsValid(Target))
+			{
+				Stop.Place = Target->Place();
+				const FVector Edge = Target->EdgeFrom(From);
+				const float Within = Order.Kind == EWarOrder::Convert ? Economy(Match).Reach(*Unit) : Unit->Radius();
+				const float Way = Target->DistanceTo(From) - Within;
+				Stop.Stand = Way > 0.f ? From + (Edge - From).GetSafeNormal2D() * Way : From;
+			}
+			else if (Order.Kind != EWarOrder::Hold && Order.Kind != EWarOrder::Cast && Order.Kind != EWarOrder::Convert)
+			{
+				Stop.Place = Stop.Stand = Order.Place;
+			}
+			From = Stop.Stand;
+		}
+		FWarRoute* Same = Found.FindByPredicate([&](const FWarRoute& Each)
+		{
+			if (Each.Stops.Num() != Made.Stops.Num() || FVector::Dist2D(Each.Unit->Place(), Unit->Place()) > Together)
+			{
+				return false;
+			}
+			for (int32 Index = 0; Index < Made.Stops.Num(); ++Index)
+			{
+				if (Each.Stops[Index].Kind != Made.Stops[Index].Kind || FVector::Dist2D(Each.Stops[Index].Place, Made.Stops[Index].Place) > Together)
+				{
+					return false;
+				}
+			}
+			return true;
+		});
+		Same ? (void)++Same->Units : (void)Found.Add(MoveTemp(Made));
+	}
+	return Found;
 }
 
 TArray<FVector2D> WarHud::Cells(FName Type, int32 Turns)

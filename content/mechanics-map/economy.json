@@ -256,7 +256,8 @@
         "economy/conversion-targets",
         "economy/hero-conversion",
         "economy/keep-conversion",
-        "economy/conversion-interruption"
+        "economy/conversion-interruption",
+        "economy/conversion-spared"
       ],
       "firstPlayable": true,
       "unreal": {
@@ -303,8 +304,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Uses the level 1 Dwarf hero for every hero: Command 10, Conversion 11, so 10 cells and 32 s."
+        "state": "done",
+        "note": "By the Command and Conversion of the hero (T266)."
       }
     },
     {
@@ -369,6 +370,29 @@
       "unreal": {
         "state": "done",
         "note": ""
+      }
+    },
+    {
+      "id": "conversion-spared",
+      "name": "Own troops spare what is converted",
+      "group": "Conversion",
+      "origin": "own",
+      "decision": "own",
+      "ours": {
+        "rule": "While a side converts a building, or its hero or general walks there to convert it, the units and towers of that side do not choose it as a target by themselves. They still fight the enemy units around it. An attack order of the player counts, and when the conversion ends or stops the building is a target again.",
+        "decided": "owner, 2026-12-24 (T265)"
+      },
+      "links": [
+        "economy/conversion-order",
+        "economy/conversion-interruption",
+        "control/target-choice",
+        "control/attitudes",
+        "control/building-targets"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "UWarEconomy::IsBeingTaken, asked by UWarCombat::Worth. A conversion that waits in the queue of orders does not count yet."
       }
     },
     {

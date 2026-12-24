@@ -4,9 +4,18 @@ Runs in scripts/headless.sh. The starting points are the samples that come
 with the engine; each tree changes the seed, the height in metres or the
 growth. Names after the script grow only those trees; --tint leaves the trees
 as they are and only colours them again."""
+import importlib
+import os
 import sys
 
 import unreal
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
+import matgraph  # noqa: E402
+import tree_leaves  # noqa: E402
+
+importlib.reload(matgraph)
+importlib.reload(tree_leaves)
 
 ROOT, SAMPLES = "/Game/Warlords/Trees", "/ProceduralVegetationEditor/SampleAssets/StarterContent"
 LEAF = ("DeciduousTree_01/PVE_Sample_Deciduous_Tree_01", "ProceduralVegetationGrower_0")
@@ -57,9 +66,9 @@ def export():
 # Leaves of each plant: a colour laid over the sample's picture (0.5 changes
 # nothing) and how much brighter. The samples are near black under the low sun,
 # and one colour for all makes a wood a flat green.
-TINTS = {"Leaf_A": ((0.55, 0.55, 0.38), 1.7), "Leaf_B": ((0.64, 0.56, 0.32), 1.7), "Leaf_C": ((0.48, 0.54, 0.42), 1.6),
-         "Spruce_A": ((0.42, 0.50, 0.42), 1.9), "Spruce_B": ((0.48, 0.52, 0.36), 1.9), "Spruce_C": ((0.36, 0.48, 0.46), 1.9),
-         "Shrub_A": ((0.56, 0.55, 0.36), 1.6), "Shrub_B": ((0.62, 0.54, 0.32), 1.6)}
+TINTS = {"Leaf_A": ((0.55, 0.55, 0.38), 1.95), "Leaf_B": ((0.64, 0.56, 0.32), 1.95), "Leaf_C": ((0.48, 0.54, 0.42), 1.8),
+         "Spruce_A": ((0.42, 0.50, 0.42), 2.1), "Spruce_B": ((0.48, 0.52, 0.36), 2.1), "Spruce_C": ((0.36, 0.48, 0.46), 2.1),
+         "Shrub_A": ((0.56, 0.55, 0.36), 1.8), "Shrub_B": ((0.62, 0.54, 0.32), 1.8)}
 
 
 def tint(name):
@@ -72,16 +81,19 @@ def tint(name):
     else:
         own = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
             "MI_" + name, ROOT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-        mel.set_material_instance_parent(own, leaves)
+    leaf = "ConiferTree_01/Materials/MI_Conifer_Foliage_01" if "Spruce" in name else "DeciduousTree_01/Materials/MI_LeafTree_01_Foliage"
+    mel.set_material_instance_parent(own, tree_leaves.crown_parent(unreal.load_asset(f"{SAMPLES}/{leaf}"), matgraph))
     mel.clear_all_material_instance_parameters(own)
     colour, bright = TINTS[name]
     mel.set_material_instance_static_switch_parameter_value(own, "Tint BaseColor", True)
     # The leaf tree's material reads the "Leaves" pair, the conifer's the other.
-    # Controls are brightness, saturation and contrast.
+    # Controls are brightness, saturation and contrast. The crowns catch more
+    # sun since T235, so less of the first two keeps the muted greens.
     for end in ("", " Leaves"):
-        for param, value in (("BaseColor Tint", (*colour, 1)), ("BaseColor Controls", (bright, 1, 1, 0))):
+        for param, value in (("BaseColor Tint", (*colour, 1)), ("BaseColor Controls", (bright, 0.55, 1, 0))):
             if not mel.set_material_instance_vector_parameter_value(own, param + end, unreal.LinearColor(*value)):
                 raise RuntimeError(f"the sample material has no {param + end} any more")
+    tree_leaves.fit(own, mesh)
     mel.update_material_instance(own)
     if leaves != own:
         mesh.set_material(slot, own)

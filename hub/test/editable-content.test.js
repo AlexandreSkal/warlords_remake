@@ -115,6 +115,9 @@ test('balance sheets carry races, tags, view, build time, army points and rule n
   assert.deepEqual(messages(validateEditable('balance/units/knight.json',
     { ...sheet, stats: { ...sheet.stats, view: 'far' } })),
   ['stats.view: Use one of very-short, short, average, long, very-long, extreme']);
+  const attributes = { str: 6, dex: 4, int: 5, cha: 5 };
+  assert.deepEqual(validateEditable('balance/units/knight.json', { ...sheet, attributes }), []);
+  assert.deepEqual(messages(validateEditable('balance/units/knight.json', { ...sheet, attributes: { ...attributes, cha: -1, luck: 1 } })).length, 2);
 });
 
 test('mechanics have a category, parameter defaults and lookup tables', () => {

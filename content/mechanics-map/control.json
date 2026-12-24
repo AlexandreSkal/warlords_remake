@@ -316,7 +316,56 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Shift adds, also for buildings to place; the panel counts what waits. Missing: Alt in front, Shift+Esc."
+        "note": "Shift adds every order: also Convert, Hold, spells and buildings to place; the panel counts what waits. Missing: Alt in front, Shift+Esc."
+      },
+      "links": [
+        "control/order-trail"
+      ]
+    },
+    {
+      "id": "order-trail",
+      "name": "Way of the orders",
+      "group": "Orders",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "Holding Shift or Alt with units selected shows the orders that wait. The owner remembers a light dashed line along the way.",
+        "source": "Hot_Keys.txt (Shift + issue orders); owner, 2026-12-24",
+        "certainty": "manual"
+      },
+      "ours": {
+        "rule": "While Shift is held, a light dashed line follows the real path of the selected units through all their orders, with a mark at each: green to move, red to attack, gold to convert or work, blue to build, violet for a spell. Units that go together share one line.",
+        "decided": "owner, 2026-12-24 (T265)"
+      },
+      "links": [
+        "control/order-queue",
+        "control/order-mark",
+        "production/rally-point"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "AWarScreen::PaintRoutes, at most 12 lines. Not with Alt. Orders are not replicated yet, so a client over the network would not see it."
+      }
+    },
+    {
+      "id": "order-mark",
+      "name": "Mark of an order",
+      "group": "Orders",
+      "origin": "aoe2",
+      "decision": "own",
+      "ours": {
+        "rule": "A click that gives an order leaves a ring on the ground, or around the target, that closes in 0.7 s. Its colour is that of the order.",
+        "decided": "owner, 2026-12-24 (T265)"
+      },
+      "links": [
+        "control/order-trail",
+        "control/move-order"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "Also for a right click on the map in the corner."
       }
     },
     {
@@ -576,7 +625,8 @@
       "values": "mechanics/target-choice",
       "links": [
         "control/attitudes",
-        "combat/air-and-ground"
+        "combat/air-and-ground",
+        "economy/conversion-spared"
       ],
       "firstPlayable": true,
       "unreal": {
@@ -659,7 +709,8 @@
         "certainty": "confirmed"
       },
       "links": [
-        "control/target-choice"
+        "control/target-choice",
+        "economy/conversion-spared"
       ],
       "firstPlayable": true,
       "unreal": {

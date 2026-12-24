@@ -1,3 +1,4 @@
+#include "Dom/JsonObject.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -57,6 +58,44 @@ bool FWarCatalogTest::RunTest(const FString&)
 	TestTrue(TEXT("names the wrong format"), All.Contains(TEXT("odd.json: expected format warlords-mechanic")));
 	TestTrue(TEXT("names the empty folder"), All.Contains(TEXT("balance/buildings has no files")));
 	IFileManager::Get().DeleteDirectory(*Folder, false, true);
+	return true;
+}
+
+WAR_TEST(FWarHeroTest, "Base.Hero")
+bool FWarHeroTest::RunTest(const FString&)
+{
+	const FWarCatalog& Catalog = FWarCatalog::Get();
+	const FWarUnitType* Dwarf = Catalog.Unit(TEXT("dwarf-hero"));
+	const FWarUnitType* Human = Catalog.Unit(TEXT("human-hero"));
+	if (!TestNotNull(TEXT("the Dwarf hero"), Dwarf) || !TestNotNull(TEXT("the Human hero"), Human))
+	{
+		return false;
+	}
+	// Combat, Health, Speed, Resistance, Magery, Command, Morale, Conversion, Training, Merchant.
+	const int32 OfDwarf[] = {12, 10, 8, 9, 10, 10, 9, 11, 11, 10};
+	for (int32 Index = 0; Index < War::Skills; ++Index)
+	{
+		TestEqual(FString::Printf(TEXT("%s of the Dwarf"), War::Name(EWarSkill(Index))), Dwarf->Skill(EWarSkill(Index)), OfDwarf[Index]);
+		TestEqual(FString::Printf(TEXT("%s of the Human"), War::Name(EWarSkill(Index))), Human->Skill(EWarSkill(Index)), 10);
+	}
+	TestTrue(TEXT("the Dwarf in battle: 300 hits, Combat 12, damage 23, Speed 8"), Dwarf->Hits == 300 && Dwarf->Combat == 12 && Dwarf->Damage == 23 && Dwarf->Speed == 8);
+	const TSharedPtr<FJsonObject> Sheet = Dwarf->Raw->GetObjectField(TEXT("stats"));
+	TestTrue(TEXT("his sheet says the same"), Sheet->GetIntegerField(TEXT("hits")) == Dwarf->Hits && Sheet->GetIntegerField(TEXT("combat")) == Dwarf->Combat
+		&& Sheet->GetIntegerField(TEXT("damage")) == Dwarf->Damage && Sheet->GetIntegerField(TEXT("speed")) == Dwarf->Speed);
+	TestTrue(TEXT("the Human: 300, 10, 20, 10"), Human->Hits == 300 && Human->Combat == 10 && Human->Damage == 20 && Human->Speed == 10);
+
+	FWarUnitType Strong = *Dwarf;
+	Strong.Attributes[int32(EWarAttribute::Str)] = 10;
+	Catalog.WorkOutHero(Strong);
+	TestTrue(TEXT("Strength 10: Combat 20, Health 14, Conversion 15, Training 15"), Strong.Skill(EWarSkill::Combat) == 20 && Strong.Skill(EWarSkill::Health) == 14
+		&& Strong.Skill(EWarSkill::Conversion) == 15 && Strong.Skill(EWarSkill::Training) == 15 && Strong.Skill(EWarSkill::Command) == 10);
+	TestTrue(TEXT("380 hits and 35 damage"), Strong.Hits == 380 && Strong.Damage == 35);
+	Strong.Attributes[int32(EWarAttribute::Str)] = 36;
+	Catalog.WorkOutHero(Strong);
+	TestEqual(TEXT("Health 40: 20 a point up to 30, then 10"), Strong.Hits, 800);
+	Strong.Attributes[int32(EWarAttribute::Str)] = 90;
+	Catalog.WorkOutHero(Strong);
+	TestEqual(TEXT("no skill passes 99"), Strong.Skill(EWarSkill::Combat), 99);
 	return true;
 }
 

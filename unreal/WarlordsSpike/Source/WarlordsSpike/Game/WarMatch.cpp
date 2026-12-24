@@ -173,6 +173,20 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 	}
 }
 
+bool UWarMatch::Reads(const UWarUnit& Unit, UWarBody* Target, const FVector& Place, FWarOrder& Out) const
+{
+	for (const TPair<int32, FChooseOrder>& Each : Clicks)
+	{
+		FWarOrder Meant;
+		if (Each.Value(Unit, Target, Place, Meant))
+		{
+			Out = Meant;
+			return true;
+		}
+	}
+	return false;
+}
+
 void UWarMatch::Click(int32 Number, TConstArrayView<UWarUnit*> Units, UWarBody* Target, const FVector& Place, bool bQueue)
 {
 	// Units that read the same order go as one group.
@@ -183,15 +197,11 @@ void UWarMatch::Click(int32 Number, TConstArrayView<UWarUnit*> Units, UWarBody* 
 		{
 			continue;
 		}
-		for (const TPair<int32, FChooseOrder>& Each : Clicks)
+		FWarOrder Meant;
+		if (Reads(*Unit, Target, Place, Meant))
 		{
-			FWarOrder Meant;
-			if (Each.Value(*Unit, Target, Place, Meant))
-			{
-				auto* Same = Groups.FindByPredicate([&](const auto& Group) { return Group.Key.Kind == Meant.Kind && Group.Key.Target == Meant.Target; });
-				(Same ? *Same : Groups.Emplace_GetRef(Meant, TArray<UWarUnit*>())).Value.Add(Unit);
-				break;
-			}
+			auto* Same = Groups.FindByPredicate([&](const auto& Group) { return Group.Key.Kind == Meant.Kind && Group.Key.Target == Meant.Target; });
+			(Same ? *Same : Groups.Emplace_GetRef(Meant, TArray<UWarUnit*>())).Value.Add(Unit);
 		}
 	}
 	for (const auto& Group : Groups)

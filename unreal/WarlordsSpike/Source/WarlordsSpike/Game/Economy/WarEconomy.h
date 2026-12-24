@@ -44,6 +44,9 @@ public:
 	/** What it would take now, the nearest first; when empty there is nothing here to convert. */
 	TArray<UWarBody*> InReach(const UWarBody& Converter) const;
 
+	/** Whether Side converts it now, or is on its way to: its own troops leave it alone. */
+	bool IsBeingTaken(const UWarBody& Body, int32 Side) const;
+
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
 

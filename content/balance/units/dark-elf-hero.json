@@ -16,6 +16,12 @@
     "range": 0,
     "setupPoints": 1
   },
+  "attributes": {
+    "str": 4,
+    "dex": 5,
+    "int": 6,
+    "cha": 5
+  },
   "damageType": "piercing",
   "armor": {
     "piercing": 2,
@@ -30,5 +36,5 @@
     "crystal": 0,
     "stone": 0
   },
-  "notes": "WBC2 baseline from AKHX (game record; manual for view, build time and army points). No WBC2 manual row."
+  "notes": "WBC2 baseline from AKHX (game record; manual for view, build time and army points). No WBC2 manual row. Attributes: WBC2 reference card (T266). Unreal works out his skills, hits, combat, damage and speed from them (mechanics/hero-skills), not from the stats here, which are the placeholder of the game record."
 }
