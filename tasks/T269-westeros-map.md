@@ -1,7 +1,7 @@
 ---
 id: T269
 title: A second map beside the present one, with the environments of War for Westeros
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T269-westeros-map
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at L_Westeros in the editor and say what to change in each environment
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -45,7 +45,7 @@ That session also noted that a look test must run with the match screen.
 - [x] Dwarf Citadel and one of each dwarf unit; units walk.
 - [x] Side by side pictures with the references, colours measured.
 - [x] Frame time measured.
-- [ ] Owner looks at the map.
+- [x] Owner looks at the map: likes it, and sent it to `main` (2026-12-24).
 
 ## Report
 
@@ -55,6 +55,7 @@ That session also noted that a look test must run with the match screen.
   All from Poly Haven scans (CC0), but the agave, which is made by script.
 - C++: `AWarPlaced`, and no victory check with fewer than two sides. The
   `Warlords.Game` tests pass; `check_westeros.py` passes 14 of 14, three times.
+  Both went when T284 made the map a match.
 - No Berserker: he is not in Unreal yet. The Citadel is the old light model.
 - Not measured: blinking of the leaves. No independent reviewer ran.
 
@@ -69,3 +70,10 @@ the ground? If so, merge to `main`; if not, work on them, in Unreal or Blender.
   it goes to `main`, as every map gets the new unit colours.
 - `Warlords.Game`: 94 passed. `Computer.Match` failed in one run of the branch and in
   one of the T273 checkout, which has none of this code: it is unsteady, cause unknown.
+
+## Accepted
+
+Owner (2026-12-24): "Pode subir para o main e transformar em partida de verdade".
+The match is T284, on the same branch. T278 had noted the lighter blue as the
+owner's; the darker one here is newer and was shown before this answer. All eight
+sides of T279 are darkened as much (`AWarGameMode::Dress`).

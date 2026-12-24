@@ -1,6 +1,6 @@
 """Build /Game/Warlords/Maps/L_Westeros (T269) beside L_TerrainLook, which it
-does not touch: environments of War for Westeros, the Dwarf Citadel and one of
-each dwarf. Runs in scripts/headless.sh after westeros_look.py:
+does not touch: a match in the environments of War for Westeros, side 1 in the
+north and side 2 in the south. Needs the C++ built. Runs in scripts/headless.sh after westeros_look.py:
   B=scripts/ue/build_westeros.py
   headless.sh "$B" "$B --scene" "$B --nav-build" "$B --save"
 --light sets only the light again."""
@@ -20,7 +20,6 @@ eal, eas, les, land = base.eal, base.eas, base.les, base.land
 LEVEL = base.LEVEL = "/Game/Warlords/Maps/L_Westeros"
 ROOT = "/Game/Warlords/Westeros"
 DATA = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Westeros/map")
-UNITS = ("dwarf-runner", "dwarf-infantry", "dwarf-crossbow", "dwarven-smith", "runelord", "dwarf-lord")  # those with a model in Unreal; no Berserker yet
 PICTURE = {"Fir": "fir", "Bush": "small", "Thorn": "small", "Cypress": "narrow", "Crooked": "broad", "Heath": "needle", "Fern": "fern",
            "Quiver_A": "aloe", "Quiver_B": "quiver", "Agave": "agave"}
 data = json.load(open(os.path.join(DATA, "scatter.json")))
@@ -106,15 +105,23 @@ def light():
     pp.set_editor_property("settings", s)
 
 
+def game_class(name):
+    return unreal.load_class(None, f"/Script/WarlordsSpike.{name}")
+
+
 def scene():
-    """What the match reads (WarGameMode): the finished Citadel and one of each dwarf, nobody to beat."""
-    placed = unreal.load_class(None, "/Script/WarlordsSpike.WarPlaced")
-    spots = [("citadel", data["base"], 0)] + [(kind, ((i - (len(UNITS) - 1) / 2) * 2.2, 0), base.HOME + 180) for i, kind in enumerate(UNITS)]
-    for kind, (r, u), yaw in spots:
-        x, y = base.on_screen(r, u)
-        base.spawn(placed, (x, y, base.ground(x, y)), 0, yaw, kind).set_editor_property("type", kind)
-    base.spawn(unreal.PlayerStart, (*base.on_screen(0, 5), base.ground(0, 0) + 120), 0, 90, "PlayerStart")
-    base.editor_world().get_world_settings().set_editor_property("default_game_mode", unreal.load_class(None, "/Script/WarlordsSpike.WarGameMode"))
+    """What the rules read, as in build_match_map.py."""
+    def at(place, up=0):
+        x, y = base.on_screen(*place)
+        return x, y, base.ground(x, y) + up
+    for number, place in enumerate(data["starts"], 1):
+        base.spawn(game_class("WarStart"), at(place), label=f"Start {number}").set_editor_property("side", number)
+    for kind, level, place in data["mines"]:
+        spot = base.spawn(game_class("WarMineSpot"), at(place), label=f"Mine {kind.lower()} {level}")
+        spot.set_editor_property("kind", getattr(unreal.WarResource, kind))
+        spot.set_editor_property("level", level)
+    base.spawn(unreal.PlayerStart, at(data["starts"][0], 120), label="PlayerStart")
+    base.editor_world().get_world_settings().set_editor_property("default_game_mode", game_class("WarGameMode"))
     half = (data["vertices"] - 1) * data["step_cm"] / 200
     base.spawn(unreal.NavMeshBoundsVolume, label="NavBounds").set_actor_scale3d(unreal.Vector(half, half, 20))
 
@@ -130,7 +137,7 @@ elif "--scene" in sys.argv:
     scene()
     base.save()
 elif "--nav-build" in sys.argv:
-    # The Citadel comes when the match starts: its tiles are built again then.
+    # Buildings and mines come during the match: their tiles are built again then.
     nav = unreal.GameplayStatics.get_all_actors_of_class(base.editor_world(), unreal.RecastNavMesh)
     nav[0].set_editor_property("runtime_generation", unreal.RuntimeGenerationType.DYNAMIC)
     unreal.SystemLibrary.execute_console_command(base.editor_world(), "RebuildNavigation")

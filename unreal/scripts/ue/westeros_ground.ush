@@ -124,11 +124,11 @@ float total = 0.0001;
 }
 [branch] if (road > 0.004)
 {
-    // North: churned mud, purple grey. South: pale packed earth.
+    // North: trodden mud, grey brown and light enough to tell a dark dwarf from it. South: pale packed earth.
     float stony = saturate((nf - 0.62) * 3.0) * 0.45;
     TAP(Stony, 330, c, n, o)
-    c = lerp(dot(mudC, Luma) * float3(0.44, 0.385, 0.40), dot(c, Luma) * float3(0.40, 0.37, 0.385), stony);
-    n = normalize(lerp(mudN, n, stony) * float3(1.25, 1.25, 1));
+    c = lerp(dot(mudC, Luma) * float3(0.98, 0.84, 0.74), dot(c, Luma) * float3(0.72, 0.65, 0.60), stony);
+    n = normalize(lerp(mudN, n, stony) * float3(0.9, 0.9, 1));
     o = lerp(mudA, o, stony);
     [branch] if (south > 0.01)
     {
@@ -136,19 +136,19 @@ float total = 0.0001;
         c2 = dot(c2, Luma) * float3(0.98, 0.80, 0.53);
         c = lerp(c, c2, south); n = lerp(n, n2, south); o = lerp(o, o2, south);
     }
-    c = lerp(c, c * 1.35 + float3(0.05, 0.055, 0.065), cold);
+    c = lerp(c, c * float3(0.72, 0.80, 0.90) + float3(0.05, 0.055, 0.065), cold);
     ADD(road)
 }
 
 // Puddles on the northern trails; wet sand by the sea.
 float soaked = road * (1 - south) * (1 - cold);
 float damp = saturate((nm - 0.25) * 2.2) * soaked;
-float pool = saturate((nm * 0.75 + (1 - nf) * 0.38 - 0.76) * 5.0) * soaked;
+float pool = saturate((nm * 0.75 + (1 - nf) * 0.38 - 0.84) * 5.0) * soaked;
 float wet = saturate((Biome.b - 0.55) * 4.0) * south * (1 - rock * 0.5) * saturate(1 - (P.z + 120) / 90);
-col *= lerp(1.0, 0.72, damp);
-rgh = lerp(rgh, 0.46, damp * 0.8);
+col *= lerp(1.0, 0.86, damp);
+rgh = lerp(rgh, 0.62, damp * 0.8);
 rgh = lerp(rgh, 0.10, pool);
-col = lerp(col, float3(0.020, 0.021, 0.025), pool * 0.75);
+col = lerp(col, float3(0.045, 0.045, 0.048), pool * 0.6);
 nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.85));
 col *= lerp(1.0, 0.55, wet);
 rgh = lerp(rgh, 0.35, wet);
