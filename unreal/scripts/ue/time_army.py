@@ -1,6 +1,6 @@
 """In a window-less -game run: time an army standing and walking (T170).
 Started like capture_look.py, with LOOK_CHECK=time_army.py. LOOK_ARMY is how
-many units join the 40 on the map (260). LOOK_CVARS takes console commands,
+many units join the ones on the map (260). LOOK_CVARS takes console commands,
 comma separated. LOOK_TRACE=1 also records the walk to <dir>/walk.utrace, for
 trace_timers.sh; the times are then a little higher."""
 import math
@@ -30,8 +30,7 @@ def command(text):
 
 
 def army():
-    kinds = [unreal.load_class(None, path) for path in (
-        "/Game/Warlords/DwarfInfantry/BP_DwarfUnit.BP_DwarfUnit_C", "/Game/Warlords/Skeleton2/BP_SkeletonUnit.BP_SkeletonUnit_C")]
+    kinds = [unreal.load_class(None, "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit.BP_DwarfRunnerUnit_C")] * 2
     for i in range(ARMY):
         right = (i % 26 - 12.5) * 1.35
         unreal.RTSBenchmark.spawn_unit(units()[0], kinds[right > 0], spot(right, 8 - (i // 26) * 1.35, 130), 135)

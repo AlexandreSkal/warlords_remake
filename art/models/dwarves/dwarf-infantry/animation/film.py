@@ -30,7 +30,7 @@ def write(path,ims,size):
     for i in ims: p.stdin.write(i.tobytes())
     p.stdin.close(); assert p.wait()==0
 ours=[pair(i) for i in range(n)]; write(f'{out}/{name}.mp4',(ours[i] for i in seq),(2*P,P))
-if name!='Idle':
+if name!='Idle' and 'motion' not in c:
     k=c['wbc2']; ortho=3.0 if name=='Death' else 2.35; y0=P/2+.537*P/ortho; art=[]
     for row in (2,3):
         st=cells('',row)[0]; op=lambda im:im.getchannel('A').point(lambda a:255 if a==255 else 0).getbbox(); b=op(st); z=1.40*.87*P/ortho/(b[3]-b[1])*1.12

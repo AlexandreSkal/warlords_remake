@@ -55,6 +55,7 @@ for c in ('Run', 'Idle'): check(gap(data[c][0][0], data[c][0][-1]) < 1e-3, f'{c}
 for c in ('Attack', 'IdleStretch'):
     check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
+check(gap(data['GetUp'][0][0], data['Death'][0][-1]) < 2e-3 and gap(stand, data['GetUp'][0][-1]) < 1e-3, 'GetUp: starts where Death ends, ends on Idle frame 1')
 
 B, V = data['Run']; speed = info['Run']['strideMetres'] / 16
 for s in 'lr':

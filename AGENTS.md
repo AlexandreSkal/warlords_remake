@@ -70,7 +70,7 @@ day/night, grid, elevation.
 ## Structure
 
 - `PROGRESS.md`: handoff log (read first).
-- `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools; `skeletons/humanoid.json` is the skeleton every humanoid unit shares (T168).
+- `art/pipeline/`: unit art standard concept → Tripo → Blender → Unreal (T128), pilot notes, Blender preview tools; `skeletons/humanoid.json` is the skeleton every humanoid unit shares (T168); `mocap/` holds free motion capture for it, with licenses (T182).
 - `content/art/<race>/style.json`: the look of a race (body, colours, rules), shown on its Hub page; `art-cli.js style <race>` prints it with the approved units to attach (T159). `art/pipeline/styles/<race>.md`: runes, units and prompt, read before any concept prompt (T135). WBC2 reference sheets: `reverse-engineering/scripts/build_reference_sheets.py`.
 - `art/concepts/<race>/`: original modeling reference sheets named by unit ID; new units use `<race>/<unit-id>/vNNN/` (see `art/pipeline/`).
 - `art/concepts/dwarves/citadel/`: scale guide for buildings, seen by the game camera (T171), and the prompt of the Citadel options.
@@ -134,6 +134,8 @@ day/night, grid, elevation.
   Advance simulation during mouse clicks and verify the resulting
   structure, unit or level. Extend both paths for every new action.
 
+- Only units inside `content/art/unit-standard.json` enter the game (owner,
+  2026-12-23). `import_light_unit.py` refuses the others.
 - Every unit follows the art flow, ten art steps in order (owner, 2026-12-23):
   steps and limits in `content/art/unit-standard.json`, how-to in
   `art/pipeline/README.md` section 0. Before art work on a unit run

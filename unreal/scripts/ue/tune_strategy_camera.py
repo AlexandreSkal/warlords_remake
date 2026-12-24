@@ -37,7 +37,7 @@ PAWN = "/Game/Variant_Strategy/Blueprints/BP_StrategyPawn"
 # Unreal picks LODs by camera distance even for an ortho camera, so the
 # zoom also moves the camera back along its view (4x the view width; the
 # camera looks down at pitch -50, yaw 135). The picture does not change,
-# but skeletal mesh LODs then follow the zoom (see skeleton_lods.py).
+# but skeletal mesh LODs then follow the zoom.
 CAM_DIR_X4 = (1.816, -1.816, 3.064)  # -forward * 4
 PAWN_EDITS = [
     ("(`CameraComponent.SetOrthoWidth` (`self.Camera`) Value))",

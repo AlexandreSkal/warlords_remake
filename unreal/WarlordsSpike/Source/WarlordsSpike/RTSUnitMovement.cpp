@@ -158,20 +158,27 @@ void URTSUnitMovement::Tick(float DeltaTime)
 	{
 		return;
 	}
+	TArray<ACharacter*> Moving;
 	TArray<RTSUnitSpacing::FBody> Bodies;
+	Moving.Reserve(Units.Num());
 	Bodies.Reserve(Units.Num());
 	for (const FUnit& Unit : Units)
 	{
-		const ACharacter& Character = *Unit.Character;
+		ACharacter& Character = *Unit.Character;
+		if (Character.GetCharacterMovement()->MovementMode == MOVE_None)
+		{
+			continue; // dead: the others step over it
+		}
+		Moving.Add(&Character);
 		Bodies.Add({FVector2D(Character.GetActorLocation()), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius()});
 	}
 	const TArray<FVector2D> Steps = RTSUnitSpacing::Steps(Bodies, DeltaTime);
-	for (int32 Index = 0; Index < Units.Num(); ++Index)
+	for (int32 Index = 0; Index < Moving.Num(); ++Index)
 	{
 		if (Steps[Index].SizeSquared() > FMath::Square(0.05))
 		{
 			// The next movement puts it back on the nav mesh if this left it.
-			Units[Index].Character->AddActorWorldOffset(FVector(Steps[Index], 0.0));
+			Moving[Index]->AddActorWorldOffset(FVector(Steps[Index], 0.0));
 		}
 	}
 }

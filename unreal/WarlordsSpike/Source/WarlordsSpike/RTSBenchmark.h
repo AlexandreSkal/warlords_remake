@@ -13,4 +13,7 @@ class WARLORDSSPIKE_API URTSBenchmark : public UBlueprintFunctionLibrary
 public:
 	UFUNCTION(BlueprintCallable, Category = "RTS Benchmark", meta = (WorldContext = "Context"))
 	static bool SpawnUnit(const UObject* Context, TSubclassOf<APawn> Unit, FVector At, float Yaw);
+
+	/** Presses and lets go of a key ("One") as the player does, to check what the keys do. */
+	UFUNCTION(BlueprintCallable, Category = "RTS Benchmark") static void PressKey(APlayerController* Player, FName Key);
 };

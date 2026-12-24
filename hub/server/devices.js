@@ -2,8 +2,10 @@
 // this PC, so only a device the owner paired may start one. A code is made on
 // the PC (`node hub/server/pair.js`), works once for ten minutes and lives in
 // memory. The device keeps a random token in a cookie; the Hub keeps its hash.
+// HUB_PAIRING=off trusts the whole home network instead (owner, T184).
 import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { BlockList, isIPv4 } from 'node:net';
 import { join } from 'node:path';
 import { writeJson } from './files.js';
 
@@ -13,6 +15,14 @@ const lifetime = 10 * 60_000;
 const maxTries = 10;
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const hash = value => createHash('sha256').update(value).digest('hex');
+
+const home = new BlockList();
+for (const [address, prefix] of [['127.0.0.0', 8], ['10.0.0.0', 8], ['172.16.0.0', 12], ['192.168.0.0', 16]]) home.addSubnet(address, prefix, 'ipv4');
+for (const [address, prefix] of [['::1', 128], ['fe80::', 10], ['fc00::', 7]]) home.addSubnet(address, prefix, 'ipv6');
+export function isHome(remote) {
+  const address = String(remote ?? '').replace(/^::ffff:(?=\d+\.)/, '').replace(/%.*$/, '');
+  return home.check(address, isIPv4(address) ? 'ipv4' : 'ipv6');
+}
 
 export function deviceStore(directory) {
   let code = null; // { value, expires, tries }
@@ -48,6 +58,7 @@ export function deviceStore(directory) {
       return cookieName + '=' + token + '; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict';
     },
     async isPaired(request) {
+      if (process.env.HUB_PAIRING === 'off') return isHome(request.socket.remoteAddress);
       const token = new RegExp('(?:^|;\\s*)' + cookieName + '=([A-Za-z0-9_-]{43})(?:;|$)').exec(request.headers.cookie ?? '')?.[1];
       return Boolean(token) && (await load()).some(device => device.hash === hash(token));
     },
