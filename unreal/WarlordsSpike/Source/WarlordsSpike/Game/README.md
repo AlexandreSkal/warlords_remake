@@ -4,6 +4,8 @@ The rules of a match. The server decides; clients see what is replicated.
 
 - `WarCatalog`: values from `content/`. No numbers of the game in code when a
   file can hold them; add a missing one to the fitting file there.
+  A hero's skills and stats are worked out there from his attributes
+  (`WorkOutHero`); ask `UnitType().Skill(...)`, never a fixed number.
 - `WarSide`: stock, researches, army. `WarBody`: anything with a side and
   hits; `UWarUnit`, `Buildings/UWarBuilding` and `Economy/UWarMine` are bodies.
 - `WarMatch`: the clock (steps of 0.05 s), orders, clicks, commands, news.

@@ -322,7 +322,7 @@ float UWarEconomy::Reach(const UWarBody& Converter) const
 {
 	const UWarUnit* Unit = Cast<UWarUnit>(&Converter);
 	const double Cells = !Unit ? Number(ConvertFile, TEXT("citadel-radius"))
-		: Unit->Has(TEXT("hero")) ? FMath::Min(Number(ConvertFile, TEXT("base-command")), Number(ConvertFile, TEXT("most-command")))
+		: Unit->Has(TEXT("hero")) ? FMath::Min(double(Unit->UnitType().Skill(EWarSkill::Command)), Number(ConvertFile, TEXT("most-command")))
 		: Number(ConvertFile, TEXT("general-radius"));
 	return Cells * War::Cell;
 }
@@ -336,14 +336,17 @@ float UWarEconomy::ConvertSeconds(const UWarBody& Converter) const
 	}
 	if (Unit->Has(TEXT("hero")))
 	{
-		return FMath::Min(Table(ConvertFile, TEXT("time-to-convert"), Number(ConvertFile, TEXT("base-conversion"))), Number(ConvertFile, TEXT("longest-time")));
+		return FMath::Min(Table(ConvertFile, TEXT("time-to-convert"), Unit->UnitType().Skill(EWarSkill::Conversion)), Number(ConvertFile, TEXT("longest-time")));
 	}
-	const bool bHeroLives = Match->Bodies().ContainsByPredicate([&](const UWarBody* Body)
+	double Above = 0.0;
+	for (const UWarBody* Body : Match->Bodies())
 	{
 		const UWarUnit* Hero = Cast<UWarUnit>(Body);
-		return Hero && Hero->GetSide() == Converter.GetSide() && Hero->IsAlive() && Hero->Has(TEXT("hero"));
-	});
-	const double Above = bHeroLives ? FMath::Max(Number(ConvertFile, TEXT("base-conversion")) - Number(ConvertFile, TEXT("general-skill-from")), 0.0) : 0.0;
+		if (Hero && Hero->GetSide() == Converter.GetSide() && Hero->IsAlive() && Hero->Has(TEXT("hero")))
+		{
+			Above = FMath::Max(Above, Hero->UnitType().Skill(EWarSkill::Conversion) - Number(ConvertFile, TEXT("general-skill-from")));
+		}
+	}
 	return FMath::Max(Number(ConvertFile, TEXT("general-time")) - Above, Number(ConvertFile, TEXT("general-shortest")));
 }
 
@@ -371,6 +374,27 @@ TArray<UWarBody*> UWarEconomy::InReach(const UWarBody& Converter) const
 		Nearest.Add(Found[Index].Value);
 	}
 	return Nearest;
+}
+
+bool UWarEconomy::IsBeingTaken(const UWarBody& Body, int32 Side) const
+{
+	if (Body.GetSide() == Side || !Body.CanBeConverted())
+	{
+		return false;
+	}
+	for (const UWarBody* Each : Match->Bodies())
+	{
+		if (!IsValid(Each) || Each->GetSide() != Side || !Each->IsAlive())
+		{
+			continue;
+		}
+		const UWarUnit* Unit = Cast<UWarUnit>(Each);
+		if ((Unit && Unit->Doing(EWarOrder::Convert) && Unit->Now()->Target == &Body) || (Each->IsConverting() && InReach(*Each).Contains(&Body)))
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 bool UWarEconomy::Advance(UWarBody& Converter, float Seconds)

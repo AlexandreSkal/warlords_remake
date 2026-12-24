@@ -181,6 +181,58 @@ hide
 measure without it
 measure without it again
 """
+if os.environ.get("HUD_TRAIL"):  # the mark of an order and the way of a chain of them, instead (T265)
+    STEPS = f"""
+move 960 500
+scene 990 -7210
+150
+key H
+10
+click 1300 420 right
+4
+shot {OUT}/trail-1-mark.png
+20
+keydown LeftShift
+2
+click 760 160 right
+5
+click 420 330 right
+5
+click 560 700 right
+5
+key A
+5
+click 1200 640
+5
+move 960 60
+12
+shot {OUT}/trail-2-hero.png
+10
+keyup LeftShift
+click 960 60 right
+5
+expect Moving
+press 700 300
+move 1000 420
+move 1700 740
+3
+release 1700 740
+10
+click 500 600 right
+5
+keydown LeftShift
+2
+click 760 250 right
+5
+click 1300 250 right
+12
+shot {OUT}/trail-3-group.png
+10
+keyup LeftShift
+10
+shot {OUT}/trail-4-released.png
+10
+"""
 s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 

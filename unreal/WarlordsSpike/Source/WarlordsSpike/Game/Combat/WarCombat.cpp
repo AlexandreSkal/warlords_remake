@@ -5,6 +5,7 @@
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Economy/WarEconomy.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -340,9 +341,8 @@ FIntPoint UWarCombat::Morale(const UWarBody& Body, const FState* Mine) const
 	if (Mine->MoraleUntil > Now())
 	{
 		static const FWarTable* Table = FWarCatalog::Get().Table(TEXT("morale-aura"), TEXT("morale"));
-		static const double Skill = Number(TEXT("morale-aura"), TEXT("hero-morale"));
 		const UWarUnit* Hero = Lead ? ::Cast<UWarUnit>(Lead->Hero.Get()) : nullptr;
-		const double Points = Skill + (Hero ? LearnedBy(*Hero).Morale : 0);
+		const double Points = Mine->MoraleSkill + (Hero ? LearnedBy(*Hero).Morale : 0);
 		Bonus = Table ? FIntPoint(Table->At(Points, 1), Table->At(Points, 2)) : Bonus;
 	}
 	if (Lead && Lead->IsThere())
@@ -613,7 +613,8 @@ float UWarCombat::NearCells(const FWarFighter& Mine) const
 
 bool UWarCombat::Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
 {
-	return IsOut(Target) && Body.IsEnemyOf(Target) && !IsWall(Target) && WarRules::CanStrike(Mine, Fighter(Target));
+	return IsOut(Target) && Body.IsEnemyOf(Target) && !IsWall(Target) && WarRules::CanStrike(Mine, Fighter(Target))
+		&& !GetWorld()->GetSubsystem<UWarEconomy>()->IsBeingTaken(Target, Body.GetSide());
 }
 
 int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
@@ -999,8 +1000,8 @@ void UWarCombat::Tower(UWarBody& Body, FState& Mine)
 
 void UWarCombat::EverySecond()
 {
-	static const float Command = Number(TEXT("morale-aura"), TEXT("hero-command"));
-	static const float Lasts = FWarCatalog::Get().Table(TEXT("morale-aura"), TEXT("command"))->At(Command, 3);
+	static const FWarTable* ByCommand = FWarCatalog::Get().Table(TEXT("morale-aura"), TEXT("command"));
+	static const FWarTable* ByHealth = FWarCatalog::Get().Table(TEXT("regeneration"), TEXT("by-health"));
 	static const float Power = Number(TEXT("fear-effect"), TEXT("power")), Radius = Number(TEXT("fear-effect"), TEXT("radius")) * War::Cell,
 		PerPoint = Number(TEXT("fear-effect"), TEXT("chance-per-point")), Safe = Number(TEXT("fear-effect"), TEXT("resist-seconds")), Usual = Number(TEXT("fear-effect"), TEXT("resistance"));
 	Leads.Reset();
@@ -1016,12 +1017,17 @@ void UWarCombat::EverySecond()
 		if (Unit->Has(TEXT("hero")) && Unit->GetSide() != War::Neutral)
 		{
 			const AWarSide* Side = Match->Side(Unit->GetSide());
-			Leads.Add(Unit->GetSide(), {Unit, Side ? Side->Race : FName()});
+			const FWarUnitType& Hero = Unit->UnitType();
+			const int32 Command = Hero.Skill(EWarSkill::Command), Morale = Hero.Skill(EWarSkill::Morale);
+			const float Lasts = ByCommand ? ByCommand->At(double(Command), 3) : 0.f;
+			Leads.Add(Unit->GetSide(), {Unit, Side ? Side->Race : FName(), ByHealth ? float(ByHealth->At(double(Hero.Skill(EWarSkill::Health)))) : 0.f});
 			Near(Unit->Place(), bOut ? Command * War::Cell : -1.f, [&](UWarBody& Other)
 			{
 				if (Other.GetSide() == Unit->GetSide() && &Other != Unit)
 				{
-					State(Other).MoraleUntil = Now() + Lasts;
+					FState& Theirs = State(Other);
+					Theirs.MoraleUntil = Now() + Lasts;
+					Theirs.MoraleSkill = Morale;
 				}
 			});
 		}
@@ -1127,10 +1133,9 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 		Unit.SetPace(TEXT("group"), Group);
 	}
 
-	static const float Plain = Number(TEXT("regeneration"), TEXT("seconds")),
-		Led = FWarCatalog::Get().Table(TEXT("regeneration"), TEXT("by-health"))->At(Number(TEXT("regeneration"), TEXT("hero-health")));
+	static const float Plain = Number(TEXT("regeneration"), TEXT("seconds"));
 	const FLead* Lead = Leads.Find(Unit.GetSide());
-	Mine.Rest = Unit.Hits < Unit.MaxHits ? Mine.Rest + Seconds / (Lead && Lead->IsThere() ? Led : Plain) : 0.f;
+	Mine.Rest = Unit.Hits < Unit.MaxHits ? Mine.Rest + Seconds / (Lead && Lead->IsThere() && Lead->RestSeconds > 0.f ? Lead->RestSeconds : Plain) : 0.f;
 	if (Mine.Rest >= 1.f)
 	{
 		Mine.Rest -= 1.f;

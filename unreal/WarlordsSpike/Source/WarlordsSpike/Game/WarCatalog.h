@@ -29,6 +29,10 @@ struct FWarUnitType : FWarSheet
 	int32 Speed = 0;
 	int32 ArmyPoints = 1;
 	FName View;
+	/** Of a hero only, by EWarAttribute and EWarSkill; the skills are worked out. */
+	int32 Attributes[War::Attributes] = {};
+	int32 Skills[War::Skills] = {};
+	int32 Skill(EWarSkill Kind) const { return Skills[int32(Kind)]; }
 };
 
 struct FWarBuildingType : FWarSheet
@@ -71,6 +75,8 @@ public:
 	/** The value of a parameter of content/mechanics/<Mechanic>.json; an unknown one is logged and is 0. */
 	double Number(FName Mechanic, const FString& Parameter) const;
 	const FWarTable* Table(FName Mechanic, const FString& Id) const;
+	/** Sets the skills of a hero from his attributes, and with them his hits, Combat, damage and Speed. */
+	void WorkOutHero(FWarUnitType& Hero) const;
 
 	TMap<FName, FWarUnitType> Units;
 	TMap<FName, FWarBuildingType> Buildings;

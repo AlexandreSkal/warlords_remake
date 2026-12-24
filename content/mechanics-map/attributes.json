@@ -26,8 +26,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The level 1 Dwarf hero has the finished numbers on his sheet; nothing is worked out from this one yet."
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
       }
     },
     {
@@ -50,8 +50,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The level 1 Dwarf hero has the finished numbers on his sheet; nothing is worked out from this one yet."
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
       }
     },
     {
@@ -74,8 +74,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The level 1 Dwarf hero has the finished numbers on his sheet; nothing is worked out from this one yet."
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
       }
     },
     {
@@ -98,8 +98,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The level 1 Dwarf hero has the finished numbers on his sheet; nothing is worked out from this one yet."
+        "state": "done",
+        "note": "On the sheet of the hero; his skills are worked out from it (T266). He gains no points yet."
       }
     },
     {
@@ -113,6 +113,7 @@
         "source": "0x543aa0. The PDF manual is wrong for Command and Merchant; the reference card is right",
         "certainty": "confirmed"
       },
+      "values": "mechanics/hero-skills",
       "links": [
         "attributes/str",
         "attributes/dex",
@@ -122,8 +123,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "Skills are fixed numbers in the files, not worked out."
+        "state": "partial",
+        "note": "All ten are worked out from the attributes (T266). Points, abilities and items do not add yet."
       }
     },
     {
@@ -144,8 +145,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "12 is fixed on the sheet of the Dwarf hero."
+        "state": "done",
+        "note": "Worked out from the attributes (T266)."
       }
     },
     {
@@ -166,8 +167,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "300 hits are fixed on the sheet; the army recovers as with Health 10."
+        "state": "done",
+        "note": "Worked out from the attributes (T266). It sets his hits and how fast his army recovers."
       }
     },
     {
@@ -188,8 +189,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "8 is fixed on the sheet of the Dwarf hero."
+        "state": "done",
+        "note": "Worked out from the attributes (T266)."
       }
     },
     {
@@ -211,7 +212,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "none",
-        "note": ""
+        "note": "Worked out from the attributes (T266). Nothing uses it yet."
       }
     },
     {
@@ -234,7 +235,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "none",
-        "note": "The hero has no spells yet."
+        "note": "Worked out from the attributes (T266). The hero has no spells yet."
       }
     },
     {
@@ -259,7 +260,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Fixed at 10: morale radius, conversion radius and army limit."
+        "note": "Worked out from the attributes (T266). Morale radius and time, conversion radius and army limit; no retinue or spells yet."
       }
     },
     {
@@ -280,8 +281,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Fixed at 9, plus the Morale research."
+        "state": "done",
+        "note": "Worked out from the attributes (T266). The Morale research adds to it."
       }
     },
     {
@@ -302,8 +303,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Fixed at 11: 32 s for every hero. The printed 80 to 48 s for skills 1 to 5 are in the table but the program never uses them."
+        "state": "done",
+        "note": "Worked out from the attributes (T266). The printed 80 to 48 s for skills 1 to 5 are in the table but the program never uses them."
       }
     },
     {
@@ -325,7 +326,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "none",
-        "note": ""
+        "note": "Worked out from the attributes (T266). Nothing uses it yet."
       }
     },
     {
@@ -346,7 +347,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "none",
-        "note": "Every side pays 100%."
+        "note": "Worked out from the attributes (T266). Every side still pays 100%."
       }
     },
     {
