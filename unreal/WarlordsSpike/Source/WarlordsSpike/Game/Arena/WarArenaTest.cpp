@@ -79,7 +79,7 @@ bool FWarArenaFightTest::RunTest(const FString&)
 	// Time runs out when nobody goes.
 	Test.Arena.SetUp(Siege);
 	Test.Arena.Fight(2);
-	Test.Run(121.f);
+	Test.Run(UWarArena::Battles()[Siege].Seconds + 1.f);
 	TestTrue(TEXT("without a winner in the end"), Test.Arena.IsOver() && Test.Arena.Winner() == 0 && Test.Arena.Count(Siege, 0) == 1);
 	return true;
 }
