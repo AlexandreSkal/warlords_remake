@@ -1,7 +1,7 @@
 ---
 id: T279
 title: Records of every match, batches of them, and a Hub page that reads them
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T279-match-records
@@ -42,9 +42,34 @@ Not here: the arena of small fights for balance (T277), a better computer
 
 ## Acceptance checks
 
-- [ ] Automation tests of the recorder; Hub unit and browser tests.
-- [ ] A real batch on L_Match is in the Hub.
+- [x] Automation tests of the recorder; Hub unit and browser tests.
+- [x] A real batch on L_Match is in the Hub.
 
 ## Implementer report
 
+Done: `Game/Record` (one JSON file for each match, F8 marks a moment),
+`Game/Battle` and map L_Field (big battles), `play_matches.sh`,
+`play_battle.sh`, Hub page `/production/matches`, `hub/server/match-cli.js`.
+How to use them: `Game/README.md` and "Matches" in `hub/README.md`.
+
+Checks, 2026-12-24:
+- Full Unreal suite (`Warlords`) passed on a75c1af. No C++ changed after it.
+- Hub: 292 unit and 206 browser tests passed. The rule `one-unit` came later;
+  `matches.test.js` (14) passed with it.
+- Real runs without a window: 10 matches (batch `rodada-1`), 500 against 500,
+  8 armies of 200. F8 tried in a game drawn offscreen.
+- Not tried: a match by hand in a window; a big battle on the screen.
+
+What the batch says (main with T275, before T274):
+- 7 of 10 ended within 60 minutes; side 2 won 6 of the 7.
+- In 8 of 10, side 1 kept its single builder and stopped building after the
+  Armory. Seen again 2 of 2 with seeds 5 and 6. The cause is not proven (maybe
+  the builder is shut in by its own buildings). Told to the session of T274.
+- Stores full for a long time and no research in all 10.
+- Catapults made 77% (500 v 500) and 75% (8 x 200) of the kills with 2 to 3%
+  of the units.
+- Some units get stuck near (-40,-25) m, in the base of side 2.
+
 ## Review
+
+Not reviewed by an independent critic; the owner did not ask for one.
