@@ -22,8 +22,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Stocks, income and prices exist (AWarSide, UWarEconomy); what is bought belongs to construction and production."
       }
     },
     {
@@ -47,8 +47,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "300 of each (AWarGameMode::Found)."
       }
     },
     {
@@ -56,23 +56,24 @@
       "name": "Stored resource limit",
       "group": "Resources",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "Each resource stops at a cap set by the highest Keep (Citadel) level: 1000 with no Keep or level 1, 1500 at level 2, 2000 at 3, 2500 at 4, 3000 at 5. Income above the cap is lost, and a mine loses no stock for a resource that is at the cap. The manual says 500 plus 500 per level, which gives the same numbers from level 1.",
         "source": "program 0x5201a0, 0x43b740; observed at 1000",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "T248 item 22 says 1000 and 500 more per base level. Is a level 1 Citadel 1000 (as in WBC2) or 1500?",
-        "recommendation": "As in WBC2: 1000 without a base and at level 1, then 1500, 2000, 2500 and 3000."
+      "ours": {
+        "rule": "As in WBC2: 1000 without a base and at level 1, then 1500, 2000, 2500 and 3000.",
+        "decided": "owner, 2026-12-24 (T258)"
       },
+      "values": "mechanics/mine",
       "links": [
         "economy/mine-stock"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "UWarEconomy::StockLimit; brought up to date at each payment, every 4 s."
       }
     },
     {
@@ -86,14 +87,15 @@
         "source": "Help.cfg; Building.cfg; manual p. 32",
         "certainty": "confirmed"
       },
+      "values": "mechanics/mine",
       "links": [
         "economy/mine-income",
         "match/starting-mines"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "UWarEconomy::SpawnMine; plain round stand-ins 10 or 12 m wide. WBC2 armour of mines is not in yet."
       }
     },
     {
@@ -107,6 +109,7 @@
         "source": "program 0x5201a0, 0x43b320, 0x414800; measured in play",
         "certainty": "confirmed"
       },
+      "values": "mechanics/mine",
       "links": [
         "economy/mine-workers",
         "economy/income-research",
@@ -114,8 +117,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Paid whole every 4 s; the 16 small steps on the screen are not made."
       }
     },
     {
@@ -129,13 +132,14 @@
         "source": "program 0x414800, 0x5201a0",
         "certainty": "confirmed"
       },
+      "values": "mechanics/mine",
       "links": [
         "economy/dry-mine",
         "economy/mine-razing"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -144,15 +148,15 @@
       "name": "Workers inside a mine",
       "group": "Mines",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "same",
       "wbc2": {
         "rule": "A builder sent into an own mine is spent for good and leaves the army limit. Each worker point adds 1 every 4 seconds (0.25 per second), up to 8 points at any mine level, so a full mine gains 2 per second. Most builders count as 1 point; the Dwarven Smith and the Dark Dwarf Engineer count as 2, so four Smiths fill a mine. Wisps, Treants, Eagles and heroes count as 0.",
         "source": "program 0x49c810, 0x51a5f0, 0x5201a0; Help.cfg (Smith \"Counts as 2 men when placed in a mine\")",
         "certainty": "confirmed"
       },
-      "question": {
-        "text": "WBC2 fills a mine with four Dwarven Smiths, because a Smith counts as two workers. T248 item 5 says eight workers. Is that eight Smiths, or eight places of which a Smith takes two?",
-        "recommendation": "Eight places; a Smith takes two and pays 0.5 per second, so four Smiths fill a mine. Other races use eight builders."
+      "ours": {
+        "rule": "Eight places at any level; a Smith takes two and pays 0.5 per second, so four Smiths fill a mine.",
+        "decided": "owner, 2026-12-24 (T258)"
       },
       "values": "mechanics/mine-worker",
       "links": [
@@ -162,8 +166,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Work order and right click. A dry or full mine takes nobody in (our choice for the dry one)."
       }
     },
     {
@@ -181,13 +185,14 @@
         "rule": "A dry mine keeps its workers and pays 25% of the base rate of its level (0.125, 0.25 or 0.5 per second), with nothing extra for workers.",
         "decided": "T248, 7"
       },
+      "values": "mechanics/mine",
       "links": [
         "economy/mine-razing",
         "economy/income-research"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -202,14 +207,15 @@
         "source": "program 0x520b10; notes/gameplay.md",
         "certainty": "confirmed"
       },
+      "values": "mechanics/mine",
       "links": [
         "economy/mine-rebuild",
         "economy/mine-workers"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Command raze. The reward stops at the stock limit (guessed)."
       }
     },
     {
@@ -223,14 +229,15 @@
         "source": "program 0x520b10, 0x523080",
         "certainty": "confirmed"
       },
+      "values": "mechanics/mine",
       "links": [
         "economy/mine-razing",
         "economy/conversion-order"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "A ruin still blocks the way."
       }
     },
     {
@@ -253,8 +260,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Order Convert for units, command convert for the Citadel; the button and Ctrl+C belong to the screen (T256). A right click walks until the target is in reach."
       }
     },
     {
@@ -274,8 +281,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Mines and buildings that train or research. A garrison does not stop it until garrisons exist; no temples or flags yet."
       }
     },
     {
@@ -296,8 +303,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Uses the level 1 Dwarf hero for every hero: Command 10, Conversion 11, so 10 cells and 32 s."
       }
     },
     {
@@ -317,8 +324,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Always 45 s and 4 cells: a general uses a Conversion skill of his own (general-skill in mechanics/conversion), not the bonus from the hero that this card describes. No Phoenix."
       }
     },
     {
@@ -339,8 +346,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Command convert; stop-converting ends it. Train, research and upgrade are refused meanwhile."
       }
     },
     {
@@ -360,7 +367,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -381,7 +388,7 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -402,8 +409,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Everything in the queue is paid back to the new owner, for all of it was paid."
       }
     },
     {
@@ -547,8 +554,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The refund to the one who converts and the pay for an own mine; cancelling belongs to production."
       }
     },
     {

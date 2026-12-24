@@ -108,6 +108,7 @@ AWarMineSite::AWarMineSite()
 	}
 	Pole = Part(TEXT("Pole"));
 	Flag = Part(TEXT("Flag"));
+	Foot = Part(TEXT("Foot"));
 	NoWay = CreateDefaultSubobject<UCapsuleComponent>(TEXT("NoWay"));
 	NoWay->SetupAttachment(GetRootComponent());
 	NoWay->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
@@ -154,10 +155,16 @@ void AWarMineSite::Dress(const UWarMine& From)
 
 	Pole->SetVisibility(bStands && bOwned);
 	Flag->SetVisibility(bStands && bOwned);
+	Foot->SetVisibility(bStands && bOwned);
 	Pole->SetStaticMesh(WarStandIn::Shape(TEXT("Cylinder")));
 	Flag->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
 	Place(*Pole, FVector(0.f, 0.f, MoundHeight + 250.f), FVector(0.2f, 0.2f, 5.f));
-	Place(*Flag, FVector(100.f, 0.f, MoundHeight + 420.f), FVector(2.f, 0.1f, 1.4f));
+	const FRotator Aslant(0.f, 45.f, 0.f); // seen from every side of the map
+	Place(*Flag, Aslant.RotateVector(FVector(130.f, 0.f, 0.f)) + FVector(0.f, 0.f, MoundHeight + 410.f), FVector(2.6f, 0.15f, 1.7f));
+	Flag->SetRelativeRotation(Aslant);
 	WarStandIn::Paint(*Pole, FLinearColor(0.15f, 0.08f, 0.03f));
 	WarStandIn::Paint(*Flag, Colour);
+	Foot->SetStaticMesh(WarStandIn::Shape(TEXT("Cylinder")));
+	Place(*Foot, FVector(0.f, 0.f, 15.f), FVector(Wide + 0.8f, Wide + 0.8f, 0.4f));
+	WarStandIn::Paint(*Foot, Colour);
 }

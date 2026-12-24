@@ -40,7 +40,8 @@ public:
 
 /**
  * A plain mine: a round mound with a lump for each level, in the shape and
- * colour of the resource, and the flag of its side. It blocks the way.
+ * colour of the resource, and a flag and a foot in the colour of its side. It
+ * blocks the way.
  */
 UCLASS()
 class WARLORDSSPIKE_API AWarMineSite : public AActor
@@ -56,6 +57,7 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Mine") TObjectPtr<UStaticMeshComponent> Pole;
 	UPROPERTY(VisibleAnywhere, Category = "Mine") TObjectPtr<UStaticMeshComponent> Flag;
 	UPROPERTY(VisibleAnywhere, Category = "Mine") TArray<TObjectPtr<UStaticMeshComponent>> Lumps;
+	UPROPERTY(VisibleAnywhere, Category = "Mine") TObjectPtr<UStaticMeshComponent> Foot;
 
 private:
 	/** No way over it: without this its flat top would be ground to walk on. */
