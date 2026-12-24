@@ -103,7 +103,7 @@ void UWarBuilding::Show()
 		WarBuildingLook::Block(*Actor, Plan());
 		if (Model)
 		{
-			// The model has no colour of its side yet, so it flies two flags beside its front.
+			// Its own banners are small from far above, so it flies two flags beside its front.
 			for (const float Right : {-1.f, 1.f})
 			{
 				const FVector Foot(Plan().Size.X * 100.f - 100.f, Right * (Plan().Size.Y * 100.f - 100.f), 0.f);
@@ -124,6 +124,7 @@ void UWarBuilding::Show()
 	}
 	if (Model)
 	{
+		Model->SetBanners(Colour);
 		Model->SetProgress(Built);
 		for (UStaticMeshComponent* Flag : Flags)
 		{

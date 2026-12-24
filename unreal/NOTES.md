@@ -581,6 +581,10 @@ with its three versions by distance. Rebuild:
   where it comes from and for how long, colour alpha its kind (dome, crane wheel,
   load, rope). The rules are those of `art/models/dwarves/citadel/works.py`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
+- The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
+  read by `DYE` in `import_building.py`, which finds the banner by its place in
+  the picture. After a change: `scripts/headless.sh "scripts/ue/import_building.py --look"`.
+  The iron ring of the roof is still blue for every side.
 - Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.

@@ -10,6 +10,7 @@
 namespace
 {
 	constexpr int32 ProgressSlot = 0;      // custom primitive data read by M_BuildingSite
+	constexpr int32 BannerSlot = 1;        // and the two after it: the colour of the banners
 	constexpr float SmokeFrom = 0.93f;     // the forge is lit near the end of the work
 	constexpr float LampReach = 550.f;     // cm
 }
@@ -61,6 +62,12 @@ void ARTSBuilding::SetProgress(float NewProgress)
 	Show();
 }
 
+void ARTSBuilding::SetBanners(const FLinearColor& Colour)
+{
+	Banners = Colour;
+	Show();
+}
+
 void ARTSBuilding::ToggleBuilding()
 {
 	if (Progress >= 1.f)
@@ -91,6 +98,7 @@ void ARTSBuilding::Show()
 		Body->SetStaticMesh(Wanted);
 	}
 	Body->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
+	Body->SetCustomPrimitiveDataVector3(BannerSlot, FVector(Banners.R, Banners.G, Banners.B));
 	Smoke->SetVisibility(Progress >= SmokeFrom);
 	const float Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.f;
 	for (int32 Index = 0; Index < Lamps.Num() && Index < Lights.Num(); ++Index)
