@@ -1,7 +1,7 @@
 ---
 id: T277
 title: Test battles on a map of their own, to judge balance
-status: in-progress
+status: review
 implementer: claude
 reviewer: codex
 branch: claude/T277-balance-arena
@@ -35,7 +35,7 @@ against each other. He also decided that Siegecraft keeps its bonus of WBC2.
 
 - [x] `Warlords.Game.Arena`: battles are read, set up, fought and won.
 - [x] `Combat.FullReach` failed before the fixes below and passes after them.
-- [ ] Panel clicked with true clicks, pictures looked at.
+- [x] Panel clicked with true clicks, pictures looked at (`play_arena.sh --check`).
 - [ ] The owner used it.
 
 ## Implementer report

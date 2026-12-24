@@ -771,7 +771,7 @@ researches); add a row for a new one and start again, no build needed.
 
 - `scripts/play_arena.sh`: in a window. The panel on the right picks a battle and
   starts it for both sides or only for the enemy, while you lead yours. Select
-  somebody to see his range (orange) and sight (blue). `--check <dir>`: true
+  somebody to see his range (red) and sight (blue), one of each type. `--check <dir>`: true
   clicks and pictures without a window.
 - `scripts/measure_battles.sh [fights, 20] [battle]`: fights them without a window
   and prints who wins, how long it takes and what is left. All ten battles twenty

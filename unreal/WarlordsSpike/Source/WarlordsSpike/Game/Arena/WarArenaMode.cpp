@@ -93,12 +93,14 @@ void AWarArenaMode::Tick(float DeltaTime)
 		return;
 	}
 	const UWarCombat& Combat = *GetWorld()->GetSubsystem<UWarCombat>();
+	TSet<FName> Drawn; // one of each type: more hide the field
 	for (const TWeakObjectPtr<UWarBody>& Each : Player->Selection())
 	{
-		if (!Each.IsValid() || !Each->IsAlive())
+		if (!Each.IsValid() || !Each->IsAlive() || Drawn.Contains(Each->Type))
 		{
 			continue;
 		}
+		Drawn.Add(Each->Type);
 		const FWarFighter Self = Combat.Fighter(*Each);
 		const float Own = Self.bBuilding ? 0.f : Each->Radius();
 		FVector At = Each->Place();
@@ -162,7 +164,7 @@ TSharedRef<SWidget> AWarArenaMode::Panel()
 		const AWarPlayerController* Player = Self.IsValid() ? PlayerIn(*Self->GetWorld()) : nullptr;
 		return FString::Printf(TEXT("I lead %s (change)"), Player && Player->Side == 2 ? TEXT("Red") : TEXT("Blue"));
 	}, [=] { if (Self.IsValid()) { Self->ChangeSide(); } }, Never));
-	Add(Button(Plain(TEXT("Circles: orange range, blue sight")), [=] { if (Self.IsValid()) { Self->bCircles = !Self->bCircles; } }, [=] { return Self.IsValid() && Self->bCircles; }));
+	Add(Button(Plain(TEXT("Circles: red range, blue sight")), [=] { if (Self.IsValid()) { Self->bCircles = !Self->bCircles; } }, [=] { return Self.IsValid() && Self->bCircles; }));
 
 	for (const int32 Side : {1, 2})
 	{

@@ -316,22 +316,42 @@ move 800 500
 60
 shot {OUT}/arena-1-start.png
 10
-arena siege
+click 1220 450
+10
+shot {OUT}/arena-2-tower-circles.png
+10
+click 1740 434
 20
+arena say
 press 60 60
 move 700 500
 move 1500 860
 3
 release 1500 860
 15
-shot {OUT}/arena-2-siege.png
+shot {OUT}/arena-3-siege.png
 10
-arena say
-arena fight
+click 1740 481
 240
-shot {OUT}/arena-3-fight.png
+shot {OUT}/arena-4-fight.png
 10
 arena say
+click 1740 551
+20
+arena say
+click 1740 586
+20
+click 1740 399
+20
+click 1740 516
+100
+shot {OUT}/arena-5-lead-red.png
+10
+arena say
+click 1740 621
+10
+shot {OUT}/arena-6-no-circles.png
+10
 """
 s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
