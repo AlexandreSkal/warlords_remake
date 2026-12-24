@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/WarTypes.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/Info.h"
 #include "WarGameMode.generated.h"
@@ -14,7 +15,22 @@ class WARLORDSSPIKE_API AWarStart : public AInfo
 	GENERATED_BODY()
 
 public:
+	AWarStart();
+
 	UPROPERTY(EditAnywhere, Category = "Match") int32 Side = 1;
+};
+
+/** Where a mine stands, put on the map; the match puts the mine there when it starts. */
+UCLASS()
+class WARLORDSSPIKE_API AWarMineSpot : public AInfo
+{
+	GENERATED_BODY()
+
+public:
+	AWarMineSpot();
+
+	UPROPERTY(EditAnywhere, Category = "Match") EWarResource Kind = EWarResource::Gold;
+	UPROPERTY(EditAnywhere, Category = "Match") int32 Level = 1;
 };
 
 /**

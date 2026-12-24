@@ -256,37 +256,38 @@ def save():
     print("saved")
 
 
-if "--light" in __import__("sys").argv:
-    les.load_level(LEVEL)
-    for a in eas.get_all_level_actors():
-        if a.get_actor_label() in ("Sun", "SkyAtmosphere", "SkyLight", "Fog", "Grade"):
-            eas.destroy_actor(a)
-    light()
-    save()
-elif "--nav-build" in __import__("sys").argv:
-    unreal.SystemLibrary.execute_console_command(editor_world(), "RebuildNavigation")
-elif "--nav" in __import__("sys").argv:
-    les.load_level(LEVEL)
-    navigation(json.load(open(os.path.join(DATA, "scatter.json"))))
-elif "--save" in __import__("sys").argv:
-    nav = unreal.GameplayStatics.get_all_actors_of_class(editor_world(), unreal.RecastNavMesh)
-    half = nav[0].get_actor_bounds(False)[1] if nav else unreal.Vector()
-    if half.x < 10000:
-        raise RuntimeError(f"nav mesh does not cover the map: {half}")
-    save()
-elif "--citadel" in __import__("sys").argv:
-    later = citadel_again()
-elif "--armies" in __import__("sys").argv:
-    later = armies_again()
-elif "--scene" in __import__("sys").argv:
-    scene()
-    save()
-else:
-    data = json.load(open(os.path.join(DATA, "scatter.json")))
-    fresh_level()
-    landscape(data)
-    water(data)
-    scatter(data)
-    closed_woods(data)
-    light()
-    save()
+if __name__ == "__main__":  # build_match_map.py uses the parts above
+    if "--light" in __import__("sys").argv:
+        les.load_level(LEVEL)
+        for a in eas.get_all_level_actors():
+            if a.get_actor_label() in ("Sun", "SkyAtmosphere", "SkyLight", "Fog", "Grade"):
+                eas.destroy_actor(a)
+        light()
+        save()
+    elif "--nav-build" in __import__("sys").argv:
+        unreal.SystemLibrary.execute_console_command(editor_world(), "RebuildNavigation")
+    elif "--nav" in __import__("sys").argv:
+        les.load_level(LEVEL)
+        navigation(json.load(open(os.path.join(DATA, "scatter.json"))))
+    elif "--save" in __import__("sys").argv:
+        nav = unreal.GameplayStatics.get_all_actors_of_class(editor_world(), unreal.RecastNavMesh)
+        half = nav[0].get_actor_bounds(False)[1] if nav else unreal.Vector()
+        if half.x < 10000:
+            raise RuntimeError(f"nav mesh does not cover the map: {half}")
+        save()
+    elif "--citadel" in __import__("sys").argv:
+        later = citadel_again()
+    elif "--armies" in __import__("sys").argv:
+        later = armies_again()
+    elif "--scene" in __import__("sys").argv:
+        scene()
+        save()
+    else:
+        data = json.load(open(os.path.join(DATA, "scatter.json")))
+        fresh_level()
+        landscape(data)
+        water(data)
+        scatter(data)
+        closed_woods(data)
+        light()
+        save()

@@ -1,11 +1,23 @@
 #include "Game/WarGameMode.h"
 
+#include "Components/SceneComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
 #include "Game/WarSide.h"
+
+// An AInfo has no place of its own, so these get one.
+AWarStart::AWarStart()
+{
+	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Place")));
+}
+
+AWarMineSpot::AWarMineSpot()
+{
+	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Place")));
+}
 
 AWarGameMode::AWarGameMode()
 {

@@ -621,3 +621,21 @@ Also:
   `content/art/unit-standard.json`. Its far version may need fewer triangles
   than the Infantry's: many texture seams make many vertices.
 - Key 2 also works for units without `get_up`: they lie and then just stand.
+
+## The match map (T257, 2026-12-24)
+
+`/Game/Warlords/Maps/L_Match`: two starts 144 m apart, 17 mine places, woods,
+one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
+
+- `python3 scripts/terrain/make_match_map.py WarlordsSpike/SourceArt/Match`
+  (also writes `preview.png`), then `B=scripts/ue/build_match_map.py;
+  scripts/headless.sh $B "$B --scene" "$B --nav-build" "$B --save"`: about 70 s.
+  It needs the C++ built and the materials and trees of `L_TerrainLook`.
+- `scripts/play_match.sh` plays it in a window; `scripts/play_match.sh --check
+  <dir>` checks it without one and takes pictures.
+- The ground has three heights, 3 m apart (z -300, 0, 300), and is within 25 cm of
+  them on open ground; the 34 m around a start are flat.
+- The nav mesh is built again at runtime (`Dynamic`) around whatever blocks: a
+  Citadel closes its ground after 3 frames. The floor inside a hollow
+  building stays walkable but cut off: test the way, not the point.
+- An `AInfo` placed on a map has no place of its own; give it a root component.
