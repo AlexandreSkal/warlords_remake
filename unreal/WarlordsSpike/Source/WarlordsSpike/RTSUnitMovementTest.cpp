@@ -219,4 +219,135 @@ bool FRTSUnitSleepTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitWalkTest, "Warlords.RTSUnits.Walk",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRTSUnitWalkTest::RunTest(const FString&)
+{
+	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
+	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
+	World->InitializeActorsForPlay(FURL());
+	World->BeginPlay();
+	URTSUnitMovement* Army = World->GetSubsystem<URTSUnitMovement>();
+
+	FActorSpawnParameters Always;
+	Always.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	const auto Spawn = [&](double X, double Y)
+	{
+		ACharacter* Unit = World->SpawnActor<ACharacter>(FVector(X, Y, 0), FRotator::ZeroRotator, Always);
+		Unit->SpawnDefaultController();
+		Unit->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+		Unit->GetCharacterMovement()->MaxWalkSpeed = 300.f;
+		Unit->GetCharacterMovement()->bOrientRotationToMovement = true;
+		Unit->SetActorTickEnabled(true);
+		Unit->GetController()->SetActorTickEnabled(true);
+		Army->Add(*Unit);
+		return Unit;
+	};
+	const float Frame = 1.f / 30.f;
+	const auto Tick = [&](int32 Frames) { for (int32 i = 0; i < Frames; ++i) { Army->Tick(Frame); } };
+	ACharacter* A = Spawn(0, 0);
+	AAIController* Mind = Cast<AAIController>(A->GetController());
+	const auto Ticks = [&] { return A->IsActorTickEnabled() || A->GetCharacterMovement()->IsComponentTickEnabled() || Mind->IsActorTickEnabled() || Mind->GetPathFollowingComponent()->IsComponentTickEnabled(); };
+	TestFalse(TEXT("it stands"), Army->IsWalking(*A));
+
+	// No nav mesh in this world: straight there.
+	const FVector Goal(900, 0, 0);
+	TestTrue(TEXT("it takes the way"), Army->Walk(*A, Goal, 5.f, false) == ERTSWalk::Walking);
+	TestTrue(TEXT("and walks"), Army->IsWalking(*A));
+	TestFalse(TEXT("at once the engine visits none of its parts"), Ticks());
+	Tick(30);
+	const FVector Halfway = A->GetActorLocation();
+	TestTrue(FString::Printf(TEXT("after a second at 300 cm/s it is near 300 cm: %.0f"), Halfway.X), Halfway.X > 240.0 && Halfway.X < 301.0 && FMath::IsNearlyZero(Halfway.Y));
+	TestTrue(TEXT("others see its speed"), FMath::IsNearlyEqual(A->GetVelocity().X, 300.0, 1.0));
+	TestTrue(TEXT("the engine sleeps all the way"), Army->IsAsleep(*A) && !Ticks() && Mind->GetMoveStatus() == EPathFollowingStatus::Idle);
+	TArray<FVector> Left;
+	TestTrue(TEXT("what is left of its way"), Army->Way(*A, Left) && Left.Num() == 1 && FVector::Dist2D(Left[0], Goal) < 1.0);
+	Tick(90);
+	TestTrue(FString::Printf(TEXT("it arrives: %.0f"), A->GetActorLocation().X), FVector::Dist2D(A->GetActorLocation(), Goal) <= 5.0);
+	TestTrue(TEXT("stops and stands"), !Army->IsWalking(*A) && A->GetVelocity().IsNearlyZero() && Army->IsAsleep(*A));
+	TestFalse(TEXT("no way is left"), Army->Way(*A, Left));
+
+	TestTrue(TEXT("a way to the side"), Army->Walk(*A, Goal + FVector(0, 600, 0), 5.f, false) == ERTSWalk::Walking);
+	Tick(30);
+	TestTrue(TEXT("it turns to its way"), FMath::IsNearlyEqual(FRotator::NormalizeAxis(A->GetActorRotation().Yaw), 90.0, 1.0) && A->GetActorLocation().Y > 200.0);
+	Army->Stop(*A);
+	const FVector Stopped = A->GetActorLocation();
+	Tick(10);
+	TestTrue(TEXT("told to stop, it stands there"), !Army->IsWalking(*A) && A->GetActorLocation().Equals(Stopped, 0.01) && A->GetVelocity().IsNearlyZero());
+
+	// A new way while it walks replaces the old one.
+	Army->Walk(*A, FVector(0, 0, 0), 5.f, false);
+	Tick(10);
+	Army->Walk(*A, Stopped + FVector(300, 0, 0), 5.f, false);
+	Tick(60);
+	TestTrue(TEXT("the last way counts"), FVector::Dist2D(A->GetActorLocation(), Stopped + FVector(300, 0, 0)) <= 5.0);
+
+	// Something from outside moves it: it goes on from there.
+	Army->Walk(*A, FVector(0, 0, 0), 5.f, false);
+	Tick(5);
+	A->SetActorLocation(FVector(300, 0, 0));
+	Tick(60);
+	TestTrue(TEXT("moved on its way, it still gets there"), FVector::Dist2D(A->GetActorLocation(), FVector::ZeroVector) <= 5.0);
+
+	// Held where it is, it gives up.
+	A->GetCharacterMovement()->MaxWalkSpeed = 0.f;
+	Army->Walk(*A, Goal, 5.f, false);
+	Tick(30);
+	TestTrue(TEXT("held, it still tries"), Army->IsWalking(*A));
+	Tick(180);
+	TestFalse(TEXT("after a while it gives up"), Army->IsWalking(*A));
+	A->GetCharacterMovement()->MaxWalkSpeed = 300.f;
+
+	// One that walks keeps apart from one that stands in its way.
+	ACharacter* B = Spawn(450, 0);
+	Tick(30);
+	Army->Walk(*A, Goal, 5.f, false);
+	double Closest = MAX_dbl;
+	for (int32 i = 0; i < 150; ++i)
+	{
+		Tick(1);
+		Closest = FMath::Min(Closest, FVector::Dist2D(A->GetActorLocation(), B->GetActorLocation()));
+	}
+	TestTrue(FString::Printf(TEXT("it passes the other, %.0f cm apart, and arrives"), Closest), Closest > 40.0 && FVector::Dist2D(A->GetActorLocation(), Goal) <= 5.0);
+
+	// The engine asked to move it: ours lets go.
+	Army->Walk(*A, FVector(0, 0, 0), 5.f, false);
+	Tick(5);
+	FAIMoveRequest Wanted(Goal);
+	Wanted.SetUsePathfinding(false);
+	const FNavPathSharedPtr Way = MakeShared<FNavigationPath, ESPMode::ThreadSafe>(TArray<FVector>{A->GetActorLocation(), Goal});
+	Mind->GetPathFollowingComponent()->RequestMove(Wanted, Way);
+	Tick(1);
+	TestTrue(TEXT("the engine's way takes it over"), !Army->IsWalking(*A) && !Army->IsAsleep(*A));
+	Mind->StopMovement();
+	Tick(30);
+
+	Army->Walk(*A, FVector(0, 0, 0), 5.f, false);
+	Tick(5);
+	A->GetCharacterMovement()->DisableMovement();
+	Tick(1);
+	TestTrue(TEXT("one that dies on its way stops, for the engine to end it"), !Army->IsWalking(*A) && !Army->IsAsleep(*A));
+	TestTrue(TEXT("and takes no way"), Army->Walk(*A, Goal, 5.f, false) == ERTSWalk::NotOurs);
+	A->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+
+	if (IConsoleVariable* Switch = IConsoleManager::Get().FindConsoleVariable(TEXT("warlords.OwnWalking")); TestNotNull(TEXT("switch"), Switch))
+	{
+		Army->Walk(*B, Goal, 5.f, false);
+		Switch->Set(0);
+		Tick(1);
+		TestTrue(TEXT("off: who walked stops, and no way is taken"), !Army->IsWalking(*B) && Army->Walk(*B, Goal, 5.f, false) == ERTSWalk::NotOurs);
+		Switch->Set(1);
+		Tick(1);
+		TestTrue(TEXT("on again"), Army->Walk(*B, Goal, 5.f, false) == ERTSWalk::Walking);
+	}
+	Army->Remove(*B);
+	TestFalse(TEXT("one that leaves the army walks no more"), Army->IsWalking(*B));
+
+	World->EndPlay(EEndPlayReason::Quit);
+	GEngine->DestroyWorldContext(World);
+	World->DestroyWorld(false);
+	return true;
+}
+
 #endif

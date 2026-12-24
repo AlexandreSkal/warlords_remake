@@ -12,6 +12,7 @@
 #include "NavigationPath.h"
 #include "NavigationSystem.h"
 #include "Navigation/PathFollowingComponent.h"
+#include "RTSUnitMovement.h"
 #include "GameFramework/Character.h"
 
 // What AWarScreen draws over the world: hits, the building in hand, the
@@ -224,6 +225,12 @@ TArray<FVector> AWarScreen::Way(const UWarUnit& Unit, const FVector& From, const
 TArray<FVector> AWarScreen::WayNow(const UWarUnit& Unit, const FVector& To) const
 {
 	const ACharacter* Body = Unit.Character();
+	const URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
+	if (TArray<FVector> Ahead; Body && Army && Army->Way(*Body, Ahead))
+	{
+		Ahead.Insert(Unit.Place(), 0);
+		return OnGround(Ahead);
+	}
 	const AAIController* Controller = Body ? Cast<AAIController>(Body->GetController()) : nullptr;
 	const UPathFollowingComponent* Following = Controller ? Controller->GetPathFollowingComponent() : nullptr;
 	const FNavPathSharedPtr Path = Following && Following->GetStatus() == EPathFollowingStatus::Moving ? Following->GetPath() : nullptr;
