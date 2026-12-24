@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Command line for the unit art pipeline (T129), used by agents and import scripts.
-//   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>]
-//   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n]
+//   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>] [--kind building]
+//   node hub/server/art-cli.js set <race> <unit> [--kind unit|building] [--unit-id <catalog id>]
+//   node hub/server/art-cli.js title <race> <unit> <stage> <slot> <title>   (the name people see: option-a "Barro e Ferro")
+//   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n] [--title <name of the slot>]
 //        [--based-on vNNN] [--version vNNN] [--tool '{"provider":"tripo","task":"..."}']
 //        [--from stage/slot@vNNN,...]   (what it was made from in other slots)
 //        [--verdict pass|soft_fail|hard_fail] [--reason text]
@@ -16,7 +18,7 @@
 import { createReadStream } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addFile, approveVersion, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep } from './art.js';
+import { addFile, approveVersion, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep, titleSlot, updateArt } from './art.js';
 import { artSteps } from './art-steps.js';
 import { loadRaceStyle } from './race-style.js';
 
@@ -38,14 +40,22 @@ const { positional: [command, ...args], options } = parse(process.argv.slice(2))
 try {
   if (command === 'create') {
     const [race, unit, name] = args;
-    await createArt(content, { race, unit, name, unitId: options['unit-id'] });
+    await createArt(content, { race, unit, name, unitId: options['unit-id'], kind: options.kind });
     console.log('Created art for ' + race + '/' + unit);
+  } else if (command === 'set') {
+    const [race, unit] = args;
+    const art = await updateArt(content, { race, unit, kind: options.kind, unitId: options['unit-id'] });
+    console.log(art.name + ': ' + (art.kind ?? 'unit') + (art.unitId ? ', ' + art.unitId : ''));
+  } else if (command === 'title') {
+    const [race, unit, stage, slot, title] = args;
+    await titleSlot(content, { race, unit, stage, slot, title });
+    console.log(stage + '/' + slot + ': ' + title);
   } else if (command === 'add') {
     const [race, unit, stage, slot, file] = args;
     if (!file) throw new Error('Usage: add <race> <unit> <stage> <slot> <file>');
     const art = await addFile({ content, media }, {
       race, unit, stage, slot, name: options.name ?? basename(file), data: createReadStream(file),
-      author: options.author, note: options.note, basedOn: options['based-on'], version: options.version,
+      author: options.author, note: options.note, title: options.title, basedOn: options['based-on'], version: options.version,
       sources: options.from?.split(','),
       tool: options.tool ? JSON.parse(options.tool) : null,
       verdict: options.verdict ? { result: options.verdict, reason: options.reason ?? '' } : null,
@@ -101,7 +111,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, add, link, approve, request, delete, step, style, validate.');
+    throw new Error('Commands: create, set, title, add, link, approve, request, delete, step, style, validate.');
   }
 } catch (error) {
   console.error(error.message);

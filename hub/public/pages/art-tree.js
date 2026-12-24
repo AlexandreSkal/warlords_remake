@@ -1,4 +1,5 @@
 // The genealogy canvas: which version came from which, for one unit (T148).
+import { slotName } from '../art-compare.js';
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { buildTree, layoutTree, lineage, refOf } from '../art-tree.js';
@@ -38,7 +39,7 @@ function thumbnail({ key, stage, version }) {
 }
 
 function treeCard(node, place) {
-  const title = node.name + ' ' + node.version.id;
+  const title = slotName(node.key, node.slot) + ' ' + node.version.id;
   const choose = el('button', { type: 'button', class: 'tree-choose', 'data-ref': node.ref, 'aria-pressed': 'false',
     'aria-label': node.stage + ' ' + title + ', ' + stateLabels[node.state] + (node.unknown ? ', origin unknown' : ''),
     click: () => select(node.ref) },

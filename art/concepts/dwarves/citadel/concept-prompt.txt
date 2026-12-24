@@ -1,0 +1,22 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Look at each result; if it breaks a rule below, regenerate it once. Do nothing else.
+
+SUBJECT: final concept of the Dwarf Citadel, level 1, called "Clay and Iron", main base of a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (design-sheet.png): the DESIGN chosen by the owner. Keep it: same outline, same parts in the same places, ochre-brown clay walls, dark red brick footing, pale stone frames, riveted iron domes, blue iron roof ring, stepped dais with a small iron dome, two banner stands with a flat black anvil, short barrels along the path.
+Image 2 (design-in-game.png): the same design in the game. Its dwarves are too large: do not copy their size.
+Images 3 and 4 (guide-level-1.png, guide-level-1-back.png): plain blocks seen by the real game camera, front and back. They set the exact size on the screen, the size against the dwarves and the camera.
+Image 5 (wbc2.png): the old game building it comes from; the proportions of its two windows are right.
+Image 6 (infantry-front.png): approved dwarf: how real and worn the materials must look.
+Image 7 (materials.png): another building of ours. ONLY for the level of realism of surfaces and light, not for its design or stone.
+
+CHANGE FROM IMAGE 1
+- Surfaces must look like a photograph of a real old earth building: smooth hand-laid clay plaster with broad soft unevenness, faint horizontal lifts of rammed earth, rain streaks below the ring, damp dark foot, a few patches of fallen plaster. NO network of small cracks, no cobbled, scaly, crackled or wormy pattern on walls, roof, iron or stone. The roof is flat packed earth. Iron domes are a few large hammered plates with plain rivet rows and soft rust.
+- The two tall windows are a third smaller and narrower, simple pointed openings in a thin worn stone frame.
+- Colours a little duller and dirtier, like image 6. The blue is a worn medium blue #2F5FA8.
+
+SCALE: a dwarf is 1.40 m; the building is 14 m wide (ten dwarves side by side), 6.5 m high to the ring; the door 2.4 m high.
+No cartoon, no shiny metal, no filigree, no skulls, no letters, no runes, no glow, no text.
+
+sheet.png: three views of the same building side by side, same scale, not touching, in frame with margin, plain pure white background, no ground, flat even light: (1) strict front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same camera.
+in-game.png: the game seen by the camera of image 3 with the same framing and size: the building about one third of the screen width; open muddy grass, trodden path, evening light. Eight Dwarf Infantry like image 6, each exactly as small as in image 3 (the building is ten of them wide), near the door. No interface.

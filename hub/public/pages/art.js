@@ -38,7 +38,7 @@ export default async function render() {
   heading('Art pipeline');
   main.append(el('p', { class: 'muted' },
     'Concept, views, 3D model, rig and animation for every unit, with the approved version and the full history. ',
-    'Every unit follows the ten steps of the ', link('Art flow', standardUrl), '.'));
+    'Every unit follows the ten steps of the ', link('Art flow', standardUrl), '; buildings have their own.'));
   const warning = await standardWarning();
   if (warning) main.append(warning);
   const response = await fetch('/api/art');

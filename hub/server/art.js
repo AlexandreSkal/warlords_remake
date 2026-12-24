@@ -9,13 +9,14 @@ import { createReadStream } from 'node:fs';
 import { cp, link, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, stat, unlink } from 'node:fs/promises';
 import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { artSteps, stepProgress } from './art-steps.js';
+import { artSteps, standardFor, stepProgress } from './art-steps.js';
 import { writeJson } from './files.js';
 import { loadRaceStyle } from './race-style.js';
-import { loadUnitStandard } from './unit-standard.js';
+import { loadStandards } from './unit-standard.js';
 
 export const stages = ['concept', 'views', 'model', 'rig', 'animation'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
+export const artKinds = ['unit', 'building']; // without a kind it is a unit (T173)
 export const verdicts = ['pass', 'soft_fail', 'hard_fail'];
 const kinds = {
   image: ['png', 'jpg', 'jpeg', 'webp'],
@@ -81,6 +82,18 @@ function checkTool(tool) {
   return tool;
 }
 
+const validTitle = value => typeof value === 'string' && value.trim() !== '' && value.length <= 60;
+
+// The name of a slot for people, like "Barro e Ferro" for option-a (T173).
+function checkTitle(value) {
+  if (!validTitle(value)) throw fail(400, 'Invalid title. Use up to 60 characters.');
+  return value.trim();
+}
+
+function checkKind(kind) {
+  if (!artKinds.includes(kind)) throw fail(400, 'Unknown kind. Use ' + artKinds.join(', ') + '.');
+}
+
 export function validateArt(art) {
   const errors = [];
   if (!art || typeof art !== 'object' || art.format !== 'warlords-art' || art.version !== 1) {
@@ -88,6 +101,7 @@ export function validateArt(art) {
   }
   for (const field of ['race', 'unit']) if (!idPattern.test(art[field] ?? '')) errors.push(field + ' is not a valid id');
   if (typeof art.name !== 'string' || !art.name) errors.push('name is required');
+  if (art.kind !== undefined && !artKinds.includes(art.kind)) errors.push('kind must be one of ' + artKinds.join(', '));
   if (art.unitId !== undefined && !idPattern.test(art.unitId ?? '')) errors.push('unitId is not a valid id');
   if (art.steps !== undefined && (!art.steps || typeof art.steps !== 'object' || Array.isArray(art.steps) ||
       Object.entries(art.steps).some(([id, mark]) => !idPattern.test(id) || typeof mark?.done !== 'string' || typeof mark.by !== 'string' ||
@@ -101,6 +115,7 @@ export function validateArt(art) {
       continue;
     }
     if (!statuses.includes(slot.status)) errors.push(key + ': status must be one of ' + statuses.join(', '));
+    if (slot.title !== undefined && !validTitle(slot.title)) errors.push(key + ': invalid title');
     if (!Array.isArray(slot.versions) || !Array.isArray(slot.requests)) {
       errors.push(key + ': versions and requests must be arrays');
       continue;
@@ -206,10 +221,11 @@ export async function findArt(content, { race, unit, name }) {
   return candidates.find(art => art.unitId === unit) ?? candidates.find(art => sameName(art.name, name)) ?? null;
 }
 
-export async function createArt(content, { race, unit, name, unitId }) {
+export async function createArt(content, { race, unit, name, unitId, kind }) {
   checkId(race, 'race');
   checkId(unit, 'unit');
   if (unitId !== undefined && unitId !== null && unitId !== '') checkId(unitId, 'unit id');
+  if (kind) checkKind(kind);
   const title = text(name, 'name', { required: true });
   if (title.length > 120) throw fail(400, 'Invalid name.');
   return serialized(async () => {
@@ -221,9 +237,23 @@ export async function createArt(content, { race, unit, name, unitId }) {
     }
     const directory = await unitDirectory(content, race, unit, { create: true });
     if (await readManifest(directory)) throw fail(409, 'Art for this unit already exists.');
-    const art = { format: 'warlords-art', version: 1, race, unit, name: title, ...(unitId ? { unitId } : {}), slots: {} };
+    const art = { format: 'warlords-art', version: 1, race, unit, name: title, ...(kind ? { kind } : {}), ...(unitId ? { unitId } : {}), slots: {} };
     await writeJson(directory, manifestName, art);
     return art;
+  });
+}
+
+// Changes what the art is of: a unit or a building, and its catalog entry.
+export async function updateArt(content, { race, unit, kind, unitId }) {
+  if (kind !== undefined) checkKind(kind);
+  if (unitId !== undefined) checkId(unitId, 'unit id');
+  return serialized(async () => {
+    const art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    const { slots, ...head } = art;
+    const updated = { ...head, ...(kind ? { kind } : {}), ...(unitId ? { unitId } : {}), slots };
+    await writeJson(await unitDirectory(content, race, unit), manifestName, updated);
+    return updated;
   });
 }
 
@@ -335,6 +365,7 @@ export async function addFile({ content, media }, input) {
   const basedOn = input.basedOn ? input.basedOn : null;
   if (basedOn !== null && !versionPattern.test(basedOn)) throw fail(400, 'Invalid base version.');
   const verdict = checkVerdict(input.verdict);
+  const title = input.title ? checkTitle(input.title) : null;
   const tool = checkTool(input.tool);
   const kind = fileKind(name);
   const store = kind === 'image' ? 'content' : 'media';
@@ -362,11 +393,20 @@ export async function addFile({ content, media }, input) {
     const folder = join(directory, input.stage, input.slot, target.id);
     const { size, sha256 } = await writeExclusive(folder, name, data);
     target.files.push({ name, kind, store, size, sha256 });
+    if (title) slot.title = title;
     if (!version) {
       slot.versions.push(target);
       slot.status = 'review';
       for (const request of slot.requests) if (!request.closedBy) request.closedBy = target.id;
     }
+  });
+}
+
+export async function titleSlot(content, input) {
+  const title = checkTitle(input.title);
+  return updateSlot(content, input, async slot => {
+    if (!slot.versions.length) throw fail(404, 'Slot not found.');
+    slot.title = title;
   });
 }
 
@@ -411,7 +451,7 @@ export async function setStep(content, { race, unit, step, done = true, by }) {
   return serialized(async () => {
     const art = await readArt(content, { race, unit });
     if (!art) throw fail(404, 'No art for this unit.');
-    const standard = await loadUnitStandard(content);
+    const standard = standardFor(await loadStandards(content), art);
     if (!standard) throw fail(409, 'No unit standard.');
     const { steps, concept } = stepProgress(standard, art);
     const index = steps.findIndex(entry => entry.id === step);
@@ -510,7 +550,7 @@ export async function listArt(content) {
     if (error.code === 'ENOENT') return [];
     throw error;
   });
-  const standard = await loadUnitStandard(content);
+  const standards = await loadStandards(content);
   const entries = [];
   for (const race of races.filter(entry => entry.isDirectory() && idPattern.test(entry.name))) {
     const units = await readdir(join(base, race.name), { withFileTypes: true });
@@ -538,10 +578,11 @@ export async function listArt(content) {
           cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name) };
         }
       }
+      const standard = standardFor(standards, art);
       const progress = standard && stepProgress(standard, art);
       const steps = progress && { done: progress.done, total: progress.total,
         next: progress.steps.find(step => step.id === progress.next)?.name ?? null };
-      entries.push({ race: art.race, unit: art.unit, name: art.name, stages: summary, openRequests, cover: cover?.url ?? null, steps });
+      entries.push({ race: art.race, unit: art.unit, name: art.name, kind: art.kind ?? 'unit', unitId: art.unitId ?? null, stages: summary, openRequests, cover: cover?.url ?? null, steps });
     }
   }
   return entries.sort((a, b) => a.race.localeCompare(b.race) || a.unit.localeCompare(b.unit));
@@ -669,7 +710,7 @@ export async function artRoute(request, response, pathname, searchParams, { body
           ...target, name: searchParams.get('name'), version: searchParams.get('version'),
           note: searchParams.get('note') ?? '', author: searchParams.get('author') ?? 'owner',
           basedOn: searchParams.get('basedOn'),
-          sources: searchParams.getAll('from'),
+          sources: searchParams.getAll('from'), title: searchParams.get('title'),
           verdict: verdict ? { result: verdict, reason: searchParams.get('reason') ?? '' } : null,
           data: limited(request, maxUpload),
         });

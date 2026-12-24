@@ -8,7 +8,7 @@ import {
   upload, versionMedia,
 } from '../art-data.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
-import { comparisonUrl } from '../art-compare.js';
+import { comparisonUrl, kindOf, slotName } from '../art-compare.js';
 import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
@@ -37,6 +37,10 @@ async function act(task, errorBox) {
   }
 }
 
+const isBuilding = () => art.kind === 'building';
+// A building has no skeleton (T173); a rig someone uploaded still shows.
+const shownStages = () => stages.filter(([stage]) => stage !== 'rig' || !isBuilding() || stageItems('rig').length);
+
 const emptySlot = { approved: null, status: 'missing', requests: [], versions: [] };
 // Slots that are another tier (axe-t2) or a Tripo take (attack-tripo) of an
 // item belong to that item's card (T147). Other names, like attack-leap, are
@@ -63,7 +67,8 @@ function memberSlots(key) {
   if (key === conceptKey) {
     return [...variants, ...slots.filter(other => optionPattern.test(other)).map(other => {
       const name = other.split('/')[1];
-      return { key: other, prefix: name + '-', group: '', title: 'Option ' + name.slice(7).toUpperCase() + ' · ' };
+      const title = art.slots[other].title ? slotName(other, art.slots[other]) : 'Option ' + name.slice(7).toUpperCase();
+      return { key: other, prefix: name + '-', group: '', title: title + ' · ' };
     })];
   }
   // The T-pose is what the views are made from, not a concept (T150).
@@ -174,7 +179,7 @@ function otherVersion(card, entry) {
 
 function itemCard(cardKey) {
   const card = cardFor(cardKey);
-  const name = cardKey === conceptKey ? 'Concept' : cardKey.split('/')[1];
+  const name = cardKey === conceptKey ? 'Concept' : slotName(cardKey, art.slots[cardKey] ?? art.slots['concept/' + cardKey.split('/')[1]]);
   const entry = currentEntry(card);
   // Status, requests and uploads are about the slot of the version on screen.
   const { key, slot } = entry ?? card;
@@ -352,7 +357,7 @@ function summaryColumn(key, name) {
 function fullUnit() {
   const target = [modelKey, conceptKey, 'views/body'].find(key => cardFor(key).entries.length);
   return el('section', { class: 'panel art-full', 'aria-label': 'Full unit' },
-    el('h2', {}, 'Full unit'),
+    el('h2', {}, isBuilding() ? 'Full building' : 'Full unit'),
     steps ? el('div', { class: 'actions' },
       el('span', {}, el('strong', {}, steps.done + ' of ' + steps.total + ' art steps'),
         steps.next ? ' · Next: ' + steps.steps.find(step => step.id === steps.next).name : ' · All done'),
@@ -438,10 +443,10 @@ async function setStep(step, done, errorBox) {
 
 function draw() {
   const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
-  const all = expand => () => [...stages.map(([stage]) => stage), 'steps'].forEach(stage => toggleSection(stage, expand));
+  const all = expand => () => [...shownStages().map(([stage]) => stage), 'steps'].forEach(stage => toggleSection(stage, expand));
   page.replaceChildren(fullUnit(),
     el('div', { class: 'actions art-stage-tools' }, button('Open all', all(true), { class: 'quiet' }), button('Close all', all(false), { class: 'quiet' })),
-    ...stages.map(stageSection),
+    ...shownStages().map(stageSection),
     steps ? stepSection() : '');
   if (focused) page.querySelector('article[aria-label="' + focused + '"] button')?.focus();
 }
@@ -465,8 +470,8 @@ export default async function render({ race, unit }) {
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
     link('Genealogy of this unit', treeUrl(art)), ' ',
     link('Compare with other units', comparisonUrl([...(wbc2 ? ['wbc2'] : []), 'model'].map(show =>
-      ({ race: art.race, kind: 'units', id: art.unit, show })))), ' ', raceStyleLink(art.race), ' ',
-    entry ? link('Unit page', '/races/' + art.race + '/units/' + entry.id) : null, ' ',
+      ({ race: art.race, kind: kindOf(art), id: art.unit, show })))), ' ', raceStyleLink(art.race), ' ',
+    entry ? link(isBuilding() ? 'Building page' : 'Unit page', '/races/' + art.race + '/' + kindOf(art) + '/' + entry.id) : null, ' ',
     button('Delete this unit art', () => {
       if (!window.confirm('Delete all art of ' + art.name + '? The files go to the trash folder.')) return;
       deleteArt(art).then(() => location.assign('/production/art'), error => errorBox.replaceChildren(status(error.message)));

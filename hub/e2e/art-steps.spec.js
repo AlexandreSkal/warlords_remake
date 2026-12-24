@@ -90,3 +90,33 @@ test('a phone shows the checklist without sideways scrolling', async ({ page }) 
   await expect(page.getByRole('region', { name: 'Art steps' }).getByRole('listitem')).toHaveCount(10);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('a building has its own steps and no rig, and its named options show their names (T173)', async ({ page }) => {
+  await page.goto('/production/art');
+  await page.evaluate(async () => {
+    const response = await fetch('/api/art', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ race: 'rangers', unit: 'tree-hall', name: 'Tree Hall', kind: 'building' }) });
+    if (!response.ok) throw new Error(await response.text());
+  });
+  await send(page, 'tree-hall', 'concept/option-a', { title: 'Barro e Ferro' });
+  await send(page, 'tree-hall', 'concept/option-b', { title: 'Pedreira' });
+  await send(page, 'tree-hall', 'concept/stage-1', { title: 'Foundation' });
+  await page.goto('/production/art/rangers/tree-hall');
+  await expect(page.getByRole('region', { name: 'Full unit' })).toContainText('0 of 8 art steps');
+  await expect(page.getByRole('region', { name: 'Rig', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Open all' }).click();
+  const card = page.getByRole('article', { name: 'concept/character' });
+  await expect(card.getByLabel('Version', { exact: true }).locator('option'))
+    .toHaveText(['B · Pedreira · v001 · Latest', 'A · Barro e Ferro · v001 · In review']);
+  await expect(page.getByRole('article', { name: 'concept/stage-1' }).getByRole('heading', { name: 'Foundation' })).toBeVisible();
+  await expect(page.getByRole('article', { name: 'views/stage-1' })).toContainText('Not made yet.');
+  await card.getByRole('button', { name: 'Compare' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Compare concept/character' });
+  await expect(dialog.getByLabel('Left').locator('option').filter({ hasText: 'A · Barro e Ferro' })).toHaveCount(1);
+
+  await page.goto('/production/art/compare?item=rangers/buildings/tree-hall/concept&item=rangers/buildings/tree-hall/concept/concept/option-a/v001/a.png');
+  const items = page.getByRole('dialog', { name: 'Art compare' }).getByRole('group', { name: /^Item \d$/ });
+  await expect(items.nth(0)).toContainText('B · Pedreira');
+  await expect(items.nth(1)).toContainText('A · Barro e Ferro');
+  await expect(items.nth(1).getByRole('img')).toBeVisible();
+});

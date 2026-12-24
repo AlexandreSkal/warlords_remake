@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { addFile, approveVersion, artRoute, createArt, linkVersion, listArt, readArt, setStep } from '../server/art.js';
+import { addFile, approveVersion, artRoute, createArt, linkVersion, listArt, readArt, setStep, updateArt } from '../server/art.js';
 import { artSteps } from '../server/art-steps.js';
 
 const unit = { race: 'dwarves', unit: 'dwarf-infantry' };
@@ -134,4 +134,25 @@ test('the overview and the routes carry the steps', async t => {
   assert.equal(marked.status, 200);
   assert.equal(marked.data.done, 1);
   assert.equal(marked.data.steps[0].by, 'owner');
+});
+
+test('a building follows its own steps, without a body pose or a rig (T173)', async t => {
+  const { content, add, approve, mark, progress } = await setup(t);
+  await writeFile(join(content, 'art/building-standard.json'),
+    await readFile(new URL('../../content/art/building-standard.json', import.meta.url), 'utf8'));
+  await updateArt(content, { ...unit, kind: 'building' });
+  assert.deepEqual((await progress()).steps.map(step => step.id),
+    ['options', 'concept', 'views', 'construction', 'tripo', 'light', 'animation', 'game']);
+  for (const name of ['a', 'b', 'c']) await add('concept/option-' + name);
+  await mark('options');
+  await add('concept/character');
+  await approve('character', 'v001');
+  await mark('concept');
+  await new Promise(done => setTimeout(done, 5));
+  await add('views/body');
+  const result = await mark('views');
+  assert.equal(result.next, 'construction');
+  assert.deepEqual(result.steps[3].missing, ['concept/stage-1: not made yet', 'concept/stage-2: not made yet',
+    'views/stage-1: not made yet', 'views/stage-2: not made yet']);
+  assert.deepEqual((await listArt(content)).map(entry => [entry.kind, entry.steps.total]), [['building', 8]]);
 });

@@ -50,3 +50,16 @@ export async function loadUnitStandard(content) {
   const { summary, steps, limits, limitsNote, heroes } = standard;
   return { summary, steps, limits, limitsNote, heroes, audited: audit?.audited ?? null, units: audit ? checkUnits(standard, audit) : [] };
 }
+
+// The steps and limits of buildings (T173), or null. They are not audited in Unreal yet.
+export async function loadBuildingStandard(content) {
+  const standard = await readJson(join(content, 'art/building-standard.json'));
+  if (!standard) return null;
+  const { summary, steps, limits, limitsNote } = standard;
+  return { summary, steps, limits, limitsNote };
+}
+
+export async function loadStandards(content) {
+  const [unit, building] = await Promise.all([loadUnitStandard(content), loadBuildingStandard(content)]);
+  return { unit, building };
+}

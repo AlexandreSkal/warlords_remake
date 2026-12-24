@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { choicesFor, comparisonUrl, entriesOf, nextPick, picksFrom, racesOf } from '../public/art-compare.js';
+import { choicesFor, comparisonUrl, entriesOf, nextPick, picksFrom, racesOf, slotName } from '../public/art-compare.js';
 import { loadCatalog } from '../server/catalog.js';
 
 const file = name => ({ name, kind: /\.glb$/.test(name) ? 'model' : /\.mp4$/.test(name) ? 'video' : /\.png$/.test(name) ? 'image' : 'file' });
@@ -103,4 +103,24 @@ test('the catalog links the reference sheets by game code', async () => {
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test('named options show their name, and our buildings can be compared (T173)', () => {
+  const citadel = art({
+    'concept/option-a': ['v001', ['v001', 24, ['sheet.png', 'in-game.png']]],
+    'concept/option-b': [null, ['v001', 24, ['sheet.png']]],
+    'concept/axe': [null, ['v001', 24, ['axe.png']]],
+  });
+  citadel.slots['concept/option-a'].title = 'Barro e Ferro';
+  const groups = choicesFor({}, citadel, 'concept').choices.map(choice => choice.group);
+  assert.deepEqual(groups, ['A · Barro e Ferro', 'option-b', 'axe']);
+  assert.equal(slotName('concept/option-a', { title: 'Barro e Ferro' }), 'A · Barro e Ferro');
+  assert.equal(slotName('concept/stage-1', { title: 'Fundação' }), 'Fundação');
+  assert.equal(slotName('concept/stage-1', {}), 'stage-1');
+
+  const ours = [...arts, { race: 'dwarves', unit: 'hall', name: 'Hall', kind: 'building', unitId: 'baar' },
+    { race: 'dwarves', unit: 'gate', name: 'Gate', kind: 'building' }];
+  assert.deepEqual(entriesOf(catalog, ours, 'dwarves', 'buildings').map(entry => [entry.id, Boolean(entry.art), entry.code ?? null]),
+    [['hall', true, 'BAAR'], ['gate', true, null]]);
+  assert.deepEqual(entriesOf(catalog, ours, 'dwarves', 'units').map(entry => entry.id), ['dwarf-runner', 'aeag', 'mole']);
 });

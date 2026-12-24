@@ -74,6 +74,11 @@ Versions are immutable: add a new version, approve an older one to go back.
   <why> [--based-on vNNN] [--from <stage/slot@vNNN>,...] [--tool '<json>'] [--verdict pass|soft_fail|hard_fail
   --reason <text>]` adds a version; `--version vNNN` appends another file to
   the latest unapproved version.
+- Give every option a name (owner, 2026-12-23): `--title "Barro e Ferro"` on `add`, or
+  `art-cli.js title <race> <unit> <stage> <slot> <title>`. The Hub shows "A · Barro e Ferro".
+- A building is created with `--kind building` (or `set ... --kind building`) and follows
+  `art/building-standard.json` (T173): `views/body` is the finished building, `stage-1` and
+  `stage-2` its construction stages, `animation/construction` the work.
 - Start `--note` with a short plain statement of what the picture is and why
   ("Same Veteran, simpler shapes for the RTS camera"). Up to the first `;` or
   full stop it is the only text on the Hub card. Reviews go in `--reason`,

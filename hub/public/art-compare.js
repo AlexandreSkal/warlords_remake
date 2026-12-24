@@ -7,11 +7,20 @@ export const kinds = [['units', 'Units'], ['buildings', 'Buildings']];
 
 const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
 
-// The catalog unit (WBC2 reference) that matches this art, or null.
+export const kindOf = art => (art.kind === 'building' ? 'buildings' : 'units');
+
+// The catalog unit or building (WBC2 reference) that matches this art, or null.
 export function catalogUnit(catalog, art) {
-  const race = catalog?.races?.find(entry => entry.id === art.race);
-  return race?.units.find(entry => entry.id === art.unitId) ?? race?.units.find(entry => entry.id === art.unit)
-    ?? race?.units.find(entry => clean(entry.name) === clean(art.name)) ?? null;
+  const records = catalog?.races?.find(entry => entry.id === art.race)?.[kindOf(art)] ?? [];
+  return records.find(entry => entry.id === art.unitId) ?? records.find(entry => entry.id === art.unit)
+    ?? records.find(entry => clean(entry.name) === clean(art.name)) ?? null;
+}
+
+// What people read for a slot: its title, with the letter of an option before it.
+export function slotName(key, slot) {
+  const name = key.split('/')[1];
+  if (!slot?.title) return name;
+  return (name.startsWith('option-') ? name.slice(7).toUpperCase() + ' · ' : '') + slot.title;
 }
 
 export function racesOf(catalog, arts) {
@@ -23,8 +32,7 @@ export function racesOf(catalog, arts) {
 // Every unit or building of a race. `art` is its entry in our art, or null.
 export function entriesOf(catalog, arts, race, kind) {
   const records = catalog?.races?.find(entry => entry.id === race)?.[kind] ?? [];
-  if (kind !== 'units') return records.map(record => ({ ...record, art: null }));
-  const ours = arts.filter(entry => entry.race === race);
+  const ours = arts.filter(entry => entry.race === race && kindOf(entry) === kind);
   const matches = new Map(ours.map(entry => [catalogUnit(catalog, entry), entry]));
   return [
     ...records.map(record => {
@@ -70,7 +78,8 @@ export function choicesFor(entry, art, show) {
     return { choices, lead: choices[0] ?? null };
   }
   const slots = Object.entries(art?.slots ?? {}).map(([key, slot]) => {
-    const [stage, group] = key.split('/');
+    const [stage] = key.split('/');
+    const group = slotName(key, slot);
     const versions = slot.versions.map(version => ({ version, files: version.files.filter(file => wanted[show](stage, file)) }))
       .filter(({ files }) => files.length).reverse();
     const lead = (show === 'concept' && versions.find(({ version }) => version.id === slot.approved))

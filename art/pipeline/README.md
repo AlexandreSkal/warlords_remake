@@ -49,6 +49,16 @@ go back to. Do not raise a limit to silence a warning; that is the owner's
 decision. Heroes may keep loose gear and more detail; their limits come with
 the first hero.
 
+### Buildings (T173)
+
+Buildings have their own eight steps in `content/art/building-standard.json`:
+options, concept, four sides, construction stages, high detail model, light
+models, construction animation, check in the game. No T-pose and no rig.
+Size and camera come from plain blocks before any picture is generated
+(`art/concepts/dwarves/citadel/scale/`): `blockout.py` for the size,
+`construction.py` for the four sides, the stages and a draft film.
+Every option gets a name, given with `--title`.
+
 ## 1. Stages and versions
 
 Each unit moves through fixed **stages**. Every stage holds numbered,
