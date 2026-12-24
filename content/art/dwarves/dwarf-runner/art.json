@@ -664,8 +664,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -749,6 +749,123 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:48:13.198Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,477 triangles; satchel and rope hang from the belt by their loops (T169)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1660170,
+              "sha256": "69a4244b0daffd58dee7ef9f8e1428713aee376c0007c6f0b5e75cdd45dae6ae"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9454718,
+              "sha256": "e95e8e4ac248d512b2b75f8b212b361cbace82d300c834ea71bc91330dba517a"
+            },
+            {
+              "name": "runner-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18081888,
+              "sha256": "3228ccfaf0679bed8486f2598c16d1abed09d979c5b61fe5c4f8fc61d5c54711"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/rig/join.py; textures 2048: colour, normal, ORM"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T00:48:13.374Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested with old dwarf clips and raised knees (T169)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 553790,
+              "sha256": "ecdb2fd243d9ee3a5c40251605eae196de3cf04f8fdf0946f47f2c6c8714e8d3"
+            },
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 986859,
+              "sha256": "11b4dbbbb684347506b6ac6aecf6d0f8aa7452e7aa847e3213d53812e1348023"
+            },
+            {
+              "name": "walk-test.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 458453,
+              "sha256": "165c7d68784604540b4f4b665af53cb0ed609399ba590477e556a43d2d092f97"
+            },
+            {
+              "name": "dwarf-runner.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18100756,
+              "sha256": "c220222ad09316947bfd24468a949c7929e039e97c3a183a6c187574edfaf5af"
+            },
+            {
+              "name": "SK_DwarfRunner.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 13807372,
+              "sha256": "73e953386232fdca0cfa8df9cef3dbe9fbc5e5038e3caa6e7fc693578202718c"
+            },
+            {
+              "name": "dwarf-runner.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 17426789,
+              "sha256": "763a99b22b9d5154954f377e6a77a03f1c41659c683a9d9421776230a6eb2e51"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/rig/rig.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; walk-test.mp4 only tests the skeleton, it is not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -774,6 +891,11 @@
     },
     "tripo": {
       "done": "2026-12-24T00:33:23.728Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-24T00:48:13.152Z",
       "by": "claude",
       "concept": "v002"
     }

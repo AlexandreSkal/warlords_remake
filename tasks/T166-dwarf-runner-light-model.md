@@ -1,7 +1,7 @@
 ---
 id: T166
 title: Light game model of the Dwarf Runner
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T166-dwarf-runner-light-model
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Review model/light v001 of the Dwarf Runner in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
