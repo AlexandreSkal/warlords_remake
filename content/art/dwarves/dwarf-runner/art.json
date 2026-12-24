@@ -751,8 +751,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1260,8 +1260,8 @@
       ]
     },
     "animation/get-up": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1359,6 +1359,11 @@
     "unreal": {
       "done": "2026-12-24T01:18:33.593Z",
       "by": "claude",
+      "concept": "v002"
+    },
+    "audit": {
+      "done": "2026-12-24T02:21:17.066Z",
+      "by": "owner",
       "concept": "v002"
     }
   }
