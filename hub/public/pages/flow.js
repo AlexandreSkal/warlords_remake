@@ -7,11 +7,11 @@ import { artUrl, firstRun, lightPicture } from '../art-data.js';
 import { artName, entriesOf, kinds, racesOf } from '../art-compare.js';
 import { levelPictures } from '../components/building-levels.js';
 import { stageTrack } from '../components/flow-panel.js';
-import { isOpen, loadRuns, runButton, runDetails, stateBadge, whileVisible } from '../components/runs.js';
+import { isOpen, loadRuns, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
 
 const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', end: 'Ready for Unreal' };
 
-function unitCard(unit, run, paired) {
+function unitCard(unit, run, paired, done) {
   const open = run && isOpen(run);
   return el('article', { class: 'flow-card', 'aria-label': unit.name },
     unit.cover ? el('img', { class: 'flow-cover', src: unit.cover, ...lightPicture(unit.cover, unit.coverHash, '6rem'), alt: '', loading: 'lazy' })
@@ -19,7 +19,9 @@ function unitCard(unit, run, paired) {
     el('div', {}, el('h3', {}, link(unit.name, artUrl(unit.race, unit.unit))),
       el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ') + (unit.kind === 'building' ? ' · building' : '')), ' ',
       open ? stateBadge(run) : el('p', {}, el('strong', {}, decisions[unit.action.type] ?? unit.action.label))),
-    stageTrack(unit.stages),
+    stageTrack(unit.stages, unit.voice),
+    unit.voice?.state === 'todo' ? el('div', { class: 'flow-wide' }, voiceButton(unit, done))
+      : unit.voice?.state === 'review' ? el('p', { class: 'flow-wide' }, link('Listen to the voice', artUrl(unit.race, unit.unit) + '#voice')) : null,
     open ? el('div', { class: 'flow-wide' }, run.message ? el('p', { class: 'muted' }, run.message) : null, runDetails(run, paired)) : null);
 }
 
@@ -81,7 +83,7 @@ export default async function render() {
     board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Ready for Unreal'].flatMap(name => {
       const group = units.filter(unit => place(unit) === name);
       return group.length ? [el('section', { 'aria-label': name }, el('h2', {}, name + ' (' + group.length + ')'),
-        el('div', { class: 'flow-cards' }, group.map(unit => unitCard(unit, last(unit), paired))))] : [];
+        el('div', { class: 'flow-cards' }, group.map(unit => unitCard(unit, last(unit), paired, () => draw(true)))))] : [];
     }));
     return units;
   }

@@ -1,21 +1,44 @@
 import { expect, test } from './hub-fixture.js';
-import { newArt, openSections, send } from './art-helpers.js';
+import { openSections } from './art-helpers.js';
 
-test('a voice line plays in its card, with the WBC2 original under it', async ({ page }) => {
-  await newArt(page, 'voice-lord', 'Voice Lord');
-  await send(page, 'voice-lord', 'voice/select-1', { name: 'select-1.wav', note: 'Aye, lad?' });
-  await send(page, 'voice-lord', 'voice/select-1', { name: 'wbc2-original.wav', version: 'v001' });
-  for (const name of ['aye-lad.wav', 'we-are-off.wav']) {
-    await send(page, 'voice-lord', 'voice/test-a', { name, version: name === 'aye-lad.wav' ? '' : 'v001' });
+const page = '/production/art/rangers/moss-sentinel';
+
+test('the owner makes the voice of a unit, hears it beside the original and approves it once', async ({ page: tab, request }) => {
+  const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+  await tab.goto(page);
+  await tab.request.post('/api/devices/pair', { data: { code } });
+  const flow = tab.getByRole('region', { name: 'Flow' });
+  await expect(flow.getByRole('listitem').filter({ hasText: 'Voice' })).toHaveClass(/flow-todo/);
+  await flow.getByRole('button', { name: 'Make the voice' }).click();
+  await expect(flow.getByRole('button', { name: 'Listen to the voice' })).toBeVisible();
+  await expect(flow.getByRole('button', { name: 'Make the voice' })).toHaveCount(0);
+  await flow.getByRole('button', { name: 'Listen to the voice' }).click();
+
+  const card = tab.getByRole('region', { name: 'Voice' }).getByRole('article', { name: 'voice/lines' });
+  await expect(card.locator('.art-voice-line h4')).toHaveText(['Select 1', 'Order 1']);
+  await expect(card.getByLabel('Select 1, Warlords')).toHaveAttribute('src', /voice\/lines\/v001\/select-1\.wav$/);
+  await expect(card.getByLabel('Select 1, WBC2 original')).toHaveAttribute('src', /select-1-original\.wav$/);
+  await expect(card.getByRole('button', { name: 'Play all' })).toBeVisible();
+  await card.getByRole('button', { name: 'Approve v001' }).click();
+  await expect(flow.getByRole('listitem').filter({ hasText: 'Voice' })).toHaveClass(/flow-done/);
+});
+
+test('a unit without WBC2 lines has no voice step', async ({ page: tab }) => {
+  await tab.goto('/production/art/rangers/scout');
+  await openSections(tab);
+  await expect(tab.getByRole('region', { name: 'Flow' }).getByText('Voice')).toHaveCount(0);
+});
+
+test('the Flow page makes a voice without opening the unit', async ({ page: tab, request }) => {
+  await request.delete('/api/art/rangers/moss-sentinel/voice/lines');
+  await tab.goto('/production/flow');
+  const card = tab.getByRole('article', { name: 'Moss Sentinel' });
+  await card.getByRole('button', { name: 'Make the voice' }).click();
+  await tab.waitForTimeout(200);
+  if (await tab.getByLabel('Code').isVisible()) {
+    const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+    await tab.getByLabel('Code').fill(code);
+    await tab.getByRole('button', { name: 'Pair', exact: true }).click();
   }
-  await page.goto('/production/art/rangers/voice-lord');
-  await openSections(page);
-  const card = page.getByRole('region', { name: 'Voice' }).getByRole('article', { name: 'voice/select-1' });
-  await expect(card.locator('audio')).toHaveCount(2);
-  await expect(card.locator('figcaption')).toHaveText(['Warlords', 'WBC2 original']);
-  await expect(card.locator('audio').first()).toHaveAttribute('src', /voice\/select-1\/v001\/select-1\.wav$/);
-  // A voice to try has several lines, each under its own name.
-  await expect(page.getByRole('article', { name: 'voice/test-a' }).locator('figcaption')).toHaveText(['aye lad', 'we are off']);
-  await expect(card.getByText('Aye, lad?')).toBeVisible();
-  await expect(card.getByRole('button', { name: 'Approve v001' })).toBeVisible();
+  await expect(card.getByRole('link', { name: 'Listen to the voice' })).toBeVisible();
 });
