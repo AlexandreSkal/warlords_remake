@@ -11,6 +11,7 @@ a task or milestone finishes. Newest entries first.
 - T156 complete (2026-12-23), approved by the owner and merged: selected units get thin rings on the ground that merge, as in War for Westeros; no text.
 - T146 complete (2026-12-23), approved by the owner and merged: L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
 - T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
+- T166 in review (2026-12-23). Light Dwarf Runner: model/light v001, 5,477 triangles (limit 6,000), built by art/models/dwarves/dwarf-runner/light/. Next: owner approves, then step 7: join, one texture, rig, shared with the Infantry.
 - T164 done (2026-12-23). High detail Tripo models of the Dwarf Runner: model/body, model/satchel, model/rope v001. The owner allowed its 3D to start beside the Infantry. Approved by the owner. Next: the light model (T166).
 - T161 complete (2026-12-23), approved by the owner. Dwarf Runner concept/character v002, T-pose body, satchel, rope and their four views.
 - T159 complete (2026-12-23). **Race art style**: `content/art/dwarves/style.json` (from the approved Dwarf Infantry) shows on `/races/dwarves` with the approved units; `art-cli.js style <race>` prints it for prompts. Dwarf Runner has three options (concept/option-a, b, c) in the Hub; the owner approved option A.
@@ -108,6 +109,7 @@ a task or milestone finishes. Newest entries first.
 | T160 | Dwarf Infantry tier-2 axe and helmet four-side views. |
 | T162 | Dwarf Infantry high detail models: body, hat, axe, shield. |
 | T165 | Dwarf Infantry light model, tier 1. |
+| T166 | Dwarf Runner light model. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |

@@ -1,8 +1,8 @@
-"""Check the light pieces against the unit standard: blender -b -P verify.py -- <dir with *-light.glb>"""
+"""Check the light pieces against the unit standard: blender -b -P verify.py -- <dir with *-light.glb> [piece ...]"""
 import json, os, sys
 import bpy
 
-src = sys.argv[sys.argv.index('--') + 1]
+args = sys.argv[sys.argv.index('--') + 1:]; src, pieces = args[0], args[1:] or ('body', 'hat', 'axe', 'shield')
 root = os.path.dirname(os.path.abspath(__file__))
 while not os.path.exists(os.path.join(root, 'content/art/unit-standard.json')): root = os.path.dirname(root)
 limit = json.load(open(os.path.join(root, 'content/art/unit-standard.json')))['limits']['triangles']
@@ -10,7 +10,7 @@ bad, total = [], 0
 def check(ok, text):
     print(('ok   ' if ok else 'FAIL ') + text)
     if not ok: bad.append(text)
-for piece in ('body', 'hat', 'axe', 'shield'):
+for piece in pieces:
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.join(src, piece + '-light.glb'))
     meshes = [o for o in bpy.data.objects if o.type == 'MESH']; me = meshes[0].data
     tris = sum(len(p.vertices) - 2 for p in me.polygons); total += tris
