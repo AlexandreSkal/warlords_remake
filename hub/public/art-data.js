@@ -1,5 +1,6 @@
 // Client helpers for the unit art pipeline (T129).
 import { button, el, link } from './dom.js';
+import { versionName } from './art-compare.js';
 import { openModels } from './components/art-screen.js';
 
 export { catalogUnit } from './art-compare.js';
@@ -209,3 +210,11 @@ export function requestForm(key, send, label = 'Send request') {
   });
   return form;
 }
+
+// A ref such as concept/axe@v002, or a version id of `key`, as people read it.
+export function refName(art, ref) {
+  const [key, id] = ref.split('@');
+  const version = art.slots[key]?.versions.find(entry => entry.id === id);
+  return key + ' ' + (version ? versionName(version) : id);
+}
+export const idName = (art, key, id) => refName(art, key + '@' + id).slice(key.length + 1);

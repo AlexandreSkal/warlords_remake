@@ -216,17 +216,17 @@ test('every whole-unit concept is in one card, the T-pose is in Views, and the a
   const card = section.getByRole('article', { name: 'concept/character' });
   const picker = card.getByLabel('Version', { exact: true });
   await expect(picker.locator('option')).toHaveText(
-    ['v001 · Latest', 'Option B · v001 · In review', 'Option A1 · v001 · In review', 'Option A · v001 · In review']);
+    ['v001 · Latest', 'Option B · VB01 · In review', 'Option A1 · VA02 · In review', 'Option A · VA01 · In review']);
   // The character is made from the chosen option, so it leads even when an option is newer.
   await expect(picker).toHaveValue('v001');
   await picker.selectOption('option-a-v001');
-  await card.getByRole('button', { name: 'Approve Option A · v001' }).click();
+  await card.getByRole('button', { name: 'Approve Option A · VA01' }).click();
   await expect(card.getByText('Status: approved')).toBeVisible();
   await page.reload();
   await openSections(page);
   await expect(picker).toHaveValue('option-a-v001');
   await expect(card.getByText('Newer: v001')).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Full unit' }).getByRole('img', { name: 'Concept Option A · v001' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Full unit' }).getByRole('img', { name: 'Concept Option A · VA01' })).toBeVisible();
 
   const body = page.getByRole('region', { name: 'Views', exact: true }).getByRole('article', { name: 'views/body' });
   await expect(body.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/herald/concept/body/v001/a.png');
