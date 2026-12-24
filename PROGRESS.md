@@ -7,7 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
-- T226 blocked (2026-12-24): Human Peasant final concept from option A. No image generator: Codex is at its limit until 19:02 and Canva has no credits. Nothing new in the Hub. Prompts and next steps are in `tasks/T226-peasant-concept.md`; after the owner approves the concept, write `content/art/humans/style.json`.
+- T226 blocked (2026-12-24): Human Peasant final concept from option A. No image generator: Codex is at its limit until 19:02 (tried again at 09:38) and Canva has no credits to export the front and battle it drew. Nothing new in the Hub. Prompts and next steps are in `tasks/T226-peasant-concept.md`; after the owner approves the concept, write `content/art/humans/style.json`.
 - T223 complete (2026-12-24): three Human Peasant options; the owner picked A, Mão da Aldeia (VA01). The proposed look of the race is in the task.
 - T225 blocked (2026-12-24): Minotaur final concept from option A, no picture yet; the Codex image limit opens again at 19:02. Prompts and next steps are in `tasks/T225-minotaur-concept.md`. Next: draw the front and the battle, put them in the Hub as review.
 - T224 complete (2026-12-24): three Minotaur options; the owner picked A, Corrente e Lã (VA01). The proposed look of the race is in the task; `style.json` comes from the approved concept.
