@@ -1,0 +1,10 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "tower-dwarf",
+  "name": "Tower (Dwarf)",
+  "kind": "building",
+  "unitId": "bwtd",
+  "slots": {}
+}
