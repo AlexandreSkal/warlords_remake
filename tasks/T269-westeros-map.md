@@ -67,3 +67,5 @@ the ground? If so, merge to `main`; if not, work on them, in Unreal or Blender.
   Unreal (`light_unit_color.ush`, `TEAM`); textures and models are untouched.
 - Main merged into the branch. Waits for the owner's look at the units before
   it goes to `main`, as every map gets the new unit colours.
+- `Warlords.Game`: 94 passed. `Computer.Match` failed in one run of the branch and in
+  one of the T273 checkout, which has none of this code: it is unsteady, cause unknown.
