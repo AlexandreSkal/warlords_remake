@@ -1,0 +1,212 @@
+#include "Game/Tests/WarTestWorld.h"
+#include "Game/WarCameraPawn.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarGameMode.h"
+#include "Game/WarPlayerController.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+WAR_TEST(FWarCatalogTest, "Base.Catalog")
+bool FWarCatalogTest::RunTest(const FString&)
+{
+	const FWarCatalog& Catalog = FWarCatalog::Get();
+	for (const FString& Error : Catalog.Errors)
+	{
+		AddError(Error);
+	}
+	const FWarUnitType* Infantry = Catalog.Unit(TEXT("dwarf-infantry"));
+	if (TestNotNull(TEXT("the Dwarf Infantry"), Infantry))
+	{
+		TestEqual(TEXT("hits"), Infantry->Hits, 80);
+		TestEqual(TEXT("metal"), Infantry->Cost.Metal, 50);
+		TestEqual(TEXT("race"), Infantry->Race, FName(TEXT("dwarves")));
+		TestTrue(TEXT("tag"), Infantry->Tags.Contains(TEXT("infantry")));
+	}
+	const FWarBuildingType* Citadel = Catalog.Building(TEXT("citadel"));
+	if (TestNotNull(TEXT("the Citadel"), Citadel))
+	{
+		TestTrue(TEXT("500 hits, 100 gold and 100 stone, 60 s, 8 x 8 cells"), Citadel->Hits == 500 && Citadel->Cost == FWarCost{100, 0, 0, 100}
+			&& Citadel->BuildSeconds == 60.f && Citadel->Footprint == FIntPoint(8, 8));
+	}
+	TestEqual(TEXT("a mechanic's number"), Catalog.Number(TEXT("high-ground"), TEXT("multiplier")), 1.2);
+	const FWarTable* Convert = Catalog.Table(TEXT("conversion"), TEXT("time-to-convert"));
+	if (TestNotNull(TEXT("a mechanic's table"), Convert))
+	{
+		TestEqual(TEXT("skill 10 converts in 33 s"), Convert->At(10), 33.0);
+		TestEqual(TEXT("below the table: its first row"), Convert->At(0), 80.0);
+	}
+
+	const FString Folder = FPaths::ProjectIntermediateDir() / TEXT("WarCatalogTest");
+	FFileHelper::SaveStringToFile(TEXT("{ broken"), *(Folder / TEXT("balance/units/ogre.json")));
+	FFileHelper::SaveStringToFile(TEXT("{\"format\":\"other\",\"version\":1}"), *(Folder / TEXT("mechanics/odd.json")));
+	FWarCatalog Broken;
+	Broken.Load(Folder);
+	const FString All = FString::Join(Broken.Errors, TEXT("\n"));
+	TestTrue(TEXT("names the broken file"), All.Contains(TEXT("ogre.json: is not valid JSON")));
+	TestTrue(TEXT("names the wrong format"), All.Contains(TEXT("odd.json: expected format warlords-mechanic")));
+	TestTrue(TEXT("names the empty folder"), All.Contains(TEXT("balance/buildings has no files")));
+	IFileManager::Get().DeleteDirectory(*Folder, false, true);
+	return true;
+}
+
+WAR_TEST(FWarSideTest, "Base.Side")
+bool FWarSideTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	AWarSide& Side = *Test.Match->Side(1);
+	Side.Stock = {300, 40, 0, 0};
+	TestFalse(TEXT("cannot pay with metal it lacks"), Side.Pay({100, 50, 0, 0}));
+	TestEqual(TEXT("and then pays nothing"), Side.Stock.Gold, 300);
+	TestTrue(TEXT("pays"), Side.Pay({100, 40, 0, 0}));
+	TestTrue(TEXT("both are gone"), Side.Stock == FWarCost{200, 0, 0, 0});
+	TestEqual(TEXT("income stops at the limit"), Side.Receive(EWarResource::Gold, 5000), 800);
+	Side.Refund({50, 0, 0, 0});
+	TestEqual(TEXT("a refund does not"), Side.Stock.Gold, 1050);
+	TestEqual(TEXT("above the limit nothing comes in or is lost"), Side.Receive(EWarResource::Gold, 10), 0);
+	TestEqual(TEXT("still there"), Side.Stock.Gold, 1050);
+	return true;
+}
+
+WAR_TEST(FWarOrdersTest, "Base.Orders")
+bool FWarOrdersTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	UWarUnit* Unit = Test.Unit(TEXT("griffon"), 1, 0.f, 0.f); // no model yet, so a plain figure
+	Test.Run(0.5f);
+	FWarOrder Move;
+	Move.Place = FVector(700.f, 0.f, 0.f);
+	Test.Match->Order(2, {Unit}, Move, false);
+	TestNull(TEXT("the enemy does not command it"), Unit->Now());
+
+	Test.Match->Order(1, {Unit}, Move, false);
+	Move.Place = FVector(700.f, 700.f, 0.f);
+	Test.Match->Order(1, {Unit}, Move, true);
+	TestEqual(TEXT("one order waits"), Unit->Queue().Num(), 2);
+	const float First = Test.Until([&] { return Unit->Queue().Num() < 2; }, 5.f);
+	TestTrue(FString::Printf(TEXT("speed 14 covers 7 m in 1 s and a little: %.2f s"), First), First > 0.9f && First < 1.6f);
+	TestTrue(TEXT("then goes on"), Test.Until([&] { return !Unit->Now(); }, 5.f) > 0.f);
+	TestTrue(TEXT("and is there"), FVector::Dist2D(Unit->Place(), Move.Place) < 60.f);
+
+	Move.Place = FVector(5000.f, 700.f, 0.f);
+	Test.Match->Order(1, {Unit}, Move, false);
+	Test.Run(0.5f);
+	Unit->Stop();
+	const FVector Stopped = Unit->Place();
+	Test.Run(0.5f);
+	TestTrue(TEXT("stops when told"), FVector::Dist2D(Stopped, Unit->Place()) < 5.f);
+
+	Unit->SetPace(TEXT("mud"), 0.5f);
+	TestEqual(TEXT("half as fast"), Unit->Speed(), 350.f);
+	Unit->SetPace(TEXT("mud"), 1.f);
+	TestEqual(TEXT("as before"), Unit->Speed(), 700.f);
+	return true;
+}
+
+WAR_TEST(FWarDeathTest, "Base.Death")
+bool FWarDeathTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	UWarUnit* Victim = Test.Unit(TEXT("griffon"), 1, 0.f, 0.f);
+	UWarUnit* Killer = Test.Unit(TEXT("griffon"), 2, 300.f, 0.f);
+	int32 Deaths = 0;
+	UWarBody* Blamed = nullptr;
+	Test.Match->OnDeath.AddLambda([&](UWarBody& Body, UWarBody* By) { Deaths += &Body == Victim; Blamed = By; });
+	Victim->Hurt(100.f, Killer);
+	Victim->Heal(500.f);
+	TestEqual(TEXT("heals up to its hits"), Victim->Hits, 140.f);
+	Victim->Hurt(100.f, Killer);
+	TestTrue(TEXT("40 left"), Victim->Hits == 40.f && Deaths == 0);
+	Victim->Hurt(100.f, Killer);
+	Victim->Hurt(100.f, Killer);
+	Victim->Heal(10.f);
+	TestTrue(TEXT("dies once and stays dead"), Deaths == 1 && !Victim->IsAlive() && Blamed == Killer);
+	Test.Match->Order(1, {Victim}, FWarOrder(), false);
+	TestNull(TEXT("the dead take no orders"), Victim->Now());
+	Test.Run(7.f);
+	TestEqual(TEXT("then it is gone"), Test.Match->Bodies().Num(), 1);
+	return true;
+}
+
+WAR_TEST(FWarGroupTest, "Base.Group")
+bool FWarGroupTest::RunTest(const FString&)
+{
+	const TArray<FVector> Places = WarFormation::Spread(8, FVector::ZeroVector, FVector(1000.f, 0.f, 0.f), 130.f);
+	TestEqual(TEXT("a place each"), Places.Num(), 8);
+	FVector Middle = FVector::ZeroVector;
+	double Nearest = MAX_dbl;
+	for (int32 A = 0; A < Places.Num(); ++A)
+	{
+		Middle += Places[A] / Places.Num();
+		for (int32 B = A + 1; B < Places.Num(); ++B)
+		{
+			Nearest = FMath::Min(Nearest, FVector::Dist2D(Places[A], Places[B]));
+		}
+	}
+	TestTrue(TEXT("around the click"), Middle.Equals(FVector(1000.f, 0.f, 0.f), 1.f));
+	TestTrue(TEXT("with room"), Nearest >= 129.f);
+
+	FWarTestWorld Test;
+	UWarUnit* A = Test.Unit(TEXT("griffon"), 1, 0.f, -200.f);
+	UWarUnit* B = Test.Unit(TEXT("griffon"), 1, 0.f, 200.f);
+	FString Said;
+	Test.Match->TeachCommand(TEXT("shout"), [&](AWarSide& Side, const FWarCommand& Command) { Said = Command.What.ToString(); return Side.Number == 1 ? FString() : FString(TEXT("Not you")); });
+	FWarCommand Shout;
+	Shout.Verb = TEXT("shout");
+	Shout.What = TEXT("hello");
+	TestTrue(TEXT("a command is done"), Test.Match->Command(1, Shout).IsEmpty() && Said == TEXT("hello"));
+	TestEqual(TEXT("or says why not"), Test.Match->Command(2, Shout), FString(TEXT("Not you")));
+	Test.Match->Click(1, {A, B}, nullptr, FVector(1500.f, 0.f, 0.f), false);
+	TestTrue(TEXT("a click on the ground moves both"), A->Doing(EWarOrder::Move) && B->Doing(EWarOrder::Move));
+	Test.Run(4.f);
+	TestTrue(TEXT("they stand apart"), FVector::Dist2D(A->Place(), B->Place()) > 100.f);
+	return true;
+}
+
+WAR_TEST(FWarStartTest, "Base.Start")
+bool FWarStartTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	AWarGameMode::Found(*Test.Match, 1, FVector(-3000.f, 0.f, 0.f), false);
+	AWarGameMode::Found(*Test.Match, 2, FVector(3000.f, 0.f, 0.f), true);
+	const auto Count = [&](FName Type, int32 Side)
+	{
+		return Test.Match->Bodies().FilterByPredicate([&](const UWarBody* Body) { return Body->Type == Type && Body->GetSide() == Side; }).Num();
+	};
+	for (const int32 Side : {1, 2})
+	{
+		TestEqual(TEXT("a hero"), Count(TEXT("dwarf-hero"), Side), 1);
+		TestEqual(TEXT("a builder"), Count(TEXT("dwarven-smith"), Side), 1);
+		TestTrue(TEXT("300 of each"), Test.Match->Side(Side)->Stock == FWarCost{300, 300, 300, 300});
+	}
+	TestTrue(TEXT("the second is the computer"), Test.Match->Side(2)->bComputer && !Test.Match->Side(1)->bComputer);
+
+	AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
+	TArray<UWarBody*> All(Test.Match->Bodies());
+	Player->Select(All);
+	TestEqual(TEXT("commands only its own"), Player->SelectedUnits().Num(), 2);
+	int32 News = 0;
+	Player->OnSelection.AddLambda([&] { ++News; });
+	Player->SelectedUnits()[0]->Hurt(10000.f, nullptr);
+	TestEqual(TEXT("the dead obey nobody"), Player->SelectedUnits().Num(), 1);
+
+	bool bEnded = false;
+	Player->SetMode({[](UWarBody*, const FVector&, bool) { return true; }, nullptr, [&] { bEnded = true; }});
+	TestTrue(TEXT("a mode is on"), Player->HasMode());
+	Player->SetMode({});
+	TestTrue(TEXT("another one ends it"), bEnded && !Player->HasMode());
+
+	AWarCameraPawn* Eye = Test.World->SpawnActor<AWarCameraPawn>();
+	Eye->GoTo(FVector(99999.f, 0.f, 0.f));
+	TestEqual(TEXT("the camera stays on the map"), float(Eye->GetActorLocation().X), Eye->Bounds);
+	const float Width = Eye->Width();
+	Eye->Zoom(1.f);
+	TestTrue(TEXT("the wheel brings it closer"), Eye->Width() < Width);
+	Eye->Zoom(-100.f);
+	TestTrue(TEXT("but not out of the world"), Eye->Width() <= 9000.f);
+	return true;
+}
+
+#endif

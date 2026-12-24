@@ -311,7 +311,7 @@ Fixes after the owner's first Play test (2026-12-22,
 ## Still to measure
 
 - 400 animated units FPS.
-- `simulation/` as a UE module.
+- Network traffic of hundreds of units.
 
 ## Tripo Studio MCP (2026-12-22)
 

@@ -1,0 +1,75 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "WarTypes.generated.h"
+
+class UWarBody;
+
+DECLARE_LOG_CATEGORY_EXTERN(LogWar, Log, All);
+
+UENUM()
+enum class EWarResource : uint8 { Gold, Metal, Crystal, Stone };
+
+UENUM()
+enum class EWarDamage : uint8 { Piercing, Crushing, Slashing, Fire, Magic };
+
+namespace War
+{
+	constexpr int32 Resources = 4;
+	constexpr int32 DamageTypes = 5;
+	constexpr float Cell = 200.f;          // cm a side of a cell of the building grid
+	constexpr float SpeedPoint = 50.f;     // cm/s for one point of balance speed
+	constexpr float StepSeconds = 0.05f;   // the rules advance in steps of this length
+	constexpr int32 Neutral = 0;           // the side of nobody
+
+	WARLORDSSPIKE_API const TCHAR* Name(EWarResource Kind);
+	WARLORDSSPIKE_API const TCHAR* Name(EWarDamage Kind);
+}
+
+/** An amount of each resource: a price or a stock. */
+USTRUCT()
+struct WARLORDSSPIKE_API FWarCost
+{
+	GENERATED_BODY()
+
+	UPROPERTY() int32 Gold = 0;
+	UPROPERTY() int32 Metal = 0;
+	UPROPERTY() int32 Crystal = 0;
+	UPROPERTY() int32 Stone = 0;
+
+	int32& operator[](EWarResource Kind);
+	int32 operator[](EWarResource Kind) const { return const_cast<FWarCost&>(*this)[Kind]; }
+	bool operator==(const FWarCost&) const = default;
+};
+
+/** What a unit can be told. The system that owns an order teaches UWarMatch to carry it out. */
+UENUM()
+enum class EWarOrder : uint8 { Move, Attack, AttackMove, Hold, Patrol, Guard, Convert, Work, Build, Repair, Garrison, Cast };
+
+USTRUCT()
+struct FWarOrder
+{
+	GENERATED_BODY()
+
+	UPROPERTY() EWarOrder Kind = EWarOrder::Move;
+	UPROPERTY() FVector Place = FVector::ZeroVector;
+	UPROPERTY() TObjectPtr<UWarBody> Target;
+	/** A type or a spell, when the order needs one. */
+	UPROPERTY() FName What;
+	/** Set once the unit has begun it. */
+	float Seconds = 0.f;
+};
+
+/** What a player asks of a building or of the side itself: train, research, place a building. */
+USTRUCT()
+struct FWarCommand
+{
+	GENERATED_BODY()
+
+	UPROPERTY() FName Verb;
+	UPROPERTY() TObjectPtr<UWarBody> Subject;
+	UPROPERTY() TArray<TObjectPtr<UWarBody>> Units;
+	UPROPERTY() FName What;
+	UPROPERTY() FVector Place = FVector::ZeroVector;
+	UPROPERTY() int32 Number = 0;
+};
