@@ -3,7 +3,7 @@
   "version": 1,
   "id": "morale-aura",
   "name": "Morale aura",
-  "status": "proposed",
+  "status": "implemented",
   "category": "combat",
   "summary": "Units inside a source's command radius gain a bonus to a stat. For the hero the radius grows with Command and the Combat and Speed bonus comes from Morale; the effect lingers after a unit leaves the radius. Units can also raise the hero's own skill (Knight Lord +1 Morale).",
   "parameters": [
@@ -29,6 +29,18 @@
       "type": "id",
       "default": "units",
       "description": "Who gains it: units (in radius) or hero (the army's hero)."
+    },
+    {
+      "id": "hero-morale",
+      "type": "number",
+      "default": 9,
+      "description": "Morale skill of the level 1 Dwarf hero."
+    },
+    {
+      "id": "hero-command",
+      "type": "number",
+      "default": 10,
+      "description": "His Command skill: the radius in cells."
     }
   ],
   "tables": [
@@ -448,5 +460,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Morale.txt and Command.txt. Above 30 Morale: +1 per 10 points inside, +1 per 20 outside. Above 30 Command: +1 army limit per point, retinue stays 8, +1 sec per 2 points. Command skill 1 or less gives no bonus army limit. Not in the simulation."
+  "notes": "Source: WBC2 manual appendix, Morale.txt and Command.txt. Above 30 Morale: +1 per 10 points inside, +1 per 20 outside. Above 30 Command: +1 army limit per point, retinue stays 8, +1 sec per 2 points. Command skill 1 or less gives no bonus army limit. Not in the simulation. Unreal (T255): the hero stays at level 1, so Morale 9 and Command 10 give +2 Combat and +1 Speed within 10 cells."
 }

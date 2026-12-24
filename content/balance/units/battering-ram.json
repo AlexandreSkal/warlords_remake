@@ -38,5 +38,15 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-tag": "building",
+        "multiplier": 4
+      },
+      "note": "WBC2 program (T250)."
+    }
+  ],
   "notes": "WBC2 baseline from ASBA (game record; manual for view, build time and army points). Manual: Does quadruple damage to buildings."
 }

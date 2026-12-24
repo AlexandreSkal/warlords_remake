@@ -1,0 +1,90 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "combat-research",
+  "name": "Research for combat",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "What a finished research of a side changes in the fighting of its units, present and future. Amounts add up.",
+  "tables": [
+    {
+      "id": "effects",
+      "name": "Effects",
+      "columns": [
+        "Research",
+        "Units",
+        "Value",
+        "Amount"
+      ],
+      "rows": [
+        [
+          "weaponsmith-1",
+          "melee",
+          "damage",
+          5
+        ],
+        [
+          "weaponsmith-2",
+          "melee",
+          "damage",
+          5
+        ],
+        [
+          "mithril",
+          "melee",
+          "damage",
+          5
+        ],
+        [
+          "armorer-1",
+          "all",
+          "armor",
+          1
+        ],
+        [
+          "armorer-2",
+          "all",
+          "armor",
+          1
+        ],
+        [
+          "mithril",
+          "all",
+          "armor",
+          1
+        ],
+        [
+          "fletcher",
+          "dwarf-crossbow",
+          "damage",
+          5
+        ],
+        [
+          "bowyer",
+          "dwarf-crossbow",
+          "range",
+          2
+        ],
+        [
+          "siegecraft",
+          "siege-shooters",
+          "range",
+          4
+        ],
+        [
+          "palace-messenger",
+          "dwarf-runner",
+          "speed",
+          3
+        ],
+        [
+          "royal-messenger",
+          "dwarf-runner",
+          "speed",
+          3
+        ]
+      ]
+    }
+  ],
+  "notes": "From the researches of content/balance/buildings/dwarves.json. Units: melee (no missile), siege-shooters, all, or a unit. No armor rises above 8 this way."
+}

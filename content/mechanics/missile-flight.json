@@ -1,0 +1,194 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "missile-flight",
+  "name": "Missile flight",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Missiles are real objects that fly to a place. The first enemy they meet low on their way is hit, so a shot that misses can hurt another.",
+  "parameters": [
+    {
+      "id": "stray-cells",
+      "type": "number",
+      "default": 2,
+      "description": "The farthest a missed shot lands from its target, in cells."
+    },
+    {
+      "id": "steady-cells",
+      "type": "number",
+      "default": 4,
+      "description": "Closer than this many cells a near miss still falls on the target."
+    },
+    {
+      "id": "steady-miss",
+      "type": "number",
+      "default": 32,
+      "description": "Points by which the roll may fail for that."
+    },
+    {
+      "id": "landing-reach",
+      "type": "number",
+      "default": 50,
+      "description": "Centimetres around the place where it lands within which it hits a body."
+    },
+    {
+      "id": "building-share",
+      "type": "number",
+      "default": 0.125,
+      "description": "Part of the damage of arrows and bolts that a building takes."
+    }
+  ],
+  "tables": [
+    {
+      "id": "kinds",
+      "name": "Kinds of missile",
+      "columns": [
+        "Kind",
+        "Cells a second",
+        "Arc (height by distance)",
+        "Flies through (1 yes)",
+        "Bursts (1 yes)",
+        "Weak on buildings (1 yes)",
+        "Changed by height: damage (1 yes)",
+        "Changed by height: range (1 yes)"
+      ],
+      "rows": [
+        [
+          "arrow",
+          40,
+          0.12,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          "bolt",
+          40,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          "fire",
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "magic",
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "rock",
+          13,
+          0.25,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          "stone",
+          5,
+          0.4,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "shooters",
+      "name": "What each shooter throws, when its damage type does not say it",
+      "columns": [
+        "Shooter",
+        "Kind"
+      ],
+      "rows": [
+        [
+          "ballista",
+          "bolt"
+        ],
+        [
+          "scorpion",
+          "bolt"
+        ],
+        [
+          "barbarian",
+          "bolt"
+        ],
+        [
+          "catapult",
+          "stone"
+        ],
+        [
+          "bone-catapult",
+          "stone"
+        ],
+        [
+          "mortar",
+          "stone"
+        ],
+        [
+          "troll",
+          "rock"
+        ]
+      ]
+    },
+    {
+      "id": "least-range",
+      "name": "Nearest target of siege weapons, by their range",
+      "columns": [
+        "Range",
+        "Cells"
+      ],
+      "rows": [
+        [
+          0,
+          6
+        ],
+        [
+          15,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "least-range-units",
+      "name": "Who has a nearest target",
+      "columns": [
+        "Shooter",
+        "1 yes"
+      ],
+      "rows": [
+        [
+          "catapult",
+          1
+        ],
+        [
+          "ballista",
+          1
+        ]
+      ]
+    }
+  ],
+  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss."
+}
