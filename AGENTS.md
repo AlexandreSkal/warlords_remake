@@ -94,6 +94,12 @@ day/night, grid, elevation.
   in git: the scripts rebuild them. `unreal/units/*.json`: one light unit each,
   imported by `scripts/ue/import_light_unit.py` (T177); buildings by
   `scripts/ue/import_building.py` (T199). Tests: `unreal/scripts/build_and_test.sh`.
+  The match itself (rules, economy, buildings, combat, screen) is C++ in
+  `Source/WarlordsSpike/Game/`; read its `README.md` first (T252). Values come
+  from `content/`.
+- `content/mechanics-map/`: every WBC2 mechanic by segment, our decision and its
+  state in Unreal, shown in the Hub at `/game/mechanics` (T250). Update the
+  `unreal` state with the code; only the owner closes an `open` card.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.
