@@ -8,6 +8,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "NavigationSystem.h"
+#include "Net/UnrealNetwork.h"
 #include "RTSUnitClips.h"
 
 namespace
@@ -15,6 +16,12 @@ namespace
 	constexpr float AskAgain = 0.25f;    // seconds between two paths of one unit
 	constexpr float GoalMoved = 50.f;    // cm after which a moving goal needs a new path
 	constexpr float LieSeconds = 6.f;    // the dead stay this long
+}
+
+void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(UWarUnit, In);
 }
 
 void UWarUnit::Setup(const FWarSheet& From, int32 InSide)
@@ -166,9 +173,33 @@ EWarWalk UWarUnit::WalkTo(const UWarBody& Target, float Within)
 	}
 	// To the near side: the middle of a building is no place to stand.
 	const FVector Away = (Place() - Target.Place()).GetSafeNormal2D();
-	const FVector Near = Target.Place() + Away * (Target.Radius() + Radius());
+	const FVector Near = Target.EdgeFrom(Place()) + Away * Radius();
 	const EWarWalk Result = Walk(Near, FMath::Max(Within * 0.5f, 10.f));
 	return Result == EWarWalk::Arrived ? EWarWalk::Blocked : Result;
+}
+
+void UWarUnit::Enter(UWarBody& Building)
+{
+	Halt();
+	In = &Building;
+	GetOwner()->SetActorHiddenInGame(true);
+	GetOwner()->SetActorEnableCollision(false);
+	if (ACharacter* Body = Character())
+	{
+		Body->GetCharacterMovement()->DisableMovement(); // or it would fall through the ground
+	}
+}
+
+void UWarUnit::Leave(const FVector& At)
+{
+	In = nullptr;
+	GetOwner()->SetActorHiddenInGame(false);
+	GetOwner()->SetActorEnableCollision(true); // first: without it an actor has no height
+	GetOwner()->SetActorLocation(At + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), false, nullptr, ETeleportType::TeleportPhysics);
+	if (ACharacter* Body = Character())
+	{
+		Body->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
 }
 
 void UWarUnit::Face(const FVector& At)

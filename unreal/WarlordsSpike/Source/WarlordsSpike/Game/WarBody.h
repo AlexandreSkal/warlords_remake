@@ -38,6 +38,10 @@ public:
 	FVector Place() const;
 	/** Distance on the ground from At to the nearest edge of the body, never below 0. */
 	virtual float DistanceTo(const FVector& At) const;
+	/** The place on the edge of the body nearest to From. */
+	virtual FVector EdgeFrom(const FVector& From) const;
+	/** False while it is inside a building: nobody sees, finds or hurts it. */
+	virtual bool IsOnMap() const { return true; }
 	/** Room it takes on the ground from its middle, in cm. */
 	virtual float Radius() const;
 
