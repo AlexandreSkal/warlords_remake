@@ -23,6 +23,18 @@ public:
 	/** Ground speed in cm/s at which the feet of Move do not slide. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit", meta = (ClampMin = "1")) float MoveSpeed = 200.f;
 
+	/** Played once now and then while standing. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> IdleExtra;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Attack;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Death;
+	/** From the last pose of Death to standing. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> GetUp;
+
+	/** What game code makes the unit play over everything else; null: as it stands or moves. */
+	UPROPERTY(Transient, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Action;
+	/** Otherwise Action stays on its last frame. */
+	UPROPERTY(Transient, BlueprintReadWrite, Category = "RTS Unit") bool bActionLoops = false;
+
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 };
