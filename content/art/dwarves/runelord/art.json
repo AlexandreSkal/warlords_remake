@@ -274,6 +274,208 @@
         }
       ],
       "title": "Vidente da Brasa"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:43.721Z",
+          "author": "claude",
+          "note": "T-pose of the RuneLord without the staff; brow band, stone tablet and blue sash stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1931929,
+              "sha256": "707d578fc11f18922d42448b0b5063958f958006afbae4bdfc0ad41554fcc9e0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003",
+              "dwarf-lord body v001 (pose only)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE of image 2 (image 2 gives ONLY the pose, framing and size in the frame, not the clothes, armour, hair or face). Same old man of about 70: same stern lined face, long iron-grey hair combed back under a plain dark iron brow band with one rivet, hair falling loose behind the shoulders; long grey beard in THREE thick braids, each closed by one iron ring with a short tuft below, reaching just to the sash; a palm-sized grey stone tablet on an iron chain lies on the chest in front of the middle braid, with the exact glowing orange rune of image 1: one open chevron over TWO horizontal bars; same proportions, same broad heavy build. Fine even interlocked dark iron ring mail coat with long sleeves over charcoal wool, a short charcoal cuff at each wrist, hanging as a skirt to the knee with an uneven muddy hem; very wide worn greyed blue wool sash (#2F5FA8, a little faded) wound round the waist, one broad end hanging in front to the shins with a frayed muddy hem; charcoal trousers; one plain curved dark iron greave on each shin with small strap buckles; plain worn muddy leather boots without laces.\nCHANGE: T-pose. Arms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. The mail sleeves are close to the arm, not wide hanging sleeves, and are drawn with the arm. The hair lies close to the neck and falls BEHIND the shoulders, so shoulders and upper arms are free of hair. Clear gap between arms and torso, clear gap between the boots, feet shoulder width apart, both boots fully visible. The front sash end hangs straight in the middle, narrower than the gap of the legs is wide open to see both greaves.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. One figure, no staff. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed film costume realism with real worn materials: wear comes from dents, soot, scuffs, mud and folds, NO crackle, vein, scale or wormy pattern on iron, leather, stone or cloth. Dull dark forged iron (#4A4C50), not shiny. Not ornate, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man and build, hands empty, clear gaps, correct rune. Faint fine pattern left on sash and greaves"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/staff": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:43.787Z",
+          "author": "claude",
+          "note": "Staff with rising wings and rune stone; same design as staff.png of the concept, smoother oak and iron",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-staff.png",
+              "kind": "image",
+              "store": "content",
+              "size": 428895,
+              "sha256": "5fbb895ccb82594621ebb0cc4a2c0d6cf57e489ea275470e1effa95c51d19833"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003 staff.png"
+            ],
+            "prompt": "Image 1 is the approved wizard's staff of a dwarf, a prop for a 3D model. Keep its design, outline, proportions, rune and colours EXACTLY: straight thick wooden shaft, leather grip wrap in the middle, small riveted iron cap at the foot, riveted iron collar at the head, upright rough grey stone block with the glowing orange rune (one open chevron over TWO horizontal bars) and two iron wings that sweep up like an open V, each of three stepped overlapping plates with one rivet each.\nCHANGE only the surface: remove the network of fine crack lines and the wormy bark. Shaft: old dark oak, smooth from use, straight long grain, a few scratches. Wings and collar: thick plates of dull dark forged iron (#4A4C50) with soft hammer marks, soot, a little rust in the seams, edges rubbed grey. Stone: plain rough grey stone with chipped edges, large calm areas; the rune is cut in with clean straight strokes.\nExactly vertical, STRICT FRONT VIEW, symmetrical, orthographic look. The whole staff fills 90 percent of the frame height, margin above and below, nothing cut. Alone, no person. Plain pure white background, no floor, no shadow, no text, soft neutral even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline and rune as the approved staff, strict front"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:48.919Z",
+          "author": "claude",
+          "note": "The RuneLord from four sides without the staff; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1931929,
+              "sha256": "707d578fc11f18922d42448b0b5063958f958006afbae4bdfc0ad41554fcc9e0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1290898,
+              "sha256": "dbd5d9d976d9f79951a67c2250e2f678b1e653563105cbd7088ac029d77c2b28"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1939411,
+              "sha256": "5acc6f003d7a22785d6c22628eff3b598c20244e59adfdd2152d04e88e20a2ca"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1292691,
+              "sha256": "539ac3d617e8e29fdc1c88165e78088615aaca34d60fe045a21b1ee0b5c4160c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-lord views/body v001 (camera only)",
+              "option-a v001 sheet (hair and sash behind)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact old man of image 1, same T-pose, same size in the frame (head top, brow band, shoulders, sash, mail hem and boot soles at the same heights as in image 1), same broad build, long iron-grey hair, plain dark iron brow band, dark ring mail coat with close long sleeves and charcoal wool cuffs, worn greyed blue wool sash, charcoal trousers, dark iron greaves, plain worn boots without laces; same colours, materials, wear and light. Image 2 shows ONLY the camera direction and pose, not the design. No staff, no weapon. Orthographic look, camera at chest height, whole figure in the frame with margin, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder, with the round charcoal cuff and the round ring mail sleeve behind it; the other arm is hidden. Nose, moustache and beard in profile; the near thick braid with its iron ring hangs down the front of the chest and its tuft ends just above the sash, as in image 1; the grey stone tablet is seen edge-on as a thin slab in front of the chest, its rune not visible. The iron band runs level round the head; the ear is half covered by hair; the long wavy grey hair falls down the back to between the shoulder blades, close to the back. The blue sash is wound level round the waist in the same thick folds. Its FRONT end hangs in front of the mail skirt and is seen edge-on as a narrow strip at the left, down to the shins at the same height as in image 1; an equal BACK end hangs edge-on behind the skirt at the right, to the same height. The mail skirt hangs to the knee between them. Legs together in profile, both boots pointing left; the iron greave covers only the front and side of the shin, two leather straps with small buckles go round the calf over the trousers.\n| back (same first paragraph): View from exactly BEHIND: long wavy grey hair combed back, the iron band runs level round the head over it, and below it the hair hangs down the back in one mass to between the shoulder blades, narrower than the shoulders, as in the right figure of image 3; no face, no beard, no braids, no tablet. Arms straight out to both sides, palms down, backs of the hands up, fingers together, thumbs hidden on the far side. Plain ring mail on back and sleeves, same outline as image 1. The blue sash is wound round the waist in the same thick folds at the same height, and from its middle one broad end hangs down BEHIND over the mail skirt to the shins, as wide and long as the front end in image 1, with a frayed muddy hem, as in the right figure of image 3 (image 3 is for the design of hair and sash only: not its camera from above, pose or staff). The mail skirt hangs to the knee, same outline and hem height as image 1. The greaves do not cover the calves: charcoal trousers with two leather straps with a small buckle each, and the iron rims at the sides. Boot heels seen from behind.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Nose, hands, tablet, braids, sash, hem and soles at matching heights. The brow band sits a little lower at the back and has extra rivets at the side"
+          },
+          "sources": [
+            "concept/body@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/staff": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:10:49.194Z",
+          "author": "claude",
+          "note": "Staff from four sides: a wing points at the camera at left and right; rune on front and back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 428895,
+              "sha256": "5fbb895ccb82594621ebb0cc4a2c0d6cf57e489ea275470e1effa95c51d19833"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 270166,
+              "sha256": "bbba5ce33f43cd7eccad6cd689b66fcefb559c3dd53f37dd51bf0ac0d4afce07"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 429531,
+              "sha256": "c71e1d2d69d398e4f71848ff0c4bf11e2978ef0ff60b812939e4e6f719c56b2e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 270368,
+              "sha256": "f144d056214582e486e2d2cc33b9c0db1fa4a542531831afbd1d5105a061d43a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/staff v001"
+            ],
+            "prompt": "The staff of image 1 turned exactly 90 degrees round its shaft: seen from its SIDE, so that one iron wing points straight at the camera. The wing is seen end-on: a slim upright stack of its three stepped iron plates, together only about as wide as a third of the stone block, each plate tip overlapping the next, centred in front of the stone block; the wing tips rise above the top of the stone block to the same height as in image 1. Behind it the rough grey stone block, a little less deep than it is wide in image 1, plain at this side: NO rune, no orange face; at most the thin edge of nothing. Below it the riveted iron collar, the same straight dark oak shaft with smooth straight grain, the same leather grip wrap and the small iron cap at the foot, all at exactly the same heights and thickness as in image 1. The other wing is hidden behind. Exactly vertical and symmetrical. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. Same colours, materials, wear, light and height in the frame as image 1. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height; heights of the side views moved to those of the front"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Wing tips, stone, collar, grip and foot at the same heights. The back is the front mirrored, the right side the left one mirrored"
+          },
+          "sources": [
+            "concept/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
