@@ -16,6 +16,7 @@
 namespace
 {
 	constexpr float AskAgain = 0.25f;    // seconds between two paths of one unit
+	constexpr float OffMesh = 40.f;      // cm from the nav mesh from where no path is found
 	constexpr float GoalMoved = 50.f;    // cm after which a moving goal needs a new path
 	constexpr float LieSeconds = 6.f;    // the dead stay this long
 }
@@ -173,6 +174,15 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 		FNavLocation Near;
 		const bool bPaths = Nav && Nav->ProjectPointToNavigation(Place(), Near, FVector(200.f, 200.f, 1000.f));
+		const FVector Out = Near.Location + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()) - GetOwner()->GetActorLocation();
+		if (bPaths && Out.Size2D() > OffMesh)
+		{
+			// A crowd pushed it into the wall of a building, where no path begins and nothing moves: straight out first.
+			Halt();
+			AskedAt = -1.0;
+			GetOwner()->AddActorWorldOffset(Out.GetClampedToMaxSize(Body->GetCharacterMovement()->GetMaxSpeed() * War::StepSeconds));
+			return EWarWalk::Walking;
+		}
 		Goal = To;
 		AskedAt = Time;
 		bWalking = Controller->MoveToLocation(To, FMath::Max(Within * 0.5f, 5.f), false, bPaths, bPaths, true, nullptr, true) != EPathFollowingRequestResult::Failed;

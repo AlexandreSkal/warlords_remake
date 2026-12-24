@@ -33,6 +33,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `rally` | Subject, Place | where new units go |
 | `stop` | Units | forget their orders and stand |
 | `raze` | Subject | destroys an own building or mine |
+| `resign` | none | the side gives up and has lost |
 | `stance` | Subject, Units, What (a name of `EWarStance`) | sets the attitude |
 | `convert` | Subject | an own Citadel begins to convert what is around it |
 | `stop-converting` | Subject | and ends it |
