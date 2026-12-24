@@ -43,10 +43,14 @@ Part of the first playable match, Dwarves against Dwarves (T248).
   `UWarComputer`, which only gives orders and commands; `WarComputerLinks` holds
   its questions to the other systems. `AWarGameMode::PlaceTowers` puts up the
   starting towers (T248, 28); `AWarStart` has the switch.
-- Tests: `Warlords`, 88 passed on the branch merged with T259. The run before it
+- Tests: `Warlords`, 88 passed on the branch merged with T259 (98 later, below). The run before it
   had one failure, `Computer.Match`: its match did end with a winner, but a
   client of the editor's MCP server (port 8000) dropped its connection and Unreal
   counts that logged error against the running test. No code changed in between.
+- Then main (T264, T267, T268, T270) was merged: `Warlords` 98 passed, map built
+  again, `--check` and `--hands` pass, and side 2 won after 2560 s (no graphics).
+  In that check the frame took 19 ms (8 before the merge) and the worst one 394 ms
+  when the Citadel came (41 to 83 before); not looked into, the machine was shared.
 - Red runs were seen for the place, second choice, rally, plenty, reach, exit,
   towers and hero tests; not for each of the earliest ones.
 - In the game: `play_match.sh --check` and `--hands` pass (a building placed by
