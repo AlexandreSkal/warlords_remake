@@ -65,7 +65,8 @@ static AWarSide* NewSide(UWarMatch& Match, int32 Number)
 
 void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero)
 {
-	NewSide(Match, Number)->bComputer = bComputer;
+	AWarSide* Side = NewSide(Match, Number);
+	Side->bComputer = bComputer;
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
 	FWarHero Made;
 	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(StartingHero);
