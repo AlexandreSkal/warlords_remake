@@ -73,6 +73,7 @@ test('the quest buildings are in Common too (T234)', async ({ page }) => {
   const quests = page.locator('section', { has: page.getByRole('heading', { name: 'Quest buildings', exact: true }) });
   await expect(quests).toContainText('Heroes receive quests here.');
   await expect(quests).not.toContainText('Trains');
+  await expect(quests.getByRole('link', { name: 'Pyramid', exact: true })).toBeVisible(); // T253
   await quests.getByRole('link', { name: 'Shrine' }).tap();
   await expect(page.getByRole('button', { name: 'Create three concepts' })).toBeVisible();
 });

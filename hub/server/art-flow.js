@@ -131,6 +131,9 @@ function specialNotes(art) {
   if (['bmsh', 'bzma'].includes(art.unitId)) {
     return neutral + ' It is one of the two places where heroes receive quests (`shrine` and `mausoleum`), found on the map, never built and owned by nobody, so it has no team colour. It must stand out as a place to visit, and the two must be told apart from above at once. In place of building work,' + returns;
   }
+  if (art.unitId === 'bzpy') { // T253
+    return neutral + ' It is a great stepped pyramid with stairs up to a door and an obelisk on each corner, found on the map, never built and owned by nobody, so it has no team colour. It is the largest of the neutral places, 12 by 11 cells: take that into the scale guide. WBC2 calls it a ruin but draws it whole, so finish it whole. It gives no quest in WBC2; do not invent a use for it. It must be told apart from above at once from the `shrine` and the `mausoleum`. In place of building work,' + returns;
+  }
   if (/^br[gsmc]\d$/.test(art.unitId ?? '')) {
     return neutral + owned + ' It is a mine: found on the map and converted, never built. When it is razed it comes back by itself, so for a mine' + returns
       + ' The four mines (`gold-mine`, `quarry`, `ore-mine`, `crystal-mine`) are one family that must be told apart from above at once by what they give: look at the ones already in `content/art/common/` first.';
