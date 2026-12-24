@@ -72,7 +72,7 @@ function column(pick, group, { changed, remove }) {
     const update = field => value => {
       Object.assign(pick, { ref: null, [field]: value });
       if (field === 'race' || field === 'kind') pick.id = entriesOf(catalog, arts, pick.race, pick.kind)[0]?.id ?? '';
-      if (pick.kind === 'buildings') pick.show = 'wbc2';
+      if (!entriesOf(catalog, arts, pick.race, pick.kind).find(item => item.id === pick.id)?.art) pick.show = 'wbc2';
       changed();
       void draw(id + '-' + field);
     };

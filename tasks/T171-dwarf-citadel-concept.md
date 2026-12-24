@@ -1,7 +1,7 @@
 ---
 id: T171
 title: Three concept options for the Dwarf Citadel, level 1
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T171-dwarf-citadel-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one option (or ask for a mix) in the Hub at /production/art/dwarves/citadel.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -43,7 +43,7 @@ units but never fill the screen.
 
 - [x] Each option in the main Hub, status review, honest verdict.
 - [x] Building about one third of the screen width in every in-game picture.
-- [ ] Owner picks one.
+- [x] Owner picked A, Barro e Ferro (2026-12-23).
 
 ## Implementer report
 

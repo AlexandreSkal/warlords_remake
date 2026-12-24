@@ -4,10 +4,12 @@
   "race": "dwarves",
   "unit": "citadel",
   "name": "Citadel",
+  "kind": "building",
+  "unitId": "bkd0",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -47,7 +49,8 @@
             "reason": "Outline and materials are right and it reads best from above. Fix if chosen: the generator's crackle on clay and iron, the windows are too large, and the dwarves in the game picture came out about a fifth too big, so the building looks smaller than its 14 m."
           }
         }
-      ]
+      ],
+      "title": "Barro e Ferro"
     },
     "concept/option-b": {
       "approved": null,
@@ -91,7 +94,8 @@
             "reason": "Scale against the dwarves matches the guide (about ten dwarves wide, 28 % of the screen width). The blue cloth matches the clothes of the units. The ground in the game picture is darker than in the game."
           }
         }
-      ]
+      ],
+      "title": "Pedreira"
     },
     "concept/option-c": {
       "approved": null,
@@ -135,7 +139,64 @@
             "reason": "Scale matches the guide (about 30 % of the screen width). Two hoops instead of the three asked for. The dark walls stand out least from dark ground, and the smoke would be an effect in the engine."
           }
         }
-      ]
+      ],
+      "title": "Fornalha Antiga"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:08:40.767Z",
+          "author": "claude",
+          "note": "Barro e Ferro, final concept: smooth old clay without the crackle, narrower windows and a dirtier surface; same design as the chosen option",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1907090,
+              "sha256": "47e79fc114720a09aebd721f399ff1ef21604b108b4e738b2941ae22d53e4f68"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2245629,
+              "sha256": "12a153c6c10dbec775e8b8dd09fffd3ac9716e192ccb4496c434e813c414e504"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet and in-game",
+              "scale guide level 1",
+              "WBC2 Citadel 1 (BKD0)",
+              "dwarf-infantry character v005",
+              "option-b v001 in-game (realism only)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/concept-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Dwarves are now as small as in the scale guide: the building is about ten of them wide and 29 % of the screen width. Banners and barrels are loose props, apart from the building in 3D."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ]
+        }
+      ],
+      "title": "Barro e Ferro"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T01:08:40.678Z",
+      "by": "claude",
+      "concept": null
     }
   }
 }

@@ -33,6 +33,9 @@ export default async function render() {
       ] : empty('No check was made in Unreal yet.')),
     el('section', { class: 'panel', 'aria-label': 'Art steps' }, el('h2', {}, 'Art steps'),
       el('ol', {}, report.steps.map(step => el('li', {}, el('strong', {}, step.name + ' (' + step.tool + '): '), step.rule)))),
+    report.building ? el('section', { class: 'panel', 'aria-label': 'Building steps' }, el('h2', {}, 'Building steps'),
+      el('p', {}, report.building.summary),
+      el('ol', {}, report.building.steps.map(step => el('li', {}, el('strong', {}, step.name + ' (' + step.tool + '): '), step.rule)))) : null,
     el('section', { class: 'panel', 'aria-label': 'Limits' }, el('h2', {}, 'Limits per unit'),
       el('ul', {}, [
         'Up to ' + limits.triangles.toLocaleString('en-US') + ' triangles up close',

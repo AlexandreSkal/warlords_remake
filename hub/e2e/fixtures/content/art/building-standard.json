@@ -1,0 +1,17 @@
+{
+  "format": "warlords-building-standard",
+  "version": 1,
+  "summary": "Every building follows these steps, in this order. A building has no skeleton: it goes up in three stages (foundation, half built, finished) and the animation shows the work between them.",
+  "steps": [
+    { "id": "options", "name": "Three options", "tool": "Codex and Hub", "rule": "Three clearly different ideas of the WBC2 building, each with a name. Each one: front, front and back from the game camera (38 degrees), and a picture in the game at the size of the scale guide.", "needs": [{"slot": "concept/option-*", "count": 3}] },
+    { "id": "concept", "name": "Concept", "tool": "Hub", "rule": "The owner picks one, it is refined, and the owner approves it in the Hub as concept/character, with its in-game picture. No 3D before that.", "needs": [{"slot": "concept/character", "approved": true}] },
+    { "id": "views", "name": "Four sides", "tool": "Codex", "rule": "Front, left, back and right of the finished building, straight on, at the same scale, without loose props such as banners and posts.", "needs": [{"slot": "views/body"}] },
+    { "id": "construction", "name": "Construction stages", "tool": "Codex", "rule": "The same building as a foundation (stage 1) and half built with scaffolding (stage 2): a concept and the four sides of each. The finished building is stage 3. Walls stand on the same footprint in all of them.", "needs": [{"slot": "concept/stage-1"}, {"slot": "concept/stage-2"}, {"slot": "views/stage-1"}, {"slot": "views/stage-2"}] },
+    { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "Generate the finished building in high detail. It is only the source of the detail and never goes into the game.", "needs": [{"slot": "model/body"}] },
+    { "id": "light", "name": "Light models", "tool": "Blender", "rule": "A low poly version of the finished building with the detail baked into its texture. Stages 1 and 2 are cut from it, plus one shared scaffolding, so every wall lines up when a stage changes.", "needs": [{"slot": "model/light"}, {"slot": "model/stage-1"}, {"slot": "model/stage-2"}] },
+    { "id": "animation", "name": "Construction animation", "tool": "Blender", "rule": "From empty ground to the finished building through the three stages, seen from the game camera. It follows the build progress, so it can stop at any moment and also run backwards.", "needs": [{"slot": "animation/construction"}] },
+    { "id": "game", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "Import with at least three versions by distance. The owner sees it being built in the game camera, beside the units, and approves model/assembled.", "needs": [{"slot": "model/assembled", "approved": true}] }
+  ],
+  "limits": { "triangles": 15000, "materials": 2, "versions": 3 },
+  "limitsNote": "Proposed (2026-12-23), to confirm with the Dwarf Citadel in Unreal."
+}

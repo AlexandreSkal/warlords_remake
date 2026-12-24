@@ -30,7 +30,7 @@ import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { artRoute } from './art.js';
-import { loadUnitStandard } from './unit-standard.js';
+import { loadStandards } from './unit-standard.js';
 import { aoe2Sections, loadAoe2, loadAoe2Overview, loadAoe2Ui, serveAoe2Asset } from './aoe2.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
@@ -530,8 +530,8 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         return json(response, 200, { races });
       }
       if (pathname === '/api/unit-standard') {
-        const report = await loadUnitStandard(content);
-        return report ? json(response, 200, report) : json(response, 404, { error: 'No unit standard.' });
+        const { unit: report, building } = await loadStandards(content);
+        return report ? json(response, 200, { ...report, building }) : json(response, 404, { error: 'No unit standard.' });
       }
       if (pathname === '/api/navigation') return json(response, 200, await navigationCounts());
       if (pathname === '/api/world/neutrals' || pathname.startsWith('/world-assets/') || pathname.startsWith('/model-assets/neutral/')) return await worldRoute(response, pathname, content, json);

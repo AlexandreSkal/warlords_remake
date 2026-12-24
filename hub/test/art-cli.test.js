@@ -55,3 +55,25 @@ test('the art CLI records where a version came from', async t => {
   assert.deepEqual(art.slots['model/assembled'].versions[0].sources, ['concept/axe@v001', 'concept/shield@v001']);
   assert.deepEqual(art.slots['views/axe'].versions[0].sources, ['concept/axe@v001']);
 });
+
+test('the art CLI names an option and marks art as a building (T173)', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'warlords-art-cli-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const env = { ...process.env, HUB_CONTENT_DIR: join(directory, 'content'), HUB_ART_MEDIA_DIR: join(directory, 'media') };
+  const call = (...args) => run(process.execPath, [cli, ...args], { env });
+  const read = async () => JSON.parse(await readFile(join(directory, 'content/art/dwarves/citadel/art.json'), 'utf8'));
+  const file = join(directory, 'a.png');
+  await writeFile(file, 'png');
+  await call('create', 'dwarves', 'citadel', 'Citadel');
+  await call('add', 'dwarves', 'citadel', 'concept', 'option-a', file, '--title', 'Clay');
+  assert.equal((await read()).slots['concept/option-a'].title, 'Clay');
+  assert.match((await call('title', 'dwarves', 'citadel', 'concept', 'option-a', 'Barro e Ferro')).stdout, /concept\/option-a: Barro e Ferro/);
+  assert.equal((await read()).slots['concept/option-a'].title, 'Barro e Ferro');
+  await assert.rejects(call('title', 'dwarves', 'citadel', 'concept', 'option-b', 'Pedreira'), /Slot not found/);
+  await assert.rejects(call('title', 'dwarves', 'citadel', 'concept', 'option-a', 'x'.repeat(61)), /Invalid title/);
+  await call('set', 'dwarves', 'citadel', '--kind', 'building', '--unit-id', 'bkd0');
+  assert.equal((await read()).kind, 'building');
+  assert.equal((await read()).unitId, 'bkd0');
+  await assert.rejects(call('set', 'dwarves', 'citadel', '--kind', 'ship'), /Unknown kind/);
+  assert.match((await call('validate')).stdout, /no problems/);
+});

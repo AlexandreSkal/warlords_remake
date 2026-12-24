@@ -2,7 +2,7 @@
 // needs are in content/art/unit-standard.json; who marked a step done is in the
 // `steps` of the unit's art.json. A step counts only when the ones before it
 // count, and the steps after the concept are about one approved concept.
-import { loadUnitStandard } from './unit-standard.js';
+import { loadStandards } from './unit-standard.js';
 
 const conceptKey = 'concept/character';
 const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
@@ -65,8 +65,11 @@ export function stepProgress(standard, art) {
   };
 }
 
+// Buildings have their own steps (T173): no T-pose, gear or rig.
+export const standardFor = (standards, art) => standards[art.kind ?? 'unit'] ?? null;
+
 // Null when the content has no standard.
 export async function artSteps(content, art) {
-  const standard = await loadUnitStandard(content);
+  const standard = standardFor(await loadStandards(content), art);
   return standard && stepProgress(standard, art);
 }
