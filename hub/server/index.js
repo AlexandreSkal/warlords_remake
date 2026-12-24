@@ -585,6 +585,13 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         }
         return await serve(response, file, 'image/png');
       }
+      const sheet = /^\/reference-assets\/sheets\/([a-z0-9-]+\/[a-z0-9-]+\.png)$/.exec(pathname);
+      if (sheet) {
+        const sheetRoot = await realpath(join(reference, 'reference-sheets'));
+        const file = await realpath(join(sheetRoot, sheet[1]));
+        if (!file.startsWith(sheetRoot + sep)) return json(response, 404, { error: 'Reference sheet not found' });
+        return await serve(response, file, 'image/png');
+      }
       if (pathname.startsWith('/reference-assets/icons/')) {
         const relative = decodeURIComponent(pathname.slice('/reference-assets/'.length));
         if (!/^icons\/[a-z]+\/[A-Za-z0-9_-]+\.png$/.test(relative)) return json(response, 404, { error: 'Icon not found' });

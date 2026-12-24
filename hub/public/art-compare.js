@@ -1,0 +1,109 @@
+// What Art compare can put side by side (T167). No DOM here.
+
+export const maxItems = 4;
+export const shows = [['wbc2', 'WBC2 reference'], ['model', '3D model'], ['concept', 'Concept'], ['views', 'Views'],
+  ['in-game', 'In game'], ['animation', 'Animation']];
+export const kinds = [['units', 'Units'], ['buildings', 'Buildings']];
+
+const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+
+// The catalog unit (WBC2 reference) that matches this art, or null.
+export function catalogUnit(catalog, art) {
+  const race = catalog?.races?.find(entry => entry.id === art.race);
+  return race?.units.find(entry => entry.id === art.unitId) ?? race?.units.find(entry => entry.id === art.unit)
+    ?? race?.units.find(entry => clean(entry.name) === clean(art.name)) ?? null;
+}
+
+export function racesOf(catalog, arts) {
+  const races = new Map((catalog?.races ?? []).map(({ id, name }) => [id, name]));
+  for (const { race } of arts) if (!races.has(race)) races.set(race, race);
+  return [...races].map(([id, name]) => ({ id, name }));
+}
+
+// Every unit or building of a race. `art` is its entry in our art, or null.
+export function entriesOf(catalog, arts, race, kind) {
+  const records = catalog?.races?.find(entry => entry.id === race)?.[kind] ?? [];
+  if (kind !== 'units') return records.map(record => ({ ...record, art: null }));
+  const ours = arts.filter(entry => entry.race === race);
+  const matches = new Map(ours.map(entry => [catalogUnit(catalog, entry), entry]));
+  return [
+    ...records.map(record => {
+      const own = matches.get(record) ?? null;
+      return { ...record, id: own?.unit ?? record.id, art: own };
+    }),
+    ...ours.filter(entry => !catalogUnit(catalog, entry)).map(entry => ({ id: entry.unit, name: entry.name, art: entry })),
+  ];
+}
+
+const isInGame = file => /^in-game\b/.test(file.name);
+const wanted = {
+  model: (stage, file) => file.kind === 'model',
+  concept: (stage, file) => stage === 'concept' && file.kind === 'image' && !isInGame(file),
+  views: (stage, file) => stage === 'views' && file.kind === 'image',
+  'in-game': (stage, file) => isInGame(file) && ['image', 'video'].includes(file.kind),
+  animation: (stage, file) => stage === 'animation' && file.kind === 'video',
+};
+
+// The whole unit comes first, then the body, then the parts.
+function rank(key, show) {
+  if (show === 'in-game' ? key === 'model/assembled' : ['model/assembled', 'model/light', 'concept/character'].includes(key)) return 0;
+  if (key === 'concept/character') return 1;
+  if (key.startsWith('concept/option-')) return 2;
+  return key.endsWith('/body') ? 3 : 4;
+}
+
+const failed = version => version.verdict?.result === 'hard_fail';
+
+function wbc2Choices(entry) {
+  const pictures = entry.portrait || entry.sheet
+    ? [['portrait', 'Portrait', entry.portrait], ['sheet', 'Sheet with the game sprites', entry.sheet]] : [['icon', 'Portrait', entry.icon]];
+  return pictures.filter(([, , path]) => path)
+    .map(([ref, label, path]) => ({ ref, label, type: 'image', group: '', url: '/reference-assets/' + path }));
+}
+
+// { choices, lead }: every file of a unit that fits `show`, and the one to open
+// on. `art` is the unit manifest. As on the cards, the newest version that did
+// not fail its own check leads, except that an approved concept comes first.
+export function choicesFor(entry, art, show) {
+  if (show === 'wbc2') {
+    const choices = wbc2Choices(entry);
+    return { choices, lead: choices[0] ?? null };
+  }
+  const slots = Object.entries(art?.slots ?? {}).map(([key, slot]) => {
+    const [stage, group] = key.split('/');
+    const versions = slot.versions.map(version => ({ version, files: version.files.filter(file => wanted[show](stage, file)) }))
+      .filter(({ files }) => files.length).reverse();
+    const lead = (show === 'concept' && versions.find(({ version }) => version.id === slot.approved))
+      || versions.find(({ version }) => !failed(version)) || versions[0];
+    const choices = versions.flatMap(({ version, files }) => files.map(file => ({
+      ref: [key, version.id, file.name].join('/'), key, version, file, group, type: file.kind,
+      label: [version.id, version.id === slot.approved ? 'Approved' : failed(version) ? 'Failed its own check' : '',
+        files.length > 1 ? file.name.replace(/\.[^.]+$/, '') : ''].filter(Boolean).join(' · '),
+    })));
+    return { key, choices, lead: choices.find(choice => choice.version === lead?.version) };
+  }).filter(slot => slot.lead);
+  slots.sort((a, b) => rank(a.key, show) - rank(b.key, show)
+    || b.lead.version.created.localeCompare(a.lead.version.created) || a.key.localeCompare(b.key));
+  return { choices: slots.flatMap(slot => slot.choices), lead: slots[0]?.lead ?? null };
+}
+
+// The address of a comparison: race/kind/id/show, then the picked file. Without
+// a picked file the item always shows the current lead.
+export function comparisonUrl(picks) {
+  const items = picks.map(({ race, kind, id, show, ref }) => 'item='
+    + [race, kind, id, show, ...(ref ? ref.split('/') : [])].map(encodeURIComponent).join('/'));
+  return '/production/art/compare' + (items.length ? '?' + items.join('&') : '');
+}
+
+export function picksFrom(search) {
+  return new URLSearchParams(search).getAll('item').map(item => {
+    const [race, kind, id, show, ...ref] = item.split('/');
+    return { race, kind, id, show, ref: ref.join('/') || null };
+  }).filter(({ race, kind, id, show }) => race && id && kinds.some(([value]) => value === kind) && shows.some(([value]) => value === show))
+    .slice(0, maxItems);
+}
+
+export function nextPick(picks) {
+  const last = picks.at(-1);
+  return { ...last, show: last.show === 'wbc2' ? 'model' : last.show, ref: null };
+}

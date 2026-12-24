@@ -4,10 +4,12 @@ import { api } from '../api.js';
 import { raceStyleLink } from '../components/race-style.js';
 import { standardWarning } from '../components/unit-standard.js';
 import {
-  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, loadArt, loadSteps, markStep, mediaUrl, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
+import { comparisonUrl } from '../art-compare.js';
+import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
 const shown = new Map(); // card key -> id of the version picked in its dropdown
@@ -232,72 +234,102 @@ function addSlotForm(stage, label) {
   return form;
 }
 
+// What the owner can compare on a card. Each choice shows one thing on both sides (T167).
+const pictureNames = { concept: 'Concept', views: 'Views', animation: 'Video' };
+function pictureFile(entry) {
+  const file = primaryFile(entry.version, entry.key.split('/')[0]);
+  return ['image', 'video'].includes(file?.kind) && file !== inGameFile(entry.version) ? file : null;
+}
+const comparable = {
+  model: { name: () => '3D model', file: entry => modelFiles(entry.version)[0] },
+  picture: { name: stage => pictureNames[stage] ?? 'Picture', file: pictureFile },
+  game: { name: () => 'In game', file: entry => inGameFile(entry.version) },
+};
+
+function comparedMedia(entry, what) {
+  const url = file => mediaUrl(art, entry.key, entry.version.id, file.name);
+  const file = comparable[what].file(entry);
+  const stage = entry.key.split('/')[0];
+  if (!file) return { text: 'No ' + comparable[what].name(stage) + ' in ' + entry.title + '.' };
+  const views = what === 'picture' && stage === 'views' ? entry.version.files.filter(other => other.kind === 'image') : [];
+  return views.length > 1 ? { type: 'gallery', urls: views.map(view => [view.name.replace(/\.[^.]+$/, ''), url(view)]) }
+    : { type: file.kind, url: url(file) };
+}
+
 // Compare two versions of a card (any tier), or a version with the WBC2 original portrait.
 function compare(card, current, withOriginal = false) {
-  const original = wbc2 && { id: 'WBC2', title: 'WBC2', original: true, version: { files: [{ name: 'wbc2', kind: 'image' }] } };
+  const original = wbc2 && { id: 'WBC2', title: 'WBC2', original: true };
   const choices = [...(original ? [original] : []), ...card.entries];
   // Against the approved version of the same tier, else the one before it, else anything there is.
   const others = card.entries.filter(entry => entry !== current);
   const siblings = others.filter(entry => entry.key === current.key);
-  let left = (withOriginal ? original : siblings.find(isApproved) ?? siblings[0] ?? original ?? others[0]).id;
-  let right = current.id;
-  let mode = 'side';
-  const dialog = el('dialog', { class: 'art-compare', 'aria-label': 'Compare ' + card.key });
-  const picker = (label, value, change) => {
-    const id = 'compare-' + label.toLowerCase();
-    const select = el('select', { id }, choices.map(choice => el('option', { value: choice.id }, choice.original ? 'WBC2 original' : choice.title)));
+  const picked = [(withOriginal ? original : siblings.find(isApproved) ?? siblings[0] ?? original ?? others[0]).id, current.id];
+  const stage = card.key.split('/')[0];
+  const kinds = Object.keys(comparable).filter(kind => card.entries.some(entry => comparable[kind].file(entry)));
+  // A model card compares the 3D, the others their picture.
+  let what = stage === 'model' && comparable.model.file(current) ? 'model' : kinds.includes('picture') ? 'picture' : kinds[0] ?? 'picture';
+  let wiping = false;
+  const group = modelGroup();
+  const body = el('div', { class: 'art-screen-body' });
+  const videoTools = el('span', { class: 'actions', hidden: '' });
+  const wipe = button('Wipe', () => { wiping = true; draw(); }, { class: 'quiet' });
+  const side = index => choices.find(choice => choice.id === picked[index]);
+  const sideName = index => ['Left ', 'Right '][index] + side(index).title;
+  const media = index => (side(index).original ? { type: 'image', url: wbc2.large } : comparedMedia(side(index), what));
+
+  function pane(index) {
+    const entry = side(index);
+    return el('figure', { class: 'art-screen-item' }, mediaPane(media(index), sideName(index), group),
+      el('figcaption', {}, entry.original ? 'WBC2 original · ' + wbc2.name + ' (' + wbc2.code + ')'
+        : [entryLabel(entry), versionSummary(entry.version)]));
+  }
+  function wipePane() {
+    const [left, right] = [0, 1].map(index => el('img', { src: media(index).url, alt: sideName(index) }));
+    right.className = 'wipe-top';
+    const slider = el('input', { type: 'range', min: '0', max: '100', value: '50', 'aria-label': 'Wipe position' });
+    const apply = () => { right.style.clipPath = 'inset(0 0 0 ' + slider.value + '%)'; };
+    slider.addEventListener('input', apply);
+    apply();
+    return el('div', { class: 'art-screen-item' }, el('div', { class: 'wipe' }, left, right), slider);
+  }
+  function drawVideoTools() {
+    const videos = [...body.querySelectorAll('video')];
+    videoTools.hidden = videos.length < 2;
+    const fps = [0, 1].map(side).find(entry => !entry.original)?.version.tool?.fps ?? 24;
+    const steps = videos.map(video => frameButtons(video, fps));
+    videoTools.replaceChildren(
+      button('Play both', () => videos.forEach(video => { video.currentTime = 0; void video.play(); })),
+      button('Pause both', () => videos.forEach(video => video.pause()), { class: 'quiet' }),
+      button('Previous frame', () => steps.forEach(([previous]) => previous.click()), { class: 'quiet' }),
+      button('Next frame', () => steps.forEach(([, next]) => next.click()), { class: 'quiet' }));
+  }
+  // `changed` is the side that changed; without it both are drawn. The other
+  // side stays, so its model does not load again.
+  function draw(changed) {
+    const images = [0, 1].every(index => media(index).type === 'image');
+    const wasWiping = Boolean(body.querySelector('.wipe'));
+    wipe.disabled = !images;
+    if (wiping && images) body.replaceChildren(wipePane());
+    else if (changed === undefined || wasWiping) body.replaceChildren(pane(0), pane(1));
+    else body.children[changed].replaceWith(pane(changed));
+    group.refresh();
+    drawVideoTools();
+  }
+  const picker = (label, id, options, value, change) => {
+    const select = el('select', { id }, options.map(([key, text]) => el('option', { value: key }, text)));
     select.value = value;
     select.addEventListener('change', () => change(select.value));
-    return el('span', { class: 'edit-field' }, el('label', { for: id }, label), select);
+    return el('span', { class: 'art-picker' }, el('label', { for: id }, label), select);
   };
-  const body = el('div', { class: 'compare-body' });
-  const draw = () => {
-    const sides = [left, right].map(id => choices.find(choice => choice.id === id));
-    const stage = card.key.split('/')[0];
-    const files = sides.map(side => primaryFile(side.version, stage));
-    const urls = sides.map((side, index) => files[index]
-      && (side.original ? wbc2.url : mediaUrl(art, side.key, side.version.id, files[index].name)));
-    const names = ['Left ' + sides[0].title, 'Right ' + sides[1].title];
-    const kind = files[0]?.kind === files[1]?.kind ? files[0]?.kind : 'mixed';
-    if (kind === 'image' && mode === 'wipe') {
-      const top = el('img', { src: urls[1], alt: names[1], class: 'wipe-top' });
-      const slider = el('input', { type: 'range', min: '0', max: '100', value: '50', 'aria-label': 'Wipe position' });
-      const apply = () => { top.style.clipPath = 'inset(0 0 0 ' + slider.value + '%)'; };
-      slider.addEventListener('input', apply);
-      apply();
-      body.replaceChildren(el('div', { class: 'wipe' }, el('img', { src: urls[0], alt: names[0] }), top), slider);
-    } else if (kind === 'video') {
-      const videos = urls.map((url, index) => el('video', { src: url, muted: '', loop: '', playsinline: '', preload: 'auto', 'aria-label': names[index] }));
-      videos.forEach(video => { video.muted = true; });
-      const fps = sides.find(side => !side.original)?.version.tool?.fps ?? 24;
-      const steps = videos.map(video => frameButtons(video, fps));
-      body.replaceChildren(el('div', { class: 'compare-pair' }, videos.map((video, index) =>
-        el('figure', {}, video, el('figcaption', {}, names[index])))),
-      el('div', { class: 'actions' },
-        button('Play both', () => videos.forEach(video => { video.currentTime = 0; void video.play(); })),
-        button('Pause both', () => videos.forEach(video => video.pause()), { class: 'quiet' }),
-        button('Previous frame', () => steps.forEach(([previous]) => previous.click()), { class: 'quiet' }),
-        button('Next frame', () => steps.forEach(([, next]) => next.click()), { class: 'quiet' })));
-    } else {
-      body.replaceChildren(el('div', { class: 'compare-pair' }, sides.map((side, index) => side.original
-        ? el('figure', {}, el('img', { src: wbc2.url, alt: names[index], class: 'art-original' }),
-          el('figcaption', {}, 'WBC2 original · ' + wbc2.name + ' (' + wbc2.code + ')'))
-        : el('figure', {}, versionMedia(art, side.key, side.version, names[index]), el('figcaption', {}, entryLabel(side)), versionSummary(side.version)))));
-    }
-  };
-  dialog.append(
-    el('div', { class: 'section-heading' }, el('h2', {}, 'Compare ' + card.key),
-      button('Close', () => dialog.close(), { class: 'quiet' })),
-    el('div', { class: 'actions' },
-      picker('Left', left, value => { left = value; draw(); }),
-      picker('Right', right, value => { right = value; draw(); }),
-      button('Side by side', () => { mode = 'side'; draw(); }, { class: 'quiet' }),
-      button('Wipe', () => { mode = 'wipe'; draw(); }, { class: 'quiet' })),
-    body);
-  dialog.addEventListener('close', () => dialog.remove());
-  document.body.append(dialog);
+  const sidePicker = (label, index) => picker(label, 'compare-' + label.toLowerCase(),
+    choices.map(choice => [choice.id, choice.original ? 'WBC2 original' : choice.title]), picked[index],
+    value => { picked[index] = value; draw(index); });
+  openScreen('Compare ' + card.key, { body, group, tools: [
+    kinds.length > 1 ? picker('What to compare', 'compare-what', kinds.map(kind => [kind, comparable[kind].name(stage)]), what,
+      value => { what = value; draw(); }) : null,
+    sidePicker('Left', 0), sidePicker('Right', 1),
+    button('Side by side', () => { wiping = false; draw(); }, { class: 'quiet' }), wipe, videoTools].filter(Boolean) });
   draw();
-  dialog.showModal();
 }
 
 // One column of the summary: the lead version of a card, its pictures and the way to the card.
@@ -424,13 +456,16 @@ export default async function render({ race, unit }) {
   heading(art.name + ' · Art');
   const catalog = await api('/api/catalog').catch(() => null);
   const entry = catalogUnit(catalog, art);
-  wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon, code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
+  wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon,
+    large: '/reference-assets/' + (entry.portrait ?? entry.icon), code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
   steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
-    link('Genealogy of this unit', treeUrl(art)), ' ', raceStyleLink(art.race), ' ',
+    link('Genealogy of this unit', treeUrl(art)), ' ',
+    link('Compare with other units', comparisonUrl([...(wbc2 ? ['wbc2'] : []), 'model'].map(show =>
+      ({ race: art.race, kind: 'units', id: art.unit, show })))), ' ', raceStyleLink(art.race), ' ',
     entry ? link('Unit page', '/races/' + art.race + '/units/' + entry.id) : null, ' ',
     button('Delete this unit art', () => {
       if (!window.confirm('Delete all art of ' + art.name + '? The files go to the trash folder.')) return;

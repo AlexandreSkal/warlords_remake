@@ -73,8 +73,7 @@ test('the version dropdown changes the card, by keyboard too, and leaves the oth
   await openSections(page);
   const slot = page.getByRole('article', { name: 'views/body' });
   const model = page.getByRole('article', { name: 'model/body' });
-  await model.getByRole('button', { name: 'Open 3D view' }).click();
-  await expect(model.getByLabel('Interactive 3D model')).toBeVisible();
+  await model.getByText('Upload or delete').click();
   const picker = slot.getByLabel('Version', { exact: true });
   await expect(picker).toHaveValue('v002');
   await expect(picker.locator('option')).toHaveText(['v002 · Latest', 'v001 · Approved']);
@@ -84,7 +83,7 @@ test('the version dropdown changes the card, by keyboard too, and leaves the oth
   await expect(slot.getByRole('img', { name: 'body v002' })).toHaveCount(0);
   await expect(slot.getByRole('button', { name: /^Approve/ })).toHaveCount(0);
   await expect(slot.getByLabel('Version', { exact: true })).toBeFocused();
-  await expect(model.getByLabel('Interactive 3D model')).toBeVisible();
+  await expect(model.getByRole('button', { name: 'Delete slot' })).toBeVisible();
   // One version leaves nothing to pick.
   await expect(model.getByLabel('Version', { exact: true })).toHaveCount(0);
   await expect(model.getByText('v001 · Approved')).toBeVisible();
@@ -338,8 +337,10 @@ test('a model version with a preview image still opens its 3D model', async ({ p
   const slot = page.getByRole('article', { name: 'model/body' });
   await expect(slot.getByRole('img', { name: 'body v001' })).toHaveAttribute('src', '/art-media/rangers/scout/model/body/v001/sheet.png');
   await slot.getByRole('button', { name: 'Open 3D view' }).click();
-  await expect(slot.getByLabel('Interactive 3D model')).toBeVisible();
-  await expect(slot.getByRole('alert')).toHaveCount(0);
+  const view = page.getByRole('dialog', { name: '3D view of body v001' });
+  await expect(view.getByLabel('Interactive 3D model')).toBeVisible();
+  await expect(view.getByRole('alert')).toHaveCount(0);
+  await view.getByRole('button', { name: 'Close' }).click();
   await slot.getByRole('button', { name: 'Details' }).click();
   await expect(page.getByRole('dialog').getByRole('link', { name: 'body.glb' })).toHaveAttribute('href', '/art-media/rangers/scout/model/body/v001/body.glb');
 });
@@ -381,12 +382,16 @@ test('the full unit shows the assembled model and compares it with the WBC2 orig
   await expect(assembled.getByRole('img')).toHaveAttribute('src', '/art-media/rangers/moss-sentinel/model/assembled-t2/v001/tier2.png');
   await assembled.getByLabel('Version', { exact: true }).selectOption('v001');
   await full.getByRole('button', { name: 'Open 3D view' }).click();
-  await expect(full.getByLabel('Interactive 3D model')).toBeVisible();
+  const view = page.getByRole('dialog', { name: '3D view of 3D v001' });
+  await expect(view.getByLabel('Interactive 3D model')).toBeVisible();
+  await view.getByRole('button', { name: 'Close' }).click();
   await full.getByRole('button', { name: 'Compare with WBC2' }).click();
   const dialog = page.getByRole('dialog', { name: 'Compare model/assembled' });
   await expect(dialog.getByLabel('Left')).toHaveValue('WBC2');
-  await expect(dialog.getByRole('img', { name: 'Left WBC2' })).toHaveAttribute('src', '/reference-assets/icons/units/sentinel.png');
+  await expect(dialog.getByRole('img', { name: 'Left WBC2' })).toHaveAttribute('src', '/reference-assets/sheets/rangers/moss-sentinel-portrait.png');
   await expect(dialog.getByText('WBC2 original · Moss Sentinel (URES)')).toBeVisible();
+  await expect(dialog.getByLabel('Interactive 3D model')).toBeVisible();
+  await dialog.getByLabel('What to compare').selectOption({ label: 'Picture' });
   await dialog.getByRole('button', { name: 'Wipe' }).click();
   await expect(dialog.getByRole('img', { name: 'Right v001' })).toBeVisible();
   await dialog.getByRole('button', { name: 'Close' }).click();

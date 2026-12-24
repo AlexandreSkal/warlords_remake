@@ -1,7 +1,7 @@
 ---
 id: T167
 title: Art compare, full-screen 3D view and one Art group in the menu
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T167-art-compare
@@ -36,9 +36,22 @@ and see 3D models large instead of in a small box inside the card.
 
 ## Acceptance checks
 
-- [ ] Tests that failed before the change and pass after it.
-- [ ] Checked in a browser with the real Dwarf Runner and Dwarf Infantry models.
+- [x] Tests that failed before the change and pass after it.
+- [x] Checked in a browser with the real Dwarf Runner and Dwarf Infantry models.
 
 ## Implementer report
 
+- New: `public/art-compare.js` (choices and address, no DOM),
+  `public/components/art-screen.js` (dialog, panes, models),
+  `public/pages/art-compare.js`. Changed: `viewer.js` (fits the model to the
+  view, shares its camera, frees its context), `art-data.js`, `art-unit.js`,
+  menu, routes, catalog and server (reference sheets).
+- `test/art-compare.test.js` and `e2e/art-compare.spec.js` failed before the
+  code and pass after it.
+- Checked with the real Dwarf Runner, Dwarf Infantry and Skeleton at 1920 x 1000
+  and on a 390 px screen. Opening and closing a 3D view 20 times gave no
+  WebGL context warning.
+
 ## Review
+
+Claude reviewed its own work with the `critic-ui` list. No independent reviewer ran.

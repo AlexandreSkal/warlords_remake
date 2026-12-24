@@ -39,7 +39,7 @@ export async function initNavigation(pathname) {
     .sort((a, b) => b.pathname.length - a.pathname.length)[0];
   current?.setAttribute('aria-current', 'page');
   const key = 'hub.openBranches';
-  let open = new Set(['Game', 'Studio']);
+  let open = new Set(['Game', 'Studio', 'Art']);
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (Array.isArray(saved)) open = new Set(saved);
