@@ -550,3 +550,13 @@ main:has(.map-wrap) h1 { font-size: 1.8rem; }
 /* Voice lines of a unit (T267). */
 .art-voice figure { margin: 0 0 .5rem; }
 .art-voice audio { display: block; width: 100%; }
+
+/* Special effects (T280). */
+.effect { margin-block: 1rem; }
+.effect h3 { margin: 0; }
+.effect-questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 1rem; }
+.effect-clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.effect-clips figure { margin: 0; }
+.effect-clips video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--backdrop); }
+.effect-games dt { font-weight: bold; }
+.effect-games dd { margin: 0 0 .5rem; overflow-wrap: anywhere; }

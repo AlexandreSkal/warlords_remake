@@ -241,6 +241,14 @@ what WBC2 does, what Warlords does and how far Unreal is. The files are read on 
   `server/schema/mechanics-map.js`, the layout in `public/mechanics-map.js` (no DOM), and
   `public/components/canvas.js` is the drag and zoom, shared with the Genealogy.
 
+## Effects
+
+`/game/effects`, **Effects** in the menu (T280), shows the special effects of the game: what
+to decide, our films and what the reference games do. All of it is
+`../content/effects/library.json`, read on each load. A clip `blood` is `blood.mp4` in
+`effects/` of the media folder and `blood.jpg` in `../content/effects/stills/`, both served
+at `/effects-media/`. Comments point at `effects.<id>` or `questions.<id>` of that file.
+
 ## Art pipeline
 
 `/production/unit-standard`, **Art flow** in the menu (T153, T155), shows the

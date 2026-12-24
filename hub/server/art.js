@@ -633,6 +633,11 @@ async function serveMedia(request, response, pathname, searchParams, { content, 
     if (['ENOENT', 'ENOTDIR'].includes(error.code) || error.status === 400) return notFound();
     throw error;
   }
+  await sendFile(request, response, file, name, searchParams);
+}
+
+// Sends one media file, in parts when asked: phones play a film only that way.
+export async function sendFile(request, response, file, name, searchParams) {
   // ?w=480 or ?w=light asks for a light copy (T174). ?v= carries the file's hash,
   // so the browser may keep that answer for good.
   const variant = searchParams?.get('w');
