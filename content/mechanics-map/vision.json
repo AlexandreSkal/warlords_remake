@@ -1,0 +1,241 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "vision",
+  "name": "Vision",
+  "summary": "What a side sees: sight distance, fog, height, scouts and hidden units.",
+  "mechanics": [
+    {
+      "id": "sight-distance",
+      "name": "Sight distance of units",
+      "group": "Sight",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "A unit sees a full circle. Its View number gives the radius in cells: 0 or 1 gives 4, 2 to 4 gives 7 (Short), 5 to 8 gives 10 (Average), 9 to 12 gives 13 (Long), 13 to 15 gives 16 (Very Long), 16 to 18 gives 19 (Extreme). Dwarf Infantry, Berserker and Smith see 7; the Dwarf Runner sees 13.",
+        "source": "0x4060c0; .arm field 0x26, which separates all manual classes of 119 units",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The prototype uses 8, 9, 10, 12, 14 and 16 cells for the same six classes.",
+        "decided": "T073 prototype"
+      },
+      "question": {
+        "text": "WBC2 spreads sight much wider (4 to 19 cells) than the prototype (8 to 16). Which one do we use?",
+        "recommendation": "WBC2's 4, 7, 10, 13, 16 and 19. The gaps make scouts worth training, and short-sighted Dwarf infantry needs them. Check the feel on our larger cells."
+      },
+      "values": "mechanics/sight",
+      "links": [
+        "vision/building-sight",
+        "vision/scouts",
+        "vision/fog"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "building-sight",
+      "name": "Sight distance of buildings",
+      "group": "Sight",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "Buildings use the same table. Level 1 keeps, mines, temples and short walls see 10 cells; most buildings and keeps of level 2 and 3 see 13; towers and level 4 keeps 16; level 5 keeps and scouting towers 19; the Tome and the Orb of Wonder 7.",
+        "source": ".bui field 0x2c read by 0x4060c0; inferred from sensible values on all buildings",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The prototype gives every building 12 cells.",
+        "decided": "T073 prototype"
+      },
+      "question": {
+        "text": "Should sight differ by building and grow with the Citadel, as in WBC2, instead of 12 for all?",
+        "recommendation": "Yes: 10 for mines and the level 1 Citadel, 13 for most, 16 for towers and level 4, 19 for level 5."
+      },
+      "values": "mechanics/sight",
+      "links": [
+        "vision/sight-distance"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "fog",
+      "name": "Fog of war and hidden map",
+      "group": "Fog",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The map has two layers. Land never seen is black (Map Hidden). Land seen before stays drawn but dark, and units and new buildings there do not show until seen again. Two game options change this: Map Exposed or Hidden, and No Fog, Fog of War or Line of Sight. Hidden with Fog of War is the usual game.",
+        "source": "manual p. 10; 0x539cd0, 0x539e30; option value order inferred",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "vision/sight-distance",
+        "vision/cliff-sight",
+        "vision/shared-sight"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "Update sight a few times a second, not every frame."
+      }
+    },
+    {
+      "id": "shared-sight",
+      "name": "Shared sight",
+      "group": "Fog",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "What an ally's units and buildings see, you see too.",
+        "source": "alliance check in 0x539cd0 and 0x539e30",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "vision/fog"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "cliff-sight",
+      "name": "Height and sight",
+      "group": "Fog",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "In the usual Fog of War game height does not block sight. With the Line of Sight option it does: the eye is the ground plus 2 levels (6 more for fliers and buildings, 7 at most), and any ground or object above the straight line hides what is behind it.",
+        "source": "0x47fb50, 0x47fe80, 0x47fef0",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "Who stands below a cliff does not see its top. Fliers and allies on top reveal it. Slopes do not block sight.",
+        "decided": "T248, 10"
+      },
+      "links": [
+        "terrain/cliffs",
+        "terrain/height-levels",
+        "vision/fog"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "scouts",
+      "name": "Scouts",
+      "group": "Scouting",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Some units see far for their cost: the Dwarf Runner 13 cells, Giant Bat, Griffon and Dragon 16, Eagle, Lightning Hawk and Druid 19. A scout is simply a fast unit with a long view; no special rule was found.",
+        "source": ".arm field 0x26",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "vision/sight-distance",
+        "vision/eye-of-oros"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "The Dwarf Runner is the only cheap scout of the first match."
+      }
+    },
+    {
+      "id": "sight-upgrades",
+      "name": "Sight upgrades",
+      "group": "Scouting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Eagle Eye I, II and III add 2, 3 and 4 in all to the View number of every unit and building of the side (Barbarians, Minotaurs, Orcs, Wood Elves, Fey). Daemonic Sight I and II add 2 and 4. Farseeing, after Eagle Eye III, lifts all fog and shows the whole map (Minotaurs, Wood Elves, Fey). Dwarves have none.",
+        "source": "0x431700; Building.cfg; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "vision/sight-distance",
+        "vision/fog"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "eye-of-oros",
+      "name": "Eye of Oros",
+      "group": "Scouting",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A Summoning spell for 12 mana that makes 1, 2 or 3 flying eyes by mastery. They see 16 cells and last 60, 90 or 120 seconds.",
+        "source": "manual, Summoning spells; .arm field 0x26",
+        "certainty": "manual"
+      },
+      "links": [
+        "vision/scouts",
+        "neutral/summoned-buildings"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "invisibility",
+      "name": "Invisible units",
+      "group": "Hidden units",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The Invisibility spell (Illusion, 30 mana) hides the caster for 1, 2 or 3 minutes by mastery, until attacked or until it attacks, converts or casts. A Dark Elf unit that converts buildings can cast it too. No unit, building or spell that reveals the invisible was found; how the enemy's screen treats them is unknown.",
+        "source": "manual, Illusion spells and Dark Elves; Help.cfg; duration in 0x56dd60",
+        "certainty": "manual"
+      },
+      "links": [
+        "terrain/woods-ambush",
+        "vision/fog"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "minimap",
+      "name": "Minimap",
+      "group": "Fog",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The minimap shows the known land roughly, buildings as squares in the side's colour, quest buildings as white squares and mines as two triangles.",
+        "source": "manual",
+        "certainty": "manual"
+      },
+      "links": [
+        "vision/fog"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

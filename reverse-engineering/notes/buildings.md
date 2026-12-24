@@ -38,7 +38,10 @@ Code prefixes: `A` unit, `B` building, `P` improvement (researched upgrade).
 | 0x3c | missile range | medium (12 on towers) |
 | 0x3e / 0x3f | footprint width / height in tiles | medium (walls 2x2, towers 3x3) |
 
-Unknown: 0x28, 0x2c, the rest of the record (kept in `raw`). Confirming
+0x2c is the View number (T250; read by `0x4060c0`, keeps rise 10, 13, 13, 16, 19
+cells by level).
+
+Unknown: 0x28, the rest of the record (kept in `raw`). Confirming
 the medium-confidence fields in code is a next step.
 
 ## Upgrade levels in the Hub
