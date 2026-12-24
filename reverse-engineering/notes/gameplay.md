@@ -178,3 +178,53 @@ play). The rules in plain words are in `content/mechanics-map/economy.json` and
   whether the planner prevents it was not checked.
 - Not found: what the +10 army limit of mode `DAT_006d32fe == 3` is for
   (probably the tutorial), and how often per second victory is checked.
+
+## Terrain and slopes (from the executable, T250)
+
+- A `.ter` cell is 4 bytes: height 0-7 (`0x488bd0`), ground type (`0x4889b0`),
+  blocked mark (0 = blocked, `0x488ac0`), one more byte not read here. Types
+  inferred from the tile sets: 0 grass, 1 dirt, 2 sand, 3 water, 4 cliff,
+  6 marsh, 7 oasis, 8 snow.
+- Path cost is 1 a step on any ground (`0x42b9e0`); no ground type slows a unit.
+- Slope (`0x52c340`): a step up is Speed -8, or -2 for units with race flag 2
+  (Dwarves, Dark Dwarves); a step down +8; clamped 0..30. Fliers are exempt.
+  Time per step by Speed at `0x6211b8`: 0 = 1200, 4 = 600, 10 = 430, 20 = 290,
+  30 = 235 (ms per cell is inferred).
+- Building sites (`0x430800`): footprint plus margin at one height, no water,
+  marsh, oasis, blocked cell, unit, building or feature.
+- Random maps (`0x574760`): per side four level 3 mines (`0x414de0`) and up to
+  three race towers (`0x414530`); 0-4 temples (`0x414ba0`); quest buildings
+  (`0x414cd0`); animals; treasure 1d2-1, 1d3-1, 1d5-1 or 1d7-1 by map size, 75%
+  carts of 101-400, 25% chests of 1-2 items.
+- Dice are `0x453ff0(count, sides, bonus)`.
+
+## Sight and fog (from the executable, T250)
+
+- `0x4060c0` turns View (units `.arm` 0x26, buildings `.bui` 0x2c) into cells:
+  0-1 = 4, 2-4 = 7, 5-8 = 10, 9-12 = 13, 13-15 = 16, 16-18 = 19. Always a full
+  circle: the arc is overwritten, so the manual's "facing direction" is wrong.
+- Allies share sight (`0x539cd0`, `0x539e30`). `0x431700` adds the sight upgrades
+  to the View number.
+- Line of Sight option (`0x47fb50`, `0x47fe80`, `0x47fef0`): eye at ground +2, +6
+  more for fliers and buildings, 7 at most. Without it, height never blocks.
+- Not found: anything that detects invisible units.
+
+## Weather that changes by itself (from the executable, T250)
+
+`0x4964d0` rolls every 100 s without a change. Random Weather off: fine day
+stays; other weather calms 39% and worsens 14% of the time. On: 32% and 18%, and
+a fine day can become night or rain. A spell's weather has no fixed length.
+Undead do not regenerate by day (`0x512360`, checked again after 5 s).
+
+## Quests and temples (from the executable and Quest.xcr, T250)
+
+- `Bmsh.dat` (Shrine, 60 quests) and `Bzma.dat` (Mausoleum, 46): count at +6,
+  enabled bytes at +8, records of 102 bytes from 0xd0. Each starts with the time
+  limit and the closing time in seconds, then portrait, goal type (word +10),
+  count (+12), target code (+14), rewards, and nine chances in percent (+0x54)
+  chosen by the side's race.
+- `0x524150` picks a quest; `0x437940` drops the ones the match cannot fulfil.
+  `0x524ad0` gives the limit plus 20 s, then closes the building for the second
+  time (240 s if no quest is loaded).
+- A razed temple (`0x520b10`) goes neutral and returns with full hits after
+  120 s (`0x5222bb`).
