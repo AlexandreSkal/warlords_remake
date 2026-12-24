@@ -67,6 +67,11 @@ Unfinished walls end in their own material (brick courses, not mud). A
 construction stage is a realistic, orderly site: scaffolding, always one
 medieval crane, stock in rows, and every worker busy with a job.
 
+Left and right: in unit views `left` is the subject's own left (its front points
+to the left of the picture), as Tripo expects. The Citadel's `left.png` is the
+side at the left of the front view, the opposite: swap the two when sending
+them to Tripo. Draw new buildings the way units do.
+
 ## 1. Stages and versions
 
 Each unit moves through fixed **stages**. Every stage holds numbered,
