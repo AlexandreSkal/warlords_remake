@@ -9,6 +9,7 @@
 #include "Game/WarGameMode.h"
 #include "Game/WarSide.h"
 #include "Components/BoxComponent.h"
+#include "EngineUtils.h"
 #include "Engine/CollisionProfile.h"
 #include "NavMesh/NavMeshBoundsVolume.h"
 
@@ -94,6 +95,9 @@ bool FWarComputerEconomyTest::RunTest(const FString&)
 		return false;
 	}
 	TestTrue(TEXT("near the start"), FVector::Dist2D(Test.Of<UWarBuilding>(2, TEXT("citadel"))[0]->Place(), Test.Start(2)) < 2500.f);
+	Test.Run(20.f);
+	const float Wall = Test.Of<UWarBuilding>(2, TEXT("citadel"))[0]->DistanceTo(Test.Of<UWarUnit>(2, TEXT("dwarf-hero"))[0]->Place());
+	TestTrue(FString::Printf(TEXT("the idle hero stands in nobody's way, %.0f cm from the Citadel"), Wall), Wall > 300.f);
 	TestTrue(TEXT("then an Armory"), Test.Until([&] { return Test.Finished(2, TEXT("armory")); }, 200.f) >= 0.f);
 	TestTrue(TEXT("the player's side waits for the player"), Test.Of<UWarMine>(1).IsEmpty() && Test.Of<UWarBuilding>(1).IsEmpty() && !Test.Of<UWarUnit>(1, TEXT("dwarf-hero"))[0]->Now());
 	TestTrue(TEXT("builders go into the mines"), Test.Until([&] { return Test.Of<UWarMine>(2).ContainsByPredicate([](const UWarMine* Mine) { return Mine->Workers > 0; }); }, 400.f) >= 0.f);
@@ -288,6 +292,39 @@ bool FWarComputerFullTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarComputerPatienceTest, "Computer.Patience")
+bool FWarComputerPatienceTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	UWarBuilding* Enemy = Test.Building(TEXT("citadel"), 1, Test.Start(1));
+	Test.Building(TEXT("citadel"), 2, Test.Start(2));
+	for (const float Out : {-1800.f, 1800.f})
+	{
+		Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(0.f, Out, 0.f)); // its army is far from its limit
+	}
+	Test.Run(3.f); // the nav mesh
+	Test.Match->Side(2)->bComputer = true;
+	const auto Attack = [&](float Seconds)
+	{
+		TArray<UWarUnit*> Ten;
+		for (int32 Index = 0; Index < 10; ++Index)
+		{
+			Ten.Add(Test.Unit(TEXT("dwarf-infantry"), 2, 3300.f + 150.f * (Index % 5), -300.f + 150.f * (Index / 5)));
+		}
+		const float Took = Test.Until([&] { return Ten.FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num() >= 9; }, Seconds);
+		for (UWarUnit* Each : Ten)
+		{
+			Each->Hurt(100000.f, nullptr);
+		}
+		Test.Run(5.f);
+		return Took;
+	};
+	TestTrue(TEXT("ten soldiers attack"), Attack(60.f) >= 0.f);
+	const float Again = Attack(400.f);
+	TestTrue(FString::Printf(TEXT("after an attack that failed it waits for more, but not for ever: ten go again after %.0f s"), Again), Again > 60.f);
+	return true;
+}
+
 WAR_TEST(FWarComputerCallBackTest, "Computer.CallBack")
 bool FWarComputerCallBackTest::RunTest(const FString&)
 {
@@ -420,6 +457,38 @@ bool FWarComputerPlaceTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("when he does not get there, the next place is another"), Places[0] != Places[1]);
 	TestTrue(TEXT("and another builder goes, for he may be shut in"), Sent[0] != Sent[1]);
+	return true;
+}
+
+WAR_TEST(FWarComputerCrowdedTest, "Computer.Crowded")
+bool FWarComputerCrowdedTest::RunTest(const FString&)
+{
+	// Starting towers of two matches on L_Match, seen from the start, after which side 1 never built its Foundry.
+	const TArray<FVector> Matches[] = {
+		{FVector(-720.f, 1290.f, 0.f), FVector(-1600.f, 660.f, 0.f), FVector(-1060.f, -1100.f, 0.f)},
+		{FVector(-980.f, -2100.f, 0.f), FVector(-940.f, 950.f, 0.f), FVector(-2350.f, -520.f, 0.f)}};
+	for (const TArray<FVector>& Towers : Matches)
+	{
+		for (const int32 Side : {1, 2})
+		{
+			FMatchField Test;
+			const FVector Start = Test.Start(Side);
+			AStaticMeshActor* Floor = *TActorIterator<AStaticMeshActor>(Test.World);
+			Floor->SetActorScale3D(FVector(68.f, 68.f, 1.f)); // on the map the ground is open for 34 m
+			Floor->SetActorLocation(Start - FVector(0.f, 0.f, 50.f));
+			for (const FVector& Out : Towers)
+			{
+				Test.Building(TEXT("tower"), Side, Start + (Side == 2 ? Out : -Out));
+			}
+			Test.Run(3.f); // the nav mesh
+			AWarGameMode::Found(*Test.Match, Side, Start, true);
+			for (const TCHAR* Type : {TEXT("citadel"), TEXT("armory"), TEXT("foundry")})
+			{
+				TestTrue(FString::Printf(TEXT("side %d finds room for its %s among towers and mines"), Side, Type), Test.Until([&] { return Test.Finished(Side, Type); }, 150.f) >= 0.f);
+			}
+			TestTrue(TEXT("then a second builder"), Test.Until([&] { return Test.Of<UWarUnit>(Side, TEXT("dwarven-smith")).Num() >= 2; }, 200.f) >= 0.f);
+		}
+	}
 	return true;
 }
 

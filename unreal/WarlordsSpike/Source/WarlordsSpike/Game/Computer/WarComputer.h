@@ -41,12 +41,15 @@ private:
 		TMap<TPair<TWeakObjectPtr<UWarUnit>, TWeakObjectPtr<UWarBody>>, double> Sent;
 
 		FVector Rally = FVector::ZeroVector; // where new soldiers wait, clear of the buildings
+		/** Around its start where a building may go and the room to leave there, the best first. */
+		TArray<TPair<FVector, float>> Places;
 		TMap<FName, int32> Tried; // places looked at for each building: the search goes on in the next thoughts
 		TSet<TWeakObjectPtr<UWarBody>> Told; // buildings that know where new units go
 
 		// The attack under way
 		TArray<TWeakObjectPtr<UWarUnit>> Wave;
 		int32 WaveSize = 0, Waves = 0;
+		double WaveAt = 0.0;  // when the last one set out
 		FVector Goal = FVector::ZeroVector;
 		TWeakObjectPtr<UWarBody> Prey;
 		int32 Tries = 0;

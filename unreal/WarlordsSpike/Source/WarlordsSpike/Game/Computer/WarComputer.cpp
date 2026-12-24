@@ -17,9 +17,10 @@ namespace
 {
 	const FName File = TEXT("computer-player");
 	constexpr float Room = 3.f * War::Cell;     // left free between two buildings
+	constexpr float Lane = 2.f * War::Cell;     // at least, or nobody gets through
 	constexpr float Near = 8.f * War::Cell;     // two places this close are the same errand
 	constexpr int32 TriesInOne = 6;             // places looked at in one thought
-	constexpr int32 PlacesInAll = 120;
+	constexpr int32 PlaceCells = 24;            // how far from its start it builds
 	constexpr double MarchEvery = 3.0;          // seconds between two orders to a wave
 	constexpr int32 MostTries = 5;              // orders to one place that did not get there
 
@@ -185,6 +186,27 @@ void UWarComputer::Wake(FMind& Mind, const AWarSide& Side) const
 	}
 	const FVector Way = (Enemy - Mind.Home).GetSafeNormal2D();
 	Mind.Ahead = Way.IsNearlyZero() ? FVector::ForwardVector : Way;
+	// Every second cell, the nearest first; toward the enemy counts as nearer, for soldiers then come out ahead of the base.
+	for (int32 X = -PlaceCells; X <= PlaceCells; X += 2)
+	{
+		for (int32 Y = -PlaceCells; Y <= PlaceCells; Y += 2)
+		{
+			if (X * X + Y * Y <= PlaceCells * PlaceCells)
+			{
+				for (const float Clear : {Room, Lane})
+				{
+					Mind.Places.Emplace(Mind.Home + FVector(X, Y, 0.f) * War::Cell, Clear);
+				}
+			}
+		}
+	}
+	// Towers and mines crowd a start: a narrow place there is as good as a wide one 8 m farther out.
+	using FSpot = TPair<FVector, float>;
+	const auto Cost = [&](const FSpot& Spot)
+	{
+		return FVector::Dist2D(Spot.Key, Mind.Home) - 0.25 * FVector::DotProduct(Spot.Key - Mind.Home, Mind.Ahead) + (Spot.Value < Room ? 0.5 * Near : 0.0);
+	};
+	Mind.Places.StableSort([&](const FSpot& A, const FSpot& B) { return Cost(A) < Cost(B); });
 }
 
 UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
@@ -445,7 +467,8 @@ bool UWarComputer::Convert(FMind& Mind, const FScene& Now)
 		{
 			return Errand(Mind, Now, *Hero, EWarOrder::Convert, Best->Place(), Best);
 		}
-		if (FVector::Dist2D(Hero->Place(), Mind.Home) > 2.f * Near && Errand(Mind, Now, *Hero, EWarOrder::Move, Mind.Home, nullptr))
+		// Beside a wall or a mine he would close the way to the builders.
+		if (FVector::Dist2D(Hero->Place(), Mind.Rally) > Near && Errand(Mind, Now, *Hero, EWarOrder::Move, Mind.Rally, nullptr))
 		{
 			return true;
 		}
@@ -548,18 +571,20 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 		return false;
 	}
 	int32& Tried = Mind.Tried.FindOrAdd(Type);
-	// In rings around the start, first toward the enemy: soldiers then come out ahead of the base.
 	const float Half = Sheet->Footprint.GetMax() * War::Cell * 0.5f;
-	for (int32 Try = 0; Try < TriesInOne; ++Try, ++Tried)
+	int32 Left = TriesInOne;
+	for (int32 Seen = 0; Seen < Mind.Places.Num() && Left > 0; ++Seen, ++Tried)
 	{
-		const int32 Index = Tried % PlacesInAll;
-		const int32 Ring = (Index + 11) / 12;
-		const int32 InRing = (Index + 11) % 12;
-		const float Turn = (InRing % 2 ? 1 : -1) * ((InRing + 1) / 2) * 30.f + Ring * 15.f;
-		const float Out = Ring ? (5 + 3 * Ring) * War::Cell : 0.f;
-		const FVector At = WarLinks::Snap(*GetWorld(), Type, Mind.Home + Mind.Ahead.RotateAngleAxis(Turn, FVector::UpVector) * Out);
-		const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Half + Room; };
-		if (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight) || !WarLinks::WhyNotPlace(*GetWorld(), *Now.Side, Type, At).IsEmpty()
+		const TPair<FVector, float>& Spot = Mind.Places[Tried % Mind.Places.Num()];
+		const FVector At = WarLinks::Snap(*GetWorld(), Type, Spot.Key);
+		const float Clear = Half + Spot.Value;
+		const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Clear; };
+		if (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight))
+		{
+			continue;
+		}
+		--Left;
+		if (!WarLinks::WhyNotPlace(*GetWorld(), *Now.Side, Type, At).IsEmpty()
 			|| !WarLinks::Reaches(*Builder, At))
 		{
 			continue;
@@ -838,7 +863,9 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 		// Those of an attack that still goes on are not counted: enough new ones follow them.
 		Mind.PlanAt = Time + Value(TEXT("plan-seconds"));
 		const int32 Home = Now.Soldiers.Num() - Wave.Num();
-		const float Enough = FMath::Min(Value(TEXT("wave-first")) + Mind.Waves * Value(TEXT("wave-more")), Value(TEXT("wave-most")));
+		// It gathers more after each attack, and gives up one of them for each minute that takes.
+		const float First = Value(TEXT("wave-first"));
+		const float Enough = FMath::Max(First, FMath::Min(First + Mind.Waves * Value(TEXT("wave-more")), Value(TEXT("wave-most"))) - (Time - Mind.WaveAt) / 60.0);
 		const bool bFull = Now.Side->ArmyLimit > 0 && Now.Side->ArmyUsed >= Now.Side->ArmyLimit - 1 && Home >= Value(TEXT("wave-first"));
 		if ((Home >= Enough || bFull) && March(Mind, Now, Mind.Home) && (bFull || StrengthOf(Now.Soldiers) >= Towers(Mind, Mind.Goal, Room) * Value(TEXT("tower-share"))))
 		{
@@ -849,6 +876,7 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 			}
 			Mind.WaveSize = Now.Soldiers.Num();
 			++Mind.Waves;
+			Mind.WaveAt = Time;
 			Mind.MarchAt = Time + MarchEvery;
 			UE_LOG(LogWar, Display, TEXT("Computer %d attacks with %d soldiers at %.0f s"), Now.Side->Number, Mind.WaveSize, Time);
 			return Send(Now, Now.Soldiers, EWarOrder::AttackMove, Mind.Goal);
