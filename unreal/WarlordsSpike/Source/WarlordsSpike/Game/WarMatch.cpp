@@ -96,7 +96,7 @@ const UWarUnit* UWarMatch::Hero(int32 Number) const
 	return nullptr;
 }
 
-UWarUnit* UWarMatch::SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw)
+UWarUnit* UWarMatch::SpawnUnit(FName Type, int32 Side, const FVector& At, float Yaw, const FWarHero* Hero)
 {
 	const FWarUnitType* Sheet = FWarCatalog::Get().Unit(Type);
 	if (!Sheet)
@@ -115,7 +115,15 @@ UWarUnit* UWarMatch::SpawnUnit(FName Type, int32 Side, const FVector& At, float 
 		Plain->Dress(*Sheet, Owner ? Owner->Colour : FLinearColor::Gray);
 	}
 	UWarUnit* Unit = NewObject<UWarUnit>(Actor);
-	Unit->Setup(*Sheet, Side);
+	if (Hero)
+	{
+		Unit->SetLearned(*Hero);
+		Unit->Setup(Hero->Grown(*Sheet), Side);
+	}
+	else
+	{
+		Unit->Setup(*Sheet, Side);
+	}
 	Unit->RegisterComponent();
 	return Unit;
 }

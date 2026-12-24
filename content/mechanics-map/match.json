@@ -706,14 +706,15 @@
         "source": "program 0x4502f0",
         "certainty": "confirmed"
       },
+      "values": "mechanics/hero-experience",
       "links": [
         "match/results",
         "match/hero-death"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "T273: result, size of the map, kills of the hero and of his side, enemy heroes and enemies beaten; 75% when he fell. A match left before its end gives nothing. No quests or campaign yet."
       }
     }
   ]

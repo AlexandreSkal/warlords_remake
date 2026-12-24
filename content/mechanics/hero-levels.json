@@ -1,0 +1,134 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "hero-levels",
+  "name": "Hero levels",
+  "status": "implemented",
+  "category": "progression",
+  "summary": "Experience lifts a hero through 50 levels. At level 2 he chooses a profession, at level 3 a class, and from level 4 he gains ability points, which buy attributes.",
+  "parameters": [
+    {
+      "id": "profession-level",
+      "type": "number",
+      "default": 2,
+      "description": "Level at which he chooses a profession."
+    },
+    {
+      "id": "class-level",
+      "type": "number",
+      "default": 3,
+      "description": "Level at which he chooses a class."
+    }
+  ],
+  "tables": [
+    {
+      "id": "levels",
+      "name": "Levels",
+      "columns": ["Level", "Experience", "Ability points"],
+      "rows": [
+        [1, 0, 0],
+        [2, 10, 0],
+        [3, 20, 0],
+        [4, 40, 5],
+        [5, 80, 6],
+        [6, 120, 7],
+        [7, 180, 7],
+        [8, 250, 8],
+        [9, 320, 8],
+        [10, 400, 9],
+        [11, 500, 9],
+        [12, 600, 9],
+        [13, 720, 10],
+        [14, 840, 10],
+        [15, 970, 10],
+        [16, 1100, 11],
+        [17, 1250, 12],
+        [18, 1400, 13],
+        [19, 1600, 14],
+        [20, 1800, 15],
+        [21, 2000, 15],
+        [22, 2250, 15],
+        [23, 2500, 15],
+        [24, 2750, 15],
+        [25, 3000, 15],
+        [26, 3400, 15],
+        [27, 3800, 15],
+        [28, 4200, 15],
+        [29, 4600, 15],
+        [30, 5000, 15],
+        [31, 5500, 15],
+        [32, 6000, 15],
+        [33, 6500, 15],
+        [34, 7000, 15],
+        [35, 7500, 15],
+        [36, 8000, 15],
+        [37, 8500, 15],
+        [38, 9000, 15],
+        [39, 9500, 15],
+        [40, 10000, 15],
+        [41, 10500, 15],
+        [42, 11000, 15],
+        [43, 11500, 15],
+        [44, 12000, 15],
+        [45, 12500, 15],
+        [46, 13000, 15],
+        [47, 13500, 15],
+        [48, 14000, 15],
+        [49, 14500, 15],
+        [50, 15000, 15]
+      ]
+    },
+    {
+      "id": "professions",
+      "name": "What a profession adds",
+      "columns": ["Profession", "STR", "DEX", "INT", "CHA"],
+      "rows": [
+        ["warrior", 1, 0, 0, 0],
+        ["rogue", 0, 1, 0, 0],
+        ["priest", 0, 0, 0, 1],
+        ["wizard", 0, 0, 1, 0]
+      ]
+    },
+    {
+      "id": "classes",
+      "name": "What a class adds, and its armor",
+      "columns": ["Class", "Profession", "Race", "STR", "DEX", "INT", "CHA", "piercing", "crushing", "slashing", "fire", "magic"],
+      "rows": [
+        ["fighter", "warrior", "dwarves", 0, 1, 0, 0, 3, 3, 3, 2, 0],
+        ["merchant", "rogue", "dwarves", 0, 0, 0, 1, 2, 2, 2, 1, 1],
+        ["runemaster", "priest", "dwarves", 1, 0, 0, 0, 2, 2, 2, 2, 2]
+      ]
+    },
+    {
+      "id": "limits",
+      "name": "The most of each attribute",
+      "columns": ["Class", "STR", "DEX", "INT", "CHA"],
+      "rows": [
+        ["fighter", 30, 15, 20, 20],
+        ["merchant", 15, 20, 30, 30],
+        ["runemaster", 25, 15, 25, 15]
+      ]
+    },
+    {
+      "id": "prices",
+      "name": "Which price an attribute has",
+      "columns": ["Class", "STR", "DEX", "INT", "CHA"],
+      "rows": [
+        ["fighter", "primary", "secondary", "secondary", "primary"],
+        ["merchant", "other", "secondary", "primary", "primary"],
+        ["runemaster", "secondary", "other", "primary", "secondary"]
+      ]
+    },
+    {
+      "id": "price",
+      "name": "Ability points for an attribute",
+      "columns": ["Price", "First point", "More for each further one"],
+      "rows": [
+        ["primary", 5, 1],
+        ["secondary", 5, 2],
+        ["other", 6, 3]
+      ]
+    }
+  ],
+  "notes": "WBC2 program (tables 0x619178, 0x619110, 0x61b198, 0x621ad0, 0x621b70) and reference card. Training adds ability points (mechanics/training). Until he has a class he has armor 1 against everything. A profession is offered only when it has a class for his race, so a Dwarf cannot be a wizard. Only the three classes of the Dwarves are here; the other 17 are in reverse-engineering/transcribed/heroes-card.json. The casting of the Runemaster (+10), abilities, spells and items wait. Read by Unreal (T273); not in the simulation."
+}

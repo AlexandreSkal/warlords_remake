@@ -4,6 +4,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/WarScreen.h"
@@ -207,7 +208,7 @@ namespace WarHudDemo
 			Now->bShowHUD = false;
 			World->GetGameViewport()->RemoveAllViewportWidgets();
 		}
-		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))->bLost = true; }
+		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarVictory>()->Defeat(*World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))); }
 	}
 
 	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, expect Words, keydown Key, keyup Key, shot File"),
