@@ -1,7 +1,7 @@
 ---
 id: T208
 title: RuneLord T-pose, staff and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T208-runelord-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Look at body and staff of the RuneLord in the Hub and go on to the 3D model, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ Steps `gear` and `views`.
 - [x] `concept/body` and `staff`, 2048 px, strict front.
 - [x] Four sides of each in `views/`, one height per item.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark steps `gear` and `views`.
+- [x] Owner accepts them; then mark steps `gear` and `views`.
 
 ## Implementer report
 
