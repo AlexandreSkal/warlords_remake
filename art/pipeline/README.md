@@ -254,6 +254,9 @@ notes. Put them in the version's notes.
 5. Rig on the shared body skeleton (one skeleton per body type so
    animations are shared). Humanoids: `skeletons/humanoid.json`, built by
    `tools/humanoid_rig.py`, which also copies old clips to it (T168). Gear as separate objects parented to bones.
+   A weapon that slides in the hands or flies off gets one extra bone, `weapon_r` under `hand_r`,
+   origin at the grip, +Y to its head (T218, T219; example `art/models/dwarves/dwarf-lord/rig/free_axe.py`).
+   Not tested in Unreal yet.
 6. Animations as actions: `Idle`, `Walk`, `Attack`, `Death`, ...
    In place (no root motion) for RTS units; Tripo presets move the root
    (`pelvis` and the `ik_*` bones travel). Tripo clips also stand 1.5–2 cm

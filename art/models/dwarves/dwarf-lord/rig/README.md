@@ -1,4 +1,4 @@
-# Dwarf Lord, one mesh and skeleton (T212)
+# Dwarf Lord, one mesh and skeleton (T212, T219)
 
 Art step 7. Files are in the Hub as `model/assembled` and `rig/body`; nothing
 heavy is in git. Metres, 1.40 m tall (1.54 with the crest), facing -Y, T-pose.
@@ -6,6 +6,7 @@ heavy is in git. Metres, 1.40 m tall (1.54 with the crest), facing -Y, T-pose.
 ```
 blender -b --python-exit-code 1 -P join.py   -- <light-set.glb of model/light> <out dir>
 blender -b --python-exit-code 1 -P rig.py    -- <out dir> <out dir>
+blender -b --python-exit-code 1 -P free_axe.py -- <out dir> <out dir>
 blender -b --python-exit-code 1 -P verify.py -- <out dir>
 ```
 
@@ -28,3 +29,6 @@ blender -b --python-exit-code 1 -P verify.py -- <out dir>
   the height of the belt, with the haft across the body; with the haft straight
   ahead its end goes through the belly.
 - When a shoulder comes far forward, the upper shoulder plate touches the cheek plate.
+- `free_axe.py` (T219, `rig/body` v002) moves the poleaxe to its own bone, `weapon_r` under
+  `hand_r`, the 24th: it can slide in the hands and fall from them, as in WBC2. The 23
+  shared bones do not change. Left alone it follows the hand.
