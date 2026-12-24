@@ -1,0 +1,31 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "minotaurs",
+  "name": "Minotaurs",
+  "summary": "Proud herding people of dry highlands. All they own comes from the herd and the hills: raw hide, thick wool, horn, bone, rope, rough wood and a little old dark bronze. Heavier and shaggier than any other race. A grown-up war game, never cartoonish.",
+  "basis": "Taken from the approved Minotaur (concept/character v001, VA02). WBC2 gives the design of each unit and its details; the body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
+  "body": [
+    { "name": "Height", "value": "2.10 m to the top of the skull, horns above; a human is 1.70 m, a dwarf 1.40 m" },
+    { "name": "Proportions", "value": "About 7 heads tall; straight human-like legs with the knees forward" },
+    { "name": "Shoulders", "value": "Very wide and high, thick neck, a hump of mane behind it" },
+    { "name": "Build", "value": "Heavy working bull with a thick waist and some fat; not a bodybuilder" },
+    { "name": "Head", "value": "Real bull's head of natural size, calm and heavy; thick horns set wide" },
+    { "name": "Hair", "value": "Short coarse brown hair on the whole body, shaggy dark mane, in big soft clumps" },
+    { "name": "Hands and feet", "value": "Human hands with five fingers; big cloven hooves; no tail" }
+  ],
+  "palette": [
+    { "name": "Team colour", "hex": "#2F5FA8", "use": "One large felt cloth, easy to spot from above and behind; nothing else is blue" },
+    { "name": "Raw hide", "hex": "#7A5A3C", "use": "Breeches, belts, straps" },
+    { "name": "Undyed wool", "hex": "#A89878", "use": "Thick bands on collars and hems" },
+    { "name": "Old bronze", "hex": "#6E5A34", "use": "Weapons and few fittings, dark and dull" },
+    { "name": "Bone and horn", "hex": "#CDBF9F", "use": "Horns with dark tips, buckles" },
+    { "name": "Dark brown coat", "hex": "#4A3024", "use": "Hair of the body; the mane is darker" }
+  ],
+  "rules": [
+    { "name": "Materials", "text": "Felt, matted wool, raw hide, horn, bone, hemp rope, rough wood, old dark bronze. No iron plates, mail or rivets: that is the Dwarves." },
+    { "name": "Clothes", "text": "Few heavy pieces, hand-sewn, ragged hems, dried mud near the bottom." },
+    { "name": "Shapes", "text": "Horns, mane and one big blue surface read from the game camera (38 degrees). Weapons are huge, blunt and simple." },
+    { "name": "Avoid", "text": "Cartoon looks, inflated muscles, skulls, runes, nose rings, glowing eyes, shiny metal, crackled or wavy patterns." }
+  ]
+}
