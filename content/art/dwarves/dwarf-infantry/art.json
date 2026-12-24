@@ -972,6 +972,37 @@
           "sources": [
             "model/light@v001"
           ]
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-24T01:08:23.380Z",
+          "author": "claude",
+          "note": "Holes closed, eyes restored, hat tilted 12 degrees, longer shield strap. Rest pose, step, axe raised, strike.",
+          "basedOn": "v005",
+          "files": [
+            {
+              "name": "rig-poses.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1364157,
+              "sha256": "c6713af4b7e43ae06ede26f209183bd735c88cf39302e9fdc62ee2d6a7c79917"
+            },
+            {
+              "name": "dwarf-infantry-t1.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16645918,
+              "sha256": "0e756cf92caee7633840b83b64e52f3d9d04e0be0afdbf846bef3d447117c558"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/light/assemble.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v001"
+          ]
         }
       ]
     },
@@ -1261,6 +1292,37 @@
           "verdict": null,
           "sources": [
             "rig/body@v005"
+          ]
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-24T01:08:23.561Z",
+          "author": "claude",
+          "note": "Holes closed, eyes restored, hat slimmer and tilted back, elbow clear of the shield. 5,784 triangles.",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "assembled-views.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8297493,
+              "sha256": "912fe963353df6ca05f53722570b304e75a77e8f64df2e52346dc982c6ee671b"
+            },
+            {
+              "name": "assembled-t1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16993348,
+              "sha256": "ce3a36015816e2037e2f571ac8b20499d7b5f15cbb6c8dc84e553e1ff54b67bb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/dwarf-infantry/light/assemble.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
           ]
         }
       ]

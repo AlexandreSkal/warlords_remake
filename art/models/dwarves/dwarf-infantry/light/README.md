@@ -30,11 +30,12 @@ blender -b -P verify.py -- <out dir>
 
 # Joined model and skeleton (T168)
 
-Art step 7, tier 1: one mesh, one material, one 2048 px texture set, 5,810
+Art step 7, tier 1: one mesh, one material, one 2048 px texture set, 5,784
 triangles, 23 bones. In the Hub as `model/assembled` and `rig/body`.
 
 ```
-blender -b -P assemble.py -- <dir with body-light.blend and *-light.glb> <out dir>
+blender -b -P repair_body.py -- <body-light.blend> <high body.glb> <out dir>
+blender -b -P assemble.py -- <dir with body-closed.blend and *-light.glb> <out dir>
 blender -b dwarf-infantry-t1.blend -P export_assembled.py -- <out.glb>
 blender -b dwarf-infantry-t1.blend --python-exit-code 1 -P verify_rig.py
 ```
@@ -42,9 +43,12 @@ blender -b dwarf-infantry-t1.blend --python-exit-code 1 -P verify_rig.py
 - Metres, facing -Y, T-pose. The skeleton is `art/pipeline/skeletons/humanoid.json`,
   built by `art/pipeline/tools/humanoid_rig.py`; change it only together with
   every unit that uses it.
+- `repair_body.py` closes the holes Tripo leaves in a light mesh. Look for them
+  (`verify_rig.py` counts open rims) before showing a light model.
+- The hat sits 12 degrees back; the head is cut just inside its brim and nothing
+  below moves, so the eyes keep their shape.
 - No finger bones: `assemble.py` closes both hands in the mesh.
 - Gear is rigid: hat on `head`, axe on `hand_r`, shield on `lowerarm_l`.
 - The shield lies across the left forearm: it is upright only while that
   forearm is horizontal. Old clips need new left arm keys.
-- Triangles of the head hidden by the hat are removed.
 - `poses.py` has the ready stance and the poses the check bends the model into.
