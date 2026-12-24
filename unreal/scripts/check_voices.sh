@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Hear the unit voices of a match (T282): true clicks on L_TerrainLook select
+# and order units, the sound of the game is recorded through an output of its
+# own (nothing is heard in the room), and each line the game says it spoke is
+# looked for in the recording.
+#   check_voices.sh <out-dir>
+# Needs the voices imported: ue/import_voices.py.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
+mkdir -p "$1"
+out="$(realpath "$1")"
+log="$out/game.log"
+sink="warlords_check_$$"
+module="$(pactl load-module module-null-sink sink_name="$sink" sink_properties=device.description=WarlordsCheck)"
+parec -d "$sink.monitor" --format=s16le --rate=44100 --channels=1 > "$out/heard.raw" &
+recorder=$!
+# The game opens the default output by its name, before the map is there; its
+# sound is moved to ours as soon as it is seen, long before the first line.
+mover() {
+  for _ in $(seq 400); do
+    id="$(pactl -f json list sink-inputs | python3 -c '
+import json, os, sys
+for each in json.load(sys.stdin):
+    pid = each["properties"].get("application.process.id", "0")
+    try: ours = os.environ["VOICE_SINK"].encode() in open(f"/proc/{pid}/environ", "rb").read()
+    except OSError: ours = False
+    if ours: print(each["index"])')"
+    if [ -n "$id" ]; then for each in $id; do pactl move-sink-input "$each" "$sink"; done; echo "sound moved"; return; fi
+    sleep 0.2
+  done
+  echo "the game opened no sound"
+}
+export VOICE_SINK="$sink"
+mover &
+moving=$!
+trap 'kill "$recorder" "$moving" 2>/dev/null || true; pactl unload-module "$module"' EXIT
+# In real time, not -benchmark: a sound takes its own time. Without a window the
+# game has no focus, and an unfocused game is silent unless told otherwise.
+HUD_OUT="$out" HUD_VOICE=1 SDL_AUDIO_DRIVER=pulseaudio SDL_AUDIODRIVER=pulseaudio \
+  timeout "${VOICE_TIMEOUT:-300}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$here/../WarlordsSpike/WarlordsSpike.uproject" \
+  "/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none" -game -vulkan -RenderOffscreen -unattended -nosplash \
+  -ResX=1280 -ResY=720 -ForceRes "-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0" -LogCmds="LogWar Verbose" \
+  -ExecCmds="t.MaxFPS 30, py $here/ue/check_hud.py" > "$log" 2>&1 || true
+kill "$recorder" 2>/dev/null || true
+grep -aE 'LogWar: .*(HUD|Voice of)|LogPython: (HUD|Error|Trace)|LogAudio.*(Error|Warning)' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | cut -c1-200
+grep -aq 'HUD DONE' "$log" && ! grep -aq 'HUD FAIL' "$log" || { echo "the game did not come to its end; log: $log"; exit 1; }
+python3 "$here/check_voices.py" "$log" "$out/heard.raw"
