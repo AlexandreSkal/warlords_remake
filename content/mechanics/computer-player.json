@@ -1,0 +1,58 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "computer-player",
+  "name": "Computer player",
+  "status": "implemented",
+  "summary": "How the one simple computer side of the first match plays. It gives the same orders and commands as a player, pays the same prices, sees only what is near its own things, and does one thing at a time.",
+  "parameters": [
+    {"id": "think-seconds", "type": "number", "default": 0.5, "description": "Seconds between two actions."},
+    {"id": "plan-seconds", "type": "number", "default": 15, "description": "Seconds between two looks at whether to attack."},
+    {"id": "repair-seconds", "type": "number", "default": 20, "description": "Seconds between two looks at damaged buildings."},
+    {"id": "repair-share", "type": "number", "default": 0.66, "description": "A building below this share of its hits is repaired."},
+    {"id": "guard-cells", "type": "number", "default": 18, "description": "Enemies this near to its start, a building or a mine of its own call the army home, in cells."},
+    {"id": "danger-cells", "type": "number", "default": 12, "description": "The hero leaves a mine alone with enemy soldiers this near to it, in cells."},
+    {"id": "mine-sight", "type": "number", "default": 10, "description": "How far a mine of its own sees, in cells (mechanics-map vision/building-sight)."},
+    {"id": "builders-kept", "type": "integer", "default": 2, "description": "Builders that stay out of the mines."},
+    {"id": "queue-most", "type": "integer", "default": 2, "description": "Units in the queue of one building."},
+    {"id": "wave-first", "type": "integer", "default": 6, "description": "Soldiers of its first attack."},
+    {"id": "wave-more", "type": "integer", "default": 4, "description": "More soldiers for each attack after it."},
+    {"id": "wave-most", "type": "integer", "default": 30, "description": "It never waits for more soldiers than this."},
+    {"id": "retreat-share", "type": "number", "default": 0.4, "description": "An attack with fewer than this share of its soldiers left goes home when the enemies it sees are stronger."}
+  ],
+  "tables": [
+    {
+      "id": "build-order",
+      "name": "What it builds, in this order",
+      "columns": ["Building", "Level", "Soldiers it wants first"],
+      "rows": [
+        ["citadel", 1, 0],
+        ["armory", 1, 0],
+        ["foundry", 1, 0],
+        ["citadel", 2, 5],
+        ["workshop", 1, 5],
+        ["citadel", 3, 10],
+        ["brewery", 1, 12],
+        ["armory", 1, 12],
+        ["citadel", 4, 18],
+        ["college", 1, 18],
+        ["citadel", 5, 24]
+      ]
+    },
+    {
+      "id": "army",
+      "name": "Its army, by parts",
+      "columns": ["Unit", "Parts"],
+      "rows": [
+        ["dwarf-runner", 1],
+        ["dwarf-infantry", 4],
+        ["dwarf-crossbow", 3],
+        ["dwarf-berserker", 2],
+        ["runelord", 1],
+        ["ballista", 0.5],
+        ["battering-ram", 0.5]
+      ]
+    }
+  ],
+  "notes": "T257, after mechanics-map match/ai-behaviour: 15 s between plans, repairs under two thirds every 20 s. The build order, the army and the size of the attacks are our first guesses. The levels and personalities of WBC2 come later (T248, 15)."
+}

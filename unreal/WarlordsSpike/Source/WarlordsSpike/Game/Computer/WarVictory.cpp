@@ -49,7 +49,7 @@ void UWarVictory::Defeat(AWarSide& Side)
 		return;
 	}
 	Side.bLost = true;
-	UE_LOG(LogWar, Log, TEXT("Side %d has been defeated after %.0f s"), Side.Number, Match->Seconds());
+	UE_LOG(LogWar, Display, TEXT("Side %d has been defeated after %.0f s"), Side.Number, Match->Seconds());
 	const TArray<TObjectPtr<UWarBody>> Now = Match->Bodies(); // the units leave the list as they vanish
 	for (UWarBody* Body : Now)
 	{
@@ -101,7 +101,7 @@ void UWarVictory::Judge()
 	{
 		bWatching = false;
 		Match->End();
-		UE_LOG(LogWar, Log, TEXT("The match is over: %s"), Last ? *FString::Printf(TEXT("side %d has won"), Last->Number) : TEXT("nobody is left"));
+		UE_LOG(LogWar, Display, TEXT("The match is over: %s"), Last ? *FString::Printf(TEXT("side %d has won"), Last->Number) : TEXT("nobody is left"));
 		OnWon.Broadcast(Last);
 	}
 }
