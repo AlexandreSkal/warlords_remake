@@ -457,3 +457,5 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   | Skeleton | 12.1 | 27.9 |
 
   The scene and the units' movement (T170) set these times, not the models.
+  With T170 merged, on a quieter machine, 300 Runners: 8.8 standing, 9.0
+  running.
