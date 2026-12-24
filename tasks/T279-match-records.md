@@ -62,7 +62,7 @@ Checks, 2026-12-24:
 
 What the batch says (main with T275, before T274):
 - 7 of 10 ended within 60 minutes; side 2 won 6 of the 7.
-- In 8 of 10, side 1 kept its single builder and stopped building after the
+- In 8 of 10, side 1 had a single builder for at least 16 minutes and stopped after the
   Armory. Seen again 2 of 2 with seeds 5 and 6. The cause is not proven (maybe
   the builder is shut in by its own buildings). Told to the session of T274.
 - Stores full for a long time and no research in all 10.

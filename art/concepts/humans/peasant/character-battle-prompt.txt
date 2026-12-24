@@ -1,0 +1,7 @@
+Edit image 1, a real-time strategy game scene seen from a camera pitched 38 degrees down. Keep the camera, ground, light, farmhouse, crane, materials, the dwarf, the two skeletons, and the place, size and pose of all six ginger Peasants.
+REDRAW the clothes of all six Peasants so each is exactly the man of image 2. In image 1 their jerkin is WRONG: it is wide and covers the shoulders. The change must be obvious at this small size:
+- Seen from above and behind, both WHOLE SHOULDERS, the shoulder blades' outer half and the wide sleeves to the elbow are BLUE cloth. The tan jerkin is only a narrow panel in the middle of the back and chest, like an apron with deep armholes, its straps close to the neck. From above, more blue than tan on the upper body.
+- Below the belt the tan jerkin is short, and under it a full BLUE skirt goes down to just above the knees, twice as long as in image 1, all around the body.
+- The blue is clear medium blue #2F5FA8, as saturated as the blue of the dwarf's shield, lit by the sun, never grey.
+- Ochre trousers with a pale linen patch on each knee, brown ankle boots, short ginger hair.
+The man seen from behind and the two fighters hold the pick hammer of image 1; the man with the beam holds only the beam. No blood, no text, no interface, no extra people.

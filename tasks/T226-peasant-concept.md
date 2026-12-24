@@ -1,20 +1,20 @@
 ---
 id: T226
 title: Human Peasant final concept from option A
-status: blocked
-implementer: codex
+status: review
+implementer: claude
 reviewer: claude
 branch: claude/T226-peasant-concept
 depends_on: [T223]
 area: [art]
-scope: [content/art/humans/peasant/**, tasks/T226-peasant-concept.md, tasks/T223-peasant-options.md, PROGRESS.md]
+scope: [content/art/humans/peasant/**, art/concepts/humans/peasant/**, tasks/T226-peasant-concept.md, tasks/T223-peasant-options.md, PROGRESS.md]
 validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: After 19:02 on 2026-12-24 (Codex image limit), ask to go on with the Peasant concept
+owner_action: Approve concept/character (VA02) in the Hub, or ask for changes
 ---
 
 ## Goal
@@ -25,13 +25,30 @@ picture.
 
 ## Acceptance checks
 
-- [ ] `concept/character` has `character-front.png` (2048 px, strict front,
+- [x] `concept/character` has `character-front.png` (2048 px, strict front,
       empty hands) and `in-game.png`, linked to `concept/option-a@v001`.
-- [ ] More blue seen from above than in option A (T223).
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] More blue seen from above than in option A (T223).
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 - [ ] Owner approves `concept/character`; then mark step `concept`.
 
 ## Implementer report
+
+Third run, 2026-12-24 19:04: drawn with Codex ImageGen, in the Hub as VA02.
+
+- Front: first drawing. Whole shoulders and a longer skirt in blue, three
+  toggles as in WBC2, boots, belt, knife and patches of option A kept. Drawn at
+  1024 x 1536, enlarged to a 1800 px tall figure on 2048.
+- Game picture: second drawing; the first kept the wide jerkin and little blue.
+  Its blue was toned down by script towards the front. The jerkin still ends a
+  little higher than on the front; the front rules.
+- Prompts used: `art/concepts/humans/peasant/character-*-prompt.txt`.
+- The pick hammer of option A is its own piece in step `gear`.
+- No `wbc2-details.md` exists for this unit (options made before T233): checked
+  against the option and the WBC2 sheet.
+- After the owner approves: mark step `concept`, write
+  `content/art/humans/style.json` (proposal in T223).
+
+The two earlier runs below were blocked; their "Next" is done.
 
 Blocked on 2026-12-24: no picture was added to the Hub, because no image
 generator is available.
@@ -96,3 +113,7 @@ Front prompt:
 Game picture prompt:
 
 > Edit image 1, a real-time strategy game scene seen from a camera pitched 38 degrees down. Keep the camera, ground, light, farmhouse, crane, materials, the dwarf, the two skeletons, and the place, size and pose of all six Peasants. Change ONLY the clothes of the six Peasants so that each one is exactly the man of image 2: whole shoulders and sleeves in greyed blue wool, tan jerkin with narrow shoulder straps and three wooden toggles, longer blue skirt to just above the knees all around the body, ochre trousers with a linen patch on each knee, ankle shoes. The man seen from behind and the two fighters hold the pick hammer of image 1; the man with the beam holds only the beam. No blood, no text, no interface, no extra people.
+
+## Review
+
+Self-review by Claude; no independent reviewer ran.

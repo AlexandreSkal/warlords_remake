@@ -1673,6 +1673,13 @@
           "note": "No 1 e 2 esta ok o 3 e 4 ja ficaram muito parecidos e o 5 ta ok. Mas dependendo da mudanca no 3 e 4 5 tbm deve mudar",
           "from": "v001",
           "closedBy": "v002"
+        },
+        {
+          "id": "r002",
+          "created": "2026-12-24T22:06:09.140Z",
+          "note": "Refaca as views com base no nosso Novo concept",
+          "from": "v002",
+          "closedBy": "v003"
         }
       ],
       "versions": [
@@ -1725,6 +1732,73 @@
             "concept/option-a@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T22:13:58.411Z",
+          "author": "claude",
+          "note": "The five levels drawn in the look of the owner's new concept (VA06): same granite, iron, slate, cloths, light and ground. Level 1 is the concept itself, seen a little wider; 2 to 5 follow the shapes of v002 on the same plot (T281)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "levels-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9087247,
+              "sha256": "cef753bb1ce6a52f18f5ff3b828b173abe825801361a058bfcdd278ac0cc159b"
+            },
+            {
+              "name": "level-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2279193,
+              "sha256": "4411c1adabcaade6aef261fe3ec636a1aadf19e031e03df5f71ae23deea78b34"
+            },
+            {
+              "name": "level-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3094719,
+              "sha256": "c9cfd70812d602a1a21ff55b3863c99a55ef0c35b04d04d7fd893eef765be9c2"
+            },
+            {
+              "name": "level-3.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3100720,
+              "sha256": "d689e0a5f8257c1643d6e8cb21eb5750eaba8ecbc96c35e9aaf3c99b61ba96ad"
+            },
+            {
+              "name": "level-4.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3101912,
+              "sha256": "2af6b24bbff7be621dca36336c57847903b4d5fdee6bf896f5125c1dc94af392"
+            },
+            {
+              "name": "level-5.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3209666,
+              "sha256": "895e54d2d3546c8a4a90519f49d94577abecd143f5eb507217eaffb89cf7d8c8"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v005",
+              "fortress/banana/level-2-concept.jpg to level-5-concept.jpg (shapes of v002)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel/fortress/levels/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every level has its own outline on the same plot. Small faults: in 2 to 5 the building came out about 12 % larger against the dwarves than in the concept (level 1 is enlarged to match, so its dwarves look bigger); the tall drum of level 5 has no windows. Only the game camera is drawn, not the sides."
+          },
+          "sources": [
+            "concept/character@v005"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Níveis 1 a 5"
@@ -1732,14 +1806,14 @@
   },
   "steps": {
     "options": {
-      "done": "2026-12-24T01:08:40.678Z",
-      "by": "claude",
-      "concept": null
+      "done": "2026-12-24T22:14:15.876Z",
+      "by": "owner",
+      "concept": "v005"
     },
     "concept": {
-      "done": "2026-12-24T01:34:23.435Z",
-      "by": "claude",
-      "concept": "v002"
+      "done": "2026-12-24T22:14:15.876Z",
+      "by": "owner",
+      "concept": "v005"
     },
     "views": {
       "done": "2026-12-24T01:34:23.548Z",
