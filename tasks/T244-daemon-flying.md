@@ -1,7 +1,7 @@
 ---
 id: T244
 title: Daemon option A flying and whipping, as in WBC2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T244-daemon-flying
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the flying poses of VA04 in the Hub and accept them or ask for a change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -38,7 +38,7 @@ dando chicotadas deve seguir o mesmo principio". Change nothing else.
 - [x] Level flight, wind-up and strike follow the WBC2 frames; no foot on the ground.
 - [x] Colours, wings, mask, cloth and whip are those of VA03.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts the poses.
+- [x] Owner accepts the poses.
 
 ## Implementer report
 
