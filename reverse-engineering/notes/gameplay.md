@@ -140,3 +140,41 @@ virtual; offsets are fields of the world object at `DAT_009b4d2c`.
   removed); a repeating one is paid as it starts. Right-click on a queued slot
   or Backspace removes a unit. The queue is capped at 99 units, a technical
   limit only.
+
+## Economy and match rules (from the executable, T250)
+
+Read on 2026-12-24 from `Battlecry II.exe` (static analysis, not observed in
+play). The rules in plain words are in `content/mechanics-map/economy.json` and
+`match.json`; this is where they were found.
+
+- **Standard victory**: trigger built in `0x4182e0`, checked in `0x50bb90` (by
+  `0x50ba60`, not on every tick). "Significant" is vtable +0x54: `0x511090` for
+  units, `0x51faf0` for buildings, which reads the column "STOP-DEFEAT?" of
+  `System.xcr/Building.cfg` by the owner's race. The construction state is not
+  tested, so a building under construction seems to count. Defeat: `0x5294e0`;
+  end of match: `0x4a2510`.
+- **Damage and conversion**: `0x519200` applies damage to a unit. If the damage
+  is above 0 and the unit is converting (+0x154, `0x51a540`) its order ends.
+  `0x520937` does the same for a Keep.
+- **Conversion**: order `0x513a90`, search `0x53b850`, time and radius
+  `0x51a250`, `0x51d070`, end `0x5178b0` (which searches again), new owner
+  `0x49bff0`. The time table `0x619a40` starts at skill 6; the 48-80 s of
+  `Conversion.txt` for skills 1 to 5 are not used.
+- **Worker points** `0x51a5f0`: 2 for the Dwarven Smith and the Dark Dwarf
+  Engineer, 1 for other builders, 0 for Wisps, Treants, Eagles and heroes.
+- **Starting resources** `0x43b240`: 20, 100, 300, 600, 1000.
+- **Income research** `0x5272f0`, table `0x620fe8`: 1, 2, 4, 6 per mine per 4 s.
+- **Army limit** `0x528f80`, Keep table `0x620ff8`, Command `0x51d190`, room for
+  a unit `0x5299d0`. Command 10 and three towers give 5 + 6 = 11, as observed.
+- **Trade** `0x4ca150`: 50%, or 66% with the Trading ability.
+- **Merchant price** table `0x619f78`: 150% at skill 0, then as in
+  `content/mechanics/merchant.json`.
+- **Computer sides** by level (Squire to Emperor): Merchant skill `0x60e530` =
+  0, 10, 20, 20, 25, -1 (the price function reads -1 as skill 0, so 150% for an
+  Emperor, probably a mistake); research time `0x5237c0` = 100, 100, 100, 90,
+  80, 70%; building damage `0x520520` = -2, 0, 1, 2, 3, 5; enemy choice
+  `0x4f1c00`. No income bonus was found. `0x5237c0` skips the "can pay" test for
+  them and `0x43b910` stops at 0, so they may start work they cannot fully pay;
+  whether the planner prevents it was not checked.
+- Not found: what the +10 army limit of mode `DAT_006d32fe == 3` is for
+  (probably the tutorial), and how often per second victory is checked.

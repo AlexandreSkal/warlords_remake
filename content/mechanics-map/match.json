@@ -1,0 +1,719 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "match",
+  "name": "Match",
+  "summary": "How a match is set up, how large an army may be, how it is won and lost, and how the computer plays.",
+  "mechanics": [
+    {
+      "id": "skirmish-setup",
+      "name": "Skirmish set-up",
+      "group": "Set-up",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "Two to six sides on a chosen or random map. Per side: who plays (player, computer level, closed), team, race or random, starting resources. For all: victory rule, highest Keep level (1 to 5 or no building), map and vision, quests, unit points, speed and special rules.",
+        "source": "manual pp. 8-11; XCIStrings.txt",
+        "certainty": "manual"
+      },
+      "ours": {
+        "rule": "The first match has no set-up screen: one fixed map, Dwarves against Dwarves, the player against one AI.",
+        "decided": "T248, 3 and 15"
+      },
+      "links": [
+        "match/standard-victory",
+        "match/teams",
+        "match/special-rules",
+        "economy/starting-resources"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "start-position",
+      "name": "Start of a match",
+      "group": "Set-up",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "A side starts with its hero, 300 of each resource by default, three towers and no Keep. It has no builder unless unit points bought one. On random maps the start places are picked away from water and from the other sides; pairs closer than 25 cells are strongly avoided.",
+        "source": "observed; program 0x414530, 0x415400",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "A side starts with a Hero, one Dwarven Smith and 300 of each resource, without a base.",
+        "decided": "T248, 16"
+      },
+      "links": [
+        "match/starting-towers",
+        "match/starting-army",
+        "match/starting-mines",
+        "economy/starting-resources"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "starting-towers",
+      "name": "Starting towers",
+      "group": "Set-up",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "On random maps each side gets three finished towers of its race (Dwarf Tower) at random places about 7 to 14 cells from its start, except in Pitched Battle. \"Tough Starting Towers\" doubles their values and gives 750 hits. Each tower adds 2 to the army limit and counts for victory.",
+        "source": "program 0x414530, 0x414800",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "No starting towers in the first match: a side has only its Hero and one Smith.",
+        "decided": "T248, 16"
+      },
+      "links": [
+        "match/army-limit",
+        "match/standard-victory"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "starting-mines",
+      "name": "Mines at the start",
+      "group": "Set-up",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Mines of the four kinds stand near each start. The gold and ore mines seen were level 3; others were not checked. A random map has a Low, Medium or High resources option.",
+        "source": "observed; XCIStrings.txt",
+        "certainty": "observed"
+      },
+      "ours": {
+        "rule": "Four level 3 mines, one of each resource, near each start.",
+        "decided": "T248, table \"already the same\""
+      },
+      "links": [
+        "economy/mine-types"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "starting-army",
+      "name": "Starting army by unit points",
+      "group": "Set-up",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "With 1 to 50 unit set-up points, each side buys units from the hero's retinue and the basic units of its race before the match. Handicapping (multiplayer only) gives extra points to the side with the weaker hero.",
+        "source": "manual pp. 10-11, 31",
+        "certainty": "manual"
+      },
+      "values": "attributes/setup-points",
+      "links": [
+        "match/start-position",
+        "match/pitched-battle"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "army-limit",
+      "name": "Army limit",
+      "group": "Army",
+      "origin": "wbc2",
+      "decision": "open",
+      "wbc2": {
+        "rule": "Limit = highest Keep level (5, 10, 15, 20, 30; none 0) + 2 for most other finished buildings, mines and walls 0 + half the living hero's Command (above 20: Command minus 10) + the Barbarian Horde research. Extra Keeps add 2 each. The limit never passes 250. A unit starts only if used + queued + its cost fits; losing buildings kills nobody.",
+        "source": "program 0x528f80, 0x5299d0, 0x51d190, 0x523e80, table 0x620ff8; observed 11 at the start",
+        "certainty": "confirmed"
+      },
+      "question": {
+        "text": "T248 item 21 wants the WBC2 formula with larger numbers, aiming at 100. Which numbers?",
+        "recommendation": "Double every part of the limit and keep unit costs: Citadel 10, 20, 30, 40, 60, other buildings 4, hero equal to his Command up to 20. A level 5 Citadel, Command 10 and ten buildings give 110."
+      },
+      "values": "attributes/army-points",
+      "links": [
+        "match/army-points",
+        "economy/mine-workers"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "army-points",
+      "name": "What a unit costs of the limit",
+      "group": "Army",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Each unit uses its army value. Heroes, summoned units, retinue and units inside a mine use 0. Four Peasants use 1, two Bats or Spiders use 1 and four animals use 1, each group rounded up. A unit in training counts from the moment it is queued.",
+        "source": "program 0x528f80, 0x5299d0; Army.cfg",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/army-points",
+      "links": [
+        "match/army-limit"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "standard-victory",
+      "name": "Standard victory",
+      "group": "Victory",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A side loses the moment it owns nothing significant, and a side wins when no living enemy side owns anything significant. There is no timer and no need of a Keep or a hero. Significant are any living unit, builders too, that is not inside a mine or building, and the buildings on the list of its race. Dwarves: Citadel, Armory, Foundry, College, Eyrie, temples, Dwarf Tower and Mortar. Not Brewery, Trading Post, Workshop, mines, walls or most captured buildings of other races.",
+        "source": "program 0x4182e0, 0x50bb90, 0x511090, 0x51faf0; Building.cfg column \"STOP-DEFEAT?\"",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/defeat",
+        "match/hero-death",
+        "match/ai-resignation"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "defeat",
+      "name": "What happens to a defeated side",
+      "group": "Victory",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "All its units vanish, all its buildings turn neutral and everybody reads \"... has been defeated!\". The player who loses goes to the Defeat screen at once, even with an ally still alive. If an ally wins, the player wins too.",
+        "source": "program 0x5294e0, 0x4a2510",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/standard-victory",
+        "match/teams",
+        "match/results"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hero-death",
+      "name": "Hero death in a skirmish",
+      "group": "Victory",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "In Standard victory a dead hero does not end the match. He does not return in that match, and his side loses his army limit bonus, his conversion help to generals and his Merchant price. If he was the last thing the side had, it loses.",
+        "source": "program 0x511090, 0x528f80, 0x51a250; no revival found; manual",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/standard-victory",
+        "match/army-limit",
+        "economy/general-conversion",
+        "match/assassination"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "resignation",
+      "name": "Resigning",
+      "group": "Victory",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A player who leaves loses. With \"Resignation Kills Side\" on, the units of a side that resigns vanish and its buildings turn neutral, as in a defeat.",
+        "source": "manual p. 10; program 0x5294e0",
+        "certainty": "manual"
+      },
+      "links": [
+        "match/defeat",
+        "match/ai-resignation"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "ai-resignation",
+      "name": "A beaten computer side resigns",
+      "group": "Victory",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "With this option on, in Standard victory only, a computer side gives up when it has no living hero, uses at most 5 army points, has a limit of at most 15, and an enemy uses over 10 times its army or has over twice its limit. It does not if a human ally lives. It saves hunting the last unit.",
+        "source": "program 0x4f3b50, 0x4f1780",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/standard-victory",
+        "match/ai-levels"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "raze-all",
+      "name": "Raze All Buildings",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "After the first 300 s a side with no building left, mines excepted, loses. In those 300 s it can only lose by the Standard rule. The program also counts mines when it looks at the enemies, which looks like a mistake.",
+        "source": "program 0x50bb90, 0x5207b0; manual p. 11",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/standard-victory"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "kill-all",
+      "name": "Kill All Units",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "After the first 300 s a side with no living unit loses, whatever buildings it has.",
+        "source": "program 0x50bb90; manual p. 11",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/standard-victory"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "assassination",
+      "name": "Assassination",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A side loses when its hero dies. The last hero, or team of heroes, wins. There is no timer.",
+        "source": "program 0x50bb90; manual p. 11",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/hero-death"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "raze-slug-fest",
+      "name": "Raze Fest and Slug Fest",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A 30-minute match. Most buildings razed (Raze Fest) or most units killed (Slug Fest) wins. A tie adds 5 minutes.",
+        "source": "program 0x4182e0, 0x50bb90; manual p. 11",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "fortress",
+      "name": "Fortress",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "After the first 300 s a side without a Keep loses.",
+        "source": "program 0x50bb90; manual p. 11",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "king-of-the-castle",
+      "name": "King of the Castle",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The first side to finish a level 5 Keep wins.",
+        "source": "program 0x50bb90; manual p. 12",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "merchants",
+      "name": "Merchants",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The first side to hold 2500 of each of the four resources wins. It needs a level 4 Keep, because of the resource cap.",
+        "source": "program 0x4182e0; manual p. 12",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/resource-cap"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "horde",
+      "name": "Against the Horde",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Side one is the Horde and starts with many units; all other sides are allied against it. The Standard rule decides.",
+        "source": "manual p. 12; program 0x4182e0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/teams",
+        "match/standard-victory"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "battle-of-titans",
+      "name": "Battle of the Titans",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each side starts with the Titan of its race, and enemy heroes are level 50. The Standard rule decides.",
+        "source": "manual p. 12; program 0x4182e0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/standard-victory"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "pitched-battle",
+      "name": "Pitched Battle",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Each side has 50 unit points and nothing can be built. There are no starting towers. The Standard rule decides.",
+        "source": "manual p. 12; program 0x414530, 0x4d6260",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/starting-army",
+        "match/standard-victory"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "capture-the-flag",
+      "name": "Capture the Flag",
+      "group": "Other victory rules",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Multiplayer only. The side that converts and holds every flag on the map wins. Flags cannot be destroyed.",
+        "source": "manual p. 12; program 0x50bb90",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "economy/conversion-targets"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "teams",
+      "name": "Teams and allies",
+      "group": "Sides",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Sides with the same team number are allied for the whole match, in up to four teams; this cannot change after the start. Allies win together and do not count as enemies in any victory rule.",
+        "source": "program 0x4d6260, 0x50bb90; manual p. 9",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/defeat",
+        "economy/send-resources"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "ai-levels",
+      "name": "Computer levels",
+      "group": "Computer opponents",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "Six levels: Squire, Knight, Lord, Prince, Warlord, Emperor. Income and starting resources are the same as a player's. Each level adds 2 to the army limit. Prices follow a fixed Merchant skill: Squire 150%, Knight 100%, Lord and Prince 83%, Warlord 78%. Research takes 90, 80 and 70% of the time from Prince up. Building damage changes by -2, 0, 1, 2, 3 and 5, and mana returns faster from Lord up.",
+        "source": "program 0x528f80, 0x407740, 0x5237c0, 0x520520, 0x511fc0",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The first match has one simple AI that converts mines, builds, trains and attacks. The levels come later.",
+        "decided": "T248, 15"
+      },
+      "links": [
+        "match/ai-behaviour",
+        "match/army-limit",
+        "economy/merchant-skill"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "ai-behaviour",
+      "name": "How the computer plays",
+      "group": "Computer opponents",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "It chooses one enemy, nearer ones first and with a grudge against whoever hurt it; low levels prefer other computers and high levels the human. It reviews its plan every 15 s. It repairs buildings below about two thirds of their hits, checking every 20 s. Its Keep converts within 32 cells in 120 s, and its hero and generals reach 3 cells farther. Some personalities send the hero home below 200 hits until he has 250.",
+        "source": "program 0x4f1780, 0x4f1c00, 0x4f3700, 0x4f7470, 0x524d30, 0x51d070",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/ai-levels",
+        "match/ai-personality",
+        "economy/keep-conversion"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "ai-personality",
+      "name": "Computer personality",
+      "group": "Computer opponents",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Personality files set what a computer side builds, trains, researches and attacks with first. The game ships 14, for example Miner, Defender, Reckless, Siegemaster and Goblin King, some for one race.",
+        "source": "CustomAI/*.ai; appendix",
+        "certainty": "manual"
+      },
+      "links": [
+        "match/ai-behaviour"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "game-speed",
+      "name": "Game speed",
+      "group": "During the match",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "Five speeds from Very Slow to Very Fast, which can change during the match.",
+        "source": "manual pp. 11, 14; XCIStrings.txt",
+        "certainty": "manual"
+      },
+      "ours": {
+        "rule": "Times are the real WBC2 seconds, with one general speed setting.",
+        "decided": "T248, 17"
+      },
+      "links": [
+        "match/pause"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "pause",
+      "name": "Pause and save",
+      "group": "During the match",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "F12 pauses a single player match; there is no pause in multiplayer. Each hero has one saved battle, removed when the battle ends.",
+        "source": "manual; Hot_Keys.txt",
+        "certainty": "manual"
+      },
+      "links": [
+        "match/game-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "special-rules",
+      "name": "Special match rules",
+      "group": "Set-up",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "Switches that take something out of the match: No Dragons, No Eyries, No Titans, No Towers, No Walls, No Heroes, Tough Towers. The Keep level limit does the same for upgrades.",
+        "source": "manual p. 11; XCIStrings.txt",
+        "certainty": "manual"
+      },
+      "links": [
+        "match/skirmish-setup"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "i-am-the-greatest",
+      "name": "I Am The Greatest",
+      "group": "Set-up",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A challenge switch: every enemy AI is Emperor with a level 50 hero, the map is hidden with fog, quests are off, unit points are 5, the Keep goes to level 5 and walls are banned. A win gives 30 more experience.",
+        "source": "manual p. 11; program 0x4d6260, 0x4502f0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/ai-levels",
+        "match/experience-reward"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "results",
+      "name": "Results screen",
+      "group": "After the match",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "After the match four tables compare the sides: hero, resources (in, out, total), units (produced, lost, killed) and buildings (built, lost, razed, converted).",
+        "source": "XCIStrings.txt",
+        "certainty": "manual"
+      },
+      "links": [
+        "match/experience-reward",
+        "match/defeat"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "experience-reward",
+      "name": "Experience from a match",
+      "group": "After the match",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "The hero earns experience for the match: about 6 for a win or 4 for a loss, plus map size (up to 3), units killed, buildings razed and enemies beaten by their level, each with a cap. A dead hero gets 75%. One match gives at most 100, and nothing under the No Heroes rule.",
+        "source": "program 0x4502f0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/results",
+        "match/hero-death"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}
