@@ -46,6 +46,10 @@ struct WARLORDSSPIKE_API FWarCost
 UENUM()
 enum class EWarOrder : uint8 { Move, Attack, AttackMove, Hold, Patrol, Guard, Convert, Work, Build, Repair, Garrison, Cast };
 
+/** What a unit does without an order. Magic is Standard, and casts by itself. */
+UENUM()
+enum class EWarStance : uint8 { Standard, Aggressive, Defensive, StandGround, Cowardly, Rampant, Scout, Magic };
+
 USTRUCT()
 struct FWarOrder
 {
@@ -56,6 +60,8 @@ struct FWarOrder
 	UPROPERTY() TObjectPtr<UWarBody> Target;
 	/** A type or a spell, when the order needs one. */
 	UPROPERTY() FName What;
+	/** A group walks at the speed of its slowest, in cm/s; 0: at its own. UWarMatch::Order sets it. */
+	UPROPERTY() float MostSpeed = 0.f;
 	/** Set once the unit has begun it. */
 	float Seconds = 0.f;
 };

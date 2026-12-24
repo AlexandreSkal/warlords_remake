@@ -17,6 +17,7 @@ void UWarBody::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 	DOREPLIFETIME(UWarBody, Type);
 	DOREPLIFETIME(UWarBody, Hits);
 	DOREPLIFETIME(UWarBody, MaxHits);
+	DOREPLIFETIME(UWarBody, Stance);
 	DOREPLIFETIME(UWarBody, Side);
 }
 
