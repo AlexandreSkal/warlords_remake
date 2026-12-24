@@ -751,8 +751,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -799,7 +799,7 @@
       ]
     },
     "rig/body": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
       "requests": [],
       "versions": [
@@ -864,6 +864,357 @@
           "sources": [
             "model/assembled@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:04:16.832Z",
+          "author": "claude",
+          "note": "Same as v001 with both hands closed into fists for running and punching; nothing else changed (T172)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "fists-s.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1183142,
+              "sha256": "cb17d6d761d487b6b9dc562aa0cf979f0da547ec56e8668c29145431f39644e6"
+            },
+            {
+              "name": "dwarf-runner.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18100756,
+              "sha256": "005c90dfd70a1ac1abcba3fa37760e5dfc69ea9303c6663ded985042502a1555"
+            },
+            {
+              "name": "SK_DwarfRunner.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 13807820,
+              "sha256": "33dad304998641d4fb166983234c8b0cc1ac3d13c3cf2c7e3bba20150421e217"
+            },
+            {
+              "name": "dwarf-runner.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 17427042,
+              "sha256": "e8b39659bc8f6ff294b0cf9a1818548ededb8185a49ac1db9f9efab728bb19b8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/rig/rig.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes: 5,477 triangles, 23 bones, 1.40 m"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:04:17.284Z",
+          "author": "claude",
+          "note": "Run, the unit's only way of moving, as in WBC2: 16-frame loop, 1.6 m per loop",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 364937,
+              "sha256": "75dd9dcf6d5127e6243a1d474e9627e5fa07d4c6b36c029546ebfaf04ac20f0e"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 566535,
+              "sha256": "dc4826875f15d0de9cd25be27bc308ca00ff72fdc88d61b9968ed905ac3467fc"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 893805,
+              "sha256": "c23a6bc45eff12c8e62ba599d757c109307b9963fd0be6e4ae63f1023f4684be"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1239172,
+              "sha256": "fd055bdb012c20647e2c60671e6277885bbc2225c293caf7489a3d275d521375"
+            },
+            {
+              "name": "A_DwarfRunner_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 186220,
+              "sha256": "4c0dc15f5010ff034dd2723b26ca222fc3ec950bf5331195ec6ab2e74969873c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:04:17.575Z",
+          "author": "claude",
+          "note": "Guard, step in, straight right, left arm swings out, back; hit on frame 14 of 27",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 710640,
+              "sha256": "ac29b5ab8dae9d8dfbc6d6021246886b8e59f98e9d19f844f3a93e6cc4804ed8"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 396490,
+              "sha256": "5b83d709d1b721119e5e50f3ed4ccb3176e1634fe8b69d620d4aa1515910a6e5"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 710889,
+              "sha256": "5f1f55c2013cec3c7144a6242c9a5a37c4cfe78868efbdbf4ce181efb3b94c44"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1241964,
+              "sha256": "a68a0a5fb149a86565bdb6084ff7f5b65fcb6cd1976e5f630fd91531bb784ad2"
+            },
+            {
+              "name": "A_DwarfRunner_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 209980,
+              "sha256": "75224c4c50ee75e01ff555cdf942a0899cf7562493dc4fa204db0dd1218e5ecc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:04:17.938Z",
+          "author": "claude",
+          "note": "Standing and breathing, 48-frame loop",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 213086,
+              "sha256": "ce834c2753a2873d43623a5c439c9788946f7fdae4229d4104a2d199185b7882"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 169912,
+              "sha256": "abe530f14d11a1d6ae1ca6439117f0f6da10271141cd176099a87c3ac09ced48"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1247516,
+              "sha256": "1c9d60081a055f5d59b8e017d3a7e091c4ee95fc5aaea7b33a1d38db555f1442"
+            },
+            {
+              "name": "A_DwarfRunner_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 239228,
+              "sha256": "28a9bf18e562028a6fa3075d8f03eb6130637a7462871f6739d7adcbb3a75544"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
+        }
+      ]
+    },
+    "animation/idle-stretch": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:04:18.238Z",
+          "author": "claude",
+          "note": "Now and then a sprinter's stretch, 74 frames, starts and ends on Idle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleStretch-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 647394,
+              "sha256": "8210f672843134b5a90dd01937facfb474414dea1c68a926b2da0c010643c78f"
+            },
+            {
+              "name": "IdleStretch.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 486688,
+              "sha256": "c91bf32f64edb72aa5c993628a72fc9407525b11dd9e5d554c0710d63a24106d"
+            },
+            {
+              "name": "IdleStretch-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 764800,
+              "sha256": "557bf00d1296ca9e2da6a242a328728d9aff6008c4eef2ace3061553add064bc"
+            },
+            {
+              "name": "IdleStretch.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1259364,
+              "sha256": "0482842c8556e80fad25fe0d2e3071ccaf6b4e47ae0adcc1c7a27992e1370a71"
+            },
+            {
+              "name": "A_DwarfRunner_IdleStretch.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 290636,
+              "sha256": "08c6a8cb50e0873d4dd76a4038398ade87e95ca6e21a1a7baef0d58f7ddc81d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T01:04:18.621Z",
+          "author": "claude",
+          "note": "Thrown up and forward, lands on the knees, falls face down; 27 frames, hold the last",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 740981,
+              "sha256": "42baf400ddfeb043a1ccedcc128109a231ccca09d552305997c70ed2c092dd84"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 499121,
+              "sha256": "973290b4876506594254d23a43ec7ee28ef800b324b561525ee2eee01c91793a"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 840659,
+              "sha256": "7cd88cc3a8a5054cf2214bb8b38313ba4d784a30706ad3c0564ca631e781f030"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1243864,
+              "sha256": "06d49c005d91f56678882490d4d725c049924fa5e37f250dd43aabfd6a4d081c"
+            },
+            {
+              "name": "A_DwarfRunner_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 209980,
+              "sha256": "41e08d31d5532ccf8edf1c0d1926abacd75a991c722465ef5f57e5445561670b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-runner/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         }
       ]
     }
@@ -896,6 +1247,16 @@
     },
     "light": {
       "done": "2026-12-24T00:48:13.152Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "blender": {
+      "done": "2026-12-24T01:04:16.379Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "animation": {
+      "done": "2026-12-24T01:04:18.941Z",
       "by": "claude",
       "concept": "v002"
     }

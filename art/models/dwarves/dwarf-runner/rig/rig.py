@@ -5,9 +5,10 @@ Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; only the
 joint positions below are the Runner's own. Beard and hair follow the head;
 satchel and rope hang from the pelvis by the loop and ride on the thigh below it.
 """
-import os, sys
+import math, os, sys
 import bpy, bmesh
 import numpy as np
+from mathutils import Matrix, Vector
 from mathutils.kdtree import KDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../../../../pipeline/tools'), os.path.join(HERE, '../../dwarf-infantry/light')]
@@ -108,6 +109,22 @@ o.vertex_groups.clear()
 for i, nm in enumerate(names):
     g = o.vertex_groups.new(name=nm)
     for v in np.flatnonzero(W[:, i]): g.add([int(v)], float(W[v, i]), 'REPLACE')
+
+# The Runner fights with his fists (T172): there are no finger bones, so the hands are closed in the mesh
+KNUCKLE, TOP, PALM, BAR = .700, 1.068, 1.022, .010
+half = (TOP - PALM) / 2; turn = BAR + half
+for v in me.vertices:
+    s_ = 1 if v.co.x > 0 else -1; d = abs(v.co.x)
+    if is_gear[v.index] or d < .672 or not .9 < v.co.z < 1.15: continue
+    if v.co.y < .006 and d < .728 and v.co.z < 1.045:          # thumb: down and across the closed fingers
+        t = min(max((d - .672) / .03, 0), 1); piv = Vector((s_ * .676, -.004, 1.018)); q = v.co - piv
+        q = Matrix.Rotation(s_ * math.radians(38) * t, 3, 'Y') @ q; q = Matrix.Rotation(s_ * math.radians(58) * t, 3, 'Z') @ q
+        v.co = piv + q; continue
+    along = d - KNUCKLE
+    if along <= 0: continue
+    h = min(max(v.co.z - (PALM + half) + along * .12, -half), half); a = min(along / (turn * .80), math.radians(225))
+    v.co = Vector((s_ * (KNUCKLE + (turn + h) * math.sin(a)), v.co.y, PALM - BAR + (turn + h) * math.cos(a)))
+me.update()
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 bpy.context.scene.render.fps = 24
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'dwarf-runner.blend'), compress=True)

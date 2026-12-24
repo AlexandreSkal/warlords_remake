@@ -14,7 +14,8 @@ a task or milestone finishes. Newest entries first.
 - T146 complete (2026-12-23), approved by the owner and merged: L_TerrainLook with eight grounds (meadow, forest, desert, snow, swamp, lake, black soil, trails), grass in the wind, units lit from the camera side. Walk jump and blinking shadows fixed after the owner's Play test. 10 ms with 40 units, 32 ms with 300 (bone animation is the bottleneck, see T151). Free Megascans wait for the owner's Epic login.
 - T143 complete (2026-12-23), approved by the owner and merged: perspective camera with rotation, plus a test scene. The owner chose 38 degrees; a list in the game switches between 32 and 38.
 - T168 in review (2026-12-23). Dwarf Infantry tier 1 joined and rigged: model/assembled v004 and rig/body v005, one mesh, one texture set, 5,810 triangles. The shared humanoid skeleton (23 bones, no fingers) is art/pipeline/skeletons/humanoid.json with art/pipeline/tools/humanoid_rig.py. Sizes are provisional: 1.40 m, axe 0.50, shield 0.62 of it. Next: owner approves, then step 8, animation (the left arm needs new keys).
-- T169 in review (2026-12-23). Dwarf Runner joined and rigged: model/assembled and rig/body v001, one mesh, one texture set, the 23 shared bones of T168 (art/models/dwarves/dwarf-runner/rig/). Next: owner approves, then step 8, animation; a run is the clip that matters.
+- T172 in review (2026-12-23). Dwarf Runner animated after WBC2 (ADSX): animation/walk (a run), attack, idle, idle-stretch, death v001, and rig/body v002 with closed fists (art/models/dwarves/dwarf-runner/animation/). Next: owner approves, then step 9, Unreal.
+- T169 complete (2026-12-23), approved by the owner. Dwarf Runner joined and rigged: model/assembled and rig/body v001, 23 shared bones of T168.
 - T166 complete (2026-12-23), approved by the owner. Light Dwarf Runner: model/light v001, 5,477 triangles, built by art/models/dwarves/dwarf-runner/light/.
 - T164 done (2026-12-23). High detail Tripo models of the Dwarf Runner: model/body, model/satchel, model/rope v001. The owner allowed its 3D to start beside the Infantry. Approved by the owner. Next: the light model (T166).
 - T161 complete (2026-12-23), approved by the owner. Dwarf Runner concept/character v002, T-pose body, satchel, rope and their four views.
@@ -117,6 +118,7 @@ a task or milestone finishes. Newest entries first.
 | T166 | Dwarf Runner light model. |
 | T168 | Dwarf Infantry joined, one texture; shared humanoid skeleton. |
 | T169 | Dwarf Runner joined, one texture, shared skeleton. |
+| T172 | Dwarf Runner clips after WBC2: run, attack, idle, stretch, death. |
 | T137 | Dwarf Infantry closed hand on the axe, shield on the forearm, gear-against-body checks. |
 | T136 | Hub art shows the T132 one-handed attack; video first in animation cards. |
 | T133 | Hub art shows the T130 gear tiers (images, 3D, attacks, rig). |
