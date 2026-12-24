@@ -48,6 +48,22 @@ Decision about option A: more blue from above comes from its own clothes, no new
 piece. Narrow jerkin straps leave both shoulders blue, and the blue skirt is
 longer. A shoulder cloth (T223) would repeat the Dwarf Infantry.
 
+### Second run (Hub button again, 2026-12-24 09:38)
+
+Still blocked, nothing new in the Hub.
+
+- Codex: one try, same 429 image limit, open again at 19:02.
+- Canva: the game picture came out this time, media `MAHepAa8KLg`. Enlarging
+  and placing the pictures in a design to export them were both refused: "Not
+  enough AI credits". Only previews of 200 px are readable here.
+- Judged from the previews: the front `MAHepITALu8` follows the prompt except
+  the jerkin straps, still wide, so the shoulders are only partly blue. The
+  game picture shows hardly more blue than option A. Neither is checked in
+  full size.
+- Shortcut: if the owner downloads the front from Canva
+  (https://www.canva.com/M/MAHepITALu8) and sends the file, review it in full
+  size and use it if it passes. Otherwise follow Next.
+
 ### Next
 
 1. Front with `codex exec` in a scratch folder; prompt below. Image 1 is
