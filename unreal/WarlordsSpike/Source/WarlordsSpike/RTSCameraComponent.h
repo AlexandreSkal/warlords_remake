@@ -32,7 +32,7 @@ struct FRTSCameraPreset
  *
  * Keys follow Age of Empires IV: [ and ] turn 45 degrees (numpad 4 and 6
  * too), Alt + mouse turns freely, Backspace faces home. The list at the top
- * right picks a preset, and so do the keys 1 and 2.
+ * right picks a preset, and so do the keys 9 and 0.
  */
 UCLASS(ClassGroup = (Warlords), meta = (BlueprintSpawnableComponent))
 class WARLORDSSPIKE_API URTSCameraComponent : public UActorComponent
@@ -57,6 +57,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void SetPreset(int32 Index);
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void Turn(int32 Direction);
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void ResetTurn();
+	static TArray<AActor*> SelectedUnits(const APlayerController& Player);
+
 	UFUNCTION(BlueprintPure, Category = "RTS Camera") int32 GetPreset() const { return Preset; }
 	UFUNCTION(BlueprintPure, Category = "RTS Camera") float GetYaw() const { return Yaw; }
 
