@@ -76,6 +76,10 @@ one. Daemons have no style yet, so the options also propose their look.
    redo the sheets of A and C as v002 with the faults in their verdicts fixed.
 3. Check against `wbc2-details.md`, merge as review and stop.
 
+Since T239 the design of A to follow is VA02 (`option-a` v002, bigger wings): use its
+sheet for the battle of A, and redo A from it, not from v001. In `sheet-prompt.txt`
+leave out "narrow enough for three views to fit" for A: the wings need a wide picture.
+
 ## Review
 
 Nothing to review yet.
