@@ -1,0 +1,9 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "peasant",
+  "name": "Peasant",
+  "unitId": "peasant",
+  "slots": {}
+}
