@@ -217,8 +217,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Defeat and Victory screens read AWarSide::bLost, with play again and quit. What happens to the units and buildings belongs to the outcome (T257)."
       }
     },
     {
@@ -608,8 +608,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "In the menu; content/mechanics/game-speed.json. The factors 0.5 to 2 are a first value."
       }
     },
     {
@@ -628,8 +628,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Esc or F12 opens the menu and stops the match. No saved battle."
       }
     },
     {

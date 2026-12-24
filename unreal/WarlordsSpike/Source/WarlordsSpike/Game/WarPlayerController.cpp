@@ -79,7 +79,11 @@ void AWarPlayerController::EndMode()
 
 void AWarPlayerController::Order(const FWarOrder& Wanted, bool bQueue)
 {
-	const TArray<UWarUnit*> Units = SelectedUnits();
+	Order(SelectedUnits(), Wanted, bQueue);
+}
+
+void AWarPlayerController::Order(const TArray<UWarUnit*>& Units, const FWarOrder& Wanted, bool bQueue)
+{
 	if (!Units.IsEmpty())
 	{
 		ServerOrder(Units, Wanted, bQueue);
@@ -130,7 +134,7 @@ bool AWarPlayerController::Under(const FVector2D& Screen, UWarBody*& Body, FVect
 	for (UWarBody* Each : Match()->Bodies())
 	{
 		FVector2D At;
-		if (IsValid(Each) && Each->IsA<UWarUnit>() && Each->IsAlive() && ProjectWorldLocationToScreen(Each->Place(), At) && FVector2D::Distance(At, Screen) < Best)
+		if (IsValid(Each) && Each->IsA<UWarUnit>() && Each->IsAlive() && Each->IsOnMap() && ProjectWorldLocationToScreen(Each->Place(), At) && FVector2D::Distance(At, Screen) < Best)
 		{
 			Best = FVector2D::Distance(At, Screen);
 			Body = Each;
@@ -149,7 +153,7 @@ TArray<UWarBody*> AWarPlayerController::InBox(const FBox2D& Box) const
 	for (UWarBody* Each : Match()->Bodies())
 	{
 		FVector2D At;
-		if (IsValid(Each) && Each->IsAlive() && Each->GetSide() == Side && ProjectWorldLocationToScreen(Each->Place(), At) && Box.IsInside(At))
+		if (IsValid(Each) && Each->IsAlive() && Each->IsOnMap() && Each->GetSide() == Side && ProjectWorldLocationToScreen(Each->Place(), At) && Box.IsInside(At))
 		{
 			(Each->IsA<UWarUnit>() ? Units : Others).Add(Each);
 		}
@@ -255,7 +259,7 @@ void AWarPlayerController::ReadMouse()
 void AWarPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
-	if (Selected.RemoveAll([](const TWeakObjectPtr<UWarBody>& Each) { return !Each.IsValid() || !Each->IsAlive(); }))
+	if (Selected.RemoveAll([](const TWeakObjectPtr<UWarBody>& Each) { return !Each.IsValid() || !Each->IsAlive() || !Each->IsOnMap(); }))
 	{
 		OnSelection.Broadcast();
 	}

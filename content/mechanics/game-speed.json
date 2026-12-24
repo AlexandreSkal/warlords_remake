@@ -1,0 +1,24 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "game-speed",
+  "name": "Game speed",
+  "status": "implemented",
+  "category": "interface",
+  "summary": "One setting makes the whole match faster or slower. At Normal every time is the real WBC2 number of seconds.",
+  "tables": [
+    {
+      "id": "speeds",
+      "name": "Factor of time by speed",
+      "columns": ["Speed", "Factor"],
+      "rows": [
+        ["Very slow", 0.5],
+        ["Slow", 0.75],
+        ["Normal", 1],
+        ["Fast", 1.5],
+        ["Very fast", 2]
+      ]
+    }
+  ],
+  "notes": "T248, 17: the real WBC2 seconds with one general speed setting. WBC2 has five speeds by these names (manual pp. 11, 14); its factors are not known, so these are first values (T256). Chosen in the menu of the match in Unreal."
+}

@@ -80,4 +80,6 @@ struct FWarCommand
 	UPROPERTY() FName What;
 	UPROPERTY() FVector Place = FVector::ZeroVector;
 	UPROPERTY() int32 Number = 0;
+	/** The builders finish what they do first (Shift). */
+	UPROPERTY() bool bQueue = false;
 };
