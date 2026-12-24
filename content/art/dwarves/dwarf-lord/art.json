@@ -557,6 +557,27 @@
               "store": "content",
               "size": 561398,
               "sha256": "79fe3548c223ad174a93394ee07a2efb4de18b2268875b9b3ec0936d7f87cafe"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263534,
+              "sha256": "2c75953163cf7fb008e8b03e66d20b8ac0f6a841dde659727657bd4880ae45ad"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 560516,
+              "sha256": "711eb711247459cf792df09f68d6452b95768008fdd36b4b7bb152dc15ff75c9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 263386,
+              "sha256": "eb6dc0b9abef76e0c788bdd6e9d92a38211b5badd4e0ad89bc461772d329368c"
             }
           ],
           "tool": {
