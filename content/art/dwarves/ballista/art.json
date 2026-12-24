@@ -1,0 +1,9 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "ballista",
+  "name": "Ballista",
+  "unitId": "adnx",
+  "slots": {}
+}

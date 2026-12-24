@@ -362,6 +362,54 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:45:45.490Z",
+          "author": "claude",
+          "note": "Final concept from VA04: strict front, empty hands, big wings (2.0 times his height), reptile muzzle without ears. He stands only because this picture is the source of the model; in the battle all three fly and whip",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1997549,
+              "sha256": "6caa9931f360333d7223c07939866e6775f23053a1046db172496cee0183a55d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3067897,
+              "sha256": "ecc9d2a055239e7dc20b370ef087719f57f5ad76f7e171d9b809d9d27e2ba9a7"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/daemons/daemon/character-front-prompt.txt, character-front-wings-prompt.txt, finish-front.py; battle: character-battle-prompt.txt, character-battle-wing-prompt.txt",
+            "references": [
+              "concept/option-a v003 sheet (front)",
+              "concept/option-a v004 sheet and in-game (battle)",
+              "WBC2 AADE portrait and game frames",
+              "dwarf-infantry character v006 front (realism)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md, column A Fiel, is there. Front enlarged from 1254 to 2048 px. Battle: the left arm of the daemon at the top is hidden, and the wing paint has a few more blue patches than the front; the front rules"
+          },
+          "sources": [
+            "concept/option-a@v004"
+          ],
+          "code": "VA05"
+        }
+      ]
     }
   },
   "steps": {
@@ -369,6 +417,11 @@
       "done": "2026-12-24T16:53:57.898Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T22:56:55.356Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

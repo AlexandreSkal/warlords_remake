@@ -27,7 +27,7 @@ LIMITS = json.load(open(os.path.join(UNREAL, "..", "content", "art", "unit-stand
 NAME, ROOT = SPEC["name"], SPEC["folder"]
 SRC = os.path.join(UNREAL, "WarlordsSpike", "SourceArt", NAME)
 MASTER = "/Game/Warlords/Units/M_LightUnit"
-TEAM = (0.056, 0.079, 0.108)  # linear; a washed slate blue, about #43505C; the first cloth of WarGameMode.cpp
+TEAM = (0.017, 0.030, 0.054)  # linear; a dark steel blue, about #243142; the first cloth of WarSide.cpp
 PARENT = "/Game/Variant_Strategy/Blueprints/BP_StrategyUnit"
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -49,7 +49,8 @@ def master():
     own.set_editor_property("primitive_data_index", 0)
     g.link(own, "", team, "DefaultValue")
     cloth = g.hlsl(open(os.path.join(HERE, "light_unit_color.ush")).read(),
-                   {"Paint": (color, "RGB"), "Team": (team, "")}, {"return": 3})
+                   {"Paint": (color, "RGB"), "Team": (team, ""), "Bump": (normal, "RGB"),
+                    "Facing": (g.node(unreal.MaterialExpressionVertexNormalWS), "")}, {"return": 3})
     g.out(cloth, P.MP_BASE_COLOR)
     g.out(normal, P.MP_NORMAL, "RGB")
     for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):
