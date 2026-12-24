@@ -28,7 +28,9 @@ void WarStandIn::Paint(UStaticMeshComponent& Part, const FLinearColor& Colour)
 
 UClass* WarStandIn::UnitClass(FName Type)
 {
-	const FString File = FPaths::ProjectDir() / TEXT("../units") / Type.ToString() + TEXT(".json");
+	// The hero borrows the Dwarf Lord's model until he has his own (T248, 16).
+	const FString Model = Type == TEXT("dwarf-hero") ? TEXT("dwarf-lord") : Type.ToString();
+	const FString File = FPaths::ProjectDir() / TEXT("../units") / Model + TEXT(".json");
 	FString Text;
 	TSharedPtr<FJsonObject> Json;
 	if (FPaths::FileExists(File) && FFileHelper::LoadFileToString(Text, *File) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) && Json)

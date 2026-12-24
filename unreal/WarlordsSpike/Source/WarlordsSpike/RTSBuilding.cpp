@@ -4,6 +4,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Game/WarPlayerController.h"
 #include "GameFramework/PlayerController.h"
 
 namespace
@@ -109,6 +110,10 @@ void ARTSBuilding::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+	if (Player && Player->IsA<AWarPlayerController>())
+	{
+		Player = nullptr; // a match has no test keys
+	}
 	if (Player && Player->WasInputKeyJustPressed(EKeys::Three))
 	{
 		ToggleBuilding();

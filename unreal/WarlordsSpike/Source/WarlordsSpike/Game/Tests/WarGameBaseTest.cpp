@@ -1,5 +1,8 @@
 #include "Game/Tests/WarTestWorld.h"
+#include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
+#include "Game/WarGameMode.h"
+#include "Game/WarPlayerController.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -159,6 +162,50 @@ bool FWarGroupTest::RunTest(const FString&)
 	TestTrue(TEXT("a click on the ground moves both"), A->Doing(EWarOrder::Move) && B->Doing(EWarOrder::Move));
 	Test.Run(4.f);
 	TestTrue(TEXT("they stand apart"), FVector::Dist2D(A->Place(), B->Place()) > 100.f);
+	return true;
+}
+
+WAR_TEST(FWarStartTest, "Base.Start")
+bool FWarStartTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	AWarGameMode::Found(*Test.Match, 1, FVector(-3000.f, 0.f, 0.f), false);
+	AWarGameMode::Found(*Test.Match, 2, FVector(3000.f, 0.f, 0.f), true);
+	const auto Count = [&](FName Type, int32 Side)
+	{
+		return Test.Match->Bodies().FilterByPredicate([&](const UWarBody* Body) { return Body->Type == Type && Body->GetSide() == Side; }).Num();
+	};
+	for (const int32 Side : {1, 2})
+	{
+		TestEqual(TEXT("a hero"), Count(TEXT("dwarf-hero"), Side), 1);
+		TestEqual(TEXT("a builder"), Count(TEXT("dwarven-smith"), Side), 1);
+		TestTrue(TEXT("300 of each"), Test.Match->Side(Side)->Stock == FWarCost{300, 300, 300, 300});
+	}
+	TestTrue(TEXT("the second is the computer"), Test.Match->Side(2)->bComputer && !Test.Match->Side(1)->bComputer);
+
+	AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
+	TArray<UWarBody*> All(Test.Match->Bodies());
+	Player->Select(All);
+	TestEqual(TEXT("commands only its own"), Player->SelectedUnits().Num(), 2);
+	int32 News = 0;
+	Player->OnSelection.AddLambda([&] { ++News; });
+	Player->SelectedUnits()[0]->Hurt(10000.f, nullptr);
+	TestEqual(TEXT("the dead obey nobody"), Player->SelectedUnits().Num(), 1);
+
+	bool bEnded = false;
+	Player->SetMode({[](UWarBody*, const FVector&, bool) { return true; }, nullptr, [&] { bEnded = true; }});
+	TestTrue(TEXT("a mode is on"), Player->HasMode());
+	Player->SetMode({});
+	TestTrue(TEXT("another one ends it"), bEnded && !Player->HasMode());
+
+	AWarCameraPawn* Eye = Test.World->SpawnActor<AWarCameraPawn>();
+	Eye->GoTo(FVector(99999.f, 0.f, 0.f));
+	TestEqual(TEXT("the camera stays on the map"), float(Eye->GetActorLocation().X), Eye->Bounds);
+	const float Width = Eye->Width();
+	Eye->Zoom(1.f);
+	TestTrue(TEXT("the wheel brings it closer"), Eye->Width() < Width);
+	Eye->Zoom(-100.f);
+	TestTrue(TEXT("but not out of the world"), Eye->Width() <= 9000.f);
 	return true;
 }
 

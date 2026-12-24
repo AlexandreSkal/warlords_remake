@@ -6,6 +6,8 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Game/WarBody.h"
+#include "Game/WarPlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
@@ -70,6 +72,18 @@ void URTSCameraComponent::PrepareUnits()
 
 TArray<AActor*> URTSCameraComponent::SelectedUnits(const APlayerController& Player)
 {
+	if (const AWarPlayerController* War = Cast<AWarPlayerController>(&Player))
+	{
+		TArray<AActor*> Chosen;
+		for (const TWeakObjectPtr<UWarBody>& Body : War->Selection())
+		{
+			if (Body.IsValid())
+			{
+				Chosen.Add(Body->GetOwner());
+			}
+		}
+		return Chosen;
+	}
 	// The Strategy sample's controller keeps the selection in a Blueprint array.
 	const FArrayProperty* Property = FindFProperty<FArrayProperty>(Player.GetClass(), TEXT("Controlled Units"));
 	const FObjectProperty* Item = Property ? CastField<FObjectProperty>(Property->Inner) : nullptr;
@@ -173,8 +187,9 @@ void URTSCameraComponent::ReadKeys(APlayerController& Player)
 	if (Player.WasInputKeyJustPressed(EKeys::LeftBracket) || Player.WasInputKeyJustPressed(EKeys::NumPadFour)) { Turn(-1); }
 	if (Player.WasInputKeyJustPressed(EKeys::RightBracket) || Player.WasInputKeyJustPressed(EKeys::NumPadSix)) { Turn(1); }
 	if (Player.WasInputKeyJustPressed(EKeys::BackSpace)) { ResetTurn(); }
-	if (Player.WasInputKeyJustPressed(EKeys::Nine)) { SetPreset(0); }
-	if (Player.WasInputKeyJustPressed(EKeys::Zero)) { SetPreset(1); }
+	const bool bGame = Player.IsA<AWarPlayerController>(); // there, digits are groups of units
+	if (!bGame && Player.WasInputKeyJustPressed(EKeys::Nine)) { SetPreset(0); }
+	if (!bGame && Player.WasInputKeyJustPressed(EKeys::Zero)) { SetPreset(1); }
 
 	FVector2D Mouse;
 	const bool bAlt = Player.IsInputKeyDown(EKeys::LeftAlt) && Player.GetMousePosition(Mouse.X, Mouse.Y);
