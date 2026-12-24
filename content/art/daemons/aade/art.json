@@ -8,8 +8,16 @@
   "slots": {
     "concept/option-a": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T15:46:26.359Z",
+          "note": "siga o estilo do A mas com asas maiores, veja in game quie as asas dele sao bem grande",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
