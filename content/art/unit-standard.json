@@ -11,7 +11,7 @@
     { "id": "light", "name": "Light model", "tool": "Tripo or Blender", "rule": "Make a low poly version of the same shape.", "needs": [{"slot": "model/light"}] },
     { "id": "blender", "name": "Bake, join and rig", "tool": "Blender", "rule": "Bake the detail into the texture, join body and gear into one mesh with one material, use the shared skeleton without fingers, with root as the top bone, and keep walk clips in place. One mesh per gear tier.", "needs": [{"slot": "rig/body"}, {"slot": "model/assembled"}] },
     { "id": "animation", "name": "Animation", "tool": "Blender", "rule": "Idle, walk, attack and death, reused from units with the same skeleton when they fit. Feet do not slide and gear stays in the hands.", "needs": [{"slot": "animation/idle"}, {"slot": "animation/walk"}, {"slot": "animation/attack"}, {"slot": "animation/death"}] },
-    { "id": "unreal", "name": "Far versions", "tool": "Unreal", "rule": "Import, make the lighter versions for far away, and reuse the skeleton and clips of similar units.", "needs": [{"unreal": "imported"}] },
+    { "id": "unreal", "name": "Far versions", "tool": "Unreal", "rule": "Import, make the lighter versions for far away, draw the unit with its army on the GPU (gpu_units.py), and reuse the skeleton and clips of similar units.", "needs": [{"unreal": "imported"}] },
     { "id": "audit", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "Run art/pipeline/tools/ue_unit_audit.py and commit the result: no warning left in the Hub. The owner sees the unit in the game camera and approves model/assembled.", "needs": [{"unreal": "clean"}, {"slot": "model/assembled", "approved": true}] }
   ],
   "limits": {
@@ -26,6 +26,7 @@
   "heroes": "Heroes may keep loose gear and more detail. Their limits are set with the first hero.",
   "art": {
     "/Game/Warlords/DwarfInfantry/BP_DwarfUnit": "dwarves/dwarf-infantry",
+    "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner",
     "/Game/Warlords/Skeleton2/BP_SkeletonUnit": "undead/skeleton"
   }
 }

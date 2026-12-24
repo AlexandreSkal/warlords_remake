@@ -752,7 +752,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -795,12 +795,53 @@
           "sources": [
             "model/light@v001"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T01:18:33.406Z",
+          "author": "claude",
+          "note": "In the game (Unreal), four zooms; same model as v001 with closed fists (T177)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game-zooms.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4639319,
+              "sha256": "878acadc2e9ae55c36bc1208418540e1622134b7176bd7137638559c08e39bd5"
+            },
+            {
+              "name": "in-game-run-attack.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5465508,
+              "sha256": "3291213cf837cdd4630a40fdd776c14e730989faf733507aa195d544e7eed19d"
+            },
+            {
+              "name": "dwarf-runner.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18100756,
+              "sha256": "005c90dfd70a1ac1abcba3fa37760e5dfc69ea9303c6663ded985042502a1555"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/dwarf-runner.json; unreal/scripts/ue/import_light_unit.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Unreal audit without warnings; drawn on the GPU with its army"
+          },
+          "sources": [
+            "rig/body@v002"
+          ]
         }
       ]
     },
     "rig/body": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -916,8 +957,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -978,8 +1019,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1040,8 +1081,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1095,8 +1136,8 @@
       ]
     },
     "animation/idle-stretch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1157,8 +1198,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1257,6 +1298,11 @@
     },
     "animation": {
       "done": "2026-12-24T01:04:18.941Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "unreal": {
+      "done": "2026-12-24T01:18:33.593Z",
       "by": "claude",
       "concept": "v002"
     }

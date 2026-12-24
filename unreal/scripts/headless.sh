@@ -11,5 +11,6 @@ for s in "$@"; do read -r f rest <<<"$s"; UE_STEPS+="$(realpath "$f") $rest"$'\n
 export UE_STEPS
 "$engine/Engine/Binaries/Linux/UnrealEditor" "$here/../WarlordsSpike/WarlordsSpike.uproject" \
   -vulkan -RenderOffscreen -unattended -nosplash -nosound -ExecCmds="py $here/ue/headless_steps.py" > "$log" 2>&1 || true
-grep -E 'LogPython|LogMaterial.*(Error|error)|Shader.*error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -60
+grep -aE 'LogPython|LogMaterial.*(Error|error)|Shader.*error|^  File |^[A-Za-z]*Error:' "$log" |
+  grep -avE 'start-up script|Python Content Module|test runner|registering <class' | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -60
 grep -q 'HEADLESS DONE' "$log"

@@ -422,3 +422,38 @@ a unit (also after `setup_dwarf_infantry.py` and `lock_dwarf_root.py`).
   the game thread spent.
 - `LOOK_CHECK=check_crowd.py` checks crossing groups, feet, interaction and
   a gathering.
+
+## Light units (T177, 2026-12-23)
+
+For a unit that followed the ten art steps, first the Dwarf Runner. One file
+per unit in `unreal/units/`: clips, speed, texture sizes and far versions.
+
+```
+blender -b --factory-startup --python-exit-code 1 -P scripts/blender/export_light_unit.py -- \
+  <clips.blend> units/dwarf-runner.json WarlordsSpike/SourceArt/DwarfRunner
+scripts/headless.sh "scripts/ue/import_light_unit.py units/dwarf-runner.json" scripts/ue/gpu_units.py
+scripts/headless.sh "scripts/ue/build_terrain_look.py --armies" ../art/pipeline/tools/ue_unit_audit.py
+LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
+```
+
+- The clips blend of the Runner comes from
+  `art/models/dwarves/dwarf-runner/animation/make_clips.py`.
+- No Manny clips, no Anim Blueprint, no physics asset: `RTSUnitRenderer`
+  plays the unit's own clips. With `warlords.GpuUnits 0` such a unit stands
+  in its T-pose, because nothing animates it on the CPU.
+- All light units share one material, `Units/M_LightUnit`.
+- The game plays idle, move and attack. Death and the idle stretch are
+  imported, but no code plays them yet.
+- `headless.sh` steps may wait for the editor: leave a generator `later`.
+- The Blueprint text tools work without MCP through
+  `unreal.ToolsetRegistry.execute_tool`.
+- `LOOK_UNITS` picks the army `check_gpu_units.py` times. 300 of a kind at
+  1080p, ms per frame, another session compiling meanwhile, so only roughly:
+
+  | | standing | walking |
+  |---|---|---|
+  | Dwarf Runner | 11.6 | 29.4 |
+  | old Dwarf Infantry | 12.7 | 29.9 |
+  | Skeleton | 12.1 | 27.9 |
+
+  The scene and the units' movement (T170) set these times, not the models.

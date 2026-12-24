@@ -1,7 +1,9 @@
 """In a window-less -game run: compare units animated on the GPU and on the
 CPU (T151). Started like capture_look.py, with LOOK_CHECK=check_gpu_units.py.
 Pictures: both ways standing, then the attack and the change back to idle.
-LOOK_ARMY=260 instead times that army standing and walking, both ways."""
+LOOK_ARMY=260 instead times that army standing and walking, both ways.
+LOOK_UNITS="DwarfRunner/BP_DwarfRunnerUnit" chooses the army's units; the ones
+of the map then leave, so only those are timed."""
 import math
 import os
 import time
@@ -61,14 +63,17 @@ def click():
 
 
 def army():
-    kinds = [unreal.load_class(None, path) for path in (
-        "/Game/Warlords/DwarfInfantry/BP_DwarfUnit.BP_DwarfUnit_C", "/Game/Warlords/Skeleton2/BP_SkeletonUnit.BP_SkeletonUnit_C")]
+    names = os.environ.get("LOOK_UNITS", "DwarfInfantry/BP_DwarfUnit Skeleton2/BP_SkeletonUnit").split()
+    kinds = [unreal.load_class(None, f"/Game/Warlords/{n}.{n.split('/')[1]}_C") for n in names]
+    before = units() if os.environ.get("LOOK_UNITS") else []
     for i in range(ARMY):
         right = (i % 26 - 12.5) * 1.35
-        unreal.RTSBenchmark.spawn_unit(units()[0], kinds[right > 0], spot(right, 8 - (i // 26) * 1.35, 130), 135)
+        unreal.RTSBenchmark.spawn_unit(units()[0], kinds[int(right > 0) % len(kinds)], spot(right, 8 - (i // 26) * 1.35, 130), 135)
     for c in unreal.ObjectIterator(unreal.Character):  # spawned units come without one
         if c.get_world() and c.get_class() in kinds and not c.get_name().startswith("Default__") and not c.get_controller():
             c.spawn_default_controller()
+    for u in before:
+        u.destroy_actor()
 
 
 def clock(label=None):

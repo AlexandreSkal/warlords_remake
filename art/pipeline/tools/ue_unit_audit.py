@@ -47,9 +47,12 @@ def travel(clip):
     return round(far)
 
 
-def clips_of(anim_class):
-    """Walking and running clips the unit's Anim Blueprint uses."""
-    todo, seen, found = [anim_class.get_path_name().split(".")[0]], set(), []
+def clips_of(actor, anim_class):
+    """Walking and running clips the unit plays: on the GPU (RTSUnitClips) and
+    in its Anim Blueprint, which a light unit does not have."""
+    gpu = actor.get_component_by_class(unreal.RTSUnitClips)
+    found = [gpu.get_editor_property("move")] if gpu and gpu.get_editor_property("move") else []
+    todo, seen = [anim_class.get_path_name().split(".")[0]] if anim_class else [], set()
     options = unreal.AssetRegistryDependencyOptions()
     while todo:
         package = todo.pop()
@@ -58,11 +61,23 @@ def clips_of(anim_class):
         seen.add(package)
         asset = unreal.load_asset(package)
         if isinstance(asset, unreal.AnimSequence):
-            if re.search(r"walk|jog|run", asset.get_name(), re.I):
+            if asset not in found and re.search(r"walk|jog|run", asset.get_name(), re.I):
                 found.append(asset)
         elif isinstance(asset, (unreal.AnimBlueprint, unreal.BlendSpace)):
             todo += [str(d) for d in registry.get_dependencies(package, options) or []]
     return found
+
+
+def instanced(actor, parts):
+    """Whether RTSUnitRenderer can draw the unit with its army: clips on the
+    Blueprint, and every version of every mesh and material ready for it."""
+    if not actor.get_component_by_class(unreal.RTSUnitClips):
+        return False
+    usage = unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH
+    return all(meshes_api.get_lod_build_settings(mesh, i).get_editor_property("optimize_for_instancing")
+               for _, mesh in parts for i in range(meshes_api.get_lod_count(mesh))) and all(
+        unreal.MaterialEditingLibrary.has_material_usage(c.get_material(i), usage)
+        for c, _ in parts for i in range(c.get_num_materials()))
 
 
 state = {"top": None}
@@ -83,7 +98,7 @@ for data in registry.get_assets_by_path(ROOT, recursive=True):
     body = actor.get_editor_property("mesh")
     state["top"] = str(body.get_bone_name(0))
     lods = [meshes_api.get_lod_count(mesh) for _, mesh in parts]
-    clips = clips_of(body.get_editor_property("anim_class"))
+    clips = clips_of(actor, body.get_editor_property("anim_class"))
     units.append({
         "blueprint": str(data.package_name),
         "name": str(data.asset_name),
@@ -95,6 +110,7 @@ for data in registry.get_assets_by_path(ROOT, recursive=True):
         "vertices": sum(meshes_api.get_num_verts(mesh, 0) for _, mesh in parts),
         "farVertices": sum(meshes_api.get_num_verts(mesh, n - 1) for (_, mesh), n in zip(parts, lods)),
         "versions": min(lods),
+        "instanced": instanced(actor, parts),
         "movingClips": sorted(c.get_name() for c in clips if travel(c) > 5),
     })
     actors.destroy_actor(actor)
