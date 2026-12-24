@@ -338,8 +338,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "The footprint plus a margin must be level ground, all at one height, with no water, marsh, oasis, blocked cell, unit, building or map object. The margin adds 5 cells to the footprint, and 3 for towers and walls (whether it is shared by both sides was not settled).",
-        "source": "0x430800",
+        "rule": "The footprint must be level ground, all at one height, with no water, marsh, oasis, blocked cell, unit, building or map object. A player's building needs no margin. Only the random map maker leaves one: 5 cells more than the footprint, 3 for towers and walls.",
+        "source": "0x430d90 (player), 0x430800 (random maps)",
         "certainty": "confirmed"
       },
       "values": "mechanics/building-grid",
@@ -351,7 +351,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "none",
-        "note": "Our cells are larger, so set our own margin; walls and towers must still touch."
+        "note": ""
       }
     },
     {
