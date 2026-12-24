@@ -3067,7 +3067,7 @@
     },
     "views/axe-t2": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -3114,6 +3114,55 @@
           "verdict": {
             "result": "pass",
             "reason": "Strict edge-on views, one height; blade and hammer thickness are our guess"
+          },
+          "sources": [
+            "concept/axe-t2@v002"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T00:16:19.293Z",
+          "author": "claude",
+          "note": "Left and right sides were swapped in v001; same pictures (T162)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 691615,
+              "sha256": "3ba6931d1ae792ab79640180d6606d213f400ee7bc749888b315522ffb704285"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 395811,
+              "sha256": "8d3d2ab8486ce085abee730d1dea73188cf77da1ceaa7de5f57d61730c8844c4"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 692770,
+              "sha256": "856783ae9b08c13e097636d731c6e316de455aad7b1ee814db035ec4e250e101"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 398502,
+              "sha256": "15924bb24f040666db9428081f00531fb8d33ad10c01aec9d7766f648c3a6b28"
+            }
+          ],
+          "tool": {
+            "provider": "Pillow",
+            "source": "views/axe-t2 v001",
+            "settings": "left and right exchanged: with the blade to the image right in front, the left side shows the cutting edge"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same side convention as views/axe v002"
           },
           "sources": [
             "concept/axe-t2@v002"
