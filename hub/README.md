@@ -370,6 +370,10 @@ The default reference directory is `../reverse-engineering/extracted/` relative 
   Malformed merged unit data leaves the manual rows available. If
   multiple valid unit entries claim the same `manual_index`, the manual
   endpoint warns and uses the first match.
+- A building that grows (Citadel 1 to 5, Eyrie 1 to 3) is one record in
+  `/api/catalog`; each entry of `levels` has its own code, picture, cost and hits.
+  `components/building-levels.js` shows them all on the building card, in the
+  Flow and on the art page; Art compare picks one as the version (T243).
 - Building records carry `level` and `show_level`. The latter controls
   whether the record name includes the level. Regenerate `buildings.json`
   to refresh the labels. The `raw` and `raw_by_file` fields are collapsed

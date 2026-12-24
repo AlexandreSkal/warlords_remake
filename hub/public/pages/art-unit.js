@@ -10,7 +10,8 @@ import {
 import { flowPanel } from '../components/flow-panel.js';
 import { loadRuns, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
-import { comparisonUrl, kindOf, slotName, versionName } from '../art-compare.js';
+import { artName, comparisonUrl, grownLevels, kindOf, slotName, versionName } from '../art-compare.js';
+import { levelPictures } from '../components/building-levels.js';
 import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
 
@@ -19,7 +20,7 @@ const open = new Set(); // the large sections start closed (T155)
 let art;
 let paired = false; // may this device start Claude (T176)
 let steps = null; // progress in the art steps
-let wbc2 = null; // { url, code, name } of the matching WBC2 unit portrait
+let wbc2 = null; // { url, large, code, name, record, levels } of the matching WBC2 unit or building
 const page = el('div');
 
 function confirmDelete(message, task, errorBox) {
@@ -271,8 +272,12 @@ function comparedMedia(entry, what) {
 
 // Compare two versions of a card (any tier), or a version with the WBC2 original portrait.
 function compare(card, current, withOriginal = false) {
-  const original = wbc2 && { id: 'WBC2', title: 'WBC2', original: true };
-  const choices = [...(original ? [original] : []), ...card.entries];
+  // A building that grows offers the picture of each level (T243).
+  const originals = !wbc2 ? [] : wbc2.levels.length ? wbc2.levels.map(level => ({ id: 'WBC2-' + level.level, title: 'WBC2 Level ' + level.level,
+    label: 'WBC2 original · Level ' + level.level, name: artName(wbc2.record) + ' ' + level.level, code: level.code, url: '/reference-assets/' + level.icon, original: true }))
+    : [{ id: 'WBC2', title: 'WBC2', label: 'WBC2 original', name: wbc2.name, code: wbc2.code, url: wbc2.large, original: true }];
+  const [original] = originals;
+  const choices = [...originals, ...card.entries];
   // Against the approved version of the same tier, else the one before it, else anything there is.
   const others = card.entries.filter(entry => entry !== current);
   const siblings = others.filter(entry => entry.key === current.key);
@@ -288,12 +293,12 @@ function compare(card, current, withOriginal = false) {
   const wipe = button('Wipe', () => { wiping = true; draw(); }, { class: 'quiet' });
   const side = index => choices.find(choice => choice.id === picked[index]);
   const sideName = index => ['Left ', 'Right '][index] + side(index).title;
-  const media = index => (side(index).original ? { type: 'image', url: wbc2.large } : comparedMedia(side(index), what));
+  const media = index => (side(index).original ? { type: 'image', url: side(index).url } : comparedMedia(side(index), what));
 
   function pane(index) {
     const entry = side(index);
     return el('figure', { class: 'art-screen-item' }, mediaPane(media(index), sideName(index), group),
-      el('figcaption', {}, entry.original ? 'WBC2 original · ' + wbc2.name + ' (' + wbc2.code + ')'
+      el('figcaption', {}, entry.original ? 'WBC2 original · ' + entry.name + ' (' + entry.code + ')'
         : [entryLabel(entry), versionSummary(entry.version)]));
   }
   function wipePane() {
@@ -335,7 +340,7 @@ function compare(card, current, withOriginal = false) {
     return el('span', { class: 'art-picker' }, el('label', { for: id }, label), select);
   };
   const sidePicker = (label, index) => picker(label, 'compare-' + label.toLowerCase(),
-    choices.map(choice => [choice.id, choice.original ? 'WBC2 original' : choice.title]), picked[index],
+    choices.map(choice => [choice.id, choice.original ? choice.label : choice.title]), picked[index],
     value => { picked[index] = value; draw(index); });
   openScreen('Compare ' + card.key, { body, group, tools: [
     kinds.length > 1 ? picker('What to compare', 'compare-what', kinds.map(kind => [kind, comparable[kind].name(stage)]), what,
@@ -372,8 +377,8 @@ function fullUnit() {
       button('See the steps', () => showChecklist(true), { class: 'quiet' })) : null,
     el('div', { class: 'art-slots art-summary-row' },
       wbc2 ? el('figure', { class: 'art-slot art-full-item' }, el('h3', {}, 'WBC2 original'),
-        el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
-        el('figcaption', {}, wbc2.name + ' (' + wbc2.code + ')')) : null,
+        levelPictures(wbc2.record) ?? [el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
+          el('figcaption', {}, wbc2.name + ' (' + wbc2.code + ')')]) : null,
       summaryColumn(conceptKey, 'Concept'), summaryColumn(modelKey, '3D')),
     wbc2 && target ? el('div', { class: 'actions' }, button('Compare with WBC2', () => {
       const card = cardFor(target);
@@ -478,7 +483,8 @@ export default async function render({ race, unit }) {
   const catalog = await api('/api/catalog').catch(() => null);
   const entry = catalogUnit(catalog, art);
   wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon,
-    large: '/reference-assets/' + (entry.portrait ?? entry.icon), code: entry.code ?? entry.id.toUpperCase(), name: entry.name } : null;
+    large: '/reference-assets/' + (entry.portrait ?? entry.icon), code: entry.code ?? entry.id.toUpperCase(), name: entry.name,
+    record: entry, levels: grownLevels(entry).filter(level => level.icon) } : null;
   steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
   paired = await loadRuns().then(runs => runs.paired, () => false);
