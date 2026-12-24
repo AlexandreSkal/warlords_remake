@@ -1,0 +1,31 @@
+{
+  "format": "warlords-skeleton", "version": 1, "name": "humanoid",
+  "note": "Shared skeleton of the biped units (T168). Names of the Unreal Mannequin, no fingers, twist or ik bones, root on top. Every unit keeps names, parents and axes and gives only the joint positions of its own body. axes: rest rotation in armature space, rows of a 3x3 matrix, taken from the T130 dwarf rig so its clips can be copied; from: the bone of that rig.",
+  "object": "Armature", "restPose": "T-pose, palms down", "facing": "-Y", "up": "+Z", "unit": "metre", "fps": 24,
+  "gear": {"hat": "head", "weapon": "hand_r", "shield": "lowerarm_l"},
+  "bones": [
+    {"name": "root", "parent": null, "from": "root", "axes": [[1.0, 0.0, 0.0], [-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0]]},
+    {"name": "pelvis", "parent": "root", "from": "pelvis", "axes": [[0.0, 0.0, -1.0], [0.06284, 0.99802, 0.0], [0.99802, -0.06284, 0.0]]},
+    {"name": "spine_01", "parent": "pelvis", "from": "spine_01", "axes": [[-0.0, -0.0, -1.0], [-0.23589, 0.97178, -0.0], [0.97178, 0.23589, -0.0]]},
+    {"name": "spine_02", "parent": "spine_01", "from": "spine_03", "axes": [[0.0, -0.0, -1.0], [0.06109, 0.99813, -0.0], [0.99813, -0.06109, 0.0]]},
+    {"name": "spine_03", "parent": "spine_02", "from": "spine_05", "axes": [[0.0, -0.0, -1.0], [0.21199, 0.97727, -0.0], [0.97727, -0.21199, 0.0]]},
+    {"name": "neck_01", "parent": "spine_03", "from": "neck_01", "axes": [[-0.0, -0.0, -1.0], [-0.22317, 0.97478, -0.0], [0.97478, 0.22317, -0.0]]},
+    {"name": "head", "parent": "neck_01", "from": "head", "axes": [[-0.0, 0.0, -1.0], [0.0, 1.0, 0.0], [1.0, 0.0, -0.0]]},
+    {"name": "clavicle_l", "parent": "spine_03", "from": "clavicle_l", "axes": [[0.9894, -0.02783, 0.14256], [0.02766, 0.99961, 0.00322], [-0.14259, 0.00076, 0.98978]]},
+    {"name": "upperarm_l", "parent": "clavicle_l", "from": "upperarm_l", "axes": [[0.60318, -0.02916, 0.79707], [-0.02744, 0.99798, 0.05728], [-0.79714, -0.05643, 0.60116]]},
+    {"name": "lowerarm_l", "parent": "upperarm_l", "from": "lowerarm_l", "axes": [[0.50104, 0.33709, 0.79707], [-0.61843, 0.78375, 0.05728], [-0.6054, -0.52163, 0.60116]]},
+    {"name": "hand_l", "parent": "lowerarm_l", "from": "hand_l", "axes": [[0.36895, -0.74794, 0.55178], [-0.56689, 0.28937, 0.7713], [-0.73656, -0.59737, -0.31723]]},
+    {"name": "clavicle_r", "parent": "spine_03", "from": "clavicle_r", "axes": [[0.9894, -0.02783, 0.14256], [-0.02766, -0.99961, -0.00322], [0.14259, -0.00076, -0.98978]]},
+    {"name": "upperarm_r", "parent": "clavicle_r", "from": "upperarm_r", "axes": [[0.60318, -0.02916, 0.79708], [0.02744, -0.99798, -0.05728], [0.79714, 0.05643, -0.60116]]},
+    {"name": "lowerarm_r", "parent": "upperarm_r", "from": "lowerarm_r", "axes": [[0.50104, 0.33709, 0.79707], [0.61843, -0.78375, -0.05729], [0.6054, 0.52163, -0.60116]]},
+    {"name": "hand_r", "parent": "lowerarm_r", "from": "hand_r", "axes": [[0.36896, -0.74794, 0.55178], [0.56688, -0.28938, -0.7713], [0.73656, 0.59737, 0.31723]]},
+    {"name": "thigh_l", "parent": "pelvis", "from": "thigh_l", "axes": [[-0.0417, -0.14726, -0.98822], [-0.02083, 0.98899, -0.14649], [0.99891, 0.01448, -0.04431]]},
+    {"name": "calf_l", "parent": "thigh_l", "from": "calf_l", "axes": [[-0.03889, -0.14803, -0.98822], [-0.0397, 0.98841, -0.14649], [0.99845, 0.03354, -0.04431]]},
+    {"name": "foot_l", "parent": "calf_l", "from": "foot_l", "axes": [[0.00465, -0.14804, -0.98897], [-0.03121, 0.98848, -0.14811], [0.9995, 0.03156, -2e-05]]},
+    {"name": "ball_l", "parent": "foot_l", "from": "ball_l", "axes": [[0.14804, 0.00465, -0.98897], [-0.98848, -0.03121, -0.14811], [-0.03156, 0.9995, -2e-05]]},
+    {"name": "thigh_r", "parent": "pelvis", "from": "thigh_r", "axes": [[-0.0417, -0.14726, -0.98822], [0.02083, -0.98899, 0.14649], [-0.99891, -0.01448, 0.04431]]},
+    {"name": "calf_r", "parent": "thigh_r", "from": "calf_r", "axes": [[-0.03889, -0.14803, -0.98822], [0.0397, -0.98841, 0.14649], [-0.99846, -0.03354, 0.04431]]},
+    {"name": "foot_r", "parent": "calf_r", "from": "foot_r", "axes": [[0.00465, -0.14804, -0.98897], [0.03121, -0.98848, 0.14811], [-0.9995, -0.03156, 2e-05]]},
+    {"name": "ball_r", "parent": "foot_r", "from": "ball_r", "axes": [[0.14804, 0.00465, -0.98897], [0.98848, 0.03121, 0.14811], [0.03156, -0.9995, 3e-05]]}
+  ]
+}
