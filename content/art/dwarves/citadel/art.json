@@ -1133,6 +1133,50 @@
             "views/body@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T17:46:00.007Z",
+          "author": "claude",
+          "note": "Level 1 of the realistic fortress in high detail, from the owner's four sides (T247). Source of the detail, not the game model. The gate is at +X in the file",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1571364,
+              "sha256": "c2a7b783a4d52a3caaa35424caf9fa1a40084a6d7a1cbc1b6740ca1431706090"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2259263,
+              "sha256": "c9ec0581950fc37540edaff45772d8d28df0e44764f28690b9e76c99df81ea24"
+            },
+            {
+              "name": "citadel-fortress-l1-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 43712776,
+              "sha256": "b83169cb2a20065d41425e51b828cff3d7fbf7212c0590d57e4cc8872475fc33"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a925-8dd4-7a15-8750-a977ffba3781",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 4K, delight, face limit 1000000; about 55 credits by the price table"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "997k triangles; shapes, domes, slate roof, gate and outer wall are right. The lower half of the walls inside the yard lost its stones and came out smooth and greenish, also on the inner side of the ring wall. To fix in the light model with real stone, as in the first Citadel."
+          },
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VA02"
         }
       ]
     },
