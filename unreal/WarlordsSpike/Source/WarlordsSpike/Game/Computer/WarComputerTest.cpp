@@ -157,6 +157,15 @@ bool FWarComputerRallyTest::RunTest(const FString&)
 	const float Edge = Armory->DistanceTo(Armory->Rally);
 	TestTrue(FString::Printf(TEXT("new units wait clear of the buildings, %.0f cm from the nearest"), Edge), Armory->bHasRally && Edge > 300.f);
 
+	// Houses all the way to the enemy do not send them there.
+	for (const float Out : {1600.f, 3000.f})
+	{
+		Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-Out - 400.f, 0.f, 0.f));
+	}
+	Test.Run(3.f);
+	const double Far = FVector::Dist2D(Armory->Rally, Test.Start(2));
+	TestTrue(FString::Printf(TEXT("beside the houses, not beyond them: %.0f m from the start"), Far / 100.0), Far < 3300.0);
+
 	// One that the crowd pushed in between the walls of the Armory finds its way out.
 	UWarUnit* Pushed = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
 	Pushed->GetOwner()->SetActorLocation(FVector(2317.f, 237.f, 96.f));
@@ -335,10 +344,23 @@ bool FWarComputerCallBackTest::RunTest(const FString&)
 WAR_TEST(FWarComputerOutpostTest, "Computer.Outpost")
 bool FWarComputerOutpostTest::RunTest(const FString&)
 {
-	for (const int32 Raiders : {1, 6})
+	struct FCase
+	{
+		const TCHAR* What;
+		FVector At;
+		int32 Raiders;
+		bool bGo;
+	};
+	const FCase Cases[] = {
+		{TEXT("a mine far out, against 1"), FVector(300.f, 3800.f, 0.f), 1, true},
+		{TEXT("a mine far out, against 6"), FVector(300.f, 3800.f, 0.f), 6, false},
+		{TEXT("a place 10 cells from the Citadel, against 6: they gather first"), FMatchField::Start(2) + FVector(0.f, 2500.f, 0.f), 6, false},
+		{TEXT("the Citadel itself, against 6"), FMatchField::Start(2) + FVector(0.f, 1100.f, 0.f), 6, true},
+	};
+	for (const FCase& Case : Cases)
 	{
 		FMatchField Test;
-		Test.Building(TEXT("citadel"), 2, Test.Start(2));
+		Test.Building(TEXT("citadel"), 2, Test.Start(2))->Level = 4; // it sees 15 cells
 		WarLinks::PlaceMine(*Test.World, EWarResource::Gold, 3, FVector(0.f, 4300.f, 0.f));
 		for (UWarMine* Mine : Test.Of<UWarMine>(War::Neutral))
 		{
@@ -350,17 +372,17 @@ bool FWarComputerOutpostTest::RunTest(const FString&)
 		TArray<UWarUnit*> Guards;
 		for (int32 Index = 0; Index < 3; ++Index)
 		{
-			Guards.Add(Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f, 150.f * Index));
-		}
-		for (int32 Index = 0; Index < Raiders; ++Index)
-		{
-			Test.Unit(TEXT("dwarf-infantry"), 1, 300.f + 150.f * Index, 3800.f);
+			Guards.Add(Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f, -2000.f + 150.f * Index));
 		}
 		Test.Run(3.f); // the nav mesh
+		for (int32 Index = 0; Index < Case.Raiders; ++Index)
+		{
+			Test.Unit(TEXT("dwarf-infantry"), 1, Case.At.X + 150.f * Index, Case.At.Y);
+		}
 		Test.Match->Side(2)->bComputer = true;
-		Test.Run(3.f);
+		Test.Run(1.f); // before the six come nearer by themselves
 		const bool bGo = Guards.ContainsByPredicate([](const UWarUnit* Each) { return Each->Now() != nullptr; });
-		TestEqual(FString::Printf(TEXT("three soldiers go to a mine far out against %d"), Raiders), bGo, Raiders < 3);
+		TestEqual(FString::Printf(TEXT("three soldiers go to %s"), Case.What), bGo, Case.bGo);
 	}
 	return true;
 }

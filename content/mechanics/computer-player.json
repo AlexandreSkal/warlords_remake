@@ -12,6 +12,7 @@
     {"id": "repair-seconds", "type": "number", "default": 20, "description": "Seconds between two looks at damaged buildings."},
     {"id": "repair-share", "type": "number", "default": 0.66, "description": "A building below this share of its hits is repaired."},
     {"id": "guard-cells", "type": "number", "default": 18, "description": "Enemies this near to its start, a building or a mine of its own are met by the soldiers at home, in cells; at a mine far out only when they are strong enough."},
+    {"id": "hold-cells", "type": "number", "default": 6, "description": "Against enemies too strong for them the soldiers at home wait until these come this near to its start or a building, in cells."},
     {"id": "danger-cells", "type": "number", "default": 12, "description": "The hero leaves a mine alone with enemy soldiers this near to it, in cells."},
     {"id": "start-cells", "type": "number", "default": 27, "description": "The hero leaves the mines this near to the start of an enemy alone, in cells: a side begins with towers up to 14 cells out, and they shoot 12."},
     {"id": "tower-share", "type": "number", "default": 1.5, "description": "It attacks a place whose towers it has seen with this many times their strength."},
@@ -24,8 +25,7 @@
     {"id": "wave-first", "type": "integer", "default": 10, "description": "Soldiers of its first attack."},
     {"id": "wave-more", "type": "integer", "default": 3, "description": "More soldiers for each attack after it."},
     {"id": "wave-most", "type": "integer", "default": 18, "description": "It never waits for more soldiers than this."},
-    {"id": "retreat-share", "type": "number", "default": 0.4, "description": "An attack with fewer than this share of its soldiers left goes home when the enemies it sees are stronger."},
-    {"id": "call-back-share", "type": "number", "default": 0.5, "description": "An attack is called back only for enemies at the base that are too strong for those at home, and only before it has gone this share of its way."}
+    {"id": "retreat-share", "type": "number", "default": 0.4, "description": "An attack with fewer than this share of its soldiers left goes home when the enemies it sees are stronger."}
   ],
   "tables": [
     {

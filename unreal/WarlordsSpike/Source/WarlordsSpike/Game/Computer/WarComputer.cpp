@@ -379,13 +379,21 @@ bool UWarComputer::Defend(FMind& Mind, const FScene& Now)
 	}
 	TArray<UWarUnit*> Wave = Now.Soldiers.FilterByPredicate([&](const UWarUnit* Unit) { return InWave(Mind, *Unit); });
 	const FVector Middle = MiddleOf(Wave);
-	// Far on its way it does more good at the enemy's.
-	const double Way = FVector::Dist2D(Middle, Mind.Home);
-	if (bWeak && !Wave.IsEmpty() && Way < Value(TEXT("call-back-share")) * (Way + FVector::Dist2D(Middle, Mind.Goal)))
+	// Nearer to the enemy's than to its own it does more good there.
+	if (bWeak && !Wave.IsEmpty() && FVector::Dist2D(Middle, Mind.Home) < FVector::Dist2D(Middle, Mind.Goal))
 	{
 		UE_LOG(LogWar, Display, TEXT("Computer %d calls its attack back"), Now.Side->Number);
 		Mind.Wave.Reset();
 		Home = Now.Soldiers;
+	}
+	else if (bWeak)
+	{
+		// One after the other they would only fall: they gather until it comes to the walls.
+		const float Hold = Value(TEXT("hold-cells")) * War::Cell;
+		if (FVector::Dist2D(At, Mind.Home) > Hold && !Now.Buildings.ContainsByPredicate([&](const UWarBuilding* Each) { return Each->DistanceTo(At) < Hold; }))
+		{
+			return false;
+		}
 	}
 	for (UWarUnit* Hero : Now.Converters)
 	{
@@ -668,13 +676,20 @@ bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, FName
 
 FVector UWarComputer::RallyFor(const FMind& Mind, const FScene& Now) const
 {
-	FVector At = Mind.Home + Mind.Ahead * 1.5f * Near;
-	const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Room; };
-	for (int32 Try = 0; Try < 4 && (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight)); ++Try)
+	// Ahead of the base when it is free there, else to one side: beyond the buildings they stand alone.
+	for (const float Out : {1.5f * Near, 1.5f * Near + Room, 1.5f * Near + 2.f * Room})
 	{
-		At += Mind.Ahead * Room;
+		for (const float Turn : {0.f, 30.f, -30.f, 60.f, -60.f, 90.f, -90.f})
+		{
+			const FVector At = Mind.Home + Mind.Ahead.RotateAngleAxis(Turn, FVector::UpVector) * Out;
+			const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Room; };
+			if (!Now.Buildings.ContainsByPredicate(Tight) && !Now.Mines.ContainsByPredicate(Tight))
+			{
+				return At;
+			}
+		}
 	}
-	return At;
+	return Mind.Home + Mind.Ahead * 1.5f * Near;
 }
 
 bool UWarComputer::Train(FMind& Mind, const FScene& Now)
