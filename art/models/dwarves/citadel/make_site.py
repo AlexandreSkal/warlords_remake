@@ -88,8 +88,9 @@ else:
     part, of = map(int, os.environ.get("PART", "1/1").split("/")); total = SECONDS * FPS
     # two seconds more on the finished building
     for f in range(part - 1, total + 2 * FPS, of):
+        if f < int(os.environ.get("FIRST", 0)): continue  # redo only the end
         p = min(1, f / total); co, _ = works.at(pieces, p)
         o.data.vertices.foreach_set("co", np.concatenate(co).astype(np.float32).ravel()); o.data.update()
         pose(team, f, p)
-        for l, (kind, _, k) in zip(lamps, shape.lights()): l.hide_render = p < {"window": .81, "torch": .93, "brazier": .937}[kind]
+        for l, (kind, _, k) in zip(lamps, shape.lights()): l.hide_render = p < {"window": .81, "torch": .93}[kind]
         render.shot(os.path.join(OUT, f"frame-{f:04d}.png"))

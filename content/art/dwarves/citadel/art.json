@@ -863,6 +863,41 @@
           "sources": [
             "model/light@v002"
           ]
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-24T02:48:47.670Z",
+          "author": "claude",
+          "note": "Same construction, 14 s, ending without the fires on the roof and in front.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1922811,
+              "sha256": "84699570030eb28ac6149103773f51d8225cfe1e72a04895b766103aba28de6e"
+            },
+            {
+              "name": "citadel-build.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15450140,
+              "sha256": "3581331a9983d5b2aa9324afe3259a6b672fdaa19b9e0042c1c1313d9531a194"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_site.py",
+            "fps": 24
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Still to improve: the domes travel through the air without the crane and the dwarves have no work clips. Rendered in Blender, not in the game."
+          },
+          "sources": [
+            "model/light@v003"
+          ]
         }
       ],
       "title": "Construção"
@@ -988,6 +1023,40 @@
           },
           "sources": [
             "model/light@v001"
+          ]
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T02:48:47.520Z",
+          "author": "claude",
+          "note": "Fewer fires, as the owner asked: only the two torches at the back stay; the roof keeps the chimney, the trapdoor and two barrels. 11,632 triangles. Day and dusk.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6761591,
+              "sha256": "5f7e4d16de54199af7770bfe564852c95fb016844013893f9b0f5b746bbe433d"
+            },
+            {
+              "name": "citadel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12490600,
+              "sha256": "4083e726904fde2a7777f5ec0105aab0bae48e29b87fbcab07841349c58f6d1a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/citadel/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All seven marked fires are gone, and the two crates on the roof. At dusk the front is lit by the windows alone."
+          },
+          "sources": [
+            "model/light@v002"
           ]
         }
       ],
