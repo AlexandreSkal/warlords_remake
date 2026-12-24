@@ -1,0 +1,6 @@
+Use your built-in image generation tool to create ONE picture, landscape 16:9, in the highest resolution it offers. Look at the attached pictures first. Save the result as out.png in the current folder. Look at it; if it breaks a rule, generate it once more. Do not draw with code, do not collage, do not edit it afterwards, and answer only with the size of out.png.
+
+SUBJECT: a CONSTRUCTION STAGE of the Citadel of the Dwarves in a dark, realistic, grown-up fantasy real-time strategy game. It must look like a real, well-run medieval building site by master masons: believable, ORDERLY, nothing scattered.
+WALLS: the thick, irregular, mossy grey-brown granite blocks of the finished building, on a foot of rough boulders, same block size, same colour, same dark joints. Unfinished walls END IN CUT STONE BLOCKS: the open top is a clean level course that steps up by one block here and there, seen from above as two faces of blocks with small stone and mortar between. NEVER battlements or regular notches, never a ruin, no torn or crumbling edges, no bricks, no smooth plaster.
+CRANE: exactly ONE medieval treadwheel crane of heavy timber with iron straps: braced foot, mast, slanted jib, rope with one block of granite hanging from it, wooden treadwheel at its foot.
+Everything is round, low and heavy. No text, no letters, no runes, no skulls, no interface, no border.
