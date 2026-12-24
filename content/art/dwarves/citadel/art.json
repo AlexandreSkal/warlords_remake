@@ -510,8 +510,8 @@
       "title": "Meia obra"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -622,8 +622,8 @@
       "title": "Fundação"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
