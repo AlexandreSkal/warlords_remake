@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at model/body v002 (VA02) and say if the light model may start; send the concept of level 1 and steps 6 to 25
+owner_action: Draw left and right of level 1 again (prompts in the chat and in fortress/banana), then send levels 2 to 5
 ---
 
 ## Goal
@@ -46,12 +46,22 @@ joins everything in one PDF of 25 steps for Gemini (generated, not in git).
 - Fault: walls inside the yard are smooth below the hoops. A 3D run again would
   probably do the same; the light model gets real stone from scans instead.
 
+## Second set for level 1 (2026-12-24)
+
+The owner is sending everything again. `concept/character` v005 (VA06) is
+approved. `views/body` v004 (VA04) is in review, not approved: left and right
+show extra tall towers, bridges of level 2 and a diagonal angle, so they do not
+fit front and back, and the model did not start. `levels.py` and the guides of
+levels 1 to 3 now have the large dome of the concept, and the prompts of the
+sides forbid diagonal views and extra towers. When left and right arrive: a new
+version with the front and back of v004, approve, run Tripo. That replaces
+`model/body` v002.
+
 ## Next
 
 1. Light model of level 1: round shapes as in `levels.py`, stone from scans as in
    `paint.py`, domes, roof and iron baked from the Tripo model.
-2. The owner did not send the concept of level 1 (step 1 of the PDF). When it
-   comes: `concept/character`, approved.
+2. Left and right of level 1 again (see above).
 3. Levels 2 to 5: concept and four sides from the owner, then a slot for each.
 4. The steps marked done and `model/light`, stages and film are still the old
    Citadel, which stays in the game until the new one replaces it.
@@ -61,7 +71,8 @@ joins everything in one PDF of 25 steps for Gemini (generated, not in git).
 - [x] Prompts and guides for five concepts and twenty views.
 - [x] Four sides of level 1 in the Hub, approved.
 - [x] Model of level 1 made, in review.
-- [ ] Concept of level 1; pictures of levels 2 to 5.
+- [x] Concept of level 1, approved.
+- [ ] Left and right of level 1; pictures of levels 2 to 5.
 
 ## Implementer report
 
