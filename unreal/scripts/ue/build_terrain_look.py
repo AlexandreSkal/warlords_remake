@@ -116,7 +116,7 @@ def closed_woods(data):
     mesh = eal.load_asset(path) if eal.does_asset_exist(path) else eal.duplicate_asset("/Engine/BasicShapes/Cylinder", path)
     nav = mesh.get_editor_property("nav_collision")
     nav.set_editor_property("is_dynamic_obstacle", True)
-    nav.set_editor_property("area_class", unreal.NavArea_Null)
+    nav.set_editor_property("AreaClass", unreal.NavArea_Null)  # no Python name for this one
     eal.save_loaded_asset(mesh, False)
     size = unreal.Vector(BLOCK_RADIUS * 2, BLOCK_RADIUS * 2, 4)
     comp = instances(spawn(unreal.Actor, label="ClosedWoods"), mesh, [

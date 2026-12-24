@@ -52,6 +52,33 @@ def export():
     now.update(step="export", result=pve.export_with_settings(now["graph"], entry.get_editor_property("node_name"), out, True, True))
 
 
+# Leaf colour of each plant (0.5 is the sample's own colour), so that a wood is
+# not one flat green and stays readable under the low sun.
+TINTS = {"Leaf_A": (0.66, 0.72, 0.42), "Leaf_B": (0.80, 0.74, 0.36), "Leaf_C": (0.58, 0.68, 0.46),
+         "Spruce_A": (0.60, 0.66, 0.54), "Spruce_B": (0.66, 0.68, 0.48), "Spruce_C": (0.56, 0.64, 0.58),
+         "Shrub_A": (0.66, 0.70, 0.42), "Shrub_B": (0.74, 0.70, 0.40)}
+
+
+def tint(name):
+    """Give a grown tree leaves of its own colour."""
+    mel, mesh, path = unreal.MaterialEditingLibrary, unreal.load_asset(f"{ROOT}/SM_{name}"), f"{ROOT}/MI_{name}"
+    slot, leaves = next((i, m.material_interface) for i, m in enumerate(mesh.static_materials)
+                        if "Foliage" in m.material_interface.get_name() or m.material_interface.get_name() == "MI_" + name)
+    if eal.does_asset_exist(path):
+        own = eal.load_asset(path)
+    else:
+        own = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+            "MI_" + name, ROOT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(own, leaves)
+    if not mel.set_material_instance_vector_parameter_value(own, "BaseColor Tint Leaves", unreal.LinearColor(*TINTS[name], 0)):
+        raise RuntimeError("the sample material has no leaf tint any more")
+    mel.update_material_instance(own)
+    if leaves != own:
+        mesh.set_material(slot, own)
+    eal.save_loaded_asset(own)
+    eal.save_loaded_asset(mesh)
+
+
 def busy():
     """One look per frame; False when every tree is done."""
     if now:
@@ -66,6 +93,7 @@ def busy():
         size = mesh.get_bounding_box()
         print(f"LOOK tree {now['name']}: {(size.max - size.min) / 100} m, {mesh.get_num_triangles(0)} triangles in the fallback")
         eal.save_loaded_asset(now["graph"].get_outer())
+        tint(now["name"])
         now.clear()
     if not todo:
         unreal.EditorLoadingAndSavingUtils.save_dirty_packages(False, True)
