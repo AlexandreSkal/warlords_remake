@@ -32,6 +32,29 @@ double FWarTable::At(const FString& Key, int32 Column) const
 	return 0.0;
 }
 
+float WarPace(float Points)
+{
+	static const TArray<float> Steps = []
+	{
+		TArray<float> Made;
+		if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("move-speed"), TEXT("step")))
+		{
+			for (int32 Row = 0; Row < Table->Rows.Num(); ++Row)
+			{
+				Made.Add(FMath::Max(float(Table->At(double(Row))), 1.f));
+			}
+		}
+		return Made;
+	}();
+	if (Steps.IsEmpty())
+	{
+		return 0.f;
+	}
+	const float Held = FMath::Clamp(Points, 0.f, float(Steps.Num() - 1));
+	const int32 Under = FMath::FloorToInt32(Held);
+	return War::Cell * 1000.f / FMath::Lerp(Steps[Under], Steps[FMath::Min(Under + 1, Steps.Num() - 1)], Held - Under);
+}
+
 FString FWarCatalog::ContentFolder()
 {
 	return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../content"));

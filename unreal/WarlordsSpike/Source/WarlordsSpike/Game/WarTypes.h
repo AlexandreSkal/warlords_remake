@@ -18,7 +18,6 @@ namespace War
 	constexpr int32 Resources = 4;
 	constexpr int32 DamageTypes = 5;
 	constexpr float Cell = 200.f;          // cm a side of a cell of the building grid
-	constexpr float SpeedPoint = 50.f;     // cm/s for one point of balance speed
 	constexpr float StepSeconds = 0.05f;   // the rules advance in steps of this length
 	constexpr int32 Neutral = 0;           // the side of nobody
 

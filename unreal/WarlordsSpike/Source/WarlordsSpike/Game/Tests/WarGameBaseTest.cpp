@@ -98,10 +98,32 @@ bool FWarOrdersTest::RunTest(const FString&)
 	Test.Run(0.5f);
 	TestTrue(TEXT("stops when told"), FVector::Dist2D(Stopped, Unit->Place()) < 5.f);
 
+	const float Whole = Unit->Speed();
 	Unit->SetPace(TEXT("mud"), 0.5f);
-	TestEqual(TEXT("half as fast"), Unit->Speed(), 350.f);
+	TestEqual(TEXT("half as fast"), Unit->Speed(), Whole * 0.5f);
 	Unit->SetPace(TEXT("mud"), 1.f);
-	TestEqual(TEXT("as before"), Unit->Speed(), 700.f);
+	TestEqual(TEXT("as before"), Unit->Speed(), Whole);
+	Unit->AddSpeed(TEXT("song"), 2.f);
+	Unit->AddSpeed(TEXT("research"), 1.f);
+	TestTrue(TEXT("points of Speed add up before they become a pace"), Unit->SpeedPoints() == Unit->UnitType().Speed + 3.f && Unit->Speed() == WarPace(Unit->UnitType().Speed + 3.f));
+	Unit->AddSpeed(TEXT("song"), -100.f);
+	TestEqual(TEXT("never below 0"), Unit->SpeedPoints(), 0.f);
+	return true;
+}
+
+WAR_TEST(FWarPaceTest, "Base.Pace")
+bool FWarPaceTest::RunTest(const FString&)
+{
+	// WBC2 takes 600, 430 and 290 ms for a cell; ours has 2 m (T248, 34).
+	TestEqual(TEXT("Speed 4"), WarPace(4.f), 200.f / 0.6f, 0.01f);
+	TestEqual(TEXT("Speed 10"), WarPace(10.f), 200.f / 0.43f, 0.01f);
+	TestEqual(TEXT("Speed 20"), WarPace(20.f), 200.f / 0.29f, 0.01f);
+	TestEqual(TEXT("half way between 4 and 5"), WarPace(4.5f), 200.f / 0.575f, 0.01f);
+	TestEqual(TEXT("no faster than 30"), WarPace(50.f), WarPace(30.f));
+	for (int32 Points = 1; Points <= 30; ++Points)
+	{
+		TestTrue(TEXT("each point helps"), WarPace(Points) > WarPace(Points - 1));
+	}
 	return true;
 }
 

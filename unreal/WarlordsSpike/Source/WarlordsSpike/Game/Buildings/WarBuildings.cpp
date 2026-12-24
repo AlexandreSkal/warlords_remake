@@ -1088,6 +1088,5 @@ void UWarBuildings::Refit(UWarBuilding& Building) const
 
 void UWarBuildings::SetPace(UWarUnit& Unit) const
 {
-	const float Speed = Unit.UnitType().Speed;
-	Unit.SetPace(TEXT("research"), Speed > 0.f ? 1.f + float(Learned(Unit.GetSide(), TEXT("speed"), &Unit)) / Speed : 1.f);
+	Unit.AddSpeed(TEXT("research"), Learned(Unit.GetSide(), TEXT("speed"), &Unit));
 }
