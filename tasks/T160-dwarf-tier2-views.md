@@ -1,7 +1,7 @@
 ---
 id: T160
 title: Four-side views of the Dwarf Infantry tier-2 axe and helmet
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T160-dwarf-tier2-views
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on:
 owner_action: Review views/helmet-t2 v001 and views/axe-t2 v001 (Version list, Tier 2, in the helmet and axe cards of Views).
 ---
 

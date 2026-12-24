@@ -3006,8 +3006,8 @@
       ]
     },
     "views/helmet-t2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3066,8 +3066,8 @@
       ]
     },
     "views/axe-t2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
