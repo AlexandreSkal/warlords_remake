@@ -3091,8 +3091,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3396,6 +3396,58 @@
               "store": "media",
               "size": 240220,
               "sha256": "857712133b006bf19d80f0c630fb8a7828ef8b8ab73e5135ca0d09b883cdca16"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-infantry/animation/make_clips.py"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v006"
+          ]
+        }
+      ]
+    },
+    "animation/jog": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T02:38:29.620Z",
+          "author": "claude",
+          "note": "Second way to move: a captured heavy run, covers 193 cm/s for his balance speed of 200",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Jog-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 303287,
+              "sha256": "27533e756e71ef22455900470f4903400ce06d5a722fe25884ddc12b8a5f9380"
+            },
+            {
+              "name": "Jog.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 620840,
+              "sha256": "0f6ab1d824fb884d9201c468819fe0ab034c971645bb7b6930e7c7f143da5a0e"
+            },
+            {
+              "name": "Jog.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1959632,
+              "sha256": "c42fa196881ca73508fbcd6c052b24435aa9ef84458225233b33b83daa415397"
+            },
+            {
+              "name": "A_DwarfInfantry_Jog.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185788,
+              "sha256": "34921d34fe93da99ad7c1bfd3bebcd38e3c2db31ce3ab299e785b1178ecb2640"
             }
           ],
           "tool": {

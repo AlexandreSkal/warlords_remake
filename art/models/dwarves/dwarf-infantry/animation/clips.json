@@ -31,6 +31,21 @@
   ],
   "strideMetres": 0.774
  },
+ "Jog": {
+  "frames": [
+   1,
+   16
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "own",
+  "wbc2Frames": [],
+  "motion": [
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, Angry_FR",
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, SwingShoulders_FR"
+  ],
+  "strideMetres": 1.206
+ },
  "Idle": {
   "frames": [
    1,

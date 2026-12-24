@@ -66,6 +66,7 @@ class Mocap:
 
 LEG = .532                                                                       # hip to ankle of this body, straight
 WALK = Mocap('heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.5, lift=1.7)
+JOG = Mocap('angry-run', 'swing-shoulders-run', mix=.5, frames=15, reach=1.2, sway=1.3, lift=1.1)
 FALL = Mocap('fall-back')
 THROW = Mocap('overhand-throw', times=[(1, 0), (6, 3), (11, 5.6), (13.5, 7), (19, 10), (21, 11.5), (25, 17), (31, 24), (38, 32)])   # (frame, captured frame): a slow wind-up, a fast blow
 RISE = Mocap('lying-to-standing', times=[(1, 0), (14, 9), (24, 17), (34, 26), (46, 36)], home=(4, 22, .31 / .8288 * LEG))
@@ -75,6 +76,8 @@ DOWN = dict(lu=(-.22, .94, -.26), lf=(-.26, .96, -.10), lt=(-.96, -.26, 0), ru=(
 CLIPS = {
     # A strong, heavy man's walk with swinging shoulders, captured. The shield arm keeps its guard and turns with the chest.
     'Walk': dict(loop=True, source='w', mocap=WALK, arms='r', keys={k: dict(lu=(.10, .56, -.82), lf=(.88, -.44, .08), lt=(.08, .02, 1)) for k in (1, WALK.frames + 1)}, wbc2=[1 + round(i * WALK.frames / 16) for i in range(16)]),
+    # The second way to move (T189): a heavy man's run at his balance speed, captured. The shield stays up as in the walk.
+    'Jog': dict(loop=True, source='own', mocap=JOG, arms='r', grip=.24, wbc2=[], keys={k: dict(lu=(.10, .56, -.82), lf=(.88, -.44, .08), lt=(.08, .02, 1)) for k in (1, JOG.frames + 1)}),
     # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='stand', wbc2=[1], keys={
         1: {}, 29: dict(pelvis=(0, .005, -.018), chest=(0, 9, 0), head=(0, 1), lu=(.17, .55, -.82), lf=(.90, -.42, .07), ru=(-.03, -.54, -.84), rf=(.62, -.36, -.69), rw=(.62, -.36, -.69)), 57: {}}),
@@ -243,7 +246,7 @@ def main():
                 for s in ('_l', '_r'): feet[f, s] = co[sole[s]]; low[f, s] = co[sole[s], 2].min()
             for (f, s), z in low.items():
                 i, j = (f, f + 1) if f < last else (1, 2); v = feet[f, s][:, 2].argmin(); step = feet[j, s][v, 1] - feet[i, s][v, 1]          # of the point that touches
-                down = clip['loop'] and abs(step - source.stride / (last - 1)) < .35 * source.stride / (last - 1)
+                down = clip['loop'] and abs(step - source.stride / (last - 1)) < clip.get('grip', .35) * source.stride / (last - 1)
                 if down: planted.add((f, s))
                 soles[f, s] = -z if down else max((.008 if clip['loop'] else 0) - z, 0)
             if clip['loop']:
@@ -262,7 +265,7 @@ def main():
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=clip['wbc2'] if 'wbc2' in clip else [min(last, round(at(k))) for k in range(n)])
         if source: info[name]['motion'] = [d['credit'] for d in source.d]
         if 'hit' in clip: info[name]['events'] = {'hit': round(at(clip['hit']))}
-        if name == 'Walk': info[name]['strideMetres'] = round(source.stride, 3)
+        if source and clip['loop']: info[name]['strideMetres'] = round(source.stride, 3)
     rig.animation_data.action = acts['Idle']; sc.frame_start, sc.frame_end = 1, info['Idle']['frames'][1] - 1; sc.frame_set(1)
     json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'dwarf-infantry-clips.blend'), compress=True); print('CLIPS', {k: v['frames'][1] for k, v in info.items()})
