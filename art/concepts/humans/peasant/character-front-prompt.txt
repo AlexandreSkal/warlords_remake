@@ -1,0 +1,16 @@
+Master concept for a 3D game model. Image 1 is the approved human Peasant "Village Hand" in three views. Redraw exactly this man from the strict front: same face, about 25, tired and sunburnt, short messy ginger hair, light stubble; sleeveless pale tan leather jerkin closed with wooden toggles; blue wool tunic under it with wide sleeves to the elbow; bare sinewy forearms; belt with iron buckle; loose ochre trousers with patched knees; soft laced ankle boots with a loose folded cuff.
+Image 2 (Dwarf Infantry) is only the standard for photographed film-costume REALISM, heavy worn cloth, dirt, stance and framing. Do not copy his body, face, clothes or beard: he is another race.
+
+CHANGES from image 1:
+- More blue for the game camera: the jerkin has much deeper armholes, its shoulder straps are only a hand wide and sit close to the neck, so BOTH WHOLE SHOULDERS are blue wool. The jerkin ends a hand below the belt and the blue tunic skirt is longer, to just above the knees, full and hanging in a few heavy folds.
+- THREE big wooden toggles with leather loops, evenly spaced from the chest to the belt.
+- BOTH HANDS EMPTY, relaxed and slightly open, natural size, fingers together and clear. No hammer, no tool.
+- The sheathed knife hangs flat and short on the belt at his left hip (right side of the picture), a thick simple shape.
+- Poorer and more used: heavy coarse wool, greyed medium blue (#2F5FA8, a little faded), frayed hem with two small tears and dried mud; jerkin of pale tan leather (#8B6442) rubbed at the edges, sweat dark at the neck, a few long scratches and stains; ochre trousers (#8A6A3C) with one raw linen patch on each knee sewn with big stitches, mud to the shin; scuffed plain leather laced ankle boots with the loose folded cuff of image 1. Dirt on forearms and face.
+- Surfaces are calm: plain woven wool, plain leather. NO cracks, NO veins, NO speckles, NO mottled pattern.
+- Hair in big clear clumps, close to the head, easy to model.
+- Build: a real lean working man of 1.70 m, 7.5 heads tall, ordinary shoulders, long legs, sinewy arms. Not a bodybuilder, not a hero, not handsome like a model, not a dwarf. Head of natural size.
+- Keep every other detail of image 1: V neck of the tunic with its bound collar, front slit of the jerkin, stitched jerkin edges, wide belt with square buckle, gathered trouser legs, boot laces.
+- Only the tunic is blue. No armour, no emblem, no hat, no bag.
+
+STRICT FRONT VIEW, camera at chest height, orthographic look, standing straight and symmetrical, head level, eyes to the camera, feet shoulder width apart and level with a clear gap between the legs, both shoes fully visible, arms hanging about 30 degrees away from the body with a clear white gap between arms and body. The figure fills 88 percent of the frame height; clear margin on all sides, nothing cut. Plain pure white background, no floor, no shadow, no text, one figure only, soft neutral even light. Grown-up and serious, not cartoonish, not clean, not a toy.
