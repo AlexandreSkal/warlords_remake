@@ -2,13 +2,17 @@
 import { heading, missing } from '../components/page.js';
 import { el, empty, link, list, main } from '../dom.js';
 import { loadBalance } from '../balance-data.js';
-import { kindNames } from './attributes.js';
+
+const kindNames = {
+  'hero-skill': 'Hero skill', 'hero-stat': 'Hero stat', 'unit-stat': 'Unit stat',
+  'armor-type': 'Armor type', 'damage-type': 'Damage type',
+};
 
 export default async function render({ attribute: id }) {
   const { attributesById, mechanicsById } = await loadBalance();
   const attribute = attributesById.get(id);
-  if (!attribute) return missing('Attributes', '/attributes');
-  main.append(link('Back to Attributes', '/attributes'));
+  if (!attribute) return missing('Mechanics map', '/game/mechanics?in=attributes');
+  main.append(link('Back to the Mechanics map', '/game/mechanics?at=attributes/' + id));
   heading(attribute.name, 'attributes/' + id + '.json');
   const mechanics = (attribute.mechanics ?? []).map(mechanicId => {
     const mechanic = mechanicsById.get(mechanicId);

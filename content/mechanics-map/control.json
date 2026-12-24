@@ -74,6 +74,7 @@
         "source": "0x52c340, table 0x6211b8; measured in play: Speed 10, 0.430 s a cell over 13.7 cells",
         "certainty": "confirmed"
       },
+      "values": "mechanics/move-speed",
       "links": [
         "combat/attack-rate",
         "terrain/map-grid",
@@ -572,6 +573,7 @@
         "source": "0x5287c0, 0x528e30",
         "certainty": "confirmed"
       },
+      "values": "mechanics/target-choice",
       "links": [
         "control/attitudes",
         "combat/air-and-ground"

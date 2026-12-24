@@ -77,17 +77,9 @@ test('add and remove a rule on the unit page', async ({ page, hub }) => {
   expect((await sheet(hub, 'pikeman')).rules).toBeUndefined();
 });
 
-test('mechanics form one catalog with pages that link units and attributes', async ({ page }) => {
+test('a mechanic and an attribute have pages that link each other and the units', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto('/mechanics');
-  const catalog = page.getByRole('region', { name: 'Mechanic catalog' });
-  const combat = catalog.getByRole('region', { name: 'Combat' });
-  await expect(combat.getByRole('link', { name: 'Combat', exact: true })).toHaveAttribute('href', '/mechanics/combat');
-  await expect(combat.getByRole('link', { name: 'Morale aura' })).toHaveAttribute('href', '/mechanics/morale-aura');
-  await expect(combat).toContainText('proposed');
-  expect(await fits(page)).toBe(true);
-
-  await combat.getByRole('link', { name: 'Morale aura' }).click();
+  await page.goto('/mechanics/morale-aura');
   await expect(page.getByRole('heading', { name: 'Morale aura', level: 1 })).toBeVisible();
   await expect(page.getByRole('table', { name: 'Parameters' })).toContainText('radius');
   await expect(page.getByRole('table', { name: 'Hero Morale' })).toContainText('Combat inside');
@@ -98,20 +90,11 @@ test('mechanics form one catalog with pages that link units and attributes', asy
   await expect(page.getByRole('main')).toContainText('CHA+CHA');
   await expect(page.getByRole('main').getByRole('link', { name: 'Morale aura' })).toHaveAttribute('href', '/mechanics/morale-aura');
   expect(await fits(page)).toBe(true);
-
-  await page.goto('/mechanics/combat');
-  await expect(page.getByRole('region', { name: 'Catalog' }).getByRole('link', { name: 'Damage multiplier' }))
-    .toHaveAttribute('href', '/mechanics/damage-multiplier');
 });
 
-test('the Attributes page groups attributes by kind and Balance fits a phone', async ({ page }) => {
+test('Balance fits a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('/balance');
   await expect(page.getByRole('table', { name: 'Unit balance' })).toBeVisible();
   expect(await fits(page)).toBe(true);
-  await page.goto('/attributes');
-  await expect(page.getByRole('region', { name: 'Hero skills' }).getByRole('link', { name: 'Command' }))
-    .toHaveAttribute('href', '/attributes/command-skill');
-  await expect(page.getByRole('region', { name: 'Unit stats' }).getByRole('link', { name: 'Hits' }))
-    .toHaveAttribute('href', '/attributes/hits');
 });

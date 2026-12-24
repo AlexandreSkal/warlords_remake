@@ -19,7 +19,7 @@
       "values": "mechanics/spellcaster",
       "links": [
         "magic/mana-regeneration",
-        "heroes/skills"
+        "attributes/magery-skill"
       ],
       "firstPlayable": false,
       "unreal": {
@@ -102,7 +102,7 @@
         "certainty": "confirmed"
       },
       "links": [
-        "heroes/command-skill"
+        "attributes/command-skill"
       ],
       "firstPlayable": false,
       "unreal": {
@@ -166,7 +166,7 @@
       "links": [
         "combat/damage-and-armor",
         "combat/psychology",
-        "heroes/resistance-skill"
+        "attributes/resistance-skill"
       ],
       "firstPlayable": false,
       "unreal": {
