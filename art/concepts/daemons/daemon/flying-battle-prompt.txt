@@ -1,0 +1,14 @@
+Generate ONE image with your image generation tool (not by code), save it as battle-new.png in the current folder and stop. One picture only, no second version. If the tool refuses or is at its limit, report the exact error and stop.
+
+Attached references:
+1. in-game.png: our battle picture. EDIT it: keep the camera (38 degrees down), the muddy ground, the low sun, the two dwarves at the left and the skeletons at the right, at the same size and place. Remove the three standing daemons and their shadows.
+2. sheet.png: the DAEMON, exactly the creature to put there: same red hide, head, blue painted bat wings, gold belt mask, blue cloth and whip.
+3. frames.png: the POSES to copy, from an old strategy game (ignore its green, our paint is blue).
+
+In the place of the old ones put THREE of these daemons, ALL IN THE AIR, none with a foot on the ground, wings never overlapping, all facing the skeletons at the right:
+- one flies level about 2 m above the ground, body horizontal, arms forward, whip coiled in the right hand;
+- one winds up: right arm raised, the whip curling above him, wings beating down;
+- one strikes: body bent forward in the air, the whip about 3 m long stretched down to a skeleton that breaks apart.
+Below each one his own dark shadow on the mud, separated from the body, so that the height reads at once.
+Size: daemons 2.60 m tall, skeletons 1.70 m, dwarves 1.40 m. Whip only in the right hand, left hand empty. No tail, no horns, no ears.
+No other creatures, no blood, no flames, no interface, no text. Landscape 16:9, realistic, serious.

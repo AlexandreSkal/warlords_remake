@@ -206,12 +206,11 @@ fails the save, the CLI and the folder report.
   (same race or listed in `races`, same id or WBC2 code) with links to
   attributes and mechanics, and add or remove rules. A new rule gets the
   mechanic's parameter defaults.
-- **Mechanics** groups the catalog by category under the Combat, Economy
-  and Progression overviews; `/mechanics/<id>` shows parameters, tables,
-  linked attributes and the units that use it. Guide articles declare
-  `sections: [/mechanics/<id>]` (old `/systems/` paths still match).
-- **Attributes** groups by kind; `/attributes/<id>` lists what it affects
-  and its mechanics.
+- `/mechanics/<id>` shows parameters, tables, linked attributes and the
+  units that use it; `/attributes/<id>` what it affects and its mechanics.
+  Both open from the values of a card on the Mechanics map; the old lists
+  (`/mechanics`, `/attributes`, `/systems`) lead there (T261). Guide articles
+  declare `sections: [/mechanics/<id>]` (old `/systems/` paths still match).
 
 The 144 sheets are seeded from WBC2 by
 `reverse-engineering/scripts/seed_balance.py`.
@@ -221,6 +220,26 @@ keeps it when a save fails. Edits stay uncommitted. **Pending changes**
 (`/production/changes`, `GET /api/pending-changes`) lists the files under
 `content/` that differ from the last commit, with a diff. Comments in
 `content/feedback/` are left to the Feedback inbox.
+
+## Mechanics map
+
+`/game/mechanics`, **Mechanics map** in the menu (T251), is a canvas of every game
+mechanic from `../content/mechanics-map/` (one file per segment, format in its README):
+what WBC2 does, what Warlords does and how far Unreal is. The files are read on each load.
+
+- A card has its decision (colour, sign and word) and its state in Unreal (empty, half or
+  full circle). Zoomed out it keeps the signs and enlarges the name.
+- The boxes on top count done, partial and none in Unreal and the open questions of a
+  segment; pressing one goes to it. The chips count, explain the colours and filter.
+- A chosen card shows two boxes: **WBC2 reference** (how it works there) and **Warlords
+  (new)** (whether our game has it, whether Unreal does, and our rule when it differs).
+  It lights its links; a link counts from both ends. The address keeps card and filters:
+  `?at=economy/dry-mine&decision=open,changed&state=none&first&q=mine`; `?in=attributes` opens on a segment.
+- Drag, wheel, two fingers; Tab enters the cards, arrow keys walk them, Escape closes.
+- A broken file or mechanic is named above the canvas and the rest still shows.
+- `GET /api/mechanics-map` returns `{ segments, missing, problems }`. The checks are in
+  `server/schema/mechanics-map.js`, the layout in `public/mechanics-map.js` (no DOM), and
+  `public/components/canvas.js` is the drag and zoom, shared with the Genealogy.
 
 ## Art pipeline
 
@@ -236,7 +255,9 @@ have a title (`art-cli.js title`): named options read "A · Barro e Ferro" in th
 lists, the comparisons and the genealogy. Art compare also takes our own buildings.
 The page of a building has the Art pipeline panel (T229): "Create three concepts" makes the
 art as a building, without the WBC2 level in its name, and starts the first run. The Flow then has the same
-buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) are in Common beside the temples (T231). The orders of each stage are `buildingGoals` in `server/art-flow.js`.
+buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the quest buildings (`BMSH`, `BZMA`, T234; `BZPY`, T253)
+are in Common beside the temples (T231),
+with the three guardians (`BWGC`, `BWGS`, `BWGI`, T237) and what spells summon (`BWIC`, `BWBR`, `BMBP`, `BMCP`, T240); the Spider Eggs (`BMEG`) are in Dark Elves. The orders of each stage are `buildingGoals` in `server/art-flow.js`.
 
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation), plus the art steps done and the next
@@ -368,6 +389,10 @@ The default reference directory is `../reverse-engineering/extracted/` relative 
   Malformed merged unit data leaves the manual rows available. If
   multiple valid unit entries claim the same `manual_index`, the manual
   endpoint warns and uses the first match.
+- A building that grows (Citadel 1 to 5, Eyrie 1 to 3) is one record in
+  `/api/catalog`; each entry of `levels` has its own code, picture, cost and hits.
+  `components/building-levels.js` shows them all on the building card, in the
+  Flow and on the art page; Art compare picks one as the version (T243).
 - Building records carry `level` and `show_level`. The latter controls
   whether the record name includes the level. Regenerate `buildings.json`
   to refresh the labels. The `raw` and `raw_by_file` fields are collapsed

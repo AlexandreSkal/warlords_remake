@@ -1,0 +1,13 @@
+Generate ONE image with your image generation tool (not by code), save it as sheet-new.png in the current folder and stop. One picture only, no second version. If the tool refuses or is at its limit, report the exact error and stop.
+
+Attached references:
+1. sheet.png: the approved DAEMON. This is exactly the creature to draw: same bald red head and teeth, same red hide, same huge bat wings with blue paint, same gold belt with the bearded gold face mask, same short blue cloth, one dark spur at the left wrist, same clawed feet, same dark brown leather whip. Change NOTHING in the design; only the pose is new. Fix only this: no ears, and a short reptile muzzle instead of a human nose.
+2. frames.png: the same daemon in an old strategy game. Copy its POSES: he never stands, he always flies. Top row, first two: level flight, body horizontal, chest down, arms forward and down, whip coiled in the right hand, wings spread wide above the back. Top row, third: whip arm raised, wings beating down. Top row, fourth and bottom row, last two: the strike, body bent forward, whip arm thrown down and the whip stretched long and straight to the ground. Do not copy its low resolution or its green: our paint is BLUE.
+
+THE PICTURE: wide landscape, four full-body views of this SAME daemon in the air, in a row of 2 x 2, same scale, not touching, everything in frame with a margin including wing tips and the whole whip, on a plain pure white background, no floor, no shadow, no text, no labels. All seen by a strategy game camera pitched 38 degrees down:
+- top left: level flight, seen from the front;
+- top right: level flight, seen from the back, legs trailing behind, the outer side of both wings visible;
+- bottom left: wind-up, seen from the front at three quarters: right arm raised high behind the head, the whip curling up above him, wings beating down;
+- bottom right: the strike, seen from the front at three quarters: body bent forward, right arm thrown down, the whip about 3 m long stretched to the ground in front of him, wings raised, legs bent behind.
+Wings together 1.8 times as wide as he is tall. The whip is always in HIS right hand, drawn thick; the left hand is empty. Exactly two arms, two legs, two wings, no tail, no horns. No feet on the ground in any view. Decent cloth round the hips.
+Realistic, photographed film-costume quality, worn skin, even light. Not a cartoon, no flames, no glowing eyes, no gore.

@@ -1,0 +1,147 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "move-speed",
+  "name": "Walking speed",
+  "status": "implemented",
+  "category": "movement",
+  "summary": "How fast a unit walks for each point of Speed. More Speed always helps, each point a little less than the one before.",
+  "parameters": [],
+  "tables": [
+    {
+      "id": "step",
+      "name": "Time to walk one cell by Speed",
+      "columns": [
+        "Speed",
+        "Milliseconds"
+      ],
+      "rows": [
+        [
+          0,
+          1200
+        ],
+        [
+          1,
+          900
+        ],
+        [
+          2,
+          800
+        ],
+        [
+          3,
+          700
+        ],
+        [
+          4,
+          600
+        ],
+        [
+          5,
+          550
+        ],
+        [
+          6,
+          525
+        ],
+        [
+          7,
+          500
+        ],
+        [
+          8,
+          475
+        ],
+        [
+          9,
+          450
+        ],
+        [
+          10,
+          430
+        ],
+        [
+          11,
+          410
+        ],
+        [
+          12,
+          390
+        ],
+        [
+          13,
+          370
+        ],
+        [
+          14,
+          350
+        ],
+        [
+          15,
+          340
+        ],
+        [
+          16,
+          330
+        ],
+        [
+          17,
+          320
+        ],
+        [
+          18,
+          310
+        ],
+        [
+          19,
+          300
+        ],
+        [
+          20,
+          290
+        ],
+        [
+          21,
+          280
+        ],
+        [
+          22,
+          275
+        ],
+        [
+          23,
+          270
+        ],
+        [
+          24,
+          265
+        ],
+        [
+          25,
+          260
+        ],
+        [
+          26,
+          255
+        ],
+        [
+          27,
+          250
+        ],
+        [
+          28,
+          245
+        ],
+        [
+          29,
+          240
+        ],
+        [
+          30,
+          235
+        ]
+      ]
+    }
+  ],
+  "notes": "Owner, 2026-12-24 (T248, 34): walk as in WBC2. Program 0x52c340, table 0x6211b8; measured at Speed 10. With 2 m a cell Speed 3, 4, 8, 10 and 20 give 2.9, 3.3, 4.2, 4.7 and 6.9 m/s. Read by Unreal (WarPace); between two whole values the time is in proportion. simulation/ keeps its own rule."
+}

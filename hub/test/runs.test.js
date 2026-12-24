@@ -85,8 +85,17 @@ test('the flow goes from three concepts to the animation, one press at a time', 
   assert.match(first, /^Archer \(wood-elves\): create three concepts/);
   assert.match(first, /content\/art\/wood-elves\/archer/);
 
-  for (const letter of 'abc') await add('concept/option-' + letter);
+  await add('concept/option-a');
+  await add('concept/option-c');
   let now = await flow();
+  assert.equal(now.action.type, 'launch', 'one option is still missing');
+  await approveVersion(content, { ...archer, stage: 'concept', slot: 'option-a', version: 'v001' });
+  now = await flow();
+  assert.equal(now.action.type, 'pick', 'the owner chose already');
+  assert.deepEqual(now.action.options.map(option => option.title), ['Option A', 'Option C']);
+
+  await add('concept/option-b');
+  now = await flow();
   assert.equal(now.action.type, 'pick');
   assert.deepEqual(now.action.options.map(option => option.title), ['Option A', 'Option B', 'Option C']);
   assert.equal(now.action.redo.stage, 'options');
@@ -196,6 +205,47 @@ test('a mine of Common gets orders of its own (T231)', async t => {
   const temple = promptOf((await calls('launch')).at(-1));
   assert.match(temple, /belongs to no race/);
   assert.doesNotMatch(temple, /never built/);
+  await createArt(content, { race: 'common', unit: 'shrine', name: 'Shrine', kind: 'building', unitId: 'bmsh' });
+  assert.equal((await call('/api/runs', { race: 'common', unit: 'shrine', stage: 'options' })).status, 201);
+  const shrine = promptOf((await calls('launch')).at(-1)); // T234
+  assert.match(shrine, /belongs to no race.*heroes receive quests/);
+  assert.doesNotMatch(shrine, /It is a mine|colour of its owner/);
+});
+
+test('guardians and spider eggs get orders of their own, at every stage (T237)', () => {
+  const guardian = { race: 'common', unit: 'stone-guardian', name: 'Stone Guardian', kind: 'building', unitId: 'bwgs' };
+  const eggs = { race: 'dark-elves', unit: 'spider-eggs', name: 'Spider Eggs', kind: 'building', unitId: 'bmeg' };
+  for (const stage of ['options', 'views', 'model', 'animation']) {
+    const first = buildPrompt(guardian, { stage });
+    assert.match(first, /belongs to no race.*colour of the player who summoned it.*guardian.*summoned.*without builders, scaffolding or crane/i);
+    assert.doesNotMatch(first, /ruin|heroes receive quests|It is a mine/);
+    const second = buildPrompt(eggs, { stage });
+    assert.match(second, /Queen Spider.*without builders, scaffolding or crane/);
+    assert.doesNotMatch(second, /belongs to no race|ruin/);
+  }
+  assert.doesNotMatch(buildPrompt({ ...eggs, unit: 'dark-spire', unitId: 'bke0' }, { stage: 'options' }), /Queen Spider/);
+});
+
+test('the Pyramid gets orders of its own (T253)', () => {
+  const art = { race: 'common', unit: 'pyramid', name: 'Pyramid', kind: 'building', unitId: 'bzpy' };
+  for (const stage of ['options', 'views', 'model', 'animation']) {
+    const orders = buildPrompt(art, { stage });
+    assert.match(orders, /belongs to no race.*no team colour.*12 by 11 cells.*stage 1 is the ruin.*without builders, scaffolding or crane/);
+    assert.doesNotMatch(orders, /heroes receive quests|colour of its owner/);
+  }
+});
+
+test('what magic summons gets orders of its own, at every stage (T238, T240)', () => {
+  for (const [unitId, name, own] of [['bwic', 'Wall of Ice', /section of wall.* ice/], ['bwbr', 'Wall of Thorns', /bramble/],
+    ['bmbp', 'Black Portal', /Undead/], ['bmcp', 'Circle of Power', /Summoning magic/]]) {
+    const art = { race: 'common', unit: name.toLowerCase().replaceAll(' ', '-'), name, kind: 'building', unitId };
+    for (const stage of ['options', 'views', 'model', 'animation']) {
+      const orders = buildPrompt(art, { stage });
+      assert.match(orders, /belongs to no race.*player who summoned it.*never built.*without builders, scaffolding or crane/);
+      assert.match(orders, own);
+      assert.doesNotMatch(orders, /ruin|guardian|It is a mine|undefined/);
+    }
+  }
 });
 
 test('one run per unit, a limit in total, and what each one says', async t => {

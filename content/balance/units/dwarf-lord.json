@@ -33,5 +33,19 @@
     "crystal": 0,
     "stone": 100
   },
+  "rules": [
+    {
+      "mechanic": "missile-resistance",
+      "note": "WBC2 program (T250)."
+    },
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-tag": "building",
+        "multiplier": 2
+      },
+      "note": "WBC2 program (T250)."
+    }
+  ],
   "notes": "WBC2 baseline from ADGX (game record; manual for view, build time and army points). Manual: Converts buildings. Resistant to missiles. Does double damage to buildings."
 }

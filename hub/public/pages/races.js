@@ -3,6 +3,8 @@ import { el, link, empty, main, cards } from '../dom.js';
 import { heading } from '../components/page.js';
 import { asyncPanel } from '../components/panel.js';
 import { raceUrl } from '../urls.js';
+import { artName } from '../art-compare.js';
+import { levelPictures } from '../components/building-levels.js';
 
 export function regenerate() {
   return el('div', {}, empty('Reference unavailable. Run these commands from the project root:'),
@@ -35,22 +37,23 @@ export async function getRace(id) {
 
 export function recordCard(race, kind, record) {
   const building = kind === 'buildings';
-  const mine = building && record.tier === 'M';
+  const place = building && { M: 'Mine', Q: 'Quest building', G: 'Guardian', E: 'Eggs', S: 'Summoned building' }[record.tier]; // never built
   const other = building ? 'units' : 'buildings';
   const relations = building ? record.trains : record.trainedAt;
   const path = '/races/' + race.id + '/';
   const reference = code => link('WBC2 reference →', record.manualIndex != null
     ? '/reference/manual/' + record.manualIndex : '/reference/' + kind + '/' + code);
   const stats = ['hits','combat','speed','damage'].filter(key => record[key] != null);
-  return el('article', { class: 'card catalog-record' },
-    icon(record), el('h3', {}, link(record.name, path + kind + '/' + record.id)),
+  const cost = level => Object.entries(level.cost).filter(([,v]) => v != null).map(([k,v]) => v + ' ' + k).join(', ') || 'Cost unavailable';
+  const levels = building && levelPictures(record, level => [place ? null : el('span', {}, cost(level)),
+    level.hits == null ? null : el('span', {}, level.hits + ' hits'), reference(level.code)]);
+  return el('article', { class: 'card catalog-record' + (levels ? ' catalog-grows' : '') },
+    levels ? null : icon(record), el('h3', {}, link(artName(record), path + kind + '/' + record.id)),
     record.notes && el('p', {}, record.notes),
-    building ? el('div', {}, record.tier === 'C' ? 'Common' : mine ? 'Mine' : 'Tier ' + record.tier, record.levels.map(level => {
-      const cost = Object.entries(level.cost).filter(([,v]) => v != null).map(([k,v]) => v + ' ' + k);
-      return el('p', {}, 'Level ' + level.level + (mine ? '' : ' · ' + (cost.join(', ') || 'Cost unavailable')), ' ', reference(level.code));
-    })) : el('div', {}, el('p', {}, stats.map(k => k + ' ' + record[k]).join(' · ')), reference(record.code)),
-    mine ? null : el('strong', {}, building ? 'Trains' : 'Trained at'),
-    mine ? null : relations.length ? relations.map(id => {
+    building ? el('div', {}, record.tier === 'C' ? 'Common' : place || 'Tier ' + record.tier, levels ?? record.levels.map(level =>
+      el('p', {}, 'Level ' + level.level + (place ? '' : ' · ' + cost(level)), ' ', reference(level.code)))) : el('div', {}, el('p', {}, stats.map(k => k + ' ' + record[k]).join(' · ')), reference(record.code)),
+    place ? null : el('strong', {}, building ? 'Trains' : 'Trained at'),
+    place ? null : relations.length ? relations.map(id => {
       const target = race[other].find(item => item.id === id);
       return el('a', { class: 'catalog-relation', href: path + other + '/' + id }, icon(target), target.name);
     }) : empty('None recorded.'));
@@ -62,7 +65,7 @@ export function catalogGrid(race, kind) {
   if (kind === 'units') return grid(race.units);
   const tiers = [...new Set(race.buildings.map(b => String(b.tier)))].sort();
   return el('div', {}, tiers.map(tier => el('section', {},
-    el('h2', {}, ({ T: 'Towers', W: 'Walls', C: 'Common buildings', M: 'Mines' })[tier] ?? 'Tier ' + tier),
+    el('h2', {}, ({ T: 'Towers', W: 'Walls', C: 'Common buildings', M: 'Mines', Q: 'Quest buildings', G: 'Guardians', E: 'Eggs', S: 'Summoned buildings' })[tier] ?? 'Tier ' + tier),
     grid(race.buildings.filter(b => String(b.tier) === tier)))));
 }
 

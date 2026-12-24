@@ -3,7 +3,7 @@ import { expect, test } from './hub-fixture.js';
 test.use({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
 
 test('the main pages fit a phone: nothing sideways, big enough to touch', async ({ page }) => {
-  for (const path of ['/', '/production/flow', '/production/art', '/production/art/rangers/scout', '/races', '/balance', '/production/tasks', '/production/feedback']) {
+  for (const path of ['/', '/production/flow', '/production/art', '/production/art/rangers/scout', '/races', '/game/mechanics', '/balance', '/production/tasks', '/production/feedback']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.waitForLoadState('networkidle');

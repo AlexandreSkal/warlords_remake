@@ -37,5 +37,11 @@
     "crystal": 1000,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "missile-resistance",
+      "note": "WBC2 program (T250)."
+    }
+  ],
   "notes": "WBC2 baseline from AADU (game record; manual for view, build time and army points). Manual: Causes Terror. Does splash damage."
 }

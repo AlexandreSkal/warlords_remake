@@ -140,3 +140,115 @@ virtual; offsets are fields of the world object at `DAT_009b4d2c`.
   removed); a repeating one is paid as it starts. Right-click on a queued slot
   or Backspace removes a unit. The queue is capped at 99 units, a technical
   limit only.
+
+## Economy and match rules (from the executable, T250)
+
+Read on 2026-12-24 from `Battlecry II.exe` (static analysis, not observed in
+play). The rules in plain words are in `content/mechanics-map/economy.json` and
+`match.json`; this is where they were found.
+
+- **Standard victory**: trigger built in `0x4182e0`, checked in `0x50bb90` (by
+  `0x50ba60`, not on every tick). "Significant" is vtable +0x54: `0x511090` for
+  units, `0x51faf0` for buildings, which reads the column "STOP-DEFEAT?" of
+  `System.xcr/Building.cfg` by the owner's race. The construction state is not
+  tested, so a building under construction seems to count. Defeat: `0x5294e0`;
+  end of match: `0x4a2510`.
+- **Damage and conversion**: `0x519200` applies damage to a unit. If the damage
+  is above 0 and the unit is converting (+0x154, `0x51a540`) its order ends.
+  `0x520937` does the same for a Keep.
+- **Conversion**: order `0x513a90`, search `0x53b850`, time and radius
+  `0x51a250`, `0x51d070`, end `0x5178b0` (which searches again), new owner
+  `0x49bff0`. The time table `0x619a40` starts at skill 6; the 48-80 s of
+  `Conversion.txt` for skills 1 to 5 are not used.
+- **Worker points** `0x51a5f0`: 2 for the Dwarven Smith and the Dark Dwarf
+  Engineer, 1 for other builders, 0 for Wisps, Treants, Eagles and heroes.
+- **Starting resources** `0x43b240`: 20, 100, 300, 600, 1000.
+- **Income research** `0x5272f0`, table `0x620fe8`: 1, 2, 4, 6 per mine per 4 s.
+- **Army limit** `0x528f80`, Keep table `0x620ff8`, Command `0x51d190`, room for
+  a unit `0x5299d0`. Command 10 and three towers give 5 + 6 = 11, as observed.
+- **Trade** `0x4ca150`: 50%, or 66% with the Trading ability.
+- **Merchant price** table `0x619f78`: 150% at skill 0, then as in
+  `content/mechanics/merchant.json`.
+- **Computer sides** by level (Squire to Emperor): Merchant skill `0x60e530` =
+  0, 10, 20, 20, 25, -1 (the price function reads -1 as skill 0, so 150% for an
+  Emperor, probably a mistake); research time `0x5237c0` = 100, 100, 100, 90,
+  80, 70%; building damage `0x520520` = -2, 0, 1, 2, 3, 5; enemy choice
+  `0x4f1c00`. No income bonus was found. `0x5237c0` skips the "can pay" test for
+  them and `0x43b910` stops at 0, so they may start work they cannot fully pay;
+  whether the planner prevents it was not checked.
+- Not found: what the +10 army limit of mode `DAT_006d32fe == 3` is for
+  (probably the tutorial), and how often per second victory is checked.
+
+## Terrain and slopes (from the executable, T250)
+
+- A `.ter` cell is 4 bytes: height 0-7 (`0x488bd0`), ground type (`0x4889b0`),
+  blocked mark (0 = blocked, `0x488ac0`), one more byte not read here. Types
+  inferred from the tile sets: 0 grass, 1 dirt, 2 sand, 3 water, 4 cliff,
+  6 marsh, 7 oasis, 8 snow.
+- Path cost is 1 a step on any ground (`0x42b9e0`); no ground type slows a unit.
+- Slope (`0x52c340`): a step up is Speed -8, or -2 for units with race flag 2
+  (Dwarves, Dark Dwarves); a step down +8; clamped 0..30. Fliers are exempt.
+  Time per step by Speed at `0x6211b8`: 0 = 1200, 4 = 600, 10 = 430, 20 = 290,
+  30 = 235 (ms per cell is inferred).
+- Building sites (`0x430800`): footprint plus margin at one height, no water,
+  marsh, oasis, blocked cell, unit, building or feature.
+- Random maps (`0x574760`): per side four level 3 mines (`0x414de0`) and up to
+  three race towers (`0x414530`); 0-4 temples (`0x414ba0`); quest buildings
+  (`0x414cd0`); animals; treasure 1d2-1, 1d3-1, 1d5-1 or 1d7-1 by map size, 75%
+  carts of 101-400, 25% chests of 1-2 items.
+- Dice are `0x453ff0(count, sides, bonus)`.
+
+## Sight and fog (from the executable, T250)
+
+- `0x4060c0` turns View (units `.arm` 0x26, buildings `.bui` 0x2c) into cells:
+  0-1 = 4, 2-4 = 7, 5-8 = 10, 9-12 = 13, 13-15 = 16, 16-18 = 19. Always a full
+  circle: the arc is overwritten, so the manual's "facing direction" is wrong.
+- Allies share sight (`0x539cd0`, `0x539e30`). `0x431700` adds the sight upgrades
+  to the View number.
+- Line of Sight option (`0x47fb50`, `0x47fe80`, `0x47fef0`): eye at ground +2, +6
+  more for fliers and buildings, 7 at most. Without it, height never blocks.
+- Not found: anything that detects invisible units.
+
+## Weather that changes by itself (from the executable, T250)
+
+`0x4964d0` rolls every 100 s without a change. Random Weather off: fine day
+stays; other weather calms 39% and worsens 14% of the time. On: 32% and 18%, and
+a fine day can become night or rain. A spell's weather has no fixed length.
+Undead do not regenerate by day (`0x512360`, checked again after 5 s).
+
+## Quests and temples (from the executable and Quest.xcr, T250)
+
+- `Bmsh.dat` (Shrine, 60 quests) and `Bzma.dat` (Mausoleum, 46): count at +6,
+  enabled bytes at +8, records of 102 bytes from 0xd0. Each starts with the time
+  limit and the closing time in seconds, then portrait, goal type (word +10),
+  count (+12), target code (+14), rewards, and nine chances in percent (+0x54)
+  chosen by the side's race.
+- `0x524150` picks a quest; `0x437940` drops the ones the match cannot fulfil.
+  `0x524ad0` gives the limit plus 20 s, then closes the building for the second
+  time (240 s if no quest is loaded).
+- A razed temple (`0x520b10`) goes neutral and returns with full hits after
+  120 s (`0x5222bb`).
+
+## Movement, attitudes and target choice (T250)
+
+Read on 2026-12-24 from the executable; the measurement is from play.
+
+- **Speed** (`0x52c340`, table `0x6211b8`): milliseconds for one cell by current
+  Speed 0 to 30: 1200 900 800 700 600 550 525 500 475 450 | 430 410 390 370 350
+  340 330 320 310 300 | 290 280 275 270 265 260 255 250 245 240 | 235. Diagonal
+  steps take the same time. A cell is 32 x 24 pixels on screen.
+  **Measured**: a hero of Speed 10 walked 438 pixels in 5.88 s, 0.430 s a cell.
+- **Clock**: the main timer asks for 25 ms ticks (`0x452690`). Attitudes run
+  every 10th tick (`0x424c80`), auras every 40th.
+- **Attitudes** (`0x4fb8b0` to `0x4fc6d0`, read by `0x4fca90`): lists of up to 10
+  rules with a priority. Near = 12 cells or the unit's own range. Post = the
+  place at +0x24c. Defensive leaves its post by at most 20 cells; a Guardian
+  joins its ward at 5 cells and drops a fight at 20.
+- **Target score** (`0x5287c0`, `0x528e30`): 50 + max(0, 11 - distance), +30 if the
+  enemy is attacking the unit's side, -40 if it cannot be hurt. Neutral
+  buildings 21, walls never. Highest wins, first found on a tie.
+- **Blocking** (`0x42d880`, `0x42ddf0`): units block cells. A blocked unit waits
+  five tries, then searches a new way. No push was found.
+- **Selection** (`0x5115b0`): 32 places.
+
+Open: the default attitude of each kind of unit.

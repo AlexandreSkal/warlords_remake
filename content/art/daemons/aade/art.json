@@ -5,5 +5,205 @@
   "unit": "aade",
   "name": "Daemon",
   "unitId": "aade",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": "v004",
+      "status": "approved",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T15:46:26.359Z",
+          "note": "siga o estilo do A mas com asas maiores, veja in game quie as asas dele sao bem grande",
+          "from": "v001",
+          "closedBy": "v002"
+        },
+        {
+          "id": "r002",
+          "created": "2026-12-24T16:01:37.371Z",
+          "note": "A posicao deles in game é voando veja o wbc2 como se posicional voando e dando chicotadas deve seguir o mesmo principio",
+          "from": "v003",
+          "closedBy": "v004"
+        }
+      ],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T15:41:36.785Z",
+          "author": "claude",
+          "note": "Faithful to WBC2: red hide, bald head, bat wings with blue paint, gold belt mask, short blue cloth, leather whip, big claws. Sheet only, the battle picture is missing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1158394,
+              "sha256": "bc03ca836a934492d5d679ac15826b6a3ffa342b412e81886e2bd45d03abf81d"
+            }
+          ],
+          "tool": {
+            "provider": "Google Nano Banana (Antigravity CLI)",
+            "references": [
+              "WBC2 AADE portrait, enlarged",
+              "WBC2 AADE 8 game frames, enlarged",
+              "dwarf-infantry character v006 front (realism)"
+            ],
+            "prompt": "art/concepts/daemons/daemon/sheet-prompt.txt with option-a.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Kept: hide, mask, cloth, whip, spur, claws, wing paint on the back. To fix: face too human with small ears instead of the short reptile muzzle; no blue on the inner side of the wings; several wing ribs instead of one; back view hardly from above; in-game.png missing (image quota)"
+          },
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T15:48:30.781Z",
+          "author": "claude",
+          "note": "Same daemon as VA01 with wings 2.4 times as wide: the span is now about 1.8 times his height, as in the WBC2 portrait. Blue paint now also on the front of the wings. Sheet only",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2806563,
+              "sha256": "5dc6fa183511e9dd0a3f4e52f56f0075dd632e06ec33e49103f96b53bd12e33f"
+            }
+          ],
+          "tool": {
+            "provider": "Edit of VA01 with Pillow, no image generator",
+            "prompt": "art/concepts/daemons/daemon/bigger-wings.py",
+            "references": [
+              "concept/option-a v001 sheet",
+              "WBC2 AADE portrait and game frames (wing proportion)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Wing size fits WBC2; body, mask, cloth and whip are those of VA01. Still open from VA01: face too human with small ears, several wing ribs instead of one, back view hardly from above. All three views use the same wing picture, slightly soft when enlarged; in-game.png missing (image quota)"
+          },
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-24T15:53:35.271Z",
+          "author": "claude",
+          "note": "The sheet of VA02, unchanged, with the battle picture: three daemons with the big wings beside dwarves and skeletons, at their real size",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2806563,
+              "sha256": "5dc6fa183511e9dd0a3f4e52f56f0075dd632e06ec33e49103f96b53bd12e33f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2818811,
+              "sha256": "d8df6adb281ed709c719d89847e359a22b2c734bc8a164af6de00c6a4b128ca2"
+            }
+          ],
+          "tool": {
+            "provider": "Montage with Pillow, no image generator",
+            "prompt": "art/concepts/daemons/daemon/battle-scene.py",
+            "references": [
+              "concept/option-a v002 sheet",
+              "minotaur concept/option-b v001 in-game (scene)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Battle picture is a montage for size and colour in the game camera: standing poses of the sheet, one hovering, no whip strike or level flight, slight blur in the ground where the minotaurs were. Open faults of the sheet as in VA02"
+          },
+          "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-24T16:18:39.123Z",
+          "author": "claude",
+          "note": "Always in the air, as in WBC2: level flight from the front and the back, wind-up with the whip above him, strike with the whip stretched to the ground. The design is that of VA03. Pose study in simple 3D, not the final drawing",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2094797,
+              "sha256": "3088b19caf2d90af5eb7e6583dcff2e868640f08c61cab6c0448f22d69cfbf8a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2736435,
+              "sha256": "9d4765fd33014b40527f414c4e559366c016cfb9b934ccf53ebb5aac909ab22b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender and Pillow, no image generator",
+            "prompt": "art/concepts/daemons/daemon/flying-pictures.py",
+            "references": [
+              "concept/option-a v003 sheet",
+              "WBC2 AADE and AADEf frames (flight and attack)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Poses, wings, colours, whip and size fit WBC2 and VA03. Made without an image generator (quota): skin stretched on the shoulders and sides, face approximate, soles without detail; final drawing still to be made with flying-sheet-prompt.txt"
+          },
+          "code": "VA04"
+        }
+      ],
+      "title": "Fiel: Asa Pintada"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T15:41:37.043Z",
+          "author": "claude",
+          "note": "Modern: short horns, charcoal plates on shoulders and back, dark girdle with the mask, long blue panels, iron chain whip with a hook. Sheet only, the battle picture is missing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1159806,
+              "sha256": "08acd7a92eac57cda8d0218e065d5248287010ccca3f061cfb036c002c9b74bb"
+            }
+          ],
+          "tool": {
+            "provider": "Google Nano Banana (Antigravity CLI)",
+            "references": [
+              "WBC2 AADE portrait, enlarged",
+              "WBC2 AADE 8 game frames, enlarged",
+              "dwarf-infantry character v006 front (realism)"
+            ],
+            "prompt": "art/concepts/daemons/daemon/sheet-prompt.txt with option-c.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Kept: red hide, wings, blue band, mask, whip as chain, claws. To fix: horns stand up instead of lying back; small ears; back view hardly from above; chain links too thin for the game camera; in-game.png missing (image quota)"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Corrente Negra"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T16:53:57.898Z",
+      "by": "owner",
+      "concept": null
+    }
+  }
 }

@@ -1,0 +1,192 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/Hud/WarHudModel.h"
+#include "Game/WarPlayerController.h"
+#include "WarScreen.generated.h"
+
+class AWarCameraPawn;
+class SWarScreen;
+class UTexture2D;
+class UWarBuildings;
+class UWarMatch;
+struct FWarScreenArt;
+
+/** The dialog with cards that is open. */
+enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances };
+
+/** The building in the player's hand. */
+struct FWarPlacing
+{
+	FName Type;
+	int32 Turns = 0;
+	FVector At = FVector::ZeroVector;
+	/** Whether the mouse has shown a place yet. */
+	bool bThere = false;
+	FString Why;
+};
+
+struct FWarSpeed
+{
+	FString Name;
+	float Factor = 1.f;
+};
+
+/**
+ * The screen of a match: reads the state, and turns keys and buttons into
+ * orders and commands of the player's controller. A key and its button run the
+ * same function here; SWarScreen only draws and calls. What lies in the world,
+ * such as the bars of hits, is drawn on the canvas.
+ */
+UCLASS()
+class WARLORDSSPIKE_API AWarScreen : public AWarHUD
+{
+	GENERATED_BODY()
+
+public:
+	AWarScreen();
+
+	// What it shows
+	const FWarPanel& Panel() const { return NowPanel; }
+	const TArray<FWarButton>& Buttons() const { return NowButtons; }
+	const TArray<FWarButton>& Cards() const { return NowCards; }
+	EWarDialog Dialog() const { return NowDialog; }
+	FString DialogTitle() const;
+	const FWarPlacing& Placing() const { return InHand; }
+	const FWarMessages& Messages() const { return News; }
+	const FWarGroups& Groups() const { return Saved; }
+	/** The hint for what is chosen, or why not: here, or for a few seconds what was refused. */
+	FString Status() const;
+	/** Whether it says why not. */
+	bool IsWarning() const;
+	int32 IdleBuilders() const { return Idle; }
+	UWarUnit* Hero() const { return OwnHero.Get(); }
+	WarHud::EEnd End() const { return Ended; }
+	const FWarMapView& MapView() const { return Map; }
+	/** The corners of the view on the map. */
+	const TArray<FVector2D>& MapFrame() const { return Frame; }
+	UTexture2D* MapPicture() const { return Picture; }
+	const FWarScreenArt& Art() const { return *Drawings; }
+	UWarMatch* Match() const;
+	AWarPlayerController* Player() const;
+	int32 Side() const;
+
+	// What the player does
+	/** A key of the game went down; false when it means nothing now. */
+	bool PressKey(const FKey& Key, bool bCtrl = false, bool bShift = false);
+	/** A round button. */
+	void Press(FName Button);
+	/** A card of the open dialog; bRepeat makes a unit over and over, or ends that. */
+	void Pick(FName Card, bool bRepeat = false);
+	void CloseDialog();
+	/** The attitude of the selection. */
+	void SetStance(EWarStance Stance);
+	void ShowStances();
+	void Order(EWarOrder Kind, UWarBody* Target, const FVector& Place, bool bQueue);
+	/** A click in the world while something is chosen; true ends the choice. */
+	bool Click(UWarBody* Target, const FVector& Place, bool bQueue);
+	void CancelQueued(int32 Index);
+	/** All of it, and what repeats. */
+	void EmptyQueue();
+	void Destroy();
+	/** Keeps only this type of the selected group, or drops it. */
+	void NarrowTo(FName Type, bool bDrop);
+	void SaveGroup(int32 Slot, bool bAdd);
+	/** Twice in a row goes there. */
+	void RecallGroup(int32 Slot);
+	void SelectHero();
+	void SelectIdleBuilder();
+	void SelectProducer();
+	/** The newest message and where it happened, then older ones. */
+	void LastMessage();
+	/** A click on the map: looks there, or aims what is chosen; bOrder sends the selection. */
+	void MapClick(const FVector2D& At, bool bOrder, bool bQueue);
+
+	bool IsMenuOpen() const { return bMenu; }
+	void OpenMenu(bool bOpen);
+	const TArray<FWarSpeed>& Speeds() const { return AllSpeeds; }
+	int32 Speed() const { return NowSpeed; }
+	void SetSpeed(int32 Index);
+	FString CameraName() const;
+	void NextCamera();
+	void Restart();
+	void Quit();
+	/** Puts the end aside, to look at the map. */
+	void WatchOn() { bWatchOn = true; }
+	bool ShowsEnd() const { return Ended != WarHud::EEnd::None && !bWatchOn; }
+
+	/** Works out again what is shown; also done ten times a second. */
+	void Refresh();
+	void Warn(const FString& Why);
+
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+	virtual void Tick(float DeltaTime) override;
+	virtual void DrawHUD() override;
+
+private:
+	TArray<UWarBody*> Selection() const;
+	AWarCameraPawn* Eye() const;
+	const UWarBuildings& Works() const;
+	void Hear(int32 To, const FString& Text);
+	void GoTo(const FVector& Place);
+	FVector Ground(const FVector& At) const;
+	void Open(EWarDialog Which);
+	void Place(FName Type);
+	void Aim(FName Button, const FString& Text);
+	void Ask(FName Verb, UWarBody* Subject, FName What = NAME_None, const FVector& Place = FVector::ZeroVector, int32 Number = 0);
+	void SelectOne(UWarBody* Body, bool bGo);
+	bool IsRefused() const;
+	void ReadKeys();
+	void ReadRally();
+	void LookAtMatch();
+	void MeasureFrame();
+
+	void PaintBars(float Scale);
+	void PaintPlacing(float Scale);
+	void PaintRally(float Scale);
+	/** A place in the world on the canvas; false behind the eye. */
+	bool OnCanvas(const FVector& At, FVector2D& Out) const;
+
+	FWarPanel NowPanel;
+	TArray<FWarButton> NowButtons;
+	TArray<FWarButton> NowCards;
+	EWarDialog NowDialog = EWarDialog::None;
+	/** The building whose products the dialog shows. */
+	TWeakObjectPtr<UWarBuilding> DialogOf;
+	FWarPlacing InHand;
+	FName Aiming;
+	FString Hint;
+	FString Warning;
+	double WarnedAt = -100.0;
+	FWarMessages News;
+	FWarWatch Watch;
+	FWarGroups Saved;
+	int32 LastSlot = 0;
+	double LastRecall = -100.0;
+	int32 Idle = 0;
+	TWeakObjectPtr<UWarUnit> OwnHero;
+	TWeakObjectPtr<UWarBody> LastIdle;
+	TWeakObjectPtr<UWarBody> LastProducer;
+	WarHud::EEnd Ended = WarHud::EEnd::None;
+	bool bWatchOn = false;
+	FWarMapView Map;
+	TArray<FVector2D> Frame;
+	TArray<FWarSpeed> AllSpeeds;
+	int32 NowSpeed = 0;
+	bool bMenu = false;
+	bool bHadMode = false; // at the end of the last frame
+	bool bShowFull = false;
+	double RefreshAt = 0.0;
+	double LookAt = 0.0;
+
+	/** Heights of the ground under the corners of the grid around the building in hand. */
+	TArray<float> Heights;
+	FWarPlacing Measured;
+
+	TSharedPtr<FWarScreenArt> Drawings;
+	TSharedPtr<SWarScreen> Widget;
+	/** Keeps the pictures of Drawings. */
+	UPROPERTY(Transient) TArray<TObjectPtr<UTexture2D>> Pictures;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> Picture;
+};

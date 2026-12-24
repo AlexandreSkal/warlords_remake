@@ -1,0 +1,287 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "attack-rate",
+  "name": "Attack rate",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "One blow or shot takes one attack animation and the next starts as soon as it ends. Its length depends only on the unit's Speed now; some shooters add a fixed delay.",
+  "parameters": [
+    {
+      "id": "melee-reach",
+      "type": "number",
+      "default": 80,
+      "description": "Centimetres between the edges of two bodies at which a melee blow can start: about the next cell of WBC2."
+    },
+    {
+      "id": "melee-miss-cells",
+      "type": "number",
+      "default": 5,
+      "description": "A melee blow misses if the target is farther than this many cells when it lands."
+    },
+    {
+      "id": "contact",
+      "type": "number",
+      "default": 0.5,
+      "description": "Part of the attack clip at which the blow lands, for units without a row in the contact table."
+    }
+  ],
+  "tables": [
+    {
+      "id": "blow-seconds",
+      "name": "Seconds of a blow by Speed",
+      "columns": [
+        "Speed",
+        "Seconds"
+      ],
+      "rows": [
+        [
+          0,
+          3.0
+        ],
+        [
+          1,
+          2.5
+        ],
+        [
+          2,
+          2.3
+        ],
+        [
+          3,
+          2.1
+        ],
+        [
+          4,
+          1.9
+        ],
+        [
+          5,
+          1.7
+        ],
+        [
+          6,
+          1.5
+        ],
+        [
+          7,
+          1.4
+        ],
+        [
+          8,
+          1.3
+        ],
+        [
+          9,
+          1.2
+        ],
+        [
+          10,
+          1.1
+        ],
+        [
+          11,
+          1.0
+        ],
+        [
+          12,
+          0.95
+        ],
+        [
+          13,
+          0.9
+        ],
+        [
+          14,
+          0.85
+        ],
+        [
+          15,
+          0.8
+        ],
+        [
+          16,
+          0.75
+        ],
+        [
+          17,
+          0.7
+        ],
+        [
+          18,
+          0.65
+        ],
+        [
+          19,
+          0.6
+        ],
+        [
+          20,
+          0.55
+        ],
+        [
+          21,
+          0.5
+        ],
+        [
+          22,
+          0.49
+        ],
+        [
+          23,
+          0.48
+        ],
+        [
+          24,
+          0.47
+        ],
+        [
+          25,
+          0.46
+        ],
+        [
+          26,
+          0.45
+        ],
+        [
+          27,
+          0.445
+        ],
+        [
+          28,
+          0.44
+        ],
+        [
+          29,
+          0.435
+        ],
+        [
+          30,
+          0.43
+        ]
+      ]
+    },
+    {
+      "id": "reload-delay",
+      "name": "Extra seconds of a shot",
+      "columns": [
+        "Unit",
+        "Seconds"
+      ],
+      "rows": [
+        [
+          "dwarf-crossbow",
+          0.8
+        ],
+        [
+          "ballista",
+          1.35
+        ],
+        [
+          "catapult",
+          1.5
+        ],
+        [
+          "bone-catapult",
+          1.5
+        ],
+        [
+          "runelord",
+          0.4
+        ],
+        [
+          "flame-cannon",
+          1.05
+        ],
+        [
+          "hellbore",
+          0.9
+        ],
+        [
+          "scorpion",
+          0.9
+        ],
+        [
+          "gobshooter",
+          1.5
+        ],
+        [
+          "red-mage",
+          0.5
+        ],
+        [
+          "white-mage",
+          0.5
+        ],
+        [
+          "black-mage",
+          0.4
+        ],
+        [
+          "druid",
+          0.5
+        ],
+        [
+          "barbarian",
+          0.24
+        ],
+        [
+          "koboldsniper",
+          0.24
+        ]
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Frame of the attack clip on which the blow lands or the missile leaves",
+      "columns": [
+        "Unit",
+        "Frame",
+        "Frames"
+      ],
+      "rows": [
+        [
+          "dwarf-infantry",
+          19,
+          38
+        ],
+        [
+          "dwarf-crossbow",
+          17,
+          42
+        ],
+        [
+          "dwarf-lord",
+          24,
+          45
+        ],
+        [
+          "dwarf-hero",
+          24,
+          45
+        ],
+        [
+          "dwarf-runner",
+          14,
+          27
+        ],
+        [
+          "dwarven-smith",
+          16,
+          36
+        ],
+        [
+          "runelord",
+          19,
+          42
+        ],
+        [
+          "dwarf-berserker",
+          22,
+          44
+        ]
+      ]
+    }
+  ],
+  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json; the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); simulation/ has its own rate."
+}

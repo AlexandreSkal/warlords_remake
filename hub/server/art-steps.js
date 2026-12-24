@@ -15,7 +15,10 @@ function approvedConcept(art) {
 function missingSlot(art, { slot: key, count, approved }, concept) {
   if (count) {
     const prefix = key.replace('*', '');
-    const found = Object.entries(art.slots).filter(([name, slot]) => name.startsWith(prefix) && usable(slot).length).length;
+    const slots = Object.entries(art.slots).filter(([name, slot]) => name.startsWith(prefix) && usable(slot).length).map(([, slot]) => slot);
+    // Once the owner approved one there is nothing left to choose from (T241).
+    if (slots.some(slot => slot.status !== 'retake' && usable(slot).some(version => version.id === slot.approved))) return null;
+    const found = slots.length;
     return found < count ? key + ': ' + found + ' of ' + count : null;
   }
   const slot = art.slots[key];

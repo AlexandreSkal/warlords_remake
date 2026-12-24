@@ -16,7 +16,6 @@ import { deriveTier } from './schema/index.js';
 import { buildingAsset, techTreeRoute } from './tech-tree.js';
 import { validateRoute } from './validate-route.js';
 import { heroMagicRoute } from './hero-magic.js';
-import { systemsRoute } from './models/systems-route.js';
 import { productionRoute } from './update-status.js';
 import { worldRoute } from './world-route.js';
 import { comparisonsRoute } from './comparisons.js';
@@ -30,6 +29,7 @@ import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage, serveLayoutAsset } from './ui-layout.js';
 import { artRoute } from './art.js';
+import { loadMechanicsMap } from './mechanics-map.js';
 import { modulePreloads } from './module-preloads.js';
 import { warmPreviews } from './previews.js';
 import { createRuns } from './runs.js';
@@ -531,6 +531,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
           return json(response, 500, { error: hubLoadError });
         }
       }
+      if (pathname === '/api/mechanics-map') return json(response, 200, await loadMechanicsMap(content));
       if (pathname === '/api/catalog') {
         const { races } = await loadCatalog(reference, await loadContent(content));
         return json(response, 200, { races });
@@ -543,7 +544,6 @@ createServer({ requireHostHeader: false }, async (request, response) => {
       if (pathname === '/api/world/neutrals' || pathname.startsWith('/world-assets/') || pathname.startsWith('/model-assets/neutral/')) return await worldRoute(response, pathname, content, json);
       if (pathname === '/api/content') return json(response, 200, await hubContent(searchParams.has('dashboard')));
       if (/^\/api\/tech-tree(?:\/reference)?$/.test(pathname) || (pathname.startsWith('/model-assets/') && buildingAsset.test(pathname.slice('/model-assets/'.length)))) return await techTreeRoute(response, pathname, searchParams, { content, reference, serve, json });
-      if (pathname.startsWith('/api/systems/')) return await systemsRoute(response, pathname, { content, reference, json });
       if (pathname === '/api/pending-changes') return await pendingChangesRoute(response, content, json);
       if (pathname === '/api/changes') return await historyRoute(response, searchParams, content, json);
       if (pathname === '/api/feedback') {

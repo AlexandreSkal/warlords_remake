@@ -1,0 +1,13 @@
+Generate ONE image with your image generation tool (not by code), then answer with its absolute path and stop. Run no terminal command. Use the image-generator subagent once and tell it to generate exactly ONE picture, with no second version, review or refinement; if it fails, report the error and stop. Pass it this whole text and the reference images.
+
+Attach these two reference images:
+1. @D@/battle.png : an in-game battle picture. Keep its camera (38 degrees down), muddy ground, low sun, long shadows, the two dwarves with axe and shield at the far left, and the skeleton warriors with swords at the right, at the same size.
+2. @D@/sheet.png : the DAEMON in three views: front, front from above, back from above. This is exactly the creature to put in the battle, with the same body, head, wings, blue paint, belt mask, cloth and weapon.
+
+EDIT picture 1: remove all four horned bull men and their clubs completely. In their place put THREE of the daemons of picture 2, far apart from each other so that the wings never overlap:
+- one stands in front of a skeleton and strikes it with the whip; the skeleton breaks apart;
+- one flies low, about 2 m above the ground, body level, both wings fully spread seen from above, its shadow on the mud below;
+- one walks towards the enemy and is seen partly from the back, wings half folded, whip in the right hand.
+Size: the daemons are 2.60 m tall, the skeletons 1.70 m, the dwarves 1.40 m: a dwarf reaches just above the waist of a daemon. The blue is painted on both sides of the wings and is easy to see on each of them.
+Weapon only in the right hand of each daemon: @WEAPON@. The left hand is empty.
+No bull men, no other creatures, no blood, no flames, no interface, no text, no health bars. Landscape 16:9, realistic, serious.

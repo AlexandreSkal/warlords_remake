@@ -1,0 +1,284 @@
+#include "Game/WarUnit.h"
+
+#include "AIController.h"
+#include "Engine/World.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Navigation/PathFollowingComponent.h"
+#include "NavigationSystem.h"
+#include "Net/UnrealNetwork.h"
+#include "RTSUnitClips.h"
+
+namespace
+{
+	constexpr float AskAgain = 0.25f;    // seconds between two paths of one unit
+	constexpr float GoalMoved = 50.f;    // cm after which a moving goal needs a new path
+	constexpr float LieSeconds = 6.f;    // the dead stay this long
+}
+
+void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(UWarUnit, In);
+}
+
+void UWarUnit::Setup(const FWarSheet& From, int32 InSide)
+{
+	Super::Setup(From, InSide);
+}
+
+const FWarSheet* UWarUnit::Sheet() const
+{
+	return FWarCatalog::Get().Unit(Type);
+}
+
+const FWarUnitType& UWarUnit::UnitType() const
+{
+	const FWarUnitType* Found = FWarCatalog::Get().Unit(Type);
+	static const FWarUnitType Unknown;
+	return Found ? *Found : Unknown;
+}
+
+bool UWarUnit::Has(FName Tag) const
+{
+	return UnitType().Tags.Contains(Tag);
+}
+
+ACharacter* UWarUnit::Character() const
+{
+	return Cast<ACharacter>(GetOwner());
+}
+
+URTSUnitClips* UWarUnit::Clips() const
+{
+	return GetOwner()->FindComponentByClass<URTSUnitClips>();
+}
+
+void UWarUnit::BeginPlay()
+{
+	Super::BeginPlay();
+	ACharacter* Body = Character();
+	if (Body && GetOwner()->HasAuthority() && !Body->GetController())
+	{
+		Body->SpawnDefaultController();
+	}
+	SetPace(NAME_None, 1.f);
+}
+
+void UWarUnit::Give(const FWarOrder& Order, bool bQueue)
+{
+	if (!IsAlive())
+	{
+		return;
+	}
+	if (!bQueue)
+	{
+		Stop();
+	}
+	Orders.Add(Order);
+	Orders.Last().Seconds = 0.f;
+}
+
+void UWarUnit::Stop()
+{
+	Orders.SetNum(FMath::Min(Orders.Num(), 1)); // those that wait never began
+	if (!Orders.IsEmpty())
+	{
+		Finish();
+	}
+	Halt();
+}
+
+void UWarUnit::Finish()
+{
+	const FWarOrder Ended = Orders[0];
+	Orders.RemoveAt(0);
+	bWalking = false;
+	AskedAt = -1.0;
+	Act(nullptr);
+	if (Orders.IsEmpty())
+	{
+		Halt();
+	}
+	if (UWarMatch* Here = Match())
+	{
+		Here->OnOrderEnded.Broadcast(*this, Ended);
+	}
+}
+
+void UWarUnit::Halt()
+{
+	bWalking = false;
+	if (ACharacter* Body = Character())
+	{
+		if (AController* Controller = Body->GetController())
+		{
+			Controller->StopMovement();
+		}
+		Body->GetCharacterMovement()->StopMovementImmediately();
+	}
+}
+
+EWarWalk UWarUnit::Walk(const FVector& To, float Within)
+{
+	if (FVector::Dist2D(Place(), To) <= Within)
+	{
+		if (bWalking)
+		{
+			Halt();
+		}
+		return EWarWalk::Arrived;
+	}
+	ACharacter* Body = Character();
+	AAIController* Controller = Body ? Cast<AAIController>(Body->GetController()) : nullptr;
+	if (!Controller)
+	{
+		return EWarWalk::Blocked;
+	}
+	const double Time = GetWorld()->GetTimeSeconds();
+	const bool bStopped = Controller->GetMoveStatus() == EPathFollowingStatus::Idle;
+	const bool bMayAsk = AskedAt < 0.0 || Time - AskedAt >= AskAgain;
+	if (bMayAsk && (!bWalking || bStopped || FVector::Dist2D(Goal, To) > GoalMoved))
+	{
+		if (bWalking && bStopped && FVector::Dist2D(Goal, To) <= GoalMoved)
+		{
+			return EWarWalk::Blocked; // it ended as near as it gets
+		}
+		// Without a nav mesh around it, as in a test world, a unit walks straight.
+		const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+		FNavLocation Near;
+		const bool bPaths = Nav && Nav->ProjectPointToNavigation(Place(), Near, FVector(200.f, 200.f, 1000.f));
+		Goal = To;
+		AskedAt = Time;
+		bWalking = Controller->MoveToLocation(To, FMath::Max(Within * 0.5f, 5.f), false, bPaths, bPaths, true, nullptr, true) != EPathFollowingRequestResult::Failed;
+		if (!bWalking)
+		{
+			return EWarWalk::Blocked;
+		}
+	}
+	return EWarWalk::Walking;
+}
+
+EWarWalk UWarUnit::WalkTo(const UWarBody& Target, float Within)
+{
+	if (Target.DistanceTo(Place()) - Radius() <= Within)
+	{
+		if (bWalking)
+		{
+			Halt();
+		}
+		return EWarWalk::Arrived;
+	}
+	// To the near side: the middle of a building is no place to stand.
+	const FVector Away = (Place() - Target.Place()).GetSafeNormal2D();
+	const FVector Near = Target.EdgeFrom(Place()) + Away * Radius();
+	const EWarWalk Result = Walk(Near, FMath::Max(Within * 0.5f, 10.f));
+	return Result == EWarWalk::Arrived ? EWarWalk::Blocked : Result;
+}
+
+void UWarUnit::Enter(UWarBody& Building)
+{
+	Halt();
+	In = &Building;
+	GetOwner()->SetActorHiddenInGame(true);
+	GetOwner()->SetActorEnableCollision(false);
+	if (ACharacter* Body = Character())
+	{
+		Body->GetCharacterMovement()->DisableMovement(); // or it would fall through the ground
+	}
+}
+
+void UWarUnit::Leave(const FVector& At)
+{
+	In = nullptr;
+	GetOwner()->SetActorHiddenInGame(false);
+	GetOwner()->SetActorEnableCollision(true); // first: without it an actor has no height
+	GetOwner()->SetActorLocation(At + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), false, nullptr, ETeleportType::TeleportPhysics);
+	if (ACharacter* Body = Character())
+	{
+		Body->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
+}
+
+void UWarUnit::Face(const FVector& At)
+{
+	const FVector Way = (At - Place()).GetSafeNormal2D();
+	if (!Way.IsNearlyZero())
+	{
+		GetOwner()->SetActorRotation(Way.Rotation());
+	}
+}
+
+void UWarUnit::SetPace(FName Reason, float Factor)
+{
+	if (Factor == 1.f)
+	{
+		Paces.Remove(Reason);
+	}
+	else
+	{
+		Paces.Add(Reason, Factor);
+	}
+	if (ACharacter* Body = Character())
+	{
+		Body->GetCharacterMovement()->MaxWalkSpeed = Speed();
+	}
+}
+
+void UWarUnit::AddSpeed(FName Reason, float More)
+{
+	Points.Add(Reason, More);
+	SetPace(NAME_None, 1.f);
+}
+
+float UWarUnit::SpeedPoints() const
+{
+	float Result = UnitType().Speed;
+	if (Result <= 0.f)
+	{
+		return 0.f; // it does not walk
+	}
+	for (const TPair<FName, float>& Each : Points)
+	{
+		Result += Each.Value;
+	}
+	return FMath::Clamp(Result, 0.f, 30.f);
+}
+
+float UWarUnit::Speed() const
+{
+	float Result = UnitType().Speed > 0 ? WarPace(SpeedPoints()) : 0.f;
+	for (const TPair<FName, float>& Pace : Paces)
+	{
+		Result *= Pace.Value;
+	}
+	return Result;
+}
+
+void UWarUnit::Act(UAnimSequence* Clip, bool bLoop, float Rate)
+{
+	if (URTSUnitClips* Mine = Clips())
+	{
+		Mine->Action = Clip;
+		Mine->bActionLoops = bLoop;
+		Mine->ActionRate = Rate;
+		++Mine->ActionTimes;
+	}
+}
+
+void UWarUnit::Die(UWarBody* By)
+{
+	Stop();
+	if (URTSUnitClips* Mine = Clips())
+	{
+		Act(Mine->Death);
+	}
+	if (ACharacter* Body = Character())
+	{
+		Body->GetCharacterMovement()->DisableMovement();
+		Body->SetActorEnableCollision(false);
+	}
+	GetOwner()->SetLifeSpan(LieSeconds);
+}

@@ -33,5 +33,31 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-race": "high-elves",
+        "multiplier": 3
+      },
+      "note": "WBC2 program (T250)."
+    },
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-race": "wood-elves",
+        "multiplier": 3
+      },
+      "note": "WBC2 program (T250)."
+    },
+    {
+      "mechanic": "damage-multiplier",
+      "params": {
+        "vs-race": "dark-elves",
+        "multiplier": 3
+      },
+      "note": "WBC2 program (T250)."
+    }
+  ],
   "notes": "WBC2 baseline from ADIX (game record; manual for view, build time and army points). Manual: Does triple damage to Elves."
 }

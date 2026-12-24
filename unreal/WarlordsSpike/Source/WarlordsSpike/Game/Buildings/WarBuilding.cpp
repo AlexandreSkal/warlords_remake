@@ -1,0 +1,150 @@
+#include "Game/Buildings/WarBuilding.h"
+
+#include "Components/StaticMeshComponent.h"
+#include "Dom/JsonObject.h"
+#include "Game/Buildings/WarBuildingLook.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
+#include "Game/WarSide.h"
+#include "Game/WarStandIn.h"
+#include "Game/WarUnit.h"
+#include "GameFramework/Actor.h"
+#include "Net/UnrealNetwork.h"
+#include "RTSBuilding.h"
+
+void UWarBuilding::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(UWarBuilding, Built);
+	DOREPLIFETIME(UWarBuilding, Level);
+	DOREPLIFETIME(UWarBuilding, Queue);
+	DOREPLIFETIME(UWarBuilding, bHasRally);
+	DOREPLIFETIME(UWarBuilding, Rally);
+	DOREPLIFETIME(UWarBuilding, Repeats);
+	DOREPLIFETIME(UWarBuilding, Builder);
+	DOREPLIFETIME(UWarBuilding, RepairLeft);
+	DOREPLIFETIME(UWarBuilding, RepairRate);
+}
+
+const FWarSheet* UWarBuilding::Sheet() const
+{
+	return FWarCatalog::Get().Building(Type);
+}
+
+const FWarBuildingType& UWarBuilding::BuildingType() const
+{
+	const FWarBuildingType* Found = FWarCatalog::Get().Building(Type);
+	static const FWarBuildingType Unknown;
+	return Found ? *Found : Unknown;
+}
+
+const FWarBuildingPlan& UWarBuilding::Plan() const
+{
+	return FWarBuildingPlan::Of(Type);
+}
+
+int32 UWarBuilding::Turns() const
+{
+	return FMath::RoundToInt32(FRotator::ClampAxis(GetOwner()->GetActorRotation().Yaw) / 90.0) % 4;
+}
+
+FVector UWarBuilding::EdgeFrom(const FVector& From) const
+{
+	const FRotator Way(0.0, GetOwner()->GetActorRotation().Yaw, 0.0);
+	const FVector2D Here(Way.UnrotateVector(From - Place()));
+	FVector2D Best = FVector2D::ZeroVector;
+	double Least = MAX_dbl;
+	for (const FBox2D& Each : Plan().Blocks)
+	{
+		const FVector2D Near = Each.GetClosestPointTo(Here);
+		if (const double Far = FVector2D::DistSquared(Near, Here); Far < Least)
+		{
+			Least = Far;
+			Best = Near;
+		}
+	}
+	return Place() + Way.RotateVector(FVector(Best, 0.0));
+}
+
+float UWarBuilding::DistanceTo(const FVector& At) const
+{
+	return FVector::Dist2D(EdgeFrom(At), At);
+}
+
+float UWarBuilding::Radius() const
+{
+	return Plan().Size.GetMin() * War::Cell * 0.5f;
+}
+
+void UWarBuilding::Show()
+{
+	AActor* Actor = GetOwner();
+	if (!Actor || Type.IsNone() || bFell)
+	{
+		return; // on a client the type comes after the component
+	}
+	const AWarSide* Mine = Match() ? Match()->Side(GetSide()) : nullptr;
+	const FLinearColor Colour = Mine ? Mine->Colour : FLinearColor::Gray;
+	ARTSBuilding* Model = Cast<ARTSBuilding>(Actor);
+	if (!bBlocks)
+	{
+		bBlocks = true;
+		WarBuildingLook::Block(*Actor, Plan());
+		if (Model)
+		{
+			// The model has no colour of its side yet, so it flies two flags beside its front.
+			for (const float Right : {-1.f, 1.f})
+			{
+				const FVector Foot(Plan().Size.X * 100.f - 100.f, Right * (Plan().Size.Y * 100.f - 100.f), 0.f);
+				WarBuildingLook::Part(*Actor, *Actor->GetRootComponent(), TEXT("Cylinder"), Foot, FVector(12.f, 12.f, 520.f), FLinearColor(0.1f, 0.06f, 0.03f));
+				Flags.Add(WarBuildingLook::Part(*Actor, *Actor->GetRootComponent(), TEXT("Cube"), Foot + FVector(0.f, 70.f, 360.f), FVector(6.f, 130.f, 150.f), Colour));
+			}
+		}
+	}
+	if (!IsAlive())
+	{
+		bFell = true;
+		if (Model)
+		{
+			Model->SetProgress(0.f); // its fires and smoke go out
+		}
+		WarBuildingLook::Fall(*Actor, Plan());
+		return;
+	}
+	if (Model)
+	{
+		Model->SetProgress(Built);
+		for (UStaticMeshComponent* Flag : Flags)
+		{
+			WarStandIn::Paint(*Flag, Colour);
+		}
+	}
+	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Actor))
+	{
+		Plain->Show(Type, Plan(), Colour, Built);
+	}
+}
+
+void UWarBuilding::BeginPlay()
+{
+	Super::BeginPlay();
+	Show();
+}
+
+void UWarBuilding::Die(UWarBody* By)
+{
+	Queue.Reset();
+	Repeats.Reset();
+	RepairLeft = 0.f;
+	Show();
+	GetOwner()->SetLifeSpan(FWarCatalog::Get().Number(TEXT("construction"), TEXT("rubble-seconds")));
+}
+
+bool UWarBuilding::CanBeConverted() const
+{
+	const TSharedPtr<FJsonObject>& Raw = BuildingType().Raw;
+	const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+	const bool bWorks = Raw && ((Raw->TryGetArrayField(TEXT("trains"), List) && !List->IsEmpty()) || (Raw->TryGetArrayField(TEXT("researches"), List) && !List->IsEmpty()));
+	return bWorks && IsAlive() && IsFinished();
+}

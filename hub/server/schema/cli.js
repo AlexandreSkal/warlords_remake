@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mechanicCatalog, validateEditable } from '../../public/editable.js';
+import { mapPath, readMechanicsMap, validateMechanicsMap } from './mechanics-map.js';
 import { validateContentDirectory } from './read-content.js';
 
 const root = resolve(process.env.HUB_CONTENT_DIR || fileURLToPath(new URL('../../../content/', import.meta.url)));
@@ -18,6 +19,7 @@ async function loadCatalog() {
 async function validateFiles(paths) {
   const catalog = await loadCatalog();
   const errors = [];
+  const warnings = [];
   let validatedFiles = 0;
   for (const argument of paths) {
     const path = relative(root, resolve(argument)).split(sep).join('/');
@@ -33,10 +35,18 @@ async function validateFiles(paths) {
       continue;
     }
     validatedFiles++;
+    if (mapPath.test(path)) {
+      // The other segments are read for the links; only this file is reported.
+      const report = validateMechanicsMap({ ...(await readMechanicsMap(root)).files, [path]: data }, root);
+      const own = entry => entry.path.split('#')[0] === path;
+      errors.push(...report.errors.filter(own));
+      warnings.push(...report.warnings.filter(own));
+      continue;
+    }
     errors.push(...validateEditable(path, data, { catalog })
       .map(({ field, message }) => ({ path: field ? path + '#' + field : path, message })));
   }
-  return { errors, warnings: [], validatedFiles };
+  return { errors, warnings, validatedFiles };
 }
 
 const files = process.argv.slice(2);

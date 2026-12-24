@@ -55,10 +55,9 @@ test('a save after the file changed on disk keeps the draft and reports the conf
   await expect(form.getByLabel('Status *')).toHaveValue('proposed');
 });
 
-test('the mechanics catalog links to its files and the form fits a phone screen', async ({ page }) => {
+test('a mechanic links to its file and the form fits a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto('/mechanics');
-  await page.getByRole('region', { name: 'Mechanic catalog' }).getByRole('link', { name: /^Conversion/ }).click();
+  await page.goto('/mechanics/conversion');
   await page.getByRole('link', { name: 'Edit this mechanic' }).click();
   await expect(page.getByRole('region', { name: 'Edit file' }).getByLabel('Summary *')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);

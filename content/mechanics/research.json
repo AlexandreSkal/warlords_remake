@@ -1,0 +1,164 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "research",
+  "name": "Research effects",
+  "status": "proposed",
+  "category": "progression",
+  "summary": "What each finished research adds, for all units and buildings of the side, present and future. Amounts of several researches add up.",
+  "parameters": [
+    {
+      "id": "armor-most",
+      "type": "integer",
+      "default": 8,
+      "description": "No armor rises above this by research."
+    },
+    {
+      "id": "known-most",
+      "type": "integer",
+      "default": 50,
+      "description": "Most researches a side holds."
+    }
+  ],
+  "tables": [
+    {
+      "id": "effects",
+      "name": "What each research adds",
+      "columns": [
+        "Research",
+        "Stat",
+        "For",
+        "Amount"
+      ],
+      "rows": [
+        [
+          "palace-messenger",
+          "speed",
+          "dwarf-runner",
+          3
+        ],
+        [
+          "royal-messenger",
+          "speed",
+          "dwarf-runner",
+          3
+        ],
+        [
+          "weaponsmith-1",
+          "damage",
+          "melee",
+          5
+        ],
+        [
+          "weaponsmith-2",
+          "damage",
+          "melee",
+          5
+        ],
+        [
+          "mithril",
+          "damage",
+          "melee",
+          5
+        ],
+        [
+          "armorer-1",
+          "armor",
+          "all",
+          1
+        ],
+        [
+          "armorer-2",
+          "armor",
+          "all",
+          1
+        ],
+        [
+          "mithril",
+          "armor",
+          "all",
+          1
+        ],
+        [
+          "fletcher",
+          "damage",
+          "dwarf-crossbow",
+          5
+        ],
+        [
+          "bowyer",
+          "range",
+          "dwarf-crossbow",
+          2
+        ],
+        [
+          "siegecraft",
+          "range",
+          "ballista",
+          4
+        ],
+        [
+          "siegecraft",
+          "range",
+          "catapult",
+          4
+        ],
+        [
+          "income-1",
+          "income",
+          "mines",
+          1
+        ],
+        [
+          "income-2",
+          "income",
+          "mines",
+          1
+        ],
+        [
+          "income-3",
+          "income",
+          "mines",
+          2
+        ],
+        [
+          "morale-1",
+          "morale",
+          "hero",
+          2
+        ],
+        [
+          "morale-2",
+          "morale",
+          "hero",
+          2
+        ],
+        [
+          "morale-3",
+          "morale",
+          "hero",
+          2
+        ],
+        [
+          "engineering",
+          "build-time",
+          "buildings",
+          -0.25
+        ],
+        [
+          "engineering",
+          "hits",
+          "buildings",
+          0.25
+        ],
+        [
+          "masonry",
+          "repair-price",
+          "buildings",
+          -0.5
+        ]
+      ]
+    }
+  ],
+  "notes": "Source: Help.cfg, program 0x431700 and 0x51ca20; texts, prices and times are in balance/buildings. For: a unit id, a unit tag, all, melee (units without a missile attack), buildings, mines or side. Amounts are what this research adds to the one before. Income is per mine each 4 seconds. build-time, hits and repair-price are shares. Trade and Dwarven Brew open an action and add nothing here."
+}

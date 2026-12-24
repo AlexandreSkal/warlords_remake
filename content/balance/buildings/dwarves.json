@@ -1,0 +1,704 @@
+{
+ "format": "warlords-buildings",
+ "version": 1,
+ "race": "dwarves",
+ "name": "Dwarves",
+ "units": {"cost": "resources at Merchant skill 10", "buildSeconds": "WBC2 seconds with a builder of Building skill 10; the Dwarven Smith has 13 and takes 30% less", "footprint": "WBC2 tiles, taken as one cell of 2 m each; '.' in shape is a tile units may walk"},
+ "notes": "WBC2 baseline (T250). Sources: GameData/*.bui (cost, time, stats, footprint, shape), System/Building.cfg (tiers, production, dependencies, army limit), English/Help.cfg (Citadel army limit), program 0x4334e0 (research prices and times), 0x431700 and 0x51ca20 (research effects), 0x5272f0 (income). Footprints: mechanics/building-grid gives the Human prototype 2x2 for every large building, which does not fit our art (Citadel 14 to 24 m wide), so the WBC2 tiles are kept here.",
+ "buildings": [
+  {
+   "id": "citadel",
+   "name": "Citadel",
+   "code": "BKD0",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+   "buildSeconds": 60,
+   "stats": {
+    "hits": 500,
+    "combat": 15,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+    "view": 8,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 8,
+    "depth": 8,
+    "shape": ["########", "########", "########", "########", "########", "########", "########", ".#.##.#."]
+   },
+   "armyLimitOther": 2,
+   "levels": [
+    {
+     "level": 1,
+     "code": "BKD0",
+     "baseLevel": 0,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "stats": {
+      "hits": 500,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 8,
+      "resistance": 20
+     },
+     "armyLimit": 5
+    },
+    {
+     "level": 2,
+     "code": "BKD1",
+     "baseLevel": 1,
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "stats": {
+      "hits": 600,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 12,
+      "resistance": 20
+     },
+     "armyLimit": 10
+    },
+    {
+     "level": 3,
+     "code": "BKD2",
+     "baseLevel": 2,
+     "cost": {"gold": 500, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "stats": {
+      "hits": 700,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 12,
+      "resistance": 20
+     },
+     "armyLimit": 15
+    },
+    {
+     "level": 4,
+     "code": "BKD3",
+     "baseLevel": 3,
+     "cost": {"gold": 1000, "metal": 0, "crystal": 0, "stone": 200},
+     "seconds": 60,
+     "stats": {
+      "hits": 800,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 20
+    },
+    {
+     "level": 5,
+     "code": "BKD4",
+     "baseLevel": 4,
+     "cost": {"gold": 1000, "metal": 500, "crystal": 500, "stone": 500},
+     "seconds": 120,
+     "stats": {
+      "hits": 900,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 18,
+      "resistance": 20
+     },
+     "armyLimit": 30
+    }
+   ],
+   "trains": [
+    {
+     "unit": "dwarf-lord",
+     "baseLevel": 5,
+     "requires": []
+    },
+    {
+     "unit": "titan-dwarf",
+     "baseLevel": 5,
+     "requires": [],
+     "limit": 1
+    }
+   ],
+   "researches": [
+    {
+     "id": "palace-messenger",
+     "name": "Palace Messenger",
+     "code": "PMSG",
+     "cost": {"gold": 120, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Dwarf Runner speed +3.",
+     "requires": []
+    },
+    {
+     "id": "royal-messenger",
+     "name": "Royal Messenger",
+     "code": "PMSR",
+     "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "Dwarf Runner speed +3 more, +6 in all.",
+     "requires": ["palace-messenger"],
+     "baseLevel": 3
+    }
+   ],
+   "armyLimit": 5,
+   "notes": "Main base. armyLimit is what a Citadel gives when it is the side's highest (level 1); every further Citadel gives 2. Level costs and seconds are for the step from the level before. A higher level also raises the resource cap by 500."
+  },
+  {
+   "id": "armory",
+   "name": "Armory",
+   "code": "BAAR",
+   "baseLevel": 1,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 600,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 6,
+    "depth": 6,
+    "shape": ["..##..", ".####.", "######", "######", ".####.", "..##.."]
+   },
+   "trains": [
+    {
+     "unit": "dwarf-runner",
+     "baseLevel": 1,
+     "requires": []
+    },
+    {
+     "unit": "dwarf-infantry",
+     "baseLevel": 1,
+     "requires": ["foundry"]
+    },
+    {
+     "unit": "dwarf-crossbow",
+     "baseLevel": 1,
+     "requires": ["workshop"]
+    },
+    {
+     "unit": "dwarf-berserker",
+     "baseLevel": 1,
+     "requires": ["brewery"]
+    }
+   ],
+   "researches": [],
+   "armyLimit": 2,
+   "notes": ""
+  },
+  {
+   "id": "foundry",
+   "name": "Foundry",
+   "code": "BPFO",
+   "baseLevel": 1,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 500,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 2, "magic": 2},
+    "view": 12,
+    "resistance": 10
+   },
+   "footprint": {
+    "width": 7,
+    "depth": 6,
+    "shape": ["...####", ".######", "#######", "######.", ".####..", "..###.."]
+   },
+   "trains": [
+    {
+     "unit": "dwarven-smith",
+     "baseLevel": 1,
+     "requires": []
+    },
+    {
+     "unit": "battering-ram",
+     "baseLevel": 1,
+     "requires": ["college"]
+    },
+    {
+     "unit": "catapult",
+     "baseLevel": 1,
+     "requires": ["college"]
+    },
+    {
+     "unit": "ballista",
+     "baseLevel": 1,
+     "requires": []
+    }
+   ],
+   "researches": [
+    {
+     "id": "weaponsmith-1",
+     "name": "Weaponsmith (I)",
+     "code": "PWE0",
+     "cost": {"gold": 200, "metal": 200, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Melee damage +5 for every unit without a missile attack (check of unit flags in the program).",
+     "requires": []
+    },
+    {
+     "id": "weaponsmith-2",
+     "name": "Weaponsmith (II)",
+     "code": "PWE1",
+     "cost": {"gold": 400, "metal": 400, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "Melee damage +5 more, +10 in all.",
+     "requires": ["weaponsmith-1"]
+    },
+    {
+     "id": "armorer-1",
+     "name": "Armorer (I)",
+     "code": "PAR0",
+     "cost": {"gold": 200, "metal": 200, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "All five armors +1 for all units, up to 8.",
+     "requires": []
+    },
+    {
+     "id": "armorer-2",
+     "name": "Armorer (II)",
+     "code": "PAR1",
+     "cost": {"gold": 400, "metal": 400, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "All five armors +2 in all, up to 8.",
+     "requires": ["armorer-1"]
+    },
+    {
+     "id": "mithril",
+     "name": "Mithril",
+     "code": "PMIT",
+     "cost": {"gold": 500, "metal": 1000, "crystal": 2000, "stone": 0},
+     "seconds": 180,
+     "effect": "All five armors +3 in all, up to 8; melee damage +5 more, +15 in all.",
+     "requires": ["weaponsmith-2", "armorer-2"]
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "The only building that trains the builder."
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop",
+   "code": "BPWS",
+   "baseLevel": 2,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 400,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 0, "magic": 2},
+    "view": 12,
+    "resistance": 15
+   },
+   "footprint": {
+    "width": 5,
+    "depth": 4,
+    "shape": [".###.", "#####", "#####", ".###."]
+   },
+   "researches": [
+    {
+     "id": "fletcher",
+     "name": "Fletcher",
+     "code": "PFLE",
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Dwarf Crossbow damage +5.",
+     "requires": []
+    },
+    {
+     "id": "bowyer",
+     "name": "Bowyer",
+     "code": "PBOW",
+     "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Dwarf Crossbow range +2.",
+     "requires": []
+    }
+   ],
+   "trains": [],
+   "armyLimit": 2,
+   "notes": ""
+  },
+  {
+   "id": "trading-post",
+   "name": "Trading Post",
+   "code": "BPTP",
+   "baseLevel": 2,
+   "requires": [],
+   "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 50},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 450,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 3, "fire": 0, "magic": 2},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 9,
+    "depth": 8,
+    "shape": ["...###...", "..#####..", ".#######.", "#########", "#########", ".#######.", "...####..", "....##..."]
+   },
+   "researches": [
+    {
+     "id": "income-1",
+     "name": "Income (I)",
+     "code": "PIB0",
+     "cost": {"gold": 120, "metal": 120, "crystal": 120, "stone": 120},
+     "seconds": 60,
+     "effect": "Every own mine that pays gives 1 more of its resource each 4 seconds.",
+     "requires": []
+    },
+    {
+     "id": "income-2",
+     "name": "Income (II)",
+     "code": "PIB1",
+     "cost": {"gold": 200, "metal": 200, "crystal": 200, "stone": 200},
+     "seconds": 90,
+     "effect": "2 more in all each 4 seconds, per mine.",
+     "requires": ["income-1"]
+    },
+    {
+     "id": "income-3",
+     "name": "Income (III)",
+     "code": "PIB2",
+     "cost": {"gold": 300, "metal": 300, "crystal": 300, "stone": 300},
+     "seconds": 120,
+     "effect": "4 more in all each 4 seconds, per mine.",
+     "requires": ["income-2"]
+    },
+    {
+     "id": "trade",
+     "name": "Trade",
+     "code": "PTRA",
+     "cost": {"gold": 500, "metal": 500, "crystal": 500, "stone": 500},
+     "seconds": 60,
+     "effect": "Exchange one resource for another.",
+     "requires": []
+    }
+   ],
+   "trains": [],
+   "armyLimit": 2,
+   "notes": "Dwarves can open the trade window here without the Trade research; other races need it (program, 0x4c98f0)."
+  },
+  {
+   "id": "mortar",
+   "name": "Mortar",
+   "code": "BWMO",
+   "baseLevel": 3,
+   "requires": [],
+   "cost": {"gold": 125, "metal": 0, "crystal": 0, "stone": 125},
+   "buildSeconds": 60,
+   "stats": {
+    "hits": 200,
+    "combat": 8,
+    "armor": {"piercing": 3, "crushing": 3, "slashing": 3, "fire": 3, "magic": 3},
+    "view": 15,
+    "resistance": 20,
+    "damage": 25,
+    "damageType": "crushing",
+    "range": 16,
+    "speed": 1
+   },
+   "footprint": {
+    "width": 4,
+    "depth": 3,
+    "shape": [".###", "####", ".##."]
+   },
+   "trains": [],
+   "researches": [],
+   "armyLimit": 1,
+   "notes": "Defence with splash damage, ground units only."
+  },
+  {
+   "id": "brewery",
+   "name": "Brewery",
+   "code": "BPBR",
+   "baseLevel": 3,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 150},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 500,
+    "combat": 5,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 2, "magic": 2},
+    "view": 8,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 7,
+    "depth": 5,
+    "shape": ["...####", ".######", "#######", "#######", ".#####."]
+   },
+   "researches": [
+    {
+     "id": "morale-1",
+     "name": "Morale (I)",
+     "code": "PMO0",
+     "cost": {"gold": 150, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Hero's Morale skill +2.",
+     "requires": []
+    },
+    {
+     "id": "morale-2",
+     "name": "Morale (II)",
+     "code": "PMO1",
+     "cost": {"gold": 250, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "Hero's Morale skill +4 in all.",
+     "requires": ["morale-1"]
+    },
+    {
+     "id": "morale-3",
+     "name": "Morale (III)",
+     "code": "PMO2",
+     "cost": {"gold": 400, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 120,
+     "effect": "Hero's Morale skill +6 in all.",
+     "requires": ["morale-2"]
+    },
+    {
+     "id": "dwarven-brew",
+     "name": "Dwarven Brew",
+     "code": "PDRU",
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Lets the units get drunk: combat and speed +4 while drunk.",
+     "requires": []
+    }
+   ],
+   "trains": [],
+   "armyLimit": 2,
+   "notes": ""
+  },
+  {
+   "id": "eyrie",
+   "name": "Eyrie",
+   "code": "BAE0",
+   "baseLevel": 3,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 300,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+    "view": 15,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 5,
+    "depth": 3,
+    "shape": [".###.", "#####", ".###."]
+   },
+   "levels": [
+    {
+     "level": 1,
+     "code": "BAE0",
+     "baseLevel": 3,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+     "seconds": 45,
+     "stats": {
+      "hits": 300,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 2
+    },
+    {
+     "level": 2,
+     "code": "BAE1",
+     "baseLevel": 4,
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 300},
+     "seconds": 60,
+     "stats": {
+      "hits": 400,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 3
+    },
+    {
+     "level": 3,
+     "code": "BAE2",
+     "baseLevel": 5,
+     "cost": {"gold": 500, "metal": 0, "crystal": 0, "stone": 500},
+     "seconds": 90,
+     "stats": {
+      "hits": 500,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 18,
+      "resistance": 20
+     },
+     "armyLimit": 4
+    }
+   ],
+   "trains": [
+    {
+     "unit": "eagle",
+     "baseLevel": 3,
+     "requires": [],
+     "level": 1
+    },
+    {
+     "unit": "griffon",
+     "baseLevel": 4,
+     "requires": [],
+     "level": 2
+    },
+    {
+     "unit": "dragon",
+     "baseLevel": 5,
+     "requires": [],
+     "level": 3
+    }
+   ],
+   "researches": [],
+   "armyLimit": 2,
+   "notes": "Shared by all races. Each level replaces the one before."
+  },
+  {
+   "id": "college",
+   "name": "College",
+   "code": "BPCL",
+   "baseLevel": 4,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 750,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 1, "magic": 2},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 4,
+    "depth": 4,
+    "shape": [".##.", "####", "####", ".##."]
+   },
+   "trains": [
+    {
+     "unit": "runelord",
+     "baseLevel": 4,
+     "requires": []
+    }
+   ],
+   "researches": [
+    {
+     "id": "engineering",
+     "name": "Engineering",
+     "code": "PENG",
+     "cost": {"gold": 150, "metal": 0, "crystal": 0, "stone": 150},
+     "seconds": 60,
+     "effect": "Construction takes 25% less time; every building of the side, standing or new, has 25% more hits (not mines or temples).",
+     "requires": []
+    },
+    {
+     "id": "masonry",
+     "name": "Masonry",
+     "code": "PMAS",
+     "cost": {"gold": 150, "metal": 0, "crystal": 0, "stone": 150},
+     "seconds": 60,
+     "effect": "Repairs cost half.",
+     "requires": []
+    },
+    {
+     "id": "siegecraft",
+     "name": "Siegecraft",
+     "code": "PSIE",
+     "cost": {"gold": 300, "metal": 200, "crystal": 0, "stone": 200},
+     "seconds": 60,
+     "effect": "Range +4 for Ballista and Catapult.",
+     "requires": []
+    }
+   ],
+   "armyLimit": 2,
+   "notes": ""
+  },
+  {
+   "id": "tower",
+   "name": "Dwarven Tower",
+   "code": "BWTD",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 300},
+   "buildSeconds": 90,
+   "stats": {
+    "hits": 350,
+    "combat": 13,
+    "armor": {"piercing": 4, "crushing": 5, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 15,
+    "resistance": 20,
+    "damage": 30,
+    "damageType": "piercing",
+    "range": 12,
+    "speed": 1
+   },
+   "footprint": {
+    "width": 3,
+    "depth": 3,
+    "shape": [".#.", "###", ".#."]
+   },
+   "garrison": 4,
+   "heroBuilds": false,
+   "trains": [],
+   "researches": [],
+   "armyLimit": 2,
+   "notes": "Shoots ground and air. Holds up to 4 small or medium land units that raise its values. Only builders build it, not the Hero (Tips.txt)."
+  },
+  {
+   "id": "wall",
+   "name": "Wall",
+   "code": "BWG0",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 20, "metal": 0, "crystal": 0, "stone": 40},
+   "buildSeconds": 15,
+   "stats": {
+    "hits": 600,
+    "combat": 20,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 5,
+    "resistance": 20
+   },
+   "footprint": {"width": 2, "depth": 2},
+   "codes": ["BWG0", "BWG1", "BWG2"],
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "Placed by click and drag. BWG0 is the post, BWG1 and BWG2 the sections along each axis: same price, hits and armor; sections see 15."
+  },
+  {
+   "id": "rampart",
+   "name": "Rampart",
+   "code": "BWRA",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 20, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 10,
+   "stats": {
+    "hits": 300,
+    "combat": 8,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 3, "fire": 1, "magic": 2},
+    "view": 8,
+    "resistance": 5
+   },
+   "footprint": {"width": 2, "depth": 2},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "Cheap low wall, from the 1700-byte record Bwra.bui; every race has it. No gate exists in WBC2."
+  }
+ ]
+}

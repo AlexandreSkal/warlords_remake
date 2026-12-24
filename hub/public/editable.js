@@ -136,7 +136,8 @@ function check(spec, value, field, errors, draft) {
   }
 }
 
-function checkFields(fields, value, prefix, errors, draft) {
+// Also checks the mechanics map (server/schema/mechanics-map.js), which the Hub does not edit.
+export function checkFields(fields, value, prefix, errors, draft) {
   const at = key => prefix ? prefix + '.' + key : key;
   if (!isObject(value)) return errors.push({ field: prefix, message: 'Expected an object' });
   for (const [key, spec] of Object.entries(fields)) {
