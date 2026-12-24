@@ -7,8 +7,8 @@
   "unitId": "aade",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
