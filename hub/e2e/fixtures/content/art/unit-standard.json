@@ -7,7 +7,7 @@
       "id": "options",
       "name": "Three options",
       "tool": "Codex and Hub",
-      "rule": "Three clearly different ideas of the WBC2 unit, realistic and not cartoonish. Each one: front, front and back from the game camera (38 degrees), and a battle scene in the game.",
+      "rule": "Three versions of the WBC2 unit, always in this order: A Fiel, as close to the original as possible with every detail; B Nosso estilo, the best replica in the style of the race; C Moderna, faithful but designed today. The details are listed first in wbc2-details.md and each picture is checked against the list. Realistic and not cartoonish. Each one: front, front and back from the game camera (38 degrees), and a battle scene in the game.",
       "needs": [
         {
           "slot": "concept/option-*",

@@ -4,7 +4,7 @@
   "race": "dwarves",
   "name": "Dwarves",
   "summary": "Mountain masons and smiths, poor and hardened by war. Everything they wear looks quarried, forged or riveted, and has been used for years. A grown-up war game, never cartoonish.",
-  "basis": "Taken from the approved Dwarf Infantry (concept/character v005). WBC2 gives only the role and the outline of a unit; the look comes from here.",
+  "basis": "Taken from the approved Dwarf Infantry (concept/character v005). WBC2 gives the design of each unit and its details; the body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
   "body": [
     { "name": "Height", "value": "1.40 m, a little shorter than a human (1.70 m)" },
     { "name": "Proportions", "value": "About 5.2 heads tall, natural and not squat" },

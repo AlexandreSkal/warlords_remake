@@ -94,7 +94,7 @@ makes it start at boot.
 
 `/production/flow` (first tab on a phone) shows what is running, what needs a
 decision and what comes next for every unit with art, and starts any other unit
-of any race. One button per stage: three concepts, choose one, approve it and
+of any race. One button per stage: three concepts (Fiel, Nosso estilo, Moderna; T233), choose one, approve it and
 make the views, 3D, rig, animation. "Not good?" sends a note and asks for new
 versions; "Request new version" on a card does the same for one item. Pressing
 a button that goes on approves what is waiting in the stage before it. The

@@ -68,8 +68,26 @@ export function flowOf(progress, art) {
   };
 }
 
+// The three concepts have fixed roles, always in the same slots (owner, T233).
+const detailsFile = art => 'art/concepts/' + art.race + '/' + art.unit + '/wbc2-details.md';
+const optionRoles = art => [
+  '',
+  '',
+  'First look at the WBC2 original enlarged (portrait and game frames of its reference sheet; for a building, its pictures) and write `' + detailsFile(art) + '`: a numbered list of every visible part from top to bottom, front and back, with its shape, colour, material, place and size. Do not skip small things such as shoulder pads, trims, spikes, buckles or bare feet. Say which 3 to 6 details identify it, and mark what the picture does not show clearly as a guess.',
+  '',
+  'All three options must be recognised at once as this WBC2 original. They are not three unrelated ideas:',
+  '- `concept/option-a`, "Fiel": as close to the original as possible. Every detail of the list is there, with the same shapes, places, colours, weapon and proportions; nothing added, removed or swapped. Where the race style says something else, the original wins. Only the picture quality changes: realistic materials instead of pixels, and the team colour is our blue.',
+  '- `concept/option-b`, "Nosso estilo": the best replica for Warlords in your judgement. Same design and every identifying detail, redrawn with the body, materials and palette of the race style. Change a detail only for the style, for reading it from the game camera or for 3D and animation.',
+  '- `concept/option-c`, "Moderna": your own proposal, faithful but modern: what this original would be if it were designed today. Keep the role, the outline, the type of weapon and the identifying details; the cut, construction and secondary parts may be new.',
+  '',
+  'Copy the list into each image prompt, part by part, saying for each one: keep, adapt (how) or replace (by what); in option A all of them are keep. Attach the enlarged original and say it is the DESIGN to follow; the approved units give only realism, light and, in B and C, the race style. Never tell the image tool that the original gives only the role or the outline. Save the prompts beside the list.',
+  '',
+  'Then check each picture against the list, part by part. A missing or changed part in option A, or a missing identifying detail in B or C, is an error: fix it, or write it in the verdict as `soft_fail`. Start each slot title with its role, like "Fiel: Corrente e Lã". In the summary say what B and C changed and why, and which one you recommend.',
+].join('\n');
+const keepDetails = art => ' If `' + detailsFile(art) + '` exists, check the result against it: no detail the picked option has may be lost.';
+
 const goals = {
-  options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three clearly different ideas of the WBC2 original, each with \`sheet.png\` and \`in-game.png\`, never merged. Give each slot a short title. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
+  options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three versions of the WBC2 original with the fixed roles below, each with \`sheet.png\` and \`in-game.png\`, never merged. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
   concept: 'Refine the option the owner picked into `concept/character`: strict front in full detail, with its `in-game.png`, linked to the option with `--from`.',
   views: 'From the approved `concept/character`, make what the art flow asks up to the views: the T-pose body without gear, each gear piece alone and the four sides of each. Check that the sides match.',
   model: 'From the views, make the high detail models in Tripo and then the light model within the limits of the standard.',
@@ -79,7 +97,7 @@ const goals = {
 
 // The Dwarf Citadel is the building that went through all of it (T171, T173, T183).
 const buildingGoals = {
-  options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three clearly different ideas of the WBC2 original, level 1 only, with room to grow. First make the scale guide of this building from plain blocks in the game camera, as \`art/concepts/dwarves/citadel/scale/blockout.py\` does, and give it to every option. Each option has \`sheet.png\` (front, front and back from the game camera) and \`in-game.png\` with units of the race at the size of the guide, never merged, and a short title. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
+  options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three versions of the WBC2 original with the fixed roles below, level 1 only, with room to grow. First make the scale guide of this building from plain blocks in the game camera, as \`art/concepts/dwarves/citadel/scale/blockout.py\` does, and give it to every option. Each option has \`sheet.png\` (front, front and back from the game camera) and \`in-game.png\` with units of the race at the size of the guide, never merged. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
   concept: 'Refine the option the owner picked into `concept/character`: the finished building, `sheet.png` and `in-game.png` as in the options, linked to the option with `--from`. Keep its wall detail and its size in the scale guide.',
   views: 'From the approved `concept/character`, first the four sides of the finished building (`views/body`), then the foundation and the half-built stage: `concept/stage-1` and `concept/stage-2`, each with `sheet.png` and `in-game.png`, and their four sides, `views/stage-1` and `views/stage-2`. Same footprint and same wall material in all of them. Check that the sides match.',
   model: 'From the sides, make the high detail model of the finished building in Tripo (`model/body`), then the light one within the limits of the standard (`model/light`). Cut `model/stage-1` and `model/stage-2` from the light one, so the walls line up, with the scaffolding and the crane. Start from the scripts in `art/models/dwarves/citadel/`.',
@@ -97,16 +115,17 @@ function neutralNotes(art) {
 export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
   const name = stagesOf(art).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
+  const extra = slot ? '' : stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : '';
   const what = slot ? 'new version of ' + slot : (redo ? 'redo, ' : '') + name[0].toLowerCase() + name.slice(1);
   return [
     art.name + ' (' + art.race + '): ' + what,
     '',
     'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : '') + '. This is an owner request.',
     '',
-    'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage]),
+    'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage] + extra),
     neutralNotes(art),
     option ? 'The owner picked `' + option + '`.' : '',
-    redo ? 'The owner did not accept what is there. Make new versions; do not repeat the same idea.' : '',
+    redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
     '',
     'How to work:',
