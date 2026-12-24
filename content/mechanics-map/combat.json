@@ -1,0 +1,864 @@
+{
+  "format": "warlords-mechanics-map",
+  "version": 1,
+  "segment": "combat",
+  "name": "Combat",
+  "summary": "How units strike, shoot, take damage, suffer effects, recover and die.",
+  "mechanics": [
+    {
+      "id": "attack-rate",
+      "name": "Attack rate",
+      "group": "Blows",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "One blow or shot takes one attack animation, and the next starts as soon as it ends. Its length depends only on the unit's Speed now, the same stat that moves it: Speed 0 3.0 s, 4 1.9 s, 6 1.5 s, 10 1.1 s, 15 0.8 s, 20 0.55 s, 30 0.43 s. A slowed unit therefore also strikes slower. Full table in notes/combat.md.",
+        "source": "0x52bc70, table 0x621348; measured in play: Speed 10, 16 blows in 17.6 s",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/reload-delay",
+        "control/move-speed"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "The clips must be time-scaled to these lengths."
+      }
+    },
+    {
+      "id": "reload-delay",
+      "name": "Reload delay of shooters",
+      "group": "Blows",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Some shooters hold one frame of the shot longer, which is added to the attack time whatever their Speed. Dwarf Crossbow +0.8 s, Ballista +1.35 s, Catapult and Bone Catapult +1.5 s, Runelord +0.4 s, Flame Cannon +1.05 s, Hellbore and Scorpion +0.9 s, Gobshooter +1.5 s, most mages +0.4 to 0.5 s, Barbarian and Kobold Sniper +0.24 s. A Crossbow at Speed 4 so shoots every 2.7 s.",
+        "source": "Army.cfg LATENCY; 0x51e800, 0x52bc70",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/attack-rate"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "hit-moment",
+      "name": "When a blow lands",
+      "group": "Blows",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The roll is made when the attack starts and the damage is applied on the hit frame of the animation; a missile leaves on that frame. A melee blow misses if the target is more than 5 cells away by then. Which frame it is was not read, so the exact moment is unknown.",
+        "source": "0x516630, 0x5119b0, 0x519b50, 0x429180",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/attack-rate"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "Use the contact frame of each clip."
+      }
+    },
+    {
+      "id": "melee-hit",
+      "name": "Melee roll",
+      "group": "Hit and damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Attacker Combat minus defender Combat, held between -20 and +20, gives the odds of a death blow (x4), critical (x2), good hit (x1), marginal hit (x1/2) or miss. A miss still does 1 damage. Combat above 30 counts half and above 40 a quarter. Nothing else is random: damage has no spread of its own.",
+        "source": "0x429180, 0x429aa0; seen in play: 21, 10 and 1 from a hero with 21 damage",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/melee-hit-table",
+      "links": [
+        "combat/shooters-in-melee",
+        "combat/damage-and-armor"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "shooters-in-melee",
+      "name": "Shooters caught in melee",
+      "group": "Hit and damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit with a missile weapon counts only a quarter of its Combat in every melee roll, as attacker and as defender. Archers are therefore very weak once reached.",
+        "source": "0x429180",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/melee-hit",
+        "combat/point-blank"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "damage-and-armor",
+      "name": "Damage types and armor",
+      "group": "Hit and damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Damage is piercing, crushing, slashing, fire or magic, and each has its own armor value on the target. The armor value gives the percent that gets through, from 150% at armor 0 to 20% at 8; 9 is immune. At least 1 gets through below 9. Added armor from skills and spells stops at 8.",
+        "source": "0x429aa0, table 0x61a784; 0x51c520",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/armor",
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "flaming-arrows",
+      "name": "Flaming arrows",
+      "group": "Hit and damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "With the Flaming Arrows research, piercing shots become fire and piercing: they use piercing armor less half the fire armor, plus 5 damage, and can set the target alight. Ballistas and Barbarians do not get it.",
+        "source": "0x51cd20, 0x429aa0; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/burning"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "ignore-armor",
+      "name": "Attacks that ignore armor",
+      "group": "Hit and damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Titans and the Minotaur King do their full damage on every blow or shot that lands: no armor counts and, in melee, there is no hit roll.",
+        "source": "0x429180, 0x5367e0; manual, Bestiary",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/ignore-armor",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "missile-hit",
+      "name": "Missile hit chance",
+      "group": "Missiles",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The chance to hit comes from the shooter's Combat less one sixth of the target's Speed now, held to 0 to 25, by the missile table (Combat 5 35%, 10 60%, 20 94%). Fear, Terror and Awe on the shooter take 20 points each. The final chance stays between 1 and 99%. A shot that lands always does normal damage, never critical.",
+        "source": "0x51a670 (units), 0x522fa0 (buildings), table 0x620d18",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/missile-hit-table",
+      "links": [
+        "combat/missile-height",
+        "combat/point-blank",
+        "combat/stray-shots"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "point-blank",
+      "name": "Point blank",
+      "group": "Missiles",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A shooter whose target is in the next cell uses half its Combat for the missile roll. Dwarf Crossbows and other archers still shoot at that distance; only the Catapult and the Ballista may not.",
+        "source": "0x51a670",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/minimum-range"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "missile-height",
+      "name": "Missiles and height",
+      "group": "Missiles",
+      "origin": "wbc2",
+      "decision": "changed",
+      "wbc2": {
+        "rule": "Each height level the shooter stands above the target adds 10 points to its hit chance and each level below takes 10. The damage changes too: levels +1 to +7 give 120, 130, 140, 150, 200, 250 and 300%, and -1 to -7 give 80, 70, 60, 50, 40, 30 and 20%. Shooting buildings and fliers count as one level higher. Range does not change, and melee ignores height.",
+        "source": "0x51a670; 0x5367e0 and 0x532620, table 0x6218cc",
+        "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "Arrows from above: damage +20%, range +1. From below: damage -10%, range -1. Direct magic does not change; the catapult changes range only.",
+        "decided": "T248, 8"
+      },
+      "values": "mechanics/high-ground",
+      "links": [
+        "terrain/high-ground"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "missile-flight",
+      "name": "Missile flight",
+      "group": "Missiles",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Missiles are real objects that fly to a place. Arrows cover 40 cells a second, fire and magic bolts and the Troll's rock 13, a Gobshooter's goblin 7 and a Catapult stone 5; lightning hits at once. Arrows, stones and rocks fly in an arc and pass over things in the way. A shot at a moving target is aimed ahead of it, so only a change of direction dodges it.",
+        "source": "0x532620, 0x533820, 0x5353f0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/stray-shots"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "stray-shots",
+      "name": "Missed and blocked shots",
+      "group": "Missiles",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A shot that fails its roll lands beside the target, up to 2 cells away, farther with distance and with a worse miss. Closer than 4 cells a miss by less than 32 points still falls in the target's cell, so it most likely hits. Any missile hits the first enemy unit or building it meets low enough on its path, so a stray arrow can hurt a neighbour. Own and allied units are never hit by a direct shot.",
+        "source": "0x532620, 0x5341a0; the hit after a near miss is read from the code, not seen in play",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/missile-hit"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "missile-resistance",
+      "name": "Units and buildings that resist missiles",
+      "group": "Missiles",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Dwarf Lords, Dwarf Runners, Skeletons, Skeleton Cavalry, Dragonliches and Orcs with No Pain take one eighth of the damage of any piercing, crushing or slashing missile, at least 1. That includes Catapult stones. Fire and magic missiles hurt them in full. Buildings take one eighth from arrows and bolts, but full damage from stones, fire and magic. The Barbarians' Hunting research removes this for their side.",
+        "source": "0x5367e0, 0x51d8a0, 0x523cf0, 0x431700; Help.cfg",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/damage-to-buildings"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "attack-range",
+      "name": "Range",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Distance is counted in cells to the nearest cell of the target, a diagonal counting as one. A unit may strike at up to its range plus 1 cell, and melee is range 0, so it must stand in the next cell. A unit too far away walks closer first. Sight does not limit the shot: any target its side sees will do.",
+        "source": "0x5156d0, 0x516630, 0x527a10",
+        "certainty": "confirmed"
+      },
+      "values": "attributes/range",
+      "links": [
+        "control/chase"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "minimum-range",
+      "name": "Minimum range",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The Catapult and the Ballista cannot shoot at a target that is too close. The limit is 6 cells at range 12 to 14 and 8 cells from range 15, so range upgrades also push it out. No other unit has one.",
+        "source": "0x5156d0, 0x516630",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/point-blank"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "air-and-ground",
+      "name": "Targets in the air and on the ground",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Each unit can strike ground targets, air targets or both, set per unit. A unit never picks or accepts a target it cannot strike.",
+        "source": ".arm records; 0x5287c0",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/allowed-targets",
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "splash-missiles",
+      "name": "Catapult splash",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A Catapult stone hurts every enemy unit and building around the place where it lands: full damage to what it hits, 75% in the 8 cells around and 56% in the 12 cells beyond. A stone that misses does this where it falls. The shooter's own side is not hurt; allies are not spared. The Gobshooter's goblin does the same, and one in eight survives a landing on free ground.",
+        "source": "0x535ff0, 0x533820",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/splash-damage",
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "splash-melee",
+      "name": "Blows that hit all around",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The Salamander, Air Elemental, Banshee, Giant and all titans that fight in melee strike every enemy in the 3 x 3 cells around their target, on the ground and in the air, with the same damage.",
+        "source": "0x519b50",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/splash-damage",
+      "links": [
+        "combat/titans"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "dragon-breath",
+      "name": "Dragon breath",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Dragons and Dragonliches breathe on the cell they aim at. The target takes full damage and enemies in the 8 cells around 75%, up to 8 victims, on the ground and in the air.",
+        "source": "0x5362e0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/splash-missiles"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "ballista-bolts",
+      "name": "Bolts that go through",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The bolts of the Ballista and the Scorpion and the axe of the Barbarian do not stop at the first victim. They fly on to full range and hurt every enemy in the line with normal damage.",
+        "source": "0x533820 (flag 0x200), 0x5341a0; manual, Bestiary",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/missile-flight"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "cow-throwing",
+      "name": "Animals as ammunition",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "later",
+      "wbc2": {
+        "rule": "A Catapult ordered to attack a cow, and a Troll ordered to attack a sheep, pick the animal up. Their next shot throws it for three times the damage. An ordinary shot always hits such an animal.",
+        "source": "0x519b50, 0x429180",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "damage-to-buildings",
+      "name": "Damage to buildings",
+      "group": "Range and siege",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A building has Combat, armor and hits like a unit, and melee against it uses the same roll. The Battering Ram does x4 and the Dwarf Lord x2 to buildings. Arrows do one eighth.",
+        "source": "0x429180, 0x520520, 0x523cf0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/missile-resistance"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "unit-bonuses",
+      "name": "Bonus damage against a kind of unit",
+      "group": "Special damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Many units multiply their damage against one kind of target, x2, x3 or x4. Examples: Pikeman and Halberdier x3 against cavalry, Dwarf Infantry x3 against elves, Forestguard and Dark Infantry x3 against dwarves, Woodrider x3 against orcs, Reaver x3 against large units, Dark Rider x3 against heroes, Archon x2 against evil and Daemon x2 against good. The multiplier applies to the base damage before armor. The full list is in notes/combat.md.",
+        "source": "0x429180",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/damage-multiplier",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "race-bonus",
+      "name": "Combat bonus from the hero's race",
+      "group": "Special damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The race of a side's living hero adds or takes points from the Combat of its units, by their race. The bonus ends when the hero dies.",
+        "source": "0x512a20, table 0x620bd8; Race_Bonuses.txt",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/race-bonus",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "assassination",
+      "name": "Assassination",
+      "group": "Special damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Each melee blow of an Assassin has a 4% chance to kill outright, 7% and then +3 with research. Heroes with an assassin skill gain 4% a level and an item gives 10%. Against a hero the chance is that value plus 5 less the victim's Resistance, at least 1%.",
+        "source": "0x51d610",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "life-drain",
+      "name": "Life drain",
+      "group": "Special damage",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A Vampire gets back half of the damage it does in melee. Heroes with the skill get a third to a half, and Bats a third after research.",
+        "source": "0x51d730",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "psychology",
+      "name": "Awe, Fear, Terror and Chaos",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Some units spread one of four effects to enemies near them, without a blow. Once a second every enemy inside the source's radius (at most 19 cells) is tested: chance = (power - Resistance + 10) x 5%, at least 1%. A unit that resists is safe for 30 s, and a unit has one effect at a time. Heroes, titans and machines are immune, and races differ (manual p. 39): Undead feel nothing.",
+        "source": "0x527d60, 0x5285b0, 0x51e3d0; manual p. 38",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/awe",
+        "combat/fear",
+        "combat/terror",
+        "combat/chaos"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "awe",
+      "name": "Awe",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "For 30 s the unit moves and strikes at half Speed and cannot shoot.",
+        "source": "manual p. 38; 0x5134c0, 0x51cd20",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/fear-effect",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "fear",
+      "name": "Fear",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "For 45 s the unit does half damage and loses 4 Speed. Orcs stay afraid three times as long.",
+        "source": "manual p. 38; 0x51cd20, 0x51e5b0, 0x51e3d0",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/fear-effect",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "terror",
+      "name": "Terror",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The unit drops its order and runs from the enemy for 15 s with 2 less Speed.",
+        "source": "manual p. 38; 0x51e5b0, 0x527d60",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/fear-effect",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "chaos",
+      "name": "Chaos",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "For 30 s all armor counts as 0 and no bonus raises the unit's Combat, Speed or damage.",
+        "source": "manual p. 38; 0x51c520, 0x51cd20, 0x512a20",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/fear-effect",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "poison",
+      "name": "Poison",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A poisoned unit loses 1 hit every 0.5 s plus 0.128 s per point of Resistance until it is down to an eighth of its maximum. It lasts 10 minutes. Each hit of a poisoner has a chance of (power - Resistance + 10) x 5%; Dwarves count 5 more Resistance. Poison arrows use half their damage as power.",
+        "source": "0x512f40, 0x512360, 0x511a70, 0x5367e0",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/poison",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "disease",
+      "name": "Disease",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A diseased unit does not recover hits, and its Combat and Speed fall a point at a time, down to 1. A point goes every 5 s plus 2 s per point of Resistance, at most 10. It lasts 10 minutes. It is caught like poison, and a diseased unit passes it on with its own blows.",
+        "source": "0x512ff0, 0x527d60, 0x511a70; manual p. 38",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/poison"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "burning",
+      "name": "Burning",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit set alight loses 2 hits a second for 15 s. Fire Elementals, Salamanders, flaming arrows and some heroes set targets alight: always at fire armor 2 or less, half the time at 3, never above.",
+        "source": "0x51dce0, 0x429180",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/flaming-arrows"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "freezing",
+      "name": "Freeze and Entangle",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "There is no frozen state that stops a unit. The Freeze spell takes 6 to 10 Speed for 1 to 2 minutes and Entangle 4 or more, so victims both walk and strike slower.",
+        "source": "spells.json; 0x5134c0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "combat/attack-rate"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "berserk",
+      "name": "Berserk and Dwarven Brew",
+      "group": "Psychology and poison",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A berserk unit gets +6 Combat and +4 Speed, loses 1 hit a second for 3 minutes and hunts by itself (Rampant). Dwarven Brew gives a Dwarf unit +4 Combat and +4 Speed for 2 minutes at the cost of resources, and makes it immune to Awe, Fear, Terror and Chaos.",
+        "source": "0x51dce0, 0x51e2e0, 0x512a20, 0x51e3d0",
+        "certainty": "confirmed"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "regeneration",
+      "name": "Recovering hits",
+      "group": "Health",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "Units recover 1 hit every 18 s by themselves, also in combat. The hero's Health skill shortens this for the army, from 20 s to 5 s at skill 15, and research divides it again. Trolls recover at least four times as fast. Undead recover only at night, at twice the rate; poison and disease stop it.",
+        "source": "0x512360, table 0x6198b0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "weather/undead-night"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": "Without skills a Dwarf Infantry needs 24 minutes to heal: nearly nothing in one fight."
+      }
+    },
+    {
+      "id": "healing",
+      "name": "Healing",
+      "group": "Health",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "No unit heals others by a plain order. Healing comes from spells (White Mage, Unicorn, Phoenix and heroes), from vampirism, and for Minotaurs from eating an animal: up to 20 hits and a cure.",
+        "source": "manual, Bestiary; Tips.txt; spells.json",
+        "certainty": "manual"
+      },
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "death",
+      "name": "Death",
+      "group": "Death",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "At 0 hits a unit dies at once, leaves the battle and frees its army points. The body is only an image. Fallen units do not leave resources.",
+        "source": "0x517cc0",
+        "certainty": "confirmed"
+      },
+      "links": [
+        "match/army-limit"
+      ],
+      "firstPlayable": true,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "titans",
+      "name": "Titans explode",
+      "group": "Death",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A dying titan throws ten fire or magic blasts to fixed places up to 12 cells away. Each does 150 damage, less armor, to every unit and building in 8 x 8 cells, whoever owns it.",
+        "source": "0x517b30, 0x5341a0, table 0x61a300",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/death-explosion",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "firebomb",
+      "name": "Firebomb",
+      "group": "Death",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "The Firebomb kills itself to attack. Whenever it dies it does its fire damage to every enemy unit and building in the 8 cells around and the 12 beyond.",
+        "source": "0x519b50, 0x51f550; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/death-explosion",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "death-spawns",
+      "name": "What some deaths leave behind",
+      "group": "Death",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "An Ancient Treant splits into two Treants. A unit killed by a Queen Spider leaves an egg that hatches after 40 s. A unit killed by a Succubus leaves a Soul for 2 minutes, worth 25 mana to a Daemon or Summoner.",
+        "source": "0x517cc0; Tips.txt",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/devour-souls",
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    },
+    {
+      "id": "unit-experience",
+      "name": "Unit experience and levels",
+      "group": "Experience",
+      "origin": "wbc2",
+      "decision": "same",
+      "wbc2": {
+        "rule": "A unit gets 1 point for a kill, 3 for a building (4 if it shoots) and 5 or more for a hero; animals give none. It gains a level at 5, 10, 20, 40, 80, 160 and 320 points. Each level adds 0 to 3 Combat and Speed, 2 to 50 hits, and 1 or more Resistance; weak units gain more Combat and Speed, and none passes 30. Damage never grows. Heroes and titans do not level in a match.",
+        "source": "0x51d910, 0x40a120, 0x40a1e0, tables 0x61a120 to 0x61a260; manual p. 28; Levels.txt",
+        "certainty": "confirmed"
+      },
+      "values": "mechanics/training",
+      "links": [
+        "combat/attack-rate"
+      ],
+      "firstPlayable": false,
+      "unreal": {
+        "state": "none",
+        "note": ""
+      }
+    }
+  ]
+}

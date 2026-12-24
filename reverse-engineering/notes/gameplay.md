@@ -228,3 +228,27 @@ Undead do not regenerate by day (`0x512360`, checked again after 5 s).
   time (240 s if no quest is loaded).
 - A razed temple (`0x520b10`) goes neutral and returns with full hits after
   120 s (`0x5222bb`).
+
+## Movement, attitudes and target choice (T250)
+
+Read on 2026-12-24 from the executable; the measurement is from play.
+
+- **Speed** (`0x52c340`, table `0x6211b8`): milliseconds for one cell by current
+  Speed 0 to 30: 1200 900 800 700 600 550 525 500 475 450 | 430 410 390 370 350
+  340 330 320 310 300 | 290 280 275 270 265 260 255 250 245 240 | 235. Diagonal
+  steps take the same time. A cell is 32 x 24 pixels on screen.
+  **Measured**: a hero of Speed 10 walked 438 pixels in 5.88 s, 0.430 s a cell.
+- **Clock**: the main timer asks for 25 ms ticks (`0x452690`). Attitudes run
+  every 10th tick (`0x424c80`), auras every 40th.
+- **Attitudes** (`0x4fb8b0` to `0x4fc6d0`, read by `0x4fca90`): lists of up to 10
+  rules with a priority. Near = 12 cells or the unit's own range. Post = the
+  place at +0x24c. Defensive leaves its post by at most 20 cells; a Guardian
+  joins its ward at 5 cells and drops a fight at 20.
+- **Target score** (`0x5287c0`, `0x528e30`): 50 + max(0, 11 - distance), +30 if the
+  enemy is attacking the unit's side, -40 if it cannot be hurt. Neutral
+  buildings 21, walls never. Highest wins, first found on a tie.
+- **Blocking** (`0x42d880`, `0x42ddf0`): units block cells. A blocked unit waits
+  five tries, then searches a new way. No push was found.
+- **Selection** (`0x5115b0`): 32 places.
+
+Open: the default attitude of each kind of unit.
