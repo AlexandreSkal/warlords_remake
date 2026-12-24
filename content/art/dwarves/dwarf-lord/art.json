@@ -8,8 +8,16 @@
   "slots": {
     "concept/character": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T03:19:42.513Z",
+          "note": "Set by Claude (T199): v001 is in the old look, before the race style. Replace it with the option the owner picks.",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -43,6 +51,148 @@
           }
         }
       ]
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:19:41.268Z",
+          "author": "claude",
+          "note": "Option A, the Crested Thane: closest to WBC2; iron helm with a tall blue horsehair crest and mane, very big layered shoulder plates, breastplate over mail, one-bladed poleaxe",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2063887,
+              "sha256": "22ae4c9e354e6713524cacd4d5005ce1d3b486c6cafb61a51cfa76c5c00e297b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2716623,
+              "sha256": "01dd04513a9f65e7a747d93010ab126e99f1c6b8c56bbdc2659f410aec5e835d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "WBC2 reference sheet ADGX",
+              "dwarf-runner character v002 in-game",
+              "dwarf-crossbow character v003 in-game"
+            ],
+            "prompt": "[Shortened for the record: image roles and race rules as in style.json]\nThe Dwarf LORD: the strongest and most expensive dwarf on foot, a general who leads the attack, breaks walls and takes buildings. Same body as the others, same height without the headgear, but plainly the one who commands. One weapon only: a long two-handed poleaxe, thick dark wooden haft, about as long as he is tall (1.45 m), with one big simple head of dark iron, correctly built and fixed. No shield, no second weapon.\n\nTHIS OPTION: \"Crested Thane\". Closest to the old unit. About 45, dark brown beard in two thick short braids with iron rings. A close iron helm open at the face with a nose guard and cheek plates, and on top a TALL thick upright crest of coarse horsehair running from front to back, dyed team blue, about a head high, that goes on behind as a heavy mane down to between the shoulder blades: his clear mark from above, front and behind, and the only blue on him. Two very big rounded shoulder plates, each of two or three thick overlapping dark iron plates with large rivets, clearly wider than any other dwarf. Plain battered iron breastplate over a mail shirt that hangs as a skirt to the knee, wide leather belt with aged brass buckle, iron bracers, plain iron greaves over charcoal trousers, plain worn leather boots. Poleaxe head: one broad curved blade with a short spike behind it.\n\nPICTURE 1, sheet.png: wide landscape, three full-body views of the same man side by side, same scale, not touching, everything (also the headgear and the whole poleaxe) in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart. He holds the poleaxe upright beside him in his RIGHT hand, butt near the ground, blade up and pointing outwards, haft clear of the body; the left arm hangs free, hand empty. In both front views his right hand and the poleaxe are on the LEFT side of the picture; in the back view they are on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with exactly the camera, distance, unit scale, muddy ground, low sun and long shadows of image 4; units stay as small as there; no interface, no text, no health bars. A battle, dwarves come from the left, skeletons from the right: THREE of these exact Lords lead the attack, holding the poleaxe with both hands, one swinging it down on a skeleton, one with it raised, one walking with it held across the body; behind them three Dwarf Infantry (image 1: fur hat, axe, blue anvil shield) and two Dwarf Crossbows (image 5) shooting; seven bare skeleton warriors with swords, some falling. All dwarves have the same body height, skeletons are as tall as a human, 1.70 m. The Lords are told apart at a glance from the Infantry and the Crossbows.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Easy to tell apart by the shoulders and the blue crest, nobody else is mostly iron. Blue is small from the front. The final concept needs duller iron, clearer greaves and a slightly slimmer trunk; one skeleton in the battle has no sword"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Senhor da Crista"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:19:41.753Z",
+          "author": "claude",
+          "note": "Option B, the Old King of the Mountain: no helmet, iron band, grey braided beard, dark bear pelt over a full-length blue cloak, mail shirt, old bearded poleaxe",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2135378,
+              "sha256": "6eec859230df59ad0dbc8765eaacf7d1d889dbd203859c351d52eb4cddb01719"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2607976,
+              "sha256": "a017973a9f9a45b0e6741de6132e94e66fa3f9523b1a46243e401f414cb1e393"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "WBC2 reference sheet ADGX",
+              "dwarf-runner character v002 in-game",
+              "dwarf-crossbow character v003 in-game",
+              "in-game.png: one edit of the generated battle to give the Infantry its blue cape back"
+            ],
+            "prompt": "[Shortened for the record: image roles and race rules as in style.json]\nThe Dwarf LORD: the strongest and most expensive dwarf on foot, a general who leads the attack, breaks walls and takes buildings. Same body as the others, same height without the headgear, but plainly the one who commands. One weapon only: a long two-handed poleaxe, thick dark wooden haft, about as long as he is tall (1.45 m), with one big simple head of dark iron, correctly built and fixed. No shield, no second weapon.\n\nTHIS OPTION: \"Old King of the Mountain\". No helmet and hardly any plate: authority by age and cloth. About 65, long iron-grey hair combed back, a plain dark iron band round the brow, long full grey beard down to the belt, tied in one thick braid with three iron rings, one blind white eye. A HEAVY FULL-LENGTH CLOAK of thick team blue wool from the shoulders to the calves, hanging open in front and wide behind, frayed and muddy hem, a few real tears: from above and behind a big blue bell shape, his clear mark, and the only blue on him; no other dwarf has a long cloak. Over the cloak's shoulders lies a whole dark brown bear pelt, thick and wide, held by a big plain iron clasp. Below: long mail shirt to the knee, over it a broad stiff leather belly belt with iron plates and an aged brass buckle, charcoal wool sleeves, leather bracers, wool leg wraps, plain worn leather boots. Poleaxe: an old heirloom, long narrow bearded blade, dark haft mended with iron bands.\n\nPICTURE 1, sheet.png: wide landscape, three full-body views of the same man side by side, same scale, not touching, everything (also the headgear and the whole poleaxe) in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart. He holds the poleaxe upright beside him in his RIGHT hand, butt near the ground, blade up and pointing outwards, haft clear of the body; the left arm hangs free, hand empty. In both front views his right hand and the poleaxe are on the LEFT side of the picture; in the back view they are on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with exactly the camera, distance, unit scale, muddy ground, low sun and long shadows of image 4; units stay as small as there; no interface, no text, no health bars. A battle, dwarves come from the left, skeletons from the right: THREE of these exact Lords lead the attack, holding the poleaxe with both hands, one swinging it down on a skeleton, one with it raised, one walking with it held across the body; behind them three Dwarf Infantry (image 1: fur hat, axe, blue anvil shield) and two Dwarf Crossbows (image 5) shooting; seven bare skeleton warriors with swords, some falling. All dwarves have the same body height, skeletons are as tall as a human, 1.70 m. The Lords are told apart at a glance from the Infantry and the Crossbows.\n\n\nIN-GAME, second pass (edit): only the three Infantry get back their short ragged blue shoulder cape with fur collar; everything else unchanged."
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strongest character and the most blue from behind and above; from the front little blue shows and he has no helm or shoulder plates of the old unit. Both eyes came out pale, only one should. The long cloak needs its own movement in the animation step, and the Runelord is also a grey-bearded elder"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Velho Rei da Montanha"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:19:42.185Z",
+          "author": "claude",
+          "note": "Option C, the Conqueror with the Banner: tall blue banner with the black anvil on his back, flat iron helm with mail curtain, coat of riveted iron plates, axe and hammer poleaxe that breaks walls",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1865069,
+              "sha256": "c801adf5dc1e4afba970a0763d19e2d0032f70895c98e2bafa2ec13f5c68e2bd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2647154,
+              "sha256": "43a7da5d293894510803d41a662fd972a0a83d1aa4e4704466f70426370e9f5a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "dwarf-infantry option-e1 v003 sheet",
+              "dwarf-infantry character v005 front",
+              "WBC2 reference sheet ADGX",
+              "dwarf-runner character v002 in-game",
+              "dwarf-crossbow character v003 in-game"
+            ],
+            "prompt": "[Shortened for the record: image roles and race rules as in style.json]\nThe Dwarf LORD: the strongest and most expensive dwarf on foot, a general who leads the attack, breaks walls and takes buildings. Same body as the others, same height without the headgear, but plainly the one who commands. One weapon only: a long two-handed poleaxe, thick dark wooden haft, about as long as he is tall (1.45 m), with one big simple head of dark iron, correctly built and fixed. No shield, no second weapon.\n\nTHIS OPTION: \"Conqueror with the Banner\". The siege general who plants his colours on the walls he takes. About 50, bald under the helm, black beard with grey streaks cropped square to a hand's length, burn scar on one cheek. On his back, fixed to a leather and iron harness, stands a short thick wooden pole with a crossbar that carries a TALL NARROW BANNER of team blue wool, worn and frayed, with a large flat black anvil on both faces; it rises about 60 cm above his head and reaches down to his waist, about as wide as his head and a half: from any side his clear mark, and the only blue on him. A low flat-topped iron helm like a forged pot with a wide brow band, the face open, a mail curtain over neck and ears. A stiff heavy coat of large rectangular dark iron plates riveted in rows on thick leather, down to the knees, square iron shoulder slabs like quarried blocks, not very big. Wide belt with aged brass buckle, a rolled rope at the hip, iron-plated gloves without spikes, charcoal trousers, leather knee pads, plain worn leather boots. Poleaxe made to break walls: a square blunt axe blade on one side and a heavy block hammer on the other.\n\nPICTURE 1, sheet.png: wide landscape, three full-body views of the same man side by side, same scale, not touching, everything (also the headgear and the whole poleaxe) in frame with margin, plain pure white background, no shadow, no text: front at eye level; front from above (camera pitched 38 degrees down); back from above (same pitch). Standing steady, feet apart. He holds the poleaxe upright beside him in his RIGHT hand, butt near the ground, blade up and pointing outwards, haft clear of the body; the left arm hangs free, hand empty. In both front views his right hand and the poleaxe are on the LEFT side of the picture; in the back view they are on the RIGHT side. Clothes, gear and the sides they hang on are the same in all three views.\n\nPICTURE 2, in-game.png: landscape in-game view of a real-time strategy game with exactly the camera, distance, unit scale, muddy ground, low sun and long shadows of image 4; units stay as small as there; no interface, no text, no health bars. A battle, dwarves come from the left, skeletons from the right: THREE of these exact Lords lead the attack, holding the poleaxe with both hands, one swinging it down on a skeleton, one with it raised, one walking with it held across the body; behind them three Dwarf Infantry (image 1: fur hat, axe, blue anvil shield) and two Dwarf Crossbows (image 5) shooting; seven bare skeleton warriors with swords, some falling. All dwarves have the same body height, skeletons are as tall as a human, 1.70 m. The Lords are told apart at a glance from the Infantry and the Crossbows.\n"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Seen from any side and any distance, and tells what the unit does: takes buildings and breaks walls. Risks: a group of Lords is a forest of banners, the anvil repeats the Infantry shield, the banner adds height over the selection and life bar and needs its own movement"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Conquistador"
     }
   }
 }
