@@ -104,11 +104,20 @@ const buildingGoals = {
   animation: 'Make `animation/construction`: from empty ground to the finished building through the stages, in the game camera, driven by one progress number, so it can stop at any moment and run backwards. Start from the scripts in `art/models/dwarves/citadel/`.',
 };
 
-// Temples and mines belong to no race (T231).
+// The buildings of Common belong to no race: temples, mines (T231) and quest buildings (T234).
 function neutralNotes(art) {
   if (!isBuilding(art) || art.race !== 'common') return '';
-  return 'It belongs to no race: a neutral place any race can take. No emblem, people or building style of a race; leave one clear spot for the colour of its owner. Take the scale from an approved unit of any race.'
-    + (/^br[gsmc]\d$/.test(art.unitId ?? '') ? ' It is a mine: found on the map and converted, never built. When it is razed it comes back by itself, so for a mine stage 1 is the ruin, stage 2 is half restored, and the construction animation is that return, without builders, scaffolding or crane. The four mines (`gold-mine`, `quarry`, `ore-mine`, `crystal-mine`) are one family that must be told apart from above at once by what they give: look at the ones already in `content/art/common/` first.' : '');
+  const neutral = 'It belongs to no race: a neutral place, without emblem, people or building style of a race. Take the scale from an approved unit of any race.';
+  const owned = ' Any race can take it: leave one clear spot for the colour of its owner.';
+  const returns = ' stage 1 is the ruin, stage 2 is half restored, and the construction animation is that return, without builders, scaffolding or crane.';
+  if (['bmsh', 'bzma'].includes(art.unitId)) {
+    return neutral + ' It is one of the two places where heroes receive quests (`shrine` and `mausoleum`), found on the map, never built and owned by nobody, so it has no team colour. It must stand out as a place to visit, and the two must be told apart from above at once. In place of building work,' + returns;
+  }
+  if (/^br[gsmc]\d$/.test(art.unitId ?? '')) {
+    return neutral + owned + ' It is a mine: found on the map and converted, never built. When it is razed it comes back by itself, so for a mine' + returns
+      + ' The four mines (`gold-mine`, `quarry`, `ore-mine`, `crystal-mine`) are one family that must be told apart from above at once by what they give: look at the ones already in `content/art/common/` first.';
+  }
+  return neutral + owned;
 }
 
 // The prompt of one run. `note` is what the owner typed; everything else is ours.

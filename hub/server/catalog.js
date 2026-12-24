@@ -6,10 +6,13 @@ const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/
 const belongs = (row, race) => row.races?.includes(race);
 const valid = row => row?.name && /^[a-z0-9-]+$/i.test(row.code ?? '');
 
-// The mines belong to no race and train nobody. They are found on the map and
-// converted, never built, so the prices in the data are not shown (T231).
-const mines = { G: 'gold', S: 'stone', M: 'metal', C: 'crystal' };
-const mineOf = row => mines[/^BR([GSMC])\d$/i.exec(row.code)?.[1].toUpperCase()];
+// Places found on the map that belong to no race and train nobody: the mines
+// (T231) and the buildings that give quests (T234). Never built, so the prices in
+// the data are not shown. The start of the code finds them, in this order.
+const mine = resource => ({ tier: 'M', notes: 'Gives ' + resource + '. Found on the map and converted, not built.' });
+const quest = { tier: 'Q', notes: 'Heroes receive quests here. Found on the map, not built.' };
+const places = { BRG: mine('gold'), BRS: mine('stone'), BRM: mine('metal'), BRC: mine('crystal'), BMSH: quest, BZMA: quest };
+const placeKey = row => (/^(?:BR[GSMC](?=\d$)|BMSH$|BZMA$)/i.exec(row.code)?.[0] ?? '').toUpperCase();
 
 function item(row, designs) {
   const { code, name, icon, portrait, sheet, hits, combat, speed, damage } = row;
@@ -37,19 +40,19 @@ export function catalog(trees, buildings, units, designs = {}) {
       if (race ? belongs(row, race) && !shared(row) : shared(row)) addUnit(row);
     }
     for (const row of rows) {
-      const mine = mineOf(row);
-      const key = row.upgrade_chain || mine ? row.code.slice(0, -1) : row.code;
+      const place = places[placeKey(row)];
+      const key = row.upgrade_chain || place?.tier === 'M' ? row.code.slice(0, -1) : row.code;
       const entry = tiers.get(row.code);
       if (!groups.has(key)) {
         const base = item(row, local('buildings'));
-        groups.set(key, { ...base, tier: mine ? 'M' : tier ?? entry?.tier ?? (/wall/i.test(row.name) ? 'W' : '?'),
+        groups.set(key, { ...base, tier: place?.tier ?? tier ?? entry?.tier ?? (/wall/i.test(row.name) ? 'W' : '?'),
           levels: [], trains: [],
-          ...(mine && !base.notes ? { notes: 'Gives ' + mine + '. Found on the map and converted, not built.' } : {}) });
+          ...(place && !base.notes ? { notes: place.notes } : {}) });
       }
       const building = groups.get(key);
       const { cost_gold, cost_metal, cost_stone, cost_crystal } = row;
       building.levels.push({ code: row.code, level: (row.level ?? 0) + 1,
-        cost: mine ? {} : { gold: cost_gold, metal: cost_metal, stone: cost_stone, crystal: cost_crystal } });
+        cost: place ? {} : { gold: cost_gold, metal: cost_metal, stone: cost_stone, crystal: cost_crystal } });
       for (const recruit of row.produces ?? []) {
         const matches = units.filter(unit => valid(unit) && unit.name.toLowerCase() === recruit.toLowerCase());
         const candidates = race ? matches.filter(unit => belongs(unit, race)) : [];
@@ -79,9 +82,9 @@ export function catalog(trees, buildings, units, designs = {}) {
     return build({ id, name: race, race, rows, tiers, owner: designs.races?.find(d => d.id === id) });
   });
   const temples = buildings.filter(row => valid(row) && !row.races?.length && row.produces?.length).sort(byLevel);
-  const order = Object.keys(mines);
-  const neutral = buildings.filter(row => valid(row) && mineOf(row))
-    .sort((a, b) => order.indexOf(a.code[2].toUpperCase()) - order.indexOf(b.code[2].toUpperCase()) || byLevel(a, b));
+  const order = Object.keys(places);
+  const neutral = buildings.filter(row => valid(row) && placeKey(row))
+    .sort((a, b) => order.indexOf(placeKey(a)) - order.indexOf(placeKey(b)) || byLevel(a, b));
   const common = build({ id: 'common', name: 'Common', rows: [...temples, ...neutral], tier: 'C',
     owner: designs.races?.find(d => d.id === 'common') });
   if (common.buildings.length || common.units.length) {
