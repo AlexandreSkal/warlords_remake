@@ -16,6 +16,7 @@ STAGES = {"stage-1": .30, "stage-2": .56}
 THICK = .5
 # share of the wall height that stands at each progress: slow footing, two thirds at stage 2
 FRACTION, HOUR = (0, .17, .66, 1), (.10, .30, .56, .80)
+BENCHES = ((-2.55, -7.05, 0.0), (3.15, -7.05, 0.0))  # x, y, turn; make_site.py puts a Smith at each
 CRANE, TIP = np.array((11.4, -1.0, 0)), np.array((8.3, -2.7, 9.0))
 WHEEL = np.array((12.95, -1.0, 1.72))
 
@@ -154,6 +155,9 @@ def stock():
         for d in (-.48, .48): q.box(c + (d, -.75, .22), c + (d, .75, .22), .44, .08, row=3)
         q.add([c + (-.45, -.72, .34), c + (.45, -.72, .34), c + (.45, .72, .34), c + (-.45, .72, .34)], [shape.at("mortar", x, y) for x, y in ((.05, .05), (.95, .05), (.95, .95), (.05, .95))])
         out.append(Piece(q, .05, .86))
+    for x, y, turn in BENCHES:  # stone dressed on a block of oak
+        q = Quads(); d = np.array((math.sin(turn), -math.cos(turn), 0)) * .24; c = np.array((x, y, 0))
+        q.box(c, c + (0, 0, .46), .42, .42, row=4); q.box(c - d + (0, 0, .57), c + d + (0, 0, .57), .22, .36, uv="stone", row=5, tone=.85); out.append(Piece(q, .025, .93))
     for k in range(4):  # one straight pile of timber
         for i in range(5):
             q = Quads(); y, z = -7.9 + i * .3, .28 + k * .27; q.box((5.4, y, z), (9.0, y, z), .25, row=i + k * 2); out.append(Piece(q, .02 + .01 * k, .30 + .1 * (3 - k) + .015 * i if k else .84))

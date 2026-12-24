@@ -308,6 +308,410 @@
         }
       ],
       "title": "Construtor de Campo"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.334Z",
+          "author": "claude",
+          "note": "T-pose of the Smith without cap, hammers and tongs; the blue shirt lost the fine texture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1466006,
+              "sha256": "6ce033af32201d15273aa6620ab73b56cf9f655189f20f9affa73d065a576a0d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003",
+              "dwarf-runner body v001 (pose only)"
+            ],
+            "prompt": "Body for a 3D model. The exact man of image 1, in the T-POSE of image 2 (image 2 gives ONLY the pose and framing, not the clothes, body or face). Same face, copper-red beard with two braids and plain iron rings, same body proportions, worn blue wool shirt (#2F5FA8, greyed) with sleeves rolled above the elbow and the same tears, long dark brown leather apron from chest to knee with wide riveted shoulder straps and two iron corner plates at the hem, wide belt with aged brass buckle, short leather bracers, charcoal trousers, wool leg wraps, plain worn boots.\nONE change: NO CAP and NO GOGGLES, they are a separate model. Head bare: short copper-red hair, flat and close to the skull on top so a tight cap fits over it, a little longer over the ears as in image 1.\nArms straight out horizontally to both sides at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty, no hammer, no tongs. Natural strong arms. The rolled sleeves end above the elbow. Clear gap between arms and torso; the apron hangs straight; feet shoulder width apart, both boots fully visible.\nMaterials: the shirt is real heavy woven wool with irregular folds, soot and fading; image 1 still has a fine wormy texture on the blue: remove it completely. The apron is one thick old hide with broad creases and scorch marks. NO crackle, vein or scale pattern anywhere. Hard film realism, not smooth like a cartoon, not a toy.\nSTRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span fills 88 percent of the frame width. Plain pure white background, no shadow, no text, one figure, soft neutral even light.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same man, clear gaps, empty hands, clean materials"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.405Z",
+          "author": "claude",
+          "note": "The short hammer of the two-hammer version, one model for both hands",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hammer.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1114977,
+              "sha256": "da9b88471bcc1a9be9a358b19a3893def33c160a641b933dd9de12a1a4c72fdf"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v002 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the short one-handed blacksmith's hammer that the dwarf of image 1 holds in each hand (both are the same; draw only ONE). About 35 cm long in all. Head: a plain heavy rectangular block of dark worn iron, set crosswise on the haft as a clear T, lightly chamfered edges, rubbed brighter at the edges and on both striking faces, small dents; the end of the wooden haft shows as a round rust-brown peg in the middle of the long side facing the camera, as in image 1. The block is about 18 cm long and 8 cm high. Haft: very short, thick (about 4 cm), dark brown worn wood, slightly oval, polished by the hand, going straight down from the middle of the block.\nThe hammer stands upright: block horizontal on top, haft vertical below, symmetrical, seen from its long side, camera at the middle of the hammer. It fills 80 percent of the frame height. No hand, no strap, no runes. Alone in the frame, strict front view, orthographic look, not three-quarter. Plain pure white background, no shadow, no text, soft neutral even light. Photographed film costume prop with real worn materials: wear comes from stains, scuffs and dents, NO crackle, scale or vein pattern. Not ornate, not shiny, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Clear T shape, thick short haft, peg as in WBC2"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-a@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/cap": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.466Z",
+          "author": "claude",
+          "note": "Leather cap with the goggles, a separate piece like the hat of the Infantry",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-cap.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2537365,
+              "sha256": "6d1126fef01b1cfb77f373d341062aa5f890d9356ae2cc49b5860ac2eb551fb8"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "character v003",
+              "option-a v001 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the headgear of the dwarf of image 1, alone and empty: no head, face, hair or beard. A close-fitting soot-black leather cap of a few sewn panels with one plain seam over the middle, low on the brow, small ear edges, a leather strap around it, and old round goggles pushed up on the brow: aged brass rims, dark dusty glass, thick and simple. Image 2 shows the same cap from above and from behind: a small iron buckle at the back closes the strap. The opening at the bottom is level.\nCamera at cap height, symmetrical, the cap fills 78 percent of the frame width. Alone in the frame, strict front view, orthographic look, not three-quarter. Plain pure white background, no shadow, no text, soft neutral even light. Photographed film costume prop with real worn materials: wear comes from stains, scuffs and dents, NO crackle, scale or vein pattern. Not ornate, not shiny, not a toy.\n| pass 2: Image 1 is the front of a leather cap with goggles for a 3D model. Keep its design, seams, strap, goggles, materials, wear, width and framing exactly. ONE change: the camera is exactly level with the cap, so the lower edge is one nearly straight horizontal line and the INSIDE of the cap is NOT visible, no dark opening, as in image 2, the back of the same cap. The outline and height match image 2. Alone, empty, no head. Orthographic look, strict front, plain pure white background, no shadow, no text, soft even light. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Level edge, matches its back view"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/tongs": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.530Z",
+          "author": "claude",
+          "note": "Tongs that hang from the back of the belt, thick enough to model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-tongs.png",
+              "kind": "image",
+              "store": "content",
+              "size": 737737,
+              "sha256": "334c8ea4061bc798ca4eb3619f98dcb050e205f79897204b95b287338f3a1c6c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "option-a v001 sheet"
+            ],
+            "prompt": "One gear piece for a strategy game character: the blacksmith's tongs that hang from the back of the belt of the dwarf of image 1 (right view, from behind). Dark hand-forged iron, about 40 cm long, closed, standing upright: a closed round ring of the handle ends on top where the belt goes through, one big rivet at the joint, two long arms with a gentle curve and flat jaws at the bottom, as in image 1. The arms are THICK and simple (about 2.5 cm) so they can be modelled, with a small clear gap between them.\nSymmetrical, camera at the middle of the tool, it fills 85 percent of the frame height. No belt, no hand. Alone in the frame, strict front view, orthographic look, not three-quarter. Plain pure white background, no shadow, no text, soft neutral even light. Photographed film costume prop with real worn materials: wear comes from stains, scuffs and dents, NO crackle, scale or vein pattern. Not ornate, not shiny, not a toy.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Simple and thick; hangs by the ring"
+          },
+          "sources": [
+            "concept/character@v003",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.595Z",
+          "author": "claude",
+          "note": "The Smith from four sides without gear; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1466006,
+              "sha256": "6ce033af32201d15273aa6620ab73b56cf9f655189f20f9affa73d065a576a0d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 999461,
+              "sha256": "0b41eb542c4a0324a67a856ea5847c005eece475fc9324dd4bbd7d9ddd9130e6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1553977,
+              "sha256": "bbf6fb132819a5d43f96d95c20a0f5ef7c213b3d257c79131b062d341a50795d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1000142,
+              "sha256": "fdf1ca48165bfd913e7a270ccd7a1f394ce5a9030bf83002c1c13f74fed2aeea"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "dwarf-runner views/body v001 (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Turnaround view for a 3D model of the exact man of image 1, same T-pose, same size in the frame (head top and boot soles at the same heights as in image 1), same proportions, short copper-red hair, red beard with two braids and iron rings, worn greyed blue wool shirt with rolled sleeves, long brown leather apron with riveted straps, wide belt, leather bracers, charcoal trousers, wool leg wraps, plain boots; same colours, materials and light. Image 2 shows ONLY the camera direction and pose, not the design. No cap, no hammer, no tongs. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light. No crackle, vein or wormy pattern on any material.\nView from HIS LEFT side: he faces the LEFT edge of the image in exact profile, his left arm points straight at the camera, so the open palm-down hand is seen end-on in front of the shoulder with the bracer and the rolled blue sleeve around it; the other arm is hidden. Beard and nose in profile, belly slightly forward, legs together in profile, both boots pointing left. The apron covers the front and wraps around the hip; its back edge ends behind the hip and the charcoal trousers show behind it; the strap goes over the shoulder to the back.\n| pass 2: Image 1 is a side view for a 3D model: keep its pose, exact left profile, outline, proportions, hair, braids, clothes and framing exactly.\nRepaint the SURFACES so they are as worn and dirty as image 2, the front of the same man, which is the standard for every material: apron and straps a thick old dark brown hide with soot, scorch marks, rubbed reddish patches and scuffed edges; shirt coarse heavy wool, greyed blue, faded, sooty; trousers dull charcoal wool with dirt; leg wraps dirty grey-brown wool; boots scuffed and muddy; skin weathered with body hair. Image 1 is far too clean and new. No crackle, vein or wormy pattern. Hard film realism, not a toy. Orthographic look, camera at chest height, plain pure white background, no shadow, no text, soft even light, whole figure inside the frame.\n| back: Image 1 is a back view for a 3D model: keep its pose, outline, proportions, crossed straps with rivet, belt, open apron edges and framing exactly. ONE change of shape: the hair. No shaved or faded nape: thick shaggy copper-red hair covers the whole back of the head and the nape down to the shirt collar and partly over the ears, as in image 3, the side of the same man; the ends of the beard show a little at both sides of the neck.\nRepaint the SURFACES so they are as worn and dirty as image 2, the front of the same man, which is the standard for every material: apron and straps a thick old dark brown hide with soot, scorch marks, rubbed reddish patches and scuffed edges; shirt coarse heavy wool, greyed blue, faded, sooty; trousers dull charcoal wool with dirt; leg wraps dirty grey-brown wool; boots scuffed and muddy; skin weathered with body hair. Image 1 is far too clean and new. No crackle, vein or wormy pattern. Hard ",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same height, pose and clothes in all views. The blue is a little greyer at the side and back: even it at the bake"
+          },
+          "sources": [
+            "concept/body@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:36.834Z",
+          "author": "claude",
+          "note": "Hammer from four sides; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1114977,
+              "sha256": "da9b88471bcc1a9be9a358b19a3893def33c160a641b933dd9de12a1a4c72fdf"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 757393,
+              "sha256": "0e2a1283e496d8f09f6a622b3cb0e95b8df452a56eb68657496770a378b73012"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1117493,
+              "sha256": "1f2dd5f56679d2349ce5df6d50968bc84fb8451eba755ad04ba58c9c6959a5c9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 757837,
+              "sha256": "5fdb2cab7931cdc8f333d416a64fa518b07dc65ec144996af9e34d9a99f7378f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/hammer v001"
+            ],
+            "prompt": "The blacksmith's hammer of image 1 (its front) turned exactly 90 degrees, seen from its LEFT SIDE: we look straight at one striking face of the iron block, so the head is seen end-on as a nearly square face (as high as the block in image 1 and just as wide), with chamfered edges and bright rubbed wear and small dents on the striking face. The round wooden peg stands out slightly in profile at the middle of the LEFT and RIGHT edges. The same thick dark wooden haft goes straight down from the middle of the head, same length and thickness as in image 1. Upright, symmetrical. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Heights match, square striking face"
+          },
+          "sources": [
+            "concept/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/cap": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:37.067Z",
+          "author": "claude",
+          "note": "Cap from four sides; the right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2537365,
+              "sha256": "6d1126fef01b1cfb77f373d341062aa5f890d9356ae2cc49b5860ac2eb551fb8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2488424,
+              "sha256": "2c43e1c80fc4f35654b5da7051ab54c624d6da2bd8fb382eb3c902734013b81a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2229439,
+              "sha256": "c9d78b21424d3705fcfa9e043ff77af20b29ab4ca5dcf55e2e51492d10d4538a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2499918,
+              "sha256": "a2c9cc1116f7a218e409031c6898a68190d5eca9f13584006bb92f3ed46671b0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/cap v001",
+              "option-a v001 sheet (buckle)"
+            ],
+            "prompt": "The leather cap with goggles of image 1 (its front) seen exactly from its LEFT SIDE, exact profile: the front with the goggles points to the LEFT edge of the image; only the nearer goggle is seen, edge-on, standing out from the brow. The strap runs level around the cap to the back. The dome is a little longer front to back than wide, the lower edge dips slightly over the ear. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern. Empty, no head.\n| back: The leather cap of image 1 (its front) seen exactly from BEHIND: same width and outline, the same seam over the middle and sewn panels, the leather strap all around closed at the middle by one small plain iron buckle, a little lower at the nape. No goggles visible. The lower edge is level and the inside is not visible. Image 2 shows the cap from behind on its right side, for the buckle only. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern. Empty, no head.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strap, seams and height match; the edge dips a little over the ear"
+          },
+          "sources": [
+            "concept/cap@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/tongs": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T03:14:37.309Z",
+          "author": "claude",
+          "note": "Tongs from four sides; the back is the front mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 737737,
+              "sha256": "334c8ea4061bc798ca4eb3619f98dcb050e205f79897204b95b287338f3a1c6c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 309440,
+              "sha256": "62a66dc2c7491c9f0a9efca233423ac1f842540c2acf491566f9a6b85a336223"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 738191,
+              "sha256": "838a05433a45aa39a96c43cea11ed7b7589bc15be35a0b114955510b8c06765b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 309078,
+              "sha256": "eb5e30a7375e7334d9a85c4b511d6b50bf3b58c39bcb78167c5ab23e1fc99d27"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/tongs v001"
+            ],
+            "prompt": "The iron blacksmith's tongs of image 1 (their front) turned exactly 90 degrees, seen from the SIDE, edge-on: one slim upright iron bar, about 3 cm thick on a tool 40 cm long; at the top the ring is seen edge-on as a plain bar, at the joint the two halves overlap and the rivet head stands out a little on both sides, below it the near arm straight down to the flat jaw. Same heights of ring, rivet and jaw as in image 1. No hole visible. Same colours, materials, wear, light and height in the frame as image 1. Alone, no person. Orthographic look, camera at the height of its middle. Plain pure white background, no shadow, no text, soft even light. No crackle pattern.",
+            "settings": "drawn at 1254 px, enlarged to 2048 and set to one height"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Heights of ring, rivet and jaw match"
+          },
+          "sources": [
+            "concept/tongs@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

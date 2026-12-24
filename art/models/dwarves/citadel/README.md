@@ -11,6 +11,7 @@ files are in the Hub (`model/*`, `animation/construction`), not in git.
 | `render.py` | Material, preview ground, day and dusk light, cameras |
 | `make_light.py` | Finished building: `citadel-light.glb`, `citadel-lights.json` |
 | `make_site.py` | Stages 1 and 2, the building mesh, the film |
+| `smiths.py` | The Dwarven Smiths at work in the film, a stand-in on the Runner's body until the Smith has his model |
 | `verify.py` | Checks, plain Python |
 | `bake.py`, `tripo_fit.py` | High Tripo model -> pictures; only the domes, ring and door are still used |
 
@@ -18,17 +19,18 @@ files are in the Hub (`model/*`, `animation/construction`), not in git.
 blender -b -P bake.py -- <high.glb> <roof.png> <timber.png> <baked> 4096
 python3 -I paint.py <scans> <baked> <pictures>
 blender -b -P make_light.py -- <pictures> <out>
-blender -b -P make_site.py -- stages <pictures> <out> <dir with Run, Attack, Idle .glb>
-PART=1/4 blender -b -P make_site.py -- film <pictures> <frames> <same dir>
+blender -b --factory-startup -P smiths.py -- <dwarf-runner.blend> <dir with Idle, Run .glb> <Smith concept v003 character-front.png> <smiths.blend>
+blender -b -P make_site.py -- stages <pictures> <out> <smiths.blend>
+PART=1/4 blender -b -P make_site.py -- film <pictures> <frames> <smiths.blend>
 python3 verify.py
 ```
 
 | Model | v001 | now (limit 15,000) |
 |---|---|---|
 | Finished | 3,204 | 11,632 |
-| Stage 1, with crane and stock | 3,532 | 4,368 |
-| Stage 2, with crane, scaffolding and stock | 11,700 | 13,262 |
-| Building mesh, all pieces | 23,456 | 31,162 (over the limit, see below) |
+| Stage 1, with crane and stock | 3,532 | 4,416 |
+| Stage 2, with crane, scaffolding and stock | 11,700 | 13,310 |
+| Building mesh, all pieces | 23,456 | 31,210 (over the limit, see below) |
 
 - Shape: the body is a wide cone, radius 5.4 m at the ground and 3.4 m under
   the ring (owner, 2026-12-23: the first one looked like a cylinder).
@@ -51,5 +53,7 @@ python3 verify.py
   wheel, the load and the domes also move. That part is not built yet.
 - The ground in the pictures is only a preview. In the game the trodden earth
   round the house and the path are a decal.
-- The masons in the pictures play clips of the Dwarf Runner: there are no work
-  clips yet.
+- Only Dwarven Smiths build (owner, 2026-12-24). They hammer at stone blocks and
+  timber, stir mortar and tread the crane wheel. When the Smith has his own
+  model, `smiths.py` should load it instead of dressing the Runner.
+- `shape.finished(1)` and `finished(2)` are the versions for farther away.
