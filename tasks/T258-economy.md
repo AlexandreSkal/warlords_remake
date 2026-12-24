@@ -1,10 +1,10 @@
 ---
-id: T253
+id: T258
 title: Mines, workers and conversion in Unreal
 status: in-progress
 implementer: claude
 reviewer: claude
-branch: claude/T253-economy
+branch: claude/T258-economy
 depends_on: [T252]
 area: [gameplay]
 scope: [unreal/WarlordsSpike/Source/WarlordsSpike/Game/Economy/**, content/mechanics/**]
