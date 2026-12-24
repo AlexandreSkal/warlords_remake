@@ -1,7 +1,7 @@
 ---
 id: T295
 title: Human Peasant T-pose, pick hammer and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T295-peasant-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at views/body and views/hammer (VA01) in the Hub; start the 3D or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ each. Steps `gear` and `views`.
 - [x] Four sides of each in `views/`, one height per item, heights compared
       with guide lines.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepts them; then mark `gear` and `views`.
 
 ## Implementer report
 
