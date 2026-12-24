@@ -28,7 +28,8 @@ mark them approved and start the model (Tripo) without asking again.
 
 `art/concepts/dwarves/citadel/fortress/banana/`: `prompts.md`, `style.jpg` (the
 owner's picture: materials only) and, for each level, `level-N-concept.jpg` and
-the guides `level-N-{front,left,back,right}.jpg` (`side-guides.sh`).
+the guides `level-N-{front,left,back,right}.jpg` (`side-guides.sh`). `make_pdf.py`
+joins everything in one PDF of 25 steps for Gemini (generated, not in git).
 
 - The agent chose the shapes of levels v002, as recommended; the owner did not
   answer that question. In the owner's picture levels 3 and 4 look alike again.
