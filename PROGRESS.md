@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T224 in review (2026-12-24), waits for the owner: three Minotaur options, A Corrente e Lã (VA01), B Canga Partida (VB01), C Testa de Bronze (VC01), the first unit of the race; the proposed look of the race is in the task. The battle pictures of A and C have small mistakes (weapon), not fixed because the Codex image limit was reached. Next, after the choice: `style.json` of the minotaurs and `concept/character`.
 - T219 in review (2026-12-24), waits for the owner: Dwarf Lord animated after WBC2 (ADGX): walk, jog (201 cm/s, his balance speed is 200), idle, attack (hit on frame 24), idle-lean and death, all v001 (VA01), and `rig/body` v002 (VA02) with an extra bone `weapon_r` for the poleaxe (24 bones, shared skeleton unchanged). Next, after the owner accepts: approve the rig v002 with them, mark `animation`, then step 9, Unreal; test `weapon_r` there (`art/models/dwarves/dwarf-lord/animation/README.md`).
 - T221 in review (2026-12-24), waits for the owner: Dwarf Berserker final concept from option A, Espinho de Ferro, `concept/character` v002 (VA02). Next, after the owner approves: mark `concept`, then step 3: body, helmet and forearm blade apart.
 - T220 complete (2026-12-24): three Dwarf Berserker options; the owner picked A, Espinho de Ferro (VA01).
