@@ -147,8 +147,16 @@
     },
     "concept/character": {
       "approved": "v002",
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-24T15:37:25.939Z",
+          "note": "Owner, 2026-12-24: neither VA04 nor VA05. The structure is good, but forge and quarters must be round with metal domes, the towers on the wall go, more metal and dwarven culture, less human. It must grow from level 1 to 5 as in WBC2.",
+          "from": "v004",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1476,6 +1484,39 @@
         }
       ],
       "title": "No jogo"
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T15:37:25.574Z",
+          "author": "claude",
+          "note": "The five levels in plain blocks on one plot, after BKD0 to BKD4 of WBC2; level 1 with the owner's changes: round forge and quarters under iron, no wall towers, iron-capped ring wall (T236)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5812103,
+              "sha256": "a72078cbe5c59185ae3d6568ac1e2932d287ad15c94bab7ecd513eb140683451"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "Shapes and growth only, no materials. Every level keeps the pieces of the one before and the same footprint."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Níveis 1 a 5"
     }
   },
   "steps": {

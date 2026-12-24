@@ -1,0 +1,28 @@
+Use your image generation tool (generate_image) once to make ONE landscape 16:9 image, passing the three reference images named below by absolute path. Do NOT run any terminal command and do not copy the file; just generate it and answer with its path. If the tool fails or hits a limit, say exactly what it said and stop.
+Folder of the references: @FOLDER@
+
+SUBJECT: in-game screenshot of a realistic, grown-up fantasy real-time strategy game: the CITADEL OF THE DWARVES, level 1 of 5, a small working mountain stronghold of smiths and masons.
+
+REFERENCES
+layout.png: plain blocks seen by the real game camera: the exact LAYOUT, camera, framing and SCALE. Keep every volume at its place, round shape and size, and the dwarves as small as there. Its flat surfaces mean nothing: replace them with real construction. Add no other building.
+realism.png: only the level of REALISM and DETAIL to reach: single stones, overlapping plates, beams that carry something, moss, damp, mud, small believable things. Do not copy its buildings, thatch, palisade, pointed roofs or rain.
+dwarf.png: the people who live here: same worn, dirty materials, same calm blue.
+
+DWARVEN, NOT HUMAN: this must never read as a human castle or village. Everything is ROUND, low, thick and heavy, half stone and half METAL. No gabled roof, no half-timbered house, no battlements, no cone roof, no wall towers.
+
+CONSTRUCTION
+Stone: grey-brown mountain granite in tight, thick, slightly irregular blocks 20 to 50 cm (a dwarf is 1.40 m), sloping foot of huge rough boulders as if growing out of the mountain, damp and moss at the ground.
+Metal: DULL forged dark iron, hammer marks, overlapping plates, thick chamfered ribs, rows of big rivets, rust streaks running down the stone, soot; a few worn edges and small accents of aged brass. Never polished, no mirror highlights.
+Keep: round tapering stone drum bound by two broad riveted iron hoops like a barrel, iron corbels, short timber gallery with iron shutters, wide low skirt roof of thick slate held by an iron rim and iron ribs, on top a flat stone ring and one small riveted iron dome.
+Two side towers and the slim gate tower: same stone, one iron hoop each, domes of overlapping hammered plates with ribs. Pointed arch door of iron-bound oak in the gate tower.
+Left in the yard, the FORGE: a low round stone drum under a big shell of overlapping black iron plates like a furnace, fat riveted iron chimney with a cap and thin smoke, wide arched mouth with dull ember light and tools.
+Right, the QUARTERS: a lower round stone drum under a shallow iron and slate shell, small round-topped iron door, short iron stovepipe.
+Ring wall: one continuous circle, low, very thick, leaning inwards, top covered with heavy riveted iron plates instead of battlements, held by upright iron straps bolted into the stone. No towers on it.
+Gate: squat and wide, two short round bastions with flat iron domes and between them a massive half-round hood of riveted iron over an open iron portcullis, like the mouth of a furnace.
+Windows: few narrow slits with iron frames, a faint warm light in two or three.
+Yard: a big anvil on a stone block, an iron-armed crane lifting a cut stone, ore cart on a short rail, coal, ingots, stacked cut stone, chains, trodden mud and slag.
+Team colour: calm worn grey-blue #4F6B94, only the cloths on the gate bastions and on the keep, with a flat black anvil. Nothing else is blue; slate is neutral dark grey.
+
+LIGHT: overcast cool daylight, soft but clear shadows, muted natural colours, no bloom.
+GROUND: short uneven grass, muddy path into the gate, rubble and weeds against the foot of the wall, no circular road round it.
+Looks like a finished high-end game environment, not an illustration, not a toy, not steampunk (no gears, no pipes everywhere). No skulls, no runes, no letters, no interface, no text, no border.
