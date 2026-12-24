@@ -19,6 +19,8 @@ The rules of a match. The server decides; clients see what is replicated.
   `Saved/SaveGames/WarlordsHeroes.sav`. `?Hero=none` in the address of the map
   plays with a new hero and saves nothing: every check script must use it. In the
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
+- `Computer/WarComputerHero` makes the hero of a computer side for each match, by
+  the level of the best hero of the players.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns

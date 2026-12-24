@@ -33,6 +33,7 @@ import { loadMechanicsMap } from './mechanics-map.js';
 import { matchesRoute } from './matches.js';
 import { modulePreloads } from './module-preloads.js';
 import { warmPreviews } from './previews.js';
+import { voices } from './voice-setup.js';
 import { createRuns } from './runs.js';
 import { oneDay, sendBody, sendFile } from './send.js';
 import { loadStandards } from './unit-standard.js';
@@ -59,7 +60,7 @@ const modelTypes = {
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
 };
 
-const runsRoute = createRuns({ content, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
+const runsRoute = createRuns({ content, voices, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
 
 function json(response, status, data) {
   sendBody(response, status, 'application/json; charset=utf-8', JSON.stringify(data)).catch(error => {

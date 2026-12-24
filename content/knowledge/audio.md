@@ -62,15 +62,11 @@ line (8 in 100) is what keeps the set fresh.
 
 ### Making voices
 
-The test voice of the Dwarf Lord was designed from a written description
-with Qwen3-TTS VoiceDesign (Apache-2.0), on this PC, at no cost. Lines, tone and weights are in
-`content/voice/<race>/<unit>.json`; how to run it is in
-`art/pipeline/voice/README.md`. One voice is fixed first and
-every line is said with it; a first round without that was refused. The WBC2
-recordings are only measured, never given to the model: the voice is ours and does not copy the actor's.
-That was refused too, as too human and flat, so the third round starts from the acting of
-the WBC2 recordings, for development only (see the README). The words are still WBC2's and
-must be rewritten before a release.
+Every unit gets its WBC2 lines with a slightly lower and bigger timbre, the
+voice the owner chose on the Dwarf Lord (2026-12-24) after refusing voices
+made from text as too human and flat. It is a step of the flow in the Hub, beside the
+others. Development only: before a release the lines are acted again and rewritten. How
+it works: `art/pipeline/voice/README.md`.
 
 ## Lessons from reference games
 

@@ -64,6 +64,7 @@ export const test = base.extend({
           HUB_ART_MEDIA_DIR: join(root, 'art-media'),
           HUB_STATE_DIR: join(root, 'hub-state'),
           HUB_PREVIEW_WARM: '0',
+          HUB_VOICE_PYTHON: join(hub, 'e2e/fake-voice.cjs'),
           ORCA_BIN: join(root, 'orca', 'orca.cjs'),
         },
         stdio: ['ignore', 'pipe', 'pipe'],
