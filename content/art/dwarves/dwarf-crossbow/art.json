@@ -83,8 +83,8 @@
       ]
     },
     "concept/option-b": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -220,6 +220,13 @@
         }
       ],
       "title": "Chapéu de Ferro"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-24T03:03:15.617Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
