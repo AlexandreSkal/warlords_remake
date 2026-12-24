@@ -35,7 +35,7 @@ def tick(_):
                 goal = nav.project_point_to_navigation(u, spot(*at), None, None, unreal.Vector(300, 300, 1500))
                 path = nav.find_path_to_location_synchronously(u, u.get_actor_location(), goal, u) if goal else None
                 whole = bool(path and path.is_valid() and not path.is_partial())
-                print(f"LOOK {'ok  ' if whole else 'FAIL'} path to {name}")
+                print(f"LOOK {'ok  ' if whole else 'FAIL'} path to {name}", "" if whole else f"goal {goal}, partial {bool(path and path.is_partial())}, still building {nav.is_navigation_being_built(u)}")
             s["units"] = units
             data = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Westeros/map/scatter.json")
             posts = json.load(open(data))["blocked"]

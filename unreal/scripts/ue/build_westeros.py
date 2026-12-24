@@ -113,7 +113,7 @@ def scene():
     for kind, (r, u), yaw in spots:
         x, y = base.on_screen(r, u)
         base.spawn(placed, (x, y, base.ground(x, y)), 0, yaw, kind).set_editor_property("type", kind)
-    base.spawn(unreal.PlayerStart, (*base.on_screen(0, 6), base.ground(0, 0) + 120), 0, 90, "PlayerStart")
+    base.spawn(unreal.PlayerStart, (*base.on_screen(0, 5), base.ground(0, 0) + 120), 0, 90, "PlayerStart")
     base.editor_world().get_world_settings().set_editor_property("default_game_mode", unreal.load_class(None, "/Script/WarlordsSpike.WarGameMode"))
     half = (data["vertices"] - 1) * data["step_cm"] / 200
     base.spawn(unreal.NavMeshBoundsVolume, label="NavBounds").set_actor_scale3d(unreal.Vector(half, half, 20))

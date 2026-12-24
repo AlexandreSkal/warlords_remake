@@ -59,4 +59,5 @@ in the console puts two armies on the map.
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.
 
-A match: a map with two `WarStart` actors and the game mode `WarGameMode`.
+A match: a map with two `WarStart` actors and the game mode `WarGameMode`. `WarPlaced`
+actors add units or finished buildings; a map with these alone shows them, with nobody to beat.

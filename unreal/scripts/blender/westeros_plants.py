@@ -131,7 +131,7 @@ def sprays(v, tri, count, long, lod, middle, reach):
         for a in (0.4, 0.4 + math.pi / 2):
             d = np.array((math.cos(a), math.sin(a), 0)) * tall * 0.24
             top = np.array((middle[0], middle[1], height * 1.02 - tall))
-            q = [(top + d * x + (0, 0, tall * y), (0.25 + 0.22 * x, 0.30 + 0.69 * y)) for x, y in ((-1, 0), (1, 0), (0.6, 1), (-0.6, 1))]
+            q = [(top + d * x + (0, 0, tall * y), (0.25 + 0.22 * x, 0.30 + 0.69 * y)) for x, y in ((-1, 0), (1, 0), (0.12, 1), (-0.12, 1))]
             for i in ((0, 1, 2), (0, 2, 3)):
                 corner.append([q[j][0] for j in i])
                 uvs.append([q[j][1] for j in i])

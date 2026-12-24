@@ -1,11 +1,11 @@
 ---
 id: T269
 title: A second map beside the present one, with the environments of War for Westeros
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T269-westeros-map
-depends_on: [T263]
+depends_on: []
 area: [art]
 scope: [unreal/**, tasks/T269-westeros-map.md, PROGRESS.md]
 validation: [manual]
@@ -34,14 +34,26 @@ conifers), the snow (blue white, frosted conifers, capped rocks) and the dry
 south (golden grass, sandstone, cypress, agave, heath flowers, green sea).
 No real desert has been shown; the sand here is our reading of the south.
 
-T263 (another session) made the conifers; they are used here as they are.
+The owner refused the conifers of T263, so the firs here are new, from scans.
+That session also noted that a look test must run with the match screen.
 
 ## Acceptance checks
 
-- [ ] Own map, own materials and meshes: nothing under L_TerrainLook changes.
-- [ ] North, snow, dry south and sand, each with its own palette, two or more
+- [x] Own map, own materials and meshes: nothing under L_TerrainLook changes.
+- [x] North, snow, dry south and sand, each with its own palette, two or more
       trees, shrubs and rocks.
-- [ ] Dwarf Citadel and one of each dwarf unit; units walk.
-- [ ] Side by side pictures with the references, colours measured.
-- [ ] Frame time measured.
+- [x] Dwarf Citadel and one of each dwarf unit; units walk.
+- [x] Side by side pictures with the references, colours measured.
+- [x] Frame time measured.
 - [ ] Owner looks at the map.
+
+## Report
+
+- `L_Westeros` built; rebuild steps and measures in `unreal/NOTES.md`.
+- Plants: 4 firs, 3 cypresses, a crooked tree (green, orange), 3 thorn trees, 2
+  quiver trees, 2 bushes, heath in four colours, fern, agave; 10 kinds of rock.
+  All from Poly Haven scans (CC0), but the agave, which is made by script.
+- C++: `AWarPlaced`, and no victory check with fewer than two sides. The
+  `Warlords.Game` tests pass; `check_westeros.py` passes 14 of 14, three times.
+- No Berserker: he is not in Unreal yet. The Citadel is the old light model.
+- Not measured: blinking of the leaves. No independent reviewer ran.
