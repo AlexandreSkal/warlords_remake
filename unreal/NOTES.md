@@ -633,8 +633,16 @@ one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
   It needs the C++ built and the materials and trees of `L_TerrainLook`.
 - `scripts/play_match.sh` plays it in a window; `scripts/play_match.sh --check
   <dir>` checks it without one and takes pictures.
-- The ground has three heights, 3 m apart (z -300, 0, 300), and is within 25 cm of
-  them on open ground; the 34 m around a start are flat.
+- `scripts/play_match.sh --hands <dir>` places a building near each start with true
+  clicks, wins and plays again; `--watch <dir>` lets two computers play to the end.
+  Add `-nullrhi` when the graphics card is busy: no pictures, the same match.
+- `L_Match?Computers=1`: the computer plays side 1 and up; 3: nobody does.
+- The ground has three heights, 3 m apart (z -300, 0, 300); the 34 m around a
+  start are flat.
+- Clearings in the woods and nooks between buildings are islands of the nav mesh:
+  ask for the way there before sending somebody.
+- Take a slot of the machine with `flock -o`: the zen and trace servers that an
+  editor starts live on, and keep the lock without it.
 - The nav mesh is built again at runtime (`Dynamic`) around whatever blocks: a
   Citadel closes its ground after 3 frames. The floor inside a hollow
   building stays walkable but cut off: test the way, not the point.

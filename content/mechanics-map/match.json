@@ -56,7 +56,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "AWarGameMode::Found: a Hero, a Dwarven Smith and 300 of each at each WarStart of the map."
+        "note": "AWarGameMode::Found and PlaceTowers: a Hero, a Dwarven Smith, 300 of each and three towers at each WarStart of the map."
       }
     },
     {
@@ -80,8 +80,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Three finished towers 7 to 14 cells from each start, content/mechanics/starting-towers.json; the switch of the map is Towers on AWarStart. No Tough Starting Towers."
       }
     },
     {
@@ -565,7 +565,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Plans every 15 s and repairs under two thirds every 20 s. It acts by orders and commands, sees only near its own things, defends, converts, builds, trains and attacks in growing waves. No choice between enemies, grudge, research, Citadel conversion or retreat of the hero."
+        "note": "Plans every 15 s and repairs under two thirds every 20 s. It acts by orders and commands, sees only near its own things, defends, converts, builds, trains and attacks in growing waves; it gathers more against towers it has seen, and its Hero keeps away from enemy towers. No choice between enemies, grudge, research, Citadel conversion or retreat of the hero."
       }
     },
     {
