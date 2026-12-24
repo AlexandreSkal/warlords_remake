@@ -1,7 +1,7 @@
 ---
 id: T239
 title: Daemon option A with bigger wings
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T239-daemon-bigger-wings
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at VA02 of the Daemon in the Hub and approve it or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,8 +30,8 @@ dele sao bem grande". Change nothing else.
       (WBC2 portrait: 1.8).
 - [x] Body, head, belt, cloth and whip are those of v001.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] `in-game.png`: missing, no image generator has quota.
-- [ ] Owner approves VA02.
+- [x] `in-game.png`: made in T241 as v003 (VA03).
+- [x] Owner approved VA02 (2026-12-24).
 
 ## Implementer report
 

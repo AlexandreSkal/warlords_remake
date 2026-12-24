@@ -85,8 +85,17 @@ test('the flow goes from three concepts to the animation, one press at a time', 
   assert.match(first, /^Archer \(wood-elves\): create three concepts/);
   assert.match(first, /content\/art\/wood-elves\/archer/);
 
-  for (const letter of 'abc') await add('concept/option-' + letter);
+  await add('concept/option-a');
+  await add('concept/option-c');
   let now = await flow();
+  assert.equal(now.action.type, 'launch', 'one option is still missing');
+  await approveVersion(content, { ...archer, stage: 'concept', slot: 'option-a', version: 'v001' });
+  now = await flow();
+  assert.equal(now.action.type, 'pick', 'the owner chose already');
+  assert.deepEqual(now.action.options.map(option => option.title), ['Option A', 'Option C']);
+
+  await add('concept/option-b');
+  now = await flow();
   assert.equal(now.action.type, 'pick');
   assert.deepEqual(now.action.options.map(option => option.title), ['Option A', 'Option B', 'Option C']);
   assert.equal(now.action.redo.stage, 'options');
