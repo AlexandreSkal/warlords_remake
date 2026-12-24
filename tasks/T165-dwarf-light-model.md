@@ -1,7 +1,7 @@
 ---
 id: T165
 title: Light game model of the new Dwarf Infantry (tier 1)
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T165-dwarf-light-model
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on:
 owner_action: Review model/light v001 in the Hub.
 ---
 

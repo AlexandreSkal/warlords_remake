@@ -20,7 +20,11 @@
 URTSCameraComponent::URTSCameraComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
-	PrimaryComponentTick.TickGroup = TG_PostUpdateWork; // after the pawn has moved
+	// After the pawn has moved, and before the engine takes the camera's place
+	// for this frame, which it does ahead of TG_PostUpdateWork. Any later and
+	// each wheel step showed one frame from where the pawn's own zoom puts the
+	// camera: a flash of sky (T163).
+	PrimaryComponentTick.TickGroup = TG_PostPhysics;
 	Presets = {
 		{TEXT("Low"), -32.f, 54.f},
 		{TEXT("Default"), -38.f, 54.f},
