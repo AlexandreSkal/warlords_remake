@@ -3343,8 +3343,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3454,6 +3454,11 @@
     },
     "tripo": {
       "done": "2026-12-24T00:32:57.479Z",
+      "by": "claude",
+      "concept": "v005"
+    },
+    "light": {
+      "done": "2026-12-24T00:42:31.841Z",
       "by": "claude",
       "concept": "v005"
     }
