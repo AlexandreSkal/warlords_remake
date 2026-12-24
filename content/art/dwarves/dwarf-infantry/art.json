@@ -347,8 +347,8 @@
       ]
     },
     "model/body": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -537,8 +537,8 @@
       ]
     },
     "model/axe": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -622,8 +622,8 @@
       ]
     },
     "model/helmet": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -707,8 +707,8 @@
       ]
     },
     "model/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",

@@ -7,8 +7,8 @@
   "unitId": "adsx",
   "slots": {
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -219,8 +219,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -259,8 +259,8 @@
       ]
     },
     "concept/satchel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -297,8 +297,8 @@
       ]
     },
     "concept/rope": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -335,8 +335,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -396,8 +396,8 @@
       ]
     },
     "views/satchel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -455,8 +455,8 @@
       ]
     },
     "views/rope": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -519,6 +519,21 @@
       "done": "2026-12-24T00:09:36.387Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T00:26:20.106Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "gear": {
+      "done": "2026-12-24T00:26:20.153Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-24T00:26:20.206Z",
+      "by": "claude",
+      "concept": "v002"
     }
   }
 }
