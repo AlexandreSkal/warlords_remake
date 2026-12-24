@@ -164,6 +164,21 @@ test('a building goes through the same flow with its own stages and orders (T229
   assert.equal((await flow()).action.type, 'end');
 });
 
+test('a mine of Common gets orders of its own (T231)', async t => {
+  const { call, pair, content, calls } = await setup(t);
+  await pair();
+  await createArt(content, { race: 'common', unit: 'gold-mine', name: 'Gold Mine', kind: 'building', unitId: 'brg0' });
+  await createArt(content, { race: 'common', unit: 'dragon-temple', name: 'Dragon Temple', kind: 'building', unitId: 'btdr' });
+  assert.equal((await call('/api/runs', { race: 'common', unit: 'gold-mine', stage: 'options' })).status, 201);
+  const mine = promptOf((await calls('launch')).at(-1));
+  assert.match(mine, /belongs to no race/);
+  assert.match(mine, /never built/);
+  assert.equal((await call('/api/runs', { race: 'common', unit: 'dragon-temple', stage: 'options' })).status, 201);
+  const temple = promptOf((await calls('launch')).at(-1));
+  assert.match(temple, /belongs to no race/);
+  assert.doesNotMatch(temple, /never built/);
+});
+
 test('one run per unit, a limit in total, and what each one says', async t => {
   const { call, pair, add, content, setState } = await setup(t, { HUB_MAX_RUNS: '2' });
   await pair();

@@ -6,6 +6,11 @@ const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/
 const belongs = (row, race) => row.races?.includes(race);
 const valid = row => row?.name && /^[a-z0-9-]+$/i.test(row.code ?? '');
 
+// The mines belong to no race and train nobody. They are found on the map and
+// converted, never built, so the prices in the data are not shown (T231).
+const mines = { G: 'gold', S: 'stone', M: 'metal', C: 'crystal' };
+const mineOf = row => mines[/^BR([GSMC])\d$/i.exec(row.code)?.[1].toUpperCase()];
+
 function item(row, designs) {
   const { code, name, icon, portrait, sheet, hits, combat, speed, damage } = row;
   const design = designs.find(d => [slug(name), slug(code)].includes(d.id));
@@ -32,17 +37,19 @@ export function catalog(trees, buildings, units, designs = {}) {
       if (race ? belongs(row, race) && !shared(row) : shared(row)) addUnit(row);
     }
     for (const row of rows) {
-      const key = row.upgrade_chain ? row.code.slice(0, -1) : row.code;
+      const mine = mineOf(row);
+      const key = row.upgrade_chain || mine ? row.code.slice(0, -1) : row.code;
       const entry = tiers.get(row.code);
       if (!groups.has(key)) {
         const base = item(row, local('buildings'));
-        groups.set(key, { ...base, tier: tier ?? entry?.tier ?? (/wall/i.test(row.name) ? 'W' : '?'),
-          levels: [], trains: [] });
+        groups.set(key, { ...base, tier: mine ? 'M' : tier ?? entry?.tier ?? (/wall/i.test(row.name) ? 'W' : '?'),
+          levels: [], trains: [],
+          ...(mine && !base.notes ? { notes: 'Gives ' + mine + '. Found on the map and converted, not built.' } : {}) });
       }
       const building = groups.get(key);
       const { cost_gold, cost_metal, cost_stone, cost_crystal } = row;
       building.levels.push({ code: row.code, level: (row.level ?? 0) + 1,
-        cost: { gold: cost_gold, metal: cost_metal, stone: cost_stone, crystal: cost_crystal } });
+        cost: mine ? {} : { gold: cost_gold, metal: cost_metal, stone: cost_stone, crystal: cost_crystal } });
       for (const recruit of row.produces ?? []) {
         const matches = units.filter(unit => valid(unit) && unit.name.toLowerCase() === recruit.toLowerCase());
         const candidates = race ? matches.filter(unit => belongs(unit, race)) : [];
@@ -72,7 +79,10 @@ export function catalog(trees, buildings, units, designs = {}) {
     return build({ id, name: race, race, rows, tiers, owner: designs.races?.find(d => d.id === id) });
   });
   const temples = buildings.filter(row => valid(row) && !row.races?.length && row.produces?.length).sort(byLevel);
-  const common = build({ id: 'common', name: 'Common', rows: temples, tier: 'C',
+  const order = Object.keys(mines);
+  const neutral = buildings.filter(row => valid(row) && mineOf(row))
+    .sort((a, b) => order.indexOf(a.code[2].toUpperCase()) - order.indexOf(b.code[2].toUpperCase()) || byLevel(a, b));
+  const common = build({ id: 'common', name: 'Common', rows: [...temples, ...neutral], tier: 'C',
     owner: designs.races?.find(d => d.id === 'common') });
   if (common.buildings.length || common.units.length) {
     common.icon ??= common.buildings[0]?.icon;

@@ -1,7 +1,7 @@
 ---
 id: T231
 title: The four mines in Common, with the art flow
-status: in-progress
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T231-common-mines
@@ -11,7 +11,7 @@ scope: [hub/**, art/pipeline/README.md, PROGRESS.md, tasks/T231-common-mines.md]
 validation: [unit, e2e]
 critics: []
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 ---
 
@@ -37,4 +37,13 @@ let the whole flow run for them.
 
 ## Acceptance checks
 
-- [ ] Tests failed before the change and pass after it.
+- [x] Tests failed before the change and pass after it.
+
+## Implementer report
+
+- `server/catalog.js` adds the mines to Common (tier `M`, three levels, no
+  price); `server/art-flow.js` adds `neutralNotes` for `common` and for mines.
+- Before: the catalog and prompt tests failed. After: 251 unit and 193 e2e tests
+  pass. Checked on the real data at phone size.
+- No run was started with a real Claude. No independent reviewer ran.
+- Still in no catalog: Shrine, Mausoleum, Spider Eggs, the golems, Wall of Ice.

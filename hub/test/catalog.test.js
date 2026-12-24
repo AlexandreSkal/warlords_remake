@@ -22,7 +22,10 @@ test('units every race shares move to a Common race with their temples', async (
     { name: 'Eyrie', code: 'BAE2', level: 0, races: ['Daemons'], produces: ['Dragon'] },
     { name: 'Celestial Temple', code: 'BTCE', level: 0, races: [], produces: ['Archon'] },
     { name: 'Infernal Temple', code: 'BTIN', level: 0, races: [], produces: ['Daemon', 'Quasit'] },
-    { name: 'Gold Mine', code: 'BRG0', level: 0, races: [] },
+    { name: 'Gold Mine', code: 'BRG2', level: 2, races: [], cost_gold: 100 },
+    { name: 'Gold Mine', code: 'BRG0', level: 0, races: [], cost_gold: 100 },
+    { name: 'Quarry', code: 'BRS0', level: 0, races: [] },
+    { name: 'Shrine', code: 'BMSH', level: 0, races: [] },
   ];
   const units = [
     { name: 'Archon', code: 'AAAR', races: all },
@@ -38,7 +41,12 @@ test('units every race shares move to a Common race with their temples', async (
   const common = byId.common;
   assert.equal(common.name, 'Common');
   assert.deepEqual(common.buildings.map(b => [b.name, b.tier, b.trains]),
-    [['Celestial Temple', 'C', ['aaar']], ['Infernal Temple', 'C', ['aade', 'avbx']]]);
+    [['Celestial Temple', 'C', ['aaar']], ['Infernal Temple', 'C', ['aade', 'avbx']], ['Gold Mine', 'M', []], ['Quarry', 'M', []]]);
+  // The mines are found on the map, so they have no price (T231).
+  const [gold, quarry] = common.buildings.slice(2);
+  assert.deepEqual([gold.id, gold.levels.map(level => level.level), gold.levels[0].cost], ['brg0', [1, 3], {}]);
+  assert.match(gold.notes, /^Gives gold\./);
+  assert.match(quarry.notes, /^Gives stone\./);
   assert.deepEqual(common.units.map(unit => [unit.name, unit.trainedAt]).sort(),
     [['Archon', ['btce']], ['Daemon', ['btin']], ['Dragon', []], ['Quasit', ['btin']]]);
 });

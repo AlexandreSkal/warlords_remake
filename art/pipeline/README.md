@@ -85,6 +85,12 @@ WBC2 building and the style of its race. Copy the scripts to the folder of the
 new building and change them there. Draw level 1 only; give the size of the
 building in metres, compared with the units of its race.
 
+Temples and mines (T231) are in the race `common`: neutral, without the style
+of a race, with one clear spot for the colour of the owner. A mine is never
+built, only converted, and a razed one comes back by itself: its stage 1 is the
+ruin, stage 2 half restored, and `animation/construction` is that return,
+without builders or crane. The four mines are one family.
+
 Owner's rules for buildings (2026-12-23): the wall detail of the chosen option
 stays in the concept, the views and every stage; never smooth it away.
 Unfinished walls end in their own material (brick courses, not mud). A
