@@ -10,5 +10,6 @@ log="$(mktemp)"
 "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" -nullrhi -unattended -nosplash -nosound \
   -ExecCmds="Automation RunTests ${1:-Warlords}; Quit" -stdout > "$log" 2>&1 || true
 grep -E "LogAutomationController: .*(Error|Expected|Result=)|No automation tests" "$log" | cut -c1-220 || true
-grep -q "Result={Success}" "$log" && ! grep -qE "Result=\{(Fail|Error)" "$log" || { echo "FAILED; log: $log"; exit 1; }
+grep -qE "TEST COMPLETE. EXIT CODE" "$log" || echo "the engine stopped before the tests were over"
+grep -q "Result={Success}" "$log" && grep -q "TEST COMPLETE. EXIT CODE: 0" "$log" && ! grep -qE "Result=\{(Fail|Error)" "$log" || { echo "FAILED; log: $log"; exit 1; }
 echo "tests passed"

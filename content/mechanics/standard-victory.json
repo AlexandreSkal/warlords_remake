@@ -1,0 +1,29 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "standard-victory",
+  "name": "Standard victory",
+  "status": "implemented",
+  "summary": "A side loses the moment it owns nothing significant: no living unit and none of these buildings finished. Its units vanish, its buildings and mines turn neutral, and the match ends when one side is left.",
+  "parameters": [],
+  "tables": [
+    {
+      "id": "significant-buildings",
+      "name": "Buildings that keep a side in the match",
+      "columns": [
+        "Building",
+        "Race"
+      ],
+      "rows": [
+        ["citadel", "dwarves"],
+        ["armory", "dwarves"],
+        ["foundry", "dwarves"],
+        ["college", "dwarves"],
+        ["eyrie", "dwarves"],
+        ["tower", "dwarves"],
+        ["mortar", "dwarves"]
+      ]
+    }
+  ],
+  "notes": "Source: mechanics-map match/standard-victory (WBC2 also counts temples, which we do not have yet). Brewery, Trading Post, Workshop, mines and walls do not count. Our guesses: a site that is not finished does not count, because nobody may be left to finish it, and a builder working inside a site does count."
+}
