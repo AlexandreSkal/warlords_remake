@@ -1,0 +1,30 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "daemons",
+  "name": "Daemons",
+  "summary": "Huge red beasts that rule the air. Bare hide, dark claws, bat wings and one heavy piece of old gold; almost no clothes and no armour. Realistic animals, never cartoon devils.",
+  "basis": "Taken from the approved Daemon (concept/character v001, VA05), the only unit so far. WBC2 gives the design of each unit and its details; the body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
+  "body": [
+    { "name": "Height", "value": "2.60 m for the Daemon; a human is 1.70 m" },
+    { "name": "Proportions", "value": "About 8 heads tall, small head, hardly any neck" },
+    { "name": "Shoulders", "value": "Very broad, narrower waist" },
+    { "name": "Build", "value": "Thick arms and thighs; lower legs widen to big clawed feet" },
+    { "name": "Face", "value": "Bald, no ears, no horns; short broad reptile muzzle, dark deep eyes, big pale teeth" },
+    { "name": "Wings", "value": "Bat wings, together 2 times as wide as he is tall; one big claw at each top joint" }
+  ],
+  "palette": [
+    { "name": "Team colour", "hex": "#2F5FA8", "use": "Painted on both sides of the wings and the short cloth; nothing else is blue" },
+    { "name": "Red hide", "hex": "#AF4A37", "use": "Bare skin and the rest of the wing skin" },
+    { "name": "Olive-black bone", "hex": "#5A5040", "use": "Wing bones, claws, spurs" },
+    { "name": "Old gold", "hex": "#A27C41", "use": "Belt and the big face mask" },
+    { "name": "Dark leather", "hex": "#4A2E24", "use": "Whip and straps" }
+  ],
+  "rules": [
+    { "name": "Materials", "text": "Thick skin of a real animal, horn, old gold, worn leather and one coarse cloth. A few old scars." },
+    { "name": "Clothes", "text": "As little as possible: a belt and a short frayed cloth round the hips." },
+    { "name": "Movement", "text": "The Daemon never stands in the game: he flies and whips from the air. The standing pose is only for the model." },
+    { "name": "Shapes", "text": "The wings are the silhouette from the game camera (38 degrees); blue is seen on them from above and behind." },
+    { "name": "Avoid", "text": "Cartoon looks, horns and tails, flames, glowing eyes, runes, gore, crackled or veined skin." }
+  ]
+}

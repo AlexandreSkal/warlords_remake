@@ -47,6 +47,26 @@ ASSETS = {
     "dead_tree_trunk_02": ("model", "2k"),
     "tree_stump_01": ("model", "2k"),
     "rock_moss_set_01": ("model", "2k"),
+    # War for Westeros map (T269)
+    "rock_moss_set_02": ("model", "2k"),
+    "rock_face_01": ("model", "2k"),
+    "rock_face_02": ("model", "2k"),
+    "rock_07": ("model", "1k"),
+    "rock_09": ("model", "1k"),
+    "namaqualand_boulder_04": ("model", "1k"),
+    "namaqualand_boulder_05": ("model", "1k"),
+    "namaqualand_cliff_01": ("model", "2k"),
+    "namaqualand_cliff_02": ("model", "2k"),
+    "fern_02": ("model", "1k"),
+    "island_tree_02": ("model", "1k"),
+    "othonna_cerarioides": ("model", "1k"),
+    "searsia_burchellii": ("model", "1k"),
+    "searsia_lucida": ("model", "1k"),
+    "wild_rooibos_bush": ("model", "1k"),
+    "quiver_tree_01": ("model", "1k"),
+    "quiver_tree_02": ("model", "1k"),
+    "aerial_rocks_02": ("texture", "2k"),
+    "sandy_gravel_02": ("texture", "2k"),
 }
 # texture maps: Unreal wants DirectX normals; ARM packs AO, roughness, metal
 TEXTURE_MAPS = {"diff": ("Diffuse", "diffuse"), "nor_dx": ("nor_dx",), "arm": ("arm",)}

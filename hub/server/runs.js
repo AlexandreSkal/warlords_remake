@@ -197,6 +197,11 @@ export function createRuns({ content, directory, project, voices, limit = Number
         }
         return true;
       }
+      if (voicePath && method === 'GET') {
+        const art = await readArt(content, { race: voicePath[1], unit: voicePath[2] });
+        json(response, art ? 200 : 404, art ? await voices.textsOf(art) : { error: 'No art for this unit.' });
+        return true;
+      }
       const paired = await devices.isPaired(request);
       if (pathname === '/api/runs' && method === 'GET') {
         // What the owner and Claude wrote is for paired devices only.

@@ -11,6 +11,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -105,6 +106,7 @@ void AWarScreen::BeginPlay()
 		}
 	});
 	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
+	GetWorld()->GetSubsystem<UWarVoices>()->Listen(*Mine);
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
 	{
 		Drawings = FWarScreenArt::Load(Pictures);

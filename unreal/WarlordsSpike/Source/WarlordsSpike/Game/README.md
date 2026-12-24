@@ -31,6 +31,13 @@ The rules of a match. The server decides; clients see what is replicated.
   keys and buttons into orders, `SWarScreen` draws. Look at it with
   `unreal/scripts/check_hud.sh <folder>`: true clicks and keys, and pictures.
 
+- `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
+  listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of
+  the match, with dice of its own. Values: `content/mechanics/unit-voice.json`.
+  `warlords.VoiceVolume 0` in the console silences them. Bring new voices in with
+  `ue/import_voices.py`; `unreal/scripts/check_voices.sh <folder>` records a
+  match and looks for each line in the sound.
+
 Commands (`FWarCommand`): Subject is the building unless said otherwise.
 
 | Verb | Fields | Does |

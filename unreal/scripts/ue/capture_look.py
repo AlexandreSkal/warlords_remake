@@ -27,6 +27,7 @@ def command(text):
 def aim(right, up, width, turn):
     r = rig()
     pawn = r.get_owner()
+    command("War.Hud move 960 500")  # in a match a pointer at the edge scrolls the view
     a = math.radians(135)
     at = pawn.get_actor_location()
     pawn.set_actor_location(unreal.Vector(100 * (up * math.cos(a) - right * math.sin(a)),

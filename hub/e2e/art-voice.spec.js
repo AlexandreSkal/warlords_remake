@@ -19,6 +19,24 @@ test('the owner makes the voice of a unit, hears it beside the original and appr
   await expect(card.getByLabel('Select 1, Warlords')).toHaveAttribute('src', /voice\/lines\/v001\/select-1\.wav$/);
   await expect(card.getByLabel('Select 1, WBC2 original')).toHaveAttribute('src', /select-1-original\.wav$/);
   await expect(card.getByRole('button', { name: 'Play all' })).toBeVisible();
+
+  // What the original says, by mouse, by keyboard and by touch (T286).
+  const says = card.getByRole('button', { name: 'What Select 1 says' });
+  const text = card.getByRole('tooltip', { includeHidden: true });
+  await expect(text).toHaveCount(1); // the other line is not written down
+  await expect(text).toHaveText('Yes, commander?');
+  await expect(text).toBeHidden();
+  await says.hover();
+  await expect(text).toBeVisible();
+  await tab.mouse.move(0, 0);
+  await expect(text).toBeHidden();
+  await says.focus();
+  await expect(text).toBeVisible();
+  await tab.keyboard.press('Escape');
+  await expect(text).toBeHidden();
+  await says.click();
+  await tab.mouse.move(0, 0);
+  await expect(text).toBeVisible();
   await card.getByRole('button', { name: 'Approve v001' }).click();
   await expect(flow.getByRole('listitem').filter({ hasText: 'Voice' })).toHaveClass(/flow-done/);
 });

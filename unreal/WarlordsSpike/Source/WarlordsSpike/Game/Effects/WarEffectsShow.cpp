@@ -83,10 +83,8 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 	}
 	const FEffectScene Scene{World, Match, Effects, Args.Num() > 2 ? FVector(FCString::Atof(*Args[1]), FCString::Atof(*Args[2]), 0.f) : FVector::ZeroVector};
 	const FName Infantry(TEXT("dwarf-infantry"));
-	Match->AddSide(1)->Colour = FLinearColor(0.05f, 0.15f, 0.8f);
-	AWarSide* Red = Match->AddSide(2);
-	Red->Colour = FLinearColor(0.7f, 0.04f, 0.03f);
-	Red->Cloth = FLinearColor(0.160f, 0.040f, 0.034f); // as in WarGameMode.cpp
+	Match->AddSide(1);
+	Match->AddSide(2);
 	static FWarMissileKind Fire, Stone;
 	Fire.Id = TEXT("fire");
 	Fire.Speed = 1300.f;
