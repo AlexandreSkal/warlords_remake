@@ -319,7 +319,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "From edge to edge; melee reaches 80 cm. Siegecraft still gives the Ballista 4 cells, 15 in all, more than the Tower."
+        "note": "From edge to edge; melee reaches 80 cm. Against a building it counts from the wall for both sides (T277). Siegecraft gives the Ballista 4 cells as in WBC2, 15 in all, more than the Tower; the owner keeps it (2026-12-24)."
       }
     },
     {

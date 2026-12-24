@@ -97,7 +97,9 @@ day/night, grid, elevation.
   `scripts/ue/import_building.py` (T199). Tests: `unreal/scripts/build_and_test.sh`.
   The match itself (rules, economy, buildings, combat, screen) is C++ in
   `Source/WarlordsSpike/Game/`; read its `README.md` first (T252). Values come
-  from `content/`.
+  from `content/`. Balance is tried in test battles on `L_Arena`
+  (`content/mechanics/test-battles.json`, `unreal/scripts/play_arena.sh`,
+  `measure_battles.sh`; T277).
 - `content/mechanics-map/`: every WBC2 mechanic and attribute by segment, our decision and its
   state in Unreal, shown in the Hub at `/game/mechanics` (T250). Update the
   `unreal` state with the code; only the owner closes an `open` card.

@@ -41,6 +41,8 @@ public:
 	/** Mana of a unit that casts; 0 for others. */
 	float Mana(const UWarBody& Body) const;
 	void SetStance(UWarBody& Body, EWarStance Stance);
+	/** After researches were taken from a side; new ones it notices by itself. */
+	void ForgetLearned() { Learned.Reset(); }
 
 	/** How far a body sees around it, in cm. */
 	static float SightOf(const UWarBody& Body);

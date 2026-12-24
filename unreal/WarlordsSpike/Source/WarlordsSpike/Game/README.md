@@ -19,6 +19,9 @@ The rules of a match. The server decides; clients see what is replicated.
   `Saved/SaveGames/WarlordsHeroes.sav`. `?Hero=none` in the address of the map
   plays with a new hero and saves nothing: every check script must use it. In the
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
+- `Arena/`: test battles for balance (T277). `UWarArena` sets up and referees the
+  battles of `content/mechanics/test-battles.json`; `AWarArenaMode` is the game mode
+  of `L_Arena`, with its panel. No match uses it.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns

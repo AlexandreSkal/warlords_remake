@@ -1,0 +1,70 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "test-battles",
+  "name": "Test battles",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Battles of the arena (L_Arena), to see and to measure how units and towers do against each other. No match uses them. Add a row to each table for a new one.",
+  "parameters": [],
+  "tables": [
+    {
+      "id": "battles",
+      "name": "The battles",
+      "columns": ["Battle", "Name", "Ends after seconds"],
+      "rows": [
+        ["ballista-tower", "Ballistas against a Tower", 120],
+        ["ballista-tower-siegecraft", "The same with Siegecraft", 300],
+        ["catapult-tower", "Catapults against a Tower", 120],
+        ["ram-tower", "Rams against a Tower", 120],
+        ["crossbow-tower", "Crossbows against a Tower", 120],
+        ["infantry-tower", "Infantry against a Tower", 120],
+        ["ballista-crossbow", "Ballistas against Crossbows", 120],
+        ["infantry-ballista", "Infantry against Ballistas", 120],
+        ["infantry-crossbow", "Infantry against Crossbows", 120],
+        ["siege", "An army against a defended place", 240]
+      ]
+    },
+    {
+      "id": "lines",
+      "name": "Who takes part",
+      "columns": ["Battle", "Side", "Unit or building", "How many", "Metres from the middle", "Goes to the enemy (1 yes)"],
+      "rows": [
+        ["ballista-tower", 1, "ballista", 3, 25, 1],
+        ["ballista-tower", 2, "tower", 1, 10, 0],
+        ["ballista-tower-siegecraft", 1, "ballista", 3, 25, 1],
+        ["ballista-tower-siegecraft", 2, "tower", 1, 10, 0],
+        ["catapult-tower", 1, "catapult", 3, 25, 1],
+        ["catapult-tower", 2, "tower", 1, 10, 0],
+        ["ram-tower", 1, "battering-ram", 3, 25, 1],
+        ["ram-tower", 2, "tower", 1, 10, 0],
+        ["crossbow-tower", 1, "dwarf-crossbow", 5, 25, 1],
+        ["crossbow-tower", 2, "tower", 1, 10, 0],
+        ["infantry-tower", 1, "dwarf-infantry", 6, 25, 1],
+        ["infantry-tower", 2, "tower", 1, 10, 0],
+        ["ballista-crossbow", 1, "ballista", 3, 20, 1],
+        ["ballista-crossbow", 2, "dwarf-crossbow", 5, 20, 1],
+        ["infantry-ballista", 1, "dwarf-infantry", 6, 20, 1],
+        ["infantry-ballista", 2, "ballista", 3, 20, 0],
+        ["infantry-crossbow", 1, "dwarf-infantry", 8, 20, 1],
+        ["infantry-crossbow", 2, "dwarf-crossbow", 7, 20, 1],
+        ["siege", 1, "dwarf-infantry", 10, 24, 1],
+        ["siege", 1, "dwarf-crossbow", 6, 28, 1],
+        ["siege", 1, "ballista", 3, 33, 1],
+        ["siege", 1, "catapult", 2, 38, 1],
+        ["siege", 2, "dwarf-infantry", 4, 8, 0],
+        ["siege", 2, "dwarf-crossbow", 5, 13, 0],
+        ["siege", 2, "tower", 2, 18, 0]
+      ]
+    },
+    {
+      "id": "known",
+      "name": "Researches a side knows",
+      "columns": ["Battle", "Side", "Research"],
+      "rows": [
+        ["ballista-tower-siegecraft", 1, "siegecraft"]
+      ]
+    }
+  ],
+  "notes": "Owner, 2026-12-24 (T277). The two sides cost about the same, counting all resources alike, but for the last battle, where the attacker has more. Side 1 stands on the left."
+}

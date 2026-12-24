@@ -3,6 +3,7 @@ SourceArt/Match (terrain/make_match_map.py) with the parts of
 build_terrain_look.py. Runs inside the editor and starts from scratch:
   B=scripts/ue/build_match_map.py
   scripts/headless.sh $B "$B --scene" "$B --nav-build" "$B --save"
+With --arena in each step: L_Arena from SourceArt/Arena (terrain/make_arena_map.py, T277).
 """
 import json
 import os
@@ -13,8 +14,9 @@ import unreal
 sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
 import build_terrain_look as look  # noqa: E402
 
-look.LEVEL = "/Game/Warlords/Maps/L_Match"
-look.DATA = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Match")
+ARENA = "--arena" in sys.argv
+look.LEVEL = "/Game/Warlords/Maps/" + ("L_Arena" if ARENA else "L_Match")
+look.DATA = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt/Arena" if ARENA else "SourceArt/Match")
 data = json.load(open(os.path.join(look.DATA, "scatter.json")))
 
 
@@ -33,9 +35,9 @@ def scene():
         spot = look.spawn(game_class("WarMineSpot"), (x, y, look.ground(x, y)), label=f"Mine {kind.lower()} {level}")
         spot.set_editor_property("kind", getattr(unreal.WarResource, kind))
         spot.set_editor_property("level", level)
-    x, y = look.on_screen(*data["starts"][0])
+    x, y = look.on_screen(*(data["starts"] or [(0, 0)])[0])
     look.spawn(unreal.PlayerStart, (x, y, look.ground(x, y) + 120), label="PlayerStart")
-    look.editor_world().get_world_settings().set_editor_property("default_game_mode", game_class("WarGameMode"))
+    look.editor_world().get_world_settings().set_editor_property("default_game_mode", game_class("WarArenaMode" if ARENA else "WarGameMode"))
     half = (data["vertices"] - 1) * data["step_cm"] / 2
     look.spawn(unreal.NavMeshBoundsVolume, label="NavBounds").set_actor_scale3d(unreal.Vector(half / 100, half / 100, 20))
 

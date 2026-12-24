@@ -761,3 +761,22 @@ took 14.7 ms (2026-12-24, one run with a nearly free processor).
 Anything new that moves a unit without its controller (a spell that throws,
 a lift) wakes it only if it changes the place, the speed or the movement
 mode; setting only an acceleration on a sleeping unit does too.
+
+## Test battles (T277, 2026-12-24)
+
+`/Game/Warlords/Maps/L_Arena`: flat open ground, to see and measure how units and
+towers do against each other. The battles are rows of
+`content/mechanics/test-battles.json` (who, how many, how far from the middle, which
+researches); add a row for a new one and start again, no build needed.
+
+- `scripts/play_arena.sh`: in a window. The panel on the right picks a battle and
+  starts it for both sides or only for the enemy, while you lead yours. Select
+  somebody to see his range (orange) and sight (blue). `--check <dir>`: true
+  clicks and pictures without a window.
+- `scripts/measure_battles.sh [fights, 20] [battle]`: fights them without a window
+  and prints who wins, how long it takes and what is left. All ten battles twenty
+  times: about 2 minutes.
+- In the console: `warlords.Arena <battle>`, `warlords.Arena fight`, `warlords.Arena say`.
+- Build the map: `python3 scripts/terrain/make_arena_map.py WarlordsSpike/SourceArt/Arena`,
+  then `B=scripts/ue/build_match_map.py; scripts/headless.sh "$B --arena"
+  "$B --arena --scene" "$B --arena --nav-build" "$B --arena --save"`: about 70 s.

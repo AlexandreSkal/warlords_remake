@@ -506,7 +506,8 @@ bool UWarCombat::Spies(const UWarBody& Body, const FWarFighter& Mine, const UWar
 bool UWarCombat::InReach(const UWarBody& Body, const UWarBody& Target) const
 {
 	const FWarFighter Mine = Fighter(Body), Theirs = Fighter(Target);
-	const float Apart = Target.DistanceTo(Body.Place()) - (Mine.bBuilding ? 0.f : Body.Radius());
+	// From edge to edge, or who shoots at a building would reach farther than it.
+	const float Apart = Mine.bBuilding ? Target.DistanceTo(Body.EdgeFrom(Target.Place())) : Target.DistanceTo(Body.Place()) - Body.Radius();
 	return WarRules::CanStrike(Mine, Theirs) && Apart <= WarRules::Reach(Mine, Theirs) && Apart >= WarRules::LeastReach(Mine) && Spies(Body, Mine, Target);
 }
 
@@ -707,8 +708,10 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	}
 	if (Shot.Kind->bPierces)
 	{
+		// Reach counts between the edges, so it flies at least to the middle of what it was meant for.
+		const float Far = FMath::Max((Shot.By.Range + 1) * WarRules::RangeCell() + Body.Radius(), float(FVector::Dist2D(Shot.From, Shot.To)));
 		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
-		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * (Shot.By.Range + 1) * WarRules::RangeCell();
+		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * Far;
 	}
 	GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Shot));
 }

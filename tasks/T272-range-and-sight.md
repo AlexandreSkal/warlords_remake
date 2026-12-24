@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: play (../warlords-play) and say whether the ranges feel right, and whether Siegecraft may let a Ballista outrange the Tower
+owner_action: play (../warlords-play) and say whether the ranges feel right
 ---
 
 ## Goal
@@ -49,8 +49,12 @@ Reach, edge to edge: Crossbow 15.4 m (was 22), Tower 18.2 (26), Ballista 16.8
 `UWarCombat::Sees(Side, Target)` keeps its answer for a quarter of a second and
 is asked only when the shooter does not see the target himself.
 
-Open: Siegecraft gives the Ballista 4 cells, 15 in all (22.4 m), so it
-outranges the Tower again.
+Siegecraft gives the Ballista 4 cells, 15 in all (22.4 m), so it outranges the
+Tower again. The owner keeps it (2026-12-24), as it is so in WBC2 (`Help.cfg`:
+"+4 Range for siege weapons").
+
+Correction (T277): the 18.2 m of the Tower were counted from its centre, so
+with this task alone the Ballista still outranged it. T277 counts from the wall.
 
 The computer player (T257) now takes sight and the reach of a tower from the
 same functions; its own `mine-sight` is gone.

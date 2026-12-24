@@ -310,6 +310,29 @@ keyup LeftShift
 shot {OUT}/trail-4-released.png
 10
 """
+if os.environ.get("HUD_ARENA"):  # the test battles, instead (T277)
+    STEPS = f"""
+move 800 500
+60
+shot {OUT}/arena-1-start.png
+10
+arena siege
+20
+press 60 60
+move 700 500
+move 1500 860
+3
+release 1500 860
+15
+shot {OUT}/arena-2-siege.png
+10
+arena say
+arena fight
+240
+shot {OUT}/arena-3-fight.png
+10
+arena say
+"""
 s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 
@@ -343,6 +366,9 @@ def tick(_):
     if step.startswith("key "):  # a key, or one that is held for another
         keys = step[4:].split("+")
         s["steps"][:0] = [f"keydown {k}" for k in keys] + ["2"] + [f"keyup {k}" for k in reversed(keys)] + ["3"]
+        return
+    if step.startswith("arena "):
+        unreal.SystemLibrary.execute_console_command(world(), "warlords.Arena " + step[6:])
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])

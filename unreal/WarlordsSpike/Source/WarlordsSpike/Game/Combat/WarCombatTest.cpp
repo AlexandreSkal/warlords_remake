@@ -351,6 +351,31 @@ bool FWarCombatTowerTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatEdgeTest, "Combat.FullReach")
+bool FWarCombatEdgeTest::RunTest(const FString&)
+{
+	// From as far as each can shoot, edge to edge.
+	{
+		FCombatWorld Test;
+		UWarBuilding* Tower = Test.Building(TEXT("tower"), 2, 0.f, 0.f);
+		const float Side = 6000.f - Tower->DistanceTo(FVector(6000.f, 0.f, 0.f)); // its middle to its edge
+		UWarUnit* Foe = Test.Dummy(TEXT("ballista"), 1, 0.f, -6000.f);
+		Foe->GetOwner()->SetActorLocation(FVector(Side + 1700.f + Foe->Radius(), 0.f, Foe->Place().Z));
+		TestTrue(TEXT("a Tower counts from its wall: it strikes at 17 m"), Test.Until([&] { return Foe->Hits < Foe->MaxHits; }, 30.f) > 0.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarBuilding* Tower = Test.Building(TEXT("tower"), 2, 0.f, 0.f);
+		Tower->Hits = Tower->MaxHits = 100000.f;
+		UWarUnit* Ballista = Test.Unit(TEXT("ballista"), 1, 3500.f, 0.f);
+		Ballista->Hits = Ballista->MaxHits = 100000.f;
+		Test.Order(*Ballista, EWarOrder::Attack, Tower);
+		TestTrue(TEXT("the bolt of a Ballista gets to a Tower"), Test.Until([&] { return Tower->Hits < Tower->MaxHits; }, 60.f) > 0.f);
+		TestTrue(TEXT("and it stands within the Tower's reach"), Test.Until([&] { return Ballista->Hits < Ballista->MaxHits; }, 60.f) >= 0.f);
+	}
+	return true;
+}
+
 WAR_TEST(FWarCombatSightTest, "Combat.Sight")
 bool FWarCombatSightTest::RunTest(const FString&)
 {

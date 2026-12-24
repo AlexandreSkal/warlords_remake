@@ -45,10 +45,10 @@ The owner took all of it on 2026-12-24; done in T272.
 2. Ballista 14 to 11, just under the Tower. Catapult and Mortar keep outranging it.
 3. Nobody shoots at what his side does not see, even before the fog is drawn.
 4. Damage of the Tower stays: a costly early attack is a principle of the game (owner, 2026-12-24).
+5. Siegecraft keeps its 4 cells as in WBC2: a Ballista with it has 15 and outranges the Tower. That is what the research is for (owner, 2026-12-24).
 
 ## Open questions for Warlords
 
-- Siegecraft gives Ballista and Catapult 4 cells. A Ballista with it has 15 and outranges the Tower again. Keep it so?
 - How wide Age of Empires IV shows the map was not found, so screens were not compared with it.
 
 ## Sources
