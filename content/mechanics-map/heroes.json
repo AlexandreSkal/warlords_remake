@@ -310,7 +310,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "T273: the player's hero is saved after each match and stands in the next; 50 levels, shown on the end screen and on his panel. The computer's hero stays at level 1."
+        "note": "T273: the player's hero is saved after each match and stands in the next; 50 levels, shown on the end screen and on his panel. The computer's hero is made anew for each match, within 2 levels of the player's and at least level 3 (T275, mechanics/computer-hero)."
       }
     },
     {

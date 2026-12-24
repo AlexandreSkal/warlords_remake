@@ -119,10 +119,9 @@ export const inGameFile = version => version.files.filter(file => /^in-game\b/.t
 // Slots that show the whole unit, so they need that picture.
 export const hasInGame = key => /^(concept\/(character|option-[a-z0-9]+)|model\/assembled(-t\d+)?)$/.test(key);
 
-// Our line first, then the WBC2 one it is compared with (`wbc2-*`, T267).
-const isOriginal = file => file.name.startsWith('wbc2-');
-const voiceFiles = version => version.files.filter(file => file.kind === 'audio')
-  .sort((a, b) => isOriginal(a) - isOriginal(b));
+// Each line of a voice, with the WBC2 one it comes from: ready.wav, ready-original.wav (T267).
+const originalOf = (version, file) => version.files.find(other => other.name === file.name.replace(/(\.[^.]+)$/, '-original$1'));
+const voiceFiles = version => version.files.filter(file => file.kind === 'audio' && !/-original\.[^.]+$/.test(file.name));
 
 // The file a card shows first: an image, except in animation slots, where the
 // video leads and contact sheets become links (T136).
@@ -205,19 +204,36 @@ function mainMedia(art, key, version, label) {
     return el('div', { class: 'art-media' }, video,
       el('div', { class: 'actions' }, frameButtons(video, version.tool?.fps ?? 24)), viewer);
   }
-  if (file.kind === 'audio') {
-    const lines = voiceFiles(version);
-    const several = lines.filter(entry => !isOriginal(entry)).length > 1; // a voice to try
-    return el('div', { class: 'art-media art-voice' }, lines.map(entry => {
-      const name = isOriginal(entry) ? 'WBC2 original' : several ? entry.name.replace(/\.[^.]+$/, '').replaceAll('-', ' ') : 'Warlords';
-      return el('figure', {}, el('figcaption', {}, name),
-        el('audio', { src: mediaUrl(art, key, version.id, entry.name), controls: '', preload: 'none', 'aria-label': label + ' ' + name }));
-    }));
-  }
+  if (file.kind === 'audio') return voiceMedia(art, key, version);
   if (file.kind === 'model') {
     return el('div', { class: 'art-media' }, viewer, el('p', {}, link('Download ' + file.name, url)));
   }
   return el('div', { class: 'art-media' }, el('p', {}, link('Download ' + file.name, url)));
+}
+
+// Every line of a voice, ours and the original, and one button that plays ours in a row.
+function voiceMedia(art, key, version) {
+  const player = (file, label) => el('audio', { src: mediaUrl(art, key, version.id, file.name), controls: '', preload: 'none', 'aria-label': label });
+  const lines = voiceFiles(version).map(file => {
+    const name = file.name.replace(/\.[^.]+$/, '').replaceAll('-', ' ').replace(/^./, letter => letter.toUpperCase());
+    const original = originalOf(version, file);
+    const ours = player(file, name + ', Warlords');
+    return { ours, node: el('div', { class: 'art-voice-line' }, el('h4', {}, name),
+      el('figure', {}, el('figcaption', {}, 'Warlords'), ours),
+      original ? el('figure', {}, el('figcaption', {}, 'WBC2 original'), player(original, name + ', WBC2 original')) : null) };
+  });
+  const box = el('div', { class: 'art-media art-voice' }, lines.map(line => line.node));
+  // One sound at a time.
+  box.addEventListener('play', event => box.querySelectorAll('audio').forEach(audio => { if (audio !== event.target) audio.pause(); }), true);
+  let row = -1; // the line `Play all` is at
+  const next = () => {
+    row += 1;
+    if (row < lines.length) void lines[row].ours.play().catch(() => { row = -1; });
+    else row = -1;
+  };
+  lines.forEach((line, index) => line.ours.addEventListener('ended', () => { if (row === index) next(); }));
+  if (lines.length > 1) box.prepend(button('Play all', () => { row = -1; next(); }, { class: 'quiet' }));
+  return box;
 }
 
 // The server moves deleted files to its trash.

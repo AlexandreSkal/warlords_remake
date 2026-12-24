@@ -18,8 +18,10 @@ struct WARLORDSSPIKE_API FWarHero
 	UPROPERTY() int32 Points = 0;
 	UPROPERTY() FName Profession;
 	UPROPERTY() FName Class;
-	/** Points of each EWarAttribute he bought. */
+	/** Points of each EWarAttribute he bought; the hero of the computer may have some below 0. */
 	UPROPERTY() int32 Bought[4] = {};
+	/** Points of each EWarSkill on top of what his attributes give. */
+	UPROPERTY() int32 Extra[10] = {};
 
 	/** Experience at which the level after his begins; 0 at the last. */
 	int32 Next() const;

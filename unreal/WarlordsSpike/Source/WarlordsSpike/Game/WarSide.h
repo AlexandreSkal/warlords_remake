@@ -20,10 +20,14 @@ public:
 	UPROPERTY(Replicated) int32 Number = 0;
 	UPROPERTY(Replicated) FName Race = TEXT("dwarves");
 	UPROPERTY(Replicated) FLinearColor Colour = FLinearColor(0.05f, 0.15f, 0.8f);
+	/** What its units wear: the same hue, washed, so that an army fits the ground it stands on. */
+	UPROPERTY(Replicated) FLinearColor Cloth = FLinearColor(0.056f, 0.079f, 0.108f);
 	UPROPERTY(Replicated) bool bComputer = false;
 	UPROPERTY(Replicated) bool bLost = false;
 
 	UPROPERTY(Replicated) FWarCost Stock;
+	/** Since the match began: what it received, and what found no room. Server only, for the record of the match. */
+	FWarCost Earned, Wasted;
 	/** The most it can store of each resource. */
 	UPROPERTY(Replicated) int32 StockLimit = 1000;
 	/** Researches finished, by id. */

@@ -22,6 +22,8 @@ The rules of a match. The server decides; clients see what is replicated.
 - `Arena/`: test battles for balance (T277). `UWarArena` sets up and referees the
   battles of `content/mechanics/test-battles.json`; `AWarArenaMode` is the game mode
   of `L_Arena`, with its panel. No match uses it.
+- `Computer/WarComputerHero` makes the hero of a computer side for each match, by
+  the level of the best hero of the players.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
@@ -64,6 +66,12 @@ answers who fights whom, fear, mana and expected damage; `WarRules` has the
 numbers without a world; `UWarMissiles` flies the shots; `UWarExperience` gives
 units points and levels (`UWarUnit::MoreCombat` and so on, on top of the sheet). `warlords.Battle 30`
 in the console puts two armies on the map.
+
+`Record/`: `UWarRecorder` writes down each match (T279) and only listens. A match
+in the window is always kept, in `~/Projects/warlords-media/matches/`; a run with
+`-unattended` only with `-WarRecord=<folder>`. F8 marks a moment, with a picture.
+Computers against each other: `unreal/scripts/play_matches.sh 10 <name>`. Tell a new
+mechanic's news through a delegate of `UWarMatch`, then note it there.
 
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.

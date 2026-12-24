@@ -19,6 +19,15 @@ void URTSUnitClips::BeginPlay()
 	}
 }
 
+void URTSUnitClips::SetCloth(const FLinearColor& Colour)
+{
+	Cloth = Colour;
+	if (URTSUnitRenderer* Renderer = GetWorld() ? GetWorld()->GetSubsystem<URTSUnitRenderer>() : nullptr)
+	{
+		Renderer->Dye(*this);
+	}
+}
+
 void URTSUnitClips::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (URTSUnitRenderer* Renderer = GetWorld()->GetSubsystem<URTSUnitRenderer>())

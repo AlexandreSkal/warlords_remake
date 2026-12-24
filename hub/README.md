@@ -101,7 +101,13 @@ a button that goes on approves what is waiting in the stage before it. The
 Unreal steps are not in the flow.
 
 Each press opens a Claude chat through Orca, which must be open on the PC. The
-same chat is in Orca on the phone. One run per unit, three in total.
+same chat is in Orca on the phone. One run per unit, ten in total (owner,
+2026-12-24). Ten chats that draw or write are fine; several that render in
+Blender or Unreal at once fill the 32 GB of this PC.
+
+"Make the voice" (T267) stands beside the stages: the Hub makes the WBC2 lines of the unit
+itself in a few seconds, without a chat, and one approval covers all of them. See
+`art/pipeline/voice/README.md`.
 
 On the owner's PC the service sets `HUB_PAIRING=off` (owner, 2026-12-23): any
 device on the home network may press the buttons, with no code. Whoever can open
@@ -116,12 +122,28 @@ browser and the address used.
 | Variable | Default | Use |
 |---|---|---|
 | `HUB_PAIRING` | on | `off`: the home network needs no code |
-| `HUB_MAX_RUNS` | 3 | Runs open at the same time |
+| `HUB_VOICE_PYTHON` | `~/.local/opt/warlords/voice/.venv/bin/python` | Python of the voice step |
+| `HUB_MAX_RUNS` | 10 | Runs open at the same time |
 | `HUB_STATE_DIR` | `state/` | Paired devices and list of runs |
 | `ORCA_BIN` | `~/.orca/cli/bin/orca` | Orca command |
 
 Code: `server/art-flow.js` (stages and prompts), `server/runs.js`,
 `server/devices.js`. Tests use `e2e/fake-orca.cjs` and never start Claude.
+
+## Matches
+
+`/production/matches` reads what the game wrote down of each match (T279), from
+`warlords-media/matches` (`HUB_MATCHES_DIR`): results, charts, units, and findings
+by the fixed rules of `public/match-analysis.js`. The same for an agent:
+
+```sh
+node hub/server/match-cli.js                 # batches and the last matches
+node hub/server/match-cli.js <id> --events   # one match, everything
+```
+
+When the owner asks what was wrong in his match: take the newest one of kind
+`player`, look at his marks (F8) and their pictures first, then the findings, then
+the events around them. A finding is a hint; look in the code before calling it a bug.
 
 ## Phone first
 

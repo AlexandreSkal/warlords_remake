@@ -268,6 +268,23 @@ test('one run per unit, a limit in total, and what each one says', async t => {
   assert.equal((await call('/api/runs')).data.runs[1].state, 'needs-you');
 });
 
+test('ten runs may be open at the same time (T267)', async t => {
+  const { call, pair, content } = await setup(t);
+  await pair();
+  assert.equal((await call('/api/runs')).data.limit, 10);
+  for (let index = 1; index <= 10; index += 1) {
+    await createArt(content, { race: 'wood-elves', unit: 'elf-' + index, name: 'Elf ' + index });
+    assert.equal((await call('/api/runs', { race: 'wood-elves', unit: 'elf-' + index, stage: 'options' })).status, 201);
+  }
+  assert.match((await call('/api/runs', { ...archer, stage: 'options' })).data.error, /10 runs are open/);
+});
+
+test('a request about a voice says where the recipe and the tools are (T267)', () => {
+  const orders = buildPrompt({ race: 'dwarves', unit: 'dwarf-lord', name: 'Dwarf Lord' }, { slot: 'voice/lines', version: 'v001', note: 'Rougher' });
+  assert.match(orders, /art\/pipeline\/voice\/README\.md/);
+  assert.match(orders, /content\/voice\/recipe\.json/);
+});
+
 test('a card asks for a new version, and nothing is written when Orca is closed', async t => {
   const { call, pair, add, calls, setState, art } = await setup(t);
   await pair();
