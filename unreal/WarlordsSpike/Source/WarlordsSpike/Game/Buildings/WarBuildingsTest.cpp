@@ -687,6 +687,12 @@ bool FWarBuildingWayTest::RunTest(const FString&)
 	TestTrue(FString::Printf(TEXT("a unit goes round it: %.1f s"), Time), Time > 0.f && FVector::Dist2D(Runner->Place(), Move.Place) < 60.f && !bTouched);
 	const double Feet = Runner->Place().Z - Runner->GetOwner()->GetSimpleCollisionHalfHeight();
 	TestTrue(FString::Printf(TEXT("it stands on the ground: %.0f"), Feet), FMath::Abs(Feet) < 5.0 && !Army->IsWalking(*Runner->Character()));
+	UWarUnit* One = Town.Unit(TEXT("dwarf-runner"), 1, -2500.f, 1500.f);
+	UWarUnit* Other = Town.Unit(TEXT("dwarf-runner"), 1, -2490.f, 1500.f);
+	Town.Run(4.f);
+	TestTrue(FString::Printf(TEXT("two on one spot of the mesh part in their sleep: %.0f cm"), FVector::Dist2D(One->Place(), Other->Place())),
+		FVector::Dist2D(One->Place(), Other->Place()) > 60.0 && Army->IsAsleep(*One->Character()) && Army->IsAsleep(*Other->Character()));
+	TestTrue(TEXT("and stay on the ground"), FMath::Abs(One->Place().Z - One->GetOwner()->GetSimpleCollisionHalfHeight()) < 5.0);
 	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 2000.f, 2000.f);
 	Citadel->Hurt(100.f, nullptr);
 	Town.Match->Click(1, {Smith}, Citadel, Citadel->Place(), false);

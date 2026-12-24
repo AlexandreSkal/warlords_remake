@@ -4,6 +4,7 @@
 #   time_battle.sh <out-dir> [units a side ...]      default: 50 100 200 400
 # LOOK_CVARS="cvar 1,cvar 2" sets console variables first; LOOK_WIDTH the
 # ground seen across the screen in cm (6000); LOOK_PLACE "x y" the middle.
+# LOOK_MARCH "dx dy": the armies do not fight, both walk that far (part march).
 # Nothing else should use the machine, or the numbers are too high.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

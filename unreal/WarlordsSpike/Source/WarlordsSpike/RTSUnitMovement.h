@@ -42,7 +42,9 @@ namespace RTSUnitSpacing
  * A unit that stands sleeps: the engine no longer visits it, its movement
  * component, its controller and its path follower in every frame, which is
  * most of what an army at rest or in a fight costs. It wakes when it is asked
- * to walk, pushed, moved from outside or changes its way of moving.
+ * to walk by the engine, moved from outside or changes its way of moving, and
+ * when it is pushed where no nav mesh says where it may stand (on one it
+ * steps aside in its sleep).
  * warlords.SleepingUnits 0 keeps all awake.
  *
  * A unit that walks does so here as well (Walk): the nav mesh gives the way and
@@ -100,6 +102,9 @@ private:
 		float Ground = 0.f;                        // seconds to the next look at the ground
 		float Feet = 0.f;                          // height of the ground under it
 		bool bNavMesh = false;                     // whether its way lies on one
+		bool bStepped = false;                     // this frame: To and Yaw are where it goes
+		FVector To = FVector::ZeroVector;
+		float Yaw = 0.f;
 	};
 
 	void SetLight(FUnit& Unit, bool bOn);
@@ -110,9 +115,12 @@ private:
 	FUnit* Find(const ACharacter& Character);
 	const FUnit* Find(const ACharacter& Character) const;
 	void EndWalk(FUnit& Unit);
-	/** One frame of a unit's way. */
+	/** One frame of a unit's way: where it goes, written to the actor once, after the others pushed it. */
 	void Step(FUnit& Unit, float DeltaTime);
-	void LookAtGround(FUnit& Unit);
+	/** The height of the ground under At, which is kept on the nav mesh; false when no nav mesh is there. */
+	bool LookAtGround(FUnit& Unit, FVector& At);
+	/** A unit that stands on a nav mesh steps aside without the engine; false when the engine has to. */
+	bool StepAside(FUnit& Unit, const FVector2D& Step);
 
 	TArray<FUnit> Units;
 	TMap<const ACharacter*, int32> Slots; // into Units

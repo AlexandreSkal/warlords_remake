@@ -270,11 +270,28 @@ void URTSUnitMovement::EndWalk(FUnit& Unit)
 	}
 }
 
-void URTSUnitMovement::LookAtGround(FUnit& Unit)
+bool URTSUnitMovement::StepAside(FUnit& Unit, const FVector2D& Step)
 {
 	ACharacter& Character = *Unit.Character;
 	const float HalfHeight = Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-	const FVector At = Character.GetActorLocation();
+	FVector At = Character.GetActorLocation() + FVector(Step, 0.0);
+	Unit.bNavMesh = true;
+	Unit.Feet = At.Z - HalfHeight;
+	if (!LookAtGround(Unit, At))
+	{
+		return false;
+	}
+	SetAsleep(Unit, true);
+	At.Z = Unit.Feet + HalfHeight;
+	Character.SetActorLocation(At, false, nullptr, ETeleportType::None);
+	Unit.Lay = At;
+	return true;
+}
+
+bool URTSUnitMovement::LookAtGround(FUnit& Unit, FVector& At)
+{
+	ACharacter& Character = *Unit.Character;
+	const float HalfHeight = Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	FVector Floor(At.X, At.Y, Unit.Feet);
 	if (Unit.bNavMesh)
 	{
@@ -282,14 +299,14 @@ void URTSUnitMovement::LookAtGround(FUnit& Unit)
 		FNavLocation On;
 		if (!Nav || !Nav->ProjectPointToNavigation(Floor, On, GroundReach))
 		{
-			return; // pushed off it: the next point of its way brings it back
+			return false; // pushed off it: the next point of its way brings it back
 		}
 		Floor = On.Location;
 		Unit.Feet = Floor.Z;
 		if (FVector::DistSquared2D(Floor, At) > 1.0)
 		{
 			// At the edge of what can be walked on: no further out.
-			Character.SetActorLocation(FVector(Floor.X, Floor.Y, At.Z), false, nullptr, ETeleportType::TeleportPhysics);
+			At = FVector(Floor.X, Floor.Y, At.Z);
 		}
 	}
 	// The nav mesh is coarser than the ground it lies on; without one only the ground says how high it is.
@@ -302,6 +319,7 @@ void URTSUnitMovement::LookAtGround(FUnit& Unit)
 	{
 		Unit.Feet = Hit.ImpactPoint.Z;
 	}
+	return true;
 }
 
 void URTSUnitMovement::Step(FUnit& Unit, float DeltaTime)
@@ -354,20 +372,20 @@ void URTSUnitMovement::Step(FUnit& Unit, float DeltaTime)
 	if ((Unit.Ground -= DeltaTime) <= 0.f)
 	{
 		Unit.Ground = GroundEvery;
-		Character.SetActorLocation(At, false, nullptr, ETeleportType::TeleportPhysics);
-		LookAtGround(Unit);
-		At = Character.GetActorLocation();
+		LookAtGround(Unit, At);
 	}
 	At.Z = FMath::FInterpTo(At.Z, Unit.Feet + HalfHeight, DeltaTime, GroundRate);
-	Character.SetActorLocation(At, false, nullptr, ETeleportType::TeleportPhysics);
 	Movement.Velocity = Speed;
+	// Moving an actor is the costly part: once a frame, after the push of the others.
+	Unit.bStepped = true;
+	Unit.To = At;
+	Unit.Yaw = Character.GetActorRotation().Yaw;
 	if (!Way.IsNearlyZero())
 	{
 		// Without a rate of its own it faces its way at once, as with the engine's controller.
 		const float Rate = Movement.bOrientRotationToMovement ? Movement.RotationRate.Yaw : 0.f;
-		const FRotator Now = Character.GetActorRotation();
 		const float Wanted = Way.Rotation().Yaw;
-		Character.SetActorRotation(FRotator(0.f, Rate > 0.f ? FMath::FixedTurn(Now.Yaw, Wanted, Rate * DeltaTime) : Wanted, 0.f));
+		Unit.Yaw = Rate > 0.f ? FMath::FixedTurn(Unit.Yaw, Wanted, Rate * DeltaTime) : Wanted;
 	}
 }
 
@@ -509,6 +527,7 @@ void URTSUnitMovement::Tick(float DeltaTime)
 		WAR_TIME(Walking);
 		for (FUnit& Unit : Units)
 		{
+			Unit.bStepped = false;
 			if (Unit.bWalks)
 			{
 				Step(Unit, DeltaTime);
@@ -527,24 +546,27 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			continue; // dead: the others step over it
 		}
 		Moving.Add(&Unit);
-		Bodies.Add({FVector2D(Character.GetActorLocation()), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius()});
+		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Character.GetActorLocation()), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius()});
 	}
 	const TArray<FVector2D> Steps = bLight ? RTSUnitSpacing::Steps(Bodies, DeltaTime) : TArray<FVector2D>();
 	for (int32 Index = 0; Index < Moving.Num(); ++Index)
 	{
 		FUnit& Unit = *Moving[Index];
 		ACharacter& Character = *Unit.Character;
-		if (Unit.bWalks)
+		if (Unit.bStepped)
 		{
 			// Aside, and on from there: its way goes to a point, not along a line.
-			if (bLight && Steps[Index].SizeSquared() > FMath::Square(0.05))
-			{
-				Character.SetActorLocation(Character.GetActorLocation() + FVector(Steps[Index], 0.0), false, nullptr, ETeleportType::TeleportPhysics);
-			}
+			Unit.bStepped = false;
+			const FVector Aside = bLight ? FVector(Steps[Index], 0.0) : FVector::ZeroVector;
+			Character.SetActorLocationAndRotation(Unit.To + Aside, FRotator(0.f, Unit.Yaw, 0.f), false, nullptr, ETeleportType::None);
 			continue;
 		}
 		if (bLight && Steps[Index].SizeSquared() > FMath::Square(0.05))
 		{
+			if (bSleep && bOwnWalking && (Unit.bAsleep || IsAtRest(Character)) && StepAside(Unit, Steps[Index]))
+			{
+				continue;
+			}
 			// Awake, so that the next movement puts it back on the nav mesh if this left it.
 			SetAsleep(Unit, false);
 			Character.AddActorWorldOffset(FVector(Steps[Index], 0.0));

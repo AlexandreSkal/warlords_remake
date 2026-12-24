@@ -3,7 +3,9 @@ Started by time_battle.sh. LOOK_SIDE is how many units each of the two sides
 gets from warlords.Battle (hero, Runelord, catapult, then rows of Infantry and
 Crossbows). The engine's CSV profiler records every frame; the frame numbers
 printed here say which rows are the empty map, the meeting and the fight, and a last
-part in which the engine ticks no unit any more (see still())."""
+part in which the engine ticks no unit any more (see still()). With LOOK_MARCH
+"dx dy" the armies do not fight: both walk that far from the place, side by
+side, and the part is called march."""
 import os
 import time
 
@@ -12,6 +14,7 @@ import unreal
 SIDE = int(os.environ.get("LOOK_SIDE", "100"))
 PLACE = os.environ.get("LOOK_PLACE", "990 -7210")
 WIDTH = float(os.environ.get("LOOK_WIDTH", "6000"))
+MARCH = os.environ.get("LOOK_MARCH", "")
 s = {"n": 0, "csv": 0}
 
 
@@ -40,6 +43,11 @@ def settings():
 def battle():
     s["before"] = len(units())
     command(f"warlords.Battle {SIDE} {PLACE}")
+
+
+def march():
+    x, y = (float(a) + float(b) for a, b in zip(PLACE.split(), MARCH.split()))
+    command(f"warlords.March {x} {y}")
 
 
 def look():
@@ -86,6 +94,10 @@ plan = {
     950: lambda: mark("still-end"),
     951: lambda: command("CsvProfile Stop"),
 }
+
+
+if MARCH:
+    plan.update({322: march, 340: lambda: mark("march"), 520: lambda: None, 521: lambda: None, 820: lambda: mark("march-end")})
 
 
 def tick(_):
