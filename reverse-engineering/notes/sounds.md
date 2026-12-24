@@ -22,7 +22,7 @@ git) with the index `extracted/sounds.json` (T028, 2026-12-09).
 - 178 of 191 buildings have a sound. The 13 without: `BWBR`, walls (`BWE0..2`,
   `BWG0..2`, `BWN0..2`), Wall of Ice `BWIC`, Spider Eggs `BMEG`, White
   Tree `BPWT`.
-- Effects named like buildings but unused: `BASH`, `BMBP`, `BMCP`,
+- Effects named like buildings but unused: `BASH`,
   `BPCV`, `BWT0`, `BZPY` (no building with that code).
 - Generic combat sounds (`Attack*`, `Death*`, `Missile*`) are not linked to
   units by name; the link is probably in the unit binary data.
