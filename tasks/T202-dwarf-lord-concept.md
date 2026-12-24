@@ -1,7 +1,7 @@
 ---
 id: T202
 title: Dwarf Lord final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T202-dwarf-lord-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Approve concept/character v002 (VA02) of the Dwarf Lord in the Hub, or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ picture.
 - [x] Same body height in the picture as the approved Infantry; the crest
       rises above it.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character` v002; then mark step `concept`.
+- [x] Owner approves `concept/character` v002; then mark step `concept`.
 
 ## Implementer report
 
