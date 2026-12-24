@@ -9,9 +9,9 @@ export const openSections = page => page.getByRole('button', { name: 'Open all' 
 // Creates unit art and leaves the page open on it.
 export async function newArt(page, unit, name) {
   await page.goto('/production/art');
-  const form = page.getByRole('form', { name: 'New unit art' });
+  const form = page.getByRole('form', { name: 'New art' });
   await form.getByLabel('Race').fill('rangers');
-  await form.getByLabel('Unit id').fill(unit);
+  await form.getByLabel('Id', { exact: true }).fill(unit);
   await form.getByLabel('Name').fill(name);
   await form.getByRole('button', { name: 'Create' }).click();
   await expect(page).toHaveURL(new RegExp('/production/art/rangers/' + unit + '$'));

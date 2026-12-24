@@ -123,6 +123,47 @@ test('the flow goes from three concepts to the animation, one press at a time', 
   await approveVersion(content, { ...archer, stage: 'animation', slot: 'walk', version: 'v001' });
 });
 
+test('a building goes through the same flow with its own stages and orders (T229)', async t => {
+  const { call, pair, content, root, calls, finish } = await setup(t);
+  await pair();
+  const hall = { race: 'wood-elves', unit: 'hall' };
+  await createArt(content, { ...hall, name: 'Hall', kind: 'building' });
+  const add = (key, name = 'sheet.png') => addFile({ content, media: join(root, 'media') }, { ...hall,
+    stage: key.split('/')[0], slot: key.split('/')[1], name, data: Buffer.from(key) });
+  const flow = async () => (await call('/api/flow/wood-elves/hall')).data;
+  const press = async input => {
+    const answer = await call('/api/runs', { ...hall, ...input });
+    assert.equal(answer.status, 201, answer.data.error);
+    await finish();
+    await new Promise(resolve => setTimeout(resolve, 5));
+    const prompt = promptOf((await calls('launch')).at(-1));
+    assert.match(prompt, /\(a building\)/);
+    assert.match(prompt, /section 0, "Buildings"/);
+    assert.doesNotMatch(prompt, /T-pose|skeleton|gear/);
+    return prompt;
+  };
+  assert.deepEqual((await flow()).stages.map(stage => stage.id), ['options', 'concept', 'views', 'model', 'animation']);
+  assert.match(await press({ stage: 'options' }), /scale guide/);
+  for (const letter of 'abc') await add('concept/option-' + letter);
+  await press({ stage: 'concept', option: 'concept/option-a' });
+  await add('concept/character');
+  assert.equal((await flow()).action.label, 'Approve and make the sides and stages');
+  assert.match(await press({ stage: 'views', version: 'v001' }), /`concept\/stage-1`/);
+  await add('views/body');
+  assert.equal((await flow()).action.stage, 'views', 'the construction stages are missing');
+  for (const key of ['concept/stage-1', 'concept/stage-2', 'views/stage-1', 'views/stage-2']) await add(key);
+  assert.match(await press({ stage: 'views', redo: true, note: 'Keep the bricks' }), /Keep the bricks/);
+  assert.equal((await flow()).action.label, 'Approve and make the 3D model');
+  assert.match(await press({ stage: 'model' }), /`model\/stage-1`/);
+  const art = await readArt(content, hall);
+  for (const key of ['views/body', 'concept/stage-1', 'views/stage-2']) assert.equal(art.slots[key].approved, 'v001', key);
+  for (const slot of ['body', 'light', 'stage-1', 'stage-2']) await add('model/' + slot, 'a.glb');
+  assert.equal((await flow()).action.label, 'Approve and make the construction animation');
+  assert.match(await press({ stage: 'animation' }), /`animation\/construction`/);
+  await add('animation/construction', 'a.mp4');
+  assert.equal((await flow()).action.type, 'end');
+});
+
 test('one run per unit, a limit in total, and what each one says', async t => {
   const { call, pair, add, content, setState } = await setup(t, { HUB_MAX_RUNS: '2' });
   await pair();

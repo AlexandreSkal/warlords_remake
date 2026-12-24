@@ -11,6 +11,14 @@ export const stages = [
   { id: 'animation', name: 'Animation', steps: ['animation'], launch: 'Animate it', redo: 'Redo the animation' },
 ];
 
+// What a button says when it makes something else for a building (T229).
+const buildingLabels = {
+  views: { launch: 'Make the sides and stages', redo: 'Redo the sides and stages' },
+  animation: { launch: 'Make the construction animation', redo: 'Redo the construction animation' },
+};
+const isBuilding = art => art.kind === 'building';
+const stagesOf = art => (isBuilding(art) ? stages.map(stage => ({ ...stage, ...buildingLabels[stage.id] })) : stages);
+
 const joined = text => 'Approve and ' + text[0].toLowerCase() + text.slice(1);
 export const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
 export const isOption = key => /^concept\/option-[a-z0-9]+$/.test(key);
@@ -32,7 +40,7 @@ export function acceptedBy(stage, art) {
 // { stages: [{ id, name, state }], action }. Actions: launch { stage }, pick
 // { options }, approve { version, stage }, or end.
 export function flowOf(progress, art) {
-  const own = stages.map(stage => ({ ...stage, steps: progress.steps.filter(step => stage.steps.includes(step.id)) }))
+  const own = stagesOf(art).map(stage => ({ ...stage, steps: progress.steps.filter(step => stage.steps.includes(step.id)) }))
     .filter(stage => stage.steps.length);
   const made = stage => stage.steps.every(step => step.state === 'done' || !step.missing.length);
   const found = own.findIndex(stage => !made(stage));
@@ -63,29 +71,38 @@ export function flowOf(progress, art) {
 const goals = {
   options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three clearly different ideas of the WBC2 original, each with \`sheet.png\` and \`in-game.png\`, never merged. Give each slot a short title. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
   concept: 'Refine the option the owner picked into `concept/character`: strict front in full detail, with its `in-game.png`, linked to the option with `--from`.',
-  views: 'From the approved `concept/character`, make what the art flow asks up to the views: for a unit the T-pose body without gear, each gear piece alone and the four sides of each; for a building the four sides and the construction stages. Check that the sides match.',
+  views: 'From the approved `concept/character`, make what the art flow asks up to the views: the T-pose body without gear, each gear piece alone and the four sides of each. Check that the sides match.',
   model: 'From the views, make the high detail models in Tripo and then the light model within the limits of the standard.',
   rig: 'Bake, join and rig the light model on the shared skeleton, as step 7 says.',
   animation: 'Make the animations the art flow asks for, looking at the WBC2 original for the character of the movement, and reuse clips of units with the same skeleton when they fit.',
 };
 
+// The Dwarf Citadel is the building that went through all of it (T171, T173, T183).
+const buildingGoals = {
+  options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three clearly different ideas of the WBC2 original, level 1 only, with room to grow. First make the scale guide of this building from plain blocks in the game camera, as \`art/concepts/dwarves/citadel/scale/blockout.py\` does, and give it to every option. Each option has \`sheet.png\` (front, front and back from the game camera) and \`in-game.png\` with units of the race at the size of the guide, never merged, and a short title. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
+  concept: 'Refine the option the owner picked into `concept/character`: the finished building, `sheet.png` and `in-game.png` as in the options, linked to the option with `--from`. Keep its wall detail and its size in the scale guide.',
+  views: 'From the approved `concept/character`, first the four sides of the finished building (`views/body`), then the foundation and the half-built stage: `concept/stage-1` and `concept/stage-2`, each with `sheet.png` and `in-game.png`, and their four sides, `views/stage-1` and `views/stage-2`. Same footprint and same wall material in all of them. Check that the sides match.',
+  model: 'From the sides, make the high detail model of the finished building in Tripo (`model/body`), then the light one within the limits of the standard (`model/light`). Cut `model/stage-1` and `model/stage-2` from the light one, so the walls line up, with the scaffolding and the crane. Start from the scripts in `art/models/dwarves/citadel/`.',
+  animation: 'Make `animation/construction`: from empty ground to the finished building through the stages, in the game camera, driven by one progress number, so it can stop at any moment and run backwards. Start from the scripts in `art/models/dwarves/citadel/`.',
+};
+
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
 export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
-  const name = stages.find(entry => entry.id === stage)?.launch ?? slot;
+  const name = stagesOf(art).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
   const what = slot ? 'new version of ' + slot : (redo ? 'redo, ' : '') + name[0].toLowerCase() + name.slice(1);
   return [
     art.name + ' (' + art.race + '): ' + what,
     '',
-    'The owner pressed a button in the Warlords Hub for `' + where + '`' + (art.kind === 'building' ? ' (a building)' : '') + '. This is an owner request.',
+    'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : '') + '. This is an owner request.',
     '',
-    'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : goals[stage]),
+    'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage]),
     option ? 'The owner picked `' + option + '`.' : '',
     redo ? 'The owner did not accept what is there. Make new versions; do not repeat the same idea.' : '',
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
     '',
     'How to work:',
-    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + '`.',
+    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + '`.',
     '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those. By pressing the button the owner accepted the stages before this one: mark their steps with `--author owner`.',
     '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
     '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',

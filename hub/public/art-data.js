@@ -1,6 +1,6 @@
 // Client helpers for the unit art pipeline (T129).
 import { button, el, link } from './dom.js';
-import { versionName } from './art-compare.js';
+import { artName, artSlug, versionName } from './art-compare.js';
 import { openModels } from './components/art-screen.js';
 
 export { catalogUnit } from './art-compare.js';
@@ -66,6 +66,15 @@ export async function createArt(input) {
   const data = await response.json();
   if (!response.ok) throw Object.assign(new Error(data?.error || 'Request failed.'), { existing: data?.existing });
   return data;
+}
+
+// Makes the art folder of a catalog entry, unless it has one, and answers the
+// first run of its flow. `kind` is units or buildings.
+export async function firstRun(race, kind, entry) {
+  const name = artName(entry);
+  const found = await createArt({ race, unit: artSlug(name), name, unitId: entry.id, ...(kind === 'buildings' ? { kind: 'building' } : {}) })
+    .catch(failure => { if (failure.existing) return failure.existing; throw failure; });
+  return { race: found.race, unit: found.unit, stage: 'options' };
 }
 
 // Deletes the unit art, a slot or a version; the server keeps the files in its trash.

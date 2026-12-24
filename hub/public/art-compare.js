@@ -9,6 +9,11 @@ const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCa
 
 export const kindOf = art => (art.kind === 'building' ? 'buildings' : 'units');
 
+// The name and folder of new art. WBC2 puts the first level in the name of a
+// building that grows ("Citadel 1", "Orchold - Level 1"); its art is of the building (T229).
+export const artName = ({ name, levels }) => (levels?.length > 1 ? name.replace(/(\s*-)?(\s+level)?\s*(\b1|\(1\))?\s*$/i, '') || name : name);
+export const artSlug = name => name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 // The catalog unit or building (WBC2 reference) that matches this art, or null.
 export function catalogUnit(catalog, art) {
   const records = catalog?.races?.find(entry => entry.id === art.race)?.[kindOf(art)] ?? [];

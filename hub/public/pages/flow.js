@@ -3,12 +3,11 @@
 import { el, empty, link, main } from '../dom.js';
 import { api } from '../api.js';
 import { heading } from '../components/page.js';
-import { artUrl, createArt, lightPicture } from '../art-data.js';
-import { entriesOf, kinds, racesOf } from '../art-compare.js';
+import { artUrl, firstRun, lightPicture } from '../art-data.js';
+import { artName, entriesOf, kinds, racesOf } from '../art-compare.js';
 import { stageTrack } from '../components/flow-panel.js';
 import { isOpen, loadRuns, runButton, runDetails, stateBadge, whileVisible } from '../components/runs.js';
 
-const slug = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', end: 'Ready for Unreal' };
 
 function unitCard(unit, run, paired) {
@@ -17,7 +16,7 @@ function unitCard(unit, run, paired) {
     unit.cover ? el('img', { class: 'flow-cover', src: unit.cover, ...lightPicture(unit.cover, unit.coverHash, '6rem'), alt: '', loading: 'lazy' })
       : el('span', { class: 'flow-cover', 'aria-hidden': 'true' }),
     el('div', {}, el('h3', {}, link(unit.name, artUrl(unit.race, unit.unit))),
-      el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ')), ' ',
+      el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ') + (unit.kind === 'building' ? ' · building' : '')), ' ',
       open ? stateBadge(run) : el('p', {}, el('strong', {}, decisions[unit.action.type] ?? unit.action.label))),
     stageTrack(unit.stages),
     open ? el('div', { class: 'flow-wide' }, run.message ? el('p', { class: 'muted' }, run.message) : null, runDetails(run, paired)) : null);
@@ -41,14 +40,6 @@ function startForm(catalog, units, done) {
     picture.hidden = !path;
     if (path) picture.src = '/reference-assets/' + path;
   };
-  // Makes the art folder, then the server starts the run in it.
-  async function create() {
-    const entry = chosen();
-    const unit = slug(entry.name);
-    const found = await createArt({ race: pick.race, unit, name: entry.name, unitId: entry.id, ...(pick.kind === 'buildings' ? { kind: 'building' } : {}) })
-      .catch(failure => { if (failure.existing) return failure.existing; throw failure; });
-    return { race: found.race, unit: found.unit, stage: 'options' };
-  }
   function draw() {
     // Art that exists already is under the other headings.
     free = entriesOf(catalog, units, pick.race, pick.kind).filter(entry => !entry.art);
@@ -56,12 +47,12 @@ function startForm(catalog, units, done) {
     box.replaceChildren(
       select('start-race', 'Race', racesOf(catalog, units).map(entry => [entry.id, entry.name]), pick.race, value => { pick.race = value; draw(); }),
       select('start-kind', 'Type', kinds, pick.kind, value => { pick.kind = value; draw(); }),
-      ...(free.length ? [select('start-unit', 'Name', free.map(entry => [entry.id, entry.name]), pick.id, value => { pick.id = value; show(); }), picture,
-        runButton('Create three concepts', create, done)] : [empty('All of them have art already.')]));
+      ...(free.length ? [select('start-unit', 'Name', free.map(entry => [entry.id, artName(entry)]), pick.id, value => { pick.id = value; show(); }), picture,
+        runButton('Create three concepts', () => firstRun(pick.race, pick.kind, chosen()), done)] : [empty('All of them have art already.')]));
     show();
   }
   draw();
-  return el('section', { class: 'panel', id: 'start', 'aria-label': 'Start a unit' }, el('h2', {}, 'Start a unit'), box);
+  return el('section', { class: 'panel', id: 'start', 'aria-label': 'Start a unit or building' }, el('h2', {}, 'Start a unit or building'), box);
 }
 
 export default async function render() {
@@ -69,7 +60,7 @@ export default async function render() {
   main.append(el('p', { class: 'muted' }, 'From the concept to the animation. Each button starts Claude on the PC; it stops when there is something for you to decide.'));
   const board = el('div');
   const starter = el('div');
-  main.append(el('p', {}, link('Start a unit', '#start')), board, starter);
+  main.append(el('p', {}, link('Start a unit or building', '#start')), board, starter);
   let shown = '';
   async function draw(first = false) {
     const [units, { paired, runs }] = await Promise.all([api('/api/flow'), loadRuns()]);
