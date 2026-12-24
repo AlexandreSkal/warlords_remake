@@ -38,7 +38,7 @@ what his side does not see.
 
 - [x] New and changed tests failed before the change and pass after it
   (`Combat.Rules.Height`, `Combat.Missiles`, `Combat.Tower`, `Combat.Sight`).
-- [x] `Warlords.Game` passes.
+- [ ] `Warlords.Game` passes. All but `Computer.Match`, see below.
 - [ ] The owner played it.
 
 ## Implementer report
@@ -54,6 +54,12 @@ outranges the Tower again.
 
 The computer player (T257) now takes sight and the reach of a tower from the
 same functions; its own `mine-sight` is gone.
+
+`Computer.Match` (two computers must end a match within 5400 s) fails. It is
+the weakness T274 works on, not the ranges. With this code and other dice,
+three seeds each: values from before (cell 200, Ballista 14, old sight) ended
+0 of 3 matches, the new values 1 of 3 (after 3242 s). `main` without this code
+was not measured.
 
 ## Review
 
