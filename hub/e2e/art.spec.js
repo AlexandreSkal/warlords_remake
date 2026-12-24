@@ -292,9 +292,9 @@ test('animation slots play the approved video with frame controls', async ({ pag
 
 test('the owner creates unit art, uploads, approves and requests a new version', async ({ page }) => {
   await page.goto('/production/art');
-  const form = page.getByRole('form', { name: 'New unit art' });
+  const form = page.getByRole('form', { name: 'New art' });
   await form.getByLabel('Race').fill('rangers');
-  await form.getByLabel('Unit id').fill('sentinel');
+  await form.getByLabel('Id', { exact: true }).fill('sentinel');
   await form.getByLabel('Name').fill('Sentinel');
   await form.getByRole('button', { name: 'Create' }).click();
   await expect(page).toHaveURL(/\/production\/art\/rangers\/sentinel$/);
@@ -365,7 +365,7 @@ test('a unit page under a catalog id finds art made under another id with the sa
 
 test('starting art for a unit that already has art points to the existing one', async ({ page }) => {
   await page.goto('/production/art?race=rangers&unit=ures&name=Moss%20Sentinel&unitId=ures');
-  const form = page.getByRole('form', { name: 'New unit art' });
+  const form = page.getByRole('form', { name: 'New art' });
   await form.getByRole('button', { name: 'Create' }).click();
   await expect(form.getByRole('alert')).toContainText('Moss Sentinel already has art at rangers/moss-sentinel');
   await form.getByRole('link', { name: 'Open it' }).click();
@@ -402,9 +402,9 @@ test('the full unit shows the assembled model and compares it with the WBC2 orig
 
 test('the owner deletes a slot and the unit art after confirming', async ({ page }) => {
   await page.goto('/production/art');
-  const form = page.getByRole('form', { name: 'New unit art' });
+  const form = page.getByRole('form', { name: 'New art' });
   await form.getByLabel('Race').fill('rangers');
-  await form.getByLabel('Unit id').fill('mistake');
+  await form.getByLabel('Id', { exact: true }).fill('mistake');
   await form.getByLabel('Name').fill('Mistake');
   await form.getByRole('button', { name: 'Create' }).click();
   await expect(page).toHaveURL(/\/production\/art\/rangers\/mistake$/);

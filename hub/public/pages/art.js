@@ -12,17 +12,20 @@ function field(label, name, value = '', attrs = {}) {
 function createForm() {
   const params = new URLSearchParams(location.search);
   const error = el('p', { class: 'field-error', role: 'alert' });
-  const form = el('form', { 'aria-label': 'New unit art', class: 'panel edit-form' },
-    el('h2', {}, 'New unit art'),
-    el('p', { class: 'muted' }, 'Use the race and unit ids from the design (for example dwarves and dwarf-infantry).'),
+  const form = el('form', { 'aria-label': 'New art', class: 'panel edit-form' },
+    el('h2', {}, 'New art'),
+    el('p', { class: 'muted' }, 'Use the race and the id from the design (for example dwarves and dwarf-infantry).'),
     field('Race', 'race', params.get('race') ?? '', { pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
-    field('Unit id', 'unit', params.get('unit') ?? '', { pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
+    el('div', { class: 'edit-field' }, el('label', { for: 'new-art-kind' }, 'Type'),
+      el('select', { id: 'new-art-kind', name: 'kind' }, el('option', { value: 'unit' }, 'Unit'), el('option', { value: 'building' }, 'Building'))),
+    field('Id', 'unit', params.get('unit') ?? '', { pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
     field('Name', 'name', params.get('name') ?? ''),
     params.get('unitId') ? el('input', { type: 'hidden', name: 'unitId', value: params.get('unitId') }) : null,
     el('button', { type: 'submit' }, 'Create'), error);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));
+    if (data.kind === 'unit') delete data.kind; // art without a kind is of a unit
     try {
       await createArt(data);
       location.assign(artUrl(data.race, data.unit));
@@ -37,7 +40,7 @@ function createForm() {
 export default async function render() {
   heading('Art pipeline');
   main.append(el('p', { class: 'muted' },
-    'Concept, views, 3D model, rig and animation for every unit, with the approved version and the full history. ',
+    'Concept, views, 3D model, rig and animation for every unit and building, with the approved version and the full history. ',
     'Every unit follows the ten steps of the ', link('Art flow', standardUrl), '; buildings have their own.'));
   const warning = await standardWarning();
   if (warning) main.append(warning);

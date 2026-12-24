@@ -1,12 +1,18 @@
 import { el, link } from '../dom.js';
 import { asyncPanel } from './panel.js';
-import { artUrl, loadArt, pictureAttrs, stages } from '../art-data.js';
+import { artUrl, firstRun, loadArt, pictureAttrs, stages } from '../art-data.js';
+import { runButton } from './runs.js';
 
-// Unit page summary of the art pipeline (T129).
-export function artPanel(race, unit, name = unit) {
+// Summary of the art pipeline on the page of a unit (T129) or a building (T229).
+// A building starts here with one press; `building` is its catalog or design record.
+export function artPanel(race, unit, name = unit, building = null) {
   return asyncPanel('Art pipeline', null, async () => {
     const art = await loadArt(race, unit, name);
     if (!art) {
+      if (building) {
+        return el('div', {}, el('p', { class: 'empty' }, 'No art yet.'),
+          runButton('Create three concepts', () => firstRun(race, 'buildings', building), run => location.assign(artUrl(run.race, run.unit))));
+      }
       return el('div', {}, el('p', { class: 'empty' }, 'No art yet.'),
         link('Start the art pipeline', '/production/art?' + new URLSearchParams({ race, unit, name, unitId: unit })));
     }
@@ -18,7 +24,7 @@ export function artPanel(race, unit, name = unit) {
     const coverFile = coverVersion?.files.find(file => file.kind === 'image');
     return el('div', { class: 'art-summary' },
       coverFile ? el('img', { class: 'art-cover', ...pictureAttrs(art, cover[0], coverVersion.id, coverFile.name, '5rem'), alt: art.name + ' approved concept' }) : null,
-      el('ul', {}, stages.map(([id]) => {
+      el('ul', {}, stages.filter(([id]) => id !== 'rig' || art.kind !== 'building').map(([id]) => {
         const group = slots.filter(([key]) => key.startsWith(id + '/'));
         return el('li', {}, id + ' ' + group.filter(([, slot]) => slot.approved).length + '/' + group.length);
       })),

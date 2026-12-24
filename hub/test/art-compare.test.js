@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { choicesFor, comparisonUrl, entriesOf, nextPick, picksFrom, racesOf, slotName } from '../public/art-compare.js';
+import { artName, artSlug, choicesFor, comparisonUrl, entriesOf, nextPick, picksFrom, racesOf, slotName } from '../public/art-compare.js';
 import { loadCatalog } from '../server/catalog.js';
 
 const file = name => ({ name, kind: /\.glb$/.test(name) ? 'model' : /\.mp4$/.test(name) ? 'video' : /\.png$/.test(name) ? 'image' : 'file' });
@@ -26,6 +26,15 @@ test('races and names join the WBC2 catalog and our art', () => {
   assert.deepEqual(entriesOf(catalog, arts, 'dwarves', 'buildings').map(entry => entry.id), ['baar']);
   assert.deepEqual(entriesOf(catalog, arts, 'moles', 'units').map(entry => entry.id), ['digger']);
   assert.deepEqual(entriesOf(catalog, arts, 'nobody', 'units'), []);
+});
+
+test('the art of a building leaves the WBC2 level out of the name (T229)', () => {
+  const levels = [{}, {}];
+  for (const [name, expected] of [['Citadel 1', 'Citadel'], ['Orchold - Level 1', 'Orchold'], ['Undead Palace - Level', 'Undead Palace'],
+    ['Summoning Tower (1)', 'Summoning Tower'], ['Eyrie', 'Eyrie']]) assert.equal(artName({ name, levels }), expected);
+  assert.equal(artName({ name: 'Walls (2x1 good)', levels: [{}] }), 'Walls (2x1 good)');
+  assert.equal(artName({ name: 'Dwarf Runner' }), 'Dwarf Runner');
+  assert.equal(artSlug("Chieftain's Hut"), 'chieftain-s-hut');
 });
 
 test('the WBC2 reference offers the large portrait and the sheet, or only the icon', () => {

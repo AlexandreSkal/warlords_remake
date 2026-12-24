@@ -69,6 +69,22 @@ Size and camera come from plain blocks before any picture is generated
 `construction.py` for the four sides, the stages and a draft film.
 Every option gets a name, given with `--title`.
 
+The Hub starts and follows them like a unit (T229): the page of a building, or
+Flow, has the button for the three concepts. Each stage of the Flow follows the
+Dwarf Citadel, the first building that went through all of them:
+
+| Flow stage | Steps | Look at |
+|---|---|---|
+| Options, Concept | `options`, `concept` | `art/concepts/dwarves/citadel/`: `scale/blockout.py`, `option-prompt.txt`, `concept-prompt.txt` |
+| Views | `views`, `construction` | the same folder: `scale/construction.py`, `views-prompt.txt`, `stage-1-prompt.txt`, `stage-1-views-prompt.txt` and those of stage 2 |
+| 3D, Animation | `tripo`, `light`, `animation` | `art/models/dwarves/citadel/README.md` and its scripts |
+| after the Flow | `game` | "Buildings" in `unreal/NOTES.md`, in a chat |
+
+The Citadel gives the method, not the look: shape and materials come from the
+WBC2 building and the style of its race. Copy the scripts to the folder of the
+new building and change them there. Draw level 1 only; give the size of the
+building in metres, compared with the units of its race.
+
 Owner's rules for buildings (2026-12-23): the wall detail of the chosen option
 stays in the concept, the views and every stage; never smooth it away.
 Unfinished walls end in their own material (brick courses, not mud). A

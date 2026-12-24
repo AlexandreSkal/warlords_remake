@@ -234,6 +234,9 @@ Art marked as a building (`art-cli.js set <race> <id> --kind building`, T173) fo
 the eight steps of `content/art/building-standard.json` and has no Rig section. A slot can
 have a title (`art-cli.js title`): named options read "A · Barro e Ferro" in the Version
 lists, the comparisons and the genealogy. Art compare also takes our own buildings.
+The page of a building has the Art pipeline panel (T229): "Create three concepts" makes the
+art as a building, without the WBC2 level in its name, and starts the first run. The Flow then has the same
+buttons as for a unit; the orders of each stage are `buildingGoals` in `server/art-flow.js`.
 
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation), plus the art steps done and the next

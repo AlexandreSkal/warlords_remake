@@ -1,0 +1,55 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { expect, test } from './hub-fixture.js';
+
+test.use({ referenceFixture: 'catalog', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+test('from the page of a building to its approved concept, on the phone (T229)', async ({ page, request, hub }) => {
+  test.setTimeout(120_000);
+  const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+  await page.request.post('/api/devices/pair', { data: { code } });
+  const launches = async () => (await readFile(join(hub.orca, 'calls.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line)).filter(args => args[1] === 'launch');
+  const finish = async () => {
+    const { agents } = JSON.parse(await readFile(join(hub.orca, 'state.json'), 'utf8'));
+    await writeFile(join(hub.orca, 'state.json'), JSON.stringify({ agents: agents.map(agent => ({ ...agent, state: 'done' })) }));
+  };
+  const add = slot => request.post('/api/art/minotaurs/eyrie/' + slot + '/files?name=sheet.png',
+    { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
+
+  await page.goto('/races/minotaurs/buildings/bae0');
+  await page.getByRole('region', { name: 'Art pipeline' }).getByRole('button', { name: 'Create three concepts' }).tap();
+  await expect(page).toHaveURL(/\/production\/art\/minotaurs\/eyrie$/);
+  const flow = page.getByRole('region', { name: 'Flow' });
+  await expect(flow.getByText('Working on it')).toBeVisible();
+  const art = async () => (await request.get('/api/art/minotaurs/eyrie')).json();
+  expect(await art()).toMatchObject({ name: 'Eyrie', kind: 'building', unitId: 'bae0' });
+  expect((await launches()).at(-1).join(' ')).toContain('(a building)');
+
+  for (const letter of 'abc') await add('concept/option-' + letter);
+  await finish();
+  await page.reload(); // the page asks every ten seconds
+  await flow.getByRole('button', { name: 'Choose Option A' }).tap();
+  await expect.poll(async () => (await launches()).length, { timeout: 15_000 }).toBe(2);
+  await add('concept/character');
+  await finish();
+  await page.reload(); // the page asks every ten seconds
+  await flow.getByRole('button', { name: 'Approve and make the sides and stages' }).tap();
+  await expect.poll(async () => (await launches()).length, { timeout: 15_000 }).toBe(3);
+  expect((await art()).slots['concept/character'].approved).toBe('v001');
+
+  await page.goto('/races/minotaurs/buildings/bae0');
+  await expect(page.getByRole('link', { name: 'Open the art pipeline' })).toHaveAttribute('href', '/production/art/minotaurs/eyrie');
+});
+
+test('the new art form makes a building', async ({ page, request }) => {
+  await page.goto('/production/art');
+  const form = page.getByRole('form', { name: 'New art' });
+  await form.getByLabel('Race').fill('minotaurs');
+  await form.getByLabel('Type').selectOption({ label: 'Building' });
+  await form.getByLabel('Id', { exact: true }).fill('arena');
+  await form.getByLabel('Name').fill('Arena');
+  await form.getByRole('button', { name: 'Create' }).tap();
+  await expect(page).toHaveURL(/\/production\/art\/minotaurs\/arena$/);
+  await expect(page.getByRole('region', { name: 'Flow' }).getByRole('button', { name: 'Create three concepts' })).toBeVisible();
+  expect((await (await request.get('/api/art/minotaurs/arena')).json()).kind).toBe('building');
+});

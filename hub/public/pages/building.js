@@ -1,6 +1,7 @@
 import { getRace, recordCard } from './races.js';
 import { api } from '../api.js';
 import { button, display, el, empty, link, list, main } from '../dom.js';
+import { artPanel } from '../components/art-panel.js';
 import { asyncPanel } from '../components/panel.js';
 import { commentButton } from '../components/comments.js';
 import { entityColumns, entitySection, recordFields } from '../components/entity.js';
@@ -116,7 +117,7 @@ export default async function render({ race, building: id }) {
     (owner?.sharedBuildings?.includes(id) && data.buildings.find(record => !record.race && record.id === id));
   if (entry && !building) {
     heading(entry.name);
-    main.append(recordCard(catalog, 'buildings', entry));
+    main.append(recordCard(catalog, 'buildings', entry), artPanel(race, id, entry.name, entry));
     return;
   }
   if (!owner && data.races.length) return missing('Races', '/races');
@@ -124,6 +125,7 @@ export default async function render({ race, building: id }) {
     path: 'content/races/' + race + '/buildings/' + id + '/building.json', task: 'T019', reference: 'buildings' });
   heading(building.name, building.path, building.draft);
   if (entry) main.append(recordCard(catalog, 'buildings', entry));
+  main.append(artPanel(race, id, building.name, building));
   if (!building.race) main.append(el('p', {}, 'Shared'));
   main.append(link('Race tech tree', '/races/' + race + '/tech-tree'));
   const changes = new EventTarget();
