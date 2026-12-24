@@ -595,6 +595,245 @@
           "code": "VA02"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.408Z",
+          "author": "claude",
+          "note": "Dwarf Lord in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 740834,
+              "sha256": "d59be74cd0811486a12b79bcc4808e2de96bf1840354c341565a99d9e9150926"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1245619,
+              "sha256": "ba11e6cb4b8176b1ce4b57a427bcc5faf6cc0f129067bcd1ab211eecde40edc8"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33249344,
+              "sha256": "165bff5fe70d7f6aede728622a9ac36f58166bfa02aff26cccb668988c4a905a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a640-f7ca-7b00-8c9b-8b3873726dff",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "980k triangles; matches the four views, hands, plates, buckle and braids right. Blue stains on the mail skirt and a wet face, both corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.587Z",
+          "author": "claude",
+          "note": "Helm with crest and mane in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 866431,
+              "sha256": "057ae885f77691846c10cb216ddb0ee775ccc9eab07a277d99d8ac3d43a34296"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1183607,
+              "sha256": "d103fd2a3735d21320b20203b129546b96d42a0117cfd6c038b7714f72ed32ce"
+            },
+            {
+              "name": "helmet-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20132716,
+              "sha256": "61cfa70fa6ee5de69ed053830666760053dc43a916690b13ed6514d1726ee2fd"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-02d8-7766-87ac-9ad34951ba16",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "497k triangles; hollow inside, nose guard, cheek plates and crest right. More dents than the picture and a stronger blue; the blue is corrected in the light model"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/poleaxe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.744Z",
+          "author": "claude",
+          "note": "Poleaxe with the double blade in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "poleaxe-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 337370,
+              "sha256": "b762472d775ed579cf4adf3b88c4847a81bb7b637cba6a94a1828a16303e6933"
+            },
+            {
+              "name": "poleaxe-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 891780,
+              "sha256": "2f93f8cf5a9842b2e8be0e1184f0894430c9f1f497e6d0c3b70698959fce87a6"
+            },
+            {
+              "name": "poleaxe-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17338840,
+              "sha256": "eb4a633ac86f935efad41d2d60d585f37b060f23afa3935b55f81811ffb155ef"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2a641-0e41-7ce0-adb8-3689a8f64ce4",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "495k triangles; both blades alike, socket and rivets right"
+          },
+          "sources": [
+            "views/poleaxe@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T04:21:46.897Z",
+          "author": "claude",
+          "note": "Light Dwarf Lord with helm and poleaxe, 5,916 triangles (T210); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1696588,
+              "sha256": "813541f7e48b93ad585d66a0166aa29dc95b0af6dd174d259295afdd8619db71"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3106703,
+              "sha256": "954b428c33732a3637f4ceb83c292638413bedbd48e132379bd2866048c9b20c"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 112426,
+              "sha256": "ba5de19fc670f77850e15f991a122e343e6b108669f0f1a329d8c147a37ef7fa"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 28656088,
+              "sha256": "dfa848082eb066d08342affe875ca0f764f4dd24367824c9c6d426f104ff12ad"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21723036,
+              "sha256": "3c96e201519b41d1a7802c4a03c1617b409e77ddf96ba99305b6b5575779260e"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4097696,
+              "sha256": "cc33a7bb6a430d5eadde775707ab7e66d74d00ed5ee0b17358ea110d896594ea"
+            },
+            {
+              "name": "poleaxe-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2835568,
+              "sha256": "e1b43cb8d31fa6d36b8b1505b6ffd973af24f422ee898c6aedfea06d08b8e856"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 21126089,
+              "sha256": "19bd1fb5ed0f8a9896a72353b793afdb2b6618edec43505742c7da228b378139"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/light: make_light_body.py, make_light_gear.py, make_set.py; body 2048 px, gear 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; not joined or rigged yet, gear only placed near its final spot"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/poleaxe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
