@@ -27,6 +27,12 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `leave` | Subject (a site) | puts the builder out; the site waits |
 | `rally` | Subject, Place | where new units go |
 | `raze` | Subject | destroys an own building or mine |
+| `convert` | Subject | an own Citadel begins to convert what is around it |
+| `stop-converting` | Subject | and ends it |
+
+A system may take over a verb for some subjects only (`TeachCommand` with
+`Takes`): Economy does `raze` for mines, and refuses `train`, `research` and
+`upgrade` for a building that converts.
 
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
 `Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`

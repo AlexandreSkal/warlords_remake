@@ -1,6 +1,7 @@
 #include "Game/Buildings/WarBuilding.h"
 
 #include "Components/StaticMeshComponent.h"
+#include "Dom/JsonObject.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/WarCatalog.h"
@@ -138,4 +139,12 @@ void UWarBuilding::Die(UWarBody* By)
 	RepairLeft = 0.f;
 	Show();
 	GetOwner()->SetLifeSpan(FWarCatalog::Get().Number(TEXT("construction"), TEXT("rubble-seconds")));
+}
+
+bool UWarBuilding::CanBeConverted() const
+{
+	const TSharedPtr<FJsonObject>& Raw = BuildingType().Raw;
+	const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+	const bool bWorks = Raw && ((Raw->TryGetArrayField(TEXT("trains"), List) && !List->IsEmpty()) || (Raw->TryGetArrayField(TEXT("researches"), List) && !List->IsEmpty()));
+	return bWorks && IsAlive() && IsFinished();
 }

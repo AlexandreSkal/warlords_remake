@@ -180,7 +180,8 @@ void UWarMatch::Click(int32 Number, TConstArrayView<UWarUnit*> Units, UWarBody* 
 FString UWarMatch::Command(int32 Number, const FWarCommand& Wanted)
 {
 	AWarSide* Asking = Side(Number);
-	const FDoCommand* Do = Commands.Find(Wanted.Verb);
+	const FSomeCommand* Some = SomeCommands.FindByPredicate([&](const FSomeCommand& Each) { return Each.Verb == Wanted.Verb && Each.Takes(Wanted); });
+	const FDoCommand* Do = Some ? &Some->Do : Commands.Find(Wanted.Verb);
 	if (!Asking || Asking->bLost || !Do)
 	{
 		return Do ? TEXT("This side takes no part") : FString::Printf(TEXT("Nobody knows how to %s"), *Wanted.Verb.ToString());

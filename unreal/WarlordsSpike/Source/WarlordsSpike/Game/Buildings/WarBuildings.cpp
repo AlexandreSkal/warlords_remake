@@ -5,7 +5,6 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
-#include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -183,9 +182,8 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 	});
 	Match->TeachCommand(TEXT("raze"), [this](AWarSide& Side, const FWarCommand& Command)
 	{
-		// A mine falls the same way; what it pays belongs to the economy.
 		UWarBody* Body = Command.Subject;
-		if (!Body || !Body->IsAlive() || Body->GetSide() != Side.Number || !(Body->IsA<UWarBuilding>() || Body->IsA<UWarMine>()))
+		if (!Body || !Body->IsAlive() || Body->GetSide() != Side.Number || !Body->IsA<UWarBuilding>())
 		{
 			return FString(TEXT("Not your building"));
 		}

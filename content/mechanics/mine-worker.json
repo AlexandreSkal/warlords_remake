@@ -6,5 +6,45 @@
   "status": "implemented",
   "category": "economy",
   "summary": "The unit can be put into a mine to raise its income.",
-  "notes": "Simulation: peasants enter mines (mine_test.cpp). WBC2: Peasant, Quasit and the other builders."
+  "parameters": [
+    {
+      "id": "places",
+      "type": "integer",
+      "description": "Places a builder takes in a mine, each paying the mine's worker-pay.",
+      "default": 1
+    }
+  ],
+  "tables": [
+    {
+      "id": "places-by-unit",
+      "name": "Builders that count for more or for nothing",
+      "columns": [
+        "Unit",
+        "Places"
+      ],
+      "rows": [
+        [
+          "dwarven-smith",
+          2
+        ],
+        [
+          "engineer",
+          2
+        ],
+        [
+          "wisp",
+          0
+        ],
+        [
+          "ancienttreant",
+          0
+        ],
+        [
+          "eagle",
+          0
+        ]
+      ]
+    }
+  ],
+  "notes": "Simulation: peasants enter mines (mine_test.cpp). WBC2: Peasant, Quasit and the other builders. Unreal (T258): units with the tag builder may work; the table has the exceptions (WBC2 program 0x51a5f0)."
 }

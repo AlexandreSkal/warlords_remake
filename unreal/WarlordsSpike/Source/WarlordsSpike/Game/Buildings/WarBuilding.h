@@ -55,6 +55,8 @@ public:
 	UPROPERTY(Replicated) float RepairRate = 0.f;
 
 	bool IsFinished() const { return Built >= 1.f; }
+	/** Finished, and of the kinds that produce or research: no walls and no towers. */
+	virtual bool CanBeConverted() const override;
 	/** Makes the actor look and block like what it is now. */
 	void Show();
 
