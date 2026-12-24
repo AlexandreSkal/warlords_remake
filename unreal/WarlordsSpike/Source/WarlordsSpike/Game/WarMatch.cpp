@@ -12,6 +12,7 @@ namespace
 {
 	constexpr int32 MostSteps = 5;       // in one frame; after a long stall the match goes on from there
 	constexpr float Spacing = 130.f;     // cm between units sent to one place
+	constexpr float LongMove = 5.f * War::Cell; // from here on a group turns to face its way
 }
 
 void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
@@ -170,24 +171,28 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 	OnGiven.Broadcast(Number, Group, Order);
 	Middle /= Group.Num();
 	const bool bPlace = !Order.Target && Group.Num() > 1;
-	TArray<FVector> Places = bPlace ? WarFormation::Spread(Group.Num(), Middle, Order.Place, Spacing) : TArray<FVector>();
-	for (UWarUnit* Unit : Group)
+	TArray<FVector> Places;
+	if (bPlace)
 	{
+		// The shape turns to face a long move; after a short one it faces as it did.
+		TArray<WarFormation::FMember> Members;
+		FVector Faced = FVector::ZeroVector;
+		for (const UWarUnit* Unit : Group)
+		{
+			const FWarUnitType& Type = Unit->UnitType();
+			Members.Add({Unit->Place(), WarFormation::RankOf(Type), Type.Combat});
+			Faced += Unit->GetOwner()->GetActorForwardVector();
+		}
+		Places = WarFormation::Block(Members, WarFormation::Facing(Middle, Order.Place, Faced, LongMove), Order.Place, Spacing);
+	}
+	for (int32 Index = 0; Index < Group.Num(); ++Index)
+	{
+		UWarUnit* Unit = Group[Index];
 		FWarOrder Own = Order;
 		if (bPlace)
 		{
-			// Each takes the place nearest to it that is left, so that few ways cross.
-			int32 Best = 0;
-			for (int32 Index = 1; Index < Places.Num(); ++Index)
-			{
-				if (FVector::DistSquared2D(Places[Index] - Order.Place, Unit->Place() - Middle) < FVector::DistSquared2D(Places[Best] - Order.Place, Unit->Place() - Middle))
-				{
-					Best = Index;
-				}
-			}
-			Own.Place = Places[Best];
+			Own.Place = Places[Index];
 			Own.MostSpeed = Slowest;
-			Places.RemoveAtSwap(Best);
 		}
 		if (!Own.Target)
 		{
@@ -303,20 +308,4 @@ void UWarMatch::Step()
 	{
 		Phase.Broadcast(War::StepSeconds);
 	}
-}
-
-TArray<FVector> WarFormation::Spread(int32 Count, const FVector& From, const FVector& Centre, float Gap)
-{
-	const FVector Ahead = FVector::DistSquared2D(From, Centre) > 1.0 ? (Centre - From).GetSafeNormal2D() : FVector::ForwardVector;
-	const FVector Right(-Ahead.Y, Ahead.X, 0.0);
-	const int32 Wide = FMath::Max(1, FMath::CeilToInt32(FMath::Sqrt(Count * 2.f))); // twice as wide as deep
-	const int32 Deep = FMath::DivideAndRoundUp(Count, Wide);
-	TArray<FVector> Places;
-	for (int32 Index = 0; Index < Count; ++Index)
-	{
-		const int32 Row = Index / Wide;
-		const int32 InRow = FMath::Min(Wide, Count - Row * Wide);
-		Places.Add(Centre + Ahead * (((Deep - 1) * 0.5f - Row) * Gap) + Right * ((Index % Wide - (InRow - 1) * 0.5f) * Gap));
-	}
-	return Places;
 }
