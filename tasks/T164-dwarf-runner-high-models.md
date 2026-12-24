@@ -1,7 +1,7 @@
 ---
 id: T164
 title: High detail models of the Dwarf Runner
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T164-dwarf-runner-high-models
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on: owner
-owner_action: Look at model/body, model/satchel and model/rope in the Hub and approve them.
+waiting_on: none
+owner_action: ""
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ Tripo. This also lifts the "other units wait" note for the Runner. Art step 5
 
 - [x] Body, satchel and rope generated from their approved four views.
 - [x] Each checked from four sides and close up, with sheets in the Hub.
-- [ ] Owner approves the models; then mark step `tripo`.
+- [x] Owner approved the models in the Hub (2026-12-23); step `tripo` marked.
 
 ## Implementer report
 

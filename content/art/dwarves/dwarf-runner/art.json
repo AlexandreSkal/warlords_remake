@@ -514,8 +514,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -564,8 +564,8 @@
       ]
     },
     "model/satchel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -614,8 +614,8 @@
       ]
     },
     "model/rope": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -682,6 +682,11 @@
     },
     "views": {
       "done": "2026-12-24T00:26:20.206Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-24T00:33:23.728Z",
       "by": "claude",
       "concept": "v002"
     }
