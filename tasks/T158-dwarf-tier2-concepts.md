@@ -1,7 +1,7 @@
 ---
 id: T158
 title: Tier-2 axe and helmet concepts in the new Dwarf Infantry look
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T158-dwarf-tier2-concepts
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on:
 owner_action: Review concept/helmet-t2 v002 and concept/axe-t2 v002 (Version list, Tier 2, in the helmet and axe cards).
 ---
 
