@@ -175,8 +175,33 @@ bool FWarScreenOrdersTest::RunTest(const FString&)
 	Test.Player->EndMode();
 	Screen.PressKey(EKeys::X);
 	TestNull(TEXT("X stops"), Hero->Now());
-	Screen.PressKey(EKeys::D);
-	TestTrue(TEXT("D holds"), Doing(EWarOrder::Hold));
+	Screen.PressKey(EKeys::Z);
+	TestTrue(TEXT("Z holds"), Doing(EWarOrder::Hold));
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::V) : Screen.SetStance(EWarStance::Aggressive);
+		TestTrue(TEXT("V is aggressive"), Hero->Stance == EWarStance::Aggressive);
+		bKeys ? (void)Screen.PressKey(EKeys::D) : Screen.SetStance(EWarStance::Defensive);
+		TestTrue(TEXT("D is defensive"), Hero->Stance == EWarStance::Defensive);
+		bKeys ? (void)Screen.PressKey(EKeys::J) : Screen.ShowStances();
+		TestTrue(TEXT("J shows them all"), Screen.Dialog() == EWarDialog::Stances && Screen.Cards().Num() == 8);
+		const FKey Letter = Screen.Cards().FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("Rampant"); })->Key;
+		bKeys ? (void)Screen.PressKey(Letter) : Screen.Pick(TEXT("Rampant"));
+		TestTrue(TEXT("a card sets it and closes"), Hero->Stance == EWarStance::Rampant && Screen.Dialog() == EWarDialog::None);
+	}
+	UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, -3000.f, 0.f);
+	Test.Run(22.f);
+	Screen.Order(EWarOrder::Move, nullptr, FVector(9000.f, 0.f, 0.f), false);
+	for (const bool bKeys : {true, false})
+	{
+		Test.Player->Select({Hero, Lord});
+		Lord->Stop();
+		bKeys ? (void)Screen.PressKey(EKeys::S) : Screen.Press(TEXT("spells"));
+		TestTrue(TEXT("S opens the spells"), Screen.Dialog() == EWarDialog::Spells);
+		bKeys ? (void)Screen.PressKey(EKeys::D) : Screen.Pick(TEXT("doomstones"));
+		TestTrue(TEXT("the caster casts, the others go on"), Lord->Doing(EWarOrder::Cast) && Lord->Now()->What == TEXT("doomstones") && !Hero->Doing(EWarOrder::Cast) && Screen.Dialog() == EWarDialog::None);
+	}
+	Test.Player->Select({Hero});
 	Mine->GetOwner()->SetActorLocation(FVector(300.f, 0.f, 50.f));
 	Screen.PressKey(EKeys::C, true);
 	TestTrue(TEXT("Ctrl+C converts"), Doing(EWarOrder::Convert));

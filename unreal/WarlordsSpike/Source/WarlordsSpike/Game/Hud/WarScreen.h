@@ -13,7 +13,7 @@ class UWarMatch;
 struct FWarScreenArt;
 
 /** The dialog with cards that is open. */
-enum class EWarDialog : uint8 { None, Buildings, Walls, Produce };
+enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances };
 
 /** The building in the player's hand. */
 struct FWarPlacing
@@ -79,6 +79,10 @@ public:
 	/** A card of the open dialog; bRepeat makes a unit over and over, or ends that. */
 	void Pick(FName Card, bool bRepeat = false);
 	void CloseDialog();
+	/** The attitude of the selection. */
+	void SetStance(EWarStance Stance);
+	void ShowStances();
+	void Order(EWarOrder Kind, UWarBody* Target, const FVector& Place, bool bQueue);
 	/** A click in the world while something is chosen; true ends the choice. */
 	bool Click(UWarBody* Target, const FVector& Place, bool bQueue);
 	void CancelQueued(int32 Index);
@@ -130,7 +134,6 @@ private:
 	void Open(EWarDialog Which);
 	void Place(FName Type);
 	void Aim(FName Button, const FString& Text);
-	void Order(EWarOrder Kind, UWarBody* Target, const FVector& Place, bool bQueue);
 	void Ask(FName Verb, UWarBody* Subject, FName What = NAME_None, const FVector& Place = FVector::ZeroVector, int32 Number = 0);
 	void SelectOne(UWarBody* Body, bool bGo);
 	bool IsRefused() const;

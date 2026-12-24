@@ -4,6 +4,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
@@ -20,6 +21,7 @@ namespace
 	const FName HudHeroTag(TEXT("hero"));
 
 	const UWarBuildings& Works(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarBuildings>(); }
+	const UWarCombat& Combat(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarCombat>(); }
 	const UWarEconomy& Economy(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarEconomy>(); }
 
 	FString RequiresText(int32 Base, const TArray<FName>& Needs)
@@ -34,6 +36,45 @@ namespace
 			Parts.Add(WarHud::NameOf(Need));
 		}
 		return FString::Join(Parts, TEXT(", "));
+	}
+
+	/** What each attitude does, in the order of EWarStance. */
+	const TCHAR* const StanceTexts[] = {
+		TEXT("Attacks enemies near, follows them, and walks back"),
+		TEXT("Attacks enemies near, follows them, and stays where the fight ends"),
+		TEXT("Attacks enemies near, but does not go far from its post"),
+		TEXT("Attacks only what it can reach, and never walks"),
+		TEXT("Runs from enemies, and walks back when it is quiet"),
+		TEXT("Wanders over the map looking for enemies"),
+		TEXT("Wanders over the map and never fights"),
+		TEXT("Like Standard, and casts by itself when it is of use"),
+	};
+
+	FString StanceName(EWarStance Stance)
+	{
+		return FName::NameToDisplayString(StaticEnum<EWarStance>()->GetNameStringByValue(int64(Stance)), false);
+	}
+
+	/** The rows of the spells of units: Unit, Spell, Mana, Damage, Radius. */
+	void EachSpell(FName Unit, TFunctionRef<void(const TArray<FString>&)> Do)
+	{
+		if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-spells")))
+		{
+			for (const TArray<FString>& Row : Table->Rows)
+			{
+				if (FName(*Row[0]) == Unit)
+				{
+					Do(Row);
+				}
+			}
+		}
+	}
+
+	bool IsCaster(const UWarBody& Body)
+	{
+		bool bKnows = false;
+		EachSpell(Body.Type, [&](const TArray<FString>&) { bKnows = true; });
+		return bKnows;
 	}
 
 	FString Whole(double Value)
@@ -98,11 +139,22 @@ namespace
 			{TEXT("Hits"), HitsText(Unit)},
 			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.Speed() / War::SpeedPoint))},
 			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},
-			{TEXT("Range"), Type.Range ? FString::FromInt(Type.Range) : TEXT("-")},
 		};
+		if (Type.Range)
+		{
+			Panel.Lines.Add({TEXT("Range"), FString::FromInt(Type.Range)});
+		}
 		if (Panel.bOwn)
 		{
-			Panel.Doing = DoingText(Unit);
+			Panel.Lines.Add({TEXT("Attitude"), StanceName(Unit.Stance)});
+			const FWarTable* Mana = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-mana"));
+			if (const TArray<FString>* Row = Mana ? Mana->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Unit.Type; }) : nullptr)
+			{
+				Panel.Lines.Add({TEXT("Mana"), FString::Printf(TEXT("%d / %s"), FMath::FloorToInt32(Combat(Match).Mana(Unit)), *(*Row)[1])});
+			}
+			const FName Dread = Combat(Match).Dread(Unit);
+			const UWarBody* Victim = Unit.Now() ? nullptr : Combat(Match).Victim(Unit);
+			Panel.Doing = !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
 			Panel.Part = Unit.Converting;
 		}
 	}
@@ -200,6 +252,11 @@ FString FWarButton::KeyText() const
 	return (bCtrl ? TEXT("^") : TEXT("")) + Key.ToString();
 }
 
+FString FWarButton::PriceText(const TCHAR* Between) const
+{
+	return Price == FWarCost() ? OtherPrice : WarHud::PriceText(Price, Between);
+}
+
 TArray<UWarUnit*> WarHud::Units(int32 Side, FBodies Selection)
 {
 	TArray<UWarUnit*> Found;
@@ -246,6 +303,11 @@ FWarPanel WarHud::Panel(const UWarMatch& Match, int32 Side, FBodies Selection)
 	Panel.bEnemy = !Panel.bOwn && Body->GetSide() != War::Neutral;
 	Panel.Hits = Body->Hits;
 	Panel.MaxHits = Body->MaxHits;
+	for (const UWarBody* Each : WithStance(Side, Selection))
+	{
+		Panel.Stance = !Panel.bHasStance || Panel.Stance == Each->Stance ? TOptional<EWarStance>(Each->Stance) : TOptional<EWarStance>();
+		Panel.bHasStance = true;
+	}
 	if (Own.Num() > 1)
 	{
 		DescribeGroup(Own, Panel);
@@ -294,7 +356,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		Add(TEXT("attack"), TEXT("Attack"), EKeys::A, TEXT("attack"), TEXT("Click an enemy, or the ground to advance and fight on the way"));
 		Add(TEXT("guard"), TEXT("Guard"), EKeys::G, TEXT("guard"), TEXT("Click an own unit or building to protect it"));
 		Add(TEXT("patrol"), TEXT("Patrol"), EKeys::P, TEXT("patrol"), TEXT("Click where to walk to and back"));
-		Add(TEXT("hold"), TEXT("Hold"), EKeys::D, TEXT("lock"), TEXT("Stand here and fight only what comes in reach"));
+		Add(TEXT("hold"), TEXT("Hold"), EKeys::Z, TEXT("lock"), TEXT("Stand here and fight only what comes in reach"));
 		Add(TEXT("stop"), TEXT("Stop"), EKeys::X, TEXT("cancel"), TEXT("Forget every order"));
 		if (Any(HudBuilderTag))
 		{
@@ -305,6 +367,10 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		if (UWarUnit* const* Converter = Own.FindByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); }))
 		{
 			AddConvert(**Converter, TEXT(""));
+		}
+		if (Own.ContainsByPredicate([](const UWarUnit* Unit) { return IsCaster(*Unit); }))
+		{
+			Add(TEXT("spells"), TEXT("Spells"), EKeys::S, TEXT("crystal"), TEXT("Choose a spell"));
 		}
 	}
 	else if (const UWarBuilding* Own1 = Building(Side, Selection); Own1 && !Own1->IsFinished())
@@ -430,6 +496,76 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		FWarButton& Card = Add(Offer);
 		Card.Text = Offer.Effect + TEXT(" Takes ") + Clock(Offer.Seconds);
 		Card.Why = Works(Match).WhyNotResearch(Building, Offer.Id);
+	}
+	GiveKeys(Cards);
+	return Cards;
+}
+
+TArray<UWarBody*> WarHud::WithStance(int32 Side, FBodies Selection)
+{
+	TArray<UWarBody*> Found(Units(Side, Selection));
+	if (UWarBuilding* Own = Building(Side, Selection); Own && Own->IsFinished())
+	{
+		Found.Add(Own);
+	}
+	return Found;
+}
+
+TArray<FWarButton> WarHud::Stances(FBodies Selection)
+{
+	TArray<FWarButton> Cards;
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(StanceTexts); ++Index)
+	{
+		const EWarStance Stance = EWarStance(Index);
+		FWarButton& Card = Cards.AddDefaulted_GetRef();
+		Card.Id = FName(StaticEnum<EWarStance>()->GetNameStringByValue(Index));
+		Card.Name = StanceName(Stance);
+		Card.Text = StanceTexts[Index];
+		Card.OtherPrice.Reset();
+		Card.bOn = !Selection.IsEmpty() && !Selection.ContainsByPredicate([&](const UWarBody* Each) { return Each->Stance != Stance; });
+	}
+	GiveKeys(Cards);
+	return Cards;
+}
+
+UWarUnit* WarHud::Caster(const UWarMatch& Match, FBodies Selection, FName Spell)
+{
+	UWarUnit* Best = nullptr;
+	for (UWarBody* Body : Selection)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		bool bKnows = false;
+		EachSpell(Body->Type, [&](const TArray<FString>& Row) { bKnows |= FName(*Row[1]) == Spell; });
+		if (Unit && bKnows && (!Best || Combat(Match).Mana(*Unit) > Combat(Match).Mana(*Best)))
+		{
+			Best = Unit;
+		}
+	}
+	return Best;
+}
+
+TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
+{
+	TArray<FWarButton> Cards;
+	for (const UWarBody* Body : Selection)
+	{
+		EachSpell(Body->Type, [&](const TArray<FString>& Row)
+		{
+			const FName Spell(*Row[1]);
+			if (Cards.ContainsByPredicate([&](const FWarButton& Each) { return Each.Id == Spell; }))
+			{
+				return;
+			}
+			const int32 Damage = FCString::Atoi(*Row[3]);
+			FWarButton& Card = Cards.AddDefaulted_GetRef();
+			Card.Id = Spell;
+			Card.Name = FName::NameToDisplayString(Row[1], false);
+			Card.OtherPrice = Row[2] + TEXT(" mana");
+			Card.Text = Damage ? FString::Printf(TEXT("%d damage to every enemy within %.0f m"), Damage, FCString::Atof(*Row[4]) * War::Cell / 100.f) : FString(TEXT("Calls a creature to fight at his side. It takes room in the army"));
+			const UWarUnit* By = Caster(Match, Selection, Spell);
+			const int32 Lacks = FMath::CeilToInt32(FCString::Atof(*Row[2]) - (By ? Combat(Match).Mana(*By) : 0.f));
+			Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : FString();
+		});
 	}
 	GiveKeys(Cards);
 	return Cards;

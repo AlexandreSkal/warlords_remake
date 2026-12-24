@@ -190,6 +190,8 @@ void AWarScreen::Refresh()
 			NowCards = WarHud::Products(Now, *Building);
 		}
 		break;
+	case EWarDialog::Spells: NowCards = WarHud::Spells(Now, TArray<UWarBody*>(WarHud::Units(Side(), Chosen))); break;
+	case EWarDialog::Stances: NowCards = NowPanel.bHasStance ? WarHud::Stances(WarHud::WithStance(Side(), Chosen)) : TArray<FWarButton>(); break;
 	default: break;
 	}
 	if (NowCards.IsEmpty())
@@ -264,13 +266,31 @@ FString AWarScreen::Status() const
 
 FString AWarScreen::DialogTitle() const
 {
-	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowPanel.Title;
+	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowDialog == EWarDialog::Spells ? TEXT("Spells") : NowDialog == EWarDialog::Stances ? TEXT("Attitude without an order") : NowPanel.Title;
 }
 
 void AWarScreen::CloseDialog()
 {
 	NowDialog = EWarDialog::None;
 	NowCards.Reset();
+}
+
+void AWarScreen::SetStance(EWarStance Stance)
+{
+	FWarCommand Command;
+	Command.Verb = TEXT("stance");
+	Command.What = FName(StaticEnum<EWarStance>()->GetNameStringByValue(int64(Stance)));
+	Command.Units.Append(WarHud::WithStance(Side(), Selection()));
+	if (!Command.Units.IsEmpty())
+	{
+		Player()->Command(Command);
+		Refresh();
+	}
+}
+
+void AWarScreen::ShowStances()
+{
+	Open(EWarDialog::Stances);
 }
 
 void AWarScreen::Open(EWarDialog Which)
@@ -355,6 +375,12 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		return true;
 	}
 	if (Key == EKeys::D && bCtrl) { Destroy(); return true; }
+	if (NowPanel.bHasStance && !bCtrl)
+	{
+		if (Key == EKeys::V) { SetStance(EWarStance::Aggressive); return true; }
+		if (Key == EKeys::D) { SetStance(EWarStance::Defensive); return true; }
+		if (Key == EKeys::J) { ShowStances(); return true; }
+	}
 	if (Key == EKeys::H && !bCtrl) { SelectHero(); return true; }
 	if (Key == EKeys::Period) { SelectIdleBuilder(); return true; }
 	if (Key == EKeys::Tab) { SelectProducer(); return true; }
@@ -429,6 +455,7 @@ void AWarScreen::Press(FName Id)
 	if (Id == TEXT("build")) { Open(EWarDialog::Buildings); }
 	else if (Id == TEXT("walls")) { Open(EWarDialog::Walls); }
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
+	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), false); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave"))) { Ask(Id, Building); }
@@ -482,6 +509,21 @@ void AWarScreen::Pick(FName Id, bool bRepeat)
 	if (!Card->Why.IsEmpty())
 	{
 		Warn(Card->Why);
+		return;
+	}
+	if (NowDialog == EWarDialog::Stances)
+	{
+		SetStance(EWarStance(StaticEnum<EWarStance>()->GetValueByNameString(Id.ToString())));
+		CloseDialog();
+		return;
+	}
+	if (NowDialog == EWarDialog::Spells)
+	{
+		FWarOrder Cast;
+		Cast.Kind = EWarOrder::Cast;
+		Cast.What = Id;
+		Player()->Order(TArray<UWarUnit*>{WarHud::Caster(*Match(), Selection(), Id)}, Cast, false);
+		CloseDialog();
 		return;
 	}
 	if (NowDialog != EWarDialog::Produce)

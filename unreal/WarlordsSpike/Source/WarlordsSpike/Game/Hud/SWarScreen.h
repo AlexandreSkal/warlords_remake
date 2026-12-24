@@ -46,6 +46,7 @@ private:
 	TSharedRef<SWidget> QueueRow();
 	TSharedRef<SWidget> GroupTiles();
 	TSharedRef<SWidget> CommandGrid();
+	TSharedRef<SWidget> Gems();
 	TSharedRef<SWidget> RoundButton(int32 Index);
 	TSharedRef<SWidget> CardDialog();
 	TSharedRef<SWidget> Card(int32 Index);
@@ -62,5 +63,6 @@ private:
 	const FWarScreenArt* Art = nullptr;
 	TSharedPtr<SConstraintCanvas> Canvas;
 	int32 OverButton = INDEX_NONE;
+	const TCHAR* OverGem = nullptr; // what the gem under the mouse does
 	int32 OverCard = 0;
 };

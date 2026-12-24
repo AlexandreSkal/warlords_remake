@@ -48,12 +48,14 @@ bool FWarHudGridTest::RunTest(const FString&)
 	UWarBody* Fighter = Test.Unit(TEXT("dwarf-infantry"), 1, 600.f, 0.f);
 	UWarBody* Enemy = Test.Unit(TEXT("dwarf-infantry"), 2, 900.f, 0.f);
 
-	TestEqual(TEXT("a fighter fights"), Keys(WarHud::Grid(*Test.Match, 1, {Fighter})), FString(TEXT("A G P D X")));
-	TestEqual(TEXT("a hero converts too"), Keys(WarHud::Grid(*Test.Match, 1, {Hero})), FString(TEXT("A G P D X ^C")));
-	TestEqual(TEXT("a builder builds and repairs"), Keys(WarHud::Grid(*Test.Match, 1, {Smith})), FString(TEXT("A G P D X B W E")));
+	TestEqual(TEXT("a fighter fights"), Keys(WarHud::Grid(*Test.Match, 1, {Fighter})), FString(TEXT("A G P Z X")));
+	TestEqual(TEXT("a hero converts too"), Keys(WarHud::Grid(*Test.Match, 1, {Hero})), FString(TEXT("A G P Z X ^C")));
+	TestEqual(TEXT("a builder builds and repairs"), Keys(WarHud::Grid(*Test.Match, 1, {Smith})), FString(TEXT("A G P Z X B W E")));
 	TestEqual(TEXT("together all fit"), WarHud::Grid(*Test.Match, 1, {Hero, Smith, Fighter}).Num(), 9);
 	TestEqual(TEXT("the enemy obeys nobody"), WarHud::Grid(*Test.Match, 1, {Enemy}).Num(), 0);
 	TestEqual(TEXT("nothing selected"), WarHud::Grid(*Test.Match, 1, {}).Num(), 0);
+	UWarBody* Lord = Test.Unit(TEXT("runelord"), 1, 1200.f, 0.f);
+	TestEqual(TEXT("a caster has spells"), Keys(WarHud::Grid(*Test.Match, 1, {Lord})), FString(TEXT("A G P Z X S")));
 
 	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
 	Test.Match->Side(1)->Stock = {250, 0, 0, 100};
@@ -148,7 +150,7 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	FWarPanel Panel = WarHud::Panel(*Test.Match, 1, {A});
 	TestTrue(TEXT("one unit"), Panel.Kind == FWarPanel::EKind::Unit && Panel.Title == TEXT("Dwarf Infantry") && Panel.bOwn);
 	TestTrue(TEXT("its values"), Value(Panel, TEXT("Combat")) == TEXT("5") && Value(Panel, TEXT("Hits")) == TEXT("50 / 80")
-		&& Value(Panel, TEXT("Speed")) == TEXT("4") && Value(Panel, TEXT("Damage")) == TEXT("10 slashing") && Value(Panel, TEXT("Range")) == TEXT("-"));
+		&& Value(Panel, TEXT("Speed")) == TEXT("4") && Value(Panel, TEXT("Damage")) == TEXT("10 slashing") && Value(Panel, TEXT("Attitude")) == TEXT("Standard"));
 	TestEqual(TEXT("it stands"), Panel.Doing, FString(TEXT("Idle")));
 	FWarOrder Move;
 	Move.Place = FVector(3000.f, 0.f, 0.f);
@@ -195,6 +197,32 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	TestEqual(TEXT("dry"), Value(WarHud::Panel(*Test.Match, 1, {Mine}), TEXT("Left")), FString(TEXT("Run dry")));
 	Mine->Ruined = 200.f;
 	TestEqual(TEXT("razed"), WarHud::Panel(*Test.Match, 1, {Mine}).Doing, FString(TEXT("In ruins, back in 3:20")));
+	return true;
+}
+
+WAR_TEST(FWarHudStancesTest, "Hud.Stances")
+bool FWarHudStancesTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	UWarUnit* A = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 300.f, 0.f);
+	UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, 600.f, 0.f);
+	TestTrue(TEXT("one of a unit"), WarHud::Panel(*Test.Match, 1, {A}).Stance == EWarStance::Standard);
+	TestFalse(TEXT("none for a mixed group"), WarHud::Panel(*Test.Match, 1, {A, Smith}).Stance.IsSet());
+	TestTrue(TEXT("a builder is a coward"), WarHud::Panel(*Test.Match, 1, {Smith}).Stance == EWarStance::Cowardly);
+	const TArray<FWarButton> Cards = WarHud::Stances({A});
+	TestTrue(TEXT("eight to choose, the present one marked"), Cards.Num() == 8 && Find(Cards, TEXT("Standard"))->bOn && !Find(Cards, TEXT("Scout"))->bOn);
+	TestEqual(TEXT("in words"), Find(Cards, TEXT("StandGround"))->Name, FString(TEXT("Stand Ground")));
+
+	const TArray<FWarButton> Spells = WarHud::Spells(*Test.Match, {A, Lord});
+	const FWarButton* Stones = Find(Spells, TEXT("doomstones"));
+	if (TestTrue(TEXT("two spells"), Spells.Num() == 2 && Stones))
+	{
+		TestTrue(TEXT("their price is mana"), Stones->PriceText() == TEXT("30 mana") && Stones->Why == TEXT("Needs 10 mana more"));
+	}
+	TestEqual(TEXT("his mana"), Value(WarHud::Panel(*Test.Match, 1, {Lord}), TEXT("Mana")), FString(TEXT("20 / 100")));
+	Test.Run(22.f);
+	TestTrue(TEXT("later he can"), Find(WarHud::Spells(*Test.Match, {Lord}), TEXT("doomstones"))->Why.IsEmpty());
 	return true;
 }
 

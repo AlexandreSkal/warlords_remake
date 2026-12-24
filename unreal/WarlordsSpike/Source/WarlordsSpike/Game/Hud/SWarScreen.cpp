@@ -26,7 +26,7 @@ namespace
 	constexpr int32 MostCards = 12;
 	constexpr int32 QueueShown = 6;
 	constexpr int32 TilesShown = 12;
-	constexpr int32 LinesShown = 6;
+	constexpr int32 LinesShown = 7;
 
 	using FArt = FWarScreenArt;
 
@@ -238,6 +238,7 @@ void SWarScreen::Construct(const FArguments& Args)
 	Canvas->AddSlot().Offset(FMargin(Block.Min.X, Block.Min.Y, Block.GetSize().X, Block.GetSize().Y)).Alignment(FVector2D::ZeroVector)[Framed(TEXT("frame"), 0.f, SNullWidget::NullWidget)];
 	Put(TEXT("hero-portrait"), Portrait());
 	Put(TEXT("selection-panel"), Selection());
+	Put(TEXT("stance-gems"), Gems());
 	Put(TEXT("command-grid"), CommandGrid());
 	Put(TEXT("minimap"), Framed(TEXT("frame"), 20.f, SNew(SWarMap).Screen(Screen)));
 }
@@ -579,6 +580,41 @@ TSharedRef<SWidget> SWarScreen::RoundButton(int32 Index)
 		]);
 }
 
+TSharedRef<SWidget> SWarScreen::Gems()
+{
+	const TSharedRef<SVerticalBox> Column = SNew(SVerticalBox);
+	const auto Add = [&](const TCHAR* Key, const FLinearColor& Colour, const TCHAR* Tip, TOptional<EWarStance> Stance, TFunction<void()> Do)
+	{
+		const auto IsOn = [this, Stance] { return Stance.IsSet() && Screen->Panel().Stance == Stance; };
+		Column->AddSlot().AutoHeight().Padding(2.f, 4.f)
+		[
+			SNew(SBox).WidthOverride(44.f).HeightOverride(44.f)
+			[
+				SNew(SButton).ButtonStyle(&Art->Round).IsFocusable(false).ContentPadding(0.f)
+				.OnHovered_Lambda([this, Tip] { OverGem = Tip; })
+				.OnUnhovered_Lambda([this, Tip] { OverGem = OverGem == Tip ? nullptr : OverGem; })
+				.OnClicked_Lambda([Do] { Do(); return FReply::Handled(); })
+				[
+					SNew(SOverlay)
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(SBox).WidthOverride(16.f).HeightOverride(16.f)
+						[
+							SNew(SImage).Image(White()).RenderTransformPivot(FVector2D(0.5, 0.5)).RenderTransform(FSlateRenderTransform(FQuat2D(UE_PI / 4.f)))
+							.ColorAndOpacity_Lambda([IsOn, Colour] { return FSlateColor(IsOn() ? Colour : Colour * 0.3f + FLinearColor(0.f, 0.f, 0.f, 0.7f)); })
+						]
+					]
+					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, -4.f)[Words(Key, 15.f, FArt::Gold)]
+				]
+			]
+		];
+	};
+	Add(TEXT("V"), FLinearColor(1.f, 0.08f, 0.04f), TEXT("Aggressive (V)   Follows enemies and stays where the fight ends"), EWarStance::Aggressive, [this] { Screen->SetStance(EWarStance::Aggressive); });
+	Add(TEXT("D"), FLinearColor(0.1f, 0.35f, 1.f), TEXT("Defensive (D)   Fights near its post and walks back"), EWarStance::Defensive, [this] { Screen->SetStance(EWarStance::Defensive); });
+	Add(TEXT("J"), FLinearColor(0.9f, 0.9f, 0.9f), TEXT("All attitudes (J)"), {}, [this] { Screen->ShowStances(); });
+	return ShownWhen([this] { return Screen->Panel().bHasStance; }, Column);
+}
+
 TSharedRef<SWidget> SWarScreen::CommandGrid()
 {
 	const TSharedRef<SGridPanel> Grid = SNew(SGridPanel);
@@ -591,7 +627,7 @@ TSharedRef<SWidget> SWarScreen::CommandGrid()
 
 static FString CountText(const FWarButton* Card)
 {
-	return Card && Card->bRepeats ? (Card->Count ? FString::Printf(TEXT("x%d \x221E"), Card->Count) : FString(TEXT("\x221E"))) : Card && Card->Count ? FString::Printf(TEXT("x%d"), Card->Count) : FString();
+	return Card && Card->bOn ? FString(TEXT("now")) : Card && Card->bRepeats ? (Card->Count ? FString::Printf(TEXT("x%d \x221E"), Card->Count) : FString(TEXT("\x221E"))) : Card && Card->Count ? FString::Printf(TEXT("x%d"), Card->Count) : FString();
 }
 
 TSharedRef<SWidget> SWarScreen::Card(int32 Index)
@@ -630,7 +666,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 						[
 							SNew(SVerticalBox)
 							+ SVerticalBox::Slot().AutoHeight()[Words([Now] { return Now() ? Now()->Name : FString(); }, 14.f, FArt::Pale)]
-							+ SVerticalBox::Slot().AutoHeight()[Words([Now] { return Now() ? WarHud::PriceText(Now()->Price, TEXT("\n")) : FString(); }, 13.f, FArt::Gold)]
+							+ SVerticalBox::Slot().AutoHeight()[Words([Now] { return Now() ? Now()->PriceText(TEXT("\n")) : FString(); }, 13.f, FArt::Gold)]
 						]
 						+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom)
 						[
@@ -676,9 +712,9 @@ TSharedRef<SWidget> SWarScreen::CardDialog()
 						SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(12.f)
 						[
 							SNew(SVerticalBox)
-							+ SVerticalBox::Slot().AutoHeight()[Words([Over] { return Over() ? FString::Printf(TEXT("%s (%s)   %s"), *Over()->Name, *Over()->KeyText(), *WarHud::PriceText(Over()->Price)) : FString(); }, 19.f, FArt::Gold)]
+							+ SVerticalBox::Slot().AutoHeight()[Words([Over] { return Over() ? FString::Printf(TEXT("%s (%s)   %s"), *Over()->Name, *Over()->KeyText(), *Over()->PriceText()) : FString(); }, 19.f, FArt::Gold)]
 							+ SVerticalBox::Slot().AutoHeight()[Words([Over] { return Over() ? Over()->Text : FString(); }, 16.f, FArt::Pale, true)]
-							+ SVerticalBox::Slot().AutoHeight()[Words([Over] { return Over() ? TEXT("Requires: ") + (Over()->Requires.IsEmpty() ? FString(TEXT("nothing")) : Over()->Requires) : FString(); }, 16.f, FArt::Dim)]
+							+ SVerticalBox::Slot().AutoHeight()[Words([Over] { return Over() && !Over()->Requires.IsEmpty() ? TEXT("Requires: ") + Over()->Requires : FString(); }, 16.f, FArt::Dim)]
 							+ SVerticalBox::Slot().AutoHeight()[Words([Over] { return Over() ? Over()->Why : FString(); }, 16.f, FArt::Red)]
 						]
 					]
@@ -703,6 +739,10 @@ TSharedRef<SWidget> SWarScreen::GroupRow()
 FString SWarScreen::StatusText() const
 {
 	const FWarButton* Over = ButtonAt(OverButton);
+	if (OverGem && !Screen->IsWarning() && Screen->Panel().bHasStance)
+	{
+		return OverGem;
+	}
 	if (Screen->IsWarning() || !Over)
 	{
 		return Screen->Status();

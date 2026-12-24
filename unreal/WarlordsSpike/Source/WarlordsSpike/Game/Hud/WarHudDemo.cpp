@@ -76,8 +76,9 @@ namespace WarHudDemo
 		}
 		for (int32 Index = 0; Index < 5; ++Index)
 		{
-			Match.SpawnUnit(TEXT("dwarf-infantry"), 2, At + FVector(-1500.f + Index * 170.f, 1800.f, 0.f), -45.f)->Hurt(20.f + Index * 10.f, nullptr);
+			Match.SpawnUnit(TEXT("dwarf-infantry"), 2, At + FVector(-5000.f + Index * 170.f, 3500.f, 0.f), -45.f)->Hurt(20.f + Index * 10.f, nullptr);
 		}
+		Match.SpawnUnit(TEXT("runelord"), 1, At + FVector(2400.f, 700.f, 0.f), 135.f);
 		Match.Begin();
 	}
 
@@ -108,6 +109,8 @@ namespace WarHudDemo
 		if (bRelease) { Slate.ProcessMouseButtonUpEvent(Event(Key)); }
 		Last = There;
 	}
+
+	FVector2D Here; // the place "spot" found
 
 	/** Where a body is seen. */
 	FVector2D Pixel(UWorld& World, const UWarBody& Body)
@@ -150,6 +153,23 @@ namespace WarHudDemo
 			Cast<AWarCameraPawn>(Now->Player()->GetPawn())->GoTo(At);
 		}
 		else if (Word == TEXT("move")) { Mouse(*World, Spot, false, false, EKeys::Invalid); }
+		else if (Word == TEXT("spot")) // where the building in hand can stand; then "click here"
+		{
+			for (int32 Index = 0; Index < 400; ++Index)
+			{
+				const FVector2D At = FVector2D(300.0 + Index % 25 * 50.0, 120.0 + Index / 25 * 40.0) * Wide.Y / 1080.0;
+				UWarBody* Body = nullptr;
+				FVector Ground;
+				if (Now->Player()->Under(At, Body, Ground) && World->GetSubsystem<UWarBuildings>()->WhyNotPlace(1, Now->Placing().Type, Ground, Now->Placing().Turns).IsEmpty())
+				{
+					Mouse(*World, At, false, false, EKeys::Invalid);
+					Here = At;
+					return;
+				}
+			}
+			UE_LOG(LogWar, Display, TEXT("HUD FAIL no spot for %s in view"), *Now->Placing().Type.ToString());
+		}
+		else if (Word == TEXT("click") && Args.Last() == TEXT("here")) { Mouse(*World, Here, true, true, EKeys::LeftMouseButton); }
 		else if (Word == TEXT("click")) { Mouse(*World, Spot, true, true, Button); }
 		else if (Word == TEXT("press")) { Mouse(*World, Spot, true, false, Button); }
 		else if (Word == TEXT("release")) { Mouse(*World, Spot, false, true, Button); }

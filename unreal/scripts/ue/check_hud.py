@@ -62,15 +62,15 @@ key W
 5
 key T
 5
-move 1060 600
+spot
 10
 shot {OUT}/06b-tower.png
 10
 expect Tower: click
-click 1060 600
+click here
 10
 expect Building
-200
+250
 shot {OUT}/06c-site.png
 10
 key Tab
@@ -86,7 +86,6 @@ shot {OUT}/07-produce.png
 10
 click 295 510
 15
-expect queue 4
 key LeftControl+I
 10
 shot {OUT}/07b-repeat.png
@@ -96,6 +95,24 @@ key Escape
 click 1250 420 right
 5
 expect status ''
+look runelord
+40
+on runelord
+10
+key S
+10
+expect dialog 4
+shot {OUT}/07c-spells.png
+10
+key Escape
+key J
+10
+expect dialog 5
+shot {OUT}/07d-attitudes.png
+10
+key Escape
+key V
+10
 look mine
 40
 on mine

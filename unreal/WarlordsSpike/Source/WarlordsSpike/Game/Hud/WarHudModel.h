@@ -27,8 +27,13 @@ struct FWarButton
 	int32 Count = 0;
 	/** Made over and over. */
 	bool bRepeats = false;
+	/** The present choice. */
+	bool bOn = false;
+	/** Said in place of a price of nothing. */
+	FString OtherPrice = TEXT("Free");
 
 	FString KeyText() const;
+	FString PriceText(const TCHAR* Between = TEXT(" + ")) const;
 };
 
 /** Units of one type in a selected group. */
@@ -71,6 +76,9 @@ struct FWarPanel
 	TArray<FWarTile> Tiles;
 	TArray<FWarSlot> Queue;
 	bool bCanDestroy = false;
+	/** Whether its attitude can be set, and which it is when all selected have the same. */
+	bool bHasStance = false;
+	TOptional<EWarStance> Stance;
 };
 
 /** What the screen shows, worked out from the match without any widget. */
@@ -90,6 +98,14 @@ namespace WarHud
 	TArray<FWarButton> Grid(const UWarMatch& Match, int32 Side, FBodies Selection);
 	/** Cards of what a builder can build: the working buildings, or walls and towers. */
 	TArray<FWarButton> Buildings(const UWarMatch& Match, int32 Side, bool bWalls);
+	/** Cards of all attitudes. */
+	TArray<FWarButton> Stances(FBodies Selection);
+	/** Cards of what the casters among them know, by the one with the most mana. */
+	TArray<FWarButton> Spells(const UWarMatch& Match, FBodies Selection);
+	/** The one with the most mana who knows the spell; null without one. */
+	UWarUnit* Caster(const UWarMatch& Match, FBodies Selection, FName Spell);
+	/** Those whose attitude the player sets: his units, else his building. */
+	TArray<UWarBody*> WithStance(int32 Side, FBodies Selection);
 	/** Cards of the units and researches of a building. */
 	TArray<FWarButton> Products(const UWarMatch& Match, const UWarBuilding& Building);
 
