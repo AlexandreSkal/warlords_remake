@@ -1,0 +1,63 @@
+{
+  "about": "Looks of the game (T200). Key L in Play goes to the next one; the file is read again each time. 0 is always the level as it is. Angles of the sun are from the home camera: yaw 90 shines to the right of the screen, 180 towards the player.",
+  "looks": [
+    {
+      "name": "Concept",
+      "sun": {
+        "pitch": -28,
+        "yaw": 122,
+        "intensity": 7.0,
+        "color": [1.0, 0.87, 0.72],
+        "angle": 1.0
+      },
+      "sky": {
+        "intensity": 2.6,
+        "color": [1.0, 0.98, 0.97]
+      },
+      "unitLight": 1.2,
+      "grade": {
+        "ColorSaturation": {"X": 0.8, "Y": 0.8, "Z": 0.8, "W": 1},
+        "ColorContrast": {"X": 0.91, "Y": 0.91, "Z": 0.91, "W": 1},
+        "ColorGainShadows": {"X": 1.08, "Y": 1.02, "Z": 0.98, "W": 1},
+        "VignetteIntensity": 0.3,
+        "AutoExposureBias": 1.3
+      },
+      "materials": {
+        "UnitTint": [0.56, 0.52, 0.43, 0.92],
+        "UnitShade": [0.6, 1.0, 0.85, 0],
+        "GroundTint": [0.58, 0.53, 0.49, 0.3],
+        "GroundShade": [0.3, 0.8, 0, 0],
+        "GrassTint": [0.6, 0.57, 0.36, 0.66]
+      }
+    },
+    {
+      "name": "Concept, lighter",
+      "sun": {
+        "pitch": -32,
+        "yaw": 122,
+        "intensity": 7.5,
+        "color": [1.0, 0.91, 0.8],
+        "angle": 1.4
+      },
+      "sky": {
+        "intensity": 3.0,
+        "color": [1.0, 0.97, 0.94]
+      },
+      "unitLight": 1.4,
+      "grade": {
+        "ColorSaturation": {"X": 0.82, "Y": 0.82, "Z": 0.82, "W": 1},
+        "ColorContrast": {"X": 0.92, "Y": 0.92, "Z": 0.92, "W": 1},
+        "ColorGainShadows": {"X": 1.08, "Y": 1.03, "Z": 1.0, "W": 1},
+        "VignetteIntensity": 0.2,
+        "AutoExposureBias": 1.45
+      },
+      "materials": {
+        "UnitTint": [0.68, 0.64, 0.54, 0.9],
+        "UnitShade": [0.55, 0.9, 0.85, 0],
+        "GroundTint": [0.71, 0.65, 0.59, 0.34],
+        "GroundShade": [0.22, 0.8, 0, 0],
+        "GrassTint": [0.76, 0.7, 0.42, 0.7]
+      }
+    }
+  ]
+}

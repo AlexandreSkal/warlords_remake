@@ -15,6 +15,7 @@ import unreal
 
 HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.insert(0, HERE)
+import light_unit_material  # noqa: E402
 import matgraph  # noqa: E402
 import import_nature  # noqa: E402
 importlib.reload(matgraph)
@@ -127,6 +128,8 @@ def ground(tex, types):
             t = tex[f"T_{ph}_{short}"]
             inputs[key + letter] = (g.node(unreal.MaterialExpressionTextureObject, texture=t,
                                            sampler_type=matgraph.KINDS[matgraph.kind_of(t)][3]), "")
+    inputs["LookTint"] = light_unit_material.look(g, "GroundTint")
+    inputs["LookShade"] = light_unit_material.look(g, "GroundShade")
     grasses = ("Meadow", "Tall", "Stones", "Dry", "Reeds")
     e = g.hlsl(shader("terrain_look_ground.ush"), inputs,
                {"return": 3, "OutNormal": 3, "OutRough": 1, "OutAO": 1, **{"Out" + n: 1 for n in grasses}})
@@ -176,7 +179,8 @@ def blade(name, tex, wind):
     uv = g.node(unreal.MaterialExpressionTextureCoordinate)
     noise = {n: (g.tex(tex["T_Macro"], world_uv(g, NOISE[n])), "R") for n in ("NoiseBig", "NoiseMid")}
     inputs = {"UV": (uv, ""), "Rand": (g.node(unreal.MaterialExpressionPerInstanceRandom), ""),
-              "Tint": (g.vector("Tint", (1.0, 1.0, 1.0)), ""), **noise}
+              "Tint": (g.vector("Tint", (1.0, 1.0, 1.0)), ""),
+              "LookTint": light_unit_material.look(g, "GrassTint"), **noise}
     e = g.hlsl(shader("terrain_look_grass.ush"), inputs, {"return": 3, "OutSub": 3})
     g.out(e, MP.MP_BASE_COLOR, "return")
     g.out(e, MP.MP_SUBSURFACE_COLOR, "OutSub")

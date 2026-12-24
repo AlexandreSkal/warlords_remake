@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-24T03:00:55Z",
+  "audited": "2026-12-24T03:31:06Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit",

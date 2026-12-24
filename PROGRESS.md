@@ -7,6 +7,7 @@ a task or milestone finishes. Newest entries first.
 ## Current state (2026-12-16)
 
 - **Engine: Unreal** (owner, 2026-12-23). Godot is not continued; T144 removes it and keeps its gameplay as reference. `simulation/` and `content/` stay.
+- T200 in review (2026-12-24), waits for the owner: the game with the look of the in-game concept pictures, beside today's. Key L in Play switches (today, Concept, Concept lighter); numbers in `unreal/looks/looks.json`. On branch `claude/T200-concept-look`, open the project of the T200 worktree. Not reviewed by an independent critic.
 - T191 in review (2026-12-23), waits for the owner: the Dwarf Runner has two captured runs, animation/walk v002 (244 cm/s) and animation/sprint v001 (411 cm/s for the 400 of his balance speed), already in Unreal. Every unit in the game follows the speed rule. Shared code: `art/pipeline/tools/captured.py`.
 - T189 complete (2026-12-23), jog approved by the owner. **Speed rule**: every unit has two ways to move and one fits its balance speed (`movement` in `content/art/unit-standard.json`; "Check animations" in the Hub's Art flow page). Dwarf Infantry has animation/jog v001 at 200 cm/s and Unreal picks walk or run by speed. Not reviewed by an independent critic.
 - T192 in review (2026-12-23), waits for the owner: Dwarf Infantry without the hat as a test, `model/assembled` v006 beside v005. The game keeps the hat until the owner chooses; then rig, clips, Unreal and concept follow.

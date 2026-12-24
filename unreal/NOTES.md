@@ -514,3 +514,26 @@ model up close is for heroes. Not in the game yet.
   the neck, which the light model already had fixed.
 - `set_forced_lod` does nothing on units drawn on the GPU.
 - Scripts, blend and film: `~/Projects/warlords-media/tests/t186-close-up/`.
+
+## Looks: today and as in the concept pictures (T200, 2026-12-24)
+
+In Play, **L** goes through: 0 the level as it is, 1 Concept, 2 Concept,
+lighter. `warlords.Look <n>` does the same in the console.
+
+- The looks are numbers in `unreal/looks/looks.json`, read again at every
+  switch: edit, save, press L. `RTSLook` changes sun, sky light, unit light, a
+  grade on top of the level's, and the colours in `MPC_Look`. It never edits
+  the level.
+- What separates the concept pictures from the game was light and colour, not
+  models or animation: low sun from the side, brown earth instead of green
+  turf, no pure white or pure blue, matt surfaces, dark folds.
+- Whole-picture grading alone turned units pale. Units, ground and grass need
+  their own colours, hence `MPC_Look`; its default values change nothing.
+- Once per project, in this order: `scripts/headless.sh
+  scripts/ue/look_materials.py scripts/ue/terrain_look_materials.py`.
+- Compare: `LOOK_CHECK=capture_looks.py scripts/capture_look.sh <dir>`.
+  Same frame time in all three (about 10.5 ms, 40 units).
+- Not covered: test buildings, trees and rocks follow the light and the grade
+  only. Far away, blue shirts and trails stand out less than today. The
+  concept's grass is sparser than ours. Snow and desert were not
+  looked at.

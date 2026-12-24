@@ -18,6 +18,7 @@ import unreal
 HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
 UNREAL = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
+import light_unit_material  # noqa: E402
 import matgraph  # noqa: E402
 
 path = sys.argv[1]
@@ -25,7 +26,7 @@ SPEC = json.load(open(path if os.path.isabs(path) else os.path.join(UNREAL, path
 LIMITS = json.load(open(os.path.join(UNREAL, "..", "content", "art", "unit-standard.json")))["limits"]
 NAME, ROOT = SPEC["name"], SPEC["folder"]
 SRC = os.path.join(UNREAL, "WarlordsSpike", "SourceArt", NAME)
-MASTER = "/Game/Warlords/Units/M_LightUnit"
+MASTER = light_unit_material.MASTER
 PARENT = "/Game/Variant_Strategy/Blueprints/BP_StrategyUnit"
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -36,25 +37,7 @@ def master():
     """One material for all light units: colour, normal, and ORM."""
     if eal.does_asset_exist(MASTER):
         return eal.load_asset(MASTER)
-    folder, name = MASTER.rsplit("/", 1)
-    m = tools.create_asset(name, folder, unreal.Material, unreal.MaterialFactoryNew())
-    P = unreal.MaterialProperty
-    out = {}
-    for i, kind in enumerate(("color", "normal", "orm")):
-        e = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -500, 300 * i)
-        e.set_editor_property("parameter_name", kind)
-        e.set_editor_property("texture", eal.load_asset(f"{ROOT}/T_{NAME}_{kind}"))
-        e.set_editor_property("sampler_type", matgraph.KINDS["mask" if kind == "orm" else kind][3])
-        out[kind] = e
-    for kind, pin, prop in (("color", "RGB", P.MP_BASE_COLOR), ("normal", "RGB", P.MP_NORMAL), ("orm", "R", P.MP_AMBIENT_OCCLUSION),
-                            ("orm", "G", P.MP_ROUGHNESS), ("orm", "B", P.MP_METALLIC)):
-        if not mel.connect_material_property(out[kind], pin, prop):
-            raise RuntimeError(f"could not connect {kind}.{pin}")
-    for usage in (unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH, unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH):
-        mel.set_base_material_usage(m, usage)
-    mel.recompile_material(m)
-    eal.save_loaded_asset(m)
-    return m
+    return light_unit_material.build({k: eal.load_asset(f"{ROOT}/T_{NAME}_{k}") for k in ("color", "normal", "orm")})
 
 
 def material():

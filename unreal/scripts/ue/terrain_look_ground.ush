@@ -42,7 +42,10 @@ float2 mudA = float2(1, 0.8);
 float total = 0.0001;
 #define ADD(A) { float a = A; total += a; col = lerp(col, c, a / total); nor = lerp(nor, n, a / total); rgh = lerp(rgh, o.g, a / total); ao = lerp(ao, o.r, a / total); }
 
-[branch] if (road + swamp + bare > 0.004) { TAP(Mud, 520, mudC, mudN, mudA) }
+// A look may show more bare earth; the grass blades stay where they are.
+float earth = max(bare, saturate((nf * 0.55 + nm * 0.6 - 0.68 + LookShade.r) * 3.0) * grass * step(0.001, LookShade.r));
+
+[branch] if (road + swamp + earth > 0.004) { TAP(Mud, 520, mudC, mudN, mudA) }
 
 [branch] if (grass > 0.004)
 {
@@ -51,7 +54,7 @@ float total = 0.0001;
     float3 green = lerp(float3(0.10, 0.125, 0.045), float3(0.17, 0.155, 0.075), saturate(nb * 1.3 - 0.35));
     c = green * (0.22 + 0.95 * dot(c, Luma));
     o.g = 0.88;
-    float b = bare / max(grass, 0.01);
+    float b = earth / max(grass, 0.01);
     c = lerp(c, mudC * float3(0.40, 0.37, 0.31), b * 0.75);
     n = lerp(n, mudN, b);
     o = lerp(o, mudA, b);
@@ -131,9 +134,11 @@ rgh = lerp(rgh, 0.07, pool);
 col = lerp(col, float3(0.012, 0.012, 0.012), pool * 0.7);
 nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.93));
 
+rgh = max(rgh, LookShade.g * (1 - pool)); // mud does not glitter under a low sun
 nor = normalize(lerp(float3(0, 0, 1), nor, lerp(0.4, 1.0, DETAIL)));
 ao = lerp(1, ao, lerp(0.4, 1.0, DETAIL));
 col *= 0.8 + 0.4 * nb;
+col = lerp(dot(col, Luma).xxx, col, LookTint.a) * LookTint.rgb;
 OutNormal = nor;
 OutRough = rgh;
 OutAO = ao;

@@ -92,7 +92,7 @@ day/night, grid, elevation.
 - `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
   captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
   in git: the scripts rebuild them. `unreal/units/*.json`: one light unit each,
-  imported by `scripts/ue/import_light_unit.py` (T177). Tests: `unreal/scripts/build_and_test.sh`.
+  imported by `scripts/ue/import_light_unit.py` (T177). `unreal/looks/looks.json`: light and colours of the whole picture, key L in Play (T200). Tests: `unreal/scripts/build_and_test.sh`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.
