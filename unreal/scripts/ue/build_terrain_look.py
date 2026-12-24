@@ -12,6 +12,8 @@ DATA = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.proj
 LEVEL = "/Game/Warlords/Maps/L_TerrainLook"
 ROOT = "/Game/Warlords/TerrainLook"
 NATURE = "/Game/Warlords/Nature/Meshes"
+TREES = "/Game/Warlords/Trees"
+BLOCK_RADIUS = 1.7  # metres around a trunk of a closed wood; joins up with its neighbours
 HOME = 135.0
 BUILDINGS = [("House1", (-21.5, 11.5), 25, 0.7), ("House3", (23.5, 12.5), -35, 0.7),
              ("House2", (-17.5, -6.5), 70, 0.7), ("House4", (20, -4), -60, 0.7)]
@@ -85,20 +87,52 @@ def water(data):
         c.set_editor_property("cast_shadow", False)
 
 
-def scatter(data):
-    holder = spawn(unreal.Actor, label="Scatter")
+def instances(holder, mesh, items):
     root = sds.k2_gather_subobject_data_for_instance(holder)[0]
     lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    handle, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(
+        parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent))
+    if fail and str(fail):
+        raise RuntimeError(str(fail))
+    comp = lib.get_object(lib.get_data(handle))
+    comp.set_static_mesh(mesh)
+    comp.add_instances(items, False, True)
+    return comp
+
+
+def scatter(data):
+    holder = spawn(unreal.Actor, label="Scatter")
     for name, items in data["instances"].items():
-        handle, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(
-            parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent))
-        if fail and str(fail):
-            raise RuntimeError(str(fail))
-        comp = lib.get_object(lib.get_data(handle))
-        comp.set_static_mesh(eal.load_asset(f"{NATURE}/SM_{name}"))
+        path = next(p for p in (f"{TREES}/SM_{name}", f"{NATURE}/SM_{name}") if eal.does_asset_exist(p))
+        comp = instances(holder, eal.load_asset(path), [
+            unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0, 0, yaw), unreal.Vector(s, s, s))
+            for x, y, z, yaw, s in items])
+        comp.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
         comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
-        comp.add_instances([unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0, 0, yaw), unreal.Vector(s, s, s))
-                            for x, y, z, yaw, s in items], False, True)
+
+
+def closed_woods(data):
+    """No unit walks into a closed wood: an unseen post on each trunk cuts the
+    nav mesh and nothing else."""
+    path = f"{TREES}/SM_WoodBlock"
+    mesh = eal.load_asset(path) if eal.does_asset_exist(path) else eal.duplicate_asset("/Engine/BasicShapes/Cylinder", path)
+    nav = mesh.get_editor_property("nav_collision")
+    nav.set_editor_property("is_dynamic_obstacle", True)
+    nav.set_editor_property("AreaClass", unreal.NavArea_Null)  # no Python name for this one
+    eal.save_loaded_asset(mesh, False)
+    size = unreal.Vector(BLOCK_RADIUS * 2, BLOCK_RADIUS * 2, 4)
+    comp = instances(spawn(unreal.Actor, label="ClosedWoods"), mesh, [
+        unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0, 0, 0), size) for x, y, z in data["blocked"]])
+    comp.set_editor_property("hidden_in_game", True)
+    comp.set_visibility(False)
+    comp.set_editor_property("cast_shadow", False)
+    comp.set_collision_enabled(unreal.CollisionEnabled.QUERY_ONLY)
+    comp.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+    # A click looks for things by type, so the posts are of one it does not ask for.
+    comp.set_collision_object_type(unreal.CollisionChannel.ECC_VEHICLE)
+    # The nav mesh leaves out what blocks neither pawns nor vehicles; nothing here is a vehicle.
+    comp.set_collision_response_to_channel(unreal.CollisionChannel.ECC_VEHICLE, unreal.CollisionResponseType.ECR_BLOCK)
+    comp.set_editor_property("can_ever_affect_navigation", True)
 
 
 def light():
@@ -206,7 +240,7 @@ def scene():
 
 
 def navigation(data):
-    """Units walk everywhere but the lake. The build itself ("--nav-build")
+    """Units walk everywhere but the lake and the closed woods. The build itself ("--nav-build")
     must come some frames later, or the mesh stays empty; headless_steps.py
     waits for it and "--save" stores it."""
     for a in eas.get_all_level_actors():
@@ -257,5 +291,6 @@ else:
     landscape(data)
     water(data)
     scatter(data)
+    closed_woods(data)
     light()
     save()

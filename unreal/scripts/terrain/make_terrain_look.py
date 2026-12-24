@@ -48,6 +48,18 @@ TRAILS = [
 DEAD = [((27, -11), 17), ((46, -2), 20), ((62, -22), 15), ((-30, -26), 5), ((-11, -5), 2.2),
         ((5, 4), 2.0), ((-25, 14), 4), ((12, -24), 5)]
 YARD = ((1, 13), 7.0)
+# closed woods besides the Forest zone and the rim of the map: centre, radius
+WOODS = [((-37, 21), 10), ((-15, 40), 11), ((17, 42), 12), ((-38, -13), 8), ((-11, -30), 7), ((40, 20), 8),
+         ((-82, 26), 15), ((82, 34), 14), ((84, -28), 14), ((-90, -28), 16), ((8, 78), 17), ((4, -86), 13),
+         ((22, -62), 8), ((-20, -84), 11)]
+# blossom beside the houses and the castle; more of it stands on the lake shore
+CHERRIES = [(-14.5, 13), (15.5, 14), (-24.5, -3), (26.5, -8), (-14, 27), (16, 26)]
+RIM = 102
+# no wood here: the armies' field and the castle
+OPEN_GROUND = [((0, 3), 23), ((1, 24), 20)]
+# metres between trunks: closed woods let no unit through, open ones do
+CLOSED, OPEN = 2.7, 6.5
+LEAF, SPRUCE, SHRUBS = ("Leaf_A", "Leaf_B", "Leaf_C"), ("Spruce_A", "Spruce_B", "Spruce_C"), ("Shrub_A", "Shrub_B")
 
 
 def screen(X, Y):
@@ -124,16 +136,55 @@ def build(seed):
     w["Swamp"] = np.maximum(w["Swamp"], 1 - smoothstep(1.0, 1.22, d + 0.12 * fine))   # muddy shore
     h = np.where(road > 0.2, np.maximum(h, WATER + 0.22), h) - 0.12 * road            # trails stay dry
 
+    # How deep in a wood: 1 and more is closed, 0 to 1 the open edge around it.
+    wood = 1 + (np.hypot(R, U) - RIM) / 9 + 1.3 * big + 0.5 * mid
+    for (r, u), rad in [ZONES["Forest"]] + WOODS:
+        d = np.hypot(R - r, U - u) / rad + 0.55 * big + 0.28 * mid
+        wood = np.maximum(wood, 1 + (0.95 - d) * rad / 7)
+    clear = np.maximum.reduce([smoothstep(0.15, 0.6, w[k]) for k in ("Swamp", "Desert")] + [road] + [1 - smoothstep(rad - 7, rad, np.hypot(R - r, (U - u) * 1.1)) for (r, u), rad in OPEN_GROUND])
+    wood = np.clip(wood, 0, 3) * (1 - clear) * (h > WATER + 0.25)
+    w["Forest"] = np.maximum(w["Forest"], smoothstep(0.55, 1.0, wood) * (w["Snow"] < 0.4))
+
     # Each layer covers what comes before it, so the weights sum to one.
     w.update(Dead=dead, Road=road, Grass=np.ones((N, N)))
     for i, name in enumerate(LAYERS):
         for under in LAYERS[:i]:
             w[under] = w[under] * (1 - w[name])
-    return R, U, h, w
+    return R, U, h, w, wood, big
 
 
-def scatter(rng, R, U, h, w):
-    inst = {}
+def guests(rng, cell, put, room, h, w, wood):
+    """A few trees of the Quixel Megaplants (import_megaplants.py) between the
+    others, by a dice of their own so the woods stay as they are. The pines keep
+    off the dead ground and away from the houses."""
+    for r, u in CHERRIES:
+        put("Cherry_B", r, u, rng.uniform(0.8, 0.95), 8)
+    left = {"Cherry": 14, "Pine": 26, "Beech": 160}
+    (lake_r, lake_u), lake = ZONES["Lake"]
+    for r, u in rng.uniform(-118, 118, (40000, 2)):
+        at = cell(r, u)
+        if not at or max(abs(at[0]), abs(at[1])) > HALF - 3:
+            continue
+        i, j = at[2], at[3]
+        if w["Road"][i, j] > 0.1 or h[i, j] < WATER + 0.2 or w["Snow"][i, j] > 0.2 or any(
+                math.hypot(r - a, u - b) < rad - 2 for (a, b), rad in OPEN_GROUND):
+            continue
+        deep, dry = wood[i, j], w["Desert"][i, j]
+        if left["Cherry"] and math.hypot(r - lake_r, u - lake_u) < lake + 9 and w["Grass"][i, j] > 0.4 and deep < 0.5:
+            if room(r, u, 6):
+                put(str(rng.choice(("Cherry_B", "Cherry_C"))), r, u, rng.uniform(0.8, 1.0), 8)
+                left["Cherry"] -= 1
+        elif left["Pine"] and deep < 0.6 and w["Dead"][i, j] < 0.2 and math.hypot(r, u) > 38 and (0.1 < dry < 0.75 or rng.random() < 0.01):
+            if room(r, u, 7):
+                put(str(rng.choice(("Pine_C", "Pine_D"))), r, u, rng.uniform(0.75, 0.95), 8)
+                left["Pine"] -= 1
+        elif left["Beech"] and 0.45 < deep < 1 and room(r, u, 2):
+            put(str(rng.choice(("Beech_A", "Beech_B"))), r, u, rng.uniform(0.9, 1.4), 8)
+            left["Beech"] -= 1
+
+
+def scatter(rng, R, U, h, w, wood, big):
+    inst, blocked = {}, []
 
     def cell(r, u):
         x, y = world(r, u)
@@ -148,16 +199,15 @@ def scatter(rng, R, U, h, w):
                                               round(rng.uniform(0, 360), 1), round(scale, 3)])
 
     rocks = [f"rock_moss_set_01_rock0{k}" for k in range(1, 7)]
-    firs = ["fir_tree_01_a", "fir_tree_01_b", "fir_tree_01_c"]
     young = ["fir_sapling_medium_a", "fir_sapling_medium_b"]
     twigs = ["dry_branches_medium_01_a", "dry_branches_medium_01_b"]
     dead_wood = ["dead_tree_trunk_02", "tree_stump_01"]
     # per ground: chance per try, meshes, scale range, sink in cm
     rules = {
-        "Forest": [(0.55, firs, (0.45, 0.75), 20), (0.12, young, (0.6, 1.0), 10), (0.05, dead_wood, (0.7, 1.1), 10),
+        "Forest": [(0.10, dead_wood, (0.7, 1.1), 10),
                    (0.05, rocks, (0.4, 1.2), 10)],
         "Desert": [(0.035, ["namaqualand_boulder_03"], (0.25, 0.9), 15), (0.04, twigs, (0.9, 1.7), -8)],
-        "Snow": [(0.13, firs, (0.4, 0.7), 20), (0.07, young, (0.6, 1.0), 10), (0.05, rocks, (0.5, 1.6), 12)],
+        "Snow": [(0.07, young, (0.6, 1.0), 10), (0.05, rocks, (0.5, 1.6), 12)],
         "Swamp": [(0.06, dead_wood, (0.7, 1.3), 25), (0.08, twigs, (1.0, 2.0), -2), (0.03, rocks, (0.3, 0.8), 10)],
         "Dead": [(0.10, rocks, (0.25, 0.9), 6), (0.12, twigs, (0.9, 1.8), -8), (0.04, dead_wood, (0.6, 1.1), 10)],
         "Grass": [(0.018, rocks, (0.3, 0.9), 10), (0.006, young, (0.4, 0.7), 10)],
@@ -172,13 +222,51 @@ def scatter(rng, R, U, h, w):
         if (abs(r) < 14 and -13 < u < 16) or w["Road"][i, j] > 0.25 or h[i, j] < WATER - 0.35:
             continue  # armies, trails and deep water stay clear
         kind = next((k for k in rules if w[k][i, j] > 0.6), None)
-        rim = math.hypot(r, u) > 104
-        for chance, meshes, (lo, hi), sink in (rules["Forest"] if rim and kind == "Grass" else rules.get(kind, [])):
+        for chance, meshes, (lo, hi), sink in rules.get(kind, []):
             if roll < chance:
                 put(str(rng.choice(meshes)), r, u, rng.uniform(lo, hi), sink)
                 break
             roll -= chance
-    return inst
+
+    # Trees keep a distance of their own, or a wood would have knots and holes.
+    grid = {}
+
+    def room(r, u, gap):
+        n = int(gap // CLOSED) + 1
+        gi, gj = int(r // CLOSED), int(u // CLOSED)
+        near = (t for i in range(gi - n, gi + n + 1) for j in range(gj - n, gj + n + 1) for t in grid.get((i, j), ()))
+        if any((r - a) ** 2 + (u - b) ** 2 < gap * gap for a, b in near):
+            return False
+        grid.setdefault((gi, gj), []).append((r, u))
+        return True
+
+    for r, u in rng.uniform(-122, 122, (90000, 2)):
+        at = cell(r, u)
+        if not at or max(abs(at[0]), abs(at[1])) > HALF - 2:
+            continue
+        i, j = at[2], at[3]
+        deep, snow = wood[i, j], w["Snow"][i, j] > 0.4
+        if w["Road"][i, j] > 0.15 or h[i, j] < WATER + 0.1 or any(math.hypot(r - a, u - b) < rad - 4 for (a, b), rad in OPEN_GROUND):
+            continue
+        if deep >= 1:
+            if not room(r, u, CLOSED * rng.uniform(0.85, 1.15)):
+                continue
+            # Kinds grow in groves; the wood rises from its edge inwards.
+            spruce = snow or big[i, j] + 0.25 * rng.uniform(-1, 1) > 0.05
+            size = rng.uniform(0.8, 1.05) * min(0.8 + 0.2 * deep, 1.1)
+            put(str(rng.choice(SPRUCE if spruce else LEAF)), r, u, size * (0.38 if spruce else 0.62), 12)
+            blocked.append([round(v * 100, 1) for v in world(r, u)] + [round(h[i, j] * 100, 1)])
+        elif deep > 0.25:
+            if deep > 0.7 and rng.random() < 0.5:
+                if room(r, u, 1.8):
+                    put(str(rng.choice(SHRUBS)), r, u, rng.uniform(0.5, 0.9), 5)
+            elif room(r, u, OPEN * rng.uniform(0.7, 1.2)):
+                spruce = snow or big[i, j] > 0.05
+                put(str(rng.choice(SPRUCE if spruce else LEAF)), r, u, rng.uniform(0.75, 1.0) * (0.36 if spruce else 0.6), 12)
+        elif (snow or w["Grass"][i, j] > 0.8) and rng.random() < (0.02 if snow else 0.006) and room(r, u, OPEN * 1.5):
+            put(str(rng.choice(SPRUCE if snow else LEAF)), r, u, rng.uniform(0.8, 1.1) * (0.36 if snow else 0.62), 12)
+    guests(np.random.default_rng(71), cell, put, room, h, w, wood)
+    return inst, blocked
 
 
 def main():
@@ -187,7 +275,7 @@ def main():
     ap.add_argument("--seed", type=int, default=5)
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
-    R, U, h, w = build(a.seed)
+    R, U, h, w, wood, big = build(a.seed)
     Image.fromarray(np.clip(np.round(32768 + h * 100 / Z_STEP_CM), 0, 65535).astype(np.uint16)).save(
         os.path.join(a.out_dir, "heightmap.png"))
     w8 = {k: np.round(w[k] * 255).astype(int) for k in LAYERS[1:]}
@@ -195,8 +283,8 @@ def main():
     assert w8["Grass"].min() >= -3  # rounding only
     for name, v in w8.items():
         Image.fromarray(np.clip(v, 0, 255).astype(np.uint8), "L").save(os.path.join(a.out_dir, f"weight_{name}.png"))
-    inst = scatter(np.random.default_rng(a.seed + 1), R, U, h, w)
-    json.dump({"step_cm": STEP * 100, "water_cm": WATER * 100, "layers": LAYERS, "zones": ZONES, "vertices": N, "instances": inst}, open(os.path.join(a.out_dir, "scatter.json"), "w"))
+    inst, blocked = scatter(np.random.default_rng(a.seed + 1), R, U, h, w, wood, big)
+    json.dump({"step_cm": STEP * 100, "water_cm": WATER * 100, "layers": LAYERS, "zones": ZONES, "vertices": N, "instances": inst, "blocked": blocked}, open(os.path.join(a.out_dir, "scatter.json"), "w"))
     print(f"height {h.min():.1f}..{h.max():.1f} m; " + ", ".join(f"{k} {w[k].mean():.0%}" for k in LAYERS))
     print(", ".join(f"{k} {len(v)}" for k, v in inst.items()))
 

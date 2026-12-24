@@ -87,6 +87,7 @@ private:
 	void Hide(FUnit& Unit);
 	void Animate(FUnit& Unit, float Blend, float DeltaTime);
 	void Move(FUnit& Unit);
+	void MarkSeen() const;
 	FRTSUnitBatch* FindOrAddBatch(USkeletalMeshComponent& Own, UAnimSequence& First);
 
 	UPROPERTY(Transient) TMap<TObjectPtr<USkeletalMesh>, FRTSUnitBatch> Batches;
