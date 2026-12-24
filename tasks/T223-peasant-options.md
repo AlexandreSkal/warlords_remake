@@ -1,7 +1,7 @@
 ---
 id: T223
 title: Three Human Peasant options and a proposed look for Humans
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T223-peasant-options
@@ -38,7 +38,7 @@ yet: propose their look; `style.json` comes from the approved unit.
 - For the final concept: A more blue from above (shoulder cloth); B smaller
   clogs, thicker prongs, hat a little narrower; C lower basket, and decide
   whether he drops it to fight.
-- The step `options` is not marked: the owner has not picked yet.
+- The owner picked option A (2026-12-24); step `options` marked.
 
 ### Proposed look for Humans (becomes `style.json` with the approved unit)
 
