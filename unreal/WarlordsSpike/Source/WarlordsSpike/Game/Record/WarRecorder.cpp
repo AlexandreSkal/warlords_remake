@@ -566,6 +566,10 @@ TSharedRef<FJsonObject> UWarRecorder::Record() const
 		Set(*Row, TEXT("side"), Side->Number);
 		Row->SetStringField(TEXT("race"), Side->Race.ToString());
 		Row->SetBoolField(TEXT("computer"), Side->bComputer);
+		if (!Side->Level.IsNone())
+		{
+			Row->SetStringField(TEXT("level"), Side->Level.ToString());
+		}
 		if (const FOneSide* Did = Sides.Find(Side->Number))
 		{
 			Set(*Row, TEXT("orders"), Did->Orders);

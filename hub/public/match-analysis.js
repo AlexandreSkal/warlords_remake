@@ -126,7 +126,7 @@ export const stateOf = record => (record.state === 'running' && record.stale ? '
 export function summary(record) {
   const { id, kind, started, map, seed, seconds, winner, build, batch } = record;
   return { id, kind, started, map, seed, seconds, winner, build, batch, state: stateOf(record), findings: findings(record),
-    sides: record.sides.map(({ side, race, computer, units }) => ({ side, race, computer, units: units ?? {} })) };
+    sides: record.sides.map(({ side, race, computer, level, units }) => ({ side, race, computer, ...(level && { level }), units: units ?? {} })) };
 }
 
 /** How likely a fair coin is to split at least this unevenly. */

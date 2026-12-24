@@ -25,6 +25,12 @@ The rules of a match. The server decides; clients see what is replicated.
   `Saved/SaveGames/WarlordsHeroes.sav`. `?Hero=none` in the address of the map
   plays with a new hero and saves nothing: every check script must use it. In the
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
+- `Computer/WarComputerLevel` holds the six levels of the computer
+  (`content/mechanics/computer-levels.json`, `AWarSide::Level`): prices, army limit,
+  research, towers, mana, hero, attacks, repairs, experience. `UWarLevelChoice` asks
+  the player before the match; `L_Match?Level=lord` answers for him, `?Level2=lord`
+  for one side. A computer without a level plays by the rules of a player: leave it
+  so for measurements. Side 2 wins most matches of equal computers (T279).
 - `Computer/WarComputerHero` makes the hero of a computer side for each match, by
   the level of the best hero of the players.
 - `Hud/` reads the state and sends orders and commands through

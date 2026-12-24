@@ -1,6 +1,7 @@
 #include "Game/Hero/WarHeroes.h"
 
 #include "Engine/World.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -169,7 +170,8 @@ int32 UWarHeroes::Worth(const AWarSide& Side, bool bWon) const
 			continue;
 		}
 		Points += bWon || Other->bLost ? Value(TEXT("side-beaten")) : 0;
-		Points += bWon ? Value(Other->bComputer ? TEXT("computer-beaten") : TEXT("player-beaten")) : 0;
+		const int32 ForLevel = FWarComputerLevel::Of(Other).Experience;
+		Points += !bWon ? 0 : ForLevel >= 0 ? ForLevel : Value(Other->bComputer ? TEXT("computer-beaten") : TEXT("player-beaten"));
 	}
 	Points = FMath::Clamp(Points, Value(TEXT("least")), Value(TEXT("most")));
 	Points += Points * FromTable(TEXT("training"), TEXT("training"), Hero.Grown(Base()).Skill(EWarSkill::Training)) / 100;

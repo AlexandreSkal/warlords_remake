@@ -23,6 +23,8 @@ public:
 	/** What its units wear: the same hue, washed, so that an army fits the ground it stands on. */
 	UPROPERTY(Replicated) FLinearColor Cloth = FLinearColor(0.017f, 0.030f, 0.054f);
 	UPROPERTY(Replicated) bool bComputer = false;
+	/** How strong a computer is (content/mechanics/computer-levels.json); none: it plays by the rules of a player. */
+	UPROPERTY(Replicated) FName Level;
 	UPROPERTY(Replicated) bool bLost = false;
 
 	UPROPERTY(Replicated) FWarCost Stock;

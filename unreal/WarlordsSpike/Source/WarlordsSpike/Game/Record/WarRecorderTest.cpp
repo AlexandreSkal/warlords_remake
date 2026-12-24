@@ -100,6 +100,8 @@ bool FWarRecorderMatchTest::RunTest(const FString&)
 		TestEqual(TEXT("of the other side too; builders are no soldiers"), Rows(*Samples.Last(), TEXT("sides"))[1]->GetIntegerField(TEXT("soldiers")), 0);
 		TestEqual(TEXT("but counted"), Rows(*Samples.Last(), TEXT("sides"))[1]->GetIntegerField(TEXT("builders")), 1);
 	}
+	Test.Match->Side(2)->Level = TEXT("lord");
+	TestEqual(TEXT("the level of a computer is told"), Rows(*Recorder->Record(), TEXT("sides"))[1]->GetStringField(TEXT("level")), FString(TEXT("lord")));
 	TestEqual(TEXT("units on the map at the start count as made"), Tally(*Now, 2, TEXT("units"), TEXT("dwarf-runner"), TEXT("made")), 1.0);
 	TestEqual(TEXT("losses are counted"), Tally(*Now, 2, TEXT("units"), TEXT("dwarf-runner"), TEXT("lost")), 1.0);
 	TestEqual(TEXT("for who killed too"), Tally(*Now, 1, TEXT("units"), TEXT("dwarf-infantry"), TEXT("killed")), 1.0);

@@ -11,7 +11,7 @@ const index = '/production/matches';
 const colours = ['#3987e5', '#e66767', '#199e70', '#c98500', '#9887ef', '#e76624', '#00a8b8', '#e24d8b']; // as the sides in the game
 const levelNames = { bug: '✖ Bug', odd: '▲ Odd', look: '⚑ Marked' };
 const count = value => Math.round(value).toLocaleString('en');
-const nameOf = ({ side, computer }, kind) => 'Side ' + side + (kind === 'battle' ? '' : computer ? ' (computer)' : ' (player)');
+const nameOf = ({ side, computer, level }, kind) => 'Side ' + side + (kind === 'battle' ? '' : computer ? ' (' + (level ? 'computer, ' + level : 'computer') + ')' : ' (player)');
 const day = started => new Date(started).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const words = id => id.replaceAll('-', ' ');
 

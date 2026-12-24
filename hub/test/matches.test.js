@@ -117,3 +117,8 @@ test('records are read from the folder; what is broken is named and nothing leav
   for (const path of ['/match-pictures/../x.png', '/match-pictures/x.json', '/match-pictures/']) assert.equal(matchPicture(path), null);
   assert.deepEqual(await loadMatches(join(folder, 'missing')), { matches: [], batches: [], broken: [] });
 });
+
+test('the summary tells the level of a computer that has one', () => {
+  const { sides } = summary(match({ sides: [side(1), side(2, { level: 'lord' })] }));
+  assert.deepEqual(sides.map(({ level }) => level), [undefined, 'lord']);
+});

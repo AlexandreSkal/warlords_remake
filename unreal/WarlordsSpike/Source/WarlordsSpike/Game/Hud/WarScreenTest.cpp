@@ -1,6 +1,7 @@
 #include "Game/Hud/WarScreen.h"
 
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Effects/WarEffects.h"
 #include "Game/Hero/WarHeroes.h"
@@ -363,6 +364,39 @@ bool FWarScreenHeroTest::RunTest(const FString&)
 		TestFalse(TEXT("too little for another"), Screen.Growth().Buttons[0].Why.IsEmpty());
 		Pick(EKeys::One, TEXT("str"));
 		TestEqual(TEXT("so nothing happens"), Heroes.Own()->Points, 1);
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenLevelTest, "Hud.Screen.Level")
+bool FWarScreenLevelTest::RunTest(const FString&)
+{
+	struct FTry { FKey Key; const TCHAR* Level; const TCHAR* Got; };
+	for (const bool bKeys : {true, false})
+	{
+		for (const FTry& Try : {FTry{EKeys::One, TEXT("squire"), TEXT("squire")}, {EKeys::Six, TEXT("emperor"), TEXT("emperor")}, {EKeys::Enter, TEXT("knight"), TEXT("knight")}})
+		{
+			FScreenWorld Test;
+			AWarScreen& Screen = *Test.Screen;
+			TestTrue(TEXT("no question by itself"), !Screen.AsksLevel());
+			FName Got;
+			Test.World->GetSubsystem<UWarLevelChoice>()->Ask(false, [&](FName Level) { Got = Level; });
+			TestTrue(TEXT("six levels to choose from"), Screen.AsksLevel() && Screen.Levels().Num() == 6);
+			if (Screen.Levels().Num() != 6)
+			{
+				return false;
+			}
+			TestEqual(TEXT("with what they mean"), Screen.Levels()[0].Name + TEXT(": ") + Screen.Levels()[0].Text, TEXT("Squire: prices 150%, army +4, its hero at 33% of your level"));
+			TestEqual(TEXT("and the strongest"), Screen.Levels()[5].Name + TEXT(": ") + Screen.Levels()[5].Text, TEXT("Emperor: prices 78%, army +24, its hero at your level"));
+			TestFalse(TEXT("the keys of the match rest"), Screen.PressKey(EKeys::H));
+			TestTrue(TEXT("Esc opens the menu over it"), Screen.PressKey(EKeys::Escape) && Screen.IsMenuOpen());
+			TestFalse(TEXT("where no level is chosen"), Screen.PressKey(EKeys::One));
+			Screen.PressKey(EKeys::Escape);
+			TestTrue(TEXT("and closes it again"), Got.IsNone() && !Screen.IsMenuOpen() && Screen.AsksLevel());
+			bKeys ? (void)Screen.PressKey(Try.Key) : Screen.ChooseLevel(Try.Level);
+			TestEqual(TEXT("chosen"), Got, FName(Try.Got));
+			TestFalse(TEXT("and the question goes"), Screen.AsksLevel());
+		}
 	}
 	return true;
 }

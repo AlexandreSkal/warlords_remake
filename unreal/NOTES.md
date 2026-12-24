@@ -646,6 +646,9 @@ one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
   clicks, wins and plays again; `--watch <dir>` lets two computers play to the end.
   Add `-nullrhi` when the graphics card is busy: no pictures, the same match.
 - `L_Match?Computers=1`: the computer plays side 1 and up; 3: nobody does.
+- The player is asked how strong the computer shall be; `?Level=knight` skips that.
+  `scripts/play_match.sh --level <dir>` checks it with true clicks;
+  `MATCH_LEVELS="emperor squire"` with `--watch`, `LEVELS=` with `play_matches.sh`.
 - The ground has three heights, 3 m apart (z -300, 0, 300); the 34 m around a
   start are flat.
 - Clearings in the woods and nooks between buildings are islands of the nav mesh:

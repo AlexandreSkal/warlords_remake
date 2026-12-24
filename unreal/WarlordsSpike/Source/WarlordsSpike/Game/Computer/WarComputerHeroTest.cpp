@@ -18,7 +18,7 @@ bool FWarComputerHeroLevelTest::RunTest(const FString&)
 		TSet<int32> Seen;
 		for (int32 Try = 0; Try < 300; ++Try)
 		{
-			Seen.Add(WarComputerHero::Level(Row.Players, Dice));
+			Seen.Add(WarComputerHero::Level(Row.Players, 1.f, Dice));
 		}
 		Seen.Sort([](int32 A, int32 B) { return A < B; });
 		const TArray<int32> Levels = Seen.Array();

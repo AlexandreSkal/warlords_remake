@@ -236,6 +236,39 @@ expect Hero
 shot {OUT}/9-hero-again.png
 10
 """
+elif os.environ.get("HUD_LEVEL"):  # on L_Match, by play_match.sh --level: a click chooses the level of the computer
+    STEPS = f"""
+move 960 200
+60
+shot {OUT}/1-question.png
+10
+click 960 604
+30
+shot {OUT}/2-chosen.png
+10
+key H
+10
+expect Hero
+lose 2
+30
+shot {OUT}/3-victory.png
+10
+key Enter
+200
+shot {OUT}/4-again.png
+10
+key Escape
+10
+shot {OUT}/5-menu.png
+10
+key Escape
+10
+key Six
+10
+key H
+10
+expect Hero
+"""
 elif os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
 move 960 500

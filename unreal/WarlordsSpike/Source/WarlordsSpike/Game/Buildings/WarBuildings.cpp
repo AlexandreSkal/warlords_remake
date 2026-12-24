@@ -7,6 +7,7 @@
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarExperience.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -169,7 +170,7 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 		if (Why.IsEmpty())
 		{
 			const FWarOffer& Offer = *Building.Plan().Research(Command.What);
-			Add(Side, Building, Offer.Id, Price(Side.Number, Offer.Cost), Offer.Seconds);
+			Add(Side, Building, Offer.Id, Price(Side.Number, Offer.Cost), Offer.Seconds * FWarComputerLevel::Of(&Side).Research);
 		}
 		return Why;
 	});
@@ -297,7 +298,8 @@ FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet) const
 	const FName Merchant(TEXT("merchant"));
 	const FWarTable* Table = FWarCatalog::Get().Table(Merchant, TEXT("cost"));
 	const UWarUnit* Hero = Match->Hero(Number);
-	const int32 Percent = Hero && Table ? Table->At(double(Hero->UnitType().Skill(EWarSkill::Merchant))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
+	const int32 Fixed = FWarComputerLevel::Of(Match->Side(Number)).Merchant;
+	const int32 Percent = Table && (Hero || Fixed >= 0) ? Table->At(double(Fixed >= 0 ? Fixed : Hero->UnitType().Skill(EWarSkill::Merchant))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
 	FWarCost Made;
 	for (int32 Index = 0; Index < War::Resources; ++Index)
 	{
@@ -1107,7 +1109,7 @@ void UWarBuildings::CountArmy(AWarSide& Side) const
 		}
 	}
 	const double Bend = Catalog.Number(Limits, TEXT("command-bend"));
-	Points += (Base ? Base->Plan().At(Base->Level).Army : 0) + (Command <= Bend ? Command * 0.5 : Command - Bend * 0.5);
+	Points += (Base ? Base->Plan().At(Base->Level).Army : 0) + FWarComputerLevel::Of(&Side).Army + (Command <= Bend ? Command * 0.5 : Command - Bend * 0.5);
 	Side.ArmyLimit = FMath::Min(FMath::FloorToInt32(Points * Catalog.Number(Limits, TEXT("scale"))), FMath::RoundToInt32(Catalog.Number(Limits, TEXT("most"))));
 	Side.ArmyUsed = Army(Side.Number, true);
 }

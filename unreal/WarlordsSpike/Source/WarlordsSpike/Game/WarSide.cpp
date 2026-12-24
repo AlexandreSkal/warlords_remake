@@ -27,6 +27,7 @@ void AWarSide::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 	DOREPLIFETIME(AWarSide, Colour);
 	DOREPLIFETIME(AWarSide, Cloth);
 	DOREPLIFETIME(AWarSide, bComputer);
+	DOREPLIFETIME(AWarSide, Level);
 	DOREPLIFETIME(AWarSide, bLost);
 	DOREPLIFETIME(AWarSide, Stock);
 	DOREPLIFETIME(AWarSide, StockLimit);

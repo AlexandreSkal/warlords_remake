@@ -8,6 +8,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
@@ -77,6 +78,7 @@ void AWarScreen::BeginPlay()
 {
 	Super::BeginPlay();
 	const FWarCatalog& Catalog = FWarCatalog::Get();
+	AllLevels = WarHud::Levels();
 	bShowFull = Catalog.Number(TEXT("hp-bar-visibility"), TEXT("show-at-full")) != 0.0;
 	if (const FWarTable* Table = Catalog.Table(TEXT("game-speed"), TEXT("speeds")))
 	{
@@ -361,6 +363,15 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (bMenu)
 	{
 		return false;
+	}
+	if (AsksLevel())
+	{
+		const FWarButton* Level = AllLevels.FindByPredicate([&](const FWarButton& Each) { return Key == EKeys::Enter ? Each.Id == LastLevel() : Each.Key == Key; });
+		if (Level)
+		{
+			ChooseLevel(Level->Id);
+		}
+		return Level != nullptr;
 	}
 	static const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Digits); ++Index)
@@ -833,6 +844,22 @@ void AWarScreen::MapClick(const FVector2D& At, bool bOrder, bool bQueue)
 	{
 		Order(EWarOrder::Move, nullptr, Place, bQueue);
 	}
+}
+
+bool AWarScreen::AsksLevel() const
+{
+	return GetWorld()->GetSubsystem<UWarLevelChoice>()->IsAsking();
+}
+
+FName AWarScreen::LastLevel() const
+{
+	return GetWorld()->GetSubsystem<UWarLevelChoice>()->Last();
+}
+
+void AWarScreen::ChooseLevel(FName Level)
+{
+	GetWorld()->GetSubsystem<UWarLevelChoice>()->Answer(Level);
+	Refresh();
 }
 
 void AWarScreen::OpenMenu(bool bOpen)
