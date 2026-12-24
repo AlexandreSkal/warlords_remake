@@ -1487,14 +1487,14 @@
     },
     "concept/levels": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-24T16:03:31.411Z",
           "note": "No 1 e 2 esta ok o 3 e 4 ja ficaram muito parecidos e o 5 ta ok. Mas dependendo da mudanca no 3 e 4 5 tbm deve mudar",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -1522,6 +1522,31 @@
             "concept/option-a@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-24T16:05:59.978Z",
+          "author": "claude",
+          "note": "Levels 3 and 4 told apart: 3 is wide and low with a crown of iron posts on the roof; 4 is tall, great domes on the keep and on the side towers, higher wall and gate towers. 5 follows 4: same tall base, central tower raised above it. 1 and 2 keep their shapes; the camera is a little farther out (T245)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "levels-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1943103,
+              "sha256": "c6ce55b51279ee3837baad94bf3773ff749176974b3efc34de92e5364f505614"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "Shapes only, no materials. At game distance each level has its own outline; same footprint in all five."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Níveis 1 a 5"
