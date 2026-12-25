@@ -35,7 +35,8 @@ export async function getRace(id) {
   return races.find(race => race.id === id);
 }
 
-export function recordCard(race, kind, record) {
+// `ours` is what the page adds at the end of a card.
+export function recordCard(race, kind, record, ours = null) {
   const building = kind === 'buildings';
   const place = building && { M: 'Mine', Q: 'Quest building', G: 'Guardian', E: 'Eggs', S: 'Summoned building' }[record.tier]; // never built
   const other = building ? 'units' : 'buildings';
@@ -56,12 +57,12 @@ export function recordCard(race, kind, record) {
     place ? null : relations.length ? relations.map(id => {
       const target = race[other].find(item => item.id === id);
       return el('a', { class: 'catalog-relation', href: path + other + '/' + id }, icon(target), target.name);
-    }) : empty('None recorded.'));
+    }) : empty('None recorded.'), ours);
 }
 
-export function catalogGrid(race, kind) {
+export function catalogGrid(race, kind, ours = () => null) {
   if (!race[kind].length) return regenerate();
-  const grid = rows => el('div', { class: 'cards' }, rows.map(row => recordCard(race, kind, row)));
+  const grid = rows => el('div', { class: 'cards' }, rows.map(row => recordCard(race, kind, row, ours(row))));
   if (kind === 'units') return grid(race.units);
   const tiers = [...new Set(race.buildings.map(b => String(b.tier)))].sort();
   return el('div', {}, tiers.map(tier => el('section', {},

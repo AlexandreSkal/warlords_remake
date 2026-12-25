@@ -4,11 +4,12 @@ import { api } from '../api.js';
 import { raceStyleLink } from '../components/race-style.js';
 import { standardWarning } from '../components/unit-standard.js';
 import {
-  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  approve, artUrl, catalogUnit, confirmTrash, deleteArt, firstRun, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
+import { stylePicker, stylesOf } from '../components/style-picker.js';
 import { flowPanel } from '../components/flow-panel.js';
-import { loadRuns, startRun } from '../components/runs.js';
+import { loadRuns, runButton, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
 import { artName, comparisonUrl, grownLevels, kindOf, slotName, versionName } from '../art-compare.js';
 import { levelPictures } from '../components/building-levels.js';
@@ -479,6 +480,23 @@ async function reloadPage() {
   draw();
 }
 
+// The dropdown of a building goes to its art in the other style (T369).
+const pickerFor = (styles, value) => (styles.length ? stylePicker(styles, value, style => {
+  const target = styles.find(entry => entry.id === style);
+  location.assign(target.art ? artUrl(art.race, target.art) : artUrl(art.race, art.unit) + '?style=' + style);
+}) : '');
+
+// This building in a style that nobody made yet: what the style is and the button to start.
+function notMadeYet(styles, style) {
+  heading(art.name + ' · Art');
+  main.append(pickerFor(styles, style.id), el('section', { class: 'panel', 'aria-label': 'New style' }, el('h2', {}, 'Not made in this style yet'),
+    el('p', {}, art.name + ' has no art in ' + style.name + '. It gets its own concepts, models and steps; the art in the other styles stays as it is.'),
+    wbc2 ? levelPictures(wbc2.record) ?? el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }) : null,
+    runButton('Create three concepts', () => firstRun(art.race, 'buildings', { name: art.name, id: art.unitId }, style.id),
+      run => location.assign(artUrl(run.race, run.unit)))),
+  el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ', raceStyleLink(art.race)));
+}
+
 export default async function render({ race, unit }) {
   art = await loadArt(race, unit);
   if (!art) {
@@ -486,12 +504,17 @@ export default async function render({ race, unit }) {
     main.append(el('p', {}, link('Start art for this unit', '/production/art?race=' + race + '&unit=' + unit)));
     return;
   }
-  heading(art.name + ' · Art');
+  const { style: current, styles } = isBuilding() ? await stylesOf(race, unit).catch(() => ({ styles: [] })) : { styles: [] };
+  const asked = styles.find(style => style.id === new URLSearchParams(location.search).get('style'));
+  if (asked?.art && asked.art !== unit) return location.replace(artUrl(race, asked.art) + location.hash);
   const catalog = await api('/api/catalog').catch(() => null);
   const entry = catalogUnit(catalog, art);
   wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon,
     large: '/reference-assets/' + (entry.portrait ?? entry.icon), code: entry.code ?? entry.id.toUpperCase(), name: entry.name,
     record: entry, levels: grownLevels(entry).filter(level => level.icon) } : null;
+  if (asked && !asked.art) return notMadeYet(styles, asked);
+  heading(art.name + ' · Art');
+  main.append(pickerFor(styles, current));
   steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
   paired = await loadRuns().then(runs => runs.paired, () => false);

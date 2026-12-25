@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Command line for the unit art pipeline (T129), used by agents and import scripts.
-//   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>] [--kind building]
-//   node hub/server/art-cli.js set <race> <unit> [--kind unit|building] [--unit-id <catalog id>]
+//   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>] [--kind building] [--style <building style>]
+//   node hub/server/art-cli.js set <race> <unit> [--kind unit|building] [--unit-id <catalog id>] [--style <building style>]
 //   node hub/server/art-cli.js title <race> <unit> <stage> <slot> <title>   (the name people see: option-a "Barro e Ferro")
 //   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n] [--title <name of the slot>]
 //        [--based-on vNNN] [--version vNNN] [--tool '{"provider":"tripo","task":"..."}']
@@ -41,12 +41,12 @@ const { positional: [command, ...args], options } = parse(process.argv.slice(2))
 try {
   if (command === 'create') {
     const [race, unit, name] = args;
-    await createArt(content, { race, unit, name, unitId: options['unit-id'], kind: options.kind });
-    console.log('Created art for ' + race + '/' + unit);
+    const art = await createArt(content, { race, unit, name, unitId: options['unit-id'], kind: options.kind, style: options.style });
+    console.log('Created art for ' + race + '/' + art.unit + (art.style ? ', style ' + art.style : ''));
   } else if (command === 'set') {
     const [race, unit] = args;
-    const art = await updateArt(content, { race, unit, kind: options.kind, unitId: options['unit-id'] });
-    console.log(art.name + ': ' + (art.kind ?? 'unit') + (art.unitId ? ', ' + art.unitId : ''));
+    const art = await updateArt(content, { race, unit, kind: options.kind, unitId: options['unit-id'], style: options.style });
+    console.log(art.name + ': ' + (art.kind ?? 'unit') + (art.unitId ? ', ' + art.unitId : '') + (art.style ? ', style ' + art.style : ''));
   } else if (command === 'title') {
     const [race, unit, stage, slot, title] = args;
     await titleSlot(content, { race, unit, stage, slot, title });
@@ -104,8 +104,9 @@ try {
     console.log([style.name + ': ' + style.summary, style.basis, '', 'Body', ...style.body.map(entry => '- ' + entry.name + ': ' + entry.value),
       '', 'Colours', ...style.palette.map(entry => '- ' + entry.name + ' ' + entry.hex + ': ' + entry.use),
       '', 'Rules', ...style.rules.map(entry => '- ' + entry.name + ': ' + entry.text),
+      ...(style.buildingStyles ? ['', 'Building styles, attach only buildings of the one you work in', ...style.buildingStyles.map(entry => '- ' + entry.id + ', ' + entry.name + ': ' + entry.summary)] : []),
       '', 'Approved units, attach as style references',
-      ...references.flatMap(unit => unit.images.map(image => '- ' + unit.name + ' ' + unit.version + ': ' + join(content, image.path)))].join('\n'));
+      ...references.flatMap(unit => unit.images.map(image => '- ' + unit.name + (unit.style ? ', ' + unit.style : '') + ' ' + unit.version + ': ' + join(content, image.path)))].join('\n'));
   } else if (command === 'codes') {
     const [race, unit] = args;
     const { art, given } = await codeVersions(content, { race, unit });

@@ -12,11 +12,12 @@ import { isOpen, loadRuns, runButton, runDetails, stateBadge, voiceButton, while
 const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', end: 'Ready for Unreal' };
 
 function unitCard(unit, run, paired, done) {
+  const title = unit.name + (unit.styleName ? ' · ' + unit.styleName : '');
   const open = run && isOpen(run);
-  return el('article', { class: 'flow-card', 'aria-label': unit.name },
+  return el('article', { class: 'flow-card', 'aria-label': title },
     unit.cover ? el('img', { class: 'flow-cover', src: unit.cover, ...lightPicture(unit.cover, unit.coverHash, '6rem'), alt: '', loading: 'lazy' })
       : el('span', { class: 'flow-cover', 'aria-hidden': 'true' }),
-    el('div', {}, el('h3', {}, link(unit.name, artUrl(unit.race, unit.unit))),
+    el('div', {}, el('h3', {}, link(title, artUrl(unit.race, unit.unit))),
       el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ') + (unit.kind === 'building' ? ' · building' : '')), ' ',
       open ? stateBadge(run) : el('p', {}, el('strong', {}, decisions[unit.action.type] ?? unit.action.label))),
     stageTrack(unit.stages, unit.voice),

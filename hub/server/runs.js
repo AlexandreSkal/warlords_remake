@@ -10,6 +10,7 @@ import { promisify } from 'node:util';
 import { acceptedBy, buildPrompt, flowOf, isOption, stages, usable } from './art-flow.js';
 import { approveVersion, listArt, mediaUrl, readArt, requestVersion } from './art.js';
 import { artSteps } from './art-steps.js';
+import { styleOrders } from './building-styles.js';
 import { deviceStore } from './devices.js';
 import { writeJson } from './files.js';
 
@@ -135,12 +136,13 @@ export function createRuns({ content, directory, project, voices, limit = Number
         order = { stage: input.stage, note };
       }
     }
+    const style = await styleOrders(content, art);
     const result = await orca('agent', 'launch', '--agent', 'claude', '--worktree', 'path:' + project, '--surface', 'chat',
-      '--prompt', buildPrompt(art, order));
+      '--prompt', buildPrompt(art, { ...order, style }));
     known.at = 0;
     const session = result.outcome?.sessionId;
     if (!session) throw fail(503, 'Orca did not open a chat.');
-    const run = { id: randomUUID(), session, race, unit, name: art.name, stage: order.stage ?? null, slot: order.slot ?? null,
+    const run = { id: randomUUID(), session, race, unit, name: art.name + (style ? ' · ' + style.name : ''), stage: order.stage ?? null, slot: order.slot ?? null,
       redo: Boolean(order.redo), note, started: new Date().toISOString() };
     await writeJson(directory, fileName, [run, ...await load()].slice(0, kept));
     return { ...run, state: 'starting', message: '' };
@@ -164,7 +166,7 @@ export function createRuns({ content, directory, project, voices, limit = Number
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
       const now = art && await flow(art);
-      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded) });
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded) });
     }
     return found;
   }

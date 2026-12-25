@@ -148,19 +148,30 @@ function specialNotes(art) {
   return neutral + owned;
 }
 
+// The style of the base this building is made in (T369), from building-styles.js.
+function styleNotes(style) {
+  if (!style) return '';
+  return [
+    'Building style: **' + style.name + '** (`' + style.id + '`). ' + style.summary + ' Every picture and model of this run stays in this style, including all three options when you make them; where the roles or the race style say another material, this wins.',
+    style.follow.length ? 'Buildings of the same style, to look like one base: ' + style.follow.map(art => '`' + art + '`').join(', ') + '. Look at their concepts first and attach them as the reference for materials.' : 'This is the first building of the style.',
+    style.elsewhere.length ? 'The same building exists in another style: ' + style.elsewhere.map(other => '`' + other.art + '` (' + other.style + ')').join(', ') + '. Take only its size and footprint from it, never its look, and do not change its art.' : '',
+  ].filter(Boolean).join(' ');
+}
+
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
-export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
+export function buildPrompt(art, { stage, option, slot, version, note, redo, style }) {
   const name = stagesOf(art).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
   const extra = slot ? '' : stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : '';
   const what = slot ? 'new version of ' + slot : (redo ? 'redo, ' : '') + name[0].toLowerCase() + name.slice(1);
   return [
-    art.name + ' (' + art.race + '): ' + what,
+    art.name + (style ? ', ' + style.name : '') + ' (' + art.race + '): ' + what,
     '',
     'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : '') + '. This is an owner request.',
     '',
     'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage] + extra),
     specialNotes(art),
+    styleNotes(style),
     slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
     option ? 'The owner picked `' + option + '`.' : '',
     redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
