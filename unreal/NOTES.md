@@ -602,6 +602,25 @@ with its three versions by distance. Rebuild:
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
 
+### Another building: the Dwarven Tower (T380, 2026-12-25)
+
+`import_building.py <Name>` makes any building from `SourceArt/<Name>/`; without a name it makes the Citadel. The
+name is that of `content/balance/` without spaces, because the match looks for `/Game/Warlords/<Name>/BP_<Name>`.
+
+1. `blender -b --factory-startup --python-exit-code 1 -P scripts/blender/export_tower.py -- <tower-dwarf-light.glb>
+   <tower-going-up.npz> <folder of tower_*.png> WarlordsSpike/SourceArt/DwarvenTower`. The first is `model/light` in
+   `warlords-media`, the others come from `make_going_up.py mesh` and `make_light.py` of `art/models/dwarves/tower-dwarf/`.
+2. `scripts/headless.sh "scripts/ue/import_building.py DwarvenTower"`.
+3. `BUILD="tower W T" scripts/play_match.sh --build <out-dir>` takes it in hand by its keys, places it with a true click
+   and leaves pictures of the stages, of the match and the frames of a film (20 a second of play, one in five kept).
+
+- For a new building write an export like `export_tower.py`; `building_fbx.py` has what they share. A building brings its
+  own movement as shader code in `building.json` (`move`), so the importer does not change. That of the tower is
+  `site_move.py` beside its `going_up.py`; `verify_site_move.py` compiles it and compares every corner with it.
+- Coordinates of the site: UV1 start and end, UV2 and UV3 the path and how long it takes (negative: it does not leave the
+  way it came), UV4 kind and shade. Kind 7 is still and takes the colour of the side.
+- `flags: false` in `building.json` leaves out the two stand-in flags of the match: the bands of the tower show its side.
+
 ## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
 
 Measured on the middle of the official Steam screenshots (not kept in git) and

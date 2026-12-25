@@ -1,6 +1,7 @@
 """In a window-less -game run: drive the screen of the match with real clicks
 and keys through the console command War.Hud, and take pictures of it (T256).
 Started by check_hud.sh. Each step is a word of War.Hud; a number waits frames."""
+import math
 import os
 import time
 
@@ -488,6 +489,69 @@ hide
 measure without it
 measure without it again
 """
+if os.environ.get("HUD_BUILD"):  # on L_Match, by play_match.sh --build: a building in the hands of a player, from the key to the finished house (T380)
+    TYPE, *KEYS = os.environ["HUD_BUILD"].split()  # "tower W T": its id and the keys that take it in hand
+    WIDE = os.environ.get("BUILD_WIDE", "30")  # metres across the view
+    NEAR = "\n".join(f"beside {kind} 1 {right} {up}" for kind, right, up in (
+        ("dwarf-infantry", -5, -5), ("dwarf-crossbow", -7, -3.5), ("dwarf-lord", 5, -4), ("runelord", 7, -2.5), ("dwarf-runner", 1.5, -6)))
+    STEPS = f"""
+move 960 500
+60
+stock 1000 1000 1000 1000
+bring dwarf-runner 1 4 0
+5
+anchor
+key Period
+10
+expect selected 1 'Dwarven Smith'
+key {KEYS[0]}
+15
+key {KEYS[1]}
+10
+expect placing {TYPE}
+spot
+10
+shot {OUT}/1-ghost.png
+10
+click here
+10
+expect placing None
+until 0.004
+look {TYPE}
+wide {WIDE}
+{NEAR}
+key Escape
+10
+move 960 500
+film 5
+until 0.15
+photo {OUT}/stage-015.png
+until 0.30
+photo {OUT}/stage-030.png
+until 0.56
+photo {OUT}/stage-056.png
+until 0.80
+photo {OUT}/stage-080.png
+until 1
+50
+film 0
+on {TYPE}
+15
+shot {OUT}/in-match.png
+10
+photo {OUT}/stage-100.png
+10
+wide {float(WIDE) * 2.4}
+20
+photo {OUT}/far.png
+10
+wide {WIDE}
+look {TYPE}
+beside {TYPE} 2 9 3
+4
+photo {OUT}/sides.png
+10
+"""
 if os.environ.get("HUD_TRAIL"):  # the mark of an order and the way of a chain of them, instead (T265)
     STEPS = f"""
 move 960 500
@@ -558,15 +622,28 @@ key H
 click 640 420 right
 200
 """
-s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+s = {"n": 0, "film": 0, "frame": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 
 def world():
     return next((p.get_world() for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()), None)
 
 
+def going_up():
+    """The building of this check: the last one that came."""
+    return [b for b in unreal.ObjectIterator(unreal.RTSBuilding) if b.get_world() and not b.get_name().startswith("Default__")][-1]
+
+
+def photo(path, size="1920x1080"):
+    """Without the screen of the match."""
+    unreal.SystemLibrary.execute_console_command(world(), f'HighResShot {size} filename="{path}"')
+
+
 def tick(_):
     s["n"] += 1
+    if s["film"] and s["n"] % s["film"] == 0:
+        photo(f"{OUT}/film_{s['frame']:04d}.png", "1280x720")
+        s["frame"] += 1
     if s["n"] < s["next"]:
         return
     if not s["steps"]:
@@ -591,6 +668,30 @@ def tick(_):
     if step.startswith("key "):  # a key, or one that is held for another
         keys = step[4:].split("+")
         s["steps"][:0] = [f"keydown {k}" for k in keys] + ["2"] + [f"keyup {k}" for k in reversed(keys)] + ["3"]
+        return
+    if step.startswith("until "):  # the building stands as far as this
+        if "house" not in s:
+            s["house"] = going_up()
+        if s["house"].get_editor_property("progress") < float(step[6:]):
+            s["steps"].insert(0, step)
+        return
+    if step.startswith("film "):  # a picture every so many frames; 0 ends it
+        s["film"] = int(step[5:])
+        return
+    if step.startswith("photo "):
+        photo(step[6:])
+        s["next"] = s["n"] + 6
+        return
+    if step == "anchor":  # where War.Hud bring counts from: the runner just stood 4 m along X of it
+        runner = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarfRunner" in c.get_class().get_name() and not c.get_name().startswith("Default__"))
+        s["smith"] = runner.get_actor_location() - unreal.Vector(400, 0, 0)
+        return
+    if step.startswith("beside "):  # "beside Type Side Right Up": one of a type, so many metres from the building as seen on the screen
+        kind, side, right, up = step[7:].split()
+        a, right, up = math.radians(135), float(right), float(up)
+        at, first = s["house"].get_actor_location(), s["smith"]
+        x, y = (at.x - first.x) / 100 + up * math.cos(a) - right * math.sin(a), (at.y - first.y) / 100 + up * math.sin(a) + right * math.cos(a)
+        unreal.SystemLibrary.execute_console_command(world(), f"War.Hud bring {kind} {side} {x:.2f} {y:.2f}")
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])

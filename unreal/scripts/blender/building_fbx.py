@@ -1,0 +1,67 @@
+"""What every building needs on its way to Unreal: meshes with the hours of the work, simple shapes, FBX files.
+Used by export_fortress.py (the Citadel) and export_tower.py. Runs in Blender.
+
+Triangles are arrays [n][3][8]: place in metres of the art, normal, place on the picture."""
+import os
+
+import bpy
+import numpy as np
+
+
+def fresh():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.unit_settings.scale_length = 0.01
+
+
+def faced(p):
+    """The art looks to -Y; the rules of the game want the front at +X, which is +X here too."""
+    p = np.asarray(p, float)
+    return np.stack([-p[..., 1], p[..., 0], p[..., 2]], -1)
+
+
+def to_object(name, t, scale, materials, slot=0, alpha=None, extra=()):
+    """extra: more texture coordinates, one pair for each triangle [n][2] or for each corner [n][3][2]."""
+    me = bpy.data.meshes.new(name)
+    n = len(t)
+    me.from_pydata((faced(t[..., :3]).reshape(-1, 3) * 100 * scale).tolist(), [], np.arange(3 * n).reshape(-1, 3).tolist(), shade_flat=False)
+    me.uv_layers.new(name="UVMap").uv.foreach_set("vector", t[..., 6:8].astype(np.float32).ravel())
+    for i, uv in enumerate(extra):
+        uv = np.array(uv, np.float32)
+        uv = uv.reshape(-1, 2) if uv.ndim == 3 else np.repeat(uv, 3, 0)
+        uv[:, 1] = 1 - uv[:, 1]  # Unreal turns v round.
+        me.uv_layers.new(name=f"Data{i + 1}").uv.foreach_set("vector", uv.ravel())
+    tone = np.ones((3 * n, 4), np.float32)
+    if alpha is not None:
+        tone[:, 3] = np.repeat(alpha, 3)
+    me.color_attributes.new("Tone", "BYTE_COLOR", "CORNER").data.foreach_set("color", tone.ravel())
+    for m in materials:
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", np.broadcast_to(slot, n).astype(np.int32))
+    no = faced(t[..., 3:6]).reshape(-1, 3)
+    me.normals_split_custom_set((no / np.maximum(np.linalg.norm(no, axis=1, keepdims=True), 1e-9)).tolist())
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def hulls(name, rings, scale):
+    """Simple shapes: units walk round them and the mouse finds them. rings: corners of the foot, then those of the top."""
+    out = []
+    for i, co in enumerate(rings):
+        n = len(co) // 2
+        me = bpy.data.meshes.new("hull")
+        me.from_pydata((faced(co) * 100 * scale).tolist(), [], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)])
+        out.append(bpy.data.objects.new(f"UCX_{name}_{i:02d}", me))
+        bpy.context.scene.collection.objects.link(out[-1])
+    return out
+
+
+def write(folder, name, objects):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objects:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objects[0]
+    bpy.ops.export_scene.fbx(filepath=os.path.join(folder, name + ".fbx"), use_selection=True, object_types={"MESH"}, apply_unit_scale=True, apply_scale_options="FBX_SCALE_NONE",
+                             mesh_smooth_type="FACE", use_tspace=True, colors_type="LINEAR", path_mode="STRIP", bake_anim=False)
+    for o in objects:
+        bpy.data.objects.remove(o)

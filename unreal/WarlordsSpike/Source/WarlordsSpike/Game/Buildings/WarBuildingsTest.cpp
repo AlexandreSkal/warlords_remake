@@ -721,6 +721,17 @@ bool FWarBannersTest::RunTest(const FString&)
 	TestTrue(TEXT("and the side that takes it"), Model->GetBanners().Equals(Test.Match->Side(1)->Colour));
 	Citadel->SetSide(War::Neutral);
 	TestTrue(TEXT("grey when it is nobody's"), FMath::IsNearlyEqual(Model->GetBanners().R, Model->GetBanners().B));
+	const auto Parts = [](const UWarBuilding& Of) { TInlineComponentArray<UStaticMeshComponent*> Found(Of.GetOwner()); return Found.FilterByPredicate([](const UStaticMeshComponent* Each) { return Each->GetStaticMesh() != nullptr; }).Num(); };
+
+	UWarBuilding* Tower = Test.Building(TEXT("tower"), 3000.f, 0.f, 2, false);
+	const ARTSBuilding* Clay = Tower ? Cast<ARTSBuilding>(Tower->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the Dwarven Tower has its model"), Clay))
+	{
+		return false;
+	}
+	TestTrue(TEXT("its bands show its side"), Clay->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	TestTrue(TEXT("so it needs no flags beside it"), Parts(*Tower) == 1 && Parts(*Citadel) > 1);
+	TestEqual(TEXT("it goes up with the work"), Clay->Progress, Tower->Built);
 	return true;
 }
 

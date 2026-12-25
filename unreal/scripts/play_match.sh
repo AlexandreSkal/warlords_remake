@@ -12,6 +12,8 @@
 #     of the computer, wins, and is asked again
 #   play_match.sh --menu <out-dir>   without one: true clicks and keys in the
 #     start menu open a test and build a base there at one click each
+#   play_match.sh --build <out-dir>  without one: keys and a true click build
+#     BUILD="tower W T" (its id and keys) in a match, with pictures and a film
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
 #     to its end or for MATCH_SECONDS of play (3600); tells what they do.
 #     MATCH_LEVELS="emperor squire" gives them levels
@@ -26,7 +28,7 @@ map=/Game/Warlords/Maps/$name
 case "$name" in L_Westeros) MATCH_DATA=Westeros/map ;; *) MATCH_DATA=Match ;; esac
 export MATCH_DATA # in SourceArt: where the scripts read the starts and mines
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$name.umap" ] || { echo "no $name yet: see unreal/NOTES.md"; exit 1; }
-if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|watch)$ ]]; then
+if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|build|watch)$ ]]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
 [ -n "${2:-}" ] || { echo "$1 needs a folder for the pictures"; exit 1; }
@@ -44,6 +46,7 @@ if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_ma
   computers+="${one:+?Level1=$one}${two:+?Level2=$two}"; fi
 if [ "$1" = "--level" ]; then computers='?Hero=none'; check=check_hud.py; export HUD_LEVEL=1 HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--fog" ]; then check=check_hud.py; export HUD_FOG="${FOG_WAY:--62 23}" HUD_OUT="$MATCH_OUT"; fi
+if [ "$1" = "--build" ]; then check=check_hud.py; export HUD_BUILD="${BUILD:-tower W T}" HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--menu" ]; then computers='?Menu=1'; check=check_hud.py; export HUD_MENU=1 HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--hands" ]; then
   # A saved hero of its own, new each time: play again must show what he learned.

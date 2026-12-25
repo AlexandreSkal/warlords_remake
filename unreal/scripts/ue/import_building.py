@@ -1,10 +1,18 @@
-"""Make the Dwarf Citadel from the files of blender/export_fortress.py (T199, T356).
+"""Make a building from the files in SourceArt/<Name>: the Dwarf Citadel of
+blender/export_fortress.py (T199, T356), or another one, as the Dwarven Tower of
+blender/export_tower.py (T380).
 
-  scripts/headless.sh scripts/ue/import_building.py
+  scripts/headless.sh "scripts/ue/import_building.py [Name]"     Citadel when no name is given
 
 The finished house (three versions by distance), the building site (one mesh
-whose pieces M_CitadelSite and M_CitadelWorks move by the progress of the work),
-the smoke, and BP_Citadel, a thin Blueprint of RTSBuilding (C++). Safe to run again.
+whose pieces M_<Name>Site moves by the progress of the work), the smoke, and
+BP_<Name>, a thin Blueprint of RTSBuilding (C++). The match finds it by that name:
+the one in content/balance without spaces. Safe to run again.
+What a building has is in its building.json: `move` is the shader code of its
+work (without it, the rules of the Citadel, `SITE`), `side` how it takes the
+colour of its side (without it, `banner`), `smoke`, `lights`, and `flags`, false
+when it needs no stand-in flags to tell whose it is. Pictures `glow` and those
+of the works (`T_<Name>Works_*`) are only for a building that has them.
 `--look` only remakes the materials, `--meshes` leaves the pictures as they are.
 A building over the limits of content/art/building-standard.json is refused."""
 import json
@@ -17,7 +25,8 @@ HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.insert(0, HERE)
 import matgraph  # noqa: E402
 
-NAME, ROOT, SHARED = "Citadel", "/Game/Warlords/Citadel", "/Game/Warlords/Buildings"
+NAME = next((a for a in sys.argv[1:] if not a.startswith("--")), "Citadel")
+ROOT, SHARED = f"/Game/Warlords/{NAME}", "/Game/Warlords/Buildings"
 SRC = os.path.join(matgraph.source_dir(), NAME)
 INFO = json.load(open(os.path.join(SRC, "building.json")))
 LIMITS = json.load(open(os.path.join(HERE, "..", "..", "..", "content", "art", "building-standard.json")))["limits"]
@@ -28,21 +37,44 @@ meshes = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 P = unreal.MaterialProperty
 M = unreal
 
-(FU0, FV0), (FU1, FV1) = INFO["flame"]
-FLAME = f"float2({FU0:.6f}, {1 - FV1:.6f})", f"float2({FU1 - FU0:.6f}, {FV1 - FV0:.6f})"
-# The tongues of fire lean and jump, more at their tips.
-SWAY = f"""
-float2 q = (UV - {FLAME[0]}) / {FLAME[1]};
+
+
+def sway():
+    """The tongues of fire lean and jump, more at their tips."""
+    if "flame" not in INFO:
+        return "float3 Move = 0;"
+    (u0, v0), (u1, v1) = INFO["flame"]
+    low, wide = f"float2({u0:.6f}, {1 - v1:.6f})", f"float2({u1 - u0:.6f}, {v1 - v0:.6f})"
+    return f"""
+float2 q = (UV - {low}) / {wide};
 float3 Move = 0;
 if (all(q > -0.01) && all(q < 1.01)) {{
   float h = saturate(1 - q.y); h *= h;
   float b = T * 9 + dot(L, float3(.021, .017, 0));
   Move = h * float3(3 * sin(b) + 1.5 * sin(b * 2.3), 2 * cos(b * .8), 6 * sin(b * 1.4));
 }}"""
-C, SCALE = INFO["crane"], INFO["scale"]
-xyz = lambda v: "float3({:.3f}, {:.3f}, {:.3f})".format(*v)
-# Same rules as art/models/dwarves/citadel/fortress/going_up.py, Works.at(): metres of the art, whose front (-Y) is +X here.
-SITE = SWAY + f"""
+
+
+SCALE = INFO["scale"]
+SWAY = sway()
+
+
+def own_site():
+    """The movement a building brings along: it works in metres of the art, whose front (-Y) is +X here."""
+    code = "\n".join(INFO["move"]).replace("GONE", "float3(0, 0, -20000)")
+    return SWAY + f"""
+float3 A = float3(-L.y, -L.x, L.z) / {100 * SCALE:.4f};
+float Kind = Mark.x;
+{code}
+float3 O = B - A;
+return Move + float3(-O.y, -O.x, O.z) * {100 * SCALE:.4f};"""
+
+
+def citadel_site():
+    """Same rules as art/models/dwarves/citadel/fortress/going_up.py, Works.at(): metres of the art, whose front (-Y) is +X here."""
+    C = INFO["crane"]
+    xyz = lambda v: "float3({:.3f}, {:.3f}, {:.3f})".format(*v)
+    return SWAY + f"""
 #define EASE(x) (saturate(x) * saturate(x) * (3 - 2 * saturate(x)))
 float3 B = float3(-L.y, -L.x, L.z) / {100 * SCALE:.4f}, A = B;
 if (P < Hours.x || P >= Hours.y) return float3(0, 0, -20000);
@@ -67,13 +99,27 @@ float3 O = B - A;
 return Move + float3(-O.y, -O.x, O.z) * {100 * SCALE:.4f};"""
 
 
-# The cloth of the banners, by its place in the picture, takes the colour of the side (T284) and keeps folds and anvil.
-(BU0, BV0), (BU1, BV1) = INFO["banner"]
-DYE = f"""
-if (any(UV < float2({BU0:.6f}, {1 - BV1:.6f})) || any(UV > float2({BU1:.6f}, {1 - BV0:.6f}))) return Paint;
+SITE = own_site() if "move" in INFO else citadel_site()
+
+
+def dye():
+    """What is blue on the picture takes the colour of the side (T284) and keeps folds, anvil and rivets: the
+    cloth of the banners by its place in the picture, or, with `side`, the pieces marked with its kind."""
+    if "side" in INFO:
+        side = INFO["side"]
+        where, worn, share = f"if (abs(Mark.x - {side['kind']}) > 0.5) return Paint;", side["worn"], side["share"]
+    else:
+        (u0, v0), (u1, v1) = INFO["banner"]
+        where, worn, share = f"if (any(UV < float2({u0:.6f}, {1 - v1:.6f})) || any(UV > float2({u1:.6f}, {1 - v0:.6f}))) return Paint;", 0.106, 0.22
+    return f"""
+{where}
 float light = dot(Paint, float3(0.3, 0.59, 0.11)), blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
-float worn = light / 0.106;  // 1 is the usual brightness of that cloth
-return lerp(Paint, (lerp(dot(Team, float3(0.3, 0.59, 0.11)), Team, 0.75) * 0.22 + 0.006) * min(worn, 1.6), smoothstep(0.10, 0.30, blue));"""
+float worn = light / {worn};  // 1 is the usual brightness of that cloth
+return lerp(Paint, (lerp(dot(Team, float3(0.3, 0.59, 0.11)), Team, 0.75) * {share} + 0.006) * min(worn, 1.6), smoothstep(0.10, 0.30, blue));"""
+
+
+DYE = dye()
+MARK = {False: 1, True: 4} if "side" in INFO else None  # the pair (kind, shade) of a finished house and of a site
 
 
 def surface(path, textures, code, inputs, name=NAME):
@@ -82,20 +128,24 @@ def surface(path, textures, code, inputs, name=NAME):
     m.set_editor_property("two_sided", inputs)  # an unfinished dome is seen from inside
     g = matgraph.Graph(m)
     tone = g.node(M.MaterialExpressionVertexColor)
+    mark = g.node(M.MaterialExpressionTextureCoordinate, coordinate_index=MARK[inputs]) if MARK else None
     color, normal, orm = (g.tex(textures[f"T_{name}_{k}"], param=k) for k in ("color", "normal", "orm"))
     own = name == NAME
     team = g.vector("TeamColor", (0.05, 0.15, 0.8))  # RTSBuilding.cpp always gives it
     team.set_editor_property("use_custom_primitive_data", True)
     team.set_editor_property("primitive_data_index", 1)
-    dyed = g.hlsl(DYE, {"Paint": (color, "RGB"), "Team": (team, ""),
-                        "UV": (g.node(M.MaterialExpressionTextureCoordinate), "")}, {"return": 3}) if own else color
-    g.out(g.op(M.MaterialExpressionMultiply, dyed, tone), P.MP_BASE_COLOR)
+    given = {"Paint": (color, "RGB"), "Team": (team, ""), "UV": (g.node(M.MaterialExpressionTextureCoordinate), "")}
+    if mark:
+        given["Mark"] = (mark, "")
+    dyed = g.hlsl(DYE, given, {"return": 3}) if own else color
+    shade = g.hlsl("return Mark.yyy;", {"Mark": (mark, "")}, {"shade": 3}) if mark else tone
+    g.out(g.op(M.MaterialExpressionMultiply, dyed, shade), P.MP_BASE_COLOR)
     g.out(normal, P.MP_NORMAL, "RGB")
     for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):
         g.out(orm, prop, pin)
     time = g.node(M.MaterialExpressionTime)
     place = g.node(M.MaterialExpressionWorldPosition)
-    if own:
+    if f"T_{name}_glow" in textures:
         glow = g.tex(textures[f"T_{name}_glow"], param="glow")
         shine = g.hlsl("return G * S * (1 + .10 * sin(T * 7 + dot(W, .004)) + .06 * sin(T * 16.1 + dot(W, .007)));",
                        {"G": (glow, "RGB"), "S": (g.scalar("glow strength", 1.5), ""), "T": (time, ""), "W": (place, "")}, {"shine": 3})
@@ -106,6 +156,8 @@ def surface(path, textures, code, inputs, name=NAME):
         progress = g.node(M.MaterialExpressionScalarParameter, parameter_name="progress", default_value=1.0,
                           use_custom_primitive_data=True, primitive_data_index=0)
         given.update({"Hours": (uv[1], ""), "Path": (uv[2], ""), "More": (uv[3], ""), "Kind": (tone, "A"), "P": (progress, "")})
+        if mark:
+            given["Mark"] = (mark, "")
     move = g.hlsl(code, given, {"move": 3})
     world = g.node(M.MaterialExpressionTransform, transform_source_type=M.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,
                    transform_type=M.MaterialVectorCoordTransform.TRANSFORM_WORLD)
@@ -185,21 +237,23 @@ def blueprint(finished, site, puffs):
     cdo = unreal.get_default_object(unreal.BlueprintEditorLibrary.generated_class(bp))
     lamps = [matgraph.struct(unreal.RTSBuildingLight, place=unreal.Vector(p[0] * 100, -p[1] * 100, p[2] * 100),
                              candelas=8.0 * light["strength"], lit_from=INFO["fire"][light["kind"]])
-             for light in INFO["lights"] for p in [light["position"]]]
-    for key, value in dict(finished=finished, site=site, smoke_puffs=puffs, lights=lamps, build_seconds=30.0).items():
+             for light in INFO.get("lights", ()) for p in [light["position"]]]
+    for key, value in dict(finished=finished, site=site, smoke_puffs=puffs, lights=lamps, build_seconds=30.0, stand_in_flags=INFO.get("flags", True)).items():
         cdo.set_editor_property(key, value)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
 
 
 def materials(textures):
-    return (surface(f"{ROOT}/M_{NAME}", textures, SWAY + "\nreturn Move;", False),
-            surface(f"{ROOT}/M_{NAME}Site", textures, SITE, True),
-            surface(f"{ROOT}/M_{NAME}Works", textures, SITE.replace(SWAY, "float3 Move = 0;"), True, f"{NAME}Works"))
+    house = surface(f"{ROOT}/M_{NAME}", textures, SWAY + "\nreturn Move;", False)
+    site = surface(f"{ROOT}/M_{NAME}Site", textures, SITE, True)
+    if f"T_{NAME}Works_color" not in FILES:
+        return house, site
+    return house, site, surface(f"{ROOT}/M_{NAME}Works", textures, SITE.replace(SWAY, "float3 Move = 0;"), True, f"{NAME}Works")
 
 
 FILES = {f"T_{who}_{k}": size for who, sizes in ((NAME, (4096, 4096, 2048, 2048)), (f"{NAME}Works", (2048, 2048, 1024)))
-         for k, size in zip(("color", "normal", "orm", "glow"), sizes)}
+         for k, size in zip(("color", "normal", "orm", "glow"), sizes) if os.path.exists(os.path.join(SRC, f"T_{who}_{k}.png"))}
 
 
 def build():
@@ -209,16 +263,19 @@ def build():
     for key, size in FILES.items() if not known else ():
         textures[key].set_editor_property("max_texture_size", size)
         eal.save_loaded_asset(textures[key])
-    house, site_house, works = materials(textures)
-    puff = smoke(f"{SHARED}/M_ChimneySmoke")
+    house, *on_site = materials(textures)
     finished = read_mesh(f"SM_{NAME}", walls=True)
     options = unreal.StaticMeshReductionOptions()
     options.set_editor_property("auto_compute_lod_screen_size", False)
     options.set_editor_property("reduction_settings", [matgraph.struct(unreal.StaticMeshReductionSettings, percent_triangles=p, screen_size=s)
                                                        for p, s in zip((1.0, .5, .18), SCREENS)])
     meshes.set_lods(finished, options)
-    site, puffs = read_mesh(f"SM_{NAME}Site", walls=True), read_mesh(f"SM_{NAME}Smoke")
-    for mesh, use in ((finished, (house,)), (site, (site_house, works)), (puffs, (puff,))):
+    site, puffs = read_mesh(f"SM_{NAME}Site", walls=True), None
+    made = [(finished, (house,)), (site, on_site)]
+    if "smoke" in INFO:
+        puffs = read_mesh(f"SM_{NAME}Smoke")
+        made.append((puffs, (smoke(f"{SHARED}/M_ChimneySmoke"),)))
+    for mesh, use in made:
         slots = mesh.get_editor_property("static_materials")
         names = [str(one.get_editor_property("material_slot_name")) for one in slots]
         if len(use) > 1 and not any(n.endswith("Works") for n in names):
@@ -226,10 +283,11 @@ def build():
         for slot, name in enumerate(names):
             mesh.set_material(slot, use[-1] if name.endswith("Works") else use[0])
     # the shader moves the points: tell the engine how far
-    puffs.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 350))
-    puffs.set_editor_property("negative_bounds_extension", unreal.Vector(150, 150, 50))
+    if puffs:
+        puffs.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 350))
+        puffs.set_editor_property("negative_bounds_extension", unreal.Vector(150, 150, 50))
     site.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 300))
-    for mesh in (finished, site, puffs):
+    for mesh, _ in made:
         eal.save_loaded_asset(mesh, only_if_is_dirty=False)
     count = [finished.get_num_triangles(i) for i in range(finished.get_num_lods())]
     used = {str(s.get_editor_property("material_interface").get_name()) for s in finished.get_editor_property("static_materials")}

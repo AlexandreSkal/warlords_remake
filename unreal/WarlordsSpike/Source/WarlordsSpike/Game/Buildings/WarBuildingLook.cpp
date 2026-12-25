@@ -156,6 +156,10 @@ void WarBuildingLook::Block(AActor& Actor, const FWarBuildingPlan& Plan)
 TArray<UStaticMeshComponent*> WarBuildingLook::Flags(AActor& Actor, const FWarBuildingPlan& Plan, const FLinearColor& Colour)
 {
 	TArray<UStaticMeshComponent*> Made;
+	if (const ARTSBuilding* Model = Cast<ARTSBuilding>(&Actor); Model && !Model->bStandInFlags)
+	{
+		return Made;
+	}
 	for (const float Right : {-1.f, 1.f})
 	{
 		const FVector Foot(Plan.Size.X * 100.f - 100.f, Right * (Plan.Size.Y * 100.f - 100.f), 0.f);
