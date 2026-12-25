@@ -62,3 +62,8 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 - The mine returns grey, without owner; the last second of the film shows it converted to blue.
 - `gold-mine-coming-back.glb`: one bone for each part, the heap as shape keys, one clip of 1 s: time is progress.
 - For the other mines: `coming_back.py` works on any `pieces.npz`; hours and names of the pieces are those of this mine.
+
+## In Unreal (T384)
+
+`unreal.json` has the shapes units walk round, the middle of the plot and the seconds of the return. How to import it
+again: "Mines" in `unreal/NOTES.md`.
