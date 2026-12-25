@@ -8,8 +8,8 @@
   "unitId": "bwtd",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -282,6 +282,13 @@
         }
       ],
       "title": "Nosso estilo: Granito da Citadel"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T04:37:29.438Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
