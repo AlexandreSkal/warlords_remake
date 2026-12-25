@@ -6,6 +6,8 @@ used that way, and adds RTSUnitClips with its clips. The speed
 of the clips that move it is measured from its feet, so they do not slide, or from
 the turn of the wheel named by `wheel` in the unit's file (bone, radius in cm). Run
 through headless.sh; safe to run again, also after a model was replaced.
+A flier has no foot on the ground: `fly_speeds` in its file names the clips.json
+of its clips, which says the `flySpeed` of each.
 The units are those of unreal/units/*.json, made by import_light_unit.py."""
 import glob
 import json
@@ -17,6 +19,16 @@ import unreal
 
 UNITS = {}
 eal = unreal.EditorAssetLibrary
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..", "..", ".."))
+
+
+def fly_speeds(u):
+    if "fly_speeds" not in u:
+        return None
+    clips = json.load(open(os.path.join(REPO, u["fly_speeds"])))
+    return {slot: clips[u[key]]["flySpeed"] for slot, key in (("move", "move"), ("fast", "move_fast")) if key in u}
+
+
 for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..", "..", "units", "*.json"))):
     u = json.load(open(file))
     if eal.does_asset_exist(f"{u['folder']}/BP_{u['name']}Unit"):
@@ -25,6 +37,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "idle": f"{u['folder']}/A_{u['name']}_{u['idle']}",
             "move": f"{u['folder']}/A_{u['name']}_{u['move']}",
             "fast": f"{u['folder']}/A_{u['name']}_{u['move_fast']}" if "move_fast" in u else None,
+            "speeds": fly_speeds(u),
             "wheel": u.get("wheel"),
             "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "death", "get_up") if k in u},
         }
@@ -102,7 +115,12 @@ def add_clips(path, spec):
     mesh, speeds = eal.load_asset(spec["meshes"][0]), {}
     for slot in ("move", "fast"):
         clip = eal.load_asset(spec[slot]) if spec[slot] else None
-        speeds[slot] = 0 if not clip else roll_speed(clip, mesh, spec["wheel"]) if spec["wheel"] else ground_speed(clip, mesh)
+        if not clip:
+            speeds[slot] = 0
+        elif spec["speeds"]:
+            speeds[slot] = spec["speeds"][slot]
+        else:
+            speeds[slot] = roll_speed(clip, mesh, spec["wheel"]) if spec["wheel"] else ground_speed(clip, mesh)
         if clip and not 50 < speeds[slot] < 800:
             raise RuntimeError(f"{clip.get_name()}: ground speed {speeds[slot]:.0f} cm/s makes no sense")
         if clip:

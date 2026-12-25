@@ -191,6 +191,12 @@ def build():
     only.set_editor_property("material_interface", mi)
     slots[0] = only
     mesh.set_editor_property("materials", slots)
+    if "capsule" in SPEC:
+        # The engine draws it, and its shadow, only where its bounds are: those of the
+        # still model, while the clips of a flier lift it up to the top of its capsule.
+        bounds = mesh.get_imported_bounds()
+        up = 2 * SPEC["capsule"]["half_height"] + 40 - (bounds.origin.z + bounds.box_extent.z)
+        mesh.set_editor_property("positive_bounds_extension", unreal.Vector(0, 0, max(up, 0)))
     lods = SPEC["lods"]
     for _ in range(2):  # the second time with our own settings
         job = editor.generate_lo_ds(mesh, len(lods))

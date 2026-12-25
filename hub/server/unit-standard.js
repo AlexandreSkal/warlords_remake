@@ -1,7 +1,7 @@
 // The standard every unit in the game must follow, and what the units in the
 // Unreal project miss (T153). content/art/unit-standard.json is the rule,
 // content/art/unreal-units.json what ue_unit_audit.py found in Unreal.
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const count = value => value.toLocaleString('en-US');
@@ -115,9 +115,13 @@ async function readJson(file) {
   }
 }
 
+// Art is named as its unit in the balance (dwarf-runner) or by its WBC2 id (aaeg), the unit's `reference`.
 async function balanceSpeeds(content, art) {
-  return Object.fromEntries(await Promise.all(Object.values(art).map(async key =>
-    [key, (await readJson(join(content, 'balance/units', key.split('/')[1] + '.json')))?.stats?.speed])));
+  const folder = join(content, 'balance/units');
+  const files = await readdir(folder).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
+  const units = await Promise.all(files.filter(file => file.endsWith('.json')).map(async file => ({ ...await readJson(join(folder, file)), file })));
+  const pointsOf = name => (units.find(unit => unit.file === name + '.json') ?? units.find(unit => unit.reference?.toLowerCase() === name))?.stats?.speed;
+  return Object.fromEntries(Object.values(art).map(key => [key, pointsOf(key.split('/')[1])]));
 }
 
 async function walkingSteps(content) {
