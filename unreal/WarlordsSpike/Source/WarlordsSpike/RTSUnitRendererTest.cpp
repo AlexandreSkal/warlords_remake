@@ -168,6 +168,24 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 	Renderer->Tick(0.05f);
 	TestTrue(TEXT("body follows its unit"), DrawnAt(Body, B->GetMesh()->GetComponentLocation()));
 	TestTrue(TEXT("axe follows its unit"), DrawnAt(Axe, B->GetMesh()->GetComponentLocation()));
+	const auto Size = [&]
+	{
+		const UInstancedSkinnedMeshComponent* Drawn = Renderer->Drawn(Body);
+		double Least = 1.0;
+		for (int32 Index = 0; Drawn && Index < Drawn->GetInstanceCount(); ++Index)
+		{
+			FTransform Transform;
+			Drawn->GetInstanceTransform(Drawn->GetInstanceId(Index), Transform, true);
+			Least = FMath::Min(Least, Transform.GetScale3D().GetMax());
+		}
+		return Least;
+	};
+	ClipsOf(B)->bUnseen = true;
+	Renderer->Tick(0.05f);
+	TestEqual(TEXT("in the fog of war nothing of it is drawn"), Size(), 0.0);
+	ClipsOf(B)->bUnseen = false;
+	Renderer->Tick(0.05f);
+	TestTrue(TEXT("seen again it is"), Size() > 0.5 && DrawnAt(Body, B->GetMesh()->GetComponentLocation()));
 	TestTrue(TEXT("walks"), Renderer->Playing(*ClipsOf(B)) == Walk);
 	TestTrue(TEXT("the others stand"), Renderer->Playing(*ClipsOf(C)) == Idle);
 

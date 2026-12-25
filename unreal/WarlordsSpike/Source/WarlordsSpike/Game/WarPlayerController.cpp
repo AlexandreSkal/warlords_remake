@@ -3,6 +3,7 @@
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Record/WarRecorder.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarBody.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
@@ -33,6 +34,11 @@ UWarMatch* AWarPlayerController::Match() const
 	return GetWorld()->GetSubsystem<UWarMatch>();
 }
 
+bool AWarPlayerController::Shows(const UWarBody& Body) const
+{
+	return GetWorld()->GetSubsystem<UWarSight>()->Shows(Side, Body);
+}
+
 TArray<UWarUnit*> AWarPlayerController::SelectedUnits() const
 {
 	TArray<UWarUnit*> Units;
@@ -55,7 +61,7 @@ void AWarPlayerController::Select(TConstArrayView<UWarBody*> Bodies, bool bAdd)
 	}
 	for (UWarBody* Body : Bodies)
 	{
-		if (IsValid(Body) && Body->IsAlive())
+		if (IsValid(Body) && Body->IsAlive() && Shows(*Body))
 		{
 			Selected.AddUnique(Body);
 		}
@@ -105,12 +111,15 @@ void AWarPlayerController::Command(const FWarCommand& Wanted)
 
 void AWarPlayerController::ServerOrder_Implementation(const TArray<UWarUnit*>& Units, const FWarOrder& Wanted, bool bQueue)
 {
-	Match()->Order(Side, Units, Wanted, bQueue);
+	if (!IsValid(Wanted.Target) || Shows(*Wanted.Target)) // nothing leads into the fog
+	{
+		Match()->Order(Side, Units, Wanted, bQueue);
+	}
 }
 
 void AWarPlayerController::ServerClick_Implementation(const TArray<UWarUnit*>& Units, UWarBody* Target, FVector Place, bool bQueue)
 {
-	Match()->Click(Side, Units, Target, Place, bQueue);
+	Match()->Click(Side, Units, IsValid(Target) && Shows(*Target) ? Target : nullptr, Place, bQueue);
 }
 
 void AWarPlayerController::ServerCommand_Implementation(const FWarCommand& Wanted)
@@ -131,18 +140,21 @@ bool AWarPlayerController::Under(const FVector2D& Screen, UWarBody*& Body, FVect
 {
 	Body = nullptr;
 	FHitResult Hit;
-	const bool bGround = GetHitResultAtScreenPosition(Screen, ECC_Visibility, false, Hit);
-	Ground = Hit.Location;
-	if (bGround && Hit.GetActor())
+	FCollisionQueryParams Through(TEXT("WarUnder"), false);
+	bool bGround;
+	do
 	{
-		Body = Hit.GetActor()->FindComponentByClass<UWarBody>();
-	}
+		bGround = GetHitResultAtScreenPosition(Screen, ECC_Visibility, Through, Hit);
+		Body = bGround && Hit.GetActor() ? Hit.GetActor()->FindComponentByClass<UWarBody>() : nullptr;
+		Through.AddIgnoredActor(Hit.GetActor());
+	} while (Body && !Shows(*Body)); // the pointer tells nothing of what stands in the fog
+	Ground = Hit.Location;
 	// Units are small from above: the nearest one close to the pointer counts too.
 	float Best = NearUnit;
 	for (UWarBody* Each : Match()->Bodies())
 	{
 		FVector2D At;
-		if (IsValid(Each) && Each->IsA<UWarUnit>() && Each->IsAlive() && Each->IsOnMap() && ProjectWorldLocationToScreen(Each->Place(), At) && FVector2D::Distance(At, Screen) < Best)
+		if (IsValid(Each) && Each->IsA<UWarUnit>() && Each->IsAlive() && Each->IsOnMap() && Shows(*Each) && ProjectWorldLocationToScreen(Each->Place(), At) && FVector2D::Distance(At, Screen) < Best)
 		{
 			Best = FVector2D::Distance(At, Screen);
 			Body = Each;
@@ -288,7 +300,7 @@ void AWarPlayerController::ReadMouse()
 void AWarPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
-	if (Selected.RemoveAll([](const TWeakObjectPtr<UWarBody>& Each) { return !Each.IsValid() || !Each->IsAlive() || !Each->IsOnMap(); }))
+	if (Selected.RemoveAll([this](const TWeakObjectPtr<UWarBody>& Each) { return !Each.IsValid() || !Each->IsAlive() || !Each->IsOnMap() || !Shows(*Each); }))
 	{
 		OnSelection.Broadcast();
 	}
