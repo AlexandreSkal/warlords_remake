@@ -10,7 +10,10 @@ what orders and selection find. Safe to run again, also with a new model.
 A unit over the limits of content/art/unit-standard.json gets no Blueprint, so
 it cannot be placed in the game (owner, 2026-12-23). It walks at its balance
 speed, as the match does (art/pipeline/tools/pace.py). `--look` after the file
-only remakes the material all units share."""
+only remakes the material all units share.
+
+`capsule` in the unit's file (radius, half_height, cm) is for bodies that a man's
+capsule does not cover, such as machines; without it the unit keeps the sample's."""
 import json
 import os
 import sys

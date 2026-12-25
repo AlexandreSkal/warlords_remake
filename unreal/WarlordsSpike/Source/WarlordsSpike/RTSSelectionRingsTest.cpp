@@ -41,6 +41,9 @@ bool FRTSSelectionRingsTest::RunTest(const FString&)
 	TestEqual(TEXT("cleared"), At(0, 0), 0);
 	Stamp(Field, Heights, Centre, Width, {});
 	TestEqual(TEXT("nothing selected"), int32(Field[Cells * Cells - 1]), 0);
+
+	TestEqual(TEXT("a man's ring follows his height"), RingOf(42.f, 88.f), 66.f);
+	TestTrue(TEXT("a machine's ring shows around it"), RingOf(95.f, 95.f) > 100.f);
 	return true;
 }
 

@@ -28,7 +28,6 @@ Everything takes half a minute with one render process per clip.
 - The bolt has size 0 from `release` until frame 46: the game flies its own from there.
 - WBC2 has no wreck, only dust and splinters: that cloud belongs to the effects in Unreal.
 - No clip of another unit fits: they are for the humanoid skeleton.
-- **Step 9**: speed is measured from the feet at import and there are none. Take `rollSpeed` of
-  `clips.json`; play at `speed / rollSpeed` or the wheels slide. Check that bone size 0 works on the GPU,
-  and add the Ballista to the contact table of `attack-rate.json` (frame 32 of 51).
+- In Unreal (T377) it rolls at 286 cm/s and plays Run (298 cm/s) at 0.96; Walk is for when it is slowed.
+  Frame 32 of 51 is in the contact table of `attack-rate.json`.
 - The string is up to 30 cm shorter a side drawn than loaded (T314); it is thin and does not show.

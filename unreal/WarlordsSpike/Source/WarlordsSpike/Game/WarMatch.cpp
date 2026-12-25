@@ -207,7 +207,7 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 		for (const UWarUnit* Unit : Group)
 		{
 			const FWarUnitType& Type = Unit->UnitType();
-			Members.Add({Unit->Place(), WarFormation::RankOf(Type), Type.Combat});
+			Members.Add({Unit->Place(), WarFormation::RankOf(Type), Type.Combat, Unit->Radius()});
 			Faced += Unit->Facing().Vector();
 		}
 		Places = WarFormation::Block(Members, WarFormation::Facing(Middle, Order.Place, Faced, LongMove), Order.Place, Spacing);
