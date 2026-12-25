@@ -116,3 +116,23 @@ The prompts (`option-prompt.txt` + `option-<a|b|c>.txt`) say for every part keep
 Codex and Antigravity had no image quota, so `solid/citadel.py` builds the same three lists as
 Blender solids, on the measures of `scale/blockout.py` and with the materials of the approved Armory
 and Tower; `solid/render_all.sh` renders every picture.
+
+## Sides and stages (T392)
+
+`stages/stages.py` renders the solid of `levels/levels.py`; `stages/render_all.sh` makes every picture
+and runs `check_sides.py`. The five levels have one frame and one scale (17.6 m wide, straight on), so
+they can be laid one over the other. Iron rings, banners and path posts are loose props: out of the
+sides, alone in `props.png`. `left` is the building's own left (front to the left of the picture).
+
+What is under work is the finished surface cut at a height, so nothing moves between stages.
+
+| Stage | There | WBC2 (`BKD0z.RLE`) |
+|---|---|---|
+| 1, foundation | Hollow main wall 1.35 to 1.7 m high, stumps of wings and gate tower with the open doorway, foot line, threshold; two shutters with the next layer of clay, beams across; iron posts without rail, path posts | First stage, there twice as high and without the gate tower |
+| 2, half built | Main wall open at 5.3 to 5.6 m, wings at 3.7 m without domes, gate tower at 5.6 m; pale frames of door and windows; half an upper floor, scaffold at the back, decks under the windows, boards on the wings, gangway; rail on the iron posts, no banner | Second stage, with the door frame of the third |
+
+Crane, stock (domes, blue ring in six pieces, door, timber, clay) and Smiths are only in the concepts;
+all but the props stands outside the 16 m plot, the scaffold inside it.
+
+Guesses, as in the concepts: the back of every level and of both stages; the sides of the corner towers
+and bridges; how the wing domes open (35).

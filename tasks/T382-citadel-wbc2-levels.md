@@ -1,7 +1,7 @@
 ---
 id: T382
 title: Final concept and levels 2 to 5 of the Citadel, Original (WBC2) style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T382-citadel-wbc2-levels
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the final concept and levels 2 to 5 of the clay Citadel in the Hub and approve them or ask for changes
+waiting_on: none
 ---
 
 ## Goal
@@ -29,7 +28,7 @@ raise levels 2 to 5 (`concept/level-2` to `level-5`) from it on the same plot, i
 - [x] `concept/level-2` to `level-5` have `sheet.png` and `in-game.png`, linked to `concept/character`.
 - [x] The five side by side at one scale: each is told apart from above at once.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves them.
+- [x] The owner approved them (2026-12-25).
 
 ## Implementer report
 

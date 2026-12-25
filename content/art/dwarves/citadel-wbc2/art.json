@@ -430,6 +430,295 @@
         }
       ],
       "title": "Níveis 1 a 5"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:21.821Z",
+          "author": "claude",
+          "note": "Four sides of the finished level 1, straight on, from the solid of VA02; left is the building's own left. Iron rings, banners and path posts are loose props: alone in props.png",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1958690,
+              "sha256": "8e66de10fc29bbb0ffe264be796e4cbdb3e4ad79dc56751442af886e89fa2829"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1609335,
+              "sha256": "1e0570affad9394ddc95f124c3b3479f7a8afae310be1893589a4b988162c8c5"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1992034,
+              "sha256": "ee3f03cdc0d65cdaed905d8eeed3c7c52df9e46f91d6525b4d64007cd6ffebb8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1604380,
+              "sha256": "8db9561102416bcaf633989410a32ce7de83b98a455d61d76f7be98299b36971"
+            },
+            {
+              "name": "props.png",
+              "kind": "image",
+              "store": "content",
+              "size": 282799,
+              "sha256": "23c1ee7b05233599931b25d5b94c92c62588ed64e203bcf067e984732df44103"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character@v001",
+              "WBC2 construction stages (BKD0z)",
+              "armory views and stages v001",
+              "tower-dwarf stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; 15.96 x 15.11 m, inside the 16 m plot. The back is a guess"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:21.960Z",
+          "author": "claude",
+          "note": "Foundation: hollow clay walls 1.35 to 1.7 m high of body, wings and gate tower, open doorway with its threshold; two shutters, iron posts still without rail. One crane, stock in rows, eight Smiths at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1812980,
+              "sha256": "9593b731c7e0e30be2570f058bf982b744fd3b7adf0aef35e528d369d93fdb75"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4437946,
+              "sha256": "19190b132566b42914ce7a2e2877838b8899b66f8b37d131948aaf33dbc8acd9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character@v001",
+              "WBC2 construction stages (BKD0z)",
+              "armory views and stages v001",
+              "tower-dwarf stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid. Half as high as the first stage of WBC2; the doorway is already there. The back is a guess"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:22.097Z",
+          "author": "claude",
+          "note": "Half built: walls open at 5.3 to 5.6 m, wings without domes, pale frames of door and windows; scaffold behind, decks under the windows, half an upper floor. Domes, blue ring in pieces and door wait in rows; one crane, eight Smiths",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2311076,
+              "sha256": "f936586f56ee71473e9215dea716d6ac9986990265fc505e9d2c39113e60175d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4442725,
+              "sha256": "7b3d50498b8df78c4b6e35c8882a017b2f2e7a4a3e24453a101c603cae760b31"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character@v001",
+              "WBC2 construction stages (BKD0z)",
+              "armory views and stages v001",
+              "tower-dwarf stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid. Follows the second stage of WBC2, with the door frame of the third. The back is a guess"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:22.246Z",
+          "author": "claude",
+          "note": "Four sides of stage 1 from 30 degrees above, at the scale of the finished building; no crane, stock or loose props",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1510849,
+              "sha256": "5ec13163adab345258349d751a5c9d68c252a77bb9ae8afee82e41a64a240e41"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1422277,
+              "sha256": "8f58935f7f5d60e0a8aaa8ee6f176009e908893655089b50095bba659bded4da"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1510508,
+              "sha256": "2f60556d28a30402f3beeb55461cb191d39614797f108cc434a3b7f892cbb8e2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1411104,
+              "sha256": "9f2cdf0ea2f38b0e588559aad96acea6385d4c8082adcfde93d27b0af3b01062"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/stage-1@v001",
+              "WBC2 construction stages (BKD0z)",
+              "armory views and stages v001",
+              "tower-dwarf stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished building"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:22.320Z",
+          "author": "claude",
+          "note": "Four sides of stage 2 from 30 degrees above, at the scale of the finished building; no crane, stock or loose props",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2342457,
+              "sha256": "44ed05503a95e2cc328073caf0696e25d43b7bda94f9be51de0e80b15dc3c8fa"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2229901,
+              "sha256": "1e18ea9457dbe2ff0319b1b780638cf7242e4ee4a929f4942337b9ec8b56ffd2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2344970,
+              "sha256": "dcded4693d5d13824d579fadb6ba0b230bd6d1db82902efd1666bfc9796dea69"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2223328,
+              "sha256": "50e76791beb93f002536b1787ab97a1843dbb93ec959193229b09593bdc885ef"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/stage-2@v001",
+              "WBC2 construction stages (BKD0z)",
+              "armory views and stages v001",
+              "tower-dwarf stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished building"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
