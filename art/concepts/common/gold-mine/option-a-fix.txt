@@ -1,0 +1,7 @@
+Use your image generation tool to EDIT two existing pictures, one after the other: image 1 (old-sheet.png), saved as sheet.png, then image 2 (old-in-game.png), saved as in-game.png, with the new sheet.png as a further reference. Same size, same layout, same camera, same building: change ONLY what is listed and keep everything else exactly. Image 3 (original.png) and image 4 (original-game.png) are the original of the old game: they show how the corrected parts look (bright green there is blue here). Look at each result; if a listed change is missing, regenerate that picture once. Copy the results into the current folder. Do nothing else.
+
+CHANGES, in every view where the part is seen:
+1. Blue shoes of the four black posts: now their upper edge is a row of scallops. Make each shoe a plain square sleeve of one flat worn blue whose upper edge dips in ONE single V at the corner of the post, high at the middle of the faces and low at the corner, as the bright green shoes in image 4.
+2. Barrels: plain small brown wooden kegs WITHOUT any iron hoops, smooth and bulging, as in images 3 and 4. Same places, same sizes.
+3. The lighter upright board on the front right corner post: its lower end is split and ragged, with long cracks running up from it, as in images 3 and 4.
+4. In the battle picture only: the dwarves stand and walk naturally, arms down, shield on the left arm in front of the body, axe in the right hand. Same places, same size.
