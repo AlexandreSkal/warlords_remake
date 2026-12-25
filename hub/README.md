@@ -95,10 +95,13 @@ makes it start at boot.
 `/production/flow` (first tab on a phone) shows what is running, what needs a
 decision and what comes next for every unit with art, and starts any other unit
 of any race. One button per stage: three concepts (Fiel, Nosso estilo, Moderna; T233), choose one, approve it and
-make the views, 3D, rig, animation. "Not good?" sends a note and asks for new
+make the views, 3D, rig, animation, add it to Unreal. "Not good?" sends a note and asks for new
 versions; "Request new version" on a card does the same for one item. Pressing
-a button that goes on approves what is waiting in the stage before it. The
-Unreal steps are not in the flow.
+a button that goes on approves what is waiting in the stage before it and marks
+its art steps. The last stage, Unreal (T371), ends with "Approve it in the game", which starts no
+chat: it shows once `model/assembled` has a file named `in-game*` or `in-match*`, and for a unit
+when the Unreal audit has no warning. Approving on a card marks a step too, once the newest
+version of everything it needs is approved.
 
 Each press opens a Claude chat through Orca, which must be open on the PC. The
 same chat is in Orca on the phone. One run per unit, ten in total (owner,

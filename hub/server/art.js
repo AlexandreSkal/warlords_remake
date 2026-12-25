@@ -9,7 +9,7 @@ import { createReadStream } from 'node:fs';
 import { cp, link, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, stat, unlink } from 'node:fs/promises';
 import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { artSteps, standardFor, stepProgress } from './art-steps.js';
+import { approvedStep, artSteps, standardFor, stepProgress } from './art-steps.js';
 import { allBuildingStyles, loadBuildingStyles, sameBuilding, sameName, styleOf } from './building-styles.js';
 import { writeJson } from './files.js';
 import { preview } from './previews.js';
@@ -522,6 +522,29 @@ export async function setStep(content, { race, unit, step, done = true, by }) {
   });
 }
 
+// Marks what the owner's decision completed, in order (T371). `through` holds the ids of
+// the steps the owner accepted by going on; any other step needs its slots approved.
+// Without an art standard nothing is marked. Returns the art.
+export async function completeSteps(content, { race, unit, through = [] }) {
+  return serialized(async () => {
+    const art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    const standard = standardFor(await loadStandards(content), art);
+    if (!standard) return art;
+    let changed = false;
+    for (const { id } of standard.steps) {
+      const { steps, concept } = stepProgress(standard, art);
+      const step = steps.find(entry => entry.id === id);
+      if (step.state === 'done') continue;
+      if (step.missing.length || !(through.includes(id) || approvedStep(standard, art, id))) break;
+      art.steps = { ...art.steps, [id]: { done: new Date().toISOString(), by: 'owner', concept } };
+      changed = true;
+    }
+    if (changed) await writeJson(await unitDirectory(content, race, unit), manifestName, art);
+    return art;
+  });
+}
+
 // Move a folder (if present) under <media>/.trash/<stamp>-<label>/<store>/.
 async function toTrash(source, trash, store) {
   const info = await lstat(source).catch(error => {
@@ -803,7 +826,8 @@ export async function artRoute(request, response, pathname, searchParams, { body
         });
         json(response, 201, art);
       } else if (action === 'approve') {
-        json(response, 200, await approveVersion(content, { ...target, version: (await body(request))?.version }));
+        await approveVersion(content, { ...target, version: (await body(request))?.version });
+        json(response, 200, await completeSteps(content, { race, unit }));
       } else if (action === 'request') {
         const input = await body(request) ?? {};
         json(response, 200, await requestVersion(content, { ...target, note: input.note, from: input.from }));

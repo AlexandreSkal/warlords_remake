@@ -29,6 +29,8 @@ the files: `node hub/server/art-cli.js step <race> <unit> <id>`. Without an id
 it lists the steps and what the next one is missing. `undo` after the id takes
 back that step and the ones after it.
 
+- The Hub marks steps by itself when the owner approves (T371): going on in the Flow
+  marks the stages before, and a card marks a step once all it needs is approved.
 - The Hub refuses a step out of order or with something missing.
 - From step 3 on, only versions newer than the approved concept count. When a
   new concept is approved, steps 3 to 10 go back to redo. If an older version
@@ -102,7 +104,7 @@ Dwarf Citadel, the first building that went through all of them:
 | Options, Concept | `options`, `concept` | `art/concepts/dwarves/citadel/`: `scale/blockout.py`, `option-prompt.txt`, `concept-prompt.txt` |
 | Views | `views`, `construction` | the same folder: `scale/construction.py`, `views-prompt.txt`, `stage-1-prompt.txt`, `stage-1-views-prompt.txt` and those of stage 2 |
 | 3D, Animation | `tripo`, `light`, `animation` | `art/models/dwarves/citadel/README.md` and its scripts |
-| after the Flow | `game` | "Buildings" in `unreal/NOTES.md`, in a chat |
+| Unreal | `game` | "Buildings" in `unreal/NOTES.md` |
 
 The Citadel gives the method, not the look: shape and materials come from the
 WBC2 building and the style of its race. Copy the scripts to the folder of the

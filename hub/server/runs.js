@@ -8,7 +8,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { acceptedBy, buildPrompt, flowOf, isOption, stages, usable } from './art-flow.js';
-import { approveVersion, listArt, mediaUrl, readArt, requestVersion } from './art.js';
+import { approveVersion, completeSteps, listArt, mediaUrl, readArt, requestVersion } from './art.js';
 import { artSteps } from './art-steps.js';
 import { styleOrders } from './building-styles.js';
 import { deviceStore } from './devices.js';
@@ -87,6 +87,33 @@ export function createRuns({ content, directory, project, voices, limit = Number
     return progress && flowOf(progress, art);
   };
 
+  // Approves what is waiting in a stage and marks its steps and those before it (T371).
+  async function accept(art, progress, until) {
+    const { race, unit } = art;
+    const own = flowOf(progress, art).stages.map(entry => entry.id);
+    const before = own.slice(0, own.indexOf(until));
+    for (const { key, version } of acceptedBy(before.at(-1), art)) {
+      await approveVersion(content, { race, unit, ...slotParts(key), version });
+    }
+    return completeSteps(content, { race, unit, through: stages.filter(entry => before.includes(entry.id)).flatMap(entry => entry.steps) });
+  }
+
+  // The last look: the owner saw it in the game. Starts no run.
+  const finish = ({ race, unit, version }) => serialized(async () => {
+    const art = await readArt(content, { race, unit });
+    const progress = art && await artSteps(content, art);
+    if (!progress) throw fail(404, 'No art steps for this unit.');
+    known.at = 0;
+    if ((await list()).some(run => active(run) && run.race === race && run.unit === unit)) throw fail(409, 'Claude is already working on ' + art.name + '.');
+    const { action } = flowOf(progress, art);
+    if (action.type !== 'finish') throw fail(409, 'The unit moved on. Reload the page.');
+    if (version !== action.version) throw fail(409, 'There is a newer version. Reload the page.');
+    await accept(art, progress, 'game');
+    await approveVersion(content, { race, unit, ...slotParts(action.key), version });
+    const { steps } = stages.find(entry => entry.id === 'game');
+    return flow(await completeSteps(content, { race, unit, through: steps }));
+  });
+
   // input: { race, unit, stage, version?, option?, redo?, note? } or { race, unit, slot, version?, note }.
   const start = input => serialized(async () => {
     const { race, unit, slot, version } = input;
@@ -117,11 +144,12 @@ export function createRuns({ content, directory, project, voices, limit = Number
       if (input.stage === 'concept') art = await requestVersion(content, { race, unit, ...slotParts('concept/character'), note });
       order = { stage: input.stage, redo: true, note };
     } else {
-      if (!stages.some(entry => entry.id === input.stage) || input.stage !== action.stage) throw fail(409, 'The unit moved on. Reload the page.');
+      if (!stages.some(entry => entry.id === input.stage) || input.stage !== action.stage || action.type === 'finish') throw fail(409, 'The unit moved on. Reload the page.');
       if (action.type === 'pick') {
         const option = action.options.find(entry => entry.key === input.option);
         if (!option || !isOption(option.key)) throw fail(400, 'Pick one of the options.');
         art = await approveVersion(content, { race, unit, ...slotParts(option.key), version: option.version });
+        art = await accept(art, await artSteps(content, art), input.stage);
         order = { stage: input.stage, option: option.key + '@' + option.version, note };
       } else {
         // The version on the phone's screen, not one that came later.
@@ -129,10 +157,7 @@ export function createRuns({ content, directory, project, voices, limit = Number
           if (input.version !== action.version) throw fail(409, 'There is a newer concept. Reload the page.');
           art = await approveVersion(content, { race, unit, ...slotParts(action.key), version: action.version });
         }
-        const before = now.stages[now.stages.findIndex(entry => entry.id === input.stage) - 1]?.id;
-        for (const { key, version: accepted } of acceptedBy(before, art)) {
-          art = await approveVersion(content, { race, unit, ...slotParts(key), version: accepted });
-        }
+        art = await accept(art, await artSteps(content, art), input.stage);
         order = { stage: input.stage, note };
       }
     }
@@ -177,7 +202,8 @@ export function createRuns({ content, directory, project, voices, limit = Number
     const reply = /^\/api\/runs\/([0-9a-f-]{36})(\/reply)?$/.exec(pathname);
     const flowPath = /^\/api\/flow(?:\/([a-z0-9-]+)\/([a-z0-9-]+))?$/.exec(pathname);
     const voicePath = /^\/api\/voice\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(pathname);
-    if (!reply && !flowPath && !voicePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
+    const finishPath = /^\/api\/flow\/([a-z0-9-]+)\/([a-z0-9-]+)\/finish$/.exec(pathname);
+    if (!reply && !flowPath && !finishPath && !voicePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
     try {
       if (pathname === '/api/devices/code' && method === 'POST') {
         await body(request);
@@ -212,7 +238,9 @@ export function createRuns({ content, directory, project, voices, limit = Number
         return true;
       }
       if (!paired) throw fail(401, 'This device is not paired with the Hub.');
-      if (voicePath && method === 'POST') {
+      if (finishPath && method === 'POST') {
+        json(response, 200, await finish({ race: finishPath[1], unit: finishPath[2], version: (await body(request))?.version }));
+      } else if (voicePath && method === 'POST') {
         await body(request);
         json(response, 201, await voices.make({ race: voicePath[1], unit: voicePath[2] }));
       } else if (pathname === '/api/runs' && method === 'POST') json(response, 201, await start(await body(request) ?? {}));
