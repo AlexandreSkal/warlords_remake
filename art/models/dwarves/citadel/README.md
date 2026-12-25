@@ -61,3 +61,21 @@ python3 verify.py
 `blender -b --python-exit-code 1 --python faces.py` checks that every face the
 game camera can see looks outwards. The game version is in `unreal/NOTES.md`,
 "Buildings".
+
+## High detail model of the fortress, stone by stone (T300)
+
+`fortress/`, replaces the Tripo models of the realistic Citadel: Tripo left the walls inside the yard
+smooth twice (`model/body` v002 and a run from `views/body` v005).
+
+| File | What it does |
+|---|---|
+| `high_shape.py` | Every stone, slate, plate, rib and rivet; sizes from `levels.py`; numpy only |
+| `high_paint.py` | Pictures of each material from Poly Haven scans |
+| `make_high.py` | One GLB, one object per material |
+| `run_high.sh <scans> <work>` | The three above and the check pictures of `look.py` (about a minute) |
+| `verify_high.py <views/body/vNNN> <work>/look` | Stone from foot to top on every round wall, faces, outline against the four sides |
+
+Scans, 2k jpg, not in git (`https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/<asset>/<asset>_<map>_2k.jpg`,
+saved as `<asset>_<map>.jpg`): `white_sandstone_bricks`, `sandstone_blocks_05`, `grey_stone_path`,
+`weathered_brown_planks`, `brown_mud`, `brown_mud_leaves_01`, `rust_coarse_01`, `rusty_metal_04`.
+Tones are stored divided by 1.3 (`BRIGHT`), the pictures are that much brighter.
