@@ -15,6 +15,7 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/PlayerController.h"
 #include "RTSUnitClips.h"
+#include "RTSUnitMovement.h"
 #include "SceneView.h"
 
 static TAutoConsoleVariable<bool> CVarGpuUnits(TEXT("warlords.GpuUnits"), true,
@@ -80,7 +81,18 @@ void URTSUnitRenderer::Add(URTSUnitClips& Clips)
 	{
 		Show(Unit);
 	}
+	Tell(Unit);
 	Dye(Unit); // also when it stays on its own meshes
+}
+
+void URTSUnitRenderer::Tell(const FUnit& Unit) const
+{
+	const ACharacter* Owner = Unit.Clips.IsValid() ? Cast<ACharacter>(Unit.Clips->GetOwner()) : nullptr;
+	if (URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>(); Army && Owner)
+	{
+		// Drawn from here, its actor may lag behind its place; drawn by its own meshes, it may not.
+		Army->ShowsItself(*Owner, Unit.Pieces[0].Track == INDEX_NONE);
+	}
 }
 
 void URTSUnitRenderer::Dye(const URTSUnitClips& Clips)
@@ -256,11 +268,20 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 	Unit.ActionTimes = Clips.ActionTimes;
 }
 
-void URTSUnitRenderer::Move(FUnit& Unit)
+void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army)
 {
+	// A unit that walks by URTSUnitMovement is ahead of its actor, and of the meshes that hang on it.
+	const AActor* Owner = Unit.Pieces[0].Own->GetOwner();
+	FTransform Truly;
+	const bool bAhead = Army && Army->Ahead(*Owner, Truly);
+	const FTransform Lag = bAhead ? Owner->GetActorTransform().Inverse() * Truly : FTransform::Identity;
 	for (FPiece& Piece : Unit.Pieces)
 	{
 		FTransform Now = Piece.Own->GetComponentTransform();
+		if (bAhead)
+		{
+			Now = Now * Lag;
+		}
 		if (Piece.Own->GetOwner()->IsHidden() || Unit.Clips->bUnseen)
 		{
 			Now.SetScale3D(FVector::ZeroVector); // inside a building, or in the fog of war
@@ -281,16 +302,18 @@ void URTSUnitRenderer::Tick(float DeltaTime)
 	WAR_TIME(Draw);
 	Super::Tick(DeltaTime);
 	const bool bWanted = CVarGpuUnits.GetValueOnGameThread();
+	const URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
 	for (FUnit& Unit : Units)
 	{
 		if (bWanted != bOnGpu)
 		{
 			bWanted ? Show(Unit) : Hide(Unit);
+			Tell(Unit);
 		}
 		if (Unit.Pieces[0].Track != INDEX_NONE)
 		{
 			Animate(Unit, BlendTime, DeltaTime);
-			Move(Unit);
+			Move(Unit, Army);
 		}
 	}
 	bOnGpu = bWanted;
@@ -319,7 +342,7 @@ void URTSUnitRenderer::MarkSeen() const
 		// Not on the skeleton itself, or the engine would animate it again.
 		UPrimitiveComponent* Body = Actor ? Cast<UPrimitiveComponent>(Actor->GetRootComponent()) : nullptr;
 		FVector2D At;
-		if (Body && FSceneView::ProjectWorldToScreen(Actor->GetActorLocation(), Screen, ToScreen, At)
+		if (Body && FSceneView::ProjectWorldToScreen(URTSUnitMovement::Where(*Actor), Screen, ToScreen, At)
 			&& Screen.Contains(FIntPoint(FMath::FloorToInt(At.X), FMath::FloorToInt(At.Y))))
 		{
 			Body->SetLastRenderTime(GetWorld()->GetTimeSeconds());

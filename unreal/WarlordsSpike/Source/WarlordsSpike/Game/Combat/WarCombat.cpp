@@ -889,9 +889,9 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 		{
 			return false;
 		}
-		FVector At = Unit.Place() + Unit.GetOwner()->GetActorForwardVector() * War::Cell;
+		FVector At = Unit.Place() + Unit.Facing().Vector() * War::Cell;
 		At.Z = GroundOf(Unit);
-		Match->SpawnUnit(Called, Unit.GetSide(), At, Unit.GetOwner()->GetActorRotation().Yaw);
+		Match->SpawnUnit(Called, Unit.GetSide(), At, Unit.Facing().Yaw);
 	}
 	else
 	{

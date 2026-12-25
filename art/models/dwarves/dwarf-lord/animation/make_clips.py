@@ -48,6 +48,8 @@ def heel(forward, left, pitch):
 WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.05, sway=1.4, lift=1.7, head=4)
 WALK.start = WALK.n * 5 / 6                                                    # begins where sheet w begins
 JOG = Mocap(LEG, 'angry-run', 'swing-shoulders-run', mix=.5, frames=15, reach=1.06, sway=1.2, lift=1.1, head=6)
+# The Sprint of the Dwarf Runner with a stride for his own speed in the match (T324)
+SPRINT = Mocap(LEG, 'long-run', frames=20, reach=.86, roll=1.18, bob=.7, start=3, head=6, upright=10, calm=.6)
 STEP = dict(foot_l=(.15, .180, ANKLE, 0))
 HIT = dict(pelvis=(.050, 0, -.120), hips=(2, 20, 0), chest=(3, 34, 0), head=(0, 19, 0), foot_r=heel(-.04, -.175, 16), **STEP,
            hold=(.505, -.03, .72), up=(.97, .02, -.22), edge=(-.22, 0, -.97), r=(-.70,), l=(-.56,), er=(-.3, .9, -.3), el=(-.3, .9, -.3), shoulders=(30, 20, 0, 0))
@@ -61,6 +63,8 @@ CLIPS = {
     'Walk': dict(loop=True, source='w', mocap=WALK, twist=1.6, grip=.5, keys={1: {}, WALK.frames + 1: {}}),
     # The second way to move, at his balance speed (T189); WBC2 has only the walk.
     'Jog': dict(loop=True, source='w', mocap=JOG, twist=.5, grip=.25, keys={1: {}, JOG.frames + 1: {}}),
+    # The faster way to move, at the speed the match gives him (T324)
+    'Sprint': dict(loop=True, source='own', mocap=SPRINT, twist=.6, grip=.25, keys={1: {}, SPRINT.frames + 1: {}}),
     # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='stand', keys={
         1: {}, 31: dict(pelvis=(0, .005, -.020), chest=(0, 5, 0), head=(0, 0, 0), hold=(.270, -.235, .757), up=(.06, .97, .21), shoulders=(8, 8, 1.5, 1.5)), 61: {}}),
@@ -257,7 +261,7 @@ def main():
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 key(f, lifts.get(f, 0))
         turned = max(abs(np.diff(angle[s])).max() for s, _ in SIDES); print('CLIP', name, last, worst, f'hands turn round the haft {turned:.0f} deg a frame at most')
-        n = {'w': 16, 'f': 16, 'a': 16, 'd': 16, 'stand': 1}[clip['source']]
+        n = {'w': 16, 'f': 16, 'a': 16, 'd': 16, 'stand': 1, 'own': 0}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])
         if name == 'Attack': x = [1, 3, 5, 7, 9, 11, 13, 15, 17, 18, 20, 22, 24, 26, 34, 39]; info[name].update(wbc2Frames=x, events={'hit': clip['hit']})
         if name == 'Death': info[name]['wbc2Frames'] = [1, 4, 6, 8, 10, 12, 15, 17, 20, 24, 27, 29, 32, 35, 38, 41]

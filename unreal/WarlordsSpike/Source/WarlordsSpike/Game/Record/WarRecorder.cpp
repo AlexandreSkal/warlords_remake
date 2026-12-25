@@ -5,6 +5,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Economy/WarTrade.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -152,6 +153,17 @@ void UWarRecorder::Initialize(FSubsystemCollectionBase& Collection)
 			Note(Side, TEXT("command"), WhyNot.IsEmpty() ? What : What + TEXT(" (refused)"));
 		}
 	});
+	Collection.InitializeDependency<UWarTrade>()->OnTraded.AddWeakLambda(this, [this](int32 Side, const FWarDeal& Deal)
+	{
+		if (bOpen)
+		{
+			FOneSide& Did = Sides.FindOrAdd(Side);
+			++Did.Trades;
+			Did.Gave[Deal.From] += Deal.Gives;
+			Did.Got[Deal.For] += Deal.Gets;
+			Note(Side, TEXT("traded"), Deal.Text());
+		}
+	});
 	UWarVictory* Victory = Collection.InitializeDependency<UWarVictory>();
 	Victory->OnLost.AddWeakLambda(this, [this](AWarSide& Side) { if (bOpen) { Note(Side.Number, TEXT("defeated"), FString()); } });
 	Victory->OnWon.AddWeakLambda(this, [this](AWarSide* Side) { Close(Side ? TEXT("won") : TEXT("nobody"), Side ? Side->Number : 0); });
@@ -217,7 +229,7 @@ void UWarRecorder::Open(const FString& Folder, const FString& Kind)
 bool UWarRecorder::IsPlayer(int32 Number) const
 {
 	const AWarSide* Side = Match->Side(Number);
-	return Side && !Side->bComputer && KindGiven.IsEmpty();
+	return Side && !Side->bComputer && (KindGiven.IsEmpty() || KindGiven == TEXT("test"));
 }
 
 UWarRecorder::FTally& UWarRecorder::Of(const UWarBody& Body)
@@ -579,6 +591,14 @@ TSharedRef<FJsonObject> UWarRecorder::Record() const
 				Set(*Asked, *Each.Key.ToString(), Each.Value);
 			}
 			Row->SetObjectField(TEXT("commands"), Asked);
+			if (Did->Trades)
+			{
+				const FJson Traded = MakeShared<FJsonObject>();
+				Set(*Traded, TEXT("times"), Did->Trades);
+				Traded->SetArrayField(TEXT("gave"), List(Did->Gave));
+				Traded->SetArrayField(TEXT("got"), List(Did->Got));
+				Row->SetObjectField(TEXT("traded"), Traded);
+			}
 			Row->SetObjectField(TEXT("units"), Tallies(Did->Units));
 			Row->SetObjectField(TEXT("buildings"), Tallies(Did->Buildings));
 		}

@@ -530,14 +530,15 @@
         "source": "program 0x4ca150; Skills.cfg 105; Help.cfg (PTRA)",
         "certainty": "confirmed"
       },
+      "values": "mechanics/trade",
       "links": [
         "economy/income-research",
         "economy/resource-cap"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "A finished Trading Post trades at 50% for the Dwarves, who need no research, so it is not offered to them. A trade is cut to the stock and to the room under the limit, so nothing is lost. The computer builds a post when crystal or stone piles up and trades what it does not need. The 66% waits for the hero's abilities, and the other races for their buildings."
       },
       "ours": {
         "rule": "As in WBC2, for the player and the computer.",

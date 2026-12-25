@@ -14,7 +14,7 @@ function unitCard(unit, steps) {
     unit.art ? link('Unit art', '/production/art/' + unit.art) : null);
 }
 
-const span = gait => gait.clip + ': ' + gait.from + ' to ' + gait.to;
+const span = gait => gait.clip + ' (' + gait.speed + ' cm/s): ' + (gait.from === null ? 'none' : gait.from + ' to ' + gait.to);
 
 function movementTable(units) {
   const cell = (...content) => el('td', {}, ...content);

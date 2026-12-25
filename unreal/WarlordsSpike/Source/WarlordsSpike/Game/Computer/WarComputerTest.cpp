@@ -319,11 +319,90 @@ bool FWarComputerFullTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarComputerTradeTest, "Computer.Trade")
+bool FWarComputerTradeTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2))->Level = 3;
+	Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-2400.f, 1000.f, 0.f));
+	Test.Building(TEXT("trading-post"), 2, Test.Start(2) + FVector(-2400.f, -1800.f, 0.f));
+	AWarSide& Side = *Test.Match->Side(2);
+	Side.bComputer = true;
+	Side.Stock = {0, 0, 1500, 1500};
+	int32 Crystal = 1500, Stone = 1500;
+	const float Took = Test.Until([&]
+	{
+		Crystal = FMath::Min(Crystal, Side.Stock.Crystal);
+		Stone = FMath::Min(Stone, Side.Stock.Stone);
+		return Test.Soldiers(2) >= 4;
+	}, 120.f);
+	TestTrue(FString::Printf(TEXT("without gold and metal it trades for them and trains four soldiers in %.0f s"), Took), Took >= 0.f);
+	TestTrue(FString::Printf(TEXT("some of what piled up stays: %d crystal, %d stone"), Crystal, Stone), Crystal >= 300 && Stone >= 300 && Crystal + Stone < 3000);
+	return true;
+}
+
+WAR_TEST(FWarComputerTradeSavesTest, "Computer.TradeSaves")
+bool FWarComputerTradeSavesTest::RunTest(const FString&)
+{
+	// All stands that comes before Citadel level 5, for 1000 gold and 500 of the others.
+	struct FCase { int32 Crystal; int32 Least, Most; const TCHAR* What; };
+	for (const FCase& Case : {FCase{750, 750, 750, TEXT("750 crystal: 500 of it is saved for, nothing is traded")}, {1600, 800, 1500, TEXT("1600 crystal: some is traded, never the 500")}})
+	{
+		FMatchField Test;
+		Test.Building(TEXT("citadel"), 2, Test.Start(2))->Level = 4;
+		int32 Out = 0;
+		for (const TCHAR* Type : {TEXT("armory"), TEXT("armory"), TEXT("armory"), TEXT("armory"), TEXT("foundry"), TEXT("foundry"), TEXT("workshop"), TEXT("brewery"), TEXT("college"), TEXT("trading-post")})
+		{
+			Test.Building(Type, 2, Test.Start(2) + FVector(2400.f + 2400.f * (Out / 5), -3600.f + 1800.f * (Out % 5), 0.f));
+			++Out;
+		}
+		for (int32 Index = 0; Index < 20; ++Index)
+		{
+			Test.Unit(TEXT("dwarf-infantry"), 2, 3000.f + 150.f * (Index / 10), -700.f + 150.f * (Index % 10));
+		}
+		AWarSide& Side = *Test.Match->Side(2);
+		for (const TArray<FString>& Row : FWarCatalog::Get().Table(TEXT("computer-player"), TEXT("research"))->Rows)
+		{
+			Side.Known.Add(*Row[0]);
+		}
+		Side.bComputer = true;
+		Side.Stock = {0, 0, Case.Crystal, 0};
+		Test.Run(10.f);
+		TestTrue(FString::Printf(TEXT("%s; %d are left"), Case.What, Side.Stock.Crystal), Side.Stock.Crystal >= Case.Least && Side.Stock.Crystal <= Case.Most);
+	}
+	return true;
+}
+
+WAR_TEST(FWarComputerPostTest, "Computer.TradingPost")
+bool FWarComputerPostTest::RunTest(const FString&)
+{
+	for (const bool bPiled : {true, false})
+	{
+		FMatchField Test;
+		Test.Building(TEXT("citadel"), 2, Test.Start(2))->Level = 2;
+		Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(-2400.f, 1000.f, 0.f));
+		Test.Building(TEXT("foundry"), 2, Test.Start(2) + FVector(-2400.f, -1400.f, 0.f));
+		Test.Unit(TEXT("dwarven-smith"), 2, 3500.f, 0.f);
+		Test.Run(3.f); // the nav mesh
+		AWarSide& Side = *Test.Match->Side(2);
+		Side.bComputer = true;
+		Side.Stock = bPiled ? FWarCost{0, 0, 1400, 1400} : FWarCost{0, 0, 100, 100};
+		int32 Steps = 0;
+		const float Took = Test.Until([&]
+		{
+			Side.Stock.Gold += ++Steps % 5 == 0; // 240 in a minute
+			return !Test.Of<UWarBuilding>(2, TEXT("trading-post")).IsEmpty();
+		}, 150.f);
+		TestEqual(FString::Printf(TEXT("with %d crystal and stone a Trading Post comes before 14 soldiers, after %.0f s; %d soldiers"), bPiled ? 1400 : 100, Took, Test.Soldiers(2)), Took >= 0.f, bPiled);
+	}
+	return true;
+}
+
 WAR_TEST(FWarComputerPatienceTest, "Computer.Patience")
 bool FWarComputerPatienceTest::RunTest(const FString&)
 {
 	FMatchField Test;
-	UWarBuilding* Enemy = Test.Building(TEXT("citadel"), 1, Test.Start(1));
+	const FVector Enemy = Test.Building(TEXT("citadel"), 1, Test.Start(1))->Place(); // it may fall in the test
 	Test.Building(TEXT("citadel"), 2, Test.Start(2));
 	for (const float Out : {-1800.f, 1800.f})
 	{
@@ -337,7 +416,7 @@ bool FWarComputerPatienceTest::RunTest(const FString&)
 		{
 			Test.Unit(TEXT("dwarf-infantry"), 2, 3300.f + 150.f * (Index % 5), -300.f + 150.f * (Index / 5));
 		}
-		const float Took = Test.Until([&] { return Test.Of<UWarUnit>(2).FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num() >= 9; }, Seconds);
+		const float Took = Test.Until([&] { return Test.Of<UWarUnit>(2).FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy) < 2000.f; }).Num() >= 9; }, Seconds);
 		for (UWarUnit* Each : Test.Of<UWarUnit>(2))
 		{
 			Each->Hurt(100000.f, nullptr);

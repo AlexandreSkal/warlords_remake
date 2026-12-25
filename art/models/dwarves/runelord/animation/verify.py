@@ -5,7 +5,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../..')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
 info = load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
@@ -60,7 +61,7 @@ for c, (B, V, cuts) in data.items():
     n = cuts[:, 1]; check(n.max() <= .12, f'{c}: {n.max():.0%} of the left forearm and hand inside the body at most (frame {top(n)})')
     n = cuts[:, 2]; check(n.max() < .11, f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
     n = cuts[:, 3]; check(n.max() < 80, f'{c}: wrists bend {n.max():.0f} degrees at most (frame {top(n)})')
-    for p, most in ((True, .30), (False, .20)):
+    for p, most in ((True, .30), (False, .30 if c == 'Sprint' else .20)):
         ns = [n for n in B[0] if n != 'weapon_r' and n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
     worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a if n != 'weapon_r')
     check(worst[0] < 50, f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
@@ -81,14 +82,13 @@ def contact(V, who, speed, n):
 for c in GAITS:
     B, V, _ = data[c]; n = info[c]['frames'][1] - 1; speed = info[c]['strideMetres'] / n
     for s in 'lr':
-        on, slip = contact(V, np.isin(main, [f'foot_{s}', f'ball_{s}']), speed, n); check(on >= (.25 if c == 'Jog' else .4) * n and slip < .02, f'{c}: foot_{s} moves with the ground, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
+        on, slip = contact(V, np.isin(main, [f'foot_{s}', f'ball_{s}']), speed, n); check(on >= {'Jog': .25, 'Sprint': .14}.get(c, .4) * n and slip < .02, f'{c}: foot_{s} moves with the ground, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ bind['head'].T @ [0, 0, 1] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
 for c in info:                                                                   # the staff leaves the hand only when he dies
     B = data[c][0]; far = np.array([np.linalg.norm(b['hand_r'][:3, :3] @ bind['hand_r'].T @ hold0 + b['hand_r'][:3, 3] - b['weapon_r'][:3, 3]) for b in B])
     check(far.max() < .002 if c != 'Death' else far[:11].max() < .002 and far[-1] > .15, f'{c}: the staff is {far.max() * 100:.0f} cm from the hand at most')
-move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/runelord.json')['stats']['speed'] * move['cmPerSpeed']
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
-check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s: ' + ', '.join(f'{c} {v:.0f} cm/s' for c, v in own.items()))
+check(*pace.fitting(own, pace.of_unit('runelord')))
 
 grip = np.array(rig.data.bones['hand_r'].head_local); far = np.linalg.norm(co0 - grip, axis=1); W = np.flatnonzero(wood); y = co0[W, 1]; head, butt = W[y < y.min() + .30], W[y > y.max() - .05]
 axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))

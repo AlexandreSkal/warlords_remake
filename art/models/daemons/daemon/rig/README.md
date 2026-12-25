@@ -32,3 +32,10 @@ blender -b --python-exit-code 1 -P verify.py -- <out dir>
   1.4 m up) its tip is 85 cm above the ground: the attack must dive lower to hit it.
 - Not in Unreal yet (step 9). Check there that the extra bones import and that the
   far versions keep the wings.
+
+## Longer lash (T332), `rig/body` v002
+
+`longer_lash.py <dir of v001> <out dir>` changes only the lash: 2.0 to 2.7 m from the first joint, 1.35 times
+as thick, four sides and 19 rings instead of six and 13, and softer weights, so it bends as a curve and not in six
+straight pieces. Same 35 bones, 5,989 triangles, same texture. Body and wings are untouched. The straight lash now
+reaches 2.5 m from the fist. The clips of T332 need this version.

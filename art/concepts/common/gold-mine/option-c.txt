@@ -1,0 +1,26 @@
+PARTS:
+1. Two winding drums - KEEP two big thick discs side by side, the highest part, two rims with a groove, circle of eight round holes; ADAPT: cast dark iron, wide clean round holes one can see through, rims polished by the rope.
+2. Coil of rope - KEEP between the drums, pale thick hemp, neat turns.
+3. Axle - KEEP from front to back, ends stick out; ADAPT: heavy iron axle in two open bearings on top of the frames.
+4. Two winding frames - KEEP the place before and behind the drums, black, two posts and one beam each; REPLACE the upright posts by posts that lean together a little, like a low trestle, with iron gusset plates.
+5. Four post shoes - KEEP four, blue, V cut on the corner; ADAPT: tall cast iron boots painted blue, broad and simple, clearly seen from above.
+6. Hanging rope - KEEP down through both floors into the shaft; ADAPT: it carries one round iron-bound ore bucket that hangs in the middle of the tower between the two floors.
+7. Upper platform - KEEP: square plank floor with a square hole that sticks out over the posts; ADAPT: carried by four short slanted struts from the corner posts, thick clean edge beam.
+8. Upper railing - KEEP all round; ADAPT: strong square posts with two broad boards.
+9. Trough - KEEP at the left side of the platform over the tip of the heap; ADAPT: longer and steeper, on one prop, iron lining, a stream of earth falls from it.
+10. Spoil heap - KEEP place and height, steep cone; ADAPT: natural slope of brown earth and broken rock with a wider skirt.
+11. Corner posts - KEEP four heavy timbers that lean inwards; ADAPT: they lean a little more, so that the tower stands wider at the ground.
+12. Post feet - KEEP the thicker lowest third; ADAPT: each one sits in a low block of rough fieldstone.
+13. Split board - ADAPT: a pair of lighter repair boards bound with rope on the front right corner post.
+14. X brace - KEEP on the front and on the back, left and right open; ADAPT: slimmer squared beams, iron plate at the crossing.
+15. Lower floor - KEEP: plank floor with a square hole.
+16. Shaft - KEEP: black square hole; ADAPT: heavy timber collar round it.
+17. Lower railing - KEEP; ADAPT: as part 8, open in the middle of the front side, before the cart.
+18. Cart - KEEP: open plank box before the left half of the front, turned as in the guide; ADAPT: sides lean outwards, iron frame.
+19. Rim of the cart - KEEP, in blue, all four edges: broad painted iron band.
+20. Gold - KEEP: heaped high over the rim; ADAPT: large angular nuggets of raw gold.
+21. Wheels of the cart - KEEP: four small solid discs, NO spokes; ADAPT: cast iron with a flange, no rails under them.
+22. Tongue - KEEP: short bar with an iron cross grip at the right front end of the cart.
+23. Barrels - KEEP four small kegs in the same two pairs, a larger and a smaller one in each, iron hoops.
+OPTION:
+THIS OPTION is "Modern": what this very mine would be if it were designed today for a realistic strategy game: same role, same outline, same identifying parts, a construction in which one sees how the hoist works: drum, rope, bucket, trough, heap. Dark weathered wood #4F4338, black iron #33343A with rubbed edges #8C8F94, pale hemp, brown earth, raw gold #D9A520. Still medieval: hand built, no engine, no pipes, no electric light.

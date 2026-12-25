@@ -1,0 +1,26 @@
+PARTS:
+1. Two winding drums - KEEP two big thick upright discs side by side, the highest part, two raised rims with a groove, circle of eight round holes; ADAPT: built of thick dark tarred oak segments with worn forged iron tyres on the rims.
+2. Coil of rope - KEEP between the drums; ADAPT: thicker pale hemp rope, about eight turns, so that it reads from above.
+3. Axle - KEEP: thick iron bar from front to back, ends stick out; ADAPT: square ends, dark grease.
+4. Two winding frames - KEEP: before and behind the drums, each two short massive square posts and one heavy beam across, the darkest wood of the building; ADAPT: black tarred oak with forged iron straps and big bolt heads.
+5. Four post shoes - KEEP number, place and the V cut on the corner, in blue; ADAPT: thick iron sleeves with worn blue paint, a quarter taller than in the original, scratched to the metal at the edges.
+6. Hanging rope - KEEP: from the coil straight down through both floors into the shaft.
+7. Upper platform - KEEP: square plank floor with a square hole, thick edge board that sticks out; ADAPT: weathered grey-brown oak, uneven plank ends.
+8. Upper railing - KEEP all round and its height; ADAPT: three stronger boards instead of four thin ones, six posts a side.
+9. Trough - KEEP: open chute at the left side of the platform over the tip of the heap; ADAPT: a little longer, bottom of worn iron sheet, a trickle of earth at its mouth.
+10. Spoil heap - KEEP place, size and steep cone; ADAPT: brown earth with broken rock, coarser stones at its foot, a few dull specks of gold ore.
+11. Corner posts - KEEP: four heavy square timbers that lean inwards; ADAPT: weathered dark oak, one fifth thicker.
+12. Post feet - KEEP the thicker lowest third; ADAPT: board cladding held by two forged iron bands, each foot on one flat rough stone.
+13. Split board - KEEP: one lighter board with long cracks and a ragged lower end, nailed upright on the outside of the front right corner post; ADAPT: clearly an old repair, big nails.
+14. X brace - KEEP on the front and on the back, left and right open; ADAPT: squared beams with one iron bolt at the crossing.
+15. Lower floor - KEEP: plank floor with a square hole; ADAPT: worn, muddy planks.
+16. Shaft - KEEP: black square hole; ADAPT: its edge lined with timber.
+17. Lower railing - KEEP all round; ADAPT: as part 8.
+18. Cart - KEEP: open plank box before the left half of the front, turned as in the guide; ADAPT: thick oak planks, forged iron corners.
+19. Rim of the cart - KEEP, in blue, all four edges; ADAPT: painted iron band, a little wider.
+20. Gold - KEEP: heaped over the rim, the one bright spot; ADAPT: raw gold ore, angular lumps of bright yellow gold with some dark rock in them.
+21. Wheels of the cart - KEEP: four small solid discs, NO spokes, no rails; ADAPT: plank discs with an iron tyre.
+22. Tongue - KEEP: short wooden bar with an iron cross grip at the right front end of the cart.
+23. Barrels - KEEP four small kegs in the same two pairs, a larger and a smaller one in each; ADAPT: two iron hoops each.
+OPTION:
+THIS OPTION is "Our style": the same mine, part by part, in the neutral look of our game, made by nobody in particular: weathered grey-brown oak #6B5A48, black tarred oak #2E2A27, worn forged iron #55565A, pale hemp #B09A6E, brown earth #5B4A3C, raw gold #D9A520. Few big clear shapes that read from high above. Add nothing that is not in the list: no ladder, no lantern, no tools, no style of dwarves, elves or orcs.

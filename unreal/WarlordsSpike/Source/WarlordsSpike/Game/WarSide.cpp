@@ -34,6 +34,8 @@ void AWarSide::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 	DOREPLIFETIME(AWarSide, Known);
 	DOREPLIFETIME(AWarSide, ArmyUsed);
 	DOREPLIFETIME(AWarSide, ArmyLimit);
+	DOREPLIFETIME(AWarSide, Cheats);
+	DOREPLIFETIME(AWarSide, bTest);
 }
 
 void AWarSide::Dress()

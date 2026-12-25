@@ -1,7 +1,7 @@
 ---
 id: T313
 title: Animate the Daemon after WBC2, always flying, with a whip that swings
-status: review
+status: retired
 implementer: claude
 reviewer: claude
 branch: claude/T313-daemon-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the five clips (VA01) in the Hub; start the next stage or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -52,3 +52,7 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
 ## Review
 
 Self-review by Claude; no independent reviewer ran.
+
+## Retired
+
+The owner found the clips stiff and asked for all of them again (2026-12-25); T332 replaces them.

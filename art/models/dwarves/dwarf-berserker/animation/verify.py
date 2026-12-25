@@ -5,7 +5,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../..')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
 info = load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
@@ -72,9 +73,8 @@ for c in GAITS:
         d = [foot[i + 1, low[i], 1] - foot[i, low[i], 1] for i in range(n)]; on = [i for i in range(n) if sole[i] < .004 and sole[i + 1] < .004]
         check(len(on) >= (.2 if c == 'Jog' else .4) * n and max(abs(d[i] - speed) for i in on) < .02, f'{c}: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {max(abs(d[i] - speed) for i in on) * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ lean['head'] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
-move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/dwarf-berserker.json')['stats']['speed'] * move['cmPerSpeed']
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
-check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s: ' + ', '.join(f'{c} {v:.0f} cm/s' for c, v in own.items()))
+check(*pace.fitting(own, pace.of_unit('dwarf-berserker')))
 
 turned = lambda b, n, x: b[n][:3, :3] @ np.array(rig.data.bones[n].matrix_local)[:3, :3].T @ x
 for c, (B, _, _) in data.items(): a = max(np.degrees(np.arccos(np.clip(turned(b, 'hand_' + s, np.array((o, 0, 0))) @ turned(b, 'lowerarm_' + s, np.array((o, 0, 0))), -1, 1))) for b in B for s, o in (('l', 1), ('r', -1))); check(a < 1, f'{c}: hands straight with the forearms ({a:.1f} degrees)')

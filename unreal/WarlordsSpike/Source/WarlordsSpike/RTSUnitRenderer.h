@@ -89,7 +89,10 @@ private:
 	void Show(FUnit& Unit);
 	void Hide(FUnit& Unit);
 	void Animate(FUnit& Unit, float Blend, float DeltaTime);
-	void Move(FUnit& Unit);
+	/** Army: where units that walk there truly are, or null. */
+	void Move(FUnit& Unit, const class URTSUnitMovement* Army);
+	/** Whether its own meshes draw it, which the movement has to know. */
+	void Tell(const FUnit& Unit) const;
 	void Dye(const FUnit& Unit);
 	void MarkSeen() const;
 	FRTSUnitBatch* FindOrAddBatch(USkeletalMeshComponent& Own, UAnimSequence& First);

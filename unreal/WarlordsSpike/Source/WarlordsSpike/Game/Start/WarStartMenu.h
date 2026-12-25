@@ -1,0 +1,116 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Game/WarTypes.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "WarStartMenu.generated.h"
+
+class AWarSide;
+
+/** One way to begin: a match, or a test with some of the rules off. */
+struct FWarLayout
+{
+	FString Name;
+	FString Text;
+	/** Of the map, as L_Match; empty: the one the menu stands on. */
+	FString Map;
+	/** A level of the computer, "ask" to choose it before the match, or "none": the other side does nothing. */
+	FName Opponent = TEXT("ask");
+	/** One bit for each EWarCheat. */
+	uint8 Cheats = 0;
+	/** So many of every unit of the player's race stand there from the start. */
+	int32 Units = 0;
+	/** Above 0 there are no bases, but Armies armies of so many units (WarBigBattle). */
+	int32 Battle = 0;
+	int32 Armies = 2;
+	/** Saved from the menu, not part of the game. */
+	bool bOwn = false;
+
+	bool operator==(const FWarLayout&) const = default;
+	bool Has(EWarCheat Cheat) const { return (Cheats >> int32(Cheat)) & 1; }
+	/** Not the match as it is: the saved hero stays out, and the record is not one of a match. */
+	bool IsTest() const { return Cheats || Units || Battle || Opponent == TEXT("none"); }
+	/** The options of the map's address, as "Layout=1?Free=1?Hero=none". */
+	WARLORDSSPIKE_API FString Options() const;
+};
+
+struct FWarMapName
+{
+	FString Id;
+	FString Name;
+	/** Open ground without mines: only for a layout that names it. */
+	bool bField = false;
+};
+
+namespace War
+{
+	/** "Free": its option in the address of a map, and What of the command `cheat`. */
+	WARLORDSSPIKE_API const TCHAR* Name(EWarCheat Cheat);
+	/** "Everything is free". */
+	WARLORDSSPIKE_API const TCHAR* Words(EWarCheat Cheat);
+}
+
+/**
+ * The menu the game begins with (T330), and the rules a test has off. It holds
+ * what is chosen; AWarScreen turns keys and buttons into calls, SWarScreen draws.
+ */
+UCLASS()
+class WARLORDSSPIKE_API UWarStartMenu : public UWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	using FGo = TFunction<void(const FString& Map, const FString& Options)>;
+
+	/** Whether a map opened with these options begins with the menu: only when they say nothing about what to play. */
+	static bool Wanted(const FString& Options, bool bUnattended);
+	/** Sets what the options say about a test for the player's side; false when they say nothing. */
+	static bool Apply(const FString& Options, AWarSide& Side);
+	/** Whether the options are those of a test. */
+	static bool IsTest(const FString& Options);
+
+	/** Shows the menu until Begin; then Then opens the map. bRemember offers what was chosen the last time. */
+	void Ask(const FString& MapNow, bool bRemember, FGo Then);
+	bool IsAsking() const { return bool(Go); }
+
+	const TArray<FWarLayout>& Layouts() const { return All; }
+	int32 Chosen() const { return Picked; }
+	/** The chosen layout with the changes made here. */
+	const FWarLayout& Now() const { return Edited; }
+	bool IsChanged() const { return All.IsValidIndex(Picked) && !(Edited == All[Picked]); }
+	FString MapName() const;
+	FString OpponentName() const;
+
+	void Choose(int32 Which);
+	void Switch(EWarCheat Cheat);
+	void SwitchUnits();
+	void NextMap();
+	void NextOpponent();
+	/** Keeps what is chosen now under this name, in place of an own layout that has it. Returns why not, or an empty text. */
+	FString Save(const FString& Name);
+	/** Drops the chosen layout, if it is an own one. */
+	void Forget();
+	/** Why it cannot begin, or an empty text. */
+	FString WhyNot() const;
+	void Begin();
+
+	/** Where own layouts are kept. */
+	FString OwnFile;
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
+
+private:
+	bool Read(const FString& File, bool bOwn);
+	bool WriteOwn() const;
+
+	TArray<FWarLayout> All;
+	TArray<FWarMapName> Maps;
+	FWarLayout Edited;
+	int32 Picked = 0;
+	FString Here;
+	FGo Go;
+	bool bKeep = false;
+	/** The file of own layouts is there but cannot be read: it is not written over. */
+	bool bOwnBroken = false;
+};

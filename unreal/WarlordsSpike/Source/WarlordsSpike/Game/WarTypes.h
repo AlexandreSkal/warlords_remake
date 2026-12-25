@@ -19,6 +19,9 @@ enum class EWarAttribute : uint8 { Str, Dex, Int, Cha };
 /** What his attributes make (content/mechanics/hero-skills.json). */
 enum class EWarSkill : uint8 { Combat, Health, Speed, Resistance, Magery, Command, Morale, Conversion, Training, Merchant };
 
+/** Rules a test may switch off for the player's side, each on its own (T330). */
+enum class EWarCheat : uint8 { Free, Instant, Unlocked, NoLimit, Count };
+
 namespace War
 {
 	constexpr int32 Resources = 4;
@@ -87,6 +90,8 @@ struct FWarCommand
 	UPROPERTY() TObjectPtr<UWarBody> Subject;
 	UPROPERTY() TArray<TObjectPtr<UWarBody>> Units;
 	UPROPERTY() FName What;
+	/** What is wanted for it, in a trade. */
+	UPROPERTY() FName For;
 	UPROPERTY() FVector Place = FVector::ZeroVector;
 	UPROPERTY() int32 Number = 0;
 	/** The builders finish what they do first (Shift). */
