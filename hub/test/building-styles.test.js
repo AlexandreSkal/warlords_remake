@@ -121,6 +121,7 @@ test('a run is told the style, the buildings to follow and the ones not to', asy
   assert.doesNotMatch(orders, /dwarves\/temple/, 'nothing to look at yet');
   assert.match(orders, /`dwarves\/citadel` \(Granite and Iron\)/);
   assert.match(orders, /all three options/);
+  assert.match(orders, /never over it/, 'the style in the game is not replaced');
   assert.equal(await styleOrders(content, { race: 'elves', unit: 'hall', kind: 'building' }), null);
 });
 

@@ -176,7 +176,7 @@ function styleNotes(style) {
   return [
     'Building style: **' + style.name + '** (`' + style.id + '`). ' + style.summary + ' Every picture and model of this run stays in this style, including all three options when you make them; where the roles or the race style say another material, this wins.',
     style.follow.length ? 'Buildings of the same style, to look like one base: ' + style.follow.map(art => '`' + art + '`').join(', ') + '. Look at their concepts first and attach them as the reference for materials.' : 'This is the first building of the style.',
-    style.elsewhere.length ? 'The same building exists in another style: ' + style.elsewhere.map(other => '`' + other.art + '` (' + other.style + ')').join(', ') + '. Take only its size and footprint from it, never its look, and do not change its art.' : '',
+    style.elsewhere.length ? 'The same building exists in another style: ' + style.elsewhere.map(other => '`' + other.art + '` (' + other.style + ')').join(', ') + '. Take only its size and footprint from it, never its look, and do not change its art. In Unreal the match shows one style of a building: import this one beside the other, under a name of its own, never over it, and ask the owner which one the match shows.' : '',
   ].filter(Boolean).join(' ');
 }
 
