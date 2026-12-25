@@ -1,7 +1,7 @@
 ---
 id: T327
 title: Fog of war
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T327-fog-of-war
