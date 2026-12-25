@@ -325,6 +325,288 @@
         }
       ],
       "title": "Conceito final"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:49:39.543Z",
+          "author": "claude",
+          "note": "Four sides of the finished tower, straight on, from the solid of VA03; left is the tower's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1730390,
+              "sha256": "ed57957301805bbc3889ab0976aa1354383c112ff74ed32aa0e77e232a047728"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1723707,
+              "sha256": "e75a445ccae4564a938d7ec794b26e0389c0c7ba94d2e1fa6df48fd2fdafb5d8"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1719160,
+              "sha256": "241312497338bd7acf60234a0597736fc7aaf497a5ebe67d19af13e545547e6c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1731307,
+              "sha256": "4dd0df8432340a9b301fde51d9373fbe6ad5b6484db896f33444a2ee7cfd0c40"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles; battlefield of in-game.png drawn by OpenAI ImageGen (Codex) for option-b v001",
+            "prompt": "art/concepts/dwarves/tower-dwarf/stages/site.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA03)",
+              "WBC2 stages BWTDz",
+              "citadel stages v003"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished tower"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Torre pronta"
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:49:53.251Z",
+          "author": "claude",
+          "note": "Foundation: the clay foot about 1 m high in rammed layers, two timber shutters, one treadwheel crane, stock in rows, the lower blue band waiting, every smith at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1198278,
+              "sha256": "9742ae41926ac86fc5ff7e4c1bc32b989b60d591ae029d1e98c7eee8b6386709"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2529259,
+              "sha256": "1d1db09ffc7461ddb10c197110ac101049375e885bd68834a59c0e2f23559706"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles; battlefield of in-game.png drawn by OpenAI ImageGen (Codex) for option-b v001",
+            "prompt": "art/concepts/dwarves/tower-dwarf/stages/site.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA03)",
+              "WBC2 stages BWTDz",
+              "citadel stages v003"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same foot and clay as VA03, cut from its solid. Crane and stock stand outside the 6 x 6 m of the tower"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:49:54.407Z",
+          "author": "claude",
+          "note": "Half built: lower storey finished, wall open at about 5 m, scaffolding on two levels, one treadwheel crane; upper band, dome and copper frames wait on the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2025170,
+              "sha256": "0e582f3f2644233ed2155a0ee9f61adfb40212398f3178412863d9ab90b85296"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2523185,
+              "sha256": "cdf4bb75b95f75db6033c0a1fa911c9925808ac323cf230b48b4e74690cfa5ad"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles; battlefield of in-game.png drawn by OpenAI ImageGen (Codex) for option-b v001",
+            "prompt": "art/concepts/dwarves/tower-dwarf/stages/site.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA03)",
+              "WBC2 stages BWTDz",
+              "citadel stages v003"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same foot, clay and pieces as VA03. Crane and stock stand outside the 6 x 6 m of the tower"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia construção"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:49:55.606Z",
+          "author": "claude",
+          "note": "Four sides of the foundation, from 30 degrees above; crane and stock are separate models",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2082992,
+              "sha256": "dbe7ca61ead7ae55c333af3f2d7bd4f6078450a5d3cd557e73bc7f3e2f5777d7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2112322,
+              "sha256": "071bab8366e1c7c920dab3c8fec0453d6813cd5d6c21c26bd60d2e4671b99582"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1982159,
+              "sha256": "0bc1e05b2da03ba638bc10eaa8cacba08232aafc80ab02fdcddacb19467fa97b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2015893,
+              "sha256": "db0f38e39aea518be79a633f2d121857986c1ca7bccb82fa622d0ea03e5eb07c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles; battlefield of in-game.png drawn by OpenAI ImageGen (Codex) for option-b v001",
+            "prompt": "art/concepts/dwarves/tower-dwarf/stages/site.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA03)",
+              "WBC2 stages BWTDz",
+              "citadel stages v003"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished tower"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:49:56.427Z",
+          "author": "claude",
+          "note": "Four sides of the half-built tower with its scaffolding, from 30 degrees above; crane and stock are separate models",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2363651,
+              "sha256": "e4a463a7cdede3d314e70979ddf289bdd5d891d7d179fb7c2ef8c6fedd8fc6de"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2382249,
+              "sha256": "453baba05753ce326d645f8dbf2b40297499eb8b494bd85930be7a5cb99792c4"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2354315,
+              "sha256": "c995a34816da1445d61bfd4a74e789a44511a9eb2c1857a4489777ac4a2bc1d2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2342469,
+              "sha256": "5a3b0eb2c5bb814666414f351e05522a97bf63750b6a7fe221e21c6642d68bd2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles; battlefield of in-game.png drawn by OpenAI ImageGen (Codex) for option-b v001",
+            "prompt": "art/concepts/dwarves/tower-dwarf/stages/site.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA03)",
+              "WBC2 stages BWTDz",
+              "citadel stages v003"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished tower"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia construção"
     }
   },
   "steps": {

@@ -1,7 +1,7 @@
 ---
 id: T340
 title: Final concept of the Dwarf Tower
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T340-tower-dwarf-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the final concept of the Dwarf Tower (VA03) in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ The owner picked option A, "Fiel: Barro da Citadel" (VA02), on 2026-12-25: refin
 - [x] All 13 parts of `wbc2-details.md` and every detail of VA02 are there.
 - [x] Size and cameras of `scale/blockout.py`.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept`.
+- [x] Owner approves `concept/character`; then mark step `concept`.
 
 ## Implementer report
 
