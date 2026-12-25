@@ -44,11 +44,16 @@ def noise(size, cells):
     return np.asarray(im, np.float32)[size:2 * size, size:2 * size] / 255
 
 
+def softer(normal, k):
+    """A normal picture with less relief: the pits of the scan are deeper than the concept's stones."""
+    return .5 + (normal - .5) * np.array((k, k, 1))
+
+
 def stone():
     n = "white_sandstone_bricks"
     c, ao = pic(n, "diff"), pic(n, "ao", "L")
-    save("stone", tint(c, (.62, .59, .495), .45, 1.2) * (.6 + .4 * ao[..., None]), pic(n, "nor_gl"), np.clip(pic(n, "rough", "L"), .7, 1), 0, ao)
-    save("mortar", tint(pic("brown_mud", "diff", size=1024), (.33, .31, .245), .3), pic("brown_mud", "nor_gl", size=1024), .97)
+    save("stone", tint(c, (.59, .553, .458), .38, .9) * (.8 + .2 * ao[..., None]), softer(pic(n, "nor_gl"), .5), np.clip(pic(n, "rough", "L"), .7, 1), 0, ao)
+    save("mortar", tint(pic("brown_mud", "diff", size=1024), (.31, .295, .245), .3), pic("brown_mud", "nor_gl", size=1024), .97)
 
 
 def pale():
@@ -58,7 +63,7 @@ def pale():
 
 def slate():
     n = "grey_stone_path"
-    save("slate", tint(pic(n, "diff"), (.38, .40, .42), .25, 1.1), pic(n, "nor_gl"), np.clip(pic(n, "rough", "L") * .8, .45, .9), 0)
+    save("slate", tint(pic(n, "diff"), (.37, .385, .395), .25, 1.1), pic(n, "nor_gl"), np.clip(pic(n, "rough", "L") * .8, .45, .9), 0)
 
 
 def wood():
@@ -78,10 +83,11 @@ def iron():
     dots = np.clip((np.median(dots) - dots) * 4 + .25, 0, 1)
     broad = noise(2048, 7) * .6 + noise(2048, 17) * .4
     rust = np.clip((broad - .56) * 5, 0, 1) * dots
-    steel = np.array((.46, .455, .48)) * (.92 + .16 * noise(2048, 11) * base)[..., None]
+    forged = .5 * noise(2048, 13) + .3 * noise(2048, 41) + .2 * noise(2048, 97)
+    steel = np.array((.46, .45, .455)) * (.80 + .38 * forged * base)[..., None]
     streak = np.asarray(Image.fromarray(np.uint8(rng.random((2048, 2048)) * 255)).filter(ImageFilter.GaussianBlur(1)).resize((2048, 2048)), np.float32) / 255
     color = steel * (1 + .25 * (streak - .5))[..., None] * (1 - rust[..., None]) + np.array((.30, .165, .105)) * base[..., None] * rust[..., None]
-    save("iron", color, pic("rust_coarse_01", "nor_gl"), np.clip(.40 + .16 * noise(2048, 23) + .35 * rust, 0, 1), np.clip(.62 - .5 * rust, 0, 1))
+    save("iron", color, pic("rust_coarse_01", "nor_gl"), np.clip(.33 + .20 * noise(2048, 23) + .35 * rust, 0, 1), np.clip(.62 - .5 * rust, 0, 1))
     b = tint(pic("rust_coarse_01", "diff", size=1024), (.37, .285, .245), .35, 1.1)
     save("band", b, pic("rust_coarse_01", "nor_gl", size=1024), .55, .35)
 
