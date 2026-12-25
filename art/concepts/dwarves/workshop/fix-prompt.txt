@@ -1,0 +1,6 @@
+Use your image generation tool to EDIT two existing pictures of one building, first.png (three views on white) and second.png (the same building in the game). Save the results in the current folder as sheet.png and in-game.png (copy them from where the tool stores them): sheet.png is first.png edited, in-game.png is second.png edited with the new sheet.png as a further reference. original.png is the design from the old game; family.png shows approved buildings of the same base, for the material only. Look at each result; if a change is missing, or something else changed, do that image once more. Do nothing else.
+
+CHANGE ONLY THIS, in every view:
+@FIX@
+
+KEEP EVERYTHING ELSE exactly as it is: camera, framing, size, layout, both chimneys, caps, mouths, blue bands, rivets, the two dome shells with slit and round hole, window, door and its frame, racks, dwarves, ground, light. No text, no new parts.

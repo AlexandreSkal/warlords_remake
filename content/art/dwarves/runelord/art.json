@@ -703,6 +703,59 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T22:35:06.385Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: three RuneLords of the blue side run in a group with Infantry, a Crossbow and a Berserker, then cast Doomstones and throw fire at a red Infantry, Berserker, Lord and RuneLord. Same model as v001, 4 versions by distance (T411)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4100742,
+              "sha256": "6ca5ce46646064d03885a9ac17c341ed0b50e20bd6b0c057f5945a732bb18b2a"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3375338,
+              "sha256": "7f0418e3681226e355d29dbf42a002136d6d7360cc64173363ae611978e7748b"
+            },
+            {
+              "name": "in-game-close.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3955237,
+              "sha256": "8f04e3290571d33ccf73f292da90daf6efba3c2abfbb3dfc78ffaf0b09da52a7"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2921418,
+              "sha256": "ad7bda4d1105e784012b2287dbb98eb0ab9377c7173372cdc4bc1a5024d66374"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/runelord.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v002",
+            "animation/walk@v002",
+            "animation/jog@v002",
+            "animation/sprint@v001",
+            "animation/attack@v002",
+            "animation/idle-rune@v002",
+            "animation/death@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },

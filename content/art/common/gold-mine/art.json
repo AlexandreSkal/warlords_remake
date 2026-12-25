@@ -1440,6 +1440,66 @@
         }
       ],
       "title": "Nível 3: meio restaurada"
+    },
+    "animation/level-3-construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T22:51:14.061Z",
+          "author": "claude",
+          "note": "The mine of level 3 comes back by itself, 34 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T407). One number drives it all. Storey by storey; the drums wait beside the tower until the platform stands. It ends grey, neutral; the last seconds show it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 7054565,
+              "sha256": "e5b2ef6b9e69f8ef12afa630dc1945e0c29de21d913c8a32f379f5f2efaf8f33"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4271934,
+              "sha256": "4cf4e052318a85f297cee9e83e958fdf30adc84b8aac0217799aebf807152d6c"
+            },
+            {
+              "name": "level-3-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1449693,
+              "sha256": "273f6268a665dc9fb40fc0cd66a3a761fffc87a5fceb3841a174c4a0966b15a2"
+            },
+            {
+              "name": "gold-mine-level-3-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 24759872,
+              "sha256": "7c430ac45cc6e10c79a3ab7016efff29db0ac15b901a97199107d61c2aa48497"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back_level.py",
+            "settings": "art/models/common/gold-mine/run_coming_back.sh level-3, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py level-3 passes: the approved ruin, half restored mine and light model corner by corner, but for the clods in the bucket. Some pieces may pass through each other on their way. 18,448 triangles at most at once, only while it comes back. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "model/level-3-stage-1@v001",
+            "model/level-3-stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 3: volta da mina"
     }
   },
   "steps": {

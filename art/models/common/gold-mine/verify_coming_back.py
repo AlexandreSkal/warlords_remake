@@ -1,4 +1,4 @@
-"""Checks of the Gold Mine coming back (T359): python3 verify_coming_back.py <work dir> <dir with gold-mine-{light,stage-1,stage-2}.glb>"""
+"""Checks of the Gold Mine coming back (T359): python3 verify_coming_back.py <work dir> <dir with gold-mine-{light,stage-1,stage-2}.glb> [level-3]"""
 import json
 import struct
 import sys
@@ -7,8 +7,10 @@ from pathlib import Path
 import numpy as np
 
 import coming_back as cb
+import coming_back_level
 
-WORK, APPROVED = Path(sys.argv[1]), Path(sys.argv[2])
+WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), "level-3" in sys.argv
+NAME = "gold-mine-level-3" if LEVEL else "gold-mine"
 KIND = {5126: "f4", 5125: "u4", 5123: "u2", 5121: "u1"}
 bad = []
 
@@ -32,7 +34,7 @@ def load(path):
 
 
 z_up = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-mine = cb.Return(WORK / "pieces.npz")
+mine = (coming_back_level if LEVEL else cb).Return(WORK / "pieces.npz")
 d = np.load(WORK / "pieces.npz")
 face_part = mine.owner[mine.corner[np.cumsum(mine.sizes) - mine.sizes]]
 tris = mine.sizes - 2
@@ -51,7 +53,7 @@ for s, p, name in ((1, .30, "stage-1"), (2, .56, "stage-2"), (3, 1.0, "light")):
     check(f"{name}: nothing on its way", not on, sorted({mine.names[mine.seg_part[k]] for k in on}))
     want = unit_tris[d["stage"] == s].sum()
     check(f"{name}: as many triangles as the approved model has before hidden faces are left out", tris[here[face_part]].sum() == want, (tris[here[face_part]].sum(), want))
-    doc, get = load(APPROVED / f"gold-mine-{name}.glb")
+    doc, get = load(APPROVED / f"{NAME}-{name}.glb")
     co = mine.at(p)
     loops = here[mine.owner[mine.corner]]
     grid = {}
@@ -73,10 +75,10 @@ for s, p, name in ((1, .30, "stage-1"), (2, .56, "stage-2"), (3, 1.0, "light")):
                 own = np.linalg.norm(clods - q, axis=1).min()
                 far += own > .003
                 off.append(f"{mine.names[o[np.linalg.norm(co - q, axis=1).argmin()]]} {gap:.3f} {own:.3f}")
-    check(f"{name}: every corner of the approved model is in its place, with its place on the picture", far == 0, f"{far} of {count} off, {len(off) - far} of the clods in the bucket {sorted(set(off))[:3] if far else ''}")
+    check(f"{name}: every corner of the approved model is in its place, with its place on the picture", far == 0, f"{far} of {count} off, {len(off) - far} of the clods in the bucket {sorted({q for q in off if float(q.split()[-1]) > .003})[:6] if far else ''}")
 
-# One frame of the film is 1/576.
-steps = np.linspace(0, 1, 577)
+# One frame of the film is 1/576, at level 3 1/720.
+steps = np.linspace(0, 1, mine.SECONDS * 24 + 1)
 most, who, pop = 0, None, set()
 old, was = mine.at(0), mine.there(0)
 for p in steps[1:]:
@@ -103,7 +105,7 @@ for name in ("fl", "fr", "br", "bl"):
     b = mine.at(t)[mine.names[o] == f"post-{name}"]
     check(f"post {name}: the halves meet where the whole post stands", halves.any() and abs(np.r_[a[halves].min(0) - b.min(0), a[halves].max(0) - b.max(0)]).max() < .02)
 
-path = WORK / "gold-mine-coming-back.glb"
+path = WORK / f"{NAME}-coming-back.glb"
 if path.exists():
     doc, get = load(path)
     clip = doc["animations"][0]
