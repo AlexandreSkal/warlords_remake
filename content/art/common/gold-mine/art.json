@@ -477,6 +477,229 @@
         }
       ],
       "title": "Half restored"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:55:44.931Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 664,994 triangles, source of the detail, not the game model. Tripo made one too (task 01a2ad17-9620-798f-aad6-d14cd660e8e6), but its site refused the download here, so it was not compared",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1484708,
+              "sha256": "e3449528827147348c6c584508dc96a4dd717ba516a2c867f9312b2013a252b1"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2645676,
+              "sha256": "9da7218f3ff6aded00e03f96fe60b6e88eb617b4d2030dc7906d8868cd5b75b6"
+            },
+            {
+              "name": "gold-mine-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 60198400,
+              "sha256": "568cecc35eee4b7fbc63b4ab4e0a78476ee8c5d413fee85d74aee5c2e2e69013"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "model": "make_high.py",
+            "settings": "art/models/common/gold-mine/make_high.py",
+            "references": [
+              "views/body v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Finished mine, high detail"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:55:45.173Z",
+          "author": "claude",
+          "note": "12,451 triangles, two materials, one 4096 px picture set. The colour of the owner (shoes of the frames, rim of the cart) is a material of its own. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5599156,
+              "sha256": "c7604fc3059edb24e9547a03a9e352a42fd5e8505e90351d570861756738aaa4"
+            },
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2075873,
+              "sha256": "c321152c52746c988e634b3c803e6c715c1fed8fb5ada8a8c37c76ebf9d55516"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1474635,
+              "sha256": "a427a07eebd69fc0c509715802303fa45b5a9dee1276b63fb00f1c2ad45f16ce"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3337133,
+              "sha256": "88dcbf131ba507e22c64a20cb343b7cf51a8ab7b784caddedcde35c269352194"
+            },
+            {
+              "name": "gold-mine-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10131628,
+              "sha256": "c3ba0b14d7cdc1332875d7c8c7f778fb6fa180e0368a22e26dda795fd7a78aea"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/gold-mine/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Finished mine for the game"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:55:45.475Z",
+          "author": "claude",
+          "note": "The pieces of the light model, broken and fallen as in the approved ruin: 11,170 triangles, same picture set, stone feet in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5654231,
+              "sha256": "5df482667d48c71c4828b6a1e6ec754cf873101708fbc9c8af7e291510ae0d81"
+            },
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1258416,
+              "sha256": "414842628babae2d63f23e7994fba1a9641883a9180cd0d285b9383af1c82c62"
+            },
+            {
+              "name": "gold-mine-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9986972,
+              "sha256": "242f474ffe79c9b243680360ae400ef19e3668a3614e35573e9f14b0c2f914dc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/gold-mine/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:55:45.654Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved half restored mine: 10,904 triangles, same picture set, standing pieces exactly those of the finished mine. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5605997,
+              "sha256": "3f836e8ffc7a699d0dc014aa30e73c94a395b9e80fd061b5ac884e9e83686648"
+            },
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1460863,
+              "sha256": "afc5ee5335593f4786f2f4a33bd049ab7b76e6f60bc2c7e5176abb9a7cb5dbb7"
+            },
+            {
+              "name": "gold-mine-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9937980,
+              "sha256": "6c044579b6453f0cf125d8d87a22d1e3fa78926463167ecae1fa8d509314795c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/gold-mine/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Half restored"
     }
   },
   "steps": {

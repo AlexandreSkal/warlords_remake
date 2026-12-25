@@ -55,17 +55,19 @@ for k, (doc, parts) in models.items():
     side = (g * no[tri].mean(1)).sum(1)
     check(f"{k}: faces look the way of their normals", (side > -1e-9).mean() > .999, f"{(side > 0).mean():.4f}")
     points[k] = {tuple(np.round(np.r_[a, b], 3)) for a, b in zip(c, uv0)}
-    tower = (abs(c[:, :2]).max(1) < 2.3) & (c[:, 2] > .67) & (c[:, 2] < 4.1)
-    points[k + " tower"] = {tuple(np.round(np.r_[a, b], 3)) for a, b in zip(c[tower], uv0[tower])}
     # Stone feet: under 0.67 m, round the four corners.
     corner = abs(abs(c[:, :2]) - 2.02 * 1.03).max(1) < .5
     points[k + " feet"] = {tuple(np.round(np.r_[a, b], 3)) for a, b in zip(c[corner & (c[:, 2] < .67)], uv0[corner & (c[:, 2] < .67)])}
 colour = {k: next(m for m in d["materials"] if m["name"] == "team")["pbrMetallicRoughness"].get("baseColorFactor") for k, (d, _) in models.items()}
 check("the owner's colour is blue when finished, the same grey in both stages", colour["light"][2] > 3 * colour["light"][0] and colour["stage-1"] == colour["stage-2"] and max(colour["stage-1"][:3]) - min(colour["stage-1"][:3]) < .03, colour)
-whole = np.array(sorted(points["light tower"]))
-moved = [p for p in points["stage-2 tower"] - points["light tower"]]
-near = sum(np.abs(whole - p).max(1).min() < .03 for p in moved)
-check("stage-2: a piece of the tower is in its place or clearly moved, never a little off", near == 0 and len(points["stage-2 tower"]) - len(moved) > 1200, f"{len(points['stage-2 tower']) - len(moved)} points in place, {len(moved)} moved, {near} a little off")
+# The same place on the picture is the same corner of the same piece: it stands where it stood or clearly elsewhere.
+spots = {}
+for a, b in zip(*[q for q in models["light"][1]["mine"][:2]]):
+    spots.setdefault(tuple(np.round(b, 5)), []).append(a)
+gap = np.array([min(np.linalg.norm(a - q) for q in spots[tuple(np.round(b, 5))]) for a, b in zip(*models["stage-2"][1]["mine"][:2])
+                if tuple(np.round(b, 5)) in spots and abs(a[:2]).max() < 2.3 and .67 < a[2] < 4.1])
+still, off = (gap < .001).sum(), ((gap >= .001) & (gap < .03)).sum()
+check("stage-2: a piece of the tower is in its place or clearly moved, never a little off", off == 0 and still > 1200, f"{still} corners in place, {len(gap) - still - off} moved, {off} a little off")
 for k in ("stage-1", "stage-2"):
     feet = points["light feet"]
     check(f"{k}: stone feet where the finished mine has them", len(feet & points[k + " feet"]) / len(feet) > .8, f"{len(feet & points[k + ' feet']) / len(feet):.2f}")
