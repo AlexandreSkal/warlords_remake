@@ -282,6 +282,49 @@
         }
       ],
       "title": "Nosso estilo: Granito da Citadel"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:53:00.384Z",
+          "author": "claude",
+          "note": "Option A (VA02) as a finished building: same 13 parts, clay with rain streaks and worn patches, blue bands at the full height of WBC2, a back with its own stains. Rendered in Blender",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4784857,
+              "sha256": "b8895d17a263bdf1e59ee2502727be0145b35abd4f280175d9a50a8678f1b3fd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2563824,
+              "sha256": "e26746f306546efcaed3af3a32b138e25abc46bd364c7695dcf53c7c89b9ebcc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles; battlefield of in-game.png drawn by OpenAI ImageGen (Codex) for option-b v001",
+            "prompt": "art/concepts/dwarves/tower-dwarf/character/tower.py + compose.py"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 13 parts of wbc2-details.md and the details of VA02 are there, size as in the scale guide, bands corrected. Faults: rendered from a solid, not drawn, because the image tools had no quota; the clay is a little darker and less orange than in VA02; the ground and dwarves of in-game.png are the picture of VB01."
+          },
+          "sources": [
+            "concept/option-a@v002"
+          ],
+          "code": "VA03"
+        }
+      ],
+      "title": "Conceito final"
     }
   },
   "steps": {
