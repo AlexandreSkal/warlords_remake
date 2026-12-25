@@ -55,3 +55,8 @@ VA01 beside the enlarged sprite showed what had been lost:
 blocks 0.34 m). `modern-*.png` is the guide of option C, with slate skirts and a stair
 turret; it reaches 2.95 m from the middle, inside the 3 x 3 cells. Prompts: `round-2/`.
 Citadel look: VA02 for option A, VA06 for B and C.
+
+## Final concept (T340, 2026-12-25)
+
+The owner picked VA02. `character/tower.py` is the solid with materials, all 13 parts;
+the numbers in its comments are those of the table. Bands are 0.55 and 0.50 m high again.
