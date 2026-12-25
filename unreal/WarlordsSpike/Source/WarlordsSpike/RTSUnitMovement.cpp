@@ -1,6 +1,7 @@
 #include "RTSUnitMovement.h"
 
 #include "AIController.h"
+#include "Algo/BinarySearch.h"
 #include "Game/WarTiming.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -21,6 +22,12 @@ static TAutoConsoleVariable<float> CVarActorEvery(TEXT("warlords.ActorEvery"), 0
 static TAutoConsoleVariable<bool> CVarOwnWalking(TEXT("warlords.OwnWalking"), true,
 	TEXT("A unit sent somewhere takes its steps in URTSUnitMovement while the engine sleeps for it; 0 walks it with the engine's controller and character movement."));
 
+static TAutoConsoleVariable<bool> CVarStepAside(TEXT("warlords.StepAside"), true,
+	TEXT("An idle unit makes way for its own side and goes back; 0: it is only pushed."));
+
+static TAutoConsoleVariable<bool> CVarSolidUnits(TEXT("warlords.SolidUnits"), true,
+	TEXT("Nobody walks through or pushes a standing unit that has something to do or is of another side; 0: all squeeze past each other."));
+
 CSV_DEFINE_CATEGORY_MODULE(WARLORDSSPIKE_API, WarUnits, true);
 
 namespace
@@ -38,13 +45,30 @@ namespace
 	constexpr float PointNear = 10.f;    // cm from a point of the way that is passed
 	constexpr float GroundEvery = 0.15f; // seconds between two looks at the ground
 	constexpr float GroundRate = 12.f;   // how fast its height follows the ground
+
+	// Making way
+	constexpr float SampleEvery = 60.f;  // cm between two places looked at along a way
+	constexpr float OnMesh = 10.f;       // cm from the nav mesh that still count as on it
+	constexpr float HomeNear = 10.f;     // cm from its place at which a unit is back
+	constexpr int32 MostWays = 4;        // asked for one unit in one look
 	const FVector GroundReach(60.f, 60.f, 250.f); // around its feet, where the nav mesh is looked for
 }
 
-TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float DeltaTime)
+bool RTSUnitSpacing::IsSolid(const FBody& Stands, const FBody& Walks)
+{
+	return Stands.bStands && !Walks.bStands && Stands.Side >= 0 && Walks.Side >= 0 && (Stands.Side != Walks.Side || !Stands.bIdle);
+}
+
+TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float DeltaTime, TBitArray<>* Stopped)
 {
 	TArray<FVector2D> Push; // cm/s
 	Push.SetNumZeroed(Bodies.Num());
+	TArray<FVector2D> Back; // cm: what a step went into a solid body
+	Back.SetNumZeroed(Bodies.Num());
+	if (Stopped)
+	{
+		Stopped->Init(false, Bodies.Num());
+	}
 
 	// In order of X, a body only meets the few that follow it closely.
 	TArray<int32> Order;
@@ -95,13 +119,30 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 					Step += Side * ((Miss < 0.0 ? -1.0 : 1.0) * Speed * SideShare * Near * Need / 2);
 				}
 			}
-			Push[Order[Second]] += Step;
-			Push[Order[First]] -= Step;
+			const bool bFirstStays = IsSolid(A, B), bSecondStays = IsSolid(B, A);
+			if (!bFirstStays && !bSecondStays)
+			{
+				Push[Order[Second]] += Step;
+				Push[Order[First]] -= Step;
+				continue;
+			}
+			const int32 Walks = Order[bFirstStays ? Second : First];
+			const FVector2D Out = bFirstStays ? Toward : -Toward;
+			Push[Walks] += Step * (bFirstStays ? 2.0 : -2.0); // the part of both
+			if (Distance < Touch)
+			{
+				if (Stopped)
+				{
+					(*Stopped)[Walks] = true;
+				}
+				// Out again as fast as it can come in, also when a wall beside it holds it against the solid one.
+				Back[Walks] += Out * FMath::Min(Touch - Distance, 2.0 * Bodies[Walks].Velocity.Size() * DeltaTime);
+			}
 		}
 	}
-	for (FVector2D& Step : Push)
+	for (int32 Index = 0; Index < Push.Num(); ++Index)
 	{
-		Step = Step.GetClampedToMaxSize(MostStep) * DeltaTime;
+		Push[Index] = Push[Index].GetClampedToMaxSize(MostStep) * DeltaTime + Back[Index];
 	}
 	return Push;
 }
@@ -287,72 +328,414 @@ ERTSWalk URTSUnitMovement::Walk(ACharacter& Character, const FVector& To, float 
 	{
 		return ERTSWalk::NotOurs;
 	}
-	const float HalfHeight = Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-	const FVector From = Unit->Place->Of(Character) - FVector(0.f, 0.f, HalfHeight);
+	const FVector From = Unit->Place->Of(Character) - FVector(0.f, 0.f, Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 	TArray<FVector> Path;
-	if (bPaths)
-	{
-		WAR_TIME(PathFind);
-		UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
-		const ANavigationData* Data = Nav ? Nav->GetNavDataForProps(Character.GetNavAgentPropertiesRef(), From) : nullptr;
-		FNavLocation End;
-		if (!Data || !Nav->ProjectPointToNavigation(To, End, INVALID_NAVEXTENT, Data))
-		{
-			return ERTSWalk::NoWay;
-		}
-		FPathFindingQuery Query(&Character, *Data, From, End.Location);
-		Query.SetAllowPartialPaths(true);
-		const FPathFindingResult Found = Nav->FindPathSync(Query);
-		if (!Found.IsSuccessful() || !Found.Path.IsValid())
-		{
-			return ERTSWalk::NoWay;
-		}
-		for (const FNavPathPoint& Point : Found.Path->GetPathPoints())
-		{
-			Path.Add(Point.Location);
-		}
-	}
-	else
+	if (!bPaths)
 	{
 		Path = {From, FVector(To.X, To.Y, From.Z)};
+	}
+	else if (!FindWay(Character, To, Path))
+	{
+		return ERTSWalk::NoWay;
+	}
+	Unit->Aside = EAside::No; // it has somewhere to go: its old place is no longer its own
+	SetOut(*Unit, MoveTemp(Path), Within, bPaths);
+	return ERTSWalk::Walking;
+}
+
+bool URTSUnitMovement::FindWay(const ACharacter& Character, const FVector& To, TArray<FVector>& Path) const
+{
+	WAR_TIME(PathFind);
+	const FVector From = Where(Character) - FVector(0.f, 0.f, Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	const ANavigationData* Data = Nav ? Nav->GetNavDataForProps(Character.GetNavAgentPropertiesRef(), From) : nullptr;
+	FNavLocation End;
+	if (!Data || !Nav->ProjectPointToNavigation(To, End, INVALID_NAVEXTENT, Data))
+	{
+		return false;
+	}
+	FPathFindingQuery Query(&Character, *Data, From, End.Location);
+	Query.SetAllowPartialPaths(true);
+	const FPathFindingResult Found = Nav->FindPathSync(Query);
+	if (!Found.IsSuccessful() || !Found.Path.IsValid())
+	{
+		return false;
+	}
+	Path.Reset();
+	for (const FNavPathPoint& Point : Found.Path->GetPathPoints())
+	{
+		Path.Add(Point.Location);
 	}
 	if (Path.Num() < 2)
 	{
 		Path.Insert(From, 0);
 	}
+	return true;
+}
+
+void URTSUnitMovement::SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within, bool bNavMesh)
+{
+	ACharacter& Character = *Unit.Character;
+	UCharacterMovementComponent* Movement = Character.GetCharacterMovement();
+	AController* Mind = Character.GetController();
+	const FVector From = Unit.Place->Of(Character) - FVector(0.f, 0.f, Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 	// The engine's own way ends here, and it sleeps from now on.
 	if (UPathFollowingComponent* Follower = FollowerOf(Mind); Follower && Follower->GetStatus() != EPathFollowingStatus::Idle)
 	{
 		Mind->StopMovement();
 	}
 	const FVector Speed = Movement->Velocity;
-	SetAsleep(*Unit, true);
+	SetAsleep(Unit, true);
 	Movement->Velocity = FVector(Speed.X, Speed.Y, 0.0); // it does not stop to turn
-	if (FRTSUnitPlace& Place = *Unit->Place; !Place.bOurs)
+	if (FRTSUnitPlace& Place = *Unit.Place; !Place.bOurs)
 	{
 		Place.At = Place.Put = Character.GetActorLocation();
 		Place.PutTurn = Character.GetActorQuat();
 		Place.Yaw = Character.GetActorRotation().Yaw;
 		Place.bOurs = true;
-		Unit->Follow = FMath::FRand() * CVarActorEvery.GetValueOnGameThread(); // not all in one frame
+		Unit.Follow = FMath::FRand() * CVarActorEvery.GetValueOnGameThread(); // not all in one frame
 	}
-	Unit->bWalks = true;
-	Unit->Path = MoveTemp(Path);
-	Unit->Next = 1;
-	Unit->Within = Within;
-	Unit->Mark = From;
-	Unit->Held = 0.f;
-	Unit->bNavMesh = bPaths;
-	Unit->Feet = From.Z;
-	Unit->Ground = FMath::FRand() * GroundEvery; // not all in one frame
-	return ERTSWalk::Walking;
+	Unit.bWalks = true;
+	Unit.Path = MoveTemp(Path);
+	Unit.Next = 1;
+	Unit.Within = Within;
+	Unit.Mark = From;
+	Unit.Held = 0.f;
+	Unit.bNavMesh = bNavMesh;
+	Unit.Feet = From.Z;
+	Unit.Ground = FMath::FRand() * GroundEvery; // not all in one frame
 }
 
 void URTSUnitMovement::Stop(ACharacter& Character)
 {
 	if (FUnit* Unit = Find(Character))
 	{
+		Unit->Aside = EAside::No;
 		EndWalk(*Unit);
+	}
+}
+
+void URTSUnitMovement::MakeWay(const FRTSStepAside& Rule, TFunction<FRTSStanding(const ACharacter&)> Asked)
+{
+	Making = Rule;
+	Who = MoveTemp(Asked);
+}
+
+bool URTSUnitMovement::IsAside(const ACharacter& Character, FVector& Home) const
+{
+	const FUnit* Unit = Find(Character);
+	if (!Unit || Unit->Aside == EAside::No)
+	{
+		return false;
+	}
+	Home = Unit->Home;
+	return true;
+}
+
+namespace
+{
+	/** The first Length cm of the way still ahead of one that stands at At, seen from above. */
+	TArray<FVector2D> WayAhead(const FVector& At, TConstArrayView<FVector> Path, int32 Next, double Length)
+	{
+		TArray<FVector2D> Points = {FVector2D(At)};
+		for (int32 Index = Next; Index < Path.Num() && Length > 0.0; ++Index)
+		{
+			const FVector2D Last = Points.Last(), To(Path[Index]);
+			const double Part = FVector2D::Distance(Last, To);
+			Points.Add(Part > Length ? FMath::Lerp(Last, To, Length / Part) : To);
+			Length -= Part;
+		}
+		return Points;
+	}
+
+	double DistanceTo(TConstArrayView<FVector2D> Way, const FVector2D& At)
+	{
+		double Least = FVector2D::DistSquared(Way[0], At);
+		for (int32 Index = 1; Index < Way.Num(); ++Index)
+		{
+			Least = FMath::Min(Least, FVector2D::DistSquared(FMath::ClosestPointOnSegment2D(At, Way[Index - 1], Way[Index]), At));
+		}
+		return FMath::Sqrt(Least);
+	}
+}
+
+static double RadiusOf(const ACharacter& Character)
+{
+	return Character.GetCapsuleComponent()->GetScaledCapsuleRadius();
+}
+
+bool URTSUnitMovement::Stands(const FUnit& Unit)
+{
+	return !Unit.bWalks && (Unit.bAsleep || IsAtRest(*Unit.Character));
+}
+
+bool URTSUnitMovement::FindRoom(const FUnit& Unit, const FUnit& Walker, TConstArrayView<const FUnit*> Near, TArray<FVector>& Path) const
+{
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	const ACharacter& Character = *Unit.Character;
+	const FVector At = Unit.Place->Of(Character);
+	const float Feet = At.Z - Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	const double Own = RadiusOf(Character), Touch = Own + RadiusOf(*Walker.Character), Out = Touch + Making.Gap;
+	const FVector Comes = Walker.Place->Of(*Walker.Character);
+	const TArray<FVector2D> Way = WayAhead(Comes, Walker.Path, Walker.Next, FVector::Dist2D(Comes, At) + Making.Reach + 2.0 * Out);
+
+	const auto IsGround = [&](const FVector2D& Spot, FVector& Floor)
+	{
+		FNavLocation On;
+		if (!Nav || !Nav->ProjectPointToNavigation(FVector(Spot, Feet), On, FVector(OnMesh, OnMesh, GroundReach.Z)))
+		{
+			return false;
+		}
+		Floor = On.Location;
+		return true;
+	};
+	const auto IsFree = [&](const FVector2D& Spot)
+	{
+		return DistanceTo(Way, Spot) >= Out - 1.0 && !Near.ContainsByPredicate([&](const FUnit* Other)
+		{
+			if (Other == &Unit || Other == &Walker)
+			{
+				return false;
+			}
+			// One that makes way itself is counted where it goes.
+			const FVector Place = Other->bWalks ? Other->Path.Last() : Other->Place->Of(*Other->Character);
+			return FVector2D::Distance(FVector2D(Place), Spot) < Own + RadiusOf(*Other->Character);
+		});
+	};
+	int32 Ways = 0;
+	const auto Take = [&](const FVector2D& Spot)
+	{
+		FVector Floor;
+		if (Ways >= MostWays || !IsFree(Spot) || !IsGround(Spot, Floor))
+		{
+			return false;
+		}
+		++Ways;
+		if (!FindWay(Character, Floor, Path) || FVector::Dist2D(Path.Last(), Floor) > OnMesh)
+		{
+			return false;
+		}
+		double Long = 0.0;
+		for (int32 Index = 1; Index < Path.Num(); ++Index)
+		{
+			Long += FVector::Dist2D(Path[Index - 1], Path[Index]);
+		}
+		return Long <= Making.Reach;
+	};
+
+	// Along the way of the walker, from where it meets this one and on past its end: to the side this one stands on, then to the other.
+	const FVector2D Here(At);
+	int32 Part = 1;
+	FVector2D Meet = Way[0];
+	for (int32 Index = 1; Index < Way.Num(); ++Index)
+	{
+		const FVector2D Closest = FMath::ClosestPointOnSegment2D(Here, Way[Index - 1], Way[Index]);
+		if (FVector2D::DistSquared(Closest, Here) < FVector2D::DistSquared(Meet, Here))
+		{
+			Meet = Closest;
+			Part = Index;
+		}
+	}
+	FVector2D Along = (Way[Part] - Way[Part - 1]).GetSafeNormal();
+	const FVector2D First(-Along.Y, Along.X);
+	const double Hand = ((Here - Meet) | First) < 0.0 ? -1.0 : 1.0;
+	for (const double Side : {Hand, -Hand})
+	{
+		if (Take(Meet + First * (Side * Out)))
+		{
+			return true;
+		}
+	}
+	// Where the walker has room to go round it, as in the open, it does not run off for him.
+	for (const double Side : {Hand, -Hand})
+	{
+		FVector Floor;
+		if (IsGround(Here + First * (Side * Touch), Floor) && FMath::Abs(Floor.Z - Feet) < Touch) // not the top of a wall
+		{
+			return false;
+		}
+	}
+	double Gone = 0.0;
+	FVector2D Point = Meet;
+	while ((Gone += SampleEvery) <= Making.Reach)
+	{
+		double Step = SampleEvery;
+		while (Part < Way.Num() && Step >= FVector2D::Distance(Point, Way[Part]))
+		{
+			Step -= FVector2D::Distance(Point, Way[Part]);
+			Point = Way[Part++];
+		}
+		Along = Part < Way.Num() ? (Way[Part] - Point).GetSafeNormal() : Along;
+		Point += Along * Step;
+		const FVector2D Across(-Along.Y, Along.X);
+		if (Take(Point + Across * (Hand * Out)) || Take(Point - Across * (Hand * Out)) || (Part >= Way.Num() && Take(Point)))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+void URTSUnitMovement::LookForWalkers()
+{
+	// An army at rest costs no more than this.
+	if (!Units.ContainsByPredicate([](const FUnit& Unit) { return Unit.bWalks || Unit.Aside != EAside::No; }))
+	{
+		return;
+	}
+	TArray<FUnit*> Walkers, Others; // Others by X
+	double Widest = 0.0;
+	for (FUnit& Unit : Units)
+	{
+		if (Unit.Character->GetCharacterMovement()->MovementMode == MOVE_None)
+		{
+			continue;
+		}
+		const bool bGoesBack = Unit.Aside == EAside::Returning;
+		if (Unit.bWalks && Unit.bNavMesh && !bGoesBack)
+		{
+			Walkers.Add(&Unit);
+		}
+		if (Unit.Aside != EAside::No || Stands(Unit))
+		{
+			Others.Add(&Unit);
+			Widest = FMath::Max(Widest, RadiusOf(*Unit.Character));
+		}
+	}
+	const auto X = [](const FUnit* Unit) { return Unit->Place->Of(*Unit->Character).X; };
+	Others.Sort([&](const FUnit& A, const FUnit& B) { return X(&A) < X(&B); });
+	const auto Around = [&](const FVector& At, double Far, TArray<FUnit*>& Found)
+	{
+		Found.Reset();
+		for (int32 Index = Algo::LowerBoundBy(Others, At.X - Far, X); Index < Others.Num() && X(Others[Index]) <= At.X + Far; ++Index)
+		{
+			if (FMath::Abs(Others[Index]->Place->Of(*Others[Index]->Character).Y - At.Y) <= Far)
+			{
+				Found.Add(Others[Index]);
+			}
+		}
+	};
+	TArray<FUnit*> Near, Crowd;
+	for (FUnit* Walker : Walkers)
+	{
+		const FVector At = Walker->Place->Of(*Walker->Character);
+		const double Own = RadiusOf(*Walker->Character), See = Making.Look + Own + Widest;
+		Around(At, See, Near);
+		if (Near.IsEmpty())
+		{
+			continue;
+		}
+		Walker->Is = Who(*Walker->Character);
+		const TArray<FVector2D> Way = WayAhead(At, Walker->Path, Walker->Next, See);
+		const FVector2D End(Walker->Path.Last());
+		for (FUnit* Unit : Near)
+		{
+			if (Unit == Walker)
+			{
+				continue;
+			}
+			Unit->Is = Who(*Unit->Character);
+			const FVector2D Place(Unit->Place->Of(*Unit->Character));
+			const double Touch = Own + RadiusOf(*Unit->Character);
+			// One whose way ends here does not want to pass: they settle side by side.
+			if (!bMakeWay || !Unit->Is.bIdle || Unit->Is.Side != Walker->Is.Side || Unit->Aside == EAside::Leaving || Unit->Rest > 0.f
+				|| DistanceTo(Way, Place) >= Touch || FVector2D::Distance(End, Place) < Touch
+				|| ((Place - FVector2D(At)) | (Way.Last() - FVector2D(At))) <= 0.0)
+			{
+				continue;
+			}
+			Around(Unit->Place->Of(*Unit->Character), Making.Reach + 2.0 * Widest, Crowd);
+			TArray<FVector> Path;
+			if (!FindRoom(*Unit, *Walker, TConstArrayView<const FUnit*>(Crowd.GetData(), Crowd.Num()), Path))
+			{
+				Unit->Rest = Unit->Aside == EAside::No ? Making.Wait : 0.f;
+				continue;
+			}
+			if (Unit->Aside == EAside::No)
+			{
+				Unit->Home = Unit->Place->Of(*Unit->Character);
+				Unit->HomeYaw = Facing(*Unit->Character).Yaw;
+			}
+			Unit->Aside = EAside::Leaving;
+			SetOut(*Unit, MoveTemp(Path), HomeNear, true);
+		}
+	}
+	for (FUnit* Unit : Others)
+	{
+		if (Unit->Aside == EAside::No)
+		{
+			continue;
+		}
+		ACharacter& Character = *Unit->Character;
+		Unit->Is = Who(Character);
+		if (!Unit->Is.bIdle)
+		{
+			// It has found something to do where it is.
+			Unit->Aside = EAside::No;
+			EndWalk(*Unit);
+			continue;
+		}
+		if (Unit->Aside != EAside::Waiting)
+		{
+			continue;
+		}
+		// Not while somebody comes who would meet it at home, or on the way there.
+		const FVector2D Home(Unit->Home);
+		const double Back = FVector::Dist2D(Unit->Place->Of(Character), Unit->Home);
+		const bool bComes = Walkers.ContainsByPredicate([&](const FUnit* Walker)
+		{
+			const FVector At = Walker->Place->Of(*Walker->Character);
+			const double Touch = RadiusOf(Character) + RadiusOf(*Walker->Character), See = Making.Look + Touch + Back;
+			return FVector2D::DistSquared(FVector2D(At), Home) < FMath::Square(See + Touch) && DistanceTo(WayAhead(At, Walker->Path, Walker->Next, See), Home) < Touch;
+		});
+		if (bComes)
+		{
+			Unit->Rest = Making.Wait;
+		}
+		if (Unit->Rest > 0.f)
+		{
+			continue;
+		}
+		const bool bTaken = Others.ContainsByPredicate([&](const FUnit* Other)
+		{
+			return Other != Unit && Stands(*Other) && Other->Aside == EAside::No
+				&& FVector2D::Distance(FVector2D(Other->Place->Of(*Other->Character)), Home) < 0.8 * (RadiusOf(Character) + RadiusOf(*Other->Character));
+		});
+		TArray<FVector> Path;
+		if (bTaken || !FindWay(Character, Unit->Home, Path))
+		{
+			Unit->Aside = EAside::No; // somebody stands there now: it stays
+			continue;
+		}
+		Unit->Aside = EAside::Returning;
+		SetOut(*Unit, MoveTemp(Path), HomeNear, true);
+	}
+}
+
+void URTSUnitMovement::GoOnAside(FUnit& Unit, float DeltaTime)
+{
+	Unit.Rest = FMath::Max(Unit.Rest - DeltaTime, 0.f);
+	if (Unit.Aside == EAside::Leaving && !Unit.bWalks)
+	{
+		Unit.Aside = EAside::Waiting;
+		Unit.Rest = Making.Wait;
+	}
+	else if (Unit.Aside == EAside::Returning && !Unit.bWalks)
+	{
+		// Home, or as near as it gets.
+		Unit.Aside = EAside::Turning;
+	}
+	else if (Unit.Aside == EAside::Turning)
+	{
+		// It faces the way it did.
+		ACharacter& Character = *Unit.Character;
+		const float Rate = Character.GetCharacterMovement()->RotationRate.Yaw, Now = Character.GetActorRotation().Yaw;
+		const float Yaw = Rate > 0.f ? FMath::FixedTurn(Now, Unit.HomeYaw, Rate * DeltaTime) : Unit.HomeYaw;
+		Character.SetActorRotation(FRotator(0.f, Yaw, 0.f));
+		if (FMath::Abs(FMath::FindDeltaAngleDegrees(Yaw, Unit.HomeYaw)) < 1.f)
+		{
+			Unit.Aside = EAside::No;
+		}
 	}
 }
 
@@ -620,6 +1003,9 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			SetLight(Unit, bLight);
 		}
 	}
+	const bool bKnown = Who && Making.Look > 0.f && bLight && bOwnWalking;
+	const bool bSolid = bKnown && CVarSolidUnits.GetValueOnGameThread();
+	bMakeWay = bKnown && CVarStepAside.GetValueOnGameThread();
 	const bool bSleep = CVarSleepingUnits.GetValueOnGameThread();
 	const float Every = CVarActorEvery.GetValueOnGameThread();
 	for (FUnit& Unit : Units)
@@ -630,6 +1016,7 @@ void URTSUnitMovement::Tick(float DeltaTime)
 		}
 		if (Unit.bAsleep && (IsCalled(Unit) || !(bSleep || Unit.bWalks)))
 		{
+			Unit.Aside = EAside::No;
 			EndWalk(Unit);
 			SetAsleep(Unit, false);
 		}
@@ -637,6 +1024,20 @@ void URTSUnitMovement::Tick(float DeltaTime)
 		{
 			EndWalk(Unit);
 		}
+		if (!bMakeWay)
+		{
+			Unit.Aside = EAside::No;
+		}
+		else if (Unit.Aside != EAside::No || Unit.Rest > 0.f)
+		{
+			GoOnAside(Unit, DeltaTime);
+		}
+	}
+	if ((bMakeWay || bSolid) && (LookIn -= DeltaTime) <= 0.f)
+	{
+		WAR_TIME(StepAside);
+		LookIn = Making.Every;
+		LookForWalkers();
 	}
 	{
 		WAR_TIME(Walking);
@@ -667,13 +1068,15 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			continue;
 		}
 		Moving.Add(&Unit);
-		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius()});
+		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius(),
+			bSolid ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle});
 	}
 	TArray<FVector2D> Steps;
+	TBitArray<> Stopped;
 	if (bLight)
 	{
 		WAR_TIME(Apart);
-		Steps = RTSUnitSpacing::Steps(Bodies, DeltaTime);
+		Steps = RTSUnitSpacing::Steps(Bodies, DeltaTime, &Stopped);
 	}
 	WAR_TIME(Moves); // writing the new places to the actors, to the end of the frame's work here
 	for (int32 Index = 0; Index < Moving.Num(); ++Index)
@@ -685,7 +1088,12 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			// Aside, and on from there: its way goes to a point, not along a line.
 			Unit.bStepped = false;
 			const FVector Aside = bLight ? FVector(Steps[Index], 0.0) : FVector::ZeroVector;
-			Unit.Place->At = Unit.To + Aside;
+			FVector To = Unit.To + Aside;
+			if (bLight && Stopped[Index] && Unit.bNavMesh && !LookAtGround(Unit, To))
+			{
+				To = Unit.Place->Of(Character); // a wall is no way round a solid one
+			}
+			Unit.Place->At = To;
 			Unit.Place->Yaw = Unit.Yaw;
 			// Moving an actor is the costly part: a few times a second, unless it is what the eye sees.
 			if ((Unit.Follow -= DeltaTime) <= 0.f || (!Themselves.IsEmpty() && Themselves.Contains(&Character)))

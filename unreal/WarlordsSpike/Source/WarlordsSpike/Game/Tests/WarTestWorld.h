@@ -32,7 +32,9 @@ struct FWarTestWorld
 		Floor->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
 		Floor->SetActorScale3D(FVector(400.f, 400.f, 1.f));
 		Match = World->GetSubsystem<UWarMatch>();
-		Match->Dice.Initialize(7);
+		int32 Seed = 7; // -TestSeed=8 plays the matches of the tests with other dice
+		FParse::Value(FCommandLine::Get(), TEXT("TestSeed="), Seed);
+		Match->Dice.Initialize(Seed);
 		Match->AddSide(1);
 		Match->AddSide(2);
 		Match->Begin();

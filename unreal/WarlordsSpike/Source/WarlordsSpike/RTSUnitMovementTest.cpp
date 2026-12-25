@@ -58,6 +58,24 @@ bool FRTSUnitSpacingTest::RunTest(const FString&)
 	TArray<FBody> Column = {Body(0, 0, 200, 0), Body(100, 0, 200, 0)};
 	Walk(Column, 30);
 	TestTrue(TEXT("a column stays a column"), FMath::IsNearlyZero(Column[0].At.Y) && FMath::IsNearlyZero(Column[1].At.Y));
+
+	TArray<FBody> Guarded = {Body(0, 0, 200, 0), Body(200, 0)};
+	Guarded[0].Side = 1;
+	Guarded[1].Side = 2;
+	Guarded[1].bStands = true;
+	const double Edge = Walk(Guarded, 30);
+	TestTrue(FString::Printf(TEXT("one of another side keeps its place, and nobody walks into it: %.0f cm"), Edge), Guarded[1].At == FVector2D(200, 0) && Edge > 70.0);
+	TArray<FBody> Friends = {Body(0, 0, 200, 0), Body(200, 0)};
+	Friends[0].Side = Friends[1].Side = 1;
+	Friends[1].bStands = true;
+	Walk(Friends, 30);
+	TestTrue(TEXT("an idle one of the same side gives way"), Friends[1].At != FVector2D(200, 0));
+	Friends = {Body(0, 0, 200, 0), Body(200, 0)};
+	Friends[0].Side = Friends[1].Side = 1;
+	Friends[1].bStands = true;
+	Friends[1].bIdle = false;
+	Walk(Friends, 30);
+	TestTrue(TEXT("one with something to do does not"), Friends[1].At == FVector2D(200, 0));
 	return true;
 }
 

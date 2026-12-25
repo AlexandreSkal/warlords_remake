@@ -49,14 +49,40 @@ namespace RTSUnitSpacing
 		FVector2D At = FVector2D::ZeroVector;
 		FVector2D Velocity = FVector2D::ZeroVector;
 		float Radius = 0.f;
+
+		// Who it is to the others; a side below 0 is not known, and such a body gives way like any other.
+		int32 Side = -1;
+		bool bStands = false;
+		bool bIdle = true;
 	};
+
+	/** Whether Stands keeps its place against Walks: one of another side, or one with something to do. */
+	WARLORDSSPIKE_API bool IsSolid(const FBody& Stands, const FBody& Walks);
 
 	/**
 	 * How far each body steps aside in DeltaTime: out of the bodies it stands
-	 * in, and past those it is about to walk into. Order matches Bodies.
+	 * in, and past those it is about to walk into. A solid one does not move for
+	 * one that walks, which gets no deeper into it. Order matches Bodies. Stopped: which of them touch a solid one.
 	 */
-	WARLORDSSPIKE_API TArray<FVector2D> Steps(TConstArrayView<FBody> Bodies, float DeltaTime);
+	WARLORDSSPIKE_API TArray<FVector2D> Steps(TConstArrayView<FBody> Bodies, float DeltaTime, TBitArray<>* Stopped = nullptr);
 }
+
+/** How an idle unit makes way (content/mechanics/step-aside.json), in cm and seconds. */
+struct FRTSStepAside
+{
+	float Look = 0.f;   // from edge to edge, at which it sees one coming
+	float Reach = 0.f;  // the longest way it goes to free ground
+	float Gap = 0.f;    // left between it and the way of the other
+	float Wait = 0.f;   // after the other has passed, and before it looks for ground again when there was none
+	float Every = 0.f;  // between two looks
+};
+
+/** What a unit is to one that walks up to it. */
+struct FRTSStanding
+{
+	int32 Side = -1;
+	bool bIdle = false; // nothing to do: it makes way for its own side
+};
 
 /**
  * Moves the units of an army cheaply. The engine's character movement sweeps a
@@ -77,6 +103,12 @@ namespace RTSUnitSpacing
  * each frame takes one step along it, so the engine sleeps for it all the
  * time, not only while it stands. warlords.OwnWalking 0 gives walking back to
  * the engine's controller, path follower and character movement.
+ *
+ * On a nav mesh an idle unit makes way for one of its own side that wants to
+ * pass (T325): it walks to free ground beside the way, waits until nobody
+ * comes, and walks back. In a lane too narrow for two that ground is past its
+ * end. Other standing units are solid. Both need MakeWay, which UWarMatch
+ * calls. warlords.StepAside 0 and warlords.SolidUnits 0 switch them off.
  *
  * While it walks here its place is kept in FRTSUnitPlace and its actor follows
  * every warlords.ActorEvery seconds (0: in every frame), and at once when it
@@ -103,6 +135,10 @@ public:
 	bool IsWalking(const ACharacter& Unit) const;
 	/** The points still ahead of a unit that walks here; false when it does not. */
 	bool Way(const ACharacter& Unit, TArray<FVector>& Points) const;
+	/** From now on idle units make way and the others are solid; Who tells them apart. */
+	void MakeWay(const FRTSStepAside& Rule, TFunction<FRTSStanding(const ACharacter&)> Who);
+	/** Whether it has left its place to let another pass, or is on its way back; Home is that place. */
+	bool IsAside(const ACharacter& Unit, FVector& Home) const;
 	/** Where a unit is and faces now: its actor may be behind while it walks here. */
 	static FVector Where(const AActor& Unit);
 	static FRotator Facing(const AActor& Unit);
@@ -119,6 +155,8 @@ public:
 	virtual TStatId GetStatId() const override;
 
 private:
+	enum class EAside : uint8 { No, Leaving, Waiting, Returning, Turning };
+
 	struct FUnit
 	{
 		TWeakObjectPtr<ACharacter> Character;
@@ -147,6 +185,13 @@ private:
 		bool bStepped = false;                     // this frame: To and Yaw are where it goes
 		FVector To = FVector::ZeroVector;
 		float Yaw = 0.f;
+
+		// Making way
+		FRTSStanding Is;                           // as last asked
+		EAside Aside = EAside::No;
+		FVector Home = FVector::ZeroVector;        // its place, at the height of its middle
+		float HomeYaw = 0.f;
+		float Rest = 0.f;                          // seconds before it goes back, or looks for ground again
 	};
 
 	void SetLight(FUnit& Unit, bool bOn);
@@ -157,6 +202,17 @@ private:
 	FUnit* Find(const ACharacter& Character);
 	const FUnit* Find(const ACharacter& Character) const;
 	void EndWalk(FUnit& Unit);
+	/** The way to To; false when nothing leads there. */
+	bool FindWay(const ACharacter& Unit, const FVector& To, TArray<FVector>& Path) const;
+	void SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within, bool bNavMesh);
+	static bool Stands(const FUnit& Unit);
+	/** Each look: who has to make way, and who may go back. */
+	void LookForWalkers();
+	/** A way to ground where Unit is out of the way of Walker. */
+	bool FindRoom(const FUnit& Unit, const FUnit& Walker, TConstArrayView<const FUnit*> Near, TArray<FVector>& Path) const;
+	/** One frame of a unit that made way. */
+	void GoOnAside(FUnit& Unit, float DeltaTime);
+	/** One frame of a unit's way: where it goes, written to the actor once, after the others pushed it. */
 	/** Its actor moved or turned by somebody else: that is where it is. */
 	static void Adopt(FUnit& Unit);
 	/** Puts its actor where it is. */
@@ -170,6 +226,10 @@ private:
 
 	TArray<FUnit> Units;
 	TMap<const ACharacter*, int32> Slots; // into Units
+	FRTSStepAside Making;
+	TFunction<FRTSStanding(const ACharacter&)> Who;
+	float LookIn = 0.f;                   // seconds to the next look
+	bool bMakeWay = false;
 	TSet<const ACharacter*> Themselves;   // drawn by their own meshes
 	bool bOwnWalking = true;
 	bool bLight = true;
