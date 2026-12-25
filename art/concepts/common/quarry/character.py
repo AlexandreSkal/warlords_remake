@@ -1,13 +1,15 @@
 """Final concept of the Quarry, level 1, from option A: a detailed solid, rendered (T344).
 
     blender -b --factory-startup -t 8 -P character.py -- build <quarry.blend> <checkout with unreal SourceArt> <warlords-media>
-    blender -b <quarry.blend> -t 8 -P character.py -- <front|high-front|high-back|game> <out.png> <checkout> <warlords-media> [scale of the picture, 1]
+    blender -b <quarry.blend> -t 8 -P character.py -- <front|high-front|high-back|game|side-front|side-left|side-back|side-right> <out.png> <checkout> <warlords-media> [scale of the picture, 1]
 
 The image generators were at their limit, so the quarry is modelled here, on the measures of
 scale/blockout.py (metres, front -Y, right +X, ground 0) and rendered with Cycles. Numbers in
 brackets are the parts of wbc2-details.md. One seed: every picture shows the same rocks.
 Wood, cart, barrels, meadow and dwarves come from the Crystal Mine (T341), so the mines are one
 family. render_character.sh renders and joins all pictures.
+The file also keeps, hidden, the hill of the ruin and of the half restored quarry (T358): stages.py
+makes the stages with them, render_stages.sh draws the stages and the four sides.
 """
 import math
 import random
@@ -285,8 +287,9 @@ FOOT, RADII, TOP, HEIGHT = (1.3, 1.45), (3.35, 2.95), (.55, 2.45), 3.2
 BITE, BITE_R = (-.35, .25), 1.52
 
 
-def hill_height(x, y):
-    """scale/blockout.py on arrays: a mound with a round bite out of its front left. Second: the mound without the bite."""
+def hill_height(x, y, stage=3):
+    """scale/blockout.py on arrays: a mound with a round bite out of its front left. Second: the mound without the bite.
+    Third: how much of the point is fallen rock. Stage 1: the brow came down and lies as a fan in the cut; 2: half cleared."""
     dx, dy = x - TOP[0], y - TOP[1]
     ex, ey = (TOP[0] - FOOT[0]) / RADII[0], (TOP[1] - FOOT[1]) / RADII[1]
     ux, uy = dx / RADII[0], dy / RADII[1]
@@ -296,7 +299,17 @@ def hill_height(x, y):
     t = np.arctan2(y - BITE[1], x - BITE[0])
     d = np.hypot(x - BITE[0], y - BITE[1]) - BITE_R + .12 * np.sin(5 * t)
     d = np.where((y < BITE[1]) & (x < BITE[0] + 1.0), -1, d)
-    return np.minimum(whole, d * 6.5), whole
+    if stage == 3:
+        return np.minimum(whole, d * 6.5), whole, np.zeros_like(whole)
+    p = np.stack([x, y, np.zeros_like(x)], -1)
+    wild = fbm(p * 1.3, 3, 301) - .5
+    crest, back, wall, high, fall = ((2.12, .42, 3.2, 1.90, .70), (2.62, .14, 6.5, 1.40, .74))[stage - 1]
+    crest = crest + wild * .9 - .10 * (x - TOP[0])
+    whole = np.where(whole > 0, -.16 * np.logaddexp(-whole / .16, -crest / .16), whole)  # only the top is lower, the foot stays
+    rock = np.minimum(whole, (d - back - wild * .5) * wall)
+    fan = high + wild * .55 - fall * np.hypot(x - .15, (y - 1.85) * .92)
+    fan = np.minimum(fan, whole - .02)
+    return np.maximum(rock, fan), whole, smooth(-.12, .12, fan - rock)
 
 
 def solid(name, verts, faces, voxel):
@@ -332,10 +345,10 @@ def eased(values, f, times):
     return values
 
 
-def hill():
+def hill(stage=3):
     n = 260
     gx, gy = np.meshgrid(np.linspace(-2.6, 5.2, n), np.linspace(-2.0, 4.9, n))
-    z = np.maximum(hill_height(gx, gy)[0], -.35)
+    z = np.maximum(hill_height(gx, gy, stage)[0], -.35)
     top = np.stack([gx, gy, z], -1).reshape(-1, 3)
     low = top * [1, 1, 0] + [0, 0, -.6]
     i = np.arange(n * n).reshape(n, n)
@@ -348,13 +361,16 @@ def hill():
     used, f = np.unique(f, return_inverse=True)
     v, nor, f = v[used], nor[used], f.reshape(-1, 3)
     x, y, z = v.T
-    whole = hill_height(x, y)[1]
+    _, whole, fallen = hill_height(x, y, stage)
     t = np.arctan2(y - BITE[1], x - BITE[0])
-    cut = smooth(.10, .42, whole - z) * smooth(2.5, 2.2, np.hypot(x - BITE[0], y - BITE[1]))  # the wall of the cut [2]
+    cut = smooth(.10, .42, whole - z) * smooth(2.5, 2.2, np.hypot(x - BITE[0], y - BITE[1])) * (1 - fallen)  # the wall of the cut [2]
     wob = (fbm(v * 2.3, 3, 11) - .5)
     # fresh scar [3]: down the right side of the cut and over its lip
     lip = smooth(2.45, 2.05, np.hypot(x - BITE[0], y - BITE[1]) + wob * .8)
     scar = smooth(-.50, -.25, t + wob * .8) * smooth(.80, .50, t + wob * .8) * lip * smooth(1.50, 1.78, np.hypot(x - BITE[0], y - BITE[1]) + wob * .5) * (z > -.2)
+    if stage < 3:  # the rock broke anew all along the brow
+        brow = smooth(2.75, 2.35, np.hypot(x - BITE[0], y - BITE[1]) + wob * .9) * smooth(.10, .35, whole - z) * smooth(.35, .55, fbm(v * 1.6, 3, 305))
+        scar = np.maximum(scar, brow * (.95 if stage == 1 else .55)) * (1 - fallen)
     bed = v + np.stack([fbm(v * 1.1, 2, s) - .5 for s in (21, 22, 23)], -1) * .5
     h1, k1, t1 = broken(bed * [1, 1, 1.5], .95, 31)
     h2, k2, t2 = broken(bed * [1, 1, 1.3], .36, 41)
@@ -364,6 +380,7 @@ def hill():
     groove = fbm(np.stack([t * 9, np.hypot(x, y) * .8, z * .55], -1) + wob[:, None] * .5, 3, 71)
     fine = fbm(np.stack([t * 26, np.hypot(x, y), z * 1.1], -1), 2, 72)
     inside = (groove - .5) * .46 + (fine - .5) * .12 + h2 * .07 + h3 * .03 - k2 * .015
+    out = out + fallen * (h2 * .16 + h3 * .07 - k2 * .05 - h1 * .10)  # heaped pieces, no bedding
     push = eased(out + (inside - out) * cut, f, 1)
     v = v + nor * push[:, None]
     c = stone_colour(v, nor[:, 2], 90, .90) * (.80 + .20 * t1 + .16 * t2 + .10 * t3)[:, None]
@@ -372,9 +389,11 @@ def hill():
     c = c * (1 + cut * (smooth(.32, .62, groove) - .62) * .9)[:, None]
     pale = SCAR * (.62 + .40 * t2 + .20 * t3 + .35 * (fbm(v * 4, 3, 95) - .5))[:, None]
     c = mix(c, pale, scar * .85)
+    c = mix(c, np.array([.30, .205, .150]) * (.55 + .55 * t2 + .35 * t3)[:, None] * (1 - .45 * k2)[:, None], fallen * .6)
     c = mix(c, [.27, .215, .17], smooth(.40, .02, v[:, 2] + wob * .5) * .45)  # dust at the foot
     f = on_ground(v, f)
-    add("hill", v, f, ROCK, c)
+    o = add("hill" if stage == 3 else f"hill {stage}", v, f, ROCK, c)
+    o.hide_render = o.hide_viewport = stage < 3
 
 
 def floor():
@@ -693,11 +712,16 @@ if SHOT == "build":
     hill()
     floor()
     loose_stone()
-    ladder()
-    sign()
-    cart()
+    for part in (ladder, sign, cart):  # stages.py finds the pieces by these names
+        before = set(bpy.data.objects)
+        part()
+        for o in set(bpy.data.objects) - before:
+            if o.parent == mine and o.type == "MESH":
+                o.name = part.__name__
     barrel(-1.30, .98, .30, .82, .4)  # two kegs without hoops [7]
     barrel(-.90, .60, .21, .57, 1.9)
+    hill(1)
+    hill(2)
     bpy.ops.wm.save_as_mainfile(filepath=OUT)
     sys.exit()
 
@@ -850,7 +874,11 @@ if SHOT == "game":  # camera, place and size of scale/guide-game.png
 else:
     s.cycles.samples = 128
     s.render.film_transparent = True
-    pitch, turn, height, size = {"front": (0, 0, 1.5, (1536, 614)), "high-front": (38, 0, .9, (1536, 1010)), "high-back": (38, 180, .9, (1536, 1010))}[SHOT]
+    if SHOT.startswith("side"):  # square, one size and one ground line for all stages; left is the quarry's own left
+        side = {"front": 0, "left": 90, "back": 180, "right": 270}[SHOT[5:]]
+        pitch, turn, height, size = 0, side, 2.6, (2048, 2048)
+    else:
+        pitch, turn, height, size = {"front": (0, 0, 1.5, (1536, 614)), "high-front": (38, 0, .9, (1536, 1010)), "high-back": (38, 180, .9, (1536, 1010))}[SHOT]
     back.inputs[0].default_value, back.inputs[1].default_value = (1, 1, 1, 1), .60
     sun.energy, sun.angle = 3.3, math.radians(16)
     so.rotation_euler = (math.radians(40), 0, math.radians(turn - 30))
