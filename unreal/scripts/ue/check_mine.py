@@ -22,7 +22,10 @@ AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").s
 RIGHT, UP = (float(x) for x in os.environ.get("MINE_AT", "-52 -30").split())
 NEAR, FAR = 3300 if KIND == "crystal" else 2500 if LEVEL == 1 else 2900, 4600  # cm across the view
 LIFT = 3.8 if KIND == "crystal" else 1  # m up the view: its stone is tall
-PROP = {"metal": (-455, -209), "crystal": (485, -20)}.get(KIND) if LEVEL == 1 else None  # what stands out of the round plot (cm of Unreal): walked round too
+if (KIND, LEVEL) == ("gold", 3):  # and its tower even more
+    NEAR, FAR, LIFT = 3900, 5200, 5.5
+# What stands out of the round plot (cm of Unreal), and how near units may come to its middle (m): walked round too.
+PROP = {("metal", 1): (-455, -209, 1), ("crystal", 1): (485, -20, 1), ("gold", 3): (-160, 380, 2.7)}.get((KIND, LEVEL))
 s = {"n": 0}
 
 
@@ -161,7 +164,7 @@ def walk(n):
             unit = next(iter(set(in_play(unreal.Character)) - old))
             s["units"].append([kind, unit, goal, 1e9, 1e9])
         return False
-    prop = at + unreal.Vector(*(PROP or (0, 0)), 0)
+    prop = at + unreal.Vector(*(PROP or (0, 0))[:2], 0)
     for one in s["units"]:
         one[3] = min(one[3], flat(one[1].get_actor_location(), at))
         one[4] = min(one[4], flat(one[1].get_actor_location(), prop))
@@ -169,7 +172,7 @@ def walk(n):
         return False
     for kind, unit, goal, near, near_prop in s["units"]:
         left = flat(unit.get_actor_location(), goal)
-        print(f"LOOK {'ok  ' if left < 2 and near > PLOT - .2 and (near_prop > 1 or not PROP) else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_prop:.1f} from what stands out")
+        print(f"LOOK {'ok  ' if left < 2 and near > PLOT - .2 and (not PROP or near_prop > PROP[2]) else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_prop:.1f} from what stands out")
     return True
 
 

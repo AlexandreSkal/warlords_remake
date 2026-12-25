@@ -1500,6 +1500,64 @@
         }
       ],
       "title": "Nível 3: volta da mina"
+    },
+    "model/level-3-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T23:20:23.056Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 3: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3922419,
+              "sha256": "a2d88e09cd9486ed21316eba40c2838241fd269d32da8ee100cb16e60b16a5e0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4025298,
+              "sha256": "46b868fd53f9b5fcd706bf66779577fe509df6ba014de036c09cbe6ac5ce08ef"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8867745,
+              "sha256": "0e0bb57c1ef6817648dc321958dc3462921d106129ce620aede73d8d78cc4bc2"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3866538,
+              "sha256": "b28a2b18b8a0e48022ea3fae906e16fae4e43fcb8f1bd7a5055803567cdcb8eb"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on carts and frame shoes, ruin and return"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "animation/level-3-construction@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 3: no jogo"
     }
   },
   "steps": {

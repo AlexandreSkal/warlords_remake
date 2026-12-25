@@ -105,4 +105,4 @@ The same scripts with `level-3` at the end (`make_mine.py -- <textures> <work> l
 ## In Unreal (T384)
 
 `unreal.json` has the shapes units walk round, the middle of the plot and the seconds of the return. How to import it
-again: "Mines" in `unreal/NOTES.md`.
+again: "Mines" in `unreal/NOTES.md`. Level 3 (T417) has its own numbers in `unreal-level-3.json`.
