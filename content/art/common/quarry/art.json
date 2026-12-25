@@ -478,8 +478,8 @@
       "title": "Half restored"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -528,8 +528,8 @@
       "title": "Finished quarry, high detail"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -578,8 +578,8 @@
       "title": "Finished quarry for the game"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -629,8 +629,8 @@
       "title": "Ruin"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -698,6 +698,16 @@
     },
     "construction": {
       "done": "2026-12-25T14:08:04.626Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T15:16:12.708Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T15:16:12.708Z",
       "by": "owner",
       "concept": "v001"
     }

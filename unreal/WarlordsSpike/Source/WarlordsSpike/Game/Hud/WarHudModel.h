@@ -195,6 +195,23 @@ struct FWarMapView
 	FVector ToWorld(const FVector2D& Map) const;
 };
 
+class UWarSight;
+
+/** A dot of the map: a body the side sees, or a building as it last saw it. */
+struct FWarMapDot
+{
+	FVector2D At = FVector2D::ZeroVector; // 0 to 1 across the map
+	float Wide = 4.f;
+	FLinearColor Colour = FLinearColor::White;
+	bool bUnit = false;
+};
+
+namespace WarHud
+{
+	/** The dots of the map of a side: buildings and mines first, units over them. */
+	WARLORDSSPIKE_API TArray<FWarMapDot> MapDots(const UWarMatch& Match, const UWarSight& Sight, int32 Side, const FWarMapView& View);
+}
+
 /** Selections saved under the digits 1 to 9. A unit belongs to one group. */
 class FWarGroups
 {
