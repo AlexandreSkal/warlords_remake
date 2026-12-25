@@ -33,7 +33,7 @@ match wears its own model, takes the colour of its owner, and when razed lies in
 
 - [x] `Economy.Model` failed for level 3 before the import; it and all `Warlords` tests pass after it.
 - [x] A unit walks round it; converted, razed and back in a match.
-- [ ] Imported and tested in the primary checkout.
+- [x] Imported and tested in the primary checkout.
 - [x] In the Hub as review.
 
 ## Implementer report
@@ -46,7 +46,7 @@ match wears its own model, takes the colour of its owner, and when razed lies in
   sent through the mine arrive, 6.4 m from its middle at the nearest.
 - `L_Match` and `L_Westeros` have gold mines of level 3: they wear it. The pictures show one put there with `warlords.Mine`.
 - A dry one looks like a full one, as at level 1. No dust when it falls.
-- All 165 `Warlords` tests pass.
+- All 165 `Warlords` tests pass; in the primary checkout, with the assets copied from this worktree, all 153 `Warlords.Game` tests.
 
 Not done: the way of the pieces in Unreal was compared with the approved return by eye at six moments, not corner by corner.
 
