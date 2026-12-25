@@ -7,6 +7,8 @@
     $B glb <work dir> <pictures>                                    ore-mine-coming-back.glb: one bone for each part, what
                                                                     changes shape as shape keys; its clip lasts 1 s, so time = progress
 
+level-3 at the end: the mine of level 3 (T398), from coming_back_level.py; the film then shows the flames, an effect of the game.
+
 <pictures>: mine_color, mine_orm, mine_normal, mine_glow .png of make_mine.py. Field, light and camera are those of the
 approved picture in the game (character.py). The mine comes back grey, without owner; the last second of the film shows
 it converted, with the colour of a side.
@@ -29,13 +31,17 @@ ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json"
 CONCEPT = ROOT / "art/concepts/common/ore-mine"
 sys.path.insert(0, str(HERE))
 import coming_back
+import coming_back_level
 
 MODE, WORK, *rest = sys.argv[sys.argv.index("--") + 1:]
+LEVEL = "level-3" in rest
+rest = [r for r in rest if r != "level-3"]
+NAME = "ore-mine-level-3" if LEVEL else "ore-mine"
 FPS, SECONDS, HOLD = 24, 24, 4
 PAINT, GREY, BLUE, SHOWN = .62, (.125, .122, .116), (.026, .098, .33), 1.7  # as in make_mine.py and pieces.py
 WIDE = int(os.environ.get("WIDE", 1920))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mine = coming_back.Return(f"{WORK}/pieces.npz")
+mine = (coming_back_level if LEVEL else coming_back).Return(f"{WORK}/pieces.npz")
 FIRST = np.cumsum(mine.sizes) - mine.sizes
 FACES = [mine.corner[a:a + n].tolist() for a, n in zip(FIRST, mine.sizes)]
 LOOP_PART = mine.owner[mine.corner]
@@ -192,19 +198,35 @@ def dwarf(path, x, y, face, n):
     root.matrix_world = Matrix.Translation((x, y, -min(z) * k - .02)) @ Matrix.Rotation(math.radians(face), 4, "Z") @ Matrix.Scale(k, 4)
 
 
+def fire(names):
+    """The flames of the concept, with sizes and places of look.py: (object, its foot, its own place)."""
+    out = []
+    for x, y, z, wide, high, count in [(0, 0, names["CAP"] + .08, .46, 1.35, 6)] + [q for x in (2.55, -2.55) for q in ((x, 5.55, 4.35 - .85, .64 * .72, 1.45, 5), (x, 5.55, 1.06, .55, .75, 5))]:
+        old = set(bpy.data.objects)
+        names["flames"]("fire", x, y, z, wide, high, count)
+        out += [(o, Vector((x, y, z)), o.matrix_basis.copy()) for o in bpy.data.objects if o not in old]
+    return out
+
+
 def film(shots):
     """shots: (progress, how much of the owner's colour, number of the frame, file)."""
     tex, man = rest[:2]
     # The field and the camera of the approved picture: the concept script without its mine.
-    sys.argv = ["character.py", "--", "none", "/tmp", "1", "-", "3"]
+    sys.argv = ["character.py", "--", *(["3"] if LEVEL else []), "none", "/tmp", "1", "-", "3"]
     text = (CONCEPT / "character.py").read_text()
     head, tail = text.split("pyramid(), cap(), gate()")
     mark = "# ---------------------------------------------------------------- the field"
     names = {"__name__": "mine", "__file__": str(CONCEPT / "character.py")}
-    exec(compile(head + mark + tail.split(mark)[1].split('for view in VIEWS.split(","):')[0], "character.py", "exec"), names)
+    field = mark + tail.split(mark)[1].split('for view in VIEWS.split(","):')[0]
+    if LEVEL:
+        head = (CONCEPT / "build_level.py").read_text().split("pyramid(), chimney(), gate()")[0]
+        wide = "(d - 5.2) / 3.2", "(d - 6.4) / 3.2"  # the larger field of build_level.py
+        assert wide[0] in field
+        field = field.replace(*wide)
+    exec(compile(head + field, "character.py", "exec"), names)
     names["field"]()
     turn = Matrix.Rotation(math.radians(45), 3, "Z")
-    for n, (x, y, face) in enumerate(((-7.6, -.8, 60), (6.8, -2.2, 250), (4.6, -4.6, 200), (-2.4, -6.6, 20))):
+    for n, (x, y, face) in enumerate(((-8.0, -1.0, 60), (7.3, -2.4, 250), (5.4, -5.6, 200), (-2.6, -7.7, 20)) if LEVEL else ((-7.6, -.8, 60), (6.8, -2.2, 250), (4.6, -4.6, 200), (-2.4, -6.6, 20))):
         q = turn @ Vector((x, y, 0))
         dwarf(man, q.x, q.y, face, n)
     s = bpy.context.scene
@@ -221,6 +243,7 @@ def film(shots):
     s.render.resolution_x, s.render.resolution_y = WIDE, WIDE * 9 // 16
     s.render.image_settings.file_format = "PNG"
     house = to_object(mine.at(1), tex)
+    fires = fire(names) if LEVEL else []
     me = house.data
     paint = me.materials[1].node_tree.nodes["owner"].outputs[0]
     t, known = tones()
@@ -232,6 +255,11 @@ def film(shots):
         me.update()
         paint.default_value = [(g + (b - g) * own) / PAINT for g, b in zip(GREY, BLUE)] + [1]
         s.frame_set(f)
+        for n, (o, foot, home) in enumerate(fires):
+            k = float(coming_back.smooth((p - coming_back_level.FLAMES[0]) / (coming_back_level.FLAMES[1] - coming_back_level.FLAMES[0])))
+            o.hide_render = k < .01
+            high = k * (1 + .13 * math.sin(f * .55 + n * 2.1) + .08 * math.sin(f * 1.3 + n))
+            o.matrix_basis = Matrix.Translation(foot) @ Matrix.Rotation(.12 * math.sin(f * .21 + n), 4, "Z") @ Matrix.Diagonal((.4 + .6 * k, .4 + .6 * k, max(high, .01), 1)) @ Matrix.Translation(-foot) @ home
         s.render.filepath = name
         bpy.ops.render.render(write_still=True)
 
@@ -275,7 +303,7 @@ def glb(tex):
         bones = skin is None
         loops = tri[use].ravel()
         v = mine.corner[loops]
-        row = np.concatenate([rest_co[v] if bones else mine.co[v], no[loops], mine.uv[loops], final[loops][:, None], (mine.owner[v] if bones else v)[:, None]], 1)  # a corner of a skin stays itself: it may part from its neighbour in another shape
+        row = np.concatenate([rest_co[v], no[loops], mine.uv[loops], final[loops][:, None], (mine.owner[v] if bones else v)[:, None]], 1)  # a corner of a skin stays itself: it may part from its neighbour in another shape
         row, back_ = np.unique(row.round(6), axis=0, return_inverse=True)
         n = len(row)
         out = {"attributes": {"POSITION": acc(turned(row[:, :3]), "VEC3", limits=True), "NORMAL": acc(turned(row[:, 3:6]), "VEC3"),
@@ -355,7 +383,14 @@ def glb(tex):
     doc["nodes"] = nodes + [{"name": "mine", "children": list(range(n))}, {"name": "pieces", "mesh": 0, "skin": 0}]
     doc["skins"] = [{"joints": list(range(n)), "skeleton": n}]
     for j, (k, rows) in enumerate(skins):
-        doc["nodes"].append({"name": k.part.name, "mesh": j + 1})
+        i = mine.parts.index(k.part)
+        q = Q[:, i].copy()
+        for m in range(1, len(q)):
+            if (q[m] * q[m - 1]).sum() < 0:
+                q[m] *= -1
+        doc["nodes"].append({"name": k.part.name, "mesh": j + 1, "translation": turned(C[-1, i]).tolist(), "rotation": q_up(q[-1]).tolist()})
+        channel(n + 2 + j, "translation", turned(C[:, i]), .004, "VEC3")
+        channel(n + 2 + j, "rotation", q_up(q), .003, "VEC4")
         channel(n + 2 + j, "weights", np.stack([k.weights(p)[:-1] for p in grid]), .002, "SCALAR")
         channel(n + 2 + j, "scale", np.repeat(on[:, mine.parts.index(k.part)][:, None], 3, 1).astype(float), .01, "VEC3")
     doc["animations"] = [{"name": "ComingBack", "samplers": samplers, "channels": channels}]
@@ -366,7 +401,7 @@ def glb(tex):
     doc["buffers"] = [{"byteLength": len(blob)}]
     text = json.dumps(doc, separators=(",", ":")).encode()
     text += b" " * (-len(text) % 4)
-    path = f"{WORK}/ore-mine-coming-back.glb"
+    path = f"{WORK}/{NAME}-coming-back.glb"
     with open(path, "wb") as f:
         f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(blob)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
     print("STATS glb", n, "bones", len(tri), "triangles", len(channels), "channels", os.path.getsize(path) >> 20, "MB")

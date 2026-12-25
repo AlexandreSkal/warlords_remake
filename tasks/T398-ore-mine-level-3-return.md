@@ -1,0 +1,31 @@
+---
+id: T398
+title: Return animation of the Ore Mine, level 3
+status: in-progress
+implementer: claude
+reviewer: claude
+branch: claude/T398-ore-mine-level-3-return
+depends_on: [T365, T395]
+area: [art]
+scope: [content/art/common/ore-mine/**, art/models/common/ore-mine/**, tasks/T398-ore-mine-level-3-return.md, tasks/T395-ore-mine-level-3-3d.md, PROGRESS.md]
+validation: [manual]
+critics: []
+max_attempts: 2
+attempts: 1
+needs_owner_approval: true
+waiting_on:
+owner_action:
+---
+
+## Goal
+
+Owner request from the Hub Flow (2026-12-25): `animation/level-3-construction` for `common/ore-mine`, the return of the
+mine of level 3 from its ruin to the finished mine, as at level 1, driven by one progress number. No builders.
+
+## Acceptance checks
+
+- [ ] `verify_coming_back.py <work> <models> level-3` passes.
+- [ ] Level 1 moves exactly as before.
+- [ ] The film shows the approved ruin, half restored mine and finished mine; a second one stops and runs backwards.
+- [ ] In the Hub as review.
+- [ ] The owner accepts it.

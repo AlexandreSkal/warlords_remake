@@ -223,16 +223,16 @@ def write_pieces(path):
     rows = {k: [] for k in ("stage", "group", "key", "mat", "stone", "verts", "faces", "co", "sizes", "corner", "uv")}
     for stage in (1, 2, 3):
         keep = final[stage][0]
-        # crumbs over the limit and rivets have no light piece
+        # Crumbs over the limit and rivets have no light piece; a piece that is only hidden in this stage has.
         place = {q.key[1:3] if q.group in ("metal", "filling") else q.key: n for n, q in enumerate(placed[stage])}
         for p in P.run(stage, same=True, level=LEVEL)[1]:
-            if p.key not in place:
+            if p.key not in place and (p.group == "crumbs" or rivet(p)):
                 continue
-            n = place[p.key]
+            n = place.get(p.key)
             faces = [f for i, f in enumerate(p.faces) if p.group != "crumbs" or (n, i) in keep]
             if not faces:
                 continue
-            key = stones[p.sample].key if p.sample else placed[stage][n].key
+            key = stones[p.sample].key if p.sample else p.key if n is None else placed[stage][n].key
             area = lambda f: sum(((p.verts[a] - p.verts[f[0]]).cross(p.verts[b] - p.verts[f[0]]) for a, b in zip(f[1:], f[2:])), Vector()).length
             known = [] if p.mat in P.SWATCH else [f for f in p.faces if (key, corners(f)) in places]
             rows["stage"].append(stage)
