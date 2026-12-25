@@ -1,7 +1,7 @@
 ---
 id: T347
 title: Gold Mine in 3D, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T347-gold-mine-3d
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body, model/light, model/stage-1 and model/stage-2 (all VC01) of the Gold Mine in the Hub and approve or leave a note
+waiting_on: none
 ---
 
 ## Goal
@@ -30,7 +29,7 @@ builders, scaffolding or crane, with one clear spot for the colour of the owner.
 - [x] `art/models/common/gold-mine/verify.py` passes: limits, one picture set, feet and pieces line up.
 - [x] Stages look like the approved concepts of the stages.
 - [x] Everything in the Hub as review.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepts them; then mark `tripo` and `light`. (2026-12-25)
 
 ## Implementer report
 

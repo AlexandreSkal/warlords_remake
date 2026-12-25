@@ -146,8 +146,8 @@
       "title": "Moderna: Degraus e Cunhas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -194,6 +194,288 @@
         }
       ],
       "title": "Colina Cortada"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T13:47:39.701Z",
+          "author": "claude",
+          "note": "Four sides without perspective of the solid of VA02, one scale for all stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 939072,
+              "sha256": "7fe2f7aba986af8ab0398531968de5430098e8851908cbb609e7a2489ed66b37"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 750684,
+              "sha256": "72ef1fc18081157eaed7e814a944ecf5921892551b3c2da8b4692656b21b10db"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 917089,
+              "sha256": "eeaabb05795160c351e331909a063f56ebab81c6a63d60e9f429244bc5ba77eb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 747166,
+              "sha256": "d88ded8fdd1b5ce10627de9d0f3470d2c0cb92fb0078685f2e8b33a7f798f963"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/quarry/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRS0d (damaged quarry)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line in all stages"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished quarry"
+    },
+    "concept/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T13:48:06.602Z",
+          "author": "claude",
+          "note": "The razed quarry, after WBC2: the brow fell into the cut, the cart lies upside down, ladder, kegs and sign on the ground; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2663311,
+              "sha256": "dc5069b42291052211b5a61606d2f4fec9f918eedc08fa6bf301268ed53458f9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3910923,
+              "sha256": "709eb0af3778c4dc8c5b9e91b5462190261f49752567527db652844edf03c70d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/quarry/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRS0d (damaged quarry)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, footprint and materials as the finished quarry; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "concept/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T13:48:06.861Z",
+          "author": "claude",
+          "note": "The cut half cleared, the ladder up without two rungs, the cart on three wheels with little stone; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2562605,
+              "sha256": "73a559ddcc1fb79679c06e40367de4c3ecfb11bbd98710d44a1499d6453cff74"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3903992,
+              "sha256": "3f9c31cd919f0fa1b8768c7f9782f4c39e472be8d9ce54983c8fe283fcdbf4a5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/quarry/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRS0d (damaged quarry)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, footprint and materials as the finished quarry; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
+    },
+    "views/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T13:48:07.094Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished quarry",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 829024,
+              "sha256": "7779d6ef63b7df3765133edbdea7517a747b41d5b487124c8bc523a29532b976"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 614042,
+              "sha256": "973284b63a5fa1a71f012c62b69e6c1703d41aae0f67c12b51b810a4a9b51ae3"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 783306,
+              "sha256": "ff1e9352ca2e4b67c125584a3b154ad2132420ed70c1b6248893ac59c42de48e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 609972,
+              "sha256": "b96d22bb9131532b290b4618bd1f21a30cd66ae90ddb0e7d5ea137d6bbe68866"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/quarry/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRS0d (damaged quarry)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line in all stages"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "views/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T13:48:07.733Z",
+          "author": "claude",
+          "note": "Four sides of the half restored quarry, same scale and ground line as the finished quarry",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 890684,
+              "sha256": "4b0e08bbcaadabb16d91560aac3b23f7ff6a4b1742fb1026cf1823d465353fc2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 690842,
+              "sha256": "eba4fb30b61097920469cb1d10b88a9e26f3b8d3c73ee3743d68596055fbe8dd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 850710,
+              "sha256": "60c994fc0954c5ad53e1b212b2141f967c39288a06055527b7b69ed406808fb9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 700675,
+              "sha256": "b1ed88f25eec7ff3cbe81b00533e73b5c1e97d2ead11432ac52593ed40368391"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/quarry/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRS0d (damaged quarry)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line in all stages"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
     }
   },
   "steps": {
@@ -201,6 +483,21 @@
       "done": "2026-12-25T04:40:24.180Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T13:19:26.927Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T14:08:04.583Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-25T14:08:04.626Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

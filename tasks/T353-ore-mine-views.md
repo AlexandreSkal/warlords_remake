@@ -1,7 +1,7 @@
 ---
 id: T353
 title: Sides and stages of the Ore Mine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T353-ore-mine-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the sides and the two stages of the Ore Mine in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ material; the sides match. Steps `views` and `construction`.
 - [x] `check_views.py`: sides match; foot of the pyramid and vat on the same place in every stage.
 - [x] No builders, scaffolding, crane, emblem or people of the mine.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `views` and `construction`.
+- [x] Owner accepted them (2026-12-25); `views` and `construction` marked.
 
 ## Implementer report
 

@@ -193,8 +193,8 @@
       "title": "Pirâmide e Cadinho"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -255,8 +255,8 @@
       "title": "Finished mine"
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -303,8 +303,8 @@
       "title": "Ruin"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -351,8 +351,8 @@
       "title": "Half restored"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -413,8 +413,8 @@
       "title": "Ruin"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -473,6 +473,236 @@
         }
       ],
       "title": "Half restored"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:07:10.735Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 281,220 triangles, source of the detail, not the game model. Not made in Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1617741,
+              "sha256": "e3c64324e63b8cc6215f2b0d99967ef2b64e68b8fdd1b1380a07c53ee6c11561"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3574634,
+              "sha256": "f0f9e2144bb72ace554b1ccc4db54eac67243d35df71ab8a3f159a5a51a514f8"
+            },
+            {
+              "name": "ore-mine-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 36297228,
+              "sha256": "d87994af4e6eb3db0a7668249995aa46efc1ee1a9e2badf21fa49a5982176a2a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/models/common/ore-mine/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished mine, high detail"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:07:29.140Z",
+          "author": "claude",
+          "note": "9,240 triangles, two materials, one 4096 px picture set. The colour of the owner (three stones over the tunnel, rim of the cart) is a material of its own; the metal in the tub glows. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2767291,
+              "sha256": "250ddea77917762cea041fa31d4d4acac5cfe13ec2a4ea3697d2662e9e6e2325"
+            },
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2444801,
+              "sha256": "090e8efe194ea057b0186ac29189e40d0c6ff9965a35d0cec82841b8e4b756fc"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1588403,
+              "sha256": "d5b68390bb4f4608ddf70f729050cd6d7d4cd33c2fb5f826ef6a0305a541da98"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3446746,
+              "sha256": "74b8b6da5d7f62c37ea29b4e5ec966d7987f568bb853aaf5d6168a1f6e3b772f"
+            },
+            {
+              "name": "ore-mine-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12492900,
+              "sha256": "7fdd0dad74816e8f08a65cba9fa783fecdbd28223c863b85e71043ffe372e85e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished mine for the game"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:07:29.387Z",
+          "author": "claude",
+          "note": "The pieces of the light model, broken and fallen as in the approved ruin: 13,430 triangles, same picture set, standing walls in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2783320,
+              "sha256": "28033b52882da3a6444ec14dbbe9477b795ec6d0f7a277e9ea4aac98aade4d43"
+            },
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1030906,
+              "sha256": "3b55603ddaf29050c0d1db82bebb678ea11301728e29a3a395f82f2f37faa13a"
+            },
+            {
+              "name": "stage-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4106199,
+              "sha256": "d678b27b3dcc3f9ae00e815246405eecae4c58339f7de0c107be2d9f8329a951"
+            },
+            {
+              "name": "ore-mine-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13222624,
+              "sha256": "fd766de37b615af16767944083f6f973d6ecd2926795ae6fc7396e11f9672fdb"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/light@v001",
+            "views/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:07:29.585Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved half restored mine: 9,248 triangles, same picture set, standing pieces exactly those of the finished mine. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2757741,
+              "sha256": "2887ce19a112a0b1b871f48f0a52b1a814b20fbf1401203a4cffd889c104ed3f"
+            },
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 955016,
+              "sha256": "137519725ac6f14b12944e95b272e92eff99772d851ceb31ea1fac1f885fd848"
+            },
+            {
+              "name": "stage-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3581851,
+              "sha256": "30eea9c763864a515bae37e1393649d25b74a37c1ec00f6e126a6eb1c2f0418e"
+            },
+            {
+              "name": "ore-mine-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12501112,
+              "sha256": "d2413c0c08cb946fa4860980c3eaee4c27c309de35a9e86315785fb6929a7860"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/light@v001",
+            "views/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
     }
   },
   "steps": {
@@ -483,6 +713,26 @@
     },
     "concept": {
       "done": "2026-12-25T12:03:47.005Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T13:20:21.304Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-25T13:20:21.344Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T14:11:26.877Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T14:11:26.941Z",
       "by": "owner",
       "concept": "v001"
     }

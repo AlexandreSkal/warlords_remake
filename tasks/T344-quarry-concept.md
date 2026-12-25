@@ -1,7 +1,7 @@
 ---
 id: T344
 title: Final concept of the Quarry
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T344-quarry-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the final concept of the Quarry (VA02) in the Hub.
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ The owner picked option A, Fiel (VA01), and asked to go on (2026-12-25): refine 
 - [x] The faults of VA01 are gone: boulders like turnips, hill like thatch, skirt of equal
       round stones, lumps instead of slabs in the cart, few loose slabs at the mouth.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept`.
+- [x] Owner approves `concept/character`; then mark step `concept` (2026-12-25).
 
 ## Implementer report
 
