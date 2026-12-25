@@ -1,0 +1,29 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (landscape) and in-game.png (@SHAPE@), copied from where the tool stores them, at the highest size the tool gives. Make sheet.png first, then in-game.png with the new sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list; if a part is missing, miscounted or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the GOLD MINE, LEVEL @N@ of 3: the larger sister of the approved level 1, a timber hoisting tower over a mine shaft, master picture for the 3D modeller of a dark, realistic, grown-up fantasy real-time strategy game. Neutral place: it belongs to no people.
+
+REFERENCES
+Image 1 (approved-sheet.png): the APPROVED LEVEL 1. Materials, colours, winding gear, railings, struts, stone feet, bucket, trough, cart, barrels, light and the layout of the three views: exactly like this. Only the building grows.
+Image 2 (approved-in-game.png): level 1 in the game: ground, light, mood, realism of in-game.png.
+Image 3 (guide-sheet.png): plain blocks of LEVEL @N@: exact proportions, number of storeys, place of every part and the three views. Its flat surfaces and colours mean nothing.
+Image 4 (guide-game.png): the same blocks seen by the real game camera: exact framing, place, turn and SIZE of the mine and of the dwarves in in-game.png.
+Image 5 (original.png): this level in the old game: whoever knows it must recognise it at once. Bright green there is BLUE here; never its red wood.
+Image 6 (infantry.png): approved dwarf soldiers, the units of in-game.png.
+
+PARTS, all of them, the same in every view ("front" is the side with the carts, left and right as seen from the front):
+@PARTS@
+
+THE SAME AS LEVEL 1, same size and look as in image 1:
+- Winding gear on the top deck: TWO big drums of cast dark iron on one heavy axle, each with two raised rims and a circle of EXACTLY EIGHT round holes; a coil of pale hemp rope between them; TWO black timber frames with riveted gusset plates, before and behind the drums; FOUR cast iron shoes painted worn blue round the feet of their posts, tall and broad, the upper edge dips in ONE V at the corner.
+- Every deck: planks, thick edge beam, a square hole in the middle one looks through, a railing of strong square posts and two broad boards all round, short slanted struts below the edge.
+- The rope runs from the coil straight down through the holes of all decks into the black shaft and carries ONE round wooden bucket with iron hoops.
+- FOUR heavy square corner posts that run through all storeys in one straight line, leaning inwards, each on a block of rough fieldstone.
+- Trough: wooden chute lined with iron on one tall prop, loose brown earth falls from its mouth on the tip of the heap. Heap: steep cone of brown earth and broken rock, no gold in it.
+- Every cart: plank box with iron frame, sides lean outwards, broad worn BLUE iron band round all four upper edges, FOUR small solid cast iron wheels without spokes, short tongue with an iron cross grip, heaped high with raw gold, heavy irregular rich yellow nuggets, the bright warm spots of the picture.
+
+REALISM: like a photograph of a real old mine that has worked for years. Hand-hewn oak with grain, tool marks and splits, dull and grey-brown; worn iron with soft rust in the corners; tarred black posts; frayed rope; dust of the spoil on the decks, dried mud at the feet; paint scraped off at the edges. Heavy, slightly uneven, built by hand. No crackle pattern, no speckles, no thick outlines, no toy look, no cartoon, no plastic shine. Clean solid shapes a modeller can follow; no board or rope thinner than 6 cm. The only blue is a worn medium blue #2F5FA8 on the four shoes and the rims of the carts. No people on or in the mine, no lantern, no tools, no roof, no door, no walls, no flag, no emblem, no crane, no scaffolding, no engine, no letters, no runes, no text, no glow.
+
+SCALE: a dwarf is 1.40 m. @SCALE@
+
+sheet.png: three views side by side, same scale, laid out as in images 1 and 3, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, soft flat light: (1) strict front at eye level, no perspective, (2) front right corner from the game camera, pitched 38 degrees down, (3) back left corner from the same camera, with the heap and the trough near the viewer at the right and the carts half hidden behind the heap.
+in-game.png: the game seen by the camera of image 4, same framing and same shape of picture: the mine at the same place, turned the same way and exactly as large on the screen as the blocks there, whole, nothing cut off. Grass with trodden mud and cart tracks as in image 2, overcast daylight. Eight Dwarf Infantry as in image 6, exactly as SMALL as in image 4 and about at the same places, in different natural poses, turned different ways, none of them on or in the mine. No other building, no interface, no text.

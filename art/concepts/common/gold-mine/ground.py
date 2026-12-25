@@ -13,6 +13,9 @@ from solid import M, Nodes, group, lumps, stone
 # Places as the picture shows them (right, up), as in scale/blockout.py, and the way they face.
 SPOTS = [(-6.6, -2.4, 40), (-4.9, -4.4, 75), (-1.6, -5.9, -20), (1.7, -6.1, 200), (4.9, -4.3, 130), (6.9, -1.6, -60), (7.8, 1.7, 250), (-8.6, .8, 100)]
 TURN = math.radians(45)
+TRODDEN, ROAD = 4.6, 3.9  # radius of the bare ground and place of the cart way; larger at levels 2 and 3
+FAR, SIDE = 27, 110  # half of the meadow with grass, and the whole ground
+SEEN = None  # (right, up) in the picture -> is it in the frame; saves grass nobody sees
 
 
 def world_place(x, y):
@@ -22,9 +25,9 @@ def world_place(x, y):
 def bare(x, y):
     """How trodden the ground is, 0 to 1."""
     p = world_place(0, 0) * 0 + Vector((x, y, 0))
-    d = (Vector((x + .6, y + .4, 0)).length - 4.6) / 2.6
+    d = (Vector((x + .6, y + .4, 0)).length - TRODDEN) / 2.6
     worn = 1 - min(1, max(0, d))
-    road = abs(y + 3.9 + .35 * math.sin(x * .33)) if x < 1 else 9  # the way of the cart, to the left
+    road = abs(y + ROAD + .35 * math.sin(x * .33)) if x < 1 else 9  # the way of the cart, to the left
     worn = max(worn, .75 * (1 - min(1, max(0, (road - .9) / 1.1))))
     return min(1, max(0, worn + .55 * noise.noise(p * .55) + .25 * noise.noise(p * 1.7)))
 
@@ -49,7 +52,7 @@ def make(tex, dwarves, stage):
     M["ground"] = n.m
     M["cliff"] = stone("cliff", (.030, .028, .026, 1), (.115, .108, .10, 1))
 
-    size, k = 110, 300
+    size, k = SIDE, round(SIDE * 30 / 11)
     verts, faces, worn_ = [], [], []
     for j in range(k + 1):
         for i in range(k + 1):
@@ -58,8 +61,8 @@ def make(tex, dwarves, stage):
             z = .07 * noise.noise(Vector((x * .5, y * .5, 2)))
             if x < .5:
                 for side in (-.42, .42):  # ruts of the cart
-                    z -= .07 * math.exp(-((y + 3.9 + .35 * math.sin(x * .33) + side) / .13) ** 2)
-            near = min(1, max(0, (Vector((x + .6, y + .4)).length - 4) / 3))
+                    z -= .07 * math.exp(-((y + ROAD + .35 * math.sin(x * .33) + side) / .13) ** 2)
+            near = min(1, max(0, (Vector((x + .6, y + .4)).length - TRODDEN + .6) / 3))
             verts.append((x, y, z * near - .012))
             worn_.append(b)
     for j in range(k):
@@ -80,8 +83,10 @@ def make(tex, dwarves, stage):
     M["blade"] = g.finish(tone, .9, 0, None, 0)
     rnd = random.Random(9)
     verts, faces = [], []
-    for _ in range(30000):
-        x, y = rnd.uniform(-27, 27), rnd.uniform(-27, 27)
+    for _ in range(round(30000 * (FAR / 27) ** 2)):
+        x, y = rnd.uniform(-FAR, FAR), rnd.uniform(-FAR, FAR)
+        if SEEN and not SEEN((x + y) * .7071, (y - x) * .7071):
+            continue
         if rnd.random() < bare(x, y) * 1.7 or noise.noise(Vector((x * .8, y * .8, 5))) < rnd.uniform(-.35, .25):
             continue
         for _ in range(9):
@@ -97,7 +102,8 @@ def make(tex, dwarves, stage):
     bpy.context.scene.collection.objects.link(bpy.data.objects.new("grass", mesh))
 
     group("ground")
-    lumps("cliff", [((rnd.uniform(-19, 19), rnd.uniform(-19, 19), 0), rnd.uniform(.05, .17)) for _ in range(150)], .2, 2)
+    loose = [((rnd.uniform(-19, 19), rnd.uniform(-19, 19), 0), rnd.uniform(.05, .17)) for _ in range(150)]
+    lumps("cliff", [(p, r) for p, r in loose if max(abs(p[0]), abs(p[1])) > 2.6], .2, 2)  # none in the shaft
     for x, y, r in ((9.5, 8.2, .9), (10.9, 7.6, .7), (10.6, -6.6, .7), (11.6, -5.9, .5)):
         lumps("cliff", [(world_place(x + rnd.gauss(0, .5), y + rnd.gauss(0, .3)), r * rnd.uniform(.5, 1)) for _ in range(5)], .25, 3)
 

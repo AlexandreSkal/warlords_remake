@@ -105,6 +105,8 @@ private:
 	double Now() const { return Match->Seconds() + 0.001; }
 
 	void Step(float Seconds);
+	/** The turn of every third body of the step, from the Part-th on (UWarMatch::OnPart). */
+	void Turn(int32 Part, float Seconds);
 	void EverySecond();
 	void Alone(UWarUnit& Unit, FState& Mine);
 	void Tower(UWarBody& Body, FState& Mine);
@@ -147,6 +149,8 @@ private:
 	void Gather() const;
 
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
+	/** The bodies of the step that is being played; a death or a spell may change the match's own list. */
+	UPROPERTY(Transient) TArray<TObjectPtr<UWarBody>> InStep;
 	TMap<const UWarBody*, TUniquePtr<FState>> States;
 	TMap<int32, FLead> Leads;
 	TMap<FName, FMana> Casters;
