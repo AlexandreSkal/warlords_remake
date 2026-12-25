@@ -1125,8 +1125,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1230,6 +1230,11 @@
     },
     "light": {
       "done": "2026-12-25T02:03:18.276Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-25T02:21:12.291Z",
       "by": "owner",
       "concept": "v001"
     }
