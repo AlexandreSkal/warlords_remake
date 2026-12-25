@@ -1,0 +1,24 @@
+APPROVED: The dwarf Citadel in the game. The armory belongs to the same people: same family of stone, iron, dirt and light. Do not copy its ring wall, its slate roof or its layout.
+PARTS:
+1. Main dome - ADAPT: same huge half ball outline and size; today it is a war helmet of eight heavy forged iron segments with thick flat chamfered ribs, dull dark iron, rust in the joints. No spike.
+2. Dark joint under the dome - REPLACE: by a narrow open slit all around, black inside, with short iron posts, that lets the smoke and heat out.
+3. Rim - ADAPT: same ring; a heavy ledge of pale dressed stone blocks.
+4. Four balls of the upper turrets - ADAPT: same half ball outline and places; small helmets of four forged segments, as 1.
+5. Four upper turrets - ADAPT: same places, over the middle of each side; cut with eight flat faces, of dressed stone, carried at the lower end by three stepped stone corbels that keep the pointed outline.
+6. Turret windows - ADAPT: same two tall almonds on each turret, forged from two thick curved plates of aged orange-brown copper round a deep black slot.
+7. Main wall - ADAPT: same height and slope, much wider at the bottom; long low irregular courses of split warm brown stone, so that the level layers of the original stay visible.
+8. Rows of windows - ADAPT: same four almonds on each side of the building, right above the door on the front, as 6, under one plain projecting stone lintel.
+9. Four balls of the corner pillars - ADAPT: as 4 but larger, at half the height of the building.
+10. Four corner pillars - ADAPT: same places and lean; massive buttress towers cut with eight flat faces and chamfered edges, wider at the foot.
+11. Pillar window - ADAPT: one almond near the top of each, facing outwards, as 6.
+12. Pillar seam - ADAPT: at the same height a heavy riveted iron strap; below it the blocks are larger, rougher and paler.
+13. Skirt - ADAPT: same sloping foot, 2.2 m high, of huge rough blocks.
+14. Half buttresses - ADAPT: on the two sides and the back, a wedge of three huge stepped blocks of the same height.
+15. Door frame - ADAPT: same outline and place; a deep portal of thick iron plates enamelled worn team BLUE, chipped, held by large rivets, with slanted shoulders.
+16. Door - ADAPT: same tall closed double door, of dark planks behind a grid of flat iron bars.
+17. Two skulls - REPLACE: by two worn iron war helmets, small, fixed side by side on the door as knockers. No skulls.
+18. Ramp - ADAPT: same broad pale stone ramp, with four crisp wide steps and a low solid stone cheek on each side.
+19. Two weapon racks - ADAPT: same places and direction; heavy forged iron and oak racks with big axes, spears and round-and-tall dwarf shields in rows, clear from high above.
+20. NEW: one long narrow worn BLUE cloth banner with a flat black anvil hangs from the ledge above each of the four corner pillars, between the upper turrets, so that the owner is seen from every side.
+OPTION:
+THIS OPTION is "Modern": what this building would be if the old game were designed today. Same role, same outline: one huge iron dome, four small domes high and four at half height, a brown wall that spreads downwards, blue portal, pale steps, racks of arms: these must be seen first. Cut, construction and secondary parts are new as described. NO battlement, NO chimney, NO other props.
