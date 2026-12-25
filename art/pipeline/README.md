@@ -227,6 +227,7 @@ moving parts, creatures use a neutral standing pose with limbs apart.
 Tripo closes the open inside of a machine, which four sides cannot show: when the views
 come from a Blender solid, that solid is the high detail model (T311, `art/models/dwarves/ballista/light/`).
 A building made with `art/concepts/common/solid.py` gets its light model and stages from the same script (T347, `art/models/common/`).
+One painted on its points, like the mines of `character.py`, uses `art/models/common/light_set.py` (T357, `crystal-mine/`).
 A living shape on a machine, like the beast head of the Battering Ram, is drawn from its sides
 and put on the rendered machine to see that it fits (T337, `art/concepts/dwarves/asba/`).
 A bird is edge-on in the four sides: send body and wing apart, the wing with its upper side as the front (T345, `art/models/dwarves/aaeg/light/`).

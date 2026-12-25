@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Pictures of the models, with the cameras, light and battle of the approved ones (T357):
+#   draw.sh <work> <models> <checkout with unreal SourceArt> <warlords-media> [name=shot:scale ...]
+# <models>/crystal-mine-{high,light,stage-1,stage-2}.glb -> <work>/look/<name>/<shot>.png. Pictures that are there
+# stay: delete <work>/look/<name> after a new model. JOBS at a time (1), 6 threads each.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd); character=$here/../../../concepts/common/crystal-mine/character.py
+work=$1 models=$2 src=$3 media=$4; shift 4
+mkdir -p "$work/look"
+[ $# -gt 0 ] || set -- {high,light}={front,high-front,high-back}:1 {stage-1,stage-2}={side-front,corner,rear}:.5 {light,stage-1,stage-2}=game:.94
+for m in $(printf '%s\n' "$@" | cut -d= -f1 | sort -u); do
+  mkdir -p "$work/look/$m"
+  [ -f "$work/look/$m/m.blend" ] || blender -b --factory-startup --python-exit-code 1 -P "$here/stand.py" -- "$models/crystal-mine-$m.glb" "$work/look/$m/m.blend" > "$work/look/$m/log.txt" 2>&1
+done
+printf '%s\n' "$@" | tr '=:' '  ' | xargs -P "${JOBS:-1}" -L 1 bash -c 'd=$1/look/$5; [ -f "$d/$6.png" ] || nice blender -b "$d/m.blend" --python-exit-code 1 -t 6 -P "$2" -- "$6" "$d/$6.png" "$3" "$4" "$7" > "$d/$6.txt" 2>&1' _ "$work" "$character" "$src" "$media"

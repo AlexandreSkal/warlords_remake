@@ -1,7 +1,7 @@
 ---
 id: T346
 title: Sides and stages of the Crystal Mine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T346-crystal-mine-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the sides and the two stages of the Crystal Mine in the Hub.
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ match. Steps `views` and `construction`.
       stage, everything inside 10.4 m.
 - [x] No builders, scaffolding, crane, emblem or people of the mine.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `views` and `construction`.
+- [x] Owner accepts them; then mark `views` and `construction`.
 
 ## Implementer report
 
