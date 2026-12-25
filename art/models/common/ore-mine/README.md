@@ -89,6 +89,22 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 - The mine returns grey, without owner; the last second of the film shows it converted to blue.
 - `ore-mine-coming-back.glb`: one bone for each part, one clip of 1 s: time is progress.
 
+### Level 3 (T398)
+
+The same scripts with `level-3` at the end (`make_mine.py -- <work> level-3 pieces`, `run_coming_back.sh`, `verify_coming_back.py`).
+`coming_back_level.py` has the hours of level 3 and what it has more; walls, core, vat, hoist and gate use the code of level 1.
+
+- A beaten hood is a rigid part and a `Skin` at once: it flies while its dents spring out. In the GLB its mesh has shape
+  keys and a node that moves.
+- The heap of the left cart jumps into the middle one. The right cart, on its back, sinks and comes back out of the
+  ground, because blocks wait on its place in the half restored mine.
+- The embers grow over the hole of the chimney before the rubble under it goes.
+- The flames are only in the film (`FLAMES`), lit after the last piece; the GLB has none, as the light model.
+- `pieces` packs the picture again. `verify_coming_back.py` checks its places against the approved models; if they
+  differ one day, take the places from the models as `art/models/dwarves/armory/align_places.py` does.
+- The tufts of the field are joined for the film (`gather`): a frame took over a minute on the busy machine, now under a second.
+  On a busy machine give `OMP_NUM_THREADS=1` and `JOBS=2`.
+
 ## In Unreal (T381)
 
 `unreal.json` tells what the export needs besides the art: simple shapes, lamp, seconds of the return. How to make it:

@@ -1,7 +1,7 @@
 ---
 id: T396
 title: Concept of the Crystal Mine, level 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T396-crystal-mine-level-3
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at concept/level-3 (VA01) of the Crystal Mine in the Hub and approve it or ask for a change
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ the approved `concept/character` (VA02) and the WBC2 picture BRC2, told apart fr
 - [x] `concept/level-3` has `sheet.png` and `in-game.png`, linked with `--from concept/character@v001`.
 - [x] Side by side at one scale it is told apart from level 1, and from a draft of level 2.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves it.
+- [x] The owner approves it (2026-12-25, button of the next stage).
 
 ## Implementer report
 
