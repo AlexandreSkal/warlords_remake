@@ -32,7 +32,7 @@ class Return(one.Return):
         3: [("buttress-..", .580, .055, .8, .7, 0), ("tube-.", .540, .045, 1.7, .1, .0025), ("tub-r", .600, .045, 0, 1.2, .006), ("frame-f", .650, .080, 0, 1.6, 0),
             ("bench-top", .585, .050, 0, .9, .016), ("prop-r", .690, .042, 0, .6, .003), ("hood-r", .752, .072, 0, 1.6, 0), ("cart-3", .700, .066, 0, .8, 0),
             ("roller", .752, .080, 0, 1.4, 0), ("cap-fa", .804, .054, 0, 1.5, 0), ("cap-fb", .810, .054, 0, 1.5, 0), ("cap-l", .816, .054, 0, 1.5, 0),
-            ("cap-r", .823, .054, 0, 1.5, 0), ("cap-ba", .830, .054, 0, 1.5, 0), ("cap-bb", .836, .054, 0, 1.5, 0), ("stone-m", .852, .046, 1.0, 1.0, 0)]}
+            ("cap-r", .823, .054, 0, 1.5, 0), ("cap-ba", .830, .054, 0, 1.5, 0), ("cap-bb", .836, .054, 0, 1.5, 0), ("stone-m", .648, .050, 1.0, 1.0, 0)]}
 
     def __init__(self, path):
         d = np.load(path)
@@ -164,7 +164,7 @@ class Return(one.Return):
             assert not back[n]
             part = self.new("ore-fill", self.loose[f"ore-fill-{n}"][0][3])
             part.start = rise
-            part.go(rise, rise + .036, (part.pivot * (1, 1, 0) + up(.72 * K), UNIT, (.93, .93, .25)), (part.pivot, UNIT, 1))
+            part.go(rise, rise + .036, (part.pivot * (1, 1, 0) + up(.72 * K + (c2 - base)[2]), UNIT, (.93, .93, .25)), (part.pivot, UNIT, 1))
 
     def stone(self, part, i):
         """Lying where piece i lies in the ruin, and thrown there out of the ground."""

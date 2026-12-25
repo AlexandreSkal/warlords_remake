@@ -208,6 +208,24 @@ def fire(names):
     return out
 
 
+def gather(name, lots=16):
+    """The thousands of tufts of the field as a few meshes: a frame takes a fraction of the time. The colour of the
+    blades goes by object, so each lot has one."""
+    tufts = [o for o in bpy.data.objects if o.name.split(".")[0] == name and not o.hide_render]
+    me = tufts[0].data
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co, faces = np.c_[co.reshape(-1, 3), np.ones(len(me.vertices))], np.array([p.vertices[:] for p in me.polygons])
+    for k in range(lots):
+        some = tufts[k::lots]
+        place = np.array([o.matrix_basis for o in some])
+        lot = bpy.data.meshes.new(name)
+        lot.from_pydata(np.einsum("nij,vj->nvi", place[:, :3], co).reshape(-1, 3).tolist(), [], (faces + np.arange(len(some))[:, None, None] * len(co)).reshape(-1, 3).tolist())
+        lot.materials.append(me.materials[0])
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new(name + "s", lot))
+    bpy.data.batch_remove(tufts)
+
+
 def film(shots):
     """shots: (progress, how much of the owner's colour, number of the frame, file)."""
     tex, man = rest[:2]
@@ -225,6 +243,7 @@ def film(shots):
         field = field.replace(*wide)
     exec(compile(head + field, "character.py", "exec"), names)
     names["field"]()
+    gather("tuft")
     turn = Matrix.Rotation(math.radians(45), 3, "Z")
     for n, (x, y, face) in enumerate(((-8.0, -1.0, 60), (7.3, -2.4, 250), (5.4, -5.6, 200), (-2.6, -7.7, 20)) if LEVEL else ((-7.6, -.8, 60), (6.8, -2.2, 250), (4.6, -4.6, 200), (-2.4, -6.6, 20))):
         q = turn @ Vector((x, y, 0))
@@ -247,6 +266,12 @@ def film(shots):
     me = house.data
     paint = me.materials[1].node_tree.nodes["owner"].outputs[0]
     t, known = tones()
+    if LEVEL:  # nor does it shade the inside of the hoods, dark in the approved pictures
+        for n in np.where(np.isin(mine.names[LOOP_PART[FIRST]], ("hood-l", "hood-r")))[0]:
+            q = mine.co[FACES[n]]
+            axis = np.array([math.copysign(2.55 * coming_back.K, q[:, 0].mean()), 5.55 * coming_back.K])
+            if np.cross(q[1] - q[0], q[2] - q[0])[:2] @ (q.mean(0)[:2] - axis) < 0:
+                t[FIRST[n]:FIRST[n] + len(q)] *= .35
     colour = np.ones((len(me.loops), 4), np.float32)
     for p, own, f, name in shots:
         me.vertices.foreach_set("co", mine.at(p).astype(np.float32).ravel())

@@ -1,7 +1,7 @@
 ---
 id: T395
 title: Ore Mine, level 3, in 3D: high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T395-ore-mine-level-3-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/level-3, level-3-light, level-3-stage-1 and level-3-stage-2 in the Hub; accept them or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ half restored mine cut from the light one (`model/level-3-stage-1`, `model/level
 - [x] Stages look like the approved concepts of the stages.
 - [x] The scripts still make level 1 as before.
 - [x] Everything in the Hub as review.
-- [ ] The owner accepts them.
+- [x] The owner accepted them (2026-12-25, by starting the next stage in the Hub).
 
 ## Implementer report
 
