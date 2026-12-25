@@ -1,4 +1,4 @@
-"""Checks of the light Gold Mine and its stages (T347): python3 verify.py <out dir of make_mine.py>"""
+"""Checks of the light Gold Mine and its stages (T347): python3 verify.py <out dir of make_mine.py> [level-3]"""
 import json
 import struct
 import sys
@@ -7,6 +7,9 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(sys.argv[1])
+BIG = "level-3" in sys.argv
+# name, metres of ground, half width at the feet, half width and height of what counts as the tower
+NAME, CELLS, FOOT, HALF, TOP = ("gold-mine-level-3-", 12.7, 2.60, 3.1, 6.0) if BIG else ("gold-mine-", 10.6, 2.02, 2.3, 4.1)
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "content/art/building-standard.json").exists())
 LIMITS = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]
 KIND = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
@@ -37,7 +40,7 @@ def load(path):
     return doc, parts
 
 
-models = {k: load(OUT / f"gold-mine-{k}.glb") for k in ("light", "stage-1", "stage-2")}
+models = {k: load(OUT / f"{NAME}{k}.glb") for k in ("light", "stage-1", "stage-2")}
 points = {}
 for k, (doc, parts) in models.items():
     n = sum(len(p[3]) for p in parts.values())
@@ -47,7 +50,7 @@ for k, (doc, parts) in models.items():
     check(f"{k}: shade in the vertex colour", all(p[4] for p in parts.values()))
     co = np.concatenate([p[0] for p in parts.values()])
     size = co.max(0) - co.min(0)
-    check(f"{k}: inside its five cells, on the ground", max(size[:2]) <= 10.6 and -.2 < co[:, 2].min() <= .02, (size.round(2), co[:, 2].min().round(3)))
+    check(f"{k}: inside its place, on the ground", max(size[:2]) <= CELLS and -.2 < co[:, 2].min() <= .02, (size.round(2), co[:, 2].min().round(3)))
     uv = np.concatenate([p[1] for p in parts.values()])
     check(f"{k}: places on the picture", np.isfinite(uv).all() and uv.min() >= -1e-4 and uv.max() <= 1.0001)
     c, uv0, no, tri, _ = parts["mine"]
@@ -56,7 +59,7 @@ for k, (doc, parts) in models.items():
     check(f"{k}: faces look the way of their normals", (side > -1e-9).mean() > .999, f"{(side > 0).mean():.4f}")
     points[k] = {tuple(np.round(np.r_[a, b], 3)) for a, b in zip(c, uv0)}
     # Stone feet: under 0.67 m, round the four corners.
-    corner = abs(abs(c[:, :2]) - 2.02 * 1.03).max(1) < .5
+    corner = abs(abs(c[:, :2]) - FOOT * 1.03).max(1) < .5
     points[k + " feet"] = {tuple(np.round(np.r_[a, b], 3)) for a, b in zip(c[corner & (c[:, 2] < .67)], uv0[corner & (c[:, 2] < .67)])}
 colour = {k: next(m for m in d["materials"] if m["name"] == "team")["pbrMetallicRoughness"].get("baseColorFactor") for k, (d, _) in models.items()}
 check("the owner's colour is blue when finished, the same grey in both stages", colour["light"][2] > 3 * colour["light"][0] and colour["stage-1"] == colour["stage-2"] and max(colour["stage-1"][:3]) - min(colour["stage-1"][:3]) < .03, colour)
@@ -65,7 +68,7 @@ spots = {}
 for a, b in zip(*[q for q in models["light"][1]["mine"][:2]]):
     spots.setdefault(tuple(np.round(b, 5)), []).append(a)
 gap = np.array([min(np.linalg.norm(a - q) for q in spots[tuple(np.round(b, 5))]) for a, b in zip(*models["stage-2"][1]["mine"][:2])
-                if tuple(np.round(b, 5)) in spots and abs(a[:2]).max() < 2.3 and .67 < a[2] < 4.1])
+                if tuple(np.round(b, 5)) in spots and abs(a[:2]).max() < HALF and .67 < a[2] < TOP])
 still, off = (gap < .001).sum(), ((gap >= .001) & (gap < .03)).sum()
 check("stage-2: a piece of the tower is in its place or clearly moved, never a little off", off == 0 and still > 1200, f"{still} corners in place, {len(gap) - still - off} moved, {off} a little off")
 for k in ("stage-1", "stage-2"):

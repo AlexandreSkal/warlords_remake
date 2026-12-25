@@ -1,6 +1,6 @@
 """Light Gold Mine and its two stages, baked from the solid of its approved views (T347).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <textures> <out dir> [shape|keep|pieces] [pixels]
+    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <textures> <out dir> [shape|keep|pieces] [level-3] [pixels]
 
 Runs the modelling half of art/concepts/common/gold-mine/build_mine.py for the finished mine, the
 ruin and the half restored mine while ../light_solid.py makes a light twin of every piece. All
@@ -9,6 +9,7 @@ twins share one picture set (4096 px). Writes gold-mine-{light,stage-1,stage-2}.
 owner (a factor on light grey paint, so the game can change it). The vertex colour (Tone) is the
 shade of the pieces on each other. `shape` stops before the bake and prints the triangles; `pieces`
 too, and writes pieces.npz: every piece with its place in each stage, for coming_back.py (T359).
+`level-3` makes the larger mine (T397) from build_level.py and stages_level.py: gold-mine-level-3-*.glb.
 """
 import json
 import math
@@ -36,11 +37,13 @@ TEX, OUT = args[0], Path(args[1])
 SHAPE, SIZE = "shape" in args, next((int(a) for a in args[2:] if a.isdigit()), 4096)
 OUT.mkdir(parents=True, exist_ok=True)
 KEEP = "keep" in args  # the pictures of the last run
+LEVEL = 3 if "level-3" in args else 1
+MINE = "gold-mine-level-3-" if LEVEL == 3 else "gold-mine-"
 LIMIT = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]["triangles"]
 NAMES = {3: "light", 1: "stage-1", 2: "stage-2"}
 PAINT = .62  # the grey the owner's colour is painted on
 TEAM = {3: (.026, .098, .33), 1: (.125, .122, .116), 2: (.125, .122, .116)}
-CELL = 7.0
+CELL = 7.0 if LEVEL == 1 else 16.0  # room for the widest piece where it stands
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -53,17 +56,35 @@ light.RULES.update({
     ("gold", "lumps"): .62,
     ("debris", "lumps"): .42,
 })
+if LEVEL == 3:  # three carts, three decks and a larger heap in the same number of triangles
+    light.STATE.update(round=36, winding=12, standing=70)
+    light.RULES.update({("heap", "lumps"): .42, ("flow", "lumps"): .20, ("gold", "lumps"): .32, ("debris", "lumps"): .40})
 light.watch(solid)
-code = (CONCEPT / "gold-mine/build_mine.py").read_text().split("# ---------------------------------------------------------------- picture")[0]
-code = code.replace("bpy.ops.wm.read_factory_settings(use_empty=True)", "").replace("(.026, .098, .33, 1) if STAGE == 3 else (.125, .122, .116, 1)", "(%s, %s, %s, 1)" % ((PAINT,) * 3))
-assert f"({PAINT}, " in code
+
+
+def swap(code):
+    """The building script without its fresh start, the owner's colour as light grey paint."""
+    code = code.replace("bpy.ops.wm.read_factory_settings(use_empty=True)", "").replace("(.026, .098, .33, 1) if STAGE == 3 else (.125, .122, .116, 1)", "(%s, %s, %s, 1)" % ((PAINT,) * 3))
+    assert f"({PAINT}, " in code
+    return code
+
+
+SCRIPT = "build_level.py" if LEVEL == 3 else "build_mine.py"
+code = (CONCEPT / "gold-mine" / SCRIPT).read_text().split("# ---------------------------------------------------------------- picture")[0]
+if LEVEL == 3:
+    # The posts are two timbers in every stage, also in the finished mine: a piece is the same piece in all of them.
+    for old, new in (('SOURCE = (HERE / "build_mine.py").read_text()', 'SOURCE = swap((HERE / "build_mine.py").read_text())'), ('("if RUIN:", "if STAGE < 3:")', '("if RUIN:", "if True:")')):
+        assert old in code, old
+        code = code.replace(old, new)
+else:
+    code = swap(code)
 
 placed, first = {}, {}
 for stage in (3, 1, 2):
     light.STATE.update(count={}, stage=stage)
     solid.GROUP = "all"
-    sys.argv = ["build_mine.py", "--", TEX, str(OUT), str(stage), "none"]
-    exec(compile(code, "build_mine.py", "exec"), {"__name__": "mine", "__file__": str(CONCEPT / "gold-mine/build_mine.py")})
+    sys.argv = [SCRIPT, "--", TEX, str(OUT), str(stage) if LEVEL == 1 else f"3-{stage}", "none"]
+    exec(compile(code, SCRIPT, "exec"), {"__name__": "mine", "__file__": str(CONCEPT / "gold-mine" / SCRIPT), "swap": swap})
     bpy.context.view_layer.update()
     placed[stage] = []
     for o in [o for o in scene.objects if o.type == "MESH" and "group" in o]:
@@ -376,7 +397,7 @@ if not SHAPE:
         used = sorted({i for f in F for i in f})
         to = {v: i for i, v in enumerate(used)}
         V, F = [V[i] for i in used], [tuple(to[i] for i in f) for f in F]
-        o = mesh_of("gold-mine-" + NAMES[stage], V, F)
+        o = mesh_of(MINE + NAMES[stage], V, F)
         me = o.data
         for m in both:
             me.materials.append(m)
@@ -405,7 +426,7 @@ if not SHAPE:
         bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
-        path = OUT / f"gold-mine-{NAMES[stage]}.glb"
+        path = OUT / f"{MINE}{NAMES[stage]}.glb"
         bpy.ops.export_scene.gltf(filepath=str(path), use_selection=True, export_format="GLB", export_tangents=True, export_image_format="JPEG", export_image_quality=90)
         factor(path, TEAM[stage])
         me.calc_loop_triangles()

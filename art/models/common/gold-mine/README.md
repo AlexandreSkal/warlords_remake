@@ -40,6 +40,33 @@ Textures: the Poly Haven ones named in `solid.py` and `ground.py`.
 - Join the detailed pieces before a bake (`one_mesh`): with 800 loose pieces one picture took 19 minutes, joined 1.
 - For the animation: groups in `build_mine.py` are the pieces; `lay` gives where each one lies in stages 1 and 2.
 
+## Level 3 (T397)
+
+The same scripts with `level-3` at the end; they run `build_level.py` and `stages_level.py` in place of `build_mine.py`.
+
+```
+blender -b --factory-startup -P make_mine.py -- <textures> <out> level-3          (also with shape, keep or pieces)
+for p in tower gear heap yard; do blender -b --factory-startup -P make_high.py -- <textures> <high> $p level-3; done     (up to 3 GB each)
+blender -b --factory-startup -P make_high.py -- <textures> <high> join level-3
+python3 verify.py <out> level-3
+draw_level.sh <out> <high> <pictures> <textures> <idle.glb> <walk.glb>
+```
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 14,980 |
+| Stage 1, ruin | 13,283 |
+| Stage 2, half restored | 12,114 |
+| High detail, source only | 1,185,986 |
+
+- The high detail model is again the solid of the approved sides: Tripo's site still refuses downloads here (403).
+- The picture set is 4096 px as at level 1, on a larger mine: 107 px a metre in place of 153.
+- Each post is two timbers in every stage, joined inside the middle deck, also in the finished light mine; the high detail
+  one has whole posts, as the approved sides.
+- To stay in the limit the drums have 36 sides (48 at level 1), the coil 12 (18), and the heap, the falling earth and the
+  carts fewer loose stones: `light.STATE` and `light.RULES` in `make_mine.py`.
+- The ruin reaches 12.6 m, a little over the 12 m of its place, as in the approved picture.
+
 ## The mine coming back (T359)
 
 One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty
