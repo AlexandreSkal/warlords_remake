@@ -1,0 +1,12 @@
+{
+  "note": "Read by unreal/scripts/blender/export_mine.py. Metres of the art, front -Y. middle: the spot of the art on the middle of the plot, so that heap, cart and tower all fit in it. shapes: what units walk round and the mouse finds (tower, winding gear, heap, cart). returnSeconds: from the ruin to the finished mine.",
+  "returnSeconds": 60,
+  "middle": [-1.1, -0.7],
+  "shapes": [
+    {"at": [0, 0], "half": [2.5, 2.5], "top": [2.24, 2.24], "height": 4.8},
+    {"at": [-0.12, 0], "half": [1.75, 1.65], "top": [1.0, 1.3], "height": 7.2},
+    {"at": [-3.75, 0], "radius": 1.95, "top": 0.5, "height": 3.3},
+    {"at": [-0.95, -3.2], "half": [1.05, 0.85], "height": 1.1}
+  ],
+  "lights": []
+}

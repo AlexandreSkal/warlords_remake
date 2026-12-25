@@ -36,16 +36,18 @@ int c = int(Column.x * {INFO["columns"]}), n = {INFO["steps"]};
 float4 Middle = Places.Load(int3(c, 0, 0)), Hours = Places.Load(int3(c, 1, 0));
 float at = saturate(P) * n; int i = min(int(at), n - 1); float k = at - i;
 float4 Far = lerp(Places.Load(int3(c, 2 + i, 0)), Places.Load(int3(c, 3 + i, 0)), k);
-float4 Q = normalize(lerp(Places.Load(int3(c, 3 + n + i, 0)), Places.Load(int3(c, 4 + n + i, 0)), k));
+float4 Qa = Places.Load(int3(c, 3 + n + i, 0)), Qb = Places.Load(int3(c, 4 + n + i, 0));
+float Size = lerp(length(Qa), length(Qb), k);
+float4 Q = normalize(lerp(Qa, Qb, k));
 Turn = Q; Stage = Far.w;
 if (P < Hours.x || P >= Hours.y || (P >= Hours.z && P < Hours.w)) return float3(0, 0, -20000);
 float3 v = L - Middle.xyz;
 {TURNED.format(v="v")}
-return Turned - v + Far.xyz;"""
+return Turned * Size - v + Far.xyz;"""
 
 
 def surface(path, textures, team, moves):
-    """Colour times shade, normal, ORM and the glow of the metal; `team` takes the colour of the side, `moves` reads the table."""
+    """Colour times shade, normal, ORM and the glow if it has one; `team` takes the colour of the side, `moves` reads the table."""
     m = matgraph.material(path)
     m.set_editor_property("two_sided", True)  # as the approved model: broken walls are seen from inside
     m.set_editor_property("tangent_space_normal", not moves)

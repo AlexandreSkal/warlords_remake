@@ -383,57 +383,60 @@ bool FWarMineLookTest::RunTest(const FString&)
 	return true;
 }
 
-WAR_TEST(FWarMineModelTest, "Economy.Model")
-bool FWarMineModelTest::RunTest(const FString&)
+/** The mines that have a model: razed, coming back, taken and dry. */
+static bool TestModel(FAutomationTestBase& On, EWarResource Kind)
 {
 	FEconomyWorld Test;
-	UWarMine* Mine = Test.Mine(EWarResource::Metal, 1, War::Neutral);
+	UWarMine* Mine = Test.Mine(Kind, 1, War::Neutral);
 	const AWarMineSite* Site = CastChecked<AWarMineSite>(Mine->GetOwner());
-	if (!TestNotNull(TEXT("the Ore Mine has its model"), Site->Finished.Get()))
+	if (!On.TestNotNull(*FString::Printf(TEXT("the %s mine has its model"), War::Name(Kind)), Site->Finished.Get()))
 	{
 		return false;
 	}
 	const UStaticMeshComponent* Body = Site->FindComponentByClass<UStaticMeshComponent>();
 	const auto Data = [&](int32 Slot) { const TArray<float>& All = Body->GetCustomPrimitiveData().Data; return All.IsValidIndex(Slot) ? All[Slot] : -1.f; };
 	constexpr int32 Fire = 4;
-	TestTrue(TEXT("in place of the plain shapes"), Body->GetStaticMesh() == Site->Finished && !Site->Mound->IsVisible() && !Site->Lumps[0]->IsVisible());
-	TestTrue(TEXT("grey when it is nobody's"), FMath::IsNearlyEqual(Site->GetBanners().R, Site->GetBanners().B, 0.05f));
-	TestTrue(TEXT("its metal glows"), Data(Fire) == 1.f);
+	On.TestTrue(TEXT("in place of the plain shapes"), Body->GetStaticMesh() == Site->Finished && !Site->Mound->IsVisible() && !Site->Lumps[0]->IsVisible());
+	On.TestTrue(TEXT("grey when it is nobody's"), FMath::IsNearlyEqual(Site->GetBanners().R, Site->GetBanners().B, 0.05f));
+	On.TestTrue(TEXT("what glows in it burns"), Data(Fire) == 1.f);
 	Mine->SetSide(2);
-	TestTrue(TEXT("the colour of the side that takes it"), Site->GetBanners().Equals(Test.Match->Side(2)->Colour));
-	TestEqual(TEXT("it finds the mouse and blocks the way"), Body->GetCollisionResponseToChannel(ECC_Pawn), ECR_Block);
+	On.TestTrue(TEXT("the colour of the side that takes it"), Site->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	On.TestEqual(TEXT("it finds the mouse and blocks the way"), Body->GetCollisionResponseToChannel(ECC_Pawn), ECR_Block);
 
 	Mine->Hurt(1000.f, nullptr);
-	TestTrue(TEXT("razed it is the ruin at once"), Body->GetStaticMesh() == Site->Site && FMath::IsNearlyEqual(Site->Progress, Site->Ruin) && Site->Ruin > 0.f);
-	TestTrue(TEXT("of nobody"), !Site->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	On.TestTrue(TEXT("razed it is the ruin at once"), Body->GetStaticMesh() == Site->Site && FMath::IsNearlyEqual(Site->Progress, Site->Ruin) && Site->Ruin > 0.f);
+	On.TestTrue(TEXT("of nobody"), !Site->GetBanners().Equals(Test.Match->Side(2)->Colour));
 	const float Return = Site->BuildSeconds * (1.f - Site->Ruin);
 	Test.Run(Mine->Ruined - Return - 1.f);
-	TestTrue(TEXT("and lies there"), FMath::IsNearlyEqual(Site->Progress, Site->Ruin));
+	On.TestTrue(TEXT("and lies there"), FMath::IsNearlyEqual(Site->Progress, Site->Ruin));
 	Test.Run(1.f + Return * 0.5f);
-	TestEqual(TEXT("then it comes back by itself"), Site->Progress, (1.f + Site->Ruin) * 0.5f, 0.01f);
+	On.TestEqual(TEXT("then it comes back by itself"), Site->Progress, (1.f + Site->Ruin) * 0.5f, 0.01f);
 	Test.Run(Return * 0.5f + 0.2f);
-	TestTrue(TEXT("and is whole when it can be taken again"), Mine->IsAlive() && Site->Progress == 1.f && Body->GetStaticMesh() == Site->Finished);
+	On.TestTrue(TEXT("and is whole when it can be taken again"), Mine->IsAlive() && Site->Progress == 1.f && Body->GetStaticMesh() == Site->Finished);
 	Mine->Stock = 0;
 	Mine->Show();
-	TestTrue(TEXT("a dry one is cold"), Data(Fire) == 0.f);
+	On.TestTrue(TEXT("a dry one is cold"), Data(Fire) == 0.f);
 
-	UWarMine* Stone = Test.Mine(EWarResource::Stone, 1, War::Neutral, -4000.f);
-	const AWarMineSite* Quarry = CastChecked<AWarMineSite>(Stone->GetOwner());
-	if (TestNotNull(TEXT("the Quarry has its own model"), Quarry->Finished.Get()))
-	{
-		TestTrue(TEXT("not that of the Ore Mine"), Quarry->Finished != Site->Finished && !Quarry->Mound->IsVisible());
-		TestTrue(TEXT("nothing in it glows"), Quarry->Lights.IsEmpty());
-		Stone->SetSide(1);
-		TestTrue(TEXT("it shows who holds it"), Quarry->GetBanners().Equals(Test.Match->Side(1)->Colour));
-		Stone->Hurt(1000.f, nullptr);
-		TestTrue(TEXT("razed it is its ruin"), Quarry->FindComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == Quarry->Site && FMath::IsNearlyEqual(Quarry->Progress, Quarry->Ruin));
-		Test.Run(Stone->Ruined + 0.2f);
-		TestTrue(TEXT("and it comes back"), Stone->IsAlive() && Quarry->Progress == 1.f);
-	}
-
-	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 4000.f)->GetOwner());
-	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), double(Large->GetActorScale3D().X), 1.2, 0.001);
+	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(Kind, 3, War::Neutral, 4000.f)->GetOwner());
+	On.TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), double(Large->GetActorScale3D().X), 1.2, 0.001);
 	return true;
+}
+
+WAR_TEST(FWarMineModelTest, "Economy.Model")
+bool FWarMineModelTest::RunTest(const FString&)
+{
+	bool bAll = true;
+	for (const EWarResource Kind : {EWarResource::Metal, EWarResource::Stone, EWarResource::Gold})
+	{
+		bAll &= TestModel(*this, Kind);
+	}
+	FEconomyWorld Test;
+	const auto Model = [&](EWarResource Kind, float X) { return CastChecked<AWarMineSite>(Test.Mine(Kind, 1, War::Neutral, X)->GetOwner())->Finished.Get(); };
+	const UStaticMesh* Metal = Model(EWarResource::Metal, 0.f);
+	const UStaticMesh* Stone = Model(EWarResource::Stone, 4000.f);
+	const UStaticMesh* Gold = Model(EWarResource::Gold, -4000.f);
+	TestTrue(TEXT("each kind has a model of its own"), Metal != Stone && Stone != Gold && Gold != Metal);
+	return bAll;
 }
 
 WAR_TEST(FWarMineWayTest, "Economy.Way")

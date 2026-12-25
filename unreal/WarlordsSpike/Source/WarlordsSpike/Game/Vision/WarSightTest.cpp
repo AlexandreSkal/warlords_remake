@@ -136,6 +136,8 @@ bool FWarSightMemoryTest::RunTest(const FString&)
 	UWarBuilding* Unknown = Works.SpawnBuilding(TEXT("armory"), 2, FVector(8000.f, 0.f, 0.f), 0, true);
 	UWarMine* Mine = Test.World->GetSubsystem<UWarEconomy>()->SpawnMine(EWarResource::Gold, 2, FVector(0.f, -1000.f, 0.f));
 	const AWarMineSite* Site = CastChecked<AWarMineSite>(Mine->GetOwner());
+	// A mine with a model wears the colour of its side; one of plain shapes flies a flag.
+	const auto Taken = [&] { return Site->Finished ? Site->GetBanners().Equals(Test.Match->Side(2)->Colour) : Site->Flag->IsVisible(); };
 	const auto Go = [&](float X, float Y)
 	{
 		Test.Match->Order(1, {Scout}, FWarOrder(), false);
@@ -159,10 +161,10 @@ bool FWarSightMemoryTest::RunTest(const FString&)
 	Test.Run(0.5f);
 	const FWarPanel Panel = WarHud::Panel(*Test.Match, 1, {Armory});
 	TestEqual(TEXT("its panel tells what he saw"), Panel.Hits, Hits);
-	TestFalse(TEXT("a mine taken in the dark flies no new flag"), Site->Flag->IsVisible());
+	TestFalse(TEXT("a mine taken in the dark does not show it"), Taken());
 	Go(100.f, 100.f);
 	TestEqual(TEXT("seen again it is as it is"), WarHud::Panel(*Test.Match, 1, {Armory}).Hits, Hits - 100.f);
-	TestTrue(TEXT("and the mine has its flag"), Site->Flag->IsVisible());
+	TestTrue(TEXT("and the mine shows who took it"), Taken());
 
 	Go(-6000.f, 6000.f);
 	Armory->Hurt(100000.f, nullptr);

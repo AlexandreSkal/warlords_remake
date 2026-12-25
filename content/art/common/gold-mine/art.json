@@ -894,6 +894,64 @@
         }
       ],
       "title": "Níveis 1 a 3"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:04:58.238Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 1: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4011131,
+              "sha256": "d91aef99fab6fa67e762a7031d4dd1883eebea81b61c90154a84fe747f27da3b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4130777,
+              "sha256": "12f917145c45f6a5dfc149380156a19aaeda8575bcf08231557632b06ec8b843"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11306627,
+              "sha256": "1ac9bd57fc1f70ee09528bb1cdbb154e6a724c75e7fa11fa233b71a55b390215"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3596850,
+              "sha256": "133c7a316103cef8f4af0be36310c6ee19b8adc0ff2754d8a0a604a6f0a20f71"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on cart and frame shoes, ruin and return. The shoes are dark in the shadow; the cart tells the owner best"
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "In the game"
     }
   },
   "steps": {
