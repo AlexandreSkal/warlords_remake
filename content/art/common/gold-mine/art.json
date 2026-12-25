@@ -1236,6 +1236,50 @@
         }
       ],
       "title": "Nível 3: meio restaurada"
+    },
+    "model/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:15:35.547Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 1,185,986 triangles, source of the detail, not the game model. Not made in Tripo: its site still refuses downloads on this machine (403)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1506581,
+              "sha256": "693896d147327283efc63ad1ec68b612341ac3226ad0bff212ca10401cfd10f5"
+            },
+            {
+              "name": "level-3-high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3953465,
+              "sha256": "a2e93257383deb9208b45bf30ce873438c1fb2c8593e8f1df32937cc74847551"
+            },
+            {
+              "name": "gold-mine-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 85125768,
+              "sha256": "6d312f9740636a98bf7d501437d2b9e19d1fe9e9e99746d343b259979cd71ccd"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-3@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 3: modelo detalhado"
     }
   },
   "steps": {
