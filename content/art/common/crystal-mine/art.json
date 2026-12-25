@@ -885,6 +885,290 @@
         }
       ],
       "title": "Níveis lado a lado"
+    },
+    "views/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:03:12.889Z",
+          "author": "claude",
+          "note": "Four sides of the solid of the approved concept, pixels per metre and ground line of views/body, on a larger picture (2276 px). Guess: the back, which WBC2 never shows",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1214882,
+              "sha256": "e192b8c1bf8a2fa1fc06dd0f9394de3ba2c1c30c788332c34e228fa5c0d02da7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1176594,
+              "sha256": "ea1d03521877bdada114491c3c655761a709c21fb8034e13cbc471caccafc676"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1204603,
+              "sha256": "d69d688fea1664fcb1fb5d10aaa06896553f936bc66017409cdd558c18952247"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1177029,
+              "sha256": "264b9e42d8ec757d7e0cc8f3bf316f80acd4478c8d7bba82fcd8d6b717e246b0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh",
+            "references": [
+              "concept/level-3 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: mina pronta"
+    },
+    "concept/level-3-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:03:13.382Z",
+          "author": "claude",
+          "note": "The razed mine: the stone broke at the neck and lies over the violet crystals and their crushed cart; orange cart on its side, red one on its nose, loads spilled, all crystals broken; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2064818,
+              "sha256": "544e45dfe7e8765edcbf70277e6225a2b3d6c1e24274991932335f7bae2c5865"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3730160,
+              "sha256": "cf3fe56496aec4d228eca25ff900d237f1f8e52c8304ad69fe69555af2400c85"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh",
+            "references": [
+              "concept/level-3 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, rubble and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-3@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: ruína"
+    },
+    "concept/level-3-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:03:13.607Z",
+          "author": "claude",
+          "note": "The lower third of the stone stands again, the piece with the first sign and the tip wait at the left, where the red cart will be; three groups of crystals half grown, two carts back; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1998151,
+              "sha256": "1aeff0cbc0b7aace84f71481587e8361b300f09d4e22641c2f2c2e1cde5dc2d3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3696219,
+              "sha256": "6d31a019911317ac41c4a8e3f41537e085fa4943d6d2bda4ca0d993eacc2ae15"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh",
+            "references": [
+              "concept/level-3 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, rubble and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-3@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: meio restaurada"
+    },
+    "views/level-3-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:03:13.958Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished level 3",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 710948,
+              "sha256": "d4f305a91b33aaa882e6c8119067fd2f2fc3ee47e63fa81759d89d765276cd83"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 901594,
+              "sha256": "d269d14d353d1159f79fb285dbf0a7740233eab7240f26f793c0167fa4ce94dc"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 710494,
+              "sha256": "5082a505385c25b61631d19ca271de55474fc1383f8fc23b7182aed4b4e04af6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 930157,
+              "sha256": "57681cda6d9ec5635395c326fca41a9b18e8c79e8c85faa82a90af2383bdcec1"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh",
+            "references": [
+              "concept/level-3 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-3-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: ruína"
+    },
+    "views/level-3-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:03:14.503Z",
+          "author": "claude",
+          "note": "Four sides of the half restored mine, same scale and ground line as the finished level 3",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1000822,
+              "sha256": "34494b2248e92d41b9574dfcf429a058dda64353f148c4c04c2e178502ff47bc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 927703,
+              "sha256": "1d07610c70694f4b33ea95091c81c926039279beb6ecf0282fa2c9b817cde2da"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1002597,
+              "sha256": "a783048b3b18e6497dd0db1734d2c84e0c1c271ca36330cd46f47a610f587e22"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 929362,
+              "sha256": "b99fbe307d876abb34cf749719116ca8dba779ee9002c0e318b54417c55cd438"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh",
+            "references": [
+              "concept/level-3 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-3-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: meio restaurada"
     }
   },
   "steps": {
