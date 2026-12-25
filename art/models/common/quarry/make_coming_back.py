@@ -7,6 +7,8 @@
     $B glb <work dir> <pictures>                quarry-coming-back.glb: one bone for each part, the rock of the hill as
                                                 shape keys; its clip lasts 1 s, so time = progress
 
+level-3 at the end: the quarry of level 3 (T409), from coming_back_level.py.
+
 <pictures>: mine_color, mine_orm, mine_normal .png of make_mine.py. Meadow, light and camera are those of the approved
 picture in the game (character.py), drawn by Eevee. The quarry comes back grey, without owner; the last second of the
 film shows it converted, with the colour of a side. Taken from ../ore-mine/make_coming_back.py (T365).
@@ -29,13 +31,18 @@ ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json"
 CONCEPT = ROOT / "art/concepts/common/quarry"
 sys.path.insert(0, str(HERE))
 import coming_back
+import coming_back_level
+from quarry_level import level_source
 
 MODE, WORK, *rest = sys.argv[sys.argv.index("--") + 1:]
+LEVEL = "level-3" in rest
+rest = [r for r in rest if r != "level-3"]
+NAME = "quarry-level-3" if LEVEL else "quarry"
 FPS, SECONDS, HOLD = 24, 24, 4
 PAINT, GREY, BLUE = .62, (.150, .146, .138), (.021, .083, .30)  # as in make_mine.py
 WIDE = int(os.environ.get("WIDE", 1920))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mine = coming_back.Return(f"{WORK}/pieces.npz")
+mine = (coming_back_level if LEVEL else coming_back).Return(f"{WORK}/pieces.npz")
 FIRST = np.cumsum(mine.sizes) - mine.sizes
 FACES = [mine.corner[a:a + n].tolist() for a, n in zip(FIRST, mine.sizes)]
 LOOP_PART = mine.owner[mine.corner]
@@ -210,7 +217,7 @@ def film(shots):
     at = bpy.data.objects.new("mine", None)
     bpy.context.scene.collection.objects.link(at)
     sys.argv = ["character.py", "--", "game", "-", src, media]
-    text = (CONCEPT / "character.py").read_text().split('if SHOT == "game":')[0]
+    text = (level_source(CONCEPT) if LEVEL else (CONCEPT / "character.py").read_text()).split('if SHOT == "game":')[0]
     q = {"__name__": "mine", "__file__": str(CONCEPT / "character.py")}
     exec(compile(text, "character.py", "exec"), q)
     at.location = (0, -q["MIDDLE"], 0)
@@ -375,7 +382,7 @@ def glb(tex):
     doc["buffers"] = [{"byteLength": len(blob)}]
     text = json.dumps(doc, separators=(",", ":")).encode()
     text += b" " * (-len(text) % 4)
-    path = f"{WORK}/quarry-coming-back.glb"
+    path = f"{WORK}/{NAME}-coming-back.glb"
     with open(path, "wb") as f:
         f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(blob)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
     print("STATS glb", n, "bones", len(tri), "triangles", len(channels), "channels", os.path.getsize(path) >> 20, "MB")

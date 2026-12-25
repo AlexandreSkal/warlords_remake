@@ -480,8 +480,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
   is how high its clips reach, when its wings beat higher than the capsule.
-- No building trains the Daemon yet. To see it in a match: `War.Hud bring daemon 1 X Y` in the console (metres
+- No building trains the Daemon or the Minotaur (T414) yet. To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
+  Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.
+- Several Unreals and Blenders at once fill the 32 GB: Linux then kills some of them (T414). One at a time, with 6 GB free.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
