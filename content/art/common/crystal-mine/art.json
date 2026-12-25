@@ -743,6 +743,63 @@
         }
       ],
       "title": "Return of the mine"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:05:30.783Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 1: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3976118,
+              "sha256": "59407542306a778fb676cd91ee0350b37fc31053308976540a372bf59bf33851"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4206122,
+              "sha256": "fc61905b44fdb82c6bf60aefff2d11d47c6efd42ee5e0598b51eb2327e5e7393"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 14908107,
+              "sha256": "e2a4dded15fe0af6978062a4e3e740203b6d23d7d1691a0cef313ab05f8d865e"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3611930,
+              "sha256": "9421c1493fc0b5d54a0d3993fc25825071e5852f11c1ffe893b36e89f6459de9"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner, ruin and return. The crystals turn grey when the mine is dry. The sign on the stone is seen from the side by the game camera; the rim of the cart shows the owner best"
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

@@ -93,6 +93,9 @@ def surface(path, textures, team, moves):
         g.out(shine, P.MP_EMISSIVE_COLOR)
         # What glows takes no other light: the lamp and the sun would wash the orange out.
         paint = g.hlsl("return C * (1 - saturate(F * dot(G, float3(1, .5, 0))));", {"C": (paint, ""), "F": (fire, ""), "G": (g.tex(textures[f"T_{NAME}_glow"], param="glow"), "RGB")}, {"unlit": 3})
+    if not team and INFO.get("dull"):  # crystals turn grey in a dry mine
+        fire = g.node(M.MaterialExpressionScalarParameter, parameter_name="fire", default_value=1.0, use_custom_primitive_data=True, primitive_data_index=4)
+        paint = g.hlsl(f"return lerp(dot(C, float3(.3, .6, .1)) * .45, C, max(F, 1 - ({INFO['dull']})));", {"C": (paint, ""), "F": (fire, "")}, {"alive": 3})
     g.out(paint, P.MP_BASE_COLOR)
     g.out(g.op(M.MaterialExpressionMultiply, shade[0], g.const(.5), shade[1]), P.MP_SPECULAR)
     for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):

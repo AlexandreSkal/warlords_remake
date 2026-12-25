@@ -368,6 +368,9 @@ bool FWarConvertCitadelTest::RunTest(const FString&)
 WAR_TEST(FWarMineLookTest, "Economy.Look")
 bool FWarMineLookTest::RunTest(const FString&)
 {
+	IConsoleVariable* Plain = IConsoleManager::Get().FindConsoleVariable(TEXT("warlords.PlainMines"));
+	Plain->Set(true, ECVF_SetByCode);
+	ON_SCOPE_EXIT { Plain->Set(false, ECVF_SetByCode); };
 	FEconomyWorld Test;
 	UWarMine* Mine = Test.Mine(EWarResource::Crystal, 2, War::Neutral);
 	const AWarMineSite* Site = CastChecked<AWarMineSite>(Mine->GetOwner());
@@ -426,7 +429,7 @@ WAR_TEST(FWarMineModelTest, "Economy.Model")
 bool FWarMineModelTest::RunTest(const FString&)
 {
 	bool bAll = true;
-	for (const EWarResource Kind : {EWarResource::Metal, EWarResource::Stone, EWarResource::Gold})
+	for (const EWarResource Kind : {EWarResource::Metal, EWarResource::Stone, EWarResource::Gold, EWarResource::Crystal})
 	{
 		bAll &= TestModel(*this, Kind);
 	}
@@ -435,7 +438,8 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const UStaticMesh* Metal = Model(EWarResource::Metal, 0.f);
 	const UStaticMesh* Stone = Model(EWarResource::Stone, 4000.f);
 	const UStaticMesh* Gold = Model(EWarResource::Gold, -4000.f);
-	TestTrue(TEXT("each kind has a model of its own"), Metal != Stone && Stone != Gold && Gold != Metal);
+	const UStaticMesh* Crystal = Model(EWarResource::Crystal, 8000.f);
+	TestEqual(TEXT("each kind has a model of its own"), TSet<const UStaticMesh*>({Metal, Stone, Gold, Crystal}).Num(), 4);
 	return bAll;
 }
 
@@ -510,8 +514,8 @@ static FAutoConsoleCommandWithWorldAndArgs GuestCommand(TEXT("warlords.Guest"), 
 	}
 }));
 
-/** warlords.MineSet <x> <y> <side or raze> [seconds until it stands again]: the mine nearest to that place. */
-static FAutoConsoleCommandWithWorldAndArgs MineSetCommand(TEXT("warlords.MineSet"), TEXT("The mine nearest to <x> <y> goes to side <n>, 0 for nobody, or 'raze' [seconds until it stands again]"),
+/** warlords.MineSet <x> <y> <side, raze or dry> [seconds until it stands again]: the mine nearest to that place. */
+static FAutoConsoleCommandWithWorldAndArgs MineSetCommand(TEXT("warlords.MineSet"), TEXT("The mine nearest to <x> <y> goes to side <n>, 0 for nobody, or 'raze' [seconds until it stands again], or 'dry'"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -533,6 +537,10 @@ static FAutoConsoleCommandWithWorldAndArgs MineSetCommand(TEXT("warlords.MineSet
 	{
 		Near->Hurt(Near->Hits, nullptr);
 		Near->Ruined = Args.Num() > 3 ? FCString::Atof(*Args[3]) : Near->Ruined;
+	}
+	else if (Near && Args[2] == TEXT("dry"))
+	{
+		Near->Stock = 0;
 	}
 	else if (Near)
 	{
