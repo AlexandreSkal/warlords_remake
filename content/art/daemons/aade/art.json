@@ -875,8 +875,16 @@
     },
     "model/light": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-25T01:50:52.570Z",
+          "note": "As asas estao um pouco mal posicionadas Nas Costas esta muito espacado deveria estar um pouco mais juntas",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -993,6 +1001,11 @@
     },
     "views": {
       "done": "2026-12-25T01:07:00.087Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T01:51:06.071Z",
       "by": "owner",
       "concept": "v001"
     }
