@@ -612,7 +612,6 @@ with its three versions by distance. Rebuild:
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
 
-<<<<<<< HEAD
 ## Mines: the Ore Mine (T381)
 
 A mine is found on the map, so it is drawn by `AWarMineSite` (`Game/Economy/WarMine.h`), which wears `BP_<Name>`:
@@ -636,7 +635,12 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   (`returnSeconds`). `SetFire(false)` puts out glow and lamp: a dry mine is cold.
 - `L_Match` and `L_Westeros` have no metal mine of level 1. `warlords.Mine metal 1 0 <x> <y>` puts one there, and
   `warlords.MineSet <x> <y> <side|raze> [seconds]` changes the nearest one.
-=======
+- The Quarry (T386): `export_mine.py -- Quarry quarry <work> <light.glb> <pictures> .../SourceArt/Quarry`, then
+  `import_mine.py Quarry`, `MINE_KIND=stone` for the pictures. No `mine_glow.png`: the material has no glow and no lamp.
+  `middle` in `unreal.json` is the spot of the art on the middle of the plot; `turn` turns a shape. Rock that is `soft`
+  in `coming_back.py` gets hard edges only over 62 degrees. Its hill changes corner by corner, so the table is 8,962 wide
+  (limit of a texture: 16,384), 37 MB in memory; at most 8 cm off the approved way in flight.
+
 ### Another building: the Dwarven Tower (T380, 2026-12-25)
 
 `import_building.py <Name>` makes any building from `SourceArt/<Name>/`; without a name it makes the Citadel. The
@@ -655,7 +659,6 @@ name is that of `content/balance/` without spaces, because the match looks for `
 - Coordinates of the site: UV1 start and end, UV2 and UV3 the path and how long it takes (negative: it does not leave the
   way it came), UV4 kind and shade. Kind 7 is still and takes the colour of the side.
 - `flags: false` in `building.json` leaves out the two stand-in flags of the match: the bands of the tower show its side.
->>>>>>> main
 
 ## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
 

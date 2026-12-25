@@ -425,8 +425,18 @@ static bool TestModel(FAutomationTestBase& On, EWarResource Kind)
 WAR_TEST(FWarMineModelTest, "Economy.Model")
 bool FWarMineModelTest::RunTest(const FString&)
 {
-	const bool bMetal = TestModel(*this, EWarResource::Metal);
-	return TestModel(*this, EWarResource::Gold) && bMetal;
+	bool bAll = true;
+	for (const EWarResource Kind : {EWarResource::Metal, EWarResource::Stone, EWarResource::Gold})
+	{
+		bAll &= TestModel(*this, Kind);
+	}
+	FEconomyWorld Test;
+	const auto Model = [&](EWarResource Kind, float X) { return CastChecked<AWarMineSite>(Test.Mine(Kind, 1, War::Neutral, X)->GetOwner())->Finished.Get(); };
+	const UStaticMesh* Metal = Model(EWarResource::Metal, 0.f);
+	const UStaticMesh* Stone = Model(EWarResource::Stone, 4000.f);
+	const UStaticMesh* Gold = Model(EWarResource::Gold, -4000.f);
+	TestTrue(TEXT("each kind has a model of its own"), Metal != Stone && Stone != Gold && Gold != Metal);
+	return bAll;
 }
 
 WAR_TEST(FWarMineWayTest, "Economy.Way")

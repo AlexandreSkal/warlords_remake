@@ -38,6 +38,7 @@ sys.path.insert(0, ART)
 spec.loader.exec_module(back)
 mine = back.Return(os.path.join(WORK, "pieces.npz"))
 
+MIDDLE = np.array([*SPEC.get("middle", (0, 0)), 0.0])  # the spot of the art on the middle of the plot
 faced = lambda p: np.stack([-p[..., 1], p[..., 0], p[..., 2]], -1)  # for the FBX; Unreal turns its y round
 unreal = lambda p: np.stack([-p[..., 1], -p[..., 0], p[..., 2]], -1) * 100
 unreal_turn = lambda q: np.stack([q[..., 2], q[..., 1], -q[..., 3], q[..., 0]], -1)  # x, y, z, w; the swap is a mirror
@@ -96,7 +97,7 @@ def tables():
             q *= np.where((q * turn[i - 1]).sum(1) < 0, -1, 1)[:, None]
         turn[i] = q * size[of, None]
     head = np.zeros((2, len(of), 4), np.float32)
-    head[0, :, :3] = unreal(pivot)
+    head[0, :, :3] = unreal(pivot - MIDDLE)
     head[1] = np.stack([mine.start, mine.end, mine.gap[:, 0], mine.gap[:, 1]], 1)[of]
     return np.concatenate([head, move, turn]), column
 
@@ -120,11 +121,29 @@ def slots(me):
         me.materials.append(bpy.data.materials.get(n) or bpy.data.materials.new(n))
 
 
+def harden(me):
+    """Hard edges over 38 degrees; on rock that is `soft` in the light model too, only over 62."""
+    soft = getattr(mine, "soft", None)
+    if soft is None:
+        me.set_sharp_from_angle(angle=math.radians(38))
+        return
+    normal, edge = np.empty(len(me.polygons) * 3), np.empty(len(me.loops), int)
+    me.polygons.foreach_get("normal", normal)
+    me.loops.foreach_get("edge_index", edge)
+    order = np.argsort(edge, kind="stable")
+    face, edge, normal = np.repeat(np.arange(len(me.polygons)), mine.sizes)[order], edge[order], normal.reshape(-1, 3)
+    two = np.where(edge[1:] == edge[:-1])[0]
+    f, g = face[two], face[two + 1]
+    sharp = np.zeros(len(me.edges), bool)
+    sharp[edge[two]] = (normal[f] * normal[g]).sum(1) < np.cos(np.radians(np.where(soft[f], 62, 38)))
+    me.attributes.new("sharp_edge", "BOOLEAN", "EDGE").data.foreach_set("value", sharp)
+
+
 def site(column, width):
     me = bpy.data.meshes.new(f"SM_{NAME}Site")
     first = np.cumsum(mine.sizes) - mine.sizes
     # Every corner stays itself: neighbours may part on the way.
-    me.from_pydata((faced(mine.co) * 100).tolist(), [], [mine.corner[a:a + n].tolist() for a, n in zip(first, mine.sizes)])
+    me.from_pydata((faced(mine.co - MIDDLE) * 100).tolist(), [], [mine.corner[a:a + n].tolist() for a, n in zip(first, mine.sizes)])
     me.uv_layers.new(name="UVMap").uv.foreach_set("vector", mine.uv.astype(np.float32).ravel())
     uv = np.zeros((len(mine.corner), 2), np.float32)
     uv[:, 0] = (column[mine.corner] + .5) / width
@@ -135,7 +154,7 @@ def site(column, width):
     slots(me)
     me.polygons.foreach_set("material_index", mine.team.astype(np.int32))
     me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
-    me.set_sharp_from_angle(angle=math.radians(38))
+    harden(me)
     return link(me)
 
 
@@ -151,7 +170,7 @@ def light():
     assert abs(np.ptp(co.reshape(-1, 3), axis=0) - np.ptp(mine.at(1)[mine.there(1)[mine.owner]], axis=0)).max() < .05, "the light model is not the mine of the return"
     turn = old.matrix_world.copy()
     assert all(abs(turn[i][j] - (i == j)) < 1e-6 for i in range(3) for j in range(4)), "the light model is turned"
-    me.vertices.foreach_set("co", (faced(co.reshape(-1, 3)) * 100).ravel())
+    me.vertices.foreach_set("co", (faced(co.reshape(-1, 3) - MIDDLE) * 100).ravel())
     me.normals_split_custom_set(faced(no).tolist())
     names = [m.name.split(".")[0] for m in me.materials]
     assert sorted(names) == ["mine", "team"], names
@@ -171,7 +190,7 @@ def link(me):
 
 def hulls(name):
     """Simple shapes, metres of the art: units walk round them and the mouse finds them.
-    foot and top: x, y, half width, half depth, height, for blocks; `round` ones have a radius."""
+    foot and top: x, y, half width, half depth, height, for blocks; round ones have a radius; `turn` in degrees."""
     out = []
     for i, one in enumerate(SPEC["shapes"]):
         x, y = one["at"]
@@ -182,9 +201,10 @@ def hulls(name):
             ring = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
             foot, head = one["half"], one.get("top", one["half"])
         n = len(ring)
-        co = np.array([(x + u * r[0], y + v * r[1], z) for r, z in ((foot, 0), (head, one["height"])) for u, v in ring])
+        c, s = math.cos(math.radians(one.get("turn", 0))), math.sin(math.radians(one.get("turn", 0)))
+        co = np.array([(x + u * r[0] * c - v * r[1] * s, y + u * r[0] * s + v * r[1] * c, z) for r, z in ((foot, 0), (head, one["height"])) for u, v in ring])
         me = bpy.data.meshes.new("hull")
-        me.from_pydata((faced(co) * 100).tolist(), [], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)])
+        me.from_pydata((faced(co - MIDDLE) * 100).tolist(), [], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)])
         me.name = f"UCX_{name}_{i:02d}"
         out.append(link(me))
     return out
@@ -217,10 +237,11 @@ np.save(os.path.join(WORK, "unreal-column.npy"), column)
 
 write(f"SM_{NAME}", [light(), *hulls(f"SM_{NAME}")])
 write(f"SM_{NAME}Site", [site(column, width), *hulls(f"SM_{NAME}Site")])
-glows = os.path.exists(os.path.join(PICTURES, "mine_glow.png"))
-for kind in ("color", "normal", "orm") + ("glow",) * glows:
+for kind in ("color", "normal", "orm", "glow"):
+    if kind == "glow" and not os.path.exists(os.path.join(PICTURES, "mine_glow.png")):
+        continue
     shutil.copy(os.path.join(PICTURES, f"mine_{kind}.png"), os.path.join(OUT, f"T_{NAME}_{kind}.png"))
-lights = [{**one, "position": (unreal(np.array(one["at"], float))).tolist()} for one in SPEC["lights"]]
-json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": back.STAGES[1], "glows": glows, "lights": lights, "returnSeconds": SPEC["returnSeconds"],
+lights = [{**one, "position": unreal(np.array(one["at"], float) - MIDDLE).tolist()} for one in SPEC["lights"]]
+json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": back.STAGES[1], "lights": lights, "returnSeconds": SPEC["returnSeconds"],
            "siteTriangles": int((mine.sizes - 2).sum())}, open(os.path.join(OUT, "building.json"), "w"), indent=1)
 print("EXPORT", width, "columns", rows, "rows, largest", float(abs(table).max()), "finite", bool(np.isfinite(table).all()))
