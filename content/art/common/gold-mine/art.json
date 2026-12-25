@@ -53,8 +53,8 @@
       "title": "Nosso estilo: Carvalho e Alcatrão"
     },
     "concept/option-c": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -141,6 +141,13 @@
         }
       ],
       "title": "Fiel: Torre do Guincho"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T04:19:11.163Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
