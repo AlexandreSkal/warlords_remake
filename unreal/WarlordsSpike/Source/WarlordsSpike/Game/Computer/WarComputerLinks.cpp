@@ -6,6 +6,7 @@
 #include "Game/Combat/WarCombat.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Economy/WarTrade.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -31,6 +32,21 @@ int32 WarLinks::PlacesFor(const UWarUnit& Unit, const UWarMine& Mine)
 int32 WarLinks::PlacesOfMine(const UWorld& World)
 {
 	return World.GetSubsystem<UWarEconomy>()->Places();
+}
+
+FName WarLinks::PostOf(FName Race)
+{
+	return UWarTrade::PostOf(Race);
+}
+
+bool WarLinks::Trades(const UWarBuilding& Building)
+{
+	return Building.GetWorld()->GetSubsystem<UWarTrade>()->WhyNot(Building).IsEmpty();
+}
+
+int32 WarLinks::TradeRate(const UWorld& World, int32 Side)
+{
+	return World.GetSubsystem<UWarTrade>()->Rate(Side);
 }
 
 FVector WarLinks::Snap(const UWorld& World, FName Type, const FVector& At)

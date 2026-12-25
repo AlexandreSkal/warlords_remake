@@ -50,6 +50,11 @@ private:
 	TSharedRef<SWidget> RoundButton(int32 Index);
 	TSharedRef<SWidget> CardDialog();
 	TSharedRef<SWidget> Card(int32 Index);
+	/** The title of the open dialog and the button that closes it. */
+	TSharedRef<SWidget> DialogHead();
+	/** The cards of WarHud::Trade: a row for each question, and what comes out. */
+	TSharedRef<SWidget> TradeDialog();
+	TSharedRef<SWidget> TradeCard(int32 Index, float Wide);
 	TSharedRef<SWidget> GroupRow();
 	TSharedRef<SWidget> StatusLine();
 	TSharedRef<SWidget> LevelChoice();

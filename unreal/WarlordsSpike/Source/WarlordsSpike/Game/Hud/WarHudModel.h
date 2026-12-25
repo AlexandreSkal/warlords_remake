@@ -4,6 +4,7 @@
 #include "Game/WarTypes.h"
 #include "InputCoreTypes.h"
 
+class AWarSide;
 class UWarBody;
 class UWarBuilding;
 class UWarHeroes;
@@ -100,6 +101,14 @@ struct FWarRoute
 	TArray<FWarStop> Stops;
 };
 
+/** What the player has chosen in the trade dialog. */
+struct FWarTrading
+{
+	EWarResource From = EWarResource::Gold;
+	EWarResource For = EWarResource::Metal;
+	int32 Amount = 100;
+};
+
 /** What the screen shows, worked out from the match without any widget. */
 namespace WarHud
 {
@@ -127,6 +136,14 @@ namespace WarHud
 	TArray<UWarBody*> WithStance(int32 Side, FBodies Selection);
 	/** Cards of the units and researches of a building. */
 	TArray<FWarButton> Products(const UWarMatch& Match, const UWarBuilding& Building);
+
+	/**
+	 * Cards of the trade dialog: from-<resource>, for-<resource>, amount-<number>, and last "trade",
+	 * whose Text is what would come out.
+	 */
+	TArray<FWarButton> Trade(const UWarMatch& Match, const UWarBuilding& Building, const FWarTrading& Choice);
+	/** What the side has most of for what it has least of. */
+	FWarTrading UsualTrade(const AWarSide& Side);
 
 	/** A letter for each name: the start of its last word, of another word, else any of its letters; none twice. */
 	TArray<TCHAR> Letters(const TArray<FString>& Names);

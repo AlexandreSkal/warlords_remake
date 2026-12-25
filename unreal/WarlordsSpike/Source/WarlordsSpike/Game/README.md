@@ -64,6 +64,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `stance` | Subject, Units, What (a name of `EWarStance`) | sets the attitude |
 | `convert` | Subject | an own Citadel begins to convert what is around it |
 | `stop-converting` | Subject | and ends it |
+| `trade` | Subject (a Trading Post), What (given), For (wanted), Number (amount) | gives one resource for another (`Economy/WarTrade`, values in `mechanics/trade.json`); cut to the stock and to the room under the limit |
 
 A system may take over a verb for some subjects only (`TeachCommand` with
 `Takes`): Economy does `raze` for mines, and refuses `train`, `research` and

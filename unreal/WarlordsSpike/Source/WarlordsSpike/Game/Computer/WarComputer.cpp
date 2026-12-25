@@ -17,6 +17,7 @@
 namespace
 {
 	const FName File = TEXT("computer-player");
+	const FName TradeFile = TEXT("trade");
 	constexpr float Room = 3.f * War::Cell;     // left free between two buildings
 	constexpr float Lane = 2.f * War::Cell;     // at least, or nobody gets through
 	constexpr float Near = 8.f * War::Cell;     // two places this close are the same errand
@@ -26,9 +27,9 @@ namespace
 	constexpr double MarchEvery = 3.0;          // seconds between two orders to a wave
 	constexpr int32 MostTries = 5;              // orders to one place that did not get there
 
-	float Value(const TCHAR* Name)
+	float Value(const TCHAR* Name, FName In = File)
 	{
-		return FWarCatalog::Get().Number(File, Name);
+		return FWarCatalog::Get().Number(In, Name);
 	}
 
 	const TArray<TArray<FString>>& Rows(const TCHAR* Table)
@@ -56,6 +57,14 @@ namespace
 		for (int32 Index = 0; Index < War::Resources; ++Index)
 		{
 			Stock[EWarResource(Index)] -= Price[EWarResource(Index)];
+		}
+	}
+
+	void Add(FWarCost& Sum, const FWarCost& Price)
+	{
+		for (int32 Index = 0; Index < War::Resources; ++Index)
+		{
+			Sum[EWarResource(Index)] += Price[EWarResource(Index)];
 		}
 	}
 
@@ -263,7 +272,7 @@ UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
 
 bool UWarComputer::Think(FMind& Mind, FScene& Now)
 {
-	return Defend(Mind, Now) || Convert(Mind, Now) || Build(Mind, Now) || Research(Now) || Work(Mind, Now) || Train(Mind, Now) || Attack(Mind, Now) || Repair(Mind, Now);
+	return Defend(Mind, Now) || Convert(Mind, Now) || Build(Mind, Now) || Research(Now) || Work(Mind, Now) || Train(Mind, Now) || Trade(Mind, Now) || Attack(Mind, Now) || Repair(Mind, Now);
 }
 
 bool UWarComputer::Send(const FScene& Now, const TArray<UWarUnit*>& Units, EWarOrder Kind, const FVector& At, UWarBody* Target) const
@@ -500,7 +509,19 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 	}
 
 	TMap<FName, int32> Wanted;
-	for (const TArray<FString>& Row : Rows(TEXT("build-order")))
+	TArray<TArray<FString>> Order = Rows(TEXT("build-order"));
+	if (Mind.bWantsPost)
+	{
+		const FName Post = WarLinks::PostOf(Now.Side->Race);
+		const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Post);
+		const auto Comes = [&](const UWarUnit* Each) { return Each->Doing(EWarOrder::Build) && Each->Now()->What == Post; };
+		if (Sheet && WarLinks::BaseLevel(*GetWorld(), Now.Side->Number) >= Sheet->BaseLevel && !Now.Builders.ContainsByPredicate(Comes) && !Now.Converters.ContainsByPredicate(Comes)
+			&& !Now.Buildings.ContainsByPredicate([&](const UWarBuilding* Each) { return Each->Type == Post; }))
+		{
+			Order.Insert({Post.ToString(), TEXT("1"), TEXT("0")}, 0); // out of its turn
+		}
+	}
+	for (const TArray<FString>& Row : Order)
 	{
 		const FName Type(*Row[0]);
 		const int32 Level = FCString::Atoi(*Row[1]);
@@ -526,6 +547,7 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 		const bool bRich = IsRich(Now, Price);
 		if (Now.Soldiers.Num() < FCString::Atoi(*Row[2]) && !bRich)
 		{
+			Now.Later = Price;
 			return false; // the army comes first
 		}
 		const bool bPays = Covers(Now.Free, Price);
@@ -662,6 +684,7 @@ bool UWarComputer::Research(FScene& Now)
 			const FWarCost Price = WarLinks::Price(*GetWorld(), *Now.Side, Offer->Cost);
 			if (Now.Soldiers.Num() < FCString::Atoi(*Row[1]) && !IsRich(Now, Price))
 			{
+				Add(Now.Later, Price);
 				break; // the army comes first
 			}
 			if (!Covers(Now.Free, Price))
@@ -737,7 +760,7 @@ FVector UWarComputer::RallyFor(const FMind& Mind, const FScene& Now) const
 	return Mind.Home + Mind.Ahead * 1.5f * Near;
 }
 
-bool UWarComputer::Train(FMind& Mind, const FScene& Now)
+bool UWarComputer::Train(FMind& Mind, FScene& Now)
 {
 	const FWarCatalog& Catalog = FWarCatalog::Get();
 	TMap<FName, int32> Have; // the queues too
@@ -801,6 +824,10 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 			Mind.Told.Add(Building);
 			return Ask(Now, TEXT("rally"), Building, NAME_None, Mind.Rally);
 		}
+		if (Now.Unit == FWarCost() && Now.Side->ArmyUsed < Now.Side->ArmyLimit)
+		{
+			Now.Unit = WarLinks::Price(*GetWorld(), *Now.Side, Catalog.Unit(Choices[0].Value)->Cost);
+		}
 		for (const TPair<float, FName>& Each : Choices)
 		{
 			if (Covers(Now.Free, WarLinks::Price(*GetWorld(), *Now.Side, Catalog.Unit(Each.Value)->Cost)) && Ask(Now, TEXT("train"), Building, Each.Value))
@@ -810,6 +837,46 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		}
 	}
 	return false;
+}
+
+bool UWarComputer::Trade(FMind& Mind, const FScene& Now)
+{
+	// Lacks: for what it saves for and for the next unit. Spare: what neither of them needs, nor what comes after, nor a reserve.
+	FWarCost Lacks, Spare;
+	EWarResource From = EWarResource::Gold, For = EWarResource::Gold;
+	int32 All = 0;
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		const EWarResource Kind = EWarResource(Index);
+		Lacks[Kind] = FMath::Max(Now.Unit[Kind] - Now.Free[Kind], 0);
+		Spare[Kind] = FMath::Max(Now.Free[Kind] - Now.Unit[Kind] - Now.Later[Kind] - FMath::RoundToInt32(Value(TEXT("computer-keep"), TradeFile)), 0);
+		All += Spare[Kind];
+		From = Spare[Kind] > Spare[From] ? Kind : From;
+		For = Lacks[Kind] > Lacks[For] ? Kind : For;
+	}
+	const int32 Rate = WarLinks::TradeRate(*GetWorld(), Now.Side->Number);
+	if (Lacks[For] <= 0 || Rate <= 0)
+	{
+		return false;
+	}
+	UWarBuilding* const* Post = Now.Buildings.FindByPredicate([](const UWarBuilding* Each) { return WarLinks::Trades(*Each); });
+	if (!Post)
+	{
+		Mind.bWantsPost |= All * Rate / 100 >= Value(TEXT("computer-post-worth"), TradeFile);
+		return false;
+	}
+	const int32 Least = FMath::RoundToInt32(Value(TEXT("computer-least"), TradeFile));
+	if (Spare[From] < Least)
+	{
+		return false; // not each few that come in
+	}
+	FWarCommand Command;
+	Command.Verb = TEXT("trade");
+	Command.Subject = *Post;
+	Command.What = War::Name(From);
+	Command.For = War::Name(For);
+	Command.Number = FMath::Clamp(FMath::DivideAndRoundUp(Lacks[For] * 100, Rate), Least, Spare[From]);
+	return Match->Command(Now.Side->Number, Command).IsEmpty();
 }
 
 bool UWarComputer::March(FMind& Mind, const FScene& Now, const FVector& From)

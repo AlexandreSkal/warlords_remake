@@ -560,7 +560,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Trade can be researched and does nothing yet."
+        "note": "The Trade research opens trading for a race that needs it; the Dwarves trade without it and are not offered it."
       }
     },
     {

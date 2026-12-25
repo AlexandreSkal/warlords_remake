@@ -125,7 +125,10 @@ namespace WarHudDemo
 	{
 		FString Buttons;
 		for (const FWarButton& Each : Now.Buttons()) { Buttons += Each.KeyText() + TEXT(" "); }
-		return FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
+		FString Stock;
+		const AWarSide* Mine = Now.GetWorld()->GetSubsystem<UWarMatch>()->Side(1); // none on a map just opened again
+		for (int32 Index = 0; Mine && Index < War::Resources; ++Index) { Stock += FString::Printf(TEXT("%s %d "), War::Name(EWarResource(Index)), Mine->Stock[EWarResource(Index)]); }
+		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
 			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), *Now.Status());
 	}
 
@@ -191,6 +194,13 @@ namespace WarHudDemo
 			const FKeyEvent Event(Key, Slate.GetModifierKeys(), 0, false, Letter ? *Letter : 0, Code ? *Code : 0);
 			Word == TEXT("keydown") ? Slate.ProcessKeyDownEvent(Event) : Slate.ProcessKeyUpEvent(Event);
 		}
+		else if (Word == TEXT("build") && Args.Num() > 3) // a finished building of side 1, "build Type X Y"
+		{
+			UWarBody* Body = nullptr;
+			FVector Ground;
+			if (Now->Player()->Under(FVector2D(Number(2), Number(3)) * Wide.Y / 1080.0, Body, Ground)) { World->GetSubsystem<UWarBuildings>()->SpawnBuilding(*Args[1], 1, Ground, 0, true); }
+		}
+		else if (Word == TEXT("stock")) { World->GetSubsystem<UWarMatch>()->Side(1)->Stock = {int32(Number(1)), int32(Number(2)), int32(Number(3)), int32(Number(4))}; }
 		else if (Word == TEXT("army"))
 		{
 			for (int32 Index = 0; Index < int32(Number(1)); ++Index)
@@ -211,7 +221,7 @@ namespace WarHudDemo
 		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarVictory>()->Defeat(*World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))); }
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, expect Words, keydown Key, keyup Key, shot File"),
+	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, expect Words, keydown Key, keyup Key, shot File"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Run));
 }
 
