@@ -1,0 +1,17 @@
+Master concept for a 3D game model of a grown-up, realistic war game: the EAGLE, a wild giant bird of prey, span 2.6 m.
+Image 1 (three views) is the APPROVED bird: redraw exactly this animal from the strict front, its TOP view, in full detail. Its middle and bottom views show its colours from above. Image 2 is the original of the old game, only to check the design.
+
+KEEP EVERY PART of image 1:
+- Beak: strong, hooked, tip bent straight down, golden yellow with a black tip, nostril in the yellow skin at its base.
+- Head: small, smooth, round, pure white feathers, no crest; yellow eyes under a hard brow.
+- Neck line: the white ends in a clear rounded edge just before the shoulders, no ruff.
+- Body: slim spindle, plain dull grey-brown, small overlapping feathers.
+- Wings: very long, rather narrow, even width, in a glide; the wrist is the highest point, tips drooping a little. Front band plain dark chocolate brown, small smooth feathers. Behind it one row of long bright orange-brown flight feathers with darker streaks and thin dark gaps. A rounded cream-white tip on EVERY flight feather, together one scalloped white border from the body to the wing tip.
+- Wing tips: exactly 5 separate pointed feathers on each side, spread like fingers, orange-brown with long white ends.
+- Thighs: short brown feathered trousers.
+- Feet: bare golden yellow, scaly, 3 toes forward and 1 back, half open, hanging level below the body, a little smaller and shorter than in image 1. Talons short, curved, black.
+- The blue tail lies straight behind the body and is hidden, or only a thin blue edge of it is seen. No blue anywhere else.
+
+FULL DETAIL: each feather with its shaft and fine barbs, clean overlapping rows, a few worn or split feathers, real scales on the toes, moist realistic eyes. Feathers stay solid shapes that a modeller can follow: no loose down, no blur.
+
+STRICT FRONT VIEW, camera level with the body, orthographic look, beak straight to the camera, left and right wing mirror each other in pose and height. The wings fill 92 percent of the frame width, clear margin on every side, nothing cut. Pure white background, no ground, no shadow, no text, one bird only, soft neutral even light, no hard highlights. No rider, no harness, no armour, no cloth. Not a cartoon.

@@ -142,6 +142,59 @@
         }
       ],
       "title": "Moderna: Faixas nas Asas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:33:17.152Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in a glide, full feather detail, nothing added. The sheet shows it from above and below, because the front hides the blue tail and the upper side",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 527258,
+              "sha256": "5eb1b68e93c1b0c10cfa270adcfed2b33bb6e194813037806e3526d308bd74b7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2218921,
+              "sha256": "9e1af17b333849d183ce0a76b6e09d49b9790921ca888de8b2fa681bde0340d3"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1786430,
+              "sha256": "8883b19458a0ba82e6e3126f8c2a5774472a07ef76b04cee828873e91f8476f2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex), finished with Pillow",
+            "prompt": "art/concepts/dwarves/aaeg/character-front-prompt.txt; sheet: character-sheet-prompt.txt, character-sheet-fix-prompt.txt; finish_character.py; battle: character-battle-prompt.txt, character-battle-wing-prompt.txt",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "WBC2 Eagle portrait and game views (AAEG), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 16 parts of wbc2-details.md are there, over the front and the sheet. Front enlarged from 1672 to 2048 px. Legs still a little longer than on the sprite, as in VA01; the body looks browner in the front than in the sheet, the sheet rules the colour"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {

@@ -1,7 +1,7 @@
 ---
 id: T319
 title: Three options of the Eagle
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T319-eagle-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three concepts of the Eagle in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ Owner request from the Hub Flow (2026-12-25): three versions of the WBC2 Eagle
 - [x] `concept/option-a`, `-b`, `-c`, each with `sheet.png`, `in-game.png` and a
       title that starts with its role, checked against the list, in review.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner picks one.
+- [x] Owner picked A, Fiel (VA01), 2026-12-25; next is T321.
 
 ## Implementer report
 
