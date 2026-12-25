@@ -1,0 +1,20 @@
+STYLE: Image 6 (runner.png): an approved dwarf of this race; it gives only realism, palette and the worn blue, never shapes.
+PARTS:
+1. Beak - ADAPT: same yellow hook with black tip, deeper and sharper, long gape line.
+2. Head - KEEP: white, no crest; ADAPT: flatter and more like an arrow, feathers swept back.
+3. Eyes - ADAPT: bright yellow in a dark, narrow stripe that runs from the beak through the eye.
+4. Neck line - ADAPT: the white runs out in long pointed feathers over the dark shoulders.
+5. Back and body - ADAPT: same slim spindle, darker grey-brown, deep muscular chest.
+6. Wing outline - KEEP the long span and the forward wrist; ADAPT: sharper bend at the wrist, narrower at the body, broadest in the hand.
+7. Front half of the wing - KEEP: dark chocolate brown; ADAPT: clean overlapping rows.
+8. Flight feathers - KEEP: one row in orange-brown; ADAPT: each one goes from dark at the root to bright copper.
+9. White edge - KEEP: white tips on every flight feather, along the whole rear edge; ADAPT: crisp pointed tips, longer towards the wing tip.
+10. Wing tips - ADAPT: 6 long fingers, deeply split, white ends.
+11. Underside of the wings - KEEP the three bands; ADAPT: paler, so that the bird reads from below.
+12. Tail - ADAPT, blue: same place, a longer wedge fan, solid blue.
+13. Tail tips - KEEP: white tips.
+14. Thighs - ADAPT: feathered trousers down to the toes.
+15. Feet - ADAPT: larger, strong, yellow toes, the weapon of the bird.
+16. Talons - ADAPT: long black sickles; the rear claw of each foot wears a slim dark iron blade sheath.
+ADDED, blue: one broad band of blue dyed feathers straight across each upper wing at the wrist, from the front edge to the white rear edge, the same on both wings, like a recognition stripe.
+OPTION: THIS OPTION is "Modern": what this very eagle would be if it were designed today for a realistic strategy game: same role, same outline, same identifying colours, but a sharp, fast hunter with strong contrast. No harness, no armour, no cloth, no emblem.

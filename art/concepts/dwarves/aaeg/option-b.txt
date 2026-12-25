@@ -1,0 +1,20 @@
+STYLE: Image 6 (runner.png): an approved dwarf of this race. Take from images 5 and 6 the materials, palette and wear, never shapes: cracked brown leather, dark rusty iron, muted earth colours, one worn blue.
+PARTS:
+1. Beak - ADAPT: same hook, a quarter larger and thicker, dull horn yellow, dark chipped tip.
+2. Head - ADAPT: same small white head, off-white and a little dirty, one old scar beside the beak.
+3. Eyes - ADAPT: pale amber under a heavy brow, hard and tired.
+4. Neck line - ADAPT: the white ends in the same place, in a short rough ragged ruff of a mountain bird.
+5. Back and body - ADAPT: same dull grey-brown, broader and heavier chest, coarse feathers.
+6. Wing outline - KEEP: very long, even width, wrist forward and highest, tips drooping a little; ADAPT: a tenth deeper.
+7. Front half of the wing - ADAPT: the same dark brown, nearer to dark leather #3B281C, few large clear rows of feathers.
+8. Flight feathers - ADAPT: the same row, fewer and broader feathers, in muted rust brown, clearly lighter than the front half.
+9. White edge - KEEP: a rounded white tip on every flight feather, one scalloped border along the whole rear edge; ADAPT: undyed wool white, a few tips worn.
+10. Wing tips - ADAPT: 5 fingers, broader and more deeply split, white ends.
+11. Underside of the wings - KEEP: the same three bands, darker.
+12. Tail - ADAPT, blue: same place and fan, a third longer and wider; feathers dyed with worn blue, the brown showing at the roots.
+13. Tail tips - KEEP: white tips.
+14. Thighs - ADAPT: fuller feathered trousers.
+15. Feet - ADAPT: thicker, dull yellow, scarred scales, same pose. One plain dark iron ring with a rivet round each ankle.
+16. Talons - ADAPT: black, a third longer and thicker.
+ADDED for the race, small: one narrow cracked brown leather strap round the chest in front of the wings, meeting on the back in a flat dark iron ring. A short worn blue wool cloth, no longer than the back and no wider than the body, is tied to that ring and lies flat between the wings: with the tail it is the blue seen from above.
+OPTION: THIS OPTION is "Our style": the same eagle, as the dwarves of our game would raise it: a heavy, weathered mountain bird. Few big clear shapes. Nothing else is added: no armour, no bags, no emblem.
