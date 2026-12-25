@@ -8,8 +8,8 @@
   "unitId": "brs0",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -144,6 +144,13 @@
         }
       ],
       "title": "Moderna: Degraus e Cunhas"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T04:40:24.180Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }

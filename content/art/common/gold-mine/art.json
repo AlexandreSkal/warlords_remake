@@ -143,8 +143,8 @@
       "title": "Fiel: Torre do Guincho"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -197,6 +197,11 @@
       "done": "2026-12-25T04:19:11.163Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T04:38:39.821Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
