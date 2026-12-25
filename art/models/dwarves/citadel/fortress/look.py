@@ -4,7 +4,7 @@
 
 turn: degrees that bring the gate of the model to -Y. The model is scaled to 25 m between the outer
 faces of the wall. Writes front, left, back, right (30 degrees from above, no perspective, like
-fortress/banana), game (38 degrees) and two close-ups, and prints the size and the triangles.
+fortress/banana), game (38 degrees) and four close-ups, and prints the size and the triangles.
 """
 import json
 import math
@@ -75,3 +75,5 @@ for name, turn in (("front", 0), ("left", 90), ("back", 180), ("right", 270)):
 shot("game", 0, 38, 31, (0, 0, 4))
 shot("close-gate", 15, 30, 12, (0, -8, 2.5))
 shot("close-forge", -25, 35, 13, (-5, -2, 3.5))
+shot("close-keep", 0, 30, 12, (0, 2.2, 7))
+shot("low-keep", 40, 4, 14, (0, 2.2, 7))

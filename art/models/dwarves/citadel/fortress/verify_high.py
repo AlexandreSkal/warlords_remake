@@ -36,9 +36,17 @@ for b in [*high_shape.YARD, *high_shape.GATES]:
                 continue
             d = np.hypot((s[:, 0] - a + 180) % 360 - 180, 0) * np.pi / 180 * b.r(h)
             hole = any(abs((o[0] - a + 180) % 360 - 180) * np.pi / 180 * b.r(h) < o[2] + .35 and o[1] - .1 < h < o[4] + .1 for o in high_shape.HOLES[b.name]) if b.name in high_shape.HOLES else False
-            if not hole and not ((d < .75) & (np.abs(s[:, 1] - h) < .32)).any():
+            if not hole and not ((d < s[:, 2] + .05) & (np.abs(s[:, 1] - h) < .32)).any():
                 empty.append((int(a), round(float(h), 1)))
     check(f"{b.name}: stone from foot to top", not empty, empty[:4])
+# Flush stones (owner, 2026-12-24): on the bare back of the keep nothing sticks out or sinks in much.
+co = np.concatenate(mesh["stone"]["co"]).astype(float)
+p = co - (0, high_shape.KY, 0)
+back = (np.degrees(np.arctan2(np.abs(p[:, 0]), p[:, 1])) < 12) & (p[:, 2] > .8) & (p[:, 2] < 3.4)
+off = np.hypot(p[:, 0], p[:, 1]) - high_shape.KEEP.r(p[:, 2])
+back &= np.abs(off) < .3
+low, high = np.percentile(off[back], (1, 99))
+check("keep: stones lie flush", back.sum() > 1000 and high - low < .05, f"{high - low:.3f} m from joint to face")
 if len(sys.argv) > 2:
     for side in ("front", "left", "back", "right"):
         def cut(path, alpha):

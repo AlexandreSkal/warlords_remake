@@ -1,7 +1,7 @@
 ---
 id: T300
 title: Citadel high detail model with real stone walls, true to the concept
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T300-citadel-stone-walls
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body v003 (VA03) in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ for Westeros and the reference.
 - [x] Every wall shows single stones from foot to top, also inside the yard.
 - [x] Shapes match `views/body` v005 (large dome, forge, quarters, gate).
 - [x] New version of `model/body` in the Hub, in review, with an honest verdict.
-- [ ] The owner approves.
+- [ ] The owner approves. Asked for a new version: T310.
 
 ## Implementer report
 
