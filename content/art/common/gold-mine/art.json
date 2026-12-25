@@ -760,6 +760,47 @@
         }
       ],
       "title": "Return of the mine"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:33:52.470Z",
+          "author": "claude",
+          "note": "Two railed storeys, two carts, trough from the top deck, bigger heap and shaft, three pairs of barrels; winding gear, cart and materials are those of VC02. Drums at 10.4 m",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3939016,
+              "sha256": "05ed73a7e90c8a380baeec32f9b28d9ba560c0393557101ce6c71de15e7c2445"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/gold-mine/build_level.py + scale/levels.py",
+            "references": [
+              "concept/character v001 and its solid, build_mine.py",
+              "WBC2 Gold Mine level 2, portrait and game picture, enlarged",
+              "Dwarf Infantry idle and walk clips, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md is there. A render, a little plainer and more even in colour than the drawn VC02; in the battle the tower hides part of the heap and most of the chute."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: Dois Andares"
     }
   },
   "steps": {

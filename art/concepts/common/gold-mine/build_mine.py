@@ -69,7 +69,7 @@ for name, (sx, sy) in CORNERS.items():
     group("strut-" + name)  # 7 slanted struts, two on each face of the corner
     for axis in (0, 1):
         for way in (-1, 1):
-            p, q = at(sx, sy, 3.12), at(sx, sy, DECK - .32)
+            p, q = at(sx, sy, DECK - .93), at(sx, sy, DECK - .32)
             s = (sx, sy)[axis]
             q[axis] += s * way * (.47 if way > 0 else .72)
             out = Vector((0, 0, 0))
