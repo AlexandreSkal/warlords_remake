@@ -8,7 +8,8 @@ job() { d=$work/$1-$2; [ -f "$d/${3##*,}.png" ] || echo "mkdir -p $d; nice blend
 f=flat-front,flat-left,flat-back,flat-right
 for n in $(grep -o . <<< "$levels"); do
   job "$n" 3 front,left,back,right,props 1
-  [ "$n" = 1 ] && for s in 1 2; do job 1 $s front,left,back,right 1; job 1 $s high,rear 1; job 1 $s $f .5; job 1 $s game 1; done
+  [ "$n" = 1 ] || continue
+  for s in 1 2; do job 1 $s front,left,back,right 1; job 1 $s high,rear 1; job 1 $s $f .5; job 1 $s game 1; done
 done | xargs -r -P "${JOBS:-3}" -d '\n' -n 1 bash -c
 white() { magick "$1" -background white -alpha remove -alpha off "$2"; }
 for n in $(grep -o . <<< "$levels"); do
