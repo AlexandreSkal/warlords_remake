@@ -401,6 +401,208 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:29:31.083Z",
+          "author": "claude",
+          "note": "Eagle body in high detail, without wings and tail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 866507,
+              "sha256": "58ca0105af65ea74f7794a54cbe2452dcbb88f02652cca532bdca8f2611ef0b3"
+            },
+            {
+              "name": "body-tripo-input.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5321816,
+              "sha256": "65fc5e7855e219deab67f5dd0584ec121e9f9a544a22cca00680242d74ef0a3f"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29753672,
+              "sha256": "ed3229977db040c6a967edea5ee94ce99307d50c014a148cec2e7bb7e99fbdd6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2ab8b-023a-774a-bb00-a8729774e607",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000; pictures from art/models/dwarves/aaeg/light/piece_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "987k triangles; matches the four views. The face follows the accepted side views, so it is plainer than in VA02"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:29:31.457Z",
+          "author": "claude",
+          "note": "Left wing in high detail, upper side to the front; the right one is its mirror",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 969640,
+              "sha256": "7ae7b9a94d2e4f510505476f7160d365dbbc918a80be6540cef6a99f3ecc8a1b"
+            },
+            {
+              "name": "wing-tripo-input.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5927114,
+              "sha256": "6096d653d83da1c80b6c7df867cd088e074891670aec00fcf870c59f6228c7e6"
+            },
+            {
+              "name": "wing-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29499612,
+              "sha256": "9cd062ad4f20ea5b9e302b84abd5e471d44d329231a3aaa4bbbad0a749bf895a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2ab8b-1f49-71ba-a4c1-3de54b31b80c",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000; pictures from art/models/dwarves/aaeg/light/piece_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "954k triangles; five split tip feathers, scalloped edge and every colour band right on both sides. Colours a little off, corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:29:31.870Z",
+          "author": "claude",
+          "note": "Light Eagle: body, two wings and tail, 5,976 triangles (T345); pieces placed, not joined yet. In light-game-size.png: high and light body, high and light wing, light set twice",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1736721,
+              "sha256": "2dfab3e3dbfe863a56643810da8426055eea03bd30bcf5cbd82a1617b22a5292"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2143745,
+              "sha256": "64333a5a39091d44462fe6ad5bb184e53ab3787bc9f04a821e5f9dcf6f95b1dd"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 120994,
+              "sha256": "fa1389017ee492e0f1b85b799b2fae500ba87dab06cada35773a5107a3b0ab4f"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30434688,
+              "sha256": "d1064efb27d3d0dd0414df9180be53cd7701685893c117d974cd9be578ab0932"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13601340,
+              "sha256": "4854adb898bcd2b0891fb4100052dcd6ccd1c0a850aeb0d4a0c4485ddc5e9027"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15802688,
+              "sha256": "e6e9c4c0fca87696e25e109f88676bc560cde838370fa84d18f5ea970781f83e"
+            },
+            {
+              "name": "tail-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 954632,
+              "sha256": "2274e1d13cecca031cf45304933d6ed0b5087cd3b0862a0dc4ba0aef986fa9bf"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 13107546,
+              "sha256": "81a52324cc2a23ae38a10c0a132186575227f503cba2d2f4e2e20eaa8bd3dd8e"
+            },
+            {
+              "name": "wing-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 15260276,
+              "sha256": "27dfb034de5dccc1f3edb08b969d314ba3e6f58e46d7da6d59301d9ab8203e90"
+            },
+            {
+              "name": "tail-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 944144,
+              "sha256": "fe22f9b441a5c326f1a6312d976c933674427c2d1dd2502db3eeff4d89e04b25"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/light: make_light_body.py, make_light_wing.py, make_light_tail.py, make_set.py; body and wing 2048 px, tail 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, same shape and colours as VA02; same look as the high model at game size; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001",
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

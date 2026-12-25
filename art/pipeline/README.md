@@ -226,6 +226,7 @@ Tripo closes the open inside of a machine, which four sides cannot show: when th
 come from a Blender solid, that solid is the high detail model (T311, `art/models/dwarves/ballista/light/`).
 A living shape on a machine, like the beast head of the Battering Ram, is drawn from its sides
 and put on the rendered machine to see that it fits (T337, `art/concepts/dwarves/asba/`).
+A bird is edge-on in the four sides: send body and wing apart, the wing with its upper side as the front (T345, `art/models/dwarves/aaeg/light/`).
 
 ### Image rules (all inputs)
 

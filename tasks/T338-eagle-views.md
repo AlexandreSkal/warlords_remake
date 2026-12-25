@@ -1,7 +1,7 @@
 ---
 id: T338
 title: Eagle body and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T338-eagle-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the views of the Eagle in the Hub, or ask for drawn sides
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ the body without gear and its four sides. Steps `gear` and `views`.
       Eagle has none (`wbc2-details.md`).
 - [x] `views/body` with front, left, back and right in one scale, plus top and bottom.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepts them; then mark `gear` and `views`.
 
 ## Implementer report
 
