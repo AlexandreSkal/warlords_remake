@@ -209,6 +209,62 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:17:35.330Z",
+          "author": "claude",
+          "note": "Option A in full detail: strict front, plus the same machine from both corners. Peg back over the front wheel, rivets, twisted string, rust in broad stains",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519451,
+              "sha256": "a9b12c11a9df481d5dd7c92a99f5ad795015812115e2465ef450d75cfa7e8558"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3143370,
+              "sha256": "1f6328d22c73d699eca2db4c3da7e8853a9363a69974ef089bc81f46da520ffd"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1832529,
+              "sha256": "0ac0e8e4ae4268212d47fd5f23e5fc87b2a261a95ccc2436a6ef6c3d8d2911b6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles (front, sheet); OpenAI ImageGen via Codex (in-game)",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py; character-battle-prompt.txt",
+            "references": [
+              "concept/option-a v001",
+              "wbc2-details.md",
+              "scale guide, art/concepts/dwarves/ballista/scale",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 19 parts are in the front and the sheet. In the in-game picture only: no skeletons (the image tool refused the fight), the near crank is a straight rod, the front of the shaft is greyer. The front rules."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Fiel: Madeira Vermelha e Aço"
     }
   },
   "steps": {
