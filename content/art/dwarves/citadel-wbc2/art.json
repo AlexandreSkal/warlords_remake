@@ -194,6 +194,55 @@
         }
       ],
       "title": "Fiel: Barro e Anel Azul"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:48:53.580Z",
+          "author": "claude",
+          "note": "Raised on VA02: four domed corner towers with slits, ramps of clay slabs with pale kerbs from the windows, now doors, a twin of the gate tower behind; the iron rings with their banners are gone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3531449,
+              "sha256": "218bc1b3124e70e32e7a3eded82eb6570d40e76ef51c548d36157ee3f9484e63"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3788769,
+              "sha256": "1fb2b37040e939d5b7a0e1031b4f7ab663218289375ee1c9f1d43d4cb22f6643"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 2",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD1, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD1 in wbc2-details.md is there. The back towers stand closer than in the sprite, to stay on the 16 m plot, and are higher to show. Without banners the roof ring is the only team colour, as in WBC2. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: Quatro Torres"
     }
   },
   "steps": {
