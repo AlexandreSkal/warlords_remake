@@ -607,6 +607,248 @@
         }
       ],
       "title": "Meia construção"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:05:10.771Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 386,084 triangles, source of the detail, not the game model. Not from Tripo: it made one from the four sides (HD v3.5, model 01a2ad5e-59ba-7e4f-bd93-870303a88999, in the owner's Tripo Studio), but its file server refused the download here (403), so it was not compared",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1801160,
+              "sha256": "8cf2a8bcf2daaf635f6cc875f5c043c9c23353a1f6e1999762f71f53c0013b7d"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 762356,
+              "sha256": "8692249c9980275c991ac2b68bffc5a1b641908f4a86bd5690cec1771cbdcfd3"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4969245,
+              "sha256": "ab2aac96330c212a34ad2a133c84487f15f70bc9905e79793871cdac4b2d0446"
+            },
+            {
+              "name": "tower-dwarf-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29034744,
+              "sha256": "4e5b860b19f9d8de8b5ac51f17ad056dc7a58d78d3fd217a9eea56abcec81be7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/tower-dwarf/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved front and left: same outline and colours. Clay darkened to the approved tone, which a baked relief alone does not reach"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Torre pronta, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:05:11.078Z",
+          "author": "claude",
+          "note": "9,058 triangles, two materials (tower, and team for the two bands), one picture set of 4096 px shared with the stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2555419,
+              "sha256": "ba83fd2713f8e30127a22602e1c45f384bfc1a940eec87d57a4aaf08c20a94fa"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1801096,
+              "sha256": "57fd23ccddad48577c40d46eb14afa5de171f705e275637a87d1a973bcb81212"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 760379,
+              "sha256": "78d5007cb7abb5a906da8b9f3ac7758317dcdd9d557f215d33c59a23d0986418"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4719041,
+              "sha256": "6183befe962fc29e5716e43d3613e74901f920ef633e55da415ef95ed5ff3998"
+            },
+            {
+              "name": "tower-dwarf-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13076464,
+              "sha256": "4d0f11006d8ddbb37679370d28e7c758752d16b0116e0cda38039005d49b63d9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/tower-dwarf/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved front and left. Up close the dome shows slight corners"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Torre pronta para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:05:11.435Z",
+          "author": "claude",
+          "note": "4,555 triangles with crane and stock: the wall of the light model cut at 1 m, same points and same picture; objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2527798,
+              "sha256": "1b222edf58e3d9b2d802535a6f6cbaf05843aee2d0b5e1476d9c37fd19ae2563"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2435981,
+              "sha256": "c9e54dc17756acbb84fa964d1f9db15c8196cbfbc42cad1deea69eb54258ea7b"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 716298,
+              "sha256": "1265d58c6a2980a54987e6e1c0932df060a14b2c7c46bb701c57aaf650feb94b"
+            },
+            {
+              "name": "tower-dwarf-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12710784,
+              "sha256": "853b9ef8c114b5d955abeef55075d6f0e4a20e82d9ba746da92eef24fddec5ad"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/tower-dwarf/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:05:11.721Z",
+          "author": "claude",
+          "note": "12,156 triangles with scaffolding, crane and stock: the wall of the light model cut at 5 m, same points and same picture; the band, dome and frames on the ground are those of the finished tower",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2519725,
+              "sha256": "7b6971cda3ede2acaaac07d9ed84c8ef87ccee7b7cf11fc3f6049a60bf7e2571"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2923905,
+              "sha256": "c8354686940aa8a421cc7082d21df4b1236c6b7ae79f42686e0c912e1a80298c"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1097807,
+              "sha256": "a5a721886d762d54679e1e5f1d92b00c643b18f82f123bdda1cba56b8428376b"
+            },
+            {
+              "name": "tower-dwarf-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13741000,
+              "sha256": "d36e8c55f4ad0a06069d004c1eef1ea4901e61e762b12a3a165dfbac75bc9c2c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/tower-dwarf/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia construção"
     }
   },
   "steps": {
