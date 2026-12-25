@@ -1,7 +1,7 @@
 ---
 id: T299
 title: Three options of the Dwarf Ballista
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T299-ballista-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three options of the Ballista in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,6 +28,7 @@ Owner request from the Hub Flow (2026-12-24): three versions of the WBC2 Ballist
 - [x] `concept/option-a`, `-b`, `-c`, each with `sheet.png`, `in-game.png` and a
       title that starts with its role, checked against the list, in review.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
+- [x] Owner picked option A, VA01 (2026-12-24); the final concept is T301.
 
 ## Implementer report
 
