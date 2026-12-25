@@ -929,6 +929,76 @@
           "code": "VA01"
         }
       ]
+    },
+    "views/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:51:21.685Z",
+          "author": "claude",
+          "note": "Four sides of level 5, straight on, same frame and scale as views/body. Path posts are loose props: alone in props.png",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3085414,
+              "sha256": "9a03eac105de72d24b65765fc12212573663ec3b624d293241f210d56c90e44b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2693733,
+              "sha256": "92fd339f761da320b68cd514d4113542887fb6f091a00e2a28e519012dd50f00"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3073833,
+              "sha256": "bc76581b730ca2dd43b0a5ea35522691e831f1a2226311833ac15dc03c4337f1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2660598,
+              "sha256": "60f1fc7c05e710b1359b754a7447436cff29a59eee60a81a3cae4f56100c73f5"
+            },
+            {
+              "name": "props.png",
+              "kind": "image",
+              "store": "content",
+              "size": 102841,
+              "sha256": "88cce47e0395cb4befbd3e0f4fab448255b479ab6b77e4865ef725b2991d07cd"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/level-5@v001",
+              "WBC2 Dwarf Citadel",
+              "armory views and stages v001",
+              "tower-dwarf stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: sides match, covers the outline of level 4 at the same place, inside the 16 m plot. Guesses: the back, and the sides of the corner towers and bridges, which WBC2 does not show; how the wing domes open is read from few pixels"
+          },
+          "sources": [
+            "concept/level-5@v001",
+            "views/level-4@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
