@@ -14,6 +14,8 @@
 #     start menu open a test and build a base there at one click each
 #   play_match.sh --build <out-dir>  without one: keys and a true click build
 #     BUILD="tower W T" (its id and keys) in a match, with pictures and a film
+#   play_match.sh --steps <out-dir>  without one: the clicks, keys, pictures and films of
+#     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_FPS (20) the frames of a second
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
 #     to its end or for MATCH_SECONDS of play (3600); tells what they do.
 #     MATCH_LEVELS="emperor squire" gives them levels
@@ -28,7 +30,7 @@ map=/Game/Warlords/Maps/$name
 case "$name" in L_Westeros) MATCH_DATA=Westeros/map ;; *) MATCH_DATA=Match ;; esac
 export MATCH_DATA # in SourceArt: where the scripts read the starts and mines
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$name.umap" ] || { echo "no $name yet: see unreal/NOTES.md"; exit 1; }
-if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|build|watch)$ ]]; then
+if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|build|steps|watch)$ ]]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
 [ -n "${2:-}" ] || { echo "$1 needs a folder for the pictures"; exit 1; }
@@ -48,6 +50,9 @@ if [ "$1" = "--level" ]; then computers='?Hero=none'; check=check_hud.py; export
 if [ "$1" = "--fog" ]; then check=check_hud.py; export HUD_FOG="${FOG_WAY:--62 23}" HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--build" ]; then check=check_hud.py; export HUD_BUILD="${BUILD:-tower W T}" HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--menu" ]; then computers='?Menu=1'; check=check_hud.py; export HUD_MENU=1 HUD_OUT="$MATCH_OUT"; fi
+if [ "$1" = "--steps" ]; then
+  : "${HUD_STEPS:?the file with the steps}"; HUD_STEPS="$(realpath "$HUD_STEPS")"; check=check_hud.py
+  computers+="${MATCH_OPTIONS:-}"; export HUD_STEPS HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--hands" ]; then
   # A saved hero of its own, new each time: play again must show what he learned.
   computers='?Computers=3?Hero=WarlordsHeroCheck'
@@ -55,7 +60,7 @@ if [ "$1" = "--hands" ]; then
   check=check_hud.py; export HUD_MATCH=1 HUD_OUT="$MATCH_OUT"; fi
 export MATCH_LOG="$log" # the script reads there that the match is over
 timeout "${MATCH_TIMEOUT:-900}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map$computers" -game -vulkan -RenderOffscreen \
-  -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=20 "${@:3}" \
+  -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps="${MATCH_FPS:-20}" "${@:3}" \
   -ExecCmds="py $here/ue/$check" > "$log" 2>&1 || true
 grep -aE 'LogPython: (MATCH|HUD|Error|Trace)|Traceback|LogWar: |LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -${MATCH_LINES:-120}
 grep -aqE '(MATCH|HUD) DONE' "$log" && ! grep -aqE '(MATCH|HUD) FAIL' "$log"

@@ -13,6 +13,8 @@
 
 namespace
 {
+	TAutoConsoleVariable<bool> CVarSpreadRules(TEXT("warlords.SpreadRules"), true,
+		TEXT("Work of a step of the rules for every unit is spread over the frames of the step; 0 plays it in one."));
 	constexpr int32 MostSteps = 5;       // in one frame; after a long stall the match goes on from there
 	constexpr float Spacing = 130.f;     // cm between units sent to one place
 	constexpr float LongMove = 5.f * War::Cell; // from here on a group turns to face its way
@@ -205,7 +207,7 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 		for (const UWarUnit* Unit : Group)
 		{
 			const FWarUnitType& Type = Unit->UnitType();
-			Members.Add({Unit->Place(), WarFormation::RankOf(Type), Type.Combat});
+			Members.Add({Unit->Place(), WarFormation::RankOf(Type), Type.Combat, Unit->Radius()});
 			Faced += Unit->Facing().Vector();
 		}
 		Places = WarFormation::Block(Members, WarFormation::Facing(Middle, Order.Place, Faced, LongMove), Order.Place, Spacing);
@@ -288,10 +290,29 @@ void UWarMatch::Tick(float DeltaTime)
 		return;
 	}
 	Left = FMath::Min(Left + DeltaTime, War::StepSeconds * MostSteps);
-	while (bRunning && Left >= War::StepSeconds - UE_KINDA_SMALL_NUMBER)
+	// Left counts from the beginning of the step whose parts are being played.
+	const bool bAtOnce = !CVarSpreadRules.GetValueOnGameThread() || DeltaTime >= War::StepSeconds - UE_KINDA_SMALL_NUMBER;
+	while (bRunning)
 	{
-		Left -= War::StepSeconds;
-		Step();
+		if (Turn == 0)
+		{
+			if (Left < War::StepSeconds - UE_KINDA_SMALL_NUMBER)
+			{
+				break;
+			}
+			Left -= War::StepSeconds;
+			Step();
+		}
+		else
+		{
+			if (!bAtOnce && Left < Turn * War::StepSeconds / Parts - UE_KINDA_SMALL_NUMBER)
+			{
+				break;
+			}
+			WAR_TIME(Step);
+			Rest.Broadcast(Turn, War::StepSeconds);
+		}
+		Turn = (Turn + 1) % Parts;
 	}
 }
 

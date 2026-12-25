@@ -58,3 +58,17 @@ Blender solids, on the measures of `scale/blockout.py`; `solid/render_all.sh` re
 ## Final concept (T366)
 
 `character/character.py` refines option A on the same solid. The 19 parts were checked again: all there.
+
+## Sides and stages (T376)
+
+`stages/stages.py` takes the solid of VA02 apart; `stages/render_all.sh` renders everything and runs
+`check_sides.py`. What is under work is the finished surface cut at a height, so nothing moves.
+The buttresses [14] now reach the ground: in VA02 their outer edge hung 7 cm above it.
+
+| Stage | There | WBC2 (`BAARz.RLE`) |
+|---|---|---|
+| 1, foundation | Hollow clay foot 1.3 m high, stumps of the four pillars and three buttresses, ramp and threshold; two pillars in round moulds, planks over the other two | First stage, lower: there the pillars are already half high |
+| 2, half built | Foot, buttresses, pillars without balls, wall open at 6 m, rows of windows, blue door frame on its centering, half an upper floor, three bays of scaffold, two shutters, gangway | Second stage, with the frame and windows of the third |
+
+The weapon racks [19] are loose props: out of the four sides, alone in `views/body` `racks.png`.
+The crane, the stock and the Smiths are only in the concepts, outside the 12 m of cells.

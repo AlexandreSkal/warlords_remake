@@ -523,7 +523,7 @@ wide {WIDE}
 {NEAR}
 10
 move 960 500
-film 5
+reel 5
 until 0.15
 photo {OUT}/stage-015.png
 until 0.30
@@ -534,7 +534,7 @@ until 0.80
 photo {OUT}/stage-080.png
 until 1
 50
-film 0
+reel 0
 on house
 15
 expect selected 1 '{os.environ.get('BUILD_NAME', 'Dwarven Tower')}'
@@ -623,7 +623,9 @@ key H
 click 640 420 right
 200
 """
-s = {"n": 0, "film": 0, "frame": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+if os.environ.get("HUD_STEPS"):  # a file of steps of one's own, by play_match.sh --steps (T377)
+    STEPS = open(os.environ["HUD_STEPS"]).read().replace("{OUT}", OUT)
+s = {"n": 0, "next": 60, "film": None, "reel": 0, "frame": 0, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 
 def player():
@@ -646,9 +648,12 @@ def photo(path, size="1920x1080"):
 
 def tick(_):
     s["n"] += 1
-    if s["film"] and s["n"] % s["film"] == 0:
+    if s["reel"] and s["n"] % s["reel"] == 0:
         photo(f"{OUT}/film_{s['frame']:04d}.png", "1280x720")
         s["frame"] += 1
+    if s["film"] and world():
+        s["film"][1] += 1
+        unreal.SystemLibrary.execute_console_command(world(), f"War.Hud shot {OUT}/{s['film'][0]}-{s['film'][1]:04d}.png")
     if s["n"] < s["next"]:
         return
     if not s["steps"]:
@@ -692,8 +697,8 @@ def tick(_):
         if s["house"].get_editor_property("progress") < float(step[6:]):
             s["steps"].insert(0, step)
         return
-    if step.startswith("film "):  # a picture every so many frames; 0 ends it
-        s["film"] = int(step[5:])
+    if step.startswith("reel "):  # a picture without the screen every so many frames; 0 ends it
+        s["reel"] = int(step[5:])
         return
     if step.startswith("photo "):
         photo(step[6:])
@@ -712,6 +717,9 @@ def tick(_):
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])
+        return
+    if step.startswith("film "):  # a picture of every frame from here, "film off" ends it
+        s["film"] = None if step == "film off" else [step[5:], 0]
         return
     if step.startswith("wide "):  # metres across the view
         player().get_controlled_pawn().get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)

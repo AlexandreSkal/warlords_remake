@@ -211,6 +211,23 @@ bool FWarFormationTest::RunTest(const FString&)
 		&& Rank(TEXT("dwarven-smith")) == ERank::Rear && Rank(TEXT("runelord")) == ERank::Rear && Rank(TEXT("ballista")) == ERank::Rear
 		&& Rank(TEXT("knight")) == ERank::Wing && Rank(TEXT("griffon")) == ERank::Air);
 
+	// Machines need more room than men: 5 Infantry and 4 Ballistas.
+	{
+		TArray<FMember> Mixed;
+		for (int32 Index = 0; Index < 9; ++Index)
+		{
+			Mixed.Add({FVector(0.f, Index * 50.f, 0.f), Index < 5 ? ERank::Front : ERank::Rear, 5, Index < 5 ? 42.f : 95.f});
+		}
+		const TArray<FVector> Stand = Block(Mixed, FVector::ForwardVector, FVector::ZeroVector, 130.f);
+		double Free = MAX_dbl;
+		for (int32 A = 0; A < Stand.Num(); ++A)
+		{
+			for (int32 B = A + 1; B < Stand.Num(); ++B) { Free = FMath::Min(Free, FVector::Dist2D(Stand[A], Stand[B]) - Mixed[A].Radius - Mixed[B].Radius); }
+		}
+		TestTrue(FString::Printf(TEXT("no two bodies meet: %.0f cm between them"), Free), Free >= 10.0);
+		TestTrue(TEXT("a row of men alone stays as close as ever"), FMath::IsNearlyEqual(FVector::Dist2D(Stand[0], Stand[1]), 130.0, 1.0));
+	}
+
 	// A crowd standing anyhow, sent 20 m along X: 4 Infantry, the Lord, 3 Crossbows, a Smith, 2 Knights, 2 Griffons.
 	const auto At = [](int32 Index) { return FVector((Index * 37) % 400, (Index * 91) % 500 - 250.f, 0.f); };
 	TArray<FMember> Crowd;

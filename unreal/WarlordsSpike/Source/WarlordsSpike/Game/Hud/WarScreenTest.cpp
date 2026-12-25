@@ -113,6 +113,8 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		bKeys ? (void)Screen.PressKey(EKeys::S) : Screen.Pick(TEXT("dwarven-smith"));
 		TestTrue(TEXT("a Smith"), Test.Last(TEXT("train"), TEXT("dwarven-smith")) && Test.Asked.Last().Subject == Works);
 		TestTrue(TEXT("and another can follow"), Screen.Dialog() == EWarDialog::Produce);
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Pick(TEXT("ballista"));
+		TestTrue(TEXT("a Ballista"), Test.Last(TEXT("train"), TEXT("ballista")) && Test.Asked.Last().Subject == Works);
 		bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Pick(TEXT("weaponsmith-1"));
 		TestTrue(TEXT("a research"), Test.Last(TEXT("research"), TEXT("weaponsmith-1")));
 		Screen.PressKey(EKeys::Escape);

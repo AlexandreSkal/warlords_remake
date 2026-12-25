@@ -39,6 +39,7 @@
     "/Game/Warlords/DwarfCrossbow/BP_DwarfCrossbowUnit": "dwarves/dwarf-crossbow",
     "/Game/Warlords/DwarvenSmith/BP_DwarvenSmithUnit": "dwarves/dwarven-smith",
     "/Game/Warlords/RuneLord/BP_RuneLordUnit": "dwarves/runelord",
-    "/Game/Warlords/DwarfLord/BP_DwarfLordUnit": "dwarves/dwarf-lord"
+    "/Game/Warlords/DwarfLord/BP_DwarfLordUnit": "dwarves/dwarf-lord",
+    "/Game/Warlords/Ballista/BP_BallistaUnit": "dwarves/ballista"
   }
 }

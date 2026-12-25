@@ -24,6 +24,9 @@ namespace RTSSelection
 	/** Steps per cm in Heights; 32768 is the height of Centre. */
 	inline constexpr float HeightSteps = 8.f;
 
+	/** How wide the ring of a body is: by the height of who stands upright, and never under the edge of a wide one. */
+	WARLORDSSPIKE_API float RingOf(float Radius, float HalfHeight);
+
 	/**
 	 * Writes the distance to the outline of all rings together: 0.5 (128) on
 	 * the outline, more inside, less outside. Rings that overlap become one

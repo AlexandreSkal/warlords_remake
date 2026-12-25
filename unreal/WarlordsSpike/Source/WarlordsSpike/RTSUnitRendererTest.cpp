@@ -142,6 +142,41 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 		TestTrue(TEXT("animated on the GPU"), Drawn->GetTransformProvider() && Drawn->GetTransformProvider()->IsEnabled());
 	}
 
+	// Most of an army stands: the meshes of a standing unit are looked at now and then, not in every frame (T368).
+	{
+		Tick();
+		int32 Looked = 0;
+		for (int32 i = 0; i < 8; ++i)
+		{
+			Renderer->Tick(0.05f);
+			Looked += Renderer->Looked();
+		}
+		TestEqual(TEXT("three standing units, eight frames: each looked at once"), Looked, 3);
+		A->SetActorLocation(FVector(0, 50, 0));
+		Renderer->Tick(0.05f);
+		TestTrue(TEXT("one that moved is looked at in that frame"), Renderer->Looked() >= 1 && DrawnAt(Body, A->GetMesh()->GetComponentLocation()));
+		A->SetActorLocation(FVector(0, 0, 0));
+		Renderer->Tick(0.05f);
+		Renderer->Tick(0.05f);
+		// Something else moved a mesh on a unit that stands.
+		USkeletalMeshComponent* Weapon = nullptr;
+		A->ForEachComponent<USkeletalMeshComponent>(false, [&](USkeletalMeshComponent* Each) { Weapon = Each != A->GetMesh() ? Each : Weapon; });
+		const FVector Before = Weapon->GetRelativeLocation();
+		Weapon->SetRelativeLocation(Before + FVector(0, 0, 70));
+		bool bFollowed = false;
+		for (int32 i = 0; i < 8 && !bFollowed; ++i)
+		{
+			Renderer->Tick(0.05f);
+			bFollowed = DrawnAt(Axe, Weapon->GetComponentLocation());
+		}
+		TestTrue(TEXT("a mesh moved on a standing unit is drawn there within eight frames"), bFollowed);
+		Weapon->SetRelativeLocation(Before);
+		for (int32 i = 0; i < 9; ++i)
+		{
+			Renderer->Tick(0.05f);
+		}
+	}
+
 	// One batch for all sides: the colour of the cloth goes with each instance (T278).
 	const FLinearColor Red(0.2f, 0.03f, 0.02f);
 	const auto Wearing = [&](const USkeletalMesh* Mesh, const FLinearColor& Cloth)

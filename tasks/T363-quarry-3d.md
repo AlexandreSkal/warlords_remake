@@ -1,7 +1,7 @@
 ---
 id: T363
 title: Quarry in 3D, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T363-quarry-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body, model/light, model/stage-1 and model/stage-2 (all VA01) of the Quarry in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ builders, scaffolding or crane, with one clear spot for the colour of the owner.
 - [x] `art/models/common/quarry/verify.py` passes: limits, one picture set, pieces line up.
 - [x] Stages look like the approved concepts of the stages.
 - [x] Everything in the Hub as review.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] The owner accepted them (2026-12-25); `tripo` and `light` marked.
 
 ## Implementer report
 

@@ -11,7 +11,7 @@ Building steps 5 and 6. Metres, front -Y, up +Z, ground 0. Heavy files are in th
 | `stand.py`, `draw.sh` | Pictures with the cameras, light and battle of the approved ones |
 
 ```
-blender -b <work>/mine.blend --python-exit-code 1 -P make_mine.py -- <work> <out> [shape|keep] [pixels]
+blender -b <work>/mine.blend --python-exit-code 1 -P make_mine.py -- <work> <out> [shape|keep|pieces] [pixels]
 blender -b <work>/mine.blend --python-exit-code 1 -P make_high.py -- <out>/crystal-mine-high.glb
 python3 verify.py <out>
 draw.sh <work> <out> <checkout with unreal SourceArt> <warlords-media>
@@ -38,3 +38,26 @@ draw.sh <work> <out> <checkout with unreal SourceArt> <warlords-media>
   the picture of a few samples.
 - Two materials, one picture set of 4096 px. Shade of the pieces on each other is the vertex colour `Tone`.
 - For the animation: the pieces and their places are `where` in `make_mine.py`, by the names of `stages.py`.
+
+## The mine coming back (T374)
+
+One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty
+ground, 0.30 the ruin, 0.56 the half restored mine, 1 the finished one: the approved models, checked corner by corner.
+In the rules a razed mine is a ruin already, so there the return starts at 0.30; before it the ruin comes out of the ground.
+
+| File | What it does |
+|---|---|
+| `make_mine.py -- <work> <out> pieces` | `pieces.npz`: every light piece, with all its sides, and its place in each stage |
+| `coming_back.py` | Hours, ways and turns of every part; numpy only, on the engine of `../gold-mine/coming_back.py` |
+| `make_coming_back.py`, `run_coming_back.sh <shade, touch, glb, still, film or back> ...` | Shade, big pieces that cross, model, stills and films |
+| `verify_coming_back.py <work> <out of make_mine.py>` | Checks, a quarter of a minute |
+
+- `shade` first, then the rest; again after any change in `coming_back.py`, because the list of parts may change.
+- 0.30 to 0.56: tip and middle of the stone lift off the cart, the lower piece stands up on the foot, the cart joins its
+  boards, new crystals grow out of the stumps. 0.56 to 1: middle and tip go up (`STONE`), the fourth wheel comes on and
+  the cart stands level, it fills, and the crystals grow to their full size last (`GROW`).
+- Every part is rigid; crystals only change size, from one common root, as in `stages.py`.
+- Sides that no stage shows have no place of their own on the picture: they borrow that of the most alike side.
+- The flat cuts of the stumps have their normals turned up a little: they mirrored the sun as a white spot.
+- The mine returns grey, without owner; the last second of the film shows it converted to blue.
+- `crystal-mine-coming-back.glb`: one bone for each part, one clip of 1 s: time is progress.

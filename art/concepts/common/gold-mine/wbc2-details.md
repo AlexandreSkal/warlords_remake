@@ -54,3 +54,55 @@ Not there: people, door, roof, walls, flag, emblem, rails, lantern, tools.
 
 Guesses: number of holes in the drums; the material of the drums and of the trough; all of
 the back; the fourth shoe; the braces of the left and right sides (none drawn).
+
+# Levels 2 and 3 (BRG1, BRG2)
+
+Same sources, enlarged by `make_original.py`: `level-2.png`, `level-2-game.png`, `level-3.png`,
+`level-3-game.png` and `levels-game.png`, the three at one scale. The winding gear (parts 1 to 5),
+its platform (7, 8) and the cart (18 to 22) have the same size at every level: they give the
+scale. Heights and widths below are measured against them; `scale/levels.py` follows them.
+
+| | Level 1 | Level 2 | Level 3 |
+|---|---|---|---|
+| Railed decks above the ground floor | 1 | 2 | 3 |
+| Tops of the decks | 4.05 m | 3.7 and 7.3 m | 2.9, 6.4 and 10.1 m |
+| Width of the decks, from below | 4.4 m | 5.3, 4.4 m | 6.0, 5.2, 4.4 m |
+| Top of the drums | 7.2 m | 10.4 m | 13.2 m |
+| Heap | 3.3 m high | 4.7 m, wider | 5.1 m, wider still |
+| Carts full of gold | 1 | 2 | 3 |
+| Pairs of barrels | 2 | 3 | 3 |
+| Ladders | none | none | 1 in use, spare ones beside it |
+
+## Level 2, new against level 1
+
+| # | Part | Shape | Place |
+|---|---|---|---|
+| 24 | **ID** Second storey | A wider railed deck like part 7, with the same thick edge and a square hole; the four corner posts go on through it, leaning in | Under the platform of level 1, which now is the top |
+| 25 | X brace on each storey | Two flat beams crossed | Front and back, both storeys; left and right open |
+| 26 | **ID** Two carts | As parts 18 to 22, both full of gold | Side by side before the front, backs to the tower, tongues away from it, turned a little apart |
+| 27 | Trough from the top deck | As part 9, much higher | Left side of the TOP deck |
+| 28 | Bigger heap | As part 10 | Same place, 1.4 times as high |
+| 29 | Bigger shaft | Black, fills most of the ground floor | Ground |
+| 30 | Gap in the lower railing | A way in | Middle of the RIGHT side of the ground floor |
+| 31 | Third pair of barrels | A larger and a smaller keg | One pair at the front right corner, one before the gap, one at the rear end of the right side |
+
+Gone: the split board (13).
+
+## Level 3, new against level 2
+
+| # | Part | Shape | Place |
+|---|---|---|---|
+| 32 | **ID** Third storey | One more and still wider railed deck, low above the ground | Under the two decks of level 2 |
+| 33 | Open ground storey | No X brace; the braces stay on the two storeys above | All round |
+| 34 | **ID** Three carts | As before | In a fan before the front, the last one past the front right corner |
+| 35 | Trough from the MIDDLE deck | As part 9 | Left side; the heap ends just under it |
+| 36 | **ID** Ladder | Light wood, about ten rungs | Right side, from the ground to a gap in the railing of the lowest deck |
+| 37 | Spare ladders | Two or three short ladders on top of each other, uneven ends | Right side, leaning on the lowest deck near the front right corner |
+| 38 | Gap in the lower railing | Middle of the FRONT side | Ground floor |
+
+Guesses: the back of both; what the spare ladders are (a net of crossed light sticks in the
+sprite); a grey strip inside the lower storeys of level 3, taken for a brace in shade.
+
+At a glance: count the railed decks and the carts, one, two or three. Our own parts of VC02
+(struts, stone feet, bucket, prop, gusset plates) go on at every level. We keep the front
+railing open at the carts at every level, as VC02 has it.
