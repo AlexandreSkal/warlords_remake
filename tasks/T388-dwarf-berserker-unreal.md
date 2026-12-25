@@ -27,7 +27,7 @@ decide step `audit`.
 - [x] In the match by `unreal/units/dwarf-berserker.json`, with far versions and all clips, inside the standard
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Recruited by button and by key
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout
 - [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002
 
@@ -44,6 +44,8 @@ decide step `audit`.
 In the worktree: 153 tests of `Warlords.Game`, 68 of the Hub (art and unit standard). Recruited in a match with B and
 with a click. Looked at: walk in a group, fight, cloth in the colour of both sides. Not looked at: his own death and
 IdleClash in a match, `L_Westeros`, a large army. The two new tests cover data that was there, so they did not fail first.
+
+In the primary checkout after the merge: imported, audit the same, 153 of 153 of `Warlords.Game`, 68 of the Hub.
 
 ## Review
 
