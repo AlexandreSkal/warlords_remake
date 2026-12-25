@@ -7,5 +7,144 @@
   "kind": "building",
   "unitId": "bpfo",
   "style": "wbc2",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T22:48:42.153Z",
+          "author": "claude",
+          "note": "The WBC2 foundry itself in real materials: clay drum between two pale rolls, bare iron dome with the riveted blue ring, paddle wheel on its table, grey crag with the barred arch, round saw on its trestle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2199352,
+              "sha256": "f30a7484b55a048c0dab796de14ccb16ef57f66282f38fffe8dd2f6346bf97b5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2803597,
+              "sha256": "110a8707d0d352135e5fb5a30b34aaba0837af47df02867a743fcb98ffd6c89d"
+            }
+          ],
+          "tool": {
+            "provider": "Codex image generation",
+            "references": [
+              "WBC2 Dwarf Foundry sprite (BPFO), enlarged",
+              "scale guide, art/concepts/dwarves/foundry/scale",
+              "armory character v001 (materials)",
+              "dwarven-smith character v003 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/option-prompt.txt + option-a.txt, smiths of in-game.png redrawn with smiths-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 24 parts are there, nothing added. Changed by the drawing: saw teeth are separate curved claws, the arch has about eleven blocks instead of seven, the rolls are paler and less yellow. The back is a guess."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Forno, Roda e Serra"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T22:48:42.423Z",
+          "author": "claude",
+          "note": "Same building beside our Armory: its layered clay and copper almond windows, dark iron-shod oak, larger teeth and rivets, blue on the ring of the dome and on the blocks of the arch",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2146955,
+              "sha256": "1749819922f97e299facf63e0b77871579828d54ec9c181a1e7ec394d5a2f672"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2718433,
+              "sha256": "e793c5f3f20f9219fee1b07106eacdbd7dded8fb47569d26b068ae72904e5066"
+            }
+          ],
+          "tool": {
+            "provider": "Codex image generation",
+            "references": [
+              "WBC2 Dwarf Foundry sprite (BPFO), enlarged",
+              "scale guide, art/concepts/dwarves/foundry/scale",
+              "armory character v001 (materials)",
+              "dwarven-smith character v003 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/option-prompt.txt + option-b.txt, smiths of in-game.png redrawn with smiths-prompt.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. Changed on purpose: four windows, blue arch, iron shoes, fewer and larger rivets. Differences from the prompt: the paddles read as thick beams, not boards, and the hoop is a riveted plate joined to the hub. The back is a guess."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Ferro e Carvalho"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T22:48:42.820Z",
+          "author": "claude",
+          "note": "The same outline as a machine that works: raised lid with smoke and furnace light, dome in eight shells, clay ribs, clamps on the rim, hand wheel with spokes, a log under the saw, blue inner frame in the arch",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2213238,
+              "sha256": "03ae699e9ad33ce53a133b3c895f3e6ebdeba52a1545221252fe84ab9a933172"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3253112,
+              "sha256": "040ec8503b7034d1a7a820662f5dde40750e503d8793199b990f0a48cee6f157"
+            }
+          ],
+          "tool": {
+            "provider": "Codex image generation",
+            "references": [
+              "WBC2 Dwarf Foundry sprite (BPFO), enlarged",
+              "scale guide, art/concepts/dwarves/foundry/scale",
+              "armory character v001 (materials)",
+              "dwarven-smith character v003 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/option-prompt.txt + option-c.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. New: lid, smoke, faint light, ribs, clamps, spokes, log. Differences from the prompt: three holes seen in the blade, seven smiths instead of eight. The back is a guess."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Forja Viva"
+    }
+  }
 }
