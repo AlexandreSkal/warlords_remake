@@ -52,16 +52,63 @@ pixels; the dots of 25; the groove and foot of 22 (they could be two drums, one 
 
 ## The five levels, on the same plot
 
-| Level | What comes, on what is already there |
-|---|---|
-| 2 (BKD1) | A round domed tower with a row of small slits at each corner; the front ones take the place of the iron rings (23 to 26). Ramps with pale kerbs lead from windows 7, now doors, down to the front towers; short bridges at the back. A fourth small dome behind the roof |
-| 3 (BKD2) | Wings as high as the roof ring, larger domes; gate tower one storey higher with four more slits; higher corner towers; taller path posts; an iron ring with ball posts round the roof disc |
-| 4 (BKD3) | The wing domes are cut open towards the roof; the roof disc carries a large low dome; the ramps stand on solid walls |
-| 5 (BKD4) | A second storey on the roof: tapering round tower with windows, a great rusty dome and an iron pole with a ball |
+Read from `BKD1.RLE` to `BKD4.RLE`, enlarged 7 times, and their portraits (`BKD1i` to `BKD4i`), with
+the scale of level 1. Numbers go on from the table above. Everything not named stays as in the level
+below: roof ring, straw floor, main body, gate tower with the pale door, foot line.
 
-So level 1 leaves free: the four corners of the plot, the windows as doors to come, a flat roof that
-can carry a tower, and domes that lift off. `scale/guide-level-5.png` shows it fits. In the sprite the
-two back towers stand further behind than the 16 m allow: they have to come close to the wings.
+### Level 2 (BKD1): towers at the corners
+
+| # | New part | Shape, colour and material | Place and size |
+|---|---|---|---|
+| 27 | **ID** Four corner towers | Round, wider below, clay as 10, brick red foot line, pale rim, iron ball with some rust | One at each corner; 3.2 m wide below, 2.3 m above, 3.4 m high in front. The front ones **replace the iron rings and banners (23 to 26)** |
+| 28 | Slits of the corner towers | A row of small black almonds under the rim: four on the front towers, three on the outer side of the back ones | 0.8 m high |
+| 29 | **ID** Ramps | Deck of orange clay slabs with dark joints between two pale round kerbs | From windows 7, now doors, down to the towers. At the back short ones, from two doors like 7 to a small pale pointed door in each tower |
+| 30 | Back tower | The twin of gate tower 12, without a door | Behind the main body; only its dome shows over the ring |
+
+### Level 3 (BKD2): everything one storey higher
+
+| # | New part | Shape, colour and material | Place and size |
+|---|---|---|---|
+| 10b | **ID** Wings as high as the roof | They lean inwards; domes much larger (3.9 m) reach over the ring; the two slits are 2.4 m long | 7.1 m to the rim |
+| 12b | **ID** Taller gate tower | Slimmer above, smaller dome, a second row of four short slits under the rim | 8.4 m to the rim, 9.4 m in all: above the roof |
+| 30b | Taller back tower | As 30, now with its walls above the ring | 7.6 m to the rim |
+| 27b | Larger corner towers | As 27 | 3.4 m wide below, 4.25 m high in front |
+| 29b | Level bridges | The ramps are now bridges without joints, at the height of the doors | 2.35 m |
+| 32 | **ID** Iron crown | Six square posts with ball heads and a round rail, as 23, without a banner | On the roof, round the disc 2; 4.2 m across |
+| 33 | Tall path posts | Three drums high, narrow, flat red top, dark brown with a red band at the foot of each drum | Same six places; 2.3 m high |
+
+### Level 4 (BKD3): the domes open
+
+| # | New part | Shape, colour and material | Place and size |
+|---|---|---|---|
+| 35 | **ID** Open wing domes | Larger and rustier, cut by an upright plane on the side of the roof, black inside, thin iron edge | 4.6 m wide, cut at 3.1 m from the middle |
+| 36 | **ID** Walls under the bridges | Smooth clay from the bridge to the ground, brick red foot line: the front towers are now joined to the main body | Under 29b |
+| 37 | **ID** Low roof dome | The disc is raised to a drum with a pale rim under one broad low iron dome. Small dome 1, the funnel and the iron crown 32 are gone | 3.9 m wide, drum 1 m high |
+
+### Level 5 (BKD4): a second storey
+
+| # | New part | Shape, colour and material | Place and size |
+|---|---|---|---|
+| 38 | **ID** Upper tower | Round, much wider below, clay as 10; takes the place of 37 and almost fills the roof | 5.2 m wide below, 3.7 m above, rim at 10 m |
+| 39 | Slits of the upper tower | Small black almonds in groups of four, left and right, none in the middle | Under the rim, 1 m high |
+| 40 | **ID** Great dome | A full half ball, the rustiest | 3.8 m wide |
+| 41 | **ID** Iron pole | Thick dark pole with an iron ball | On 40; the ball at 14.3 m |
+
+Told apart from above: 1 iron rings with banners; 2 four corner towers with ramps; 3 large wing domes
+and the iron crown; 4 domes cut open and a low dome in the middle; 5 the tall tower with its pole.
+
+Ours, not in WBC2: the back towers stand closer (in the sprite they are 2 m outside the 16 m plot),
+so they touch the wings and are 1.2 to 1.6 m higher than the front ones to show behind them; from
+level 3 on they keep the slits of level 2. The way in which the domes open is read from few pixels.
+
+Guesses: the back of every level; the doors of the front towers (hidden); the slits of the back
+tower 30; slits 39 at the back.
+
+## The final concept and the levels (T382)
+
+`levels/levels.py` builds all five from the solid of option A; `levels/render_all.sh` renders them,
+`levels/compare_levels.sh` puts them side by side. Level 1 against VA01: finer wavy grain on the
+clay, no stretched grain on the edge of the disc, larger hammer, pale frames mottled with brown.
 
 ## How the options were made (T373)
 
