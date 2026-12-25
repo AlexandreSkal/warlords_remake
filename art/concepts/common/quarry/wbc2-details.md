@@ -39,8 +39,8 @@ At a glance it is five things: the **horseshoe hill with its cut**, the **ladder
 the **skirt of broken blocks**, the **cart with a coloured rim full of stone** and the
 **coloured sign**.
 
-Level 3 keeps all this: the hill is higher and steeper, with more ladders, one more cart
-and one more sign for each level. So level 1 stands alone and grows upwards.
+Level 3 keeps all this: the hill is higher and steeper, with one more ladder, cart and sign
+for each level ("Level 3" below). So level 1 stands alone and grows upwards.
 
 Family: the cart, its coloured rim and the barrels are those of the Gold Mine. The Gold
 Mine is a tall timber tower; this one is low, wide and all rock, almost without timber.
@@ -50,3 +50,32 @@ flag, emblem, letters, plants.
 
 Guesses: the whole back (a plain slope); the depth of the hill; whether the boulders at the
 left are rock or heaps of gravel; the spokes; that the marks on the sign mean nothing.
+
+## Level 3 (BRS2)
+
+Sources: the game picture `Brs2.rle` (160 x 129 pixels without its shadow; level 1 has 151 x 95) and the
+portrait `BRS2i.RLE`; for what is new at each step, level 2 `Brs1.rle`. The boulders, the foot of the hill,
+the first sign, the kegs in the cut and the stray blocks stand at the very same pixels at all levels, so parts
+5, 7-13 and 19-20 stay as at level 1: the quarry grows upwards and by what is put round it.
+
+| # | Part | Shape | Colour and material | Place and size | New at |
+|---|---|---|---|---|---|
+| 1 | **ID** High hill | The same foot, much higher and steeper: a blunt summit and, left of it, a lower shoulder with a notch between; the left side nearly upright | As part 1, more upright grooves | 5.0 m high; level 1 has 3.2 m | 2 a little higher, 3 much |
+| 2 | **ID** Tall cut | The bite and its pale scar reach up to the summit | As parts 2 and 3 | Nearly as high as the hill | 3 |
+| 3 | **ID** Three ladders | As part 6, longer: seven rungs in the cut, six at the left, nine at the right | Orange-brown wood | One in the cut, one on the left edge of the hill behind the rubble, one on the outer slope at the front right | right 2, left 3 |
+| 4 | **ID** Three carts | As parts 14 to 18, each full of slabs | Rims in TEAM COLOUR | A fan before the cut, tongues forwards and to the left, each turned a little more | second 2, third 3 |
+| 5 | **ID** Three signs | As parts 19 and 20 | Panels in TEAM COLOUR | The first as at level 1; one beside the right ladder, turned to the right; one on top of the large boulder, turned to the left | right 2, boulder 3 |
+| 6 | Four more kegs | As part 7, in pairs | Yellow-brown wood | Before the right ladder and at the far right end | 2 |
+| 7 | Rubble | As parts 10 to 12 | As the hill | The same places; the skirt closes round kegs and ladder | - |
+
+New against level 2: the hill is much higher, the ladder at the left, the third cart, the sign on the
+boulder. New against level 1: all of the table.
+
+At a glance: a **high steep hill** with **three ladders** and **three blue carts**. Level 1 is a low mound
+with one of each.
+
+Guesses: the back, a plain slope as at level 1; the foot of the left ladder, hidden by the rubble; how
+the post of the third sign holds in the boulder (here in a crack).
+Different from the picture: the carts stand up to 0.8 m further out, because in WBC2 the third one runs
+into the split boulder; the wheels are those of level 1, closed with boards; the second sign stands a
+little further right, so that it does not hide the kegs.

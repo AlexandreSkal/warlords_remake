@@ -49,3 +49,32 @@ violet, clear and shiny, the paint is a dull medium blue; other sides have no su
 
 Guesses: all of the back (plain stone, no rune); the exact outline of the rune; whether the
 stone and the foot are one rock or two; the third bud; the wheels of the far side.
+
+## Level 3 (BRC2)
+
+Sources: the game picture `BRC2.RLE` (142 x 172 pixels without its shadow; level 1 has 124 x 158) and the
+portrait `BRC2i.RLE`; for what is new at each step, level 2 `BRC1.RLE`. Stone, foot, rubble, the violet
+crystals, the cart before them and the barrels have the same size in pixels at all levels, so they stay as
+at level 1 (parts 1 to 5, 7, 8, 12 to 18): the mine grows by what is added round them.
+
+| # | Part | Shape | Colour and material | Place and size | New at |
+|---|---|---|---|---|---|
+| 1a | **ID** Second sign | Two pointed leaves side by side that open to the upper right, and right below them an upright bow, thick in the middle | TEAM COLOUR, flat | On the stone, close over the fish; in place of the two dots (6) | 2 |
+| 1b | **ID** Third sign | A thick slanted ring with an uneven hole, a short pointed horn on top. Like an eye | TEAM COLOUR, flat | Over the second, up to 8.6 m; now signs cover most of the front | 3 |
+| 2 | **ID** Orange crystals | One tall slender crystal, one thick and short to the left, a bundle of three to the right, three buds | Copper-orange, polished, light yellow glints | On the ground at the right side of the heap; 2.3 m high | 2 |
+| 3 | **ID** Red crystals | A hand like the violet one and larger: the middle one tallest, one low to the left, one steep to the right, buds | Dark blood red, orange glints | On the ground at the left side of the heap; 3.1 m, the tallest group | 3 |
+| 4 | **ID** Cart of orange crystals | As parts 13 to 17; broken pieces | Load copper-orange, rim TEAM COLOUR | Before the front, right of the first; tongue 30 degrees to the right | 2 |
+| 5 | **ID** Cart of red crystals | As parts 13 to 17; the pieces stand upright like splinters | Load dark red, rim TEAM COLOUR | Before the front, left of the first; tongue 27 degrees to the left | 3 |
+
+Gone: the two dots (6), from level 2; the loose rocks at the left (9), at level 3, where the red
+crystals and their cart stand.
+
+New against level 2: the third sign, the red crystals and the red cart. New against level 1: all of the
+table. At a glance: count the colours of the crystals and the carts, one, two or three.
+
+Guesses: the exact outline of the signs; the third colour is taken as red crystal, not ruby or lava; the
+back. Different from the picture: rocks and barrels at the front right stand 0.6 to 0.9 m farther out,
+to leave room for the wheels of the orange cart. No crystal glows.
+
+Orange must not be read as gold: it is copper, clear and pointed; gold is yellow, in round lumps. When a
+side is red or orange, its rims lie beside crystals of that colour: the signs on the stone still tell.
