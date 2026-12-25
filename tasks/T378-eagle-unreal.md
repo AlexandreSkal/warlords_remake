@@ -41,3 +41,8 @@ Owner request from the Hub Flow (2026-12-25): art steps `unreal` and `audit` of 
 ## Review
 
 Self-review by Claude; no independent reviewer ran.
+
+## Validation results
+
+After the merge, in the primary checkout: imported, audit of 8 units clean, `Warlords.Game` 152 of 152, two Eagles trained with E and a click in
+`L_Match`. In the worktree before it: all of `Warlords`, 321 Hub tests. Not looked at: `L_Westeros`, its death in a match, a large flock.
