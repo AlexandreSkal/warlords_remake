@@ -1,7 +1,7 @@
 ---
 id: T392
 title: Sides of the five levels and construction stages of the Citadel, Original (WBC2) style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T392-citadel-wbc2-sides
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides, the foundation and the half-built stage of the clay Citadel in the Hub and approve them or ask for changes
+waiting_on: none
 ---
 
 ## Goal
@@ -31,7 +30,7 @@ sides of each level at the scale of `views/body`. Style Original (WBC2).
 - [x] `stages/check_sides.py` passes: sides match, stages and levels stand on the same foot, all on the 16 m plot.
 - [x] One crane, stock in rows, every worker busy; the walls end in their own clay.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner accepts them; then mark `views` and `construction`.
+- [x] The owner accepts them; then mark `views` and `construction`.
 
 ## Implementer report
 
