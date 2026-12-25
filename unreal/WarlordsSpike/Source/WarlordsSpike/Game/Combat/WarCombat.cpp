@@ -143,7 +143,11 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 		Mine.bRound = Mine.bRound && Unit.Doing(EWarOrder::Patrol);
 	});
 	Match->On(EWarPhase::Combat).AddUObject(this, &UWarCombat::Step);
-	Match->OnPart().AddUObject(this, &UWarCombat::Turn);
+	Match->OnPart().AddWeakLambda(this, [this](int32 Part, float Seconds)
+	{
+		WAR_TIME(Combat);
+		Turn(Part, Seconds);
+	});
 }
 
 bool UWarCombat::DoesSupportWorldType(const EWorldType::Type Type) const
@@ -1231,7 +1235,6 @@ void UWarCombat::Step(float Seconds)
 
 void UWarCombat::Turn(int32 Part, float Seconds)
 {
-	WAR_TIME(Combat);
 	for (int32 Index = Part; Index < InStep.Num(); Index += UWarMatch::Parts)
 	{
 		UWarBody* Body = InStep[Index];
