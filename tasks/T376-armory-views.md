@@ -1,7 +1,7 @@
 ---
 id: T376
 title: Sides and stages of the Dwarf Armory
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T376-armory-views
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides and the two stages of the Armory in the Hub; accept them or comment.
+waiting_on: none
 ---
 
 ## Goal
@@ -32,7 +31,7 @@ wall material; the sides match. Style Original (WBC2). Steps `views` and `constr
       of the finished building, everything of the building inside its 6 x 6 cells (12 m).
 - [x] One crane, stock in rows, every worker busy; the walls end in their own clay.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted them; then mark `views` and `construction`.
+- [x] Owner accepted them; then mark `views` and `construction`. (2026-12-25)
 
 ## Implementer report
 
