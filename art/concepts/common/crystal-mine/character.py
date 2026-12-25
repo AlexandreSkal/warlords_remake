@@ -1,11 +1,13 @@
 """Final concept of the Crystal Mine, level 1, from option A: a detailed solid, rendered (T341).
 
     blender -b --factory-startup -t 8 -P character.py -- build <mine.blend> <checkout with unreal SourceArt> <warlords-media>
-    blender -b <mine.blend> -t 8 -P character.py -- <front|high-front|high-back|game> <out.png> <checkout> <warlords-media> [scale of the picture, 1]
+    blender -b <mine.blend> -t 8 -P character.py -- <front|high-front|high-back|game|corner|rear|side-front|side-left|side-back|side-right> <out.png> <checkout> <warlords-media> [scale of the picture, 1]
 
 The image generators were at their limit, so the mine is modelled here, on the measures of
 scale/blockout.py (metres, front -Y, right +X, ground 0) and rendered with Cycles. One seed:
-every picture shows the same rocks. draw_character.sh renders and joins all of them.
+every picture shows the same rocks. draw_character.sh renders and joins all of them. Corner,
+rear and the four sides are square, with one size and one ground line for all stages (T346); stages.py makes the
+ruin and the half restored mine out of the same <mine.blend>, render_stages.sh draws them.
 """
 import math
 import random
@@ -771,9 +773,15 @@ if SHOT == "game":
 else:
     s.cycles.samples = 128
     s.render.film_transparent = True
-    pitch, turn = {"front": (0, 0), "high-front": (38, 45), "high-back": (38, 225)}[SHOT]
+    pitch, turn = {"front": (0, 0), "high-front": (38, 45), "high-back": (38, 225),
+                   "corner": (38, 45), "rear": (38, 225), "side-front": (0, 0), "side-left": (0, 90), "side-back": (0, 180), "side-right": (0, 270)}[SHOT]  # left: the mine's own
     back.inputs[0].default_value, back.inputs[1].default_value = (1, 1, 1, 1), .60
     sun.energy, sun.angle = 3.3, math.radians(16)
     so.rotation_euler = (math.radians(40), 0, math.radians(turn - 25))
     cam.type, cam.ortho_scale = "ORTHO", 11.4
-    shot(pitch, turn, (.8, -1.5, 3.8), 40, (1024, 1152))
+    if SHOT.startswith("side"):
+        shot(pitch, turn, (*MID, 4.6), 40, (2048, 2048))
+    elif SHOT in ("corner", "rear"):  # square ones for the stages, whose pieces lie wider
+        shot(pitch, turn, (*MID, 2.6), 40, (2048, 2048))
+    else:
+        shot(pitch, turn, (.8, -1.5, 3.8), 40, (1024, 1152))
