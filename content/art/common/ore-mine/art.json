@@ -1,0 +1,10 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "common",
+  "unit": "ore-mine",
+  "name": "Ore Mine",
+  "kind": "building",
+  "unitId": "brm0",
+  "slots": {}
+}
