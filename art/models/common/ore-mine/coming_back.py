@@ -245,7 +245,8 @@ class Return(gold.Return):
             return out
         a, b = (next(w[s][0] for w in self.loose["core"] if s in w) for s in (2, 3))
         a, b = (a, self.co_[a]), (b, self.co_[b])
-        self.skin("core", [a[0]], [core(a[1], .02), a[1]], [(.468, .542)], .468, .575)
+        # It opens out of the rubble to the back of the walls, so nothing crosses the tunnel.
+        self.skin("core", [a[0]], [a[1] * (.5, .5, 1) - up(.12), a[1]], [(.500, .542)], .500, .575)
         self.skin("core", [b[0]], [core(b[1], LOW), core(b[1], CAP - .55), b[1]], [(.62, .806), (.908, .926)], .575)
 
     def vat(self):
