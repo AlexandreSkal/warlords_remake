@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Correct single parts of a drawn option with Codex: fix_option.sh <a|b> <work folder of make_option.sh> <empty folder>
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd); x=$1 from=$2 work=$3
+mkdir -p "$work"
+cp "$from/original.png" "$from/family.png" "$work/"
+cp "$from/sheet.png" "$work/first.png"; cp "$from/in-game.png" "$work/second.png"
+python3 -c 'import sys; a, b = (open(p).read() for p in sys.argv[1:]); print(a.replace("@FIX@", b.strip()))' "$here/fix-prompt.txt" "$here/option-$x-fix.txt" > "$work/prompt.txt"
+cd "$work"
+codex exec --skip-git-repo-check -s workspace-write -C "$work" -i first.png -i second.png -i original.png -i family.png - < prompt.txt > log.txt 2>&1

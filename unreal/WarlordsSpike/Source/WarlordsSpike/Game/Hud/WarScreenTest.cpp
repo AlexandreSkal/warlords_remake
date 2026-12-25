@@ -152,6 +152,18 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		Test.Asked.Reset();
 		Screen.PressKey(EKeys::Escape);
 	}
+	Citadel->Level = 5;
+	UWarBuilding* College = Test.Building(TEXT("college"), 1, 21000.f, 0.f);
+	Test.Player->Select({College});
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		bKeys ? (void)Screen.PressKey(EKeys::R) : Screen.Pick(TEXT("runelord"));
+		TestTrue(TEXT("a RuneLord"), Test.Last(TEXT("train"), TEXT("runelord")) && Test.Asked.Last().Subject == College);
+		Test.Asked.Reset();
+		Screen.PressKey(EKeys::Escape);
+	}
+	College->GetOwner()->Destroy();
 	Citadel->Level = 1;
 	Test.Player->Select({Works});
 	Screen.PressKey(EKeys::K);
