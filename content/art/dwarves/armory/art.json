@@ -144,6 +144,52 @@
         }
       ],
       "title": "Moderna: Elmo de Guerra"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:19:45.737Z",
+          "author": "claude",
+          "note": "Option A refined: layered rock wall, paler clay, pillars that flare at the foot, skirt in panels, ramp with four worn steps, rust specks on the domes, blue paint worn at the corners",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3073215,
+              "sha256": "c04be7b9ba308f6da25f7c72f62dff71c97780a7599ba1f45ced178f295a66d2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3811194,
+              "sha256": "919b1c71a20c0992065afc2443ec39b5815a940c84637187495f52289fc357e9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/character/character.py)",
+            "references": [
+              "concept/option-a v001",
+              "WBC2 Dwarf Armory sprite (BAAR), enlarged",
+              "scale guide, art/concepts/dwarves/armory/scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of wbc2-details.md and every detail of VA01 are there, at the size of the scale guide. The ramp ends 16 cm past the 12 m of cells. The back is a guess: WBC2 shows one side only. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
