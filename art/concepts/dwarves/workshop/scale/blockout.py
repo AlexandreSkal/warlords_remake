@@ -10,7 +10,7 @@ door 45 degrees to the right of the camera, window 45 to the left, one chimney s
 behind the door, the other on the right. Inside the 5 x 4 cells (10 x 8 m) of the balance.
 Dwarves are 1.40 m. Writes guide-game.png, guide-game-back.png and, on white,
 view-front.png, view-high-front.png and view-high-back.png, joined side by side:
-    magick view-front.png view-high-front.png view-high-back.png -background white -alpha remove +append guide-sheet.png
+    magick view-front.png view-high-front.png view-high-back.png -background white -alpha remove +append +repage guide-sheet.png
 """
 import math
 import sys

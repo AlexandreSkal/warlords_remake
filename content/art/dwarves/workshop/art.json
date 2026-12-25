@@ -7,5 +7,144 @@
   "kind": "building",
   "unitId": "bpws",
   "style": "wbc2",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T22:51:23.350Z",
+          "author": "claude",
+          "note": "The WBC2 workshop itself in real materials: two riveted iron chimneys with a blue band, open dome of two iron shells, clay drum between two thick rolls, wide window with shavings, pale stone frames, two skulls, sand ramp, three racks",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1763876,
+              "sha256": "cd3d12d9d0470ecaa493fa88e8780fea7274f8efba0c608cf96388bcb7150255"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2590635,
+              "sha256": "49c144fee40306fc5cc0bd1ebc69dacfed6bb10f1da5d650e7006651bfd65164"
+            }
+          ],
+          "tool": {
+            "provider": "Codex image generation",
+            "references": [
+              "WBC2 Dwarf Workshop sprite (BPWS), enlarged",
+              "scale guide, art/concepts/dwarves/workshop/scale",
+              "armory, citadel-wbc2 and tower-dwarf character v001 in-game (materials)",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/workshop/option-prompt.txt + option-a.txt, then fix-prompt.txt + option-a-fix.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 20 parts are there, nothing added. Faults: the lower step of the foot is greyer and cleaner than in WBC2, without its chipped edge; in the game picture camera, building and dwarves are all about 20 % larger than in the guide. The back is a guess."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Duas Chaminés e Caveiras"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T22:51:23.493Z",
+          "author": "claude",
+          "note": "The same workshop as one of the family of the clay Armory: broken clay layers, blue door blocks, higher chipped blue bands, sooty mouths, iron ring knockers, workbench in the window, racks of thick bolts",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1834755,
+              "sha256": "7a44d46adad33024dd405e4f0bedad42ba1b3663f120bf99feed14e61fcf147b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2612615,
+              "sha256": "79734cf5f2464a1082e3c3e252563b223881d48088b8c6ead066aad765da25ee"
+            }
+          ],
+          "tool": {
+            "provider": "Codex image generation",
+            "references": [
+              "WBC2 Dwarf Workshop sprite (BPWS), enlarged",
+              "scale guide, art/concepts/dwarves/workshop/scale",
+              "armory, citadel-wbc2 and tower-dwarf character v001 in-game (materials)",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/workshop/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Faults: on the sheet the two steps of the foot melt into one roll, the game picture shows both; game picture about 15 % larger than the guide. The back is a guess."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Porta Azul e Virotes"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T22:51:23.636Z",
+          "author": "claude",
+          "note": "The workshop designed today: dome shells on an iron rail, chimneys in lengths with bent cowls and flues, open shop window with counter and propped shutter, blue inner door frame, ramp with oak cleats",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1896899,
+              "sha256": "b2c512f49a0a2b867a21d9ee161743210718f2f9c362d44c62a6bc64a35d9045"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2765246,
+              "sha256": "ce7ac9fd0cc7ef34d8ad36d93b704582df27a6340fcc6abb7c0fc713f3331b88"
+            }
+          ],
+          "tool": {
+            "provider": "Codex image generation",
+            "references": [
+              "WBC2 Dwarf Workshop sprite (BPWS), enlarged",
+              "scale guide, art/concepts/dwarves/workshop/scale",
+              "armory, citadel-wbc2 and tower-dwarf character v001 in-game (materials)",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/workshop/option-prompt.txt + option-c.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Faults: the crossbows of the rack along the ramp hardly read; in the game picture the building is about 15 % larger against the dwarves than in the guide; the pale frames are smooth, with few joints. The back is a guess."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Cúpula que Abre e Balcão"
+    }
+  }
 }

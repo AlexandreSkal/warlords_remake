@@ -50,3 +50,9 @@ Guesses: the back (plain wall, both chimneys, no door, window or rack); the slit
 on the far side too; 8 is read from a black patch on top and a round bite in the front shell; 16 is
 read as skulls, like those of the Armory; the shafts of 20 may be spears, arrows or bolts: the heads are 2
 pixels wide; 13 is read with the help of the construction stages.
+
+## How the options were made (T416)
+
+`make_option.sh` draws an option with Codex from `option-prompt.txt` + `option-<a|b|c>.txt`;
+`fix_option.sh` corrected single parts of A and B (`fix-prompt.txt` + `option-<a|b>-fix.txt`). Use a work
+folder on the disk: `/tmp` is small and shared by every session.
