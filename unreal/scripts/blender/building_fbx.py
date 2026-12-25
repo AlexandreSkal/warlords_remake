@@ -1,5 +1,5 @@
 """What every building needs on its way to Unreal: meshes with the hours of the work, simple shapes, FBX files.
-Used by export_fortress.py (the Citadel) and export_tower.py. Runs in Blender.
+Used by export_fortress.py (the Citadel), export_tower.py and export_armory.py. Runs in Blender.
 
 Triangles are arrays [n][3][8]: place in metres of the art, normal, place on the picture."""
 import os
@@ -65,3 +65,47 @@ def write(folder, name, objects):
                              mesh_smooth_type="FACE", use_tspace=True, colors_type="LINEAR", path_mode="STRIP", bake_anim=False)
     for o in objects:
         bpy.data.objects.remove(o)
+
+
+def finished(light, side):
+    """The approved light model: triangles, and for each corner (kind, shade). side: the kind of what takes the colour of its side."""
+    unit = bpy.context.scene.unit_settings
+    keep, unit.scale_length = unit.scale_length, 1  # else it comes in centimetres
+    bpy.ops.import_scene.gltf(filepath=light)
+    unit.scale_length = keep
+    rows, marks = [], []
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        me = o.data
+        me.calc_loop_triangles()
+        turn = np.array(o.matrix_world)
+        loops = np.array([t.loops for t in me.loop_triangles]).ravel()
+        corner = np.array([l.vertex_index for l in me.loops])[loops]
+        co = np.array([v.co for v in me.vertices])[corner] @ turn[:3, :3].T + turn[:3, 3]
+        no = np.array([n.vector for n in me.corner_normals])[loops] @ turn[:3, :3].T
+        uv = np.array([v.vector for v in me.uv_layers[0].uv])[loops]
+        tone = me.color_attributes[0]
+        tone = np.array([c.color[0] for c in tone.data])[corner if tone.domain == "POINT" else loops]
+        team = np.repeat([me.materials[t.material_index].name.startswith("team") for t in me.loop_triangles], 3)
+        rows.append(np.concatenate([co, no, uv], 1).reshape(-1, 3, 8))
+        marks.append(np.stack([team * side, tone], 1).reshape(-1, 3, 2))
+        bpy.data.objects.remove(o)
+    return np.concatenate(rows), np.concatenate(marks)
+
+
+def site(work, side):
+    """Every piece of a going_up.py at its place, from the .npz of its make_going_up.py: triangles, and the four pairs of the work."""
+    d = dict(np.load(work))
+    size = d["size"]
+    first = np.cumsum(size) - size
+    face = np.repeat(np.arange(len(size)), size - 2)
+    k = np.arange(len(face)) - np.repeat(np.cumsum(size - 2) - (size - 2), size - 2)
+    corner = np.stack([first[face], first[face] + k + 1, first[face] + k + 2], 1)
+    t = np.concatenate([d["co"], d["no"], d["uv"]], 1)[corner]
+    assert not d["kind"][corner][d["team"][face]].any()
+    hours = np.stack([d["start"], np.minimum(d["end"], 2)], 1)[face]
+    stay = np.where(d["leaves"], d["dur"], -d["dur"])[face]
+    path = d["path"][corner]
+    more = np.stack([path[..., 2], np.repeat(stay[:, None], 3, 1)], -1)
+    mark = np.stack([np.where(d["team"][face][:, None], side, d["kind"][corner]), d["tone"][corner]], -1)
+    big = np.linalg.norm(np.cross(t[:, 1, :3] - t[:, 0, :3], t[:, 2, :3] - t[:, 0, :3]), axis=1) > 1e-7
+    return t[big], [x[big] for x in (hours, path[..., :2], more, mark)]

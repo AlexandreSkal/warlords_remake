@@ -673,6 +673,10 @@ name is that of `content/balance/` without spaces, because the match looks for `
 - Coordinates of the site: UV1 start and end, UV2 and UV3 the path and how long it takes (negative: it does not leave the
   way it came), UV4 kind and shade. Kind 7 is still and takes the colour of the side.
 - `flags: false` in `building.json` leaves out the two stand-in flags of the match: the bands of the tower show its side.
+- The Dwarf Armory (T402): `export_armory.py -- <armory-light.glb> <armory-going-up.npz> <folder of armory_*.png>
+  .../SourceArt/Armory`, `import_building.py Armory`, then `BUILD="armory B A" BUILD_NAME=Armory BUILD_WIDE=46
+  scripts/play_match.sh --build <out-dir>`. `fbx.finished` and `fbx.site` read what `make_light.py` and `make_going_up.py`
+  leave, for the next clay building too. Its two weapon racks stand on cells that the footprint leaves free.
 
 ## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
 
