@@ -1,0 +1,10 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "common",
+  "unit": "quarry",
+  "name": "Quarry",
+  "kind": "building",
+  "unitId": "brs0",
+  "slots": {}
+}
