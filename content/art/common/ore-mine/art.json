@@ -145,8 +145,8 @@
       "title": "Moderna: Caldeira e Lingotes"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -198,6 +198,11 @@
       "done": "2026-12-25T04:39:36.758Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T12:03:47.005Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
