@@ -476,6 +476,208 @@
         }
       ],
       "title": "Half restored"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:47:37.394Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its colours baked: 1,329,473 triangles, source of the detail, not the game model. Not made in Tripo. In the comparison: approved sides, this model, light model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2299071,
+              "sha256": "836454233ac265491bdb081553d6295d6b565e1eb219e82fad92d8bb9b2a5e52"
+            },
+            {
+              "name": "approved-high-light-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2346885,
+              "sha256": "91ca36b765e3ba73c41094e48e6787c5cfa83f1a79d381fc6536a28a8bf587dc"
+            },
+            {
+              "name": "quarry-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 67454588,
+              "sha256": "098b56bbed7b4a5539c0bcd0a00adde2d685fa7ff15d9d06cdc02489d8d5779d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/models/common/quarry/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the four approved sides"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished quarry, high detail"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:47:37.728Z",
+          "author": "claude",
+          "note": "12,078 triangles, two materials, one 4096 px picture set. The colour of the owner (panel of the sign, rim of the cart) is a material of its own",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3430774,
+              "sha256": "130afd4d51ed01ca38e789a99aad7817a5b78eefee7a97c9e440d70478cbfff9"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2644928,
+              "sha256": "dfb40cac24cc999090d20f366727070313774edfb85728edeb2beddde1aa2c11"
+            },
+            {
+              "name": "quarry-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14667636,
+              "sha256": "11eef64f26bad9838629fc57b9f18097fa12b3fb71cb8ecc72b5c623601f87d2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished quarry for the game"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:47:38.045Z",
+          "author": "claude",
+          "note": "13,894 triangles, same picture set. The rock that did not fall is that of the finished quarry, point by point; the fallen brow is a patch of its own. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3442897,
+              "sha256": "b5abc201d9bb5ea14fefbfc1c9bc4e14379934227e00c03788479921d7a13f9e"
+            },
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2741564,
+              "sha256": "2605c29453fca5a5f01320020ce15b2ae5cef2b807bf3f10cfee177fd6067b7f"
+            },
+            {
+              "name": "quarry-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14989636,
+              "sha256": "7c3b2c7d4d169e9c133d03900ae1e1d47c14064d790984fc3acdd724509ce65b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/light@v001",
+            "views/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:47:38.381Z",
+          "author": "claude",
+          "note": "12,820 triangles, same picture set. Unchanged rock, boulders and stones stand where the finished quarry has them. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3436637,
+              "sha256": "208655fef508d28b2d7def7b930ba489ee124cc93cc4fd1af3d59d842407a22a"
+            },
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2648073,
+              "sha256": "f5f9d7a8ec6434891340b41866df4d32a0117f7be69263823016be0510d8d83a"
+            },
+            {
+              "name": "quarry-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14784292,
+              "sha256": "5d3844453901435eab79ef4c715c881d5e21b0d85fbb96757991f632d508c45f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/light@v001",
+            "views/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
     }
   },
   "steps": {

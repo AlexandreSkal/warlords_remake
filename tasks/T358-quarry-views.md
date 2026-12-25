@@ -1,7 +1,7 @@
 ---
 id: T358
 title: Sides and stages of the Quarry
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T358-quarry-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the sides and the two stages of the Quarry in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ match. Steps `views` and `construction`.
       every stage, everything inside 10.4 m.
 - [x] No builders, scaffolding, crane, emblem or people of the quarry.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `views` and `construction`.
+- [x] Owner accepted them (2026-12-25); `views` and `construction` marked.
 
 ## Implementer report
 
