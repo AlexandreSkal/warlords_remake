@@ -1,7 +1,7 @@
 ---
 id: T294
 title: Three options of the Dwarf Tower
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T294-tower-dwarf-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three options of the Dwarf Tower in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -52,3 +52,5 @@ Tower (BWTD) with the fixed roles of T233: Fiel, Nosso estilo and Moderna.
 
 Self-review by Claude, picture by picture against `wbc2-details.md`; no
 independent reviewer ran.
+
+Owner, 2026-12-25: not accepted; new versions of the three options in T339.
