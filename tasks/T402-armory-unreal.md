@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T402-armory-unreal
 depends_on: [T380, T387, T394]
 area: [art, gameplay]
-scope: [art/models/dwarves/armory/**, content/art/dwarves/armory/**, unreal/scripts/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Buildings/WarBuildingsTest.cpp, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Hud/WarScreenTest.cpp, unreal/NOTES.md, PROGRESS.md, tasks/T402-armory-unreal.md]
+scope: [art/models/dwarves/armory/**, content/art/dwarves/armory/**, unreal/scripts/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Buildings/WarBuildingsTest.cpp, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Hud/WarScreenTest.cpp, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Vision/WarSightTest.cpp, unreal/NOTES.md, PROGRESS.md, tasks/T402-armory-unreal.md]
 validation: [unit, manual]
 critics: []
 max_attempts: 2
