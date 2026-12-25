@@ -147,8 +147,8 @@
       "title": "Moderna: Elmo de Guerra"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -198,6 +198,11 @@
       "done": "2026-12-25T14:12:17.615Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T15:14:05.439Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
