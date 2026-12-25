@@ -26,9 +26,13 @@ blender -b -P ../../../dwarves/dwarf-infantry/light/verify.py -- <out dir> body 
 - The Tripo whip is twice too thick and has holes, so the light one is not made
   from it.
 - The red of the wings follows the body; the blues are pulled to the views.
-- For step 7: sizes and places are at the top of `make_set.py`, read from
-  `with-wings.png` of `concept/body` v001: wing 1.04 of the body height, span 2.0.
-  The whip is 1.0 of the body height, judged from the battle picture of VA05.
-- For step 7: the wings only touch the back; sink their roots into it. Wings and
-  whip need bones the shared skeleton does not have. Both wings can share one
-  place in the joined picture. The whip rings are evenly spaced to bend.
+- For step 7: sizes and places are at the top of `make_set.py`: wing 1.04 of the
+  body height, from `with-wings.png` of `concept/body` v001. The whip is 1.0 of
+  the body height, judged from the battle picture of VA05.
+- The owner found the wings of v001 too far apart (T306). Since v002 their roots
+  sit between the shoulder blades, 0.07 of the body height apart (was 0.25), sunk
+  into the back, and the wings lean back 12 degrees; span 1.78 (was 2.0). This
+  place wins over the picture of the concept. Deeper than `SINK` .022 the
+  shoulder comes through the wing skin.
+- For step 7: wings and whip need bones the shared skeleton does not have.
+  Both wings can share one place in the joined picture. The whip rings are evenly spaced to bend.
