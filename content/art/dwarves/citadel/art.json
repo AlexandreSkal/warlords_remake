@@ -1407,14 +1407,14 @@
     },
     "model/body": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-25T01:05:30.815Z",
           "note": "Nao ficou fiel ao concept. As paredes estao meio Lisas melhores o detalhamento lembre do war of westeros e da sua referencia",
           "from": "v002",
-          "closedBy": null
+          "closedBy": "v003"
         }
       ],
       "versions": [
@@ -1505,6 +1505,61 @@
             "views/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-25T01:20:13.966Z",
+          "author": "claude",
+          "note": "Walls built stone by stone, from the foot to the top, also inside the yard (T300). Made in Blender: a new Tripo run from views v005 (task 01a2aabc-849a-7161-ba4b-cb4fd9b13d6b) came out with the same smooth walls. Iron plates with ribs and rivets, single slates, and the banners, embers and yard of the concept. The gate is at -Y in Blender. Source of the detail, not the game model",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "concept-and-model.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2898021,
+              "sha256": "e3420b2128d0512bf0be6d1c6a2ae74bd738378e462b61667bd9e110ac6b375b"
+            },
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9708857,
+              "sha256": "b891bb38cca0008ada94d783b327a70c8390532230920cb6414eb0c386047adf"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3639511,
+              "sha256": "2e91b53df2fc01d5aaeb57bd02de9789030e4b2869d0770f7af5501764d6304f"
+            },
+            {
+              "name": "citadel-fortress-l1-stones.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 72775316,
+              "sha256": "d573303529a07e08c88780215d45643308976cf0c900951eae2ab4faf60e59b2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "high_shape.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_high.sh; pictures from Poly Haven scans (CC0)",
+            "references": [
+              "views/body v005",
+              "concept/character v005"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "1.2 million triangles; every wall has stone from foot to top; outline fits the four views by 97 to 98 %. Differences: joints a little deeper and foot of the towers a little wider than in the picture, fewer cart and stock pieces than in the concept, no crane or smoke."
+          },
+          "sources": [
+            "views/body@v005",
+            "concept/character@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
