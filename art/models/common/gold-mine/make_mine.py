@@ -1,13 +1,14 @@
 """Light Gold Mine and its two stages, baked from the solid of its approved views (T347).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <textures> <out dir> [shape|keep] [pixels]
+    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <textures> <out dir> [shape|keep|pieces] [pixels]
 
 Runs the modelling half of art/concepts/common/gold-mine/build_mine.py for the finished mine, the
 ruin and the half restored mine while ../light_solid.py makes a light twin of every piece. All
 twins share one picture set (4096 px). Writes gold-mine-{light,stage-1,stage-2}.glb: metres, front
 -Y, ground 0, two materials with the same pictures: `mine`, and `team` for the colour of the
 owner (a factor on light grey paint, so the game can change it). The vertex colour (Tone) is the
-shade of the pieces on each other. `shape` stops before the bake and prints the triangles.
+shade of the pieces on each other. `shape` stops before the bake and prints the triangles; `pieces`
+too, and writes pieces.npz: every piece with its place in each stage, for coming_back.py (T359).
 """
 import json
 import math
@@ -198,6 +199,34 @@ for key, (a, b) in span.items():
         row = [tuple(uv[i]) for i in p.loop_indices]
         rows.append(list(reversed(row)) if u.flip[n - a] else row)
     places[key] = rows
+
+
+
+def write_pieces(path):
+    """Every light piece of every stage: its own points, the matrix that puts it there, faces, places on the picture."""
+    rows = {k: [] for k in ("stage", "group", "key", "team", "stones", "matrix", "verts", "faces", "co", "sizes", "corner", "uv")}
+    for stage in (1, 2, 3):
+        for u, _ in placed[stage]:
+            rows["stage"].append(stage)
+            rows["group"].append(u.obj["group"].split(".", 1)[1])
+            rows["key"].append(".".join(map(str, u.key)))
+            rows["team"].append(u.mat == "team")
+            rows["stones"].append(light.KIND[u.mat] if u.borrow and u.mat in light.KIND else 0)
+            rows["matrix"].append([list(r) for r in u.obj.matrix_world])
+            rows["verts"].append(len(u.verts))
+            rows["faces"].append(len(u.faces))
+            rows["co"] += [tuple(v) for v in u.verts]
+            for f, row, t in zip(u.faces, u.borrow(places) if u.borrow else places[u.key], u.flip):
+                rows["sizes"].append(len(f))
+                rows["corner"] += f
+                rows["uv"] += list(reversed(row)) if t else list(row)
+    np.savez_compressed(path, **{k: np.array(v) for k, v in rows.items()})
+    print("PIECES", len(rows["stage"]), path)
+
+
+if "pieces" in args:
+    write_pieces(OUT / "pieces.npz")
+    raise SystemExit
 
 for p in me.polygons:
     p.use_smooth = True
