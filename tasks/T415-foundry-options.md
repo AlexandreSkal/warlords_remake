@@ -1,7 +1,7 @@
 ---
 id: T415
 title: Three options of the Dwarf Foundry, Original (WBC2)
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T415-foundry-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: pick one of the three options in the Hub
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
