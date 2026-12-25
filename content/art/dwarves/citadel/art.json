@@ -1197,7 +1197,7 @@
     },
     "animation/construction": {
       "approved": "v006",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1401,6 +1401,58 @@
             "animation/construction@v005"
           ],
           "code": "VA06"
+        },
+        {
+          "id": "v007",
+          "created": "2026-12-25T12:35:27.065Z",
+          "author": "claude",
+          "note": "The fortress going up, 27 s, in the game camera: empty ground, foundation, half built, finished (T350). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": "v006",
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 6558009,
+              "sha256": "e23cf71911e717432204c1077186f192f2aa89a15109470694ca795d9d2f9275"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4208244,
+              "sha256": "69942f6c842d25202bccc69052af1eb51b8f87adf5d0c2b3674d779d599dd45e"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10901921,
+              "sha256": "6878c87fe4a937127727ec4bf422abd172cdd9e58c8267e3300b03eee17326a5"
+            },
+            {
+              "name": "citadel-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19939612,
+              "sha256": "521f7b10b5801c7e210d7487e6d2cf4ce851730c538d5662929de1cffcd05994"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "At 0.30 and 0.56 it is the approved stage 1 and 2 piece by piece, and it ends on the approved light model. The light model comes from the high model VA06, not VA07. Some Smiths run through each other at the start. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v004",
+            "model/stage-1@v004",
+            "model/stage-2@v004"
+          ],
+          "code": "VA07"
         }
       ],
       "title": "Construção"
