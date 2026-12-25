@@ -6,5 +6,143 @@
   "name": "Crystal Mine",
   "kind": "building",
   "unitId": "brc0",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:34:14.676Z",
+          "author": "claude",
+          "note": "The WBC2 mine itself with real materials: brown standing stone on its point, blue rune with two dots, faceted foot, rubble ring, hand of violet-blue crystals, plank cart full of crystals",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1587957,
+              "sha256": "e895de3d5b89158762b6b99753f865911ae2a717ad397b5f273732f3774af2ac"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2869524,
+              "sha256": "aa688e8a926018dea63914f4d0ecb3c5f8c818d24b8c1b278b3076ca20177556"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/crystal-mine/option-prompt.txt + option-a.txt + recolour.py",
+            "references": [
+              "WBC2 Crystal Mine level 1 (BRC0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/crystal-mine/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 18 parts are there, at their places. Not faithful yet: the rough lower half looks like scales instead of small pits (worst in the battle), the foot is a too regular cone, the rubble is separate round boulders instead of one lumpy mass. The colour of the crystals was corrected by script. Correction ready in option-a-fix.txt, image limit reached."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Pedra da Runa"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:34:15.571Z",
+          "author": "claude",
+          "note": "The WBC2 mine in the neutral look: weathered granite with lichen, larger rune, angular rubble with earth, thick six-sided crystals, oak and iron cart and barrels of the Gold Mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1915812,
+              "sha256": "6d5791d491b841200569c6a880b3c9762356ed67bde4581d9b3b42b1e96c6f98"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2937982,
+              "sha256": "55c4f37bbf625467b30eba82e70ce99dcf9c295ee3ee1c77a66be943c3d11d96"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/crystal-mine/option-prompt.txt + option-b.txt",
+            "references": [
+              "WBC2 Crystal Mine level 1 (BRC0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/crystal-mine/scale",
+              "dwarf-infantry character v005 in-game",
+              "gold-mine concept/option-c v001 sheet (cart and barrels only)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details are there. On the sheet the rune looks like a plate on the stone instead of carved (right in the battle), some rubble blocks are square like cut stone and recall a quarry, in the back view the tongue of the cart is at the wrong end. Correction ready in option-b-fix.txt, image limit reached."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Granito e Carvalho"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:34:16.688Z",
+          "author": "claude",
+          "note": "The same mine designed today: dark slate stone held by split rock splinters, deep carved rune, a crack lined with small crystals, slabs pushed up out of the ground, the cart of the Gold Mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1865239,
+              "sha256": "8f6f5e589d600c0bf404b340f1bd6d65de62f4525e5cb47d76f36fbd689cf269"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2742823,
+              "sha256": "ce9304eb965fc592ebb85ef06083d0ec55f5730a0349c193e142fc3202b925d0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/crystal-mine/option-prompt.txt + option-c.txt",
+            "references": [
+              "WBC2 Crystal Mine level 1 (BRC0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/crystal-mine/scale",
+              "dwarf-infantry character v005 in-game",
+              "gold-mine concept/option-c v001 sheet (cart and barrels only)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details are there. The load of the cart looks like a pile of logs and hides part of the blue rim, thin orange lines run along the edges of the rocks, in the back view the tongue of the cart is at the wrong end, the dwarves in the battle carry no axe. Correction ready in option-c-fix.txt, image limit reached."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Ardósia Partida"
+    }
+  }
 }
