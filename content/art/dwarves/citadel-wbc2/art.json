@@ -999,6 +999,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:57:00.070Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 336.796 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1954045,
+              "sha256": "7967df142d16a9f08010feda45feb4566c3a35cd7fb3d1401ab6f65a6487efe8"
+            },
+            {
+              "name": "high-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1474764,
+              "sha256": "d1871cb05ded0b232a69dac761e7593c83a308bfc73117f6c249faa606188018"
+            },
+            {
+              "name": "high-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5486587,
+              "sha256": "8b11fa2304a8547c3e9bdb876c39071f93e7a9f0dbd002fc8fccdac27ba7f687"
+            },
+            {
+              "name": "citadel-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33374220,
+              "sha256": "d79bdd22da614bdadb187369309aeb7e8fbf3bf35def5d4286a62846828feffd"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.9% the same, colour within 5%, layers and cracks of the clay there"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Citadel pronta, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:57:00.448Z",
+          "author": "claude",
+          "note": "7,781 triangles, two materials (citadel, and team for the roof ring and the banners), one picture set of 4096 px shared with the stages; iron rings, banners and path posts are an object of their own",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3882964,
+              "sha256": "5f6f354346c111ede6ae2732955c49fc8fcd91bcdaa0bcff46c6be50e74df2af"
+            },
+            {
+              "name": "light-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1976211,
+              "sha256": "130a8bdea80f2cb6813cac76806be94caf4f685f18a0dbddde8d0ad083dfbc64"
+            },
+            {
+              "name": "light-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1665401,
+              "sha256": "f9998452e56ffd926d6030d4eb4fa99fb8cf3d19e84faf28e1e677b81519d0b4"
+            },
+            {
+              "name": "light-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5533705,
+              "sha256": "0c68a1edc0e50d77133516a94f958e31eb8fe85fe4fa635a17ddb0118a6471bc"
+            },
+            {
+              "name": "citadel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12821136,
+              "sha256": "0b2fd0f18048cdf6cebcb9f24f2ce3777b687c8025bac81bb2fde8a24919d50a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.7% of the approved sides and colour within 3%; the clay keeps its layers"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Citadel pronta para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:57:00.812Z",
+          "author": "claude",
+          "note": "6,841 triangles with crane and stock: walls of the light model cut at about 1.1 to 1.7 m, same surface and same picture; objects wall, props, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4588717,
+              "sha256": "a6e2eea4cab44342982a389b13854901033d3053e3a70b0d498ed4e3f85bccb7"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1695417,
+              "sha256": "03a98bbdca9c2991ccc59c9ac07035acb121544bac642c7b22f32f3e2e5427cc"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 813066,
+              "sha256": "0ce51c7ee1ccfe1fbe08b5921c59e5639ca46e96e6d581307ea1aea03737ff9c"
+            },
+            {
+              "name": "citadel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13002948,
+              "sha256": "940f0f7abd8e2f46d087630c56a76e0140f8f7c0b0079e6fd3943617146fa12f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:57:01.129Z",
+          "author": "claude",
+          "note": "12,835 triangles with scaffolding, crane and stock: walls of the light model cut at about 3.7 to 5.6 m, same surface and same picture; objects wall, props, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4577860,
+              "sha256": "605b9f93ef989005466ea6fe9aeab79aaf39d137a13de9cddcf850805469ac67"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2583274,
+              "sha256": "726573cc8e51f8ee0b1124a2ff8195ccbebceffe07914cc611bba308cf80fe3a"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1018978,
+              "sha256": "5867309948c590f6e24891ee8b561bf8b2cd69ec1fa1278d276055891dc76b3c"
+            },
+            {
+              "name": "citadel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13581028,
+              "sha256": "e3908bbec20551a490a69c6ae456d78777146559c90869a5d95b61bbd71a69c0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meio construída"
     }
   },
   "steps": {

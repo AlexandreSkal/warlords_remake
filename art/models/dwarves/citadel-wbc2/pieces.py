@@ -12,6 +12,7 @@ import functools
 import hashlib
 import importlib.util
 import math
+import os
 import pickle
 import random
 import sys
@@ -511,6 +512,14 @@ def concept(level=1, stage=3, media=""):
     return ST
 
 
+def keep(store, objects, rows):
+    """Written beside and renamed, the pickle last: the light and the high model of a level may run together."""
+    for suffix, write in ((".blend", lambda p: bpy.data.libraries.write(str(p), set(objects), fake_user=True)), (".pickle", lambda p: p.write_bytes(pickle.dumps(rows)))):
+        own = store.with_name(f"{store.name}-{os.getpid()}{suffix}")
+        write(own)
+        own.replace(store.with_suffix(suffix))
+
+
 def stored(name, *more):
     """Where a result is kept, by the scripts it comes from: old ones are never used by mistake."""
     code = b"".join(p.read_bytes() for d in ("citadel-wbc2", "armory", "tower-dwarf") for p in sorted((ROOT / "art/concepts/dwarves" / d).rglob("*.py")))
@@ -542,10 +551,9 @@ def solid(ST, m, level):
     whole = [o for o in scene.objects if o.type == "MESH"]
     for n, o in enumerate(whole):
         o["src"], o["mat"] = n, next(k for k, v in T.M.items() if v == o.data.materials[0])
-    bpy.data.libraries.write(str(store.with_suffix(".blend")), set(whole), fake_user=True)
     rows = [{"chart": p.chart, "mat": p.mat, "verts": [tuple(v) for v in p.verts], "faces": p.faces, "high": [o["src"] for o in p.high], "flat": p.flat,
              "smooth": p.smooth, "part": p.part, "first": tuple(p.first)} for p in m.out]
-    store.with_suffix(".pickle").write_bytes(pickle.dumps({"halves": m.halves, "count": m.count, "pieces": rows}))
+    keep(store, whole, {"halves": m.halves, "count": m.count, "pieces": rows})
     return whole
 
 
@@ -584,8 +592,7 @@ def load(level=1, site=True):
         o["at"], o["mat"] = n, names[o.data.materials[0]]
     rows = {stage: [{"chart": p.chart, "mat": p.mat, "verts": [tuple(v) for v in p.verts], "faces": p.faces, "high": [o["at"] for o in p.high], "flat": p.flat, "smooth": p.smooth,
                      "part": p.part, "group": p.group, "matrix": [tuple(v) for v in p.matrix_world], "scale": getattr(p, "scale", None)} for p in pieces] for stage, pieces in stages.items()}
-    bpy.data.libraries.write(str(store.with_suffix(".blend")), set(objects), fake_user=True)
-    store.with_suffix(".pickle").write_bytes(pickle.dumps(rows))
+    keep(store, objects, rows)
     return stages, M
 
 
@@ -677,7 +684,7 @@ def make(level=1, site=True):
                 m.arc(o, ring)
                 new = m.out[before:]
             elif "src" in o:
-                new, move = [], o.data.vertices[0].co - start[o["src"]]
+                new, move = [], Vector() if "trim" in o else o.data.vertices[0].co - start[o["src"]]  # cut ones stay, and may have lost their first point
                 for p in of.get(o["src"], ()):
                     q = Piece(p.chart, p.mat, [v + move for v in p.verts], p.faces, p.high, p.flat, p.smooth)
                     q.part = o["part"]

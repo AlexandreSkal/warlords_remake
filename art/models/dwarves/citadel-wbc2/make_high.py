@@ -5,8 +5,8 @@
 
 The three parts, each with its own picture set, are separate runs; `join` writes citadel-high.glb or
 citadel-level-N-high.glb: metres, front -Y, ground 0. Only the source of the detail and the model to compare with:
-make_light.py bakes from the same pieces, with all their points. The turned walls leave out rows and columns here,
-to keep the file small. After the Armory's (../armory/make_high.py).
+The turned walls leave out rows and columns here, to keep the file small; their pictures are baked from all the
+points, or the layers of the clay would be lost. After the Armory's (../armory/make_high.py).
 """
 import math
 import sys
@@ -75,15 +75,31 @@ baking.face_out = lambda me, name: None  # pieces.py has done it
 high = list(dict.fromkeys(o for p in stages[3] if p.group == "wall" for o in p.high))  # rings, banners and posts are loose props
 kind_of = lambda o: o.name.split(".")[0]  # noqa: E731
 part_of = lambda o: "walls" if kind_of(o) in WALLS else "domes" if kind_of(o) in ("dome", "rim", "ring", "edge", "floor", "disc") else "small"  # noqa: E731
+full = {}  # the walls with all their points
 for o in high:
     if WALLS.get(kind_of(o)):
+        if PART == "walls":
+            full[o] = o.copy()
+            bpy.context.scene.collection.objects.link(full[o])
         thin(o, *WALLS[kind_of(o)])
 objects = [o for o in high if part_of(o) == PART]
 print(PART, len(objects), "pieces", flush=True)
 for o in bpy.context.scene.objects:  # neighbours stay: the dirt in corners comes from them
     o.hide_render = o not in high or o in objects
-o, mats = baking.one_mesh([(x, Matrix()) for x in objects], "high-" + PART)
-for x in objects:  # joined: only its neighbours are needed from here on
+source = None
+if PART == "walls":
+    source, mats = baking.one_mesh([(full.get(x, x), Matrix()) for x in objects], "source")
+o, own = baking.one_mesh([(x, Matrix()) for x in objects], "high-" + PART)
+if source:
+    target = bpy.data.materials.new("target")
+    target.use_nodes = True
+    target.node_tree.nodes.new("ShaderNodeTexImage").name = "target"
+    o.data.materials.clear()
+    o.data.materials.append(target)
+    o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
+else:
+    mats = own
+for x in [*objects, *full.values()]:  # joined: only its neighbours are needed from here on
     bpy.data.objects.remove(x)
 for m in [m for m in bpy.data.meshes if not m.users]:
     bpy.data.meshes.remove(m)
@@ -97,11 +113,16 @@ bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.object.select_all(action="DESELECT")
 o.select_set(True)
 bpy.context.view_layer.objects.active = o
-baking.ready().margin = 6
+b = baking.ready()
+b.margin = 6
+if source:
+    source.hide_render = False
+    source.select_set(True)
+    b.use_selected_to_active, b.cage_extrusion, b.max_ray_distance = True, .05, .30
 for kind in baking.KINDS:
     im = baking.picture(f"{PART}_{kind}", kind, SIZE)
     baking.show(mats, kind)
-    for m in mats:
+    for m in [target] if source else mats:
         m.node_tree.nodes["target"].image = im
         m.node_tree.nodes.active = m.node_tree.nodes["target"]
     baking.bake(kind)

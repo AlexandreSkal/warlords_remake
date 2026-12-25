@@ -99,19 +99,26 @@ def mine(a):
 
 
 for k, height in (("stage-1", 1.0), ("stage-2", 3.6)) if LEVEL == 1 else ():
+    low = np.concatenate([p[0] for p in models[k][1]["wall"] if len(p[0])])
+    low = low[low[:, 2] < .6]  # the red line along the ground: nothing of it may lie before the gate
+    far = max(np.linalg.norm(F[F[:, 2] < .6][:, :2] - q[:2], axis=1).min() for q in low if mine(q) or q[1] < -4)
+    check(f"{k}: nothing at the ground lies apart from the finished building", far < .6, f"{far:.2f} m")
     gaps = np.array([off(a, b) for p in models[k][1]["wall"] for a, b in zip(p[0], p[1]) if .25 < a[2] < height and mine(a)])
     check(f"{k}: the wall under {height} m lies on the finished one", len(gaps) > 60 and (gaps[:, 0] < .015).mean() > .97, f"{(gaps[:, 0] < .015).mean():.3f} of {len(gaps)}, at the same place of the picture {(gaps[:, 1] < .002).mean():.3f}")
     check(f"{k}: and shows the same picture", (gaps[:, 1] < .002).mean() > .95)
 
 if LEVEL > 1:  # nothing jumps: what the level keeps has the corners it had
     below = np.unique(np.concatenate([p[0] for p in load(FILE(LEVEL - 1))[1]["wall"]]).round(4), axis=0)
-    now = {tuple(v) for v in np.unique(F.round(4), axis=0)}
-    near = lambda v: any((round(v[0] + a, 4), round(v[1] + b, 4), round(v[2] + c, 4)) in now for a in (0, 1e-4, -1e-4) for b in (0, 1e-4, -1e-4) for c in (0, 1e-4, -1e-4))  # noqa: E731
+    now = np.unique(F.round(4), axis=0)
+    near = lambda v: np.linalg.norm(now - v, axis=1).min() < .012  # 12 mm: under a pixel in the game; most are within 1 mm  # noqa: E731
     r = np.hypot(below[:, 0], below[:, 1] - 2)
     wings = np.hypot(abs(below[:, 0]) - 5.18, below[:, 1] - 2.55) < 2.95
     gate, back = (np.hypot(below[:, 0], below[:, 1] - y) < 1.45 for y in (-2.48, 6.48))
     path = r > 5.75
     parts = {"main body": (r < 5.75) & ~wings & ~gate & ~back}
+    if LEVEL == 3:  # its bridges start higher: the doorways and what stood before them are new
+        turn = np.degrees(np.arctan2(abs(below[:, 0]), 2 - below[:, 1]))
+        parts["main body"] &= ~((abs(turn - 38) < 20) | (abs(turn - 140) < 20)) | (below[:, 2] < 1) | (below[:, 2] > 2.8)
     if LEVEL != 3:  # level 3 makes wings and gate tower new
         parts |= {"wings": wings & (r > 5.0 - .28 * below[:, 2]) if LEVEL != 4 else np.zeros(len(r), bool), "gate": gate & (below[:, 1] < -2.48)}
     if LEVEL > 3:
