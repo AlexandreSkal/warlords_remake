@@ -1009,6 +1009,59 @@
             "model/light@v001"
           ],
           "code": "VB01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T20:09:20.209Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: five Crossbows of the blue side run in a group, then shoot at a red Infantry, Berserker and Lord that their own Infantry and Berserker hold. Same model as v001, 4 versions by distance (T403)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4233703,
+              "sha256": "b0d3811d3506273bbe4e59869687812c92ac769b8e2562a66c656cc8ebf8d948"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3418567,
+              "sha256": "beb16010ff930e3ae33686c9d74b8c5ccecf365f04f966b113fd7416096cd49b"
+            },
+            {
+              "name": "in-game-close.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3732558,
+              "sha256": "852ab1d8b051e0e1697b95e64219fc62a2beb5b9f2b69a502eda4b4f1767141b"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3573498,
+              "sha256": "cd1517f4d68ac515df73cbebc4c75d21e933ffa5fe5ce24af1b38773a3eaa951"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/dwarf-crossbow.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/jog@v001",
+            "animation/sprint@v001",
+            "animation/attack@v001",
+            "animation/idle-inspect@v001",
+            "animation/death@v001"
+          ],
+          "code": "VB02"
         }
       ]
     },
@@ -1090,8 +1143,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1149,8 +1202,8 @@
       ]
     },
     "animation/jog": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1208,8 +1261,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1264,8 +1317,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1327,8 +1380,8 @@
       ]
     },
     "animation/idle-inspect": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1390,8 +1443,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1576,8 +1629,8 @@
       "title": "Voice"
     },
     "animation/sprint": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

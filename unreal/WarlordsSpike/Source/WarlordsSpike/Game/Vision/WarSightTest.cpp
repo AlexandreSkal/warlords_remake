@@ -121,10 +121,15 @@ bool FWarSightMemoryTest::RunTest(const FString&)
 	const auto Standing = [&]
 	{
 		int32 Count = 0;
-		for (TActorIterator<AWarPlainBuilding> It(Test.World); It; ++It)
+		for (TActorIterator<AActor> It(Test.World); It; ++It)
 		{
+			// Of plain shapes or, as the Armory since T402, with a model; a mine is no building.
+			if (It->IsA<AWarMineSite>() || !(It->IsA<AWarPlainBuilding>() || It->IsA<ARTSBuilding>()))
+			{
+				continue;
+			}
 			bool bAny = false;
-			It->ForEachComponent<UStaticMeshComponent>(false, [&](const UStaticMeshComponent* Part) { bAny |= Part->IsVisible() && !Part->bHiddenInGame; });
+			It->ForEachComponent<UStaticMeshComponent>(false, [&](const UStaticMeshComponent* Part) { bAny |= Part->GetStaticMesh() && Part->IsVisible() && !Part->bHiddenInGame; });
 			Count += bAny;
 		}
 		return Count;

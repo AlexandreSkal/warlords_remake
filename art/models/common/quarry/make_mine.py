@@ -1,12 +1,13 @@
 """Light Quarry and its two stages, baked from the solid of its approved views (T363).
 
     blender -b --factory-startup <work>/quarry.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep|pieces] [pixels]
+    blender -b --factory-startup <work>/level-3.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> level-3 [shape|keep] [pixels]
 
 <work> holds quarry.blend, stage-1.blend and stage-2.blend of art/concepts/common/quarry (render_stages.sh).
 Every piece gets a light twin once and the stages take the same twins to where stages.py put the pieces.
 The hill of a stage is the light hill of the finished quarry wherever the rock did not change, and a patch
 of its own where the brow came down; the edge of the patch dives under the shared rock. Writes
-quarry-{light,stage-1,stage-2}.glb: metres, front -Y, ground 0, materials `mine` and `team` (panel of the
+quarry-{light,stage-1,stage-2}.glb (level 3, T405: from render_level_sides.sh, quarry-level-3-*.glb): metres, front -Y, ground 0, materials `mine` and `team` (panel of the
 sign and rim of the cart). `shape` stops before the bake and prints the triangles, `keep` uses the pictures
 of the last run, `pieces` writes pieces.npz for coming_back.py (T379) and nothing else.
 """
@@ -32,15 +33,19 @@ from light_solid import ball, outward
 
 args = sys.argv[sys.argv.index("--") + 1:]
 WORK, OUT = Path(args[0]), Path(args[1])
-SHAPE, KEEP = "shape" in args, "keep" in args
+SHAPE, KEEP, BIG = "shape" in args, "keep" in args, "level-3" in args
+assert not (BIG and "pieces" in args), "the return of level 3 is not made yet"
 SIZE = next((int(a) for a in args[2:] if a.isdigit()), 4096)
 OUT.mkdir(parents=True, exist_ok=True)
 LIMIT = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]["triangles"]
 NAMES = {3: "light", 1: "stage-1", 2: "stage-2"}
 TEAM = {3: (.021, .083, .30), 1: (.150, .146, .138), 2: (.150, .146, .138)}  # as the Crystal Mine
-HILL, PATCH = 5000, 4600  # triangles of a whole hill
+HILL, PATCH = (4200, 3500) if BIG else (5000, 4600)  # triangles of a whole hill
+# Three carts and six kegs share the limit at level 3: boulder, slab of a cart, sides of wheel and keg, rows of a keg.
+ROCKS, SLAB, ROUND, STAVES, ROWS = (500, 36, 16, 10, (0, 11, 28, 39, 40, 41)) if BIG else (560, 48, 18, 14, (0, 9, 20, 30, 39, 40, 41))
 ls.CELL = 9.0  # the hill is 7 m wide
 D = bpy.data.objects
+CARTS = [D[f"cart-{i}"] for i in (1, 2, 3)] if BIG else [D["cart"]]
 gentle = ls.shade
 
 
@@ -100,7 +105,7 @@ for o in D:
     o.hide_viewport = False
 bpy.context.view_layer.update()
 stand = {3: {o.name: o.matrix_world.copy() for o in D}}
-load = sorted((o for o in D["cart"].children if o.name.startswith("block")), key=lambda o: o.name)
+load = sorted((o for c in CARTS for o in c.children if o.name.startswith("block")), key=lambda o: o.name)
 fallen = {1: [], 2: []}  # (stone of the cart it is made of, matrix)
 aside = bpy.data.scenes.new("aside")
 for stage in (1, 2):
@@ -249,7 +254,7 @@ sample = {}
 for o in sorted((o for o in D if o.type == "MESH" and o.parent == D["mine"]), key=lambda o: o.name):
     kind, big = o.name.split(".")[0], max(o.dimensions)
     if kind == "boulder":
-        put(ls.Piece(o.name, *fewer(o, 560), [(o, ONE)]), o.name)
+        put(ls.Piece(o.name, *fewer(o, ROCKS), [(o, ONE)]), o.name)
     elif kind == "floor":
         put(ls.Piece(o.name, *fewer(o, 260), [(o, ONE)]), o.name)
     elif kind == "block" and big < .2:
@@ -263,7 +268,7 @@ for o in sorted((o for o in D if o.type == "MESH" and o.parent == D["mine"]), ke
         put(ls.Piece(o.name, *fewer(o, 100 if big > .7 else 64 if big > .5 else 36 if big > .3 else 18), [(o, ONE)]), o.name)
 for o in load:
     big = max(o.dimensions)
-    p = ls.Piece(o.name, *(lump(o) if big < .25 else fewer(o, 48)), [(o, ONE)], soft=big >= .25)
+    p = ls.Piece(o.name, *(lump(o) if big < .25 else fewer(o, SLAB)), [(o, ONE)], soft=big >= .25)
     put(p, o.name)
     for s in (1, 2):
         where[s] += [(p, m) for q, m in fallen[s] if q == o]
@@ -284,20 +289,20 @@ def cylinder(r, y0, y1, n):
 
 ramp = next(n for n in bpy.data.materials["paint"].node_tree.nodes if n.type == "VALTORGB").color_ramp
 ramp.elements[0].color, ramp.elements[1].color = (.34, .27, .20, 1), (*(ls.PAINT,) * 3, 1)
-for o in sorted([*D["cart"].children, *(o for o in D if o.name.split(".")[0] in ("ladder", "sign"))], key=lambda o: o.name):
+for o in sorted([*(o for c in CARTS for o in c.children), *(o for o in D if o.name.split(".")[0].split("-")[0] in ("ladder", "sign"))], key=lambda o: o.name):
     if o.name.startswith("wheel"):
         inside = o.matrix_world.inverted()
         high = [(c, inside @ c.matrix_world) for c in o.children]
-        put(ls.Piece(o.name, *cylinder(.33, -.0625, .0625, 18), high, soft=False), o.name)
+        put(ls.Piece(o.name, *cylinder(.33, -.0625, .0625, ROUND), high, soft=False), o.name)
         put(ls.Piece((o.name, "hub"), *cylinder(.058, -.09, .09, 6), high, soft=False), o.name)
     elif not o.name.startswith("block"):
         put(as_is(o), o.name)
 for o in (o for o in list(D) if o.name.split(".")[0] == "barrel"):
-    a = array(o).reshape(42, 140, 3)[:, 5::10]
+    a = array(o).reshape(42, 140, 3)[:, 5::140 // STAVES]
     n = a.shape[1]
-    v = [Vector(p) for k in (0, 9, 20, 30, 39, 40, 41) for p in a[k]]
-    f = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(6) for i in range(n)]
-    f += [tuple(range(n)), tuple(6 * n + i for i in range(n))]
+    v = [Vector(p) for k in ROWS for p in a[k]]
+    f = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(ROWS) - 1) for i in range(n)]
+    f += [tuple(range(n)), tuple((len(ROWS) - 1) * n + i for i in range(n))]
     put(ls.Piece(o.name, v, threes(v, turned(v, f)), [(o, ONE)], soft=False), o.name)
 
 # ---------------------------------------------------------------- one set for the three
@@ -400,7 +405,7 @@ if not SHAPE:
     both = [ls.material("mine", OUT), ls.material("team", OUT)]
     report = {}
     for s in (3, 1, 2):
-        path = OUT / f"quarry-{NAMES[s]}.glb"
+        path = OUT / f"quarry-{'level-3-' * BIG}{NAMES[s]}.glb"
         report[NAMES[s]] = ls.export(path, placed[s], turns[s], kept[s], trees[s], places, both, TEAM[s])
         print("STATS", NAMES[s], report[NAMES[s]], path.stat().st_size >> 20, "MB", flush=True)
     (OUT / "stats.json").write_text(json.dumps(report, indent=1))

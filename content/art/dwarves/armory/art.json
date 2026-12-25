@@ -719,8 +719,8 @@
       "title": "Meia construção"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -784,6 +784,63 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:57:59.862Z",
+          "author": "claude",
+          "note": "In the Unreal game (T402): the Armory in a real match, in the game camera, beside Dwarf units and the Tower. Three versions by distance (10,480 / 5,239 / 1,886 triangles, one material); the door frame takes the colour of the side, the red one is in the last picture of the stages; the construction follows the progress of the building.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3633342,
+              "sha256": "358d748c42f9fce3affbcf83484cace3b3cf057a027620909b63d32a24830009"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3006524,
+              "sha256": "7e1d4f10e31fb7903f2b0b940fbd4322442c29f342fafec2119ef7edec702a72"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4998296,
+              "sha256": "f9539f72dfb487a43927783f8adeef940134d8c09c2aefa707def1c34821d1fa"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1645711,
+              "sha256": "e6508502a9456837a11544e04b03e190df76b87e1372dc7dfbe05b46d05bbfd6"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, built in a match by keys and a true click, 153 tests ok in the primary checkout. Units walk through the two weapon racks."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -814,6 +871,11 @@
     },
     "light": {
       "done": "2026-12-25T17:58:29.322Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-25T19:36:30.180Z",
       "by": "owner",
       "concept": "v001"
     }

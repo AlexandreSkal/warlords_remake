@@ -796,6 +796,362 @@
         }
       ],
       "title": "Beast head"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:10:07.771Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/body was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1081892,
+              "sha256": "d767bd0a4eec55e35475a10c7dc357bbb9e3a237c958b9aa387f8802a86911d9"
+            },
+            {
+              "name": "body-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 39261616,
+              "sha256": "eaec70d748167b9cd3158563582dc376d44d84b8c8e3de2b0945586a40056311"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asba/build_parts.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/log": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:10:08.423Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/log was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "log-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 728444,
+              "sha256": "b4d44955974c64e8cc218f97ff0755da817bfff67ab7ed6197af12e86e0ed3ac"
+            },
+            {
+              "name": "log-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 112711796,
+              "sha256": "8bbd904997b76668f0941e3823e5cad1e15616b56e51334efdd9bba6ac20f49c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asba/build_parts.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/log@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/sling": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:10:09.692Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/sling was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sling-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1015070,
+              "sha256": "ef763d2f8403bd1291bd15a66abaf0fbbac020278e831fdec6a30dd00ca3a77f"
+            },
+            {
+              "name": "sling-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15431168,
+              "sha256": "298c5788680564be1790b0fa5c43952237dfe3a0088a3735af19c06855710e2d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asba/build_parts.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/sling@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wheel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:10:10.277Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/wheel was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wheel-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2026684,
+              "sha256": "96fd52746fde889262b68a3706252ee19e733b27e0f7ab0423d3f58b643bdca4"
+            },
+            {
+              "name": "wheel-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16897228,
+              "sha256": "a2df95fd83655fb2440c1701fc985a3aae429e71c0e987dc3c37bf8e0002d05a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asba/build_parts.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/head": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:10:10.840Z",
+          "author": "claude",
+          "note": "High detail head modelled in Blender on the four approved drawings. Tripo made one too, but its server refused the download (403)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "head-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2142006,
+              "sha256": "533e501c0f4a5f2cee88220ed41483512f3982adc82ead299fc968d884b05512"
+            },
+            {
+              "name": "drawings-above-model-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8908736,
+              "sha256": "237b9dbeb6ae7a82d652d29512d17834f52b6a61098d6854d2819e076411382e"
+            },
+            {
+              "name": "head-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19862548,
+              "sha256": "d3342587aacee48ee28d7ca2653bd78217a70bdf74afb44bdb3184b987edf2a2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/light/make_head.py, voxel 0.0035; pictures 2048 px. The Tripo v3.5-20261108 multiview model was never downloaded or seen",
+            "task": "01a2aeb7-dff3-75a3-91bb-6b92b62359aa"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, horns, brow, eyes and collar follow the drawings. The beard is plainer from behind, and the skin behind the great horns is smoother"
+          },
+          "sources": [
+            "views/head@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:10:11.790Z",
+          "author": "claude",
+          "note": "Light Battering Ram, 5,983 triangles with six wheels and two slings (T404); parts still apart, each in its place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4339237,
+              "sha256": "0092a84ba3de5ff074307b5a522e1da7e6ca2fb4c254179d80f923d4c83f9dbd"
+            },
+            {
+              "name": "high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5124179,
+              "sha256": "3d34a64231bbc930668c6f7cedb5c5bd78a61a34e3614d1003e2ccba0c30ba1b"
+            },
+            {
+              "name": "head-high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5256989,
+              "sha256": "254927aca8c9cba33e0c2789332be0adb26048eef86319c8df1728c1f35cd7ce"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438792,
+              "sha256": "f944a9e091cdc163c34a0058da2affc3f12c82e9e045d5751511288dbf11cac2"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 52842944,
+              "sha256": "e10b42da4744609106ea1f24c1e3081dd3c18a1b33fbde295f0542c902496153"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9901248,
+              "sha256": "e7d5a989439da10fb81c05d6fbec66784c693d4cdcfdb487c074289fe9eccb1c"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9541055,
+              "sha256": "b1e944a03342f712e65c096f0cc66ae3b416413ccfa02371fd787ce9091ab20a"
+            },
+            {
+              "name": "head-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13781852,
+              "sha256": "24f5913bfb4b7e99c675ab62fa10ca240adee77e3f81b399629d9ea8d6b341d7"
+            },
+            {
+              "name": "head-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 13302653,
+              "sha256": "3a241246e3c466cdd01f3b9617e62e84445c89bda993eef82fe94e7f1f1d7ad8"
+            },
+            {
+              "name": "log-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13075876,
+              "sha256": "631e25e4fe31301ebf43c68ad01087865a35780b4cc89c0bca26eae9664d523a"
+            },
+            {
+              "name": "log-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12479185,
+              "sha256": "f32b46c93a00e67df1f4b49bce87593269b56e18ff744f63dcdb4e1de548cc64"
+            },
+            {
+              "name": "sling-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3810672,
+              "sha256": "1596b668620c7da0030541c18c8d67d5cf0389e341eb6d17b1b03cfd8c30a9ad"
+            },
+            {
+              "name": "sling-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3741431,
+              "sha256": "3588c2615f3a7b1409843d64d47668a12f8526f75bc4d6614eaa70290b8ad064"
+            },
+            {
+              "name": "wheel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12270996,
+              "sha256": "7e8ea4dd7c22badf2f29947c3b33ed8bf1ac20af8f9c708baab139b07849dd3d"
+            },
+            {
+              "name": "wheel-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11815996,
+              "sha256": "a626f2a8f815db220f5f346bd5e7e9c5f28a3766e7ed84f7b936133ccf2fde2e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/light: make_light.py, make_light_head.py, make_set.py; pictures 2048 px, sling 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit; verify.py passes; same look as the high models at game size. Not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/head@v001",
+            "model/log@v001",
+            "model/sling@v001",
+            "model/wheel@v001",
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

@@ -32,7 +32,7 @@ def flat(names, to, turn, rest=0.0, slope=0):
 
 
 def middle(names):
-    points = [o.matrix_world @ v.co for o in G["pieces"](*names) for v in o.data.vertices]
+    points = [o.matrix_world @ v.co for o in G["pieces"](*names) if not o.name.startswith("LIGHT.") for v in o.data.vertices]  # not the light twins of make_mine.py
     return tuple((min(p[i] for p in points) + max(p[i] for p in points)) / 2 for i in range(3))
 
 

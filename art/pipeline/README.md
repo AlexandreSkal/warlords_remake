@@ -247,6 +247,7 @@ A building made with `art/concepts/common/solid.py` gets its light model and sta
 One painted on its points, like the mines of `character.py`, uses `art/models/common/light_set.py` (T357, `crystal-mine/`).
 A living shape on a machine, like the beast head of the Battering Ram, is drawn from its sides
 and put on the rendered machine to see that it fits (T337, `art/concepts/dwarves/asba/`).
+Without Tripo, such a shape can be modelled on its drawings: the side view as relief, the front view for the widths (T404, `art/models/dwarves/asba/light/make_head.py`).
 A bird is edge-on in the four sides: send body and wing apart, the wing with its upper side as the front (T345, `art/models/dwarves/aaeg/light/`).
 
 ### Image rules (all inputs)
