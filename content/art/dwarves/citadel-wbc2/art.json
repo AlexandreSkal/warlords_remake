@@ -243,6 +243,55 @@
         }
       ],
       "title": "Nível 2: Quatro Torres"
+    },
+    "concept/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:56:13.371Z",
+          "author": "claude",
+          "note": "Raised on level 2: wings as high as the roof with much larger domes, gate tower one storey higher with four more slits, larger corner towers with level bridges, iron crown on the roof round the disc, path posts three drums high",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3995071,
+              "sha256": "09d9151c7b886d07554f2685f0b3884b8f85bc408522276c9d0162e0a4736ad1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3777524,
+              "sha256": "aa5b16b411a255127d49b7f0580183862f2c8a8b2463c74e58f98f6f86ee01b3"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 3",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD2, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD2 in wbc2-details.md is there. From the game camera the wings hide most of the back towers, which stand further back in the sprite, outside the 16 m plot. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: Alas Altas"
     }
   },
   "steps": {
