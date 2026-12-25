@@ -22,6 +22,12 @@ namespace WarLinks
 	int32 PlacesFor(const UWarUnit& Unit, const UWarMine& Mine);
 	int32 PlacesOfMine(const UWorld& World);
 
+	/** The building this race trades in without a research; None when there is none. */
+	FName PostOf(FName Race);
+	bool Trades(const UWarBuilding& Building);
+	/** Percent of what is given. */
+	int32 TradeRate(const UWorld& World, int32 Side);
+
 	// Buildings
 	FVector Snap(const UWorld& World, FName Type, const FVector& At);
 	/** Empty when the side may put it there and can pay for it. */

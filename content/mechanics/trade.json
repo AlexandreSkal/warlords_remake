@@ -8,7 +8,10 @@
   "summary": "A finished trading building changes any amount of one resource into another at once, at a loss. Nothing beyond the stock limit is taken: only so much is given as what comes out has room for.",
   "parameters": [
     {"id": "rate", "type": "number", "default": 50, "description": "Percent of the given amount that comes out."},
-    {"id": "rate-with-ability", "type": "number", "default": 66, "description": "The same while the side has a living hero with the Trading ability."}
+    {"id": "rate-with-ability", "type": "number", "default": 66, "description": "The same while the side has a living hero with the Trading ability."},
+    {"id": "computer-keep", "type": "number", "default": 300, "description": "A computer trades only what it has above this of a resource, and above what it saves for."},
+    {"id": "computer-least", "type": "number", "default": 100, "description": "A computer gives at least this much in one trade."},
+    {"id": "computer-post-worth", "type": "number", "default": 300, "description": "A computer builds a Trading Post out of its turn when it lacks something and what it could trade at once would bring this much."}
   ],
   "tables": [
     {
@@ -26,5 +29,5 @@
       "rows": [[50], [100], [200], [300], [400], [500]]
     }
   ],
-  "notes": "WBC2 program: rates 0x4ca150, who may trade 0x4c98f0, the amounts of the window 0x565f40, what it does when the stock is short or the other is nearly full 0x566d20 (it gives less). Each race trades without the research in its own building; another race that holds the building needs it. Where the research does nothing for a side it is not offered. Ours: what comes out is a whole number, and what would only be rounded away is not taken. Hero abilities do not exist yet: UWarTrade::HasAbility is the place to tell of them. Trading by the computer: mechanics/computer-player."
+  "notes": "WBC2 program: rates 0x4ca150, who may trade 0x4c98f0, the amounts of the window 0x565f40, what it does when the stock is short or the other is nearly full 0x566d20 (it gives less). Each race trades without the research in its own building; another race that holds the building needs it. Where the research does nothing for a side it is not offered. Ours: what comes out is a whole number, and what would only be rounded away is not taken. Hero abilities do not exist yet: UWarTrade::HasAbility is the place to tell of them. The three numbers of the computer are our first guesses; its build order has a Trading Post in any case."
 }
