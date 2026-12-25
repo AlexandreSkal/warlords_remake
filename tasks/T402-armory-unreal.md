@@ -54,7 +54,7 @@ Seen, not changed:
 - The colour of the side is only on the door frame: from behind it does not show. `flags` in `export_armory.py` would add
   the stand-in flags.
 - `WhyNotPlace` lets any own builder stand on the plot, but only the one who builds goes inside: the hero stayed in the work.
-- While it is built the crane reaches about 17 m from the middle, over what stands near.
+- While it is built the stock lies up to 17 m from the middle and the crane reaches 14 m, over what stands near.
 
 Not measured: frame time with many of them. Not tried on `L_Westeros`.
 
