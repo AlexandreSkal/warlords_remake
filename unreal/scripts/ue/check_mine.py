@@ -1,0 +1,190 @@
+"""In a window-less -game run of a match (T381): a mine of level 1 beside the first start, in the game camera.
+  LOOK_CHECK=check_mine.py LOOK_MAP="/Game/Warlords/Maps/L_Match?Computers=3?Hero=none?Fog=none" LOOK_PART=... scripts/capture_look.sh <out-dir> "" <frames>
+  LOOK_PART=looks   nobody's, blue, red, dry, the level 3 one of the map, from near and as a match is played
+  LOOK_PART=stages  one picture for each number of BUILD_AT (progress), from the ruin on
+  LOOK_PART=film    LOOK_FILM frames, 15 a second: held, razed, and its return FASTER times as fast
+  LOOK_PART=walk    Dwarves are sent through it and must go round
+Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told."""
+import math
+import os
+
+import unreal
+
+OUT, PART = os.environ["LOOK_OUT"], os.environ.get("LOOK_PART", "looks").split()
+KIND = os.environ.get("MINE_KIND", "metal")
+FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
+FASTER = 4
+AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").split()]
+RIGHT, UP = (float(x) for x in os.environ.get("MINE_AT", "-52 -30").split())
+NEAR, FAR = 2500, 4600  # cm across the view
+s = {"n": 0}
+
+
+def spot(right, up):
+    a = math.radians(135)
+    return unreal.Vector(100 * (up * math.cos(a) - right * math.sin(a)), 100 * (up * math.sin(a) + right * math.cos(a)), 0)
+
+
+def flat(a, b):
+    return math.hypot(a.x - b.x, a.y - b.y) / 100
+
+
+def in_play(kind):
+    return [c for c in unreal.ObjectIterator(kind) if c.get_world() and not c.get_name().startswith("Default__")]
+
+
+def player():
+    return next(p for p in in_play(unreal.PlayerController) if p.get_controlled_pawn())
+
+
+def command(text):
+    unreal.SystemLibrary.execute_console_command(player(), text)
+
+
+def here(text):
+    at = spot(RIGHT, UP)
+    command(f"warlords.MineSet {at.x:.0f} {at.y:.0f} {text}")
+
+
+def look(right, up, width):
+    command("War.Hud move 960 500")  # a pointer at the edge scrolls the view
+    pawn = player().get_controlled_pawn()
+    to = spot(right, up)
+    to.z = pawn.get_actor_location().z
+    pawn.set_actor_location(to, False, False)
+    pawn.get_component_by_class(unreal.CameraComponent).set_ortho_width(width)
+
+
+def picture(name, size="1920x1080"):
+    command(f'HighResShot {size} filename="{OUT}/{name}.png"')
+
+
+def bring(kind, right, up, side=1, goal=None):
+    at = spot(RIGHT + right, UP + up)
+    yaw = math.degrees(math.atan2(-at.y + spot(RIGHT, UP).y, -at.x + spot(RIGHT, UP).x)) + 150  # half turned away from the mine
+    command(f"warlords.Guest {kind} {side} {at.x:.0f} {at.y:.0f} {yaw:.0f}" + (f" {goal.x:.0f} {goal.y:.0f}" if goal else ""))
+
+
+def start():
+    at = spot(RIGHT, UP)
+    for one in in_play(unreal.WarBuilding):  # the towers of a start stand somewhere else in each match
+        if flat(one.get_owner().get_actor_location(), at) < 13:
+            one.get_owner().destroy_actor()
+    command(f"warlords.Mine {KIND} 1 0 {at.x:.0f} {at.y:.0f}")
+    s["mine"] = min(in_play(unreal.WarMineSite), key=lambda m: flat(m.get_actor_location(), at))
+    if flat(s["mine"].get_actor_location(), at) > 1 or s["mine"].get_actor_location().z > 300:
+        raise RuntimeError(f"no mine on the ground there: {s['mine'].get_actor_location()}")
+    command("r.ScreenPercentage 100")
+    look(RIGHT, UP + 1, NEAR)
+    s["first"] = 60 if PART[0] == "walk" else 220  # grass takes its time to grow
+
+
+def company():
+    for kind, right, up in (("dwarf-infantry", -6.5, -4), ("dwarf-infantry", -5, -5.2), ("dwarf-crossbow", 5.5, -5), ("dwarven-smith", 7.2, -2.5),
+                            ("runelord", 0, -8), ("dwarf-lord", -8, 0.5), ("dwarf-runner", 3, -7.6)):
+        bring(kind, right, up)
+
+
+def looks(n):
+    steps = [("nobody", "0", 0, 1, NEAR), ("blue", "1", 0, 1, NEAR), ("match", "1", 6, 6, FAR), ("red", "2", 0, 0, NEAR), ("level-3", "1", -88 - RIGHT, -27 - UP, NEAR * 1.4)]
+    i, k = divmod(n, 80)
+    if i == len(steps):
+        return True
+    name, side, right, up, width = steps[i]
+    if k == 0:
+        here(side)
+        look(RIGHT + right, UP + up, width)
+    elif k == 50:
+        picture(name)
+        if name == "match":
+            command(f"War.Hud shot {OUT}/match-screen.png")
+    return False
+
+
+def back_at(p):
+    ruin = s["mine"].get_editor_property("ruin")
+    left = s["mine"].get_editor_property("build_seconds") * (1 - p)
+    here(f"raze {max(left, .001):.3f}" if ruin < p + 1e-6 else "raze")
+
+
+def stages(n):
+    i, k = divmod(n, 60)
+    if i == len(AT):
+        return True
+    if k in (0, 40):
+        back_at(AT[i])
+    if k == 41:
+        picture(f"stage-{round(AT[i] * 100):03d}")
+        got = s["mine"].get_editor_property("progress")
+        print(f"LOOK {'ok  ' if abs(got - AT[i]) < .01 else 'FAIL'} progress {got:.3f}, asked for {AT[i]:.2f}")
+    return False
+
+
+def film(n):
+    """30 steps a second; the return is shown faster, the rest as it is."""
+    if n == 0:
+        here("1")
+        s["shot"], s["next"] = 0, 60  # the ring of the colour change is over
+    if n == 60 + 45:
+        here("raze 62")
+    if n == s["next"]:
+        picture(f"film_{s['shot']:04d}", "1280x720")
+        s["shot"] += 1
+        back = n > 60 + 45 + 60 and s["mine"].get_editor_property("progress") < 1
+        s["next"] += 2 * FASTER if back else 2
+        if s["shot"] == FILM:
+            done = s["mine"].get_editor_property("progress")
+            print(f"LOOK {'ok  ' if done >= 1 else 'FAIL'} it stands again: {done:.2f}")
+            return True
+    return False
+
+
+def walk(n):
+    at = s["mine"].get_actor_location()
+    if n == 0:
+        s["units"] = []
+        for kind, a, b in (("dwarf-infantry", (-9, 0), (9, 0)), ("dwarf-runner", (0, -9), (0, 9)), ("dwarven-smith", (8, 5), (-8, -5))):
+            old = set(in_play(unreal.Character))
+            goal = spot(RIGHT + b[0], UP + b[1])
+            bring(kind, *a, goal=goal)
+            unit = next(iter(set(in_play(unreal.Character)) - old))
+            s["units"].append([kind, unit, goal, 1e9, 1e9])
+        return False
+    tub = at + unreal.Vector(-455, -209, 0)
+    for one in s["units"]:
+        one[3] = min(one[3], flat(one[1].get_actor_location(), at))
+        one[4] = min(one[4], flat(one[1].get_actor_location(), tub))
+    if n < 900:
+        return False
+    for kind, unit, goal, near, near_tub in s["units"]:
+        left = flat(unit.get_actor_location(), goal)
+        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and near_tub > 1 else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_tub:.1f} from the tub")
+    return True
+
+
+def tick(_):
+    s["n"] += 1
+    try:
+        if s["n"] == 200:
+            start()
+            s["since"] = s["n"] + s["first"]
+            if PART[0] != "walk":
+                company()
+        if "since" not in s or s["n"] < s["since"] or not {"looks": looks, "stages": stages, "film": film, "walk": walk}[PART[0]](s["n"] - s["since"]):
+            return
+        if PART.pop(0) == "walk":
+            for _, unit, _, _, _ in s["units"]:
+                unit.destroy_actor()
+            company()
+        if PART:
+            s["since"] = s["n"] + 90
+            look(RIGHT, UP + 1, NEAR)
+            return
+        print("LOOK DONE")
+    except Exception as err:
+        print("LOOK FAILED", repr(err))
+    unreal.unregister_slate_post_tick_callback(handle)
+    unreal.SystemLibrary.execute_console_command(None, "quit")
+
+
+handle = unreal.register_slate_post_tick_callback(tick)

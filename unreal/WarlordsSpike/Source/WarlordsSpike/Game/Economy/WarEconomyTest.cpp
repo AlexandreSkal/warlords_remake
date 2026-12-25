@@ -4,6 +4,7 @@
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
 #include "Components/BoxComponent.h"
+#include "HAL/IConsoleManager.h"
 #include "Engine/CollisionProfile.h"
 #include "NavMesh/NavMeshBoundsVolume.h"
 #include "NavigationPath.h"
@@ -382,6 +383,45 @@ bool FWarMineLookTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarMineModelTest, "Economy.Model")
+bool FWarMineModelTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarMine* Mine = Test.Mine(EWarResource::Metal, 1, War::Neutral);
+	const AWarMineSite* Site = CastChecked<AWarMineSite>(Mine->GetOwner());
+	if (!TestNotNull(TEXT("the Ore Mine has its model"), Site->Finished.Get()))
+	{
+		return false;
+	}
+	const UStaticMeshComponent* Body = Site->FindComponentByClass<UStaticMeshComponent>();
+	const auto Data = [&](int32 Slot) { const TArray<float>& All = Body->GetCustomPrimitiveData().Data; return All.IsValidIndex(Slot) ? All[Slot] : -1.f; };
+	constexpr int32 Fire = 4;
+	TestTrue(TEXT("in place of the plain shapes"), Body->GetStaticMesh() == Site->Finished && !Site->Mound->IsVisible() && !Site->Lumps[0]->IsVisible());
+	TestTrue(TEXT("grey when it is nobody's"), FMath::IsNearlyEqual(Site->GetBanners().R, Site->GetBanners().B, 0.05f));
+	TestTrue(TEXT("its metal glows"), Data(Fire) == 1.f);
+	Mine->SetSide(2);
+	TestTrue(TEXT("the colour of the side that takes it"), Site->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	TestEqual(TEXT("it finds the mouse and blocks the way"), Body->GetCollisionResponseToChannel(ECC_Pawn), ECR_Block);
+
+	Mine->Hurt(1000.f, nullptr);
+	TestTrue(TEXT("razed it is the ruin at once"), Body->GetStaticMesh() == Site->Site && FMath::IsNearlyEqual(Site->Progress, Site->Ruin) && Site->Ruin > 0.f);
+	TestTrue(TEXT("of nobody"), !Site->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	const float Return = Site->BuildSeconds * (1.f - Site->Ruin);
+	Test.Run(Mine->Ruined - Return - 1.f);
+	TestTrue(TEXT("and lies there"), FMath::IsNearlyEqual(Site->Progress, Site->Ruin));
+	Test.Run(1.f + Return * 0.5f);
+	TestEqual(TEXT("then it comes back by itself"), Site->Progress, (1.f + Site->Ruin) * 0.5f, 0.01f);
+	Test.Run(Return * 0.5f + 0.2f);
+	TestTrue(TEXT("and is whole when it can be taken again"), Mine->IsAlive() && Site->Progress == 1.f && Body->GetStaticMesh() == Site->Finished);
+	Mine->Stock = 0;
+	Mine->Show();
+	TestTrue(TEXT("a dry one is cold"), Data(Fire) == 0.f);
+
+	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 4000.f)->GetOwner());
+	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), double(Large->GetActorScale3D().X), 1.2, 0.001);
+	return true;
+}
+
 WAR_TEST(FWarMineWayTest, "Economy.Way")
 bool FWarMineWayTest::RunTest(const FString&)
 {
@@ -413,5 +453,79 @@ bool FWarMineWayTest::RunTest(const FString&)
 	TestTrue(TEXT("a builder still finds the door"), Test.Until([&] { return CastChecked<UWarMine>(Test.Match->Bodies()[0])->Workers == 2; }, 20.f) > 0.f);
 	return true;
 }
+
+/** To look at a mine in a match (T381): one more of it, on the ground there. */
+static FAutoConsoleCommandWithWorldAndArgs MineCommand(TEXT("warlords.Mine"), TEXT("Puts a mine on the map: <gold|metal|crystal|stone> <level> <side, 0 for nobody> <x> <y>, in cm"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UWarEconomy* Economy = World->GetSubsystem<UWarEconomy>();
+	for (int32 Kind = 0; Economy && Args.Num() > 4 && Kind < War::Resources; ++Kind)
+	{
+		if (Args[0] == War::Name(EWarResource(Kind)))
+		{
+			const FVector At(FCString::Atof(*Args[3]), FCString::Atof(*Args[4]), 0.f);
+			FHitResult Ground;
+			World->LineTraceSingleByChannel(Ground, At + FVector(0.f, 0.f, 5000.f), At - FVector(0.f, 0.f, 5000.f), ECC_WorldStatic);
+			const int32 Side = FCString::Atoi(*Args[2]);
+			UWarMine* Made = Economy->SpawnMine(EWarResource(Kind), FCString::Atoi(*Args[1]), Ground.bBlockingHit ? Ground.Location : At);
+			Made->SetSide(Side > 0 ? Side : War::Neutral);
+			Made->Show();
+		}
+	}
+}));
+
+static FAutoConsoleCommandWithWorldAndArgs GuestCommand(TEXT("warlords.Guest"), TEXT("One more unit on the map: <type> <side> <x> <y> <yaw> [x y it walks to], in cm and degrees"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
+	if (Match && Args.Num() > 4)
+	{
+		const FVector At(FCString::Atof(*Args[2]), FCString::Atof(*Args[3]), 0.f);
+		FHitResult Ground;
+		World->LineTraceSingleByChannel(Ground, At + FVector(0.f, 0.f, 5000.f), At - FVector(0.f, 0.f, 5000.f), ECC_WorldStatic);
+		UWarUnit* Guest = Match->SpawnUnit(*Args[0], FCString::Atoi(*Args[1]), Ground.bBlockingHit ? Ground.Location : At, FCString::Atof(*Args[4]));
+		if (Guest && Args.Num() > 6)
+		{
+			FWarOrder Move;
+			Move.Place = FVector(FCString::Atof(*Args[5]), FCString::Atof(*Args[6]), 0.f);
+			Match->Order(Guest->GetSide(), {Guest}, Move, false);
+		}
+	}
+}));
+
+/** warlords.MineSet <x> <y> <side or raze> [seconds until it stands again]: the mine nearest to that place. */
+static FAutoConsoleCommandWithWorldAndArgs MineSetCommand(TEXT("warlords.MineSet"), TEXT("The mine nearest to <x> <y> goes to side <n>, 0 for nobody, or 'raze' [seconds until it stands again]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
+	UWarMine* Near = nullptr;
+	if (!Match || Args.Num() < 3)
+	{
+		return;
+	}
+	const FVector At(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), 0.f);
+	for (UWarBody* Body : Match->Bodies())
+	{
+		UWarMine* Mine = Cast<UWarMine>(Body);
+		if (Mine && (!Near || FVector::DistSquared2D(Mine->Place(), At) < FVector::DistSquared2D(Near->Place(), At)))
+		{
+			Near = Mine;
+		}
+	}
+	if (Near && Args[2] == TEXT("raze"))
+	{
+		Near->Hurt(Near->Hits, nullptr);
+		Near->Ruined = Args.Num() > 3 ? FCString::Atof(*Args[3]) : Near->Ruined;
+	}
+	else if (Near)
+	{
+		const int32 Side = FCString::Atoi(*Args[2]);
+		Near->SetSide(Side > 0 ? Side : War::Neutral);
+	}
+	if (Near)
+	{
+		Near->Show();
+	}
+}));
 
 #endif

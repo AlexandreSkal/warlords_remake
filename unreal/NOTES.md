@@ -612,6 +612,31 @@ with its three versions by distance. Rebuild:
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
 
+<<<<<<< HEAD
+## Mines: the Ore Mine (T381)
+
+A mine is found on the map, so it is drawn by `AWarMineSite` (`Game/Economy/WarMine.h`), which wears `BP_<Name>`:
+`GoldMine`, `OreMine`, `CrystalMine`, `Quarry`, and with `2` or `3` behind it for a level of its own. A level without
+a model shows the first one, as wide as its own plot; a kind without any keeps the plain shapes. Rebuild one:
+
+1. `blender -b --factory-startup --python-exit-code 1 -P scripts/blender/export_mine.py -- OreMine ore-mine <work>
+   <light.glb> <pictures> WarlordsSpike/SourceArt/OreMine`. `<work>` has `pieces.npz` and `tones-*.npy` of
+   `run_coming_back.sh shade`, `<pictures>` those of `make_mine.py`, both in `art/models/common/ore-mine/`. Shapes to
+   walk round, lamp and seconds of the return are in `unreal.json` there.
+2. `scripts/headless.sh "scripts/ue/import_mine.py OreMine"` (`--look`: materials only).
+3. `LOOK_CHECK=check_mine.py LOOK_PART=looks|stages|film|walk LOOK_MAP="/Game/Warlords/Maps/L_Match?Computers=3?Hero=none?Fog=none"
+   scripts/capture_look.sh <out-dir> "" <frames>`.
+
+- The pieces turn, swell and change shape, which the texture coordinates of the Citadel cannot tell. Their places are
+  a table, `T_<Name>Move`: a column for each piece, or for each corner of what changes shape, and 257 moments. Between
+  two moments the shader takes the straight way; hours of coming and going are exact. It is up to 29 cm off the approved
+  way in flight and at most 3 mm where pieces rest. Half floats, 13 MB in memory.
+- The normal is turned with the piece in the pixel shader, so these materials do not use tangent space normals.
+- `Ruin` (0.30) is the progress of the ruin. A razed mine lies there and comes back in the last 60 of its 240 seconds
+  (`returnSeconds`). `SetFire(false)` puts out glow and lamp: a dry mine is cold.
+- `L_Match` and `L_Westeros` have no metal mine of level 1. `warlords.Mine metal 1 0 <x> <y>` puts one there, and
+  `warlords.MineSet <x> <y> <side|raze> [seconds]` changes the nearest one.
+=======
 ### Another building: the Dwarven Tower (T380, 2026-12-25)
 
 `import_building.py <Name>` makes any building from `SourceArt/<Name>/`; without a name it makes the Citadel. The
@@ -630,6 +655,7 @@ name is that of `content/balance/` without spaces, because the match looks for `
 - Coordinates of the site: UV1 start and end, UV2 and UV3 the path and how long it takes (negative: it does not leave the
   way it came), UV4 kind and shade. Kind 7 is still and takes the colour of the side.
 - `flags: false` in `building.json` leaves out the two stand-in flags of the match: the bands of the tower show its side.
+>>>>>>> main
 
 ## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
 

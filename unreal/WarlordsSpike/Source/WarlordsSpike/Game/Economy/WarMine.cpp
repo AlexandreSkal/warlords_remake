@@ -3,6 +3,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
+#include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -16,6 +17,7 @@ namespace
 	constexpr float MoundHeight = 130.f; // cm; more than a unit can step up
 	constexpr float RuinHeight = 60.f;
 	constexpr int32 MostLevels = 3;
+	const FLinearColor Stone(0.3f, 0.29f, 0.28f); // where the colour of a side would be
 
 	int32 ByLevel(int32 Level, int32 Column)
 	{
@@ -39,6 +41,12 @@ namespace
 			{TEXT("Cube"), FLinearColor(0.55f, 0.55f, 0.52f), FVector(1.8f, 1.8f, 1.5f)},   // stone
 		};
 		return Lumps[int32(Kind)];
+	}
+
+	const TCHAR* ModelName(EWarResource Kind)
+	{
+		static const TCHAR* Names[War::Resources] = {TEXT("GoldMine"), TEXT("OreMine"), TEXT("CrystalMine"), TEXT("Quarry")};
+		return Names[int32(Kind)];
 	}
 
 	void Place(UStaticMeshComponent& Part, const FVector& At, const FVector& Size)
@@ -92,7 +100,6 @@ void UWarMine::PostNetReceive()
 AWarMineSite::AWarMineSite()
 {
 	bReplicates = true;
-	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Ground")));
 	const auto Part = [this](const TCHAR* Name)
 	{
 		UStaticMeshComponent* Made = CreateDefaultSubobject<UStaticMeshComponent>(Name);
@@ -122,6 +129,51 @@ AWarMineSite::AWarMineSite()
 	Mine = CreateDefaultSubobject<UWarMine>(TEXT("Mine"));
 }
 
+bool AWarMineSite::Model(const UWarMine& From)
+{
+	const FString Name = ModelName(From.Kind);
+	const UClass* Own = From.Level > 1 ? WarBuildingLook::ModelOf(Name + FString::FromInt(From.Level)) : nullptr;
+	const UClass* Class = Own ? Own : WarBuildingLook::ModelOf(Name);
+	const ARTSBuilding* Look = Class ? Cast<ARTSBuilding>(Class->GetDefaultObject()) : nullptr;
+	if (!Look)
+	{
+		return false;
+	}
+	if (Finished != Look->Finished)
+	{
+		Wear(*Look);
+		SetActorScale3D(FVector(Own ? 1.f : From.Radius() / (ByLevel(1, 5) * War::Cell * 0.5f)));
+		UStaticMeshComponent* Body = CastChecked<UStaticMeshComponent>(GetRootComponent());
+		Body->SetCollisionProfileName(UCollisionProfile::BlockAllDynamic_ProfileName); // not WorldStatic: that is the ground
+	}
+	return true;
+}
+
+void AWarMineSite::Rise()
+{
+	if (Mine->IsAlive())
+	{
+		SetProgress(1.f);
+		return;
+	}
+	const float Return = BuildSeconds * (1.f - Ruin);
+	SetProgress(FMath::Lerp(1.f, Ruin, FMath::Clamp(Left / FMath::Max(Return, 1.f), 0.f, 1.f)));
+}
+
+void AWarMineSite::Tick(float DeltaTime)
+{
+	if (Finished && (Progress < 1.f || !Mine->IsAlive()) && !UWarSight::Freezes(*Mine))
+	{
+		Left = FMath::Max(Left - DeltaTime, 0.f);
+		if (FMath::Abs(Left - Mine->Ruined) > 0.5f)
+		{
+			Left = Mine->Ruined;
+		}
+		Rise();
+	}
+	Super::Tick(DeltaTime);
+}
+
 void AWarMineSite::Dress(const UWarMine& From)
 {
 	const UWarMatch* Match = GetWorld()->GetSubsystem<UWarMatch>();
@@ -135,6 +187,27 @@ void AWarMineSite::Dress(const UWarMine& From)
 		return; // news of the stock comes every few seconds
 	}
 	Shown = Look;
+
+	if (Model(From))
+	{
+		// The rules know a round plot: it blocks as before, but does not show.
+		const double Scale = GetActorScale3D().X;
+		Mound->SetStaticMesh(WarStandIn::Shape(TEXT("Cylinder")));
+		Mound->SetRelativeScale3D(FVector(From.Radius() / 50.0, From.Radius() / 50.0, MoundHeight / 100.0) / Scale);
+		Mound->SetRelativeLocation(FVector(0.0, 0.0, MoundHeight * 0.5 / Scale));
+		NoWay->SetCapsuleSize(From.Radius() / Scale, From.Radius() / Scale);
+		TArray<UStaticMeshComponent*> Plain = {Mound, Pole, Flag, Foot};
+		Plain.Append(ObjectPtrDecay(Lumps));
+		for (UStaticMeshComponent* Each : Plain)
+		{
+			Each->SetVisibility(false);
+		}
+		SetBanners(bOwned && bStands ? Colour : Stone);
+		SetFire(!From.IsDry());
+		Left = From.Ruined;
+		Rise();
+		return;
+	}
 
 	const float Wide = From.Radius() / 50.f; // the shapes are 100 cm wide
 	// It blocks at full height as a ruin too: the mine comes back there.

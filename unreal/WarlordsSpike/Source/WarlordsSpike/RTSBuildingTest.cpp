@@ -34,6 +34,10 @@ bool FRTSBuildingTest::RunTest(const FString&)
 	TestTrue(TEXT("and the colour of the banners"), Data.Num() >= 4 && FLinearColor(Data[1], Data[2], Data[3]).Equals(Red, 0.001f));
 	TestEqual(TEXT("beside the progress"), Data[0], 0.3f, 0.001f);
 
+	TestTrue(TEXT("its fire burns"), Data.Num() >= 5 && Data[4] == 1.f);
+	House->SetFire(false);
+	TestEqual(TEXT("until it is put out"), Body->GetCustomPrimitiveData().Data[4], 0.f);
+
 	House->ToggleBuilding();
 	House->Work(3.f);
 	TestEqual(TEXT("the work can stop"), House->Progress, 0.3f, 0.001f);
