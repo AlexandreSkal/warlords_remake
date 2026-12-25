@@ -572,9 +572,10 @@ can stop anywhere. While it grows it shows the mesh of the building site, whose
 material moves every piece by that number; finished, it shows the light mesh
 with its three versions by distance. Rebuild:
 
-1. `blender -b --python-exit-code 1 --python scripts/blender/export_citadel.py --
-   <folder with citadel_{color,normal,orm,glow}.png> WarlordsSpike/SourceArt/Citadel`.
-   The pictures come from `art/models/dwarves/citadel/paint.py`.
+1. `blender -b --python-exit-code 1 --python scripts/blender/export_fortress.py --
+   <work folder of light_body.py> <tex of run_light.sh> WarlordsSpike/SourceArt/Citadel` (T356).
+   The model and its pictures come from `art/models/dwarves/citadel/fortress/light_body.py`, the work
+   (crane, scaffolding, hours of every block) from `going_up.py` there.
 2. `B=scripts/ue/build_terrain_look.py; scripts/headless.sh
    scripts/ue/import_building.py "$B --citadel" "$B --nav" "$B --nav-build" "$B --save"`.
    It refuses a building over the limits of `content/art/building-standard.json`
@@ -584,13 +585,18 @@ with its three versions by distance. Rebuild:
 
 - In Play, key **3** builds it again; pressed during the work it stops or goes on.
 - The path of a piece travels in its vertices: UV1 start and end, UV2 and UV3
-  where it comes from and for how long, colour alpha its kind (dome, crane wheel,
-  load, rope). The rules are those of `art/models/dwarves/citadel/works.py`.
+  where it comes from and for how long, colour alpha its kind (crane, rope, load, stone).
+  The rules are those of `art/models/dwarves/citadel/fortress/going_up.py` (`SITE` in `import_building.py`).
+- The front of a building is +X in the rules; the art looks to -Y. `faced()` in the export turns it. The
+  clay Citadel did not, so its gate stood on a side of its footprint (T356).
+- 16 m wide, the 8 x 8 cells of the balance; the art is 25 m. `CITADEL_WIDE` changes the export, but the
+  footprint in `content/balance/` must change with it.
+- The clay Citadel is kept in `~/Projects/warlords-media/unreal-retired/*/Citadel-clay`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
 - The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
   read by `DYE` in `import_building.py`, which finds the banner by its place in
   the picture. After a change: `scripts/headless.sh "scripts/ue/import_building.py --look"`.
-  The iron ring of the roof takes it too (T292).
+  The clay Citadel also dyed an iron ring on its roof (T292); this one has none.
 - Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.

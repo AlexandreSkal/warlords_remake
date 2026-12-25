@@ -1,11 +1,11 @@
-"""Make the Dwarf Citadel from the files of blender/export_citadel.py (T199).
+"""Make the Dwarf Citadel from the files of blender/export_fortress.py (T199, T356).
 
   scripts/headless.sh scripts/ue/import_building.py
 
 The finished house (three versions by distance), the building site (one mesh
-whose pieces M_BuildingSite moves by the progress of the work), the smoke, and
-BP_Citadel, a thin Blueprint of RTSBuilding (C++). Safe to run again.
-`--look` only remakes the two materials of the house.
+whose pieces M_CitadelSite and M_CitadelWorks move by the progress of the work),
+the smoke, and BP_Citadel, a thin Blueprint of RTSBuilding (C++). Safe to run again.
+`--look` only remakes the materials, `--meshes` leaves the pictures as they are.
 A building over the limits of content/art/building-standard.json is refused."""
 import json
 import os
@@ -37,66 +37,69 @@ float3 Move = 0;
 if (all(q > -0.01) && all(q < 1.01)) {{
   float h = saturate(1 - q.y); h *= h;
   float b = T * 9 + dot(L, float3(.021, .017, 0));
-  Move = h * float3(4.5 * sin(b) + 2 * sin(b * 2.3), 4.5 * cos(b * .8) + 2 * sin(b * 1.9), 7 * sin(b * 1.4));
+  Move = h * float3(3 * sin(b) + 1.5 * sin(b * 2.3), 2 * cos(b * .8), 6 * sin(b * 1.4));
 }}"""
-W, C = INFO["crane"]["wheel"], INFO["crane"]["tip"]
-# Same rules as works.py: metres, y turned round.
+C, SCALE = INFO["crane"], INFO["scale"]
+xyz = lambda v: "float3({:.3f}, {:.3f}, {:.3f})".format(*v)
+# Same rules as art/models/dwarves/citadel/fortress/going_up.py, Works.at(): metres of the art, whose front (-Y) is +X here.
 SITE = SWAY + f"""
-float3 B = float3(L.x, -L.y, L.z) / 100, O = 0;
+#define EASE(x) (saturate(x) * saturate(x) * (3 - 2 * saturate(x)))
+float3 B = float3(-L.y, -L.x, L.z) / {100 * SCALE:.4f}, A = B;
 if (P < Hours.x || P >= Hours.y) return float3(0, 0, -20000);
-float f = saturate((P - Hours.x) / max(More.y, .0001)), t = f * f * (3 - 2 * f);
-float3 d = float3(Path, More.x);
 int k = round(Kind * 8);
+float c = frac((P - {C["stage1"]:.4f}) / {C["cycle"]:.4f} + {C["atStage"]:.4f} + 8);
+if (k == 5 && (c < .02 || c >= .69)) return float3(0, 0, -20000);
+B += float3(Path, More.x) * (1 - EASE((P - Hours.x) / max(More.y, .0001)));
+float put = P < .30 ? lerp(1.2, 2.2, saturate((P - .08) / .22)) : P < .56 ? lerp(2.2, 4.75, (P - .30) / .26) : lerp(4.75, 6, saturate((P - .56) / .19));
+float over = put + 1.1;
+float lift = c < .38 ? over * saturate((c - .05) / .33) : c < .54 ? over : c < .62 ? lerp(over, put, (c - .54) / .08) : c < .70 ? put : c < .76 ? lerp(put, over, (c - .70) / .06) : c < .88 ? over : over * (1 - (c - .88) / .12);
+float turn = {C["pick"]:.5f} * (1 - EASE((c - .38) / .16) + EASE((c - .76) / .12));
 if (k == 1) {{
-  float x = f * 3, u = frac(min(x, 2.9999)); u = u * u * (3 - 2 * u);
-  float3 high = float3(d.xy, 3.2), over = float3(0, 0, 3.2);
-  O = x < 1 ? lerp(d, high, u) : x < 2 ? lerp(high, over, u) : x < 3 ? lerp(over, 0, u) : 0;
-}} else O = d * (1 - t);
-float c = frac(P * 9), top = 1.2 + 5.6 * saturate((P - .12) / .6);
-float lift = .55 + (top - .55) * (c < .6 ? c / .6 : (1 - c) / .4);
-if (k == 2) {{
-  float a = P * 113.0973; float2 D = B.xz - float2({W[0]:.3f}, {W[2]:.3f});
-  O.xz += float2(D.x * cos(a) - D.y * sin(a), D.x * sin(a) + D.y * cos(a)) - D;
+  float a = lift / 2.5; float3 w = {xyz(C["wheel"])}, D = B - w;
+  B = w + float3(D.x * cos(a) - D.z * sin(a), D.y, D.x * sin(a) + D.z * cos(a));
 }}
-if (k == 3) O.z += lift;
-if (k == 4 && B.z < {C[2] / 2:.2f}) O.z += lift + 1.25;
-return Move + float3(O.x, -O.y, O.z) * 100;"""
+if (k == 4 || k == 5 || (k == 3 && A.z < {C["tip"][2] / 2:.3f})) B.z += lift;
+if (k >= 2) {{
+  float3 m = {xyz(C["mast"])}, D = B - m;
+  B = m + float3(D.x * cos(turn) - D.y * sin(turn), D.x * sin(turn) + D.y * cos(turn), D.z);
+}}
+float3 O = B - A;
+return Move + float3(-O.y, -O.x, O.z) * {100 * SCALE:.4f};"""
 
 
-# Where the banner is in the colour picture: AREA of art/models/dwarves/citadel/shape.py, 4096 wide.
-BANNER = [n / 4096 for n in (3440, 0, 3440 + 256, 512)]
-# Its blue cloth takes the colour of the side (T284) and keeps folds and anvil; the pale hem stays.
-# 0.10 makes the bright blue of side 1 the blue that was painted. The washed blue of the clothes turns brown by the torch.
-RING = 3914 / 4096  # below it only the ring and the rim of the roof, in the same picture
+# The cloth of the banners, by its place in the picture, takes the colour of the side (T284) and keeps folds and anvil.
+(BU0, BV0), (BU1, BV1) = INFO["banner"]
 DYE = f"""
+if (any(UV < float2({BU0:.6f}, {1 - BV1:.6f})) || any(UV > float2({BU1:.6f}, {1 - BV0:.6f}))) return Paint;
 float light = dot(Paint, float3(0.3, 0.59, 0.11)), blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
-if (UV.y > {RING:.6f})  // painted iron, bleached: 1.8 lets the brightest scratches stay, rivets and rust are not blue
-  return lerp(Paint, (Team * 0.125 + 0.02) * min(light / 0.047, 1.8), smoothstep(0.05, 0.25, blue));
-if (any(UV < float2({BANNER[0]:.6f}, {BANNER[1]:.6f})) || any(UV > float2({BANNER[2]:.6f}, {BANNER[3]:.6f}))) return Paint;
-float worn = light / 0.0172;  // 1 is the usual brightness of that cloth
-return lerp(Paint, Team * 0.10 * min(worn, 1.6), smoothstep(0.10, 0.36, blue));"""
+float worn = light / 0.106;  // 1 is the usual brightness of that cloth
+return lerp(Paint, (lerp(dot(Team, float3(0.3, 0.59, 0.11)), Team, 0.75) * 0.22 + 0.006) * min(worn, 1.6), smoothstep(0.10, 0.30, blue));"""
 
 
-def surface(path, textures, code, inputs):
+def surface(path, textures, code, inputs, name=NAME):
     """Colour times tone, normal, ORM, glow that flickers, and a move of the points."""
     m = matgraph.material(path)
+    m.set_editor_property("two_sided", inputs)  # an unfinished dome is seen from inside
     g = matgraph.Graph(m)
     tone = g.node(M.MaterialExpressionVertexColor)
-    color, normal, orm, glow = (g.tex(textures[f"T_{NAME}_{k}"], param=k) for k in ("color", "normal", "orm", "glow"))
+    color, normal, orm = (g.tex(textures[f"T_{name}_{k}"], param=k) for k in ("color", "normal", "orm"))
+    own = name == NAME
     team = g.vector("TeamColor", (0.05, 0.15, 0.8))  # RTSBuilding.cpp always gives it
     team.set_editor_property("use_custom_primitive_data", True)
     team.set_editor_property("primitive_data_index", 1)
     dyed = g.hlsl(DYE, {"Paint": (color, "RGB"), "Team": (team, ""),
-                        "UV": (g.node(M.MaterialExpressionTextureCoordinate), "")}, {"return": 3})
+                        "UV": (g.node(M.MaterialExpressionTextureCoordinate), "")}, {"return": 3}) if own else color
     g.out(g.op(M.MaterialExpressionMultiply, dyed, tone), P.MP_BASE_COLOR)
     g.out(normal, P.MP_NORMAL, "RGB")
     for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):
         g.out(orm, prop, pin)
     time = g.node(M.MaterialExpressionTime)
     place = g.node(M.MaterialExpressionWorldPosition)
-    shine = g.hlsl("return G * S * (1 + .10 * sin(T * 7 + dot(W, .004)) + .06 * sin(T * 16.1 + dot(W, .007)));",
-                   {"G": (glow, "RGB"), "S": (g.scalar("glow strength", 4.0), ""), "T": (time, ""), "W": (place, "")}, {"shine": 3})
-    g.out(shine, P.MP_EMISSIVE_COLOR)
+    if own:
+        glow = g.tex(textures[f"T_{name}_glow"], param="glow")
+        shine = g.hlsl("return G * S * (1 + .10 * sin(T * 7 + dot(W, .004)) + .06 * sin(T * 16.1 + dot(W, .007)));",
+                       {"G": (glow, "RGB"), "S": (g.scalar("glow strength", 1.5), ""), "T": (time, ""), "W": (place, "")}, {"shine": 3})
+        g.out(shine, P.MP_EMISSIVE_COLOR)
     uv = [g.node(M.MaterialExpressionTextureCoordinate, coordinate_index=i) for i in range(4)]
     given = {"UV": (uv[0], ""), "L": (g.node(M.MaterialExpressionLocalPosition), ""), "T": (time, "")}
     if inputs:
@@ -191,32 +194,41 @@ def blueprint(finished, site, puffs):
 
 def materials(textures):
     return (surface(f"{ROOT}/M_{NAME}", textures, SWAY + "\nreturn Move;", False),
-            surface(f"{ROOT}/M_{NAME}Site", textures, SITE, True))
+            surface(f"{ROOT}/M_{NAME}Site", textures, SITE, True),
+            surface(f"{ROOT}/M_{NAME}Works", textures, SITE.replace(SWAY, "float3 Move = 0;"), True, f"{NAME}Works"))
+
+
+FILES = {f"T_{who}_{k}": size for who, sizes in ((NAME, (4096, 4096, 2048, 2048)), (f"{NAME}Works", (2048, 2048, 1024)))
+         for k, size in zip(("color", "normal", "orm", "glow"), sizes)}
 
 
 def build():
-    textures = matgraph.import_textures({f"T_{NAME}_{k}": (os.path.join(SRC, f"T_{NAME}_{k}.png"), kind) for k, kind in
-                                         (("color", "color"), ("normal", "normal_gl"), ("orm", "mask"), ("glow", "color"))}, ROOT)
-    for key, size in (("color", 4096), ("normal", 4096), ("orm", 2048), ("glow", 2048)):
-        textures[f"T_{NAME}_{key}"].set_editor_property("max_texture_size", size)
-        eal.save_loaded_asset(textures[f"T_{NAME}_{key}"])
-    house, works = materials(textures)
+    kinds = {"color": "color", "normal": "normal_gl", "orm": "mask", "glow": "color"}
+    known = "--meshes" in sys.argv
+    textures = {k: eal.load_asset(f"{ROOT}/{k}") for k in FILES} if known else matgraph.import_textures({k: (os.path.join(SRC, f"{k}.png"), kinds[k.rsplit("_", 1)[1]]) for k in FILES}, ROOT)
+    for key, size in FILES.items() if not known else ():
+        textures[key].set_editor_property("max_texture_size", size)
+        eal.save_loaded_asset(textures[key])
+    house, site_house, works = materials(textures)
     puff = smoke(f"{SHARED}/M_ChimneySmoke")
     finished = read_mesh(f"SM_{NAME}", walls=True)
-    for i in (1, 2):
-        far = read_mesh(f"SM_{NAME}_{i}")
-        far.set_material(0, house)
-        if meshes.set_lod_from_static_mesh(finished, i, far, 0, True) < 0:
-            raise RuntimeError(f"version {i} was not taken")
-    meshes.set_lod_screen_sizes(finished, SCREENS)
+    options = unreal.StaticMeshReductionOptions()
+    options.set_editor_property("auto_compute_lod_screen_size", False)
+    options.set_editor_property("reduction_settings", [matgraph.struct(unreal.StaticMeshReductionSettings, percent_triangles=p, screen_size=s)
+                                                       for p, s in zip((1.0, .5, .18), SCREENS)])
+    meshes.set_lods(finished, options)
     site, puffs = read_mesh(f"SM_{NAME}Site", walls=True), read_mesh(f"SM_{NAME}Smoke")
-    for mesh, material in ((finished, house), (site, works), (puffs, puff)):
-        for slot in range(len(mesh.get_editor_property("static_materials"))):
-            mesh.set_material(slot, material)
+    for mesh, use in ((finished, (house,)), (site, (site_house, works)), (puffs, (puff,))):
+        slots = mesh.get_editor_property("static_materials")
+        names = [str(one.get_editor_property("material_slot_name")) for one in slots]
+        if len(use) > 1 and not any(n.endswith("Works") for n in names):
+            raise RuntimeError(f"{mesh.get_name()} lost the material of the works: {names}")
+        for slot, name in enumerate(names):
+            mesh.set_material(slot, use[-1] if name.endswith("Works") else use[0])
     # the shader moves the points: tell the engine how far
     puffs.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 350))
     puffs.set_editor_property("negative_bounds_extension", unreal.Vector(150, 150, 50))
-    site.set_editor_property("positive_bounds_extension", unreal.Vector(0, 0, 500))
+    site.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 300))
     for mesh in (finished, site, puffs):
         eal.save_loaded_asset(mesh, only_if_is_dirty=False)
     count = [finished.get_num_triangles(i) for i in range(finished.get_num_lods())]
@@ -228,10 +240,13 @@ def build():
     if min(shapes) < 4:
         raise RuntimeError(f"units would walk through the walls: {shapes} simple shapes")
     blueprint(finished, site, puffs)
+    for old in (f"{ROOT}/SM_{NAME}_1", f"{ROOT}/SM_{NAME}_2"):  # the far versions are made here since T356
+        if eal.does_asset_exist(old):
+            eal.delete_asset(old)
     print(f"{NAME} ready")
 
 
 if "--look" in sys.argv:
-    materials({f"T_{NAME}_{k}": eal.load_asset(f"{ROOT}/T_{NAME}_{k}") for k in ("color", "normal", "orm", "glow")})
+    materials({k: eal.load_asset(f"{ROOT}/{k}") for k in FILES})
 else:
     build()
