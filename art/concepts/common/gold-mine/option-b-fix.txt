@@ -1,0 +1,9 @@
+Use your image generation tool to EDIT two existing pictures, one after the other: image 1 (old-sheet.png), saved as sheet.png, then image 2 (old-in-game.png), saved as in-game.png, with the new sheet.png as a further reference. Same size, same layout, same camera, same building: change ONLY what is listed and keep everything else exactly. Image 3 (original.png) and image 4 (original-game.png) are the original of the old game: they show how the corrected parts look (bright green there is blue here). Look at each result; if a listed change is missing, regenerate that picture once. Copy the results into the current folder. Do nothing else.
+
+CHANGES, in every view where the part is seen:
+1. The two big drums: now each one is a single flat disc. Make each drum thick, with TWO raised iron rims and a deep groove between them, like two discs side by side on one hub, as in images 3 and 4. Same diameter, same eight holes.
+2. Blue shoes of the four black posts: the upper edge dips in ONE single clear V at the corner of the post, as the bright green shoes in image 4. Now it is almost straight.
+3. Upper platform: a large square hole in the middle of the plank floor, under the drums, one sees down through it to the lower floor; the rope goes through it.
+4. Spoil heap: no big gold nuggets in it, only earth and grey-brown rock.
+5. Mouth of the trough: a thin fall of loose brown earth, not a chain and not gold.
+6. Gold in the cart: bright clean yellow gold lumps with only a little rock between them, heaped over the rim, the brightest spot of the picture, in both pictures.

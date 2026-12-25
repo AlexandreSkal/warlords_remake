@@ -12,6 +12,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Misc/AutomationTest.h"
 #include "RTSUnitClips.h"
+#include "RTSUnitMovement.h"
 #include "RTSUnitRenderer.h"
 #include "RTSUnitTestKeys.h"
 
@@ -168,6 +169,24 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 	Renderer->Tick(0.05f);
 	TestTrue(TEXT("body follows its unit"), DrawnAt(Body, B->GetMesh()->GetComponentLocation()));
 	TestTrue(TEXT("axe follows its unit"), DrawnAt(Axe, B->GetMesh()->GetComponentLocation()));
+	const auto Size = [&]
+	{
+		const UInstancedSkinnedMeshComponent* Drawn = Renderer->Drawn(Body);
+		double Least = 1.0;
+		for (int32 Index = 0; Drawn && Index < Drawn->GetInstanceCount(); ++Index)
+		{
+			FTransform Transform;
+			Drawn->GetInstanceTransform(Drawn->GetInstanceId(Index), Transform, true);
+			Least = FMath::Min(Least, Transform.GetScale3D().GetMax());
+		}
+		return Least;
+	};
+	ClipsOf(B)->bUnseen = true;
+	Renderer->Tick(0.05f);
+	TestEqual(TEXT("in the fog of war nothing of it is drawn"), Size(), 0.0);
+	ClipsOf(B)->bUnseen = false;
+	Renderer->Tick(0.05f);
+	TestTrue(TEXT("seen again it is"), Size() > 0.5 && DrawnAt(Body, B->GetMesh()->GetComponentLocation()));
 	TestTrue(TEXT("walks"), Renderer->Playing(*ClipsOf(B)) == Walk);
 	TestTrue(TEXT("the others stand"), Renderer->Playing(*ClipsOf(C)) == Idle);
 
@@ -220,6 +239,29 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 		TestEqual(TEXT("on again"), Renderer->Num(Body), 2);
 		TestFalse(TEXT("on again: own mesh hidden"), B->GetMesh()->IsVisible());
 		TestEqual(TEXT("on again: still dyed"), Wearing(Body, Red), 1);
+	}
+
+	// A unit that walks by URTSUnitMovement is drawn where it is, not where its actor still stands.
+	{
+		URTSUnitMovement* Army = World->GetSubsystem<URTSUnitMovement>();
+		ACharacter* Walker = Spawn(3000);
+		Walker->SpawnDefaultController();
+		Walker->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+		Walker->GetCharacterMovement()->MaxWalkSpeed = 300.f;
+		Renderer->Tick(0.05f);
+		const FVector Offset = Walker->GetMesh()->GetComponentLocation() - Walker->GetActorLocation();
+		TestTrue(TEXT("it takes a way of its own"), Army->Walk(*Walker, FVector(3000, 900, 0), 5.f, false) == ERTSWalk::Walking);
+		int32 DrawnThere = 0;
+		double Behind = 0.0;
+		for (int32 i = 0; i < 20; ++i)
+		{
+			Army->Tick(0.05f);
+			Renderer->Tick(0.05f);
+			DrawnThere += DrawnAt(Body, URTSUnitMovement::Where(*Walker) + Offset) && DrawnAt(Axe, URTSUnitMovement::Where(*Walker) + Offset);
+			Behind = FMath::Max(Behind, FVector::Dist2D(URTSUnitMovement::Where(*Walker), Walker->GetActorLocation()));
+		}
+		TestTrue(FString::Printf(TEXT("its actor is behind it: %.0f cm"), Behind), Behind > 10.0);
+		TestEqual(TEXT("in every frame it is drawn where it is"), DrawnThere, 20);
 	}
 
 	World->EndPlay(EEndPlayReason::Quit);

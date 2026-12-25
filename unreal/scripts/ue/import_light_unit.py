@@ -8,7 +8,8 @@ plays its clips on the GPU. It has no physics asset either; its capsule is
 what orders and selection find. Safe to run again, also with a new model.
 
 A unit over the limits of content/art/unit-standard.json gets no Blueprint, so
-it cannot be placed in the game (owner, 2026-12-23). `--look` after the file
+it cannot be placed in the game (owner, 2026-12-23). It walks at its balance
+speed, as the match does (art/pipeline/tools/pace.py). `--look` after the file
 only remakes the material all units share."""
 import json
 import os
@@ -18,8 +19,9 @@ import unreal
 
 HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
 UNREAL = os.path.normpath(os.path.join(HERE, "..", ".."))
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(UNREAL, "..", "art", "pipeline", "tools")]
 import matgraph  # noqa: E402
+import pace  # noqa: E402
 
 path = sys.argv[1]
 SPEC = json.load(open(path if os.path.isabs(path) else os.path.join(UNREAL, path)))
@@ -146,7 +148,7 @@ def blueprint(mesh):
     body = cdo.get_editor_property("mesh")
     body.set_skeletal_mesh_asset(mesh)
     body.set_editor_property("anim_class", None)
-    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", SPEC["speed"])
+    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", pace.of_unit(SPEC["blend"].split("/")[-1]))
     cdo.set_editor_property("Response Animation", clip(SPEC["attack"]))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)

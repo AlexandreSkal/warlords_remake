@@ -35,6 +35,8 @@ public:
 
 	const TArray<TWeakObjectPtr<UWarBody>>& Selection() const { return Selected; }
 	TArray<UWarUnit*> SelectedUnits() const;
+	/** Whether he sees it or knows that it stands there; no order and no click reaches what is not. */
+	bool Shows(const UWarBody& Body) const;
 	void Select(TConstArrayView<UWarBody*> Bodies, bool bAdd = false);
 	FSimpleMulticastDelegate OnSelection;
 	/** This player has just picked them; OnSelection also tells of those who drop out by themselves. */

@@ -1,0 +1,8 @@
+Use your image generation tool to EDIT two existing pictures, one after the other: image 1 (old-sheet.png), saved as sheet.png, then image 2 (old-in-game.png), saved as in-game.png, with the new sheet.png as a further reference. Same size, same layout, same camera, same mine: change ONLY what is listed and keep everything else exactly. Image 3 (original.png) and image 4 (original-game.png) are the original of the old game: they show how the corrected parts look (bright green there is blue here). Look at each result; if a listed change is missing, regenerate that picture once. Copy the results into the current folder. Do nothing else.
+
+CHANGES, in every view where the part is seen:
+1. Load of the cart: now it is a high pile of long bars like logs. Make it a heap of broken crystals of mixed sizes, pointed pieces from hand size to arm length, lying at all angles, heaped only a little over the blue rim; the whole blue rim is seen on all four edges.
+2. All rocks, the stone and its foot: remove the thin orange and light lines along the edges and cracks. Natural slate with crisp but only slightly paler edges.
+3. Third view of the sheet (back left corner): the cart shows its back end to the stone and has NO bar there; its tongue with the iron cross grip is at the far end, away from the stone.
+4. Foot under the stone: the front splinter stays clearly lighter than the others, in both pictures.
+5. Battle picture only: every dwarf holds his axe in the right hand and his shield on the left arm, clothes as before, same places, and 10% larger.

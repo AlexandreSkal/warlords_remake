@@ -3,6 +3,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -75,7 +76,8 @@ float UWarMine::Radius() const
 
 void UWarMine::Show()
 {
-	if (AWarMineSite* Site = Cast<AWarMineSite>(GetOwner()))
+	AWarMineSite* Site = Cast<AWarMineSite>(GetOwner());
+	if (Site && !UWarSight::Freezes(*this))
 	{
 		Site->Dress(*this);
 	}

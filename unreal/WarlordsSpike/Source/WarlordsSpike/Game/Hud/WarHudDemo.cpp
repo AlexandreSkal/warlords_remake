@@ -8,6 +8,7 @@
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/WarScreen.h"
+#include "Game/Start/WarStartMenu.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
@@ -96,6 +97,39 @@ namespace WarHudDemo
 		return nullptr;
 	}
 
+	/** Puts one of a type and side so many metres from where the first builder of side 1 stood at the first call: the one that is there, or a new one. */
+	void Bring(UWorld& World, FName Type, int32 Side, const FVector& Off)
+	{
+		static TWeakObjectPtr<UWorld> Of;
+		static FVector From;
+		const UWarBody* Smith = First(World, TEXT("dwarven-smith"));
+		if (Smith && Of != &World)
+		{
+			Of = &World;
+			From = Smith->Place();
+		}
+		FVector At = From + Off * 100.f;
+		FHitResult Hit;
+		World.LineTraceSingleByObjectType(Hit, At + FVector(0.f, 0.f, 20000.f), At - FVector(0.f, 0.f, 20000.f), FCollisionObjectQueryParams(ECC_WorldStatic));
+		At.Z = Hit.bBlockingHit ? Hit.ImpactPoint.Z : At.Z;
+		UWarMatch& Match = *World.GetSubsystem<UWarMatch>();
+		if (FWarCatalog::Get().Building(Type))
+		{
+			World.GetSubsystem<UWarBuildings>()->SpawnBuilding(Type, Side, At, 0, true);
+			return;
+		}
+		for (UWarBody* Body : Match.Bodies())
+		{
+			if (Body->Type == Type && Body->GetSide() == Side && Body->IsAlive())
+			{
+				CastChecked<UWarUnit>(Body)->Stop();
+				Body->GetOwner()->SetActorLocation(At + FVector(0.f, 0.f, Body->GetOwner()->GetSimpleCollisionHalfHeight() + 5.f), false, nullptr, ETeleportType::TeleportPhysics);
+				return;
+			}
+		}
+		Match.SpawnUnit(Type, Side, At)->Stance = EWarStance::StandGround;
+	}
+
 	void Mouse(UWorld& World, const FVector2D& At, bool bPress, bool bRelease, const FKey& Key)
 	{
 		FSlateApplication& Slate = FSlateApplication::Get();
@@ -125,8 +159,12 @@ namespace WarHudDemo
 	{
 		FString Buttons;
 		for (const FWarButton& Each : Now.Buttons()) { Buttons += Each.KeyText() + TEXT(" "); }
-		return FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
-			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), *Now.Status());
+		FString Stock;
+		const AWarSide* Mine = Now.GetWorld()->GetSubsystem<UWarMatch>()->Side(1); // none on a map just opened again
+		for (int32 Index = 0; Mine && Index < War::Resources; ++Index) { Stock += FString::Printf(TEXT("%s %d "), War::Name(EWarResource(Index)), Mine->Stock[EWarResource(Index)]); }
+		const UWarStartMenu& Menu = Now.Start();
+		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
+			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), *Now.Status());
 	}
 
 	void Run(const TArray<FString>& Args, UWorld* World)
@@ -176,6 +214,7 @@ namespace WarHudDemo
 		else if (Word == TEXT("release")) { Mouse(*World, Spot, false, true, Button); }
 		else if (Word == TEXT("on") && Args.Num() > 1 && First(*World, Args[1])) { Mouse(*World, Pixel(*World, *First(*World, Args[1])), true, true, Button); }
 		else if (Word == TEXT("look") && Args.Num() > 1 && First(*World, Args[1])) { Cast<AWarCameraPawn>(Now->Player()->GetPawn())->GoTo(First(*World, Args[1])->Place()); }
+		else if (Word == TEXT("bring") && Args.Num() > 4) { Bring(*World, FName(*Args[1]), int32(Number(2)), FVector(Number(3), Number(4), 0.f)); }
 		else if (Word == TEXT("expect"))
 		{
 			const FString Wanted = FString::Join(MakeArrayView(Args).RightChop(1), TEXT(" "));
@@ -191,6 +230,17 @@ namespace WarHudDemo
 			const FKeyEvent Event(Key, Slate.GetModifierKeys(), 0, false, Letter ? *Letter : 0, Code ? *Code : 0);
 			Word == TEXT("keydown") ? Slate.ProcessKeyDownEvent(Event) : Slate.ProcessKeyUpEvent(Event);
 		}
+		else if (Word == TEXT("type"))
+		{
+			for (const TCHAR Letter : FString::Join(MakeArrayView(Args).RightChop(1), TEXT(" "))) { Slate.ProcessKeyCharEvent(FCharacterEvent(Letter, Slate.GetModifierKeys(), 0, false)); }
+		}
+		else if (Word == TEXT("build") && Args.Num() > 3) // a finished building of side 1, "build Type X Y"
+		{
+			UWarBody* Body = nullptr;
+			FVector Ground;
+			if (Now->Player()->Under(FVector2D(Number(2), Number(3)) * Wide.Y / 1080.0, Body, Ground)) { World->GetSubsystem<UWarBuildings>()->SpawnBuilding(*Args[1], 1, Ground, 0, true); }
+		}
+		else if (Word == TEXT("stock")) { World->GetSubsystem<UWarMatch>()->Side(1)->Stock = {int32(Number(1)), int32(Number(2)), int32(Number(3)), int32(Number(4))}; }
 		else if (Word == TEXT("army"))
 		{
 			for (int32 Index = 0; Index < int32(Number(1)); ++Index)
@@ -211,7 +261,7 @@ namespace WarHudDemo
 		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarVictory>()->Defeat(*World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))); }
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, expect Words, keydown Key, keyup Key, shot File"),
+	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, expect Words, bring Type Side X Y, keydown Key, keyup Key, shot File"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Run));
 }
 

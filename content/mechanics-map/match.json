@@ -569,7 +569,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Plans every 15 s and repairs under two thirds every 20 s. It acts by orders and commands, sees only near its own things, defends, converts, builds, trains and attacks in growing waves; it gathers more against towers it has seen, and its Hero keeps away from enemy towers. It saves for researches, builds several Armories, and a stock near its limit goes into Citadel levels. It calls an attack back only for its base, and only on the first half of the way; soldiers at home gather against a stronger enemy. No choice between enemies, grudge, trade, Citadel conversion or retreat of the hero."
+        "note": "Plans every 15 s and repairs under two thirds every 20 s. It acts by orders and commands, sees only near its own things, defends, converts, builds, trains and attacks in growing waves; it gathers more against towers it has seen, and its Hero keeps away from enemy towers. It saves for researches, builds several Armories, and a stock near its limit goes into Citadel levels. It builds a Trading Post when crystal or stone piles up and trades it for what it lacks. It calls an attack back only for its base, and only on the first half of the way; soldiers at home gather against a stronger enemy. No choice between enemies, grudge, Citadel conversion or retreat of the hero."
       }
     },
     {

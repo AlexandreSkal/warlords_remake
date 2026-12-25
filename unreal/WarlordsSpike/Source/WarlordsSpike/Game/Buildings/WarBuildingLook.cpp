@@ -3,10 +3,12 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
+#include "Engine/World.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarStandIn.h"
 #include "NavAreas/NavArea_Null.h"
+#include "RTSBuilding.h"
 
 namespace
 {
@@ -149,6 +151,47 @@ void WarBuildingLook::Block(AActor& Actor, const FWarBuildingPlan& Plan)
 		Wall->SetRelativeLocation(FVector(Each.GetCenter(), BlockHeight * 0.5f - 50.f)); // from below the ground, which may slope
 		Wall->RegisterComponent();
 	}
+}
+
+TArray<UStaticMeshComponent*> WarBuildingLook::Flags(AActor& Actor, const FWarBuildingPlan& Plan, const FLinearColor& Colour)
+{
+	TArray<UStaticMeshComponent*> Made;
+	for (const float Right : {-1.f, 1.f})
+	{
+		const FVector Foot(Plan.Size.X * 100.f - 100.f, Right * (Plan.Size.Y * 100.f - 100.f), 0.f);
+		Part(Actor, *Actor.GetRootComponent(), TEXT("Cylinder"), Foot, FVector(12.f, 12.f, 520.f), FLinearColor(0.1f, 0.06f, 0.03f));
+		Made.Add(Part(Actor, *Actor.GetRootComponent(), TEXT("Cube"), Foot + FVector(0.f, 70.f, 360.f), FVector(6.f, 130.f, 150.f), Colour));
+	}
+	return Made;
+}
+
+AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor& Colour, float Built)
+{
+	FActorSpawnParameters Always;
+	Always.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	AActor* Made = Of.GetWorld()->SpawnActor<AActor>(ClassOf(Type), Of.GetActorTransform(), Always);
+	if (!Made)
+	{
+		return nullptr;
+	}
+	Made->SetReplicates(false);
+	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
+	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Made))
+	{
+		Model->SetBanners(Colour);
+		Model->SetProgress(Built);
+		Flags(*Made, Plan, Colour);
+	}
+	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Made))
+	{
+		Plain->Show(Type, Plan, Colour, Built);
+	}
+	Made->ForEachComponent<UPrimitiveComponent>(false, [](UPrimitiveComponent* Each)
+	{
+		Each->SetCanEverAffectNavigation(false);
+		Each->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	});
+	return Made;
 }
 
 void WarBuildingLook::Fall(AActor& Actor, const FWarBuildingPlan& Plan)

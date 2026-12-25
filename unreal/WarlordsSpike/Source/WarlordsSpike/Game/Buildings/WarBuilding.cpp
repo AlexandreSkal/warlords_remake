@@ -4,6 +4,7 @@
 #include "Dom/JsonObject.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -103,13 +104,7 @@ void UWarBuilding::Show()
 		WarBuildingLook::Block(*Actor, Plan());
 		if (Model)
 		{
-			// Its own banners are small from far above, so it flies two flags beside its front.
-			for (const float Right : {-1.f, 1.f})
-			{
-				const FVector Foot(Plan().Size.X * 100.f - 100.f, Right * (Plan().Size.Y * 100.f - 100.f), 0.f);
-				WarBuildingLook::Part(*Actor, *Actor->GetRootComponent(), TEXT("Cylinder"), Foot, FVector(12.f, 12.f, 520.f), FLinearColor(0.1f, 0.06f, 0.03f));
-				Flags.Add(WarBuildingLook::Part(*Actor, *Actor->GetRootComponent(), TEXT("Cube"), Foot + FVector(0.f, 70.f, 360.f), FVector(6.f, 130.f, 150.f), Colour));
-			}
+			Flags.Append(WarBuildingLook::Flags(*Actor, Plan(), Colour));
 		}
 	}
 	if (!IsAlive())
@@ -121,6 +116,10 @@ void UWarBuilding::Show()
 		}
 		WarBuildingLook::Fall(*Actor, Plan());
 		return;
+	}
+	if (UWarSight::Freezes(*this))
+	{
+		return; // in the fog of war it stays as it was last seen
 	}
 	if (Model)
 	{

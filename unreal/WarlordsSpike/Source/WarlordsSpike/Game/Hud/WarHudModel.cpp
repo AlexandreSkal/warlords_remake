@@ -9,7 +9,9 @@
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Economy/WarTrade.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -22,11 +24,15 @@ namespace
 
 	constexpr float RouteGap = 450.f;      // cm, see WarHud::Routes
 
+	/** As the stocks at the top of the screen. */
+	constexpr EWarResource TradeOrder[] = {EWarResource::Gold, EWarResource::Metal, EWarResource::Stone, EWarResource::Crystal};
+
 	const FName HudBuilderTag(TEXT("builder"));
 	const FName HudHeroTag(TEXT("hero"));
 
 	const UWarBuildings& Works(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarBuildings>(); }
 	const UWarCombat& Combat(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarCombat>(); }
+	const UWarTrade& Trades(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarTrade>(); }
 	const UWarEconomy& Economy(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarEconomy>(); }
 
 	FString RequiresText(int32 Base, const TArray<FName>& Needs)
@@ -314,6 +320,18 @@ FWarPanel WarHud::Panel(const UWarMatch& Match, int32 Side, FBodies Selection)
 	}
 	Panel.Type = Body->Type;
 	Panel.Title = NameOf(*Body);
+	const UWarSight* Sight = Match.GetWorld()->GetSubsystem<UWarSight>();
+	if (const FWarMemory* Seen = Sight && !Sight->Sees(Side, *Body) ? Sight->Remembers(Side, *Body) : nullptr)
+	{
+		// In the fog of war: what he saw last, and nothing of now.
+		Panel.Kind = Seen->bMine ? FWarPanel::EKind::Mine : FWarPanel::EKind::Building;
+		Panel.bEnemy = Seen->Side != War::Neutral && Seen->Side != Side;
+		Panel.Hits = Seen->Hits;
+		Panel.MaxHits = Seen->MaxHits;
+		Panel.Lines = {{TEXT("Hits"), Whole(Seen->Hits) + TEXT(" / ") + Whole(Seen->MaxHits)}, {TEXT("Level"), FString::FromInt(Seen->Level)}};
+		Panel.Doing = TEXT("As it was last seen");
+		return Panel;
+	}
 	Panel.bOwn = Body->GetSide() == Side;
 	Panel.bEnemy = !Panel.bOwn && Body->GetSide() != War::Neutral;
 	Panel.Hits = Body->Hits;
@@ -402,6 +420,11 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("produce"), TEXT("Produce"), EKeys::K, TEXT("produce"), TEXT("Units and researches"));
 		}
+		if (UWarTrade::IsPost(Own1->Type))
+		{
+			FWarButton& Trade = Add(TEXT("trade"), TEXT("Trade"), EKeys::T, TEXT("trade"), TEXT("Change one resource into another"));
+			Trade.Why = Trades(Match).WhyNot(*Own1);
+		}
 		if (Own1->Level < Plan.Levels.Num())
 		{
 			FWarButton& Upgrade = Add(TEXT("upgrade"), TEXT("Upgrade"), EKeys::U, TEXT("upgrade"), TEXT(""));
@@ -458,7 +481,7 @@ TArray<FWarButton> WarHud::Buildings(const UWarMatch& Match, int32 Side, bool bW
 		{
 			Makes.Add(Offer.Name);
 		}
-		const int32 Researches = Plan.Researches.Num();
+		const int32 Researches = Plan.Researches.FilterByPredicate([&](const FWarOffer& Offer) { return !UWarTrade::IsNeedless(Type.Id, Owner->Race, Offer.Id); }).Num();
 		if (Researches)
 		{
 			Makes.Add(FString::Printf(TEXT("%d researches"), Researches));
@@ -504,7 +527,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 	{
 		// A step of a row of researches shows when the one before it is known.
 		const bool bLater = Offer.Requires.ContainsByPredicate([&](FName Need) { return !FWarCatalog::Get().Building(Need) && (!Owner || !Owner->Known.Contains(Need)); });
-		if (bLater || (Owner && Owner->Known.Contains(Offer.Id)))
+		if (bLater || (Owner && Owner->Known.Contains(Offer.Id)) || (Owner && UWarTrade::IsNeedless(Building.Type, Owner->Race, Offer.Id)))
 		{
 			continue;
 		}
@@ -513,6 +536,69 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		Card.Why = Works(Match).WhyNotResearch(Building, Offer.Id);
 	}
 	GiveKeys(Cards);
+	return Cards;
+}
+
+FWarTrading WarHud::UsualTrade(const AWarSide& Side)
+{
+	FWarTrading Choice;
+	for (const EWarResource Kind : TradeOrder)
+	{
+		Choice.From = Side.Stock[Kind] > Side.Stock[Choice.From] ? Kind : Choice.From;
+	}
+	Choice.For = Choice.From == EWarResource::Gold ? EWarResource::Metal : EWarResource::Gold;
+	for (const EWarResource Kind : TradeOrder)
+	{
+		Choice.For = Kind != Choice.From && Side.Stock[Kind] < Side.Stock[Choice.For] ? Kind : Choice.For;
+	}
+	return Choice;
+}
+
+TArray<FWarButton> WarHud::Trade(const UWarMatch& Match, const UWarBuilding& Building, const FWarTrading& Choice)
+{
+	// A row of the keyboard for each question.
+	static const FKey FromKeys[] = {EKeys::Q, EKeys::W, EKeys::E, EKeys::R};
+	static const FKey ForKeys[] = {EKeys::A, EKeys::S, EKeys::D, EKeys::F};
+	static const FKey AmountKeys[] = {EKeys::Z, EKeys::X, EKeys::C, EKeys::V, EKeys::B, EKeys::N};
+	TArray<FWarButton> Cards;
+	const AWarSide* Side = Match.Side(Building.GetSide());
+	if (!Side || !UWarTrade::IsPost(Building.Type))
+	{
+		return Cards;
+	}
+	const auto Add = [&](const FString& Id, const FString& Name, const FKey& Key, bool bOn) -> FWarButton&
+	{
+		FWarButton& Card = Cards.AddDefaulted_GetRef();
+		Card.Id = FName(*Id);
+		Card.Name = Name;
+		Card.Key = Key;
+		Card.bOn = bOn;
+		return Card;
+	};
+	for (const bool bFrom : {true, false})
+	{
+		for (int32 Index = 0; Index < War::Resources; ++Index)
+		{
+			const EWarResource Kind = TradeOrder[Index];
+			const FString Name = War::Name(Kind);
+			Add((bFrom ? TEXT("from-") : TEXT("for-")) + Name, FName::NameToDisplayString(Name, false), bFrom ? FromKeys[Index] : ForKeys[Index], Kind == (bFrom ? Choice.From : Choice.For)).Icon = War::Name(Kind);
+		}
+	}
+	const FWarTable* Amounts = FWarCatalog::Get().Table(TEXT("trade"), TEXT("amounts"));
+	for (int32 Index = 0; Amounts && Index < FMath::Min<int32>(Amounts->Rows.Num(), UE_ARRAY_COUNT(AmountKeys)); ++Index)
+	{
+		const FString& Amount = Amounts->Rows[Index][0];
+		Add(TEXT("amount-") + Amount, Amount, AmountKeys[Index], FCString::Atoi(*Amount) == Choice.Amount);
+	}
+	FWarButton& Do = Add(TEXT("trade"), TEXT("Trade"), EKeys::T, false);
+	Do.Why = Trades(Match).WhyNot(Building);
+	if (Do.Why.IsEmpty())
+	{
+		const FWarDeal Deal = Trades(Match).Deal(*Side, Choice.From, Choice.For, Choice.Amount);
+		Do.Why = Deal.Why;
+		Do.Text = !Deal.Why.IsEmpty() ? FString() : Deal.Text()
+			+ (Deal.Gives >= Choice.Amount ? TEXT("") : Side->Stock[Choice.For] + Deal.Gets >= Side->StockLimit ? TEXT(". There is no room for more") : TEXT(". You have no more"));
+	}
 	return Cards;
 }
 

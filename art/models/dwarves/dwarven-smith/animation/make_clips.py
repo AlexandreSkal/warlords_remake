@@ -47,6 +47,8 @@ REST = dict(pelvis=(0, 0, -.012), hips=(0, 0, 0), chest=(0, 4, 0), head=(0, 2, 0
 # The motion of the Dwarf Infantry and the Dwarf Crossbow (same build, same balance speed), with the head level (T196)
 WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.5, lift=1.7, head=4)
 JOG = Mocap(LEG, 'angry-run', 'swing-shoulders-run', mix=.5, frames=15, reach=1.095, sway=1.3, lift=1.1, head=6)
+# The Sprint of the Dwarf Runner with a stride for his own speed in the match (T324)
+SPRINT = Mocap(LEG, 'long-run', frames=20, reach=.80, roll=1.24, bob=.7, start=3, head=6)
 CARRY = hands((.075, .405, .690), (.92, .02, -.38), (-.38, .02, -.92), (-.8, .6, 0))
 RUN = hands((.140, .400, .745), (.93, .05, .36), (.36, .02, -.93), (-.8, .6, -.1))
 
@@ -63,6 +65,8 @@ CLIPS = {
     'Walk': dict(loop=True, source='w', mocap=WALK, swing=.85, grip=.5, keys={1: CARRY, WALK.frames + 1: CARRY}),
     # The second way to move, at his balance speed (T189)
     'Jog': dict(loop=True, source='own', mocap=JOG, swing=.55, grip=.25, keys={1: RUN, JOG.frames + 1: RUN}),
+    # The faster way to move, at the speed the match gives him (T324)
+    'Sprint': dict(loop=True, source='own', mocap=SPRINT, swing=.55, grip=.18, keys={1: RUN, SPRINT.frames + 1: RUN}),
     # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='', keys={
         1: {}, 29: dict(pelvis=(0, .005, -.018), chest=(0, 6, 0), head=(0, 1, 0), shoulders=(0, 0, 1.5, 1.5), **hands((.034, .400, .650), *HANG[1:])), 57: {}}),

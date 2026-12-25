@@ -12,6 +12,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Start/WarStartMenu.h"
 #include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -31,6 +32,19 @@ namespace
 	constexpr double TwiceWithin = 0.35;     // between two presses of a group
 	constexpr double PictureAfter = 1.0;     // seconds of the world, so that the ground is there
 	constexpr float FarView = 40000.f;       // cm; as far as the frame on the map reaches
+}
+
+namespace
+{
+	const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
+
+	/** The rule of a test a key stands for, as an index of EWarCheat. */
+	int32 CheatOf(const FKey& Key)
+	{
+		const FKey Keys[] = {EKeys::F, EKeys::I, EKeys::U, EKeys::L};
+		static_assert(UE_ARRAY_COUNT(Keys) == int32(EWarCheat::Count));
+		return MakeArrayView(Keys).IndexOfByKey(Key);
+	}
 }
 
 AWarScreen::AWarScreen()
@@ -210,6 +224,16 @@ void AWarScreen::Refresh()
 			NowCards = WarHud::Products(Now, *Building);
 		}
 		break;
+	case EWarDialog::Trade:
+		if (Building && Building == DialogOf && Has(TEXT("trade")))
+		{
+			if (!Trading)
+			{
+				Trading = WarHud::UsualTrade(*Now.Side(Side()));
+			}
+			NowCards = WarHud::Trade(Now, *Building, *Trading);
+		}
+		break;
 	case EWarDialog::Spells: NowCards = WarHud::Spells(Now, TArray<UWarBody*>(WarHud::Units(Side(), Chosen))); break;
 	case EWarDialog::Stances: NowCards = NowPanel.bHasStance ? WarHud::Stances(WarHud::WithStance(Side(), Chosen)) : TArray<FWarButton>(); break;
 	default: break;
@@ -277,6 +301,10 @@ FString AWarScreen::Status() const
 	{
 		return InHand.Type.IsNone() || InHand.Why.IsEmpty() ? Hint : InHand.Why;
 	}
+	if (NowDialog == EWarDialog::Trade)
+	{
+		return TEXT("Choose what to give, what for and how much; T trades. Esc closes");
+	}
 	if (NowDialog != EWarDialog::None)
 	{
 		return NowDialog == EWarDialog::Produce ? TEXT("Press a card's letter or click it; with Ctrl a unit repeats. Esc closes") : TEXT("Press a card's letter or click it. Esc closes");
@@ -286,7 +314,7 @@ FString AWarScreen::Status() const
 
 FString AWarScreen::DialogTitle() const
 {
-	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowDialog == EWarDialog::Spells ? TEXT("Spells") : NowDialog == EWarDialog::Stances ? TEXT("Attitude without an order") : NowPanel.Title;
+	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowDialog == EWarDialog::Spells ? TEXT("Spells") : NowDialog == EWarDialog::Stances ? TEXT("Attitude without an order") : NowDialog == EWarDialog::Trade ? TEXT("Trade") : NowPanel.Title;
 }
 
 void AWarScreen::CloseDialog()
@@ -362,7 +390,17 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (bMenu)
 	{
+		const int32 Cheat = CheatOf(Key);
+		if (IsTest() && Cheat != INDEX_NONE)
+		{
+			SwitchCheat(EWarCheat(Cheat));
+			return true;
+		}
 		return false;
+	}
+	if (Start().IsAsking())
+	{
+		return PressStartKey(Key);
 	}
 	if (AsksLevel())
 	{
@@ -373,7 +411,6 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		}
 		return Level != nullptr;
 	}
-	static const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Digits); ++Index)
 	{
 		if (Key == Digits[Index])
@@ -427,7 +464,7 @@ void AWarScreen::ReadKeys()
 {
 	static const TArray<FKey> Watched = []
 	{
-		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete,
+		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -490,6 +527,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("walls")) { Open(EWarDialog::Walls); }
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
 	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
+	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave"))) { Ask(Id, Building); }
@@ -545,6 +583,11 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 		Warn(Card->Why);
 		return;
 	}
+	if (NowDialog == EWarDialog::Trade)
+	{
+		PickTrade(Id);
+		return;
+	}
 	if (NowDialog == EWarDialog::Stances)
 	{
 		SetStance(EWarStance(StaticEnum<EWarStance>()->GetValueByNameString(Id.ToString())));
@@ -566,6 +609,40 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 		return;
 	}
 	Ask(FWarCatalog::Get().Unit(Id) ? TEXT("train") : TEXT("research"), WarHud::Building(Side(), Selection()), Id);
+	Refresh();
+}
+
+void AWarScreen::PickTrade(FName Card)
+{
+	if (Card == TEXT("trade"))
+	{
+		FWarCommand Command;
+		Command.Verb = Card;
+		Command.Subject = WarHud::Building(Side(), Selection());
+		Command.What = War::Name(Trading->From);
+		Command.For = War::Name(Trading->For);
+		Command.Number = Trading->Amount;
+		Player()->Command(Command);
+		Refresh();
+		return;
+	}
+	const FString Id = Card.ToString();
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		const EWarResource Kind = EWarResource(Index);
+		const bool bFrom = Id == FString(TEXT("from-")) + War::Name(Kind);
+		if (bFrom || Id == FString(TEXT("for-")) + War::Name(Kind))
+		{
+			EWarResource& This = bFrom ? Trading->From : Trading->For;
+			EWarResource& Other = bFrom ? Trading->For : Trading->From;
+			Other = Other == Kind ? This : Other; // one for itself turns them round
+			This = Kind;
+		}
+	}
+	if (Id.StartsWith(TEXT("amount-")))
+	{
+		Trading->Amount = FCString::Atoi(*Id.RightChop(7));
+	}
 	Refresh();
 }
 
@@ -859,6 +936,57 @@ FName AWarScreen::LastLevel() const
 void AWarScreen::ChooseLevel(FName Level)
 {
 	GetWorld()->GetSubsystem<UWarLevelChoice>()->Answer(Level);
+	Refresh();
+}
+
+UWarStartMenu& AWarScreen::Start() const
+{
+	return *GetWorld()->GetSubsystem<UWarStartMenu>();
+}
+
+bool AWarScreen::PressStartKey(const FKey& Key)
+{
+	UWarStartMenu& Menu = Start();
+	const int32 Digit = MakeArrayView(Digits).IndexOfByKey(Key);
+	const int32 Cheat = CheatOf(Key);
+	const bool bRules = Menu.Now().Battle <= 0;
+	if (Digit != INDEX_NONE) { Menu.Choose(Digit); return true; }
+	if (Key == EKeys::Up || Key == EKeys::Down) { Menu.Choose(Menu.Chosen() + (Key == EKeys::Up ? -1 : 1)); return true; }
+	if (Key == EKeys::Enter) { Menu.Begin(); return true; }
+	if (bRules && Cheat != INDEX_NONE) { Menu.Switch(EWarCheat(Cheat)); return true; }
+	if (bRules && Key == EKeys::M) { Menu.NextMap(); return true; }
+	if (bRules && Key == EKeys::O) { Menu.NextOpponent(); return true; }
+	if (bRules && Key == EKeys::E) { Menu.SwitchUnits(); return true; }
+	return false;
+}
+
+void AWarScreen::SaveLayout(const FString& Name)
+{
+	const FString Why = Start().Save(Name);
+	SaveNews = Why.IsEmpty() ? TEXT("Saved") : Why;
+}
+
+void AWarScreen::GoToStart()
+{
+	Player()->SetPause(false);
+	UGameplayStatics::OpenLevel(this, FName(*UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName())), true, TEXT("Menu=1"));
+}
+
+bool AWarScreen::IsTest() const
+{
+	const AWarSide* Own = Match()->Side(Side());
+	return Own && Own->bTest;
+}
+
+bool AWarScreen::HasCheat(EWarCheat Cheat) const
+{
+	const AWarSide* Own = Match()->Side(Side());
+	return Own && Own->Has(Cheat);
+}
+
+void AWarScreen::SwitchCheat(EWarCheat Cheat)
+{
+	Ask(TEXT("cheat"), nullptr, War::Name(Cheat), FVector::ZeroVector, !HasCheat(Cheat));
 	Refresh();
 }
 

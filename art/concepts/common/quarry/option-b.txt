@@ -1,0 +1,23 @@
+PARTS:
+1. Rock hill - KEEP shape, size and the long slope to the right; ADAPT: hard natural grey rock in big clear layers and facets, a little moss and thin turf on its outer slope.
+2. Cut - KEEP: round bite out of the front left, steep hollow wall nearly as high as the hill, horseshoe open to the front left; ADAPT: broken in big upright faces with grooves of picks and wedges, clearly paler than the outside, so that it reads from above.
+3. Fresh scar - KEEP down the right side of the cut; ADAPT: clean pale grey rock with a warm tint, the lightest place of the hill.
+4. Right arm - KEEP: runs forwards and ends in a blunt low nose.
+5. Floor of the cut - KEEP flat and open; ADAPT: covered with pale stone dust and chips.
+6. Ladder - KEEP place and five rungs; ADAPT: thicker poles of weathered oak, rungs bound with hemp rope, a third wider so that it reads from above.
+7. Barrels - KEEP two, a larger and a smaller one, left of the ladder; ADAPT: grey-brown oak with two iron hoops each.
+8. Large boulder - KEEP: at the back left, apart from the hill, blunt pointed top, small wedge at its left; ADAPT: the same grey rock, facets.
+9. Split boulder - KEEP: lower, cleft in two, in front of the large one, wedge at its left; ADAPT: the cleft is fresh and pale, two iron wedges still in it.
+10. Rubble of the left arm - KEEP: four or five blocks.
+11. Rubble skirt - KEEP: close row of angular blocks along the whole foot of the right arm; ADAPT: fewer and larger blocks with pale broken faces.
+12. Rubble at the mouth - KEEP: loose blocks and slabs right of the ladder.
+13. Stray blocks - KEEP: one at the left of the sign, one at the far right end.
+14. Cart - KEEP place, turn and shape; ADAPT: thick grey-brown oak planks, forged iron corners, as the cart of image 6.
+15. Rim of the cart - KEEP, in blue, all four edges; ADAPT: painted iron band, a little wider.
+16. Stone in the cart - KEEP: large angular slabs heaped over the rim; ADAPT: pale freshly broken grey stone, brighter than the hill.
+17. Wheels of the cart - KEEP: four small closed wheels, NO open spokes; ADAPT: plank discs with an iron tyre.
+18. Tongue - KEEP: short bar with an iron cross grip at the front left end.
+19. Sign - KEEP: one post, framed board, front right, faces the viewer; ADAPT: thicker post of weathered oak, its foot held by three stones, board a quarter larger.
+20. Panel of the sign - KEEP, in blue, left and right edges notched inwards, no letters; ADAPT: a painted hide stretched in the frame with a few laces.
+OPTION:
+THIS OPTION is "Our style": the same quarry, part by part, in the neutral look of our game, made by nobody in particular: grey rock #77736B with pale fresh faces #A9A498, weathered grey-brown oak #6B5A48, worn forged iron #55565A, pale hemp #B09A6E, a little moss. Few big clear shapes that read from high above. Add nothing that is not in the list: no crane, no tools, no style of dwarves, elves or orcs.

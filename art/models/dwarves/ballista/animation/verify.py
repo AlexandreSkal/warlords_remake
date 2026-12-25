@@ -8,7 +8,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../../../..'); sys.path[:0] = [os.path.join(HERE, '../rig')]
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../../../..'); sys.path[:0] = [os.path.join(HERE, '../rig'), os.path.join(HERE, '../../../../pipeline/tools')]
+import pace
 from machine import HUBS, PARTS
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p)); info = load(os.path.join(out, 'clips.json')); bad = []
 
@@ -61,14 +62,13 @@ for c in ('Walk', 'Run'):
     top = np.argmax(co0[:, 2] * of('wheel_fl')); check(C[1][top, 1] < C[0][top, 1], f'{c}: the top of the wheels goes forward')
     check(np.ptp(step) < .05, f'{c}: all wheels turn evenly, {step.mean():.1f} degrees a frame'); own[c] = np.radians(step.mean()) * .375 * 100 * info[c]['fps']; check(abs(own[c] - info[c]['rollSpeed']) < 1, f'{c}: rolls {own[c]:.0f} cm/s, as in clips.json')
     cut = max(depth(p, w, 'body') for p in C[::3] for w in ('wheel_fl', 'wheel_rr')); rest = max(depth(co0, w, 'body') for w in ('wheel_fl', 'wheel_rr')); check(cut < rest + .03, f'{c}: the rattling carriage does not rub on the wheels ({cut * 100:.1f} cm, {rest * 100:.1f} at rest)')
-move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/ballista.json')['stats']['speed'] * move['cmPerSpeed']
-check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s')
+check(*pace.fitting(own, pace.of_unit('ballista')))
 
 B, C = data['Attack']; check(gap(stand, B[0]) < 1e-3 and gap(stand, B[-1]) < 1e-3, 'Attack: starts and ends on Idle frame 1'); go = info['Attack']['events']['release'] - 1
 size = np.ptp(C[:, of('bolt')], axis=1).max(1); check(size[:go].min() > 2 and size[go] < .001, f'Attack: the bolt is there until frame {go} and gone at the release, frame {go + 1}'); check(size[-1] > 2, 'Attack: a new bolt lies there at the end')
 span = np.linalg.norm(C[:, left].mean(1) - C[:, right].mean(1), axis=1); check(span[go - 1] < span[0] - .12 and span[go] > span[0] + .1, f'Attack: the bow closes from {span[0]:.2f} to {span[go - 1]:.2f} m and springs open to {span[go]:.2f}')
 off = np.abs(((C[:, left].mean(1) + C[:, right].mean(1)) / 2 - C[:, middle].mean(1))[go + 5]); check(off.max() < .08, f'Attack: the string is straight after the shot ({off.max() * 100:.1f} cm)')
-blow = dict(map(tuple, next(t for t in load(ROOT + '/content/mechanics/attack-rate.json')['tables'] if t['id'] == 'blow-seconds')['rows']))[need / move['cmPerSpeed']]; mine = (len(C) - 1) / info['Attack']['fps']; check(.9 < blow / mine < 1.1, f'Attack: lasts {mine:.2f} s, the game wants {blow}')
+blow = dict(map(tuple, next(t for t in load(ROOT + '/content/mechanics/attack-rate.json')['tables'] if t['id'] == 'blow-seconds')['rows']))[pace.speed_of('ballista')]; mine = (len(C) - 1) / info['Attack']['fps']; check(.9 < blow / mine < 1.1, f'Attack: lasts {mine:.2f} s, the game wants {blow}')
 B, C = data['Death']; check(gap(stand, B[0]) < 1e-3, 'Death: starts on Idle frame 1'); check(np.abs(C[-1] - C[-6]).max() < .005, 'Death: lies still at the end')
 under = C[-1][of('body')]; f, r = under[under[:, 1] < -.5][:, 2].min(), under[under[:, 1] > .5][:, 2].min(); check(max(f, r) < .06, f'Death: the carriage lies on the ground in front ({f * 100:.1f} cm) and behind ({r * 100:.1f})')
 for w in HUBS: d = [depth(p, w, 'body') for p in C]; j = int(np.argmax(d)); check(d[-1] < .02 and max(d) < .16, f'Death: {w} clear of the carriage at the end ({d[-1] * 100:.1f} cm; most {d[j] * 100:.1f} at frame {j + 1})')

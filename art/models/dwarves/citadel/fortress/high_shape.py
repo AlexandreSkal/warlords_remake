@@ -15,7 +15,10 @@ SCAN = 2048
 SLATES = [(760, 420, 1130, 760), (720, 760, 1190, 1080), (60, 60, 280, 380), (330, 230, 640, 420), (1430, 60, 1830, 330),
           (1180, 300, 1500, 520), (730, 1190, 1050, 1500), (1080, 1190, 1290, 1560), (80, 1700, 380, 1960), (1640, 180, 1880, 440)]
 rng = np.random.default_rng(300)
-MESH = defaultdict(lambda: {"co": [], "no": [], "uv": [], "tone": [], "quad": [], "n": 0})
+MESH = defaultdict(lambda: {"co": [], "no": [], "uv": [], "tone": [], "quad": [], "who": [], "n": 0})
+WHO = ""  # The wall being built, noted with each of its pieces.
+BEDS = {}  # Wall name -> heights of its courses: the stages of light_shape.py end on one of them.
+BURIED = None  # A name: stones hidden inside another wall go to that material, for the stages. They change no other stone.
 STONES = defaultdict(list)  # Wall name -> (angle, height, half width) of its stones, for verify_high.py.
 
 
@@ -27,6 +30,7 @@ def add(mat, co, no, uv, tone, quads):
     m["uv"].append(np.asarray(uv, np.float32).reshape(-1, 2))
     m["tone"].append(np.broadcast_to(np.asarray(tone, np.float32), co.shape) if np.ndim(tone) < 2 else np.asarray(tone, np.float32).reshape(-1, 3))
     m["quad"].append(np.asarray(quads) + m["n"])
+    m["who"].append(WHO)
     m["n"] += len(co)
 
 
@@ -195,9 +199,13 @@ def lay_course(place, xs, low, high, tone, laid=None, **k):
     slant = np.concatenate([[0], rng.uniform(-1, 1, len(xs) - 2) * .07 * mean, [0]]) if len(xs) > 2 else np.zeros(2)
     for i in range(len(xs) - 1):
         u0, u1 = xs[i], xs[i + 1]
-        if laid and not laid(u0, u1):
-            continue
         sides = (u0 - slant[i], u0 + slant[i], u1 - slant[i + 1], u1 + slant[i + 1])
+        if laid and not laid(u0, u1):
+            if BURIED:
+                state = rng.bit_generator.state
+                stone(place, sides, low, high, tone(), **k, mat=BURIED)
+                rng.bit_generator.state = state
+            continue
         if mean > .24 and rng.random() < .10:  # Two thin stones instead of one.
             f = rng.uniform(.4, .6)
             cut = lambda u: low(u) + (high(u) - low(u)) * f
@@ -208,7 +216,7 @@ def lay_course(place, xs, low, high, tone, laid=None, **k):
             stone(place, sides, low, high, tone(), **k)
 
 
-def stone(place, sides, low, high, tone, out=0.0, step=.052, depth=JOINT, swell=1.0):
+def stone(place, sides, low, high, tone, out=0.0, step=.052, depth=JOINT, swell=1.0, mat="stone"):
     """One stone on a wall: worn round at corners and edges, a little bulged, with a flat blow of the hammer or two.
     place(u, h, out) gives the point; sides: left at the bottom and top, right at the bottom and top."""
     l0, l1, r0, r1 = sides
@@ -241,7 +249,7 @@ def stone(place, sides, low, high, tone, out=0.0, step=.052, depth=JOINT, swell=
     p = place(u, low(u) + (high(u) - low(u)) * z, o)
     turn = rng.random() < .5
     uv = np.stack([-x if turn else x, y], -1) / 2 + rng.random(2)  # A picture is two metres wide.
-    grid("stone", p, uv, np.asarray(tone) * (.88 + .12 * round_)[..., None] * stain(p))
+    grid(mat, p, uv, np.asarray(tone) * (.88 + .12 * round_)[..., None] * stain(p))
 
 
 def courses(low, high, big, small, foot=0.0):
@@ -261,9 +269,11 @@ def split(length, mean):
 
 
 def round_wall(body, low=0.0, high=None, big=.46, small=.235, foot=1.2, hidden=(), mean=1.8, plinth=0.0):
+    global WHO
+    WHO = body.name
     high = high or body.high
     holes = HOLES.get(body.name, [])
-    hs = courses(low, high, big, small, foot)
+    hs = BEDS[body.name] = courses(low, high, big, small, foot)
     rs = [float(body.r((a + b) / 2)) for a, b in zip(hs, hs[1:])]
     lines = bed_lines(hs, [2 * math.pi * float(body.r(h)) for h in hs])
     tall = []  # Stones two courses high: their angle and half their width.
@@ -327,6 +337,7 @@ def round_wall(body, low=0.0, high=None, big=.46, small=.235, foot=1.2, hidden=(
         keep &= ~((hc > o[1]) & (hc < o[4]) & (near < o[2] + .02))
     no = np.stack([np.sin(np.radians(A)), -np.cos(np.radians(A)), np.zeros_like(A)], -1)
     add("mortar", co, no, np.stack([np.radians(A) * body.top, H], -1), np.where(H[..., None] < .5, (1.05, 1.1, .85), (1.22, 1.2, 1.1)), np.stack([i, i + 1, i + c + 1, i + c], 1)[keep])
+    WHO = ""
 
 
 def frame_axes(body, a, h):
@@ -441,6 +452,8 @@ def rib(points, normals, wide, thick, mat="band", every=.0, size=.03):
 
 
 def dome(x, y, z, r, squash, ribs=8, crown=.22, rings=(), brackets=0, rim=.16, start=0.0, seams=True, thin=1.0):
+    global WHO
+    WHO = f"dome {x} {y}"
     f = np.linspace(0, np.pi / 2, 25)
     prof = np.stack([r * np.cos(f), z + r * squash * np.sin(f)], 1)
     prof[-1, 0] = .004
@@ -473,6 +486,7 @@ def dome(x, y, z, r, squash, ribs=8, crown=.22, rings=(), brackets=0, rim=.16, s
         d = np.array((math.sin(a), -math.cos(a), 0))
         side = np.array((math.cos(a), math.sin(a), 0))
         block("band", np.array((x, y, z - rim - .12)) + d * (r - .06), np.stack([side, d, (0, 0, 1)]), (.11, .2, .26), .015)
+    WHO = ""
 
 
 # ---------------------------------------------------------------- the building
@@ -505,6 +519,7 @@ def ring_wall():
         for foot, hs in ((True, np.array((0, .36, 1.0))), (False, courses(.72, 2.1, .21, .21))):
             place = ring_place(sign, foot)
             lines = bed_lines(hs)
+            BEDS[("ring foot" if foot else "ring wall") + (" out" if sign > 0 else " in")] = hs
             for i, (h0, h1) in enumerate(zip(hs, hs[1:])):
                 xs = lo + split(hi - lo, .62 if foot else (h1 - h0) * 1.75)
                 mid = min((h0 + h1) / 2, .75) if foot else (h0 + h1) / 2

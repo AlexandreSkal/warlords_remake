@@ -6,6 +6,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Game/Combat/WarMissiles.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarStandIn.h"
@@ -158,6 +159,10 @@ UInstancedStaticMeshComponent* UWarEffects::Pool(const TCHAR* Material, const TC
 
 void UWarEffects::Puff(const FWarPuff& New)
 {
+	if (UWarSight::Hides(GetWorld(), New.At))
+	{
+		return;
+	}
 	if (!Puffs)
 	{
 		Puffs = Pool(TEXT("M_FxPuff"), TEXT("Plane"), MostPuffs, PuffNumbers);
@@ -176,7 +181,7 @@ void UWarEffects::Puff(const FWarPuff& New)
 
 void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float Strength, float Spreads, float Seconds, EWarBlood Colour)
 {
-	if (MostStains <= 0)
+	if (MostStains <= 0 || UWarSight::Hides(GetWorld(), At))
 	{
 		return;
 	}
@@ -548,6 +553,10 @@ void UWarEffects::Lay(AActor& Body)
 
 void UWarEffects::Trail(const FWarShot& Shot)
 {
+	if (UWarSight::Hides(GetWorld(), Shot.From) && UWarSight::Hides(GetWorld(), Shot.To))
+	{
+		return;
+	}
 	if (!Lines)
 	{
 		Lines = Pool(TEXT("M_FxTrail"), TEXT("Plane"), MostLines, LineNumbers);

@@ -74,7 +74,7 @@ for name in poses.POSES:
     out = abs(co[:, 0]) > .35
     for k in (1, 3): s, d = inside(along(p, k, out), BVHTree.FromPolygons([Vector(x) for x in p], tri)); check(s <= .003, f'{name}: {s:.1%} of the {"left" if k == 1 else "right"} wing, without its root, is inside the body (deepest {d:.1f} cm)')
     limb = arms & skin & (abs(co[:, 0]) > .85); s, d = inside(p[limb], tree); check(s <= .02, f'{name}: {s:.0%} of forearms and hands is inside the body (deepest {d:.1f} cm)')
-    low = p[skin, 2].min(); check(abs(low) < .035 if not lift else low > .5, f'{name}: lowest point of the body {low * 100:.0f} cm above the floor'); check(p[~skin, 2].min() > -.01, f'{name}: wings and whip {p[~skin, 2].min() * 100:.0f} cm above it')
+    low = p[skin, 2].min(); check(abs(low) < .035 if not lift else low > .5, f'{name}: lowest point of the body {low * 100:.0f} cm above the floor'); kept = ~skin if lift else np.isin(part, (1, 3)); check(p[kept, 2].min() > -.01, f'{name}: wings{" and whip" if lift else ""} {p[kept, 2].min() * 100:.0f} cm above it')      # standing is only a test, and the lash of T332 is longer than he is high
     check(all(abs(i['reach missing']) < .02 for i in info.values()), f'{name}: the hand reaches')
 
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(src, 'SK_Daemon.fbx'))

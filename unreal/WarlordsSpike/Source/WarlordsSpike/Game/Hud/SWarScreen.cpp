@@ -4,6 +4,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -24,6 +25,7 @@ namespace
 {
 	constexpr int32 CardColumns = 4;
 	constexpr int32 MostCards = 12;
+	constexpr int32 TradeAmounts = 6;
 	constexpr int32 QueueShown = 6;
 	constexpr int32 TilesShown = 12;
 	constexpr int32 LinesShown = 8;
@@ -112,23 +114,39 @@ namespace
 			FSlateDrawElement::MakeBox(Out, Layer, Room.ToPaintGeometry(), bPicture ? &Ground : White(), ESlateDrawEffect::None, bPicture ? FLinearColor::White : FLinearColor(0.05f, 0.09f, 0.05f));
 
 			const UWarMatch* Match = Screen->Match();
+			const UWarSight& Sight = *Match->GetWorld()->GetSubsystem<UWarSight>();
+			if (Sight.Picture())
+			{
+				Fog.SetResourceObject(Sight.Picture());
+				FSlateDrawElement::MakeBox(Out, ++Layer, Room.ToPaintGeometry(), &Fog, ESlateDrawEffect::None, FLinearColor::Black); // dark where its opacity is high
+			}
 			const auto Dot = [&](const FVector2D& At, double Wide, const FLinearColor& Colour, int32 Above)
 			{
 				FSlateDrawElement::MakeBox(Out, Layer + Above, Room.ToPaintGeometry(FVector2D(Wide, Wide), FSlateLayoutTransform(At * Size - FVector2D(Wide, Wide) * 0.5)), White(), ESlateDrawEffect::None, Colour);
 			};
+			const auto Mark = [&](const FVector& Place, int32 Side, double Wide, bool bUnit)
+			{
+				const AWarSide* Owner = Match->Side(Side);
+				const FVector2D At = Screen->MapView().ToMap(Place);
+				Dot(At, Wide + 2.0, FLinearColor(0.f, 0.f, 0.f), bUnit ? 3 : 1);
+				Dot(At, Wide, Owner ? Owner->Colour * 1.6f : FLinearColor(0.9f, 0.75f, 0.35f), bUnit ? 4 : 2);
+			};
 			for (const UWarBody* Body : Match->Bodies())
 			{
-				if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap())
+				if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap() || !Sight.Sees(Screen->Side(), *Body))
 				{
 					continue;
 				}
-				const AWarSide* Owner = Match->Side(Body->GetSide());
-				const FVector2D At = Screen->MapView().ToMap(Body->Place());
 				const bool bUnit = Body->IsA<UWarUnit>();
 				const double Wide = bUnit ? (WarHud::IsHero(*Body) ? 6.0 : 4.0) : Body->IsA<UWarMine>() ? 7.0 : 9.0;
-				const FLinearColor Colour = Owner ? Owner->Colour * 1.6f : FLinearColor(0.9f, 0.75f, 0.35f);
-				Dot(At, Wide + 2.0, FLinearColor(0.f, 0.f, 0.f), bUnit ? 3 : 1);
-				Dot(At, Wide, Colour, bUnit ? 4 : 2);
+				Mark(Body->Place(), Body->GetSide(), Wide, bUnit);
+			}
+			for (const FWarMemory* Each : Sight.Memories(Screen->Side()))
+			{
+				if (!Each->bNow && Each->Hits > 0.f)
+				{
+					Mark(Each->Place, Each->Side, Each->bMine ? 7.0 : 9.0, false); // as he last saw it
+				}
 			}
 			TArray<FVector2f> Corners;
 			for (const FVector2D& Corner : Screen->MapFrame())
@@ -181,7 +199,7 @@ namespace
 
 		AWarScreen* Screen = nullptr;
 		bool bLooking = false;
-		mutable FSlateBrush Ground;
+		mutable FSlateBrush Ground, Fog;
 	};
 }
 
@@ -195,6 +213,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		SNew(SOverlay)
 		.Visibility(EVisibility::SelfHitTestInvisible)
 		+ SOverlay::Slot()[SAssignNew(Canvas, SConstraintCanvas).Visibility(EVisibility::SelfHitTestInvisible)]
+		+ SOverlay::Slot()[StartMenu()]
 		+ SOverlay::Slot()[LevelChoice()]
 		+ SOverlay::Slot()[Menu()]
 		+ SOverlay::Slot()[EndOfMatch()]
@@ -209,7 +228,7 @@ void SWarScreen::Construct(const FArguments& Args)
 			Words([this]
 			{
 				const AWarSide* Side = Screen->Match()->Side(Screen->Side());
-				return Side ? FString::Printf(TEXT("Army %d / %d"), Side->ArmyUsed, Side->ArmyLimit) : FString();
+				return !Side ? FString() : Side->Has(EWarCheat::NoLimit) ? FString::Printf(TEXT("Army %d"), Side->ArmyUsed) : FString::Printf(TEXT("Army %d / %d"), Side->ArmyUsed, Side->ArmyLimit);
 			}, 21.f, [this]
 			{
 				const AWarSide* Side = Screen->Match()->Side(Screen->Side());
@@ -230,6 +249,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		]));
 	Put(TEXT("resource-bar"), Stocks());
 	Put(TEXT("card-dialog"), CardDialog());
+	Put(TEXT("card-dialog"), TradeDialog());
 	Put(TEXT("control-groups"), GroupRow());
 	Put(TEXT("status-line"), StatusLine());
 
@@ -681,6 +701,96 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 		]);
 }
 
+TSharedRef<SWidget> SWarScreen::DialogHead()
+{
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Words([this] { return Screen->DialogTitle(); }, 26.f, FArt::Gold)]
+		+ SHorizontalBox::Slot().AutoWidth()
+		[
+			SNew(SButton).ButtonStyle(&Art->Bare).IsFocusable(false).ContentPadding(0.f)
+			.OnClicked_Lambda([this] { Screen->CloseDialog(); return FReply::Handled(); })
+			[Image(Art->Picture(TEXT("close")), 34.f)]
+		];
+}
+
+TSharedRef<SWidget> SWarScreen::TradeCard(int32 Index, float Wide)
+{
+	const auto Now = [this, Index] { return CardAt(Index); };
+	const auto IsOn = [Now] { return Now() && Now()->bOn; };
+	return ShownWhen([Now] { return Now() != nullptr; },
+		SNew(SBox).WidthOverride(Wide).HeightOverride(58.f)
+		[
+			SNew(SButton)
+			.ButtonStyle(&Art->Card)
+			.IsFocusable(false)
+			.ContentPadding(FMargin(9.f, 8.f, 9.f, 6.f))
+			.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Pick(FName(Now()->Id)); } return FReply::Handled(); })
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot().VAlign(VAlign_Center)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+					[
+						ShownWhen([Now] { return Now() && !Now()->Icon.IsNone(); },
+							SNew(SBox).WidthOverride(30.f).HeightOverride(26.f).Padding(FMargin(0.f, 0.f, 4.f, 0.f))
+							[
+								SNew(SImage).Image_Lambda([this, Now] { return Now() ? Art->Picture(FName(TEXT("icon_") + Now()->Icon.ToString())) : nullptr; })
+							])
+					]
+					+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Words([Now] { return Now() ? Now()->Name : FString(); }, 18.f, [IsOn] { return IsOn() ? FArt::Gold : FArt::Dim; })]
+				]
+				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center)[Words([Now] { return Now() ? Now()->KeyText() : FString(); }, 17.f, FArt::Gold)]
+				+ SOverlay::Slot().VAlign(VAlign_Bottom)
+				[
+					ShownWhen(IsOn, SNew(SBox).HeightOverride(4.f)[SNew(SImage).Image(White()).ColorAndOpacity(FArt::Gold)])
+				]
+			]
+		]);
+}
+
+TSharedRef<SWidget> SWarScreen::TradeDialog()
+{
+	const auto Last = [this]() -> const FWarButton* { return Screen->Cards().IsEmpty() ? nullptr : &Screen->Cards().Last(); };
+	const TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox);
+	const auto AddRow = [&](const TCHAR* Asks, int32 First, int32 Count, float Wide)
+	{
+		const TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(88.f)[Words(Asks, 20.f, FArt::Pale)]];
+		for (int32 Index = First; Index < First + Count; ++Index)
+		{
+			Row->AddSlot().AutoWidth().Padding(2.f)[TradeCard(Index, Wide)];
+		}
+		Rows->AddSlot().AutoHeight().Padding(0.f, 2.f)[Row];
+	};
+	AddRow(TEXT("Give"), 0, War::Resources, 150.f);
+	AddRow(TEXT("For"), War::Resources, War::Resources, 150.f);
+	AddRow(TEXT("Amount"), 2 * War::Resources, TradeAmounts, 98.f);
+	return SNew(SBox).VAlign(VAlign_Bottom)
+	[
+		ShownWhen([this] { return Screen->Dialog() == EWarDialog::Trade; },
+			Framed(TEXT("frame"), 20.f,
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)[DialogHead()]
+				+ SVerticalBox::Slot().AutoHeight()[Rows]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+				[
+					SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(12.f)
+					[
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().VAlign(VAlign_Center)
+						[
+							Words([Last] { return !Last() ? FString() : Last()->Why.IsEmpty() ? Last()->Text : Last()->Why; }, 20.f, [Last] { return Last() && !Last()->Why.IsEmpty() ? FArt::Red : FArt::Gold; }, true)
+						]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+						[
+							SNew(SBox).WidthOverride(150.f).HeightOverride(48.f)[PlainButton([] { return FString(TEXT("Trade  (T)")); }, 20.f, [this] { Screen->Pick(TEXT("trade")); })]
+						]
+					]
+				]))
+	];
+}
+
 TSharedRef<SWidget> SWarScreen::CardDialog()
 {
 	const TSharedRef<SGridPanel> Grid = SNew(SGridPanel);
@@ -691,19 +801,12 @@ TSharedRef<SWidget> SWarScreen::CardDialog()
 	const auto Over = [this] { return CardAt(CardAt(OverCard) ? OverCard : 0); };
 	return SNew(SBox).VAlign(VAlign_Bottom)
 	[
-		ShownWhen([this] { return Screen->Dialog() != EWarDialog::None; },
+		ShownWhen([this] { return Screen->Dialog() != EWarDialog::None && Screen->Dialog() != EWarDialog::Trade; },
 			Framed(TEXT("frame"), 20.f,
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)
 				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Words([this] { return Screen->DialogTitle(); }, 26.f, FArt::Gold)]
-					+ SHorizontalBox::Slot().AutoWidth()
-					[
-						SNew(SButton).ButtonStyle(&Art->Bare).IsFocusable(false).ContentPadding(0.f)
-						.OnClicked_Lambda([this] { Screen->CloseDialog(); return FReply::Handled(); })
-						[Image(Art->Picture(TEXT("close")), 34.f)]
-					]
+					DialogHead()
 				]
 				+ SVerticalBox::Slot().AutoHeight()[Grid]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 6.f, 0.f, 0.f)
@@ -792,6 +895,12 @@ TSharedRef<SWidget> SWarScreen::Menu()
 			]
 		];
 	}
+	const TSharedRef<SVerticalBox> Cheats = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 8.f, 0.f, 2.f)[Words(TEXT("Rules of your side in this test"), 17.f, FArt::Dim)];
+	for (int32 Index = 0; Index < int32(EWarCheat::Count); ++Index)
+	{
+		Cheats->AddSlot().AutoHeight().Padding(0.f, 2.f)[CheatButton(Index, [this, Index] { return Screen->HasCheat(EWarCheat(Index)); }, [this, Index] { Screen->SwitchCheat(EWarCheat(Index)); }, 17.f)];
+	}
 	return ShownWhen([this] { return Screen->IsMenuOpen(); },
 		SNew(SBorder).BorderImage(White()).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.55f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
@@ -806,7 +915,9 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Speeds]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Camera: ") + Screen->CameraName(); }, [this] { Screen->NextCamera(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Blood: ") + Screen->BloodName(); }, [this] { Screen->NextBlood(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[ShownWhen([this] { return Screen->IsTest(); }, Cheats)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Quit")); }, [this] { Screen->Quit(); })])
 			]
 		]);
@@ -887,6 +998,7 @@ TSharedRef<SWidget> SWarScreen::EndOfMatch()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 24.f)[HeroAtTheEnd()]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Play again (Enter)"), [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Look at the map"), [this] { Screen->WatchOn(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Start menu"), [this] { Screen->GoToStart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Quit"), [this] { Screen->Quit(); })])
 			]
 		]);

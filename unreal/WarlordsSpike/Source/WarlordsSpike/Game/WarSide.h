@@ -39,6 +39,12 @@ public:
 	UPROPERTY(Replicated) int32 ArmyUsed = 0;
 	UPROPERTY(Replicated) int32 ArmyLimit = 0;
 
+	/** Set in a test only: the rules of it that are off, one bit for each EWarCheat. */
+	UPROPERTY(Replicated) uint8 Cheats = 0;
+	/** Whether this is a test, where the player may switch them (command `cheat`). */
+	UPROPERTY(Replicated) bool bTest = false;
+	bool Has(EWarCheat Cheat) const { return (Cheats >> int32(Cheat)) & 1; }
+
 	/** Takes the colour and the cloth of its Number; UWarMatch::AddSide does it, so no match forgets it. */
 	void Dress();
 	bool Affords(const FWarCost& Price) const;

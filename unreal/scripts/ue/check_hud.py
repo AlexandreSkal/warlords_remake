@@ -147,6 +147,49 @@ shot {OUT}/11-aim.png
 click 960 300
 5
 expect status ''
+look runelord
+40
+build trading-post 960 330
+20
+on trading-post
+10
+expect selected 1 'Trading Post'
+shot {OUT}/11b-post.png
+10
+stock 500 400 800 300
+click 857 847
+10
+expect dialog 6
+click 655 436
+click 345 502
+click 370 568
+5
+shot {OUT}/11c-trade.png
+5
+click 660 644
+10
+expect metal 500 crystal 600 stone 300
+key E
+key S
+key X
+key T
+10
+expect metal 550 crystal 600 stone 200
+stock 500 990 800 300
+15
+shot {OUT}/11d-trade-near-limit.png
+5
+key T
+10
+expect metal 1000 crystal 800 stone 280
+key T
+10
+expect metal 1000 crystal 800 stone 280
+shot {OUT}/11e-trade-full.png
+10
+key Escape
+5
+expect dialog 0
 lose 2
 30
 shot {OUT}/12-victory.png
@@ -236,6 +279,113 @@ expect Hero
 shot {OUT}/9-hero-again.png
 10
 """
+elif os.environ.get("HUD_MENU"):  # by play_match.sh --menu: the start menu, a test in which all comes at one click, and back
+    STEPS = f"""
+move 960 100
+60
+shot {OUT}/1-menu.png
+10
+key Two
+10
+shot {OUT}/2-build-freely.png
+10
+key Enter
+240
+on dwarven-smith
+10
+expect 'Dwarven Smith'
+key B
+10
+key C
+5
+spot
+click here
+10
+expect placing None
+shot {OUT}/3-citadel.png
+10
+key B
+10
+shot {OUT}/4-cards.png
+10
+key A
+5
+spot
+click here
+10
+key Tab
+10
+expect 'Citadel'
+key Tab
+10
+expect 'Armory'
+shot {OUT}/5-base.png
+10
+key Escape
+10
+shot {OUT}/6-pause.png
+10
+expect menu 1
+key F
+5
+key Escape
+10
+key Escape
+5
+click 952 794
+240
+expect layout 'Match' map 'Green Valley'
+click 1110 725
+5
+key M
+type My base
+5
+expect map 'Green Valley'
+shot {OUT}/7-name.png
+10
+click 1424 725
+10
+expect layout 'My base'
+shot {OUT}/8-saved.png
+10
+click 1424 725
+10
+expect layouts 7
+key Three
+10
+key Enter
+240
+shot {OUT}/9-units.png
+10
+key Escape
+10
+click 952 794
+240
+key Two
+5
+key M
+5
+expect map 'Westeros'
+key Enter
+400
+shot {OUT}/10-westeros.png
+10
+key Escape
+10
+click 952 794
+240
+key Six
+10
+expect layout '500 against 500'
+key Enter
+500
+shot {OUT}/11-battle.png
+10
+key Escape
+10
+shot {OUT}/12-battle-pause.png
+10
+"""
 elif os.environ.get("HUD_LEVEL"):  # on L_Match, by play_match.sh --level: a click chooses the level of the computer
     STEPS = f"""
 move 960 200
@@ -268,6 +418,53 @@ key Six
 key H
 10
 expect Hero
+"""
+elif os.environ.get("HUD_FOG"):  # on a match map, by play_match.sh --fog: what the player sees, and where his clicks go (T327)
+    X, Y = map(float, os.environ["HUD_FOG"].split())  # metres from the first builder, over the open ground of the base
+    STEPS = f"""
+move 960 500
+60
+shot {OUT}/1-start.png
+10
+bring armory 2 {X} {Y}
+bring dwarf-crossbow 2 {X * 0.9 + Y * 0.2} {Y * 0.9 - X * 0.2}
+look dwarf-crossbow
+40
+on dwarf-crossbow
+10
+expect selected 0
+on armory
+10
+expect selected 0
+shot {OUT}/2-unseen.png
+10
+bring dwarf-runner 1 {X * 0.75} {Y * 0.75}
+40
+on dwarf-crossbow
+10
+expect selected 1 'Dwarf Crossbow'
+shot {OUT}/3-seen.png
+10
+bring dwarf-runner 1 3 0
+40
+expect selected 0
+on dwarf-crossbow
+10
+expect selected 0
+on armory
+10
+expect selected 1 'Armory' doing 'As it was last seen'
+shot {OUT}/4-remembered.png
+10
+wide 230
+look dwarven-smith
+40
+shot {OUT}/5-whole.png
+10
+lose 2
+60
+shot {OUT}/6-over.png
+10
 """
 elif os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
@@ -397,6 +594,10 @@ def tick(_):
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])
+        return
+    if step.startswith("wide "):  # metres across the view
+        pawn = next(p for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()).get_controlled_pawn()
+        pawn.get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)
         return
     unreal.SystemLibrary.execute_console_command(world(), "War.Hud " + step)
     s["next"] = s["n"] + 1

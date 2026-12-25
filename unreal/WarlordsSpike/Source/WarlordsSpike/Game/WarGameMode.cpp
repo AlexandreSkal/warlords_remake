@@ -12,6 +12,8 @@
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Record/WarRecorder.h"
+#include "Game/Start/WarStartMenu.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -21,10 +23,14 @@
 #include "Kismet/GameplayStatics.h"
 #include "Misc/App.h"
 #include "Misc/CommandLine.h"
+#include "Misc/PackageName.h"
+#include "NavigationSystem.h"
 
 namespace
 {
 	const FName StartingHero(TEXT("dwarf-hero"));
+	constexpr float ParadeAhead = 1200.f, ParadeRow = 300.f; // cm
+	constexpr float FieldApart = 7000.f; // cm from the middle of an open field to a start
 }
 
 // An AInfo has no place of its own, so these get one.
@@ -106,11 +112,27 @@ void AWarGameMode::StartPlay()
 {
 	Super::StartPlay();
 	UWarMatch* Match = GetWorld()->GetSubsystem<UWarMatch>();
+	if (UWarStartMenu::Wanted(OptionsString, FApp::IsUnattended()))
+	{
+		AskWhatToPlay();
+		return;
+	}
 	if (const int32 Army = UGameplayStatics::GetIntOption(OptionsString, TEXT("Battle"), 0); Army > 0)
 	{
 		WarBigBattle::SetUp(*Match, Army, UGameplayStatics::GetIntOption(OptionsString, TEXT("Armies"), 2), FVector::ZeroVector);
+		Cover(false);
 		Start(TEXT("battle"));
 		return;
+	}
+	if (!TActorIterator<AWarStart>(GetWorld()) && UWarStartMenu::IsTest(OptionsString))
+	{
+		// An open field has no places to start; a test gets two, face to face.
+		for (const int32 Number : {1, 2})
+		{
+			AWarStart* Start = GetWorld()->SpawnActor<AWarStart>(FVector(Number == 1 ? -FieldApart : FieldApart, 0.f, 0.f), FRotator::ZeroRotator);
+			Start->Side = Number;
+			Start->bTowers = false;
+		}
 	}
 	for (TActorIterator<AWarMineSpot> It(GetWorld()); It; ++It)
 	{
@@ -136,6 +158,7 @@ void AWarGameMode::StartPlay()
 			FoundAt(**It, false, NAME_None);
 		}
 	}
+	Cover(bPlayer);
 	if (!bPlayer && !bComputer)
 	{
 		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
@@ -148,6 +171,18 @@ void AWarGameMode::StartPlay()
 		return;
 	}
 	Open(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Level"))));
+}
+
+void AWarGameMode::Cover(bool bPlayer)
+{
+	// ?Fog=none, known or hidden. Who only watches computers sees all.
+	const FString Asked = UGameplayStatics::ParseOption(OptionsString, TEXT("Fog"));
+	const EWarFog Kind = Asked == TEXT("none") ? EWarFog::None : Asked == TEXT("known") ? EWarFog::Known : Asked == TEXT("hidden") || bPlayer ? EWarFog::Hidden : EWarFog::None;
+	UE_CLOG(!Asked.IsEmpty() && Asked != TEXT("none") && Asked != TEXT("known") && Asked != TEXT("hidden"), LogWar, Error, TEXT("There is no ?Fog=%s; say none, known or hidden"), *Asked);
+	UWarSight& Sight = *GetWorld()->GetSubsystem<UWarSight>();
+	Sight.Begin(Kind, GetDefault<AWarCameraPawn>()->Bounds + 1000.f); // the land the map of the screen shows
+	const AWarPlayerController* Player = Cast<AWarPlayerController>(GetWorld()->GetFirstPlayerController());
+	Sight.LookAs(Player ? Player->Side : 1);
 }
 
 void AWarGameMode::Open(FName Level)
@@ -166,14 +201,69 @@ void AWarGameMode::Open(FName Level)
 		const FString Own = UGameplayStatics::ParseOption(OptionsString, FString::Printf(TEXT("Level%d"), Each->Side)); // ?Level2=knight
 		FoundAt(*Each, true, Own.IsEmpty() ? Level : FName(*Own));
 	}
-	Start(FString());
+	Start(UWarStartMenu::IsTest(OptionsString) ? TEXT("test") : TEXT(""));
+}
+
+void AWarGameMode::AskWhatToPlay()
+{
+	const FString Path = UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName());
+	const FString Here = FPackageName::GetShortName(Path);
+	GetWorld()->GetSubsystem<UWarStartMenu>()->Ask(Here, !FApp::IsUnattended(), [this, Path, Here](const FString& Map, const FString& Options)
+	{
+		UGameplayStatics::OpenLevel(this, FName(*(Map == Here ? Path : TEXT("/Game/Warlords/Maps/") + Map)), true, Options);
+	});
+}
+
+FVector AWarGameMode::Parade(UWarMatch& Match, int32 Side, const FVector& At, int32 Each) const
+{
+	TArray<FName> Types;
+	for (const TPair<FName, FWarUnitType>& Type : FWarCatalog::Get().Units)
+	{
+		if (Type.Value.Race == Match.Side(Side)->Race)
+		{
+			Types.Add(Type.Key);
+		}
+	}
+	Types.Sort(FNameLexicalLess());
+	const FVector Ahead = (-At).GetSafeNormal2D();
+	const FVector Along(-Ahead.Y, Ahead.X, 0.f);
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	int32 Missing = 0;
+	for (int32 Index = 0; Index < Types.Num(); ++Index)
+	{
+		for (int32 Row = 0; Row < Each; ++Row)
+		{
+			const FVector Wanted = At + Along * ((Index - (Types.Num() - 1) * 0.5f) * 300.f) + Ahead * (ParadeAhead + Row * ParadeRow);
+			FNavLocation Free;
+			// On a map with woods and rocks some have no room.
+			if (Nav && Nav->ProjectPointToNavigation(Wanted, Free, FVector(150.f, 150.f, 2000.f)))
+			{
+				Match.SpawnUnit(Types[Index], Side, Free.Location, Ahead.Rotation().Yaw);
+			}
+			else
+			{
+				++Missing;
+			}
+		}
+	}
+	UE_CLOG(Missing > 0, LogWar, Display, TEXT("No room for %d of the units shown at the start"), Missing);
+	return At + Ahead * (ParadeAhead + (Each - 1) * 0.5f * ParadeRow);
 }
 
 void AWarGameMode::FoundAt(const AWarStart& Place, bool bComputer, FName Level)
 {
 	UWarMatch& Match = *GetWorld()->GetSubsystem<UWarMatch>();
 	const FVector At = Place.GetActorLocation();
+	FVector Look = At;
 	Found(Match, Place.Side, At, bComputer, Place.Side == 1 ? GetWorld()->GetSubsystem<UWarHeroes>()->Own() : nullptr, Level);
+	if (!bComputer && Place.Side == 1)
+	{
+		UWarStartMenu::Apply(OptionsString, *Match.Side(1));
+		if (const int32 Each = FMath::Clamp(UGameplayStatics::GetIntOption(OptionsString, TEXT("Units"), 0), 0, 50); Each > 0)
+		{
+			Look = Parade(Match, 1, At, Each);
+		}
+	}
 	if (Place.bTowers)
 	{
 		PlaceTowers(Match, Place.Side, At);
@@ -184,7 +274,7 @@ void AWarGameMode::FoundAt(const AWarStart& Place, bool bComputer, FName Level)
 		{
 			if (AWarCameraPawn* Eye = Cast<AWarCameraPawn>((*Player)->GetPawn()))
 			{
-				Eye->GoTo(At);
+				Eye->GoTo(Look);
 			}
 		}
 	}

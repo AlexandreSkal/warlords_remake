@@ -111,6 +111,8 @@ bool FWarHudCardsTest::RunTest(const FString&)
 		return true;
 	}
 	TestTrue(TEXT("100 gold and 100 stone"), Citadel->Price == FWarCost{100, 0, 0, 100});
+	const FWarButton* Post = Find(Cards, TEXT("trading-post"));
+	TestTrue(TEXT("a Trading Post makes three researches: the fourth does nothing for Dwarves"), Post && Post->Text.EndsWith(TEXT("Makes: 3 researches")));
 	TestTrue(TEXT("on C"), Citadel->Key == EKeys::C);
 	TestTrue(TEXT("a Citadel needs nothing"), Citadel->Why.IsEmpty());
 	TestFalse(TEXT("an Armory needs a Citadel"), Armory->Why.IsEmpty());

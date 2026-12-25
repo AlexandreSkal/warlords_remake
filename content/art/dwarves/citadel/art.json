@@ -1407,7 +1407,7 @@
     },
     "model/body": {
       "approved": "v006",
-      "status": "approved",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -1755,12 +1755,65 @@
             "concept/character@v005"
           ],
           "code": "VA06"
+        },
+        {
+          "id": "v007",
+          "created": "2026-12-25T05:41:17.706Z",
+          "author": "claude",
+          "note": "VA02 with real stone on the walls that were smooth (T329): foot of the towers and keep, forge, store, gatehouses and the inside of the ring wall. The stone comes from the outer wall of VA02, larger, with big blocks at the foot and joints that fade. Roof, domes, iron and colours are those of VA02. First picture: VA02, VA07, VA06. Source of the detail, not the game model",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "va02-va07-va06.png",
+              "kind": "image",
+              "store": "content",
+              "size": 20046598,
+              "sha256": "f3a52f3d6649ffba8a348800296b2261c1ebba5b6a3b496333ea4bc7bd03ecf1"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4637079,
+              "sha256": "6ae40d5d5c66e89741bd265371fd144e5b9603fed7ef12e929d69b395d4e412a"
+            },
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2535078,
+              "sha256": "afc96f91e0d595902fa26f468272eb1d7292af36a34140f360f66b8220e1c3fd"
+            },
+            {
+              "name": "citadel-fortress-l1-v02-stone.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 54859860,
+              "sha256": "45f955652b60a62b403fd259cfd023229c0edaaecf2783de7cf8362905e63435"
+            }
+          ],
+          "tool": {
+            "provider": "Python script",
+            "model": "stone_transfer.py",
+            "settings": "art/models/dwarves/citadel/fortress/stone_transfer.py on model/body v002 (Tripo)",
+            "references": [
+              "model/body v002"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stone from foot to top on every wall, no repeated pattern seen. As in VA02 there are no banners, fire or stock in the yard, the portcullis is short, and the inside of the gate passage stays plain. The light model and stages VA04 come from VA06 and do not match this one."
+          },
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VA07"
         }
       ]
     },
     "model/light": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1867,13 +1920,63 @@
             "model/light@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-25T04:06:56.476Z",
+          "author": "claude",
+          "note": "The fortress for the game, baked from the approved high model VA06 (T318): 13,018 triangles, one material, one 4096 px picture set, 25 m wide. Replaces the clay Citadel. In the comparison: left VA06, right this one",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5139128,
+              "sha256": "333af83de0d0c24f6a2b9fe315730bc825845d8a74228deac603195d18fde1d1"
+            },
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 19704380,
+              "sha256": "d6d978d2870f6005303282edb173c4b469506e50abf7d3c795e6c0a4527f36d8"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9916118,
+              "sha256": "f44ccaa5bfa2621a5a6719b1a7fc4495e258ae77042aa4b697222e8faa0e94ee"
+            },
+            {
+              "name": "citadel-fortress-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13891432,
+              "sha256": "7b54454fc42ad09168632b81143537fc95c2dbe13d1095879418934a2fc8893a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "light_shape.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_light.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Very close to VA06. Differences: iron bars in the yard are stepped blocks, the hem of the banners is almost straight, windows are shallower, slate sides repeat every fourth. No smoke or moving fire: they come in the game."
+          },
+          "sources": [
+            "model/body@v006"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Pronta"
     },
     "model/stage-1": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1983,13 +2086,57 @@
             "model/stage-1@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-25T04:06:56.834Z",
+          "author": "claude",
+          "note": "Foundation cut from the light model, about one metre high: 5,030 triangles. Crane, stone and timber in rows, string lines at the gate (T318)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5126150,
+              "sha256": "537362e8d2685f02a5ae3ece68ee9c79f3be351c4ad11d75489c579505bc7742"
+            },
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8572298,
+              "sha256": "b97765366b2f2a1ce02f9e300b7749adcd42087f9527ec0aa6474e7080659d5f"
+            },
+            {
+              "name": "citadel-fortress-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13473236,
+              "sha256": "1383284a4621d904df59c51973d6e07d68820cd27ed9422172ad01972591ae25"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "light_shape.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_light.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Walls stand on those of the finished building and end on courses of stone. The Smiths in the picture use their own clips; they have no building clip yet."
+          },
+          "sources": [
+            "model/light@v004",
+            "concept/stage-1@v003"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -2099,6 +2246,50 @@
             "model/stage-2@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-25T04:06:57.077Z",
+          "author": "claude",
+          "note": "Half built, cut from the light model at about 60 % of the wall height: 8,122 triangles. Scaffolding on two levels, crane, centring of the arches, a dome and iron plates waiting (T318)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5187740,
+              "sha256": "0051543c342520fd0597858f843ef892bb164f8b03a974434860d9ce6a3f8cf1"
+            },
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7774157,
+              "sha256": "b0b85f17baee35d43b2fe36716012dee97131a0d9830afada9cd38100715d4a0"
+            },
+            {
+              "name": "citadel-fortress-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13723160,
+              "sha256": "673b9a646b27f55d0ed043eca1e3fce69a92f650090885e8762986838dcbf5e8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "light_shape.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_light.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Walls stand on those of the finished building and end on courses of stone, just under the windows, so a little lower than in the concept. No hand cart. The Smiths have no building clip yet."
+          },
+          "sources": [
+            "model/light@v004",
+            "concept/stage-2@v003"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Meia obra"

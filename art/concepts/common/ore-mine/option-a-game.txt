@@ -1,0 +1,10 @@
+Use your image generation tool. Make exactly ONE landscape image and save it in the current folder as in-game.png (copy it from where the tool stores it). Look at the result once; if a part is missing or wrong, regenerate it once. Do nothing else.
+
+Image 1 (sheet.png): the approved design of the ORE MINE in three views. The building in the picture is exactly this one, part by part: same shapes, colours and materials.
+Image 2 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE: copy the size of the mine and of the dwarves on the screen from here.
+Image 3 (original-game.png): the original of the old game, the design the sheet follows (bright green there is blue here).
+Image 4 (infantry.png): approved dwarf soldiers in the game: the units to show, their clothes, and the realism and light.
+
+THE PICTURE: the game seen by the camera of image 2, same framing: the mine stands at the same place, turned the same way, with the same size on the screen as there, whole, and does not fill the screen. Open grass with trodden mud before the track, overcast daylight. Eight Dwarf Infantry as in image 4, exactly as SMALL as the dwarves of image 2 and at about the same places, walk and stand around it, arms down, shield on the left arm, axe in the right hand, with free ground between them and the mine. No other building, no interface, no text, no health bars.
+
+Keep: grey closed cap without smoke, orange-red pyramid, three pointed blue stones over the tunnel, blue rim of the cart full of dark ore on its track, two barrels without hoops, two buttresses with the stack of dark tubes, dark green-grey vat with the open four-legged hoist and its copper-orange roller, clay crucible with glowing metal, loose rocks round it. The glow is the one bright warm spot. No emblem, no flag, no magic.

@@ -5,6 +5,7 @@
 #include "Game/WarMatch.h"
 #include "GameFramework/Actor.h"
 #include "Net/UnrealNetwork.h"
+#include "RTSUnitMovement.h"
 
 UWarBody::UWarBody()
 {
@@ -54,7 +55,12 @@ void UWarBody::EndPlay(const EEndPlayReason::Type Reason)
 
 FVector UWarBody::Place() const
 {
-	return GetOwner()->GetActorLocation();
+	return Walked ? Walked->Of(*GetOwner()) : GetOwner()->GetActorLocation();
+}
+
+FRotator UWarBody::Facing() const
+{
+	return Walked ? Walked->FacingOf(*GetOwner()) : GetOwner()->GetActorRotation();
 }
 
 float UWarBody::Radius() const

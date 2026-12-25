@@ -39,6 +39,8 @@ def heel(forward, left, pitch):
 LEG = .532                                                                       # hip to ankle of this body, straight
 WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.5, lift=1.7)
 JOG = Mocap(LEG, 'angry-run', 'swing-shoulders-run', mix=.5, frames=15, reach=1.085, sway=1.3, lift=1.1)
+# The Sprint of the Dwarf Runner with a stride for his own speed in the match (T324)
+SPRINT = Mocap(LEG, 'long-run', frames=20, reach=.83, roll=1.18, bob=.7, start=3, upright=8, calm=.5)
 FALL = Mocap(LEG, 'fall-back')
 THROW = Mocap(LEG, 'overhand-throw', times=[(1, 0), (6, 3), (11, 5.6), (13.5, 7), (19, 10), (21, 11.5), (25, 17), (31, 24), (38, 32)])   # (frame, captured frame): a slow wind-up, a fast blow
 RISE = Mocap(LEG, 'lying-to-standing', times=[(1, 0), (14, 9), (24, 17), (34, 26), (46, 36)], home=(4, 22, .31 / .8288 * LEG))
@@ -50,6 +52,8 @@ CLIPS = {
     'Walk': dict(loop=True, source='w', mocap=WALK, arms='r', keys={k: dict(lu=(.10, .56, -.82), lf=(.88, -.44, .08), lt=(.08, .02, 1)) for k in (1, WALK.frames + 1)}, wbc2=[1 + round(i * WALK.frames / 16) for i in range(16)]),
     # The second way to move (T189): a heavy man's run at his balance speed, captured. The shield stays up as in the walk.
     'Jog': dict(loop=True, source='own', mocap=JOG, arms='r', grip=.25, wbc2=[], keys={k: dict(lu=(.10, .56, -.82), lf=(.88, -.44, .08), lt=(.08, .02, 1)) for k in (1, JOG.frames + 1)}),
+    # The faster way to move, at the speed the match gives him (T324)
+    'Sprint': dict(loop=True, source='own', mocap=SPRINT, arms='r', grip=.25, wbc2=[], keys={k: dict(lu=(.14, .62, -.77), lf=(.88, -.44, .08), lt=(.08, .02, 1)) for k in (1, SPRINT.frames + 1)}),
     # Standing: WBC2 holds one frame; ours breathes.
     'Idle': dict(loop=True, source='stand', wbc2=[1], keys={
         1: {}, 29: dict(pelvis=(0, .005, -.018), chest=(0, 9, 0), head=(0, 1), lu=(.17, .55, -.82), lf=(.90, -.42, .07), ru=(-.03, -.54, -.84), rf=(.62, -.36, -.69), rw=(.62, -.36, -.69)), 57: {}}),
