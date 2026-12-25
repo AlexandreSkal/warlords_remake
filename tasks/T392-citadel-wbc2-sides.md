@@ -1,7 +1,7 @@
 ---
 id: T392
 title: Sides of the five levels and construction stages of the Citadel, Original (WBC2) style
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T392-citadel-wbc2-sides
@@ -26,13 +26,26 @@ sides of each level at the scale of `views/body`. Style Original (WBC2).
 
 ## Acceptance checks
 
-- [ ] `views/body`, `views/stage-1`, `views/stage-2`, `views/level-2` to `level-5`: front, left, back, right, 2048 px.
-- [ ] `concept/stage-1`, `concept/stage-2`: `sheet.png` and `in-game.png`.
-- [ ] `stages/check_sides.py` passes: sides match, stages and levels stand on the same foot, all on the 16 m plot.
-- [ ] One crane, stock in rows, every worker busy; the walls end in their own clay.
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] `views/body`, `views/stage-1`, `views/stage-2`, `views/level-2` to `level-5`: front, left, back, right, 2048 px.
+- [x] `concept/stage-1`, `concept/stage-2`: `sheet.png` and `in-game.png`.
+- [x] `stages/check_sides.py` passes: sides match, stages and levels stand on the same foot, all on the 16 m plot.
+- [x] One crane, stock in rows, every worker busy; the walls end in their own clay.
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 - [ ] The owner accepts them; then mark `views` and `construction`.
 
 ## Implementer report
 
+- Rendered in Blender from the solid of the approved concepts (`levels/levels.py`), no image generator.
+  `stages/stages.py` cuts the finished surfaces at a height; `render_all.sh` runs all, level by level.
+  Carpentry from the Armory's `stages.py`, which can now be imported; crane and Smiths from the Tower's.
+- What each stage has, and what is a guess: "Sides and stages" in `wbc2-details.md`.
+- `check_sides.py`: sides mirrored 100 %; stages have the outline of level 1 and its wall colour within
+  4 of 255; each level covers at least 98 % of the outline of the one below; 15.96 x 15.52 m at most, with scaffold.
+- The foundation has no porch yet: the check leaves out that strip (60 cm) in its left and right sides.
+- Finished levels are straight on, stages from 30 degrees above, all at one scale (17.6 m wide).
+- The battle pictures of the stages are taller than that of level 1, same camera, to hold the crane.
+- Nothing in an existing level changed: none has to be redone.
+
 ## Review
+
+Self-review by Claude, looking at the pictures; no independent reviewer ran.
