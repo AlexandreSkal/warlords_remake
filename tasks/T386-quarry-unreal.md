@@ -53,6 +53,10 @@ match in place of the plain shapes, takes the colour of its owner, and when raze
 - The Quarries on the maps (levels 2 and 3) wear this model, larger, until they have their own. The pictures show one of
   level 1 put there with `warlords.Mine`.
 
+- In the primary checkout too (`Content/` and `SourceArt/` copied from the worktree): `Warlords.Game` passes, in three
+  groups. `Economy.Way` failed once in it with the PC overloaded and passed in two more runs: it waits a fixed time for the
+  way mesh, which other threads make in real time, and it uses a Gold Mine without a model.
+
 Not done: a dry Quarry looks like a full one, because nothing in it glows. No dust when it falls. No independent critic ran.
 
 ## Review

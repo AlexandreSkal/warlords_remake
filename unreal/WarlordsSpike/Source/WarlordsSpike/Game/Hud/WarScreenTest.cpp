@@ -130,6 +130,17 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		Test.Asked.Reset();
 		Screen.PressKey(EKeys::Escape);
 	}
+	UWarBuilding* Armory = Test.Building(TEXT("armory"), 1, 12000.f, 0.f);
+	Test.Building(TEXT("brewery"), 1, 15000.f, 0.f);
+	Test.Player->Select({Armory});
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Pick(TEXT("dwarf-berserker"));
+		TestTrue(TEXT("a Berserker"), Test.Last(TEXT("train"), TEXT("dwarf-berserker")) && Test.Asked.Last().Subject == Armory);
+		Test.Asked.Reset();
+		Screen.PressKey(EKeys::Escape);
+	}
 	Citadel->Level = 1;
 	Test.Player->Select({Works});
 	Screen.PressKey(EKeys::K);

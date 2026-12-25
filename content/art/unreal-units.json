@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-25T16:07:46Z",
+  "audited": "2026-12-25T16:36:43Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -26,6 +26,60 @@
         {
           "clip": "Run",
           "speed": 298
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Daemon/BP_DaemonUnit",
+      "name": "BP_DaemonUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 35,
+      "topBone": "root",
+      "triangles": 5989,
+      "vertices": 4728,
+      "farVertices": 387,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 513,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 300
+        },
+        {
+          "clip": "Run",
+          "speed": 600
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/DwarfBerserker/BP_DwarfBerserkerUnit",
+      "name": "BP_DwarfBerserkerUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5844,
+      "vertices": 7191,
+      "farVertices": 503,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 250,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 103
+        },
+        {
+          "clip": "Jog",
+          "speed": 208
         }
       ],
       "movingClips": []

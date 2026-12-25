@@ -1,0 +1,14 @@
+{
+  "name": "DwarfBerserker",
+  "folder": "/Game/Warlords/DwarfBerserker",
+  "blend": "dwarves/dwarf-berserker",
+  "clips": ["Walk", "Jog", "Idle", "Attack", "IdleClash", "Death"],
+  "idle": "Idle",
+  "move": "Walk",
+  "move_fast": "Jog",
+  "attack": "Attack",
+  "idle_extra": "IdleClash",
+  "death": "Death",
+  "textures": {"color": 2048, "normal": 1024, "orm": 1024},
+  "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
+}

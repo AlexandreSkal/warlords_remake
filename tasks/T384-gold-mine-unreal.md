@@ -39,7 +39,7 @@ match in place of the plain shapes, takes the colour of its owner, and when raze
   off, in flight at most 14 cm (99 % within 3.5 cm); at three moments up to 12 corners show a moment early or late.
 - `middle` in `unreal.json` puts heap, cart and tower inside the 10 m plot.
 - `Vision.Memory` looked for the plain flag of a gold mine; it now accepts the colour of a mine with a model.
-- Pictures are of a mine put beside the first start with `warlords.Mine gold 1`.
+- `L_Match` and `L_Westeros` have gold mines of levels 2 and 3 only: the pictures are of one put beside the first start with `warlords.Mine gold 1`.
 
 Seen, not changed: the shoes of the frames are dark in the shadow; the cart tells the owner best. A dry mine looks like
 a full one. Levels 2 and 3 wear this model, 1.2 times as large. No dust when it falls.

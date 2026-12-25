@@ -1121,6 +1121,51 @@
             "model/light@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T16:56:34.423Z",
+          "author": "claude",
+          "note": "In the Unreal game: hovers beside Dwarves and an Eagle, flies to a Dwarf Lord and whips it, against a Daemon of the other side (T389). Frames of a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1655719,
+              "sha256": "d0df6daf30ac5e704ff94e3dde1d50a41871be3aa722f715fc3968dc5264bef3"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3494410,
+              "sha256": "0a71793f42f51a0ed515fd2812b78fe654f5637b615bd746598d6bc04895bacd"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3141259,
+              "sha256": "c8e3b489f5c7413d0de3b3114768159487d1b7453ecb7df6e40d5e05ab93fe6b"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "settings": "unreal/units/daemon.json; L_Match, camera of the game 24 to 26 m wide"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings, shadow on the ground, wings in the colour of the side. The whip plays 2.4 times as fast as its clip, by the blow time of Speed 12; it still goes round buildings as one who walks; its death was not watched in a match"
+          },
+          "sources": [
+            "model/assembled@v001",
+            "rig/body@v002",
+            "animation/run@v002",
+            "animation/attack@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1852,6 +1897,11 @@
     "animation": {
       "done": "2026-12-25T16:32:16.610Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-25T16:56:35.096Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

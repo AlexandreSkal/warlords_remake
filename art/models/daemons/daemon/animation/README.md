@@ -42,6 +42,8 @@ The angles, times and amplitudes are ours, set by eye.
 
 ## For step 9 and 10
 
+In Unreal since T389 (`unreal/units/daemon.json`), which does the first two points.
+
 - No feet on the ground to measure: the import must take his speeds from `flySpeed` in `clips.json`.
 - Life bar and click area must go up to him; a shadow on the ground shows where he is.
 - At the hit the lash is 3.4 m ahead. Check the distance at which he stops in front of an enemy.

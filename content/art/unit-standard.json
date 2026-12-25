@@ -41,6 +41,8 @@
     "/Game/Warlords/RuneLord/BP_RuneLordUnit": "dwarves/runelord",
     "/Game/Warlords/DwarfLord/BP_DwarfLordUnit": "dwarves/dwarf-lord",
     "/Game/Warlords/Eagle/BP_EagleUnit": "dwarves/aaeg",
-    "/Game/Warlords/Ballista/BP_BallistaUnit": "dwarves/ballista"
+    "/Game/Warlords/Ballista/BP_BallistaUnit": "dwarves/ballista",
+    "/Game/Warlords/Daemon/BP_DaemonUnit": "daemons/aade",
+    "/Game/Warlords/DwarfBerserker/BP_DwarfBerserkerUnit": "dwarves/dwarf-berserker"
   }
 }

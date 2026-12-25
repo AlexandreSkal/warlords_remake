@@ -473,10 +473,15 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   does not know them: a machine still takes every lane a man fits through.
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
   films it (`film <name>`, `film off`); `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
+  `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
+  is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
-  named as the unit in the balance (`eagle`), the art may have another name (`aaeg`).
+  named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
+  is how high its clips reach, when its wings beat higher than the capsule.
+- No building trains the Daemon yet. To see it in a match: `War.Hud bring daemon 1 X Y` in the console (metres
+  from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
@@ -637,7 +642,7 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   `warlords.MineSet <x> <y> <side|raze> [seconds]` changes the nearest one.
 - The Gold Mine (T384): `export_mine.py -- GoldMine gold-mine ...`, `import_mine.py GoldMine`, `MINE_KIND=gold`. Its shade
   comes as one `tones.npz`. A loose stone that swells or shrinks stays one column: its size is the length of its turn in
-  the table. So 1,968 columns, 8 MB, and at most 14 cm off the approved way in flight. Maps have gold mines of level 1.
+  the table. So 1,968 columns, 8 MB, and at most 14 cm off the approved way in flight. The maps have none of level 1, only 2 and 3, which wear it larger.
 - Kill an import that hangs, and import again before you look: a new table with an old mesh tears the pieces apart. The
   `timeout` of a shell does not end the editor under `headless.sh`; look with `pgrep -af UnrealEditor`.
 - The Quarry (T386): `export_mine.py -- Quarry quarry <work> <light.glb> <pictures> .../SourceArt/Quarry`, then
