@@ -442,6 +442,10 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const auto Scale = [&](int32 Level, float X) { return CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, Level, War::Neutral, X)->GetOwner())->GetActorScale3D().X; };
 	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), Scale(2, -8000.f), 1.2, 0.001);
 
+	bAll &= TestModel(*this, EWarResource::Gold, 3);
+	const AWarMineSite* Tall = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Gold, 3, War::Neutral, -12000.f)->GetOwner());
+	TestTrue(TEXT("level 3 of the Gold Mine has its own"), Tall->Finished && Tall->Finished != Gold && Tall->GetActorScale3D().X == 1.0);
+
 	bAll &= TestModel(*this, EWarResource::Metal, 3);
 	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 12000.f)->GetOwner());
 	TestTrue(TEXT("level 3 of the Ore Mine has its own"), Large->Finished && Large->Finished != Metal && Large->GetActorScale3D().X == 1.0);

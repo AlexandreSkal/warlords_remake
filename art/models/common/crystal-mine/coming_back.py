@@ -37,6 +37,8 @@ GROW = ((.474, .548), (.905, .988))  # crystals: out of the stumps, and to their
 
 
 class Return(gold.Return):
+    STONE, GROW, FULL, EVERY = STONE, GROW, FULL, 3  # another level has its own; EVERY: one burst for so many of the load
+
     def __init__(self, path):
         d = np.load(path)
         self.rnd = np.random.default_rng(374)
@@ -44,6 +46,7 @@ class Return(gold.Return):
         loops = [int(s.sum()) for s in cut(d["sizes"], d["faces"])]
         self.piece = list(zip(cut(d["co"], d["verts"]), cut(d["sizes"], d["faces"]), cut(d["corner"], loops), cut(d["uv"], loops), cut(d["normal"], loops), d["team"]))
         self.parts, self.bits, self.normals, self.holes, self.lies = [], [], [], [], {}
+        self.names_ = d["name"].tolist()
         groups = {}
         for i, name in enumerate(d["name"]):
             groups.setdefault(str(name), []).append(i)
@@ -51,7 +54,9 @@ class Return(gold.Return):
         n = 0
         for g, rows in groups.items():
             kind = g.split()[0] if g[0] != "1" else "stump" if "point" not in g else "point"
-            part, place = self.solid(g, rows, pivot=ROOT if kind.startswith("crystal") or kind == "stump" else None)
+            part, place = self.solid(g, rows, self.middle(g, kind))
+            if self.more(part, g, kind, place):
+                continue
             if kind in ("chip", "fresh"):
                 self.chip(part, place)
             elif kind == "load":
@@ -65,14 +70,22 @@ class Return(gold.Return):
                 part.end = part.segs[-1][1]
             elif kind.startswith("crystal"):
                 small = (ROOT, UNIT, .20)
-                part.start = GROW[0][0]
-                part.go(*GROW[0], small, place[2]).go(*GROW[1], place[2], place[3])
+                part.start = self.GROW[0][0]
+                part.go(*self.GROW[0], small, place[2]).go(*self.GROW[1], place[2], place[3])
             elif kind.startswith(("Cube", "wheel")):
                 self.cart(part, g, place)
             else:
                 self.stone(part, g, place)
         self.bursts()
         self.close()
+
+    def middle(self, g, kind):
+        """The point a part turns and grows about; None is its own middle."""
+        return ROOT if kind.startswith("crystal") or kind == "stump" else None
+
+    def more(self, part, g, kind, place):
+        """What only a larger mine has: True when the part got its ways here."""
+        return False
 
     # -------------------------------------------------------- building the list
     def solid(self, g, rows, pivot=None):
@@ -128,15 +141,15 @@ class Return(gold.Return):
                 foot = next(p for p in self.parts if p.name == "foot")
                 part.start = t0
                 part.go(t0, t0 + long, (c + foot.segs[0][2] - foot.segs[0][5], UNIT, 1), place[1])
-                part.end = STONE["stone low", 2][1]
+                part.end = self.STONE["stone low", 2][1]
             else:
                 self.rise(part, place[1], t0, long)
         else:  # the heap, from the foot outwards
             far = math.hypot(c[0], c[1])
             self.rise(part, place[1], .035 + .030 * far + .02 * self.rnd.random(), .055 + .012 * c[2])
         for s in (2, 3):
-            if (g, s) in STONE:
-                t0, t1, leave, arrive = STONE[g, s]
+            if (g, s) in self.STONE:
+                t0, t1, leave, arrive = self.STONE[g, s]
                 part.go(t0, t1, place[s - 1], place[s], leave, arrive)
 
     def cart(self, part, g, place):
@@ -156,7 +169,7 @@ class Return(gold.Return):
             low = place[2][0] - up(.18), place[2][1], (.94, .94, 1)
             part.start = .478
             part.go(.478, .506, low, place[2])
-            part.go(*FULL, place[2], place[3])
+            part.go(*self.FULL, place[2], place[3])
             return
         else:
             self.rise(part, place[1], .150 + .07 * r.random(), .06)
@@ -173,23 +186,23 @@ class Return(gold.Return):
         if 2 in place:
             t0 = .507 + .021 * r.random()
             part.go(t0, t0 + .030, place[1], place[2], up(1.7), up(1.0), True)
-            part.go(*FULL, place[2], place[3])
+            part.go(*self.FULL, place[2], place[3])
             return
         self.sink(part, place[1], r.uniform(.318, .400), .035)
         c, side = place[1][0], 1 if place[1][0][0] > CART[0] else -1
         hole = np.array([CART[0] + side * max(abs(c[0] - CART[0]), r.uniform(1.0, 1.5)), c[1], -.25])
-        t0 = FULL[0] + .008 + (FULL[1] - FULL[0] - .034) * r.random()
+        t0 = self.FULL[0] + .008 + (self.FULL[1] - self.FULL[0] - .034) * r.random()
         part.gap = part.segs[-1][1], t0
         part.go(t0, t0 + .032, (hole, place[1][1], 1), place[3], up(2.0), up(1.3), True)
-        if n % 3 == 0:
+        if n % self.EVERY == 0:
             self.holes.append((*hole[:2], t0))
 
     def stump(self, part, b):
         """What is left of a crystal in the ground; the new one grows out of it and takes it in."""
         size = lambda *s: (ROOT, UNIT, s)
-        part.start, part.end = .175, GROW[0][1]
+        part.start, part.end = .175, self.GROW[0][1]
         part.go(.175, .235, size(.6, .6, .02), b)
-        part.go(*GROW[0], b, size(.57, .57, .49))
+        part.go(*self.GROW[0], b, size(.57, .57, .49))
 
     def throw(self, part, t0, b, reach=.6, long=.030):
         """Out of the ground in a bow, to lie at b."""
@@ -212,7 +225,7 @@ class Return(gold.Return):
         rows = {str(p.name): p for p in self.parts}
         spots = [(x, y, t, 1, .25) for x, y, t in self.holes]
         for g, s in (("stone tip", 2), ("stone middle", 2), ("stone middle", 3), ("stone tip", 3)):
-            t0 = STONE[g, s][0]
+            t0 = self.STONE[g, s][0]
             c = next(q for q in rows[g].segs if q[0] == t0)[2]
             spots.append((c[0], c[1], t0, 14, .75))
         bit = {id(b[0]): k for k, b in enumerate(self.bits)}

@@ -660,6 +660,8 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
 - A mine of a higher level (T410): `export_mine.py -- OreMine3 ore-mine <work> <light.glb> <pictures> .../SourceArt/OreMine3
   level-3`, `import_mine.py OreMine3`, `MINE_LEVEL=3` for the pictures. With `level-3` it reads `coming_back_level.py` and
   `unreal-level-3.json`. The match finds `BP_OreMine3` by its name; a level without one wears the first.
+- The Gold Mine of level 3 (T417) is 13 m tall and 0.9 m wider than its round plot at the heap and the carts: units walk
+  round its simple shapes there. 2,483 columns, 10 MB. `L_Match` and `L_Westeros` have gold mines of this level.
 - `fires` in that file are flames: cards that turn to the camera, `M_<Name>Fire`, on the mesh of the smoke. They grow
   between 0.945 and 0.985 of the return, like the approved film, and go out when the mine is dry.
 

@@ -145,6 +145,54 @@
         }
       ],
       "title": "Moderna: Forja Viva"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T23:26:59.465Z",
+          "author": "claude",
+          "note": "Option A refined as a solid: short broken creases in the clay, saw cut from one plate with 20 slanted teeth, seven rough blocks in the arch, pale cracked crag, wheel and blade free to turn",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2814235,
+              "sha256": "05200af591b856e8702ffbc43b40fa53274862b405d0fcda85741466a808eeed"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3850866,
+              "sha256": "a50af7c4c64eade5203c85ef1489e0987f2a45e0b2cbd9f6e6f83c2ba463ed7f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/foundry/character/character.py)",
+            "references": [
+              "concept/option-a v001",
+              "WBC2 Dwarf Foundry sprite (BPFO), enlarged",
+              "scale guide, art/concepts/dwarves/foundry/scale",
+              "clay, iron and light of the Armory, concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 24 parts of wbc2-details.md and every detail of VA01 are there, at the size of the scale guide. The saw legs and one table leg pass the 12 m depth of the cells, nearly as in the guide. The back is a guess: WBC2 shows one side only. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Forno, Roda e Serra"
     }
   },
   "steps": {
