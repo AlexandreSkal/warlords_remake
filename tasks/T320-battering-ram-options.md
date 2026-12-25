@@ -1,7 +1,7 @@
 ---
 id: T320
 title: Three options of the Battering Ram
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T320-battering-ram-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three options of the Battering Ram in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ Ram (ASBA) with the fixed roles of T233: Fiel, Nosso estilo and Moderna.
 - [x] `concept/option-a`, `-b`, `-c`, each with `sheet.png`, `in-game.png` and a
       title that starts with its role, checked against the list, in review.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner picks one; the final concept is the next stage.
+- [x] Owner picked option A (VA01, 2026-12-25); the final concept is T322.
 
 ## Implementer report
 

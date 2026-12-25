@@ -209,6 +209,61 @@
         }
       ],
       "title": "Moderna: Bronze Forjado"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:52:02.541Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in full detail, nothing removed. The sheet shows it from two corners, because the front hides the log, slings, shields and wheel faces",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2139814,
+              "sha256": "510946e3df99a2718d754a4c55083bc7132aa56a2162d433446f51ce68767a30"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2741247,
+              "sha256": "d1394b51dea293d87d0d0ae6e0d8fe5795b6d41c593644181ff0acb8d5ebc78f"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1334789,
+              "sha256": "6f126a2409dc994d9694bce7caa7194753bb737d42a9011147789c02a978a5f1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex), finished with Pillow",
+            "prompt": "art/concepts/dwarves/asba/character-front-prompt.txt; sheet: character-sheet-prompt.txt; finish_character.py; battle: character-battle-prompt.txt",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "scale guide, art/concepts/dwarves/asba/scale",
+              "WBC2 Battering Ram portrait (ASBA), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of wbc2-details.md are there, over the front and the sheet. Front enlarged from 1254 to 2048 px. Head more goat than in VA01, closer to WBC2. Shield halves of the rear view turned by script"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Conceito final: Cabeça de Cobre"
     }
   },
   "steps": {

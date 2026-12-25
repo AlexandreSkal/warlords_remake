@@ -1,0 +1,18 @@
+Two more views of one finished machine for the 3D modeller of a grown-up, realistic strategy game: an old six-wheeled wooden siege machine of the dwarves with a hanging tree trunk that ends in a cast metal beast head. An object only: nobody is in the picture.
+Image 1 is its final strict front: the standard for the beast head, the grapnel cap, materials, colours, wear and light. Image 2 is the approved design from two corners: KEEP its two views, its camera, its layout and every part at its place. Image 3 is the same machine as plain blocks: exact places and proportions, its surfaces mean nothing. Image 4 is the original of the old game, only to check the design.
+
+Draw the same machine twice side by side, same scale, not touching, both whole, from a high camera pitched 38 degrees down: (1) left: front corner, beast head to the lower left; (2) right: rear corner, sawn end of the log to the lower left, beast head to the upper right.
+
+EVERY PART, in both views:
+- Ridge pole: one long straight round red-brown pole, the highest part; at BOTH ends the same iron grapnel cap as in image 1, with four short curved prongs.
+- EXACTLY THREE A frames of two broad flat posts each, one behind the front end, one a little before the middle, one at the rear; a domed iron bolt at the top and foot of each post.
+- One round shield on each post, half way up, three seen on the near side: iron rim, face split upright in two halves by a wavy line: the half towards the BEAST HEAD blue, the half towards the REAR white.
+- TWO slings of thick straw-coloured rope between the frames: three or four turns round the pole, a short twisted rope down, three or four turns round the log, frayed loose ends hanging below.
+- Log: thick trunk with deep dark red-brown bark, level, longer than the chassis, hanging free above the beams. Near its rear end a smooth BLUE band between two iron rings, then a bare round sawn end with growth rings.
+- Beast head exactly as in image 1: copper-bronze, half goat, heavy brow, long snout pointing down and forward, ragged metal beard; two great bull horns out, forwards and tips in; two thin horns on top, close together, curving BACKWARDS over the log.
+- Two long square side beams on the wheels, FIVE cross beams with large open gaps between them.
+- Iron blocks with small studs, THREE on each side beam: front corner, a little behind the middle, rear corner.
+- Six spikes on the front beam, three on each side of the log: iron socket, BLUE band, long bright steel point.
+- SIX wheels, three on the near side: one at the rear, a wide gap, two close together at the front. Smooth blue-grey iron rim; solid wooden face of EXACTLY THREE wide planks, so only TWO straight joints; ONE circle of EIGHT small iron studs; round wooden hub in an iron ring with a pale round peg. No spokes.
+
+Same full detail as image 1: wood grain, hammered iron with soft rust, deep bark, rope fibres, worn bronze, a little dried mud low on the wheels. The wear follows use, no crackle pattern, no speckles. Pure white background, no ground, no shadow, no text, soft neutral even light. The only blue is #2F5FA8 on the shield halves, the log band and the spike bands. No crew, no roof, no flag, no emblem, no runes, no gold. Not a cartoon.
