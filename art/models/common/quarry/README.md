@@ -37,3 +37,28 @@ counts; `keep` exports again with the pictures of the last run.
   factor: blue in the finished model, grey in the stages. The game sets it.
 - Two materials, one picture set of 4096 px. Shade of the pieces on each other is the vertex colour `Tone`.
 - For the animation: the pieces and their places are `where` in `make_mine.py`, by the names of `stages.py`.
+
+## The quarry coming back (T379)
+
+One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty
+ground, 0.30 the ruin, 0.56 the half restored quarry, 1 the finished one: the approved models, checked corner by corner.
+In the rules a razed mine is a ruin already, so there the return starts at 0.30; before it the ruin comes out of the ground.
+
+| File | What it does |
+|---|---|
+| `make_mine.py -- <work> <out> pieces` | `pieces.npz`: every light piece, with all its sides, its matrix in each stage, and the heights of the hill (2 minutes) |
+| `coming_back.py` | The hours, ways and turns of every part; numpy only, on the engine of `../ore-mine/coming_back.py` |
+| `make_coming_back.py`, `run_coming_back.sh <shade, glb, still, film or back> ...` | Shade, model, stills and films |
+| `verify_coming_back.py <work> <out of make_mine.py>` | Checks, half a minute |
+
+- `shade` first, then the rest; again after any change in `coming_back.py`, because the list of parts may change.
+- Fallen stones fly into the brow, which grows round them (`spots`, `fly`); the rubble in the cut sinks once they left.
+- The hill is six skins on one ground: `hour` says when each spot of it changes, `phase` how far it is. Rock of another
+  stage lies under that ground; where one skin gives way to the next they cross corner by corner, so there is no gap.
+- Eight slabs of the cart are missing half restored: the rock takes them after the ruin. At the end a fallen stone of the
+  same shape goes to the cart instead, where there is one; the others come out of the last rubble.
+- What is fixed to the cart follows its way (`carried`), also upside down. One wheel falls off while it turns over.
+- Sides that no stage shows borrow the place of the most alike side on the picture.
+- The quarry returns grey, without owner; the last second of the film shows it converted to blue.
+- `quarry-coming-back.glb`: one bone for each part, the skins as shape keys, one clip of 1 s: time is progress.
+- Films: about 2 GB of memory for each Blender. `JOBS=1` when others work on this PC.
