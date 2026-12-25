@@ -4,6 +4,7 @@
 #include "Engine/Texture2D.h"
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "RTSUnitMovement.h"
 
 void RTSSelection::Stamp(TArrayView<uint8> Field, TArrayView<uint16> Heights, const FVector& Centre, float Width,
 	TConstArrayView<FRing> Rings)
@@ -82,7 +83,7 @@ void URTSSelectionRings::Show(TConstArrayView<AActor*> Units, const FVector& Cen
 		{
 			float Radius, HalfHeight;
 			Unit->GetSimpleCollisionCylinder(Radius, HalfHeight);
-			Rings.Add({Unit->GetActorLocation() - FVector(0, 0, HalfHeight), HalfHeight * 0.75f});
+			Rings.Add({URTSUnitMovement::Where(*Unit) - FVector(0, 0, HalfHeight), HalfHeight * 0.75f});
 		}
 	}
 	View->PostProcessSettings.AddBlendable(Look, Rings.IsEmpty() ? 0.f : 1.f);

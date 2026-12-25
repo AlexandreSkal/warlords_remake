@@ -1,7 +1,7 @@
 ---
 id: T328
 title: Three options of the Gold Mine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T328-gold-mine-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three options of the Gold Mine in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ first building of the race `common` and the first of the four mines.
 - [x] `concept/option-a`, `-b`, `-c`, each with `sheet.png`, `in-game.png` and a
       title that starts with its role, checked against the list, in review.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner picks one option.
+- [x] Owner picked option C (VC01, 2026-12-25); the final concept is T331.
 
 ## Implementer report
 

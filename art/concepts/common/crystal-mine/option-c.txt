@@ -1,0 +1,21 @@
+PARTS:
+1. Standing stone - KEEP the outline of a drop that stands on its narrow end, the lean and the size; ADAPT: one dark slate-grey monolith with long natural cleavage planes and crisp edges, like a huge splinter of rock, still widest in its lower third, rounded blunt top.
+2. Upper half - KEEP smooth with lengthwise grooves; ADAPT: long clean cleavage faces polished by wind.
+3. Lower half - KEEP rough; ADAPT: broken in small steps, and from the lower point one narrow natural crack runs up the right side to half the height, lined with small violet crystals like an opened geode.
+4. Lower end - KEEP: flat facets that meet in a point.
+5. Rune - KEEP the exact sign, place and blue; ADAPT: carved deep with clean sharp edges in a smoothed flat field of the rock, filled with blue paint, a quarter larger.
+6. Two dots - KEEP over the rune, the lower one larger; ADAPT: clean round carved hollows, blue.
+7. Faceted foot - KEEP: spreads downwards from the narrow neck, with one much lighter kite-shaped front facet; ADAPT: a bundle of upright split rock splinters that hold the stone like a socket.
+8. Rubble heap - KEEP the low ring, higher at the right rear; ADAPT: tilted slabs pushed up out of the ground all round, as if the stone had broken through, with gravel between them.
+9. Loose rocks at the left - KEEP: a darker pair at the rear, a group before it, one single small rock; ADAPT: flat slabs.
+10. Loose rocks at the right - KEEP: a group of three and one single small rock; ADAPT: flat slabs.
+11. Loose rocks at the front right - KEEP: a group of two or three and one small rock; ADAPT: flat slabs.
+12. Crystal group - KEEP: three long pointed crystals spread like a hand, the middle one tallest, and short buds, at the front of the heap right behind the cart; ADAPT: clear deep violet-blue six-sided crystals with sharp clean faces, light passes through their tips; a skirt of small crystals at their root.
+13. Cart - KEEP place and direction; REPLACE its make by the cart of image 6: sides lean outwards, dark planks in an iron frame.
+14. Rim of the cart - KEEP, in blue, all four edges: broad painted iron band.
+15. Load - KEEP: heaped high over the rim; ADAPT: large clean crystal points, laid across each other.
+16. Wheels - KEEP: four small solid discs, NO spokes; ADAPT: cast iron with a flange as in image 6, no rails under them.
+17. Tongue - KEEP: short bar with an iron cross grip at the front end.
+18. Barrels - KEEP two small kegs, a smaller one at the left and a larger one at the right, iron hoops as in image 6.
+OPTION:
+THIS OPTION is "Modern": what this very mine would be if it were designed today for a realistic strategy game: same role, same outline, same identifying parts, and one sees why it is here: the stone broke out of the ground and the crystals grow where it split the rock. Slate #4A4B50, brown rock #5B4A3C, dark weathered wood #4F4338, black iron #33343A with rubbed edges #8C8F94. Nature made the stone; people only carved the rune and brought the cart: no scaffold, no crane, no chains, no metal on the stone.

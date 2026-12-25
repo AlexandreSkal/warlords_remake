@@ -1126,7 +1126,7 @@
     },
     "rig/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1198,6 +1198,52 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:54:26.880Z",
+          "author": "claude",
+          "note": "Whip 35 % longer and thicker, bends as a curve; body and wings unchanged; same 35 bones, 5,989 triangles (T332)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "daemon.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10308200,
+              "sha256": "21bf1e7627b69b14270f0dc06304b9b20f006004cc6a62d484ecbafe86ec98a2"
+            },
+            {
+              "name": "SK_Daemon.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9417228,
+              "sha256": "a43a8ddd6351cf646160efbb4365bd149716471866683c1ec1153289c0761347"
+            },
+            {
+              "name": "daemon.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9997922,
+              "sha256": "c3536f01ae5a6a7c8a9a530adf48f6341d53bf3ddea0ea923bb890482b2a5947"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 835,
+              "sha256": "6cecb9344186619cea7f0470039a571ac58b3a18e005c1d5924e1dd906098784"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/rig/longer_lash.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes"
+          },
+          "code": "VA02"
         }
       ]
     },
@@ -1258,6 +1304,59 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:54:27.960Z",
+          "author": "claude",
+          "note": "Hangs under his wings, chest up, legs hanging; wings fold on the way up, the whip swings by itself (T332)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 648417,
+              "sha256": "397b777db8c2e121b78189e58ce524b7473d4f94482d237909bee03fa26f55c6"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 541556,
+              "sha256": "550d45f1ac7e3007430e160eb240a7ee508f4fe54ac6e60f6f75d372aa579ef9"
+            },
+            {
+              "name": "Idle-before-after.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 970873,
+              "sha256": "7fee2cfa67e89886893589aa959aabb53b8ad76f3595ea1ab57a72e692108889"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 853692,
+              "sha256": "719a16f5b8c81955ce72aa793121f9ca73eb7524d0bfbd08832615ba1630556e"
+            },
+            {
+              "name": "A_Daemon_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 413852,
+              "sha256": "5f58ed36c94d7e6ccdb8e1e263383fd13c4f32b2d5f5f3b6269a2fa31828c5b2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/animation/make_clips.py and lash.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1318,6 +1417,59 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:54:28.862Z",
+          "author": "claude",
+          "note": "Slow flight, 300 cm/s: leans into it, legs trail (T332)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 644158,
+              "sha256": "e1874cc8a6ee52dbc7395db028e3aefb09d38fab60490262987079f0293a7590"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 718682,
+              "sha256": "1178eabccf219ce9037db4506aea9a323519b3ec7e4e6ab8f836e8f62a7c791d"
+            },
+            {
+              "name": "Walk-before-after.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1435333,
+              "sha256": "08d878fc0b737247bc5c61ec85ad2a2434771ce663cc4b2fec2315e23f92feaa"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 848348,
+              "sha256": "6ca80e53101a22913b38f233841ac834e3fb46b49b6856d52a758856a50c79e9"
+            },
+            {
+              "name": "A_Daemon_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 377532,
+              "sha256": "6ff663d57a96f7ab3a8a80f23cde120b48a0761292b07be7776add46032921a7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/animation/make_clips.py and lash.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1378,6 +1530,59 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:54:30.688Z",
+          "author": "claude",
+          "note": "Fast flight, 600 cm/s, his balance speed: long body, chest up, whip trailing (T332)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 681247,
+              "sha256": "ee1858e1a702e2d82e4efd418ed1b87b7cc572308dc1fc2973e00c8c78536049"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 874939,
+              "sha256": "3892e4e2a09fe48a7c2f4ee7139c1b2a97011aa594a11752584358b879406ac9"
+            },
+            {
+              "name": "Run-before-after.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1881737,
+              "sha256": "d649b142c25bb0d696a349022305aa391100388f6da9f9acd0044996bc14124f"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 841788,
+              "sha256": "4ff932f3ba7ac5513721fcacdea5aeb0542f7c45c9527cdd6b84725a6202ecb0"
+            },
+            {
+              "name": "A_Daemon_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 341676,
+              "sha256": "88d7ff1a9884c1053810c71b0ca7fb382962d7ded8e4c69224c02ea0c8018b3b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/animation/make_clips.py and lash.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1438,6 +1643,59 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:54:31.826Z",
+          "author": "claude",
+          "note": "Overhead throw of the whip from hips to hand; the wave runs to the tip; hit on frame 28 of 56 (T332)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 543708,
+              "sha256": "f25958f2749e925fe51f6b3993c40e7e507311e85c5e829f1d555be90b8fdf5d"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 488237,
+              "sha256": "4a78d7d1877bfe72889ddde7e7c8ac6bcf2f3a0179ffd05769c16af5e5fe2606"
+            },
+            {
+              "name": "Attack-before-after.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 960048,
+              "sha256": "5457e1b5addf0a2e3378e0ce3f78aa9a8b159ad83f1b29e46dc355866b360afd"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 848916,
+              "sha256": "d8b6464085ab5a83123fa5a870a735575b35dd486d3d3363556da0e50a65f29c"
+            },
+            {
+              "name": "A_Daemon_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 388492,
+              "sha256": "e8e4eb7cb80eb7733aa3b60127bfe3e5bd21b57c1c6f13159e59fedb8f2cc9fa"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/animation/make_clips.py and lash.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1498,6 +1756,59 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:54:32.907Z",
+          "author": "claude",
+          "note": "Struck, thrown back, falls on his chest, the wings come down last (T332)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 522536,
+              "sha256": "410fce445f2778a62622aef550884b7e8f649bfe87a03d701bd321ddf8790418"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 539407,
+              "sha256": "5592ab52ae425414f26ad984275bae9dd9b8ce83b83db849c59c40d4004e9e8e"
+            },
+            {
+              "name": "Death-before-after.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1250029,
+              "sha256": "d6cb1d10f5d8a40f7e875a7180df6d8783753890acb2443dc2239211ae89e625"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 854704,
+              "sha256": "07aa0a835ad49c4ff9ee005de70eef1bb2616e03c77ee40d622835b6ce9b7fc0"
+            },
+            {
+              "name": "A_Daemon_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 394508,
+              "sha256": "809debdcf009e98e52132a1b0f513ffea4a4501afc86891d5350a84543485c3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/animation/make_clips.py and lash.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }

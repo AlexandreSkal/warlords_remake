@@ -240,7 +240,7 @@ and the `still` floor are measured; the others are estimates from them.
 | 1. Cheaper rules | done | 25 | 25 | done in T264 |
 | 2. Standing units sleep | done | 14, measured | 25 | done in T271 |
 | 3a. Our own walking, the actor moved every frame | done | 13 to 15 | about 35, from a busy run | done in T276 |
-| 3b. The actor follows a few times a second | 3 to 5 days | 10 to 11 | 11 to 13 | next |
+| 3b. The actor follows a few times a second | done | not measured on a quiet machine | a march costs what standing costs | done in T333 |
 | 4. Draw, push and screen only for what changed | 2 days | 8 to 9 | 10 to 11 | after 3 |
 | 5. Rules spread over the frames | 2 days | same mean, no spikes | | after 3 |
 | 6. Units as plain data, no actor | weeks | 4 to 6 | 5 to 7 | only for 3,000 or more |
@@ -280,9 +280,16 @@ quiet machine a full march of 1,600 would run at about 30 frames a second, not
 60 yet. A fight was 30 ms in the same busy hour (14 on a quiet machine before).
 `warlords.OwnWalking 0` switches it off.
 
-**Step 3b, next.** Keep the place in our array, draw from it, and put the
-actor there a few times a second, or only for units on screen or in a fight.
-That removes most of those 34 ms.
+**Step 3b, done in T333.** The place of a walking unit is kept in our array;
+the rules, the picture and the selection rings read it there, and the actor is
+put there every 0.25 s (`warlords.ActorEvery`, 0 = every frame) and when the
+unit stops. Measured with 1,600 units, about 1,500 walking, with other
+sessions using the machine, in two pairs of runs: the game thread in the march
+took **80 and 44 ms a frame with the actor moved in every frame, 33.5 and 34.4
+ms with it following**. In the same runs the army standing still took 29 to 34
+ms, so a march no longer costs more than standing. What is left is the cost
+of 1,600 units as such (steps 4 and 5), and it has not been measured on a
+quiet machine: the last quiet number is the fight of T271, 14.7 ms a frame.
 
 **Formations come with step 3** (owner, 2026-12-24). The rule is already
 decided on the Mechanics map (`control/formations`, same as WBC2): eight
