@@ -62,7 +62,7 @@ python3 verify.py
 game camera can see looks outwards. The game version is in `unreal/NOTES.md`,
 "Buildings".
 
-## High detail model of the fortress, stone by stone (T300)
+## High detail model of the fortress, stone by stone (T300, T310)
 
 `fortress/`, replaces the Tripo models of the realistic Citadel: Tripo left the walls inside the yard
 smooth twice (`model/body` v002 and a run from `views/body` v005).
@@ -79,3 +79,4 @@ Scans, 2k jpg, not in git (`https://dl.polyhaven.org/file/ph-assets/Textures/jpg
 saved as `<asset>_<map>.jpg`): `white_sandstone_bricks`, `sandstone_blocks_05`, `grey_stone_path`,
 `weathered_brown_planks`, `brown_mud`, `brown_mud_leaves_01`, `rust_coarse_01`, `rusty_metal_04`.
 Tones are stored divided by 1.3 (`BRIGHT`), the pictures are that much brighter.
+Stones stay flush (owner, 2026-12-24): `GAP` and `JOINT` set the joints, `stain` the marks that run over the whole wall.

@@ -1407,7 +1407,7 @@
     },
     "model/body": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -1421,7 +1421,7 @@
           "created": "2026-12-25T02:04:46.387Z",
           "note": "As texturas ficaram ruins e a torre central ficou com o telhado com Algo faltando. Veja no concept como os tijolos sao e no seu como eles ficaram ressaltados e marcados isso deixou a base mais pobre",
           "from": "v003",
-          "closedBy": null
+          "closedBy": "v004"
         }
       ],
       "versions": [
@@ -1567,6 +1567,57 @@
             "concept/character@v005"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-25T02:10:25.023Z",
+          "author": "claude",
+          "note": "Walls and keep roof redone after the concept (T310). Stones lie flush, with thin shallow joints and stains that run over the whole wall. The keep has its gallery under the roof, twelve flat slate sides with beams over the eave, a taller drum with small arched windows and a thinner ribbed dome. Openings no longer let the sky through. Source of the detail, not the game model",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "concept-and-model.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2239315,
+              "sha256": "aaea8b9ec10501f5ab81efe1a8fccaf8617ec8a646b7860572532ad73c0c766f"
+            },
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2799059,
+              "sha256": "d40c19c41c5cf6f9efe23585b54715f60f9fc654d99de97aa377014b6183b2ed"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4709270,
+              "sha256": "ea75b1b6016129ae69c6268c34affb031e7354b3140c5706eb6a9a21393909fa"
+            },
+            {
+              "name": "citadel-fortress-l1-flush.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 79669340,
+              "sha256": "875c8f519e6f8cc0b1bfe78a5d76894f65723e8d999062c1544bf3f7c6f748cc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "high_shape.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_high.sh; pictures from Poly Haven scans (CC0)",
+            "references": [
+              "views/body v005",
+              "concept/character v005"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "1.4 million triangles; joint to face on the keep is 4 cm; outline fits the four views by 96 to 98 %. Differences: feet of the towers still wider than in the picture, roof sides a little more angular than in the four sides (as in the in-game concept), stones somewhat more regular, iron darker."
+          },
+          "code": "VA04"
         }
       ]
     },
