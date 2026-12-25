@@ -1769,6 +1769,73 @@
         }
       ],
       "title": "Nível 5 para o jogo"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T23:21:26.375Z",
+          "author": "claude",
+          "note": "The clay Citadel going up, 43 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T413). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 14153144,
+              "sha256": "8a5e503ae70f434940670cc33e50fd39562f1e18ef77733588b400ffc85468a4"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4605186,
+              "sha256": "7466763183ad874dab27fe7d15187cecdc78a554412e6e2bfd74a36189923737"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 30868279,
+              "sha256": "feb5f39d326eafe18302332a9ce44b876704c1f45918d5715ed922b8978b798e"
+            },
+            {
+              "name": "citadel-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17402272,
+              "sha256": "978c4edeaadc1375578f84ee785c2a99b90250ebf4db6d25042213ba485296b7"
+            },
+            {
+              "name": "citadel-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 43725,
+              "sha256": "2cf45be17784299bbb3f234d19caec6841f8693701ec6ff4823d9afe6186b419"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/citadel-wbc2/run_going_up.sh, level 1, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. After stage 2 scaffolds beside the gate and a deck behind were added. Smiths may pass through things for a moment. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

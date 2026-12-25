@@ -35,7 +35,7 @@ wears its own model, takes the colour of its owner, and when razed lies in ruins
 - [x] `Economy.Model` failed before the change.
 - [x] `Economy.Model` and all `Warlords` tests pass.
 - [x] A unit walks round it; converted, razed and back in a match.
-- [ ] Imported and tested in the primary checkout.
+- [x] In the primary checkout too (the imported assets copied from this worktree), built and tested there with `Warlords.Game`.
 - [x] In the Hub as review.
 
 ## Implementer report
