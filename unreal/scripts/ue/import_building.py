@@ -1,6 +1,6 @@
 """Make a building from the files in SourceArt/<Name>: the Dwarf Citadel of
 blender/export_fortress.py (T199, T356), or another one, as the Dwarven Tower of
-blender/export_tower.py (T380).
+blender/export_tower.py (T380) or the Armory of blender/export_armory.py (T402).
 
   scripts/headless.sh "scripts/ue/import_building.py [Name]"     Citadel when no name is given
 

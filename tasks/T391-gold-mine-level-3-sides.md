@@ -1,7 +1,7 @@
 ---
 id: T391
 title: Sides and stages of the Gold Mine, level 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T391-gold-mine-level-3-sides
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides, the ruin and the half restored stage of level 3 in the Hub and approve them or ask for changes
+waiting_on: none
 ---
 
 ## Goal
@@ -31,7 +30,7 @@ each with `sheet.png`, `in-game.png` and four sides.
 - [x] `check_views.py <out> 12.6`: opposite sides mirror each other, feet and shaft never move.
 - [x] No builders, scaffolding, crane, emblem or people of the mine; the owner's colour is grey in the stages.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves them.
+- [x] The owner approves them. (2026-12-25, in the Hub)
 
 ## Implementer report
 

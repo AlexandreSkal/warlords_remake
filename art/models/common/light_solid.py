@@ -17,7 +17,7 @@ import bpy
 from mathutils import Euler, Matrix, Vector, noise
 
 UNITS = {}        # name of the light object -> Unit
-STATE = {"depth": 0, "count": {}, "stage": "", "made": []}
+STATE = {"round": 48, "winding": 18, "standing": 120, "depth": 0, "count": {}, "stage": "", "made": []}
 SAMPLES = 5
 TINY = {"stud"}   # only on the picture of the piece they sit on
 
@@ -80,7 +80,7 @@ def fewer(points, tol):
 
 
 def around(r):
-    return 48 if r > 1 else 14 if r > .24 else 10 if r > .12 else 6 if r > .045 else 4
+    return STATE["round"] if r > 1 else 14 if r > .24 else 10 if r > .12 else 6 if r > .045 else 4
 
 
 def low_tube(a):
@@ -116,7 +116,7 @@ def low_winding(a):
     n, rows = a["turns"] * 2, []
     for i in range(n + 1):
         rows.append((p.lerp(q, i / n), q - p, a["radius"] + a["thick"] * (1.9 if i % 2 == 0 else 1.15)))
-    return rings(rows, 18)
+    return rings(rows, STATE["winding"])
 
 
 def low_rope(a):
@@ -132,8 +132,8 @@ def low_disc(a, solid):
     curve = bpy.data.curves.new("low", "CURVE")
     curve.dimensions, curve.fill_mode, curve.extrude = "2D", "BOTH", a["thick"] / 2
     for x, z, r in [(0, 0, a["radius"]), *a["holes"]]:
-        n = 48 if r == a["radius"] else 12
-        wide = r if n == 48 else 1.02 * r / math.cos(math.pi / n)  # round the real hole, not across it
+        n = STATE["round"] if r == a["radius"] else 12
+        wide = r if r == a["radius"] else 1.02 * r / math.cos(math.pi / n)  # round the real hole, not across it
         line = curve.splines.new("POLY")
         line.points.add(n - 1)
         for k, p in enumerate(line.points):
@@ -363,7 +363,7 @@ def twin(solid, name, group, a, out, high):
         STATE.setdefault("loose", []).append((group, STATE["stage"], high))
         if name != "lumps":
             return
-        rule = 120 / len(a["items"])  # the largest also stand out of the heap
+        rule = STATE["standing"] / len(a["items"])  # the largest also stand out of the heap
     if name in ("hexa", "box", "beam", "finish"):
         o = high[0]  # the points before bevel and unevenness are those of the light piece
         add(group, key, mat, [v.co.copy() for v in o.data.vertices], a["faces"] if name == "finish" else solid.HEXA, high=high)

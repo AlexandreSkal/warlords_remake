@@ -493,15 +493,22 @@ if os.environ.get("HUD_BUILD"):  # on L_Match, by play_match.sh --build: a build
     TYPE, *KEYS = os.environ["HUD_BUILD"].split()  # "tower W T": its id and the keys that take it in hand
     WIDE = os.environ.get("BUILD_WIDE", "38")  # metres across the view
     SPOT = os.environ.get("BUILD_SPOT", "1160 600")  # where on the screen: open ground of the first base
+    NEEDS = os.environ.get("BUILD_NEEDS")  # what must stand first, as "citadel": below the view, where it is in nobody's way
+    RUNNER = os.environ.get("BUILD_RUNNER", "4 0")  # where the runner comes who tells the origin of "bring"
+    FIRST = f"bring {NEEDS} 1 21 -21" if NEEDS else "1"
+    HERO = os.environ.get("BUILD_HERO")  # where on the screen the hero goes first, so that he does not stand in the work
+    AWAY = f"key H\n5\nclick {HERO} right\n120" if HERO else "1"
     NEAR = "\n".join(f"beside {kind} 1 {right} {up}" for kind, right, up in (
         ("dwarf-infantry", -9, -4), ("dwarf-crossbow", -10.5, -5.5), ("dwarf-lord", 3.5, -5.5), ("runelord", 5.5, -7.5), ("dwarf-runner", 1.8, -8.5)))
     STEPS = f"""
 move 960 500
 60
 stock 1000 1000 1000 1000
-bring dwarf-runner 1 4 0
+bring dwarf-runner 1 {RUNNER}
+{FIRST}
 5
 anchor
+{AWAY}
 key Period
 10
 expect selected 1 'Dwarven Smith'
@@ -548,7 +555,8 @@ photo {OUT}/far.png
 10
 wide {WIDE}
 look house
-beside {TYPE} 2 9 3
+beside {TYPE} 2 {os.environ.get('BUILD_OTHER', '9 3')}
+wide {os.environ.get('BUILD_WIDE_BOTH', WIDE)}
 4
 photo {OUT}/sides.png
 10
@@ -691,6 +699,11 @@ def tick(_):
         if "house" not in s:
             found = going_up()
             if not found:  # the builder is still on his way
+                s["wait"] = s.get("wait", 0) + 1
+                if s["wait"] > 1200:  # a minute of play
+                    print("HUD FAIL nothing is being built")
+                    s["steps"] = []
+                    return
                 s["steps"].insert(0, step)
                 return
             s["house"] = found
@@ -704,9 +717,9 @@ def tick(_):
         photo(step[6:])
         s["next"] = s["n"] + 6
         return
-    if step == "anchor":  # where War.Hud bring counts from: the runner just stood 4 m along X of it
+    if step == "anchor":  # where War.Hud bring counts from: the runner just stood there, 4 m along X of it or as BUILD_RUNNER tells
         runner = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarfRunner" in c.get_class().get_name() and not c.get_name().startswith("Default__"))
-        s["smith"] = runner.get_actor_location() - unreal.Vector(400, 0, 0)
+        s["smith"] = runner.get_actor_location() - unreal.Vector(*(float(v) * 100 for v in os.environ.get("BUILD_RUNNER", "4 0").split()), 0)
         return
     if step.startswith("around "):  # "around DwarfRunner": "beside" counts from the first of these units and not from a building (T388)
         s["house"] = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and step[7:] in c.get_class().get_name() and not c.get_name().startswith("Default__"))

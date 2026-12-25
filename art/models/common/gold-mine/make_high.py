@@ -1,7 +1,7 @@
 """High detail Gold Mine: the solid of its approved views with its materials baked (T347).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <textures> <out dir> <tower|gear|heap|yard> [pixels]
-    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <textures> <out dir> join
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <textures> <out dir> <tower|gear|heap|yard> [level-3] [pixels]
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <textures> <out dir> join [level-3]
 
 One process for each part, each with its own picture set; `join` writes gold-mine-high.glb with the four.
 Metres, front -Y, ground 0. Only the source of the detail and the model to compare with; the light one is
@@ -20,19 +20,21 @@ ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json"
 CONCEPT = ROOT / "art/concepts/common"
 sys.path[:0] = [str(HERE.parent), str(CONCEPT), str(CONCEPT / "gold-mine")]
 TEX, OUT, PART, *rest = sys.argv[sys.argv.index("--") + 1:]
-SIZE = int(rest[0]) if rest else 4096
-PARTS = {"gear": ("gate", "axle", "drum", "coil", "line", "bucket"), "heap": ("heap", "flow", "trough", "prop"), "yard": ("cart", "gold", "keg")}
+SIZE = next((int(a) for a in rest if a.isdigit()), 4096)
+LEVEL = 3 if "level-3" in rest else 1
+SCRIPT = "build_level.py" if LEVEL == 3 else "build_mine.py"  # level 3: T397
+PARTS = {"gear": ("gate", "axle", "drum", "coil", "line", "bucket"), "heap": ("heap", "flow", "trough", "prop"), "yard": ("cart", "gold", "keg", "ladder", "spare")}
 Path(OUT).mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 if PART == "join":
     for p in ("tower", "gear", "heap", "yard"):
         bpy.ops.import_scene.gltf(filepath=f"{OUT}/high-{p}.glb")
-    bpy.ops.export_scene.gltf(filepath=f"{OUT}/gold-mine-high.glb", export_format="GLB", export_image_format="JPEG", export_image_quality=88)
+    bpy.ops.export_scene.gltf(filepath=f"{OUT}/gold-mine-{'level-3-' * (LEVEL == 3)}high.glb", export_format="GLB", export_image_format="JPEG", export_image_quality=88)
     print("TRIANGLES", sum(len(q.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for q in o.data.polygons))
     raise SystemExit
-code = (CONCEPT / "gold-mine/build_mine.py").read_text().split("# ---------------------------------------------------------------- picture")[0]
-sys.argv = ["build_mine.py", "--", TEX, OUT, "3", "none"]
-exec(compile(code, "build_mine.py", "exec"), {"__name__": "mine", "__file__": str(CONCEPT / "gold-mine/build_mine.py")})
+code = (CONCEPT / "gold-mine" / SCRIPT).read_text().split("# ---------------------------------------------------------------- picture")[0]
+sys.argv = [SCRIPT, "--", TEX, OUT, "3", "none"]
+exec(compile(code, SCRIPT, "exec"), {"__name__": "mine", "__file__": str(CONCEPT / "gold-mine" / SCRIPT)})
 s = bpy.context.scene
 part = lambda o: next((k for k, v in PARTS.items() if o["group"].startswith(v)), "tower")
 mine = [o for o in s.objects if o.type == "MESH" and part(o) == PART]
