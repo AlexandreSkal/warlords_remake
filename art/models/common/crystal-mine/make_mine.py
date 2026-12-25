@@ -1,6 +1,7 @@
 """Light Crystal Mine and its two stages, baked from the solid of its approved views (T357).
 
     blender -b <work>/mine.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep|pieces] [pixels]
+    blender -b <work>/level.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> level-3 [shape|keep|pieces] [pixels]
 
 <work> holds mine.blend, stage-1.blend and stage-2.blend of art/concepts/common/crystal-mine
 (draw_character.sh, render_stages.sh). Every piece gets a light twin once; the stages take the same twins
@@ -9,6 +10,8 @@ always the three pieces it breaks into. Writes crystal-mine-{light,stage-1,stage
 ground 0, materials `mine` and `team` (sign on the stone and rim of the cart). `shape` stops before the
 bake and prints the triangles, `keep` uses the pictures of the last run, `pieces` only writes pieces.npz:
 every piece and its place in each stage, for coming_back.py (T374).
+`level-3` (T406): <work> holds level.blend, stage-1.blend and stage-2.blend of render_level.sh and
+render_stages_level.sh; writes crystal-mine-level-3-{light,stage-1,stage-2}.glb.
 """
 import json
 import math
@@ -31,6 +34,9 @@ from light_solid import ball, outward
 args = sys.argv[sys.argv.index("--") + 1:]
 WORK, OUT = Path(args[0]), Path(args[1])
 SHAPE, KEEP, PIECES = "shape" in args, "keep" in args, "pieces" in args
+LEVEL = 3 if "level-3" in args else 1
+FILE = "crystal-mine-level-3" if LEVEL == 3 else "crystal-mine"
+ROUND, KEG, SHARE = (12, 14, .88) if LEVEL == 3 else (16, 10, 1)  # sides of a wheel, step round a barrel, share of the rocks
 SIZE = next((int(a) for a in args[2:] if a.isdigit()), 4096)
 OUT.mkdir(parents=True, exist_ok=True)
 LIMIT = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]["triangles"]
@@ -91,6 +97,10 @@ ch["standing_stone"]()
 clean = next(o for o in D if o.name.startswith("standing stone.") and o.name not in finished)
 stone.data.color_attributes["col"].data.foreach_set("color", array(clean, "col").astype(np.float32).ravel())
 D.remove(clean)
+signs = [ch["RUNE"]]
+if LEVEL == 3:  # more signs over the first, and no dots
+    signs += script("build_level.py", '\nrun("import math"', ["3", "x"])["SIGNS"]
+    ch["DOTS"] = []
 grid = array(stone).reshape(720, 640, 3)
 st = script("stages.py", "# ---------- small pieces", ["1", "x"])
 parts = st["broken_stone"]()
@@ -148,7 +158,7 @@ def light_stone():
         breaks.append([(j, float(rim[j % COLS, 2])) for j in cols])
         line(breaks[-1])
     column = lambda u, z: (u / ch["spline"](np.array(z)) + ch["SIGN"]) * COLS / (2 * math.pi) + COLS
-    sign = [[(float(column(x, y)), y) for x, y in ch["RUNE"]]]
+    sign = [[(float(column(x, y)), y) for x, y in s] for s in signs]
     for x, y, r in ch["DOTS"]:
         sign.append([(float(column(x + r * math.cos(t), y + r * math.sin(t))), y + r * math.sin(t)) for t in np.arange(10) * math.pi / 5])
     for s in sign:
@@ -181,7 +191,7 @@ def light_stone():
     for f in faces:
         x, z = flat[list(f)].mean(0)
         part = sum(z > np.interp(x, *zip(*b)) for b in breaks)
-        team = any(inside(s, x, z) for s in sign)
+        team = sum(inside(s, x, z) for s in sign) % 2 == 1  # the eye has a hole
         v = [verts[to[i]] for i in f]
         if len({to[i] for i in f}) < 3 or (v[1] - v[0]).cross(v[2] - v[0]).length < 1e-7:
             continue
@@ -192,7 +202,11 @@ def light_stone():
         r = lambda y: np.interp(y, Z, girth)
         draw = [(float((flat[i][0] - mid) * 2 * math.pi / COLS * r(flat[i][1]) + 4 * gore), float(np.interp(flat[i][1], Z, along))) for i in f]
         got.setdefault((part, team), []).append(([to[i] for i in f], draw))
-    ring = [[to[int(np.argmin(np.hypot((flat[:, 0] - j) * WIDE, flat[:, 1] - z)))] for j, z in b[:-1]] for b in breaks]
+    ring = []  # with the points where the edge of a sign crosses the break
+    for b in breaks:
+        on = np.flatnonzero((np.abs(flat[:, 1] - np.interp(flat[:, 0], *zip(*b))) < 1e-4) & (flat[:, 0] < 959.99))
+        ring.append([to[i] for i in on[np.argsort(flat[on, 0])]])
+        print("BREAK", len(b) - 1, "points,", len(ring[-1]), "with the crossings", flush=True)
     return verts, got, ring
 
 
@@ -291,7 +305,7 @@ for o in sorted((o for o in D if o.name.startswith("rock") and o.name in finishe
     if big < .2:
         small("pebble", o, lump(o), o.name, (3, 1, 2), 5, False)
     else:
-        put(ls.Piece(o.name, *fewer(o, 260 if big > 1.3 else 170 if big > .9 else 100 if big > .5 else 60 if big > .34 else 32), [(o, ONE)]), o.name)
+        put(ls.Piece(o.name, *fewer(o, SHARE * (260 if big > 1.3 else 170 if big > .9 else 100 if big > .5 else 60 if big > .34 else 32)), [(o, ONE)]), o.name)
 for (s, name), o in sorted(extra.items(), key=lambda q: q[0]):
     if name.startswith("chip"):
         small("fresh" if array(o, "col")[:, 0].mean() > .225 else "chip", o, lump(o), name, (s,), 5, False)
@@ -316,8 +330,10 @@ for name in crystals:
 for (s, name), o in sorted(extra.items(), key=lambda q: q[0]):
     if name.startswith("crystal"):
         put(as_is((s, name), o), name, (s,))
-for o in sorted((o for o in D["cart"].children if o.name.startswith("crystal")), key=lambda o: o.name):
-    small("load", o, needle(o), o.name, (3, 1, 2), 8, False)
+carts = [D[n] for n in ("cart", "cart.001", "cart.002") if n in finished]
+for cart in carts:
+    for o in sorted((o for o in cart.children if o.name.startswith("crystal")), key=lambda o: o.name):
+        small(o.data.materials[0].name.replace("crystal", "load"), o, needle(o), o.name, (3, 1, 2), 8, False)
 
 
 # ---------------------------------------------------------------- cart and kegs
@@ -330,16 +346,33 @@ def cylinder(r, y0, y1, n):
 paint = bpy.data.materials["paint"]
 ramp = next(n for n in paint.node_tree.nodes if n.type == "VALTORGB").color_ramp
 ramp.elements[0].color, ramp.elements[1].color = (.34, .27, .20, 1), (*(ls.PAINT,) * 3, 1)
-for o in sorted(D["cart"].children, key=lambda o: o.name):
+first = {}  # parts of the first cart: the others are built alike and borrow their place on the picture
+
+
+def alike(kind, o):
+    """The same part of the first cart: same size, nearest place."""
+    some = [(p, q) for p, q in first.get(kind, []) if (Vector(q.dimensions) - Vector(o.dimensions)).length < .02]
+    return min(some, key=lambda s: (s[1].location - o.location).length)[0]
+
+
+def part(kind, o, piece):
+    if o.parent == carts[0]:
+        first.setdefault(kind, []).append((piece, o))
+    else:
+        piece.like, piece.high = alike(kind, o), []
+    put(piece, o.name)
+
+
+for o in (o for cart in carts for o in sorted(cart.children, key=lambda o: o.name)):
     if o.type == "MESH" and not o.name.startswith("crystal"):
-        put(as_is(o.name, o, o.data.materials[0].name == "paint"), o.name)
+        part(o.data.materials[0].name, o, as_is(o.name, o, o.data.materials[0].name == "paint"))
     elif o.name.startswith("wheel"):
         inside = o.matrix_world.inverted()
         high = [(c, inside @ c.matrix_world) for c in o.children]
-        put(ls.Piece(o.name, *cylinder(.33, -.0625, .0625, 16), high, soft=False), o.name)
-        put(ls.Piece((o.name, "hub"), *cylinder(.058, -.09, .09, 6), high, soft=False), o.name)
+        part("wheel", o, ls.Piece(o.name, *cylinder(.33, -.0625, .0625, ROUND), high, soft=False))
+        part("hub", o, ls.Piece((o.name, "hub"), *cylinder(.058, -.09, .09, 6), high, soft=False))
 for o in (o for o in list(D) if o.name.startswith("barrel") and o.name in finished):
-    a = array(o).reshape(42, 140, 3)[:, 5::10]
+    a = array(o).reshape(42, 140, 3)[:, 5::KEG]
     n = a.shape[1]
     v = [Vector(p) for k in (0, 9, 20, 30, 39, 40, 41) for p in a[k]]
     f = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(6) for i in range(n)]
@@ -402,7 +435,7 @@ if not SHAPE:
     both = [ls.material("mine", OUT), ls.material("team", OUT)]
     report = {}
     for s in (3, 1, 2):
-        path = OUT / f"crystal-mine-{NAMES[s]}.glb"
+        path = OUT / f"{FILE}-{NAMES[s]}.glb"
         report[NAMES[s]] = ls.export(path, placed[s], turns[s], kept[s], trees[s], places, both, TEAM[s])
         print("STATS", NAMES[s], report[NAMES[s]], path.stat().st_size >> 20, "MB", flush=True)
     (OUT / "stats.json").write_text(json.dumps(report, indent=1))

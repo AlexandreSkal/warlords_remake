@@ -66,3 +66,28 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 
 `unreal.json` tells what the export needs besides the art: simple shapes, seconds of the return, and which colours of the
 picture turn grey when the mine is dry (`dull`). How to make it: "Mines" in `unreal/NOTES.md`.
+
+## Level 3 (T406)
+
+The same scripts on the solid of level 3; `<work>` holds `level.blend` and `stage-{1,2}.blend` of
+`render_level.sh 3` and `render_stages_level.sh`.
+
+```
+blender -b <work>/level.blend --python-exit-code 1 -P make_mine.py -- <work> <out> level-3          (also shape, keep or pieces)
+blender -b <work>/level.blend --python-exit-code 1 -P make_high.py -- <out>/crystal-mine-level-3-high.glb
+python3 verify.py <out> level-3
+draw_level.sh <work of the pictures> <out> <checkout with unreal SourceArt> <warlords-media>
+```
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 14,232 |
+| Stage 1, ruin | 14,799 |
+| Stage 2, half restored | 11,165 |
+| High detail, source only | 1,386,301 |
+
+- To stay in the limit the rocks have 12 % fewer triangles than at level 1, a wheel 12 sides, a barrel 10.
+- The orange and the red cart borrow the pictures of the boards and wheels of the violet one (`alike`).
+- The break of the tip crosses the new signs: its ring takes the crossing points, or the stone would show a gap.
+- The return of level 3 needs its own hours in `coming_back.py`; `pieces` with `level-3` is not tried yet.
+- Blender writes its tiles to `TMPDIR`. When `/tmp` is full the bake comes out empty: set `TMPDIR` to a folder on the disk.

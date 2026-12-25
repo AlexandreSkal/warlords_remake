@@ -235,6 +235,7 @@ def bake(charts, keep, out, size, pictures=True, reach=.16):
         im.filepath_raw, im.file_format = str(out / f"mine_{kind}.png"), "PNG"
         im.save()
         print(f"BAKED {kind} in {time.time() - t:.0f} s, reached {hit.mean():.2f}", flush=True)
+        assert hit.mean() > .2, "an empty picture: is the disk of TMPDIR full?"
     for o in (low, dense):
         bpy.data.objects.remove(o)
     return places
