@@ -267,8 +267,8 @@
       "title": "Fiel: Madeira Vermelha e Aço"
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -329,8 +329,8 @@
       "title": "Carriage"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -391,8 +391,8 @@
       "title": "Carriage"
     },
     "concept/stock": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -432,8 +432,8 @@
       "title": "Stock"
     },
     "views/stock": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -494,8 +494,8 @@
       "title": "Stock"
     },
     "concept/bow": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -535,8 +535,8 @@
       "title": "Bow"
     },
     "views/bow": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -597,8 +597,8 @@
       "title": "Bow"
     },
     "concept/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -638,8 +638,8 @@
       "title": "Winch"
     },
     "views/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -700,8 +700,8 @@
       "title": "Winch"
     },
     "concept/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -741,8 +741,8 @@
       "title": "Wheel"
     },
     "views/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -803,8 +803,8 @@
       "title": "Wheel"
     },
     "concept/bolt": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -844,8 +844,8 @@
       "title": "Bolt"
     },
     "views/bolt": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -914,6 +914,16 @@
     },
     "concept": {
       "done": "2026-12-25T01:50:35.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-25T02:10:06.441Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T02:10:06.616Z",
       "by": "owner",
       "concept": "v001"
     }
