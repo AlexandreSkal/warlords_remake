@@ -1,11 +1,12 @@
 """Level 3 of the Ore Mine as a Blender solid (T385), out of the very code of level 1.
 
-    blender -b --factory-startup -t 10 -P build_level.py -- <3|2> <views> <out_dir> [scale 0..1] [dwarf.glb or -]
+    blender -b --factory-startup -t 10 -P build_level.py -- <3|2> <views> <out_dir> [scale 0..1] [dwarf.glb or -] [stage] [samples]
 
 views as in character.py: front, high, back, game, and side-front, side-left, side-back, side-right.
 WBC2 draws pyramid, hoist, vat, tunnel, track and tubes the same at every level, so they run from
 character.py itself; only what a larger level adds is written here. Numbers in brackets are the
 parts of "Level 3" in wbc2-details.md. Coordinates as in character.py: front -Y, before K.
+stage, as in character.py: 1 the ruin, 2 half restored, 3 finished; stages_level.py takes the mine apart (T390).
 Level 2 is only a draft, to check that level 3 is told apart from it; it has no slot in the Hub yet.
 """
 import sys
@@ -173,11 +174,18 @@ for x, y, r in ((-3.35, 4.25, .25), (-3.8, 4.7, .22), (-4.05, 5.3, .26), (-3.95,
     lump("rock", (x, y, r * .62), r)
 if S["bench"]:
     bench()
+group("all")
+if STAGE < 3:
+    assert LEVEL == 3, "level 2 has no stages yet"
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stages_level
+    stages_level.take_apart(STAGE, SimpleNamespace(**globals()))
 
-# Same pixels per metre as level 1, on a larger picture. The camera of `game` is that of level 1.
+# Same pixels per metre and ground line as level 1, on a larger picture. The camera of `game` is that of level 1.
 run("mine = [o for o", None, [
     ("(d - 5.2) / 3.2", "(d - 6.4) / 3.2"),
     ("cam.ortho_scale = 12.2", "cam.ortho_scale = 14.4"),
+    ("(0, .1, 4.6), 40, (2048, 2048)", "(0, 0, 5.7), 40, (2418, 2418)"),
     ("cam.ortho_scale = 11.0 if STAGE == 3 else 15.0", "cam.ortho_scale = 15.0"),
     ("(.6, .6, 2.3) if STAGE == 3 else (0, 0, 1.7)", "(.3, .3, 2.1)"),
     ("(1350, 1140)", "(1841, 1555)"),
