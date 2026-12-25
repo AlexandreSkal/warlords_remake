@@ -27,7 +27,7 @@ Owner request from the Hub Flow (2026-12-25): art step `unreal` of the Minotaur,
 - [x] Audit without warnings; `content/art/unreal-units.json` committed
 - [x] Selected with a click and ordered with a click in a match; the blow lands on frame 20 of 44
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v002
 
 ## Notes
@@ -42,6 +42,9 @@ Owner request from the Hub Flow (2026-12-25): art step `unreal` of the Minotaur,
 
 In the worktree: the new line of `Combat.Rules.Missile` failed without the row in `attack-rate.json` and passes with it; 22 of 22
 of `Warlords.Game.Combat`. Looked at: standing, run in a group, blow, cloth in the colour of both sides, far view.
+
+In the primary checkout after the merge: imported, 153 of 153 of `Warlords.Game`, audit the same units. 106 Hub tests (art, standard,
+mechanics, balance). Not looked at: IdleSwing and a clear view of his death in a match, `L_Westeros`, a large army.
 
 ## Review
 
