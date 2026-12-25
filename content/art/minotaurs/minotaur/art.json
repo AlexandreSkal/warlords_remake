@@ -143,6 +143,406 @@
         }
       ],
       "title": "Testa de Bronze"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T21:33:57.311Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 172038,
+              "sha256": "299dc0a9aaac1d966bdfff76ebfbbb0af0f2dbf4ce614d445ade330459e5a8be"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 89576,
+              "sha256": "37d06dcc1ca2179c76f93e69378c378596e8b54cba04f787abbf9c17a86c15d2"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 60996,
+              "sha256": "65f90612ae8bf0742c75ebcfba8606b89257015f49c9208686e8b82f36abc3e5"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 31644,
+              "sha256": "970538a739acc6db90319c21c3873e6a5cd2eb624910c4959e409a50d5533e2e"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 201430,
+              "sha256": "62b4eccfbf3197efc433b1b6fe853434d1ea3f92c9e0acb98f2d2481ab1374c0"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 104528,
+              "sha256": "590e7a0abd0b6c8c56d01df6beb9da251caa14de63b31201215f86df7348e4e6"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 138822,
+              "sha256": "cfb8af1650f7157acaa8a6cdaa58da529acb92733c83a8baf69230db62594f00"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 70664,
+              "sha256": "149b68d321b8f08bb64bfd009e43fa5f44f39181c1652e54d3bb728e0c760ad2"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 85202,
+              "sha256": "b62097100b599ec81a87e5b3a68065cb5f12eb8f1b1d5adfa5fea636d90208e9"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 43854,
+              "sha256": "7eeceb4b2e5143d692ca83ae392e6d82b612862574774d22a1ec3458096af295"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 65828,
+              "sha256": "575cc42a152faa25b2608b55e6430c81d54c8bbb2d1b8870f8fd9b45f78c1990"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34060,
+              "sha256": "c67bd3e17142d67c6d6194758cc9cf7bb546cdd7d1b2b03a835c281cc8fd2346"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 264194,
+              "sha256": "158daee358b0da12044cb252ffc3484412f780a03b6960356f907c64601d8251"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 134536,
+              "sha256": "487e584f6e3046f07551286cc12f97edbe1517df092227503600d71ad3ef0d98"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 396946,
+              "sha256": "3b1e067eee2ed2c3fa02530f03c569013eda784e4e91eb4822b5473c27128a9d"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 204334,
+              "sha256": "60fd4ddaf318475ade45d08f6bbac6430f192aba4de2b6178c1f840f93467b23"
+            },
+            {
+              "name": "read.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 156674,
+              "sha256": "f92fd4a2b747b643c6feefd3cafed1c51c5153b05d1ce682a2344b92d5adca1f"
+            },
+            {
+              "name": "read-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 85758,
+              "sha256": "b8e56d814989bcf10cd78e4a9326a6b38e0ed7fbab81cf8ed772f594b2ed0117"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T22:45:02.378Z",
+          "author": "claude",
+          "note": "Chain and Wool refined: strict front, empty hands, heavy working body with less muscle, calm surfaces without the orange cracks; the flail becomes its own piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2278888,
+              "sha256": "6e584aa3bf2f965553a27f433bce3f47e075738af4cc8803768d7d9997ae3f28"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2772241,
+              "sha256": "3bf66dc86adba163ee36cbd21c76e89d196954fbc3a554dea8414ca40ead871e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "dwarf-lord character v002 front",
+              "dwarf-infantry character v006 front"
+            ],
+            "prompt": "[Shortened; full prompts in art/concepts/minotaurs/minotaur/character-*-prompt.txt]\nUse the built-in image generation tool with the three attached images as references. Make ONE square picture, save it here as front.png, and stop. Do not draw it with code. If the tool refuses because of a usage limit, say so with the exact reset time and stop.\n\nMaster concept for a 3D game model of a grown-up, realistic war game.\nImage 1 is the approved Minotaur \"Chain and Wool\" in three views: redraw exactly this one, from the strict front (its left figure): the same calm heavy bull's head, two thick horns set wide that curve up, ears below them, shaggy dark brown mane over head, neck and upper back; dark brown short coarse coat; open sleeveless blue felt coat from shoulders to hips with a broad band of raw sheep's wool round collar, armholes, front edges and hem; bare hairy chest; wide raw-hide belt with a plain horn buckle; ragged knee-length hide breeches; shaggy lower legs; big cloven hooves; hemp rope wound round the LEFT wrist (right side of the picture).\nImage 2 (Dwarf Lord) is only the standard for stance, framing and calm surfaces. Image 3 (Dwarf Infantry) is only the standard for photographed film-costume realism of cloth, wool and leather. Do not copy their bodies, faces, clothes or gear.\n\nCHANGES from image 1:\n- NO FLAIL, no chain, no weapon. Both hands are EMPTY, r"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, empty hands, every detail of option A kept; the rope now goes round the wrist only. Drawn at 1254 px and enlarged to 2048. In the game picture all four hold the flail, but they have rope on both wrists and a more muscular chest; the front rules"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:56.169Z",
+          "author": "claude",
+          "note": "T-pose with empty open hands; coat, belt and the rope on his left wrist stay on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1848201,
+              "sha256": "2afc4f0be73bfdb359d6eff2c2aca98e4b5df22ea84e0c71cb999eb7d7485c82"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/character v001",
+              "peasant views/body v001 (pose only)"
+            ],
+            "prompt": "Full prompt in art/concepts/minotaurs/minotaur/body-front-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, same head, clothes and colours as the concept, clear gaps under the arms and between the legs"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/flail": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:56.880Z",
+          "author": "claude",
+          "note": "Flail of option A alone, hanging straight: grip, five links, studded ball. Modelled in Blender: the image generator refused it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-flail.png",
+              "kind": "image",
+              "store": "content",
+              "size": 374798,
+              "sha256": "53224e3c41e9cdf8c4892ba2db7d0f2e8b27e3d100a008bd1e00e8b79be315a5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "references": [
+              "concept/option-a v001 sheet (measured)"
+            ],
+            "script": "art/models/minotaurs/minotaur/flail_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Sizes measured on option A. Ours: bronze cap and ring on the grip, chain on its end, studs on all four sides (13); surfaces plainer than the painting"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Flail"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:57.148Z",
+          "author": "claude",
+          "note": "The Minotaur from four sides; the right side is the left one mirrored with the rope painted out",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1848201,
+              "sha256": "2afc4f0be73bfdb359d6eff2c2aca98e4b5df22ea84e0c71cb999eb7d7485c82"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1224758,
+              "sha256": "e58bd510cde88f4b3a2159dd1a464068e41d641f4e2bc5a76a38f169d8686041"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1610582,
+              "sha256": "62ed96f2ac8881726463b3173a3750513198ea307f3f55791975e4a2ddc72ea9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1212164,
+              "sha256": "35704ac156d4aa984cebdcf62c77bd820d37bf2f776ea2e23d20c551a49de9a5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "references": [
+              "concept/body v001",
+              "peasant views/body v001 left (camera only)",
+              "option-a v001 sheet (back)"
+            ],
+            "prompt": "Full prompts in art/concepts/minotaurs/minotaur/body-{left,back,back-without-claws,right-without-rope}-prompt.txt",
+            "settings": "drawn at 1254 px, enlarged to 2048, background cleaned to white, one height for every view"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Horns, belt, coat hem, breeches hem and soles at the same heights (guide lines). Rope only on his left wrist. Faint fine texture on felt and hide"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/flail": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-24T23:04:57.519Z",
+          "author": "claude",
+          "note": "Flail from four sides, one solid turned a quarter each time",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 374798,
+              "sha256": "53224e3c41e9cdf8c4892ba2db7d0f2e8b27e3d100a008bd1e00e8b79be315a5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 372514,
+              "sha256": "823b640162bc3cb3a89c9b9a3c6524986e480b544520ce1715f4f8c544b7cf90"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375428,
+              "sha256": "35f50ef5affc16750594c63b351db3c08c9660eeca0ea54fd74fca7d04e0fd45"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 372605,
+              "sha256": "ee28fe9792c6993c773028b149812f3ab2ca1adbd8ad18d48d6baf86613a5440"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "references": [
+              "concept/option-a v001 sheet (measured)"
+            ],
+            "script": "art/models/minotaurs/minotaur/flail_views.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same solid, camera and light in every view"
+          },
+          "sources": [
+            "concept/flail@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Flail"
     }
   },
   "steps": {
@@ -150,6 +550,11 @@
       "done": "2026-12-24T12:26:05.632Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-24T22:55:58.632Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

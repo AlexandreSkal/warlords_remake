@@ -78,8 +78,8 @@ public:
 	/** The value of a parameter of content/mechanics/<Mechanic>.json; an unknown one is logged and is 0. */
 	double Number(FName Mechanic, const FString& Parameter) const;
 	const FWarTable* Table(FName Mechanic, const FString& Id) const;
-	/** Sets the skills of a hero from his attributes, and with them his hits, Combat, damage and Speed. */
-	void WorkOutHero(FWarUnitType& Hero) const;
+	/** Sets the skills of a hero from his attributes, and with them his hits, Combat, damage and Speed. Extra: points on top of each skill. */
+	void WorkOutHero(FWarUnitType& Hero, TConstArrayView<int32> Extra = {}) const;
 
 	TMap<FName, FWarUnitType> Units;
 	TMap<FName, FWarBuildingType> Buildings;

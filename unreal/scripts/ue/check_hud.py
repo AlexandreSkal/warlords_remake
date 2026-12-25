@@ -125,8 +125,8 @@ key Escape
 expect menu 1
 shot {OUT}/09-menu.png
 10
-click 1157 527
-click 960 445
+click 1157 499
+click 960 417
 10
 expect menu 0
 key One
@@ -236,6 +236,39 @@ expect Hero
 shot {OUT}/9-hero-again.png
 10
 """
+elif os.environ.get("HUD_LEVEL"):  # on L_Match, by play_match.sh --level: a click chooses the level of the computer
+    STEPS = f"""
+move 960 200
+60
+shot {OUT}/1-question.png
+10
+click 960 604
+30
+shot {OUT}/2-chosen.png
+10
+key H
+10
+expect Hero
+lose 2
+30
+shot {OUT}/3-victory.png
+10
+key Enter
+200
+shot {OUT}/4-again.png
+10
+key Escape
+10
+shot {OUT}/5-menu.png
+10
+key Escape
+10
+key Six
+10
+key H
+10
+expect Hero
+"""
 elif os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
 move 960 500
@@ -309,6 +342,24 @@ keyup LeftShift
 10
 shot {OUT}/trail-4-released.png
 10
+"""
+if os.environ.get("HUD_VOICE"):  # what the units say, by check_voices.sh: a selection, an order that cuts, the hero, a new unit (T282)
+    STEPS = """
+move 640 360
+scene 990 -7210
+200
+on dwarven-smith
+100
+click 700 300 right
+100
+on dwarven-smith
+12
+click 760 330 right
+120
+key H
+100
+click 640 420 right
+200
 """
 s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 

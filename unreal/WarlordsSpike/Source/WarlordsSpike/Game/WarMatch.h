@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/WarFormation.h"
 #include "Game/WarTypes.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "WarMatch.generated.h"
@@ -22,6 +23,8 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnSide, UWarBody&, int32 /*Was*/);
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnHurt, UWarBody&, float, UWarBody* /*By*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnDeath, UWarBody&, UWarBody* /*By*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnOrder, UWarUnit&, const FWarOrder&);
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnGiven, int32 /*Side*/, const TArray<UWarUnit*>&, const FWarOrder&);
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnCommand, int32 /*Side*/, const FWarCommand&, const FString& /*Why not*/);
 
 /**
  * The match: who takes part, the clock of the rules, and where the systems meet.
@@ -88,6 +91,12 @@ public:
 	FWarOnHurt OnHurt;
 	FWarOnDeath OnDeath;
 	FWarOnOrder OnOrderEnded;
+	/** The unit itself found its order done, or gave it up; it was not given another. */
+	FWarOnOrder OnOrderDone;
+	/** A side has sent units, by hand or by the computer. */
+	FWarOnGiven OnGiven;
+	/** A side has asked for something, and the answer it got. */
+	FWarOnCommand OnCommand;
 
 	/** One random stream for the rules, so that a test can repeat a match. */
 	FRandomStream Dice;
@@ -120,8 +129,3 @@ private:
 	bool bRunning = false;
 };
 
-namespace WarFormation
-{
-	/** Places for Count units around Centre in rows across the way From -> Centre, nearest rows first. */
-	WARLORDSSPIKE_API TArray<FVector> Spread(int32 Count, const FVector& From, const FVector& Centre, float Spacing);
-}

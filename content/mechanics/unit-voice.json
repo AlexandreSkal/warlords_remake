@@ -1,0 +1,49 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "unit-voice",
+  "name": "Unit voices",
+  "status": "implemented",
+  "category": "interface",
+  "summary": "How the player's own units answer when they are selected, ordered, trained or strike a last blow. Only sound: it never changes a match.",
+  "parameters": [
+    {
+      "id": "volume",
+      "type": "number",
+      "default": 100,
+      "description": "Loudness of the voices, in percent of the recording."
+    },
+    {
+      "id": "pause",
+      "type": "number",
+      "default": 0.3,
+      "description": "Seconds of silence after a line before the next one. An order does not wait for a selection line: it cuts it."
+    },
+    {
+      "id": "deathblow-rest",
+      "type": "number",
+      "default": 8,
+      "description": "Seconds without any voice before a unit boasts of a last blow, so that a battle does not chatter."
+    }
+  ],
+  "tables": [
+    {
+      "id": "weights",
+      "name": "Which line is drawn, by how many the unit has",
+      "columns": ["Lines", "First (%)", "Second (%)", "Third (%)", "Fourth (%)"],
+      "rows": [
+        [1, 100, 0, 0, 0],
+        [2, 55, 45, 0, 0],
+        [3, 50, 40, 10, 0],
+        [4, 45, 35, 12, 8]
+      ]
+    },
+    {
+      "id": "borrowed",
+      "name": "Units that speak with the voice of another",
+      "columns": ["Unit", "Voice"],
+      "rows": [["dwarf-hero", "dwarf-lord"]]
+    }
+  ],
+  "notes": "Weights from WBC2 (0x501b10, 0x501ee0; reverse-engineering/notes/sounds.md). Ours: the same line never comes twice in a row, the hero answers for a group, else its most common type. WBC2 counts 91 ticks between lines and 31 before a deathblow; the length of a tick was not measured. Read by Unreal (T282); not in the simulation. Making the lines: art/pipeline/voice/README.md."
+}

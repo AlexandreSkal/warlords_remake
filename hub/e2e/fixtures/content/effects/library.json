@@ -1,0 +1,66 @@
+{
+  "format": "warlords-effects",
+  "version": 1,
+  "summary": "What the player sees when something hits, burns or dies.",
+  "questions": {
+    "blood-level": {
+      "ask": "How much blood?",
+      "now": "Some.",
+      "recommend": "Keep some."
+    },
+    "bodies": {
+      "ask": "How long do the dead stay?",
+      "now": "30 seconds.",
+      "decided": "30 seconds, at most 200 (owner, 2026-12-24)."
+    }
+  },
+  "effects": {
+    "blood": {
+      "name": "Blood",
+      "state": "made",
+      "tells": "Someone was hurt here.",
+      "ours": [
+        "A stain stays on the ground."
+      ],
+      "clips": [
+        {
+          "file": "blood",
+          "label": "Some"
+        },
+        {
+          "file": "blood-much",
+          "label": "Much"
+        }
+      ],
+      "games": {
+        "aoe4": "Almost none.",
+        "sc2": "A lot."
+      }
+    },
+    "arrow": {
+      "name": "Arrow trail",
+      "state": "idea",
+      "tells": "Where the shot came from.",
+      "ours": [],
+      "clips": [],
+      "games": {}
+    }
+  },
+  "games": {
+    "aoe4": {
+      "name": "Age of Empires IV",
+      "summary": "No gore on purpose.",
+      "sources": [
+        {
+          "label": "Interview",
+          "url": "https://example.com/aoe4"
+        }
+      ]
+    },
+    "sc2": {
+      "name": "StarCraft II",
+      "summary": "Deaths by weapon.",
+      "sources": []
+    }
+  }
+}

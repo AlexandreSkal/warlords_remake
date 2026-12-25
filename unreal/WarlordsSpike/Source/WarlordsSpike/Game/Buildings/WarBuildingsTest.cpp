@@ -5,6 +5,8 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Tests/WarTestWorld.h"
+#include "GameFramework/Character.h"
+#include "RTSUnitMovement.h"
 #include "Game/WarCatalog.h"
 #include "NavMesh/RecastNavMesh.h"
 #include "RTSBuilding.h"
@@ -677,8 +679,20 @@ bool FWarBuildingWayTest::RunTest(const FString&)
 	Move.Place = FVector(2000.f, 0.f, 0.f);
 	Town.Match->Order(1, {Runner}, Move, false);
 	bool bTouched = false;
+	Town.Run(1.f);
+	const URTSUnitMovement* Army = Town.World->GetSubsystem<URTSUnitMovement>();
+	TestTrue(TEXT("on a nav mesh a unit takes its own steps, and the engine sleeps for it"), Army->IsWalking(*Runner->Character()) && Army->IsAsleep(*Runner->Character()));
+	TestTrue(FString::Printf(TEXT("others see its speed: %.0f"), Runner->Character()->GetVelocity().Size2D()), Runner->Character()->GetVelocity().Size2D() > 100.0);
 	const float Time = Town.Until([&] { bTouched |= Citadel->DistanceTo(Runner->Place()) < 20.f; return !Runner->Now(); }, 30.f);
 	TestTrue(FString::Printf(TEXT("a unit goes round it: %.1f s"), Time), Time > 0.f && FVector::Dist2D(Runner->Place(), Move.Place) < 60.f && !bTouched);
+	const double Feet = Runner->Place().Z - Runner->GetOwner()->GetSimpleCollisionHalfHeight();
+	TestTrue(FString::Printf(TEXT("it stands on the ground: %.0f"), Feet), FMath::Abs(Feet) < 5.0 && !Army->IsWalking(*Runner->Character()));
+	UWarUnit* One = Town.Unit(TEXT("dwarf-runner"), 1, -2500.f, 1500.f);
+	UWarUnit* Other = Town.Unit(TEXT("dwarf-runner"), 1, -2490.f, 1500.f);
+	Town.Run(4.f);
+	TestTrue(FString::Printf(TEXT("two on one spot of the mesh part in their sleep: %.0f cm"), FVector::Dist2D(One->Place(), Other->Place())),
+		FVector::Dist2D(One->Place(), Other->Place()) > 60.0 && Army->IsAsleep(*One->Character()) && Army->IsAsleep(*Other->Character()));
+	TestTrue(TEXT("and stay on the ground"), FMath::Abs(One->Place().Z - One->GetOwner()->GetSimpleCollisionHalfHeight()) < 5.0);
 	UWarUnit* Smith = Town.Unit(TEXT("dwarven-smith"), 1, 2000.f, 2000.f);
 	Citadel->Hurt(100.f, nullptr);
 	Town.Match->Click(1, {Smith}, Citadel, Citadel->Place(), false);
@@ -688,6 +702,25 @@ bool FWarBuildingWayTest::RunTest(const FString&)
 	Citadel->Hurt(10000.f, nullptr);
 	Settle();
 	TestTrue(TEXT("fallen, its ground is free again"), OnMesh(0.f, 0.f));
+	return true;
+}
+
+WAR_TEST(FWarBannersTest, "Buildings.Banners")
+bool FWarBannersTest::RunTest(const FString&)
+{
+	FTown Test;
+	Test.Match->Side(2)->Colour = FLinearColor(0.7f, 0.04f, 0.03f);
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 0.f, 0.f, 2);
+	const ARTSBuilding* Model = Citadel ? Cast<ARTSBuilding>(Citadel->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the Citadel has its model"), Model))
+	{
+		return false;
+	}
+	TestTrue(TEXT("its banners show its side"), Model->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	Citadel->SetSide(1);
+	TestTrue(TEXT("and the side that takes it"), Model->GetBanners().Equals(Test.Match->Side(1)->Colour));
+	Citadel->SetSide(War::Neutral);
+	TestTrue(TEXT("grey when it is nobody's"), FMath::IsNearlyEqual(Model->GetBanners().R, Model->GetBanners().B));
 	return true;
 }
 

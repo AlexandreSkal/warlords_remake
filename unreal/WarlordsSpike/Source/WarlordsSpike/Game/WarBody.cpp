@@ -91,7 +91,8 @@ void UWarBody::Hurt(float Amount, UWarBody* By)
 	{
 		return;
 	}
-	Hits = FMath::Max(Hits - Amount, 0.f);
+	Amount = FMath::Min(Amount, Hits); // the last blow takes no more than is there
+	Hits -= Amount;
 	UWarMatch* Now = Match();
 	if (Now)
 	{

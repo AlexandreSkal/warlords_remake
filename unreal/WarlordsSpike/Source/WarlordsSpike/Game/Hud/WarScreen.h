@@ -102,6 +102,12 @@ public:
 	/** A click on the map: looks there, or aims what is chosen; bOrder sends the selection. */
 	void MapClick(const FVector2D& At, bool bOrder, bool bQueue);
 
+	/** Before the match: how strong the computer shall be. */
+	bool AsksLevel() const;
+	const TArray<FWarButton>& Levels() const { return AllLevels; }
+	FName LastLevel() const;
+	void ChooseLevel(FName Level);
+
 	bool IsMenuOpen() const { return bMenu; }
 	void OpenMenu(bool bOpen);
 	const TArray<FWarSpeed>& Speeds() const { return AllSpeeds; }
@@ -109,6 +115,8 @@ public:
 	void SetSpeed(int32 Index);
 	FString CameraName() const;
 	void NextCamera();
+	FString BloodName() const;
+	void NextBlood();
 	void Restart();
 	void Quit();
 	/** Puts the end aside, to look at the map. */
@@ -188,6 +196,7 @@ private:
 	FWarMapView Map;
 	TArray<FVector2D> Frame;
 	TArray<FWarSpeed> AllSpeeds;
+	TArray<FWarButton> AllLevels;
 	int32 NowSpeed = 0;
 	bool bMenu = false;
 	bool bHadMode = false; // at the end of the last frame

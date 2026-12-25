@@ -1,0 +1,16 @@
+{
+  "format": "warlords-effects-settings",
+  "version": 1,
+  "note": "What the effects in Unreal read (T280, T290). Only looks: nothing here changes a match.",
+  "stains": { "most": 400, "seconds": 90, "fade": 20 },
+  "bodies": { "most": 200, "seconds": 30 },
+  "blood": {
+    "black": { "races": ["daemons"], "units": ["daemon"] },
+    "green": { "units": ["spider", "queen-spider"] }
+  },
+  "bloodless": {
+    "tags": ["siege", "ship"],
+    "races": ["undead"],
+    "units": ["air-elemental", "earth-elemental", "fire-elemental", "water-elemental", "bronze-golem", "stone-golem", "treant", "ancienttreant", "oakman", "wisp", "ancient-wisp", "soul", "shadow", "firebomb"]
+  }
+}

@@ -59,7 +59,7 @@
       "id": "computer-beaten",
       "type": "number",
       "default": 1,
-      "description": "More for the winner, for each enemy that was the computer. WBC2 gives 1 to 5 by its level; ours has one level."
+      "description": "More for the winner, for each enemy that was the computer. With a level it gives what mechanics/computer-levels says."
     },
     {
       "id": "least",

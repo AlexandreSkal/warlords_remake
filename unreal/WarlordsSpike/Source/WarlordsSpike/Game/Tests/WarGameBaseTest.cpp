@@ -7,6 +7,7 @@
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "RTSUnitClips.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -199,6 +200,75 @@ bool FWarDeathTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarFormationTest, "Base.Formation")
+bool FWarFormationTest::RunTest(const FString&)
+{
+	using namespace WarFormation;
+	const FWarCatalog& Catalog = FWarCatalog::Get();
+	const auto Rank = [&](const TCHAR* Id) { const FWarUnitType* Type = Catalog.Unit(Id); return Type ? RankOf(*Type) : ERank::Air; };
+	TestTrue(TEXT("by hand in front, shooters behind, smiths and casters last, riders on the wings, fliers apart"),
+		Rank(TEXT("dwarf-infantry")) == ERank::Front && Rank(TEXT("dwarf-lord")) == ERank::Front && Rank(TEXT("dwarf-crossbow")) == ERank::Shooter
+		&& Rank(TEXT("dwarven-smith")) == ERank::Rear && Rank(TEXT("runelord")) == ERank::Rear && Rank(TEXT("ballista")) == ERank::Rear
+		&& Rank(TEXT("knight")) == ERank::Wing && Rank(TEXT("griffon")) == ERank::Air);
+
+	// A crowd standing anyhow, sent 20 m along X: 4 Infantry, the Lord, 3 Crossbows, a Smith, 2 Knights, 2 Griffons.
+	const auto At = [](int32 Index) { return FVector((Index * 37) % 400, (Index * 91) % 500 - 250.f, 0.f); };
+	TArray<FMember> Crowd;
+	const auto Add = [&](ERank Kind, int32 Combat) { Crowd.Add({At(Crowd.Num()), Kind, Combat}); return Crowd.Num() - 1; };
+	const int32 Bow1 = Add(ERank::Shooter, 3), Foot1 = Add(ERank::Front, 5), Smith = Add(ERank::Rear, 3), Rider1 = Add(ERank::Wing, 11), Foot2 = Add(ERank::Front, 5);
+	const int32 Bow2 = Add(ERank::Shooter, 3), Lord = Add(ERank::Front, 16), Bird1 = Add(ERank::Air, 10), Foot3 = Add(ERank::Front, 5), Rider2 = Add(ERank::Wing, 11);
+	const int32 Bow3 = Add(ERank::Shooter, 3), Foot4 = Add(ERank::Front, 5), Bird2 = Add(ERank::Air, 10);
+	const FVector Centre(2000.f, 0.f, 0.f);
+	const TArray<FVector> Places = Block(Crowd, FVector::ForwardVector, Centre, 130.f);
+	if (!TestEqual(TEXT("a place each"), Places.Num(), Crowd.Num()))
+	{
+		return false;
+	}
+	const auto Front = [&](int32 Index) { return Places[Index].X; };
+	double FootBack = MAX_dbl, BowFront = -MAX_dbl, BowBack = MAX_dbl;
+	for (const int32 Foot : {Foot1, Foot2, Foot3, Foot4, Lord}) { FootBack = FMath::Min(FootBack, Front(Foot)); }
+	for (const int32 Bow : {Bow1, Bow2, Bow3}) { BowFront = FMath::Max(BowFront, Front(Bow)); BowBack = FMath::Min(BowBack, Front(Bow)); }
+	TestTrue(TEXT("every shooter stands behind every fighter by hand"), BowFront < FootBack - 100.0);
+	TestTrue(TEXT("the smith is not ahead of a shooter"), Front(Smith) <= BowBack + 1.0);
+	TestTrue(TEXT("the strongest is in the first row"), Front(Lord) >= Front(Foot1) - 1.0 && Front(Lord) >= Front(Foot4) - 1.0);
+
+	double Left = MAX_dbl, Right = -MAX_dbl;
+	for (const int32 Each : {Bow1, Bow2, Bow3, Foot1, Foot2, Foot3, Foot4, Lord, Smith}) { Left = FMath::Min(Left, Places[Each].Y); Right = FMath::Max(Right, Places[Each].Y); }
+	const int32 LeftRider = Crowd[Rider1].At.Y < Crowd[Rider2].At.Y ? Rider1 : Rider2, RightRider = LeftRider == Rider1 ? Rider2 : Rider1;
+	TestTrue(TEXT("a rider on each wing, the one on the left to the left"), Places[LeftRider].Y < Left - 100.0 && Places[RightRider].Y > Right + 100.0);
+	TestTrue(TEXT("the wings stand level with the first row"), FMath::IsNearlyEqual(Front(Rider1), Front(Lord), 1.0) && FMath::IsNearlyEqual(Front(Rider2), Front(Lord), 1.0));
+
+	double Nearest = MAX_dbl;
+	bool bCross = false;
+	for (int32 A = 0; A < Places.Num(); ++A)
+	{
+		for (int32 B = A + 1; B < Places.Num(); ++B)
+		{
+			const bool bBothFly = Crowd[A].Rank == ERank::Air && Crowd[B].Rank == ERank::Air;
+			if (bBothFly || (Crowd[A].Rank != ERank::Air && Crowd[B].Rank != ERank::Air))
+			{
+				Nearest = FMath::Min(Nearest, FVector::Dist2D(Places[A], Places[B]));
+			}
+			// In one row, the order from left to right is kept.
+			bCross |= FMath::IsNearlyEqual(Places[A].X, Places[B].X, 1.0) && Crowd[A].Rank == Crowd[B].Rank && Crowd[A].Combat == Crowd[B].Combat
+				&& (Crowd[A].At.Y < Crowd[B].At.Y) != (Places[A].Y < Places[B].Y);
+		}
+	}
+	TestTrue(TEXT("with room between all on the ground, and between all in the air"), Nearest >= 129.0);
+	TestFalse(TEXT("no two of a row cross"), bCross);
+	TestTrue(TEXT("fliers have a block of their own over the middle"), FMath::IsNearlyEqual((Places[Bird1].X + Places[Bird2].X) / 2.0, Centre.X, 1.0)
+		&& FMath::IsNearlyEqual((Places[Bird1].Y + Places[Bird2].Y) / 2.0, Centre.Y, 1.0));
+
+	const TArray<FVector> Turned = Block(Crowd, FVector(0.f, -1.f, 0.f), Centre, 130.f);
+	TestTrue(TEXT("facing another way, the shooters are still behind"), Turned[Bow1].Y > Turned[Lord].Y + 100.0);
+
+	const FVector Kept(0.f, 1.f, 0.f);
+	TestTrue(TEXT("a long move turns the shape, to one of 8 directions"), Facing(FVector::ZeroVector, FVector(2000.f, 300.f, 0.f), Kept, 1000.f).Equals(FVector::ForwardVector, 0.001)
+		&& Facing(FVector::ZeroVector, FVector(1500.f, -1400.f, 0.f), Kept, 1000.f).Equals(FVector(1.f, -1.f, 0.f).GetSafeNormal(), 0.001));
+	TestTrue(TEXT("a short one leaves it as it faced"), Facing(FVector::ZeroVector, FVector(400.f, 0.f, 0.f), Kept, 1000.f).Equals(Kept, 0.001));
+	return true;
+}
+
 WAR_TEST(FWarGroupTest, "Base.Group")
 bool FWarGroupTest::RunTest(const FString&)
 {
@@ -252,6 +322,20 @@ bool FWarStartTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("the second is the computer"), Test.Match->Side(2)->bComputer && !Test.Match->Side(1)->bComputer);
 
+	TestFalse(TEXT("two sides, two cloths"), Test.Match->Side(1)->Cloth.Equals(Test.Match->Side(2)->Cloth, 0.02f));
+	TestTrue(TEXT("the second wears red"), Test.Match->Side(2)->Cloth.R > 2.f * Test.Match->Side(2)->Cloth.B);
+	int32 Dressed = 0;
+	for (const UWarBody* Body : Test.Match->Bodies())
+	{
+		const UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr)
+		{
+			++Dressed;
+			TestTrue(TEXT("a unit wears the cloth of its side"), Clips->GetCloth().Equals(Test.Match->Side(Unit->GetSide())->Cloth));
+		}
+	}
+	TestEqual(TEXT("heroes and builders have cloth to dye"), Dressed, 4);
+
 	AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
 	TArray<UWarBody*> All(Test.Match->Bodies());
 	Player->Select(All);
@@ -275,6 +359,24 @@ bool FWarStartTest::RunTest(const FString&)
 	TestTrue(TEXT("the wheel brings it closer"), Eye->Width() < Width);
 	Eye->Zoom(-100.f);
 	TestTrue(TEXT("but not out of the world"), Eye->Width() <= 9000.f);
+	return true;
+}
+
+/** The arena and the console commands make their sides without the game mode. */
+WAR_TEST(FWarColoursTest, "Base.Colours")
+bool FWarColoursTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	const AWarSide* Blue = Test.Match->Side(1);
+	const AWarSide* Red = Test.Match->Side(2);
+	TestTrue(TEXT("the first side is blue"), Blue->Colour.B > 2.f * Blue->Colour.R && Blue->Cloth.B > Blue->Cloth.R);
+	TestTrue(TEXT("the second is red"), Red->Colour.R > 2.f * Red->Colour.B && Red->Cloth.R > 2.f * Red->Cloth.B);
+	for (const TCHAR* Type : {TEXT("dwarf-infantry"), TEXT("dwarf-crossbow"), TEXT("dwarf-runner"), TEXT("dwarf-lord"), TEXT("dwarven-smith"), TEXT("runelord"), TEXT("dwarf-hero")})
+	{
+		const UWarUnit* Unit = Test.Unit(Type, 2, 0.f, 0.f);
+		const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr;
+		TestTrue(FString::Printf(TEXT("%s of the second side wears red"), Type), Clips && Clips->GetCloth().Equals(Red->Cloth) && Clips->GetCloth().R > 2.f * Clips->GetCloth().B);
+	}
 	return true;
 }
 

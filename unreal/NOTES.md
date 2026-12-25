@@ -581,6 +581,10 @@ with its three versions by distance. Rebuild:
   where it comes from and for how long, colour alpha its kind (dome, crane wheel,
   load, rope). The rules are those of `art/models/dwarves/citadel/works.py`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
+- The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
+  read by `DYE` in `import_building.py`, which finds the banner by its place in
+  the picture. After a change: `scripts/headless.sh "scripts/ue/import_building.py --look"`.
+  The iron ring of the roof takes it too (T292).
 - Interchange reads the `UCX_` shapes only with `auto_generate_collision` on.
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.
@@ -615,8 +619,11 @@ Also:
 
 - No grass moves any more (owner). `M_GrassBlade` and the wind shader are kept
   but unused. No houses and no cherry trees; the Cherry assets stay unused.
-- Team colour is `TEAM` in `import_light_unit.py`: `light_unit_color.ush` finds the
-  blue cloth of the pictures and dyes it, so textures keep the strong blue.
+- `light_unit_color.ush` finds the blue cloth of the pictures and dyes it, so
+  textures keep the strong blue. The colour is that of the side (T278):
+  `AWarSide::Cloth`, given by `UWarMatch::AddSide` (T292), reaches the material as custom data
+  0-2 of the instance, or as primitive data when a unit draws itself. `TEAM` in
+  `import_light_unit.py` is for units outside a match; keep it as the first cloth.
   After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py
   units/dwarf-runner.json --look"`. The flags of the Citadel are not dyed yet.
 - A new unit needs a line in `ARMIES` of `build_terrain_look.py` and one in `art` of
@@ -639,6 +646,9 @@ one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
   clicks, wins and plays again; `--watch <dir>` lets two computers play to the end.
   Add `-nullrhi` when the graphics card is busy: no pictures, the same match.
 - `L_Match?Computers=1`: the computer plays side 1 and up; 3: nobody does.
+- The player is asked how strong the computer shall be; `?Level=knight` skips that.
+  `scripts/play_match.sh --level <dir>` checks it with true clicks;
+  `MATCH_LEVELS="emperor squire"` with `--watch`, `LEVELS=` with `play_matches.sh`.
 - The ground has three heights, 3 m apart (z -300, 0, 300); the 34 m around a
   start are flat.
 - Clearings in the woods and nooks between buildings are islands of the nav mesh:
@@ -649,6 +659,45 @@ one hill and two hollows with cliffs and ramps. Half a turn gives the same map.
   Citadel closes its ground after 3 frames. The floor inside a hollow
   building stays walkable but cut off: test the way, not the point.
 - An `AInfo` placed on a map has no place of its own; give it a root component.
+
+## A map after War for Westeros (T269, 2026-12-24)
+
+`/Game/Warlords/Maps/L_Westeros`, beside L_TerrainLook and L_Match, which it does
+not change: north, snow, dry south, sand and coast on 252 m, and since T285 a
+match on it: side 1 in the north, side 2 in the south, 17 mines, three ways.
+Play it with `MATCH_MAP=L_Westeros scripts/play_match.sh`. Assets in `/Game/Warlords/Westeros`. From `unreal/`, with
+`A=WarlordsSpike/SourceArt` and a Python that has scipy:
+
+1. `scripts/assets/fetch_polyhaven.py` (CC0 scans), then
+   `python scripts/assets/make_leaf_sprays.py $A/PolyHaven $A/Westeros`.
+2. For each name in `PLANTS`, and Agave: `blender -b --python
+   scripts/blender/westeros_plants.py -- $A/PolyHaven $A/Westeros <name>`.
+3. `python scripts/terrain/make_westeros.py $A/Westeros/map`.
+4. `B=scripts/ue/build_westeros.py; scripts/headless.sh scripts/ue/westeros_look.py
+   "$B" "$B --scene" "$B --nav-build" "$B --save"`. It needs the C++ built and the
+   content of L_TerrainLook.
+5. `MATCH_MAP=L_Westeros` before `scripts/play_match.sh --check <dir>`, `--hands`
+   and `--watch`, or `scripts/play_matches.sh`. Pictures only:
+   `LOOK_MAP=/Game/Warlords/Maps/L_Westeros scripts/capture_look.sh <dir>`.
+
+- Plants are cards with whole sprays, put where the scan had its leaves; normals
+  and shade belong to the crown. Single leaves of a scan, thinned out, look bare.
+- The firs' FBX has no uvs; their bark is laid round the trunk by the script.
+- One post-process material grades each place by its environment (`biome.png`), so
+  one map shows three kinds of weather.
+- The flat top of a nav-cutting post is nav mesh too: test the way, not the point.
+- Mean colour of a view, ours against a Steam picture: north 36 44 44 and 36 43 43,
+  south 97 89 61 and 99 87 65, snow 103 114 130 and 76 92 110 (ours is lighter).
+- Start view at 1080p: 8.4 to 10.1 ms a frame, with other work on the machine.
+  Blinking of the leaves (`film_rest.py`, `film_pan.py`) is not measured yet.
+- Starts, ways and mines mirror each other left and right (`make_westeros.py`);
+  ground and plants do not. 34 m around a start are flat and free of trunks.
+- The mud was so dark and wet that the darker dwarves vanished on it at the
+  start of the north; it is now dry and grey brown. Look at units on each ground.
+- The dwarves were too light beside this ground: cloth like washed denim, white
+  beards and skin the brightest things in view. `light_unit_color.ush` now darkens
+  them, shades folds and what faces down, and `TEAM` is a dark steel blue. All
+  units share that material, so they change on every map. No new Blender work.
 
 ## Steady trees and frame times (T235, 2026-12-24)
 
@@ -761,3 +810,69 @@ took 14.7 ms (2026-12-24, one run with a nearly free processor).
 Anything new that moves a unit without its controller (a spell that throws,
 a lift) wakes it only if it changes the place, the speed or the movement
 mode; setting only an acceleration on a sleeping unit does too.
+
+## Our own walking and rows by kind (T276)
+
+- On a nav mesh `UWarUnit::Walk` asks `URTSUnitMovement::Walk`: the nav mesh
+  gives the way (partial ways allowed) and each frame takes one step along
+  it: place, speed (`MaxWalkSpeed`, as before), facing, and the height of the
+  ground (nav mesh and a line trace every 0.15 s). The engine sleeps for the
+  unit all the way. It gives up after 5 s without getting 10 cm on.
+  `warlords.OwnWalking 0` gives walking back to the engine, to compare.
+- The engine still walks a unit where there is no nav mesh (test worlds), one
+  in the air, and one without `RTSUnitClips`.
+- A standing unit pushed by a neighbour on a nav mesh steps aside in its
+  sleep. `GetVelocity()` of a unit that walks here is its real speed.
+- Read the way of a unit with `URTSUnitMovement::Way` (the order trail does),
+  not from the path following component.
+- `WarFormation::Block` places a group: fighters by hand in front, strongest
+  first, shooters, then casters, siege and builders, riders on the wings,
+  fliers apart. Kinds: `WarFormation::RankOf` (tags and range of the sheet).
+- `time_battle.sh` with `LOOK_MARCH="0 4000"` times a march instead of a
+  fight; `warlords.March <x> <y>` sends every unit walking. Columns `Walking`
+  (the steps), `Apart` (the push) and `Moves` (writing places to the actors).
+- Measured 2026-12-24 with 1,600 units, about 1,500 of them walking, on a
+  machine made about twice as slow by other sessions: game thread 153 ms a
+  frame with the engine's walking, 66 to 80 ms with ours. Of our 66 ms, the
+  steps are 3.3 and the push 0.7; writing the new place to 1,500 actors is
+  18.4, and the engine's work that follows from it (`EndPhysics`,
+  `EndOfFrameUpdates`, `SyncBodies`) another 16. So the next gain is not to
+  move the actor every frame (dossier, step 3b).
+- `Warlords.Game.Computer.Match` (two computers play to the end within 5,400 s)
+  depends on small things: with the same code and a group spacing of 120, 130
+  or 140 cm, or another order of the units in a group, it ended between 2,270
+  and 5,093 s, and twice not at all. The match is the same on every run of one
+  build. When it fails after a change that only moves units differently, look
+  at the computer player first (both sides lose soldiers in defence and never
+  gather a wave).
+
+## Effects (T280)
+
+- Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
+  (`Content/` is not in git). Without them the game runs, with a warning and no effects.
+- Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`. `FX_AT="x y"` is the place,
+  `LOOK_CVARS="warlords.Blood 2"` the setting.
+- Two pools of instances, no Niagara: a puff is started by the processor and flies in the
+  vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
+  multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
+  box, such as the hand of a body.
+- Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
+  band over the last piece of the way. The CPU writes it at the start and at the end.
+- Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
+  `Effects`). 200 dead cost 3 to 8 ms while the engine ticked them; asleep, nothing that shows
+  (`LOOK_CHECK=time_bodies.py scripts/capture_look.sh <folder>`). Both on a busy machine.
+
+## Unit voices (T282, 2026-12-24)
+
+- `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_voices.py` brings the
+  lines of the Hub (`voice/lines`: the approved version, else the newest) into
+  `/Game/Warlords/Voices`. `Content/` is not in git: run it once in each
+  checkout, and again after a voice changes; only what changed is imported.
+- `scripts/check_voices.sh <dir>` plays with true clicks, records the sound of
+  the game and looks for each line in it (about a minute). It proves that the
+  right wave comes out, not that it sounds good.
+- On Linux the game opens the default output by its name: `PULSE_SINK` does
+  nothing. The check moves the stream to an output of its own.
+- A game without focus is silent (`UnfocusedVolumeMultiplier=0`), so also one
+  played with `-RenderOffscreen`.

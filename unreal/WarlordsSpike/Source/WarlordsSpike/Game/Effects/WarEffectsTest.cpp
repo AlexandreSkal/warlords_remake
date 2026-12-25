@@ -1,0 +1,168 @@
+#include "Game/Combat/WarMissiles.h"
+#include "Game/Combat/WarRules.h"
+#include "Game/Effects/WarEffects.h"
+#include "Game/Tests/WarTestWorld.h"
+#include "Game/WarCatalog.h"
+#include "HAL/IConsoleManager.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+namespace
+{
+	struct FEffectsWorld : FWarTestWorld
+	{
+		UWarEffects& Effects = *World->GetSubsystem<UWarEffects>();
+		/** Somebody far from the others falls by the hand of Killer. */
+		void Kill(FName Type, float X, UWarBody* Killer = nullptr) { Unit(Type, 2, X, 0.f)->Hurt(100000.f, Killer); }
+		int32 Blood() const { return Effects.Stains(EWarStain::Blood); }
+		int32 Scorched() const { return Effects.Stains(EWarStain::Scorch); }
+	};
+
+	/** Puts a console number back when the test is over. */
+	struct FBloodSet
+	{
+		IConsoleVariable* Switch = IConsoleManager::Get().FindConsoleVariable(TEXT("warlords.Blood"));
+		int32 Was = Switch ? Switch->GetInt() : 0;
+		explicit FBloodSet(int32 Level) { if (Switch) { Switch->Set(Level, ECVF_SetByCode); } }
+		~FBloodSet() { if (Switch) { Switch->Set(Was, ECVF_SetByCode); } }
+	};
+}
+
+WAR_TEST(FWarEffectsBloodTest, "Effects.Blood")
+bool FWarEffectsBloodTest::RunTest(const FString&)
+{
+	const FBloodSet Level(1);
+	FEffectsWorld Test;
+	Test.Kill(TEXT("dwarf-infantry"), 0.f);
+	TestEqual(TEXT("a dead soldier leaves blood"), Test.Blood(), 1);
+	Test.Run(35.f);
+	TestEqual(TEXT("which is still there when the body is gone"), Test.Blood(), 1);
+	Test.Kill(TEXT("skeleton"), 1000.f);
+	Test.Kill(TEXT("catapult"), 2000.f);
+	Test.Kill(TEXT("earth-elemental"), 3000.f);
+	TestEqual(TEXT("bones, wood and stone do not bleed"), Test.Blood(), 1);
+	Test.Run(60.f);
+	TestEqual(TEXT("after a minute and a half the ground is clean"), Test.Blood(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsNoBloodTest, "Effects.NoBlood")
+bool FWarEffectsNoBloodTest::RunTest(const FString&)
+{
+	const FBloodSet Level(0);
+	FEffectsWorld Test;
+	Test.Kill(TEXT("dwarf-infantry"), 0.f);
+	TestEqual(TEXT("a player who wants no blood sees none"), Test.Blood(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsFireTest, "Effects.Fire")
+bool FWarEffectsFireTest::RunTest(const FString&)
+{
+	const FBloodSet Level(1);
+	FEffectsWorld Test;
+	FWarMissileKind Fire;
+	Fire.Id = TEXT("fire");
+	Fire.Speed = 1300.f;
+	FWarShot Ball;
+	Ball.Kind = &Fire;
+	Ball.From = FVector(0.f, 5000.f, 150.f);
+	Ball.To = FVector(650.f, 5000.f, 0.f);
+	Test.World->GetSubsystem<UWarMissiles>()->Launch(Ball);
+	Test.Run(0.3f);
+	TestEqual(TEXT("nothing is burnt while the ball flies"), Test.Scorched(), 0);
+	Test.Run(0.5f);
+	TestEqual(TEXT("where it comes down the ground is black"), Test.Scorched(), 1);
+	UWarUnit* Burner = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 9000.f);
+	FWarUnitType Sheet = *FWarCatalog::Get().Unit(TEXT("dwarf-infantry"));
+	const EWarDamage Was = Sheet.DamageType;
+	const_cast<FWarUnitType*>(FWarCatalog::Get().Unit(TEXT("dwarf-infantry")))->DamageType = EWarDamage::Fire;
+	Test.Kill(TEXT("dwarf-infantry"), 0.f, Burner);
+	const_cast<FWarUnitType*>(FWarCatalog::Get().Unit(TEXT("dwarf-infantry")))->DamageType = Was;
+	TestEqual(TEXT("who dies by fire does not bleed"), Test.Blood(), 0);
+	TestEqual(TEXT("he leaves ashes"), Test.Scorched(), 2);
+	UWarUnit* Alight = Test.Unit(TEXT("dwarf-infantry"), 2, 2000.f, 0.f);
+	Test.Effects.Burn(*Alight, 5.f);
+	Alight->Hurt(100000.f, nullptr);
+	TestEqual(TEXT("nor does who is alight when he falls"), Test.Blood(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsManyTest, "Effects.Many")
+bool FWarEffectsManyTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	for (int32 Index = 0; Index < 1000; ++Index)
+	{
+		Test.Effects.Stain(EWarStain::Blood, FVector(Index * 10.f, 0.f, 0.f), 60.f);
+	}
+	TestEqual(TEXT("a long battle keeps the newest 400 stains"), Test.Blood(), 400);
+	return true;
+}
+
+WAR_TEST(FWarEffectsTrailTest, "Effects.Trail")
+bool FWarEffectsTrailTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	FWarMissileKind Arrow, Stone;
+	Arrow.Id = TEXT("arrow");
+	Stone.Id = TEXT("stone");
+	Arrow.Speed = Stone.Speed = 1000.f;
+	const auto Shoot = [&](const FWarMissileKind& Kind, float Y, float Wait)
+	{
+		FWarShot Shot;
+		Shot.Kind = &Kind;
+		Shot.From = FVector(0.f, Y, 100.f);
+		Shot.To = FVector(1000.f, Y, 50.f);
+		Shot.bHarmless = true;
+		Shot.Wait = Wait;
+		Test.World->GetSubsystem<UWarMissiles>()->Launch(Shot);
+	};
+	Shoot(Arrow, 5000.f, 0.f);
+	Shoot(Arrow, 5200.f, 0.5f);
+	Shoot(Stone, 5400.f, 0.f);
+	Test.Run(0.3f);
+	TestEqual(TEXT("only the arrow that has left draws a line"), Test.Effects.Trails(), 1);
+	Test.Run(0.4f);
+	TestEqual(TEXT("one line for each arrow, however long it flies"), Test.Effects.Trails(), 2);
+	Test.Run(1.5f);
+	TestEqual(TEXT("gone soon after the arrow"), Test.Effects.Trails(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsColourTest, "Effects.BloodColour")
+bool FWarEffectsColourTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	const auto Of = [&](FName Type) { return Test.Effects.BloodOf(*Test.Unit(Type, 2, 0.f, 5000.f)); };
+	TestTrue(TEXT("a Dwarf bleeds red"), Of(TEXT("dwarf-infantry")) == EWarBlood::Red);
+	TestTrue(TEXT("a Quasit black, as all Daemons"), Of(TEXT("quasit")) == EWarBlood::Black);
+	TestTrue(TEXT("so does the Daemon itself, whose race is Common"), Of(TEXT("daemon")) == EWarBlood::Black);
+	TestTrue(TEXT("a Spider green"), Of(TEXT("spider")) == EWarBlood::Green);
+	return true;
+}
+
+WAR_TEST(FWarEffectsBodiesTest, "Effects.Bodies")
+bool FWarEffectsBodiesTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	const TWeakObjectPtr<UWarUnit> First(Test.Unit(TEXT("dwarf-infantry"), 2, 0.f, 0.f));
+	First->Hurt(100000.f, nullptr);
+	Test.Run(25.f);
+	TestTrue(TEXT("the dead lie on the field"), First.IsValid());
+	TestFalse(TEXT("but the rules have long forgotten them"), Test.Match->Bodies().Contains(First.Get()));
+	Test.Run(8.f);
+	TestFalse(TEXT("for half a minute"), First.IsValid());
+	TArray<TWeakObjectPtr<UWarUnit>> Fallen;
+	for (int32 Index = 0; Index < 205; ++Index)
+	{
+		Fallen.Add(Test.Unit(TEXT("dwarf-infantry"), 2, Index * 60.f, 0.f));
+		Fallen.Last()->Hurt(100000.f, nullptr);
+	}
+	Test.Run(1.f);
+	TestFalse(TEXT("in a great battle the oldest make room"), Fallen[4].IsValid());
+	TestTrue(TEXT("for the last 200"), Fallen[5].IsValid() && Fallen.Last().IsValid());
+	return true;
+}
+
+#endif

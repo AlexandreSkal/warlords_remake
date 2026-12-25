@@ -1,0 +1,21 @@
+// The line behind an arrow (T290). The CPU gives birth to one instance for the
+// whole flight; this lays a thin band over the last piece of the way, along its
+// arc. When the arrow is over the band runs out at that place. Outputs: offset, Fade.
+float now = Time - Birth.w;
+float tail = Form.w;                            // seconds of flight that are seen
+float ends = Form.y - Birth.w;                  // when it struck or landed
+float head = min(now - 0.015, ends), back = clamp(now - tail, 0.0, max(ends, 0.0));
+Fade = 0.0;
+if (Goal.w <= 0.0 || head <= back) return Birth.xyz - P;
+float t = lerp(back, head, UV.x);
+float part = saturate(t / Goal.w);
+float3 at = lerp(Birth.xyz, Goal.xyz, part) + float3(0, 0, 4.0 * Form.x * part * (1.0 - part));
+float3 way = (Goal.xyz - Birth.xyz) / Goal.w + float3(0, 0, 4.0 * Form.x * (1.0 - 2.0 * part) / Goal.w);
+// It turns its flat side to the camera, and never gets thinner than the eye can follow.
+float3 look = View.ViewToTranslatedWorld[2].xyz;
+float3 side = normalize(cross(way, look) + float3(0.0001, 0, 0));
+float ortho = View.ViewToClip[3][3] > 0.5 ? 1.0 / View.ViewToClip[0][0] : length(at - Eye) / View.ViewToClip[0][0];
+float pixel = 2.0 * ortho / View.ViewSizeAndInvSize.x;
+float width = max(Form.z, 1.9 * pixel) * lerp(0.35, 1.0, UV.x);
+Fade = pow(UV.x, 1.3);
+return at + side * (UV.y - 0.5) * width - P;

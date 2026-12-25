@@ -527,13 +527,13 @@
       "origin": "wbc2",
       "decision": "changed",
       "wbc2": {
-        "rule": "Six levels: Squire, Knight, Lord, Prince, Warlord, Emperor. Income and starting resources are the same as a player's. Each level adds 2 to the army limit. Prices follow a fixed Merchant skill: Squire 150%, Knight 100%, Lord and Prince 83%, Warlord 78%. Research takes 90, 80 and 70% of the time from Prince up. Building damage changes by -2, 0, 1, 2, 3 and 5, and mana returns faster from Lord up.",
-        "source": "program 0x528f80, 0x407740, 0x5237c0, 0x520520, 0x511fc0",
+        "rule": "Six levels: Squire, Knight, Lord, Prince, Warlord, Emperor. Income and starting resources are the same as a player's. Each level adds 2 to the army limit. Prices follow a fixed Merchant skill: Squire 150%, Knight 100%, Lord and Prince 83%, Warlord 78%. Research takes 90, 80 and 70% of the time from Prince up. Building damage changes by -2, 0, 1, 2, 3 and 5, and mana returns faster from Lord up. Its hero is as high as the best hero of the players, 2 more or less and at least level 3; a Squire's has a third of that and a Knight's two thirds. Its groups go with 40, 60, 80, 100, 130 and 160% of their soldiers. Every 20 s a Knight looks for damaged buildings with a chance of 1 in 10, a Lord 1 in 4, the others always. It builds at most 3, 7, 13, 20, 30 and 45 towers. Beating it gives the hero 1, 1, 2, 3, 4 and 5 experience. The set-up offers Knight first.",
+        "source": "program 0x528f80, 0x407740, 0x5237c0, 0x520520, 0x511fc0; hero 0x424e80; groups 0x4eada0, 0x4ec430; repairs 0x4f7470; towers 0x4f0660; experience 0x4502f0; first offer 0x4d7fa0",
         "certainty": "confirmed"
       },
       "ours": {
-        "rule": "The first match has one simple AI that converts mines, builds, trains and attacks. The levels come later.",
-        "decided": "T248, 15"
+        "rule": "The first match had one simple AI. Now the six levels, asked for before each match (T283).",
+        "decided": "owner, 2026-12-24 (T283)"
       },
       "links": [
         "match/ai-behaviour",
@@ -543,7 +543,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "The one simple computer of the first match: UWarComputer, content/mechanics/computer-player.json. No levels."
+        "note": "All six: UWarComputer with FWarComputerLevel, values in content/mechanics/computer-levels.json, chosen before the match (T283). Two values differ from WBC2, where they look like mistakes: an Emperor pays as a Warlord, not 150%; a Squire repairs as seldom as a Knight. No limit on towers (it builds none), no choice between human and computer enemies."
       }
     },
     {

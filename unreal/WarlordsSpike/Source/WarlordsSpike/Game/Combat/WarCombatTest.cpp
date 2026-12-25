@@ -617,7 +617,7 @@ static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle")
 	const int32 Count = Args.IsEmpty() ? 25 : FCString::Atoi(*Args[0]);
 	const FVector Middle = Args.Num() > 2 ? FVector(FCString::Atof(*Args[1]), FCString::Atof(*Args[2]), 0.f) : FVector::ZeroVector;
 	Match->AddSide(1);
-	Match->AddSide(2)->Colour = FLinearColor(0.7f, 0.04f, 0.03f);
+	Match->AddSide(2);
 	for (const int32 Side : {1, 2})
 	{
 		for (int32 Index = 0; Index < Count; ++Index)
@@ -631,6 +631,32 @@ static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle")
 		}
 	}
 	Match->Begin();
+}));
+
+/** To look at armies on the move: warlords.March <x> <y>, in cm; each side goes to its own place, 30 m apart. */
+static FAutoConsoleCommandWithWorldAndArgs MarchCommand(TEXT("warlords.March"), TEXT("Every unit of every side walks to <x> <y>, the sides beside each other"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
+	if (!Match || Args.Num() < 2)
+	{
+		return;
+	}
+	TMap<int32, TArray<UWarUnit*>> Sides;
+	for (UWarBody* Body : Match->Bodies())
+	{
+		if (UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && Unit->IsAlive())
+		{
+			Sides.FindOrAdd(Unit->GetSide()).Add(Unit);
+		}
+	}
+	int32 Index = 0;
+	for (const TPair<int32, TArray<UWarUnit*>>& Side : Sides)
+	{
+		FWarOrder Move;
+		Move.Place = FVector(FCString::Atof(*Args[0]) + (Index++ - (Sides.Num() - 1) * 0.5f) * 3000.f, FCString::Atof(*Args[1]), 0.f);
+		Match->Order(Side.Key, Side.Value, Move, false);
+	}
 }));
 
 #endif

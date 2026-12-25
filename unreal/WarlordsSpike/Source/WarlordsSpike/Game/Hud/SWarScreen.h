@@ -52,6 +52,7 @@ private:
 	TSharedRef<SWidget> Card(int32 Index);
 	TSharedRef<SWidget> GroupRow();
 	TSharedRef<SWidget> StatusLine();
+	TSharedRef<SWidget> LevelChoice();
 	TSharedRef<SWidget> Menu();
 	TSharedRef<SWidget> HeroAtTheEnd();
 	TSharedRef<SWidget> EndOfMatch();

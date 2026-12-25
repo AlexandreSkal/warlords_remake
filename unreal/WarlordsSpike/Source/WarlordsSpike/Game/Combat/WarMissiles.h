@@ -13,6 +13,7 @@ class UWarMatch;
 /** One missile in the air. */
 struct FWarShot
 {
+	uint32 Id = 0;                     // given by Launch
 	FWarFighter By;                    // as he was when it left
 	TWeakObjectPtr<UWarBody> Shooter;
 	TWeakObjectPtr<UWarBody> Meant;    // may be hit although it is nobody's enemy, such as a neutral mine
@@ -30,6 +31,9 @@ struct FWarShot
 	FVector At(float Time) const;
 };
 
+/** A missile is over, struck or not; where it was then. */
+DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnShotEnd, const FWarShot&, const FVector& /*At*/);
+
 /** The missiles in the air: where they fly, whom they meet, how they look. */
 UCLASS()
 class WARLORDSSPIKE_API UWarMissiles : public UTickableWorldSubsystem
@@ -40,6 +44,7 @@ public:
 	/** Sends it off; Seconds is worked out here. */
 	void Launch(FWarShot Shot);
 	const TArray<FWarShot>& InTheAir() const { return Shots; }
+	FWarOnShotEnd OnEnd;
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
@@ -61,5 +66,6 @@ private:
 	UPROPERTY(Transient) TObjectPtr<AActor> Host;
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UInstancedStaticMeshComponent>> Looks;
 	TArray<FWarShot> Shots;
+	uint32 LastId = 0;
 	float StrayLanding = 0.f, Near = 0.f, Far = 0.f, NearShare = 0.f, FarShare = 0.f;
 };

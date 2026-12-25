@@ -152,6 +152,10 @@ namespace WarHud
 
 	enum class EEnd : uint8 { None, Victory, Defeat };
 	EEnd End(const UWarMatch& Match, int32 Side);
+	/** The levels of the computer to choose from, with what they mean. */
+	TArray<FWarButton> Levels();
+	/** Who plays against Side: "The computer (Knight)", "The enemy". */
+	FString Rival(const UWarMatch& Match, int32 Side);
 
 	/** What the end of a match tells about the hero of the player. */
 	struct FGrowth

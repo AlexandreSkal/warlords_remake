@@ -77,7 +77,7 @@ day/night, grid, elevation.
 - `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
-- `content/voice/<race>/<unit>.json`: lines of a unit, how each is said and how often (T267); how to make them in `art/pipeline/voice/README.md`. The audio is in the Hub art page, stage `voice`.
+- `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.
 - `content/art/building-standard.json`: the eight art steps of buildings (T173); see "Buildings" in `art/pipeline/README.md`.
 - `reverse-engineering/`: study of the reference game Warlords Battlecry 2
   (WBC2). `README.md` (toolchain, rebuild commands), `notes/` (findings),
@@ -98,9 +98,14 @@ day/night, grid, elevation.
   The match itself (rules, economy, buildings, combat, screen) is C++ in
   `Source/WarlordsSpike/Game/`; read its `README.md` first (T252). Values come
   from `content/`.
+- `~/Projects/warlords-media/matches/`: a record of every match (T279), shown in the Hub at
+  `/production/matches`; `node hub/server/match-cli.js` prints them, `unreal/scripts/play_matches.sh 10`
+  lets computers play a batch without a window. How to read one: "Matches" in `hub/README.md`.
 - `content/mechanics-map/`: every WBC2 mechanic and attribute by segment, our decision and its
   state in Unreal, shown in the Hub at `/game/mechanics` (T250). Update the
   `unreal` state with the code; only the owner closes an `open` card.
+- `content/effects/`: special effects (T280): `library.json` is the Hub page `/game/effects`
+  (films in `~/Projects/warlords-media/effects/`), `settings.json` is read by the game.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.

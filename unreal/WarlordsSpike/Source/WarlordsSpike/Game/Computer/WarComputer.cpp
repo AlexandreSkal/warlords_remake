@@ -5,6 +5,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
@@ -871,9 +872,11 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 		Mind.PlanAt = Time + Value(TEXT("plan-seconds"));
 		const int32 Home = Now.Soldiers.Num() - Wave.Num();
 		// It gathers more after each attack, and gives up one of them for each minute that takes.
-		const float First = Value(TEXT("wave-first"));
-		const float Enough = FMath::Max(First, FMath::Min(First + Mind.Waves * Value(TEXT("wave-more")), Value(TEXT("wave-most"))) - (Time - Mind.WaveAt) / 60.0);
-		const bool bFull = Now.Side->ArmyLimit > 0 && Now.Side->ArmyUsed >= Now.Side->ArmyLimit - 1 && Home >= Value(TEXT("wave-first"));
+		const float Share = FWarComputerLevel::Of(Now.Side).Attack;
+		const float First = Value(TEXT("wave-first")) * Share;
+		const float More = FMath::Min(First + Mind.Waves * Value(TEXT("wave-more")) * Share, Value(TEXT("wave-most")) * Share);
+		const float Enough = FMath::Max(First, More - (Time - Mind.WaveAt) / 60.0);
+		const bool bFull = Now.Side->ArmyLimit > 0 && Now.Side->ArmyUsed >= Now.Side->ArmyLimit - 1 && Home >= First;
 		if ((Home >= Enough || bFull) && March(Mind, Now, Mind.Home) && (bFull || StrengthOf(Now.Soldiers) >= Towers(Mind, Mind.Goal, Room) * Value(TEXT("tower-share"))))
 		{
 			Mind.Wave.Reset();
@@ -936,6 +939,11 @@ bool UWarComputer::Repair(FMind& Mind, const FScene& Now)
 		return false;
 	}
 	Mind.RepairAt = Match->Seconds() + Value(TEXT("repair-seconds"));
+	const float Chance = FWarComputerLevel::Of(Now.Side).Repairs;
+	if (Chance < 1.f && Match->Dice.FRand() >= Chance)
+	{
+		return false; // the weaker levels often do not notice
+	}
 	for (UWarBuilding* Building : Now.Buildings)
 	{
 		if (Building->IsFinished() && Building->Hits < Building->MaxHits * Value(TEXT("repair-share")) && Ask(Now, TEXT("repair"), Building))

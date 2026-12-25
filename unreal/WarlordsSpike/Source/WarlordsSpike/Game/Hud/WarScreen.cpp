@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/Effects/WarEffects.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/WarTiming.h"
 #include "Engine/GameViewportClient.h"
@@ -7,9 +8,11 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -75,6 +78,7 @@ void AWarScreen::BeginPlay()
 {
 	Super::BeginPlay();
 	const FWarCatalog& Catalog = FWarCatalog::Get();
+	AllLevels = WarHud::Levels();
 	bShowFull = Catalog.Number(TEXT("hp-bar-visibility"), TEXT("show-at-full")) != 0.0;
 	if (const FWarTable* Table = Catalog.Table(TEXT("game-speed"), TEXT("speeds")))
 	{
@@ -104,6 +108,7 @@ void AWarScreen::BeginPlay()
 		}
 	});
 	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
+	GetWorld()->GetSubsystem<UWarVoices>()->Listen(*Mine);
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
 	{
 		Drawings = FWarScreenArt::Load(Pictures);
@@ -358,6 +363,15 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (bMenu)
 	{
 		return false;
+	}
+	if (AsksLevel())
+	{
+		const FWarButton* Level = AllLevels.FindByPredicate([&](const FWarButton& Each) { return Key == EKeys::Enter ? Each.Id == LastLevel() : Each.Key == Key; });
+		if (Level)
+		{
+			ChooseLevel(Level->Id);
+		}
+		return Level != nullptr;
 	}
 	static const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Digits); ++Index)
@@ -832,6 +846,22 @@ void AWarScreen::MapClick(const FVector2D& At, bool bOrder, bool bQueue)
 	}
 }
 
+bool AWarScreen::AsksLevel() const
+{
+	return GetWorld()->GetSubsystem<UWarLevelChoice>()->IsAsking();
+}
+
+FName AWarScreen::LastLevel() const
+{
+	return GetWorld()->GetSubsystem<UWarLevelChoice>()->Last();
+}
+
+void AWarScreen::ChooseLevel(FName Level)
+{
+	GetWorld()->GetSubsystem<UWarLevelChoice>()->Answer(Level);
+	Refresh();
+}
+
 void AWarScreen::OpenMenu(bool bOpen)
 {
 	bMenu = bOpen;
@@ -859,6 +889,17 @@ void AWarScreen::NextCamera()
 	{
 		View->SetPreset((View->GetPreset() + 1) % FMath::Max(View->Presets.Num(), 1));
 	}
+}
+
+FString AWarScreen::BloodName() const
+{
+	static const TCHAR* Names[] = {TEXT("none"), TEXT("some"), TEXT("much")};
+	return Names[FMath::Clamp(UWarEffects::Blood(), 0, 2)];
+}
+
+void AWarScreen::NextBlood()
+{
+	UWarEffects::SetBlood((UWarEffects::Blood() + 1) % 3);
 }
 
 void AWarScreen::Raise(FName What)

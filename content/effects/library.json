@@ -1,0 +1,264 @@
+{
+  "format": "warlords-effects",
+  "version": 1,
+  "summary": "What the player sees when something hits, burns or dies. Each effect has our film from the game in Unreal and what the reference games do.",
+  "questions": {
+    "blood-level": {
+      "ask": "How much blood?",
+      "now": "The player chooses none, some or much in the pause menu.",
+      "recommend": "Keep \"some\" as the default and give the player the three choices in the options. It suits a dark look like War for Westeros and still allows a lower age rating.",
+      "decided": "\"Some\" is the default, and the player chooses none, some or much in the pause menu (owner, 2026-12-24). Made; the choice is kept for the next match."
+    },
+    "bodies": {
+      "ask": "How long do the dead stay?",
+      "now": "30 seconds.",
+      "recommend": "Bodies for 30 seconds, with a limit on how many, so a battlefield looks like one. The cost must be measured first.",
+      "decided": "30 seconds, at most 200 at a time; the oldest leaves first (owner, 2026-12-24). Made. 200 bodies on the field show no cost that we could measure."
+    },
+    "pieces": {
+      "ask": "Do bodies come apart?",
+      "now": "No.",
+      "recommend": "Not for now. Every unit would need cut models. A different death for fire and for heavy blows gives more for less work.",
+      "decided": "No (owner, 2026-12-24). A different death for fire and heavy blows may come later."
+    },
+    "blood-colour": {
+      "ask": "Does every race bleed red?",
+      "now": "Black for Daemons, green for spiders, red for the rest.",
+      "recommend": "Black for Daemons and dark green for insects and spiders; red for the rest.",
+      "decided": "Black for Daemons, green for spiders, red for the rest (owner, 2026-12-24). Made."
+    },
+    "next": {
+      "ask": "Which effects come next?",
+      "now": "Arrow trails are made.",
+      "recommend": "Arrow trails, then buildings that burn and fall, then one spell of each school.",
+      "decided": "Arrow trails, then buildings that burn and fall, then one spell of each school (owner, 2026-12-24). The trails are made."
+    }
+  },
+  "effects": {
+    "blood": {
+      "name": "Blood in a battle",
+      "state": "made",
+      "tells": "Where people were hurt and where the fight lasted.",
+      "ours": [
+        "Each hit throws a few drops; each death leaves a stain that spreads, darkens and fades after 90 seconds.",
+        "The stain follows the ground and takes its light, so grass still looks like grass.",
+        "At most 400 stains; the oldest leaves first.",
+        "Daemons bleed black and spiders green."
+      ],
+      "clips": [
+        {
+          "file": "blood",
+          "label": "Some blood (the default)"
+        },
+        {
+          "file": "blood-much",
+          "label": "Much blood"
+        },
+        {
+          "file": "colours",
+          "label": "Three colours: red, black (Quasit) and green (Spider), those two still without a model"
+        }
+      ],
+      "games": {
+        "aoe4": "Almost none. The studio left blood and gore out on purpose, for the age rating, and put the force in the destruction of buildings.",
+        "sc2": "A lot, and quick: splatter, and bodies that burst into pieces, depending on the weapon.",
+        "westeros": "Dark wine-red stains, thicker where the fight lasted; bodies and debris stay on the field."
+      }
+    },
+    "death": {
+      "name": "A unit falls dead",
+      "state": "made",
+      "tells": "This one is out of the fight.",
+      "ours": [
+        "The unit bleeds as it falls and the stain grows under the body.",
+        "Killed by fire: no blood, a black mark and small flames instead."
+      ],
+      "clips": [
+        {
+          "file": "death",
+          "label": "Two dwarves, some blood"
+        },
+        {
+          "file": "death-much",
+          "label": "The same, much blood"
+        }
+      ],
+      "games": {
+        "sc2": "Four or five deaths for a normal unit, often one for each kind of weapon: burnt, cut, blown up. Its team colour goes dark, so nobody takes a body for a live unit.",
+        "westeros": "Bodies stay on the field for a while."
+      }
+    },
+    "fireball": {
+      "name": "Fireball",
+      "state": "made",
+      "tells": "Who threw it, where it lands and how wide it burns.",
+      "ours": [
+        "A ball of flame with a trail of sparks and smoke, a burst, light on the ground and a burnt mark.",
+        "The film is staged: a Rune Lord stands in as the thrower and the deaths are timed by hand. In a match every fire shot of the rules looks like this."
+      ],
+      "clips": [
+        {
+          "file": "fireball",
+          "label": "Fireball on a group of dwarves"
+        }
+      ],
+      "games": {
+        "sc2": "Effects are \"tight, fast, and quick\". The picture of Psi Storm is exact, so the player sees whether it hits.",
+        "westeros": "Wildfire: a bright green burst, patches that keep burning and green light on the units around."
+      }
+    },
+    "stone": {
+      "name": "Thrown stone",
+      "state": "made",
+      "tells": "A heavy hit, and where.",
+      "ours": [
+        "A burst of dust and a dent in the ground. No flash: nothing burns."
+      ],
+      "clips": [
+        {
+          "file": "stone",
+          "label": "Stone on a group of dwarves"
+        }
+      ],
+      "games": {
+        "aoe4": "Dust, rubble and walls that crumble into pieces. Cannons add a flash and white smoke."
+      }
+    },
+    "breath": {
+      "name": "Dragon breath",
+      "state": "made",
+      "tells": "The danger is a line, not a point.",
+      "ours": [
+        "A thin jet that swells into rolling fire on the ground, sweeps for a moment and leaves fire and burnt ground.",
+        "We have no dragon yet: the fire comes from a point in the air. The dragon will only have to open its mouth there. The film is staged: no unit has this attack yet."
+      ],
+      "clips": [
+        {
+          "file": "breath",
+          "label": "Fire from above on a group of dwarves"
+        }
+      ],
+      "games": {
+        "westeros": "Our main reference. The jet is thin at the mouth, swells into a yellow and orange cloud on the ground and lasts about one second. It also sets buildings on fire."
+      }
+    },
+    "arrows": {
+      "name": "Arrow trails",
+      "state": "made",
+      "tells": "Where the shots come from and how many.",
+      "ours": [
+        "A thin pale line behind each arrow and bolt, some ten metres long, gone a moment after it lands.",
+        "It costs the same however many frames it flies: the graphics card draws the whole flight.",
+        "No unit of ours shoots arrows yet, only bolts; the film with arrows is staged, the one with bolts is a real fight."
+      ],
+      "clips": [
+        {
+          "file": "bolts",
+          "label": "Crossbows against Infantry, a real fight"
+        },
+        {
+          "file": "arrows",
+          "label": "Volleys of arrows, staged"
+        }
+      ],
+      "games": {
+        "aoe4": "Thin trails behind arrows, easy to read from far.",
+        "westeros": "Thin pale trails."
+      }
+    },
+    "collapse": {
+      "name": "Buildings burn and fall",
+      "state": "idea",
+      "tells": "How near the building is to its end.",
+      "ours": [
+        "Not made. Smoke at half health, fire at a quarter, then the fall in dust."
+      ],
+      "clips": [],
+      "games": {
+        "aoe4": "Its strongest effect: walls and buildings break into pieces that fall. The pieces are only for show and change nothing in the match.",
+        "westeros": "A dragon sets a building on fire in the trailer."
+      }
+    },
+    "magic": {
+      "name": "Spells and hero abilities",
+      "state": "idea",
+      "tells": "Whose spell it is, and its reach.",
+      "ours": [
+        "Not made. One colour for each school and a ring on the ground as wide as the spell."
+      ],
+      "clips": [],
+      "games": {
+        "sc2": "Each spell has its own shape and colour, never larger than what it does.",
+        "westeros": "A thin ring on the ground and columns of golden light."
+      }
+    }
+  },
+  "games": {
+    "aoe4": {
+      "name": "Age of Empires IV",
+      "summary": "Clean and easy to read. Almost no blood, to stay a game for teenagers; the force is in fire, smoke and falling walls. We found no word from its artists on how the effects are made.",
+      "sources": [
+        {
+          "label": "Interview: destruction instead of blood",
+          "url": "https://www.gamepressure.com/newsroom/age-of-empires-4-replaces-blood-and-violence-with-partial-world-d/z01546"
+        },
+        {
+          "label": "Reading the battle comes before the look",
+          "url": "https://www.gamepressure.com/newsroom/age-of-empires-4-takes-flak-for-visuals-devs-respond/z13167"
+        },
+        {
+          "label": "Players who ask for blood",
+          "url": "https://forums.ageofempires.com/t/more-realism-in-battle-attack-animations-death-animations-and-blood/118957"
+        },
+        {
+          "label": "Steam page, trailers and age rating",
+          "url": "https://store.steampowered.com/app/1466860"
+        }
+      ]
+    },
+    "sc2": {
+      "name": "StarCraft II",
+      "summary": "Much gore, in short bursts, and never in the way of the match. Versions with less blood or black blood were made for Germany and Korea.",
+      "sources": [
+        {
+          "label": "Deaths by weapon",
+          "url": "https://starcraft.fandom.com/wiki/Death_animations"
+        },
+        {
+          "label": "Age rating, with the kind of violence",
+          "url": "https://www.esrb.org/ratings/34048/starcraft-ii-legacy-of-the-void/"
+        },
+        {
+          "label": "Its art director on effects",
+          "url": "https://www.gamespot.com/articles/blizzard-talks-starcraft-ii-art-design/1100-6171176/"
+        },
+        {
+          "label": "Looks given up for a fair match",
+          "url": "https://kotaku.com/the-sacrifices-of-starcraft-ii-made-in-the-name-of-spor-5777029"
+        },
+        {
+          "label": "Black blood in Korea",
+          "url": "https://www.pcgamer.com/starcraft-ii-around-the-globe-now-with-black-blood"
+        }
+      ]
+    },
+    "westeros": {
+      "name": "Game of Thrones: War for Westeros",
+      "summary": "The nearest to the look we want: dark, bloody, bodies on the field, real fire. Not released yet, so this comes from its trailer, watched frame by frame, and from interviews. Also made in Unreal 5.",
+      "sources": [
+        {
+          "label": "Steam page, trailer and content notice",
+          "url": "https://store.steampowered.com/app/2838950"
+        },
+        {
+          "label": "Interview on how it is made",
+          "url": "https://80.lv/articles/interview-how-war-for-westeros-turns-game-of-thrones-into-an-epic-rts"
+        },
+        {
+          "label": "Interview on dragons",
+          "url": "https://butwhytho.net/2026/09/game-of-thrones-war-for-westeros-interview/"
+        }
+      ]
+    }
+  }
+}

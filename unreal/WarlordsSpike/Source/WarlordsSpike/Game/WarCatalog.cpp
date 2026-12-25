@@ -298,7 +298,7 @@ double FWarCatalog::Number(FName Mechanic, const FString& Parameter) const
 	return *Value;
 }
 
-void FWarCatalog::WorkOutHero(FWarUnitType& Hero) const
+void FWarCatalog::WorkOutHero(FWarUnitType& Hero, TConstArrayView<int32> Extra) const
 {
 	const FName File(TEXT("hero-skills"));
 	const FWarTable* Parts = Table(File, TEXT("skills"));
@@ -311,7 +311,7 @@ void FWarCatalog::WorkOutHero(FWarUnitType& Hero) const
 	const int32 Most = Number(File, TEXT("most"));
 	for (int32 Skill = 0; Skill < War::Skills; ++Skill)
 	{
-		double Points = 0.0;
+		double Points = Extra.IsValidIndex(Skill) ? Extra[Skill] : 0.0;
 		for (int32 Index = 0; Index < War::Attributes; ++Index)
 		{
 			Points += Hero.Attributes[Index] * Parts->At(FString(War::Name(EWarSkill(Skill))), Index + 1);
