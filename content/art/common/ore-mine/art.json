@@ -1195,7 +1195,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T18:32:38.696Z",
+          "created": "2026-12-25T18:37:51.077Z",
           "author": "claude",
           "note": "The solid that the approved sides were rendered from, with its materials baked: 436,502 triangles, source of the detail, not the game model. Not made in Tripo. The flames of the concept are left out: in the game they are an effect",
           "basedOn": null,
@@ -1205,14 +1205,14 @@
               "kind": "image",
               "store": "content",
               "size": 1723589,
-              "sha256": "827110eba7b4db5197cb17de7d599e8772efeefddcb258371896919aade37411"
+              "sha256": "519f2fd34f36e1ec428dff36bd40b41590353f170ba7297fa40786d075505d2a"
             },
             {
               "name": "level-3-high-close-ups.png",
               "kind": "image",
               "store": "content",
-              "size": 4640962,
-              "sha256": "07492b8ae889d8943851bf744605d7fcdbf174932eeb3f953e0a7476d1829396"
+              "size": 3386806,
+              "sha256": "45dd36f1af8529fadbf98bd5445c1ae901776f82bdbec484f2d88fdf48ac70a5"
             },
             {
               "name": "ore-mine-level-3-high.glb",
@@ -1245,7 +1245,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T18:37:09.117Z",
+          "created": "2026-12-25T18:38:00.388Z",
           "author": "claude",
           "note": "14,194 triangles, two materials, one 4096 px picture set. The colour of the owner (three stones over the tunnel, rims of the three carts) is a material of its own; the embers in the chimney and the metal in both tubs glow. The flames in the battle picture are those of the concept, an effect of the game and no part of the model. In the comparison: high detail above, this one below",
           "basedOn": null,
@@ -1255,28 +1255,28 @@
               "kind": "image",
               "store": "content",
               "size": 2834060,
-              "sha256": "e4e1af84e51767e65ebcebaf8f27e7273e08c15fcf329bf803f09d087b85910f"
+              "sha256": "0b5e5f67a7fb0c434677dead8258409450a833ed62b89a61d3726fd38e303a48"
             },
             {
               "name": "level-3-high-and-light.png",
               "kind": "image",
               "store": "content",
-              "size": 7398067,
-              "sha256": "c356888e8de759b7d87621859673498ae13d7fa8dbde2cf3f609302ffab83bbc"
+              "size": 2285881,
+              "sha256": "4bd38a7b4fc18d44b45abfae4d5b11f42ac7d053528911e7d18733d90a89ccb8"
             },
             {
               "name": "level-3-light-sheet.png",
               "kind": "image",
               "store": "content",
               "size": 1702432,
-              "sha256": "ed5b52203711d3969344cb3ab1555785195c1f83f0556bd0042a82df126e2a9d"
+              "sha256": "9ffb356fe6fe5a22813709f5b95fb752272e7c1bf9155d186e508a73a4f53b45"
             },
             {
               "name": "level-3-light-close-ups.png",
               "kind": "image",
               "store": "content",
-              "size": 4420047,
-              "sha256": "18f400f8f77abde3e88659c17bb8afd43bb6bafd63013d94b012640d2daabd6d"
+              "size": 3247792,
+              "sha256": "bd1456db999290fab542c5b862113cfe1b299517062003c0b051f84fd8e9691c"
             },
             {
               "name": "ore-mine-level-3-light.glb",
