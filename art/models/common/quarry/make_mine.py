@@ -1,6 +1,6 @@
 """Light Quarry and its two stages, baked from the solid of its approved views (T363).
 
-    blender -b --factory-startup <work>/quarry.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep] [pixels]
+    blender -b --factory-startup <work>/quarry.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep|pieces] [pixels]
 
 <work> holds quarry.blend, stage-1.blend and stage-2.blend of art/concepts/common/quarry (render_stages.sh).
 Every piece gets a light twin once and the stages take the same twins to where stages.py put the pieces.
@@ -8,8 +8,9 @@ The hill of a stage is the light hill of the finished quarry wherever the rock d
 of its own where the brow came down; the edge of the patch dives under the shared rock. Writes
 quarry-{light,stage-1,stage-2}.glb: metres, front -Y, ground 0, materials `mine` and `team` (panel of the
 sign and rim of the cart). `shape` stops before the bake and prints the triangles, `keep` uses the pictures
-of the last run.
+of the last run, `pieces` writes pieces.npz for coming_back.py (T379) and nothing else.
 """
+import ast
 import json
 import math
 import sys
@@ -20,6 +21,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 from mathutils.geometry import tessellate_polygon
 
 HERE = Path(__file__).resolve().parent
@@ -318,6 +320,80 @@ for s in (3, 1, 2):
         by[g] = by.get(g, 0) + ls.tris(p, k)
     print("TRIANGLES", NAMES[s], sum(by.values()), "of", LIMIT, dict(sorted(by.items(), key=lambda q: -q[1])), flush=True)
 print(f"SHAPES {time.process_time():.0f} s", flush=True)
+
+
+# ---------------------------------------------------------------- for the return (T379)
+def write_pieces(path):
+    """Every light piece in its own space, with all its sides, and its matrix in each stage; the ground of the hill in
+    each stage as heights on a grid, and the spot of that ground each corner of the hill sits on."""
+    places = ls.bake([p for p in pieces if p.like is None and ever[p.key]], ever, OUT, SIZE, False)
+    text = (ROOT / "art/concepts/common/quarry/character.py").read_text()
+    need = {"hashed", "TILT", "noise", "fbm", "smooth", "FOOT", "BITE", "hill_height"}
+    names = {"np": np, "math": math, "Matrix": Matrix}
+    for n in ast.parse(text).body:
+        got = {n.name} if isinstance(n, ast.FunctionDef) else {q.id for t in n.targets for q in ast.walk(t) if isinstance(q, ast.Name)} if isinstance(n, ast.Assign) else set()
+        if got & need:
+            exec(compile(ast.Module([n], []), "character.py", "exec"), names)
+    gx, gy = np.arange(-3, 5.61, .02), np.arange(-2.4, 5.31, .02)
+    x, y = np.meshgrid(gx, gy)
+    ground = np.stack([np.maximum(names["hill_height"](x, y, s)[0], -.35) for s in (1, 2, 3)])
+    near = {}
+    for s in (1, 2, 3):
+        near[s] = KDTree(x.size)
+        for i, c in enumerate(zip(x.ravel(), y.ravel(), ground[s - 1].ravel())):
+            near[s].insert(c, i)
+        near[s].balance()
+
+    def normal(p, f):
+        q = [p.verts[i] for i in f]
+        c = sum(q, Vector()) / len(q)
+        return sum(((a - c).cross(b - c) for a, b in zip(q, q[1:] + q[:1])), Vector()).normalized()
+
+    def kind(p):
+        name = str(p.key[0] if isinstance(p.key, tuple) else p.key)
+        if name in ("hill", "patch"):
+            return name + "".join(map(str, p.key[1:]))
+        o = D[name]
+        return ("load" if o in load else "wheel" if name.startswith("wheel") else "cart") if o.parent == D["cart"] else name.split(".")[0]
+    kinds = {p.key: kind(p) for p in pieces}
+    rows = {k: [] for k in ("kind", "key", "team", "soft", "verts", "faces", "co", "base", "sizes", "corner", "uv", "at_piece", "at_stage", "at")}
+    borrowed = 0
+    for n, p in enumerate(pieces):
+        own = places.get((p.like or p).key)
+        if not own:  # no stage shows it: it looks like another of its kind
+            own = next(places[q.key] for q in pieces if q.key in places and places[q.key] and kinds[q.key] == kinds[p.key])
+            looks = {i: Vector((0, 0, 1)) for i in own}
+        else:
+            looks = {i: normal(p, p.faces[i]) for i in own}
+        used = sorted({i for f in p.faces for i in f})
+        to = {i: k for k, i in enumerate(used)}
+        for i, f in enumerate(p.faces):
+            j = i
+            if i not in own or len(own[i][0]) != len(f):
+                no = normal(p, f)
+                j = max(own, key=lambda q: (len(own[q][0]) == len(f), looks[q].dot(no)))
+                borrowed += 1
+            rows["sizes"].append(len(f))
+            rows["corner"] += [to[k] for k in f]
+            rows["uv"] += [own[j][0][k % len(own[j][0])] for k in range(len(f))]
+        rows["co"] += [tuple(p.verts[i]) for i in used]
+        stage = {"hill": 3, "patch": p.key[1] if len(p.key) > 1 else 3}.get(p.key[0]) if isinstance(p.key, tuple) else None
+        rows["base"] += [near[stage].find(p.verts[i])[0][:2] for i in used] if stage else [(0, 0)] * len(used)
+        for k, v in (("kind", kinds[p.key]), ("key", str(p.key)), ("team", p.team), ("soft", p.soft), ("verts", len(used)), ("faces", len(p.faces))):
+            rows[k].append(v)
+        for s in (1, 2, 3):
+            for q, m in where[s]:
+                if q is p:
+                    rows["at_piece"].append(n)
+                    rows["at_stage"].append(s)
+                    rows["at"].append(np.array(m))
+    np.savez_compressed(path, ground=ground, gx=gx, gy=gy, cart=np.stack([np.array(stand[s]["cart"]) for s in (1, 2, 3)]), **{k: np.array(v) for k, v in rows.items()})
+    print("PIECES", len(pieces), "faces", len(rows["sizes"]), "borrowed", borrowed, path, flush=True)
+
+
+if "pieces" in args:
+    write_pieces(OUT / "pieces.npz")
+    sys.exit()
 if not SHAPE:
     places = ls.bake([p for p in pieces if p.like is None and ever[p.key]], ever, OUT, SIZE, not KEEP)
     gentler(OUT / "mine_normal.png")

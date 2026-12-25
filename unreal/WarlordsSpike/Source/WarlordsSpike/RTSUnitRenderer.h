@@ -63,6 +63,8 @@ public:
 	const UInstancedSkinnedMeshComponent* Drawn(const USkeletalMesh* Mesh) const;
 	/** The clip Unit plays on the GPU, or null. */
 	const UAnimSequence* Playing(const URTSUnitClips& Unit) const;
+	/** Units whose meshes the last Tick looked at one by one: those that moved, and a few of the others in turn. */
+	int32 Looked() const { return LookedAt; }
 
 private:
 	struct FPiece
@@ -84,21 +86,38 @@ private:
 		float Rate = 1.f;
 		int32 ActionTimes = 0; // of Clips, when Clip began
 		float ToExtra = 0.f; // seconds of standing until IdleExtra; below zero while it plays
+
+		// Read in every frame, so kept at hand. They live as long as Clips does.
+		AActor* Owner = nullptr;
+		class USceneComponent* Root = nullptr;
+		class UPawnMovementComponent* Legs = nullptr;
+		TSharedPtr<const struct FRTSUnitPlace> Place; // where it truly is while it walks by URTSUnitMovement
+
+		// As it was when its meshes were last looked at: while nothing of this changes, they are not.
+		FVector WasAt = FVector::ZeroVector;
+		FQuat WasTurned = FQuat::Identity;
+		FVector WasSized = FVector::OneVector;
+		bool bWasGone = false;
+		bool bMoved = false; // one of its pieces moved then
 	};
 
 	void Show(FUnit& Unit);
 	void Hide(FUnit& Unit);
 	void Animate(FUnit& Unit, float Blend, float DeltaTime);
-	/** Army: where units that walk there truly are, or null. */
-	void Move(FUnit& Unit, const class URTSUnitMovement* Army);
+	/** Army: where units that walk there truly are, or null. bAll: also when the unit itself did not move. */
+	void Move(FUnit& Unit, const class URTSUnitMovement* Army, bool bAll);
 	/** Whether its own meshes draw it, which the movement has to know. */
 	void Tell(const FUnit& Unit) const;
 	void Dye(const FUnit& Unit);
 	void MarkSeen() const;
+	static FVector PlaceOf(const FUnit& Unit);
 	FRTSUnitBatch* FindOrAddBatch(USkeletalMeshComponent& Own, UAnimSequence& First);
 
 	UPROPERTY(Transient) TMap<TObjectPtr<USkeletalMesh>, FRTSUnitBatch> Batches;
 	UPROPERTY(Transient) TObjectPtr<AActor> Host;
 	TArray<FUnit> Units;
 	bool bOnGpu = true;
+	int32 LookedAt = 0;
+	uint32 Turn = 0;     // of the units that are looked at though they stand
+	float SeenIn = 0.f;  // seconds to the next MarkSeen
 };

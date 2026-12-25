@@ -1356,6 +1356,50 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T16:04:12.950Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: two Ballistas shoot at an enemy line, behind their Infantry; the enemy Ballista already lies as a wreck. Same model as v001, 4 versions by distance (T377)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3829131,
+              "sha256": "00cd83433e1a8619a3cbcd9e95b7c4e422043b5369bf5d31a940975b4dde3b1d"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3538862,
+              "sha256": "449e32cc56996b23457e7e4ff070ae92f3999c0ca26e894b4c5dd0f790eab0b1"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4182906,
+              "sha256": "4dd98f0de98ae5e77d796791790d31f190ebcb91ba99dabaf60e3d3eb2b1e7bf"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/ballista.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1769,6 +1813,11 @@
     "animation": {
       "done": "2026-12-25T15:16:00.852Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-25T16:04:13.187Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

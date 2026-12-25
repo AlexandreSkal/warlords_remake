@@ -760,6 +760,140 @@
         }
       ],
       "title": "Return of the mine"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:33:52.470Z",
+          "author": "claude",
+          "note": "Two railed storeys, two carts, trough from the top deck, bigger heap and shaft, three pairs of barrels; winding gear, cart and materials are those of VC02. Drums at 10.4 m",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3939016,
+              "sha256": "05ed73a7e90c8a380baeec32f9b28d9ba560c0393557101ce6c71de15e7c2445"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4138537,
+              "sha256": "369435cc409c8089b3aa89e4545a13cf7c2d36e4faad8698327fa7b35fc917a7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/gold-mine/build_level.py + scale/levels.py",
+            "references": [
+              "concept/character v001 and its solid, build_mine.py",
+              "WBC2 Gold Mine level 2, portrait and game picture, enlarged",
+              "Dwarf Infantry idle and walk clips, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md is there. A render, a little plainer and more even in colour than the drawn VC02; in the battle the tower hides part of the heap and most of the chute."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: Dois Andares"
+    },
+    "concept/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:33:54.193Z",
+          "author": "claude",
+          "note": "Three railed storeys on an open ground floor, three carts, trough from the middle deck, the largest heap, a ladder and two spare ones; winding gear, cart and materials are those of VC02. Drums at 13.2 m",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3693479,
+              "sha256": "cd39ef65725fbd49f4335b779cc3e3dc679d681c4e2300a8cacaf76828ea2d19"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6226357,
+              "sha256": "d1e186ce10ca2806eb4790188cb43c5bd174124943743693b39bf53a007b9e21"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/gold-mine/build_level.py + scale/levels.py",
+            "references": [
+              "concept/character v001 and its solid, build_mine.py",
+              "WBC2 Gold Mine level 3, portrait and game picture, enlarged",
+              "Dwarf Infantry idle and walk clips, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md is there. A render, a little plainer and more even in colour than the drawn VC02; in the battle the bucket is hidden. The picture is square, or the tower would not fit at the scale of level 1."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 3: Três Andares"
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:33:55.544Z",
+          "author": "claude",
+          "note": "The three levels at one scale, large and as small as on a far camera, to compare",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5649947,
+              "sha256": "f143b77d2a04a2b0c8e40c7493ac1cd88106dad8587cb4f89c741a57636fe46f"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/common/gold-mine/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One, two and three storeys and carts are told apart at once, small too"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Níveis 1 a 3"
     }
   },
   "steps": {

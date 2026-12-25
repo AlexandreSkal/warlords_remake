@@ -558,7 +558,9 @@ key H
 click 640 420 right
 200
 """
-s = {"n": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+if os.environ.get("HUD_STEPS"):  # a file of steps of one's own, by play_match.sh --steps (T377)
+    STEPS = open(os.environ["HUD_STEPS"]).read().replace("{OUT}", OUT)
+s = {"n": 0, "next": 60, "film": None, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 
 def world():
@@ -567,6 +569,9 @@ def world():
 
 def tick(_):
     s["n"] += 1
+    if s["film"] and world():
+        s["film"][1] += 1
+        unreal.SystemLibrary.execute_console_command(world(), f"War.Hud shot {OUT}/{s['film'][0]}-{s['film'][1]:04d}.png")
     if s["n"] < s["next"]:
         return
     if not s["steps"]:
@@ -594,6 +599,9 @@ def tick(_):
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])
+        return
+    if step.startswith("film "):  # a picture of every frame from here, "film off" ends it
+        s["film"] = None if step == "film off" else [step[5:], 0]
         return
     if step.startswith("wide "):  # metres across the view
         pawn = next(p for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()).get_controlled_pawn()

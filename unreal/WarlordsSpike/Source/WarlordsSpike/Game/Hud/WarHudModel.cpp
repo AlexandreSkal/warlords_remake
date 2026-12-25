@@ -1014,6 +1014,34 @@ FVector FWarMapView::ToWorld(const FVector2D& Map) const
 	return FVector(Map.Y * 2.0 * Half - Half, Half - Map.X * 2.0 * Half, 0.0);
 }
 
+TArray<FWarMapDot> WarHud::MapDots(const UWarMatch& Match, const UWarSight& Sight, int32 Side, const FWarMapView& View)
+{
+	TArray<FWarMapDot> Buildings, Units;
+	const auto Dot = [&](const FVector& Place, int32 Of, float Wide, bool bUnit)
+	{
+		const AWarSide* Owner = Match.Side(Of);
+		(bUnit ? Units : Buildings).Add({View.ToMap(Place), Wide, Owner ? Owner->Colour * 1.6f : FLinearColor(0.9f, 0.75f, 0.35f), bUnit});
+	};
+	for (const UWarBody* Body : Match.Bodies())
+	{
+		if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap() || !Sight.Sees(Side, *Body))
+		{
+			continue;
+		}
+		const bool bUnit = Body->IsA<UWarUnit>();
+		Dot(Body->Place(), Body->GetSide(), bUnit ? (IsHero(*Body) ? 6.f : 4.f) : Body->IsA<UWarMine>() ? 7.f : 9.f, bUnit);
+	}
+	for (const FWarMemory* Each : Sight.Memories(Side))
+	{
+		if (!Each->bNow && Each->Hits > 0.f)
+		{
+			Dot(Each->Place, Each->Side, Each->bMine ? 7.f : 9.f, false); // as he last saw it
+		}
+	}
+	Buildings.Append(Units);
+	return Buildings;
+}
+
 void FWarGroups::Save(int32 Slot, WarHud::FBodies Bodies, bool bAdd)
 {
 	if (Slot < 1 || Slot > Slots || Bodies.IsEmpty())

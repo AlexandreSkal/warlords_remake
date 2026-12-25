@@ -1,0 +1,15 @@
+{
+  "name": "Ballista",
+  "folder": "/Game/Warlords/Ballista",
+  "blend": "dwarves/ballista",
+  "clips": ["Walk", "Run", "Idle", "Attack", "Death"],
+  "idle": "Idle",
+  "move": "Walk",
+  "move_fast": "Run",
+  "attack": "Attack",
+  "death": "Death",
+  "wheel": {"bone": "wheel_fl", "radius": 37.5},
+  "capsule": {"radius": 95, "half_height": 95},
+  "textures": {"color": 2048, "normal": 1024, "orm": 1024},
+  "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.04]]
+}

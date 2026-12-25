@@ -1,0 +1,29 @@
+PARTS:
+1. Small roof dome - ADAPT: larger, on short iron posts over a dark vent slit, so that the heat of the forge below gets out.
+2. Roof disc - ADAPT: two levels outside, three broad steps inside.
+3. Roof floor - KEEP: packed clay with straw.
+4. Roof ring - ADAPT: two stepped hoops of riveted iron, worn team BLUE; on them sixteen short square iron posts with ball heads, like those of the iron rings.
+5. Line under the ring - KEEP.
+6. Main body - ADAPT: same height and width, but the sides sweep outwards near the ground; built in thick rounded lifts of clay with a dark joint between them, and rows of short oak beam ends stick out, as in the great clay buildings of the Sahel.
+7. Two great windows - ADAPT: same pointed arches; a sharp copper frame deep inside a second arch of pale clay, and a sill of oak planks on two brackets, ready for the ramp of level 2.
+8. Wing domes - KEEP: smooth, bare.
+9. Rims of the wings - ADAPT: thicker.
+10. Two wings - ADAPT: as 6.
+11. Slits of the wings - ADAPT: larger almonds with a copper frame.
+12. Gate tower - ADAPT: as 6, without beams.
+13. Dome of the gate tower - KEEP.
+14. Rim of the gate tower - ADAPT: thicker.
+15. Four slits - ADAPT: same four, under one pointed copper hood.
+16. Two side slits - ADAPT: as 11.
+17. Door frame - ADAPT: a larger portal of two pointed arches, one inside the other: pale clay outside, thick riveted iron plate in worn team BLUE inside.
+18. Notch - ADAPT: a small black triangle at the point of the blue arch.
+19. Door - ADAPT: same dark planks, with two iron straps on each leaf.
+20. Knocker - ADAPT: larger, copper.
+21. Foot line - ADAPT: a broad sloping plinth of brick-red fired clay.
+22. Path posts - ADAPT: eight-sided, rising towards the door, brick-red caps with a small iron ball; worn slabs of pale clay between the rows.
+23. Iron rings - ADAPT: thicker posts on foot plates, two rails.
+24. Banners - ADAPT: longer, higher, rounded point, hem of iron rings, worn team BLUE.
+25. Emblem - ADAPT: the same silver hammer, much larger, without the dots.
+26. Pole and crossbar - ADAPT: thicker, iron balls at the ends.
+OPTION:
+THIS OPTION is "Modern": what this building would be if the old game were designed today. Same role, same outline: a broad cone of clay with a flat roof and a blue ring, two domed wings, a slim domed gate tower with a pointed door, two great pointed windows, two iron rings with banners: these must be seen first. NO battlements, NO chimney, NO other props.

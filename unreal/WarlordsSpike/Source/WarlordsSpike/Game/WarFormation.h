@@ -22,6 +22,8 @@ namespace WarFormation
 		FVector At = FVector::ZeroVector;
 		ERank Rank = ERank::Front;
 		int32 Combat = 0;
+		/** Of its body, cm. One too wide for Spacing, such as a machine, gets more room in its row and between the rows (T377). */
+		float Radius = 0.f;
 	};
 
 	/** Places for Count units around Centre in rows across the way From -> Centre, nearest rows first. */

@@ -17,6 +17,9 @@ The rules of a match. The server decides; clients see what is replicated.
   `Combat/`, `Computer/` (the AI). It registers in `Initialize` and works on
   `On(EWarPhase)`. Systems meet through `UWarMatch` and the bodies, and call
   each other's public functions; they do not reach inside.
+- A step is three frames long at 60 a second. Work for every unit should not
+  land whole on the first: listen to `UWarMatch::OnPart` too and give a third
+  of the units their turn in each part, as `UWarCombat::Turn` does (T368).
 - `Effects/`: `UWarEffects` draws blood, fire, dust and stains when a body is hurt or
   dies or a shot lands. Only for show. `warlords.Blood 0|1|2`; `warlords.Effect blood` (or
   `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`) stages one. The
