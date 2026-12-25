@@ -1,4 +1,4 @@
-"""Checks of the light Quarry and its stages (T363): python3 verify.py <out dir of make_mine.py>"""
+"""Checks of the light Quarry and its stages (T363): python3 verify.py <out dir of make_mine.py> [level-3]"""
 import json
 import struct
 import sys
@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(sys.argv[1])
+LEVEL = "level-3-" if "level-3" in sys.argv else ""
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "content/art/building-standard.json").exists())
 LIMITS = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]
 KIND = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
@@ -36,7 +37,7 @@ def load(path):
     return doc, parts
 
 
-models = {k: load(OUT / f"quarry-{k}.glb") for k in ("light", "stage-1", "stage-2")}
+models = {k: load(OUT / f"quarry-{LEVEL}{k}.glb") for k in ("light", "stage-1", "stage-2")}
 base = {}
 for k, (doc, parts) in models.items():
     n = sum(len(p[3]) for p in parts.values())
@@ -46,7 +47,7 @@ for k, (doc, parts) in models.items():
     check(f"{k}: shade in the vertex colour", all(p[4] for p in parts.values()))
     co = np.concatenate([p[0] for p in parts.values()])
     size = co.max(0) - co.min(0)
-    check(f"{k}: inside the ground of a mine, on the ground", max(size[:2]) <= 10.4 and -.01 <= co[:, 2].min() <= .02, (size.round(2), co[:, 2].min().round(3)))
+    check(f"{k}: inside the ground of a mine, on the ground", max(size[:2]) <= (12 if LEVEL else 10.4) and -.01 <= co[:, 2].min() <= .02, (size.round(2), co[:, 2].min().round(3)))
     uv = np.concatenate([p[1] for p in parts.values()])
     check(f"{k}: places on the picture", np.isfinite(uv).all() and uv.min() >= -1e-4 and uv.max() <= 1.0001)
     for name, (c, _, no, tri, _) in parts.items():

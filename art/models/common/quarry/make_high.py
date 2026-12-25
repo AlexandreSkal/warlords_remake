@@ -3,7 +3,7 @@
     blender -b --factory-startup <work>/quarry.blend --python-exit-code 1 -P make_high.py -- <out.glb>
 
 Metres, front -Y, ground 0. Only the source of the detail and the model to compare with: the light one is
-baked straight from the solid (make_mine.py). Points lie 1 to 3 cm apart, close enough to hold the colours.
+baked straight from the solid (make_mine.py). Points lie 1 to 3 cm apart, wood at level 3 up to 7 cm, close enough to hold the colours.
 """
 import random
 import sys
@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import light_set as ls
 
 OUT = sys.argv[-1]
+COARSE = 1.5 if "cart-3" in bpy.data.objects else 1  # level 3 (level-3.blend): three carts, or the file is 190 MB
 D, s = bpy.data.objects, bpy.context.scene
 bpy.context.view_layer.update()
 KIND = {"stone": "rock", "rock": "rock", "plank": "wood", "barrel": "wood", "ladder": "wood", "iron": "iron", "paint": "paint"}
@@ -42,7 +43,7 @@ for kind, some in groups.items():
         b.from_mesh(dense.data)
         bmesh.ops.triangulate(b, faces=b.faces)
         for _ in range(8):
-            long = [e for e in b.edges if e.calc_length() > (.05 if kind == "wood" else .07)]
+            long = [e for e in b.edges if e.calc_length() > COARSE * (.05 if kind == "wood" else .07)]
             if not long:
                 break
             bmesh.ops.subdivide_edges(b, edges=long, cuts=1, use_grid_fill=True)
