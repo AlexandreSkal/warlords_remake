@@ -1,0 +1,11 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "citadel-wbc2",
+  "name": "Citadel",
+  "kind": "building",
+  "unitId": "bkd0",
+  "style": "wbc2",
+  "slots": {}
+}
