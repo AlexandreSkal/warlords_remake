@@ -1,7 +1,7 @@
 ---
 id: T305
 title: Dwarf Ballista parts and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T305-ballista-views
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: null
 owner_action: Approve the parts of the Ballista and their views in the Hub, or ask for changes
 ---
 
@@ -30,7 +30,7 @@ Owner request from the Hub Flow (2026-12-24): from `concept/character` v001
       `bolt`, 2048 px, strict front.
 - [x] Four sides of each in `views/`; `check_views.py` finds that they match.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepted them (2026-12-24); `gear` and `views` marked.
 
 ## Implementer report
 
