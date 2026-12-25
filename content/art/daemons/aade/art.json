@@ -718,8 +718,8 @@
       "title": "Whip, four sides"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -770,8 +770,8 @@
       "title": "Body"
     },
     "model/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -822,8 +822,8 @@
       "title": "Wing"
     },
     "model/whip": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -874,8 +874,8 @@
       "title": "Whip"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -1099,6 +1099,11 @@
     },
     "tripo": {
       "done": "2026-12-25T01:51:06.071Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T02:03:18.276Z",
       "by": "owner",
       "concept": "v001"
     }
