@@ -92,7 +92,8 @@ mechanic's news through a delegate of `UWarMatch`, then note it there.
 
 `Start/`: `UWarStartMenu` is the menu a map begins with when its address says nothing
 about what to play, and never under `-unattended` (`?Menu=1` forces it). Its layouts are in
-`content/test-layouts.json`; those the owner saves go to `Saved/TestLayouts.json`. A
+`content/test-layouts.json`; those the owner saves go to `Saved/TestLayouts.json`.
+A layout without a map is played on the map that is open, but never on one marked `field`. A
 layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units=5`,
 `?Computers=3` (nobody plays side 2). They set `AWarSide::Cheats` of side 1; ask
 `Side->Has(EWarCheat::Free)` where a new price, time, requirement or limit is worked out.

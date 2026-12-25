@@ -38,6 +38,8 @@ struct FWarMapName
 {
 	FString Id;
 	FString Name;
+	/** Open ground without mines: only for a layout that names it. */
+	bool bField = false;
 };
 
 namespace War

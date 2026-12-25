@@ -180,6 +180,14 @@ bool FWarStartMenuTest::RunTest(const FString&)
 	Battle.Choose(TEXT("Eight armies of 200"));
 	Battle.Menu.Begin();
 	TestTrue(TEXT("a battle"), Battle.Map == TEXT("L_Field") && Option(Battle.Options, TEXT("Battle")) == TEXT("200") && Option(Battle.Options, TEXT("Armies")) == TEXT("8"));
+
+	// The menu again after that battle: a match needs mines, so it leaves the field.
+	FMenuWorld Back;
+	Back.Menu.Ask(TEXT("L_Field"), false, [&](const FString& Map, const FString&) { Back.Map = Map; });
+	Back.Choose(TEXT("Match"));
+	TestEqual(TEXT("the first map is named"), Back.Menu.MapName(), FString(TEXT("Green Valley")));
+	Back.Menu.Begin();
+	TestEqual(TEXT("and played"), Back.Map, FString(TEXT("L_Match")));
 	return true;
 }
 

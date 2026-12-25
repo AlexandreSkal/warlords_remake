@@ -314,6 +314,34 @@ key Enter
 240
 shot {OUT}/9-units.png
 10
+key Escape
+10
+click 952 794
+240
+key Two
+5
+key M
+5
+expect map 'Westeros'
+key Enter
+400
+shot {OUT}/10-westeros.png
+10
+key Escape
+10
+click 952 794
+240
+key Six
+10
+expect layout '500 against 500'
+key Enter
+500
+shot {OUT}/11-battle.png
+10
+key Escape
+10
+shot {OUT}/12-battle-pause.png
+10
 """
 elif os.environ.get("HUD_LEVEL"):  # on L_Match, by play_match.sh --level: a click chooses the level of the computer
     STEPS = f"""

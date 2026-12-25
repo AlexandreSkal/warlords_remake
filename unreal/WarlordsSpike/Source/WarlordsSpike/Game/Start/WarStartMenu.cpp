@@ -182,6 +182,7 @@ bool UWarStartMenu::Read(const FString& File, bool bOwn)
 			FWarMapName Each;
 			if (Row->TryGetObject(From) && (*From)->TryGetStringField(TEXT("id"), Each.Id) && (*From)->TryGetStringField(TEXT("name"), Each.Name))
 			{
+				(*From)->TryGetBoolField(TEXT("field"), Each.bField);
 				Maps.Add(Each);
 			}
 		}
@@ -236,6 +237,13 @@ void UWarStartMenu::Ask(const FString& MapNow, bool bRemember, FGo Then)
 	if (!Maps.ContainsByPredicate([&](const FWarMapName& Each) { return Each.Id == Here; }))
 	{
 		Maps.Insert({Here, Here}, 0);
+	}
+	else if (Maps.ContainsByPredicate([&](const FWarMapName& Each) { return Each.Id == Here && Each.bField; }))
+	{
+		if (const FWarMapName* Played = Maps.FindByPredicate([](const FWarMapName& Each) { return !Each.bField; }))
+		{
+			Here = Played->Id;
+		}
 	}
 	FString Last;
 	if (bKeep)
