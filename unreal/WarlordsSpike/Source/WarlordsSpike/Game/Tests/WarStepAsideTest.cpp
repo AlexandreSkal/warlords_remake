@@ -193,7 +193,7 @@ bool FWarStepAsideRestTest::RunTest(const FString&)
 		const float Took = Test.Until([&] { return !Left->Now() && !Right->Now(); }, 30.f);
 		Test.Run(6.f);
 		const double Moved = Restless(Test, {Left, Right}, 10.f);
-		UE_LOG(LogWar, Display, TEXT("both to one place: %.1f s, never nearer than 0 cm; now at %.0f and %.0f, then %.1f cm"), Took, Left->Place().X, Right->Place().X, Moved);
+		UE_LOG(LogWar, Display, TEXT("both to one place: %.1f s; now at %.0f and %.0f, then %.1f cm"), Took, Left->Place().X, Right->Place().X, Moved);
 		TestTrue(TEXT("two sent to one place in the lane from both ends come to rest"), Took > 0.f && Moved < 1.0 && Test.Army->Asleep() == 2);
 	}
 	{
@@ -212,7 +212,7 @@ bool FWarStepAsideRestTest::RunTest(const FString&)
 		const double Moved = Restless(Test, Group, 10.f);
 		int32 Through = 0;
 		for (const UWarUnit* Each : Group) { Through += Each->Place().X > FLane::HalfLong; }
-		UE_LOG(LogWar, Display, TEXT("a group through the lane: %.1f s, never nearer than 0 cm; %d of 24 through, then %.1f cm"), Took, Through, Moved);
+		UE_LOG(LogWar, Display, TEXT("a group through the lane: %.1f s; %d of 24 through, then %.1f cm"), Took, Through, Moved);
 		TestTrue(TEXT("a group goes through the lane, and stands still at its goal"), Took > 0.f && Through == 24 && Moved < 1.0);
 		TestEqual(TEXT("all asleep"), Test.Army->Asleep(), 24);
 	}

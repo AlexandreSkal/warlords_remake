@@ -865,6 +865,11 @@ mode; setting only an acceleration on a sleeping unit does too.
 - Only on a nav mesh, and only units with `RTSUnitClips` (stand-ins are not in
   the army). A test wall must be low or in layers: the floor inside a tall
   hollow box counts as ground.
+- `Warlords.Game.Computer.Match` is not the same on every run of one build,
+  unlike what the note under T276 says: with seed 7 and the old rule four runs took 2,099,
+  2,401, 2,515 and 5,188 s, near the limit of 5,400. Probably because other
+  threads build the nav mesh in real time. Run it several times before blaming
+  a change.
 - `-TestSeed=N` gives the test worlds other dice; `-dpcvars=name=0` switches a
   console variable off for a whole test run.
 
