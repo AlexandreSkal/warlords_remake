@@ -96,6 +96,39 @@ namespace WarHudDemo
 		return nullptr;
 	}
 
+	/** Puts one of a type and side so many metres from where the first builder of side 1 stood at the first call: the one that is there, or a new one. */
+	void Bring(UWorld& World, FName Type, int32 Side, const FVector& Off)
+	{
+		static TWeakObjectPtr<UWorld> Of;
+		static FVector From;
+		const UWarBody* Smith = First(World, TEXT("dwarven-smith"));
+		if (Smith && Of != &World)
+		{
+			Of = &World;
+			From = Smith->Place();
+		}
+		FVector At = From + Off * 100.f;
+		FHitResult Hit;
+		World.LineTraceSingleByObjectType(Hit, At + FVector(0.f, 0.f, 20000.f), At - FVector(0.f, 0.f, 20000.f), FCollisionObjectQueryParams(ECC_WorldStatic));
+		At.Z = Hit.bBlockingHit ? Hit.ImpactPoint.Z : At.Z;
+		UWarMatch& Match = *World.GetSubsystem<UWarMatch>();
+		if (FWarCatalog::Get().Building(Type))
+		{
+			World.GetSubsystem<UWarBuildings>()->SpawnBuilding(Type, Side, At, 0, true);
+			return;
+		}
+		for (UWarBody* Body : Match.Bodies())
+		{
+			if (Body->Type == Type && Body->GetSide() == Side && Body->IsAlive())
+			{
+				CastChecked<UWarUnit>(Body)->Stop();
+				Body->GetOwner()->SetActorLocation(At + FVector(0.f, 0.f, Body->GetOwner()->GetSimpleCollisionHalfHeight() + 5.f), false, nullptr, ETeleportType::TeleportPhysics);
+				return;
+			}
+		}
+		Match.SpawnUnit(Type, Side, At)->Stance = EWarStance::StandGround;
+	}
+
 	void Mouse(UWorld& World, const FVector2D& At, bool bPress, bool bRelease, const FKey& Key)
 	{
 		FSlateApplication& Slate = FSlateApplication::Get();
@@ -176,6 +209,7 @@ namespace WarHudDemo
 		else if (Word == TEXT("release")) { Mouse(*World, Spot, false, true, Button); }
 		else if (Word == TEXT("on") && Args.Num() > 1 && First(*World, Args[1])) { Mouse(*World, Pixel(*World, *First(*World, Args[1])), true, true, Button); }
 		else if (Word == TEXT("look") && Args.Num() > 1 && First(*World, Args[1])) { Cast<AWarCameraPawn>(Now->Player()->GetPawn())->GoTo(First(*World, Args[1])->Place()); }
+		else if (Word == TEXT("bring") && Args.Num() > 4) { Bring(*World, FName(*Args[1]), int32(Number(2)), FVector(Number(3), Number(4), 0.f)); }
 		else if (Word == TEXT("expect"))
 		{
 			const FString Wanted = FString::Join(MakeArrayView(Args).RightChop(1), TEXT(" "));
@@ -211,7 +245,7 @@ namespace WarHudDemo
 		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarVictory>()->Defeat(*World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))); }
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, expect Words, keydown Key, keyup Key, shot File"),
+	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, expect Words, bring Type Side X Y, keydown Key, keyup Key, shot File"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Run));
 }
 

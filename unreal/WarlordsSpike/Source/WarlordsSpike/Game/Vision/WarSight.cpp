@@ -685,7 +685,8 @@ void UWarSight::Darken(float DeltaTime)
 	{
 		const float Seen = Shown[Index * 2], Known = Shown[Index * 2 + 1];
 		const float Light = Known * FMath::Lerp(DarkLight, 1.f, Seen);
-		Pixels[Index] = FColor(FMath::RoundToInt32(Seen * 255.f), FMath::RoundToInt32(Known * 255.f), 0, FMath::RoundToInt32((1.f - Light) * 255.f));
+		const FIntPoint At = PixelOf(Index);
+		Pixels[At.Y * Across + At.X] = FColor(FMath::RoundToInt32(Seen * 255.f), FMath::RoundToInt32(Known * 255.f), 0, FMath::RoundToInt32((1.f - Light) * 255.f));
 	}
 	Land->UpdateTextureRegions(0, 1, new FUpdateTextureRegion2D(0, 0, 0, 0, Across, Across), Across * sizeof(FColor), sizeof(FColor), reinterpret_cast<uint8*>(Pixels),
 		[](uint8* Old, const FUpdateTextureRegion2D* Region) { FMemory::Free(Old); delete Region; });

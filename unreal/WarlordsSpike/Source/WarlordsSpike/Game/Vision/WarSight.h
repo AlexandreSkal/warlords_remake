@@ -76,6 +76,8 @@ public:
 	static bool Freezes(const UWarBody& Body);
 	/** The land for the map of the screen, laid out as FWarMapView: its opacity is how dark it is. Null without graphics. */
 	UTexture2D* Picture() const { return Land; }
+	/** Where a place is on that picture. */
+	FIntPoint PixelAt(const FVector& Place) const { return PixelOf(CellAt(Place)); }
 	/** Works it out at once. */
 	void Work();
 
@@ -105,6 +107,8 @@ private:
 
 	void Measure();
 	int32 CellAt(const FVector& Place) const;
+	/** The map has -Y at its right, as the view from above. */
+	FIntPoint PixelOf(int32 Cell) const { return FIntPoint(Across - 1 - Cell % Across, Cell / Across); }
 	bool Has(const TArray<uint64>& Bits, int32 Cell) const { return (Bits[Cell / Across * Words + Cell % Across / 64] >> (Cell % Across % 64)) & 1; }
 	/** The cells seen from a cell with the eye on ground of that height, kept for the next who stands there. */
 	const TArray<FRun>& From(int32 Cell, float Radius, float Ground, bool bFlies);

@@ -72,6 +72,8 @@ bool FWarSightRadiusTest::RunTest(const FString&)
 	Citadel->Level = 2;
 	Test.Run(0.5f);
 	TestTrue(TEXT("13 at level 2"), Test.Sees(Edge + 2500.f, -5000.f) && !Test.Sees(Edge + 2900.f, -5000.f));
+	const FVector Corner(-7000.f, 5000.f, 0.f);
+	TestTrue(TEXT("the fog lies on the map of the screen as the dots do"), FVector2D(Test.Sight.PixelAt(Corner)).Equals(FWarMapView().ToMap(Corner) * 120.0, 1.0));
 	Test.Sight.Reveal();
 	TestTrue(TEXT("after the match all is seen"), Test.Sees(9000.f));
 

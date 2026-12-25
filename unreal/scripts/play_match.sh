@@ -6,6 +6,8 @@
 #     between them and the nav mesh around a new building, and takes pictures
 #   play_match.sh --hands <out-dir>  without one: true clicks and keys place a
 #     building near each start, win, and play again
+#   play_match.sh --fog <out-dir>    without one: true clicks in the fog of war,
+#     on an enemy unseen, seen and gone, and on a building that is remembered
 #   play_match.sh --level <out-dir>  without one: a true click chooses the level
 #     of the computer, wins, and is asked again
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
@@ -22,7 +24,7 @@ map=/Game/Warlords/Maps/$name
 case "$name" in L_Westeros) MATCH_DATA=Westeros/map ;; *) MATCH_DATA=Match ;; esac
 export MATCH_DATA # in SourceArt: where the scripts read the starts and mines
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$name.umap" ] || { echo "no $name yet: see unreal/NOTES.md"; exit 1; }
-if [[ ! "${1:-}" =~ ^--(check|hands|level|watch)$ ]]; then
+if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|watch)$ ]]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
 [ -n "${2:-}" ] || { echo "$1 needs a folder for the pictures"; exit 1; }
@@ -33,11 +35,13 @@ export MATCH_OUT
 check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
 computers='?Computers=3?Hero=none' # nor is the player's own hero touched
-[ "$1" = "--check" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
+[ "$1" = "--check" ] && computers+='?Fog=none' # its pictures are of the map
+[ "$1" = "--check" ] || [ "$1" = "--fog" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
 if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py
   read -r one two <<< "${MATCH_LEVELS:-}" || true
   computers+="${one:+?Level1=$one}${two:+?Level2=$two}"; fi
 if [ "$1" = "--level" ]; then computers='?Hero=none'; check=check_hud.py; export HUD_LEVEL=1 HUD_OUT="$MATCH_OUT"; fi
+if [ "$1" = "--fog" ]; then check=check_hud.py; export HUD_FOG="${FOG_WAY:--62 23}" HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--hands" ]; then
   # A saved hero of its own, new each time: play again must show what he learned.
   computers='?Computers=3?Hero=WarlordsHeroCheck'

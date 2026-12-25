@@ -269,6 +269,53 @@ key H
 10
 expect Hero
 """
+elif os.environ.get("HUD_FOG"):  # on a match map, by play_match.sh --fog: what the player sees, and where his clicks go (T327)
+    X, Y = map(float, os.environ["HUD_FOG"].split())  # metres from the first builder, over the open ground of the base
+    STEPS = f"""
+move 960 500
+60
+shot {OUT}/1-start.png
+10
+bring armory 2 {X} {Y}
+bring dwarf-crossbow 2 {X * 0.9 + Y * 0.2} {Y * 0.9 - X * 0.2}
+look dwarf-crossbow
+40
+on dwarf-crossbow
+10
+expect selected 0
+on armory
+10
+expect selected 0
+shot {OUT}/2-unseen.png
+10
+bring dwarf-runner 1 {X * 0.75} {Y * 0.75}
+40
+on dwarf-crossbow
+10
+expect selected 1 'Dwarf Crossbow'
+shot {OUT}/3-seen.png
+10
+bring dwarf-runner 1 3 0
+40
+expect selected 0
+on dwarf-crossbow
+10
+expect selected 0
+on armory
+10
+expect selected 1 'Armory' doing 'As it was last seen'
+shot {OUT}/4-remembered.png
+10
+wide 230
+look dwarven-smith
+40
+shot {OUT}/5-whole.png
+10
+lose 2
+60
+shot {OUT}/6-over.png
+10
+"""
 elif os.environ.get("HUD_ARMY"):  # what the screen costs with a large army, instead
     STEPS = f"""
 move 960 500
@@ -397,6 +444,10 @@ def tick(_):
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])
+        return
+    if step.startswith("wide "):  # metres across the view
+        pawn = next(p for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()).get_controlled_pawn()
+        pawn.get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)
         return
     unreal.SystemLibrary.execute_console_command(world(), "War.Hud " + step)
     s["next"] = s["n"] + 1

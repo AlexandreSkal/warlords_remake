@@ -46,6 +46,15 @@ The rules of a match. The server decides; clients see what is replicated.
   `ue/import_voices.py`; `unreal/scripts/check_voices.sh <folder>` records a
   match and looks for each line in the sound.
 
+- `Vision/`: `UWarSight` knows what each side sees now and has seen (T327). It
+  hides nothing before `Begin`, which `AWarGameMode` calls, so tests and maps without
+  a match see all. Ask `Sees` for what is seen now, `Shows` for what a player may
+  point at (also a building he remembers), `Hides` before drawing anything at a place,
+  and leave a building's or mine's look alone while `Freezes`. The black and dark land
+  is `M_FogOfWar` (`ue/make_fog.py`). `?Fog=none|known|hidden` in the address of the map;
+  without it a player gets `hidden` and computers alone `none`. The computer does not
+  use it. Check with `unreal/scripts/play_match.sh --fog <folder>`.
+
 Commands (`FWarCommand`): Subject is the building unless said otherwise.
 
 | Verb | Fields | Does |

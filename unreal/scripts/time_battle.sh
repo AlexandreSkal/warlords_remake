@@ -5,6 +5,7 @@
 # LOOK_CVARS="cvar 1,cvar 2" sets console variables first; LOOK_WIDTH the
 # ground seen across the screen in cm (6000); LOOK_PLACE "x y" the middle.
 # LOOK_MARCH "dx dy": the armies do not fight, both walk that far (part march).
+# LOOK_OPTIONS="?Fog=hidden": more of the address of the map, here with the fog of war.
 # Nothing else should use the machine, or the numbers are too high.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -15,7 +16,7 @@ for side in "${@:-50 100 200 400}"; do
   for n in $side; do
     rm -f "$csv"/*.csv
     LOOK_SIDE="$n" LOOK_CHECK=time_battle.py UE_LOG="$out/$n.log" LOOK_TIMEOUT="${LOOK_TIMEOUT:-900}" \
-      LOOK_MAP="/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none" \
+      LOOK_MAP="/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none${LOOK_OPTIONS:-}" \
       "$here/capture_look.sh" "$out" > /dev/null || { echo "$n a side: the run failed, see $out/$n.log"; continue; }
     mv "$csv"/*.csv "$out/$n.csv"
     python3 "$here/time_battle_table.py" "$out/$n.log" "$out/$n.csv" "$n"
