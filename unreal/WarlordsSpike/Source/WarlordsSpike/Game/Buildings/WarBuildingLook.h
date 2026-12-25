@@ -26,7 +26,9 @@ private:
 
 namespace WarBuildingLook
 {
-	/** /Game/Warlords/<Name>/BP_<Name>, as import_building.py makes it, or AWarPlainBuilding. */
+	/** /Game/Warlords/<Name>/BP_<Name>, as import_building.py and import_mine.py make it, or null. */
+	WARLORDSSPIKE_API UClass* ModelOf(const FString& Name);
+	/** The model named as the building in content/balance/, without spaces, or AWarPlainBuilding. */
 	WARLORDSSPIKE_API UClass* ClassOf(FName Type);
 	/** A plain shape on an actor: only the mouse finds it. Its origin is the middle of its foot. */
 	WARLORDSSPIKE_API UStaticMeshComponent* Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour);

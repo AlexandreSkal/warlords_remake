@@ -62,3 +62,8 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
   pieces up to 8 mm elsewhere in each run, so the return may differ that much from the approved stages.
 - The mine returns grey, without owner; the last second of the film shows it converted to blue.
 - `ore-mine-coming-back.glb`: one bone for each part, one clip of 1 s: time is progress.
+
+## In Unreal (T381)
+
+`unreal.json` tells what the export needs besides the art: simple shapes, lamp, seconds of the return. How to make it:
+"Mines" in `unreal/NOTES.md`.

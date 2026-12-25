@@ -140,7 +140,7 @@ class Graph:
         """Custom HLSL node. inputs: {name: (expression, output)}; outputs:
         {name: number of floats}, the first one is the node's own result."""
         types = {1: unreal.CustomMaterialOutputType.CMOT_FLOAT1, 2: unreal.CustomMaterialOutputType.CMOT_FLOAT2,
-                 3: unreal.CustomMaterialOutputType.CMOT_FLOAT3}
+                 3: unreal.CustomMaterialOutputType.CMOT_FLOAT3, 4: unreal.CustomMaterialOutputType.CMOT_FLOAT4}
         names = list(outputs)
         e = self.node(unreal.MaterialExpressionCustom, code=code, output_type=types[outputs[names[0]]],
                       inputs=[struct(unreal.CustomInput, input_name=n) for n in inputs],

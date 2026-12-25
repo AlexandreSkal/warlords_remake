@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Game/WarBody.h"
-#include "GameFramework/Actor.h"
+#include "RTSBuilding.h"
 #include "WarMine.generated.h"
 
 class UCapsuleComponent;
@@ -39,18 +39,22 @@ public:
 };
 
 /**
- * A plain mine: a round mound with a lump for each level, in the shape and
+ * A mine on the map. With a model (T381) it is that: BP_OreMine for the first
+ * level and BP_OreMine2 and 3 for the others, or the first one as wide as their
+ * plots. Razed, the model lies in ruins and comes back by itself at the end.
+ * Without one it is a plain round mound with a lump for each level, in the shape and
  * colour of the resource, and a flag and a foot in the colour of its side. It
  * blocks the way.
  */
 UCLASS()
-class WARLORDSSPIKE_API AWarMineSite : public AActor
+class WARLORDSSPIKE_API AWarMineSite : public ARTSBuilding
 {
 	GENERATED_BODY()
 
 public:
 	AWarMineSite();
 	void Dress(const UWarMine& From);
+	virtual void Tick(float DeltaTime) override;
 
 	UPROPERTY(VisibleAnywhere, Category = "Mine") TObjectPtr<UWarMine> Mine;
 	UPROPERTY(VisibleAnywhere, Category = "Mine") TObjectPtr<UStaticMeshComponent> Mound;
@@ -62,5 +66,12 @@ public:
 private:
 	/** No way over it: without this its flat top would be ground to walk on. */
 	UPROPERTY(VisibleAnywhere, Category = "Mine") TObjectPtr<UCapsuleComponent> NoWay;
+	/** Puts on the model of its kind and level; false when there is none. */
+	bool Model(const UWarMine& From);
+	/** The ruin, or how far it has come back. */
+	void Rise();
+
 	FString Shown;
+	/** Seconds until it stands, as the eye sees them: the rules count in steps. */
+	float Left = 0.f;
 };

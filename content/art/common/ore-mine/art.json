@@ -763,6 +763,63 @@
         }
       ],
       "title": "Return of the mine"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:09:26.621Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 1: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3952156,
+              "sha256": "acad2ecc6edc9318213e332e7e4c0315424e335d67d48a88d92bd0fd67a4794d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4179155,
+              "sha256": "46d88b9c8ae341ab66139d1ff1a0e1e65a5a6016269f56f385850143a2335091"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 29749754,
+              "sha256": "874ffe84afceb9121368ef0e30677191dbf02044083a805e6acbd5bb12edca45"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3570571,
+              "sha256": "32a011e927c852a0c0737d2214f00d6b58f5421d7d23bc2a10f9a5cdba4131bc"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner, ruin and return. The tubes in the side bay are very dark in the shadow"
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
