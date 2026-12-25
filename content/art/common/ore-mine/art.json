@@ -1187,6 +1187,56 @@
         }
       ],
       "title": "Nível 3: meio restaurada"
+    },
+    "model/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:32:38.696Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 436,502 triangles, source of the detail, not the game model. Not made in Tripo. The flames of the concept are left out: in the game they are an effect",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1723589,
+              "sha256": "827110eba7b4db5197cb17de7d599e8772efeefddcb258371896919aade37411"
+            },
+            {
+              "name": "level-3-high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4640962,
+              "sha256": "07492b8ae889d8943851bf744605d7fcdbf174932eeb3f953e0a7476d1829396"
+            },
+            {
+              "name": "ore-mine-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 45651428,
+              "sha256": "73555a03d44bf852b893065980340962932f7197dbacf63546e32197697e0a05"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/models/common/ore-mine/make_high.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "views/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: modelo detalhado"
     }
   },
   "steps": {
