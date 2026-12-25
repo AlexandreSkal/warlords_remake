@@ -401,6 +401,18 @@ def build():
             o.data.transform(Matrix.Translation(C.PLACE))
 
 
+def wider(meadow):
+    """More grass behind and beside, for the taller picture of level 5: the same meadow, turned and moved."""
+    tile = bpy.data.collections.new("meadow")
+    for o in meadow:
+        tile.objects.link(o)
+    for x, y, turn in ((-62, 0, 0), (62, 0, 0), (-62, 80, math.pi), (0, 80, math.pi), (62, 80, math.pi)):
+        e = bpy.data.objects.new("more", None)
+        e.instance_type, e.instance_collection = "COLLECTION", tile
+        e.location, e.rotation_euler.z = (x, y, -0.02), turn
+        bpy.context.collection.objects.link(e)
+
+
 if __name__ == "__main__":
     import time
     start = time.time()
@@ -422,13 +434,20 @@ if __name__ == "__main__":
     for view in VIEWS.split(","):  # light and cameras of citadel.py; level 5 needs a taller picture, at the same scale
         if view == "game":
             import field
-            field.battlefield((8.2, 11.5), (0.0, -7.6))
+            meadow = new(field.battlefield, (8.2, 11.5), (0.0, -7.6))
+            if LEVEL == 5:
+                wider(meadow)
             field.dwarves(MEDIA, C.SPOTS)
             s.render.film_transparent = False
             bg.inputs["Strength"].default_value, sun.energy, sun.angle = 0.80, 2.6, math.radians(9)
             so.rotation_euler = (math.radians(46), 0, math.radians(-42))
             cam.type, cam.angle, cam.sensor_fit = "PERSP", math.radians(54), "HORIZONTAL"
-            shot("game", 38, False, (0, 4.0 if LEVEL == 5 else 1.0, 0), 20.0 / math.tan(math.radians(27)), (2048, 1536 if LEVEL == 5 else 1152))
+            size = (2048, 1152)
+            if LEVEL == 5:  # the same camera and scale, with more picture above
+                size = (2048, 1400)
+                cam.shift_y = (1400 - 1152) / 2 / 2048
+            shot("game", 38, False, (0, 1.0, 0), 20.0 / math.tan(math.radians(27)), size)
+            cam.shift_y = 0
         else:
             bg.inputs["Strength"].default_value, sun.energy = 0.95, 2.3
             so.rotation_euler = (math.radians(48), 0, math.radians(-28) + (math.pi if view == "back" else 0))

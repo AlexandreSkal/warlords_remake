@@ -341,6 +341,95 @@
         }
       ],
       "title": "Nível 4: Cúpulas Abertas"
+    },
+    "concept/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:11:46.580Z",
+          "author": "claude",
+          "note": "Raised on level 4: an upper clay tower with groups of slits in place of the low dome, a great rusty dome and a thick iron pole with a ball, 14.6 m in all",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4404468,
+              "sha256": "56c46aa685d25e89b8624b215c3c218a63c2ef3e9419d8321a13e56d67c8032f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4559091,
+              "sha256": "fa11c0e225beecd8ca9ff6201a7e3abf01c444bb41447cf3acdbc87501ae1ee0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 5",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD4, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD4 in wbc2-details.md is there. The battle picture is taller than the others, at the same camera and scale, to hold the pole. The upper tower hides the back part of the blue roof ring, as in WBC2. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 5: Torre Alta"
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:11:46.919Z",
+          "author": "claude",
+          "note": "The five levels at one scale, large and as small as on a far camera, to compare",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2191394,
+              "sha256": "248a28765812afdfa36ce3ce7a77e0b19a39997ad6f4cbcd5bd8df3a4ba31ed3"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Told apart at once: banners; corner towers; large domes and iron crown; open domes and low dome; tall tower with its pole"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001",
+            "concept/level-4@v001",
+            "concept/level-5@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Níveis 1 a 5"
     }
   },
   "steps": {

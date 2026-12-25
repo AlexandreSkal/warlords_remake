@@ -4,4 +4,4 @@
 set -euo pipefail
 cd "$1"
 magick 1/high.png 2/high.png 3/high.png 4/high.png 5/high.png -background white -alpha remove -alpha off -gravity south -extent 1280x1480 +append -resize 50% \
-  \( +clone -resize 25% -gravity center -background white -extent 3200x260 \) -append "$2"
+  \( +clone -resize 25% -gravity center -background white -extent 3200x260 \) -append +repage "$2"
