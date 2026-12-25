@@ -191,6 +191,288 @@
         }
       ],
       "title": "Pirâmide e Cadinho"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:43:28.633Z",
+          "author": "claude",
+          "note": "Four sides without perspective of the Blender solid of VA02, one scale for all stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 815966,
+              "sha256": "3a9d142b346d059d11b35333a4306c74c69ec589cccf46b15176815d7e26164b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1093587,
+              "sha256": "ccd48d65df4c862f6e39e7c6898034eb28c886d971fe3bc424be91b24f99590a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 825095,
+              "sha256": "3bc509b0a9fe62f2543aa87868837b63038918b5085522a7679205e7c9526d4b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1084230,
+              "sha256": "9d8dd7a6207ae95a990d4694a835c2583f2db36f975aa100e96b1f8ccb9572b8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/character.py and stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "scale/blockout.py",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (99.9 %), one ground line"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished mine"
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:43:29.075Z",
+          "author": "claude",
+          "note": "The razed mine: the lower courses stand round a core of rubble, blocks and cap fallen, vat broken at the rim, hoist down, cart tipped over, tub broken with its metal run out; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1468981,
+              "sha256": "59f38e7acd5eadf29ece11f27a43018ec3d210b23d73b6047995f1cee7bd2417"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2838661,
+              "sha256": "c0da1e998fda21054bd1f200987c304f6f5ad9e2681bbf972bb153871e69faff"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/character.py and stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "scale/blockout.py",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, vat and wall material as the finished mine; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:43:29.260Z",
+          "author": "claude",
+          "note": "Six to eight of eleven courses, open above; next blocks, cap, roller and front of the hoist wait beside it, cart half full, the tub heats again; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1369944,
+              "sha256": "d7292ea131192bea2361140b96d2e30a738edc3f15f4deacb091ac640b17ae1f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2817434,
+              "sha256": "3f61301475f8b7e86768c1b1379f9b21b24c9296665f6b48da704464fa085b66"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/character.py and stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "scale/blockout.py",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, vat and wall material as the finished mine; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:43:29.441Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 623848,
+              "sha256": "c66f18b1470f4d32cd753cb777dfdedb548167b91ebe9d560fa9c58a562a78db"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 759246,
+              "sha256": "a4dd6075d10301e7f0b0f0afbec224377e40ef5a454d10cc51cfe1bc4e87cf3b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 616861,
+              "sha256": "481aadc59b6f44d2d151a9ccd0bc54f992604561e934ce3fb08586e00fd6c654"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 753470,
+              "sha256": "ee17579cd78dcd824b9e03fea404edf71d687ab6b75488bf04fff587704c15ce"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/character.py and stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "scale/blockout.py",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (99.9 %), one ground line"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:43:29.806Z",
+          "author": "claude",
+          "note": "Four sides of the half restored mine, same scale and ground line as the finished mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 685415,
+              "sha256": "f05366281c975c4c03e911a30114e58d93ae4e5aeb1bd2691b563b22954a8564"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 883115,
+              "sha256": "df90afc79b7d4bca544db76a0bea78d7f71515614cca16fa5c2a8a04262f8538"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 715926,
+              "sha256": "4d5ebab8d166968c8e65827563c2e023b5ff150f84ce80afe933aaa75b7db1d5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 864345,
+              "sha256": "6755c098e3763e08049dadafd6a2679eca05b38b44ca54070923e54bb8658089"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/character.py and stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "scale/blockout.py",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (99.9 %), one ground line"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
     }
   },
   "steps": {
