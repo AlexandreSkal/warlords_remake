@@ -10,18 +10,20 @@ const blueprint = '/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit';
 const light = {
   blueprint, name: 'BP_DwarfRunnerUnit', meshes: 1, materials: 1, bones: 30, topBone: 'root',
   triangles: 5000, vertices: 4000, farVertices: 300, versions: 3, movingClips: [], instanced: true, colorTexture: 2048, otherTexture: 1024,
-  walkSpeed: 400, gaits: [{ clip: 'Walk', speed: 120 }, { clip: 'Run', speed: 380 }],
+  walkSpeed: 421, gaits: [{ clip: 'Walk', speed: 120 }, { clip: 'Run', speed: 380 }],
 };
 const speeds = { 'dwarves/dwarf-runner': 8 };
-const check = (change, balance = speeds) => checkUnits(standard, { units: [{ ...light, ...change }] }, balance)[0];
+// Milliseconds a cell at Speed 0, 1, 2...: the table of WBC2 up to Speed 10.
+const steps = [1200, 900, 800, 700, 600, 550, 525, 500, 475, 450, 430];
+const check = (change, balance = speeds) => checkUnits(standard, { units: [{ ...light, ...change }] }, balance, steps)[0];
 const problems = (change, balance) => check(change, balance).problems;
 
 test('a unit inside the standard has no problems and points to its art', () => {
   const { movement, ...unit } = check({});
   assert.deepEqual(unit, { blueprint, name: 'BP_DwarfRunnerUnit', art: 'dwarves/dwarf-runner', problems: [] });
   assert.deepEqual(movement, {
-    speed: 8, needs: 400, moves: 400, clip: 'Run', rate: 1.05, fits: true,
-    gaits: [{ clip: 'Walk', speed: 120, from: 1.8, to: 3.6 }, { clip: 'Run', speed: 380, from: 5.7, to: 11.4 }],
+    speed: 8, needs: 421, moves: 421, clip: 'Run', rate: 1.11, fits: true,
+    gaits: [{ clip: 'Walk', speed: 120, from: 0, to: 0.3 }, { clip: 'Run', speed: 380, from: 3, to: 10 }],
   });
 });
 
@@ -46,18 +48,36 @@ test('each skipped step is named with what was found', () => {
 test('the clip nearest to the balance speed must fit it', () => {
   const run = speed => ({ gaits: [{ clip: 'Walk', speed: 77 }, { clip: 'Run', speed }] });
   assert.deepEqual(problems(run(237)), [{ step: 'animation',
-    text: 'The animation does not fit the balance speed: speed 8 is 400 cm/s, the nearest clip (Run) covers 237 and plays 1.69 times as fast. From 0.75 to 1.5 fits. Make a clip near 400 cm/s.' }]);
-  assert.match(problems(run(700))[0].text, /plays 0\.57 times as fast/);
-  assert.deepEqual(problems(run(400 / 1.5)), []);
-  assert.deepEqual(problems(run(400 / 0.75)), []);
-  const slow = check({ walkSpeed: 200, gaits: [{ clip: 'Walk', speed: 77 }, { clip: 'Jog', speed: 193 }] }, { 'dwarves/dwarf-runner': 4 });
+    text: 'The animation does not fit the balance speed: speed 8 is 421 cm/s, the nearest clip (Run) covers 237 and plays 1.78 times as fast. From 0.75 to 1.5 fits. Make a clip near 421 cm/s.' }]);
+  assert.match(problems(run(700))[0].text, /plays 0\.6 times as fast/);
+  assert.deepEqual(problems(run(281)), []);
+  assert.deepEqual(problems(run(561)), []);
+  const slow = check({ walkSpeed: 333, gaits: [{ clip: 'Walk', speed: 77 }, { clip: 'Jog', speed: 240 }] }, { 'dwarves/dwarf-runner': 4 });
   assert.equal(slow.movement.clip, 'Jog');
   assert.deepEqual(slow.problems, []);
 });
 
+test('a jog of 208 cm/s does not fit an infantry that the match walks at 333 cm/s', () => {
+  const jog = { walkSpeed: 333, gaits: [{ clip: 'Walk', speed: 80 }, { clip: 'Jog', speed: 208 }] };
+  const { movement, problems } = check(jog, { 'dwarves/dwarf-runner': 4 });
+  assert.deepEqual([movement.needs, movement.clip, movement.rate, movement.fits], [333, 'Jog', 1.6, false]);
+  assert.equal(problems[0].step, 'animation');
+});
+
+test('a clip too slow or too fast for every Speed says so', () => {
+  const { gaits } = check({ gaits: [{ clip: 'Walk', speed: 77 }, { clip: 'Run', speed: 380 }, { clip: 'Fly', speed: 900 }] }).movement;
+  assert.deepEqual(gaits.map(({ from, to }) => [from, to]), [[null, null], [3, 10], [null, null]]);
+});
+
+test('between two whole Speeds the time is in proportion, past the table its end counts', () => {
+  const needs = speed => check({}, { 'dwarves/dwarf-runner': speed }).movement.needs;
+  assert.equal(needs(4.5), 348);
+  assert.equal(needs(50), 465);
+});
+
 test('a new balance speed is reported until the unit follows it', () => {
   assert.deepEqual(problems({}, { 'dwarves/dwarf-runner': 9 }), [{ step: 'unreal',
-    text: 'It moves at 400 cm/s in Unreal, the balance speed 9 asks for 450: change its unit file and import it again.' }]);
+    text: 'It moves at 421 cm/s in Unreal, the balance speed 9 asks for 444: import it again.' }]);
 });
 
 test('one way to move is not enough', () => {
@@ -103,6 +123,8 @@ test('loads the files, and says when no audit was made', async t => {
   await writeFile(join(content, 'art/unreal-units.json'), JSON.stringify({ audited: '2026-12-23T00:00:00Z', units: [light] }));
   assert.match((await loadUnitStandard(content)).units[0].problems[0].text, /No balance speed/);
   await mkdir(join(content, 'balance/units'), { recursive: true });
+  await mkdir(join(content, 'mechanics'));
+  await writeFile(join(content, 'mechanics/move-speed.json'), JSON.stringify({ tables: [{ id: 'step', rows: steps.map((ms, speed) => [speed, ms]) }] }));
   await writeFile(join(content, 'balance/units/dwarf-runner.json'), JSON.stringify({ id: 'dwarf-runner', stats: { speed: 8 } }));
   const after = await loadUnitStandard(content);
   assert.equal(after.audited, '2026-12-23T00:00:00Z');

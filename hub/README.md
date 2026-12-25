@@ -277,8 +277,8 @@ Comments point at `effects.<id>` or `questions.<id>` of that file.
 `/production/unit-standard`, **Art flow** in the menu (T153, T155), shows the
 ten art steps every unit follows and what each unit in Unreal misses (`content/art/unit-standard.json` against
 `unreal-units.json`); Home and the art pages repeat the warning.
-"Check animations" on it compares the clips that move each unit with its present
-balance speed (T189; `movement` in the standard).
+"Check animations" on it compares the clips that move each unit with the speed the match
+gives its present balance speed: `content/mechanics/move-speed.json` (T189, T324; `movement` in the standard).
 
 Art marked as a building (`art-cli.js set <race> <id> --kind building`, T173) follows
 the eight steps of `content/art/building-standard.json` and has no Rig section. A slot can

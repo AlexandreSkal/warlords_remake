@@ -2,15 +2,13 @@
   "name": "RuneLord",
   "folder": "/Game/Warlords/RuneLord",
   "blend": "dwarves/runelord",
-  "clips": ["Walk", "Jog", "Idle", "Attack", "IdleRune", "Death"],
+  "clips": ["Walk", "Jog", "Sprint", "Idle", "Attack", "IdleRune", "Death"],
   "idle": "Idle",
-  "move": "Walk",
-  "move_fast": "Jog",
+  "move": "Jog",
+  "move_fast": "Sprint",
   "attack": "Attack",
   "idle_extra": "IdleRune",
   "death": "Death",
-  "speed": 150,
-  "speedNote": "Balance speed 3, 50 cm/s a point. Jog covers 152 cm/s and Walk 83, for when he is slowed.",
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
 }

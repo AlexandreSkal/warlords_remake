@@ -146,7 +146,7 @@
     "/Game/Warlords/Archer/BP_ArcherUnit": "rangers/archer"
   },
   "movement": {
-    "cmPerSpeed": 50,
+    "cellCm": 200,
     "gaits": 2,
     "slowest": 0.75,
     "fastest": 1.5,

@@ -25,11 +25,11 @@
     "farVertices": 600
   },
   "movement": {
-    "cmPerSpeed": 50,
+    "cellCm": 200,
     "gaits": 2,
     "slowest": 0.75,
     "fastest": 1.5,
-    "note": "Owner, 2026-12-23: every unit has two ways to move, and one fits its balance speed; more later. One point of balance speed is 50 cm/s in Unreal. A clip fits when it plays at 0.75 to 1.5 times its own speed."
+    "note": "Owner, 2026-12-23: every unit has two ways to move, and one fits its balance speed; more later. The speed is the one of the match: the WBC2 table in content/mechanics/move-speed.json with cells of 2 m (T248). A clip fits when it plays at 0.75 to 1.5 times its own speed."
   },
   "limitsNote": "Textures: approved by the owner (2026-12-23), in pixels per side; other means normal and ORM. Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
   "heroes": "Common units use only the light model, also up close. Heroes may keep loose gear and more detail, with the high detail model as their nearest version (owner, 2026-12-23). Their limits are set with the first hero.",

@@ -46,6 +46,20 @@
   ],
   "strideMetres": 1.25
  },
+ "Sprint": {
+  "frames": [
+   1,
+   21
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "own",
+  "wbc2Frames": [],
+  "motion": [
+   "Universal Animation Library, Quaternius, CC0 1.0, https://quaternius.com/packs/universalanimationlibrary.html, Jog_Fwd_Loop"
+  ],
+  "strideMetres": 3.036
+ },
  "Idle": {
   "frames": [
    1,

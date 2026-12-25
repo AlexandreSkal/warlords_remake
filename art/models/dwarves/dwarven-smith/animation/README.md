@@ -14,7 +14,8 @@ python3 film.py <out dir> <renders>
 | Clip | WBC2 sheet | Hub slot | What it does |
 | --- | --- | --- | --- |
 | Walk | `w`, captured | walk | Loop of 24 frames, about 0.77 m. Both arms swing with the hammers. |
-| Jog | captured | jog | Loop of 15 frames, 1.25 m: 200 cm/s, his balance speed. |
+| Jog | captured | jog | Loop of 15 frames, 1.25 m: 200 cm/s. |
+| Sprint | captured | sprint | Loop of 20 frames, 3.03 m: 364 cm/s, hammers as in the jog: the run of the match (T324). |
 | Idle | first frame | idle | A hammer hangs in each hand; the breathing is ours. |
 | Attack | `f` | attack | Right hammer over the head, steps in with the left foot, blow down in front. 36 frames, `hit`: frame 16. |
 | IdleInspect | `a` | idle-inspect | Lifts the right hammer to his face and looks it over; played now and then. |
@@ -37,3 +38,6 @@ python3 film.py <out dir> <renders>
   clip either: the Infantry and the Runner have one for the Unreal test keys.
 - The duration of a WBC2 frame was not found, so the timing is ours.
 - Each clip is a table of key poses in `make_clips.py`; change it there, not in the blend.
+- Sprint is the captured run of the Dwarf Runner with a stride for his own speed in the
+  match (`content/mechanics/move-speed.json`, T324); only the arms are his own.
+  WBC2 has no sheet for it.

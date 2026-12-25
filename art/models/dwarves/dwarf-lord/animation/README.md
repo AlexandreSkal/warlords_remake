@@ -14,7 +14,8 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
 | Clip | WBC2 sheet | Hub slot | What it does |
 | --- | --- | --- | --- |
 | Walk | `w` | walk | Loop of 24 frames, 0.75 m (75 cm/s). The shoulders turn far with every step and take the poleaxe along. |
-| Jog | `w` | jog | Loop of 15 frames, 1.26 m (201 cm/s, his balance speed is 200). WBC2 has only the walk. |
+| Jog | `w` | jog | Loop of 15 frames, 1.26 m (201 cm/s). WBC2 has only the walk. |
+| Sprint | own | sprint | Loop of 20 frames, 3.23 m: 387 cm/s: the run of the match, for the Lord (333 cm/s) and for the Hero, who wears his model (up to about 580). |
 | Idle | `f`, frame 1 | idle | Poleaxe across the belly in both hands; the breathing is ours. |
 | Attack | `f` | attack | Back past the left shoulder, over the head, hangs behind him, then down in front with a bent back. 45 frames, `hit`: frame 24 (WBC2: 13 of 16). |
 | IdleLean | `a` | idle-lean | Lets the poleaxe slide through his hand until it stands on the ground, leans on it and looks around; played now and then. |
@@ -33,3 +34,6 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
 - Sheet `c` (32 frames, he lifts the poleaxe to his right shoulder) is not made: when
   the game plays it was not found. The duration of a WBC2 frame was not found
   either, so the timing is ours.
+- Sprint is the captured run of the Dwarf Runner with a stride for his own speed in the
+  match (`content/mechanics/move-speed.json`, T324); the back is held calmer, or the poleaxe would swing round behind him.
+  WBC2 has no sheet for it.

@@ -8,28 +8,56 @@ const count = value => value.toLocaleString('en-US');
 
 const round = (value, digits) => Number(value.toFixed(digits));
 
-// Which clip a unit moves with at its balance speed, and the speeds each clip
-// fits (T189). Null when the audit has no numbers. The game picks the clip the
-// same way: the one whose own speed is nearest.
-function movementOf({ cmPerSpeed, slowest, fastest }, { walkSpeed, gaits }, speed) {
+// The speed of a unit in the match, from content/mechanics/move-speed.json (T324):
+// `steps` holds the milliseconds a cell takes at Speed 0, 1, 2... As WarPace in Unreal.
+function paceOf(steps, cellCm, speed) {
+  const held = Math.min(Math.max(speed, 0), steps.length - 1);
+  const under = Math.floor(held);
+  const next = steps[Math.min(under + 1, steps.length - 1)];
+  return cellCm * 1000 / (steps[under] + (next - steps[under]) * (held - under));
+}
+
+// The Speed that walks at `pace` cm/s, held inside the table.
+function speedOf(steps, cellCm, pace) {
+  const time = cellCm * 1000 / pace;
+  const over = steps.findIndex(ms => ms <= time);
+  if (over === 0) return 0;
+  if (over < 0) return steps.length - 1;
+  return over - (time - steps[over]) / (steps[over - 1] - steps[over]);
+}
+
+// Which clip a unit moves with at its balance speed, and the Speeds each clip
+// fits (T189); null for a clip that fits none. Null when the audit has no numbers.
+// The game picks the clip the same way: the one whose own speed is nearest.
+function movementOf({ cellCm, slowest, fastest }, { walkSpeed, gaits }, speed, steps) {
   if (!(walkSpeed > 0) || !gaits?.length || !gaits.every(gait => gait.speed > 0)) return null;
-  const needs = speed * cmPerSpeed;
-  const away = gait => Math.abs(Math.log(needs / gait.speed));
+  const pace = paceOf(steps, cellCm, speed);
+  const away = gait => Math.abs(Math.log(pace / gait.speed));
   const nearest = gaits.reduce((best, gait) => (away(gait) < away(best) ? gait : best));
-  const rate = needs / nearest.speed;
+  const rate = pace / nearest.speed;
+  const [least, most] = [0, steps.length - 1].map(end => paceOf(steps, cellCm, end));
+  const span = gait => {
+    if (gait.speed * fastest < least || gait.speed * slowest > most) return { from: null, to: null };
+    const [from, to] = [slowest, fastest].map(times => round(speedOf(steps, cellCm, gait.speed * times), 1));
+    return { from, to };
+  };
   return {
-    speed, needs, moves: walkSpeed, clip: nearest.clip, rate: round(rate, 2),
+    speed, needs: Math.round(pace), moves: walkSpeed, clip: nearest.clip, rate: round(rate, 2),
     fits: rate >= slowest - 1e-9 && rate <= fastest + 1e-9,
-    gaits: gaits.map(gait => ({ ...gait, from: round(gait.speed * slowest / cmPerSpeed, 1), to: round(gait.speed * fastest / cmPerSpeed, 1) })),
+    gaits: gaits.map(gait => ({ ...gait, ...span(gait) })),
   };
 }
 
-function checkMovement(rule, unit, speed, report) {
+function checkMovement(rule, unit, speed, steps, report) {
   if (!(speed > 0)) {
     report('animation', 'No balance speed for this unit, so its animation cannot be checked.');
     return null;
   }
-  const movement = movementOf(rule, unit, speed);
+  if (!steps?.length) {
+    report('animation', 'No walking speeds in mechanics/move-speed.json, so its animation cannot be checked.');
+    return null;
+  }
+  const movement = movementOf(rule, unit, speed, steps);
   if (!movement) {
     report('audit', 'The audit does not say how fast the unit and its clips move.');
     return null;
@@ -40,12 +68,12 @@ function checkMovement(rule, unit, speed, report) {
     report('animation', `The animation does not fit the balance speed: speed ${speed} is ${needs} cm/s, the nearest clip (${clip}) covers ${gaits.find(gait => gait.clip === clip).speed}`
       + ` and plays ${rate} times as fast. From ${rule.slowest} to ${rule.fastest} fits. Make a clip near ${needs} cm/s.`);
   }
-  if (Math.abs(moves - needs) > 1) report('unreal', `It moves at ${moves} cm/s in Unreal, the balance speed ${speed} asks for ${needs}: change its unit file and import it again.`);
+  if (Math.abs(moves - needs) > 1) report('unreal', `It moves at ${moves} cm/s in Unreal, the balance speed ${speed} asks for ${needs}: import it again.`);
   return movement;
 }
 
-// `speeds`: balance speed by art ("race/unit").
-export function checkUnits({ limits, art, movement: rule }, { units }, speeds = {}) {
+// `speeds`: balance speed by art ("race/unit"); `steps`: see paceOf.
+export function checkUnits({ limits, art, movement: rule }, { units }, speeds = {}, steps = null) {
   return units.map(unit => {
     const problems = [];
     const report = (step, text) => problems.push({ step, text });
@@ -73,7 +101,7 @@ export function checkUnits({ limits, art, movement: rule }, { units }, speeds = 
     if (unit.instanced === false) report('unreal', 'Not drawn together with its army on the GPU: run gpu_units.py.');
     else if (unit.instanced !== true) report('audit', 'The audit does not say if the unit is drawn on the GPU.');
     const mine = art[unit.blueprint] ?? null;
-    const movement = rule && mine ? checkMovement(rule, unit, speeds[mine], report) : null;
+    const movement = rule && mine ? checkMovement(rule, unit, speeds[mine], steps, report) : null;
     return { blueprint: unit.blueprint, name: unit.name, art: mine, movement, problems };
   });
 }
@@ -92,6 +120,11 @@ async function balanceSpeeds(content, art) {
     [key, (await readJson(join(content, 'balance/units', key.split('/')[1] + '.json')))?.stats?.speed])));
 }
 
+async function walkingSteps(content) {
+  const mechanic = await readJson(join(content, 'mechanics/move-speed.json'));
+  return mechanic?.tables.find(table => table.id === 'step')?.rows.map(row => row[1]) ?? null;
+}
+
 // Null when the content has no standard.
 export async function loadUnitStandard(content) {
   const standard = await readJson(join(content, 'art/unit-standard.json'));
@@ -99,7 +132,7 @@ export async function loadUnitStandard(content) {
   const audit = await readJson(join(content, 'art/unreal-units.json'));
   const { summary, steps, limits, limitsNote, heroes, movement } = standard;
   return { summary, steps, limits, limitsNote, heroes, movement, audited: audit?.audited ?? null,
-    units: audit ? checkUnits(standard, audit, await balanceSpeeds(content, standard.art)) : [] };
+    units: audit ? checkUnits(standard, audit, ...await Promise.all([balanceSpeeds(content, standard.art), walkingSteps(content)])) : [] };
 }
 
 // The steps and limits of buildings (T173), or null. They are not audited in Unreal yet.
