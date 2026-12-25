@@ -276,6 +276,131 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:39:49.763Z",
+          "author": "claude",
+          "note": "The Eagle carries no gear: the body is the approved bird. Its T-pose is the glide, wings spread to both sides, legs hanging apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 529209,
+              "sha256": "5c9fa0b33de9b929c3cc6493d736bf26d075508539f21d09260b6da36b5a43a6"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen (T321), placed with Pillow",
+            "prompt": "art/concepts/dwarves/aaeg/character-front-prompt.txt, views/finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same picture as VA02, only placed in the frame"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:39:50.101Z",
+          "author": "claude",
+          "note": "One scale and one shape for all sides, plus top and bottom, because the wings are thin from the front. Front and top are VA02; the others are rendered from a Blender solid that wears the feathers of VA02. left-large and right-large: the same sides enlarged",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 529209,
+              "sha256": "5c9fa0b33de9b929c3cc6493d736bf26d075508539f21d09260b6da36b5a43a6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1937152,
+              "sha256": "64d0cb82d83cf7b4e1c95ed264e08074c0861544f756ba840ef2c87947e4c90b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2450724,
+              "sha256": "270a1e3c5e6f987c3d7ad0eb55525fd4d61c8f53f397992d90acc5c8bb3e2870"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1928284,
+              "sha256": "b5afefd347856d38a59fa5a5294eea31a59d8874aef2eb6c0834f7b849625e5b"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 916065,
+              "sha256": "9392a13f2d95c10314bf8398f6bdf0319e0d5c3811223ac8a6da9f7e9afe79f8"
+            },
+            {
+              "name": "bottom.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3024966,
+              "sha256": "e8dbd6bc0a2a9ffd8b0ce73b697f9bbc0119e9606c9be39e7bd681078685663d"
+            },
+            {
+              "name": "left-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3020787,
+              "sha256": "fee98235b5e7ddbdc0de0454d564685ca59a31016ca22e422f4677f8787eefcf"
+            },
+            {
+              "name": "right-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3074911,
+              "sha256": "35869767cfbbb360cccab198475920907329273d787d51a7ff03759410dd7152"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 and Pillow",
+            "prompt": "art/concepts/dwarves/aaeg/views/solid.py, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Outline, sizes and colours match on every side; head in profile, eye, beak, yellow legs and belly are simpler than in VA02, because the image generator was at its limit"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
