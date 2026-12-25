@@ -1,13 +1,14 @@
 """Light Crystal Mine and its two stages, baked from the solid of its approved views (T357).
 
-    blender -b <work>/mine.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep] [pixels]
+    blender -b <work>/mine.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep|pieces] [pixels]
 
 <work> holds mine.blend, stage-1.blend and stage-2.blend of art/concepts/common/crystal-mine
 (draw_character.sh, render_stages.sh). Every piece gets a light twin once; the stages take the same twins
 to where stages.py put the pieces, so foot, rubble and whatever stands line up. The standing stone is
 always the three pieces it breaks into. Writes crystal-mine-{light,stage-1,stage-2}.glb: metres, front -Y,
 ground 0, materials `mine` and `team` (sign on the stone and rim of the cart). `shape` stops before the
-bake and prints the triangles, `keep` uses the pictures of the last run.
+bake and prints the triangles, `keep` uses the pictures of the last run, `pieces` only writes pieces.npz:
+every piece and its place in each stage, for coming_back.py (T374).
 """
 import json
 import math
@@ -29,7 +30,7 @@ from light_solid import ball, outward
 
 args = sys.argv[sys.argv.index("--") + 1:]
 WORK, OUT = Path(args[0]), Path(args[1])
-SHAPE, KEEP = "shape" in args, "keep" in args
+SHAPE, KEEP, PIECES = "shape" in args, "keep" in args, "pieces" in args
 SIZE = next((int(a) for a in args[2:] if a.isdigit()), 4096)
 OUT.mkdir(parents=True, exist_ok=True)
 LIMIT = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]["triangles"]
@@ -360,8 +361,44 @@ for s in (3, 1, 2):
         by[g] = by.get(g, 0) + ls.tris(p, k)
     print("TRIANGLES", NAMES[s], sum(by.values()), "of", LIMIT, dict(sorted(by.items(), key=lambda q: -q[1])), flush=True)
 print(f"SHAPES {time.process_time():.0f} s", flush=True)
+
+
+def write_pieces(path, places):
+    """Every piece with all its faces: a moving piece shows sides that no stage does. Such a side borrows the
+    place on the picture of the most alike side of its piece, and is flat."""
+    rows = {k: [] for k in ("name", "team", "verts", "faces", "matrix", "co", "sizes", "corner", "uv", "normal")}
+    at = {s: {id(p): m for p, m in where[s]} for s in (1, 2, 3)}
+    for p in pieces:
+        own = places.get((p.like or p).key)
+        if not own:  # a stone inside the heap that no stage shows
+            continue
+        key = p.key if isinstance(p.key, tuple) else (p.key,)
+        rows["name"].append(("stone low", "stone middle", "stone middle", "stone tip")[key[1]] if key[0] == "break" else key[0] if key[-1] in ("hub", True, False) else " ".join(map(str, key)))
+        rows["team"].append(p.team)
+        rows["verts"].append(len(p.verts))
+        rows["faces"].append(len(p.faces))
+        rows["matrix"].append([np.array(at[s][id(p)]) if id(p) in at[s] else np.full((4, 4), np.nan) for s in (1, 2, 3)])
+        rows["co"] += [tuple(v) for v in p.verts]
+        out = [sum(((p.verts[a] - p.verts[f[0]]).cross(p.verts[b] - p.verts[f[0]]) for a, b in zip(f[1:], f[2:])), Vector()) for f in p.faces]
+        for i, f in enumerate(p.faces):
+            if i in own:
+                uv, no = own[i]
+            else:
+                twin = min(own, key=lambda k: (abs(len(p.faces[k]) - len(f)), abs(out[k].length - out[i].length)))
+                uv, no = [own[twin][0][min(j, len(p.faces[twin]) - 1)] for j in range(len(f))], [None] * len(f)
+            rows["sizes"].append(len(f))
+            rows["corner"] += f
+            rows["uv"] += uv
+            rows["normal"] += [tuple(out[i].normalized()) if q is None or p.like else tuple(q) for q in no]
+    np.savez_compressed(path, **{k: np.array(v) for k, v in rows.items()})
+    print("PIECES", len(rows["name"]), "faces", len(rows["sizes"]), path, flush=True)
+
+
 if not SHAPE:
-    places = ls.bake([p for p in pieces if p.like is None and ever[p.key]], ever, OUT, SIZE, not KEEP)
+    places = ls.bake([p for p in pieces if p.like is None and ever[p.key]], ever, OUT, SIZE, not KEEP and not PIECES)
+    if PIECES:
+        write_pieces(OUT / "pieces.npz", places)
+        sys.exit()
     both = [ls.material("mine", OUT), ls.material("team", OUT)]
     report = {}
     for s in (3, 1, 2):

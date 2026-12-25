@@ -724,8 +724,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -777,8 +777,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -830,8 +830,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -883,8 +883,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -936,8 +936,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1022,6 +1022,11 @@
     },
     "blender": {
       "done": "2026-12-25T12:23:58.449Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-25T15:16:07.119Z",
       "by": "owner",
       "concept": "v001"
     }

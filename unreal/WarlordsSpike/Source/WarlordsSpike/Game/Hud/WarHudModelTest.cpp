@@ -3,6 +3,9 @@
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/WarUnit.h"
+#include "Game/Economy/WarMine.h"
+#include "Game/Vision/WarSight.h"
+#include "Game/WarSide.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -250,6 +253,22 @@ bool FWarHudMapTest::RunTest(const FString&)
 	TestTrue(TEXT("-Y is right"), View.ToMap(FVector(0.f, -10000.f, 0.f)).Equals(FVector2D(1.0, 0.5)));
 	const FVector There(-1234.f, 5678.f, 0.f);
 	TestTrue(TEXT("and back"), View.ToWorld(View.ToMap(There)).Equals(There, 0.01));
+
+	// A dot for every body the side sees: buildings and mines first, so that units lie over them.
+	FWarTestWorld Test;
+	const UWarSight& Sight = *Test.World->GetSubsystem<UWarSight>();
+	const UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 1000.f, 0.f);
+	Test.Unit(TEXT("dwarf-infantry"), 1, 1200.f, 300.f);
+	const UWarMine* Mine = Test.World->GetSubsystem<UWarEconomy>()->SpawnMine(EWarResource::Gold, 1, FVector(1500.f, 0.f, 0.f));
+	Test.Run(0.5f);
+	const TArray<FWarMapDot> Dots = WarHud::MapDots(*Test.Match, Sight, 1, View);
+	if (TestEqual(TEXT("a dot for each of the three"), Dots.Num(), 3))
+	{
+		TestTrue(TEXT("the mine first, wide"), !Dots[0].bUnit && Dots[0].Wide == 7.f && Dots[0].At.Equals(View.ToMap(Mine->Place()), 0.001));
+		TestTrue(TEXT("then the units"), Dots[1].bUnit && Dots[2].bUnit);
+		TestTrue(TEXT("the hero where he stands, larger than the others"), Dots[1].At.Equals(View.ToMap(Hero->Place()), 0.001) && Dots[1].Wide == 6.f && Dots[2].Wide == 4.f);
+		TestTrue(TEXT("in the colour of their side"), Dots[1].Colour.Equals(Test.Match->Side(1)->Colour * 1.6f));
+	}
 	return true;
 }
 
