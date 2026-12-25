@@ -145,8 +145,8 @@
       "title": "Moderna: Ardósia Partida"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -199,6 +199,11 @@
       "done": "2026-12-25T04:38:27.524Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T12:03:28.607Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
