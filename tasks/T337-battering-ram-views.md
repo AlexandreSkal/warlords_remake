@@ -1,7 +1,7 @@
 ---
 id: T337
 title: Battering Ram parts and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T337-battering-ram-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the parts of the Battering Ram and their views in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ Owner request from the Hub Flow (2026-12-25): from `concept/character` v001
 - [x] `concept/body` (the chassis) and the pieces `head`, `log`, `sling`, `wheel`, 2048 px.
 - [x] Four sides of each in `views/`; `check_views.py` finds that they match.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepts them; `gear` and `views` marked (2026-12-25).
 
 ## Implementer report
 
