@@ -1,0 +1,10 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "armory",
+  "name": "Armory",
+  "kind": "building",
+  "unitId": "baar",
+  "slots": {}
+}
