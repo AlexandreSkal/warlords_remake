@@ -855,6 +855,345 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:20:31.776Z",
+          "author": "claude",
+          "note": "Heavy walk after WBC2, 118 cm/s, for when he is slowed; the ball swings beside the leg (T312)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 562144,
+              "sha256": "3296a113a5c7d2d2a6291e5f158c212e946b80cf837a0d0f3752ff030307d66e"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 546271,
+              "sha256": "e066fda71fe24cbf1f65b7f77a6360bbe8d01ff861e763f7785a6970be669b81"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 910800,
+              "sha256": "60caa05c02d9f723fc6c06c4e167037721acd74afa86797eef8b8510b73db752"
+            },
+            {
+              "name": "A_Minotaur_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 267868,
+              "sha256": "70120b0030eb324be6bd0930fd3c7a14b1504cd23b8de535a17dfeb2cbe85612"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:20:31.951Z",
+          "author": "claude",
+          "note": "Run at his balance speed, 449 cm/s, with the captured motion of the Dwarf Runner (T312)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 557555,
+              "sha256": "b462cbefeb78f15a4529facee987de7b44b62657bc23cb1ffd34600d3b5cc896"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 606890,
+              "sha256": "72a508e077e75aba5868039b9534f2a1f3acf27b40fddf86ea756c9d445c24bd"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 908044,
+              "sha256": "4ce99e5483fdfa0361484c4cc3449040624017c2d25301db1044e678d23f30b6"
+            },
+            {
+              "name": "A_Minotaur_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 252252,
+              "sha256": "3e6843eea275f2b3402ce0a4a4729a4b710dafcd34ca9f11c336778350890ea0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:20:32.128Z",
+          "author": "claude",
+          "note": "Standing and breathing, the flail hangs from the right hand; 64-frame loop (T312)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 482829,
+              "sha256": "90fc90b92effbaec82e5b3ede40297eafb12df93c016f019a783b332779dffb7"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 235851,
+              "sha256": "20d70b848441a7ae3dd4a5ce4a42f470e9416ebb2e5105184403dbdd23a72ad8"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 924628,
+              "sha256": "485eb7443727a79f99f111ec1899a61c3c49a26afc7e5aabd95a9ed633b47d1d"
+            },
+            {
+              "name": "A_Minotaur_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 350188,
+              "sha256": "bbd163cd15d5981353aa1602741ebaf126725d2ef8c71676e365bf7a1f2a5d1d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:20:32.299Z",
+          "author": "claude",
+          "note": "Throws the flail back, over the right shoulder and down in front with a long step; hit on frame 20 of 44, as in WBC2 (T312)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 437675,
+              "sha256": "4fa7c2d815cec8d210e184f5ce534462b270682f3a54b98e93d05e8d7ee71851"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 528772,
+              "sha256": "24725d5c9bf0786896e6eb6c33bcd805987960cfa494e054663aa5a74acc2730"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1076216,
+              "sha256": "c6c72cc0cbb12763533e69a91cbb1aa4198b06509a3fc7b60bb0802c270e6a2e"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 917220,
+              "sha256": "39c14b983415c2a7ef332a1abda62959f3a9900377f449c67fa64cbbbce15091"
+            },
+            {
+              "name": "A_Minotaur_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 302364,
+              "sha256": "8802f21e62a72fe264626495987dce86315379a9b6b549714bd3b804ab53cb5d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-swing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:20:32.515Z",
+          "author": "claude",
+          "note": "Now and then he swings the flail twice round at his side, as in WBC2 (T312)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleSwing-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 404965,
+              "sha256": "50cbf32aa8b76c90cb4cca0dab0dfa5e722637ce0cdc65827b1b654ca31bc097"
+            },
+            {
+              "name": "IdleSwing.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 442434,
+              "sha256": "cb817d90926b1cd4b1f63b854f6ad8ebaa4f963a1abb3a5c2081fe4dff4298fa"
+            },
+            {
+              "name": "IdleSwing-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 863560,
+              "sha256": "d991f454c747ad99c92f482ded2753575fa6e763bea242a786e2a839c0cefac2"
+            },
+            {
+              "name": "IdleSwing.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 927788,
+              "sha256": "daad61cb3b2676968c4c8c3eaf7e1d2708c9021cd7e229068863309dc1f04c15"
+            },
+            {
+              "name": "A_Minotaur_IdleSwing.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 354764,
+              "sha256": "73a2c80c0bf7eba8b09b873e37dd09444dfe4189cc6fdda0a50cff5979a84359"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:20:32.728Z",
+          "author": "claude",
+          "note": "The knees give way, the flail slips from his hand, he falls on hands and knees and then on his face, as in WBC2 (T312)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 385101,
+              "sha256": "e631a8c88c4ae280b8d97f31f316592ee481409e7e1830b9e904d1d3f596b20e"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 689491,
+              "sha256": "c6ffb7c4efc10b8b11989c1279bacd6734878c1c7293788acb604f861b81ce7d"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1102857,
+              "sha256": "f0d1a7addde11d9f93719f0fd4afffd3e5c988af6d57781e26312121a6860259"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 927744,
+              "sha256": "7e27c09e19c28008ab9dc23cbaa45c0830993e4ce3a5a5bce8748d25cd2a9685"
+            },
+            {
+              "name": "A_Minotaur_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 335036,
+              "sha256": "ff2ae020b080b8124fda87c83b00aef0e479bc45ba143660129a2918ee9e57e3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
