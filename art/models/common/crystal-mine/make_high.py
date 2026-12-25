@@ -1,6 +1,6 @@
 """High detail Crystal Mine: the solid of its approved views, its colours baked on the points (T357).
 
-    blender -b <work>/mine.blend --python-exit-code 1 -P make_high.py -- <out.glb>
+    blender -b <work>/mine.blend --python-exit-code 1 -P make_high.py -- <out.glb>        (level 3, T406: <work>/level.blend)
 
 Metres, front -Y, ground 0. Only the source of the detail and the model to compare with: the light one is
 baked straight from the solid (make_mine.py). Points lie 1 to 2 cm apart, close enough to hold the colours.
@@ -20,11 +20,12 @@ import light_set as ls
 OUT = sys.argv[-1]
 D, s = bpy.data.objects, bpy.context.scene
 bpy.context.view_layer.update()
+WIDE = 1.6 if "cart.001" in D else 1  # points of wood, paint and iron further apart in the larger levels, for a file of the same size
 KIND = {"stone": "rock", "rock": "rock", "plank": "wood", "barrel": "wood", "handle": "wood", "iron": "iron", "paint": "paint", "crystal": "crystal"}
 LOOK = {"rock": (.9, 0), "wood": (.78, 0), "iron": (.55, .7), "paint": (.7, 0), "crystal": (.10, 0)}
 groups = {}
 for o in [o for o in s.objects if o.type == "MESH"]:
-    groups.setdefault(KIND[o.data.materials[0].name], []).append(o)
+    groups.setdefault(KIND[o.data.materials[0].name.split("-")[0]], []).append(o)
 s.render.engine, s.cycles.device, s.cycles.samples = "CYCLES", "CPU", 1
 s.render.threads_mode, s.render.threads = "FIXED", 12
 s.render.bake.target = "VERTEX_COLORS"
@@ -42,7 +43,7 @@ for kind, some in groups.items():
         b.from_mesh(dense.data)
         bmesh.ops.triangulate(b, faces=b.faces)
         for _ in range(8):
-            long = [e for e in b.edges if e.calc_length() > {"wood": .05, "crystal": .15}.get(kind, .07)]
+            long = [e for e in b.edges if e.calc_length() > {"wood": .05 * WIDE, "crystal": .15}.get(kind, .07 * WIDE)]
             if not long:
                 break
             bmesh.ops.subdivide_edges(b, edges=long, cuts=1, use_grid_fill=True)

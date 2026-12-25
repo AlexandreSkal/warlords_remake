@@ -1,7 +1,7 @@
 ---
 id: T400
 title: Sides and stages of the Crystal Mine, level 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T400-crystal-mine-level-3-sides
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides, the ruin and the half restored stage of level 3 in the Hub and approve them or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ of the finished level at the scale of `views/body`, then its ruin and its half r
       move, every stage fits the 6 cells (12 m).
 - [x] No builders, scaffolding, crane, emblem or people of the mine; the owner's colour is grey in the stages.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves them.
+- [x] The owner approves them.
 
 ## Implementer report
 
