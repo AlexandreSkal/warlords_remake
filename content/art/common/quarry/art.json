@@ -146,8 +146,8 @@
       "title": "Moderna: Degraus e Cunhas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -201,6 +201,11 @@
       "done": "2026-12-25T04:40:24.180Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T13:19:26.927Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
