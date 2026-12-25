@@ -417,6 +417,20 @@ bool FWarMineModelTest::RunTest(const FString&)
 	Mine->Show();
 	TestTrue(TEXT("a dry one is cold"), Data(Fire) == 0.f);
 
+	UWarMine* Stone = Test.Mine(EWarResource::Stone, 1, War::Neutral, -4000.f);
+	const AWarMineSite* Quarry = CastChecked<AWarMineSite>(Stone->GetOwner());
+	if (TestNotNull(TEXT("the Quarry has its own model"), Quarry->Finished.Get()))
+	{
+		TestTrue(TEXT("not that of the Ore Mine"), Quarry->Finished != Site->Finished && !Quarry->Mound->IsVisible());
+		TestTrue(TEXT("nothing in it glows"), Quarry->Lights.IsEmpty());
+		Stone->SetSide(1);
+		TestTrue(TEXT("it shows who holds it"), Quarry->GetBanners().Equals(Test.Match->Side(1)->Colour));
+		Stone->Hurt(1000.f, nullptr);
+		TestTrue(TEXT("razed it is its ruin"), Quarry->FindComponentByClass<UStaticMeshComponent>()->GetStaticMesh() == Quarry->Site && FMath::IsNearlyEqual(Quarry->Progress, Quarry->Ruin));
+		Test.Run(Stone->Ruined + 0.2f);
+		TestTrue(TEXT("and it comes back"), Stone->IsAlive() && Quarry->Progress == 1.f);
+	}
+
 	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 4000.f)->GetOwner());
 	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), double(Large->GetActorScale3D().X), 1.2, 0.001);
 	return true;

@@ -1,10 +1,10 @@
 """In a window-less -game run of a match (T381): a mine of level 1 beside the first start, in the game camera.
   LOOK_CHECK=check_mine.py LOOK_MAP="/Game/Warlords/Maps/L_Match?Computers=3?Hero=none?Fog=none" LOOK_PART=... scripts/capture_look.sh <out-dir> "" <frames>
-  LOOK_PART=looks   nobody's, blue, red, dry, the level 3 one of the map, from near and as a match is played
+  LOOK_PART=looks   nobody's, blue, red, and the largest one of its kind on the map, from near and as a match is played
   LOOK_PART=stages  one picture for each number of BUILD_AT (progress), from the ruin on
   LOOK_PART=film    LOOK_FILM frames, 15 a second: held, razed, and its return FASTER times as fast
   LOOK_PART=walk    Dwarves are sent through it and must go round
-Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told."""
+Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told: gold, crystal, stone."""
 import math
 import os
 
@@ -12,6 +12,7 @@ import unreal
 
 OUT, PART = os.environ["LOOK_OUT"], os.environ.get("LOOK_PART", "looks").split()
 KIND = os.environ.get("MINE_KIND", "metal")
+MODEL = dict(gold="GoldMine", metal="OreMine", crystal="CrystalMine", stone="Quarry")[KIND]
 FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
 FASTER = 4
 AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").split()]
@@ -70,6 +71,11 @@ def start():
     for one in in_play(unreal.WarBuilding):  # the towers of a start stand somewhere else in each match
         if flat(one.get_owner().get_actor_location(), at) < 13:
             one.get_owner().destroy_actor()
+    like = lambda m: (m.get_editor_property("finished") or m).get_name() == f"SM_{MODEL}"
+    big = max(filter(like, in_play(unreal.WarMineSite)), key=lambda m: m.get_actor_scale3d().x).get_actor_location()
+    a = math.radians(135)
+    x, y = big.x / 100, big.y / 100
+    s["largest"] = -x * math.sin(a) + y * math.cos(a) - RIGHT, x * math.cos(a) + y * math.sin(a) - UP
     command(f"warlords.Mine {KIND} 1 0 {at.x:.0f} {at.y:.0f}")
     s["mine"] = min(in_play(unreal.WarMineSite), key=lambda m: flat(m.get_actor_location(), at))
     if flat(s["mine"].get_actor_location(), at) > 1 or s["mine"].get_actor_location().z > 300:
@@ -86,7 +92,7 @@ def company():
 
 
 def looks(n):
-    steps = [("nobody", "0", 0, 1, NEAR), ("blue", "1", 0, 1, NEAR), ("match", "1", 6, 6, FAR), ("red", "2", 0, 0, NEAR), ("level-3", "1", -88 - RIGHT, -27 - UP, NEAR * 1.4)]
+    steps = [("nobody", "0", 0, 1, NEAR), ("blue", "1", 0, 1, NEAR), ("match", "1", 6, 6, FAR), ("red", "2", 0, 0, NEAR), ("largest", "0", *s["largest"], NEAR * 1.4)]
     i, k = divmod(n, 80)
     if i == len(steps):
         return True
@@ -158,7 +164,7 @@ def walk(n):
         return False
     for kind, unit, goal, near, near_tub in s["units"]:
         left = flat(unit.get_actor_location(), goal)
-        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and near_tub > 1 else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_tub:.1f} from the tub")
+        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and (near_tub > 1 or KIND != "metal") else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_tub:.1f} from the tub")
     return True
 
 

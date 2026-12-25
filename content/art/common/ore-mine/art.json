@@ -820,6 +820,91 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/level-3": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:35:50.256Z",
+          "author": "claude",
+          "note": "Open chimney with fire, two tall iron hoods over two crucibles, casting bench, three carts; pyramid, hoist, vat and materials are those of VA02",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3109296,
+              "sha256": "f5e2a46fc12d1c37bd61c7c2be274f351a53f29a347c92fef3e4af92f9f5c88b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2916899,
+              "sha256": "358f2a562ad69672b3321672b4f3d7dcd5918be0d4a3eb61b304792d01f1c64d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/ore-mine/build_level.py",
+            "references": [
+              "concept/character v001 and its solid, character.py",
+              "WBC2 Ore Mine level 3, portrait and game picture, enlarged",
+              "Dwarf Infantry idle clip, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md is there. In the battle the hoist hides part of the left hood, and its crucible is not seen."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: Três Fogos"
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:35:50.536Z",
+          "author": "claude",
+          "note": "Levels 1 and 3 at one scale, large and as small as on a far camera; level 2 has no concept yet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3792129,
+              "sha256": "c09b84ab8993a2914d0d59410ab03ca7a836b5c5a11a93f4f6af05d812b4a0ff"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/common/ore-mine/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One low fire and one cart against three fires and three carts: told apart at once, small too"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Níveis lado a lado"
     }
   },
   "steps": {

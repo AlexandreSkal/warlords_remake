@@ -638,6 +638,11 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   (`returnSeconds`). `SetFire(false)` puts out glow and lamp: a dry mine is cold.
 - `L_Match` and `L_Westeros` have no metal mine of level 1. `warlords.Mine metal 1 0 <x> <y>` puts one there, and
   `warlords.MineSet <x> <y> <side|raze> [seconds]` changes the nearest one.
+- The Quarry (T386): `export_mine.py -- Quarry quarry <work> <light.glb> <pictures> .../SourceArt/Quarry`, then
+  `import_mine.py Quarry`, `MINE_KIND=stone` for the pictures. No `mine_glow.png`: the material has no glow and no lamp.
+  `middle` in `unreal.json` is the spot of the art on the middle of the plot; `turn` turns a shape. Rock that is `soft`
+  in `coming_back.py` gets hard edges only over 62 degrees. Its hill changes corner by corner, so the table is 8,962 wide
+  (limit of a texture: 16,384), 37 MB in memory; at most 8 cm off the approved way in flight.
 
 ### Another building: the Dwarven Tower (T380, 2026-12-25)
 
