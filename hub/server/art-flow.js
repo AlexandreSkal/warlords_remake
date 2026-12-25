@@ -9,6 +9,8 @@ export const stages = [
   { id: 'model', name: '3D', steps: ['tripo', 'light'], launch: 'Make the 3D model', redo: 'Redo the 3D model' },
   { id: 'rig', name: 'Rig', steps: ['blender'], launch: 'Join and rig it', redo: 'Redo the rig' },
   { id: 'animation', name: 'Animation', steps: ['animation'], launch: 'Animate it', redo: 'Redo the animation' },
+  // The owner's last look is in the game, so this stage ends with an approval (T371).
+  { id: 'game', name: 'Unreal', steps: ['unreal', 'audit', 'game'], launch: 'Add it to Unreal', redo: 'Redo it in Unreal' },
 ];
 
 // What a button says when it makes something else for a building (T229).
@@ -28,6 +30,7 @@ const accepts = {
   views: key => (key.startsWith('concept/') && key !== conceptKey && !isOption(key)) || key.startsWith('views/'),
   model: key => key.startsWith('model/') && !key.startsWith('model/assembled'),
   rig: key => key.startsWith('rig/'),
+  animation: key => key.startsWith('animation/'),
 };
 export function acceptedBy(stage, art) {
   return Object.entries(art.slots).filter(([key]) => accepts[stage]?.(key)).flatMap(([key, slot]) => {
@@ -37,12 +40,24 @@ export function acceptedBy(stage, art) {
   });
 }
 
+const assembledKey = 'model/assembled';
+// The version the owner can approve in the game, once that is all that is left. Before
+// the import model/assembled holds pictures from Blender, so a picture of the game must be there.
+function finishable(stage, art) {
+  const slot = art.slots[assembledKey];
+  const latest = usable(slot).at(-1);
+  const missing = stage.steps.flatMap(step => step.missing);
+  if (!missing.length) return usable(slot).find(version => version.id === slot.approved) ?? null;
+  const shown = latest?.files.some(file => /^in-(game|match)/.test(file.name));
+  return shown && slot.status !== 'retake' && missing.every(text => text === assembledKey + ': not approved') ? latest : null;
+}
+
 // { stages: [{ id, name, state }], action }. Actions: launch { stage }, pick
-// { options }, approve { version, stage }, or end.
+// { options }, approve { version, stage }, finish { version } or end.
 export function flowOf(progress, art) {
   const own = stagesOf(art).map(stage => ({ ...stage, steps: progress.steps.filter(step => stage.steps.includes(step.id)) }))
     .filter(stage => stage.steps.length);
-  const made = stage => stage.steps.every(step => step.state === 'done' || !step.missing.length);
+  const made = stage => stage.steps.every(step => step.state === 'done' || (stage.id !== 'game' && !step.missing.length));
   const found = own.findIndex(stage => !made(stage));
   const now = found < 0 ? own.length : found;
   const next = own[now];
@@ -56,12 +71,14 @@ export function flowOf(progress, art) {
         const version = usable(slot).at(-1);
         return version ? [{ key, version: version.id, title: slot.title ?? 'Option ' + key.slice('concept/option-'.length).toUpperCase() }] : [];
       }).sort((a, b) => a.key.localeCompare(b.key)) };
+  } else if (next?.id === 'game' && finishable(next, art)) {
+    action = { type: 'finish', stage: 'game', key: assembledKey, version: finishable(next, art).id, label: 'Approve it in the game' };
   } else if (next) {
     action = { type: 'launch', stage: next.id,
       label: ['options', 'concept', undefined].includes(previous?.id) ? next.launch : joined(next.launch) };
   }
-  // "Not good" goes back to what is on the table: the concept while it waits for approval.
-  const table = action.type === 'approve' ? next : previous;
+  // "Not good" goes back to what is on the table: the concept or the game while it waits for approval.
+  const table = ['approve', 'finish'].includes(action.type) ? next : previous;
   return {
     stages: own.map(({ id, name }, index) => ({ id, name, state: index < now ? 'done' : index === now ? 'now' : 'todo' })),
     action: { ...action, ...(table ? { redo: { stage: table.id, label: table.redo } } : {}) },
@@ -86,6 +103,9 @@ const optionRoles = art => [
 ].join('\n');
 const keepDetails = art => ' If `' + detailsFile(art) + '` exists, check the result against it: no detail the picked option has may be lost.';
 
+// How both kinds end: the primary checkout has the owner's game, and Content/ is not in git.
+const inGame = ' If it is in the game already, do not import it again: do only what is missing. Import it in the primary checkout too, because `Content/` is not in git, and test there as AGENTS.md says; first check that no Unreal is open there, and never close the owner\'s. If one is open, say in the summary what is left to do. Then add a new version of `model/assembled` with pictures from a real match in the game camera, beside other units: `in-game.png`, `in-match.png` and a short film `in-game.mp4`. The names must start with `in-game` or `in-match`: the Hub then asks the owner to approve it.';
+
 const goals = {
   options: `Make the three options of the first step (\`concept/option-a\`, \`-b\`, \`-c\`; for a new round use new versions of the same slots): three versions of the WBC2 original with the fixed roles below, each with \`sheet.png\` and \`in-game.png\`, never merged. Read \`node hub/server/art-cli.js style <race>\` and art/pipeline/styles first; if the race has no style yet, say in the summary which look you propose.`,
   concept: 'Refine the option the owner picked into `concept/character`: strict front in full detail, with its `in-game.png`, linked to the option with `--from`.',
@@ -93,6 +113,7 @@ const goals = {
   model: 'From the views, make the high detail models in Tripo and then the light model within the limits of the standard.',
   rig: 'Bake, join and rig the light model on the shared skeleton, as step 7 says.',
   animation: 'Make the animations the art flow asks for, looking at the WBC2 original for the character of the movement, and reuse clips of units with the same skeleton when they fit.',
+  game: 'Put the unit in the Unreal game: the steps `unreal` and `audit`. Write `unreal/units/<unit>.json`, export and import it with its far versions and clips, and add it to `art` in `content/art/unit-standard.json`, as "Light units" in `unreal/NOTES.md` says; the match finds it by that file. Run `art/pipeline/tools/ue_unit_audit.py`, leave no warning and commit `content/art/unreal-units.json`; mark `unreal`, but not `audit`, which is the owner\'s.' + inGame,
 };
 
 // The Dwarf Citadel is the building that went through all of it (T171, T173, T183).
@@ -102,6 +123,7 @@ const buildingGoals = {
   views: 'From the approved `concept/character`, first the four sides of the finished building (`views/body`), then the foundation and the half-built stage: `concept/stage-1` and `concept/stage-2`, each with `sheet.png` and `in-game.png`, and their four sides, `views/stage-1` and `views/stage-2`. Same footprint and same wall material in all of them. Check that the sides match.',
   model: 'From the sides, make the high detail model of the finished building in Tripo (`model/body`), then the light one within the limits of the standard (`model/light`). Cut `model/stage-1` and `model/stage-2` from the light one, so the walls line up, with the scaffolding and the crane. Start from the scripts in `art/models/dwarves/citadel/`.',
   animation: 'Make `animation/construction`: from empty ground to the finished building through the stages, in the game camera, driven by one progress number, so it can stop at any moment and run backwards. Start from the scripts in `art/models/dwarves/citadel/`.',
+  game: 'Put the building in the Unreal game: the step `game`. Follow "Buildings: the Dwarf Citadel" in `unreal/NOTES.md`: at least three versions by distance, the construction driven by `Progress`, the team colour when it has an owner, and simple shapes for units to walk round. `unreal/scripts/blender/export_fortress.py` and `unreal/scripts/ue/import_building.py` were written for the Citadel: make them serve this building too without changing the Citadel. The match shows `/Game/Warlords/<Name>/BP_<Name>`, the name in `content/balance/` without spaces (`WarBuildingLook::ClassOf`); check that it does. Test building it, or for one that is never built its return or arrival. Add its stages as `in-game-stages.png`. Do not mark the step: it is the owner\'s.' + inGame,
 };
 
 // What spells summon (T238, T240): what it is, and what its stages and animation are.
@@ -168,7 +190,7 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
     '',
     'How to work:',
     '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + '`.',
-    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those. By pressing the button the owner accepted the stages before this one: mark their steps with `--author owner`.',
+    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those. By pressing the button the owner accepted the stages before this one, and the Hub marked their steps.',
     '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
     '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',
     '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',

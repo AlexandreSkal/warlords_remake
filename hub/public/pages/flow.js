@@ -9,7 +9,7 @@ import { levelPictures } from '../components/building-levels.js';
 import { stageTrack } from '../components/flow-panel.js';
 import { isOpen, loadRuns, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
 
-const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', end: 'Ready for Unreal' };
+const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', finish: 'Approve it in the game', end: 'Finished' };
 
 function unitCard(unit, run, paired, done) {
   const open = run && isOpen(run);
@@ -63,7 +63,7 @@ function startForm(catalog, units, done) {
 
 export default async function render() {
   heading('Flow');
-  main.append(el('p', { class: 'muted' }, 'From the concept to the animation. Each button starts Claude on the PC; it stops when there is something for you to decide.'));
+  main.append(el('p', { class: 'muted' }, 'From the concept to the Unreal game. Each button starts Claude on the PC; it stops when there is something for you to decide.'));
   const board = el('div');
   const starter = el('div');
   main.append(el('p', {}, link('Start a unit or building', '#start')), board, starter);
@@ -78,9 +78,9 @@ export default async function render() {
     const place = unit => {
       const run = last(unit);
       if (run && isOpen(run)) return run.state === 'needs-you' ? 'Needs you' : 'Claude is working';
-      return { pick: 'Needs you', approve: 'Needs you', end: 'Ready for Unreal' }[unit.action.type] ?? 'Next step';
+      return { pick: 'Needs you', approve: 'Needs you', finish: 'Needs you', end: 'Finished' }[unit.action.type] ?? 'Next step';
     };
-    board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Ready for Unreal'].flatMap(name => {
+    board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Finished'].flatMap(name => {
       const group = units.filter(unit => place(unit) === name);
       return group.length ? [el('section', { 'aria-label': name }, el('h2', {}, name + ' (' + group.length + ')'),
         el('div', { class: 'flow-cards' }, group.map(unit => unitCard(unit, last(unit), paired, () => draw(true)))))] : [];
