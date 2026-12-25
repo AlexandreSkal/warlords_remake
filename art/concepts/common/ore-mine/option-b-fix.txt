@@ -1,0 +1,5 @@
+Use your image generation tool to EDIT one existing picture: image 1 (old-sheet.png), saved as sheet.png in the current folder. Same size, same layout, same camera, same building: change ONLY what is listed and keep everything else exactly. Image 2 (guide-sheet.png) shows as plain blocks where the parts stand. Look at the result; if a listed change is missing, regenerate it once. Do nothing else.
+
+CHANGES:
+1. LEFT view (strict front at eye level): the cart is missing. Put the same cart as in the middle view on the track in the middle of the tunnel, seen exactly from its front end: narrow oak box, narrower below, blue iron band round the rim, dark ore heaped over it, two dark iron spoked wheels seen edge on, standing on the two rails. It covers the middle of the dark opening, as in the left view of image 2.
+2. MIDDLE view: beside the single loose rock at the rear end of the right side, right of the rear buttress, add two more broken ore stones on the ground, as in image 2.

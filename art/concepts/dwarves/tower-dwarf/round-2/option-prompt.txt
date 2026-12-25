@@ -1,0 +1,25 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same tower. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the GUARD TOWER OF THE DWARVES, a round shooting tower of a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original tower of the old game, enlarged. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its bright green bands are the team colour: BLUE here.
+Image 2 (guide-sheet.png): the same tower as plain blocks: front at eye level, front from the game camera, back from the game camera. Exact proportions, position of every part, and layout of sheet.png. Its flat surfaces mean nothing.
+Image 3 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png: size of the tower on the screen and against the dwarves.
+Image 4 (citadel.png): the dwarf Citadel concept the owner likes. The owner asked for a tower much closer to it: whoever sees both must believe the same masons built them in the same years. @CITADEL@
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism.
+
+SCALE: a dwarf is 1.40 m. The tower is 11.5 m high (eight dwarves), its foot 4.2 m wide (three dwarves), its widest ring 4.9 m. Stones, posts and rivets are sized for people of 1.40 m, so it looks tall and heavy.
+
+PROPORTIONS TO GET RIGHT, wrong in the last round: the posts of the two crowns are broad and stand close together, only a narrow dark gap between them, about 24 around, nine seen from the front; the block on each post is SMALL, narrower than the post; the crowns hug the wall and flare out only a little; the windows are slim.
+
+PARTS of the original, from top to bottom, and what to do with each one:
+@PARTS@
+
+THE BACK is like the front: same rings, windows and bands all around.
+@OPTION@
+
+FOR ALL: as realistic as a photograph of a real old building, used for years: stains, soot, rain streaks, chips, rust. The wear follows use and weather, no crackle pattern over everything. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. No cartoon, no toy look, no gold, no filigree, no Celtic knots, no skulls, no letters, no runes, no text, no glowing magic, no light inside the windows.
+
+sheet.png: three views of the same tower side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, no loose props, flat even light, no text: (1) strict front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.
+in-game.png: the game seen by the camera of image 3, same framing: the tower stands at the same place and has the same size on the screen as there, about one eighth of the screen width, whole from dome to foot, and does not fill the screen. Open grass with trodden mud around the foot, overcast daylight. Eight Dwarf Infantry as in image 5, as SMALL as the dwarves of image 3 and at about the same places, stand guard and walk past. No other building, no interface, no text, no health bars.

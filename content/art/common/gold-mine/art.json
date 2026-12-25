@@ -141,6 +141,342 @@
         }
       ],
       "title": "Fiel: Torre do Guincho"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:27:15.289Z",
+          "author": "claude",
+          "note": "Final concept from VC01: the hole of the platform is open, drums with eight holes, taller blue shoes with a V, wood and iron more worn",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2640025,
+              "sha256": "6eb2be6f75114bcf027ab22dfb828198faf4871ddf42c4a52e250b64979d195e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2612071,
+              "sha256": "000c10c22d4d2461697938bbb1703a68ee1572b3b1c933cc62d1e1b32a3aea1e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/gold-mine/character-prompt.txt + character-fix.txt",
+            "references": [
+              "concept/option-c v001",
+              "scale guide, art/concepts/common/gold-mine/scale",
+              "WBC2 Gold Mine level 1 (BRG0), enlarged",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All parts of VC01 and of the WBC2 list are there. Mine and dwarves are both about 8% larger on the screen than in the guide, so their proportion is right; in the battle the front post hides most of the shaft."
+          },
+          "sources": [
+            "concept/option-c@v001"
+          ],
+          "code": "VC02"
+        }
+      ],
+      "title": "Balde e Calha"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:26:00.643Z",
+          "author": "claude",
+          "note": "Four sides without perspective of the Blender solid of VC02, one scale for all stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1352268,
+              "sha256": "d8ab726f743f7dc172bd0fca802f6348ea85229150383a9140a463a83c693a21"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1070695,
+              "sha256": "6aca1776311972015db03a53123eac164f647a4f10f073ed90ad0652a6c6c502"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1336517,
+              "sha256": "759fad9ca033062d69799d8f570ba658d9c25de730eb371cec510b5940a45241"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1130465,
+              "sha256": "0c7ca5c5d54cbb8a0e43ff7efa11fe3e93b865170bd297d7d64965cde13c6e28"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_mine.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VC02)",
+              "scale/blockout.py",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99.6 %), one ground line"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Finished mine"
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:26:01.245Z",
+          "author": "claude",
+          "note": "The razed mine: stone feet and shaft in place, posts broken, platform hanging, drums, cart and frame fallen, heap slumped; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2340392,
+              "sha256": "63570761fe25a7d11e1969b2024fdca8202eb3ce818ac216eec6f6de9a0c173e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6382419,
+              "sha256": "a89fed402750bd86ac115a9265f5f1abb398a92d7698026294cf739cfd73a506"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_mine.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VC02)",
+              "scale/blockout.py",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, feet and materials as the finished mine; no builders, scaffolding or crane. Loose pieces spread over 10.3 m"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:26:01.720Z",
+          "author": "claude",
+          "note": "Posts and lower floor stand, platform half laid, back frame up; drums and coil wait as one spool at the right; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2719826,
+              "sha256": "b940e6c1ba5bc99d6f78a80c9aac7a9dd0d363edc494992418c1dec8ef8ac2f8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6338108,
+              "sha256": "77c220042e87e3329f9eecc914ae1bb604a5fa15aebff0c38498874283e776cb"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_mine.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VC02)",
+              "scale/blockout.py",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, feet and materials as the finished mine; no builders, scaffolding or crane. Loose pieces spread over 10.4 m"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Half restored"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:26:01.997Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 893446,
+              "sha256": "a96eb36f1978bc6793f12742ffcf2033d849de2eebab94ebe71a8a52f2d1fff6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 885387,
+              "sha256": "eab451119d50228210ac3dd42cde6c014d5ae24a9dcf9960dd20ec64ef693483"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 869959,
+              "sha256": "c7918736a79903a2bdbba5ed6003b8422d07bcf9b4bdd78214226f42aedd3868"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 895152,
+              "sha256": "88f4e2c4d5bb134ae1dae5b12825d3f86b5fd5dca914466d4fef46f695a3064a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_mine.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VC02)",
+              "scale/blockout.py",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99.6 %), one ground line"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:26:02.491Z",
+          "author": "claude",
+          "note": "Four sides of the half restored mine, same scale and ground line as the finished mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1258563,
+              "sha256": "b47b0c26d12d6f1aeaff6bb47d3f09a908ff62af6cf40846a1a0345c71980efa"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 836567,
+              "sha256": "dc06d9f22d9fcb67c4cce7f471315f8d6d3d6fb1ec7d0f8afc923feaaca2dc1b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1252765,
+              "sha256": "675b0ca42b28432b57c55017efa1a9368780e71e0fa99e019525e6b81b734b5d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 879740,
+              "sha256": "908fde2465ba75ab304adc32180c9dd2f7158323fd9066a31cc2d16c20d939b7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_mine.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VC02)",
+              "scale/blockout.py",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99.6 %), one ground line"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Half restored"
     }
   },
   "steps": {
@@ -148,6 +484,11 @@
       "done": "2026-12-25T04:19:11.163Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T04:38:39.821Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

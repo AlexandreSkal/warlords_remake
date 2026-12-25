@@ -1,7 +1,7 @@
 ---
 id: T322
 title: Battering Ram final concept from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T322-battering-ram-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the final concept of the Battering Ram (VA02) in the Hub, or ask for a change
+waiting_on: null
+owner_action: null
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ picture.
       `in-game.png`, linked with `--from concept/option-a@v001`.
 - [x] All 19 parts of `wbc2-details.md` are there; no detail of VA01 is lost.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept`.
+- [x] Owner approved `concept/character` (2026-12-25); step `concept` marked.
 
 ## Implementer report
 
