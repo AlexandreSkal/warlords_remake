@@ -477,8 +477,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -535,8 +535,8 @@
       "title": "Armory pronto, alto detalhe"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -601,8 +601,8 @@
       "title": "Armory pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -660,8 +660,8 @@
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -717,6 +717,73 @@
         }
       ],
       "title": "Meia construção"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:37:55.300Z",
+          "author": "claude",
+          "note": "The Armory going up, 43 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T394). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 13277139,
+              "sha256": "4b8611d01b1f6f51817f54c818cf0665e8856c4d9638164b8a6761237c21017c"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4457201,
+              "sha256": "c42d94190491d388fe511b6640157107a05957e782747c46f5a548f05e900cdd"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5226350,
+              "sha256": "68f9c5a7bf2c0ccc1c9cf3f358ba8680af894a07f92daba32dabf49eea5a6564"
+            },
+            {
+              "name": "armory-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34585228,
+              "sha256": "14f4684581cfcaffb50fd0424c967df546a6bf31593f77e53fa49c997cc524a1"
+            },
+            {
+              "name": "armory-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 43722,
+              "sha256": "fa43a0b20f9935b06df58e5a33324f0eecb406f9d1156b1895a0e38c8b0a2c33"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/armory/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. After stage 2 two platforms and a taller crane mast were added. Smiths may pass through things for a moment. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {
@@ -737,6 +804,16 @@
     },
     "construction": {
       "done": "2026-12-25T16:28:51.525Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T17:58:29.322Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T17:58:29.322Z",
       "by": "owner",
       "concept": "v001"
     }

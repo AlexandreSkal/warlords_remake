@@ -1,6 +1,7 @@
 """Every piece of the approved solid of the Ore Mine, detailed and light, in each stage (T360).
 
-run(stage) executes the modelling half of art/concepts/common/ore-mine/character.py unchanged and keeps, for each
+run(stage) executes the modelling half of art/concepts/common/ore-mine/character.py, or of build_level.py for level 3
+(T395), unchanged and keeps, for each
 shape it makes, a light twin with few faces. The stages move, turn and squash the detailed pieces; the twin takes the
 same movement (`follow`), so every stage lines up with the finished mine. Metres, front -Y, ground 0.
 """
@@ -21,6 +22,7 @@ sys.path.insert(0, str(HERE.parent))
 from light_solid import fewer  # noqa: E402
 
 START, FIELD = "pyramid(), cap(), gate()", "# ---------------------------------------------------------------- the field"
+LEVEL_START, LEVEL_END = "pyramid(), chimney(), gate()", "# Same pixels per metre and ground line"
 PAINT = .62  # the owner's parts are painted grey; the game gives the colour as a factor
 SWATCH = {"gap", "hole"}  # one plain dark spot on the picture
 TEAM = {"blue", "bluewood"}
@@ -37,7 +39,7 @@ class Piece:
         self.obj = self.verts = None
 
 
-def source(neutral):
+def source(neutral, level=1):
     text = (CONCEPT / "character.py").read_text()
     if neutral:
         for old, new in (("(.018, .070, .250), (.032, .112, .350), (.014, .040, .130)", "(.50, .50, .50), (.68, .68, .68), (.33, .33, .33)"),
@@ -45,6 +47,12 @@ def source(neutral):
                          ('paint("blue", (.115, .105, .100))', 'paint("blue", (.17, .165, .16))'), ('paint("bluewood", (.130, .066, .030))', 'paint("bluewood", (.17, .16, .15))')):
             assert text.count(old) == 1, old
             text = text.replace(old, new)
+    if level > 1:  # it runs character.py from its text
+        more = (CONCEPT / "build_level.py").read_text()
+        read = '(Path(__file__).resolve().parent / "character.py").read_text()'
+        assert more.count(read) == 1
+        head, body = more.replace(read, repr(text)).split(LEVEL_START)
+        return head, LEVEL_START + body.split(LEVEL_END)[0]
     head, body = text.split(START)
     return head, START + body.split(FIELD)[0]
 
@@ -61,17 +69,26 @@ def low_block(size, where):
     return verts, faces
 
 
+LEVEL = 1  # set by run; the larger mine has three carts and two hoods, so its round things get fewer sides
+
+
 def around(r):
+    if LEVEL > 1:
+        return 48 if r > 1.5 else 24 if r > .5 else 14 if r > .2 else 8 if r > .1 else 6 if r > .05 else 4
     return 72 if r > 1.5 else 28 if r > .9 else 24 if r > .5 else 20 if r > .3 else 14 if r > .2 else 10 if r > .14 else 8 if r > .1 else 6 if r > .05 else 4
 
 
 def low_lathe(profile, at, axis, wobble, shape, mat):
     turn, at = Vector(axis).to_track_quat("Z", "Y").to_matrix(), Vector(at)
     big = max(r for r, _ in profile)
-    loop = profile[0] == profile[-1]
+    loop = profile[0] == profile[-1] and mat != "hood"
     if loop:  # the rim of a wheel
         rs, zs = [r for r, _ in profile], [z for _, z in profile]
         rows = [(min(rs), min(zs)), (max(rs), min(zs)), (max(rs), max(zs)), (min(rs), max(zs)), (min(rs), min(zs))]
+    elif mat == "hood":  # its rows let the ruin beat it in
+        n = len(profile) // 2 - 1
+        out = [1, 1 + round(n * .35), 1 + round(n * .65), 1 + n]
+        rows = [profile[0], *(profile[i] for i in out), *(profile[len(profile) - i] for i in reversed(out))]
     elif big > 1.5:  # the vat keeps its rows: the ruin squashes them
         rows = [p for p in profile if p[1] not in (.35, .9)]
     else:
@@ -142,13 +159,14 @@ def outward(verts, faces):
 STONES = {}  # (material, number) -> (verts of radius 1, faces); made once
 
 
-def run(stage, neutral=True, same=False):
+def run(stage, neutral=True, same=False, level=1):
     """Build one stage; returns its names (as character.py knows them) and its pieces, in metres. `same`: the loose
     stones of the mine are those of the finished one in every stage, so that they can move from one to the next."""
-    sys.argv = ["character.py", "--", "none", "/tmp", "1", "-", str(stage)]
-    sys.modules.pop("stages", None)
+    sys.argv = ["character.py", "--", *([str(level)] if level > 1 else []), "none", "/tmp", "1", "-", str(stage)]
+    for m in ("stages", "stages_level"):
+        sys.modules.pop(m, None)
     names = {"__name__": "mine", "__file__": str(CONCEPT / "character.py")}
-    head, body = source(neutral)
+    head, body = source(neutral, level)
     exec(compile(head, "character.py", "exec"), names)
     made, state = [], {"apart": False, "spec": None}
     real = {k: names[k] for k in ("link", "block", "lathe", "lump")}
@@ -200,11 +218,15 @@ def run(stage, neutral=True, same=False):
         m = Matrix.Rotation(a, 3, "Z")
         return [Vector(at) + m @ (v * r) for v in verts], faces, {"sample": (mat, n)}
 
+    global LEVEL
+    LEVEL = level
     if not STONES:
+        SAMPLES.update({"ore": (6, 10)} if level > 1 else {})
         stones(names, real)
     names.update(link=link, block=watched("block", spec_block), lathe=watched("lathe", spec_lathe), lump=watched("lump", spec_lump))
     names["random"].seed(1)
-    body = body.replace("stages.take_apart(", "APART(); stages.take_apart(")
+    for m in ("stages", "stages_level"):
+        body = body.replace(f"    {m}.take_apart(", f"    APART(); {m}.take_apart(")
     names["APART"] = lambda: state.update(apart=True)
     exec(compile(body, "character.py", "exec"), names)
     bpy.context.view_layer.update()
@@ -231,7 +253,7 @@ def settle(p):
     """Where the piece is at the end of the stage. False when it was taken away."""
     try:
         o = p.obj
-        if o.hide_render or p.group == "cutter":
+        if o.hide_render or p.group == "cutter" or p.mat == "fire":  # fire is an effect of the game, not a model
             return False
     except ReferenceError:
         return False

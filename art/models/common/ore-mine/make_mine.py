@@ -1,6 +1,6 @@
 """Light Ore Mine and its two stages, baked from the solid of its approved views (T360).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <out dir> [shape|keep|pieces] [pixels]
+    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <out dir> [shape|keep|pieces] [pixels] [level-3]
 
 pieces.py gives each piece of the finished mine, the ruin and the half restored mine, detailed and light. The pieces
 are baked far apart onto one picture set (4096 px, the glow half that), so faces hidden in the finished mine are clean
@@ -29,24 +29,47 @@ import pieces as P  # noqa: E402
 OUT = Path(ARGS[0])
 OUT.mkdir(parents=True, exist_ok=True)
 SHAPE, KEEP = "shape" in ARGS, "keep" in ARGS
+LEVEL = 3 if "level-3" in ARGS else 1
+FILE = "ore-mine-level-3-" if LEVEL > 1 else "ore-mine-"
 SIZE = next((int(a) for a in ARGS[1:] if a.isdigit()), 4096)
-LIMIT, AIM = json.load(open(P.ROOT / "content/art/building-standard.json"))["limits"]["triangles"], 14300
+LIMIT, AIM = json.load(open(P.ROOT / "content/art/building-standard.json"))["limits"]["triangles"], 14300 if LEVEL == 1 else 14850
 NAMES = {3: "light", 1: "stage-1", 2: "stage-2"}
 TEAM = {3: (.026, .098, .33), 1: (.125, .122, .116), 2: (.125, .122, .116)}  # as the Gold Mine
-CELL = 7.0
 scene = bpy.context.scene
+
+CELL = 7.0
+
+
+def draped(p):
+    """The filling in detail as its light twin cut fine; the steps of level 3 fold the detailed one. Its look is in the material."""
+    me = bpy.data.meshes.new("filling")
+    me.from_pydata([tuple(v) for v in p.verts], [], p.faces)
+    b = bmesh.new()
+    b.from_mesh(me)
+    bmesh.ops.subdivide_edges(b, edges=b.edges, cuts=5, use_grid_fill=True)
+    b.to_mesh(me)
+    b.free()
+    me.materials.append(p.obj.data.materials[0])
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    n, tone = len(me.vertices), p.obj.data.attributes["tone"].data[0].value
+    for name, value in (("tone", tone), ("edge", 0.0)):
+        me.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", [value] * n)
+    return me
+
 
 # ---------------------------------------------------------------- the three stages
 placed, high = {}, {}
+rivet = lambda p: p.group.startswith("hood-") and p.mat == "dark"  # too small for faces of their own
 for stage in (3, 1, 2):
-    names, placed[stage] = P.run(stage)
+    names, whole = P.run(stage, level=LEVEL)
+    placed[stage] = [p for p in whole if not rivet(p)]
     for p in placed[stage]:
         if p.sample or p.mat in P.SWATCH:
             continue
         if p.group in ("metal", "filling"):
             p.key = (stage, *p.key, p.group)  # looks different in each stage
         if p.key not in high:
-            high[p.key] = p, P.give_home(P.detailed(p.obj, p.closed))
+            high[p.key] = p, P.give_home(P.detailed(p.obj, p.closed) if LEVEL == 1 or p.group != "filling" else draped(p))
     print("STAGE", stage, len(placed[stage]), flush=True)
 stones = {}
 for key in [k for k in P.STONES if len(k) == 3]:
@@ -200,9 +223,12 @@ def write_pieces(path):
     rows = {k: [] for k in ("stage", "group", "key", "mat", "stone", "verts", "faces", "co", "sizes", "corner", "uv")}
     for stage in (1, 2, 3):
         keep = final[stage][0]
-        for n, p in enumerate(P.run(stage, same=True)[1]):
-            same = placed[stage][n].key
-            assert p.key == (same[1:3] if p.group in ("metal", "filling") else same)
+        # crumbs over the limit and rivets have no light piece
+        place = {q.key[1:3] if q.group in ("metal", "filling") else q.key: n for n, q in enumerate(placed[stage])}
+        for p in P.run(stage, same=True, level=LEVEL)[1]:
+            if p.key not in place:
+                continue
+            n = place[p.key]
             faces = [f for i, f in enumerate(p.faces) if p.group != "crumbs" or (n, i) in keep]
             if not faces:
                 continue
@@ -365,10 +391,12 @@ if not SHAPE:
     report = {}
     for stage in (3, 1, 2):
         keep, tree = final[stage]
-        V, F, UV, MAT = [], [], [], []
+        V, F, UV, MAT, soft = [], [], [], [], set()
         for n, p in enumerate(placed[stage]):
             base = len(V)
             V += p.verts
+            if LEVEL > 1 and p.group == "filling":
+                soft.update(range(base, len(V)))
             for i, f in enumerate(p.faces):
                 if (n, i) not in keep:
                     continue
@@ -382,7 +410,7 @@ if not SHAPE:
                     UV += [at[j] for j in f]
         used = sorted({i for f in F for i in f})
         to = {v: i for i, v in enumerate(used)}
-        o = mesh_of("ore-mine-" + NAMES[stage], [V[i] for i in used], [tuple(to[i] for i in f) for f in F])
+        o = mesh_of(FILE + NAMES[stage], [V[i] for i in used], [tuple(to[i] for i in f) for f in F])
         me = o.data
         for m in both:
             me.materials.append(m)
@@ -409,6 +437,9 @@ if not SHAPE:
                     hit = tree.ray_cast(start, r, 1.6)
                     near += 0 if hit[0] is None else (1 - hit[3] / 1.6) ** .8
                 tone[i, :3] = 1 - .62 * min(1, max(0, near / len(rays) - .06))
+        at = np.array([v.vertex_index for v in me.loops])
+        for i in {to[i] for i in soft if i in to}:  # one shade a corner, or the steps of the filling show as triangles
+            tone[at == i, :3] = tone[at == i, :3].mean(0)
         c = me.color_attributes.new("Tone", "BYTE_COLOR", "CORNER")
         c.data.foreach_set("color", tone.ravel())
         me.color_attributes.active_color = c
@@ -417,7 +448,7 @@ if not SHAPE:
         bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
-        path = OUT / f"ore-mine-{NAMES[stage]}.glb"
+        path = OUT / f"{FILE}{NAMES[stage]}.glb"
         bpy.ops.export_scene.gltf(filepath=str(path), use_selection=True, export_format="GLB", export_tangents=True, export_image_format="JPEG", export_image_quality=90)
         factor(path, TEAM[stage])
         me.calc_loop_triangles()
