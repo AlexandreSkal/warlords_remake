@@ -855,7 +855,7 @@ mode; setting only an acceleration on a sleeping unit does too.
 - `?Fog=none|known|hidden` in the address of the map. `play_match.sh --check` uses
   `none`, as its pictures are of the map; maps without `WarStart` have none.
 - Its cost with 800 a side: `LOOK_OPTIONS="?Fog=hidden" scripts/time_battle.sh <dir> 800`,
-  column `War/Sight`.
+  columns `Sight` (who sees what) and `Fog` (the picture of it).
 
 ## Effects (T280)
 

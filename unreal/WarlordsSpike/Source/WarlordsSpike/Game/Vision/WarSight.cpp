@@ -600,6 +600,7 @@ void UWarSight::Darken(float DeltaTime)
 	{
 		return;
 	}
+	WAR_TIME(Fog);
 	if (!Land)
 	{
 		if (!IsOn())
