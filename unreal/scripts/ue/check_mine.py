@@ -20,9 +20,10 @@ FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
 FASTER = 4
 AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").split()]
 RIGHT, UP = (float(x) for x in os.environ.get("MINE_AT", "-52 -30").split())
-TALL = KIND == "crystal" or (KIND, LEVEL) == ("gold", 3)
-NEAR, FAR = 3300 if TALL else 2500 if LEVEL == 1 else 2900, 4600  # cm across the view
-LIFT = 3.8 if TALL else 1  # m up the view: its stone or tower is tall
+NEAR, FAR = 3300 if KIND == "crystal" else 2500 if LEVEL == 1 else 2900, 4600  # cm across the view
+LIFT = 3.8 if KIND == "crystal" else 1  # m up the view: its stone is tall
+if (KIND, LEVEL) == ("gold", 3):  # and its tower even more
+    NEAR, FAR, LIFT = 3900, 5200, 5.5
 # What stands out of the round plot (cm of Unreal), and how near units may come to its middle (m): walked round too.
 PROP = {("metal", 1): (-455, -209, 1), ("crystal", 1): (485, -20, 1), ("gold", 3): (-160, 380, 2.7)}.get((KIND, LEVEL))
 s = {"n": 0}
