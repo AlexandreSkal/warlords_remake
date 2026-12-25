@@ -1,7 +1,7 @@
 ---
 id: T411
 title: The RuneLord in the Unreal game
-status: in_progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T411-runelord-unreal
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at model/assembled v002 of the RuneLord in the Hub and press "Approve it in the game", or leave a note
+owner_action: Look at model/assembled v002 (VA02) of the RuneLord in the Hub and press "Approve it in the game", or leave a note
 ---
 
 ## Goal
@@ -30,8 +30,30 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 ## Acceptance checks
 
 - [x] In the match by `unreal/units/runelord.json`, with far versions and all clips, inside the standard
-- [ ] Audit without a warning
+- [x] Audit without a warning
 - [x] Recruited by button and by key
 - [ ] Tested in the primary checkout
-- [ ] Pictures and film of a real match in the Hub as review
+- [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002
+
+## Implementer report
+
+- In the game since T230: 5,954 triangles, 4 versions by distance, 540 points far away, 24 bones, one material.
+  Jog 159 and Sprint 324 cm/s; Speed 3 is 286 cm/s, so the Sprint plays at 0.88. Not imported again: his files in
+  `Content/` are the same, byte by byte, in this worktree and in the primary checkout.
+- New: `Hud.Screen.Produce` trains him from the College by R and by a click. It covers what worked already, so it did
+  not fail first.
+- `model/assembled` v002 (VA02): `in-game.png`, `in-match.png`, `in-game-close.png`, `in-game.mp4` (14 s).
+- Not his: the stones of Doomstones are plain grey balls, the stand-in shape of the missiles, and the College is a
+  stand-in block.
+- A first run of this task stopped when `/tmp` was full of pictures of several runs; this one went on from its work.
+
+## Validation results
+
+In the worktree: 153 of 153 of `Warlords.Game`, in three parts (Hud 21, Computer 34, the rest 98), and 68 of 68 of the
+Hub (art and unit standard). Audit without a warning: only its date changed. In a match: three recruited, two by R and
+one by a click; run in a group, fire, Doomstones by its key, the death of a red one. Not looked at in a match: IdleRune.
+
+## Review
+
+Self-review by Claude; no independent reviewer ran.
