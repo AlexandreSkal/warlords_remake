@@ -73,6 +73,15 @@ area = lambda q: np.linalg.norm(np.cross(q[:, 2] - q[:, 0], q[:, 3] - q[:, 1]), 
 for name, group in (("walls", ("walls",)),):
     a, b = area(fin[(kind == "wall")]), area(w.co[here & (w.what == "wall")])
     check("finished: the walls have the faces of the light model", abs(a - b) / a < .04, (round(a, 1), round(b, 1)))
+# Boards of the scaffolding stand between the coming and the going of their posts.
+for title, draw, top in (("first lifts", light.scaffolds, 4), ("third lift", lambda m: light.scaffolds(m, (4.25,), 5.35, 4.05), 6)):
+    m = up.part(draw)
+    all_ = {k: i for i, k in enumerate(up.keys(w.co))}
+    at = np.array([all_[k] for k in up.keys(np.concatenate(m.co))])
+    tall = up.posts(m)
+    side = ~tall | (np.ptp(np.concatenate(m.co)[..., 2], 1) > .5)  # Not the ends: a post stands on the end of another.
+    at, tall = at[side], tall[side]
+    check(f"scaffolding, {title}: posts first and last", w.start[at][tall].max() <= w.start[at][~tall].min() and w.end[at][tall].min() >= w.end[at][~tall].max())
 # A stone never comes before the one under it.
 early = 0
 for name, rows in up.LAID.items():

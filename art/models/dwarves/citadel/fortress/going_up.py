@@ -430,6 +430,15 @@ def keys(co):
 
 
 # ---------------------------------------------------------------- the site: comes and goes
+def posts(m):
+    """Quads of standing timber."""
+    each, z = loose(m), np.concatenate(m.co)[..., 2]
+    hi, lo = np.full(each.max() + 1, -9.0), np.full(each.max() + 1, 99.0)
+    np.maximum.at(hi, each, z.max(1))
+    np.minimum.at(lo, each, z.min(1))
+    return (hi - lo > 1.2)[each]
+
+
 def site(w):
     m = part(light.floors)
     c = middle(m)
@@ -478,12 +487,13 @@ def site(w):
     lines = c[:, 1] < -8
     w.add(m, np.where(lines, .012 + .004 * (c[:, 0] > 0), .15 + .02 * c[:, 2] / 2.4), np.where(lines, .318, .312 + .006 * (2.5 - c[:, 2]) / 2.5))
     # Scaffolding: two lifts for stage 2, a third for the tops of the walls. It comes down from the top.
-    for draw, (t0, t1), (e0, e1) in ((light.scaffolds, (.325, .50), (.892, .862)), (lambda m: light.scaffolds(m, (4.25,), 5.35, 4.05), (.575, .605), (.862, .850))):
+    for draw, (t0, t1), (e0, e1) in ((light.scaffolds, (.327, .50), (.888, .864)), (lambda m: light.scaffolds(m, (4.25,), 5.35, 4.05), (.577, .605), (.859, .850))):
         m = part(draw)
         c = middle(m, loose(m))
         z = np.clip((c[:, 2] - c[:, 2].min()) / np.ptp(c[:, 2]), 0, 1)
         a = np.arctan2(c[:, 0], -(c[:, 1] - KY)) / (2 * math.pi) + .5
-        w.add(m, t0 + (t1 - t0) * (.85 * z + .15 * a), e0 + (e1 - e0) * z, path=(0, 0, .6))
+        tall = posts(m)
+        w.add(m, np.where(tall, t0 - .010 + .008 * a, t0 + (t1 - t0) * (.85 * z + .15 * a)), np.where(tall, e0 + .001 + .003 * a, e0 + (e1 - e0) * z), path=(0, 0, .6))
     m = part(light.ladders)
     w.add(m, .37, .865, path=(0, -.6, 0))
     m = part(light.gate_centring)

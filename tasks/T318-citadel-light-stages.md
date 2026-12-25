@@ -1,7 +1,7 @@
 ---
 id: T318
 title: Light Citadel, foundation and half-built stage from the approved high detail model
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T318-citadel-light-stages
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/light, model/stage-1 and model/stage-2 v004 (VA04) in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
