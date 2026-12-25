@@ -13,7 +13,8 @@
 #   play_match.sh --menu <out-dir>   without one: true clicks and keys in the
 #     start menu open a test and build a base there at one click each
 #   play_match.sh --build <out-dir>  without one: keys and a true click build
-#     BUILD="tower W T" (its id and keys) in a match, with pictures and a film
+#     BUILD="tower W T" (its id and keys) in a match, with pictures and a film;
+#     BUILD_NEEDS=citadel puts one there first, for what cannot be built without it
 #   play_match.sh --steps <out-dir>  without one: the clicks, keys, pictures and films of
 #     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_FPS (20) the frames of a second
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
