@@ -191,6 +191,290 @@
           "code": "VA02"
         }
       ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:57:47.730Z",
+          "author": "claude",
+          "note": "Four sides of the finished building, straight on, from the solid of VA02; left is the building's own left. The weapon racks are loose props: alone in racks.png",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3522263,
+              "sha256": "f624600fe39185bf64e4a7d849e7e67944f665966c01f4655db2bac64cfb630a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3561202,
+              "sha256": "9a77b6649e095ddb18d1faf31d282c693e4b2b7551ce01ed27e5fb4f8665f202"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3561702,
+              "sha256": "201d9e1a267bd437fc50fe3498469fe2f232ae7509b29dcc6fb9919ec20b5226"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3564860,
+              "sha256": "fc43e2600c0864f857f83d84e065902c9b20c4693bcd2b9c0cf7eb91a2061505"
+            },
+            {
+              "name": "racks.png",
+              "kind": "image",
+              "store": "content",
+              "size": 295506,
+              "sha256": "8ff1cc80307ce4f68569541b47b4cc295d45c7783369c0fada378694de228c24"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BAARz)",
+              "tower-dwarf stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/armory/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished building. The buttresses now reach the ground (7 cm above it in VA02)"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:57:48.153Z",
+          "author": "claude",
+          "note": "Foundation: hollow clay foot 1.3 m high, stumps of pillars and buttresses, ramp in place; two pillars in round moulds for their next layer. One crane, stock in rows, seven Smiths at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2026088,
+              "sha256": "374909e4baf5a42a907908806df701e2cfad6ddd122721eae5945f8394d0d5bf"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3750302,
+              "sha256": "c2dc83ea40430ab343b5e2c08f7121fa721adc869ab8aa31afe7555f62ae2004"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BAARz)",
+              "tower-dwarf stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/armory/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid. Lower than the first stage of WBC2, where the pillars are already half high"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:57:48.358Z",
+          "author": "claude",
+          "note": "Half built: pillars without their balls, wall open at 6 m, windows, blue door frame on its centering, scaffold on three sides, half an upper floor. Door, balls and dome wait on the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2737095,
+              "sha256": "da525ff477304f21ae4e13c226099435dd1ef555960b4c6539ba741b79538025"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3736757,
+              "sha256": "a93cc9f432a09f258fade7ef1a6af22adbea09ec72fcf0436a7050a208cd89ba"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BAARz)",
+              "tower-dwarf stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/armory/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid; second stage of WBC2 with the frame and windows of the third"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:57:48.594Z",
+          "author": "claude",
+          "note": "Four sides of the foundation from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1947370,
+              "sha256": "de9abd554021650c40fc4f097ffafb8c1c499b822237817c9834189416ea823b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1860305,
+              "sha256": "0102ebbecc66f3fcecad12f3ac7dff92298e11ca61a745a45cc804da6633cd72"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1948928,
+              "sha256": "5500af5552b97a5282d0e797f69db4fac0866ec808d3653f2f8ae560ffb004bc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2003501,
+              "sha256": "bad0dee38c01686563d13c2700fada2d535d7591c6c992d9a3f7449d67a08759"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BAARz)",
+              "tower-dwarf stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/armory/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished building"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:57:48.970Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3237088,
+              "sha256": "01a5a505d9a37ef560986a9aaea612b7fd729a78ad6d92d795f8b8171304a93e"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3078203,
+              "sha256": "7d0dd28553e604cb3dd5a130b4a1c1d4712fecd3052805df23ab2406ec901e6d"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3153012,
+              "sha256": "e18e07b26d5d0aab8f92af6c9d82cfbd329e6b9f368900b7086357ed75bb8baa"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3061590,
+              "sha256": "3b84958d141cd39e31456b872c4c7ea369c7217948b5e04efe775c4b4f9a0f9d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BAARz)",
+              "tower-dwarf stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/armory/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; outline and wall colour of the finished building"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

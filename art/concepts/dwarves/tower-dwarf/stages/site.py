@@ -497,4 +497,5 @@ def main():
             shot(view, 0 if flat else 30, turns[view.split("-")[-1]], (0, 0, 5.75 if flat else {1: 0.55, 2: 2.75}[STAGE]), 60, (2048, 2048))
 
 
-main()
+if __name__ == "__main__":  # the Armory borrows its carpentry (T376)
+    main()
