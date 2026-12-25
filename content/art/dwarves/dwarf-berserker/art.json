@@ -897,8 +897,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -953,8 +953,8 @@
       ]
     },
     "animation/jog": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1009,8 +1009,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1065,8 +1065,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1128,8 +1128,8 @@
       ]
     },
     "animation/idle-clash": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1191,8 +1191,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1452,6 +1452,11 @@
     },
     "blender": {
       "done": "2026-12-24T15:52:30.960Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "animation": {
+      "done": "2026-12-25T16:28:59.831Z",
       "by": "owner",
       "concept": "v002"
     }
