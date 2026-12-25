@@ -261,6 +261,33 @@ bool FWarComputerResearchTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarComputerSavesTest, "Computer.Saves")
+bool FWarComputerSavesTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	Test.Building(TEXT("citadel"), 2, Test.Start(2))->Level = 3;
+	int32 Out = 0;
+	for (const TCHAR* Type : {TEXT("armory"), TEXT("armory"), TEXT("armory"), TEXT("armory"), TEXT("foundry"), TEXT("workshop"), TEXT("brewery")})
+	{
+		Test.Building(Type, 2, Test.Start(2) + FVector(2400.f, -5400.f + 1800.f * Out++, 0.f));
+	}
+	for (int32 Index = 0; Index < 10; ++Index)
+	{
+		Test.Unit(TEXT("dwarf-infantry"), 2, 3000.f, -700.f + 150.f * Index);
+	}
+	AWarSide& Side = *Test.Match->Side(2);
+	Side.bComputer = true;
+	Side.Stock = {0, 1000, 0, 0};
+	int32 Steps = 0;
+	const float Took = Test.Until([&]
+	{
+		Side.Stock.Gold += ++Steps % 5 == 0; // 240 in a minute, which new soldiers can use up
+		return Side.Known.Contains(TEXT("weaponsmith-1"));
+	}, 240.f);
+	TestTrue(FString::Printf(TEXT("with enough soldiers it saves for better weapons, known after %.0f s"), Took), Took >= 0.f);
+	return true;
+}
+
 WAR_TEST(FWarComputerFullTest, "Computer.Full")
 bool FWarComputerFullTest::RunTest(const FString&)
 {

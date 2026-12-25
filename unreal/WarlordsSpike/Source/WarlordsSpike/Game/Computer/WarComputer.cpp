@@ -642,21 +642,34 @@ bool UWarComputer::IsRich(const FScene& Now, const FWarCost& Price) const
 	return true;
 }
 
-bool UWarComputer::Research(const FScene& Now)
+bool UWarComputer::Research(FScene& Now)
 {
 	for (const TArray<FString>& Row : Rows(TEXT("research")))
 	{
 		const FName What(*Row[0]);
+		const auto Works = [&](const UWarBuilding* Each) { return Each->Queue.ContainsByPredicate([&](const FWarWork& Work) { return Work.What == What; }); };
+		if (Now.Side->Known.Contains(What) || Now.Buildings.ContainsByPredicate(Works))
+		{
+			continue;
+		}
 		for (UWarBuilding* Building : Now.Buildings)
 		{
 			const FWarOffer* Offer = Building->Plan().Research(What);
-			if (!Offer || !Building->IsFinished() || Building->Queue.Num() > FMath::RoundToInt32(Value(TEXT("queue-most"))))
+			if (!Offers(Now, *Building, Offer) || !Building->IsFinished() || Building->Queue.Num() > FMath::RoundToInt32(Value(TEXT("queue-most"))))
 			{
 				continue; // it takes one more than units do, or they would keep it out
 			}
 			const FWarCost Price = WarLinks::Price(*GetWorld(), *Now.Side, Offer->Cost);
-			const bool bTime = Now.Soldiers.Num() >= FCString::Atoi(*Row[1]) || IsRich(Now, Price);
-			if (bTime && Covers(Now.Free, Price) && WarLinks::WhyNotResearch(*Building, What).IsEmpty() && Ask(Now, TEXT("research"), Building, What))
+			if (Now.Soldiers.Num() < FCString::Atoi(*Row[1]) && !IsRich(Now, Price))
+			{
+				break; // the army comes first
+			}
+			if (!Covers(Now.Free, Price))
+			{
+				Take(Now.Free, Price); // saves for it
+				return false;
+			}
+			if (WarLinks::WhyNotResearch(*Building, What).IsEmpty() && Ask(Now, TEXT("research"), Building, What))
 			{
 				UE_LOG(LogWar, Display, TEXT("Computer %d researches: %s at %.0f s"), Now.Side->Number, *What.ToString(), Match->Seconds());
 				return true;
@@ -697,9 +710,8 @@ bool UWarComputer::Work(FMind& Mind, const FScene& Now)
 	return false;
 }
 
-bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, FName Unit) const
+bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, const FWarOffer* Offer) const
 {
-	const FWarOffer* Offer = Building.Plan().Training(Unit);
 	return Offer && Building.Level >= Offer->Level && WarLinks::BaseLevel(*GetWorld(), Now.Side->Number) >= Offer->BaseLevel
 		&& !Offer->Requires.ContainsByPredicate([&](FName Id)
 		{
@@ -765,7 +777,7 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		for (const TArray<FString>& Row : Rows(TEXT("army")))
 		{
 			const FName Unit(*Row[0]);
-			if (Offers(Now, *Building, Unit))
+			if (Offers(Now, *Building, Building->Plan().Training(Unit)))
 			{
 				Choices.Emplace((Have.FindRef(Unit) + 1) / FMath::Max(FCString::Atof(*Row[1]), 0.01f), Unit);
 			}
@@ -775,7 +787,7 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		Choices.RemoveAll([&](const TPair<float, FName>& Each) { return Each.Key > Most; });
 		for (const TPair<FName, FWarUnitType>& Each : Catalog.Units)
 		{
-			if (bBuilder && Each.Value.Tags.Contains(TEXT("builder")) && Offers(Now, *Building, Each.Key))
+			if (bBuilder && Each.Value.Tags.Contains(TEXT("builder")) && Offers(Now, *Building, Building->Plan().Training(Each.Key)))
 			{
 				Choices.Insert({0.f, Each.Key}, 0);
 			}

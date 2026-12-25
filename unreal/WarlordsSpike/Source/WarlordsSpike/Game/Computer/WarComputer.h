@@ -79,7 +79,7 @@ private:
 	bool Convert(FMind& Mind, const FScene& Now);
 	bool Build(FMind& Mind, FScene& Now);
 	bool Place(FMind& Mind, const FScene& Now, FName Type);
-	bool Research(const FScene& Now);
+	bool Research(FScene& Now);
 	bool Work(FMind& Mind, const FScene& Now);
 	FVector RallyFor(const FMind& Mind, const FScene& Now) const;
 	bool Train(FMind& Mind, const FScene& Now);
@@ -100,8 +100,8 @@ private:
 	float Towers(const FMind& Mind, const FVector& At, float Margin) const;
 	/** Whether the Hero may go there alone: no soldiers seen, and no towers seen or to be expected. */
 	bool IsSafe(const FMind& Mind, const FScene& Now, const FVector& At) const;
-	/** Whether a building may make it now, its price aside. */
-	bool Offers(const FScene& Now, const UWarBuilding& Building, FName Unit) const;
+	/** Whether a building may make or research it now, its price aside; false for null. */
+	bool Offers(const FScene& Now, const UWarBuilding& Building, const struct FWarOffer* Offer) const;
 	int32 OpenPlaces(const FScene& Now, const UWarMine& Mine) const;
 	bool Send(const FScene& Now, const TArray<UWarUnit*>& Units, EWarOrder Kind, const FVector& At, UWarBody* Target = nullptr) const;
 	bool Ask(const FScene& Now, FName Verb, UWarBody* Subject, FName What = NAME_None, const FVector& At = FVector::ZeroVector) const;

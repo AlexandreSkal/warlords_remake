@@ -61,8 +61,8 @@
       "columns": ["Research", "Soldiers it wants first"],
       "rows": [
         ["income-1", 14],
-        ["weaponsmith-1", 10],
-        ["armorer-1", 10],
+        ["weaponsmith-1", 8],
+        ["armorer-1", 8],
         ["income-2", 18],
         ["fletcher", 14],
         ["weaponsmith-2", 16],
