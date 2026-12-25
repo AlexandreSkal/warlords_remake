@@ -10,6 +10,7 @@ import { cp, link, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, 
 import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { approvedStep, artSteps, standardFor, stepProgress } from './art-steps.js';
+import { allBuildingStyles, loadBuildingStyles, sameBuilding, sameName, styleOf } from './building-styles.js';
 import { writeJson } from './files.js';
 import { preview } from './previews.js';
 import { loadRaceStyle } from './race-style.js';
@@ -108,6 +109,7 @@ export function validateArt(art) {
   if (typeof art.name !== 'string' || !art.name) errors.push('name is required');
   if (art.kind !== undefined && !artKinds.includes(art.kind)) errors.push('kind must be one of ' + artKinds.join(', '));
   if (art.unitId !== undefined && !idPattern.test(art.unitId ?? '')) errors.push('unitId is not a valid id');
+  if (art.style !== undefined && !idPattern.test(art.style ?? '')) errors.push('style is not a valid id');
   if (art.steps !== undefined && (!art.steps || typeof art.steps !== 'object' || Array.isArray(art.steps) ||
       Object.entries(art.steps).some(([id, mark]) => !idPattern.test(id) || typeof mark?.done !== 'string' || typeof mark.by !== 'string' ||
         (mark.concept !== null && !versionPattern.test(mark.concept ?? ''))))) errors.push('steps must hold done, by and concept');
@@ -205,12 +207,6 @@ function serialized(task) {
   return run;
 }
 
-// Names match when they are equal ignoring case and spacing ("Dwarf Infantry").
-function sameName(a, b) {
-  const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
-  return clean(a) !== '' && clean(a) === clean(b);
-}
-
 export async function raceArt(content, race) {
   const units = await realpath(content).then(root => readdir(join(root, 'art', race), { withFileTypes: true })).catch(error => {
     if (['ENOENT', 'ENOTDIR'].includes(error.code)) return [];
@@ -225,15 +221,35 @@ export async function raceArt(content, race) {
 }
 
 // Unit pages use catalog ids (adix) while art may use readable ids
-// (dwarf-infantry): match the id, a linked unitId, or the same name.
-export async function findArt(content, { race, unit, name }) {
+// (dwarf-infantry): match the id, a linked unitId, or the same name. With a
+// `style`, only the art of that building in that style (T369).
+export async function findArt(content, { race, unit, name, style }) {
   const direct = await readArt(content, { race, unit });
-  if (direct) return direct;
+  if (direct && !style) return direct;
   const candidates = await raceArt(content, race);
-  return candidates.find(art => art.unitId === unit) ?? candidates.find(art => sameName(art.name, name)) ?? null;
+  const found = direct ?? candidates.find(art => art.unitId === unit) ?? candidates.find(art => sameName(art.name, name)) ?? null;
+  if (!style || !found) return found;
+  const styles = await loadBuildingStyles(content, race);
+  return [found, ...candidates].find(art => (art.unit === found.unit || sameBuilding(art, found)) && styleOf(art, styles) === style) ?? null;
 }
 
-export async function createArt(content, { race, unit, name, unitId, kind }) {
+// Every style a building of the race can have, with the art of this one in it or null.
+async function stylesOf(content, { race, unit, name }) {
+  const found = await findArt(content, { race, unit, name });
+  const styles = found && found.kind !== 'building' ? [] : await loadBuildingStyles(content, race);
+  const arts = await Promise.all(styles.map(style => found && findArt(content, { race, unit: found.unit, style: style.id })));
+  return { style: found ? styleOf(found, styles) : null, styles: styles.map((style, index) => ({ ...style, art: arts[index]?.unit ?? null })) };
+}
+
+async function checkStyle(content, { race, kind, style }) {
+  const styles = kind === 'building' ? await loadBuildingStyles(content, race) : [];
+  if (style && !styles.some(entry => entry.id === style)) {
+    throw fail(400, 'Unknown style for this art. ' + (styles.length ? 'Use ' + styles.map(entry => entry.id).join(', ') + '.' : 'Only buildings of a race with building styles have one.'));
+  }
+  return { styles, style: style || styles[0]?.id || null };
+}
+
+export async function createArt(content, { race, unit, name, unitId, kind, style: wanted }) {
   checkId(race, 'race');
   checkId(unit, 'unit');
   if (unitId !== undefined && unitId !== null && unitId !== '') checkId(unitId, 'unit id');
@@ -241,29 +257,39 @@ export async function createArt(content, { race, unit, name, unitId, kind }) {
   const title = text(name, 'name', { required: true });
   if (title.length > 120) throw fail(400, 'Invalid name.');
   return serialized(async () => {
-    const existing = (await raceArt(content, race)).find(art =>
-      art.unit === unit || sameName(art.name, title) || (unitId && (art.unitId === unitId || art.unit === unitId)));
+    const { styles, style } = await checkStyle(content, { race, kind, style: wanted });
+    const arts = await raceArt(content, race);
+    // The same building in another style is not in the way, but its folder is taken (T369).
+    const twin = art => style && sameBuilding(art, { kind, unitId, name: title }) && styleOf(art, styles) !== style;
+    if (arts.some(art => art.unit === unit && twin(art))) unit += '-' + style;
+    const existing = arts.find(art => !twin(art) &&
+      (art.unit === unit || sameName(art.name, title) || (unitId && (art.unitId === unitId || art.unit === unitId))));
     if (existing) {
       throw Object.assign(fail(409, title + ' already has art at ' + existing.race + '/' + existing.unit + '.'),
         { existing: { race: existing.race, unit: existing.unit } });
     }
     const directory = await unitDirectory(content, race, unit, { create: true });
     if (await readManifest(directory)) throw fail(409, 'Art for this unit already exists.');
-    const art = { format: 'warlords-art', version: 1, race, unit, name: title, ...(kind ? { kind } : {}), ...(unitId ? { unitId } : {}), slots: {} };
+    const art = { format: 'warlords-art', version: 1, race, unit, name: title, ...(kind ? { kind } : {}), ...(unitId ? { unitId } : {}), ...(style ? { style } : {}), slots: {} };
     await writeJson(directory, manifestName, art);
     return art;
   });
 }
 
 // Changes what the art is of: a unit or a building, and its catalog entry.
-export async function updateArt(content, { race, unit, kind, unitId }) {
+export async function updateArt(content, { race, unit, kind, unitId, style }) {
   if (kind !== undefined) checkKind(kind);
   if (unitId !== undefined) checkId(unitId, 'unit id');
   return serialized(async () => {
     const art = await readArt(content, { race, unit });
     if (!art) throw fail(404, 'No art for this unit.');
-    const { slots, ...head } = art;
-    const updated = { ...head, ...(kind ? { kind } : {}), ...(unitId ? { unitId } : {}), slots };
+    const { slots, steps, ...head } = art;
+    const updated = { ...head, ...(kind ? { kind } : {}), ...(unitId ? { unitId } : {}), ...(style ? { style } : {}), slots, ...(steps ? { steps } : {}) };
+    if (style) {
+      const { styles } = await checkStyle(content, updated);
+      const taken = (await raceArt(content, race)).find(other => other.unit !== unit && sameBuilding(other, updated) && styleOf(other, styles) === style);
+      if (taken) throw fail(409, art.name + ' already has art in this style at ' + race + '/' + taken.unit + '.');
+    }
     await writeJson(await unitDirectory(content, race, unit), manifestName, updated);
     return updated;
   });
@@ -591,6 +617,11 @@ export function mediaUrl(art, stage, slot, version, file) {
   return '/art-media/' + [art.race, art.unit, stage, slot, version, file].map(encodeURIComponent).join('/');
 }
 
+function styleFields(art, styles) {
+  const style = styleOf(art, styles);
+  return { style, styleName: styles.find(entry => entry.id === style)?.name ?? style };
+}
+
 export async function listArt(content) {
   const base = join(await realpath(content), 'art');
   const races = await readdir(base, { withFileTypes: true }).catch(error => {
@@ -598,6 +629,7 @@ export async function listArt(content) {
     throw error;
   });
   const standards = await loadStandards(content);
+  const styles = await allBuildingStyles(content);
   const entries = [];
   for (const race of races.filter(entry => entry.isDirectory() && idPattern.test(entry.name))) {
     const units = await readdir(join(base, race.name), { withFileTypes: true });
@@ -629,7 +661,7 @@ export async function listArt(content) {
       const progress = standard && stepProgress(standard, art);
       const steps = progress && { done: progress.done, total: progress.total,
         next: progress.steps.find(step => step.id === progress.next)?.name ?? null };
-      entries.push({ race: art.race, unit: art.unit, name: art.name, kind: art.kind ?? 'unit', unitId: art.unitId ?? null, stages: summary, openRequests, cover: cover?.url ?? null, coverHash: cover?.sha ?? null, steps });
+      entries.push({ race: art.race, unit: art.unit, name: art.name, kind: art.kind ?? 'unit', unitId: art.unitId ?? null, ...styleFields(art, styles[art.race] ?? []), stages: summary, openRequests, cover: cover?.url ?? null, coverHash: cover?.sha ?? null, steps });
     }
   }
   return entries.sort((a, b) => a.race.localeCompare(b.race) || a.unit.localeCompare(b.unit));
@@ -752,6 +784,17 @@ export async function artRoute(request, response, pathname, searchParams, { body
     }
     return true;
   }
+  const buildingStyles = /^\/api\/art-styles(?:\/([^/]+)\/([^/]+))?$/.exec(pathname);
+  if (buildingStyles && request.method === 'GET') {
+    const [, race, unit] = buildingStyles;
+    try {
+      json(response, 200, race ? await stylesOf(content, { race, unit, name: searchParams.get('name') }) : await allBuildingStyles(content));
+    } catch (error) {
+      if (!error.status) throw error;
+      json(response, error.status, { error: error.message });
+    }
+    return true;
+  }
   if (pathname !== '/api/art' && !pathname.startsWith('/api/art/')) return false;
   const parts = pathname === '/api/art' ? [] : pathname.slice('/api/art/'.length).split('/');
   try {
@@ -765,7 +808,7 @@ export async function artRoute(request, response, pathname, searchParams, { body
       const art = await deleteArt({ content, media }, { race, unit, stage, slot, version });
       json(response, 200, art ?? { deleted: race + '/' + unit });
     } else if (request.method === 'GET' && parts.length === 2) {
-      const art = await findArt(content, { race: parts[0], unit: parts[1], name: searchParams.get('name') });
+      const art = await findArt(content, { race: parts[0], unit: parts[1], name: searchParams.get('name'), style: searchParams.get('style') });
       if (art) json(response, 200, art);
       else json(response, 404, { error: 'No art for this unit.' });
     } else if (request.method === 'POST' && parts.length === 5) {

@@ -6,6 +6,7 @@
   "name": "Citadel",
   "kind": "building",
   "unitId": "bkd0",
+  "style": "granite-iron",
   "slots": {
     "concept/option-a": {
       "approved": "v001",

@@ -1,6 +1,8 @@
 import { el, empty, link, main } from '../dom.js';
 import { heading } from '../components/page.js';
 import { standardUrl, standardWarning } from '../components/unit-standard.js';
+import { allStyles, stylePicker } from '../components/style-picker.js';
+import { chosenStyle, inStyle, missingIn } from '../building-styles.js';
 import { artUrl, createArt, lightPicture, stages } from '../art-data.js';
 
 function field(label, name, value = '', attrs = {}) {
@@ -54,16 +56,29 @@ export default async function render() {
   else {
     const header = el('tr', {}, el('th', { scope: 'col' }, 'Unit'), el('th', { scope: 'col' }, 'Cover'), el('th', { scope: 'col' }, 'Steps'),
       stages.map(([, label]) => el('th', { scope: 'col' }, label)), el('th', { scope: 'col' }, 'Requests'));
-    const rows = units.map(entry => el('tr', {},
-      el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit)), el('br'), el('small', {}, entry.race)),
+    const styles = await allStyles().catch(() => ({}));
+    const row = entry => el('tr', {},
+      el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit)), el('br'), el('small', {}, entry.race + (entry.styleName ? ' · ' + entry.styleName : ''))),
       el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, ...lightPicture(entry.cover, entry.coverHash, '5rem'), alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
       el('td', {}, entry.steps ? [el('strong', {}, entry.steps.done + ' of ' + entry.steps.total), ' ', el('br'),
         el('small', {}, entry.steps.next ? 'Next: ' + entry.steps.next : 'All done')] : '—'),
       entry.error ? el('td', { colspan: String(stages.length), class: 'field-error' }, entry.error)
         : stages.map(([id]) => el('td', {}, id + ' ' + entry.stages[id].approved + '/' + entry.stages[id].slots)),
-      el('td', entry.openRequests ? {} : { class: 'nothing' }, entry.openRequests ? entry.openRequests + ' open' : '—')));
+      el('td', entry.openRequests ? {} : { class: 'nothing' }, entry.openRequests ? entry.openRequests + ' open' : '—'));
+    const body = el('tbody');
+    // The same row, with nothing in it but the way to start (T369).
+    const missingRow = (entry, style) => el('tr', { class: 'nothing' },
+      el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit) + '?style=' + style), el('br'), el('small', {}, entry.race)),
+      el('td', { colspan: String(stages.length + 3) }, 'Not made in this style yet. It exists in ' + entry.styleName + '.'));
+    const draw = style => body.replaceChildren(...inStyle(units, styles, style).map(row),
+      ...missingIn(units, styles, style).map(entry => missingRow(entry, style)));
+    const known = [...new Map(Object.values(styles).flat().map(style => [style.id, style])).values()];
+    const asked = chosenStyle();
+    const first = known.some(style => style.id === asked) ? asked : '';
+    draw(first);
+    if (known.length) main.append(stylePicker(known, first, draw, { all: true }));
     main.append(el('div', { class: 'table-wrap' }, el('table', { 'aria-label': 'Unit art', class: 'art-table' },
-      el('thead', {}, header), el('tbody', {}, rows))));
+      el('thead', {}, header), body)));
   }
   main.append(createForm());
 }

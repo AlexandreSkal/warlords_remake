@@ -43,11 +43,13 @@ export function racesOf(catalog, arts) {
 export function entriesOf(catalog, arts, race, kind) {
   const records = catalog?.races?.find(entry => entry.id === race)?.[kind] ?? [];
   const ours = arts.filter(entry => entry.race === race && kindOf(entry) === kind);
-  const matches = new Map(ours.map(entry => [catalogUnit(catalog, entry), entry]));
+  const matches = Map.groupBy(ours, entry => catalogUnit(catalog, entry));
   return [
-    ...records.map(record => {
-      const own = matches.get(record) ?? null;
-      return { ...record, id: own?.unit ?? record.id, art: own };
+    ...records.flatMap(record => {
+      const own = matches.get(record) ?? [null];
+      // A building has one art for each style (T369).
+      return own.map(art => ({ ...record, id: art?.unit ?? record.id, art,
+        name: own.length > 1 ? record.name + ' · ' + (art.styleName ?? art.unit) : record.name }));
     }),
     ...ours.filter(entry => !catalogUnit(catalog, entry)).map(entry => ({ id: entry.unit, name: entry.name, art: entry })),
   ];

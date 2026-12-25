@@ -6,6 +6,7 @@
   "name": "Tower (Dwarf)",
   "kind": "building",
   "unitId": "bwtd",
+  "style": "wbc2",
   "slots": {
     "concept/option-a": {
       "approved": "v002",

@@ -111,6 +111,12 @@ WBC2 building and the style of its race. Copy the scripts to the folder of the
 new building and change them there. Draw level 1 only; give the size of the
 building in metres, compared with the units of its race.
 
+**Building styles** (owner, T369): a base can exist in more than one style. The Dwarves have
+`wbc2`, Original (WBC2), ochre clay like the Tower and the Armory, and `granite-iron`, Granite and
+Iron, the first Citadel. Each building in each style is art of its own; all the buildings of a
+style must look like one base, so attach only references of that style. The list is
+`buildingStyles` in `content/art/<race>/style.json`.
+
 Temples and mines (T231) are in the race `common`: neutral, without the style
 of a race, with one clear spot for the colour of the owner. A mine is never
 built, only converted, and a razed one comes back by itself: its stage 1 is the

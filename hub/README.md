@@ -293,6 +293,15 @@ buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the quest
 are in Common beside the temples (T231),
 with the three guardians (`BWGC`, `BWGS`, `BWGI`, T237) and what spells summon (`BWIC`, `BWBR`, `BMBP`, `BMCP`, T240); the Spider Eggs (`BMEG`) are in Dark Elves. The orders of each stage are `buildingGoals` in `server/art-flow.js`.
 
+Building styles (T369): a base can have several styles, listed in `buildingStyles` of
+`content/art/<race>/style.json`, the original first. A building's `art.json` says its `style`; the
+same building in another style is art of its own (`citadel` and `citadel-wbc2`), so versions,
+steps and approvals never mix. The Building style dropdown is on `/production/art`, the art page
+of a building, `/races/<race>/buildings` and the page of a building; the browser remembers the
+choice and `?style=<id>` sets it. A style without art for that building offers to start it.
+`GET /api/art-styles` lists the styles of every race, `/api/art-styles/<race>/<id>` the ones of a
+building with its art in each. `styleNotes` in `server/art-flow.js` tells a run the style.
+
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation), plus the art steps done and the next
 one. `/production/art/<race>/<unit>`
