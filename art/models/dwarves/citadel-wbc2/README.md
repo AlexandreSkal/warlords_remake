@@ -72,6 +72,6 @@ end with their own; what a level keeps stands all the time.
 |---|---|---|
 | Level 1 | 40 s | 18,741 |
 | Level 2 | 24 s | 20,315 |
-| Level 3 | 24 s | 24,223 |
+| Level 3 | 24 s | 24,251 |
 | Level 4 | 24 s | 20,473 |
 | Level 5 | 24 s | 20,661 |
