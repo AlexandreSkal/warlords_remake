@@ -906,8 +906,8 @@
       "title": "Bolt"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -956,8 +956,8 @@
       ]
     },
     "model/stock": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -998,8 +998,8 @@
       ]
     },
     "model/bow": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1040,8 +1040,8 @@
       ]
     },
     "model/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1082,8 +1082,8 @@
       ]
     },
     "model/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1124,8 +1124,8 @@
       ]
     },
     "model/bolt": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1166,8 +1166,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1329,6 +1329,16 @@
     },
     "views": {
       "done": "2026-12-25T02:10:06.616Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T02:22:09.231Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T02:22:09.271Z",
       "by": "owner",
       "concept": "v001"
     }
