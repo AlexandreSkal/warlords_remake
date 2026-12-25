@@ -1902,6 +1902,72 @@
         }
       ],
       "title": "Melhoria para o nível 2"
+    },
+    "animation/level-3-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T23:27:40.456Z",
+          "author": "claude",
+          "note": "From level 2 to level 3, 28 s, in the game camera (T413): domes come off, wings, gate tower and corner towers are laid over and raised, level bridges, taller path posts, the iron crown. Second film: the upgrade is cancelled and runs all the way back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 9128744,
+              "sha256": "9243998e293c82d8dc49caa642251dd375d1fc028389e6d27926acfa944ac56f"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4627576,
+              "sha256": "a98e00a0c0297c10c7b1391a0b0b4f537e8bb21c7c8dbf742a8bb8ed4a2099fe"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 31232347,
+              "sha256": "6b8890844ff7a600490c462fc65cf2df3b428a3be75bfa0263f9c27afe351ffd"
+            },
+            {
+              "name": "citadel-level-3-upgrade.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 22449312,
+              "sha256": "8a0854acdc8ead516e903182d7f29d3cf011b551dbf86cacd36086fd2461d679"
+            },
+            {
+              "name": "citadel-level-3-upgrade.json",
+              "kind": "file",
+              "store": "media",
+              "size": 43193,
+              "sha256": "5d2052912159fc945ed326e07df45be8b04419340a9aea4f6a67c1fadc308ff7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "upgrades.py",
+            "settings": "art/models/dwarves/citadel-wbc2/run_going_up.sh, level 3, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved level 2 at the start and level 3 at the end, no jumps. Smiths may pass through things for a moment. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "model/level-3-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Melhoria para o nível 3"
     }
   },
   "steps": {
