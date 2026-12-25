@@ -83,7 +83,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "WarPace, from mechanics/move-speed. The art still asks for clips by 50 cm/s a point (T260)."
+        "note": "WarPace, from mechanics/move-speed. The clips of the units are made and checked against the same table (T324)."
       },
       "ours": {
         "rule": "The WBC2 table with 2 m a cell: Speed 4 walks 3.3 m/s, 10 walks 4.7 and 20 walks 6.9.",

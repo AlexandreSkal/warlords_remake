@@ -24,6 +24,7 @@ namespace
 {
 	constexpr int32 CardColumns = 4;
 	constexpr int32 MostCards = 12;
+	constexpr int32 TradeAmounts = 6;
 	constexpr int32 QueueShown = 6;
 	constexpr int32 TilesShown = 12;
 	constexpr int32 LinesShown = 8;
@@ -231,6 +232,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		]));
 	Put(TEXT("resource-bar"), Stocks());
 	Put(TEXT("card-dialog"), CardDialog());
+	Put(TEXT("card-dialog"), TradeDialog());
 	Put(TEXT("control-groups"), GroupRow());
 	Put(TEXT("status-line"), StatusLine());
 
@@ -682,6 +684,96 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 		]);
 }
 
+TSharedRef<SWidget> SWarScreen::DialogHead()
+{
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Words([this] { return Screen->DialogTitle(); }, 26.f, FArt::Gold)]
+		+ SHorizontalBox::Slot().AutoWidth()
+		[
+			SNew(SButton).ButtonStyle(&Art->Bare).IsFocusable(false).ContentPadding(0.f)
+			.OnClicked_Lambda([this] { Screen->CloseDialog(); return FReply::Handled(); })
+			[Image(Art->Picture(TEXT("close")), 34.f)]
+		];
+}
+
+TSharedRef<SWidget> SWarScreen::TradeCard(int32 Index, float Wide)
+{
+	const auto Now = [this, Index] { return CardAt(Index); };
+	const auto IsOn = [Now] { return Now() && Now()->bOn; };
+	return ShownWhen([Now] { return Now() != nullptr; },
+		SNew(SBox).WidthOverride(Wide).HeightOverride(58.f)
+		[
+			SNew(SButton)
+			.ButtonStyle(&Art->Card)
+			.IsFocusable(false)
+			.ContentPadding(FMargin(9.f, 8.f, 9.f, 6.f))
+			.OnClicked_Lambda([this, Now] { if (Now()) { Screen->Pick(FName(Now()->Id)); } return FReply::Handled(); })
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot().VAlign(VAlign_Center)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+					[
+						ShownWhen([Now] { return Now() && !Now()->Icon.IsNone(); },
+							SNew(SBox).WidthOverride(30.f).HeightOverride(26.f).Padding(FMargin(0.f, 0.f, 4.f, 0.f))
+							[
+								SNew(SImage).Image_Lambda([this, Now] { return Now() ? Art->Picture(FName(TEXT("icon_") + Now()->Icon.ToString())) : nullptr; })
+							])
+					]
+					+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Words([Now] { return Now() ? Now()->Name : FString(); }, 18.f, [IsOn] { return IsOn() ? FArt::Gold : FArt::Dim; })]
+				]
+				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center)[Words([Now] { return Now() ? Now()->KeyText() : FString(); }, 17.f, FArt::Gold)]
+				+ SOverlay::Slot().VAlign(VAlign_Bottom)
+				[
+					ShownWhen(IsOn, SNew(SBox).HeightOverride(4.f)[SNew(SImage).Image(White()).ColorAndOpacity(FArt::Gold)])
+				]
+			]
+		]);
+}
+
+TSharedRef<SWidget> SWarScreen::TradeDialog()
+{
+	const auto Last = [this]() -> const FWarButton* { return Screen->Cards().IsEmpty() ? nullptr : &Screen->Cards().Last(); };
+	const TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox);
+	const auto AddRow = [&](const TCHAR* Asks, int32 First, int32 Count, float Wide)
+	{
+		const TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(88.f)[Words(Asks, 20.f, FArt::Pale)]];
+		for (int32 Index = First; Index < First + Count; ++Index)
+		{
+			Row->AddSlot().AutoWidth().Padding(2.f)[TradeCard(Index, Wide)];
+		}
+		Rows->AddSlot().AutoHeight().Padding(0.f, 2.f)[Row];
+	};
+	AddRow(TEXT("Give"), 0, War::Resources, 150.f);
+	AddRow(TEXT("For"), War::Resources, War::Resources, 150.f);
+	AddRow(TEXT("Amount"), 2 * War::Resources, TradeAmounts, 98.f);
+	return SNew(SBox).VAlign(VAlign_Bottom)
+	[
+		ShownWhen([this] { return Screen->Dialog() == EWarDialog::Trade; },
+			Framed(TEXT("frame"), 20.f,
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)[DialogHead()]
+				+ SVerticalBox::Slot().AutoHeight()[Rows]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+				[
+					SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(12.f)
+					[
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().VAlign(VAlign_Center)
+						[
+							Words([Last] { return !Last() ? FString() : Last()->Why.IsEmpty() ? Last()->Text : Last()->Why; }, 20.f, [Last] { return Last() && !Last()->Why.IsEmpty() ? FArt::Red : FArt::Gold; }, true)
+						]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+						[
+							SNew(SBox).WidthOverride(150.f).HeightOverride(48.f)[PlainButton([] { return FString(TEXT("Trade  (T)")); }, 20.f, [this] { Screen->Pick(TEXT("trade")); })]
+						]
+					]
+				]))
+	];
+}
+
 TSharedRef<SWidget> SWarScreen::CardDialog()
 {
 	const TSharedRef<SGridPanel> Grid = SNew(SGridPanel);
@@ -692,19 +784,12 @@ TSharedRef<SWidget> SWarScreen::CardDialog()
 	const auto Over = [this] { return CardAt(CardAt(OverCard) ? OverCard : 0); };
 	return SNew(SBox).VAlign(VAlign_Bottom)
 	[
-		ShownWhen([this] { return Screen->Dialog() != EWarDialog::None; },
+		ShownWhen([this] { return Screen->Dialog() != EWarDialog::None && Screen->Dialog() != EWarDialog::Trade; },
 			Framed(TEXT("frame"), 20.f,
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)
 				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Words([this] { return Screen->DialogTitle(); }, 26.f, FArt::Gold)]
-					+ SHorizontalBox::Slot().AutoWidth()
-					[
-						SNew(SButton).ButtonStyle(&Art->Bare).IsFocusable(false).ContentPadding(0.f)
-						.OnClicked_Lambda([this] { Screen->CloseDialog(); return FReply::Handled(); })
-						[Image(Art->Picture(TEXT("close")), 34.f)]
-					]
+					DialogHead()
 				]
 				+ SVerticalBox::Slot().AutoHeight()[Grid]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 6.f, 0.f, 0.f)

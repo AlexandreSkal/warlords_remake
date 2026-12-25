@@ -55,6 +55,7 @@ private:
 		TWeakObjectPtr<UWarBody> Prey;
 		int32 Tries = 0;
 		int32 Tour = 0;       // places searched while no enemy is known
+		bool bWantsPost = false; // a Trading Post would pay
 		TSet<TWeakObjectPtr<UWarBody>> Seen; // enemy buildings once seen
 	};
 
@@ -66,7 +67,9 @@ private:
 		TArray<UWarBuilding*> Buildings;
 		TArray<UWarMine*> Mines;       // all on the map
 		TArray<UWarBody*> Enemies;     // that it sees
-		FWarCost Free;                 // stock that is not promised yet
+		FWarCost Free;                 // stock that is not promised yet; below nothing: what a price it saves for still lacks
+		FWarCost Later;                // prices that wait for its soldiers: not saved for yet, but not traded away
+		FWarCost Unit;                 // the unit it would train now if it could pay
 	};
 
 	void Step();
@@ -82,7 +85,9 @@ private:
 	bool Research(FScene& Now);
 	bool Work(FMind& Mind, const FScene& Now);
 	FVector RallyFor(const FMind& Mind, const FScene& Now) const;
-	bool Train(FMind& Mind, const FScene& Now);
+	bool Train(FMind& Mind, FScene& Now);
+	/** Gives what piles up for what it lacks most, or sees that a Trading Post would pay. */
+	bool Trade(FMind& Mind, const FScene& Now);
 	bool Attack(FMind& Mind, const FScene& Now);
 	bool Repair(FMind& Mind, const FScene& Now);
 

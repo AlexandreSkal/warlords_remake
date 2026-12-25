@@ -23,21 +23,26 @@ test('the button checks the animations against the present balance speed', async
   const units = join(hub.content, 'balance/units');
   await mkdir(units, { recursive: true });
   const speed = value => writeFile(join(units, 'archer.json'), JSON.stringify({ id: 'archer', stats: { speed: value } }));
-  await speed(6);
+  // Milliseconds a cell at Speed 0 to 4, as in content/mechanics/move-speed.json.
+  const rows = [1200, 900, 800, 700, 600].map((ms, points) => [points, ms]);
+  await mkdir(join(hub.content, 'mechanics'), { recursive: true });
+  await writeFile(join(hub.content, 'mechanics/move-speed.json'), JSON.stringify({ id: 'move-speed', tables: [{ id: 'step', rows }] }));
+  await speed(3);
   await page.goto('/production/unit-standard');
   const section = page.getByRole('region', { name: 'Animation and speed' });
   await expect(section).toContainText('Every unit has two ways to move');
   await section.getByRole('button', { name: 'Check animations' }).click();
   await expect(section).toContainText('1 of 1 units need new animations');
   const row = section.getByRole('row').filter({ hasText: 'BP_ArcherUnit' });
-  await expect(row).toContainText('Run, plays at 1.67×');
-  await expect(row).toContainText('Make a clip near 300 cm/s.');
-  await speed(5);
+  await expect(row).toContainText('Run, plays at 1.59×');
+  await expect(row).toContainText('Walk (120 cm/s): 0 to 0.3');
+  await expect(row).toContainText('Make a clip near 286 cm/s.');
+  await speed(2);
   await section.getByRole('button', { name: 'Check animations' }).click();
   await expect(section).toContainText('All 1 units fit');
   await expect(row).toContainText('Run, plays at 1.39×');
-  await expect(row).toContainText('the balance speed 5 asks for 250');
-  await rm(join(hub.content, 'balance'), { recursive: true });
+  await expect(row).toContainText('the balance speed 2 asks for 250');
+  for (const folder of ['balance', 'mechanics']) await rm(join(hub.content, folder), { recursive: true });
 });
 
 test('Home and the art pages warn about units out of the standard', async ({ page }) => {

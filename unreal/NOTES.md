@@ -439,7 +439,8 @@ a unit (also after `setup_dwarf_infantry.py` and `lock_dwarf_root.py`).
 ## Light units (T177, 2026-12-23)
 
 For a unit that followed the ten art steps, first the Dwarf Runner. One file
-per unit in `unreal/units/`: clips, speed, texture sizes and far versions.
+per unit in `unreal/units/`: clips, texture sizes and far versions. Its speed comes from the
+balance and `content/mechanics/move-speed.json` (T324).
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P scripts/blender/export_light_unit.py -- \
@@ -461,6 +462,11 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   one whose own speed is nearest to the unit's, and keeps it up to 10% past
   the middle so that it does not flicker. `gpu_units.py` measures both speeds;
   the audit records them for the speed rule of the Hub.
+- The game has two places for ways to move. Since T324 the Dwarves but the Runner put `Jog`
+  and `Sprint` there: nobody walks under 167 cm/s on level ground, and the Walk (80) would play
+  at twice its speed. The Walk is imported too, but not played.
+- All of a race again: make the clips of each unit, then `export_light_unit.py`, then one
+  `headless.sh` with one import per unit and `gpu_units.py` at the end.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.

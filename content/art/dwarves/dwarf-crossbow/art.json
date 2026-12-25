@@ -1574,6 +1574,65 @@
         }
       ],
       "title": "Voice"
+    },
+    "animation/sprint": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:19:14.490Z",
+          "author": "claude",
+          "note": "Run for the speed of the match (333 cm/s): covers 363 cm/s, crossbow at the hip. The Runner's captured run with a shorter stride (T324)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Sprint-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 595423,
+              "sha256": "d3446d11f149dfa3bfe92c3e91bd8a7384d5f0dfc5865949333fe0231c08d123"
+            },
+            {
+              "name": "Sprint.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 559118,
+              "sha256": "1e59456d703086748396d8dadbfb293ac95b3e4e9d431b168c08286d12171083"
+            },
+            {
+              "name": "Sprint.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1240004,
+              "sha256": "24ee4f3799235626d84e673cd46289310592818cb5d774dc809530075fd7fe12"
+            },
+            {
+              "name": "A_DwarfCrossbow_Sprint.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195676,
+              "sha256": "b69073713a1748b1e553e220e8f0d2a4e1067bb0ffde1005ed3ecd1149f0183c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-crossbow/animation/make_clips.py; 24 fps, in place",
+            "references": [
+              "Quaternius Universal Animation Library, Jog_Fwd_Loop, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
     }
   },
   "steps": {
@@ -1609,6 +1668,16 @@
     },
     "blender": {
       "done": "2026-12-24T11:11:14.751Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "animation": {
+      "done": "2026-12-24T22:39:06.486Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "unreal": {
+      "done": "2026-12-24T22:39:10.481Z",
       "by": "owner",
       "concept": "v003"
     }

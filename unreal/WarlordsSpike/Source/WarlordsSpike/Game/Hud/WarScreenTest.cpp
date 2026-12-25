@@ -32,7 +32,7 @@ namespace
 			FActorSpawnParameters How;
 			How.Owner = Player;
 			Screen = World->SpawnActor<AWarScreen>(How);
-			for (const TCHAR* Verb : {TEXT("place"), TEXT("train"), TEXT("research"), TEXT("upgrade"), TEXT("cancel"), TEXT("rally"), TEXT("raze"), TEXT("convert"), TEXT("repair")})
+			for (const TCHAR* Verb : {TEXT("place"), TEXT("train"), TEXT("research"), TEXT("upgrade"), TEXT("cancel"), TEXT("rally"), TEXT("raze"), TEXT("convert"), TEXT("repair"), TEXT("trade")})
 			{
 				Match->TeachCommand(Verb, [this](AWarSide&, const FWarCommand& Command) { Asked.Add(Command); return FString(); });
 			}
@@ -153,6 +153,71 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	TestTrue(TEXT("Ctrl+C converts from the Citadel"), Test.Last(TEXT("convert"), NAME_None) && Test.Asked.Last().Subject == Citadel);
 	Screen.PressKey(EKeys::D, true);
 	TestTrue(TEXT("Ctrl+D razes"), Test.Last(TEXT("raze"), NAME_None) && Test.Asked.Last().Subject == Citadel);
+	return true;
+}
+
+WAR_TEST(FWarScreenTradeTest, "Hud.Screen.Trade")
+bool FWarScreenTradeTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarBuilding* Post = Test.Building(TEXT("trading-post"), 1, 3000.f, 0.f);
+		FWarCost& Stock = Test.Match->Side(1)->Stock;
+		Stock = {0, 500, 900, 400};
+		const auto Pick = [&](const FKey& Key, FName Card) { bKeys ? (void)Screen.PressKey(Key) : Screen.Pick(Card); };
+		const auto Result = [&] { return Screen.Cards().IsEmpty() ? FString() : Screen.Cards().Last().Text; };
+		const auto Asked = [&](FName From, FName For, int32 Amount)
+		{
+			const FWarCommand* Last = Test.Asked.IsEmpty() ? nullptr : &Test.Asked.Last();
+			return Last && Last->Verb == TEXT("trade") && Last->Subject == Post && Last->What == From && Last->For == For && Last->Number == Amount;
+		};
+		const auto Chosen = [&] { return FString::JoinBy(Screen.Cards().FilterByPredicate([](const FWarButton& Each) { return Each.bOn; }), TEXT(" "), [](const FWarButton& Each) { return Each.Id.ToString(); }); };
+
+		Test.Player->Select({Post});
+		bKeys ? (void)Screen.PressKey(EKeys::T) : Screen.Press(TEXT("trade"));
+		if (!TestTrue(TEXT("T opens the trade"), Screen.Dialog() == EWarDialog::Trade))
+		{
+			return false;
+		}
+		TestEqual(TEXT("what there is most of for what there is least of, 100 at first"), Chosen(), FString(TEXT("from-crystal for-gold amount-100")));
+		TestEqual(TEXT("it says what comes out"), Result(), FString(TEXT("100 crystal for 50 gold")));
+		Pick(EKeys::T, TEXT("trade"));
+		TestTrue(TEXT("T again trades"), Asked(TEXT("crystal"), TEXT("gold"), 100));
+		TestTrue(TEXT("and more can follow"), Screen.Dialog() == EWarDialog::Trade);
+
+		Pick(EKeys::E, TEXT("from-stone"));
+		Pick(EKeys::S, TEXT("for-metal"));
+		Pick(EKeys::V, TEXT("amount-300"));
+		TestEqual(TEXT("both and the amount can be chosen"), Result(), FString(TEXT("300 stone for 150 metal")));
+		Pick(EKeys::T, TEXT("trade"));
+		TestTrue(TEXT("and are asked for"), Asked(TEXT("stone"), TEXT("metal"), 300));
+		Pick(EKeys::N, TEXT("amount-500"));
+		TestEqual(TEXT("no more than there is"), Result(), FString(TEXT("400 stone for 200 metal. You have no more")));
+		Stock.Metal = 970;
+		Screen.Refresh();
+		TestEqual(TEXT("nor than there is room for"), Result(), FString(TEXT("60 stone for 30 metal. There is no room for more")));
+		Pick(EKeys::D, TEXT("for-stone"));
+		TestEqual(TEXT("one for itself turns them round"), Chosen(), FString(TEXT("from-metal for-stone amount-500")));
+		Pick(EKeys::D, TEXT("for-stone"));
+		TestEqual(TEXT("the same again changes nothing"), Chosen(), FString(TEXT("from-metal for-stone amount-500")));
+
+		Stock.Metal = 0;
+		Screen.Refresh(); // ten times a second in a match
+		Test.Asked.Reset();
+		Pick(EKeys::T, TEXT("trade"));
+		TestTrue(TEXT("without metal nothing is asked, and it says why"), Test.Asked.IsEmpty() && Screen.IsWarning() && Screen.Status() == TEXT("Too little metal to trade"));
+		Screen.PressKey(EKeys::Escape);
+		TestTrue(TEXT("Esc closes it"), Screen.Dialog() == EWarDialog::None && !Screen.IsMenuOpen());
+		bKeys ? (void)Screen.PressKey(EKeys::T) : Screen.Press(TEXT("trade"));
+		TestEqual(TEXT("the choice is still there"), Chosen(), FString(TEXT("from-metal for-stone amount-500")));
+
+		Test.Player->Select({Test.Building(TEXT("armory"), 1, 6000.f, 0.f)});
+		Screen.Refresh();
+		TestTrue(TEXT("another building closes it"), Screen.Dialog() == EWarDialog::None);
+		TestFalse(TEXT("where T means nothing"), Screen.PressKey(EKeys::T));
+	}
 	return true;
 }
 

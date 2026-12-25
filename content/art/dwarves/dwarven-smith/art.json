@@ -1660,6 +1660,65 @@
         }
       ],
       "title": "Voice"
+    },
+    "animation/sprint": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:19:14.724Z",
+          "author": "claude",
+          "note": "Run for the speed of the match (333 cm/s): covers 364 cm/s, a hammer in each hand. The Runner's captured run with a shorter stride (T324)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Sprint-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 565228,
+              "sha256": "8a49955be9792ac8c7595969dce32aa320e9bd81366d74d5c23a70278830fd4a"
+            },
+            {
+              "name": "Sprint.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 555596,
+              "sha256": "9b73ecfdee42824809725fe98ca93f7daaa11aa00c16b80ea5b9f0fb392bc06c"
+            },
+            {
+              "name": "Sprint.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 895332,
+              "sha256": "26f65532220d987e4359b32edc43919fb25ed332d8c5bfd6a5c4b07f2dd985c2"
+            },
+            {
+              "name": "A_DwarvenSmith_Sprint.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195676,
+              "sha256": "8d10d3f413f038e13a32566968c7837f7e7c652aa6760d4753fd21e726a1541a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarven-smith/animation/make_clips.py; 24 fps, in place",
+            "references": [
+              "Quaternius Universal Animation Library, Jog_Fwd_Loop, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; looked at by the author only"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

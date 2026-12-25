@@ -90,6 +90,8 @@ struct FWarCommand
 	UPROPERTY() TObjectPtr<UWarBody> Subject;
 	UPROPERTY() TArray<TObjectPtr<UWarBody>> Units;
 	UPROPERTY() FName What;
+	/** What is wanted for it, in a trade. */
+	UPROPERTY() FName For;
 	UPROPERTY() FVector Place = FVector::ZeroVector;
 	UPROPERTY() int32 Number = 0;
 	/** The builders finish what they do first (Shift). */

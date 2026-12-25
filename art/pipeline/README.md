@@ -39,7 +39,9 @@ back that step and the ones after it.
   it as an extra bone above `root`, the root lock holds the wrong bone, and
   the unit walks ahead and jumps back (T146).
 - Step 8, speed (rule, owner, 2026-12-23): look up `stats.speed` in
-  `content/balance/units/<unit>.json` first. One point is 50 cm/s in Unreal.
+  `content/balance/units/<unit>.json` first. `content/mechanics/move-speed.json` turns
+  it into the speed of the match, with cells of 2 m (T324): Speed 4 walks 333 cm/s.
+  `tools/pace.py` reads it for the scripts (`pace.of_unit`, `pace.fitting`).
   Every unit has at least two clips that move it (walk and run), because
   bonuses and slopes change its speed in the game, and one of them must play
   at 0.75 to 1.5 times its own speed at the balance speed. When none fits,

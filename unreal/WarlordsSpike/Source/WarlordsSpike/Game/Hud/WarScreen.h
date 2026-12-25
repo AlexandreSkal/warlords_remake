@@ -14,7 +14,7 @@ class UWarStartMenu;
 struct FWarScreenArt;
 
 /** The dialog with cards that is open. */
-enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances };
+enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances, Trade };
 
 /** The building in the player's hand. */
 struct FWarPlacing
@@ -159,6 +159,8 @@ private:
 	void Open(EWarDialog Which);
 	void Place(FName Type);
 	void Aim(FName Button, const FString& Text);
+	/** A card of the trade dialog: a choice, or the trade itself. */
+	void PickTrade(FName Card);
 	void Ask(FName Verb, UWarBody* Subject, FName What = NAME_None, const FVector& Place = FVector::ZeroVector, int32 Number = 0);
 	void SelectOne(UWarBody* Body, bool bGo);
 	bool IsRefused() const;
@@ -190,6 +192,8 @@ private:
 	EWarDialog NowDialog = EWarDialog::None;
 	/** The building whose products the dialog shows. */
 	TWeakObjectPtr<UWarBuilding> DialogOf;
+	/** Kept from one trade to the next; nothing before the first. */
+	TOptional<FWarTrading> Trading;
 	FWarPlacing InHand;
 	FName Aiming;
 	FString Hint;
