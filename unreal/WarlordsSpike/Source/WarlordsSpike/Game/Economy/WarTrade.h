@@ -8,6 +8,7 @@
 class AWarSide;
 class UWarBuilding;
 class UWarMatch;
+class UWarUnit;
 
 /** What a trade takes and brings. */
 struct FWarDeal
@@ -39,10 +40,10 @@ public:
 	static bool IsPost(FName Building);
 	/** The trading building a side of this race needs no research for; None without one. */
 	static FName PostOf(FName Race);
+	/** Whether Research only opens the trade in this building, and the race trades there without it. */
+	static bool IsNeedless(FName Building, FName Race, FName Research);
 	/** Why its side cannot trade in this building; empty when it can. */
 	FString WhyNot(const UWarBuilding& Building) const;
-	/** Whether Research only opens the trade here, and the side trades here without it. */
-	bool IsNeedless(const UWarBuilding& Building, FName Research) const;
 
 	/** Percent of what is given. */
 	int32 Rate(int32 Side) const;
@@ -52,6 +53,8 @@ public:
 	 */
 	FWarDeal Deal(const AWarSide& Side, EWarResource From, EWarResource For, int32 Amount) const;
 
+	/** Whether a hero has the Trading ability. Hero abilities do not exist yet: who makes them sets this. */
+	TFunction<bool(const UWarUnit&)> HasAbility;
 	/** A trade is done. Server only. */
 	FWarOnTraded OnTraded;
 

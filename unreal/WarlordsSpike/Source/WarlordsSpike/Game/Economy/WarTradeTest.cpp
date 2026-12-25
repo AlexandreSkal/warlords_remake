@@ -1,4 +1,5 @@
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Economy/WarTrade.h"
 #include "Game/Hud/WarHudModel.h"
 #include "Game/Hud/WarHudTest.h"
 
@@ -79,6 +80,27 @@ bool FWarTradeRaceTest::RunTest(const FString&)
 	TestEqual(TEXT("and can research it"), Works.WhyNotResearch(*Test.Post, TEXT("trade")), FString());
 	Test.Side.Known.Add(TEXT("trade"));
 	TestEqual(TEXT("then they trade too"), Test.Trade(Test.Post, TEXT("crystal"), TEXT("gold"), 100), FString());
+	return true;
+}
+
+WAR_TEST(FWarTradeAbilityTest, "Economy.Trade.Ability")
+bool FWarTradeAbilityTest::RunTest(const FString&)
+{
+	FTradeWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 3000.f, 0.f);
+	Test.Side.Stock = {0, 0, 500, 0};
+	Test.Trade(Test.Post, TEXT("crystal"), TEXT("gold"), 100);
+	TestEqual(TEXT("a hero without the ability changes nothing"), Test.Side.Stock.Gold, 50);
+	Test.World->GetSubsystem<UWarTrade>()->HasAbility = [&](const UWarUnit& Unit) { return &Unit == Hero; };
+	Test.Trade(Test.Post, TEXT("crystal"), TEXT("stone"), 100);
+	TestEqual(TEXT("with Trading 66%"), Test.Side.Stock.Stone, 66);
+	Test.Side.Stock = {980, 0, 500, 0};
+	Test.Trade(Test.Post, TEXT("crystal"), TEXT("gold"), 200);
+	TestTrue(TEXT("20 gold cost 31 crystal, the least that brings them"), Test.Side.Stock == FWarCost{1000, 0, 469, 0});
+	Hero->Hurt(100000.f, nullptr);
+	Test.Side.Stock = {0, 0, 500, 0};
+	Test.Trade(Test.Post, TEXT("crystal"), TEXT("gold"), 100);
+	TestEqual(TEXT("not when he is dead"), Test.Side.Stock.Gold, 50);
 	return true;
 }
 

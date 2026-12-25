@@ -210,6 +210,16 @@ void AWarScreen::Refresh()
 			NowCards = WarHud::Products(Now, *Building);
 		}
 		break;
+	case EWarDialog::Trade:
+		if (Building && Building == DialogOf && Has(TEXT("trade")))
+		{
+			if (!Trading)
+			{
+				Trading = WarHud::UsualTrade(*Now.Side(Side()));
+			}
+			NowCards = WarHud::Trade(Now, *Building, *Trading);
+		}
+		break;
 	case EWarDialog::Spells: NowCards = WarHud::Spells(Now, TArray<UWarBody*>(WarHud::Units(Side(), Chosen))); break;
 	case EWarDialog::Stances: NowCards = NowPanel.bHasStance ? WarHud::Stances(WarHud::WithStance(Side(), Chosen)) : TArray<FWarButton>(); break;
 	default: break;
@@ -277,6 +287,10 @@ FString AWarScreen::Status() const
 	{
 		return InHand.Type.IsNone() || InHand.Why.IsEmpty() ? Hint : InHand.Why;
 	}
+	if (NowDialog == EWarDialog::Trade)
+	{
+		return TEXT("Choose what to give, what for and how much; T trades. Esc closes");
+	}
 	if (NowDialog != EWarDialog::None)
 	{
 		return NowDialog == EWarDialog::Produce ? TEXT("Press a card's letter or click it; with Ctrl a unit repeats. Esc closes") : TEXT("Press a card's letter or click it. Esc closes");
@@ -286,7 +300,7 @@ FString AWarScreen::Status() const
 
 FString AWarScreen::DialogTitle() const
 {
-	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowDialog == EWarDialog::Spells ? TEXT("Spells") : NowDialog == EWarDialog::Stances ? TEXT("Attitude without an order") : NowPanel.Title;
+	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowDialog == EWarDialog::Spells ? TEXT("Spells") : NowDialog == EWarDialog::Stances ? TEXT("Attitude without an order") : NowDialog == EWarDialog::Trade ? TEXT("Trade") : NowPanel.Title;
 }
 
 void AWarScreen::CloseDialog()
@@ -490,6 +504,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("walls")) { Open(EWarDialog::Walls); }
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
 	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
+	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave"))) { Ask(Id, Building); }
@@ -545,6 +560,11 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 		Warn(Card->Why);
 		return;
 	}
+	if (NowDialog == EWarDialog::Trade)
+	{
+		PickTrade(Id);
+		return;
+	}
 	if (NowDialog == EWarDialog::Stances)
 	{
 		SetStance(EWarStance(StaticEnum<EWarStance>()->GetValueByNameString(Id.ToString())));
@@ -566,6 +586,40 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 		return;
 	}
 	Ask(FWarCatalog::Get().Unit(Id) ? TEXT("train") : TEXT("research"), WarHud::Building(Side(), Selection()), Id);
+	Refresh();
+}
+
+void AWarScreen::PickTrade(FName Card)
+{
+	if (Card == TEXT("trade"))
+	{
+		FWarCommand Command;
+		Command.Verb = Card;
+		Command.Subject = WarHud::Building(Side(), Selection());
+		Command.What = War::Name(Trading->From);
+		Command.For = War::Name(Trading->For);
+		Command.Number = Trading->Amount;
+		Player()->Command(Command);
+		Refresh();
+		return;
+	}
+	const FString Id = Card.ToString();
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		const EWarResource Kind = EWarResource(Index);
+		const bool bFrom = Id == FString(TEXT("from-")) + War::Name(Kind);
+		if (bFrom || Id == FString(TEXT("for-")) + War::Name(Kind))
+		{
+			EWarResource& This = bFrom ? Trading->From : Trading->For;
+			EWarResource& Other = bFrom ? Trading->For : Trading->From;
+			Other = Other == Kind ? This : Other; // one for itself turns them round
+			This = Kind;
+		}
+	}
+	if (Id.StartsWith(TEXT("amount-")))
+	{
+		Trading->Amount = FCString::Atoi(*Id.RightChop(7));
+	}
 	Refresh();
 }
 

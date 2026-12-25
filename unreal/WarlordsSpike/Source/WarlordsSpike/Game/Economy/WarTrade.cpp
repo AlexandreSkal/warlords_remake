@@ -119,16 +119,16 @@ FString UWarTrade::WhyNot(const UWarBuilding& Building) const
 	return Side->Race == Post->Race || Side->Known.Contains(Post->Research) ? FString() : FString(TEXT("Needs the Trade research"));
 }
 
-bool UWarTrade::IsNeedless(const UWarBuilding& Building, FName Research) const
+bool UWarTrade::IsNeedless(FName Building, FName Race, FName Research)
 {
-	const FPost* Post = PostFor(Building.Type);
-	const AWarSide* Side = Match->Side(Building.GetSide());
-	return Post && Side && Post->Research == Research && Post->Race == Side->Race;
+	const FPost* Post = PostFor(Building);
+	return Post && Post->Research == Research && Post->Race == Race;
 }
 
 int32 UWarTrade::Rate(int32 Side) const
 {
-	return FMath::RoundToInt32(FWarCatalog::Get().Number(TradeFile, TEXT("rate")));
+	const UWarUnit* Hero = HasAbility ? Match->Hero(Side) : nullptr;
+	return FMath::RoundToInt32(FWarCatalog::Get().Number(TradeFile, Hero && HasAbility(*Hero) ? TEXT("rate-with-ability") : TEXT("rate")));
 }
 
 FWarDeal UWarTrade::Deal(const AWarSide& Side, EWarResource From, EWarResource For, int32 Amount) const

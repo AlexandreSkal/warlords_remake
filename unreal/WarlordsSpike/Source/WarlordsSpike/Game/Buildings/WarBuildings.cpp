@@ -701,7 +701,7 @@ FString UWarBuildings::WhyNotResearch(const UWarBuilding& Building, FName What) 
 	{
 		return TEXT("Known already");
 	}
-	if (GetWorld()->GetSubsystem<UWarTrade>()->IsNeedless(Building, What))
+	if (Side && UWarTrade::IsNeedless(Building.Type, Side->Race, What))
 	{
 		return TEXT("Your people trade here without it");
 	}
