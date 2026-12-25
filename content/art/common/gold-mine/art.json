@@ -160,6 +160,13 @@
               "store": "content",
               "size": 2640025,
               "sha256": "6eb2be6f75114bcf027ab22dfb828198faf4871ddf42c4a52e250b64979d195e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2612071,
+              "sha256": "000c10c22d4d2461697938bbb1703a68ee1572b3b1c933cc62d1e1b32a3aea1e"
             }
           ],
           "tool": {
