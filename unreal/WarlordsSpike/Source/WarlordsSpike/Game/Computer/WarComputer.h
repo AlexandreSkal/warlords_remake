@@ -44,6 +44,7 @@ private:
 		/** Around its start where a building may go and the room to leave there, the best first. */
 		TArray<TPair<FVector, float>> Places;
 		TMap<FName, int32> Tried; // places looked at for each building: the search goes on in the next thoughts
+		TMap<FName, double> NoRoom; // until when it does without a building that found no place
 		TSet<TWeakObjectPtr<UWarBody>> Told; // buildings that know where new units go
 
 		// The attack under way

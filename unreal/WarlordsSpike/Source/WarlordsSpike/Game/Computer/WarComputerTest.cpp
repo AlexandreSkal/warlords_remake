@@ -306,13 +306,12 @@ bool FWarComputerPatienceTest::RunTest(const FString&)
 	Test.Match->Side(2)->bComputer = true;
 	const auto Attack = [&](float Seconds)
 	{
-		TArray<UWarUnit*> Ten;
 		for (int32 Index = 0; Index < 10; ++Index)
 		{
-			Ten.Add(Test.Unit(TEXT("dwarf-infantry"), 2, 3300.f + 150.f * (Index % 5), -300.f + 150.f * (Index / 5)));
+			Test.Unit(TEXT("dwarf-infantry"), 2, 3300.f + 150.f * (Index % 5), -300.f + 150.f * (Index / 5));
 		}
-		const float Took = Test.Until([&] { return Ten.FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num() >= 9; }, Seconds);
-		for (UWarUnit* Each : Ten)
+		const float Took = Test.Until([&] { return Test.Of<UWarUnit>(2).FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num() >= 9; }, Seconds);
+		for (UWarUnit* Each : Test.Of<UWarUnit>(2))
 		{
 			Each->Hurt(100000.f, nullptr);
 		}
@@ -353,18 +352,17 @@ bool FWarComputerCallBackTest::RunTest(const FString&)
 				Mine->SetSide(2);
 			}
 		}
-		TArray<UWarUnit*> Wave;
 		for (int32 Index = 0; Index < 12; ++Index)
 		{
-			Wave.Add(Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f + 150.f * (Index % 3), -300.f + 150.f * (Index / 3)));
+			Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f + 150.f * (Index % 3), -300.f + 150.f * (Index / 3));
 		}
 		Test.Run(3.f); // the nav mesh
 		Test.Match->Side(2)->bComputer = true;
 		const auto Marching = [&]
 		{
-			return Wave.FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num();
+			return Test.Of<UWarUnit>(2).FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num();
 		};
-		if (!TestTrue(TEXT("twelve soldiers attack"), Test.Until([&] { return Marching() >= 10 && Wave[0]->Place().X < Case.Gone; }, 200.f) >= 0.f))
+		if (!TestTrue(TEXT("twelve soldiers attack"), Test.Until([&] { return Marching() >= 10 && Test.Of<UWarUnit>(2)[0]->Place().X < Case.Gone; }, 200.f) >= 0.f))
 		{
 			return false;
 		}
@@ -489,6 +487,38 @@ bool FWarComputerCrowdedTest::RunTest(const FString&)
 			TestTrue(TEXT("then a second builder"), Test.Until([&] { return Test.Of<UWarUnit>(Side, TEXT("dwarven-smith")).Num() >= 2; }, 200.f) >= 0.f);
 		}
 	}
+	return true;
+}
+
+WAR_TEST(FWarComputerNoRoomTest, "Computer.NoRoom")
+bool FWarComputerNoRoomTest::RunTest(const FString&)
+{
+	FMatchField Test;
+	const FVector Start = Test.Start(2);
+	AStaticMeshActor* Floor = *TActorIterator<AStaticMeshActor>(Test.World);
+	Floor->SetActorScale3D(FVector(44.f, 44.f, 1.f)); // only the Citadel fits on this ground
+	Floor->SetActorLocation(Start - FVector(0.f, 0.f, 50.f));
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, Start);
+	Citadel->Level = 2;
+	for (const TCHAR* Type : {TEXT("armory"), TEXT("foundry"), TEXT("workshop")})
+	{
+		Test.Building(Type, 2, Start + FVector(4000.f, FCString::Strlen(Type) * 2000.f, 0.f));
+	}
+	Test.Unit(TEXT("dwarven-smith"), 2, Start.X, Start.Y + 1200.f);
+	for (int32 Index = 0; Index < 10; ++Index)
+	{
+		Test.Unit(TEXT("dwarf-infantry"), 2, Start.X - 1500.f, Start.Y - 700.f + 150.f * Index);
+	}
+	Test.Run(3.f); // the nav mesh
+	Test.Match->Side(2)->bComputer = true;
+	Test.Match->Side(2)->Stock = {0, 1000, 0, 600};
+	int32 Steps = 0;
+	const float Took = Test.Until([&]
+	{
+		Test.Match->Side(2)->Stock.Gold += ++Steps % 5 == 0; // 240 in a minute, which new soldiers can use up
+		return !Citadel->Queue.IsEmpty() || Citadel->Level > 2;
+	}, 240.f);
+	TestTrue(FString::Printf(TEXT("when a second Armory finds no room, the next in the order comes: Citadel level 3 after %.0f s"), Took), Took >= 0.f);
 	return true;
 }
 

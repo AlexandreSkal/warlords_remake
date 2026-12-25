@@ -21,6 +21,7 @@ namespace
 	constexpr float Near = 8.f * War::Cell;     // two places this close are the same errand
 	constexpr int32 TriesInOne = 6;             // places looked at in one thought
 	constexpr int32 PlaceCells = 24;            // how far from its start it builds
+	constexpr double LookAgain = 60.0;          // seconds before it looks for room once more
 	constexpr double MarchEvery = 3.0;          // seconds between two orders to a wave
 	constexpr int32 MostTries = 5;              // orders to one place that did not get there
 
@@ -509,7 +510,7 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 			{
 				Have += Group->FilterByPredicate([&](const UWarUnit* Each) { return Each->Doing(EWarOrder::Build) && !Each->Now()->Target && Each->Now()->What == Type; }).Num();
 			}
-			if (Have > Wanted.FindOrAdd(Type)++)
+			if (Have > Wanted.FindOrAdd(Type)++ || Match->Seconds() < Mind.NoRoom.FindRef(Type))
 			{
 				continue;
 			}
@@ -575,7 +576,13 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 	int32 Left = TriesInOne;
 	for (int32 Seen = 0; Seen < Mind.Places.Num() && Left > 0; ++Seen, ++Tried)
 	{
-		const TPair<FVector, float>& Spot = Mind.Places[Tried % Mind.Places.Num()];
+		if (Tried >= Mind.Places.Num())
+		{
+			Tried = 0;
+			Mind.NoRoom.Add(Type, Match->Seconds() + LookAgain); // the rest of the order does not wait for it
+			return false;
+		}
+		const TPair<FVector, float>& Spot = Mind.Places[Tried];
 		const FVector At = WarLinks::Snap(*GetWorld(), Type, Spot.Key);
 		const float Clear = Half + Spot.Value;
 		const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Clear; };
