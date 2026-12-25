@@ -36,7 +36,7 @@ def material(tex_dir, glow=2.2):
     return m
 
 
-def ground(tex_dir):
+def ground(tex_dir, reach=6.5):
     """Earth and grass, trodden round the house and along a path to the door."""
     bpy.ops.mesh.primitive_plane_add(size=200); g = bpy.context.object; m, nt, b = principled("ground"); g.data.materials.append(m)
     geo = nt.nodes.new("ShaderNodeNewGeometry"); pos = geo.outputs["Position"]
@@ -55,7 +55,7 @@ def ground(tex_dir):
     rough = math_("MULTIPLY", math_("SUBTRACT", noise(.9), .5), 3.2)
     bend = math_("MULTIPLY", math_("SINE", math_("MULTIPLY", y, .28)), .5)
     path = math_("MAXIMUM", math_("SUBTRACT", math_("ABSOLUTE", math_("SUBTRACT", x, bend)), .9), math_("ADD", y, 5.0))
-    house = math_("SUBTRACT", math_("SQRT", math_("ADD", math_("POWER", math_("MULTIPLY", x, .87), 2), math_("POWER", y, 2))), 6.5)
+    house = math_("SUBTRACT", math_("SQRT", math_("ADD", math_("POWER", math_("MULTIPLY", x, .87), 2), math_("POWER", y, 2))), reach)
     near = math_("ADD", math_("MINIMUM", path, house), rough)
     grass = nt.nodes.new("ShaderNodeMapRange"); nt.links.new(near, grass.inputs[0]); grass.inputs[1].default_value = -.5; grass.inputs[2].default_value = 1.3
     patch = math_("MULTIPLY", grass.outputs[0], math_("MINIMUM", math_("ADD", math_("MULTIPLY", noise(.35), 2.4), -.35), 1.0))
@@ -67,12 +67,12 @@ def ground(tex_dir):
     return g
 
 
-def stage(width=1280, height=720, tex_dir=None, white=False):
+def stage(width=1280, height=720, tex_dir=None, white=False, reach=6.5):
     s = bpy.context.scene; s.render.engine = "BLENDER_EEVEE"; s.render.resolution_x, s.render.resolution_y = width, height
     s.view_settings.view_transform = "Standard"
     w = bpy.data.worlds.new("w"); s.world = w; w.use_nodes = True
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); s.collection.objects.link(sun); sun.data.angle = .02; sun.rotation_euler = (math.radians(42), 0, math.radians(-48))
-    if not white: ground(tex_dir)
+    if not white: ground(tex_dir, reach)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); s.collection.objects.link(cam); s.camera = cam; cam.data.angle = math.radians(54)
     s["lamps"] = 0; day(white=white); return s, cam
 

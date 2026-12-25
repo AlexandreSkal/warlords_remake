@@ -1,7 +1,7 @@
 ---
 id: T317
 title: Citadel high detail model with joints close to the stones and greyer stones
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T317-citadel-closer-joints
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body v006 (VA06) in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ colour; bring them closer, and make the bricks a little greyer. Change nothing e
 - [x] Stones greyer: middle colour 100 94 79 before, 97 96 89 now (sRGB, `look_colors.py`).
 - [x] Same shape: points and faces of the GLB identical to v005; `verify_high.py` passes.
 - [x] New version of `model/body` in the Hub, in review.
-- [ ] The owner approves.
+- [x] The owner approves (2026-12-24, with the button of T318).
 
 ## Implementer report
 
