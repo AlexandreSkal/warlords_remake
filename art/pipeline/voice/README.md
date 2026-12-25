@@ -31,7 +31,8 @@ real person, such as a film actor, without consent.
 
 The mark beside "WBC2 original" in the Hub shows the text (T286). The texts are in
 `content/voice/wbc2-lines.json`, by WBC2 file name, heard by Whisper with
-`transcribe_originals.py`, so a word may be wrong: correct it in the file. Running the
+`transcribe_originals.py`, so a word may be wrong: correct it in the file. An
+empty text is a sound without words, such as a roar, and has no mark. Running the
 tool again only hears lines that are not in it.
 
 ## Tried and refused
