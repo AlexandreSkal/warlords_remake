@@ -6,7 +6,7 @@
 Rock, wood, cart, sign, ladder, kegs, boulders, meadow and dwarves run from character.py itself; only
 what the larger quarry changes is written here. Numbers in brackets are the parts of "Level 3" in
 wbc2-details.md. Coordinates as in character.py: metres, front -Y, right +X, ground 0.
-render_level.sh runs it all.
+render_level.sh runs it all; stages_level.py makes the ruin and the half restored stage (T399).
 """
 import math
 from pathlib import Path
@@ -110,6 +110,8 @@ def build_level():
                 o.location, o.rotation_euler.z = (x, y, 0), math.radians(turn)
     for keg in KEGS:
         barrel(*keg)
+    hill(1)  # hidden: the hills of the ruin and of the half restored quarry, for stages_level.py
+    hill(2)
 
 
 def swap(old, new):
@@ -125,6 +127,9 @@ swap("BITE, BITE_R = (-.35, .25), 1.52", "BITE, BITE_R = (-.35, .40), 1.55")
 swap("whole = HEIGHT * (1 - np.minimum(k, 1.2) ** 1.75)",
      "whole = HEIGHT * (1 - np.minimum(k, 1.2) ** (2.0 + 2.6 * smooth(.3, -1.3, x)))\n"
      "    whole = whole + .36 * np.exp(-((x + .80) / .46) ** 2 - ((y - 2.95) / .6) ** 2) - .30 * np.exp(-((x + .10) / .24) ** 2 - ((y - 2.95) / .9) ** 2)")
+# ruin and half restored: the brow comes down from 5 m, so more of it lies in the cut
+swap("((2.12, .42, 3.2, 1.90, .70), (2.62, .14, 6.5, 1.40, .74))", "((2.95, .46, 3.4, 2.55, .80), (3.95, .16, 6.5, 1.80, .82))")
+swap("smooth(1.6, 2.0, v[:, 2])", "smooth(2.3, 2.8, v[:, 2])")
 # [2] cut and scar reach up the higher wall
 swap("smooth(2.5, 2.2, np.hypot", "smooth(2.9, 2.55, np.hypot")
 swap("lip = smooth(2.45, 2.05,", "lip = smooth(2.75, 2.35,")
@@ -140,7 +145,7 @@ SOURCE = SOURCE[:start] + "    build_level()\n" + SOURCE[SOURCE.index("    bpy.o
 # the pictures: the pixels per metre of level 1 on a larger sheet; the camera of `game` is that of level 1
 swap("np.array([-2.0, -4.2])", "np.array([-2.6, -3.8])")
 swap("smooth(6.6, 3.8,", "smooth(7.4, 4.6,")
-swap("0, side, 2.6, (2048, 2048)", "0, side, 3.2, (2309, 2309)")
+swap("0, side, 2.6, (2048, 2048)", "0, side, 3.3, (2309, 2309)")
 swap('(0, 0, 1.5, (1536, 614))', '(0, 0, 2.55, (1731, 890))')
 swap('(38, 0, .9, (1536, 1010))', '(38, 0, 1.25, (1731, 1270))')
 swap('(38, 180, .9, (1536, 1010))', '(38, 180, .75, (1731, 1270))')

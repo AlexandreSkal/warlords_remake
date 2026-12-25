@@ -1,10 +1,10 @@
 """Do the four sides of the Crystal Mine and of its stages match? (T346)
 
-    python3 check_views.py <work folder of render_stages.sh>
+    python3 check_views.py <work folder of render_stages.sh> [largest side in metres, 10.4]
 
 Seen without perspective the back is the front mirrored and the right the left mirrored, with one
 ground line. The sizes printed by stages.py say whether foot and rubble stand on the same place in
-every stage and all of it stays inside the 10 m of a level 1 mine (10.4 with loose pieces).
+every stage and all of it stays inside the 10 m of a level 1 mine (10.4 with loose pieces), or the 12 m of level 3.
 """
 import re
 import sys
@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image
 
 root, bad, sizes, ground = Path(sys.argv[1]), 0, {}, []
+limit = float(sys.argv[2]) if len(sys.argv) > 2 else 10.4
 for stage in "123":
     mask = {}
     for side in ("front", "left", "back", "right"):
@@ -32,7 +33,7 @@ for stage in "123":
     log = (root / f"stage-{stage}/log.txt").read_text()
     sizes[stage] = {k: [float(v) for v in vs.split()] for k, vs in re.findall(r"SIZE (\w+) ([-\d. ]+)", log)}
     x0, x1, y0, y1, _, z1 = sizes[stage]["all"]
-    ok = max(x1 - x0, y1 - y0) <= 10.4
+    ok = max(x1 - x0, y1 - y0) <= limit
     bad += not ok
     print(f"stage {stage}: {x1 - x0:.1f} x {y1 - y0:.1f} m, {z1:.1f} m high {'ok' if ok else 'TOO LARGE'}")
 for text, ok in (("ground line", np.ptp(ground) <= 4), ("foot and rubble", sizes["1"]["still"] == sizes["2"]["still"] == sizes["3"]["still"])):
