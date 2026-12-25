@@ -32,7 +32,7 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 - [x] In the match by `unreal/units/dwarf-crossbow.json`, with far versions and all clips, inside the standard
 - [x] Audit without a warning
 - [x] Recruited by button and by key
-- [ ] Tested in the primary checkout
+- [x] Tested in the primary checkout
 - [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002
 
@@ -47,9 +47,11 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 ## Validation results
 
 In the worktree: 152 of 153 of `Warlords.Game`, and 68 of 68 of the Hub (art and unit standard). `Computer.Match` failed:
-two computers did not end their match in 5400 s (22 soldiers against 0). Its dice have no seed; alone it passed 2 of 2.
-Only a test changed here, so the cause is older; not looked into. In a match: five recruited, three by C and two by click;
+two computers did not end their match in 5400 s (22 soldiers against 0). Alone it passed 2 of 2.
+Only a test changed here, and `unreal/NOTES.md` (T325) tells that this test differs from run to run. In a match: five recruited, three by C and two by click;
 run in a group, attack with bolts. Audit: only its date changed. Not looked at in a match: his death and IdleInspect.
+
+In the primary checkout after the merge: built, 153 of 153 of `Warlords.Game`.
 
 ## Review
 
