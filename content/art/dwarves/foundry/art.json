@@ -9,8 +9,8 @@
   "style": "wbc2",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -145,6 +145,13 @@
         }
       ],
       "title": "Moderna: Forja Viva"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T23:15:52.229Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
