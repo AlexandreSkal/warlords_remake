@@ -917,6 +917,62 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:16:18.641Z",
+          "author": "claude",
+          "note": "In the Unreal game (T380): the Tower in a real match, in the game camera, beside Dwarf units. Three versions by distance (9,058 / 4,529 / 1,630 triangles, one material); blue only on the bands and it takes the colour of the side; the construction follows the progress of the building. The mines in the pictures are stand-ins.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3687883,
+              "sha256": "04b301484fb56d153aa173b1b045be176fb3da71fab7d1450acb72ea760cdc92"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3040318,
+              "sha256": "d71f80659aad10e9d3a102f8f1d14d03ae5d6c65c9e8b2c7f38c5d6737b53696"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5681164,
+              "sha256": "048bec460b056abe67526a511afe925aff9730cd1b2944d092623dc94c7f3127"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2472694,
+              "sha256": "bb71ac5d45fbe705b81b32e8dc2763917dafbe1ab0e2982bb095026f99a4fe7a"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, built in a match by keys and a true click, 164 tests ok in the primary checkout."
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
