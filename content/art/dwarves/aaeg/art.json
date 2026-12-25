@@ -403,8 +403,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -454,8 +454,8 @@
       ]
     },
     "model/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -505,8 +505,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -603,6 +603,125 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:12:48.330Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,976 triangles, every part where the light model has it (T351)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1711686,
+              "sha256": "07c4e19595e33ab8f6440ce6e4fc8c4df218cfca800966c5d78098b2b3811998"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2428493,
+              "sha256": "d15494bbd33d67d077328479717fa9a720fce70cf3d296402255b245d88818bb"
+            },
+            {
+              "name": "eagle-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10154560,
+              "sha256": "c5c1bc3dfae76a2cb7ae3e2c94bbdc7eef2aa7d34d198100648ed3b8ae67f9e3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. Both wings share one part of the texture"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:12:48.771Z",
+          "author": "claude",
+          "note": "Own bird skeleton of 24 bones, not the humanoid one: wings in four parts, tail that opens, neck, legs and claws. Rows: glide, wings up, wings down, dive, strike, fallen (T351)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4308616,
+              "sha256": "577fa98fdfd7dd8a3b0563ab39b73267c080220a3e70c0ea1a55041a34fa7e3e"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 618909,
+              "sha256": "0870e2f150b8302fb190401f92592e52d653e8ee32ecc213a55af2835fd2b83f"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 169476,
+              "sha256": "c0bfa203cb1b8dc9d57a0e298ba4036cf31b0c8b290e801651ac9d266e1611a1"
+            },
+            {
+              "name": "eagle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10177936,
+              "sha256": "a25b5a7c9794d3d789246383845ec6e4f77dc7ec918035fd3f11f6fce8ebca91"
+            },
+            {
+              "name": "SK_Eagle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9557324,
+              "sha256": "5885137b7ffb49bd248a099d3ddb2e5a9d7afea3745b6958fc049f5b419f27d2"
+            },
+            {
+              "name": "eagle.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9794408,
+              "sha256": "6e219f9bdaa2ac516ee4cad5a13c0bf8c4afaeb297add740b19ffd6bef1b83d0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/rig: bird.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the bones, they are not the final animation; the wings do not fold against the body"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -623,6 +742,21 @@
     },
     "views": {
       "done": "2026-12-25T04:43:32.788Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T12:05:11.201Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T12:05:17.133Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-25T12:23:58.449Z",
       "by": "owner",
       "concept": "v001"
     }
