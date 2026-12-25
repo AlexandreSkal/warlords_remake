@@ -2,7 +2,7 @@
 // the pictures, one button to go on and one to ask for something else (T176).
 import { button, el, empty } from '../dom.js';
 import { idName, versionMedia } from '../art-data.js';
-import { isOpen, loadFlow, loadRuns, redoForm, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
+import { finishButton, isOpen, loadFlow, loadRuns, redoForm, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
 
 // The voice stands apart at the end: it can be made at any time (T267).
 export function stageTrack(stages, voice) {
@@ -39,7 +39,7 @@ function levelChoice(art, { action, level }, versionOf) {
       el('small', { class: 'muted' }, 'More levels use more credits. A level that is left out can go later.'))) };
 }
 
-function decision(art, { action, stages, level }, done) {
+function decision(art, { action, stages, level }, done, reload) {
   const versionOf = (key, id) => art.slots[key].versions.find(version => version.id === id);
   const parts = [];
   const levels = levelChoice(art, { action, level }, versionOf);
@@ -49,8 +49,8 @@ function decision(art, { action, stages, level }, done) {
   // The concept of a level stays on the screen while it waits for the one below.
   const concept = () => versionMedia(art, action.key, versionOf(action.key, action.version), 'Concept ' + idName(art, action.key, action.version));
   if (action.wait) {
-    parts.push(el('p', {}, el('strong', {}, action.wait), ' Start from there; this level can go in the same run.'),
-      action.type === 'approve' ? concept() : null);
+    parts.push(el('p', {}, el('strong', {}, action.wait), ' Start from there' + (action.type === 'finish' ? '.' : '; this level can go in the same run.')),
+      ['approve', 'finish'].includes(action.type) ? concept() : null);
   } else if (action.type === 'pick') {
     parts.push(levels.node, el('p', {}, 'Choose one. Claude refines it into the final concept.'),
       action.options.length ? el('div', { class: 'flow-options' }, action.options.map(option =>
@@ -64,7 +64,11 @@ function decision(art, { action, stages, level }, done) {
     const last = stages.findLast(stage => stage.state === 'done');
     if (last && action.label.startsWith('Approve')) parts.push(el('p', {}, 'Look at the result (' + last.name + ') below before you go on.'));
     parts.push(levels.node, runButton(action.label, order(), done));
-  } else parts.push(el('p', {}, 'Everything up to the animation is here. The Unreal steps come next, in a chat.'));
+  } else if (action.type === 'finish') {
+    parts.push(el('p', {}, 'It is in Unreal. Approve it to finish the art steps; that also approves the animation still in review.'),
+      versionMedia(art, action.key, versionOf(action.key, action.version), 'In the game ' + idName(art, action.key, action.version)),
+      finishButton(art, action, reload, level));
+  } else parts.push(el('p', {}, 'Finished: it is in the Unreal game and approved.'));
   if (action.redo) parts.push(redoForm(art, action.redo, done, level));
   return parts.filter(Boolean);
 }
@@ -80,7 +84,7 @@ const voicePart = (art, voice, done, listen) => el('div', { class: 'flow-voice',
   voice.state === 'todo' ? voiceButton(art, done) : button('Listen to the voice', listen, { class: 'quiet' }));
 
 // The versions a decision shows. This page may have been opened before they came.
-const shownIn = ({ action }) => [...(action.type === 'pick' ? action.options : action.type === 'approve' ? [action] : []),
+const shownIn = ({ action }) => [...(action.type === 'pick' ? action.options : ['approve', 'finish'].includes(action.type) ? [action] : []),
   ...(action.along ?? []).filter(entry => entry.type === 'approve')];
 const hasAll = (art, flow) => shownIn(flow).every(({ key, version }) => art.slots[key]?.versions.some(entry => entry.id === version));
 
@@ -114,7 +118,7 @@ export function flowPanel(art, reload, listen, level = 1) {
     body.replaceChildren(stageTrack(flow.stages, flow.voice), ...[
       run ? el('div', { class: 'run-line' }, stateBadge(run), ' ', el('span', { class: 'muted' }, run.message)) : null,
       run ? runDetails(run, runs.paired) : null,
-      ...(open ? [] : decision(art, flow, draw)),
+      ...(open ? [] : decision(art, flow, draw, reload)),
       flow.voice ? voicePart(art, flow.voice, reload, listen) : null,
     ].filter(Boolean));
   }

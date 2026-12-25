@@ -41,6 +41,37 @@ test('from the page of a building to its approved concept, on the phone (T229)',
   await expect(page.getByRole('link', { name: 'Open the art pipeline' })).toHaveAttribute('href', '/production/art/minotaurs/eyrie');
 });
 
+test('the last stage puts a building in Unreal and ends when the owner approves it there (T371)', async ({ page, request, hub }) => {
+  test.setTimeout(120_000);
+  const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+  await page.request.post('/api/devices/pair', { data: { code } });
+  await request.post('/api/art', { data: { race: 'minotaurs', unit: 'forge', name: 'Forge', kind: 'building' } });
+  const add = (slot, name = 'sheet.png') => request.post('/api/art/minotaurs/forge/' + slot + '/files?name=' + name,
+    { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
+  const approve = slot => request.post('/api/art/minotaurs/forge/' + slot + '/approve', { data: { version: 'v001' } });
+  for (const slot of ['concept/option-a', 'concept/character']) { await add(slot); await approve(slot); }
+  for (const slot of ['views/body', 'concept/stage-1', 'concept/stage-2', 'views/stage-1', 'views/stage-2', 'model/body', 'model/light', 'model/stage-1', 'model/stage-2']) {
+    await add(slot);
+    await approve(slot);
+  }
+  await add('animation/construction');
+  await finish(hub);
+  await page.goto('/production/art/minotaurs/forge');
+  const flow = page.getByRole('region', { name: 'Flow' });
+  const full = page.getByRole('region', { name: 'Full unit' });
+  await expect(full).toContainText('6 of 8 art steps');
+  await flow.getByRole('button', { name: 'Approve and add it to Unreal' }).tap();
+  await expect(flow.getByText('Working on it')).toBeVisible({ timeout: 25_000 });
+  await add('model/assembled', 'in-game.png');
+  await finish(hub);
+  await flow.getByRole('button', { name: 'Approve it in the game' }).tap({ timeout: 25_000 });
+  await expect(full).toContainText('8 of 8 art steps');
+  await expect(flow).toContainText('Finished: it is in the Unreal game');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/production/flow');
+  await expect(page.getByRole('region', { name: 'Finished' }).getByRole('article', { name: 'Forge' })).toBeVisible();
+});
+
 test('the new art form makes a building', async ({ page, request }) => {
   await page.goto('/production/art');
   const form = page.getByRole('form', { name: 'New art' });

@@ -6,6 +6,7 @@
   "name": "Armory",
   "kind": "building",
   "unitId": "baar",
+  "style": "wbc2",
   "slots": {
     "concept/option-a": {
       "approved": "v001",

@@ -1,7 +1,7 @@
 ---
 id: T372
 title: Work on every level of a building in the Hub
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T372-building-level-flow
@@ -12,9 +12,9 @@ validation: [unit, e2e, manual]
 critics: [critic-ui]
 max_attempts: 2
 attempts: 1
-needs_owner_approval: false
-waiting_on:
-owner_action:
+needs_owner_approval: true
+waiting_on: owner
+owner_action: Open the Citadel in the Hub, Level 2, and press the button when there are credits; then a mine
 ---
 
 ## Goal
@@ -61,5 +61,17 @@ Generating any new art. Levels inside Unreal.
 
 ## Acceptance checks
 
-- [ ] Unit and e2e tests for each requirement, failing before the change.
-- [ ] Checked in a Hub with the real content: Citadel and Gold Mine.
+- [x] Unit and e2e tests for each requirement, failing before the change.
+- [x] Checked in a Hub with the real content: Citadel and Gold Mine.
+- [ ] The owner has used it.
+
+## Implementer report
+
+New: `hub/public/building-levels.js`, `hub/public/components/level-tabs.js`, `levels` in the building standard,
+`levelFlows` and `levelGoals` in `hub/server/art-flow.js`. The tests failed first (module missing). After merging T369
+and T371: 320 unit and 219 e2e tests pass. The list of buildings was checked against `/api/catalog`: the same 19.
+Each level also ends in Unreal, as T371 does for level 1. No real run was started and no art was generated.
+
+## Review
+
+Self-review by Claude; no independent reviewer ran.

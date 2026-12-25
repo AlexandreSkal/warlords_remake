@@ -59,6 +59,15 @@ async function makeVoice({ race, unit }) {
 }
 export const voiceButton = (art, done) => pressOnce('Make the voice', () => makeVoice(art), done, { class: 'quiet' });
 
+// The owner saw it in the game: the last steps are done, and no chat starts (T371).
+async function finishArt({ race, unit }, version, level) {
+  if (!await isPaired()) return null;
+  const flow = await api('/api/flow/' + race + '/' + unit + '/finish', { version, level });
+  announce('Approved in the game. All art steps are done' + (level > 1 ? ' for level ' + level : '') + '.');
+  return flow;
+}
+export const finishButton = (art, action, done, level = 1) => pressOnce(action.label, () => finishArt(art, action.version, level), done);
+
 // A button that starts a run, once, and says what went wrong next to it.
 export const runButton = (label, input, done, attrs) => pressOnce(label, () => startRun(input), done, attrs);
 

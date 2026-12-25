@@ -1,12 +1,13 @@
 """Light Ore Mine and its two stages, baked from the solid of its approved views (T360).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <out dir> [shape|keep] [pixels]
+    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <out dir> [shape|keep|pieces] [pixels]
 
 pieces.py gives each piece of the finished mine, the ruin and the half restored mine, detailed and light. The pieces
 are baked far apart onto one picture set (4096 px, the glow half that), so faces hidden in the finished mine are clean
 when the ruin shows them; faces that no stage shows get no place. Writes ore-mine-{light,stage-1,stage-2}.glb with two
 materials on the same pictures: `mine`, and `team`, grey paint times the owner's colour. The vertex colour Tone is the
 shade of the pieces on each other. `shape` stops before the bake, `keep` uses the pictures of the last run.
+`pieces` writes pieces.npz: every piece with its place in each stage, for coming_back.py (T365).
 """
 import json
 import math
@@ -191,6 +192,51 @@ places = {}
 for p, (key, f) in zip(me.polygons, where):
     places[key, corners(f)] = dict(zip(f, (tuple(uv[i]) for i in p.loop_indices)))
 spot = np.mean(list(places["swatch", (0, 1, 2, 3)].values()), 0)
+
+
+def write_pieces(path):
+    """Every light piece of every stage, with all its faces: a moving piece shows sides that no stage does. Such a side
+    borrows the place of the most alike side of its piece. Crumbs keep only the faces that are seen where they lie."""
+    rows = {k: [] for k in ("stage", "group", "key", "mat", "stone", "verts", "faces", "co", "sizes", "corner", "uv")}
+    for stage in (1, 2, 3):
+        keep = final[stage][0]
+        for n, p in enumerate(P.run(stage, same=True)[1]):
+            same = placed[stage][n].key
+            assert p.key == (same[1:3] if p.group in ("metal", "filling") else same)
+            faces = [f for i, f in enumerate(p.faces) if p.group != "crumbs" or (n, i) in keep]
+            if not faces:
+                continue
+            key = stones[p.sample].key if p.sample else placed[stage][n].key
+            area = lambda f: sum(((p.verts[a] - p.verts[f[0]]).cross(p.verts[b] - p.verts[f[0]]) for a, b in zip(f[1:], f[2:])), Vector()).length
+            known = [] if p.mat in P.SWATCH else [f for f in p.faces if (key, corners(f)) in places]
+            rows["stage"].append(stage)
+            rows["group"].append(p.group)
+            rows["key"].append(".".join(map(str, p.key)))
+            rows["mat"].append(p.mat)
+            rows["stone"].append(bool(p.sample))
+            rows["verts"].append(len(p.verts))
+            rows["faces"].append(len(faces))
+            rows["co"] += [tuple(v) for v in p.verts]
+            for f in faces:
+                if p.mat in P.SWATCH:
+                    at = [(spot[0] + math.cos(math.tau * j / len(f)) * 4 / 4096, spot[1] + math.sin(math.tau * j / len(f)) * 4 / 4096) for j in range(len(f))]
+                elif (key, corners(f)) in places:
+                    at = [places[key, corners(f)][j] for j in f]
+                else:
+                    twin = min(known, key=lambda q: (abs(len(q) - len(f)), abs(area(q) - area(f)))) if known else None
+                    row = [places[key, corners(twin)][j] for j in twin] if twin else [tuple(spot)]
+                    at = [row[min(j, len(row) - 1)] for j in range(len(f))]
+                rows["sizes"].append(len(f))
+                rows["corner"] += f
+                rows["uv"] += at
+    np.savez_compressed(path, **{k: np.array(v) for k, v in rows.items()})
+    print("PIECES", len(rows["stage"]), "faces", len(rows["sizes"]), path, flush=True)
+
+
+if "pieces" in ARGS:
+    write_pieces(OUT / "pieces.npz")
+    sys.exit()
+
 for p in me.polygons:
     p.use_smooth = True
 me.set_sharp_from_angle(angle=math.radians(38))

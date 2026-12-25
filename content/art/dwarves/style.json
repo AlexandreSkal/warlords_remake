@@ -32,5 +32,9 @@
     { "name": "Emblem", "text": "A flat black anvil. Only our own runes (art/pipeline/styles/dwarves-runes.svg)." },
     { "name": "Told apart", "text": "Same body and materials in every unit; the outline and the place of the blue cloth say which unit it is." },
     { "name": "Avoid", "text": "Cartoon looks, big heads or hands, inflated muscles, shiny metal, bright clean cloth, filigree, Celtic knots, skulls." }
+  ],
+  "buildingStyles": [
+    { "id": "wbc2", "name": "Original (WBC2)", "summary": "The base as WBC2 draws it: walls of ochre-brown clay in worn, uneven layers with rain streaks, no cut blocks; smooth bare iron domes with a little rust, pale clay rims, small copper windows, and blue only on the door frame and bands." },
+    { "id": "granite-iron", "name": "Granite and Iron", "summary": "A mountain fortress: walls of grey-brown granite laid stone by stone in low uneven courses, slate skirts, ribbed and riveted iron domes, forge fire and torches, blue banners." }
   ]
 }

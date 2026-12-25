@@ -32,6 +32,8 @@ test('a building with a finished level 1 goes on with the others, together or al
   await add('concept/option-a', 'concept/option-b', 'concept/option-c', 'concept/character');
   await request.post('/api/art/dwarves/eyrie/concept/character/approve', { data: { version: 'v001' } });
   await add(...levelOne);
+  await request.post('/api/art/dwarves/eyrie/model/assembled/files?name=in-game.png', { headers: { 'Content-Type': 'application/octet-stream' }, data: png() });
+  expect((await page.request.post('/api/flow/dwarves/eyrie/finish', { data: { version: 'v001' } })).ok()).toBe(true);
 
   await page.goto('/production/flow');
   const card = page.getByRole('region', { name: 'Next step' }).getByRole('article', { name: 'Eyrie' });

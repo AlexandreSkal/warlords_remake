@@ -128,9 +128,15 @@ test('the flow goes from three concepts to the animation, one press at a time', 
   assert.equal((await art()).slots['model/assembled'].approved, null, 'that one is approved in the game');
   for (const clip of ['idle', 'walk', 'attack', 'death']) await add('animation/' + clip, 'a.mp4');
   now = await flow();
-  assert.equal(now.action.type, 'end');
-  assert.equal(now.action.redo.stage, 'animation');
-  await approveVersion(content, { ...archer, stage: 'animation', slot: 'walk', version: 'v001' });
+  assert.deepEqual([now.action.type, now.action.stage, now.action.label, now.action.redo.stage], ['launch', 'game', 'Approve and add it to Unreal', 'animation']);
+  const orders = await press({ stage: 'game' });
+  assert.match(orders, /ue_unit_audit\.py/);
+  const steps = (await art()).steps;
+  assert.equal((await art()).slots['animation/walk'].approved, 'v001');
+  assert.equal(steps.animation.by, 'owner', 'going on marks the steps before (T371)');
+  assert.equal(steps.unreal, undefined);
+  await add('model/assembled', 'in-game.png');
+  assert.equal((await flow()).action.type, 'launch', 'it is not in the Unreal audit yet');
 });
 
 test('a building goes through the same flow with its own stages and orders (T229)', async t => {
@@ -152,7 +158,7 @@ test('a building goes through the same flow with its own stages and orders (T229
     assert.doesNotMatch(prompt, /T-pose|skeleton|gear/);
     return prompt;
   };
-  assert.deepEqual((await flow()).stages.map(stage => stage.id), ['options', 'concept', 'views', 'model', 'animation']);
+  assert.deepEqual((await flow()).stages.map(stage => stage.id), ['options', 'concept', 'views', 'model', 'animation', 'game']);
   assert.match(await press({ stage: 'options' }), /scale guide/);
   for (const letter of 'abc') await add('concept/option-' + letter);
   await press({ stage: 'concept', option: 'concept/option-a' });
@@ -171,7 +177,24 @@ test('a building goes through the same flow with its own stages and orders (T229
   assert.equal((await flow()).action.label, 'Approve and make the construction animation');
   assert.match(await press({ stage: 'animation' }), /`animation\/construction`/);
   await add('animation/construction', 'a.mp4');
-  assert.equal((await flow()).action.type, 'end');
+  assert.equal((await flow()).action.label, 'Approve and add it to Unreal');
+  assert.match(await press({ stage: 'game' }), /import_building\.py/);
+  await add('model/assembled', 'preview.png');
+  assert.equal((await flow()).action.type, 'launch', 'a picture from Blender is not the game');
+  await add('model/assembled', 'in-game.png');
+  const now = await flow();
+  assert.deepEqual([now.action.type, now.action.version, now.action.redo.stage], ['finish', 'v002', 'game']);
+  assert.equal((await call('/api/flow/wood-elves/hall/finish', { version: 'v001' })).status, 409, 'only what is on the screen');
+  assert.equal((await call('/api/runs', { ...hall, stage: 'game' })).status, 409, 'nothing is left to make');
+  assert.equal((await call('/api/flow/wood-elves/hall/finish', { version: 'v002' }, { cookie: '' })).status, 401);
+  const before = (await calls('launch')).length;
+  const done = await call('/api/flow/wood-elves/hall/finish', { version: 'v002' });
+  assert.equal(done.status, 200, done.data.error);
+  assert.equal((await calls('launch')).length, before, 'approving starts nothing');
+  assert.equal((await readArt(content, hall)).slots['model/assembled'].approved, 'v002');
+  assert.equal((await call('/api/art-steps/wood-elves/hall')).data.done, 8);
+  const end = await flow();
+  assert.deepEqual([end.action.type, end.action.redo.stage, end.stages.at(-1).state], ['end', 'game', 'done']);
 });
 
 test('the three concepts are faithful, our style and modern, from one list of details (T233)', async t => {
@@ -367,6 +390,22 @@ test('one press takes the levels of a building along, and a level can go alone (
   assert.match(slot.prompt, /level 3 of 3/);
   assert.equal((await call('/api/runs', { ...keep, level: 9, stage: 'concept' })).status, 404);
   assert.equal((await call('/api/runs', { ...archer, level: 2, stage: 'concept' })).status, 404);
+  // Level 1 is approved in the game, then level 2; neither starts a chat (T371).
+  const finishAt = input => call('/api/flow/dwarves/eyrie/finish', input);
+  await add('animation/construction');
+  await addFile({ content, media: join(root, 'media') }, { ...keep, stage: 'model', slot: 'assembled', name: 'in-game.png', data: Buffer.from('1') });
+  await add('model/level-2', 'model/level-2-light', 'animation/level-2-upgrade');
+  await addFile({ content, media: join(root, 'media') }, { ...keep, stage: 'model', slot: 'level-2-assembled', name: 'in-game.png', data: Buffer.from('2') });
+  assert.match((await finishAt({ version: 'v001', level: 2 })).data.error, /Level 1 needs its approval in the game first/);
+  assert.equal((await finishAt({ version: 'v001' })).status, 200);
+  const launched = (await calls('launch')).length;
+  assert.equal((await readArt(content, keep)).steps.game.by, 'owner');
+  assert.equal(await approved('animation/level-2-upgrade'), null, 'level 2 is not approved with level 1');
+  const ended = await finishAt({ version: 'v001', level: 2 });
+  assert.equal(ended.status, 200, ended.data.error);
+  assert.deepEqual([await approved('animation/level-2-upgrade'), await approved('model/level-2-assembled')], ['v001', 'v001']);
+  assert.equal(ended.data.levels[1].action.type, 'end');
+  assert.equal((await calls('launch')).length, launched);
   const listed = (await call('/api/flow')).data.find(entry => entry.unit === 'eyrie');
   assert.equal(listed.levels.length, 3);
 });

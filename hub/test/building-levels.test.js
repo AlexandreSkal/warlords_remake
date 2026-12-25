@@ -38,9 +38,9 @@ test('only buildings of the list have levels', () => {
 
 test('a finished level 1 opens the concept of all the others', () => {
   const art = building('bkd0', levelOne());
-  assert.equal(levelFlows(standard, art).action.type, 'end');
+  assert.equal(levelFlows(standard, art).action.stage, 'game');
   const second = flowAt(art, 2);
-  assert.deepEqual(second.stages.map(stage => stage.id), ['concept', 'views', 'model', 'animation']);
+  assert.deepEqual(second.stages.map(stage => stage.id), ['concept', 'views', 'model', 'animation', 'game']);
   assert.equal(second.action.label, 'Make the concept');
   assert.equal(second.action.wait, undefined);
   assert.deepEqual(second.action.along.map(entry => entry.level), [3, 4, 5]);
@@ -78,6 +78,20 @@ test('an upgraded level never gets ahead of the one below, and its animation nee
   assert.equal(flowAt(art, 2).action.wait, undefined, 'the construction of level 1 is not needed');
   assert.equal(flowAt(art, 3).action.wait, undefined);
   art.slots['animation/level-2-upgrade'] = slot(null);
+  assert.equal(flowAt(art, 2).action.label, 'Approve and add it to Unreal');
+  assert.match(flowAt(art, 2).action.wait, /Level 1 needs its approval in the game first/);
+});
+
+test('a level ends when the owner approves it in the game', () => {
+  const art = building('brg0', levelOne());
+  for (const key of ['concept/level-2', 'views/level-2', 'concept/level-2-stage-1', 'concept/level-2-stage-2', 'views/level-2-stage-1', 'views/level-2-stage-2',
+    'model/level-2', 'model/level-2-light', 'model/level-2-stage-1', 'model/level-2-stage-2', 'animation/level-2-construction']) art.slots[key] = slot();
+  assert.deepEqual([flowAt(art, 2).action.type, flowAt(art, 2).action.stage, flowAt(art, 2).action.wait], ['launch', 'game', undefined]);
+  art.slots['model/level-2-assembled'] = slot(null, [version('v001', { files: [{ name: 'in-game.png', kind: 'image' }] })]);
+  assert.deepEqual([flowAt(art, 2).action.type, flowAt(art, 2).action.key], ['finish', 'model/level-2-assembled']);
+  assert.equal(levelFlows(standard, art).action.type, 'launch', 'level 1 is not in the game');
+  art.slots['model/level-2-assembled'].approved = 'v001';
+  art.slots['model/level-2-assembled'].status = 'approved';
   assert.equal(flowAt(art, 2).action.type, 'end');
 });
 
@@ -131,5 +145,10 @@ test('the orders say which levels, in which slots and how they change', () => {
   assert.doesNotMatch(mine, /upgrade animation|never built from nothing/);
   assert.match(buildPrompt(citadel, { stage: 'options', levels }), /grows to 5 levels/);
   assert.match(buildPrompt(citadel, { slot: 'model/level-3-light', note: 'x', level: 3, levels }), /level 3 of 5/);
+  const game = buildPrompt(citadel, { stage: 'game', level: 2, levels });
+  assert.match(game, /WarBuildingLook/);
+  assert.match(game, /`model\/level-n-assembled`/);
+  assert.doesNotMatch(game, /`model\/assembled`/);
+  assert.match(buildPrompt(building('baar'), { slot: 'concept/level-2', note: 'x', level: 2 }), /new version of concept\/level-2/);
   assert.doesNotMatch(buildPrompt(building('baar'), { stage: 'options' }), /levels to|undefined/);
 });

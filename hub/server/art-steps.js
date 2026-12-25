@@ -86,6 +86,15 @@ export function levelProgress(levels, art, level, base) {
     next: steps.find(step => step.state !== 'done')?.id ?? null, concept: concept?.id ?? null, steps };
 }
 
+// Whether the owner's approvals alone complete a step (T371): everything it needs is
+// here and the newest version of each slot is approved. A slot that a later step
+// wants approved, like model/assembled, waits for that step.
+export function approvedStep(standard, art, id) {
+  const index = standard.steps.findIndex(step => step.id === id);
+  const waits = key => standard.steps.slice(index + 1).some(step => step.needs.some(need => need.approved && need.slot === key));
+  return standard.steps[index].needs.every(need => need.unreal || need.count || waits(need.slot) || art.slots[need.slot]?.status === 'approved');
+}
+
 // Buildings have their own steps (T173): no T-pose, gear or rig.
 export const standardFor = (standards, art) => standards[art.kind ?? 'unit'] ?? null;
 

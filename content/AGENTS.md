@@ -75,6 +75,10 @@ The race page of the Hub shows it. The units with an approved
 `concept/character` join it as references by themselves; do not list them.
 Change it when the owner approves a unit that changes the look.
 `node hub/server/art-cli.js style <race>` checks and prints it.
+`buildingStyles` (id, name, summary; optional, T369) are the styles a base can have, the
+original first. To add one, add it to the list; the Hub offers it by itself. Never change
+or reuse an id. `art-cli.js create ... --kind building --style <id>` starts a building in a
+style, `art-cli.js set <race> <unit> --style <id>` corrects one.
 
 ## Unit art (`art/<race>/<unit>/art.json`)
 
