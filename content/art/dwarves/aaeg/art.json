@@ -722,6 +722,271 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:29:15.103Z",
+          "author": "claude",
+          "note": "Rides the air 2 m up with two slow shallow beats, looks round (T355)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 390248,
+              "sha256": "39a1a84c0cfccf4003c29533fa3a1b3e62bf1af2f1d92b1715c061adaa72b62a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 261742,
+              "sha256": "9558a0e709fe86e0457f8ae72bb5dcc4b845319be48fcb1eac747d555190613c"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 819784,
+              "sha256": "d3d72fffa09da0d35713d63c8f55acc5dc2314c655be9f1b8b49e8f01a22695e"
+            },
+            {
+              "name": "A_Eagle_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 314876,
+              "sha256": "fb1ce4f1b169825831a5bfbc3da1d182c3797ee88ba1e3b252e9440b37aaf973"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:29:15.543Z",
+          "author": "claude",
+          "note": "Easy flight, 340 cm/s (T355)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 418464,
+              "sha256": "421060972931e3c0a2bf00b13e94db78d2565f8fa433643d9d6391bfdcf21a48"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 272937,
+              "sha256": "af37ad7771bae9aaf4ba70567d4eed2ae1000790e2d45d77ee8b706cb3094aac"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 813620,
+              "sha256": "141421901ecc97cea4b2223b4cec9b93936b373537adde6605801c088838d20d"
+            },
+            {
+              "name": "A_Eagle_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 281644,
+              "sha256": "6110e1e04873bd90ab48c37f5f677c92a40ee0eb940f0d9a44eb4dd5943c0b1a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:29:15.888Z",
+          "author": "claude",
+          "note": "Deep beats, 520 cm/s; its balance speed is 513 (T355)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 451219,
+              "sha256": "01815898b5c38fb2700c3501046f7e3a8c835782b3b95a66b94e3dfe1b072eb9"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 476171,
+              "sha256": "74ead7b40459da208e8eb7c28c464b17fdda69820d9272c072d853ab8264bfa0"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 804872,
+              "sha256": "ed32444ec04b845fe6b9313ee7f47f5b0fa9e132e3cc6911f3589067f5f02a04"
+            },
+            {
+              "name": "A_Eagle_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 235196,
+              "sha256": "7801f63f3831b80cf368608a008635ced8b92cf8f67c8a9f6acb7916e07189a5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:29:16.291Z",
+          "author": "claude",
+          "note": "Rears up, drops with wings high and claws ahead, climbs back with two beats; hit on frame 14 of 34 (T355)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 370470,
+              "sha256": "466616548b04fc8bccd15c9240a80828a21c1c4a7bec1de5bf6632b36ac9b761"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 186682,
+              "sha256": "fa41883ad7d2c5a1e733ef1849d81df66f5623339b2c6fce95aac3f7e0ceec23"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 803252,
+              "sha256": "61e1df76df765dc169e2a4a11efbd8659063c0be46b4f6e77e5762ce84113f60"
+            },
+            {
+              "name": "A_Eagle_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 221740,
+              "sha256": "f68fb9c850ea6afdb99534dfbafd42d5f30000181b20a8ba3a92271c075cde09"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:29:16.631Z",
+          "author": "claude",
+          "note": "Struck, wings lose the air, falls, small bounce, wings come down last. Ours: WBC2 has only a puff of dust (T355)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 339175,
+              "sha256": "9fb1d121c2de83e09f53167cf945477e405b98bc8f552e5b4d094edbef123a61"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 227948,
+              "sha256": "55bbc746ff617729d32ec4b74b5cda02f7e76a069044dbf6c38550fb23de61bb"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 811856,
+              "sha256": "b5a05ca57ebaebd10eaeb5c3254fd0dca99f889bd05f2a32999c59b9b76e22a3"
+            },
+            {
+              "name": "A_Eagle_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 259068,
+              "sha256": "7d35bb45ec660acd297e40c31a5ae7bc8049db9be4b2e03bdcd5686657217888"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaeg/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

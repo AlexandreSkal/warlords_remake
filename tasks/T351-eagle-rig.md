@@ -1,7 +1,7 @@
 ---
 id: T351
 title: Join the Eagle and give it a skeleton of its own
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T351-eagle-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the joined Eagle and its bones in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ mesh with one texture set, with bones.
 - [x] `verify.py` passes on the blend and on the exported FBX.
 - [x] Six poses looked at from the game camera, the wing roots also close up.
 - [x] `model/assembled` and `rig/body` in the Hub as review.
-- [ ] Owner accepts them; then mark `blender`.
+- [x] Owner accepted them (2026-12-25); `blender` marked.
 
 ## Implementer report
 
