@@ -142,6 +142,73 @@
         }
       ],
       "title": "Moderna: Aço de Mola"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:06:10.825Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 189266,
+              "sha256": "1be6a8f8ec6ff9d4358d3c0838d2385d5104f39ba5543aef8a3af78b1458174f"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94968,
+              "sha256": "bead09a242d00fe5741c6490b9162f9d1409c22e7639fbc7e2768e8488a0c896"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69672,
+              "sha256": "b879ff6069f78a195be51d0a2f6b5b4398f85f1cb46143d6efd49e5066a98e29"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34936,
+              "sha256": "ed6cb1bb7f17ad20f641cab63b35e3cec4d32f83bb0da099651138ff48676bd8"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 246158,
+              "sha256": "7208e7bdca410ffd0a91ada3cf9888b9d040d12ce8ce317f6bc44c7b3108ac50"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 124716,
+              "sha256": "5f370b46d93bf7229dace86401f96c258125f869f7333ade10d78b2309338c9d"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   },
   "steps": {
