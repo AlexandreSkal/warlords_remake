@@ -6,5 +6,143 @@
   "name": "Ore Mine",
   "kind": "building",
   "unitId": "brm0",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:36:27.893Z",
+          "author": "claude",
+          "note": "The WBC2 mine itself with real materials: orange-red clay pyramid with grey cap, vat with the four-legged hoist, glowing crucible, three pointed blue stones, cart of dark ore on its track, stacks of dark tubes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2104451,
+              "sha256": "df9ed2b434319cf3f348819d6d7430049f53b1c29bdc6c99784c482432dc7b95"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2713973,
+              "sha256": "7364a7543133c6e54a4c5de5ff09b9da8be4aa643b70c70bedb6f32cb18b3a66"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/ore-mine/option-prompt.txt + option-a.txt; battle joined by montage.py",
+            "references": [
+              "WBC2 Ore Mine level 1 (BRM0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/ore-mine/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 21 parts are there, at their places. The crucible is a little redder than the original. The battle is a montage (no image quota): the corner view of this sheet set in the battle of option B, so its shadow is weak; mine and dwarves are about 16% larger than the guide."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Pirâmide e Cadinho"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:36:28.080Z",
+          "author": "claude",
+          "note": "The same mine in the neutral look of the Gold Mine: weathered clay, fieldstone cap and jambs, riveted iron vat with a chain, thicker hoist, solid iron bars in the stacks, bigger blue stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1863712,
+              "sha256": "2b63a9dd3899d25750a358c996c59f2e1e7b439f91989b945a9bf696be1f3354"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2865149,
+              "sha256": "fb3f1d293693217d7907f64b4ff76573ee1b3960bf8bdcd949822bd890f9e4d2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/ore-mine/option-prompt.txt + option-b.txt; cart of the front view by montage.py",
+            "references": [
+              "WBC2 Ore Mine level 1 (BRM0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/ore-mine/scale",
+              "dwarf-infantry character v005 in-game",
+              "gold-mine option-c v001 sheet (family)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying parts are there. One loose rock instead of three at the rear end of the right side. The cart in the front view was joined from option C (no image quota). In the battle mine and dwarves are about 16% larger than the guide."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Barro e Ferro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:36:40.553Z",
+          "author": "claude",
+          "note": "The same mine designed today, by the builders of the chosen Gold Mine: fieldstone base and porch, clamped cap slab, squared black hoist with a winch and a ladle over the vat, crucible with iron bands and a spout, strapped iron bars",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2173073,
+              "sha256": "c5090c857c52a0fe455e2889a4d12df16c9da717e7cb4a7d8cd8bb544f236acf"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2944382,
+              "sha256": "8b83908c0909c892c3243627089587d614ce4ffe7af5cd5bbc220ea66669c940"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/ore-mine/option-prompt.txt + option-c.txt",
+            "references": [
+              "WBC2 Ore Mine level 1 (BRM0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/ore-mine/scale",
+              "dwarf-infantry character v005 in-game",
+              "gold-mine option-c v001 sheet (family)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 21 parts are there or adapted as asked. The hoist has cross bars on its left and right sides too, and they look like wood; the blue stones are closer to an arch than to points. In the battle mine and dwarves are about 16% larger than the guide."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Caldeira e Lingotes"
+    }
+  }
 }
