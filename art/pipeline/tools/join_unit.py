@@ -2,7 +2,7 @@
 
     import join_unit; body metres, facing -Y, T-pose, palms down, +X is the unit's left.
 """
-import math, os, sys
+import collections, heapq, math, os, sys
 import bpy, bmesh
 import numpy as np
 from mathutils import Matrix, Vector
@@ -56,12 +56,14 @@ def bend_hand(body, side, is_thumb, wrist, knuckle, mid, r, slant, most, thumb, 
     return {'at': list(centre), 'along': list(bar), 'away': list(away), 'radius': r}
 
 
-def drop_hidden(objects, region, rays=400):
-    """Delete the faces inside `region` (test on the face centre) from which no ray gets out between the objects."""
+def drop_hidden(objects, region, rays=400, lowest=-1):
+    """Delete the faces inside `region` (test on the face centre) from which no ray gets out between the objects.
+
+    lowest: smallest z of a ray; -.3 leaves out the views from below that no game camera has."""
     bms = []
     for o in objects: b = bmesh.new(); b.from_mesh(o.data); b.normal_update(); bms.append(b)
     walls = [BVHTree.FromBMesh(b) for b in bms]
-    i = np.arange(rays) + .5; z = 1 - 2 * i / rays; w = i * math.pi * (1 + 5 ** .5); r = np.sqrt(1 - z * z); dirs = [Vector(t) for t in zip(r * np.cos(w), r * np.sin(w), z)]
+    i = np.arange(rays) + .5; z = 1 - 2 * i / rays; w = i * math.pi * (1 + 5 ** .5); r = np.sqrt(1 - z * z); dirs = [Vector(t) for t in zip(r * np.cos(w), r * np.sin(w), z) if t[2] >= lowest]
     def seen(f):
         c = f.calc_center_median()
         for q in [c] + [c.lerp(v.co, .9) for v in f.verts]:
@@ -85,11 +87,65 @@ def join(objects, name):
     print('JOINED', count(o), 'triangles'); return o
 
 
-def one_texture(o, name, size, small, face, gain=1.5):
-    """One UV layout with the same density everywhere, more where face(centre, part), and the texture sets baked into it."""
+def charts(o, bend=.5, least=8):
+    """Few large UV pieces in the active layer, instead of the many small ones of a smart project: every seam is a vertex more in the game.
+
+    Faces join the neighbouring piece while they look within `bend` (cosine) of its mean direction; pieces under `least` faces go to a neighbour.
+    """
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.normal_update(); bm.faces.ensure_lookup_table(); own = [-1] * len(bm.faces); mean = []
+    for seed in sorted(bm.faces, key=lambda f: -f.calc_area()):
+        if own[seed.index] >= 0: continue
+        c = len(mean); mean.append(Vector()); heap = [(0, seed.index)]
+        while heap:
+            _, i = heapq.heappop(heap); f = bm.faces[i]
+            if own[i] >= 0 or (mean[c].length and f.normal.dot(mean[c].normalized()) < bend): continue
+            own[i] = c; mean[c] += f.normal * f.calc_area()
+            for e in f.edges:
+                for g in e.link_faces:
+                    if own[g.index] < 0: heapq.heappush(heap, (1 - g.normal.dot(mean[c].normalized()), g.index))
+    for _ in range(4):
+        size = collections.Counter(own)
+        for c in [c for c, k in size.items() if k < least]:
+            fs = [f for f in bm.faces if own[f.index] == c]; near = collections.Counter()
+            for f in fs:
+                for e in f.edges:
+                    for g in e.link_faces:
+                        if own[g.index] != c and mean[own[g.index]].normalized().dot(f.normal) > .15: near[own[g.index]] += e.calc_length()
+            if near:
+                for f in fs: own[f.index] = near.most_common(1)[0][0]
+    for e in bm.edges: e.seam = len({own[f.index] for f in e.link_faces}) != 1 or len(e.link_faces) != 2
+    bm.to_mesh(o.data); bm.free(); print('UV charts', len(set(own)))
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.unwrap(method='ANGLE_BASED', margin=.001); bpy.ops.object.mode_set(mode='OBJECT')
+    for _ in range(3):                                           # faces that fold onto others get their own place
+        bad = folded(o); print('folded faces', len(bad))
+        if not bad: break
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='DESELECT'); bpy.ops.object.mode_set(mode='OBJECT')      # else points and edges stay selected and the whole mesh is cut up
+        for p in o.data.polygons: p.select = p.index in bad
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.uv.smart_project(angle_limit=math.radians(30), island_margin=.003)
+        bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=.003, rotate=False); bpy.ops.object.mode_set(mode='OBJECT')
+
+
+def folded(o, n=1024):
+    """Faces that lie on another one in the active UV layer, the smaller of each two (T297)."""
+    owner = np.full((n, n), -1, np.int32); uv = o.data.uv_layers.active.data; o.data.calc_loop_triangles(); found = set(); size = [p.area for p in o.data.polygons]
+    for t in o.data.loop_triangles:
+        q = np.array([uv[l].uv for l in t.loops]) * n; m = np.vstack([q.T, [1, 1, 1]])
+        if abs(np.linalg.det(m)) < 1e-6: continue
+        x0, y0 = np.maximum(np.floor(q.min(0)).astype(int), 0); x1, y1 = np.minimum(np.ceil(q.max(0)).astype(int) + 1, n)
+        gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5)
+        inside = (np.einsum('ij,jkl->ikl', np.linalg.inv(m), np.stack([gx, gy, np.ones(gx.shape)])) > .02).all(0); part = owner[y0:y1, x0:x1]
+        for other in np.unique(part[inside]):
+            if other >= 0 and other != t.polygon_index: found.add(int(min(other, t.polygon_index, key=lambda k: size[k])))
+        part[inside] = t.polygon_index
+    return found
+
+
+def one_texture(o, name, size, small, face, gain=1.5, layout=None):
+    """One UV layout with the same density everywhere, more where face(centre, part), and the texture sets baked into it. layout: makes new UV pieces, as charts()."""
     me = o.data; me.uv_layers.new(name='UVMap'); me.uv_layers.active_index = 1; me.uv_layers['UVMap'].active_render = True
     def uv_edit(step):
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); step(); bpy.ops.object.mode_set(mode='OBJECT')
+    if layout: layout(o)
     uv_edit(bpy.ops.uv.average_islands_scale)
     bm = bmesh.new(); bm.from_mesh(me); lay = bm.loops.layers.uv['UVMap']; part = bm.verts.layers.int['part']; todo = set(bm.faces); islands = 0
     while todo:

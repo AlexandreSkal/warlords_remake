@@ -1,7 +1,7 @@
 ---
 id: T297
 title: Human Peasant in 3D, high detail and light models
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T297-peasant-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body, model/hammer and model/light (VA01) in the Hub; start the rig or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ unit standard (art step 6).
 - [x] Light set of the same shape, at most 6,000 triangles together.
 - [x] `verify.py` passes; the light set looks the same at game size.
 - [x] Everything in the Hub as review.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepted them (2026-12-24); marked `tripo` and `light`.
 
 ## Implementer report
 

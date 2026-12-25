@@ -737,6 +737,132 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:18:28.510Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,992 triangles: pick hammer in the closed right hand, left hand half closed and free (T303)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 875566,
+              "sha256": "5382c4c20b459c450487e42e6d29ca0e0d84aab52967a0ef9543d44ca2000e87"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1267151,
+              "sha256": "ba04dae84891d7dc05004ad5720d386119b9ef66d987e684f983b79c7606b4b8"
+            },
+            {
+              "name": "peasant-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10035460,
+              "sha256": "e299071f9646b2d6218f28bb31e2c78a420722df5c200053788d5f3c16700ff6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The extra finger Tripo gave each hand is gone"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:18:34.688Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones, no fingers; tested standing, walking, hammer raised, striking and building on one knee (T303)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10436317,
+              "sha256": "50d0ead871ad1491ac35412251a4ae1f825b2fa815cef936b0a244142f9d0600"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 459873,
+              "sha256": "7ccdaf9b0a5c11398728cb8aa7c2014f88a94e8aed2ccb97dccbc6aeb89ffad0"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 91944,
+              "sha256": "e95d110bec1b24d442d56b16f0cdf9891dbaff07267a31ae85c89e5be574142f"
+            },
+            {
+              "name": "peasant.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10060664,
+              "sha256": "9a282cbc2d6db32372790d8360c4b945eaa71184dfb9dc465addf1adc7fef801"
+            },
+            {
+              "name": "SK_Peasant.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8747868,
+              "sha256": "5e040338263af8b51d9f371b1a7036e637f69de39802f700d98f4154c8130ea8"
+            },
+            {
+              "name": "peasant.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9752229,
+              "sha256": "7098d7c8b557f37a84b7a428a4feff3514e1bf437bec15ddacf6c2287c5734ea"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 626,
+              "sha256": "c0225d22be79c14ebbf62baca89a8af736d4bc4aa629afc1fe885c553b971395"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
