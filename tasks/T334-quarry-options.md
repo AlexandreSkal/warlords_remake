@@ -1,7 +1,7 @@
 ---
 id: T334
 title: Three options of the Quarry
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T334-quarry-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three options of the Quarry in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ mines, same family as the Gold Mine (owner's choice there: VC01, Moderna).
 - [x] `concept/option-a`, `-b`, `-c`, each with `sheet.png`, `in-game.png` and a
       title that starts with its role, checked against the list, in review.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner picks one option.
+- [x] Owner picks one option: A, Fiel (VA01), 2026-12-25.
 
 ## Implementer report
 
