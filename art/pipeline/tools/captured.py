@@ -23,15 +23,23 @@ class Mocap:
     """Captured motion (art/pipeline/tools/mocap.py) on this body: turns as they are, travel scaled by the leg (metres, hip to ankle).
     roll: how much more ground the sole covers than the ankle, as it rolls from heel to toes; bob: how much of the rise and fall of the hips stays; start: captured frame a loop begins at;
     head: mean lean of the head in degrees, 0 = looks ahead. Captured heads lean 18 to 45 degrees more than ours, whose T-pose already has the neck forward (T196);
-    open: degrees the arms hang further from the body, clear of a bag or a wide coat."""
-    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0):
+    open: degrees the arms hang further from the body, clear of a bag or a wide coat;
+    upright: degrees the back leans less forward; calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
+    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0):
         self.d = [load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
         self.loop, self.n = d['loop'], len(d['turns']); self.frames = frames or self.n; self.stride = d.get('stride', 0) * leg * reach * roll; self.leg, self.bob, self.mean = leg, bob, sum(p[2] for p in d['pelvis']) / len(d['pelvis']) * leg
 
         self.level = {b + s: Quaternion((0, 1, 0), math.radians(-open * o)) for b in ('upperarm', 'lowerarm', 'hand') for s, o in (('_l', 1), ('_r', -1))} if open else {}
+        if upright: self.level |= {b: Quaternion((1, 0, 0), math.radians(-upright * part)) for b, part in (('spine_01', 1 / 3), ('spine_02', 2 / 3), ('spine_03', 1), ('clavicle_l', 1), ('clavicle_r', 1))}
         if head is not None:                                                     # one constant turn each, so the head keeps its small captured moves
             lean = {b: sum(self._lean(self._turn(k, i, i, 0)) for i in range(self.n)) / self.n for k, b in enumerate(d['bones']) if b in ('spine_03', 'neck_01', 'head')}
-            self.level |= {b: Quaternion((1, 0, 0), math.radians(to - lean[b])) for b, to in (('neck_01', (lean['spine_03'] + head) / 2), ('head', head))}
+            self.level |= {b: Quaternion((1, 0, 0), math.radians(to - lean[b])) for b, to in (('neck_01', (lean['spine_03'] - upright + head) / 2), ('head', head))}
+
+        self.calm, self.back = calm, {}
+        if calm:                                                                 # the mean turn of the back over the loop
+            for k, b in enumerate(d['bones']):
+                if b.startswith(('spine', 'clavicle')):
+                    q = [self._turn(k, i, i, 0) for i in range(self.n)]; self.back[b] = Quaternion([sum(a[c] * (1 if a.dot(q[0]) > 0 else -1) for a in q) for c in range(4)]).normalized()
 
     @staticmethod
     def _lean(q):
@@ -46,6 +54,7 @@ class Mocap:
         x = curve(*zip(*self.times), f) if self.times else ((f - 1) / self.frames * self.n + self.start) % (self.n if self.loop else 1e9); i = int(x); w = x - i; i, j = (i % self.n, (i + 1) % self.n) if self.loop else (min(i, self.n - 1), min(i + 1, self.n - 1)); turns, move = {}, {}
         for k, b in enumerate(self.d[0]['bones']):
             turns[b] = self._turn(k, i, j, w)
+            if b in self.back: turns[b] = turns[b].slerp(self.back[b], self.calm)
             if b in self.level: turns[b] = self.level[b] @ turns[b]
         for k in ('pelvis', 'foot_l', 'foot_r'):
             v = Vector(self.d[0][k][i]).lerp(Vector(self.d[0][k][j]), w) * self.leg; v.y *= self.reach; v.x *= self.sway if k == 'pelvis' else 1; v.z = self.mean + (v.z - self.mean) * self.bob if k == 'pelvis' else v.z * self.lift; move[k] = v

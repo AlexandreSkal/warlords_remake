@@ -14,7 +14,8 @@ python3 film.py <out dir> <renders>
 | Clip | WBC2 sheet | Hub slot | What it does |
 | --- | --- | --- | --- |
 | Walk | `w`, captured | walk | Loop of 24 frames, 0.77 m. Crossbow at the hip in one hand, left arm swings. |
-| Jog | captured | jog | Loop of 15 frames, 1.25 m: 200 cm/s, his balance speed. |
+| Jog | captured | jog | Loop of 15 frames, 1.25 m: 200 cm/s. |
+| Sprint | captured | sprint | Loop of 20 frames, 3.02 m: 363 cm/s, crossbow as in the walk: the run of the match (T324). |
 | Idle | first frame | idle | Crossbow hangs in the right hand; the breathing is ours. |
 | Attack | `f` | attack | Steps in, aims, shoots, kick, lowers it. 42 frames, `release`: frame 17. |
 | IdleInspect | `a` | idle-inspect | Sights into the air, then looks the crossbow over; played now and then. |
@@ -32,3 +33,6 @@ python3 film.py <out dir> <renders>
 - No GetUp clip: the Infantry and the Runner have one for the Unreal test keys.
 - The duration of a WBC2 frame was not found, so the timing is ours.
 - Each clip is a table of key poses in `make_clips.py`; change it there, not in the blend.
+- Sprint is the captured run of the Dwarf Runner with a stride for his own speed in the
+  match (`content/mechanics/move-speed.json`, T324); the back is held calmer and more upright (`calm`, `upright`), or the quiver would cut the hat.
+  WBC2 has no sheet for it.

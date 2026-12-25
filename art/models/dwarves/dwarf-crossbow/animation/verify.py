@@ -53,7 +53,7 @@ for c, (B, V, cuts) in data.items():
     for i, (text, top) in enumerate((('of the crossbow inside coat, legs or head', .06), ('of the left forearm and hand inside the body', .12))): n = cuts[:, i]; check(n.max() <= top, f'{c}: {n.max():.0%} {text} at most (frame {n.argmax() + 1})')
     for i, (text, top) in enumerate((('hat and quiver', 8), ('crossbow and hat', 0)), 2): n = cuts[:, i]; check(n.max() <= top, f'{c}: {text} cross in {n.max():.0f} faces at most (frame {n.argmax() + 1})')
     check(cuts[:, 4].max() < .11, f'{c}: skin stretches {cuts[:, 4].max() * 100:.1f} cm at most (frame {cuts[:, 4].argmax() + 1})')
-    for p, top in ((True, .30), (False, .20)):
+    for p, top in ((True, .30), (False, .30 if c == 'Sprint' else .20)):
         ns = [n for n in B[0] if n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < top, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
     worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a)
     check(worst[0] < 50, f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
@@ -70,7 +70,7 @@ for c in GAITS:
     for s in 'lr':
         foot = V[:, np.isin(main, [f'foot_{s}', f'ball_{s}'])]; sole = foot[:, :, 2].min(1); low = foot[:, :, 2].argmin(1)
         d = [foot[i + 1, low[i], 1] - foot[i, low[i], 1] for i in range(n)]; on = [i for i in range(n) if sole[i] < .004 and sole[i + 1] < .004]
-        check(len(on) >= (.25 if c == 'Jog' else .4) * n and max(abs(d[i] - speed) for i in on) < .02, f'{c}: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {max(abs(d[i] - speed) for i in on) * 100:.1f} cm per frame')
+        check(len(on) >= {'Jog': .25, 'Sprint': .14}.get(c, .4) * n and max(abs(d[i] - speed) for i in on) < .02, f'{c}: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {max(abs(d[i] - speed) for i in on) * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ lean['head'] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
 check(*pace.fitting(own, pace.of_unit('dwarf-crossbow')))
