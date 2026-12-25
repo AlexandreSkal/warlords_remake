@@ -954,8 +954,8 @@
       "title": "In the game"
     },
     "views/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1016,8 +1016,8 @@
       "title": "Nível 3: mina pronta"
     },
     "concept/level-3-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1065,8 +1065,8 @@
       "title": "Nível 3: ruína"
     },
     "concept/level-3-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1114,8 +1114,8 @@
       "title": "Nível 3: meio restaurada"
     },
     "views/level-3-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1176,8 +1176,8 @@
       "title": "Nível 3: ruína"
     },
     "views/level-3-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
