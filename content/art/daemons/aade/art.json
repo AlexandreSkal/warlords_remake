@@ -1074,6 +1074,132 @@
         }
       ],
       "title": "Light model"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:11:26.989Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,995 triangles: wings as accepted in VA02, whip in the closed right hand, left hand half closed and free (T309)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1815459,
+              "sha256": "1939c251c8e513d0e47e8b055bb1ed727087951f60a00613a0b0ee497a791013"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3075995,
+              "sha256": "5d930e66e0abb6890ee7d51769f18861e5f284a229cb3154a3a4bc85bdad2c38"
+            },
+            {
+              "name": "daemon-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10275096,
+              "sha256": "4049c1e126eac7654352ff5e07c22111bee34f6083a6f976e9687bf1b946cea3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light v002"
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:11:27.149Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton plus 6 wing bones and 6 for the lash, 35 in all, the limit; tested standing, gliding, beating the wings, whip raised, striking and wings folded (T309)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3510241,
+              "sha256": "b39467bf9f821c32047fb4320a43068d02546e68e73c0a8ac10b3822b3d95b81"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1006503,
+              "sha256": "1e1157d5482657e72d88fd3fde1b2019335c4da0a133cc628519e0ff8a2fea6b"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 158983,
+              "sha256": "0e92dce2bc1abc6718573524c25ad32d30f0772740ff60c0ac9c6cebdaa044bf"
+            },
+            {
+              "name": "daemon.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10302368,
+              "sha256": "53733e5dc2e7ca8fbcd42bb2670f83ac17a46a496bfdbeb50e4d4d6aa7089546"
+            },
+            {
+              "name": "SK_Daemon.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9416060,
+              "sha256": "52099c2a5f5eb6d980cb77184efffe8bc32342733f303aba06b25559185e65a6"
+            },
+            {
+              "name": "daemon.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9999000,
+              "sha256": "8985b2cafdaf68671cb5a876255656be85647a63842b8b2d318b457812e4fbbc"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 835,
+              "sha256": "034ab4d483432ce987f0bb7027bc7f14e698a5a87520d09068afa720ef140b15"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

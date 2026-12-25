@@ -1,7 +1,7 @@
 ---
 id: T306
 title: Daemon light model, wings closer together
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T306-daemon-closer-wings
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/light VA02 in the Hub; accept it or ask for changes
+waiting_on: null
+owner_action: null
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ wings are badly placed on the back, too far apart; they should be closer.
 - [x] The wing roots are close together and sit in the back, seen from behind.
 - [x] Body, wing and whip unchanged; at most 6,000 triangles.
 - [x] In the Hub as review, with a before and after picture.
-- [ ] Owner accepts it; then mark `light`.
+- [x] Owner accepted it (2026-12-24); `light` marked.
 
 ## Implementer report
 

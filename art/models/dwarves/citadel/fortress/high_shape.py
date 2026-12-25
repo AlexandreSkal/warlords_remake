@@ -25,7 +25,7 @@ BLOCKS = [tuple(2 * v for v in b) for b in _old.BLOCKS]  # Pale stone, sandstone
 rng = np.random.default_rng(300)
 MESH = defaultdict(lambda: {"co": [], "no": [], "uv": [], "tone": [], "quad": [], "n": 0})
 RELIEF = None  # make_high.py gives the height picture of the brick scan, 0..1.
-STONES = defaultdict(list)  # Wall name -> (angle, height) of its stones, for verify_high.py.
+STONES = defaultdict(list)  # Wall name -> (angle, height, half width) of its stones, for verify_high.py.
 
 
 def add(mat, co, no, uv, tone, quads):
@@ -98,6 +98,10 @@ def rivet(p, n, r=.05, mat="band"):
 
 
 # ---------------------------------------------------------------- round walls
+GAP = .008  # Width of a joint.
+JOINT = .020  # Its depth: the stones lie flush, as in the concept (owner, 2026-12-24).
+
+
 class Body:
     def __init__(self, name, x, y, foot, top, high, bend=1.5):
         self.name, self.x, self.y, self.foot, self.top, self.high, self.bend = name, x, y, foot, top, high, bend
@@ -114,12 +118,12 @@ class Body:
 
 
 KY = 2.2
-KEEP = Body("keep", 0, KY, 5.65, 3.92, 6.2)
+KEEP = Body("keep", 0, KY, 5.65, 4.12, 5.7)
 WEST, EAST = Body("west tower", -5.0, 3.6, 2.42, 1.68, 5.6), Body("east tower", 5.0, 3.6, 2.42, 1.68, 4.9)
 PORCH = Body("gate tower", 0, -2.7, 1.72, 1.2, 5.0)
 FORGE, HOME = Body("forge", -6.6, -1.5, 2.62, 2.1, 2.35), Body("quarters", 6.6, -1.5, 2.5, 2.0, 2.15)
 GATES = [Body(f"gatehouse {s}", s * 2.7, -11.0, 1.78, 1.32, 3.5) for s in (-1, 1)]
-DRUM = Body("drum", 0, KY, 2.32, 2.32, 9.08)
+DRUM = Body("drum", 0, KY, 2.36, 2.36, 9.36)
 YARD = [KEEP, WEST, EAST, PORCH, FORGE, HOME]
 # Openings: wall -> (angle, bottom, half width, height where the arch starts, top)
 POINTED = 1.75  # Shape of the arches: 1 is a triangle, 2 is round.
@@ -132,7 +136,7 @@ HOLES = {
     "quarters": [(-22, .05, .52, .95, 1.5)],
     "gatehouse -1": [(0, 2.0, .15, 2.45, 2.68)],
     "gatehouse 1": [(0, 2.0, .15, 2.45, 2.68)],
-    "drum": [(15 + 30 * k, 8.36, .13, 8.70, 8.72) for k in range(12)],
+    "drum": [(30 * k, 8.52, .13, 8.80, 8.93) for k in range(12)],
 }
 
 
@@ -157,35 +161,53 @@ def arch_line(hole, extra, n=80):
     return np.stack([x * (hole[2] + extra), y * (hole[4] - hole[3] + extra)], 1)
 
 
-def weather(h, high, n=1):
-    """Tone of a stone: its age, damp and moss at the foot, soot under the eaves."""
-    age = np.array((1, .985, .955)) * rng.uniform(.74, 1.12) * (1 + rng.normal(0, .02, 3))
-    if rng.random() < .10:
-        age = age * (1.05, .93, .8)  # An ochre stone now and then.
-    damp = math.exp(-h / .55)
-    moss = np.array((.80, .90, .58))
-    k = damp * rng.uniform(.35, 1)
-    age = age * (1 - k + k * moss) * (1 - .30 * damp)
-    return age * (1 - .32 * math.exp(-(high - h) / .35))
+def weather(h, high):
+    """Tone of a stone: its age, a little moss at the foot, soot under the eaves."""
+    age = np.array((1, .99, .97)) * rng.uniform(.82, 1.08) * (1 + rng.normal(0, .015, 3))
+    if rng.random() < .07:
+        age = age * .84  # A darker stone now and then.
+    damp = math.exp(-h / .45)
+    k = damp * rng.uniform(.3, .8)
+    age = age * (1 - k + k * np.array((.84, .92, .66))) * (1 - .22 * damp)
+    return age * (1 - .28 * math.exp(-(high - h) / .3))
 
 
-def stone(place, u0, u1, h0, h1, tone, out=0.0, step=.055, depth=.075, swell=1.0):
+def stain(p):
+    """Age of the whole wall: wide stains that run over the joints, so the stones read as one wall."""
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]
+    wide = np.sin(x * 1.1 + 1.7 * np.sin(z * .9 + y * .5)) * np.sin(y * 1.3 + z * .8 + 2) + .6 * np.sin(x * 2.7 - y * 2.1 + z * 1.9 + np.sin(x * 1.7))
+    run = np.sin(x * 9 + 2 * np.sin(y * 3)) * np.sin(y * 8 + 1.5 * np.sin(x * 4)) * (.6 + .4 * np.sin(z * 1.3 + x))
+    return (1 + .13 * wide + .06 * run)[..., None]
+
+
+def lay(place, u0, u1, h0, h1, tone, **k):
+    """A place in a course: mostly one stone, sometimes two thin ones, as in the concept."""
+    gap = GAP / 2
+    if h1 - h0 > .22 and rng.random() < .13:
+        m = h0 + (h1 - h0) * rng.uniform(.42, .58)
+        stone(place, u0 + gap, u1 - gap, h0 + gap, m - gap, tone * rng.uniform(.93, 1.05), **k)
+        stone(place, u0 + gap, u1 - gap, m + gap, h1 - gap, tone, **k)
+    else:
+        stone(place, u0 + gap, u1 - gap, h0 + gap, h1 - gap, tone, **k)
+
+
+def stone(place, u0, u1, h0, h1, tone, out=0.0, step=.062, depth=JOINT, swell=1.0):
     """One stone on a wall. place(u, h, out) gives the point; u in metres along the wall."""
     w, t = u1 - u0, h1 - h0
     nx, ny = max(5, int(w / step) + 1), max(5, int(t / step) + 1)
     # More points near the edges, where it turns round.
     ease = lambda n: .5 - .5 * np.cos(np.linspace(0, np.pi, n)) * (1 - .25 * np.sin(np.linspace(0, np.pi, n)))
     s, v = np.meshgrid(ease(nx), ease(ny))
-    j = rng.uniform(-1, 1, 8) * min(.02, t * .08)  # The four corners move: no perfect rectangles.
+    j = rng.uniform(-1, 1, 8) * min(.022, t * .09)  # The four corners move: no perfect rectangles.
     du = (1 - s) * (1 - v) * j[0] + s * (1 - v) * j[1] + (1 - s) * v * j[2] + s * v * j[3]
     dh = (1 - s) * (1 - v) * j[4] + s * (1 - v) * j[5] + (1 - s) * v * j[6] + s * v * j[7]
     a, b = np.minimum(s, 1 - s) * w, np.minimum(v, 1 - v) * t
     # Round corners: pull the outline in where both edges are near.
-    c = min(.055, t * .22)
+    c = min(.05, t * .2)
     pull = np.clip(1 - a / c, 0, 1) * np.clip(1 - b / c, 0, 1) * c * .32
     du += np.sign(.5 - s) * pull
     dh += np.sign(.5 - v) * pull
-    edge = np.minimum(a, b) / min(.05, t * .2)
+    edge = np.minimum(a, b) / min(.024, t * .11)
     round_ = np.sqrt(np.clip(1 - np.clip(1 - edge, 0, 1) ** 2, 0, 1))
     rect = BRICKS[rng.integers(len(BRICKS))]
     want = w / t
@@ -200,13 +222,14 @@ def stone(place, u0, u1, h0, h1, tone, out=0.0, step=.055, depth=.075, swell=1.0
         x = np.clip((uv[..., 0] * SCAN).astype(int), 0, SCAN - 1)
         y = np.clip(((1 - uv[..., 1]) * SCAN).astype(int), 0, SCAN - 1)
         relief = RELIEF[y, x]
-        relief = (relief - np.median(relief)) * .16
+        relief = (relief - np.median(relief)) * .05
     f = rng.random(4) * 6
-    lump = .012 * np.sin(s * w * 7 + f[0]) * np.sin(v * t * 13 + f[1]) + .007 * np.sin(s * w * 19 + f[2] + v * 3) * np.sin(v * t * 23 + f[3])
-    tilt = rng.normal(0, .012) * (2 * s - 1) + rng.normal(0, .012) * (2 * v - 1)
-    face = out + swell * (rng.uniform(.0, .028) + .012 + lump + tilt) + np.clip(relief, -.03, .03)
+    lump = .005 * np.sin(s * w * 7 + f[0]) * np.sin(v * t * 13 + f[1]) + .002 * np.sin(s * w * 19 + f[2] + v * 3) * np.sin(v * t * 23 + f[3])
+    tilt = rng.normal(0, .004) * (2 * s - 1) + rng.normal(0, .004) * (2 * v - 1)
+    face = out + swell * (rng.uniform(.0, .010) + lump + tilt) + np.clip(relief, -.008, .008)
     o = (face + depth) * round_ - depth
-    grid("stone", place(u0 + s * w + du, h0 + v * t + dh, o), uv, np.asarray(tone) * (.74 + .26 * round_ ** 1.5)[..., None])
+    p = place(u0 + s * w + du, h0 + v * t + dh, o)
+    grid("stone", p, uv, np.asarray(tone) * (.80 + .20 * round_)[..., None] * stain(p))
 
 
 def courses(low, high, big, small, foot=0.0):
@@ -225,9 +248,6 @@ def split(length, mean):
     return np.concatenate([[0], np.cumsum(parts)]) * length / sum(parts)
 
 
-GAP = .012  # Width of a joint.
-
-
 def round_wall(body, low=0.0, high=None, big=.46, small=.29, foot=1.3, hidden=(), mean=2.0):
     high = high or body.high
     holes = HOLES.get(body.name, [])
@@ -242,7 +262,9 @@ def round_wall(body, low=0.0, high=None, big=.46, small=.29, foot=1.3, hidden=()
         else:
             start = rng.random() * turn
             ends = [(start, start + turn)]
-        place = lambda u, h, o: body.at(np.degrees(u / r), h, o)
+        # Laid by hand: the courses wave a little, but not at the foot and the top.
+        wave = lambda u, h: .028 * np.sin(np.pi * np.clip((h - low) / (high - low), 0, 1)) ** .5 * (np.sin(u / r * 3 + h * 1.7) + .6 * np.sin(u / r * 8 - h * 2.3))
+        place = lambda u, h, o: body.at(np.degrees(u / r), h + wave(u, h), o)
         for start, stop in ends:
             if stop - start < .08:
                 continue
@@ -251,13 +273,13 @@ def round_wall(body, low=0.0, high=None, big=.46, small=.29, foot=1.3, hidden=()
                 corners = np.array([place(u, h, .0) for u in (u0, (u0 + u1) / 2, u1) for h in (h0, h1)])
                 if any(o.inside(corners).all() and mid < o.high for o in hidden):
                     continue
-                stone(place, u0 + GAP / 2, u1 - GAP / 2, h0 + GAP / 2, h1 - GAP / 2, weather(mid, high), out=.03 * math.exp(-mid / .35))
-                STONES[body.name].append((math.degrees((u0 + u1) / 2 / r) % 360, mid))
+                lay(place, u0, u1, h0, h1, weather(mid, high), out=.03 * math.exp(-mid / .35))
+                STONES[body.name].append((math.degrees((u0 + u1) / 2 / r) % 360, mid, (u1 - u0) / 2))
     # What shows in the joints: old mortar, behind the stones.
     # Openings: cut the backing where a hole is.
     a, h = np.linspace(0, 360, 181), np.linspace(low, high, 41)
     A, H = np.meshgrid(a, h)
-    co = body.at(A, H, -.055)
+    co = body.at(A, H, -JOINT * .75)
     r, c = A.shape
     i = (np.arange(r - 1)[:, None] * c + np.arange(c - 1)).ravel()
     ac, hc = (A[:-1, :-1] + 1).ravel(), (H[:-1, :-1] + (h[1] - h[0]) / 2).ravel()
@@ -266,7 +288,7 @@ def round_wall(body, low=0.0, high=None, big=.46, small=.29, foot=1.3, hidden=()
         near = np.abs((ac - o[0] + 180) % 360 - 180) * math.pi / 180 * body.r(hc)
         keep &= ~((hc > o[1]) & (hc < o[4]) & (near < o[2] + .02))
     no = np.stack([np.sin(np.radians(A)), -np.cos(np.radians(A)), np.zeros_like(A)], -1)
-    add("mortar", co, no, np.stack([np.radians(A) * body.top, H], -1), np.where(H[..., None] < .5, (.78, .86, .60), (1.0, .97, .88)), np.stack([i, i + 1, i + c + 1, i + c], 1)[keep])
+    add("mortar", co, no, np.stack([np.radians(A) * body.top, H], -1), np.where(H[..., None] < .5, (1.12, 1.2, .92), (1.4, 1.37, 1.28)), np.stack([i, i + 1, i + c + 1, i + c], 1)[keep])
 
 
 def frame_axes(body, a, h):
@@ -315,6 +337,9 @@ def opening(body, hole, wide=.15, door=None, sill=True):
         c = len(out)
         pts = np.array([local(x, y, deep) for x, y in out] + [local(0, (y0 + ys) / 2, deep)])
         add("dark", pts, np.broadcast_to(ax[2], pts.shape), np.zeros((c + 1, 2)), (1, 1, 1), [(i, (i + 1) % c, c, c) for i in range(c)])
+        # The sides of the opening: without them the sky shows through from an angle.
+        ring = [out[i % c] for i in range(c + 1)]
+        grid("dark", [[local(x, y, z) for x, y in ring] for z in (.02, deep - .01)], np.zeros((2, c + 1, 2)))
     if door == "planks":
         k = max(4, round(2 * half / .17))
         for i in range(k):
@@ -377,7 +402,7 @@ def rib(points, normals, wide, thick, mat="band", every=.0, size=.03):
             rivet(q + n[i] * thick, n[i], size)
 
 
-def dome(x, y, z, r, squash, ribs=8, crown=.22, rings=(), brackets=0, rim=.16, start=0.0):
+def dome(x, y, z, r, squash, ribs=8, crown=.22, rings=(), brackets=0, rim=.16, start=0.0, seams=True, thin=1.0):
     f = np.linspace(0, np.pi / 2, 25)
     prof = np.stack([r * np.cos(f), z + r * squash * np.sin(f)], 1)
     prof[-1, 0] = .004
@@ -391,7 +416,9 @@ def dome(x, y, z, r, squash, ribs=8, crown=.22, rings=(), brackets=0, rim=.16, s
     end = math.acos(min(.95, crown))
     for i in range(ribs):
         p, n = meridian(2 * np.pi * i / ribs + math.radians(start), .02, end)
-        rib(p, n, .055 + r * .022, .03 + r * .006, every=.30, size=.018 + r * .005)
+        rib(p, n, (.055 + r * .022) * thin, .03 + r * .006, every=.30, size=.018 + r * .005)
+        if not seams:
+            continue
         p, n = meridian(2 * np.pi * (i + .5) / ribs + math.radians(start), .06, end)  # A thin seam between ribs.
         rib(p, n, .02, .010, "iron")
     for g in [*rings, end]:  # Rings: lines of latitude; the last closes the crown.
@@ -433,10 +460,10 @@ def ring_wall():
             for h0, h1 in zip(hs, hs[1:]):
                 xs = lo + split(hi - lo, (h1 - h0) * (1.55 if foot else 2.2))
                 for u0, u1 in zip(xs, xs[1:]):
-                    stone(place, u0 + GAP / 2, u1 - GAP / 2, h0 + GAP / 2, h1 - GAP / 2, weather((h0 + h1) / 2, 2.15), swell=1.5 if foot else 1.0, step=.075 if foot else .062)
+                    lay(place, u0, u1, h0, h1, weather((h0 + h1) / 2, 2.15), swell=2.2 if foot else 1.0, step=.08 if foot else .066)
                     STONES["ring outside" if sign > 0 else "ring inside"].append((math.degrees(sign * (u0 + u1) / 2 / 11.3), (h0 + h1) / 2))
             u, h = np.meshgrid(np.linspace(lo, hi, 241), np.linspace(0 if foot else .78, hs[-1], 5))
-            grid("mortar", place(u, h, -.055), np.stack([u, h], -1), (.88, .90, .72))
+            grid("mortar", place(u, h, -JOINT * .75), np.stack([u, h], -1), (1.25, 1.27, 1.08))
         # The step on top of the big stones.
         u, k = np.meshgrid(np.linspace(lo, hi, 241), np.linspace(0, 1, 3))
         r = 11.3 + sign * (.82 - .30 * k)
@@ -477,65 +504,97 @@ def ring_wall():
                 rivet(d * (11.3 + t) + (0, 0, 2.355 + up - .012), (0, 0, 1), .045)
 
 
+SIDES = 12  # The roof of the keep has flat sides, with a beam on each edge.
+EAVE, TOP = (5.06, 6.74), (2.36, 8.12)  # Radius and height of the edges, at the beams.
+
+
+def crown(x, y, z, r, squash, size):
+    """The round plate on top of the large dome."""
+    f = np.linspace(math.acos(size) + .02, np.pi / 2, 9)
+    prof = np.stack([r * np.cos(f), z + r * squash * np.sin(f) + .035], 1)
+    prof[-1, 0] = .004
+    lathe("iron", x, y, prof, 96, (.92, .92, .92), .42, .002)
+
+
 def slate_roof():
-    r0, z0, r1, z1 = 4.92, 7.02, 2.3, 7.98
-    rows = 11
-    for k in range(rows):
-        t0, t1 = k / rows, (k + 1.35) / rows
-        ra, za, rb, zb = r0 + (r1 - r0) * t0, z0 + (z1 - z0) * t0, r0 + (r1 - r0) * min(1, t1), z0 + (z1 - z0) * min(1, t1)
-        n = round(2 * math.pi * ra / .35)
-        shift = rng.random()
-        for i in range(n):
-            a = 2 * math.pi * (i + shift) / n
-            d, side = np.array((math.sin(a), -math.cos(a), 0)), np.array((math.cos(a), math.sin(a), 0))
-            up = d * (rb - ra) + (0, 0, zb - za)
-            up /= np.linalg.norm(up)
-            no = np.cross(side, up)
-            w = 2 * math.pi * ra / n * rng.uniform(.93, .985)
-            long = math.hypot(rb - ra, zb - za)
-            tilt = no * .028
-            shade = rng.uniform(.55, 1.25) * np.array((.98, 1.0, 1.06)) * (1 + .15 * rng.normal(size=3) * (.5, .2, .5))
-            if rng.random() < .1:
-                shade = shade * (1.0, 1.05, .78)
-            p = d * (ra + rb) / 2 + (0, KY, (za + zb) / 2) + no * (.045 + rng.uniform(-.008, .012)) - up * rng.uniform(0, .025)
-            y = up - tilt / long * 2
-            y /= np.linalg.norm(y)
-            s = np.cross(y, no)
-            turn = rng.normal(0, .02)
-            s, y = s * math.cos(turn) + y * math.sin(turn), y * math.cos(turn) - s * math.sin(turn)
-            block("slate", p, np.stack([s, y, np.cross(s, y)]), (w, long, .035), .008, shade, 2, .0, SLATES[rng.integers(len(SLATES))])
-    lathe("mortar", 0, KY, [(3.9, 6.95), (r0 - .05, 7.0), (r1, z1)], 96, (.25, .25, .27))
-    for i in range(12):
-        a = 2 * math.pi * i / 12
-        d = np.array((math.sin(a), -math.cos(a), 0))
-        t = np.linspace(-.01, 1, 14)[:, None]
-        p = d * (r0 + (r1 - r0) * t) + np.array((0, KY, z0)) + np.array((0, 0, z1 - z0)) * t
+    (r0, z0), (r1, z1) = EAVE, TOP
+    half = math.pi / SIDES
+    flat = math.cos(half)  # From the middle to a flat side, as a part of the radius at a beam.
+    centre = np.array((0, KY, 0))
+    rows = 9
+    for f in range(SIDES):
+        a = 2 * half * (f + .5)
+        d, side = np.array((math.sin(a), -math.cos(a), 0)), np.array((math.cos(a), math.sin(a), 0))
+        up = d * (r1 - r0) * flat + (0, 0, z1 - z0)
+        slope = np.linalg.norm(up)
+        up /= slope
+        no = np.cross(side, up)
+        foot = centre + d * r0 * flat + (0, 0, z0)
+        wide = lambda t: 2 * math.sin(half) * (r0 + (r1 - r0) * t)
+        # Boards under the slates: no gap can show the inside.
+        s, t = np.meshgrid((-.5, 0, .5), np.linspace(0, 1, 5))
+        co = foot + (s * wide(t))[..., None] * side + (t * slope)[..., None] * up
+        grid("mortar", co, np.stack([s, t], -1), (.25, .25, .27))
+        for k in range(rows):
+            t0, long = k / rows, slope / rows * 1.32
+            w = wide(t0 + .5 / rows)
+            xs = -w / 2 + split(w, .36)
+            if k % 2:  # Joints never run on from row to row.
+                xs = -xs[::-1]
+            for x0, x1 in zip(xs, xs[1:]):
+                shade = rng.uniform(.64, 1.2) * np.array((1.0, 1.0, .98)) * (1 + rng.normal(0, .02, 3))
+                if rng.random() < .07:
+                    shade = shade * (1.02, 1.05, .82)  # Lichen.
+                y = up - no * .055 / long
+                y /= np.linalg.norm(y)
+                turn = rng.normal(0, .012)
+                x, y = side * math.cos(turn) + y * math.sin(turn), y * math.cos(turn) - side * math.sin(turn)
+                p = foot + side * (x0 + x1) / 2 + up * (t0 * slope + long / 2 - rng.uniform(.0, .025)) + no * (.05 + rng.uniform(-.005, .008))
+                block("slate", p, np.stack([x, y, np.cross(x, y)]), (x1 - x0 - .012, long, .04), .009, shade * stain(p[None])[0], 3, .0, SLATES[rng.integers(len(SLATES))])
+        # Iron edge of the eave, and the boards that close it from below.
+        edge = foot + (0, 0, -.03)
+        out = np.stack([side, d, (0, 0, 1)])
+        block("band", edge + d * .03, out, (wide(0) + .03, .09, .2), .015, n=6)
+        for x in np.linspace(-wide(0) / 2 + .3, wide(0) / 2 - .3, 6):
+            rivet(edge + d * .075 + side * x, d, .026)
+        s, t = np.meshgrid((-.5, 0, .5), (0, 1))
+        r = r0 + (4.2 - r0) * t
+        co = centre + (s * 2 * math.sin(half) * r)[..., None] * side + (r * flat)[..., None] * d + np.array((0, 0, z0 - .12))
+        grid("wood", co[::-1], np.stack([s, t], -1)[::-1], (.5, .47, .44))
+    for i in range(SIDES):  # Beams on the edges; their ends hang over the eave.
+        a = 2 * half * i
+        d, side = np.array((math.sin(a), -math.cos(a), 0)), np.array((math.cos(a), math.sin(a), 0))
+        t = np.linspace(-.02, 1, 14)[:, None]
+        p = d * (r0 + (r1 - r0) * t) + centre + np.array((0, 0, z0)) + np.array((0, 0, z1 - z0)) * t
         n = d * (z1 - z0) + np.array((0, 0, r0 - r1))
         n = n / np.linalg.norm(n)
-        rib(p + n * .06, np.broadcast_to(n, p.shape), .17, .075, every=.42, size=.036)
-    hoop(0, KY, 7.02, 4.9, .17, .08, rivets=72, size=.034)
-    hoop(0, KY, 8.02, 2.36, .16, .09, rivets=36, size=.03)
+        rib(p + n * .07, np.broadcast_to(n, p.shape), .2, .085, every=.5, size=.034)
+        block("band", centre + d * (r0 + .06) + (0, 0, z0 - .06), np.stack([side, d, (0, 0, 1)]), (.21, .16, .42), .02)
+        rivet(centre + d * (r0 + .14) + (0, 0, z0 - .12), d, .04)
+    hoop(0, KY, z1 + .02, r1, .18, .12, rivets=36, size=.03)
 
 
 def timber_band():
-    """The wooden gallery under the roof: boards, iron rings and brackets."""
-    n = 64
+    """The gallery under the roof: a wooden breastwork, a dark gap to shoot from, posts and brackets."""
+    r, low, mid, top = 4.5, 5.42, 5.98, EAVE[1] - .1
+    n = 72
+    axes = lambda a: np.stack([(math.cos(a), math.sin(a), 0), (math.sin(a), -math.cos(a), 0), (0, 0, 1)])
+    at = lambda a, q, z: np.array((q * math.sin(a), KY - q * math.cos(a), z))
     for i in range(n):
         a = 2 * math.pi * (i + .5) / n
-        d, side = np.array((math.sin(a), -math.cos(a), 0)), np.array((math.cos(a), math.sin(a), 0))
-        block("wood", d * 4.22 + (0, KY, 6.5), np.stack([(0, 0, 1), -side, d]), (.92, 2 * math.pi * 4.22 / n - .015, .1), .012, np.ones(3) * rng.uniform(.7, 1.05), 4)
-    hoop(0, KY, 6.1, 4.26, .15, .07, rivets=64)
-    hoop(0, KY, 6.72, 4.26, .12, .06, rivets=64)
-    lathe("dark", 0, KY, [(3.6, 6.02), (4.2, 6.03)], 64)
+        side, d, z = axes(a)
+        block("wood", at(a, r, (low + mid) / 2), np.stack([z, -side, d]), (mid - low, 2 * math.pi * r / n - .012, .09), .012, np.array((1.15, 1.22, 1.22)) * rng.uniform(.8, 1.1), 4)
+    lathe("dark", 0, KY, [(r - .28, mid - .1), (r - .28, top)], 72)  # Seen through the gap.
+    lathe("wood", 0, KY, [(r - .5, low + .02), (r + .04, low + .02)], 72, (.45, .42, .4))  # Its floor, from below.
+    lathe("wood", 0, KY, [(r + .03, mid - .02), (r - .3, mid - .02)], 72, (.6, .55, .5))
+    hoop(0, KY, low + .06, r + .02, .17, .07, rivets=72, size=.028)
+    hoop(0, KY, mid, r + .02, .13, .06, rivets=72, size=.026)
     for i in range(24):
         a = 2 * math.pi * i / 24
-        d, side = np.array((math.sin(a), -math.cos(a), 0)), np.array((math.cos(a), math.sin(a), 0))
-        ax = np.stack([side, d, (0, 0, 1)])
-        block("band", d * 4.40 + (0, KY, 6.42), ax, (.13, .13, 1.0), .02)
-        block("band", d * 4.24 + (0, KY, 5.88), ax, (.15, .42, .2), .025)
-        k = np.array((0, .72, .7)) @ ax
-        k /= np.linalg.norm(k)
-        block("band", d * 4.62 + (0, KY, 6.78), np.stack([side, k, np.cross(side, k)]), (.11, .55, .11), .015)
+        ax = axes(a)
+        block("band", at(a, r + .08, (low + top) / 2), ax, (.15, .13, top - low), .02)
+        block("band", at(a, r - .08, low - .1), ax, (.17, .5, .2), .025)
+        block("band", at(a, r - .2, low - .27), ax, (.14, .26, .2), .025)
 
 
 def chimney(x, y, z, r, tall, lip):
@@ -561,7 +620,7 @@ def gatehouse():
                 if b - a > .1:
                     xs = a + split(b - a, (h1 - h0) * 1.9)
                     for u0, u1 in zip(xs, xs[1:]):
-                        stone(place, u0 + GAP / 2, u1 - GAP / 2, h0 + GAP / 2, h1 - GAP / 2, weather(m, 3.6))
+                        lay(place, u0, u1, h0, h1, weather(m, 3.6))
                         STONES["gate wall"].append((0, m))
         # Dressed arch.
         ax = np.array(((s, 0, 0), (0, 0, 1), (0, -s, 0)), float)
@@ -676,7 +735,7 @@ def build(relief=None):
         round_wall(b, small=.26, big=.38, foot=.7, hidden=(KEEP, WEST, EAST))
     for b in GATES:
         round_wall(b, small=.27, foot=1.1)
-    round_wall(DRUM, 7.85, 9.08, .2, .2)
+    round_wall(DRUM, 7.95, 9.36, .23, .23)
     for b in (KEEP, WEST, EAST, *GATES):
         for h in HOLES[b.name]:
             if not any(o is not b and o.inside(b.at(h[0], h[3], .1)) for o in YARD):
@@ -684,7 +743,7 @@ def build(relief=None):
     opening(PORCH, HOLES["gate tower"][0], .19, "planks", sill=False)
     opening(PORCH, HOLES["gate tower"][1], .11)
     for h in HOLES["drum"]:
-        opening(DRUM, h, .08, sill=False)
+        opening(DRUM, h, .065, sill=False)
     opening(HOME, HOLES["quarters"][0], .18, "planks", sill=False)
     local, ax = opening(FORGE, HOLES["forge"][0], .22, sill=False)
     for i in range(5):  # The hearth stone, in five pieces.
@@ -696,7 +755,8 @@ def build(relief=None):
     block("pale", np.array((0, -4.62, .06)), np.eye(3), (1.7, .7, .14), .03, (.9, .9, .86), 5, .005, BLOCKS[3])
     timber_band()
     slate_roof()
-    dome(0, KY, 9.1, 2.4, .57, 12, .36, brackets=0, rim=.2, start=15)
+    dome(0, KY, 9.4, 2.46, .57, 18, .36, rim=.2, seams=False, thin=.62)
+    crown(0, KY, 9.4, 2.46, .57, .36)
     dome(-5.0, 3.6, 5.62, 1.82, .82, 8, .16, brackets=12)
     dome(5.0, 3.6, 4.92, 1.82, .82, 8, .16, brackets=12)
     dome(0, -2.7, 5.02, 1.3, .8, 8, .16, brackets=10)
@@ -712,7 +772,7 @@ def build(relief=None):
     ring_wall()
     gatehouse()
     ground()
-    for b, a, top, low, w in ((GATES[0], 0, 1.72, .5, .95), (GATES[1], 0, 1.72, .5, .95), (KEEP, 48, 5.6, 3.1, 1.05)):
+    for b, a, top, low, w in ((GATES[0], 0, 1.72, .5, .95), (GATES[1], 0, 1.72, .5, .95), (KEEP, 48, 5.05, 2.75, 1.05)):
         p, q = b.at(a, top, .14), b.at(a, low, .16)
         ax = frame_axes(b, a, top)
         ax[1] = (p - q) / np.linalg.norm(p - q)
