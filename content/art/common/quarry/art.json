@@ -740,8 +740,8 @@
       "title": "Return of the quarry"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -796,6 +796,91 @@
         }
       ],
       "title": "In the game"
+    },
+    "concept/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:12:43.014Z",
+          "author": "claude",
+          "note": "Hill of 5 m with a taller cut, three ladders, three carts, three signs, six kegs; rock, wood, cart, sign and boulders are those of VA02",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3628139,
+              "sha256": "b854815f9865b3d39ae040ea5ea31fc2942416b4bf33d0db6a83d35823f575ee"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3909347,
+              "sha256": "f96db104300fd881d57a2de3677316aaa2166231ef5a57a2d12883ddd6cf8275"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/quarry/build_level.py",
+            "references": [
+              "concept/character v001 and its solid, character.py",
+              "WBC2 Quarry level 3, portrait and game picture, enlarged",
+              "Dwarf Infantry clips, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md is there. The skirt of rubble shows less than at level 1, behind carts, kegs and signs."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: Três Carroças"
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:12:43.460Z",
+          "author": "claude",
+          "note": "Levels 1 and 3 at one scale, large and as small as on a far camera; level 2 has no concept yet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4395404,
+              "sha256": "bd1ae6a94dbba3c1e84407e10d8f6a23814fd2617cda096c3233b03b321c40e8"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/common/quarry/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "A low mound with one cart against a high hill with three carts and three ladders: told apart at once, small too"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Níveis lado a lado"
     }
   },
   "steps": {
@@ -831,6 +916,11 @@
     },
     "animation": {
       "done": "2026-12-25T16:28:43.834Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-25T17:57:35.072Z",
       "by": "owner",
       "concept": "v001"
     }
