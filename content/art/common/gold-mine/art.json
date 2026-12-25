@@ -700,6 +700,66 @@
         }
       ],
       "title": "Half restored"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T13:48:45.473Z",
+          "author": "claude",
+          "note": "The mine comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T359). One number drives it all. It ends grey, neutral; the last second shows it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 5789589,
+              "sha256": "082bf09e037321412717286cb5d41b8a742955e806e4a2ce83c9f6afe5faf445"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4124410,
+              "sha256": "05aae41881a79b9d1f3dccfc7eda74d14824e7e9841a0bacf46eb2285673426d"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9715631,
+              "sha256": "39036ab9829cba9a198dab1ac01a4633c90718361f40c9a3e11d3499b09c3409"
+            },
+            {
+              "name": "gold-mine-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17643704,
+              "sha256": "9c32f7675ef227c6591cc8444e966d7585fd02e14768513c1a7ae5d4fc7bdc44"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back.py",
+            "settings": "art/models/common/gold-mine/run_coming_back.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py passes: the approved ruin, half restored mine and light model corner by corner, but for the clods in the bucket. Some pieces may pass through each other on their way. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Return of the mine"
     }
   },
   "steps": {
