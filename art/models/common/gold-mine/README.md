@@ -1,6 +1,6 @@
 # Gold Mine, high detail, light model and stages (T347)
 
-Building steps 5 and 6. Metres, front -Y, up +Z, ground 0. Heavy files are in the Hub (`model/*`), not in git.
+Building steps 5 to 7. Metres, front -Y, up +Z, ground 0. Heavy files are in the Hub (`model/*`), not in git.
 
 | File | What it does |
 |---|---|
@@ -39,3 +39,26 @@ Textures: the Poly Haven ones named in `solid.py` and `ground.py`.
   `flow`); in the game it can become particles.
 - Join the detailed pieces before a bake (`one_mesh`): with 800 loose pieces one picture took 19 minutes, joined 1.
 - For the animation: groups in `build_mine.py` are the pieces; `lay` gives where each one lies in stages 1 and 2.
+
+## The mine coming back (T359)
+
+One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty
+ground, 0.30 the ruin, 0.56 the half restored mine, 1 the finished one: the approved pieces, checked corner by corner.
+In the rules a razed mine is a ruin already, so there the return starts at 0.30; before it the ruin comes out of the ground.
+
+| File | What it does |
+|---|---|
+| `make_mine.py ... pieces` | `pieces.npz`: every light piece and its place in each stage |
+| `coming_back.py` | The hours (`RISE`, `WAY`), ways and turns of every part; numpy only |
+| `make_coming_back.py`, `run_coming_back.sh <shade, glb, still, film or back> ...` | Shade, model, stills and films |
+| `verify_coming_back.py <work> <out of make_mine.py>` | Checks, half a minute |
+
+- `shade` first, then the rest. A film takes about ten minutes; four Blenders run at once. After a change of hours only,
+  `shade` need not run again.
+- Broken posts close: the fallen half finds its stump, and the whole post takes their place. What the ruin does not have
+  comes out of the ground beside the tower (`buried`). The axle slides through frames and hubs from the front.
+- The reel turns with the length of the rope (`spin`), when the bucket is caught and lifted.
+- Loose stones differ from stage to stage: each gives way to the next at its own moment (`grow`, `fade`).
+- The mine returns grey, without owner; the last second of the film shows it converted to blue.
+- `gold-mine-coming-back.glb`: one bone for each part, the heap as shape keys, one clip of 1 s: time is progress.
+- For the other mines: `coming_back.py` works on any `pieces.npz`; hours and names of the pieces are those of this mine.
