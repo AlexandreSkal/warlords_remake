@@ -143,6 +143,55 @@
         }
       ],
       "title": "Moderna: Ardósia Partida"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:21:20.563Z",
+          "author": "claude",
+          "note": "Final concept from VA01: small pits instead of scales, uneven foot with a light kite face, rubble of wedged broken rocks. Modelled in Blender in the exact size of the scale guide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1478890,
+              "sha256": "af51ea82e5a77839ea6b85d15ef6658c583d8f40f643a01003ee0608939688c2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3686128,
+              "sha256": "ad7fffab192bf1af3014413b98fe87325c002d3c85cbeae718c1cbe26fe0740b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/character.py (draw_character.sh)",
+            "references": [
+              "concept/option-a v001",
+              "scale guide, art/concepts/common/crystal-mine/scale",
+              "WBC2 Crystal Mine level 1 (BRC0), enlarged",
+              "dwarf-infantry animated model"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 18 parts of the WBC2 list and of VA01 are there; scales, foot and rubble corrected; size as in the scale guide. It is a render of a solid, not a drawn picture, because the image tools were at their limit."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Pedra da Runa"
     }
   },
   "steps": {
