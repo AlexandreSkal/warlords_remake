@@ -1,7 +1,7 @@
 ---
 id: T329
 title: Citadel VA07, the look of VA02 with real stone at the foot of the walls
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T329-citadel-v2-stone
