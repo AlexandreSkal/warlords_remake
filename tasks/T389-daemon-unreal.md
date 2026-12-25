@@ -43,3 +43,9 @@ Owner request from the Hub Flow (2026-12-25): art step `unreal` of the Daemon, a
 ## Review
 
 Self-review by Claude; no independent reviewer ran.
+
+## Validation results
+
+After the merge, in the primary checkout: imported, audit of 10 units, `Warlords.Game` 153 of 153, a Daemon selected by a
+click in `L_Match`, another one fights, dies and lies still on the ground. 321 Hub tests. Not looked at: `L_Westeros`,
+frame times with many Daemons.

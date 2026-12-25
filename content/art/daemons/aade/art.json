@@ -1157,7 +1157,7 @@
           },
           "verdict": {
             "result": "pass",
-            "reason": "Audit without warnings, shadow on the ground, wings in the colour of the side. The whip plays 2.4 times as fast as its clip, by the blow time of Speed 12; it still goes round buildings as one who walks; its death was not watched in a match"
+            "reason": "Audit without warnings, shadow on the ground, wings in the colour of the side. The whip plays 2.4 times as fast as its clip, by the blow time of Speed 12; it still goes round buildings as one who walks; its death was watched in a match"
           },
           "sources": [
             "model/assembled@v001",
