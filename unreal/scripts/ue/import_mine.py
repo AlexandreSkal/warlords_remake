@@ -21,6 +21,7 @@ ROOT = f"/Game/Warlords/{NAME}"
 SRC = os.path.join(matgraph.source_dir(), NAME)
 INFO = json.load(open(os.path.join(SRC, "building.json")))
 LIMITS = json.load(open(os.path.join(HERE, "..", "..", "..", "content", "art", "building-standard.json")))["limits"]
+KINDS = ("color", "normal", "orm") + ("glow",) * INFO.get("glows", True)
 VERSIONS = ((1.0, 1.0), (.5, .35), (.18, .12))  # share of the triangles, size on the screen
 CLOTH = .42 / .62  # the colour of a side is bright; the grey paint of the picture is .62
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
@@ -35,16 +36,18 @@ int c = int(Column.x * {INFO["columns"]}), n = {INFO["steps"]};
 float4 Middle = Places.Load(int3(c, 0, 0)), Hours = Places.Load(int3(c, 1, 0));
 float at = saturate(P) * n; int i = min(int(at), n - 1); float k = at - i;
 float4 Far = lerp(Places.Load(int3(c, 2 + i, 0)), Places.Load(int3(c, 3 + i, 0)), k);
-float4 Q = normalize(lerp(Places.Load(int3(c, 3 + n + i, 0)), Places.Load(int3(c, 4 + n + i, 0)), k));
+float4 Qa = Places.Load(int3(c, 3 + n + i, 0)), Qb = Places.Load(int3(c, 4 + n + i, 0));
+float Size = lerp(length(Qa), length(Qb), k);
+float4 Q = normalize(lerp(Qa, Qb, k));
 Turn = Q; Stage = Far.w;
 if (P < Hours.x || P >= Hours.y || (P >= Hours.z && P < Hours.w)) return float3(0, 0, -20000);
 float3 v = L - Middle.xyz;
 {TURNED.format(v="v")}
-return Turned - v + Far.xyz;"""
+return Turned * Size - v + Far.xyz;"""
 
 
 def surface(path, textures, team, moves):
-    """Colour times shade, normal, ORM and the glow of the metal; `team` takes the colour of the side, `moves` reads the table."""
+    """Colour times shade, normal, ORM and the glow if it has one; `team` takes the colour of the side, `moves` reads the table."""
     m = matgraph.material(path)
     m.set_editor_property("two_sided", True)  # as the approved model: broken walls are seen from inside
     m.set_editor_property("tangent_space_normal", not moves)
@@ -82,7 +85,7 @@ def surface(path, textures, team, moves):
         side.set_editor_property("use_custom_primitive_data", True)
         side.set_editor_property("primitive_data_index", 1)
         paint = g.op(M.MaterialExpressionMultiply, paint, g.op(M.MaterialExpressionMultiply, side, g.const(CLOTH)))
-    else:
+    elif "glow" in KINDS:
         fire = g.node(M.MaterialExpressionScalarParameter, parameter_name="fire", default_value=1.0, use_custom_primitive_data=True, primitive_data_index=4)
         shine = g.hlsl("return pow(G, float3(1, 1.6, 2)) * S * lerp(.02, 1, F) * (1 + .08 * sin(T * 1.7 + W.x * .03) + .05 * sin(T * 3.9 + W.y * .04));",
                        {"G": (g.tex(textures[f"T_{NAME}_glow"], param="glow"), "RGB"), "S": (g.scalar("glow strength", 0.85), ""), "F": (fire, ""),
@@ -104,11 +107,11 @@ def materials(textures):
 
 
 def pictures():
-    kinds = {"color": "color", "normal": "normal_gl", "orm": "mask", "glow": "color"}
+    kinds = {k: {"color": "color", "normal": "normal_gl", "orm": "mask", "glow": "color"}[k] for k in KINDS}
     sizes = {"color": 4096, "normal": 4096, "orm": 2048, "glow": 2048}
     out = matgraph.import_textures({f"T_{NAME}_{k}": (os.path.join(SRC, f"T_{NAME}_{k}.png"), kind) for k, kind in kinds.items()}, ROOT)
-    for k, size in sizes.items():
-        out[f"T_{NAME}_{k}"].set_editor_property("max_texture_size", size)
+    for k in KINDS:
+        out[f"T_{NAME}_{k}"].set_editor_property("max_texture_size", sizes[k])
         eal.save_loaded_asset(out[f"T_{NAME}_{k}"])
     task = unreal.AssetImportTask()
     for key, value in dict(filename=os.path.join(SRC, f"T_{NAME}Move.exr"), destination_path=ROOT, automated=True, replace_existing=True, save=False).items():
@@ -169,7 +172,7 @@ def blueprint(finished, site):
 
 
 def load_pictures():
-    return {k: eal.load_asset(f"{ROOT}/{k}") for k in [f"T_{NAME}_{k}" for k in ("color", "normal", "orm", "glow")] + [f"T_{NAME}Move"]}
+    return {k: eal.load_asset(f"{ROOT}/{k}") for k in [f"T_{NAME}_{k}" for k in KINDS] + [f"T_{NAME}Move"]}
 
 
 def build():

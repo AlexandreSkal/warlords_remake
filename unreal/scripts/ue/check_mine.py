@@ -1,10 +1,10 @@
 """In a window-less -game run of a match (T381): a mine of level 1 beside the first start, in the game camera.
   LOOK_CHECK=check_mine.py LOOK_MAP="/Game/Warlords/Maps/L_Match?Computers=3?Hero=none?Fog=none" LOOK_PART=... scripts/capture_look.sh <out-dir> "" <frames>
-  LOOK_PART=looks   nobody's, blue, red, dry, the level 3 one of the map, from near and as a match is played
+  LOOK_PART=looks   nobody's, blue, red, dry, a larger one of the map, from near and as a match is played
   LOOK_PART=stages  one picture for each number of BUILD_AT (progress), from the ruin on
   LOOK_PART=film    LOOK_FILM frames, 15 a second: held, razed, and its return FASTER times as fast
   LOOK_PART=walk    Dwarves are sent through it and must go round
-Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told."""
+Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told; gold is the other one with a model."""
 import math
 import os
 
@@ -12,6 +12,8 @@ import unreal
 
 OUT, PART = os.environ["LOOK_OUT"], os.environ.get("LOOK_PART", "looks").split()
 KIND = os.environ.get("MINE_KIND", "metal")
+# What stands farthest out, cm from the middle, and how near a unit may come to its middle (m).
+OUTER = {"metal": ("tub", (-455, -209), 1.0), "gold": ("heap", (0, 375), 1.9)}[KIND]
 FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
 FASTER = 4
 AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").split()]
@@ -85,8 +87,20 @@ def company():
         bring(kind, right, up)
 
 
+def larger():
+    """The way to the nearest mine of this kind and a higher level: it wears the same model, larger."""
+    model, at = s["mine"].get_editor_property("finished"), s["mine"].get_actor_location()
+    some = [m for m in in_play(unreal.WarMineSite) if m.get_editor_property("finished") == model and m.get_actor_scale3d().x > 1.01]
+    if not some:
+        raise RuntimeError(f"no larger {KIND} mine on this map")
+    to = min(some, key=lambda m: flat(m.get_actor_location(), at)).get_actor_location() - at
+    a = math.radians(135)
+    return (-to.x * math.sin(a) + to.y * math.cos(a)) / 100, (to.x * math.cos(a) + to.y * math.sin(a)) / 100
+
+
 def looks(n):
-    steps = [("nobody", "0", 0, 1, NEAR), ("blue", "1", 0, 1, NEAR), ("match", "1", 6, 6, FAR), ("red", "2", 0, 0, NEAR), ("level-3", "1", -88 - RIGHT, -27 - UP, NEAR * 1.4)]
+    s.setdefault("larger", larger())
+    steps = [("nobody", "0", 0, 1, NEAR), ("blue", "1", 0, 1, NEAR), ("match", "1", 6, 6, FAR), ("red", "2", 0, 0, NEAR), ("larger", "1", *s["larger"], NEAR * 1.4)]
     i, k = divmod(n, 80)
     if i == len(steps):
         return True
@@ -150,15 +164,16 @@ def walk(n):
             unit = next(iter(set(in_play(unreal.Character)) - old))
             s["units"].append([kind, unit, goal, 1e9, 1e9])
         return False
-    tub = at + unreal.Vector(-455, -209, 0)
+    what, (x, y), least = OUTER
+    outer = at + unreal.Vector(x, y, 0)
     for one in s["units"]:
         one[3] = min(one[3], flat(one[1].get_actor_location(), at))
-        one[4] = min(one[4], flat(one[1].get_actor_location(), tub))
+        one[4] = min(one[4], flat(one[1].get_actor_location(), outer))
     if n < 900:
         return False
-    for kind, unit, goal, near, near_tub in s["units"]:
+    for kind, unit, goal, near, near_outer in s["units"]:
         left = flat(unit.get_actor_location(), goal)
-        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and near_tub > 1 else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_tub:.1f} from the tub")
+        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and near_outer > least else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_outer:.1f} from the {what}")
     return True
 
 

@@ -2,8 +2,9 @@
 
     blender -b --factory-startup --python-exit-code 1 -P export_mine.py -- <OreMine> <ore-mine> <work> <light.glb> <pictures> <WarlordsSpike/SourceArt/OreMine>
 
-<ore-mine> is the folder in art/models/common with coming_back.py; <work> holds pieces.npz and tones-N.npy of its
-run_coming_back.sh; <light.glb> is the approved light model; <pictures> has mine_{color,normal,orm,glow}.png.
+<ore-mine> is the folder in art/models/common with coming_back.py; <work> holds pieces.npz and the tones
+(tones-N.npy or tones.npz) of its run_coming_back.sh; <light.glb> is the approved light model; <pictures> has
+mine_{color,normal,orm}.png, and mine_glow.png when something in it glows.
 
 SM_<Name>.fbx is the light model. SM_<Name>Site.fbx holds every piece of the return at its finished place. Pieces fly, turn
 and change shape, too much for the texture coordinates that move the Citadel, so their places are a table read by the
@@ -11,7 +12,7 @@ material, T_<Name>Move.exr: one column for each piece (texture coordinate 1) and
   row 0           its middle x, y, z                         centimetres of Unreal
   row 1           start, end, away from, away until          shares of the work: exact, so nothing shows in between
   rows 2 to 2+N   how far it is from its finished place; how much of the shade of the three stages (0 to 2)
-  then N + 1 more its turn x, y, z, w
+  then N + 1 more its turn x, y, z, w; the length of these four is its size (loose stones swell and shrink)
 What changes shape has a column for each corner. Vertex colour: the shade in stage 1, 2 and 3.
 The art looks to -Y, the rules want the front at +X: Unreal x, y, z = art -y, -x, z.
 """
@@ -48,13 +49,12 @@ bpy.context.scene.unit_settings.scale_length = 0.01
 def tables():
     """The table of places, and the column of every corner."""
     hours = np.linspace(0, 1, STEPS + 1)
-    alone = np.zeros(len(mine.parts), bool)  # parts that change size or shape: a column for each corner
+    alone = np.zeros(len(mine.parts), bool)  # parts that change shape: a column for each corner
     alone[[mine.owner[k] for k in mine.skin_rows]] = True
     for skin in getattr(mine, "skins", ()):
         alone[mine.owner[skin.rows[0]]] = True
-    sized = (abs(mine.as_ - 1).max(1) > 1e-6) | (abs(mine.bs - 1).max(1) > 1e-6)
-    alone[mine.seg_part[sized]] = True
-    alone |= (mine.grow[:, 0] > -5) | (mine.fade[:, 0] < 5)
+    uneven = (np.ptp(mine.as_, axis=1) > 1e-6) | (np.ptp(mine.bs, axis=1) > 1e-6)
+    alone[mine.seg_part[uneven]] = True
     free = np.where(alone[mine.owner])[0]
     column = mine.owner.copy()
     column[free] = len(mine.parts) + np.arange(len(free))
@@ -64,18 +64,19 @@ def tables():
     belongs = mine.owner[free]
 
     def pose(w):
-        """Middle and turn of every part, and the corners of those that change shape, as if nothing were away."""
-        c, q, _ = mine.pose(w)
+        """Middle, turn and size of every part, and the corners of those that change shape, as if nothing were away."""
+        c, q, size = mine.pose(w)
+        size = np.where(alone, 1, np.maximum(size[:, 0], .001))
         co = mine.at(w)[free]
         co[~mine.there(w)[belongs], 2] += back.DEEP
-        return c, q, co
+        return c, q, size, co
 
     def held(whens):
         """The pose of each part at an hour of its own."""
         out = [a.copy() for a in pose(1.0)]
         for w in np.unique(whens[whens < 1]):
             use = whens == w
-            for mine_, now, mask in zip(out, pose(w), (use, use, use[belongs])):
+            for mine_, now, mask in zip(out, pose(w), (use, use, use, use[belongs])):
                 mine_[mask] = now[mask]
         return out
     # Before a piece comes, while it is away and after it went it waits where it comes out or went in.
@@ -83,9 +84,9 @@ def tables():
     for i, p in enumerate(hours):
         now = pose(p)
         for use, other in ((p < mine.start, before), (p >= mine.end, after), ((mine.gap[:, 0] <= p) & (p < mine.gap[:, 1]), away)):
-            for a, b, mask in zip(now, other, (use, use, use[belongs])):
+            for a, b, mask in zip(now, other, (use, use, use, use[belongs])):
                 a[mask] = b[mask]
-        c, q, co = now
+        c, q, size, co = now
         move[i, :, :3] = unreal(np.r_[c, co] - pivot)
         blend = mine.blend(p)
         total = blend.sum(1)
@@ -93,7 +94,7 @@ def tables():
         q = unreal_turn(q)[of]
         if i:  # the short way from row to row
             q *= np.where((q * turn[i - 1]).sum(1) < 0, -1, 1)[:, None]
-        turn[i] = q
+        turn[i] = q * size[of, None]
     head = np.zeros((2, len(of), 4), np.float32)
     head[0, :, :3] = unreal(pivot)
     head[1] = np.stack([mine.start, mine.end, mine.gap[:, 0], mine.gap[:, 1]], 1)[of]
@@ -102,7 +103,8 @@ def tables():
 
 def shades():
     """Shade of every corner in the three stages; where a piece is away, that of the nearest stage that has it."""
-    t = np.stack([np.load(os.path.join(WORK, f"tones-{n}.npy")) for n in (1, 2, 3)], 1)
+    one = os.path.join(WORK, "tones.npz")
+    t = np.load(one)["tone"] if os.path.exists(one) else np.stack([np.load(os.path.join(WORK, f"tones-{n}.npy")) for n in (1, 2, 3)], 1)
     dark = np.isin(mine.names, ("core", "dark", "vat-dark"))[mine.owner[mine.corner]]
     known = np.isfinite(t)
     for n, order in ((0, (1, 2)), (1, (0, 2)), (2, (1, 0))):
@@ -215,9 +217,10 @@ np.save(os.path.join(WORK, "unreal-column.npy"), column)
 
 write(f"SM_{NAME}", [light(), *hulls(f"SM_{NAME}")])
 write(f"SM_{NAME}Site", [site(column, width), *hulls(f"SM_{NAME}Site")])
-for kind in ("color", "normal", "orm", "glow"):
+glows = os.path.exists(os.path.join(PICTURES, "mine_glow.png"))
+for kind in ("color", "normal", "orm") + ("glow",) * glows:
     shutil.copy(os.path.join(PICTURES, f"mine_{kind}.png"), os.path.join(OUT, f"T_{NAME}_{kind}.png"))
 lights = [{**one, "position": (unreal(np.array(one["at"], float))).tolist()} for one in SPEC["lights"]]
-json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": back.STAGES[1], "lights": lights, "returnSeconds": SPEC["returnSeconds"],
+json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": back.STAGES[1], "glows": glows, "lights": lights, "returnSeconds": SPEC["returnSeconds"],
            "siteTriangles": int((mine.sizes - 2).sum())}, open(os.path.join(OUT, "building.json"), "w"), indent=1)
 print("EXPORT", width, "columns", rows, "rows, largest", float(abs(table).max()), "finite", bool(np.isfinite(table).all()))
