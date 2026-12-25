@@ -1,0 +1,29 @@
+PARTS:
+1. Small roof dome - KEEP: low smooth ball of dark polished iron in the middle of the roof, white shine, specks of orange-brown rust.
+2. Roof disc - KEEP: flat round slab of smooth orange-brown clay, vertical edge, four fine steps going down to the dome like a funnel.
+3. Roof floor - KEEP: flat, straw yellow, streaky, packed clay with straw, a little below the ring.
+4. Roof ring - KEEP: broad smooth plain ring round the edge of the roof, team BLUE instead of green. No rivets.
+5. Line under the ring - KEEP: thin, pale orange clay.
+6. Main body - KEEP: round cut cone with straight sides, much wider below; ochre-brown clay, nearly smooth, fine wavy grain, a few long level cracks.
+7. Two great windows - KEEP: tall black pointed arches, one each side of the door, broad pale cream-gold frame, flat sill without a frame.
+8. Wing domes - KEEP: two large smooth iron half balls, broad white shine, hardly any rust.
+9. Rims of the wings - KEEP: thin raised pale orange line under the domes.
+10. Two wings - KEEP: round, wider below, half sunk in the main body, left and right, a little behind the middle.
+11. Slits of the wings - KEEP: two narrow black almonds on each, facing outwards, no frame.
+12. Gate tower - KEEP: slim round tower standing before the main body, a little darker clay.
+13. Dome of the gate tower - KEEP: smooth iron ball, a little wider than the tower, its top as high as the roof ring.
+14. Rim of the gate tower - KEEP: as 9.
+15. Four slits - KEEP: four thin upright black slits side by side above the door.
+16. Two side slits - KEEP: a wider black almond on each side of the tower, behind the top of the door frame, no frame.
+17. Door frame - KEEP: one broad plain pointed arch, pale cream-gold, worn, brown stains, standing out before the tower. NOT blue.
+18. Notch - KEEP: a small black hole at the point of the frame.
+19. Door - KEEP: closed double door of very dark upright planks.
+20. Knocker - KEEP: pale knob with a ring below it, on the left leaf beside the joint.
+21. Foot line - KEEP: thin worn brick-red band along the ground round the body, the wings and the tower.
+22. Path posts - KEEP: two rows of three short round drums, flat brick-red top, brown side with one dark groove, narrower foot.
+23. Iron rings - KEEP: one at each front corner: six square dark iron posts with ball heads, joined by one thin round rail.
+24. Banners - KEEP: a shield-shaped cloth high in the middle of each iron ring, straight above and pointed below, team BLUE.
+25. Emblem - KEEP: a silver hammer, head up, two pale dots above it and one at each side.
+26. Pole and crossbar - KEEP: thin wooden pole with a short tip, straight pale bar.
+OPTION:
+THIS OPTION is "Faithful": the original itself, only with real materials in place of pixels. Same shapes, places, colours and proportions. Nothing added, nothing removed, nothing swapped: NO rivets, NO copper, NO blue on the door, NO timber on the walls.

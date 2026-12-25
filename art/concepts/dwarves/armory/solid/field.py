@@ -135,12 +135,12 @@ def bump(t, b, height, strength, distance):
     t.links.new(n.outputs[0], b.inputs["Normal"])
 
 
-def dwarves(media):
+def dwarves(media, spots=SPOTS):
     DWARF = Path(media) / "art/dwarves/dwarf-infantry/animation"
     clips = [("idle/v002/Idle.glb", .2), ("walk", .1), ("idle-shield/v002/IdleShield.glb", .4), ("walk", .35),
              ("idle/v002/Idle.glb", .7), ("walk", .6), ("idle-shield/v002/IdleShield.glb", .8), ("walk", .85)]
     walk = sorted((DWARF / "walk").glob("v*/*.glb"))[-1]
-    for i, ((x, y), (clip, at)) in enumerate(zip(SPOTS, clips)):
+    for i, ((x, y), (clip, at)) in enumerate(zip(spots, clips)):
         before = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=str(walk if clip == "walk" else DWARF / clip))
         new = [o for o in bpy.data.objects if o not in before]
@@ -171,14 +171,14 @@ def dwarves(media):
         root.rotation_euler.z = [2.9, 3.3, .4, -.9, -1.3, 2.2, 1.2, -2.0][i]
 
 
-def battlefield(yard=(6.2, 9.0)):
+def battlefield(yard=(6.2, 9.0), door=(0.0, -6.2)):
     """Grass, trodden mud up to the two distances of `yard`, and a path to the door."""
     n = 800
     gx, gy = np.linspace(-32, 32, n), np.linspace(-16, 48, n)
     x, y = np.meshgrid(gx, gy)
     p = np.stack([x, y, np.zeros_like(x)], -1)
     # path from the steps to the lower left corner
-    a, b = np.array([0.0, -6.2]), np.array([-15.0, -13.5])
+    a, b = np.array(door), np.array([-15.0, -13.5])
     d = (b - a) / np.linalg.norm(b - a)
     along = (x - a[0]) * d[0] + (y - a[1]) * d[1]
     across = -(x - a[0]) * d[1] + (y - a[1]) * d[0] + .5 * np.sin(along * .35)
