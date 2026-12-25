@@ -1,7 +1,7 @@
 ---
 id: T315
 title: Citadel high detail model with the stones and colours of the concept
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T315-citadel-concept-stone
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body v005 (VA05) in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ concept, and the colours of the details closer to it.
 - [x] Colours measured against the four sides, material by material (`look_colors.py`).
 - [x] `verify_high.py` passes: stone from foot to top, outline 96 to 98 %.
 - [x] New version of `model/body` in the Hub, in review.
-- [ ] The owner approves.
+- [ ] The owner approves. A new version was asked for: T317.
 
 ## Implementer report
 

@@ -1407,7 +1407,7 @@
     },
     "model/body": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -1435,7 +1435,7 @@
           "created": "2026-12-25T02:40:11.264Z",
           "note": "Acho que o rejunte e os tijolos esta em cores muito distoantes. Quero eles com cores mais proximas  e os tijolos um pouco mais cinzas.",
           "from": "v005",
-          "closedBy": null
+          "closedBy": "v006"
         }
       ],
       "versions": [
@@ -1694,6 +1694,67 @@
             "concept/character@v005"
           ],
           "code": "VA05"
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-25T02:42:09.650Z",
+          "author": "claude",
+          "note": "Joints close to the stones and greyer stones (T317). Left in the first picture VA05, right this one. Only the colours of the stone, its joints and the dressed stones of the arches changed; same shape. Source of the detail, not the game model",
+          "basedOn": "v005",
+          "files": [
+            {
+              "name": "stones-before-and-after.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2049475,
+              "sha256": "e8b332c54abc64006dc6fb28c0f27752fd3366b7060b9dc238d36c2e35c230e4"
+            },
+            {
+              "name": "concept-and-model.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2860497,
+              "sha256": "f1f6f62b7572b843266464ad7f4013514396ff9f36d845bd55983eb267123468"
+            },
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9633963,
+              "sha256": "02cff57b3b806cb682c3c81b9601f07cab3bbfaee8d918b2247e33d056fe5b38"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6245462,
+              "sha256": "615898588662154584772f3c18f85c0ebbd5c9dc4339e01b7179b1b77ebcb06b"
+            },
+            {
+              "name": "citadel-fortress-l1-grey.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 99495152,
+              "sha256": "17c926bba6db881d017e9b453404910048a29386b5080c6e4305a61367866de2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "high_paint.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_high.sh; colours of stone and mortar only",
+            "references": [
+              "model/body v005"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape identical to v005; verify_high.py passes. Stone went from 100 94 79 to 97 96 89 (sRGB), greyer than the concept (96 90 72), as the owner asked."
+          },
+          "sources": [
+            "views/body@v005",
+            "concept/character@v005"
+          ],
+          "code": "VA06"
         }
       ]
     },
