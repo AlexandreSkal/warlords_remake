@@ -27,8 +27,8 @@ and run backwards. A mine comes back by itself: no builders, scaffolding or cran
 
 - [x] `verify_coming_back.py` passes: empty ground at 0; at 0.30, 0.56 and 1 the approved ruin, half restored mine and
   light model; nothing pops up in sight; no jumps; the GLB moves as the film does.
-- [ ] The film ends on the approved light model, grey (neutral), then shows it converted.
-- [ ] A second film stops the work and runs it backwards.
+- [x] The film ends on the approved light model, grey (neutral), then shows it converted.
+- [x] A second film stops the work and runs it backwards.
 - [ ] The owner approved VA01.
 
 ## Implementer report
