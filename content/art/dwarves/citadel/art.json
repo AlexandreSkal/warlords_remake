@@ -1406,8 +1406,8 @@
       "title": "Construção"
     },
     "model/body": {
-      "approved": "v006",
-      "status": "review",
+      "approved": "v007",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -1812,8 +1812,8 @@
       ]
     },
     "model/light": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1975,8 +1975,8 @@
       "title": "Pronta"
     },
     "model/stage-1": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2135,8 +2135,8 @@
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
