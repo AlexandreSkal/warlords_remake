@@ -823,6 +823,58 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T16:58:56.724Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: five Berserkers of the blue side fight a red Smith, Infantry, Lord and Berserker beside their own Infantry and Crossbows. Same model as v001, 4 versions by distance (T388)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4230047,
+              "sha256": "4ea2ef33c4006f2a28ae1af8bcb7918b24496328db0023d5aea0387eb736d287"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3442983,
+              "sha256": "fad7ddc8cd063e32a81bdbaec068edcae4e57e71a2bc9f7b630093af5f8580db"
+            },
+            {
+              "name": "in-game-close.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3903330,
+              "sha256": "c29fd2ca1201141b9c19e2a8b816f73bb234f484df47fcb7104635d942ada213"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2161987,
+              "sha256": "825e336d362d6e09def55160e42e60d59a25c1591badb25f3621e08a91c0103d"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/dwarf-berserker.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/jog@v001",
+            "animation/attack@v001",
+            "animation/idle-clash@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1458,6 +1510,11 @@
     "animation": {
       "done": "2026-12-25T16:28:59.831Z",
       "by": "owner",
+      "concept": "v002"
+    },
+    "unreal": {
+      "done": "2026-12-25T16:58:57.854Z",
+      "by": "claude",
       "concept": "v002"
     }
   }
