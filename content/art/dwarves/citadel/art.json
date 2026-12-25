@@ -1407,7 +1407,7 @@
     },
     "model/body": {
       "approved": null,
-      "status": "review",
+      "status": "retake",
       "requests": [
         {
           "id": "r001",
@@ -1415,6 +1415,13 @@
           "note": "Nao ficou fiel ao concept. As paredes estao meio Lisas melhores o detalhamento lembre do war of westeros e da sua referencia",
           "from": "v002",
           "closedBy": "v003"
+        },
+        {
+          "id": "r002",
+          "created": "2026-12-25T02:04:46.387Z",
+          "note": "As texturas ficaram ruins e a torre central ficou com o telhado com Algo faltando. Veja no concept como os tijolos sao e no seu como eles ficaram ressaltados e marcados isso deixou a base mais pobre",
+          "from": "v003",
+          "closedBy": null
         }
       ],
       "versions": [

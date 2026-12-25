@@ -788,8 +788,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -863,6 +863,345 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:58:54.969Z",
+          "author": "claude",
+          "note": "Easy walk after WBC2, 124 cm/s, for when he is slowed (T307)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 425603,
+              "sha256": "f22dc483c761a77291962a8ebf5d3572a7d62726d24f656445c9533d266148c7"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 378768,
+              "sha256": "d7ec6179e987932ce0fd2d2576a8418c37ef1c74c7527f0add43a7dd44f36837"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 803664,
+              "sha256": "a0311a1203b7e20d7025934bb8eecec0df72d450f630e6494a18d3cfcb1fb7cc"
+            },
+            {
+              "name": "A_Peasant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 209980,
+              "sha256": "fdbed20e3d34862e7ab91a55951143b71d852d4e603acde447fde4d7f8467da8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:58:55.793Z",
+          "author": "claude",
+          "note": "Run at his balance speed, 404 cm/s, with the captured motion of the Dwarf Runner; hammer in the right hand (T307)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 441085,
+              "sha256": "7fe6b9b67554838f7ecc372557d01c47db4600b786d14b18e325cc1b84fc41be"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 448023,
+              "sha256": "a5f225106d0833cad873f680c1406167e66d9c5b2d933ddcb0f207ba15ab8172"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 801692,
+              "sha256": "d463a0c63174dd70175b2dbf122b28baff15afd32c95b5f8b981a7085ad6f4bf"
+            },
+            {
+              "name": "A_Peasant_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195724,
+              "sha256": "bc80e9829632bf0c20c4da92a203f10fce5dac560df2647d7a4264d044a24edc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:58:56.586Z",
+          "author": "claude",
+          "note": "Standing and breathing, hammer hanging in the right hand; 56-frame loop (T307)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 337849,
+              "sha256": "4ea5d897b2422cccaee05c5bc2f48248ccd24f0d40e911698a2708c6f2f7967b"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 127715,
+              "sha256": "a16670178a4dd2d6d475f2fd27e7f9bc5054eaeff7ff8fc9dabcf05fb3e0fbf1"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 811912,
+              "sha256": "a97484a22c82b24579d23347b7dc619ae8b555eebcb3c4750595319ae8e24e74"
+            },
+            {
+              "name": "A_Peasant_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 255484,
+              "sha256": "1c91f665624b52aef83f7ef7d363104aba5c54727b7970fc907e9854da5f6faf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:58:57.589Z",
+          "author": "claude",
+          "note": "Ducks with the arm behind the hip, long step, the point of the hammer comes from below to the chest; hit on frame 16 of 35. WBC2 does it with a knife (T307)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 436030,
+              "sha256": "9a9b3c251794706532a6f5818322dcb6f82370f117c25f7e0f00e1200e7f6028"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 419237,
+              "sha256": "22b8a3041fc9734e3124c387dc5a563378eb92d94e47e22dcffccf610062f731"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 822334,
+              "sha256": "8c57e2827b56ad324480de20296bed68c4fb427398f1fe35ef39f3d810b8fb33"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 806500,
+              "sha256": "aa52d31591163e8c8023286a5ee9519c03e47bc3f46235a30008f671ff1e7c11"
+            },
+            {
+              "name": "A_Peasant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 218908,
+              "sha256": "699d8c3ceb02ab071994ee66e14519647f1284f111fbd677f4215879e4bbeecf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-wipe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:58:58.437Z",
+          "author": "claude",
+          "note": "Now and then he wipes the sweat off his brow with the left hand, as in WBC2 (T307)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleWipe-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 294564,
+              "sha256": "961ed492677e772573527ba327054a33d2e1db3bdca20226a8df3a5b35210e8d"
+            },
+            {
+              "name": "IdleWipe.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 200712,
+              "sha256": "8b5598a378149f48c528e1db3715b2f5ba3d0efaa228f709423588cc22acf94e"
+            },
+            {
+              "name": "IdleWipe-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 457475,
+              "sha256": "a329116142e8851e25c38c7f4aa87bd1b83a779e1af3c62a78af17649f36655f"
+            },
+            {
+              "name": "IdleWipe.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 812168,
+              "sha256": "dcbe71c41fe3196815edc5a76a3e24db17e565bd6e93b483c4ee636c06dcc741"
+            },
+            {
+              "name": "A_Peasant_IdleWipe.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 252588,
+              "sha256": "2824d97a2043914cc8c1a1032c1bd065537900c73b327ce82bf4f7a8e702cdee"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:58:59.227Z",
+          "author": "claude",
+          "note": "Hand to the belly, bends back, drops on his knees and falls on his face; the hammer stays in his hand (T307)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 292044,
+              "sha256": "2d433516c11bc28f7b6d548c05ec3660f4e35098042570c8eacf8b37ded3bb1d"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 454637,
+              "sha256": "93a88e30020e6695f9efc01e0722c3dfb06b50202db99b36804b59cee1c5cc4a"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 835968,
+              "sha256": "583c59aafefd809cc7bcc4fe4dad01db8f76b6eadf39deff6b98e550392533ba"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 811928,
+              "sha256": "617121b5dabb7079e6d00ec5b2b72cdc69fa44be5c23f7af0d391791f861a964"
+            },
+            {
+              "name": "A_Peasant_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 238364,
+              "sha256": "28fa9413b6c051eefeb7921405e4faab861f7bcc17e02eee5fa2cb844a8caa39"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/peasant/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -893,6 +1232,11 @@
     },
     "light": {
       "done": "2026-12-25T01:07:19.989Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-25T01:51:29.471Z",
       "by": "owner",
       "concept": "v001"
     }

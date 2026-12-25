@@ -1,7 +1,7 @@
 ---
 id: T303
 title: Join the Human Peasant and give him the shared skeleton
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T303-peasant-rig
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: null
 owner_action: Look at model/assembled and rig/body (VA01) in the Hub; start the animation or ask for changes
 ---
 
@@ -29,7 +29,7 @@ one mesh with one texture set, on the shared humanoid skeleton.
 - [x] `verify.py` passes on the blend and on the exported FBX.
 - [x] Bent in five poses and looked at from the game camera.
 - [x] `model/assembled` and `rig/body` in the Hub as review.
-- [ ] Owner accepts them; then mark `blender`.
+- [x] Owner accepted them (2026-12-24).
 
 ## Implementer report
 

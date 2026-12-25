@@ -545,8 +545,8 @@
       "title": "Flail"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -596,8 +596,8 @@
       ]
     },
     "model/flail": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -646,8 +646,8 @@
       "title": "Flail"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -749,6 +749,16 @@
     },
     "views": {
       "done": "2026-12-25T01:07:37.636Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T01:52:33.130Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T01:52:33.171Z",
       "by": "owner",
       "concept": "v001"
     }
