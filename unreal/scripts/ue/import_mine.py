@@ -22,6 +22,7 @@ SRC = os.path.join(matgraph.source_dir(), NAME)
 INFO = json.load(open(os.path.join(SRC, "building.json")))
 LIMITS = json.load(open(os.path.join(HERE, "..", "..", "..", "content", "art", "building-standard.json")))["limits"]
 VERSIONS = ((1.0, 1.0), (.5, .35), (.18, .12))  # share of the triangles, size on the screen
+GLOWS = os.path.exists(os.path.join(SRC, f"T_{NAME}_glow.png"))  # stone does not
 CLOTH = .42 / .62  # the colour of a side is bright; the grey paint of the picture is .62
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -82,7 +83,7 @@ def surface(path, textures, team, moves):
         side.set_editor_property("use_custom_primitive_data", True)
         side.set_editor_property("primitive_data_index", 1)
         paint = g.op(M.MaterialExpressionMultiply, paint, g.op(M.MaterialExpressionMultiply, side, g.const(CLOTH)))
-    else:
+    elif GLOWS:
         fire = g.node(M.MaterialExpressionScalarParameter, parameter_name="fire", default_value=1.0, use_custom_primitive_data=True, primitive_data_index=4)
         shine = g.hlsl("return pow(G, float3(1, 1.6, 2)) * S * lerp(.02, 1, F) * (1 + .08 * sin(T * 1.7 + W.x * .03) + .05 * sin(T * 3.9 + W.y * .04));",
                        {"G": (g.tex(textures[f"T_{NAME}_glow"], param="glow"), "RGB"), "S": (g.scalar("glow strength", 0.85), ""), "F": (fire, ""),
@@ -105,9 +106,10 @@ def materials(textures):
 
 def pictures():
     kinds = {"color": "color", "normal": "normal_gl", "orm": "mask", "glow": "color"}
+    kinds = {k: kind for k, kind in kinds.items() if GLOWS or k != "glow"}
     sizes = {"color": 4096, "normal": 4096, "orm": 2048, "glow": 2048}
     out = matgraph.import_textures({f"T_{NAME}_{k}": (os.path.join(SRC, f"T_{NAME}_{k}.png"), kind) for k, kind in kinds.items()}, ROOT)
-    for k, size in sizes.items():
+    for k, size in ((k, sizes[k]) for k in kinds):
         out[f"T_{NAME}_{k}"].set_editor_property("max_texture_size", size)
         eal.save_loaded_asset(out[f"T_{NAME}_{k}"])
     task = unreal.AssetImportTask()
@@ -169,7 +171,7 @@ def blueprint(finished, site):
 
 
 def load_pictures():
-    return {k: eal.load_asset(f"{ROOT}/{k}") for k in [f"T_{NAME}_{k}" for k in ("color", "normal", "orm", "glow")] + [f"T_{NAME}Move"]}
+    return {k: eal.load_asset(f"{ROOT}/{k}") for k in [f"T_{NAME}_{k}" for k in ("color", "normal", "orm", "glow") if GLOWS or k != "glow"] + [f"T_{NAME}Move"]}
 
 
 def build():
