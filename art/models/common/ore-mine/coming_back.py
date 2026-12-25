@@ -43,12 +43,12 @@ WAY = {
         ("roller", .752, .080, 0, 1.4, 0), ("cap-", .806, .056, 0, 1.6, .0014), ("stone-m", .852, .046, 1.0, 1.0, 0)]}
 
 
-def when(name, s, c):
+def when(name, s, c, way=WAY):
     """Start, length, out, up."""
     if name.startswith("course"):  # course by course, round the corners
         i, turn = int(name.split("-")[1]), (math.atan2(c[1], c[0]) / math.tau - .3) % 1
         return (.335 + .0235 * (i - 3 + turn), .045, .5, 1.1) if s == 2 else (.582 + .0335 * (i - 6 + turn), .050, .5, 1.2)
-    t0, length, out, high, later = next(r for r in WAY[s] if re.match(r[0], name))[1:]
+    t0, length, out, high, later = next(r for r in way[s] if re.match(r[0], name))[1:]
     digits = re.findall(r"\d+", name)
     n = int(digits[-1]) if digits else 0
     return t0 + later * (n % 10 if name.startswith("tub-") else n), length, out, high
@@ -85,10 +85,15 @@ class Skin:
         return w
 
     def at(self, p):
+        """Its shape, before the turn and place of its part (most skins stand still)."""
         return sum(w * s for w, s in zip(self.weights(p), self.shapes) if w)
 
 
 class Return(gold.Return):
+    WAY, GROUND, SPOTS = WAY, GROUND, {}  # SPOTS: parts that come out of the ground at a place of their own
+    ALONE = ("ore", "rocks", "crumbs", "metal")
+    LOOSE = ("filling", "core", "vat", "vat-fill", "vat-dark", "metal", "ore", "ore-fill", "crumbs", "line", "dark")
+
     def __init__(self, path):
         d = np.load(path)
         self.rnd = np.random.default_rng(365)
@@ -100,12 +105,12 @@ class Return(gold.Return):
         units = {}  # name of the part -> stage -> its pieces
         for i, (s, g, key) in enumerate(zip(d["stage"], d["group"], d["key"])):
             g = str(g)
-            name = next((v for k, v in TOGETHER.items() if g.startswith(k)), g)
-            alone = g.startswith("course") or g in ("ore", "rocks", "crumbs", "metal")
+            name = self.name(g, str(key))
+            alone = g.startswith("course") or g in self.ALONE
             units.setdefault((name, str(key) if alone else ""), {}).setdefault(int(s), []).append(i)
         self.loose = {}
         for (g, _), where in units.items():
-            if g in ("filling", "core", "vat", "vat-fill", "vat-dark", "metal", "ore", "ore-fill", "crumbs", "line", "dark"):
+            if g in self.LOOSE:
                 self.loose.setdefault(g, []).append(where)
             else:
                 self.solid(g, where)
@@ -122,6 +127,14 @@ class Return(gold.Return):
         self.roller = next(n for n, p in enumerate(self.parts) if p.name == "roller")
 
     # -------------------------------------------------------- building the list
+    def name(self, g, key):
+        """Name of the part that a piece of this group belongs to."""
+        return next((v for k, v in TOGETHER.items() if g.startswith(k)), g)
+
+    def lies(self, part, s, co):
+        """Middle and turn of the part whose points are co in stage s."""
+        return fit(part.co, part.pivot, co)
+
     def points(self, rows):
         return np.concatenate([self.co_[i] for i in rows])
 
@@ -143,7 +156,7 @@ class Return(gold.Return):
         back = q_axis((1, 0, 0), ROPE / REEL) if g == "roller" else UNIT  # taken out of its turn: spin(p) puts it back
         place = {}
         for s, rows in where.items():
-            c, q = fit(part.co, part.pivot, self.points(rows))
+            c, q = self.lies(part, s, self.points(rows))
             place[s] = c, q_mul(q, back if s < 3 else UNIT), 1.0
         same = lambda a, b: abs(place[a][0] - place[b][0]).max() < 1e-3 and abs(abs((place[a][1] * place[b][1]).sum()) - 1) < 1e-6
         if 1 in place:
@@ -152,11 +165,11 @@ class Return(gold.Return):
             if s in place and s - 1 in place:
                 if same(s, s - 1):
                     continue
-                t0, long, out, high = when(g, s, place[s][0])
+                t0, long, out, high = when(g, s, place[s][0], self.WAY)
                 lift = 1.3 + .35 * abs(place[s][0][2] - place[s - 1][0][2])
                 part.go(t0, t0 + long, place[s - 1], place[s], up(lift), outwards(place[s][0]) * out + up(high))
             elif s in place:  # out of the ground beside the mine
-                t0, long, out, high = when(g, s, place[s][0])
+                t0, long, out, high = when(g, s, place[s][0], self.WAY)
                 a = self.buried(part, place[s])
                 if part.segs:
                     part.gap = part.segs[-1][1], t0
@@ -190,7 +203,7 @@ class Return(gold.Return):
             t0, long = {"rail": .04, "slee": .04, "jamb": .03, "butt": .05, "tube": .06, "tub-": .075}.get(g[:4], .08) + .02 * r.random(), .10
         else:
             t0, long, flat = r.uniform(.11, .205), .075, math.radians(r.uniform(5, 13))
-            if g in ("frame-b", "cart"):
+            if g == "frame-b" or g.startswith(("cart", "hood")):
                 t0, long = .13, .10
         a = r.uniform(0, math.tau)
         turn = q_mul(q_axis((math.cos(a), math.sin(a), 0), flat), b[1])
@@ -199,7 +212,8 @@ class Return(gold.Return):
         part.go(t0, t0 + long, (c - up(deep), turn, 1.0), b)
 
     def buried(self, part, b):
-        spot = GROUND[np.argmin(np.linalg.norm(GROUND - b[0][:2] - self.rnd.normal(0, .5, 2), axis=1))] + self.rnd.uniform(-.3, .3, 2)
+        spot = self.GROUND[np.argmin(np.linalg.norm(self.GROUND - b[0][:2] - self.rnd.normal(0, .5, 2), axis=1))] + self.rnd.uniform(-.3, .3, 2)
+        spot = np.array(self.SPOTS.get(part.name, spot))
         q = q_mul(q_axis(self.rnd.normal(size=3), self.rnd.uniform(.4, 1.1)), b[1])
         self.holes.append((*spot, part))
         return np.array([*spot, -self.reach(part, q) - .08]), q, 1.0
@@ -398,6 +412,7 @@ class Return(gold.Return):
         o = self.owner
         co = c[o] + q_turn(q[o], self.local * s[o])
         for k in self.skins:
-            co[k.rows] = k.at(p)
+            n = self.owner[k.rows[0]]
+            co[k.rows] = c[n] + q_turn(q[n][None], (k.at(p) - k.part.pivot) * s[n])
         co[~self.there(p)[o], 2] -= DEEP
         return co

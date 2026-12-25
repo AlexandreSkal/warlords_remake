@@ -1,4 +1,4 @@
-"""Checks of the Ore Mine coming back (T365): python3 verify_coming_back.py <work dir> <dir with ore-mine-{light,stage-1,stage-2}.glb>"""
+"""Checks of the Ore Mine coming back (T365): python3 verify_coming_back.py <work dir> <dir with ore-mine-{light,stage-1,stage-2}.glb> [level-3]"""
 import json
 import struct
 import sys
@@ -7,8 +7,10 @@ from pathlib import Path
 import numpy as np
 
 import coming_back as cb
+import coming_back_level
 
-WORK, APPROVED = Path(sys.argv[1]), Path(sys.argv[2])
+WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), "level-3" in sys.argv
+NAME = "ore-mine-level-3" if LEVEL else "ore-mine"
 KIND = {5126: "f4", 5125: "u4", 5123: "u2", 5121: "u1"}
 bad = []
 
@@ -32,7 +34,7 @@ def load(path):
 
 
 z_up = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-mine = cb.Return(WORK / "pieces.npz")
+mine = (coming_back_level if LEVEL else cb).Return(WORK / "pieces.npz")
 d = np.load(WORK / "pieces.npz")
 o = mine.owner
 face_part = o[mine.corner[np.cumsum(mine.sizes) - mine.sizes]]
@@ -52,7 +54,7 @@ for s, p, name in ((1, .30, "stage-1"), (2, .56, "stage-2"), (3, 1.0, "light")):
     want = d["verts"][d["stage"] == s].sum()
     check(f"{name}: as many corners as the pieces of that stage", here[o].sum() == want, (here[o].sum(), want))
     # The approved model itself: every corner in its place, with its place on the picture.
-    doc, get = load(APPROVED / f"ore-mine-{name}.glb")
+    doc, get = load(APPROVED / f"{NAME}-{name}.glb")
     co, loops, grid = mine.at(p), here[o[mine.corner]], {}
     for q, uv in zip(co[mine.corner[loops]], mine.uv[loops]):
         grid.setdefault((round(uv[0] * 2000), round(uv[1] * 2000)), []).append((*q, *uv))
@@ -92,7 +94,7 @@ for p in steps[1:]:
     old, was = co, here
 check("no jumps from one frame to the next", most < .75, (round(float(most), 2), who))
 # These change under rubble, crust, water, walls or cap, or grow from nothing.
-HIDDEN = {"filling", "core", "crust", "molten", "metal", "ore-fill", "vat-fill", "vat-dark", "line"}
+HIDDEN = {"filling", "core", "crust", "molten", "metal", "ore-fill", "vat-fill", "vat-dark", "line", "embers"}
 in_rubble = lambda c: abs(c[0]) < 2.4 and abs(c[1]) < 2.0
 edges = np.unique(np.r_[mine.start, mine.end[mine.end < 1], mine.gap[mine.gap < 1]])
 for t in edges:
@@ -103,7 +105,7 @@ for t in edges:
         if np.ptp(co[o == n], axis=0).max() > .05 and str(mine.names[n]) not in HIDDEN and not (mine.names[n] == "crumb" and in_rubble(mine.parts[n].pivot)):
             pop.add((str(mine.names[n]), round(float(t), 3)))
 check("nothing appears or goes in sight, but what others cover", not pop, sorted(pop)[:8])
-path = WORK / "ore-mine-coming-back.glb"
+path = WORK / f"{NAME}-coming-back.glb"
 if path.exists():
     doc, get = load(path)
     clip = doc["animations"][0]
@@ -135,14 +137,17 @@ if path.exists():
     for j, k in enumerate(mine.skins):
         node = joints + 2 + j
         prim = doc["meshes"][doc["nodes"][node]["mesh"]]["primitives"][0]
-        base, to = z_up(get(prim["attributes"]["POSITION"])), [z_up(get(t["POSITION"])) for t in prim["targets"]]
+        base_y, to_y = get(prim["attributes"]["POSITION"]), [get(t["POSITION"]) for t in prim["targets"]]
         for p in np.linspace(max(k.part.start, .01) + .004, min(k.part.end, 1) - .004, 9):
             now = {what: (t, out) for n, what, t, out in tracks if n == node}
             t, out = now["weights"]
             w = [np.interp(p, t, q) for q in out.reshape(len(t), -1).T]
             if "scale" in now:
                 assert np.interp(p, now["scale"][0], now["scale"][1][:, 0]) > .99, (k.part.name, p)
-            got, want = base + sum(a * b for a, b in zip(w, to)), k.at(p)
+            rest = {"translation": (0, 0, 0), "rotation": (0, 0, 0, 1), **doc["nodes"][node]}
+            c, q = (np.array([np.interp(p, now[what][0], v) for v in now[what][1].T]) if what in now else np.array(rest[what]) for what in ("translation", "rotation"))
+            got = z_up((c + cb.q_turn((q / np.linalg.norm(q))[None][:, [3, 0, 1, 2]], base_y + sum(a * b for a, b in zip(w, to_y)))))
+            want = mine.at(p)[k.rows]
             gap = max(np.linalg.norm(want - q, axis=1).min() for q in got[::3])
             worst, who = max((worst, who), (gap, (k.part.name, round(float(p), 3))), key=lambda q: q[0])
     check("rubble, core and vat of the model for the game change shape as in the film", worst < .03, (round(float(worst), 3), who))
