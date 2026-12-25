@@ -144,7 +144,7 @@ if path.exists():
             w = [np.interp(p, t, q) for q in out.reshape(len(t), -1).T]
             if "scale" in now:
                 assert np.interp(p, now["scale"][0], now["scale"][1][:, 0]) > .99, (k.part.name, p)
-            rest = doc["nodes"][node]
+            rest = {"translation": (0, 0, 0), "rotation": (0, 0, 0, 1), **doc["nodes"][node]}
             c, q = (np.array([np.interp(p, now[what][0], v) for v in now[what][1].T]) if what in now else np.array(rest[what]) for what in ("translation", "rotation"))
             got = z_up((c + cb.q_turn((q / np.linalg.norm(q))[None][:, [3, 0, 1, 2]], base_y + sum(a * b for a, b in zip(w, to_y)))))
             want = mine.at(p)[k.rows]
