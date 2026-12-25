@@ -1,10 +1,11 @@
 """High detail parts of the Dwarf Ballista from the solid that its views were rendered from (T311).
 
-blender -b --factory-startup -P make_high.py -- <textures> <out dir> [part,part] [pixels]
+blender -b --factory-startup -P make_high.py -- <textures> <out dir> [part,part] [pixels] [solid script]
 
 Runs the modelling half of art/concepts/dwarves/ballista/build_front.py, joins each part and
 bakes its procedural materials into one picture set. Places and size stay those of the machine
 (1 = a wheel diameter, 0.75 m; front -Y, ground 0). Writes <part>-high.glb.
+Another machine gives its own solid script, from the root of the repository (Battering Ram, T404).
 """
 import math, os, sys
 import bpy
@@ -12,13 +13,15 @@ import numpy as np
 
 args = sys.argv[sys.argv.index('--') + 1:]; tex, out = args[:2]; os.makedirs(out, exist_ok=True)
 parts = args[2].split(',') if len(args) > 2 else ['body', 'stock', 'bow', 'winch', 'wheel', 'bolt']; SIZE = int(args[3]) if len(args) > 3 else 2048
+solid = args[4] if len(args) > 4 else 'art/concepts/dwarves/ballista/build_front.py'
 root = os.path.dirname(os.path.abspath(__file__))
 while not os.path.exists(os.path.join(root, 'content/art/unit-standard.json')): root = os.path.dirname(root)
-code = open(os.path.join(root, 'art/concepts/dwarves/ballista/build_front.py')).read().split('# ---------------------------------------------------------------- picture')[0]
+code = open(os.path.join(root, solid)).read().split('# ---------------------------------------------------------------- picture')[0]
 sys.argv = ['x', '--', tex, out]; exec(compile(code, 'build_front.py', 'exec'), {'__name__': 'solid'})
 s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 6; s.render.bake.margin = 6
 every = {}
-for o in s.objects:
+for o in list(s.objects):
+    if o['part'] not in parts: bpy.data.objects.remove(o); continue     # less memory
     if o.type == 'MESH': every.setdefault(o['part'], []).append(o); o.hide_render = True
 
 
