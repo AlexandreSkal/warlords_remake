@@ -56,6 +56,7 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 	Fast.Speed = 6.f;
 	TestTrue(TEXT("the bolt of a Ballista leaves on frame 32 of 51, as its clip shows it"), FMath::IsNearlyEqual(Unit(TEXT("ballista")).Arms->Contact, 31.f / 50.f, 0.001f));
 	TestTrue(TEXT("the whip of a Daemon lands on frame 28 of 56"), FMath::IsNearlyEqual(Unit(TEXT("daemon")).Arms->Contact, 27.f / 55.f, 0.001f));
+	TestTrue(TEXT("the blade of a Berserker hits on frame 22 of 44"), FMath::IsNearlyEqual(Unit(TEXT("dwarf-berserker")).Arms->Contact, 21.f / 43.f, 0.001f));
 	TestEqual(TEXT("Combat 10 hits 60%"), WarRules::ShotChance(Archer, Still, false), 60);
 	TestEqual(TEXT("a sixth of the target's Speed off"), WarRules::ShotChance(Archer, Fast, false), 55);
 	TestEqual(TEXT("half the Combat next to it"), WarRules::ShotChance(Archer, Still, true), 35);

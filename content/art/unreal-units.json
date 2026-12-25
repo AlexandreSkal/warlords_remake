@@ -58,6 +58,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/DwarfBerserker/BP_DwarfBerserkerUnit",
+      "name": "BP_DwarfBerserkerUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5844,
+      "vertices": 7191,
+      "farVertices": 503,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 250,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 103
+        },
+        {
+          "clip": "Jog",
+          "speed": 208
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/DwarfCrossbow/BP_DwarfCrossbowUnit",
       "name": "BP_DwarfCrossbowUnit",
       "meshes": 1,
