@@ -292,6 +292,55 @@
         }
       ],
       "title": "Nível 3: Alas Altas"
+    },
+    "concept/level-4": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:01:25.894Z",
+          "author": "claude",
+          "note": "Raised on level 3: larger rusty wing domes cut open towards the roof, the disc raised to a drum under a broad low dome, solid clay walls under the bridges; the iron crown is gone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4242914,
+              "sha256": "4577113c41a468a235b162924bf9d758a698f6706f7f7e55c47335d3b5434c90"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3805021,
+              "sha256": "1eb35bfa56f554ff1ded0aed1ae63a466cc4048957897be90f3631f6e22788e5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 4",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD3, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD3 in wbc2-details.md is there. How the domes open is read from few pixels. The straw floor inside them is ours; the wings hide most of the back towers. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 4: Cúpulas Abertas"
     }
   },
   "steps": {
