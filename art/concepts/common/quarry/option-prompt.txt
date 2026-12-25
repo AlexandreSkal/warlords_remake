@@ -1,0 +1,22 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same place. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the QUARRY, LEVEL 1, a small stone quarry cut into a low rock hill, of a dark, realistic, grown-up fantasy real-time strategy game. It is found on the map, belongs to no people, and any army can take it.
+
+REFERENCES
+Image 1 (original.png): the original quarry of the old game, enlarged. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. The panel of the sign and the rim of the cart are the team colour: BLUE here.
+Image 2 (original-game.png): the same original as seen in the game. Also the design to follow. Bright green is the team colour: BLUE here (panel of the sign, rim of the cart).
+Image 3 (guide-sheet.png): the same quarry as plain blocks: above, the front at eye level; below left, the front from the game camera; below right, the back from the game camera. Exact proportions, place of every part, and layout of sheet.png. Its flat surfaces and its smooth hill mean nothing: the shape of the rock comes from images 1 and 2.
+Image 4 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism and light. Never the design of the quarry.
+Image 6 (gold-mine.png): the approved Gold Mine of the same family: only for the realism, the wood and iron, and the build of cart and barrels where the list says so. Do not copy its tower, heap or gold.
+
+SCALE: a dwarf is 1.40 m. The whole quarry is 9.6 m wide, the hill 3.2 m high, the ladder 2.3 m, the cart box 2.2 m long and 1.1 m high, the sign 1.6 m high. The loose blocks are 0.5 to 0.7 m.
+
+PARTS of the original, and what to do with each one ("left" and "right" as seen from the front, the side with the cart):
+@PARTS@
+@OPTION@
+
+FOR ALL: count the parts: ONE hill with ONE cut, ONE ladder, TWO boulders at the left, TWO barrels, ONE cart with FOUR wheels, ONE sign. The hill is one mass of hard natural rock, not a heap of earth, not a cave: the cut is open to the sky and has no tunnel and no door. Low and wide, almost no timber. Realistic materials like a photograph of a real old quarry: broken faces, grooves of picks and wedges, stone dust, small chips on the ground, split timber, rust. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. No people on or in the quarry, no crane, no scaffolding, no building, no wall, no roof, no flag, no emblem, no letters, no runes, no text, no lantern, no gold, no crystals, no engine, no cartoon, no toy look, no glowing magic.
+
+sheet.png: three views of the same quarry, laid out as in image 3: (1) above in the middle, strict front at eye level; (2) below at the left, front from the game camera, pitched 38 degrees down; (3) below at the right, straight back from the same game camera: the closed back slope of the hill is near the viewer, the boulders are now at the right, the cart and the back of the sign stand behind the hill. Same scale, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, flat even light, no text.
+in-game.png: the game seen by the camera of image 4, same framing: the quarry stands at the same place, turned the same way, with the same size on the screen as there, whole, and does not fill the screen. Open grass with stone dust, trodden mud and a path to the cart, overcast daylight. Eight Dwarf Infantry as in image 5, exactly as SMALL as the dwarves of image 4 and at about the same places, walk and stand naturally around it, shield on the left arm, axe in the right hand, with free ground between them and the quarry. No other building, no interface, no text, no health bars.
