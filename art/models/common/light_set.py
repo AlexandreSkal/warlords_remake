@@ -1,7 +1,7 @@
 """One picture set and the light models of a building and its stages, from loose pieces (T357).
 
-For the buildings whose solid is painted on its points (character.py of the Crystal Mine, Quarry and
-Ore Mine); those written with solid.py use light_solid.py. The building script makes a Piece for every
+For the buildings whose solid is painted on its points (character.py of the Crystal Mine and the
+Quarry); those written with solid.py use light_solid.py. The building script makes a Piece for every
 light shape and says where it stands in each stage; `seen` leaves out hidden faces, `bake` draws the one
 picture set, `export` writes a GLB with the materials `mine` and `team` (the owner's colour as a factor)
 and the shade of the pieces on each other in the vertex colour `Tone`.

@@ -38,7 +38,7 @@ builders, scaffolding or crane, with one clear spot for the colour of the owner.
   the way its guide gives (same link once over HTTP/2) was tried with the Gold Mine model of T347 and failed too.
   So Tripo was not run for this mine and no credits were spent. The solid behind the approved sides is used, as in T311 and T347.
 - Light 11,458, ruin 11,743, half restored 11,011 triangles (limit 15,000); two materials, one picture set of 4096 px.
-- `art/models/common/light_set.py` is shared: the Quarry and the Ore Mine have the same kind of solid and can use it.
+- `art/models/common/light_set.py` is shared: the Quarry has the same kind of solid and can use it.
 - The owner's colour is the sign on the stone and the rim of the cart. The sign has a clean outline; the small worn
   spots of the concept are gone from it.
 - Known up close: a faint line where the finished stone will break; small stones have eight faces.

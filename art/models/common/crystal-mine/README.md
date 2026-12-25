@@ -4,7 +4,7 @@ Building steps 5 and 6. Metres, front -Y, up +Z, ground 0. Heavy files are in th
 
 | File | What it does |
 |---|---|
-| `../light_set.py` | One picture set and the GLBs from loose pieces; for every building painted on its points (Quarry, Ore Mine) |
+| `../light_set.py` | One picture set and the GLBs from loose pieces; for every building painted on its points, like the Quarry |
 | `make_mine.py` | The light twin of every piece, where it stands in each stage, the three light models |
 | `make_high.py` | The same solid with its colours baked on the points: `crystal-mine-high.glb` |
 | `verify.py` | Checks of the light models, plain Python |
