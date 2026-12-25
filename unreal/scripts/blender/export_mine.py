@@ -124,6 +124,9 @@ def slots(me):
 def harden(me):
     """Hard edges over 38 degrees; on rock that is `soft` in the light model too, only over 62."""
     soft = getattr(mine, "soft", None)
+    if soft is None and hasattr(mine, "normal"):  # the return knows those of the light model
+        me.normals_split_custom_set(faced(mine.normal).tolist())
+        return
     if soft is None:
         me.set_sharp_from_angle(angle=math.radians(38))
         return
@@ -242,6 +245,6 @@ for kind in ("color", "normal", "orm", "glow"):
         continue
     shutil.copy(os.path.join(PICTURES, f"mine_{kind}.png"), os.path.join(OUT, f"T_{NAME}_{kind}.png"))
 lights = [{**one, "position": unreal(np.array(one["at"], float) - MIDDLE).tolist()} for one in SPEC["lights"]]
-json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": back.STAGES[1], "lights": lights, "returnSeconds": SPEC["returnSeconds"],
+json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": back.STAGES[1], "lights": lights, "dull": SPEC.get("dull"), "returnSeconds": SPEC["returnSeconds"],
            "siteTriangles": int((mine.sizes - 2).sum())}, open(os.path.join(OUT, "building.json"), "w"), indent=1)
 print("EXPORT", width, "columns", rows, "rows, largest", float(abs(table).max()), "finite", bool(np.isfinite(table).all()))

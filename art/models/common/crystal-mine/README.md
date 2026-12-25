@@ -61,3 +61,8 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 - The flat cuts of the stumps have their normals turned up a little: they mirrored the sun as a white spot.
 - The mine returns grey, without owner; the last second of the film shows it converted to blue.
 - `crystal-mine-coming-back.glb`: one bone for each part, one clip of 1 s: time is progress.
+
+## In Unreal (T383)
+
+`unreal.json` tells what the export needs besides the art: simple shapes, seconds of the return, and which colours of the
+picture turn grey when the mine is dry (`dull`). How to make it: "Mines" in `unreal/NOTES.md`.

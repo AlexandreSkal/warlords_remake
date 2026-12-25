@@ -43,6 +43,8 @@ namespace
 		return Lumps[int32(Kind)];
 	}
 
+	TAutoConsoleVariable<bool> PlainMines(TEXT("warlords.PlainMines"), false, TEXT("New mines show the plain shapes, also those that have a model"));
+
 	const TCHAR* ModelName(EWarResource Kind)
 	{
 		static const TCHAR* Names[War::Resources] = {TEXT("GoldMine"), TEXT("OreMine"), TEXT("CrystalMine"), TEXT("Quarry")};
@@ -131,6 +133,10 @@ AWarMineSite::AWarMineSite()
 
 bool AWarMineSite::Model(const UWarMine& From)
 {
+	if (!Finished && PlainMines.GetValueOnGameThread())
+	{
+		return false;
+	}
 	const FString Name = ModelName(From.Kind);
 	const UClass* Own = From.Level > 1 ? WarBuildingLook::ModelOf(Name + FString::FromInt(From.Level)) : nullptr;
 	const UClass* Class = Own ? Own : WarBuildingLook::ModelOf(Name);

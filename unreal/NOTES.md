@@ -650,6 +650,10 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   `middle` in `unreal.json` is the spot of the art on the middle of the plot; `turn` turns a shape. Rock that is `soft`
   in `coming_back.py` gets hard edges only over 62 degrees. Its hill changes corner by corner, so the table is 8,962 wide
   (limit of a texture: 16,384), 37 MB in memory; at most 8 cm off the approved way in flight.
+- The Crystal Mine (T383): `export_mine.py -- CrystalMine crystal-mine ...`, `import_mine.py CrystalMine`, `MINE_KIND=crystal`.
+  `dull` in `unreal.json` is shader code that tells the crystals by their colour: they turn grey when the mine is dry.
+  A return that keeps the normals of the light model (`normal`) hands them on. `warlords.MineSet <x> <y> dry` empties a mine,
+  and `warlords.PlainMines 1` makes new mines show the plain shapes.
 
 ### Another building: the Dwarven Tower (T380, 2026-12-25)
 

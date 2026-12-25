@@ -1,6 +1,6 @@
 """In a window-less -game run of a match (T381): a mine of level 1 beside the first start, in the game camera.
   LOOK_CHECK=check_mine.py LOOK_MAP="/Game/Warlords/Maps/L_Match?Computers=3?Hero=none?Fog=none" LOOK_PART=... scripts/capture_look.sh <out-dir> "" <frames>
-  LOOK_PART=looks   nobody's, blue, red, and the largest one of its kind on the map, from near and as a match is played
+  LOOK_PART=looks   nobody's, blue, red, the largest one of its kind on the map, and dry, from near and as a match is played
   LOOK_PART=stages  one picture for each number of BUILD_AT (progress), from the ruin on
   LOOK_PART=film    LOOK_FILM frames, 15 a second: held, razed, and its return FASTER times as fast
   LOOK_PART=walk    Dwarves are sent through it and must go round
@@ -17,7 +17,9 @@ FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
 FASTER = 4
 AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").split()]
 RIGHT, UP = (float(x) for x in os.environ.get("MINE_AT", "-52 -30").split())
-NEAR, FAR = 2500, 4600  # cm across the view
+NEAR, FAR = 3300 if KIND == "crystal" else 2500, 4600  # cm across the view
+LIFT = 3.8 if KIND == "crystal" else 1  # m up the view: its stone is tall
+PROP = {"metal": (-455, -209), "crystal": (485, -20)}.get(KIND)  # what stands out of the round plot (cm of Unreal): walked round too
 s = {"n": 0}
 
 
@@ -81,7 +83,7 @@ def start():
     if flat(s["mine"].get_actor_location(), at) > 1 or s["mine"].get_actor_location().z > 300:
         raise RuntimeError(f"no mine on the ground there: {s['mine'].get_actor_location()}")
     command("r.ScreenPercentage 100")
-    look(RIGHT, UP + 1, NEAR)
+    look(RIGHT, UP + LIFT, NEAR)
     s["first"] = 60 if PART[0] == "walk" else 220  # grass takes its time to grow
 
 
@@ -92,7 +94,7 @@ def company():
 
 
 def looks(n):
-    steps = [("nobody", "0", 0, 1, NEAR), ("blue", "1", 0, 1, NEAR), ("match", "1", 6, 6, FAR), ("red", "2", 0, 0, NEAR), ("largest", "0", *s["largest"], NEAR * 1.4)]
+    steps = [("nobody", "0", 0, LIFT, NEAR), ("blue", "1", 0, LIFT, NEAR), ("match", "1", 6, 6, FAR), ("red", "2", 0, LIFT - 1, NEAR), ("largest", "0", *s["largest"], NEAR * 1.4), ("dry", "dry", 0, LIFT, NEAR)]
     i, k = divmod(n, 80)
     if i == len(steps):
         return True
@@ -156,15 +158,15 @@ def walk(n):
             unit = next(iter(set(in_play(unreal.Character)) - old))
             s["units"].append([kind, unit, goal, 1e9, 1e9])
         return False
-    tub = at + unreal.Vector(-455, -209, 0)
+    prop = at + unreal.Vector(*(PROP or (0, 0)), 0)
     for one in s["units"]:
         one[3] = min(one[3], flat(one[1].get_actor_location(), at))
-        one[4] = min(one[4], flat(one[1].get_actor_location(), tub))
+        one[4] = min(one[4], flat(one[1].get_actor_location(), prop))
     if n < 900:
         return False
-    for kind, unit, goal, near, near_tub in s["units"]:
+    for kind, unit, goal, near, near_prop in s["units"]:
         left = flat(unit.get_actor_location(), goal)
-        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and (near_tub > 1 or KIND != "metal") else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_tub:.1f} from the tub")
+        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and (near_prop > 1 or not PROP) else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_prop:.1f} from what stands out")
     return True
 
 
@@ -184,7 +186,7 @@ def tick(_):
             company()
         if PART:
             s["since"] = s["n"] + 90
-            look(RIGHT, UP + 1, NEAR)
+            look(RIGHT, UP + LIFT, NEAR)
             return
         print("LOOK DONE")
     except Exception as err:
