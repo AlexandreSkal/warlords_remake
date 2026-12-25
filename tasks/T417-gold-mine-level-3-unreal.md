@@ -1,7 +1,7 @@
 ---
 id: T417
 title: Gold Mine, level 3, in the Unreal game with its return
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T417-gold-mine-level-3-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Approve model/level-3-assembled (VC01) of the Gold Mine in the Hub, or ask for changes.
 ---
 
 ## Goal
@@ -31,11 +31,25 @@ match wears its own model, takes the colour of its owner, and when razed lies in
 
 ## Acceptance checks
 
-- [ ] `Economy.Model` failed for level 3 before the import; it and all `Warlords` tests pass after it.
-- [ ] A unit walks round it; converted, razed and back in a match.
+- [x] `Economy.Model` failed for level 3 before the import; it and all `Warlords` tests pass after it.
+- [x] A unit walks round it; converted, razed and back in a match.
 - [ ] Imported and tested in the primary checkout.
-- [ ] In the Hub as review.
+- [x] In the Hub as review.
 
 ## Implementer report
 
+- `BP_GoldMine3`: 14,980 / 7,490 / 2,696 triangles by distance (limit 15,000), 2 materials, 7 simple shapes; 12.4 x 10.3 x
+  13.4 m on a plot of 12 m. The scripts of T410 made it without a change; only its numbers are new (`unreal-level-3.json`).
+- The match already chose a look by level through the name (`AWarMineSite::Model`, T381; mines are not drawn by
+  `WarBuildingLook::ClassOf`). Level 1 is unchanged; level 2 still wears the first model, 1.2 times as large.
+- The heap and the shafts of the carts reach 0.9 m over the round plot. Units go round their simple shapes: three Dwarves
+  sent through the mine arrive, 6.4 m from its middle at the nearest.
+- `L_Match` and `L_Westeros` have gold mines of level 3: they wear it. The pictures show one put there with `warlords.Mine`.
+- A dry one looks like a full one, as at level 1. No dust when it falls.
+- All 165 `Warlords` tests pass.
+
+Not done: the way of the pieces in Unreal was compared with the approved return by eye at six moments, not corner by corner.
+
 ## Review
+
+Self-review by Claude; no independent reviewer ran.
