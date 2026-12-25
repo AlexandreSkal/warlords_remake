@@ -875,14 +875,14 @@
     },
     "model/light": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-25T01:50:52.570Z",
           "note": "As asas estao um pouco mal posicionadas Nas Costas esta muito espacado deveria estar um pouco mais juntas",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -978,6 +978,99 @@
             "views/whip@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T01:52:46.305Z",
+          "author": "claude",
+          "note": "Wings close together between the shoulder blades, sunk into the back and leaning back 12 degrees (T306); body, wing, whip and textures as in v001, 5,996 triangles",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1203836,
+              "sha256": "51345a2858b4b2aecde2b47292e45e814b212fc1485b93e0f804c7b5137c1b2b"
+            },
+            {
+              "name": "wings-before-after.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2404949,
+              "sha256": "d5d05295a5aeb56f50eedb0657f8b89df133da620461280f0063d50642d7722d"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 183122,
+              "sha256": "a56f3767acc003a072f36ba92c459418ba54b0d6113a7e1b9a0dc386db2b1b28"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34384248,
+              "sha256": "c88b889f2ed4b0acbc4699ef26fe9f43107d9c74ee690467a1b5388be521aa60"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14481668,
+              "sha256": "1a7232710d9934ff938fb73466bab8ceceee20e2dcd73f5108c58525ef75f98a"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 13964629,
+              "sha256": "b61412119363e2fea4ec566cba781c7ea90c99e1037699fe91c025b6c5cff830"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16921728,
+              "sha256": "88188677f19d6392b4e63652f071daa18f65c2aa5b5af36a1c80af0118dd3ba5"
+            },
+            {
+              "name": "wing-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16324049,
+              "sha256": "970aa94312ba0cdf03bc84db55a7f43d0cf32f70e0336bdafd4d99e499c8bffe"
+            },
+            {
+              "name": "whip-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2912084,
+              "sha256": "e5f2ed2de2707f8e14ed526c048d3f70a2734006fde365a56db55da4e533f953"
+            },
+            {
+              "name": "whip-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2852435,
+              "sha256": "715811fb23f99fc59c61d8b63de07593ba8a7061758fbfe9c3415e05fa3fef2e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/light/make_set.py: SIDE .035, ROOT .80, SINK .022, LEAN 12; pieces of v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Gap between the wing roots 0.07 of the body height, was 0.25; roots sit in the back; span 1.78, was 2.0; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001",
+            "views/whip@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Light model"
