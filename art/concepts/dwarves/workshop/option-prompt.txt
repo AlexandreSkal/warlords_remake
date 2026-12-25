@@ -1,0 +1,25 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list, counting chimneys, blue bands, dome shells, windows, steps and racks; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the WORKSHOP OF THE DWARVES, the building where bolts and crossbows are made and improved, for a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original building of the old game, enlarged; below it its details: top of the dome with the slit, both chimney heads, the window, the door with the ramp, the racks. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its bright green is the team colour: BLUE here.
+Image 2 (guide-sheet.png): the same building as plain blocks: front at eye level, front from the game camera, back from the game camera. Exact proportions, pose, number and position of every part, and layout of sheet.png. Its flat surfaces mean nothing.
+Image 3 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png: size of the building on the screen and against the dwarves.
+Image 4 (family.png): three approved buildings of the same base: Armory, Citadel and Tower. All are made by the same hands of the same ochre clay, bare iron and blue paint. Use them for materials and realism only; do not copy their shapes, small turrets, almond windows or wooden crowns.
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism.
+
+SCALE: a dwarf is 1.40 m. The drum is 6.5 m wide at the foot, the top of the dome is 7.1 m high, the two chimneys are 1.6 m thick and 9.1 m high. The door with its frame is 3.4 m wide and 3.1 m high.
+
+POSE: the building is turned as in image 1 and must stay so in every front view: the window looks to the lower LEFT, the door and its ramp to the lower RIGHT, one chimney stands behind on the left, the other on the right.
+
+PARTS of the original, from top to bottom, and what to do with each one:
+@PARTS@
+
+THE BACK (the original does not show it): plain clay wall between the two chimneys, the same dome with its slit, the same rims; no door, no window, no ramp.
+@OPTION@
+
+FOR ALL: walls of ochre-brown clay in worn, uneven level layers with rain streaks, never cut blocks or bricks; smooth bare iron domes with a little rust, never plates or ribs. Realistic materials like a photograph of a real old building, used for years: stains, soot, chips, rust, mud at the foot. Wear follows use and weather, no crackle pattern over everything. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. No cartoon, no toy look, no gold, no filigree, no Celtic knots, no letters, no runes, no text, no glowing magic, no fire, no smoke.
+
+sheet.png: three views of the same building side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, no loose props but the racks, flat even light, no text: (1) front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.
+in-game.png: the game seen by the camera of image 3, same framing: the building stands at the same place and has the same size on the screen as there, whole from the chimneys to the ramp, and does not fill the screen. Open grass with trodden mud around the ramp, overcast daylight. Eight Dwarf Infantry as in image 5, as SMALL as the dwarves of image 3 and at about the same places, walk past and stand guard. No other building, no interface, no text, no health bars.
