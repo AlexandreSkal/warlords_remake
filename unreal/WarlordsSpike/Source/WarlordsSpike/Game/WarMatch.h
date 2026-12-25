@@ -19,6 +19,7 @@ enum class EWarStep : uint8 { Going, Done };
 enum class EWarPhase : uint8 { Orders, Economy, Production, Combat, World, Outcome, Count };
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FWarOnStep, float);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnPart, int32 /*Part*/, float /*Seconds*/);
 DECLARE_MULTICAST_DELEGATE_OneParam(FWarOnBody, UWarBody&);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnSide, UWarBody&, int32 /*Was*/);
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnHurt, UWarBody&, float, UWarBody* /*By*/);
@@ -67,6 +68,14 @@ public:
 	/** Seconds of play. */
 	double Seconds() const { return Played; }
 	FWarOnStep& On(EWarPhase Phase) { return Phases[int32(Phase)]; }
+	/**
+	 * A step is as long as three frames at 60 a second. Work for every unit need not land whole on the
+	 * first: who listens here is called in each of the later parts of a step, Part 1 to Parts - 1, once,
+	 * a sixtieth of a second apart and before the next step. Part 0 is the step itself, heard by On().
+	 * A frame as long as a step plays all parts. `warlords.SpreadRules 0` plays them all at once.
+	 */
+	static constexpr int32 Parts = 3;
+	FWarOnPart& OnPart() { return Rest; }
 
 	// Orders
 	void Teach(EWarOrder Kind, FOrderStep Step) { Steps.Add(Kind, MoveTemp(Step)); }
@@ -117,6 +126,8 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<AWarSide>> AllSides;
 	UPROPERTY(Transient) TArray<TObjectPtr<UWarBody>> AllBodies;
 	FWarOnStep Phases[int32(EWarPhase::Count)];
+	FWarOnPart Rest;
+	int32 Turn = 0; // the part of the step that comes next; 0: a new step
 	TMap<EWarOrder, FOrderStep> Steps;
 	TArray<TPair<int32, FChooseOrder>> Clicks;
 	TMap<FName, FDoCommand> Commands;

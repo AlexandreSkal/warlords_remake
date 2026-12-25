@@ -926,6 +926,69 @@ mode; setting only an acceleration on a sleeping unit does too.
   the same army costs standing (29 to 34 ms in those runs), so what is left is
   not walking. `LOOK_MARCH` must stay on the map: with "0 30000" nobody walks.
 
+## Work only for what changed, and a step over three frames (T368)
+
+Steps 4 and 5 of the dossier. Three things no longer run for every unit in
+every frame, and the combat of a step no longer lands on one frame.
+
+- **Drawing** (`URTSUnitRenderer::Move`): a unit whose place, turn, size and
+  visibility are as they were is skipped; its pieces are looked at one by one
+  only when one of these changed, and once in eight frames for a mesh that
+  something moved on a standing unit. The place is read from `FRTSUnitPlace`,
+  which the unit shares with `URTSUnitMovement`, not looked up in a map. The
+  mark "was rendered" (`MarkSeen`) is set ten times a second; the engine keeps
+  it for 0.2 s. `Looked()` says how many units the last frame looked at.
+- **The map on the screen** (`SWarMap`): it made two Slate boxes for every
+  body in every frame. `WarHud::MapDots` lists the dots; the widget asks for
+  them every 0.1 s and draws them as one element (`MakeCustomVerts`).
+- **Rules** (`UWarMatch::Tick`, `OnPart`): a step is 50 ms, three frames at 60
+  a second. The step itself (orders, all phases) is part 0; `OnPart` calls its
+  listeners for parts 1 and 2, a sixtieth of a second apart and always before
+  the next step. `UWarCombat::Turn` gives every third body of the step its
+  turn in each part, so each body still has exactly one turn a step. A frame
+  as long as a step plays all parts (the tests run so).
+  `warlords.SpreadRules 0` plays the whole step in one frame, to compare.
+  A system with work for every unit can listen to `OnPart` the same way.
+- **The test battle** (`warlords.Battle`): past sixty rows it starts a second
+  block beside the first. Before, the last rows of 800 a side stood past the
+  edge of the ground of L_TerrainLook and fell for ever: 110 of 1,600 units
+  that the engine's movement ticked in every frame of every measurement, about
+  1.1 ms in a fight and 1.8 in a march. Numbers of 800 a side from before
+  T368 include them.
+
+Measured with 1,600 units on a quiet machine (load 2 to 4), 2026-12-25, mean
+and worst 5% of frames:
+
+| | Frame, ms | Game thread, ms |
+|---|---|---|
+| Fight, main before T368 | 10.0 / 12.8 | 9.6 / 12.4 |
+| Fight, drawing and map done | 9.2 / 11.9 | 8.8 / 11.5 |
+| March, main before T368 | 17.1 / 20.6 | 16.7 / 20.2 |
+| March, drawing and map done | 16.1 / 19.5 | 15.8 / 19.1 |
+
+Those four runs have the falling units. With all units on the ground, the same
+build with the spread off and on:
+
+| | Frame, ms | Game thread, ms |
+|---|---|---|
+| Fight, `SpreadRules 0` | 9.2 / 12.9 | 8.5 / 12.6 |
+| Fight, `SpreadRules 1` | 10.6 / 13.6 (the GPU took 9.9 in this run, 8.1 in the other) | 8.0 / 10.8 |
+| March, `SpreadRules 0` | 17.6 / 25.8 | 17.2 / 25.4 |
+| March, `SpreadRules 1` | 16.6 / 21.7 | 16.2 / 21.3 |
+
+So a fight of 1,600 runs at about 100 frames a second, and a march of all
+1,600 at once at 60 on average with its worst frames at 46. In the march the
+game thread is the limit and the GPU, at 12.5 ms, is not far behind.
+
+What the march still spends, in ms a frame: writing places 2.4 (`Moves`),
+looking for walkers 1.2 (`StepAside`), the steps 1.1 (`Walking`), conditions
+of units 1.1 (`Condition`), the engine's physics after actors moved 1.6
+(`EndPhysics`), drawing 1.2, the screen 1.1. Half of `Moves` does not shrink
+when the actor follows less often (`warlords.ActorEvery 1`: 2.1 to 1.45 ms):
+by the code, it is standing units that are pushed, which still move their
+actor and ask the nav mesh in every frame they are pushed. That was not
+timed by itself.
+
 ## Effects (T280)
 
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout

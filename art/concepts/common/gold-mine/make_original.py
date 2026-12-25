@@ -4,6 +4,8 @@
 
 original.png: the portrait of level 1. original-game.png: level 1 in the game.
 original-hidden.png: level 1 damaged and level 3, which show parts hidden in level 1.
+level-2.png, level-3.png: their portraits. level-2-game.png, level-3-game.png: in the game.
+levels-game.png: the three levels in the game at one scale (T375).
 Not in git.
 """
 import sys
@@ -38,3 +40,13 @@ both = Image.new("RGB", (a.width + b.width, max(a.height, b.height)), "white")
 both.paste(a, (0, 0))
 both.paste(b, (a.width, 0))
 both.save(OUT / "original-hidden.png")
+for n in (2, 3):
+    enlarge(f"BRG{n - 1}i.RLE", (0, 0, 140, 144), 12).save(OUT / f"level-{n}.png")
+    enlarge(f"BRG{n - 1}.RLE", k=8).save(OUT / f"level-{n}-game.png")
+three = [enlarge(f"BRG{n}.RLE", k=5) for n in range(3)]
+row = Image.new("RGB", (sum(i.width for i in three), max(i.height for i in three)), "white")
+x = 0
+for i in three:
+    row.paste(i, (x, row.height - i.height))
+    x += i.width
+row.save(OUT / "levels-game.png")
