@@ -8,8 +8,8 @@
   "unitId": "baar",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -144,6 +144,13 @@
         }
       ],
       "title": "Moderna: Elmo de Guerra"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T14:12:17.615Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
