@@ -1,6 +1,11 @@
-"""Final concept of the Dwarf Ballista, modelled and rendered in Blender (T301).
+"""Final concept of the Dwarf Ballista, modelled and rendered in Blender (T301), and
+its parts, each from four sides (T305).
 
-    blender -b --factory-startup -P build_front.py -- <textures> <out_dir> [front|corner|rear] [pixels] [samples]
+    blender -b --factory-startup -P build_front.py -- <textures> <out_dir> [pictures] [pixels] [samples]
+
+`pictures`: front, corner or rear of the whole machine, or a list like
+`wheel:front,wheel:left,all:back,body:corner`; the parts are in PARTS. Left is the
+machine's own left (its front points to the left of the picture).
 
 The picture tool refused the strict front of this weapon, so the machine of option A
 (VA01) is built here part by part from wbc2-details.md; the numbers in the comments
@@ -14,12 +19,13 @@ import random
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 args = sys.argv[sys.argv.index("--") + 1:] + [None] * 3
 TEX, OUT = args[0], args[1]
 VIEW, PIXELS, SAMPLES = args[2] or "front", int(args[3] or 2048), int(args[4] or 192)
 random.seed(4)
+PART = "body"  # the part that the next shapes belong to
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 
@@ -176,6 +182,7 @@ def finish(name, verts, faces, mat, grain=None, uvs=None, bevel=0, uneven=0, smo
     mesh.validate()
     o = bpy.data.objects.new(name, mesh)
     scene.collection.objects.link(o)
+    o["part"] = PART
     mesh.materials.append(M[mat])
     if uvs is None:
         # Fix the outside, then lay the grain along `grain` on every face.
@@ -250,13 +257,14 @@ def band(mat, x, path, thick, bevel=.01, uneven=.006):
     return finish("band", v, f, mat, (0, 0, 1), bevel=bevel, uneven=uneven)
 
 
-def tube(mat, pts, radius, segs=24, axis=None):
+def tube(mat, pts, radius, segs=24, axis=None, start=None):
     """A round bar along points; radius is a number or one per point. Closed ends.
-    `axis` keeps the rings square to it, for turned shapes with steps."""
+    `axis` keeps the rings square to it, for turned shapes with steps; `start` is
+    where the texture meets itself."""
     pts = [Vector(p) for p in pts]
     rs = radius if isinstance(radius, (list, tuple)) else [radius] * len(pts)
     verts, uvs, faces, along = [], [], [], random.random() * 5
-    side = None
+    side = Vector(start) if start else None
     for i, p in enumerate(pts):
         t = Vector(axis) if axis else (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
         if side is None:
@@ -286,6 +294,17 @@ def rod(mat, a, b, r, soft=None):
         pts.append(a + t * s * (1 - math.cos(f)))
         rs.append(max(.001, r - s + s * math.sin(f)))
     return tube(mat, pts + [b - (p - a) for p in reversed(pts)], rs + rs[::-1], 40)
+
+
+def upright_grain(o):
+    """Straight upright grain on the round faces of a wheel, across x."""
+    layer = o.data.uv_layers[0].data
+    for p in o.data.polygons:
+        if abs(p.normal.x) > .7:
+            for i in p.loop_indices:
+                q = o.data.vertices[o.data.loops[i].vertex_index].co
+                layer[i].uv = (q.z + 3.1, q.y)
+    return o
 
 
 def spline(points, steps):
@@ -333,10 +352,13 @@ def stud(mat, at, normal, r, high=.45):
 for side in (-1, 1):
     # 17-19 Wheels: wide drum, steel tread, sunken disc, plank, studs, hub.
     for y in (-1.12, 1.13):
+        PART = "wheel" if side == 1 and y < 0 else "wheels"
         inner, outer = side * .80, side * 1.30
         prof = [(0, .40), (0, .486), (.012, .5), (.05, .5), (.25, .503), (.45, .5), (.488, .5), (.5, .486), (.5, .43)]
-        tube("tread", [(inner + side * d, y, .5) for d, _ in prof], [r for _, r in prof], 128, (side, 0, 0))
-        rod("wood", (outer - side * .1, y, .5), (outer + side * .018, y, .5), .468, .012)
+        a0 = -math.pi / 2 + side * .16 + (.5 if y > 0 else 0)  # the seam of the tread, turned a little to the front
+        lap = a0 - .06
+        tube("tread", [(inner + side * d, y, .5) for d, _ in prof], [r for _, r in prof], 128, (side, 0, 0), (0, math.sin(lap), math.cos(lap)))
+        upright_grain(rod("wood", (outer - side * .1, y, .5), (outer + side * .018, y, .5), .468, .012))
         tube("wood", [(outer + side * d, y, .5) for d in (0, .03, .036, .036, .03, 0)], [.465, .465, .455, .40, .39, .385], 96, (side, 0, 0))
         box("wood", sorted((outer, outer + side * .042)), (y - .085, y + .085), (.12, .88), (0, 0, 1))
         rod("iron", (outer - side * .1, y, .5), (outer + side * .115, y, .5), .105, .018)
@@ -344,13 +366,13 @@ for side in (-1, 1):
         for i in range(12):
             a = math.pi / 12 + math.pi / 6 * i
             stud("iron", (outer + side * .032, y + .425 * math.sin(a), .5 + .425 * math.cos(a)), (side, 0, 0), .026, .8)
-        # The seam of the tread and its rivets, turned a little to the front.
-        a0 = -math.pi / 2 + side * .16 + (.5 if y > 0 else 0)
         for k in range(4):
             stud("steel", (inner + side * (.07 + .12 * k), y + .5 * math.sin(a0), .5 + .5 * math.cos(a0)), (0, math.sin(a0), math.cos(a0)), .016)
+    PART = "body"
     rod("iron", (side * .60, -1.12, .5), (side * .84, -1.12, .5), .07)
     rod("iron", (side * .60, 1.13, .5), (side * .84, 1.13, .5), .07)
 
+    PART = "body"
     # 11-13 Side beam, its straps, the pale peg.
     beam = sorted((side * .62, side * .78))
     box("wood", beam, (-1.50, 1.70), (.60, 1.10), (0, 1, 0))
@@ -362,7 +384,7 @@ for side in (-1, 1):
 
     # 7-9 Cheek: wooden plate, broad steel strap up the front edge and over the top, pivot.
     cheek = sorted((side * .34, side * .50))
-    plate("wood", cheek, [(-1.25, .8), (-.84, 1.60), (-.74, 1.665), (-.52, 1.665), (-.40, 1.60), (.12, 1.2), (.12, .8)])
+    plate("wood", cheek, [(-1.27, .8), (-.908, 1.508), (-.857, 1.611), (-.803, 1.657), (-.741, 1.68), (-.518, 1.68), (-.436, 1.648), (-.355, 1.578), (.12, 1.2), (.12, .8)])
     band("steel", (cheek[0] - .028, cheek[1] + .028),
          [(-1.262, .8), (-.90, 1.505), (-.85, 1.605), (-.80, 1.65), (-.74, 1.672), (-.52, 1.672), (-.44, 1.64), (-.36, 1.575)], .036)
     for q in ((-1.15, 1.02), (-.955, 1.40)):
@@ -374,10 +396,12 @@ for side in (-1, 1):
     # 16 Bearing and crank of the winch.
     box("wood", (beam[0] - .01, beam[1] + .01), (1.28, 1.56), (1.09, 1.25), (0, 1, 0))
     box("iron", (beam[0] - .03, beam[1] + .03), (1.35, 1.49), (1.08, 1.285), (0, 1, 0), .012, .004)
+    PART = "winch"
     rod("iron", (side * .93, 1.42, 1.16), (side * .93, 1.40, 1.36), .038)
     rod("iron", (side * .93, 1.40, 1.355), (side * 1.03, 1.40, 1.36), .034)
     rod("iron", (side * .885, 1.42, 1.16), (side * .975, 1.42, 1.16), .062, .012)
 
+    PART = "bow"
     # 2-3 Bow limb and its binding.
     limb = spline([(0, -1.66, 2.305, .098), (.13, -1.655, 2.302, .104), (.50, -1.59, 2.27, .100),
                    (.78, -1.42, 2.175, .086), (1.0, -1.17, 2.045, .068), (1.13, -.98, 1.945, .052), (1.175, -.90, 1.935, .05)], 12)
@@ -396,6 +420,7 @@ for side in (-1, 1):
     for phase in (0, math.pi):
         tube("string", [p + .0085 * Vector((0, math.cos(k * .55 + phase), math.sin(k * .55 + phase))) for k, p in enumerate(way)], .0105, 8)
 
+PART = "body"
 # 10 Front wall: five planks, four straps folded over the top edge, rivets.
 box("deep", (-.75, .75), (-1.56, -1.49), (.40, 1.085), bevel=.004, uneven=0)
 edges = [.385, .53, .672, .815, .957, 1.10]
@@ -411,6 +436,7 @@ box("deep", (-.62, .62), (.42, .60), (.66, .84))
 for y in (.85, 1.18, 1.62):
     box("wood", (-.62, .62), (y - .10, y + .10), (.76, .92))
 
+PART = "winch"
 # 15 Winch.
 rod("steel", (-.92, 1.42, 1.16), (.92, 1.42, 1.16), .048)
 rod("deep", (-.52, 1.42, 1.16), (.52, 1.42, 1.16), .085)
@@ -418,6 +444,7 @@ winding("blue", [(-.47, 1.42, 1.16), (0, 1.42, 1.16), (.47, 1.42, 1.16)], [.085,
 for s in (-1, 1):
     rod("steel", (s * .48, 1.42, 1.16), (s * .56, 1.42, 1.16), .125, .012)
 
+PART = "stock"
 # 5 Stock: wedge with two rails that leave the groove for the bolt.
 slope = Vector((0, -2.2, 1.15)).normalized()
 over = Vector((0, slope.z, -slope.y))
@@ -430,13 +457,16 @@ for s in (-1, 1):
     plate("wood", x, [(q.y, q.z) for q in (a, b, b + over * .085, a + over * .085)], slope, .012, .008)
 # 6 Lock: block, forks, ring, levers, post.
 box("iron", (-.165, .165), (.36, .60), (1.08, 1.36), (0, 1, 0), .02, .01)
+PART = "body"  # the post stays on the floor
 rod("wood", (0, .50, .84), (0, .50, 1.10), .075)
+PART = "stock"
 for s in (-1, 1):
     tube("iron", spline([(s * .13, .50, 1.30), (s * .20, .50, 1.32), (s * .245, .50, 1.39), (s * .25, .50, 1.47)], 8), .034, 20)
     stud("iron", (s * .25, .50, 1.47), (0, 0, 1), .046, .9)
     tube("iron", spline([(s * .07, .42, 1.34), (s * .075, .36, 1.44), (s * .06, .28, 1.47)], 8), .022, 16)
 tube("iron", [(.06 * math.cos(a), .64, 1.13 + .06 * math.sin(a)) for a in [2 * math.pi * k / 40 for k in range(41)]], .014, 12)
 
+PART = "bolt"
 # 1 Bolt: shaft, socket, head with a middle ridge and two barbs.
 lift = over * .045
 shaft_end = rear + slope * 3.05 + lift
@@ -463,6 +493,30 @@ def head(outline, ridge):
 right = [(.052, .13), (.175, -.17), (.098, .24), (.004, .76)]
 head(right + [(-x, d) for x, d in reversed(right)], [(.12, .060), (.15, .064), (.26, .060), (.76, .004)])
 
+# What holds the machine together and the approved front hides (T305, ours: WBC2 does
+# not show the underside). Made last, so the random grain of the rest stays the same.
+PART = "body"
+for y in (-1.10, -.02):  # beams that carry the cheeks
+    box("deep", (-.63, .63), (y - .11, y + .11), (.62, .81))
+for y in (-1.12, 1.13):  # axle beams
+    box("deep", (-.70, .70), (y - .10, y + .10), (.42, .63))
+for side in (-1, 1):  # inner face of the wheels
+    for y in (-1.12, 1.13):
+        PART = "wheel" if side == 1 and y < 0 else "wheels"
+        upright_grain(rod("deep", (side * .81, y, .5), (side * .792, y, .5), .45, .004))
+        rod("iron", (side * .80, y, .5), (side * .775, y, .5), .13, .01)
+PART = "body"  # fills the slits between the planks and the straps, seen from the side
+for x in (-.70, -.235, .235, .70):
+    box("deep", (x - .07, x + .07), (-1.669, -1.50), (.40, 1.10), bevel=.004, uneven=0)
+PART = "stock"  # and the one between its two halves
+plate("deep", (-.012, .012), [(.44, 1.13), (.44, 1.19), (-1.715, 2.31), (-1.725, 2.115), (-1.14, 1.50), (-.35, 1.32)], slope, 0, 0)
+# 9 Pivot: the axle between the cheeks and its iron shoe under the stock
+rod("iron", (-.345, -.55, 1.36), (.345, -.55, 1.36), .055, .01)
+box("iron", (-.15, .15), (-.66, -.44), (1.29, 1.45), (1, 0, 0), .015, .006)
+tube("iron", spline([(0, .57, 1.20), (0, .625, 1.21), (0, .655, 1.19), (0, .64, 1.165)], 8), .016, 12)  # staple of the ring
+PART = "bow"  # the string goes round the hook of the lock in one piece
+tube("string", spline([(-.03, .36, 1.40), (-.015, .372, 1.394), (.015, .372, 1.394), (.03, .36, 1.40)], 8), .019, 12)
+
 # ---------------------------------------------------------------- picture
 world = bpy.data.worlds.new("w")
 scene.world = world
@@ -483,29 +537,59 @@ for a, b in ((co.outputs["Generated"], mp.inputs[0]), (mp.outputs[0], sky.inputs
     t.links.new(a, b)
 bg.inputs[1].default_value = .7
 
-pitch, turn, middle, ortho = {"front": (0, 0, (0, 0, 1.46), 3.5), "corner": (38, 35, (0, -.35, 1.2), 5.3), "rear": (38, 215, (0, -.6, 1.4), 5.3)}[VIEW]
-p, r = math.radians(pitch), math.radians(turn)
+PARTS = ("body", "stock", "bow", "winch", "wheel", "bolt")
+WHOLE = {"front": ((0, 0, 1.46), 3.5), "corner": ((0, -.35, 1.2), 5.3), "rear": ((0, -.6, 1.4), 5.3)}
+TURNS = {"front": (0, 0), "left": (0, 90), "back": (0, 180), "right": (0, 270), "corner": (38, 35), "rear": (38, 215)}
+# The bolt is seen upright, its flat blade to the front; every other part as it sits.
+UPRIGHT = Matrix((-Vector((1, 0, 0)), -over, slope)).transposed()
 
-
-def around(angle, high, dist):
-    return Vector(middle) + dist * Vector((math.sin(r + angle) * math.cos(high), -math.cos(r + angle) * math.cos(high), math.sin(high)))
-
-
-for angle, high, power, size in ((-.75, .85, 760, 4), (.8, .5, 300, 5), (0, .05, 120, 6)):
+lights = []
+for angle, high, size in ((-.75, .85, 4), (.8, .5, 5), (0, .05, 6)):
     light = bpy.data.lights.new("soft", "AREA")
-    light.energy, light.size = power, size
+    light.size = size
     o = bpy.data.objects.new("soft", light)
-    o.location = around(angle, high, 7)
-    o.rotation_euler = (Vector(middle) - o.location).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(o)
-
+    lights.append((o, angle, high))
 cam = bpy.data.cameras.new("cam")
-cam.type, cam.ortho_scale = "ORTHO", ortho
-o = bpy.data.objects.new("cam", cam)
-o.location = around(0, p, 20)
-o.rotation_euler = (Vector(middle) - o.location).to_track_quat("-Z", "Y").to_euler()
-scene.collection.objects.link(o)
-scene.camera = o
+cam.type = "ORTHO"
+eye = bpy.data.objects.new("cam", cam)
+scene.collection.objects.link(eye)
+scene.camera = eye
+
+
+def aim(part, view):
+    """Show one part and put camera and lights round it; one size for all its sides."""
+    frame = UPRIGHT if part == "bolt" else Matrix.Identity(3)
+    shown = [o for o in scene.objects if o.type == "MESH" and (part == "all" or o["part"] == part)]
+    for o in scene.objects:
+        if o.type == "MESH":
+            o.hide_render = o not in shown
+    if part == "all" and view in WHOLE:
+        middle, ortho = WHOLE[view]
+        middle = Vector(middle)
+    else:
+        deps = bpy.context.evaluated_depsgraph_get()
+        corners = [frame.inverted() @ (o.matrix_world @ Vector(c)) for o in shown for c in o.evaluated_get(deps).bound_box]
+        lo, hi = (Vector([f(c[i] for c in corners) for i in range(3)]) for f in (min, max))
+        middle, ortho = frame @ ((lo + hi) / 2), max(hi - lo) / .88
+        if view in ("corner", "rear"):
+            ortho = (hi - lo).length / .92
+    pitch, turn = (math.radians(a) for a in TURNS[view])
+
+    def place(o, angle, high, dist):
+        a = turn + angle
+        spot = Vector((math.sin(a) * math.cos(high), -math.cos(a) * math.cos(high), math.sin(high)))
+        look = (-spot).to_track_quat("-Z", "Y").to_matrix()
+        o.matrix_world = Matrix.LocRotScale(middle + frame @ spot * dist, frame @ look, None)
+
+    flat = part != "all"  # even light on the parts: Tripo reads shadows as shape
+    ramp.color_ramp.elements[0].color = (.62, .61, .60, 1) if flat else (.16, .155, .15, 1)
+    for (o, angle, high), power in zip(lights, (430, 260, 200) if flat else (760, 300, 120)):
+        o.data.energy = power
+        place(o, angle, high, 7)
+    place(eye, 0, pitch, 20)
+    cam.ortho_scale = ortho
+
 
 scene.render.engine = "CYCLES"
 prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -526,5 +610,8 @@ scene.cycles.use_denoising = True
 scene.render.film_transparent = True
 scene.render.resolution_x = scene.render.resolution_y = PIXELS
 scene.view_settings.view_transform = "Standard"
-scene.render.filepath = f"{OUT}/{VIEW}.png"
-bpy.ops.render.render(write_still=True)
+for picture in VIEW.split(","):
+    part, _, view = picture.rpartition(":")
+    aim(part or "all", view)
+    scene.render.filepath = f"{OUT}/{part + '-' if part else ''}{view}.png"
+    bpy.ops.render.render(write_still=True)
