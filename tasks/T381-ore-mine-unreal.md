@@ -53,7 +53,8 @@ match in place of the plain shapes, takes the colour of its owner, and when raze
 - `L_Match` and `L_Westeros` have no metal mine of level 1, so the pictures show one put there with `warlords.Mine`.
 - In a match three Dwarves sent through it walk round it and arrive.
 
-- All 164 `Warlords` tests pass, with main merged in (T377).
+- All 164 `Warlords` tests pass, with main merged in; `Buildings` again after T380. The Citadel looks as before.
+- Imported and tested (`Warlords.Game`) in the primary checkout too.
 
 Not done: `Economy.Model` was written with the code, so it was not seen failing before the change; it does fail when
 `BP_OreMine` is taken away. No independent critic ran. No dust when it falls. The tubes in the side bay are very dark in the shadow of the match.
