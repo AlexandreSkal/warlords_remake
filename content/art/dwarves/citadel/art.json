@@ -6,6 +6,7 @@
   "name": "Citadel",
   "kind": "building",
   "unitId": "bkd0",
+  "style": "granite-iron",
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -2664,6 +2665,142 @@
         }
       ],
       "title": "Níveis 1 a 5"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:59:22.731Z",
+          "author": "claude",
+          "note": "Level 2 as drawn in the sheet of the five levels (T281), in a slot of its own so that it can go on (T372)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3094719,
+              "sha256": "c9cfd70812d602a1a21ff55b3863c99a55ef0c35b04d04d7fd893eef765be9c2"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "Same picture the owner approved in concept/levels v003. Only the game camera: front and back are not drawn, and the building is about 12 % larger against the dwarves than in level 1."
+          },
+          "sources": [
+            "concept/levels@v003",
+            "concept/character@v005"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2"
+    },
+    "concept/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:59:22.781Z",
+          "author": "claude",
+          "note": "Level 3 as drawn in the sheet of the five levels (T281), in a slot of its own so that it can go on (T372)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3100720,
+              "sha256": "d689e0a5f8257c1643d6e8cb21eb5750eaba8ecbc96c35e9aaf3c99b61ba96ad"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "Same picture the owner approved in concept/levels v003. Only the game camera: front and back are not drawn, and the building is about 12 % larger against the dwarves than in level 1."
+          },
+          "sources": [
+            "concept/levels@v003",
+            "concept/character@v005"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3"
+    },
+    "concept/level-4": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:59:22.830Z",
+          "author": "claude",
+          "note": "Level 4 as drawn in the sheet of the five levels (T281), in a slot of its own so that it can go on (T372)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3101912,
+              "sha256": "2af6b24bbff7be621dca36336c57847903b4d5fdee6bf896f5125c1dc94af392"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "Same picture the owner approved in concept/levels v003. Only the game camera: front and back are not drawn, and the building is about 12 % larger against the dwarves than in level 1."
+          },
+          "sources": [
+            "concept/levels@v003",
+            "concept/character@v005"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 4"
+    },
+    "concept/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:59:22.879Z",
+          "author": "claude",
+          "note": "Level 5 as drawn in the sheet of the five levels (T281), in a slot of its own so that it can go on (T372)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3209666,
+              "sha256": "895e54d2d3546c8a4a90519f49d94577abecd143f5eb507217eaffb89cf7d8c8"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "Same picture the owner approved in concept/levels v003. Only the game camera: front and back are not drawn, and the building is about 12 % larger against the dwarves than in level 1."
+          },
+          "sources": [
+            "concept/levels@v003",
+            "concept/character@v005"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 5"
     }
   },
   "steps": {

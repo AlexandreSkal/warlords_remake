@@ -59,6 +59,15 @@ async function makeVoice({ race, unit }) {
 }
 export const voiceButton = (art, done) => pressOnce('Make the voice', () => makeVoice(art), done, { class: 'quiet' });
 
+// The owner saw it in the game: the last steps are done, and no chat starts (T371).
+async function finishArt({ race, unit }, version, level) {
+  if (!await isPaired()) return null;
+  const flow = await api('/api/flow/' + race + '/' + unit + '/finish', { version, level });
+  announce('Approved in the game. All art steps are done' + (level > 1 ? ' for level ' + level : '') + '.');
+  return flow;
+}
+export const finishButton = (art, action, done, level = 1) => pressOnce(action.label, () => finishArt(art, action.version, level), done);
+
 // A button that starts a run, once, and says what went wrong next to it.
 export const runButton = (label, input, done, attrs) => pressOnce(label, () => startRun(input), done, attrs);
 
@@ -79,12 +88,12 @@ function pressOnce(label, task, done, attrs = {}) {
 }
 
 // "Not good": a note, then a new round of the same stage.
-export function redoForm(art, redo, done) {
+export function redoForm(art, redo, done, level = 1) {
   const id = 'redo-' + art.race + '-' + art.unit;
   const note = el('textarea', { id, rows: '3', maxlength: '4000', placeholder: 'What was wrong, what you want instead' });
   return el('details', { class: 'run-redo' }, el('summary', {}, 'Not good? ' + redo.label),
     el('label', { for: id }, 'What should change?'), note,
-    runButton(redo.label, () => ({ race: art.race, unit: art.unit, stage: redo.stage, redo: true, note: note.value }), done, { class: 'quiet' }));
+    runButton(redo.label, () => ({ race: art.race, unit: art.unit, stage: redo.stage, ...(level > 1 ? { level } : {}), redo: true, note: note.value }), done, { class: 'quiet' }));
 }
 
 // The last thing Claude said, and a place to answer.

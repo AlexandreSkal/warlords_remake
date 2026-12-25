@@ -9,17 +9,24 @@ import { levelPictures } from '../components/building-levels.js';
 import { stageTrack } from '../components/flow-panel.js';
 import { isOpen, loadRuns, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
 
-const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', end: 'Ready for Unreal' };
+const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', finish: 'Approve it in the game', end: 'Finished' };
+
+// The next thing to do on the building: of level 1, then of the first level that can go on (T372).
+const nextFlow = unit => (unit.action.type !== 'end' ? unit : unit.levels?.find(({ action }) => action.type !== 'end' && !action.wait) ?? unit);
+const levelState = ({ action, level }) => (action.type === 'end' ? 'finished' : action.wait ? 'waits for level ' + (level - 1) : (decisions[action.type] ?? action.label).toLowerCase());
 
 function unitCard(unit, run, paired, done) {
+  const title = unit.name + (unit.styleName ? ' · ' + unit.styleName : '');
   const open = run && isOpen(run);
-  return el('article', { class: 'flow-card', 'aria-label': unit.name },
+  return el('article', { class: 'flow-card', 'aria-label': title },
     unit.cover ? el('img', { class: 'flow-cover', src: unit.cover, ...lightPicture(unit.cover, unit.coverHash, '6rem'), alt: '', loading: 'lazy' })
       : el('span', { class: 'flow-cover', 'aria-hidden': 'true' }),
-    el('div', {}, el('h3', {}, link(unit.name, artUrl(unit.race, unit.unit))),
+    el('div', {}, el('h3', {}, link(title, artUrl(unit.race, unit.unit))),
       el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ') + (unit.kind === 'building' ? ' · building' : '')), ' ',
-      open ? stateBadge(run) : el('p', {}, el('strong', {}, decisions[unit.action.type] ?? unit.action.label))),
+      open ? stateBadge(run) : el('p', {}, el('strong', {}, (nextFlow(unit).level > 1 ? 'Level ' + nextFlow(unit).level + ': ' : '') + (decisions[nextFlow(unit).action.type] ?? nextFlow(unit).action.label)))),
     stageTrack(unit.stages, unit.voice),
+    unit.levels ? el('ul', { class: 'flow-wide flow-card-levels', 'aria-label': 'Levels' }, unit.levels.slice(1).map(entry =>
+      el('li', {}, link('Level ' + entry.level, artUrl(unit.race, unit.unit, entry.level)), ' ', el('span', { class: 'muted' }, levelState(entry))))) : null,
     unit.voice?.state === 'todo' ? el('div', { class: 'flow-wide' }, voiceButton(unit, done))
       : unit.voice?.state === 'review' ? el('p', { class: 'flow-wide' }, link('Listen to the voice', artUrl(unit.race, unit.unit) + '#voice')) : null,
     open ? el('div', { class: 'flow-wide' }, run.message ? el('p', { class: 'muted' }, run.message) : null, runDetails(run, paired)) : null);
@@ -63,7 +70,7 @@ function startForm(catalog, units, done) {
 
 export default async function render() {
   heading('Flow');
-  main.append(el('p', { class: 'muted' }, 'From the concept to the animation. Each button starts Claude on the PC; it stops when there is something for you to decide.'));
+  main.append(el('p', { class: 'muted' }, 'From the concept to the Unreal game. Each button starts Claude on the PC; it stops when there is something for you to decide.'));
   const board = el('div');
   const starter = el('div');
   main.append(el('p', {}, link('Start a unit or building', '#start')), board, starter);
@@ -78,9 +85,9 @@ export default async function render() {
     const place = unit => {
       const run = last(unit);
       if (run && isOpen(run)) return run.state === 'needs-you' ? 'Needs you' : 'Claude is working';
-      return { pick: 'Needs you', approve: 'Needs you', end: 'Ready for Unreal' }[unit.action.type] ?? 'Next step';
+      return { pick: 'Needs you', approve: 'Needs you', finish: 'Needs you', end: 'Finished' }[nextFlow(unit).action.type] ?? 'Next step';
     };
-    board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Ready for Unreal'].flatMap(name => {
+    board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Finished'].flatMap(name => {
       const group = units.filter(unit => place(unit) === name);
       return group.length ? [el('section', { 'aria-label': name }, el('h2', {}, name + ' (' + group.length + ')'),
         el('div', { class: 'flow-cards' }, group.map(unit => unitCard(unit, last(unit), paired, () => draw(true)))))] : [];

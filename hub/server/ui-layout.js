@@ -1,7 +1,7 @@
 // Game > UI > Layout (T117 proposal, T120 Classic UI). The layout is hand-written in content/ui/layout.json:
 // one box per region and resolution, plus what each region holds, its keys, the WBC2 and
 // AoE2 regions it draws on, and the owner's open questions.
-import { readFile, stat } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -105,15 +105,6 @@ export function validateLayout(layout) {
       }
     });
   }
-  if (layout.screenshots !== undefined) {
-    if (!Array.isArray(layout.screenshots)) fail('screenshots', 'Expected a list of screenshots');
-    else layout.screenshots.forEach((shot, index) => {
-      if (!isObject(shot) || !/^\/ui-assets\/[a-z0-9-]+\.png$/.test(shot.src ?? '') || !text(shot.alt)
-        || !Number.isInteger(shot.width) || !Number.isInteger(shot.height)) {
-        fail(`screenshots.${index}`, 'Expected { src: /ui-assets/<name>.png, alt, width, height }');
-      }
-    });
-  }
   if (!Array.isArray(layout.questions)) fail('questions', 'Expected a list of questions');
   else layout.questions.forEach((item, index) => {
     if (!isObject(item) || !text(item.question) || !text(item.recommendation)) {
@@ -159,18 +150,4 @@ export async function loadLayoutPage(contentRoot, wbc2Notes, aoe2Notes) {
     },
     errors: validateLayout(layout),
   };
-}
-
-// Serves /ui-assets/<name>.png from content/ui/screenshots only.
-export async function serveLayoutAsset(response, pathname, contentRoot, { serve, json }) {
-  const name = pathname.slice('/ui-assets/'.length);
-  if (!/^[a-z0-9-]+\.png$/.test(name)) return json(response, 404, { error: 'Not found' });
-  const file = join(contentRoot, 'ui', 'screenshots', name);
-  try {
-    if (!(await stat(file)).isFile()) return json(response, 404, { error: 'Not found' });
-  } catch (error) {
-    if (['ENOENT', 'ENOTDIR'].includes(error.code)) return json(response, 404, { error: 'Not found' });
-    throw error;
-  }
-  return serve(response, file, 'image/png');
 }

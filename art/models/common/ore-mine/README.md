@@ -36,3 +36,29 @@ python3 verify.py <out>
   approved pictures.
 - For the animation: `Piece.key` is the same piece in all stages; its points in two stages give the movement between them.
 - Faces that lie below the ground in the ruin are left out; seen without a ground, a few fallen tubes look cut.
+
+## The mine coming back (T365)
+
+One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty
+ground, 0.30 the ruin, 0.56 the half restored mine, 1 the finished one: the approved pieces, checked corner by corner.
+In the rules a razed mine is a ruin already, so there the return starts at 0.30; before it the ruin comes out of the ground.
+
+| File | What it does |
+|---|---|
+| `make_mine.py -- <work> pieces` | `pieces.npz`: every light piece, with all its sides, and its place in each stage |
+| `coming_back.py` | The hours (`WAY`, `when`), ways and turns of every part; numpy only, on the engine of `../gold-mine/coming_back.py` |
+| `make_coming_back.py`, `run_coming_back.sh <shade, glb, still, film or back> ...` | Shade, model, stills and films |
+| `verify_coming_back.py <work> <out of make_mine.py>` | Checks, a quarter of a minute |
+
+- `shade` first, then the rest; again after any change in `coming_back.py`, because the list of parts may change.
+- Bricks return course by course, round the corners. Those the ruin does not have come out of the ground beside the mine
+  (`GROUND`), with bits of earth; those the next stage does not have sink and come again.
+- What changes its shape is a `Skin`: the rubble inside the walls, the dark core behind the joints, and the vat, which
+  closes again. In the GLB they are shape keys, one mesh each.
+- The spilt metal draws back into the tub, a crust forms, and the glow opens it from the middle. The roller turns with
+  the length of the rope (`spin`).
+- Sides that no stage shows have no place of their own on the picture: they borrow that of the most alike side.
+- Ore, rocks and the lumps on the hoist are turned as in the finished mine in every stage. `character.py` lays fallen
+  pieces up to 8 mm elsewhere in each run, so the return may differ that much from the approved stages.
+- The mine returns grey, without owner; the last second of the film shows it converted to blue.
+- `ore-mine-coming-back.glb`: one bone for each part, one clip of 1 s: time is progress.

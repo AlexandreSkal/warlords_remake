@@ -14,5 +14,5 @@
       "description": "Show the bar at full hit points."
     }
   ],
-  "notes": "Owner decision, 2026-12-18. The game shows every bar today (game/main.gd)."
+  "notes": "Owner decision, 2026-12-18."
 }

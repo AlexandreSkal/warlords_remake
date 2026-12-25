@@ -2,17 +2,21 @@
 // needs are in content/art/unit-standard.json; who marked a step done is in the
 // `steps` of the unit's art.json. A step counts only when the ones before it
 // count, and the steps after the concept are about one approved concept.
+import { conceptOf, levelSteps, levelsOf } from '../public/building-levels.js';
 import { loadStandards } from './unit-standard.js';
 
-const conceptKey = 'concept/character';
 const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
 
-function approvedConcept(art) {
-  const slot = art.slots[conceptKey];
+export function approvedConcept(art, level = 1) {
+  const slot = art.slots[conceptOf(level)];
   return slot?.versions.find(version => version.id === slot.approved) ?? null;
 }
 
-function missingSlot(art, { slot: key, count, approved }, concept) {
+// Made after `concept` of that level. An older version still counts when it is linked to it.
+export const isFresh = (version, concept, level = 1) => !concept || version.created > concept.created
+  || Boolean(version.sources?.includes(conceptOf(level) + '@' + concept.id));
+
+function missingSlot(art, { slot: key, count, approved }, concept, level) {
   if (count) {
     const prefix = key.replace('*', '');
     const slots = Object.entries(art.slots).filter(([name, slot]) => name.startsWith(prefix) && usable(slot).length).map(([, slot]) => slot);
@@ -26,10 +30,7 @@ function missingSlot(art, { slot: key, count, approved }, concept) {
   if (!versions.length) return key + ': not made yet';
   if (approved) versions = versions.filter(version => version.id === slot.approved);
   if (!versions.length) return key + ': not approved';
-  // An older version still counts when it is linked to this concept.
-  const fresh = version => !concept || version.created > concept.created
-    || version.sources?.includes(conceptKey + '@' + concept.id);
-  return versions.some(fresh) ? null : key + ': older than the approved concept';
+  return versions.some(version => isFresh(version, concept, level)) ? null : key + ': older than the approved concept';
 }
 
 function missingInUnreal(art, step, need, concept, { audited, units }) {
@@ -68,11 +69,39 @@ export function stepProgress(standard, art) {
   };
 }
 
+// The steps of a level above the first (T372). Nobody marks them: a step is done
+// when what it needs is there. The concept of a level is made from `base`, a
+// concept of level 1; what follows is about the approved concept of the level.
+export function levelProgress(levels, art, level, base) {
+  const concept = approvedConcept(art, level);
+  let reached = true;
+  const steps = levelSteps(levels, level).map(({ needs, ...step }) => {
+    const missing = needs.map(need => (step.id === 'concept'
+      ? missingSlot(art, need, base, 1) : missingSlot(art, need, concept, level))).filter(Boolean);
+    const state = !reached ? 'todo' : missing.length ? 'next' : 'done';
+    if (state !== 'done') reached = false;
+    return { ...step, state, missing };
+  });
+  return { done: steps.filter(step => step.state === 'done').length, total: steps.length,
+    next: steps.find(step => step.state !== 'done')?.id ?? null, concept: concept?.id ?? null, steps };
+}
+
+// Whether the owner's approvals alone complete a step (T371): everything it needs is
+// here and the newest version of each slot is approved. A slot that a later step
+// wants approved, like model/assembled, waits for that step.
+export function approvedStep(standard, art, id) {
+  const index = standard.steps.findIndex(step => step.id === id);
+  const waits = key => standard.steps.slice(index + 1).some(step => step.needs.some(need => need.approved && need.slot === key));
+  return standard.steps[index].needs.every(need => need.unreal || need.count || waits(need.slot) || art.slots[need.slot]?.status === 'approved');
+}
+
 // Buildings have their own steps (T173): no T-pose, gear or rig.
 export const standardFor = (standards, art) => standards[art.kind ?? 'unit'] ?? null;
 
 // Null when the content has no standard.
-export async function artSteps(content, art) {
+export async function artSteps(content, art, level = 1) {
   const standard = standardFor(await loadStandards(content), art);
-  return standard && stepProgress(standard, art);
+  if (!standard || level === 1) return standard && stepProgress(standard, art);
+  const levels = levelsOf(standard, art);
+  return levels && level <= levels.count ? levelProgress(levels, art, level, approvedConcept(art)) : null;
 }

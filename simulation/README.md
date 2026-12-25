@@ -25,8 +25,8 @@ A match takes its unit and mechanic values from a Catalog. balance.hpp builds
 it from parsed content files: balance_unit_ids() names the Balance file of
 each role (titan-human is the Sirian, human-hero the Hero) and
 balance_mechanic_ids() the mechanics it reads. The host reads the files and
-passes them to load_catalog, then to load_scene. The game stages them in
-game/bin/content and reads them at every reset.
+passes them to load_catalog, then to load_scene. Its last host was the
+Godot prototype (tag `godot-final`); nothing runs it now but its tests.
 
 Units give hits, damage, combat, speed, range, view, damage type, armor, cost
 and build time. Speed goes through the movement-speed table and view through
@@ -128,7 +128,7 @@ Run make -C simulation waypoints queue.
 
 Unit rows accept positive integers team, hp, damage, period (ticks) and
 range100 (hundredths, minimum 130 for contact clearance plus a movement step).
-Knight defaults are 1, 150, 30, 20 and 210. Team 1 is player-controlled in Godot.
+Knight defaults are 1, 150, 30, 20 and 210. Team 1 is player-controlled.
 Use attack(id, target) for active opposing units. Pursuit precedes strikes.
 Idle defenders retaliate against one in-range attacker, lowest ID first.
 Reissuing an attack preserves cooldown. Successful movement cancels pursuit.
@@ -197,8 +197,7 @@ unmarking stops after the unit under way.
 Splash around Catapult and Titan targets is 150 hundredths, a guess. Terror,
 spells and different walking speeds are not modelled. Run make -C simulation base.
 
-Run make -C simulation economy for the isolated rules and game/verify.sh
-for the desktop integration test.
+Run make -C simulation economy for the isolated rules.
 
 idle_peasants(team) lists Peasants without a path, deposit, site or target.
 

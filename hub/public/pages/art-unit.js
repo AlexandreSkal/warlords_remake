@@ -1,16 +1,19 @@
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { api } from '../api.js';
+import { levelTabs } from '../components/level-tabs.js';
 import { raceStyleLink } from '../components/race-style.js';
 import { standardWarning } from '../components/unit-standard.js';
 import {
-  approve, catalogUnit, confirmTrash, deleteArt, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  approve, artUrl, catalogUnit, confirmTrash, deleteArt, firstRun, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
+import { stylePicker, stylesOf } from '../components/style-picker.js';
 import { flowPanel } from '../components/flow-panel.js';
-import { loadRuns, startRun } from '../components/runs.js';
+import { loadFlow, loadRuns, runButton, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
 import { artName, comparisonUrl, grownLevels, kindOf, slotName, versionName } from '../art-compare.js';
+import { assembledOf, conceptOf, levelOf } from '../building-levels.js';
 import { levelPictures } from '../components/building-levels.js';
 import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
 import { detailsButton, openRequests, versionSummary } from '../components/art-details.js';
@@ -18,10 +21,13 @@ import { detailsButton, openRequests, versionSummary } from '../components/art-d
 const shown = new Map(); // card key -> id of the version picked in its dropdown
 const open = new Set(); // the large sections start closed (T155)
 let art;
+let levels = []; // the flow of each level, for a building that has them (T372)
+let level = 1; // the one on the page
 let paired = false; // may this device start Claude (T176)
 let steps = null; // progress in the art steps
 let wbc2 = null; // { url, large, code, name, record, levels } of the matching WBC2 unit or building
 const page = el('div');
+const tabs = el('div');
 
 function confirmDelete(message, task, errorBox) {
   if (confirmTrash(message)) void act(task, errorBox);
@@ -31,10 +37,13 @@ function status(message) {
   return el('p', { class: 'field-error', role: 'alert' }, message);
 }
 
+const readLevels = async () => { levels = (await loadFlow(art))?.levels ?? []; };
+
 async function act(task, errorBox) {
   try {
     art = await task();
     steps = await loadSteps(art);
+    await readLevels();
     draw();
     main.querySelector('.flow-panel')?.refresh();
   } catch (error) {
@@ -54,10 +63,17 @@ const variantPattern = /^(.+)-(t\d+|tripo)$/;
 const failed = version => version.verdict?.result === 'hard_fail';
 
 // Every proposal for the whole unit is the concept: one card (T150).
-const conceptKey = 'concept/character';
-const modelKey = 'model/assembled';
+let conceptKey;
+let modelKey;
+function setLevel(number) {
+  level = number;
+  conceptKey = conceptOf(level);
+  modelKey = assembledOf(level);
+}
+// Without levels every slot is on the page, whatever its name.
+const onLevel = key => !levels.length || levelOf(key) === level;
 const optionPattern = /^concept\/(option-[a-z0-9]+)$/;
-const wholeUnit = key => key === conceptKey || optionPattern.test(key);
+const wholeUnit = key => key === conceptKey || (level === 1 && optionPattern.test(key));
 
 // The slots a card holds besides its own: { key, prefix, group, title }.
 function memberSlots(key) {
@@ -69,7 +85,7 @@ function memberSlots(key) {
       const group = suffix === 'tripo' ? 'Tripo take' : 'Tier ' + suffix.slice(1);
       return { key: other, prefix: suffix + '-', group, title: group + ' · ' };
     });
-  if (key === conceptKey) {
+  if (key === conceptKey && level === 1) {
     return [...variants, ...slots.filter(other => optionPattern.test(other)).map(other => {
       const name = other.split('/')[1];
       const title = art.slots[other].title ? slotName(other, art.slots[other]) : 'Option ' + name.slice(7).toUpperCase();
@@ -237,12 +253,14 @@ function addSlotForm(stage, label) {
     el('h3', {}, 'Add a ' + label.toLowerCase() + ' slot'),
     el('div', { class: 'edit-field' }, el('label', { for: prefix + '-slot' }, 'Slot name'),
       el('input', { id: prefix + '-slot', required: '', pattern: '[a-z0-9]+(-[a-z0-9]+)*', autocomplete: 'off',
-        placeholder: stage === 'animation' ? 'walk' : stage === 'concept' ? 'helmet' : 'body' })),
+        placeholder: level > 1 ? 'level-' + level + (stage === 'animation' ? '-upgrade' : '') : stage === 'animation' ? 'walk' : stage === 'concept' ? 'helmet' : 'body' })),
     fileField(prefix + '-file'), noteField(prefix + '-note'), el('button', { type: 'submit' }, 'Upload'), errorBox);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const [file] = form.querySelector('input[type=file]').files;
-    const slot = form.querySelector('#' + prefix + '-slot').value;
+    const typed = form.querySelector('#' + prefix + '-slot').value;
+    // What is added here belongs to the level on the page.
+    const slot = onLevel(stage + '/' + typed) ? typed : 'level-' + level + '-' + typed;
     if (!file) return;
     void act(() => upload(art, stage + '/' + slot, file, { note: form.querySelector('#' + prefix + '-note').value }), errorBox);
   });
@@ -277,7 +295,7 @@ function compare(card, current, withOriginal = false) {
   const originals = !wbc2 ? [] : wbc2.levels.length ? wbc2.levels.map(level => ({ id: 'WBC2-' + level.level, title: 'WBC2 Level ' + level.level,
     label: 'WBC2 original · Level ' + level.level, name: artName(wbc2.record) + ' ' + level.level, code: level.code, url: '/reference-assets/' + level.icon, original: true }))
     : [{ id: 'WBC2', title: 'WBC2', label: 'WBC2 original', name: wbc2.name, code: wbc2.code, url: wbc2.large, original: true }];
-  const [original] = originals;
+  const original = originals[level - 1] ?? originals[0];
   const choices = [...originals, ...card.entries];
   // Against the approved version of the same tier, else the one before it, else anything there is.
   const others = card.entries.filter(entry => entry !== current);
@@ -369,16 +387,16 @@ function summaryColumn(key, name) {
 
 // The unit at a glance: what it was, what we imagine and what we have in 3D.
 function fullUnit() {
-  const target = [modelKey, conceptKey, 'views/body'].find(key => cardFor(key).entries.length);
+  const target = [modelKey, conceptKey, level > 1 ? 'views/level-' + level : 'views/body'].find(key => cardFor(key).entries.length);
   return el('section', { class: 'panel art-full', 'aria-label': 'Full unit' },
-    el('h2', {}, isBuilding() ? 'Full building' : 'Full unit'),
-    steps ? el('div', { class: 'actions' },
+    el('h2', {}, (isBuilding() ? 'Full building' : 'Full unit') + (level > 1 ? ' · Level ' + level : '')),
+    steps && level === 1 ? el('div', { class: 'actions' },
       el('span', {}, el('strong', {}, steps.done + ' of ' + steps.total + ' art steps'),
         steps.next ? ' · Next: ' + steps.steps.find(step => step.id === steps.next).name : ' · All done'),
       button('See the steps', () => showChecklist(true), { class: 'quiet' })) : null,
     el('div', { class: 'art-slots art-summary-row' },
       wbc2 ? el('figure', { class: 'art-slot art-full-item' }, el('h3', {}, 'WBC2 original'),
-        levelPictures(wbc2.record) ?? [el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
+        levelPictures(wbc2.record, undefined, level > 1 ? [level - 1, level] : null) ?? [el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
           el('figcaption', {}, wbc2.name + ' (' + wbc2.code + ')')]) : null,
       summaryColumn(conceptKey, 'Concept'), summaryColumn(modelKey, '3D')),
     wbc2 && target ? el('div', { class: 'actions' }, button('Compare with WBC2', () => {
@@ -387,13 +405,13 @@ function fullUnit() {
     })) : null);
 }
 
-const rank = key => (key === conceptKey || key === modelKey ? 0 : key.endsWith('/body') ? 1 : 2);
+const rank = key => (key === conceptKey || key === modelKey ? 0 : key.endsWith('/body') || key.endsWith('/level-' + level) ? 1 : 2);
 const byItem = (a, b) => rank(a) - rank(b) || a.localeCompare(b);
 
 // The items of a stage: the whole unit first, then the body. Views and Model
 // also list the concept items that have nothing there yet, so a missing one is visible.
 function stageItems(stage) {
-  const slots = Object.keys(art.slots);
+  const slots = Object.keys(art.slots).filter(onLevel);
   const items = slots.filter(key => key.startsWith(stage + '/') && key !== 'concept/body').map(key => (wholeUnit(key) ? conceptKey : key));
   if (stage === 'views' || stage === 'model') {
     items.push(...slots.filter(key => key.startsWith('concept/') && !wholeUnit(key)).map(key => stage + '/' + key.split('/')[1]));
@@ -420,7 +438,7 @@ function stageSection([stage, label]) {
         el('summary', {}, 'Add a slot'), addSlotForm(stage, label))] : null));
 }
 
-const stepSection = () => stepChecklist(steps, { expanded: open.has('steps'), toggle: () => toggleFromTitle('steps'), setStep });
+const stepSection = () => level > 1 ? '' : stepChecklist(steps, { expanded: open.has('steps'), toggle: () => toggleFromTitle('steps'), setStep });
 
 // The section is redrawn, so the focus goes back to its title.
 function toggleFromTitle(stage) {
@@ -457,11 +475,12 @@ async function setStep(step, done, errorBox) {
 
 function draw() {
   const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
-  const all = expand => () => [...shownStages().map(([stage]) => stage), 'steps'].forEach(stage => toggleSection(stage, expand));
+  const all = expand => () => [...shownStages().map(([stage]) => stage), ...(level > 1 ? [] : ['steps'])].forEach(stage => toggleSection(stage, expand));
   page.replaceChildren(fullUnit(),
     el('div', { class: 'actions art-stage-tools' }, button('Open all', all(true), { class: 'quiet' }), button('Close all', all(false), { class: 'quiet' })),
     ...shownStages().map(stageSection),
     steps ? stepSection() : '');
+  tabs.replaceChildren(...(levels.length ? [levelTabs(levels, level, openLevel)] : []));
   if (focused) page.querySelector('article[aria-label="' + focused + '"] button')?.focus();
 }
 
@@ -471,12 +490,41 @@ function listen() {
   page.querySelector('[data-stage="voice"]').scrollIntoView({ block: 'start' });
 }
 
+const panel = () => flowPanel(art, reloadPage, listen, level);
+
+// The switch keeps its focus; the address keeps the level for a reload or a link.
+function openLevel(number) {
+  setLevel(number);
+  history.replaceState(history.state, '', location.pathname + (number > 1 ? '?level=' + number : ''));
+  main.querySelector('.flow-panel').replaceWith(panel());
+  draw();
+  tabs.querySelector('[aria-current]').focus();
+}
+
 // A run ended: its versions are in the manifest now.
 async function reloadPage() {
   art = await loadArt(art.race, art.unit);
   steps = await loadSteps(art).catch(() => null);
-  main.querySelector('.flow-panel').replaceWith(flowPanel(art, reloadPage, listen));
+  await readLevels();
+  main.querySelector('.flow-panel').replaceWith(panel());
   draw();
+}
+
+// The dropdown of a building goes to its art in the other style (T369).
+const pickerFor = (styles, value) => (styles.length ? stylePicker(styles, value, style => {
+  const target = styles.find(entry => entry.id === style);
+  location.assign(target.art ? artUrl(art.race, target.art) : artUrl(art.race, art.unit) + '?style=' + style);
+}) : '');
+
+// This building in a style that nobody made yet: what the style is and the button to start.
+function notMadeYet(styles, style) {
+  heading(art.name + ' · Art');
+  main.append(pickerFor(styles, style.id), el('section', { class: 'panel', 'aria-label': 'New style' }, el('h2', {}, 'Not made in this style yet'),
+    el('p', {}, art.name + ' has no art in ' + style.name + '. It gets its own concepts, models and steps; the art in the other styles stays as it is.'),
+    wbc2 ? levelPictures(wbc2.record) ?? el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }) : null,
+    runButton('Create three concepts', () => firstRun(art.race, 'buildings', { name: art.name, id: art.unitId }, style.id),
+      run => location.assign(artUrl(run.race, run.unit)))),
+  el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ', raceStyleLink(art.race)));
 }
 
 export default async function render({ race, unit }) {
@@ -486,16 +534,24 @@ export default async function render({ race, unit }) {
     main.append(el('p', {}, link('Start art for this unit', '/production/art?race=' + race + '&unit=' + unit)));
     return;
   }
-  heading(art.name + ' · Art');
+  const { style: current, styles } = isBuilding() ? await stylesOf(race, unit).catch(() => ({ styles: [] })) : { styles: [] };
+  const asked = styles.find(style => style.id === new URLSearchParams(location.search).get('style'));
+  if (asked?.art && asked.art !== unit) return location.replace(artUrl(race, asked.art) + location.hash);
   const catalog = await api('/api/catalog').catch(() => null);
   const entry = catalogUnit(catalog, art);
   wbc2 = entry?.icon ? { url: '/reference-assets/' + entry.icon,
     large: '/reference-assets/' + (entry.portrait ?? entry.icon), code: entry.code ?? entry.id.toUpperCase(), name: entry.name,
     record: entry, levels: grownLevels(entry).filter(level => level.icon) } : null;
+  if (asked && !asked.art) return notMadeYet(styles, asked);
+  heading(art.name + ' · Art');
+  main.append(pickerFor(styles, current));
   steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
   paired = await loadRuns().then(runs => runs.paired, () => false);
-  main.append(flowPanel(art, reloadPage, listen));
+  await readLevels();
+  const wanted = Number(new URLSearchParams(location.search).get('level'));
+  setLevel(levels.some(entry => entry.level === wanted) ? wanted : 1);
+  main.append(tabs, panel());
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',

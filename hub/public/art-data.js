@@ -11,7 +11,7 @@ export const stages = [
   ['voice', 'Voice'],
 ];
 
-export const artUrl = (race, unit) => '/production/art/' + race + '/' + unit;
+export const artUrl = (race, unit, level = 1) => '/production/art/' + race + '/' + unit + (level > 1 ? '?level=' + level : '');
 
 // The genealogy canvas; `ref` ('concept/axe@v001') opens it on that version.
 export const treeUrl = (art, ref) => artUrl(art.race, art.unit) + '/tree' + (ref ? '?at=' + ref : '');
@@ -47,9 +47,10 @@ export function modelUrls(art, key, version, name) {
 }
 
 // Finds art by unit id, linked unitId or the same name in the race (T131).
-export async function loadArt(race, unit, name) {
-  const query = name ? '?' + new URLSearchParams({ name }) : '';
-  const response = await fetch('/api/art/' + race + '/' + unit + query);
+// With a `style`, only the art of that building in that style (T369).
+export async function loadArt(race, unit, name, style) {
+  const query = '?' + new URLSearchParams({ ...(name ? { name } : {}), ...(style ? { style } : {}) });
+  const response = await fetch('/api/art/' + race + '/' + unit + (query.length > 1 ? query : ''));
   if (response.status === 404) return null;
   const data = await response.json();
   if (!response.ok) throw new Error(data?.error || 'Could not load art.');
@@ -71,10 +72,10 @@ export async function createArt(input) {
 }
 
 // Makes the art folder of a catalog entry, unless it has one, and answers the
-// first run of its flow. `kind` is units or buildings.
-export async function firstRun(race, kind, entry) {
+// first run of its flow. `kind` is units or buildings; `style` is for buildings.
+export async function firstRun(race, kind, entry, style) {
   const name = artName(entry);
-  const found = await createArt({ race, unit: artSlug(name), name, unitId: entry.id, ...(kind === 'buildings' ? { kind: 'building' } : {}) })
+  const found = await createArt({ race, unit: artSlug(name), name, unitId: entry.id, ...(kind === 'buildings' ? { kind: 'building' } : {}), ...(style ? { style } : {}) })
     .catch(failure => { if (failure.existing) return failure.existing; throw failure; });
   return { race: found.race, unit: found.unit, stage: 'options' };
 }
@@ -118,7 +119,7 @@ export const inGameFile = version => version.files.filter(file => /^in-game\b/.t
   .sort((a, b) => b.kind.localeCompare(a.kind))[0] ?? null;
 
 // Slots that show the whole unit, so they need that picture.
-export const hasInGame = key => /^(concept\/(character|option-[a-z0-9]+)|model\/assembled(-t\d+)?)$/.test(key);
+export const hasInGame = key => /^(concept\/(character|option-[a-z0-9]+|level-\d+)|model\/(level-\d+-)?assembled(-t\d+)?)$/.test(key);
 
 // Each line of a voice, with the WBC2 one it comes from: ready.wav, ready-original.wav (T267).
 const originalOf = (version, file) => version.files.find(other => other.name === file.name.replace(/(\.[^.]+)$/, '-original$1'));

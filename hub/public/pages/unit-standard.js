@@ -70,7 +70,11 @@ export default async function render() {
       el('ol', {}, report.steps.map(step => el('li', {}, el('strong', {}, step.name + ' (' + step.tool + '): '), step.rule)))),
     report.building ? el('section', { class: 'panel', 'aria-label': 'Building steps' }, el('h2', {}, 'Building steps'),
       el('p', {}, report.building.summary),
-      el('ol', {}, report.building.steps.map(step => el('li', {}, el('strong', {}, step.name + ' (' + step.tool + '): '), step.rule)))) : null,
+      el('ol', {}, report.building.steps.map(step => el('li', {}, el('strong', {}, step.name + ' (' + step.tool + '): '), step.rule))),
+      report.building.levels ? [el('h3', {}, 'Buildings with levels'), el('p', {}, report.building.levels.summary.replace('{level}', 'The number in a slot')),
+        ...['upgrade', 'size'].map(kind => report.building.levels[kind]).flatMap(group => [
+          el('p', {}, el('strong', {}, group.name + '. '), group.rule),
+          el('ol', {}, group.steps.map(step => el('li', {}, el('strong', {}, step.name + ' (' + step.tool + '): '), step.rule.replaceAll('{level}', 'N'))))])] : null) : null,
     el('section', { class: 'panel', 'aria-label': 'Limits' }, el('h2', {}, 'Limits per unit'),
       el('ul', {}, [
         'Up to ' + limits.triangles.toLocaleString('en-US') + ' triangles up close',

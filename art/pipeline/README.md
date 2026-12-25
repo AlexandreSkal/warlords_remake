@@ -29,6 +29,8 @@ the files: `node hub/server/art-cli.js step <race> <unit> <id>`. Without an id
 it lists the steps and what the next one is missing. `undo` after the id takes
 back that step and the ones after it.
 
+- The Hub marks steps by itself when the owner approves (T371): going on in the Flow
+  marks the stages before, and a card marks a step once all it needs is approved.
 - The Hub refuses a step out of order or with something missing.
 - From step 3 on, only versions newer than the approved concept count. When a
   new concept is approved, steps 3 to 10 go back to redo. If an older version
@@ -102,12 +104,27 @@ Dwarf Citadel, the first building that went through all of them:
 | Options, Concept | `options`, `concept` | `art/concepts/dwarves/citadel/`: `scale/blockout.py`, `option-prompt.txt`, `concept-prompt.txt` |
 | Views | `views`, `construction` | the same folder: `scale/construction.py`, `views-prompt.txt`, `stage-1-prompt.txt`, `stage-1-views-prompt.txt` and those of stage 2 |
 | 3D, Animation | `tripo`, `light`, `animation` | `art/models/dwarves/citadel/README.md` and its scripts |
-| after the Flow | `game` | "Buildings" in `unreal/NOTES.md`, in a chat |
+| Unreal | `game` | "Buildings" in `unreal/NOTES.md` |
 
 The Citadel gives the method, not the look: shape and materials come from the
 WBC2 building and the style of its race. Copy the scripts to the folder of the
 new building and change them there. Draw level 1 only; give the size of the
 building in metres, compared with the units of its race.
+
+Levels (T372): Keeps, Eyrie, Summoning Tower, Lightning Spire and mines have more than one;
+`levels` in the standard lists them and their steps. They stay in the art of the building, in slots
+that start with the level: `concept/level-2`, `views/level-2`, `model/level-2`, `model/level-2-light`.
+Only level 1 is built. The others are upgrades: the level below, raised on the same plot, with
+`animation/level-2-upgrade` from one finished level to the next. A mine never changes level: each
+one has its own `level-2-stage-1`, `level-2-stage-2` and `animation/level-2-construction`.
+`art-cli.js step <race> <building> --level 2` says what a level still needs; its steps are not marked.
+`concept/levels` of the Citadel is the sheet that compares its five levels.
+
+**Building styles** (owner, T369): a base can exist in more than one style. The Dwarves have
+`wbc2`, Original (WBC2), ochre clay like the Tower and the Armory, and `granite-iron`, Granite and
+Iron, the first Citadel. Each building in each style is art of its own; all the buildings of a
+style must look like one base, so attach only references of that style. The list is
+`buildingStyles` in `content/art/<race>/style.json`.
 
 Temples and mines (T231) are in the race `common`: neutral, without the style
 of a race, with one clear spot for the colour of the owner. A mine is never

@@ -703,6 +703,66 @@
         }
       ],
       "title": "Half restored"
+    },
+    "animation/construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:54:21.780Z",
+          "author": "claude",
+          "note": "The mine comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T365). One number drives it all. It ends grey, neutral; the last second shows it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4652097,
+              "sha256": "3a9469706dbdea2aeb519200849082485ce44a921022a9fb618bc15eb4649325"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3282359,
+              "sha256": "3b9de63e0e18b634e5e2ffc2ea03488ceaa53ae8626b604f4ef65a9ba5c76c38"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10465250,
+              "sha256": "6489734175b968972b22e1b32be9d9bde97ae3cc3c9367a9478856465d032d2d"
+            },
+            {
+              "name": "ore-mine-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19112020,
+              "sha256": "545aba2b2e7472501dfe74f7e120c904a09a6a4f45d82b9528d26251ae67af62"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back.py",
+            "settings": "art/models/common/ore-mine/run_coming_back.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py passes: the approved ruin, half restored mine and light model, but loose stones lie turned another way and fallen pieces differ by up to 8 mm. Some pieces may pass through each other on their way. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Return of the mine"
     }
   },
   "steps": {
@@ -733,6 +793,11 @@
     },
     "light": {
       "done": "2026-12-25T14:11:26.941Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-25T14:55:02.787Z",
       "by": "owner",
       "concept": "v001"
     }

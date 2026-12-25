@@ -6,7 +6,34 @@ import { entitySection, entityColumns, appearsIn, changesPanel } from '../compon
 import { commentButton } from '../components/comments.js';
 import { buildingUrl, raceUrl, unitUrl } from '../urls.js';
 import { raceStyleLink, raceStylePanel } from '../components/race-style.js';
+import { allStyles, stylePicker } from '../components/style-picker.js';
+import { chosenStyle, inStyle } from '../building-styles.js';
+import { artUrl, lightPicture } from '../art-data.js';
+import { catalogUnit } from '../art-compare.js';
 import { referencePanel } from '../components/reference-panel.js';
+
+// The buildings of a race with our art of each one in the chosen style (T369).
+async function styledGrid(catalog) {
+  const styles = await allStyles().catch(() => ({}));
+  const own = styles[catalog.id];
+  if (!own) return catalogGrid(catalog, 'buildings');
+  const arts = (await api('/api/art')).filter(art => art.race === catalog.id && art.kind === 'building');
+  const grid = el('div');
+  function draw(style) {
+    const shown = inStyle(arts, styles, style);
+    grid.replaceChildren(catalogGrid(catalog, 'buildings', record => {
+      const found = shown.filter(art => catalogUnit({ races: [catalog] }, art) === record);
+      return el('div', { class: 'building-art' }, found.length ? found.map(art => el('a', { href: artUrl(art.race, art.unit) },
+        art.cover ? el('img', { src: art.cover, ...lightPicture(art.cover, art.coverHash, '18rem'), alt: '', loading: 'lazy' }) : null,
+        'Our art · ' + art.styleName))
+        : el('span', { class: 'muted' }, style ? 'No art in this style yet.' : 'No art yet.'));
+    }));
+  }
+  const asked = chosenStyle();
+  const first = own.some(style => style.id === asked) ? asked : '';
+  draw(first);
+  return el('div', {}, stylePicker(own, first, draw, { all: true }), grid);
+}
 
 export default async function render({ race: id, category }) {
   const data = await api('/api/content');
@@ -18,7 +45,7 @@ export default async function render({ race: id, category }) {
     heading(category ? category[0].toUpperCase() + category.slice(1) : record.name);
     const catalog = await getRace(id);
     if (!catalog) main.append(regenerate());
-    else main.append(category ? catalogGrid(catalog, category) : destinations(record));
+    else main.append(category === 'buildings' ? await styledGrid(catalog) : category ? catalogGrid(catalog, category) : destinations(record));
     const style = await raceStylePanel(id);
     if (style && category === 'units') main.querySelector('h1').after(el('p', {}, raceStyleLink(id)));
     else if (style && !category) main.append(style);

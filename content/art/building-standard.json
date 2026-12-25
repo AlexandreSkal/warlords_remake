@@ -12,6 +12,36 @@
     { "id": "animation", "name": "Construction animation", "tool": "Blender", "rule": "From empty ground to the finished building through the three stages, seen from the game camera. It follows the build progress, so it can stop at any moment and also run backwards.", "needs": [{"slot": "animation/construction"}] },
     { "id": "game", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "Import with at least three versions by distance. The owner sees it being built in the game camera, beside the units, and approves model/assembled.", "needs": [{"slot": "model/assembled", "approved": true}] }
   ],
+  "levels": {
+    "summary": "Some buildings have levels. Level 1 follows the steps above; each level after it has its own, shorter ones, on the same page of the Hub. {level} is its number.",
+    "upgrade": {
+      "name": "Upgraded",
+      "rule": "Only level 1 is built from nothing. Every other level is the one below it, raised on the same plot: it keeps its walls and adds to them.",
+      "buildings": { "bkp0": 5, "bkd0": 5, "bku0": 5, "bkb0": 5, "bkh0": 5, "bko0": 5, "bke0": 5, "bkw0": 5, "bkt0": 5, "bkf0": 5, "bka0": 5, "bkv0": 5, "bae0": 3, "bas0": 3, "bwl0": 2 },
+      "steps": [
+        { "id": "concept", "name": "Concept", "tool": "Codex and Hub", "rule": "The level drawn from the approved level 1 and the WBC2 picture of this level: same plot, camera, light and materials, with an outline of its own at game distance. The owner approves it.", "needs": [{"slot": "concept/level-{level}", "approved": true}] },
+        { "id": "views", "name": "Four sides", "tool": "Codex", "rule": "Front, left, back and right, as for level 1 and at its scale. What stays from the level below stands at the same place.", "needs": [{"slot": "views/level-{level}"}] },
+        { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "The finished level in high detail. Only the source of the detail.", "needs": [{"slot": "model/level-{level}"}] },
+        { "id": "light", "name": "Light model", "tool": "Blender", "rule": "The low poly version within the limits. The walls it shares with the level below line up with it, so nothing jumps when the level changes.", "needs": [{"slot": "model/level-{level}-light"}] },
+        { "id": "animation", "name": "Upgrade animation", "tool": "Blender", "rule": "From the finished level below to this level, with scaffolding and the crane only where it changes; the rest stands and stays in use. One progress number drives it, so it can stop at any moment and run backwards when the upgrade is cancelled.", "needs": [{"slot": "animation/level-{level}-upgrade"}] },
+        { "id": "game", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "The owner sees the upgrade in the game camera and approves model/level-{level}-assembled.", "needs": [{"slot": "model/level-{level}-assembled", "approved": true}] }
+      ]
+    },
+    "size": {
+      "name": "Fixed sizes",
+      "rule": "The mines. A mine stands on the map with its level and never changes it, so there is no upgrade: each level is a larger mine with a ruin and a return of its own.",
+      "buildings": { "brg0": 3, "brs0": 3, "brm0": 3, "brc0": 3 },
+      "steps": [
+        { "id": "concept", "name": "Concept", "tool": "Codex and Hub", "rule": "The larger mine drawn from the approved level 1 and the WBC2 picture of this level: same materials, camera and light, richer at first sight. The owner approves it.", "needs": [{"slot": "concept/level-{level}", "approved": true}] },
+        { "id": "views", "name": "Four sides", "tool": "Codex", "rule": "Front, left, back and right, as for level 1.", "needs": [{"slot": "views/level-{level}"}] },
+        { "id": "construction", "name": "Ruin and half restored", "tool": "Codex", "rule": "The same mine as a ruin (stage 1) and half restored (stage 2): a concept and the four sides of each, on the same footprint.", "needs": [{"slot": "concept/level-{level}-stage-1"}, {"slot": "concept/level-{level}-stage-2"}, {"slot": "views/level-{level}-stage-1"}, {"slot": "views/level-{level}-stage-2"}] },
+        { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "The finished mine in high detail. Only the source of the detail.", "needs": [{"slot": "model/level-{level}"}] },
+        { "id": "light", "name": "Light models", "tool": "Blender", "rule": "The low poly version within the limits, and the two stages cut from it.", "needs": [{"slot": "model/level-{level}-light"}, {"slot": "model/level-{level}-stage-1"}, {"slot": "model/level-{level}-stage-2"}] },
+        { "id": "animation", "name": "Return animation", "tool": "Blender", "rule": "From the ruin to the finished mine, driven by one progress number.", "needs": [{"slot": "animation/level-{level}-construction"}] },
+        { "id": "game", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "The owner sees it in the game camera and approves model/level-{level}-assembled.", "needs": [{"slot": "model/level-{level}-assembled", "approved": true}] }
+      ]
+    }
+  },
   "limits": { "triangles": 15000, "materials": 2, "versions": 3 },
   "limitsNote": "Proposed (2026-12-23), to confirm with the Dwarf Citadel in Unreal."
 }

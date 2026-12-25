@@ -645,7 +645,7 @@ What to add:
    owner's downloads (Megaplants) and the heavy art in `~/Projects/
    warlords-media/` exist only on this PC.
 6. **One home for the rules.** `simulation/` (exact, portable, built for
-   Godot) and `Game/` in Unreal now both hold rules. Decide with F2 which one
+   the Godot prototype, removed in T144) and `Game/` in Unreal now both hold rules. Decide with F2 which one
    lives; do not grow both.
 7. **Learn the profiler.** Unreal Insights shows where each millisecond goes;
    `scripts/trace_timers.sh` already reads its files. `stat unit` in the

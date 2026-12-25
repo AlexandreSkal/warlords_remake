@@ -4,6 +4,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { mediaUrl, raceArt } from './art.js';
+import { styleOf, validStyles } from './building-styles.js';
 
 const filled = value => typeof value === 'string' && value.trim() !== '';
 const lists = { body: ['name', 'value'], palette: ['name', 'hex', 'use'], rules: ['name', 'text'] };
@@ -19,6 +20,7 @@ export function validateRaceStyle(style, race) {
       (list !== 'palette' || /^#[0-9A-Fa-f]{6}$/.test(entry.hex)));
     if (!valid) errors.push(list + ' must be a list of ' + fields.join(', '));
   }
+  if (style.buildingStyles !== undefined && !validStyles(style.buildingStyles)) errors.push('buildingStyles must be a list of id, name, summary, each id once');
   return errors;
 }
 
@@ -38,7 +40,8 @@ export async function loadRaceStyle(content, race) {
     const slot = art.slots['concept/character'];
     const version = slot?.versions.find(entry => entry.id === slot.approved);
     if (!version) return [];
-    return [{ unit: art.unit, name: art.name, version: version.id,
+    const own = style.buildingStyles?.find(entry => entry.id === styleOf(art, style.buildingStyles));
+    return [{ unit: art.unit, name: art.name, ...(own ? { style: own.name } : {}), version: version.id,
       images: version.files.filter(file => file.kind === 'image').map(file => ({ name: file.name,
         url: mediaUrl(art, 'concept', 'character', version.id, file.name), hash: file.sha256,
         path: ['art', race, art.unit, 'concept/character', version.id, file.name].join('/') })) }];
