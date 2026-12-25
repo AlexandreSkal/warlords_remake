@@ -341,8 +341,8 @@
       "title": "Barro e Ferro"
     },
     "views/body": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -610,8 +610,8 @@
       "title": "Pronta"
     },
     "concept/stage-1": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -735,8 +735,8 @@
       "title": "Fundação"
     },
     "concept/stage-2": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -860,8 +860,8 @@
       "title": "Meia obra"
     },
     "views/stage-1": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1028,8 +1028,8 @@
       "title": "Fundação"
     },
     "views/stage-2": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1407,8 +1407,16 @@
     },
     "model/body": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-25T01:05:30.815Z",
+          "note": "Nao ficou fiel ao concept. As paredes estao meio Lisas melhores o detalhamento lembre do war of westeros e da sua referencia",
+          "from": "v002",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -1903,8 +1911,8 @@
       "title": "No jogo"
     },
     "concept/levels": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
