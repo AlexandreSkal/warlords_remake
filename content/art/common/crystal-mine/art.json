@@ -745,8 +745,8 @@
       "title": "Return of the mine"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -835,6 +835,11 @@
     },
     "animation": {
       "done": "2026-12-25T16:28:06.046Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-25T17:57:18.767Z",
       "by": "owner",
       "concept": "v001"
     }
