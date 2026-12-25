@@ -293,6 +293,16 @@ buttons as for a unit. The four mines (`BRG`, `BRS`, `BRM`, `BRC`) and the quest
 are in Common beside the temples (T231),
 with the three guardians (`BWGC`, `BWGS`, `BWGI`, T237) and what spells summon (`BWIC`, `BWBR`, `BMBP`, `BMCP`, T240); the Spider Eggs (`BMEG`) are in Dark Elves. The orders of each stage are `buildingGoals` in `server/art-flow.js`.
 
+Buildings with levels (T372): the Keeps, the Eyrie, the Summoning Tower, the Lightning Spire and the
+mines have a Level switch on their art page (`?level=2` in the address). Each level has its own flow,
+summary and sections; the slots of a level above the first start with it (`concept/level-2`,
+`model/level-2-light`). `levels` in `building-standard.json` says which buildings, how many levels and
+their steps: `upgrade` (the level below raised, with an upgrade animation) or `size` (mines, which never
+change level: a ruin and a return for each). A run takes the levels chosen in "Levels in this run",
+all that stand at the same stage unless changed. An upgraded level never gets ahead of the one below,
+and a new concept of level 1 sends the levels back to theirs. Each level ends with its own
+"Approve it in the game" (`model/level-2-assembled`). Their steps are not marked: files and approvals say it. Code: `public/building-levels.js`, `levelFlows` and `levelGoals` in `server/art-flow.js`.
+
 Building styles (T369): a base can have several styles, listed in `buildingStyles` of
 `content/art/<race>/style.json`, the original first. A building's `art.json` says its `style`; the
 same building in another style is art of its own (`citadel` and `citadel-wbc2`), so versions,

@@ -111,6 +111,15 @@ WBC2 building and the style of its race. Copy the scripts to the folder of the
 new building and change them there. Draw level 1 only; give the size of the
 building in metres, compared with the units of its race.
 
+Levels (T372): Keeps, Eyrie, Summoning Tower, Lightning Spire and mines have more than one;
+`levels` in the standard lists them and their steps. They stay in the art of the building, in slots
+that start with the level: `concept/level-2`, `views/level-2`, `model/level-2`, `model/level-2-light`.
+Only level 1 is built. The others are upgrades: the level below, raised on the same plot, with
+`animation/level-2-upgrade` from one finished level to the next. A mine never changes level: each
+one has its own `level-2-stage-1`, `level-2-stage-2` and `animation/level-2-construction`.
+`art-cli.js step <race> <building> --level 2` says what a level still needs; its steps are not marked.
+`concept/levels` of the Citadel is the sheet that compares its five levels.
+
 **Building styles** (owner, T369): a base can exist in more than one style. The Dwarves have
 `wbc2`, Original (WBC2), ochre clay like the Tower and the Armory, and `granite-iron`, Granite and
 Iron, the first Citadel. Each building in each style is art of its own; all the buildings of a

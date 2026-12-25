@@ -11,7 +11,7 @@ export const stages = [
   ['voice', 'Voice'],
 ];
 
-export const artUrl = (race, unit) => '/production/art/' + race + '/' + unit;
+export const artUrl = (race, unit, level = 1) => '/production/art/' + race + '/' + unit + (level > 1 ? '?level=' + level : '');
 
 // The genealogy canvas; `ref` ('concept/axe@v001') opens it on that version.
 export const treeUrl = (art, ref) => artUrl(art.race, art.unit) + '/tree' + (ref ? '?at=' + ref : '');
@@ -119,7 +119,7 @@ export const inGameFile = version => version.files.filter(file => /^in-game\b/.t
   .sort((a, b) => b.kind.localeCompare(a.kind))[0] ?? null;
 
 // Slots that show the whole unit, so they need that picture.
-export const hasInGame = key => /^(concept\/(character|option-[a-z0-9]+)|model\/assembled(-t\d+)?)$/.test(key);
+export const hasInGame = key => /^(concept\/(character|option-[a-z0-9]+|level-\d+)|model\/(level-\d+-)?assembled(-t\d+)?)$/.test(key);
 
 // Each line of a voice, with the WBC2 one it comes from: ready.wav, ready-original.wav (T267).
 const originalOf = (version, file) => version.files.find(other => other.name === file.name.replace(/(\.[^.]+)$/, '-original$1'));

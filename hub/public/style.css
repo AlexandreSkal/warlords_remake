@@ -595,6 +595,15 @@ main:has(.map-wrap) h1 { font-size: 1.8rem; }
 .match-filter a[aria-current] { background: var(--surface); border-color: var(--accent); }
 main > details > summary, .panel > details > summary { min-height: 44px; align-content: center; cursor: pointer; }
 
+/* Levels of a building (T372) */
+.level-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .8rem; }
+.level-tabs button { flex: 1 1 5.5rem; max-width: 12rem; min-height: 2.9rem; }
+.level-tabs button small { display: block; color: var(--muted); }
+.level-tabs [aria-current] { border-color: var(--accent); border-width: 2px; }
+.flow-levels { margin-block: .8rem; }
+.flow-card-levels { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; font-size: .85rem; }
+.flow-card-levels a { display: inline-block; min-height: 1.6rem; }
+
 /* Building styles (T369) */
 .style-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-block: .4rem 1rem; }
 .style-picker label { font-weight: 600; }
