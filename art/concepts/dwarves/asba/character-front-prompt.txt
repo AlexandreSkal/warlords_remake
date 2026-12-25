@@ -1,0 +1,19 @@
+Master concept for a 3D game model of a grown-up, realistic strategy game: an old six-wheeled wooden siege machine of the dwarves with a hanging tree trunk that ends in a cast metal beast head. An object only: nobody is in the picture, nothing happens.
+Image 1 is the APPROVED machine from the strict front: redraw exactly this machine, same view, same outline, same proportions, in full detail. Image 2 shows the same approved machine from two corners: its materials and parts. Image 3 is the original of the old game, only to check the design (its tan discs and bands are blue here).
+
+KEEP EVERY PART of image 1, at its place:
+1. Ridge pole: seen end on, at the top in the middle, closed by a dark blue-grey forged iron cap with a centre bolt and FOUR short curved prongs like a grapnel: two large ones to the sides and up, two small ones below.
+2. Frame: two broad flat red-brown wooden posts leaning together like the letter A, feet on the side beams, tops at the pole; a round domed iron bolt head on the outer side at the top and at the foot of each post.
+3. Discs: one small round shield on the outer side of each post, half way up, seen almost edge on: iron rim, and a narrow slice of its face, blue.
+4. Sling: behind the head, a twisted straw-coloured rope comes down from the pole to several turns of thick rope round the log.
+5. Log: behind the head, thick round trunk with deep rough dark red-brown bark, seen as a ring of bark round the back of the head.
+6. Beast head: cast in old red-brown copper-bronze, half goat, half demon: thick heavy brow, small hard eyes, long heavy snout that points down and forward, nostrils, closed mouth, a short RAGGED lower jaw edge like a torn beard of the same metal. A little more goat and less cow than in image 1: narrower snout, harder brow.
+7. Two great horns: thick, out from the sides of the head, then forwards, tips hooked up and inwards like a bull's; same metal, brighter on top.
+8. Two thin horns on top of the head, close together, going up and curving BACKWARDS; same metal.
+9. Front cross beam of dark red-brown wood from side to side, with a square blue-grey iron block with small studs at each end.
+10. EXACTLY SIX spikes on that beam, seen point on, three on each side of the snout: iron socket, BLUE band, bright steel point.
+11. Wheels: one pair seen from the front, outside the beams: broad smooth iron tyre, wooden disc inside, small round iron studs, wooden hub in an iron ring and a pale round wooden peg at the outer side. The space between the wheels below the beam is empty and white.
+
+FULL DETAIL, like a photograph of a real old machine used for years: wood grain, tool marks and splits along the grain; hammered iron with soft rust in the corners and scratches; bark in deep plates; rope with separate fibres; the bronze with casting marks, a dull brown patina and worn bright edges on brow, snout and horns; a little dried mud low on the tyres. The wear follows use: NO crackle pattern, no cracked stone look, no speckles. Clean solid shapes that a modeller can follow.
+
+STRICT FRONT VIEW, camera level at the middle of the machine, orthographic look, exactly symmetrical. The machine fills 88 percent of the frame height, clear margin on every side, nothing cut. Pure white background, no ground, no shadow, no text, soft neutral even light, no hard highlights. The only blue, one worn medium blue #2F5FA8, is on the shield faces and the six bands. No crew, no roof, no flag, no emblem, no runes, no gold, no skulls. Not a cartoon.
