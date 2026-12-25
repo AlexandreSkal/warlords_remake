@@ -435,7 +435,7 @@ bool URTSUnitMovement::IsAside(const ACharacter& Character, FVector& Home) const
 namespace
 {
 	/** The first Length cm of the way still ahead of one that stands at At, seen from above. */
-	TArray<FVector2D> Ahead(const FVector& At, TConstArrayView<FVector> Path, int32 Next, double Length)
+	TArray<FVector2D> WayAhead(const FVector& At, TConstArrayView<FVector> Path, int32 Next, double Length)
 	{
 		TArray<FVector2D> Points = {FVector2D(At)};
 		for (int32 Index = Next; Index < Path.Num() && Length > 0.0; ++Index)
@@ -477,7 +477,7 @@ bool URTSUnitMovement::FindRoom(const FUnit& Unit, const FUnit& Walker, TConstAr
 	const float Feet = At.Z - Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	const double Own = RadiusOf(Character), Touch = Own + RadiusOf(*Walker.Character), Out = Touch + Making.Gap;
 	const FVector Comes = Walker.Place->Of(*Walker.Character);
-	const TArray<FVector2D> Way = Ahead(Comes, Walker.Path, Walker.Next, FVector::Dist2D(Comes, At) + Making.Reach + 2.0 * Out);
+	const TArray<FVector2D> Way = WayAhead(Comes, Walker.Path, Walker.Next, FVector::Dist2D(Comes, At) + Making.Reach + 2.0 * Out);
 
 	const auto IsGround = [&](const FVector2D& Spot, FVector& Floor)
 	{
@@ -626,7 +626,7 @@ void URTSUnitMovement::LookForWalkers()
 			continue;
 		}
 		Walker->Is = Who(*Walker->Character);
-		const TArray<FVector2D> Way = Ahead(At, Walker->Path, Walker->Next, See);
+		const TArray<FVector2D> Way = WayAhead(At, Walker->Path, Walker->Next, See);
 		const FVector2D End(Walker->Path.Last());
 		for (FUnit* Unit : Near)
 		{
@@ -686,7 +686,7 @@ void URTSUnitMovement::LookForWalkers()
 		{
 			const FVector At = Walker->Place->Of(*Walker->Character);
 			const double Touch = RadiusOf(Character) + RadiusOf(*Walker->Character), See = Making.Look + Touch + Back;
-			return FVector2D::DistSquared(FVector2D(At), Home) < FMath::Square(See + Touch) && DistanceTo(Ahead(At, Walker->Path, Walker->Next, See), Home) < Touch;
+			return FVector2D::DistSquared(FVector2D(At), Home) < FMath::Square(See + Touch) && DistanceTo(WayAhead(At, Walker->Path, Walker->Next, See), Home) < Touch;
 		});
 		if (bComes)
 		{

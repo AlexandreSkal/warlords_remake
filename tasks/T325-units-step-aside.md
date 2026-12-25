@@ -1,7 +1,7 @@
 ---
 id: T325
 title: An idle unit steps aside for its own side
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T325-units-step-aside
@@ -109,5 +109,18 @@ switches off, not the build before. An army at rest skips the work.
   side by side. A unit on its way back does not make others step aside.
 - Two units that walk toward each other in a lane still squeeze past.
 - All numbers in `step-aside.json` are mine, not the owner's.
+
+### After merging main (T326, T327, T333), 2026-12-25
+
+All 162 `Warlords` tests pass. Matches of two computers on L_Match, seconds to
+the end, same seeds (two of the new ones ended, but their length was lost:
+two batches wrote to one folder in the same second):
+
+| Seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| main | 1923 | 1323 | 2106 | 710 | 1985 | 2156 | 1492 | 1343 |
+| T325 | ended | 1526 | 2064 | 1184 | 2125 | ended | 2460 | 2543 |
+
+All end, five of six measured ones later than on main.
 
 ## Review
