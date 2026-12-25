@@ -1238,8 +1238,8 @@
       "title": "Nível 3: meio restaurada"
     },
     "model/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1282,8 +1282,8 @@
       "title": "Nível 3: modelo detalhado"
     },
     "model/level-3-light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1340,8 +1340,8 @@
       "title": "Nível 3: modelo leve"
     },
     "model/level-3-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1391,8 +1391,8 @@
       "title": "Nível 3: ruína"
     },
     "model/level-3-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
