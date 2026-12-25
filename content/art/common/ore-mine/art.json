@@ -1301,6 +1301,122 @@
         }
       ],
       "title": "Nível 3: modelo leve"
+    },
+    "model/level-3-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:46.092Z",
+          "author": "claude",
+          "note": "The pieces of the light model, broken and fallen as in the approved ruin: 14,907 triangles, same picture set, standing walls in the same place; the smallest crumbs are left out. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2841826,
+              "sha256": "13799af1075438c9cc74449466b5e28b2a739cd6de8fb685bb4cd40a0eaa18ca"
+            },
+            {
+              "name": "level-3-stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1442847,
+              "sha256": "329f571bb8e694a24276a952c0e2c69faa9ba09517c9b4f9f6c5432e2321752b"
+            },
+            {
+              "name": "level-3-stage-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3508497,
+              "sha256": "5ef76600e381fe9a4688435a95a89c259acb70b43fbd2a550be762921ae080e4"
+            },
+            {
+              "name": "ore-mine-level-3-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13631788,
+              "sha256": "6fdb54f63f640e2cfbd534e5a9d46472854d66adf848c254569654e59c8df2da"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "views/level-3-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: ruína"
+    },
+    "model/level-3-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:49.554Z",
+          "author": "claude",
+          "note": "The pieces of the light model, half of them back as in the approved stage: 11,119 triangles, same picture set, walls in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2808333,
+              "sha256": "74ffabeb7c8b12e7d654c4d4df9f23542c20606172a55ffdc880de3c6c6949db"
+            },
+            {
+              "name": "level-3-stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1429261,
+              "sha256": "5c522478b58f83c47b787234a8f1e38504b3b727919d824a32a768c4879eed77"
+            },
+            {
+              "name": "level-3-stage-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3231962,
+              "sha256": "4859e0eed52674e8c9dbab48ebff241a32af6450d09bf17fa35428634124239f"
+            },
+            {
+              "name": "ore-mine-level-3-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13043436,
+              "sha256": "8ace51455c1a4b5546ae03b6cac41c0574822b7dc0235d59d6fdeb6788ac0d4b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "views/level-3-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: meio restaurada"
     }
   },
   "steps": {

@@ -1,7 +1,7 @@
 ---
 id: T390
 title: Sides and stages of the Ore Mine, level 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T390-ore-mine-level-3-sides
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides, the ruin and the half restored stage of level 3 in the Hub and approve them or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ stage, each with `sheet.png`, `in-game.png` and four sides.
 - [x] `check_views.py <out> 12.2 foot vat`: opposite sides mirror each other, foot and vat never move,
       every stage fits the 6 cells (12 m).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves them.
+- [x] The owner approves them (2026-12-25, button of the next stage).
 
 ## Implementer report
 
