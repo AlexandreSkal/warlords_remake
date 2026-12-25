@@ -145,6 +145,291 @@
         }
       ],
       "title": "Moderna: Taipa e Vigas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:42:30.712Z",
+          "author": "claude",
+          "note": "Final concept from VA01, same parts and size: finer wavy grain on the clay, clay instead of stretched grain on the edge of the roof disc, larger hammer on the banners, pale frames mottled with brown",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3109424,
+              "sha256": "4039fbdab7a0b9cb8a546ab822ff9b7c8a110f0777cdc64269e153ef20554b73"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3803908,
+              "sha256": "c34c98da856ec65a1cee6c25f861c1c56d69e78080391578e37b5224fcfec960"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 1",
+            "references": [
+              "concept/option-a@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD0, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 26 parts of VA01 and of wbc2-details.md are there, same size and cameras. The stains on the pale frames are still softer than in WBC2. The back is a guess. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Fiel: Barro e Anel Azul"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:48:53.580Z",
+          "author": "claude",
+          "note": "Raised on VA02: four domed corner towers with slits, ramps of clay slabs with pale kerbs from the windows, now doors, a twin of the gate tower behind; the iron rings with their banners are gone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3531449,
+              "sha256": "218bc1b3124e70e32e7a3eded82eb6570d40e76ef51c548d36157ee3f9484e63"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3788769,
+              "sha256": "1fb2b37040e939d5b7a0e1031b4f7ab663218289375ee1c9f1d43d4cb22f6643"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 2",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD1, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD1 in wbc2-details.md is there. The back towers stand closer than in the sprite, to stay on the 16 m plot, and are higher to show. Without banners the roof ring is the only team colour, as in WBC2. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: Quatro Torres"
+    },
+    "concept/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:56:13.371Z",
+          "author": "claude",
+          "note": "Raised on level 2: wings as high as the roof with much larger domes, gate tower one storey higher with four more slits, larger corner towers with level bridges, iron crown on the roof round the disc, path posts three drums high",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3995071,
+              "sha256": "09d9151c7b886d07554f2685f0b3884b8f85bc408522276c9d0162e0a4736ad1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3777524,
+              "sha256": "aa5b16b411a255127d49b7f0580183862f2c8a8b2463c74e58f98f6f86ee01b3"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 3",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD2, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD2 in wbc2-details.md is there. From the game camera the wings hide most of the back towers, which stand further back in the sprite, outside the 16 m plot. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: Alas Altas"
+    },
+    "concept/level-4": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:01:25.894Z",
+          "author": "claude",
+          "note": "Raised on level 3: larger rusty wing domes cut open towards the roof, the disc raised to a drum under a broad low dome, solid clay walls under the bridges; the iron crown is gone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4242914,
+              "sha256": "4577113c41a468a235b162924bf9d758a698f6706f7f7e55c47335d3b5434c90"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3805021,
+              "sha256": "1eb35bfa56f554ff1ded0aed1ae63a466cc4048957897be90f3631f6e22788e5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 4",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD3, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD3 in wbc2-details.md is there. How the domes open is read from few pixels. The straw floor inside them is ours; the wings hide most of the back towers. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 4: Cúpulas Abertas"
+    },
+    "concept/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:11:46.580Z",
+          "author": "claude",
+          "note": "Raised on level 4: an upper clay tower with groups of slits in place of the low dome, a great rusty dome and a thick iron pole with a ball, 14.6 m in all",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4404468,
+              "sha256": "56c46aa685d25e89b8624b215c3c218a63c2ef3e9419d8321a13e56d67c8032f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4559091,
+              "sha256": "fa11c0e225beecd8ca9ff6201a7e3abf01c444bb41447cf3acdbc87501ae1ee0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 5",
+            "references": [
+              "concept/character@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD4, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of BKD4 in wbc2-details.md is there. The battle picture is taller than the others, at the same camera and scale, to hold the pole. The upper tower hides the back part of the blue roof ring, as in WBC2. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 5: Torre Alta"
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:11:46.919Z",
+          "author": "claude",
+          "note": "The five levels at one scale, large and as small as on a far camera, to compare",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2191394,
+              "sha256": "248a28765812afdfa36ce3ce7a77e0b19a39997ad6f4cbcd5bd8df3a4ba31ed3"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Told apart at once: banners; corner towers; large domes and iron crown; open domes and low dome; tall tower with its pole"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001",
+            "concept/level-4@v001",
+            "concept/level-5@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Níveis 1 a 5"
     }
   },
   "steps": {

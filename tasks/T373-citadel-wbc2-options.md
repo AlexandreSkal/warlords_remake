@@ -1,7 +1,7 @@
 ---
 id: T373
 title: Three options of the Dwarf Citadel in the Original (WBC2) style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T373-citadel-wbc2-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three options of the Citadel, Original (WBC2), in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
