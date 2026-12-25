@@ -722,6 +722,16 @@
       "done": "2026-12-25T12:05:00.634Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T13:20:34.808Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T13:20:34.853Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
