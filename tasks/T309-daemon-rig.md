@@ -1,7 +1,7 @@
 ---
 id: T309
 title: Join the Daemon and give him the shared skeleton, wings and whip with bones
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T309-daemon-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled and rig/body (VA01) in the Hub; start the animation or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ one mesh with one texture set, on the shared humanoid skeleton.
 - [x] `verify.py` passes on the blend and on the exported FBX.
 - [x] Bent in six poses, four of them flying, and looked at from the game camera.
 - [x] `model/assembled` and `rig/body` in the Hub as review.
-- [ ] Owner accepts them.
+- [x] Owner accepts them (Hub, 2026-12-24).
 
 ## Implementer report
 

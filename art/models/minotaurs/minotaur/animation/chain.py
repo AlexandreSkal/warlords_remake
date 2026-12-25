@@ -13,10 +13,11 @@ LIGHT, HEAVY = 1, .04                                                           
 BODY = (('thigh_l', 'calf_l', .15), ('thigh_r', 'calf_r', .15), ('calf_l', 'foot_l', .12), ('calf_r', 'foot_r', .12), ('pelvis', 'spine_03', .31), ('spine_03', 'head', .24))
 
 
-def swing(poses, last, loop, joints, H, start, guide, back=True, calm=1.2, fps=24):
+def swing(poses, last, loop, joints, H, start, guide, back=True, calm=1.2, fps=24, still=20):
     """World turns of the six bones for each frame, and where the ball is.
     poses[f] = (turns, heads) of the body with weapon_r; joints: at rest, the last one is the ball;
-    start: turns at frame 1 (and at the last one if back); calm: drag of a loop; guide: where the ball is pulled to at some frames."""
+    start: turns at frame 1 (and at the last one if back); calm: drag of a loop; guide: where the ball is pulled to at some frames;
+    still: without back, the frame from which all comes to rest, over six frames."""
     size = [(b - a).length for a, b in zip(joints, joints[1:])]; rest = [(b - a).normalized() for a, b in zip(joints, joints[1:])]; free = [0] + [LIGHT] * 5 + [HEAVY]; dt = 1 / fps / STEPS
 
     def at(x):
@@ -53,7 +54,7 @@ def swing(poses, last, loop, joints, H, start, guide, back=True, calm=1.2, fps=2
             result[f], balls[f] = [m.copy() for m in turns], p[6].copy()
             if f == last: break
             for s in range(1, STEPS + 1):
-                x = f + s / STEPS; r, a, bodies = at(x); drag = calm if loop else .6 + (5 if back and x > last - 20 else 0) + (5 if not back and x > 16 else 0)
+                x = f + s / STEPS; r, a, bodies = at(x); drag = calm if loop else .6 + (5 if back and x > last - 20 else 0) + (5 if not back and x > still - 4 else 0)
                 keep = math.exp(-drag * dt); go = [(v - o) * keep for v, o in zip(p, old)]; old = [v.copy() for v in p]; p = [v + g + Vector((0, 0, -G * dt * dt)) for v, g in zip(p, go)]
                 if guide:
                     i = int(x); w = x - i
@@ -79,6 +80,6 @@ def swing(poses, last, loop, joints, H, start, guide, back=True, calm=1.2, fps=2
         for f in range(last - 9, last + 1):
             w = (f - last + 9) / 9; w = w * w * (3 - 2 * w); result[f] = [m.to_quaternion().slerp(s.to_quaternion(), w).to_matrix() for m, s in zip(result[f], start)]
     else:                                                                        # it has come to rest: nothing creeps on under it
-        for f in range(20, last + 1):
-            w = min((f - 20) / 6, 1); result[f] = [m.to_quaternion().slerp(s.to_quaternion(), w).to_matrix() for m, s in zip(result[f], result[26])] if f < 26 else result[26]
+        for f in range(still, last + 1):
+            w = min((f - still) / 6, 1); result[f] = [m.to_quaternion().slerp(s.to_quaternion(), w).to_matrix() for m, s in zip(result[f], result[still + 6])] if f < still + 6 else result[still + 6]
     return result, balls
