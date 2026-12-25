@@ -392,8 +392,8 @@
       "title": "Nível 5: Torre Alta"
     },
     "concept/levels": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -432,8 +432,8 @@
       "title": "Níveis 1 a 5"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -501,8 +501,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -549,8 +549,8 @@
       ]
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -597,8 +597,8 @@
       ]
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -659,8 +659,8 @@
       ]
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -721,8 +721,8 @@
       ]
     },
     "views/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -791,8 +791,8 @@
       ]
     },
     "views/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -861,8 +861,8 @@
       ]
     },
     "views/level-4": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -931,8 +931,8 @@
       ]
     },
     "views/level-5": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1009,6 +1009,16 @@
     },
     "concept": {
       "done": "2026-12-25T17:58:04.351Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T19:36:01.737Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-25T19:36:01.737Z",
       "by": "owner",
       "concept": "v001"
     }

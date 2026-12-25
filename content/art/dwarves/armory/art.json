@@ -719,8 +719,8 @@
       "title": "Meia construção"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -814,6 +814,11 @@
     },
     "light": {
       "done": "2026-12-25T17:58:29.322Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-25T19:36:30.180Z",
       "by": "owner",
       "concept": "v001"
     }
