@@ -7,6 +7,7 @@
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Start/WarStartMenu.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarPlayerController.h"
 #include "Misc/ConfigCacheIni.h"
@@ -397,6 +398,47 @@ bool FWarScreenLevelTest::RunTest(const FString&)
 			TestEqual(TEXT("chosen"), Got, FName(Try.Got));
 			TestFalse(TEXT("and the question goes"), Screen.AsksLevel());
 		}
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenStartTest, "Hud.Screen.Start")
+bool FWarScreenStartTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarStartMenu& Menu = Screen.Start();
+		TestFalse(TEXT("no menu by itself"), Menu.IsAsking());
+		FString Went;
+		Menu.Ask(TEXT("L_Match"), false, [&](const FString&, const FString& Options) { Went = Options; });
+		const auto Do = [&](const FKey& Key, TFunctionRef<void()> Click) { bKeys ? (void)Screen.PressKey(Key) : Click(); };
+		Do(EKeys::Two, [&] { Menu.Choose(1); });
+		TestEqual(TEXT("the second layout"), Menu.Now().Name, TEXT("Build freely"));
+		Do(EKeys::Down, [&] { Menu.Choose(2); });
+		Do(EKeys::Up, [&] { Menu.Choose(1); });
+		TestEqual(TEXT("down and up again"), Menu.Chosen(), 1);
+		Do(EKeys::F, [&] { Menu.Switch(EWarCheat::Free); });
+		Do(EKeys::O, [&] { Menu.NextOpponent(); });
+		Do(EKeys::M, [&] { Menu.NextMap(); });
+		Do(EKeys::E, [&] { Menu.SwitchUnits(); });
+		TestTrue(TEXT("each key does its part"), !Menu.Now().Has(EWarCheat::Free) && Menu.Now().Has(EWarCheat::Instant) && Menu.Now().Opponent == TEXT("squire") && Menu.Now().Map == TEXT("L_Westeros") && Menu.Now().Units == 5);
+		TestFalse(TEXT("the keys of the match rest"), Screen.PressKey(EKeys::H));
+		Do(EKeys::One, [&] { Menu.Choose(0); });
+		Do(EKeys::Enter, [&] { Menu.Begin(); });
+		TestTrue(TEXT("it begins"), !Went.IsEmpty() && !Menu.IsAsking());
+
+		// While a test runs its rules are in the pause menu.
+		Screen.PressKey(EKeys::Escape);
+		Do(EKeys::I, [&] { Screen.IsTest() ? Screen.SwitchCheat(EWarCheat::Instant) : (void)0; });
+		TestTrue(TEXT("not in a match"), !Screen.IsTest() && !Screen.HasCheat(EWarCheat::Instant));
+		Test.Match->Side(1)->bTest = true;
+		Do(EKeys::I, [&] { Screen.SwitchCheat(EWarCheat::Instant); });
+		TestTrue(TEXT("off"), Screen.HasCheat(EWarCheat::Instant));
+		Do(EKeys::I, [&] { Screen.SwitchCheat(EWarCheat::Instant); });
+		TestFalse(TEXT("and on again"), Screen.HasCheat(EWarCheat::Instant));
+		Screen.PressKey(EKeys::Escape);
 	}
 	return true;
 }

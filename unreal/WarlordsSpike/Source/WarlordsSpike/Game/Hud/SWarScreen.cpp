@@ -195,6 +195,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		SNew(SOverlay)
 		.Visibility(EVisibility::SelfHitTestInvisible)
 		+ SOverlay::Slot()[SAssignNew(Canvas, SConstraintCanvas).Visibility(EVisibility::SelfHitTestInvisible)]
+		+ SOverlay::Slot()[StartMenu()]
 		+ SOverlay::Slot()[LevelChoice()]
 		+ SOverlay::Slot()[Menu()]
 		+ SOverlay::Slot()[EndOfMatch()]
@@ -209,7 +210,7 @@ void SWarScreen::Construct(const FArguments& Args)
 			Words([this]
 			{
 				const AWarSide* Side = Screen->Match()->Side(Screen->Side());
-				return Side ? FString::Printf(TEXT("Army %d / %d"), Side->ArmyUsed, Side->ArmyLimit) : FString();
+				return !Side ? FString() : Side->Has(EWarCheat::NoLimit) ? FString::Printf(TEXT("Army %d"), Side->ArmyUsed) : FString::Printf(TEXT("Army %d / %d"), Side->ArmyUsed, Side->ArmyLimit);
 			}, 21.f, [this]
 			{
 				const AWarSide* Side = Screen->Match()->Side(Screen->Side());
@@ -792,6 +793,12 @@ TSharedRef<SWidget> SWarScreen::Menu()
 			]
 		];
 	}
+	const TSharedRef<SVerticalBox> Cheats = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 8.f, 0.f, 2.f)[Words(TEXT("Rules of your side in this test"), 17.f, FArt::Dim)];
+	for (int32 Index = 0; Index < int32(EWarCheat::Count); ++Index)
+	{
+		Cheats->AddSlot().AutoHeight().Padding(0.f, 2.f)[CheatButton(Index, [this, Index] { return Screen->HasCheat(EWarCheat(Index)); }, [this, Index] { Screen->SwitchCheat(EWarCheat(Index)); }, 17.f)];
+	}
 	return ShownWhen([this] { return Screen->IsMenuOpen(); },
 		SNew(SBorder).BorderImage(White()).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.55f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
@@ -806,7 +813,9 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Speeds]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Camera: ") + Screen->CameraName(); }, [this] { Screen->NextCamera(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Blood: ") + Screen->BloodName(); }, [this] { Screen->NextBlood(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[ShownWhen([this] { return Screen->IsTest(); }, Cheats)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Quit")); }, [this] { Screen->Quit(); })])
 			]
 		]);
@@ -887,6 +896,7 @@ TSharedRef<SWidget> SWarScreen::EndOfMatch()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 24.f)[HeroAtTheEnd()]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Play again (Enter)"), [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Look at the map"), [this] { Screen->WatchOn(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Start menu"), [this] { Screen->GoToStart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Quit"), [this] { Screen->Quit(); })])
 			]
 		]);

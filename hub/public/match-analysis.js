@@ -55,7 +55,8 @@ export function findings(record) {
   const found = [];
   const add = (level, id, text, extra = {}) => found.push({ level, id, text, side: 0, t: null, ...extra });
   const { samples = [], events = [], problems = [], sides = [] } = record;
-  const byHand = record.kind === 'player';
+  const test = record.kind === 'test'; // some rules are off (T330): only what is broken counts
+  const byHand = record.kind === 'player' || test;
 
   if (record.state === 'running' && record.stale) add('bug', 'crash', 'The game stopped without ending the match.', { t: record.seconds });
   for (const { kind, text, side, times, first, places } of problems) {
@@ -72,7 +73,7 @@ export function findings(record) {
   }
   if (record.state === 'time') add('odd', 'no-end', 'No side won in ' + clock(record.seconds) + '.', { t: record.seconds });
 
-  for (const { side, computer } of sides) {
+  for (const { side, computer } of test ? [] : sides) {
     const full = longest(samples, sample => {
       const now = ofSide(sample, side);
       return now && now.stock.filter(amount => amount >= now.limit * rules.fullShare).length >= rules.fullKinds;
@@ -107,7 +108,7 @@ export function findings(record) {
   const dead = sample => sample.sides.reduce((sum, entry) => sum + entry.lost, 0);
   const changes = samples.map((sample, index) => ({ t: sample.t, same: index > 0 && dead(sample) === dead(samples[index - 1]) }));
   const quiet = longest(changes.filter(({ t }) => t >= rules.quiet), ({ same }) => same);
-  if (record.kind !== 'battle' && lasts(quiet, rules.quiet)) add('odd', 'quiet', 'Nobody died for ' + clock(quiet.to - quiet.from) + '.', { t: quiet.from });
+  if (record.kind !== 'battle' && !test && lasts(quiet, rules.quiet)) add('odd', 'quiet', 'Nobody died for ' + clock(quiet.to - quiet.from) + '.', { t: quiet.from });
   if (byHand) {
     const slow = samples.filter(({ frame }) => frame > rules.slowFrame);
     if (slow.length && slow.length >= samples.length * rules.slowShare) {

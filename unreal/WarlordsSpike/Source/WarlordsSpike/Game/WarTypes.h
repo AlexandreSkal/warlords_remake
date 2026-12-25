@@ -19,6 +19,9 @@ enum class EWarAttribute : uint8 { Str, Dex, Int, Cha };
 /** What his attributes make (content/mechanics/hero-skills.json). */
 enum class EWarSkill : uint8 { Combat, Health, Speed, Resistance, Magery, Command, Morale, Conversion, Training, Merchant };
 
+/** Rules a test may switch off for the player's side, each on its own (T330). */
+enum class EWarCheat : uint8 { Free, Instant, Unlocked, NoLimit, Count };
+
 namespace War
 {
 	constexpr int32 Resources = 4;

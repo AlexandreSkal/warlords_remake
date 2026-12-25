@@ -1,0 +1,18 @@
+{
+  "format": "warlords-test-layouts",
+  "version": 1,
+  "maps": [
+    {"id": "L_Match", "name": "Green Valley"},
+    {"id": "L_Westeros", "name": "Westeros"},
+    {"id": "L_Field", "name": "Flat field"}
+  ],
+  "layouts": [
+    {"name": "Match", "text": "The game as it is: you against the computer, with your own hero.", "opponent": "ask"},
+    {"name": "Build freely", "text": "Every building stands at one click and costs nothing. Nobody attacks. To see how bases lie.", "opponent": "none", "free": true, "instant": true, "unlocked": true, "noLimit": true},
+    {"name": "See the units", "text": "Five of every Dwarf unit stand on open ground, and any other comes at one click.", "map": "L_Field", "opponent": "none", "free": true, "instant": true, "unlocked": true, "noLimit": true, "units": 5},
+    {"name": "Defend a free base", "text": "Build and train at one click while a Knight plays by the normal rules and attacks.", "opponent": "knight", "free": true, "instant": true, "unlocked": true, "noLimit": true},
+    {"name": "Normal rules, nobody attacks", "text": "Prices and times as in a match, against a side that does nothing.", "opponent": "none"},
+    {"name": "500 against 500", "text": "Two armies meet on open ground. No bases.", "map": "L_Field", "battle": 500, "armies": 2},
+    {"name": "Eight armies of 200", "text": "Eight sides at once, 1,600 units. Heavy for the computer.", "map": "L_Field", "battle": 200, "armies": 8}
+  ]
+}

@@ -12,6 +12,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Start/WarStartMenu.h"
 #include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -31,6 +32,19 @@ namespace
 	constexpr double TwiceWithin = 0.35;     // between two presses of a group
 	constexpr double PictureAfter = 1.0;     // seconds of the world, so that the ground is there
 	constexpr float FarView = 40000.f;       // cm; as far as the frame on the map reaches
+}
+
+namespace
+{
+	const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
+
+	/** The rule of a test a key stands for, as an index of EWarCheat. */
+	int32 CheatOf(const FKey& Key)
+	{
+		const FKey Keys[] = {EKeys::F, EKeys::I, EKeys::U, EKeys::L};
+		static_assert(UE_ARRAY_COUNT(Keys) == int32(EWarCheat::Count));
+		return MakeArrayView(Keys).IndexOfByKey(Key);
+	}
 }
 
 AWarScreen::AWarScreen()
@@ -362,7 +376,17 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (bMenu)
 	{
+		const int32 Cheat = CheatOf(Key);
+		if (IsTest() && Cheat != INDEX_NONE)
+		{
+			SwitchCheat(EWarCheat(Cheat));
+			return true;
+		}
 		return false;
+	}
+	if (Start().IsAsking())
+	{
+		return PressStartKey(Key);
 	}
 	if (AsksLevel())
 	{
@@ -373,7 +397,6 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		}
 		return Level != nullptr;
 	}
-	static const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Digits); ++Index)
 	{
 		if (Key == Digits[Index])
@@ -427,7 +450,7 @@ void AWarScreen::ReadKeys()
 {
 	static const TArray<FKey> Watched = []
 	{
-		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete,
+		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -859,6 +882,57 @@ FName AWarScreen::LastLevel() const
 void AWarScreen::ChooseLevel(FName Level)
 {
 	GetWorld()->GetSubsystem<UWarLevelChoice>()->Answer(Level);
+	Refresh();
+}
+
+UWarStartMenu& AWarScreen::Start() const
+{
+	return *GetWorld()->GetSubsystem<UWarStartMenu>();
+}
+
+bool AWarScreen::PressStartKey(const FKey& Key)
+{
+	UWarStartMenu& Menu = Start();
+	const int32 Digit = MakeArrayView(Digits).IndexOfByKey(Key);
+	const int32 Cheat = CheatOf(Key);
+	const bool bRules = Menu.Now().Battle <= 0;
+	if (Digit != INDEX_NONE) { Menu.Choose(Digit); return true; }
+	if (Key == EKeys::Up || Key == EKeys::Down) { Menu.Choose(Menu.Chosen() + (Key == EKeys::Up ? -1 : 1)); return true; }
+	if (Key == EKeys::Enter) { Menu.Begin(); return true; }
+	if (bRules && Cheat != INDEX_NONE) { Menu.Switch(EWarCheat(Cheat)); return true; }
+	if (bRules && Key == EKeys::M) { Menu.NextMap(); return true; }
+	if (bRules && Key == EKeys::O) { Menu.NextOpponent(); return true; }
+	if (bRules && Key == EKeys::E) { Menu.SwitchUnits(); return true; }
+	return false;
+}
+
+void AWarScreen::SaveLayout(const FString& Name)
+{
+	const FString Why = Start().Save(Name);
+	SaveNews = Why.IsEmpty() ? TEXT("Saved") : Why;
+}
+
+void AWarScreen::GoToStart()
+{
+	Player()->SetPause(false);
+	UGameplayStatics::OpenLevel(this, FName(*UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName())), true, TEXT("Menu=1"));
+}
+
+bool AWarScreen::IsTest() const
+{
+	const AWarSide* Own = Match()->Side(Side());
+	return Own && Own->bTest;
+}
+
+bool AWarScreen::HasCheat(EWarCheat Cheat) const
+{
+	const AWarSide* Own = Match()->Side(Side());
+	return Own && Own->Has(Cheat);
+}
+
+void AWarScreen::SwitchCheat(EWarCheat Cheat)
+{
+	Ask(TEXT("cheat"), nullptr, War::Name(Cheat), FVector::ZeroVector, !HasCheat(Cheat));
 	Refresh();
 }
 

@@ -11,7 +11,7 @@ const index = '/production/matches';
 const colours = ['#3987e5', '#e66767', '#199e70', '#c98500', '#9887ef', '#e76624', '#00a8b8', '#e24d8b']; // as the sides in the game
 const levelNames = { bug: '✖ Bug', odd: '▲ Odd', look: '⚑ Marked' };
 const count = value => Math.round(value).toLocaleString('en');
-const nameOf = ({ side, computer, level }, kind) => 'Side ' + side + (kind === 'battle' ? '' : computer ? ' (' + (level ? 'computer, ' + level : 'computer') + ')' : ' (player)');
+const nameOf = ({ side, computer, level }, kind) => 'Side ' + side + (kind === 'battle' || kind === 'test' ? '' : computer ? ' (' + (level ? 'computer, ' + level : 'computer') + ')' : ' (player)');
 const day = started => new Date(started).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const words = id => id.replaceAll('-', ' ');
 
@@ -55,13 +55,13 @@ async function showList() {
   if (!matches.length && !broken.length) return main.append(empty('No match yet.'));
   if (broken.length) main.append(el('p', { role: 'alert' }, 'Cannot be read: ' + broken.join(', ')));
   const only = new URLSearchParams(location.search).get('show') ?? 'all';
-  const choices = [['all', 'All'], ['player', 'Played by hand'], ['computer', 'Computers'], ['battle', 'Big battles']];
+  const choices = [['all', 'All'], ['player', 'Played by hand'], ['computer', 'Computers'], ['battle', 'Big battles'], ['test', 'Tests']];
   main.append(el('nav', { class: 'actions match-filter', 'aria-label': 'Which matches' }, choices.map(([id, name]) =>
     el('a', { href: id === 'all' ? index : index + '?show=' + id, ...(id === only ? { 'aria-current': 'true' } : {}) }, name))));
   const shown = matches.filter(({ kind }) => only === 'all' || kind === only);
   if (only !== 'player') main.append(...batches.filter(({ kind }) => only === 'all' ? kind !== 'battle' : kind === only).map(batchPanel));
   main.append(shown.length ? table('Matches', ['Match', 'Result', 'Length', 'Found', 'Batch'], shown.map(match => [
-    link(day(match.started), index + '/' + match.id), result(match), clock(match.seconds), counted(match.findings), match.batch || (match.kind === 'player' ? 'By hand' : '—')]))
+    link(day(match.started), index + '/' + match.id), result(match), clock(match.seconds), counted(match.findings), match.batch || ({ player: 'By hand', test: 'Test' }[match.kind] ?? '—')]))
     : empty('No match of this kind yet.'));
 }
 
