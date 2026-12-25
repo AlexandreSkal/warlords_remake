@@ -1,4 +1,4 @@
-"""Checks of the Quarry coming back (T379): python3 verify_coming_back.py <work dir> <dir with quarry-{light,stage-1,stage-2}.glb>"""
+"""Checks of the Quarry coming back (T379): python3 verify_coming_back.py <work dir> <dir with quarry-{light,stage-1,stage-2}.glb> [level-3]"""
 import json
 import struct
 import sys
@@ -7,8 +7,10 @@ from pathlib import Path
 import numpy as np
 
 import coming_back as cb
+import coming_back_level
 
-WORK, APPROVED = Path(sys.argv[1]), Path(sys.argv[2])
+WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), "level-3" in sys.argv
+NAME = "quarry-level-3" if LEVEL else "quarry"
 KIND, WIDE = {5126: "f4", 5125: "u4", 5123: "u2", 5121: "u1"}, {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 bad = []
 
@@ -31,7 +33,7 @@ def load(path):
 
 
 z_up = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-mine = cb.Return(WORK / "pieces.npz")
+mine = (coming_back_level if LEVEL else cb).Return(WORK / "pieces.npz")
 o = mine.owner
 face_part = o[mine.corner[np.cumsum(mine.sizes) - mine.sizes]]
 tris = mine.sizes - 2
@@ -51,7 +53,7 @@ for s, p, name in ((1, .30, "stage-1"), (2, .56, "stage-2"), (3, 1.0, "light")):
     on = [k for k in range(len(mine.t0)) if mine.t0[k] < p - 1e-9 < mine.t1[k] - 1e-9 and here[mine.seg_part[k]]]
     check(f"{name}: nothing on its way", not on, sorted({str(mine.names[mine.seg_part[k]]) for k in on}))
     # The approved model itself: every corner in its place, with its place on the picture.
-    doc, get = load(APPROVED / f"quarry-{name}.glb")
+    doc, get = load(APPROVED / f"{NAME}-{name}.glb")
     co, loops, grid = mine.at(p), here[o[mine.corner]], {}
     co[:, 2] = np.where(co[:, 2] > -5, np.maximum(co[:, 2], 0), co[:, 2])  # the approved models are cut flat at the ground
     for q, uv in zip(co[mine.corner[loops]], mine.uv[loops]):
@@ -94,6 +96,8 @@ def over_rock(p, co):
     return co[:, 2] - np.maximum(h, 0)
 
 
+X, Y = np.meshgrid(mine.gx, mine.gy)
+over_rock.top = lambda p: -over_rock(p, np.stack([X.ravel(), Y.ravel(), np.zeros(X.size)], 1)).reshape(X.shape)
 pop = []
 for t in np.unique(np.r_[mine.start, mine.end[mine.end < 1], mine.gap[mine.gap < 1]]):
     starts = (mine.start == t).any() or (mine.gap[:, 1] == t).any()
@@ -112,11 +116,15 @@ seen = []
 for k in mine.skins:  # a rock that goes or comes does so under the other one
     for t in (k.part.start, k.part.end):
         if .3 < t < 1:
-            out = over_rock(t, k.at(t))
-            seen.append((str(k.part.name), round(float(t), 3), round(float((out > .05).mean()), 3)))
-check("rock appears and goes under other rock", all(q[2] < .02 for q in seen), seen)
+            whole = np.zeros((len(mine.co), 3))
+            whole[k.rows] = k.at(t)
+            some = np.concatenate([[*(c := whole[mine.corner[a:a + n]]), *(c + np.roll(c, -1, 0)) / 2, c.mean(0)] for a, n in zip(np.cumsum(mine.sizes) - mine.sizes, mine.sizes) if o[mine.corner[a]] == o[k.rows[0]]])
+            out = over_rock(t, some)
+            far = [min(z, np.hypot(X - q[0], Y - q[1])[over_rock.top(t) >= q[2]].min(initial=9)) for q, z in zip(some[out > .05], out[out > .05])]
+            seen.append((str(k.part.name), round(float(t), 3), round(float((out > .05).mean()), 3), round(float(max(far, default=0)), 2)))
+check("rock appears and goes under other rock: share of its points over it, and how far out", all(q[2] < .02 and q[3] < .10 for q in seen), seen)
 
-path = WORK / "quarry-coming-back.glb"
+path = WORK / f"{NAME}-coming-back.glb"
 if path.exists():
     doc, get = load(path)
     clip, joints = doc["animations"][0], len(doc["skins"][0]["joints"])
