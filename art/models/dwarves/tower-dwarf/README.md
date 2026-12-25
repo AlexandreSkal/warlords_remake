@@ -41,3 +41,31 @@ python3 compose.py <pictures> <out>
 - `CLAY` in `pieces.py` darkens the clay: its relief is deeper than a normal picture can shade, and without it both
   models came out about 40% lighter than the approved sides. The other materials match within 4%.
 - For the animation: `pieces.load()` gives every piece with its part, group and place in each stage.
+
+## The tower going up (T364)
+
+One number, progress 0 to 1, gives the place of every piece, so the work stops anywhere and runs backwards. Stage 1 is
+0.30 and stage 2 is 0.56, as in the Citadel; both are the approved stages, checked corner by corner.
+
+| File | What it does |
+|---|---|
+| `make_light.py -- <work> places` | `places.pickle`: every piece with its place on the picture (half a minute) |
+| `going_up.py` | Every piece with start, end and path; shutters and crane; numpy only |
+| `make_going_up.py` | Shade, GLB, stills, films, and the Smiths (`MEN`: ways and jobs) |
+| `empty_ground.py <field.png>` | The drawn battlefield without a building, for the film |
+| `run_going_up.sh <mesh, glb, still, film or back> ...` | Runs it; `film` is the whole work (3 minutes), `back` stops and takes it down again |
+| `verify_going_up.py <places.pickle> <light>` | Empty at 0, the stages, the light model at 1, no jumps, the load over the wall (half a minute) |
+
+- Clay: a cell of wall grows out of the one below, on the faces of the finished tower. Opposite quarters rise together, as
+  the steps of the stages show; the two shutters climb while the other quarters rise.
+- Bare clay turns into the finished picture (rain, damp) column by column, just after each stage.
+- Nothing flies: bands go up in eight bars, the dome in 24 plates, after they waited on the ground fitted together. The
+  last load of the crane is a stack of these plates.
+- New against the approved stages, only after 0.56: two more platforms, longer poles, two short ladders, a second floor
+  inside, and the mast of the crane grows 4.3 m, held by three ropes. Without that the jib would run into the wall.
+- `tower-dwarf-going-up.glb` (40,599 triangles, 22,468 at most at once, only while it is built) carries the hours: UV2
+  start and end, UV3 and UV4 path and duration (negative: it does not leave the way it came), UV5 the
+  kind (the second number of each UV is stored as 1 - value, as glTF does). The `.json` has turn, scale and height of the shutters, wheel, jib and load for 961 steps, to use as curves.
+  `M_CitadelSite` in Unreal reads such hours, but not these kinds yet.
+- The Smiths use their approved clips and are only in the film: in the game the builder disappears (T217).
+- If the light model is made again, run `places`, `mesh`, `film` and `back` again.

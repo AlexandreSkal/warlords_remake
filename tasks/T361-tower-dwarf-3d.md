@@ -1,7 +1,7 @@
 ---
 id: T361
 title: Dwarf Tower in 3D, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T361-tower-dwarf-3d
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body, model/light, model/stage-1 and model/stage-2 of the Dwarf Tower in the Hub and approve or leave a note
+waiting_on: none
 ---
 
 ## Goal
@@ -30,7 +29,7 @@ walls line up, with the scaffolding and the crane.
 - [x] `art/models/dwarves/tower-dwarf/verify.py` passes: limits, one picture set, walls of the stages line up.
 - [x] Stages look like the approved concepts.
 - [x] Everything in the Hub as review.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepts them; then mark `tripo` and `light`. (2026-12-25)
 
 ## Implementer report
 
