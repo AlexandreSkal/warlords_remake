@@ -41,6 +41,8 @@ public:
 	float ActionRate = 1.f;
 	/** A new number plays the same Action again from its start. */
 	int32 ActionTimes = 0;
+	/** Not drawn, because the player at this screen does not see it (UWarSight). */
+	bool bUnseen = false;
 
 	/** The colour its team cloth is dyed, linear. Keep the first value as TEAM in scripts/ue/import_light_unit.py. */
 	void SetCloth(const FLinearColor& Colour);

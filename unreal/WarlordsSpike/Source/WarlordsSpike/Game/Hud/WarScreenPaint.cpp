@@ -6,6 +6,7 @@
 #include "Engine/Engine.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
 #include "AIController.h"
@@ -111,9 +112,10 @@ void AWarScreen::PaintBars(float Scale)
 		Item.BlendMode = SE_BLEND_Opaque; // one batch for all of them
 		Canvas->DrawItem(Item);
 	};
+	const UWarSight& Sight = *GetWorld()->GetSubsystem<UWarSight>();
 	for (const UWarBody* Body : Match()->Bodies())
 	{
-		if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap() || Body->MaxHits <= 0.f || (Body->Hits >= Body->MaxHits && !bShowFull && !Chosen.Contains(Body)))
+		if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap() || !Sight.Sees(Side(), *Body) || Body->MaxHits <= 0.f || (Body->Hits >= Body->MaxHits && !bShowFull && !Chosen.Contains(Body)))
 		{
 			continue;
 		}

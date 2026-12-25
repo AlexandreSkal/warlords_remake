@@ -11,6 +11,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Economy/WarTrade.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -319,6 +320,18 @@ FWarPanel WarHud::Panel(const UWarMatch& Match, int32 Side, FBodies Selection)
 	}
 	Panel.Type = Body->Type;
 	Panel.Title = NameOf(*Body);
+	const UWarSight* Sight = Match.GetWorld()->GetSubsystem<UWarSight>();
+	if (const FWarMemory* Seen = Sight && !Sight->Sees(Side, *Body) ? Sight->Remembers(Side, *Body) : nullptr)
+	{
+		// In the fog of war: what he saw last, and nothing of now.
+		Panel.Kind = Seen->bMine ? FWarPanel::EKind::Mine : FWarPanel::EKind::Building;
+		Panel.bEnemy = Seen->Side != War::Neutral && Seen->Side != Side;
+		Panel.Hits = Seen->Hits;
+		Panel.MaxHits = Seen->MaxHits;
+		Panel.Lines = {{TEXT("Hits"), Whole(Seen->Hits) + TEXT(" / ") + Whole(Seen->MaxHits)}, {TEXT("Level"), FString::FromInt(Seen->Level)}};
+		Panel.Doing = TEXT("As it was last seen");
+		return Panel;
+	}
 	Panel.bOwn = Body->GetSide() == Side;
 	Panel.bEnemy = !Panel.bOwn && Body->GetSide() != War::Neutral;
 	Panel.Hits = Body->Hits;

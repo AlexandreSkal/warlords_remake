@@ -5,6 +5,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarBody.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -211,6 +212,10 @@ void UWarMissiles::Tick(float DeltaTime)
 			continue; // UWarEffects draws it as flames
 		}
 		const FVector At = Shot.At(Shot.Seen);
+		if (UWarSight::Hides(GetWorld(), At))
+		{
+			continue;
+		}
 		const FVector Way = Shot.At(Shot.Seen + 0.01f) - Shot.At(Shot.Seen - 0.01f);
 		const FName Kind = Shot.Kind->Id;
 		const FVector Size = Kind == TEXT("arrow") ? FVector(0.9f, 0.05f, 0.05f) : Kind == TEXT("bolt") ? FVector(1.8f, 0.1f, 0.1f) : FVector(Shot.Kind->bBursts ? 0.5f : 0.3f);

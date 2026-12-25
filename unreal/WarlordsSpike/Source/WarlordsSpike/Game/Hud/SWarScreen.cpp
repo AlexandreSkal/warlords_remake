@@ -4,6 +4,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -113,23 +114,39 @@ namespace
 			FSlateDrawElement::MakeBox(Out, Layer, Room.ToPaintGeometry(), bPicture ? &Ground : White(), ESlateDrawEffect::None, bPicture ? FLinearColor::White : FLinearColor(0.05f, 0.09f, 0.05f));
 
 			const UWarMatch* Match = Screen->Match();
+			const UWarSight& Sight = *Match->GetWorld()->GetSubsystem<UWarSight>();
+			if (Sight.Picture())
+			{
+				Fog.SetResourceObject(Sight.Picture());
+				FSlateDrawElement::MakeBox(Out, ++Layer, Room.ToPaintGeometry(), &Fog, ESlateDrawEffect::None, FLinearColor::Black); // dark where its opacity is high
+			}
 			const auto Dot = [&](const FVector2D& At, double Wide, const FLinearColor& Colour, int32 Above)
 			{
 				FSlateDrawElement::MakeBox(Out, Layer + Above, Room.ToPaintGeometry(FVector2D(Wide, Wide), FSlateLayoutTransform(At * Size - FVector2D(Wide, Wide) * 0.5)), White(), ESlateDrawEffect::None, Colour);
 			};
+			const auto Mark = [&](const FVector& Place, int32 Side, double Wide, bool bUnit)
+			{
+				const AWarSide* Owner = Match->Side(Side);
+				const FVector2D At = Screen->MapView().ToMap(Place);
+				Dot(At, Wide + 2.0, FLinearColor(0.f, 0.f, 0.f), bUnit ? 3 : 1);
+				Dot(At, Wide, Owner ? Owner->Colour * 1.6f : FLinearColor(0.9f, 0.75f, 0.35f), bUnit ? 4 : 2);
+			};
 			for (const UWarBody* Body : Match->Bodies())
 			{
-				if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap())
+				if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap() || !Sight.Sees(Screen->Side(), *Body))
 				{
 					continue;
 				}
-				const AWarSide* Owner = Match->Side(Body->GetSide());
-				const FVector2D At = Screen->MapView().ToMap(Body->Place());
 				const bool bUnit = Body->IsA<UWarUnit>();
 				const double Wide = bUnit ? (WarHud::IsHero(*Body) ? 6.0 : 4.0) : Body->IsA<UWarMine>() ? 7.0 : 9.0;
-				const FLinearColor Colour = Owner ? Owner->Colour * 1.6f : FLinearColor(0.9f, 0.75f, 0.35f);
-				Dot(At, Wide + 2.0, FLinearColor(0.f, 0.f, 0.f), bUnit ? 3 : 1);
-				Dot(At, Wide, Colour, bUnit ? 4 : 2);
+				Mark(Body->Place(), Body->GetSide(), Wide, bUnit);
+			}
+			for (const FWarMemory* Each : Sight.Memories(Screen->Side()))
+			{
+				if (!Each->bNow && Each->Hits > 0.f)
+				{
+					Mark(Each->Place, Each->Side, Each->bMine ? 7.0 : 9.0, false); // as he last saw it
+				}
 			}
 			TArray<FVector2f> Corners;
 			for (const FVector2D& Corner : Screen->MapFrame())
@@ -182,7 +199,7 @@ namespace
 
 		AWarScreen* Screen = nullptr;
 		bool bLooking = false;
-		mutable FSlateBrush Ground;
+		mutable FSlateBrush Ground, Fog;
 	};
 }
 

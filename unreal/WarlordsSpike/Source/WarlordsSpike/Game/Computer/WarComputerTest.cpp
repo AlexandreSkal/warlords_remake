@@ -402,7 +402,7 @@ WAR_TEST(FWarComputerPatienceTest, "Computer.Patience")
 bool FWarComputerPatienceTest::RunTest(const FString&)
 {
 	FMatchField Test;
-	UWarBuilding* Enemy = Test.Building(TEXT("citadel"), 1, Test.Start(1));
+	const FVector Enemy = Test.Building(TEXT("citadel"), 1, Test.Start(1))->Place(); // it may fall in the test
 	Test.Building(TEXT("citadel"), 2, Test.Start(2));
 	for (const float Out : {-1800.f, 1800.f})
 	{
@@ -416,7 +416,7 @@ bool FWarComputerPatienceTest::RunTest(const FString&)
 		{
 			Test.Unit(TEXT("dwarf-infantry"), 2, 3300.f + 150.f * (Index % 5), -300.f + 150.f * (Index / 5));
 		}
-		const float Took = Test.Until([&] { return Test.Of<UWarUnit>(2).FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy->Place()) < 2000.f; }).Num() >= 9; }, Seconds);
+		const float Took = Test.Until([&] { return Test.Of<UWarUnit>(2).FilterByPredicate([&](const UWarUnit* Each) { return Each->Now() && FVector::Dist2D(Each->Now()->Place, Enemy) < 2000.f; }).Num() >= 9; }, Seconds);
 		for (UWarUnit* Each : Test.Of<UWarUnit>(2))
 		{
 			Each->Hurt(100000.f, nullptr);

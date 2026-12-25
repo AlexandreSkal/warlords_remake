@@ -13,6 +13,7 @@
 #include "Game/Hud/WarScreen.h"
 #include "Game/Record/WarRecorder.h"
 #include "Game/Start/WarStartMenu.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -119,6 +120,7 @@ void AWarGameMode::StartPlay()
 	if (const int32 Army = UGameplayStatics::GetIntOption(OptionsString, TEXT("Battle"), 0); Army > 0)
 	{
 		WarBigBattle::SetUp(*Match, Army, UGameplayStatics::GetIntOption(OptionsString, TEXT("Armies"), 2), FVector::ZeroVector);
+		Cover(false);
 		Start(TEXT("battle"));
 		return;
 	}
@@ -156,6 +158,7 @@ void AWarGameMode::StartPlay()
 			FoundAt(**It, false, NAME_None);
 		}
 	}
+	Cover(bPlayer);
 	if (!bPlayer && !bComputer)
 	{
 		UE_LOG(LogWar, Error, TEXT("The map has no WarStart; nobody plays"));
@@ -168,6 +171,18 @@ void AWarGameMode::StartPlay()
 		return;
 	}
 	Open(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Level"))));
+}
+
+void AWarGameMode::Cover(bool bPlayer)
+{
+	// ?Fog=none, known or hidden. Who only watches computers sees all.
+	const FString Asked = UGameplayStatics::ParseOption(OptionsString, TEXT("Fog"));
+	const EWarFog Kind = Asked == TEXT("none") ? EWarFog::None : Asked == TEXT("known") ? EWarFog::Known : Asked == TEXT("hidden") || bPlayer ? EWarFog::Hidden : EWarFog::None;
+	UE_CLOG(!Asked.IsEmpty() && Asked != TEXT("none") && Asked != TEXT("known") && Asked != TEXT("hidden"), LogWar, Error, TEXT("There is no ?Fog=%s; say none, known or hidden"), *Asked);
+	UWarSight& Sight = *GetWorld()->GetSubsystem<UWarSight>();
+	Sight.Begin(Kind, GetDefault<AWarCameraPawn>()->Bounds + 1000.f); // the land the map of the screen shows
+	const AWarPlayerController* Player = Cast<AWarPlayerController>(GetWorld()->GetFirstPlayerController());
+	Sight.LookAs(Player ? Player->Side : 1);
 }
 
 void AWarGameMode::Open(FName Level)

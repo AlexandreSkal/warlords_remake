@@ -32,6 +32,10 @@ namespace WarBuildingLook
 	WARLORDSSPIKE_API UStaticMeshComponent* Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour);
 	/** Invisible walls over the solid cells; units and their paths go round them. */
 	WARLORDSSPIKE_API void Block(AActor& Actor, const FWarBuildingPlan& Plan);
+	/** Two flags beside the front of a model whose own banners are small from far above. */
+	WARLORDSSPIKE_API TArray<UStaticMeshComponent*> Flags(AActor& Actor, const FWarBuildingPlan& Plan, const FLinearColor& Colour);
+	/** The picture of a building that is no more, for one who did not see it fall. Nothing touches it and it is no body of the match. */
+	WARLORDSSPIKE_API AActor* Ghost(const AActor& Of, FName Type, const FLinearColor& Colour, float Built);
 	/** Takes the walls and the building away and leaves its rubble, which blocks nothing. */
 	WARLORDSSPIKE_API void Fall(AActor& Actor, const FWarBuildingPlan& Plan);
 }

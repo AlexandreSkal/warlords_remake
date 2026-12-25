@@ -282,9 +282,9 @@ void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army)
 		{
 			Now = Now * Lag;
 		}
-		if (Piece.Own->GetOwner()->IsHidden())
+		if (Piece.Own->GetOwner()->IsHidden() || Unit.Clips->bUnseen)
 		{
-			Now.SetScale3D(FVector::ZeroVector); // inside a building
+			Now.SetScale3D(FVector::ZeroVector); // inside a building, or in the fog of war
 		}
 		const bool bMoved = !Now.Equals(Piece.At, 0.001);
 		// Once more after the last step, so its previous place catches up.

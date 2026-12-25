@@ -852,6 +852,17 @@ mode; setting only an acceleration on a sleeping unit does too.
   at the computer player first (both sides lose soldiers in defence and never
   gather a wave).
 
+## Fog of war (T327)
+
+- Its look: `scripts/headless.sh scripts/ue/make_fog.py`, once in each checkout. Without
+  it the game runs with a warning: enemies hide, but the land stays clear.
+- `scripts/play_match.sh --fog <dir>` tries it with true clicks and takes pictures, on
+  L_Westeros too; `FOG_WAY="x y"` is where the enemy stands, in metres from the first builder.
+- `?Fog=none|known|hidden` in the address of the map. `play_match.sh --check` uses
+  `none`, as its pictures are of the map; maps without `WarStart` have none.
+- Its cost with 800 a side: `LOOK_OPTIONS="?Fog=hidden" scripts/time_battle.sh <dir> 800`,
+  columns `Sight` (who sees what) and `Fog` (the picture of it).
+
 ## The actor of a walking unit follows a few times a second (T333)
 
 - A unit that walks by `URTSUnitMovement` keeps its true place and facing in

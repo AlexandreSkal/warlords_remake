@@ -28,8 +28,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "UWarSight::Of, from the table sight-class of mechanics/sight.json, counted from the edge of the unit; without a View 10 cells. Nobody sees from inside a building."
       }
     },
     {
@@ -53,8 +53,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "From the table sight-number by the View number of its level, counted from its edge; a site sees as level 1, a mine 10 cells for its owner. The computer still counts with the older table view-range."
       }
     },
     {
@@ -75,8 +75,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "Update sight a few times a second, not every frame."
+        "state": "done",
+        "note": "UWarSight, five times a second for each side. Units out of sight are not drawn, clicked or taken as targets, and nothing of their fight shows; buildings and mines stay as last seen, also when they fell meanwhile. A player's order to attack a unit that goes out of sight leads to where it was. The usual game is hidden; ?Fog=known shows the land, ?Fog=none all, as does a match between computers and the end of a match. Units still choose their own targets by the distances of the combat rules, and a building may be placed on unknown land. The computer plays without fog of its own: it notes enemies within the sight (view-range) of its units and buildings, remembers buildings, and knows every mine from the start. Not for a second player over a network yet."
       }
     },
     {
@@ -121,8 +121,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Ground more than half a level (1.5 m) above the eye is hidden when the line to it climbs a cliff, steeper than a unit can walk (44 degrees). Low ground behind a hill is seen. Buildings below a cliff do not see its top either; fliers do."
       }
     },
     {
@@ -142,8 +142,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The Dwarf Runner is the only cheap scout of the first match."
+        "state": "done",
+        "note": "The Dwarf Runner sees 13 cells, against 7 of Infantry and Smith. It is the only cheap scout of the first match."
       }
     },
     {
@@ -225,8 +225,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "A picture of the ground, dots for units, squares for buildings and mines, the frame of the view; clicks look, order and aim. The whole map and all bodies show, as there is no fog yet."
+        "state": "done",
+        "note": "A picture of the ground, black where unknown and dark where not seen; dots for units in sight, squares for buildings and mines, those out of sight as last seen; the frame of the view; clicks look, order and aim. Mines are squares, not two triangles."
       }
     }
   ]
