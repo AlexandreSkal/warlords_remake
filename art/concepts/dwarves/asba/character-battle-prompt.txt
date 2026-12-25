@@ -1,0 +1,13 @@
+EDIT image 1, the approved picture of our strategy game seen by its high camera, into its final version. Image 2 is the final machine from the strict front: the standard for its beast head, grapnel caps, materials and colours. Image 3 shows the same machine from two corners: its parts and their places. Image 4 is plain blocks from the exact game camera: place, turn and SIZE of the machine and of the dwarves.
+
+KEEP from image 1: the game camera (38 degrees down), the framing, the grass with trodden mud, wheel tracks and stones, the six Dwarf Infantry with tall blue shields and axes, the skeleton warriors at the lower left, every size and place. Overcast daylight, a little brighter than image 1 so that the machine reads well.
+
+REDRAW only the machine, at the same place, turned the same way, as SMALL as it is now, exactly the machine of images 2 and 3:
+- beast head of worn red-brown copper-bronze, half goat, heavy brow, long snout down and forward, short ragged metal beard, two great bull horns, two thin horns on top curving backwards over the log;
+- long round ridge pole with an iron grapnel cap with short curved prongs at BOTH ends, on THREE A frames of broad wooden posts with domed iron bolts;
+- one round shield on each post: the half towards the beast head blue, the half towards the rear white, wavy line between them;
+- bark log hanging in TWO slings of straw-coloured rope with loose ends; at its rear a blue band between two iron rings;
+- three spikes on each side under the head: iron socket, blue band, bright steel point;
+- open frame of square beams with square iron blocks; the grass is seen through the gaps;
+- SIX solid wheels, one pair at the rear, a wide gap, two pairs close together at the front: smooth iron rim, face of THREE wide planks with only two joints, one circle of eight small studs, pale peg. No spokes.
+A little mud on the wheels, soft contact shadow on the ground. The only blue on it is #2F5FA8 on the shield halves, the log band and the spike bands. No crew on the machine, no roof, no flag. No building, no interface, no text, no health bars, no blood. Realistic, serious, not a toy.

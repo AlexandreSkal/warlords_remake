@@ -1,0 +1,8 @@
+EDIT image 1, the approved battle picture of our game, into its final version. Image 2 is the final EAGLE from the front and image 3 is the same bird from two more sides or in three views: the standard for its feathers, head, colours, tail and feet. Image 4 is the same bird in the old game: its last row shows the pose of the attack.
+
+KEEP from image 1: the game camera (38 degrees down), the framing, the meadow with trodden mud, tracks and stones, the overcast daylight, the six Dwarf Infantry with their blue shields, the three skeleton warriors at the lower left, every size and place.
+REDRAW only the two eagles, at the same places, as SMALL as they are now, each one exactly the bird of image 2:
+- the one in the middle glides about 2 m above the ground, wings fully spread, beak to the lower left, its feet tucked below, its own soft shadow on the ground at the lower right, separated from it;
+- the one at the lower left strikes at a skeleton: body upright in the air, wings high, tail down, feet stretched forward, talons open, and it gets its own soft shadow on the ground.
+Both: pure white head, yellow hooked beak, dark chocolate front of the wings, orange-brown flight feathers, white scalloped rear edge, 5 separate white-ended feathers at each wing tip, grey-brown body, blue tail (#2F5FA8) with small white tips. Feathers like a real animal, not like a toy or a carpet. Two wings, one head, one tail, two feet each.
+Nothing else is new: no other birds, no rider, no harness, no blood, no building, no interface, no text, no health bars. Realistic, serious.

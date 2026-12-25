@@ -196,7 +196,11 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "UWarVictory, asked in every step. The list of buildings is content/mechanics/standard-victory.json. Guessed: a site that is not finished does not count, a builder inside one does."
+        "note": "UWarVictory, asked in every step. The list of buildings is content/mechanics/standard-victory.json."
+      },
+      "ours": {
+        "rule": "As in WBC2. A building that is not finished does not keep a side alive; a builder at work inside one does.",
+        "decided": "owner, 2026-12-25 (T248, 44)"
       }
     },
     {

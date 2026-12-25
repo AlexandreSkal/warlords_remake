@@ -1,0 +1,276 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "asba",
+  "name": "Battering Ram",
+  "unitId": "asba",
+  "slots": {
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:21:47.676Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 189010,
+              "sha256": "aea41dc14205f801cf624de319f409cd98ba11385b1fff9f2f4c3580fcd55b70"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94968,
+              "sha256": "f56d865e099cdfa26dd86b78442964fcd6416bbd5d734c8a2f737236bc0a08dd"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69672,
+              "sha256": "eb5a008af03d1ae5bd101cda5a73e980249852bdbb2c0e76fcd298470337dcf1"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34936,
+              "sha256": "e4a90bdca53b0cfc05aece0459268c29e071212adefbae6dc867e9cfb8a26996"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 186626,
+              "sha256": "4d52b8183a7c74e1a19bb1c4ef6c1a5ec698b95718c29e03f5cfa07786c8cc4a"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 98542,
+              "sha256": "71e711849e2664ee1528b2111622dccea80c8dfdb0d31908d397a5360f45ff66"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:30:28.586Z",
+          "author": "claude",
+          "note": "The WBC2 machine itself with real materials: red-brown wood, blue-grey iron, copper-bronze beast head, bark log in two rope slings, six half white, half blue discs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1747048,
+              "sha256": "d6b1f2f257a7b99e9237b2bfcb5e794e577f947b6e77078b915487e06aefeeb9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2610077,
+              "sha256": "ecb0615f1a2dbf3c3cbb7029cd45e831439035ec644d33a5859bf318103a5334"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/asba/option-prompt.txt + option-a.txt + option-a-fix.txt",
+            "references": [
+              "WBC2 Battering Ram portrait and six game views (ASBA), enlarged",
+              "scale guide, art/concepts/dwarves/asba/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts are there, at their places. The head reads a little more like an ox than a goat; WBC2 is too small to tell."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Cabeça de Cobre"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:30:28.910Z",
+          "author": "claude",
+          "note": "Same machine in dark oak and riveted iron: larger shields with a boss, ridged horns, goat head with a metal beard, wider blue cloth on the log",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2345655,
+              "sha256": "720919ca506eb0e4deb801809363cad73626408854e32ced42c21c58d4c23b3d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2330328,
+              "sha256": "577093283e4b20c68893051fc259ff2d14ecbce2127b59e3b1671e11093c29ca"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/asba/option-prompt.txt + option-b.txt + option-b-fix.txt",
+            "references": [
+              "WBC2 Battering Ram portrait and six game views (ASBA), enlarged",
+              "scale guide, art/concepts/dwarves/asba/scale",
+              "dwarf-infantry character v005 in-game",
+              "citadel character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details are there. The joints of the wheel planks are missing; in the battle picture the blue cloth runs too far forward on the log and the dwarves carry pointed shields; the metal beard is longer than asked."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Carvalho e Bode"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:30:29.048Z",
+          "author": "claude",
+          "note": "The same machine designed today: squared ridge beam, log hung from iron yokes and short chains with rope round it, front of the log hooped, forged plate head, large domed shields, ribbed wheels",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1982480,
+              "sha256": "8a2a98eeab5f50d61a581f24e62db67c0345f8ea934d1008fcd0e0e3930b5130"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2876742,
+              "sha256": "a49010f57da422887e3807c7589a1acdbb951d1ffd7eabe34a77bf1e291397f5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/asba/option-prompt.txt + option-c.txt",
+            "references": [
+              "WBC2 Battering Ram portrait and six game views (ASBA), enlarged",
+              "scale guide, art/concepts/dwarves/asba/scale",
+              "dwarf-infantry character v005 in-game",
+              "citadel character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. The thin horns are longer in the high views than in the front view, chains took the place of the flat links, and the dwarves in the battle picture are a little too large."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Bronze Forjado"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:52:02.541Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in full detail, nothing removed. The sheet shows it from two corners, because the front hides the log, slings, shields and wheel faces",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2139814,
+              "sha256": "510946e3df99a2718d754a4c55083bc7132aa56a2162d433446f51ce68767a30"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2741247,
+              "sha256": "d1394b51dea293d87d0d0ae6e0d8fe5795b6d41c593644181ff0acb8d5ebc78f"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1334789,
+              "sha256": "6f126a2409dc994d9694bce7caa7194753bb737d42a9011147789c02a978a5f1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex), finished with Pillow",
+            "prompt": "art/concepts/dwarves/asba/character-front-prompt.txt; sheet: character-sheet-prompt.txt; finish_character.py; battle: character-battle-prompt.txt",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "scale guide, art/concepts/dwarves/asba/scale",
+              "WBC2 Battering Ram portrait (ASBA), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of wbc2-details.md are there, over the front and the sheet. Front enlarged from 1254 to 2048 px. Head more goat than in VA01, closer to WBC2. Shield halves of the rear view turned by script"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Conceito final: Cabeça de Cobre"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T03:46:41.351Z",
+      "by": "owner",
+      "concept": null
+    }
+  }
+}

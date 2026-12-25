@@ -27,23 +27,23 @@
       "name": "Selection limit",
       "group": "Selection",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
         "rule": "At most 32 units fit in a selection, less if large ones are in it: a large unit takes more than one place.",
         "source": "0x5115b0",
         "certainty": "confirmed"
-      },
-      "question": {
-        "text": "WBC2 lets a player command 32 units at once, but we aim at armies of 100. Do we keep a limit?",
-        "recommendation": "No limit. Give the order to every selected unit and let formations grow with the group."
       },
       "links": [
         "match/army-limit"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": "No limit is built."
+      },
+      "ours": {
+        "rule": "No limit: any number of units can be selected and ordered at once.",
+        "decided": "owner, 2026-12-25 (T248, 32)"
       }
     },
     {
@@ -95,23 +95,23 @@
       "name": "Diagonal steps",
       "group": "Movement",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
         "rule": "A diagonal step takes the same time as a straight one, so a unit covers 1.41 times the ground when it walks diagonally. The map is drawn flattened (32 x 24 pixels a cell), which hides it.",
         "source": "0x52c340; about 0.45 s a diagonal cell measured in play at Speed 10",
         "certainty": "confirmed"
-      },
-      "question": {
-        "text": "Units in Unreal turn freely and are not tied to cells. Do diagonals stay 41% faster?",
-        "recommendation": "No. Use the same metres a second in every direction, taken from the straight step."
       },
       "links": [
         "control/move-speed"
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Units walk freely at WarPace; no cells."
+      },
+      "ours": {
+        "rule": "The same metres a second in every direction, taken from the straight step.",
+        "decided": "owner, 2026-12-25 (T248, 43)"
       }
     },
     {
@@ -142,7 +142,7 @@
       "name": "Units block each other",
       "group": "Movement",
       "origin": "wbc2",
-      "decision": "same",
+      "decision": "changed",
       "wbc2": {
         "rule": "Units, own ones too, block the cells they stand on; nobody walks through or pushes another. A unit whose way is taken waits about five steps, then looks for a way around, and searches again until it gets there. When its goal cell is taken it stops at the nearest free one. Air and ground are separate layers.",
         "source": "0x42d880, 0x42ddf0, 0x42a7d0; no code that pushes units was found",
@@ -156,6 +156,10 @@
       "unreal": {
         "state": "none",
         "note": "In Unreal use avoidance between moving units, but keep standing units solid."
+      },
+      "ours": {
+        "rule": "As in WBC2, but an idle unit steps aside for units of its own side that want to pass, and goes back. Units that fight, work or hold their place stay solid, and so does every enemy.",
+        "decided": "owner, 2026-12-25 (T248, 46)"
       }
     },
     {

@@ -1,0 +1,207 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "aaeg",
+  "name": "Eagle",
+  "unitId": "aaeg",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:24:11.614Z",
+          "author": "claude",
+          "note": "The WBC2 eagle itself as a real animal: white head, dark and orange-brown wings with a white scalloped edge, blue tail. No gear",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1606202,
+              "sha256": "993cf3b485d8a49d3ec0da772239e1a0d9d33c7fa89277d21a382c239d85f4c9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2748041,
+              "sha256": "1d1b984d9951e7d46d4c78c1902b2d44e5cbf27ef2410dc290996cc89464a997"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aaeg/option-prompt.txt + option-a.txt",
+            "references": [
+              "WBC2 Eagle portrait and nine game views (AAEG), enlarged",
+              "scale guide, art/concepts/dwarves/aaeg/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 16 parts are there, at their places and in their colours. Legs and feet a little larger than on the sprite."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Cabeça Branca e Cauda Azul"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:24:11.903Z",
+          "author": "claude",
+          "note": "The same eagle raised by dwarves: heavier, muted colours, longer blue tail, chest strap with an iron ring, short blue cloth on the back, iron ankle rings",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1771779,
+              "sha256": "d33fd10591a96c7daefb9b8e1f31b323fe4791a3d90b5c6dcdf94050264342e4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2449601,
+              "sha256": "cf0c6b140b3a76c1b6051ed36d29f5eb45c9523a72655e27491be95d4717ecf7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aaeg/option-prompt.txt + option-b.txt, then option-b-fix.txt and option-b-cloth-fix.txt",
+            "references": [
+              "WBC2 Eagle portrait and nine game views (AAEG), enlarged",
+              "scale guide, art/concepts/dwarves/aaeg/scale",
+              "dwarf-infantry character v005 in-game",
+              "dwarf-runner character v002"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details are there. Sheet: in the middle view the foremost wing-tip feathers are dark, without white ends. Battle: the ring sits too far back, so the blue cloth is hardly seen, and there is a small blue spot at the thigh."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Couro e Ferro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:24:12.439Z",
+          "author": "claude",
+          "note": "The same eagle as a sharp hunter: deeply split pointed wing tips, longer tail, blue recognition stripe across each wing, iron blade on the rear claw",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1854680,
+              "sha256": "7c79de9e77ab56e180710a6fb52ea604d7135c306c93fc357ee5243f29fd08db"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2678288,
+              "sha256": "158b6b61c0a01f2bce0667220c5c6c5773de1e7873abffa593e32ea34079ac9a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aaeg/option-prompt.txt + option-c.txt, then option-c-fix.txt",
+            "references": [
+              "WBC2 Eagle portrait and nine game views (AAEG), enlarged",
+              "scale guide, art/concepts/dwarves/aaeg/scale",
+              "dwarf-infantry character v005 in-game",
+              "dwarf-runner character v002"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. The iron blades of the rear claws are seen only in the front view, and the eagle of the battle is slightly smaller than the guide."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Faixas nas Asas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:33:17.152Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in a glide, full feather detail, nothing added. The sheet shows it from above and below, because the front hides the blue tail and the upper side",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 527258,
+              "sha256": "5eb1b68e93c1b0c10cfa270adcfed2b33bb6e194813037806e3526d308bd74b7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2218921,
+              "sha256": "9e1af17b333849d183ce0a76b6e09d49b9790921ca888de8b2fa681bde0340d3"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1786430,
+              "sha256": "8883b19458a0ba82e6e3126f8c2a5774472a07ef76b04cee828873e91f8476f2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex), finished with Pillow",
+            "prompt": "art/concepts/dwarves/aaeg/character-front-prompt.txt; sheet: character-sheet-prompt.txt, character-sheet-fix-prompt.txt; finish_character.py; battle: character-battle-prompt.txt, character-battle-wing-prompt.txt",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "WBC2 Eagle portrait and game views (AAEG), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 16 parts of wbc2-details.md are there, over the front and the sheet. Front enlarged from 1672 to 2048 px. Legs still a little longer than on the sprite, as in VA01; the body looks browner in the front than in the sheet, the sheet rules the colour"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T03:27:07.017Z",
+      "by": "owner",
+      "concept": null
+    }
+  }
+}

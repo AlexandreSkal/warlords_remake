@@ -1,0 +1,10 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "common",
+  "unit": "gold-mine",
+  "name": "Gold Mine",
+  "kind": "building",
+  "unitId": "brg0",
+  "slots": {}
+}
