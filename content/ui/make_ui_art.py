@@ -3,8 +3,8 @@
 command buttons, gems, card slots, resource and command icons, and a hero
 portrait, in the style of WBC2 but our own. No WBC2 bitmap is read.
 
-Run from anywhere: python3 game/art/make_ui_art.py
-Writes game/art/ui/*.png. The output is deterministic.
+Run from anywhere: python3 content/ui/make_ui_art.py
+Writes content/ui/art/*.png, which the Unreal game loads. The output is deterministic.
 """
 import math
 import random
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-OUT = Path(__file__).resolve().parent / "ui"
+OUT = Path(__file__).resolve().parent / "art"
 SS = 4  # Supersampling: draw large, scale down for smooth edges
 
 GOLD_LIGHT = (255, 226, 140)

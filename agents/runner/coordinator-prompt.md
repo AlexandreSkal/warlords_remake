@@ -16,13 +16,13 @@ Portuguese in your final message; files and commits are in English.
    review, and tasks whose implementer is not codex. One task at a time.
 2. Worktree: `../warlords-<id>` on the task's `branch`. Create it from
    the branch, or from `origin/main` if that is missing too (`npm ci` in `hub/`
-   for Hub tasks; copy `game/bin` and `game/.godot` for game tasks). If it exists, commit any
+   for Hub tasks). If it exists, commit any
    leftover changes as `WIP <id>` first.
 3. Implement with the TDD skill: failing test first, then the code. Stay in
    the task's `scope`. Run `npm test`, `npm run test:e2e` and
    `npm run validate-content` in `hub/` when the task touches the Hub or
-   `content/`, and `game/verify.sh` when it touches `game/`, `simulation/`,
-   `bridge/` or the scene (Python tasks: `python -m unittest`
+   `content/`, and `make -C simulation test` when it touches `simulation/`
+   (Python tasks: `python -m unittest`
    in `reverse-engineering/scripts`). Append the report to the task file
    (changed files, failing then passing output), status `review`. Commit
    with the trailer `Co-Authored-By: Codex <noreply@openai.com>`.

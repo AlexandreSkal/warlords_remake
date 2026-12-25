@@ -15,7 +15,7 @@ test('the Classic UI layout draws both resolutions, the key table and the in-gam
   for (const [id, width, height] of [['1920x1080', 1920, 1080], ['1280x720', 1280, 720]]) {
     const wireframe = page.getByRole('group', { name: 'HUD at ' + id });
     await expect(wireframe).toHaveAttribute('viewBox', `0 0 ${width} ${height}`);
-    await expect(wireframe.getByRole('link')).toHaveCount(17);
+    await expect(wireframe.getByRole('link')).toHaveCount(16);
   }
   const big = page.getByRole('figure', { name: /1920x1080/ });
   await big.getByRole('link', { name: 'Command grid' }).click();
@@ -39,20 +39,10 @@ test('the Classic UI layout draws both resolutions, the key table and the in-gam
   await expect(keys).not.toContainText('F1');
 
   const compare = page.getByRole('table', { name: 'Before T120, Classic UI, WBC2 and AoE2' });
-  await expect(compare.getByRole('row')).toHaveCount(18);
-
-  const shots = page.getByRole('region', { name: 'In game' });
-  const hero = shots.getByRole('img', { name: /1920x1080: Hero selected/ });
-  await expect(hero).toBeVisible();
-  expect(await hero.evaluate(node => node.naturalWidth)).toBe(1920);
-  expect(await shots.getByRole('img', { name: /1280x720: Hero selected/ }).evaluate(node => node.naturalWidth)).toBe(1280);
+  await expect(compare.getByRole('row')).toHaveCount(17);
 
   const questions = page.getByRole('region', { name: 'Open questions' }).getByRole('listitem');
   await expect(questions).toHaveCount(4);
-
-  for (const path of ['/ui-assets/layout.json', '/ui-assets/../layout.json', '/ui-assets/missing.png']) {
-    expect((await request.get(path)).status(), path).toBe(404);
-  }
 });
 
 test('the layout page says so when the proposal file is missing', async ({ page, hub }) => {

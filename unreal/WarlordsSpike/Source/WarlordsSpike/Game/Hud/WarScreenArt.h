@@ -10,7 +10,7 @@ struct FWarMapView;
 
 /**
  * The look of the Classic UI: the pictures of content/ui/art (drawn by
- * game/art/make_ui_art.py), its colours, and the places of content/ui/layout.json.
+ * content/ui/make_ui_art.py), its colours, and the places of content/ui/layout.json.
  */
 struct FWarScreenArt
 {

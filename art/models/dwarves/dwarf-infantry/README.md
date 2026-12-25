@@ -248,6 +248,6 @@ approved both before the 3D runs.
 - `AttackSlash` and `AttackTripo` are kept for reference only; they have the
   closed hand but the gear may touch the body there.
 - No LODs yet; gear is about 2.9k triangles per piece, the body 16.5k.
-- Engine integration (Unreal after T126, or Godot `BoneAttachment3D`):
+- Engine integration (Unreal):
   read `gear-tiers.json`, put the meshes on sockets and swap them when an
   upgrade completes, tested through the upgrade button and its shortcut.

@@ -43,19 +43,17 @@ Every owner request becomes a task file in `tasks/` before work starts.
   the project is organised. Day-to-day detail goes to `PROGRESS.md`.
 - Commit messages: what changed and why; end with the attribution trailer
   of the agent that did the work.
-- After merging anything that touches `simulation/`, `bridge/`, `game/` or
-  `content/` into `main`, run `bridge/build.sh` and `game/verify.sh` in the
-  primary checkout (close the owner's Godot first). Worktree builds do not
-  update it; the game shows an "Out-of-date build" banner when
-  `game/bin/build.stamp` no longer matches the sources (2026-12-18).
+- After merging anything that touches `unreal/WarlordsSpike/Source` or the
+  `content/` it reads into `main`, build and test in the primary checkout with
+  `unreal/scripts/build_and_test.sh Warlords.Game` (close its Unreal first;
+  never close the owner's). Worktree builds do not update it.
 - GitHub origin: https://github.com/AlexandreSkal/warlords_remake.
   Push at every milestone.
 
 ## Milestones
-Phase 3 (T072 minimap, T073 fog of war, T074 control groups and HUD) is done.
-Balance plan (T098-T107, 2026-12-18) is done: Hub Balance/Mechanics/Attributes,
-simulation reads them, match start, F1-F9 actions (replaced by letters in T120),
-day/night, grid, elevation.
+The first prototype, in Godot 4 (T049-T122), was removed on 2026-12-25 (T144).
+Its last commit is the tag `godot-final`; `tasks/T144-retire-godot.md` lists
+what it had and where to read it (`git show godot-final:game/README.md`).
 
 - Reverse-engineering workspace (Ghidra + REA) — done
 - AoE2 DE reference (T116): read-only extraction from the Steam install into
@@ -65,7 +63,7 @@ day/night, grid, elevation.
 - Hub v1 with reference data and file-based feedback — done
 - Hub Update button → Codex headless (T001, T075) — done
 - Blender MCP (T132): configured in `.mcp.json`, used with a Blender the owner opens; scripts stay the source of truth — done
-- Godot 4 selected for the prototype. Phase 1 foundation verified in T050–T055. Phase 2 starts with RTS controls (T056). Keep C++ simulation independent of Godot.
+- The game in Unreal Engine 5.9 (T248 on) — in progress, see `PROGRESS.md`
 
 ## Structure
 
@@ -86,11 +84,9 @@ day/night, grid, elevation.
   versioned), `extracted/` and `ghidra-projects/` (generated, gitignored).
 - `game-files/wbc2/`: copy of the game (gitignored; never edit the original
   in `~/Games/Heroic/Warlords Battlecry 2`).
-- `simulation/`: portable C++20 core. Run `make -C simulation test`.
-- `bridge/`: Godot native adapter. Build before opening the project.
-- `game/`: Godot 4 desktop project. Run `game/verify.sh` for desktop checks. See `game/README.md`
-  The only HUD is the Classic UI (T120, `content/ui/layout.json`); its art is
-  drawn by `game/art/make_ui_art.py`.
+- `simulation/`: portable C++20 core of the first prototype. No game runs it since T144; kept as reference. Run `make -C simulation test`.
+- `content/ui/`: the only HUD, the Classic UI (T120): places and keys in `layout.json`,
+  pictures in `art/`, drawn by `make_ui_art.py`. The Unreal game reads them.
 - `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
   captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
   in git: the scripts rebuild them. `unreal/units/*.json`: one light unit each,
@@ -146,9 +142,9 @@ day/night, grid, elevation.
 ## Rules
 
 - Always test every building, unit recruitment and upgrade through both a
-  viewport button click and its keyboard shortcut in game/economy_test.gd.
-  Advance simulation during mouse clicks and verify the resulting
-  structure, unit or level. Extend both paths for every new action.
+  screen button click and its keyboard shortcut, in the tests of the Unreal
+  screen (`Game/Hud/WarScreenTest.cpp`). Verify the resulting structure, unit
+  or level. Extend both paths for every new action.
 
 - Only units inside `content/art/unit-standard.json` enter the game (owner,
   2026-12-23). `import_light_unit.py` refuses the others.
