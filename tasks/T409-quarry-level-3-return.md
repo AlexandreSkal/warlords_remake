@@ -1,7 +1,7 @@
 ---
 id: T409
 title: Return animation of the Quarry, level 3
-status: in_progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T409-quarry-level-3-return
@@ -26,8 +26,8 @@ quarry of level 3 from its ruin to the finished one, as at level 1, driven by on
 
 - [x] `verify_coming_back.py <work> <models> level-3` passes.
 - [x] Level 1 moves exactly as before.
-- [ ] The film shows the approved ruin, half restored and finished quarry; a second one stops and runs backwards.
-- [ ] In the Hub as review.
+- [x] The film shows the approved ruin, half restored and finished quarry; a second one stops and runs backwards.
+- [x] In the Hub as review.
 - [ ] The owner accepts it.
 
 ## Implementer report
