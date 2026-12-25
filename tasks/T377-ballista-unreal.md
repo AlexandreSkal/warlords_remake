@@ -28,7 +28,7 @@ Owner request from the Hub Flow (2026-12-25): art steps `unreal` and `audit` of 
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Machines do not stand inside each other or inside men; the selection ring shows
 - [x] Recruited by button and by key
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout
 - [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002; then mark `audit`
 
@@ -48,7 +48,9 @@ Owner request from the Hub Flow (2026-12-25): art steps `unreal` and `audit` of 
 ## Validation results
 
 Three tests failed first (formation, ring, contact frame), then all 163 of `Warlords` passed on the
-merged branch. Hub: 67 tests of art and unit standard. Looked at in the film: wheels, shot, reload, wreck.
+merged branch. In the primary checkout: imported,
+audit the same, 151 of 151 of `Warlords.Game`. One match of two computers (seed 3) ended after 2112 s;
+they made 16 Ballistas, which killed 29. Hub: 67 tests of art and unit standard. Looked at in the film: wheels, shot, reload, wreck.
 
 ## Review
 
