@@ -475,6 +475,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:20:45.737Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 641,738 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3808423,
+              "sha256": "96991e45df0b114b69c040a39a3d3075bfe7e87f5f9bda1620f4537ab9381939"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1382061,
+              "sha256": "1385e1d29d3e77847436ddd602843ad4eed4e6cc200687c92e149dd6f81f1e86"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5917920,
+              "sha256": "a988ee68a82a298f7f3f3d3a31f906c712ce3b31957d3ae6820e137822858138"
+            },
+            {
+              "name": "armory-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 49062704,
+              "sha256": "f56b4caab9bce90f55f8318cc6c22dd126d92c038ee23155ac16bafc228ffbee"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/armory/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved front and left: outline 99.9% the same, colour within 3%. The weapon racks are loose props, only in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Armory pronto, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:20:46.056Z",
+          "author": "claude",
+          "note": "10,480 triangles, two materials (armory, and team for the blue door frame), one picture set of 4096 px shared with the stages; the two weapon racks are an object of their own",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3875659,
+              "sha256": "9d17fa4cdb39cc70deaecf5aa7d36276c33b618b05e726306a238708b1758b72"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3853159,
+              "sha256": "15e404c4791031a23b55b9724faf06b78d4bb64fc35cdb1fb94d5fae00d8bb09"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1399379,
+              "sha256": "c591b9e238312ec1ca85e60a2c0d8e6064a3e56cc0b5b0c742d9e8cf90b5b481"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5967337,
+              "sha256": "c9455479f4738d80bf0d8e890322e55ba88a5ffc43f178e8b9b8a45fdffe1f27"
+            },
+            {
+              "name": "armory-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13690988,
+              "sha256": "dc2ed611fe087ccb441b4429de66538efd816f0b56718c5337a5375a36e3fdbc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/armory/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.8% and colour within 3% of the approved sides. Up close the skulls and the foot of the pillars show slight corners"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Armory pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:20:46.322Z",
+          "author": "claude",
+          "note": "4,987 triangles with crane and stock: skirt, pillars and buttresses of the light model cut at 1.3 to 1.8 m, same surface and same picture; objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3859010,
+              "sha256": "fa7b74fe15666911459241814a3eed3c21afccbeb8b9952a30321222185173b2"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2138162,
+              "sha256": "7d3f4826c96246868900d883340b9e9038ecc5c43a6275e5ced53d3447d990ed"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 913728,
+              "sha256": "5f3857e492ee7a0bd5d463b4c26701c31b04abe98af3a03615ffdc1808183399"
+            },
+            {
+              "name": "armory-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13340696,
+              "sha256": "1d320a99f15cb898eba1b74ba0cf1897a545744c2ade4b9abe8e3b022520f6c5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/armory/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T17:20:46.534Z",
+          "author": "claude",
+          "note": "12,769 triangles with scaffolding, crane and stock: the wall of the light model cut at 6 m, same surface and same picture; dome, iron balls and door on the ground are those of the finished building",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3812799,
+              "sha256": "3b11876f4569d7be95ef2010483d63bc66c3ccf25100a2b9b6f8d71e03e6e313"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3504757,
+              "sha256": "511f81c8ee188bed6873babeb4e93892313c41bff7f7d3a9c41ac802db2a50f9"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1145988,
+              "sha256": "f72fe69f3c76ff9388d04725c53ffee6c8b385a1058ab4e5f4a6f43bff79f6fa"
+            },
+            {
+              "name": "armory-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14146472,
+              "sha256": "a7facf2e045c00042d831dec0f422ac1c6e8383fb56287512a37834ea97fe931"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/armory/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia construção"
     }
   },
   "steps": {
