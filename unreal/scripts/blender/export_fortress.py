@@ -20,11 +20,13 @@ import bpy
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "art", "models", "dwarves", "citadel", "fortress"))
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "..", "art", "models", "dwarves", "citadel", "fortress")]
+import building_fbx
 import dress
 import going_up as up
 import light_body
 import light_shape as light
+from building_fbx import faced, fresh
 
 SRC, WORKS, OUT = sys.argv[sys.argv.index("--") + 1:][:3]
 WIDE = float(os.environ.get("CITADEL_WIDE", 16))
@@ -39,12 +41,6 @@ BODY = {"keep": (0, 2.15, 5.65, 4.4, 5.25, 9, .9, 16, "keep", None), "west": (-5
 HOLE = {"porch": (0, 24, 2.0), "forge": (32, 27, 1.7), "home": (-19, 18, 1.4)}  # No inner wall behind a door: angle, half width, top.
 RING, RING_TOP, SECTORS, STEP = (0, .23), 2.02, 44, .70
 LAY = up.LAY
-
-
-def faced(p):
-    """The art looks to -Y; the rules of the game want the front at +X, which is +X here too."""
-    p = np.asarray(p, float)
-    return np.stack([-p[..., 1], p[..., 0], p[..., 2]], -1)
 
 
 # ---------------------------------------------------------------- cutting
@@ -261,32 +257,12 @@ def site(works):
 
 
 # ---------------------------------------------------------------- files
-bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.context.scene.unit_settings.scale_length = 0.01
+fresh()
 MATERIAL = [bpy.data.materials.new("Citadel"), bpy.data.materials.new("CitadelWorks")]
 
 
 def to_object(name, t, slot=0, alpha=None, extra=()):
-    me = bpy.data.meshes.new(name)
-    n = len(t)
-    me.from_pydata((faced(t[..., :3]).reshape(-1, 3) * 100 * SCALE).tolist(), [], np.arange(3 * n).reshape(-1, 3).tolist(), shade_flat=False)
-    me.uv_layers.new(name="UVMap").uv.foreach_set("vector", t[..., 6:8].astype(np.float32).ravel())
-    for i, uv in enumerate(extra):
-        uv = np.repeat(np.array(uv, np.float32), 3, 0)
-        uv[:, 1] = 1 - uv[:, 1]  # Unreal turns v round.
-        me.uv_layers.new(name=f"Data{i + 1}").uv.foreach_set("vector", uv.ravel())
-    tone = np.ones((3 * n, 4), np.float32)
-    if alpha is not None:
-        tone[:, 3] = np.repeat(alpha, 3)
-    me.color_attributes.new("Tone", "BYTE_COLOR", "CORNER").data.foreach_set("color", tone.ravel())
-    for m in MATERIAL[:1] if not len(extra) else MATERIAL:
-        me.materials.append(m)
-    me.polygons.foreach_set("material_index", np.broadcast_to(slot, n).astype(np.int32))
-    no = faced(t[..., 3:6]).reshape(-1, 3)
-    me.normals_split_custom_set((no / np.maximum(np.linalg.norm(no, axis=1, keepdims=True), 1e-9)).tolist())
-    o = bpy.data.objects.new(name, me)
-    bpy.context.scene.collection.objects.link(o)
-    return o
+    return building_fbx.to_object(name, t, SCALE, MATERIAL if len(extra) else MATERIAL[:1], slot, alpha, extra)
 
 
 def hulls(name):
@@ -294,25 +270,11 @@ def hulls(name):
     rings = [([(b[0] + b[2] * math.sin(a), b[1] - b[2] * math.cos(a), z) for z in (0, b[4]) for a in np.linspace(0, 2 * math.pi, 13)[:-1]]) for b in BODY.values()]
     for a0, a1 in zip(*(lambda a: (a[:-1], a[1:]))(np.linspace(.27, 2 * math.pi - .27, 19))):
         rings.append([(q * math.sin(a), RING[1] - q * math.cos(a), z) for z in (0, 2.3) for a, q in ((a0, 10.6), (a0, 12.4), (a1, 12.4), (a1, 10.6))])
-    out = []
-    for i, co in enumerate(rings):
-        n = len(co) // 2
-        me = bpy.data.meshes.new("hull")
-        me.from_pydata((faced(co) * 100 * SCALE).tolist(), [], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)])
-        out.append(bpy.data.objects.new(f"UCX_{name}_{i:02d}", me))
-        bpy.context.scene.collection.objects.link(out[-1])
-    return out
+    return building_fbx.hulls(name, rings, SCALE)
 
 
 def write(name, objects):
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in objects:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = objects[0]
-    bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, name + ".fbx"), use_selection=True, object_types={"MESH"}, apply_unit_scale=True, apply_scale_options="FBX_SCALE_NONE",
-                             mesh_smooth_type="FACE", use_tspace=True, colors_type="LINEAR", path_mode="STRIP", bake_anim=False)
-    for o in objects:
-        bpy.data.objects.remove(o)
+    building_fbx.write(OUT, name, objects)
 
 
 d = np.load(os.path.join(SRC, "light.npz"))

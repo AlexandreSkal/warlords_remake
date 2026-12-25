@@ -63,6 +63,15 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 	}
 	Screen.Pick(TEXT("citadel"));
 	TestTrue(TEXT("without the dialog no card can be picked"), Screen.Placing().Type.IsNone());
+	Test.Building(TEXT("citadel"), 1, 9000.f, 0.f);
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Press(TEXT("walls"));
+		bKeys ? (void)Screen.PressKey(EKeys::T) : Screen.Pick(TEXT("tower"));
+		TestTrue(TEXT("a Dwarven Tower is in hand"), Screen.Placing().Type == TEXT("tower"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? 0.f : 1000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for"), Test.Last(TEXT("place"), TEXT("tower")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));
@@ -110,6 +119,19 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		TestTrue(TEXT("a research"), Test.Last(TEXT("research"), TEXT("weaponsmith-1")));
 		Screen.PressKey(EKeys::Escape);
 	}
+	UWarBuilding* Eyrie = Test.Building(TEXT("eyrie"), 1, 9000.f, 0.f);
+	Citadel->Level = 3;
+	Test.Player->Select({Eyrie});
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		bKeys ? (void)Screen.PressKey(EKeys::E) : Screen.Pick(TEXT("eagle"));
+		TestTrue(TEXT("an Eagle"), Test.Last(TEXT("train"), TEXT("eagle")) && Test.Asked.Last().Subject == Eyrie);
+		Test.Asked.Reset();
+		Screen.PressKey(EKeys::Escape);
+	}
+	Citadel->Level = 1;
+	Test.Player->Select({Works});
 	Screen.PressKey(EKeys::K);
 	const int32 Before = Test.Asked.Num();
 	Screen.Pick(TEXT("catapult"));

@@ -1,6 +1,7 @@
 """In a window-less -game run: drive the screen of the match with real clicks
 and keys through the console command War.Hud, and take pictures of it (T256).
 Started by check_hud.sh. Each step is a word of War.Hud; a number waits frames."""
+import math
 import os
 import time
 
@@ -488,6 +489,70 @@ hide
 measure without it
 measure without it again
 """
+if os.environ.get("HUD_BUILD"):  # on L_Match, by play_match.sh --build: a building in the hands of a player, from the key to the finished house (T380)
+    TYPE, *KEYS = os.environ["HUD_BUILD"].split()  # "tower W T": its id and the keys that take it in hand
+    WIDE = os.environ.get("BUILD_WIDE", "38")  # metres across the view
+    SPOT = os.environ.get("BUILD_SPOT", "1160 600")  # where on the screen: open ground of the first base
+    NEAR = "\n".join(f"beside {kind} 1 {right} {up}" for kind, right, up in (
+        ("dwarf-infantry", -9, -4), ("dwarf-crossbow", -10.5, -5.5), ("dwarf-lord", 3.5, -5.5), ("runelord", 5.5, -7.5), ("dwarf-runner", 1.8, -8.5)))
+    STEPS = f"""
+move 960 500
+60
+stock 1000 1000 1000 1000
+bring dwarf-runner 1 4 0
+5
+anchor
+key Period
+10
+expect selected 1 'Dwarven Smith'
+key {KEYS[0]}
+15
+key {KEYS[1]}
+10
+expect placing {TYPE}
+move {SPOT}
+10
+shot {OUT}/1-ghost.png
+10
+click {SPOT}
+10
+expect placing None
+until 0.004
+look house
+wide {WIDE}
+{NEAR}
+10
+move 960 500
+reel 5
+until 0.15
+photo {OUT}/stage-015.png
+until 0.30
+photo {OUT}/stage-030.png
+until 0.56
+photo {OUT}/stage-056.png
+until 0.80
+photo {OUT}/stage-080.png
+until 1
+50
+reel 0
+on house
+15
+expect selected 1 '{os.environ.get('BUILD_NAME', 'Dwarven Tower')}'
+shot {OUT}/in-match.png
+10
+photo {OUT}/stage-100.png
+10
+wide {float(WIDE) * 2.4}
+20
+photo {OUT}/far.png
+10
+wide {WIDE}
+look house
+beside {TYPE} 2 9 3
+4
+photo {OUT}/sides.png
+10
+"""
 if os.environ.get("HUD_TRAIL"):  # the mark of an order and the way of a chain of them, instead (T265)
     STEPS = f"""
 move 960 500
@@ -560,15 +625,32 @@ click 640 420 right
 """
 if os.environ.get("HUD_STEPS"):  # a file of steps of one's own, by play_match.sh --steps (T377)
     STEPS = open(os.environ["HUD_STEPS"]).read().replace("{OUT}", OUT)
-s = {"n": 0, "next": 60, "film": None, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+s = {"n": 0, "next": 60, "film": None, "reel": 0, "frame": 0, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+
+
+def player():
+    return next((p for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()), None)
 
 
 def world():
-    return next((p.get_world() for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()), None)
+    return player().get_world() if player() else None
+
+
+def going_up():
+    """The building of this check: a match begins with finished ones."""
+    return next((b for b in unreal.ObjectIterator(unreal.RTSBuilding) if b.get_world() and not b.get_name().startswith("Default__") and b.get_editor_property("progress") < 1), None)
+
+
+def photo(path, size="1920x1080"):
+    """Without the screen of the match."""
+    unreal.SystemLibrary.execute_console_command(world(), f'HighResShot {size} filename="{path}"')
 
 
 def tick(_):
     s["n"] += 1
+    if s["reel"] and s["n"] % s["reel"] == 0:
+        photo(f"{OUT}/film_{s['frame']:04d}.png", "1280x720")
+        s["frame"] += 1
     if s["film"] and world():
         s["film"][1] += 1
         unreal.SystemLibrary.execute_console_command(world(), f"War.Hud shot {OUT}/{s['film'][0]}-{s['film'][1]:04d}.png")
@@ -597,6 +679,42 @@ def tick(_):
         keys = step[4:].split("+")
         s["steps"][:0] = [f"keydown {k}" for k in keys] + ["2"] + [f"keyup {k}" for k in reversed(keys)] + ["3"]
         return
+    if step in ("look house", "on house"):  # the building of this check, not the first of its type
+        at = s["house"].get_actor_location()
+        if step == "look house":  # a little up, so that a high one is in the middle
+            player().get_controlled_pawn().set_actor_location(at + unreal.Vector(-350, 350, 0), False, False)
+        else:
+            pixel = player().project_world_location_to_screen(at + unreal.Vector(0, 0, 200))
+            unreal.SystemLibrary.execute_console_command(world(), f"War.Hud click {pixel.x:.0f} {pixel.y:.0f}")
+        return
+    if step.startswith("until "):  # the building stands as far as this
+        if "house" not in s:
+            found = going_up()
+            if not found:  # the builder is still on his way
+                s["steps"].insert(0, step)
+                return
+            s["house"] = found
+        if s["house"].get_editor_property("progress") < float(step[6:]):
+            s["steps"].insert(0, step)
+        return
+    if step.startswith("reel "):  # a picture without the screen every so many frames; 0 ends it
+        s["reel"] = int(step[5:])
+        return
+    if step.startswith("photo "):
+        photo(step[6:])
+        s["next"] = s["n"] + 6
+        return
+    if step == "anchor":  # where War.Hud bring counts from: the runner just stood 4 m along X of it
+        runner = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarfRunner" in c.get_class().get_name() and not c.get_name().startswith("Default__"))
+        s["smith"] = runner.get_actor_location() - unreal.Vector(400, 0, 0)
+        return
+    if step.startswith("beside "):  # "beside Type Side Right Up": one of a type, so many metres from the building as seen on the screen
+        kind, side, right, up = step[7:].split()
+        a, right, up = math.radians(135), float(right), float(up)
+        at, first = s["house"].get_actor_location(), s["smith"]
+        x, y = (at.x - first.x) / 100 + up * math.cos(a) - right * math.sin(a), (at.y - first.y) / 100 + up * math.sin(a) + right * math.cos(a)
+        unreal.SystemLibrary.execute_console_command(world(), f"War.Hud bring {kind} {side} {x:.2f} {y:.2f}")
+        return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])
         return
@@ -604,8 +722,7 @@ def tick(_):
         s["film"] = None if step == "film off" else [step[5:], 0]
         return
     if step.startswith("wide "):  # metres across the view
-        pawn = next(p for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()).get_controlled_pawn()
-        pawn.get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)
+        player().get_controlled_pawn().get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)
         return
     unreal.SystemLibrary.execute_console_command(world(), "War.Hud " + step)
     s["next"] = s["n"] + 1

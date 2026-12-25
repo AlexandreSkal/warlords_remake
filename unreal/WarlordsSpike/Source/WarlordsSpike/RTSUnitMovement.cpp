@@ -44,6 +44,7 @@ namespace
 	constexpr float GiveUp = 5.f;        // seconds without getting on
 	constexpr float PointNear = 10.f;    // cm from a point of the way that is passed
 	constexpr float GroundEvery = 0.15f; // seconds between two looks at the ground
+	constexpr float GroundFrom = 88.f;   // cm over its feet from where the ground is looked for, at most: the middle of a man
 	constexpr float GroundRate = 12.f;   // how fast its height follows the ground
 
 	// Making way
@@ -777,7 +778,8 @@ bool URTSUnitMovement::StepAside(FUnit& Unit, const FVector2D& Step)
 bool URTSUnitMovement::LookAtGround(FUnit& Unit, FVector& At)
 {
 	ACharacter& Character = *Unit.Character;
-	const float HalfHeight = Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	// A tall body, as of a flier, would find the heads of those below it.
+	const float From = FMath::Min(Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight(), GroundFrom);
 	FVector Floor(At.X, At.Y, Unit.Feet);
 	if (Unit.bNavMesh)
 	{
@@ -801,7 +803,7 @@ bool URTSUnitMovement::LookAtGround(FUnit& Unit, FVector& At)
 	const FCollisionQueryParams Query(SCENE_QUERY_STAT(RTSUnitGround), false, &Character);
 	FCollisionObjectQueryParams Solid(ECC_WorldStatic);
 	Solid.AddObjectTypesToQuery(ECC_WorldDynamic);
-	if (GetWorld()->LineTraceSingleByObjectType(Hit, Floor + FVector(0.f, 0.f, HalfHeight), Floor - FVector(0.f, 0.f, HalfHeight), Solid, Query) && !Hit.bStartPenetrating)
+	if (GetWorld()->LineTraceSingleByObjectType(Hit, Floor + FVector(0.f, 0.f, From), Floor - FVector(0.f, 0.f, From), Solid, Query) && !Hit.bStartPenetrating)
 	{
 		Unit.Feet = Hit.ImpactPoint.Z;
 	}

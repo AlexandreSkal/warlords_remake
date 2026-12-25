@@ -60,6 +60,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building", meta = (ClampMin = "0", ClampMax = "1"))
 	float Ruin = 0.f;
 
+	/** In a match two plain flags beside it tell whose it is; false for a building whose own colour is seen well enough. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	bool bStandInFlags = true;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Building", meta = (ClampMin = "0", ClampMax = "1"))
 	float Progress = 1.f;
 
