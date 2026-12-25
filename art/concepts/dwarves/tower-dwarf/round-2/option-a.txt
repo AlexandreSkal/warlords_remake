@@ -1,0 +1,17 @@
+CITADEL: Take from it the clay of the walls, the dark rain streaks, the dark iron of the domes and the worn blue iron ring. Do not take its shape, its door, its window frames, its brick footing, its banners or its barrels.
+PARTS:
+1. Dome - KEEP: one smooth bare ball of dark polished iron, a little more than half a sphere, exactly as wide as the wall under it, a soft white highlight, a few brown rust stains. No spike, no ribs, no rim, no plates.
+2. Thin black shadow joint under the dome - KEEP.
+3. Upper drum - KEEP: round, slightly wider at the bottom, warm ochre-brown rammed clay with the coarse grain of image 1, finished like the walls of image 4: thick old clay, faint uneven layers, dark rain streaks running down from the dome. No visible bricks or blocks.
+4. Upper windows - KEEP: one ring of 8 at equal distances (3 clear in front, 2 seen from the side), right above the brackets; tall narrow almonds pointed at top and bottom, thick raised frame of bright orange copper round a black slot.
+5. Upper bracket ring - KEEP: about 24 separate broad upright posts of brown wood, only a little darker than the wall and as warm (not grey), with vertical grain and narrow dark gaps between them, leaning outwards like a crown, wider than the wall, open behind.
+6. Caps - KEEP: one small square block on the top end of each post, only a little paler, the same warm brown family, narrower than the post.
+7. Upper team band - KEEP: a flat iron hoop all around, touching the foot of the brackets, painted blue instead of green, worn like the blue ring of image 4.
+8. Middle drum - KEEP: as 3, dark rain streaks under the band, bare wall between the band and the windows.
+9. Lower windows - KEEP: as 4, a little larger, straight under the upper ones.
+10. Lower bracket ring - KEEP: as 5, the widest part of the tower.
+11. Caps of the lower brackets - KEEP: as 6.
+12. Lower team band - KEEP: as 7, blue, right under the lower brackets.
+13. Foot - KEEP: plain round brown clay wall as 3, a little darker and damp at the ground, 1.5 m high, straight on the ground, no plinth, no steps.
+OPTION:
+THIS OPTION is "Faithful": the original itself, only with real materials in place of pixels. Same shapes, places, colours and proportions; the whole tower is one family of warm browns, as in image 1. Nothing added, nothing removed, nothing swapped: NO door, NO banner, NO emblem, NO ladder, NO battlement, NO visible masonry.
