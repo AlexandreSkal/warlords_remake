@@ -109,3 +109,4 @@ The same scripts with `level-3` at the end (`make_mine.py -- <work> level-3 piec
 
 `unreal.json` tells what the export needs besides the art: simple shapes, lamp, seconds of the return. How to make it:
 "Mines" in `unreal/NOTES.md`.
+Level 3 (T410) has its own numbers in `unreal-level-3.json`, with the flames (`fires`) that the models leave out.

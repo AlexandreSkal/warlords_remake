@@ -657,6 +657,12 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   A return that keeps the normals of the light model (`normal`) hands them on. `warlords.MineSet <x> <y> dry` empties a mine,
   and `warlords.PlainMines 1` makes new mines show the plain shapes.
 
+- A mine of a higher level (T410): `export_mine.py -- OreMine3 ore-mine <work> <light.glb> <pictures> .../SourceArt/OreMine3
+  level-3`, `import_mine.py OreMine3`, `MINE_LEVEL=3` for the pictures. With `level-3` it reads `coming_back_level.py` and
+  `unreal-level-3.json`. The match finds `BP_OreMine3` by its name; a level without one wears the first.
+- `fires` in that file are flames: cards that turn to the camera, `M_<Name>Fire`, on the mesh of the smoke. They grow
+  between 0.945 and 0.985 of the return, like the approved film, and go out when the mine is dry.
+
 ### Another building: the Dwarven Tower (T380, 2026-12-25)
 
 `import_building.py <Name>` makes any building from `SourceArt/<Name>/`; without a name it makes the Citadel. The
